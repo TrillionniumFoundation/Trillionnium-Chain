@@ -1,0 +1,34 @@
+{
+  "absent_roots": [],
+  "excluded_directory_names": [
+    "target",
+    "targets",
+    ".git/objects"
+  ],
+  "explicit_index_path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/.git/index",
+  "matching_size_files": [
+    {
+      "bytes": 8920222,
+      "mode": 420,
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/.git/index",
+      "sha256": "1cdad6efa8b80bb86b0c851d126f4bcb58d9beab8f6ea4af9fd80da0f1a5bb61"
+    }
+  ],
+  "original_copy_found": false,
+  "original_index_sha256": "aedb23f9ad870adc0fcd362271e219631ac0a9d0f7cc2ff1e77e8d743a2456c1",
+  "products_executed": false,
+  "read_errors": [],
+  "regular_files_stat_checked": 4697,
+  "schema": "trnm.remote808.original-index-task-evidence-search.v1",
+  "searched_roots": [
+    "/home/qian-qi/chain-hia-913b-remote-8089632-checkout-preparation-r1",
+    "/home/qian-qi/chain-hia-913b-remote-8089632-checkout-preparation-r2",
+    "/home/qian-qi/chain-hia-913b-current-convergence-source-assembly-r1",
+    "/home/qian-qi/chain-hia-913b-current-convergence-source-admission-r1",
+    "/home/qian-qi/chain-hia-913b-current-convergence-native-r1",
+    "/home/qian-qi/chain-hia-913b-current-convergence-native-r2"
+  ],
+  "size_filter": 8920222,
+  "source_or_index_writes": false,
+  "status": "BOUNDED_READ_ONLY_SEARCH_COMPLETE"
+}

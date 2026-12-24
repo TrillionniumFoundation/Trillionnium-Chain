@@ -1,0 +1,158 @@
+{
+  "current_raw_index": {
+    "identity": {
+      "bytes": 8920222,
+      "sha256": "1cdad6efa8b80bb86b0c851d126f4bcb58d9beab8f6ea4af9fd80da0f1a5bb61"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/.git/index",
+    "physical_mode": 420
+  },
+  "failed_execution": {
+    "identity": {
+      "bytes": 2739,
+      "sha256": "9de568649af239d20585704fa210202fd369229435599387ce913d9e95b04217"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-execute-node-r3/result.json"
+  },
+  "failed_qualification": {
+    "identity": {
+      "bytes": 2061455,
+      "sha256": "d9ab275f6a197dbe58f31b7f3d39e855e1339a8d2c93851824310f47d697cdad"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r3/result.json"
+  },
+  "finished_unix_ns": 1798028280266766286,
+  "full_source_interval_unchanged": true,
+  "job_id": "1a2a2aa407c-d253-1297f",
+  "launch": {
+    "identity": {
+      "bytes": 1387,
+      "sha256": "ecd7c65f085f7b5a81fc553a476cc53b78366398e243fe2e7edd2758ed32ab15"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-source-pin-rebind-design-r1/r4/node-r3-launch.api.json"
+  },
+  "native_sequence": {
+    "identity": {
+      "bytes": 23806,
+      "sha256": "8e311f1b9f20aa3e2c5d80ae216b34c7aa9f2ad3e8d8057c23d5cdcbc157c7ac"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-native-source-rebind-r1/native-sequence.json"
+  },
+  "native_sequence_verified_unchanged": true,
+  "no_task_descendants_observed": true,
+  "product_execution_performed": false,
+  "protected_after": {
+    "identity": {
+      "bytes": 14642,
+      "sha256": "860243353449a9c530a57016f35215ea6606efcd74c80bfe55440dd45e4850b6"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r3-post-failure-state-r1/protected-after.json"
+  },
+  "protected_before": {
+    "identity": {
+      "bytes": 14642,
+      "sha256": "860243353449a9c530a57016f35215ea6606efcd74c80bfe55440dd45e4850b6"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r3-post-failure-state-r1/protected-before.json"
+  },
+  "protected_interval_unchanged": true,
+  "protected_worktree_count": 7,
+  "repository_after": {
+    "identity": {
+      "bytes": 1559,
+      "sha256": "5d26d4b57eaddd74b500969e0d6c308a1d59415b7810da1208f212cb850ebe65"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r3-post-failure-state-r1/repository-after.json"
+  },
+  "repository_before": {
+    "identity": {
+      "bytes": 1559,
+      "sha256": "5d26d4b57eaddd74b500969e0d6c308a1d59415b7810da1208f212cb850ebe65"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r3-post-failure-state-r1/repository-before.json"
+  },
+  "repository_equal_actual_failed_phase_after": true,
+  "repository_interval_unchanged": true,
+  "runtime": {
+    "identity": {
+      "bytes": 727,
+      "sha256": "ad43a12202ae207e258987c0cc3ff0a1ffd3457193b6e317ed2a85dcb48418fc"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-source-pin-rebind-design-r1/r4/node-r3-terminal.api.json"
+  },
+  "schema": "trnm.remote808.failed-node-source-and-quiescence-observation.v1",
+  "scoped_descendant_observations": [
+    {
+      "at_unix_ns": 1798028276202276757,
+      "disappeared_count": 0,
+      "eligible_same_uid_count": 354,
+      "exact_unit": "hepta-runtime-job-1a2a2aa407c-d253-1297f",
+      "matched_processes": [],
+      "unreadable_same_uid_count": 0,
+      "unrelated_process_ids_commands_or_environments_recorded": false
+    },
+    {
+      "at_unix_ns": 1798028276433078140,
+      "disappeared_count": 2,
+      "eligible_same_uid_count": 353,
+      "exact_unit": "hepta-runtime-job-1a2a2aa407c-d253-1297f",
+      "matched_processes": [],
+      "unreadable_same_uid_count": 0,
+      "unrelated_process_ids_commands_or_environments_recorded": false
+    }
+  ],
+  "serial_request": {
+    "identity": {
+      "bytes": 5849,
+      "sha256": "002dbc23dfd5cfeaef0ef737275d425f65e241665c1bc4a4be8e205edf19bbce"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-execute-node-r3/request.json"
+  },
+  "source_after": {
+    "identity": {
+      "bytes": 1050781,
+      "sha256": "9822ea6bb4e4df8416f0f8db94079a9b2a517cee0d8b87d123ceed8b21d8de22"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r3-post-failure-state-r1/source-after.json"
+  },
+  "source_before": {
+    "identity": {
+      "bytes": 1050781,
+      "sha256": "9822ea6bb4e4df8416f0f8db94079a9b2a517cee0d8b87d123ceed8b21d8de22"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r3-post-failure-state-r1/source-before.json"
+  },
+  "source_count": 3919,
+  "source_equal_actual_failed_phase_after": true,
+  "source_manifest": {
+    "identity": {
+      "bytes": 3215030,
+      "sha256": "4e44787c57655633c25c90e0bddb17aaacf539f061f30ff28048784f9b0e0354"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-native-source-rebind-r1/source-manifest.json"
+  },
+  "source_modes_unchanged": true,
+  "source_or_index_writes": false,
+  "status": "VERIFIED_FAILED_PHASE_UNCHANGED_AND_QUIESCENT",
+  "systemd": {
+    "argv": [
+      "/usr/bin/systemctl",
+      "--user",
+      "show",
+      "hepta-runtime-job-1a2a2aa407c-d253-1297f",
+      "--property=LoadState,ActiveState,SubState,Result,ExecMainPID,ControlGroup,KillMode"
+    ],
+    "fields": {
+      "ActiveState": "inactive",
+      "ControlGroup": "",
+      "ExecMainPID": "0",
+      "KillMode": "control-group",
+      "LoadState": "not-found",
+      "Result": "success",
+      "SubState": "dead"
+    },
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "Result=success\nExecMainPID=0\nControlGroup=\nKillMode=control-group\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n"
+  }
+}

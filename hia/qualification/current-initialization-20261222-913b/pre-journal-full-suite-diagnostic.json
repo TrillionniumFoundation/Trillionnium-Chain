@@ -1,0 +1,4954 @@
+{
+  "actual_elf": {
+    "identity": {
+      "bytes": 6364616,
+      "sha256": "31d155b0186820890fda5967ef887959d8ff3418812d6a5736108de02449a0ae"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/task-lock/debug/deps/trnm_worker_agent-4422991b7ef156ee"
+  },
+  "command": {
+    "argv": [
+      "/usr/bin/strace",
+      "-ff",
+      "-ttt",
+      "-T",
+      "-yy",
+      "-s",
+      "256",
+      "-o",
+      "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace",
+      "-e",
+      "trace=flock,open,openat,openat2,newfstatat,write,writev,pwrite64,fsync,fdatasync,rename,renameat,renameat2,close,clock_gettime,clock_nanosleep,nanosleep,futex,clone,clone3,fork,vfork,execve",
+      "--",
+      "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/task-lock/debug/deps/trnm_worker_agent-4422991b7ef156ee",
+      "--test-threads=1",
+      "--format=pretty",
+      "--show-output"
+    ],
+    "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent",
+    "environment_recorded": {
+      "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+      "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+      "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+      "PATH": "/usr/bin:/bin",
+      "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "TMPDIR": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp"
+    },
+    "exit_code": 0,
+    "finished_unix_ns": 1798041676671304394,
+    "original_environment_recorded": {
+      "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+      "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+      "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+      "PATH": "/usr/bin:/bin",
+      "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "TMPDIR": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r2/tmp"
+    },
+    "process_returncode": 0,
+    "start_unix_ns": 1798041652355748702,
+    "stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/stderr.raw"
+    },
+    "stdout": {
+      "identity": {
+        "bytes": 96085,
+        "sha256": "0f2f7afcbf65f4ad185d734b75238b7be4684b1f345aa19ee50ddfad008cbf2b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/stdout.raw"
+    },
+    "timed_out": false,
+    "timeout_seconds": 900,
+    "wall_seconds": 24.310340601950884
+  },
+  "diagnostic_suite_executions": 1,
+  "expected_test_count": 412,
+  "finished_unix_ns": 1798041680916313358,
+  "focus_test_name": "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen",
+  "full_nine_profile_qualification_reexecuted": false,
+  "inputs": {
+    "identity": {
+      "bytes": 910,
+      "sha256": "2f9f13ffa3c7c1c72fc5d74c959db166da7fbc815ba7a941e688f34a603a5b86"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-worker-diagnostic-build-design-r1/full-suite-trace-inputs.ready-r1.json"
+  },
+  "new_build_performed": false,
+  "original_cargo_path_not_restored": true,
+  "original_command": {
+    "identity": {
+      "bytes": 1596,
+      "sha256": "24a31012eefcb76403d614e50d02788c32d03b9778408481340a72e49d7c7613"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r2/commands/031-task-lock-trnm-worker-agent-run/command.json"
+  },
+  "original_stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r2/commands/031-task-lock-trnm-worker-agent-run/stderr.raw"
+  },
+  "original_stdout": {
+    "identity": {
+      "bytes": 97004,
+      "sha256": "689dcdbadfe97193f0d2c2dde65f465bc990b229a4a46a56f6f2bc5438f05b2c"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r2/commands/031-task-lock-trnm-worker-agent-run/stdout.raw"
+  },
+  "original_suite": {
+    "identity": {
+      "bytes": 58346,
+      "sha256": "0da482a1b3101d9f84d1995f993ead7b8c5bd8e2f5441c73c6bdcd48da86fa6c"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r2/task-lock/trnm-worker-agent-suite.json"
+  },
+  "original_test_deadline_changed": false,
+  "original_test_threads_changed": false,
+  "pressure_io_after": "some avg10=13.10 avg60=16.01 avg300=15.61 total=234998424280\nfull avg10=13.03 avg60=15.87 avg300=15.46 total=219722037269\n",
+  "pressure_io_before": "some avg10=4.99 avg60=15.72 avg300=15.48 total=234994097431\nfull avg10=4.95 avg60=15.58 avg300=15.33 total=219717777168\n",
+  "production_failure_cause_established": false,
+  "protected_after": {
+    "/home/qian-qi/chain-hia-913b-current-profiles-20261222": {
+      "head": "cdd51efb50d261195ba36755d28acd9bb4045483",
+      "head_file": {
+        "identity": {
+          "bytes": 74,
+          "sha256": "8f34679256d7f4f6ea240036144811673d3cf367868014811182258fd0103b88"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-20261222/.git/HEAD",
+        "physical_mode": 384
+      },
+      "index_entries": {
+        "bytes": 7684267,
+        "sha256": "a4a52efd354e3698a158d934217c3425bff30ba99e74b02ad57ec0bad86c2201"
+      },
+      "raw_index": {
+        "identity": {
+          "bytes": 8854814,
+          "sha256": "13a3c739850153d1b0a5c29ca940643440e39db6e4d6a651ad4d1aa0db5d6ee3"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-20261222/.git/index",
+        "physical_mode": 384
+      },
+      "shared_config": {
+        "identity": {
+          "bytes": 427,
+          "sha256": "5d46850a26f205b66f9f9c57d86f2307565fff07600599e94482741b93403e01"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-20261222/.git/config",
+        "physical_mode": 384
+      },
+      "sparse_checkout": {
+        "identity": {
+          "bytes": 221503,
+          "sha256": "30cba564a265900a0577d24f6ba7f52e64d63ffa0b734e313134f1e3201347f6"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-20261222/.git/info/sparse-checkout",
+        "physical_mode": 384
+      },
+      "status": {
+        "bytes": 3578,
+        "sha256": "a56c6d117379e23aa618ec8ece176040f134e14cebb9fcb436237c9bc977e121"
+      },
+      "tree": "a75f1c27542e4c111790a3fdb7daec9b6543a20e",
+      "worktree": "/home/qian-qi/chain-hia-913b-current-profiles-20261222",
+      "worktree_config": {
+        "identity": {
+          "bytes": 58,
+          "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-20261222/.git/config.worktree",
+        "physical_mode": 384
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-profiles-publish-20261222": {
+      "head": "cdd51efb50d261195ba36755d28acd9bb4045483",
+      "head_file": {
+        "identity": {
+          "bytes": 73,
+          "sha256": "dc10a797ff55bc53cfdf1a327fbee6768286cf1f04c4ba8703694f20d18dc123"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-current-profiles-publish-20261222/HEAD",
+        "physical_mode": 384
+      },
+      "index_entries": {
+        "bytes": 7680005,
+        "sha256": "606418b1dbb4eb1648f60fa6ca7097529e8cea20600c27a70735f9cbe1713d18"
+      },
+      "raw_index": {
+        "identity": {
+          "bytes": 8852227,
+          "sha256": "f13ed9ed909cf2c731cf3aeebb966c02abd94a4b4ec74b339b8b5de527e43e75"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-current-profiles-publish-20261222/index",
+        "physical_mode": 384
+      },
+      "shared_config": {
+        "identity": {
+          "bytes": 389,
+          "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/config",
+        "physical_mode": 384
+      },
+      "sparse_checkout": {
+        "identity": {
+          "bytes": 176743,
+          "sha256": "aaaad65f898a498be086f222373235a606cb4cc8001478814273a7433763ab3a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-current-profiles-publish-20261222/info/sparse-checkout",
+        "physical_mode": 384
+      },
+      "status": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tree": "a75f1c27542e4c111790a3fdb7daec9b6543a20e",
+      "worktree": "/home/qian-qi/chain-hia-913b-current-profiles-publish-20261222",
+      "worktree_config": {
+        "identity": {
+          "bytes": 105,
+          "sha256": "ad9e0b82c391643af393a42fe8e1a43bb4b7b9e84743c6b78c4d481029f10f14"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-current-profiles-publish-20261222/config.worktree",
+        "physical_mode": 384
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222": {
+      "head": "cdd51efb50d261195ba36755d28acd9bb4045483",
+      "head_file": {
+        "identity": {
+          "bytes": 74,
+          "sha256": "8f34679256d7f4f6ea240036144811673d3cf367868014811182258fd0103b88"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/.git/HEAD",
+        "physical_mode": 384
+      },
+      "index_entries": {
+        "bytes": 7684267,
+        "sha256": "43f8e93b542d5921190ce26cc94d817d73c5e084c01eb70899229cc9f746cd5f"
+      },
+      "raw_index": {
+        "identity": {
+          "bytes": 8854786,
+          "sha256": "1b1810a68c794b5464552ed20ba7cbf35871530e000ea56fcadeda130275dabc"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/.git/index",
+        "physical_mode": 384
+      },
+      "shared_config": {
+        "identity": {
+          "bytes": 427,
+          "sha256": "5d46850a26f205b66f9f9c57d86f2307565fff07600599e94482741b93403e01"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/.git/config",
+        "physical_mode": 384
+      },
+      "sparse_checkout": {
+        "identity": {
+          "bytes": 221657,
+          "sha256": "d2ef5da70fd1e189eafaa4e301980550728a927799331e8e066210964c1ea1c7"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/.git/info/sparse-checkout",
+        "physical_mode": 384
+      },
+      "status": {
+        "bytes": 3626,
+        "sha256": "afbfe92f9503803ae65d9bd1eebe04e6e1b5a0244e5c6ae0e765fa1989507c1e"
+      },
+      "tree": "a75f1c27542e4c111790a3fdb7daec9b6543a20e",
+      "worktree": "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222",
+      "worktree_config": {
+        "identity": {
+          "bytes": 58,
+          "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/.git/config.worktree",
+        "physical_mode": 384
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-node-init-cleanup-20261222": {
+      "head": "37c544164179c15349cedc25a99fd25a61fce8ea",
+      "head_file": {
+        "identity": {
+          "bytes": 74,
+          "sha256": "276b1f0c996357fe1e8ae214433d6d74196d173f7ba4ec26be85f498ee8de7c4"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-20261222/HEAD",
+        "physical_mode": 384
+      },
+      "index_entries": {
+        "bytes": 7677321,
+        "sha256": "b11c8781993bb1e7ca96bb3a7aced60e4cbcfbe23db44540e86198fa738099fe"
+      },
+      "raw_index": {
+        "identity": {
+          "bytes": 8847161,
+          "sha256": "9371d2db354e38927503c930bfc11bd1bc912050abe7085efb96aa121d8246f0"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-20261222/index",
+        "physical_mode": 384
+      },
+      "shared_config": {
+        "identity": {
+          "bytes": 389,
+          "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/config",
+        "physical_mode": 384
+      },
+      "sparse_checkout": {
+        "identity": {
+          "bytes": 481540,
+          "sha256": "fb1eeef43824dd6b6fe16f405835426acfcf2372bc44bf0c6079bade7fd51cac"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-20261222/info/sparse-checkout",
+        "physical_mode": 384
+      },
+      "status": {
+        "bytes": 2140,
+        "sha256": "143c57b8c56e537e82f9d6073267418dbaed8be31e050df3f2dba8e396ebdd40"
+      },
+      "tree": "ebdbf3174633b3d070539758409595de3931c6e5",
+      "worktree": "/home/qian-qi/chain-hia-913b-node-init-cleanup-20261222",
+      "worktree_config": {
+        "identity": {
+          "bytes": 81,
+          "sha256": "f7045e05b581a31e95c9d400466ef8a631e7003eb480bd8ef3066087bc487036"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-20261222/config.worktree",
+        "physical_mode": 384
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-node-init-cleanup-publish-20261222": {
+      "head": "cdd51efb50d261195ba36755d28acd9bb4045483",
+      "head_file": {
+        "identity": {
+          "bytes": 74,
+          "sha256": "8f34679256d7f4f6ea240036144811673d3cf367868014811182258fd0103b88"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-publish-20261222/HEAD",
+        "physical_mode": 384
+      },
+      "index_entries": {
+        "bytes": 7680005,
+        "sha256": "606418b1dbb4eb1648f60fa6ca7097529e8cea20600c27a70735f9cbe1713d18"
+      },
+      "raw_index": {
+        "identity": {
+          "bytes": 8852171,
+          "sha256": "0204faa2ed7d1f612a5583296650895381235f894f8adc307f9cd51131b216d4"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-publish-20261222/index",
+        "physical_mode": 384
+      },
+      "shared_config": {
+        "identity": {
+          "bytes": 389,
+          "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/config",
+        "physical_mode": 384
+      },
+      "sparse_checkout": {
+        "identity": {
+          "bytes": 176743,
+          "sha256": "aaaad65f898a498be086f222373235a606cb4cc8001478814273a7433763ab3a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-publish-20261222/info/sparse-checkout",
+        "physical_mode": 384
+      },
+      "status": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tree": "a75f1c27542e4c111790a3fdb7daec9b6543a20e",
+      "worktree": "/home/qian-qi/chain-hia-913b-node-init-cleanup-publish-20261222",
+      "worktree_config": {
+        "identity": {
+          "bytes": 105,
+          "sha256": "ad9e0b82c391643af393a42fe8e1a43bb4b7b9e84743c6b78c4d481029f10f14"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-publish-20261222/config.worktree",
+        "physical_mode": 384
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-node-init-io-20261222": {
+      "head": "5da4c687f9b75f55820425a6e9caae4fc772e91f",
+      "head_file": {
+        "identity": {
+          "bytes": 69,
+          "sha256": "fdb03b02984ccca021994b232d2688f185ad240b092a8e080faa6f7254f3ec1a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-20261222/HEAD",
+        "physical_mode": 384
+      },
+      "index_entries": {
+        "bytes": 7669740,
+        "sha256": "62b9d58ea407c179bd9d86491927fc1ae4df0d9cd7627497552f00bacb66a1e8"
+      },
+      "raw_index": {
+        "identity": {
+          "bytes": 8838456,
+          "sha256": "d25e91e4ccf3bc9e5a4b7e764cc6c7ba7efa0301909ceb7d472dde5762d4d60a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-20261222/index",
+        "physical_mode": 384
+      },
+      "shared_config": {
+        "identity": {
+          "bytes": 389,
+          "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/config",
+        "physical_mode": 384
+      },
+      "sparse_checkout": {
+        "identity": {
+          "bytes": 303987,
+          "sha256": "41928402896a4e45246b77dc6f00926347268c1b698697451457aaed58461074"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-20261222/info/sparse-checkout",
+        "physical_mode": 384
+      },
+      "status": {
+        "bytes": 2264,
+        "sha256": "2e276f569395c10a5eb61a7e454315c5ce56559cc081d0ef38424826a741deae"
+      },
+      "tree": "0e1f267c1dc47aaa3a09341ee35b37c50fe04220",
+      "worktree": "/home/qian-qi/chain-hia-913b-node-init-io-20261222",
+      "worktree_config": {
+        "identity": {
+          "bytes": 81,
+          "sha256": "f7045e05b581a31e95c9d400466ef8a631e7003eb480bd8ef3066087bc487036"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-20261222/config.worktree",
+        "physical_mode": 384
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-node-init-io-publish-20261222": {
+      "head": "37c544164179c15349cedc25a99fd25a61fce8ea",
+      "head_file": {
+        "identity": {
+          "bytes": 69,
+          "sha256": "3fe82a711d8f54eb822fd417b25733f5d372eaed74af39387a511af8976aaff0"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-publish-20261222/HEAD",
+        "physical_mode": 384
+      },
+      "index_entries": {
+        "bytes": 7675009,
+        "sha256": "09e4bd326485ec75ecef435d5245738bb2e2646db7994c5a7fd6337f4b93c43c"
+      },
+      "raw_index": {
+        "identity": {
+          "bytes": 8846288,
+          "sha256": "ca48deef7be0a28659400abb2b4f5feff569f5efae99ae0d5b9e04a74d3a1621"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-publish-20261222/index",
+        "physical_mode": 384
+      },
+      "shared_config": {
+        "identity": {
+          "bytes": 389,
+          "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/config",
+        "physical_mode": 384
+      },
+      "sparse_checkout": {
+        "identity": {
+          "bytes": 176743,
+          "sha256": "aaaad65f898a498be086f222373235a606cb4cc8001478814273a7433763ab3a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-publish-20261222/info/sparse-checkout",
+        "physical_mode": 384
+      },
+      "status": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tree": "ebdbf3174633b3d070539758409595de3931c6e5",
+      "worktree": "/home/qian-qi/chain-hia-913b-node-init-io-publish-20261222",
+      "worktree_config": {
+        "identity": {
+          "bytes": 105,
+          "sha256": "ad9e0b82c391643af393a42fe8e1a43bb4b7b9e84743c6b78c4d481029f10f14"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-publish-20261222/config.worktree",
+        "physical_mode": 384
+      }
+    }
+  },
+  "protected_before": {
+    "/home/qian-qi/chain-hia-913b-current-profiles-20261222": {
+      "head": "cdd51efb50d261195ba36755d28acd9bb4045483",
+      "head_file": {
+        "identity": {
+          "bytes": 74,
+          "sha256": "8f34679256d7f4f6ea240036144811673d3cf367868014811182258fd0103b88"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-20261222/.git/HEAD",
+        "physical_mode": 384
+      },
+      "index_entries": {
+        "bytes": 7684267,
+        "sha256": "a4a52efd354e3698a158d934217c3425bff30ba99e74b02ad57ec0bad86c2201"
+      },
+      "raw_index": {
+        "identity": {
+          "bytes": 8854814,
+          "sha256": "13a3c739850153d1b0a5c29ca940643440e39db6e4d6a651ad4d1aa0db5d6ee3"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-20261222/.git/index",
+        "physical_mode": 384
+      },
+      "shared_config": {
+        "identity": {
+          "bytes": 427,
+          "sha256": "5d46850a26f205b66f9f9c57d86f2307565fff07600599e94482741b93403e01"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-20261222/.git/config",
+        "physical_mode": 384
+      },
+      "sparse_checkout": {
+        "identity": {
+          "bytes": 221503,
+          "sha256": "30cba564a265900a0577d24f6ba7f52e64d63ffa0b734e313134f1e3201347f6"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-20261222/.git/info/sparse-checkout",
+        "physical_mode": 384
+      },
+      "status": {
+        "bytes": 3578,
+        "sha256": "a56c6d117379e23aa618ec8ece176040f134e14cebb9fcb436237c9bc977e121"
+      },
+      "tree": "a75f1c27542e4c111790a3fdb7daec9b6543a20e",
+      "worktree": "/home/qian-qi/chain-hia-913b-current-profiles-20261222",
+      "worktree_config": {
+        "identity": {
+          "bytes": 58,
+          "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-20261222/.git/config.worktree",
+        "physical_mode": 384
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-profiles-publish-20261222": {
+      "head": "cdd51efb50d261195ba36755d28acd9bb4045483",
+      "head_file": {
+        "identity": {
+          "bytes": 73,
+          "sha256": "dc10a797ff55bc53cfdf1a327fbee6768286cf1f04c4ba8703694f20d18dc123"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-current-profiles-publish-20261222/HEAD",
+        "physical_mode": 384
+      },
+      "index_entries": {
+        "bytes": 7680005,
+        "sha256": "606418b1dbb4eb1648f60fa6ca7097529e8cea20600c27a70735f9cbe1713d18"
+      },
+      "raw_index": {
+        "identity": {
+          "bytes": 8852227,
+          "sha256": "f13ed9ed909cf2c731cf3aeebb966c02abd94a4b4ec74b339b8b5de527e43e75"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-current-profiles-publish-20261222/index",
+        "physical_mode": 384
+      },
+      "shared_config": {
+        "identity": {
+          "bytes": 389,
+          "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/config",
+        "physical_mode": 384
+      },
+      "sparse_checkout": {
+        "identity": {
+          "bytes": 176743,
+          "sha256": "aaaad65f898a498be086f222373235a606cb4cc8001478814273a7433763ab3a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-current-profiles-publish-20261222/info/sparse-checkout",
+        "physical_mode": 384
+      },
+      "status": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tree": "a75f1c27542e4c111790a3fdb7daec9b6543a20e",
+      "worktree": "/home/qian-qi/chain-hia-913b-current-profiles-publish-20261222",
+      "worktree_config": {
+        "identity": {
+          "bytes": 105,
+          "sha256": "ad9e0b82c391643af393a42fe8e1a43bb4b7b9e84743c6b78c4d481029f10f14"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-current-profiles-publish-20261222/config.worktree",
+        "physical_mode": 384
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222": {
+      "head": "cdd51efb50d261195ba36755d28acd9bb4045483",
+      "head_file": {
+        "identity": {
+          "bytes": 74,
+          "sha256": "8f34679256d7f4f6ea240036144811673d3cf367868014811182258fd0103b88"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/.git/HEAD",
+        "physical_mode": 384
+      },
+      "index_entries": {
+        "bytes": 7684267,
+        "sha256": "43f8e93b542d5921190ce26cc94d817d73c5e084c01eb70899229cc9f746cd5f"
+      },
+      "raw_index": {
+        "identity": {
+          "bytes": 8854786,
+          "sha256": "1b1810a68c794b5464552ed20ba7cbf35871530e000ea56fcadeda130275dabc"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/.git/index",
+        "physical_mode": 384
+      },
+      "shared_config": {
+        "identity": {
+          "bytes": 427,
+          "sha256": "5d46850a26f205b66f9f9c57d86f2307565fff07600599e94482741b93403e01"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/.git/config",
+        "physical_mode": 384
+      },
+      "sparse_checkout": {
+        "identity": {
+          "bytes": 221657,
+          "sha256": "d2ef5da70fd1e189eafaa4e301980550728a927799331e8e066210964c1ea1c7"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/.git/info/sparse-checkout",
+        "physical_mode": 384
+      },
+      "status": {
+        "bytes": 3626,
+        "sha256": "afbfe92f9503803ae65d9bd1eebe04e6e1b5a0244e5c6ae0e765fa1989507c1e"
+      },
+      "tree": "a75f1c27542e4c111790a3fdb7daec9b6543a20e",
+      "worktree": "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222",
+      "worktree_config": {
+        "identity": {
+          "bytes": 58,
+          "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/.git/config.worktree",
+        "physical_mode": 384
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-node-init-cleanup-20261222": {
+      "head": "37c544164179c15349cedc25a99fd25a61fce8ea",
+      "head_file": {
+        "identity": {
+          "bytes": 74,
+          "sha256": "276b1f0c996357fe1e8ae214433d6d74196d173f7ba4ec26be85f498ee8de7c4"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-20261222/HEAD",
+        "physical_mode": 384
+      },
+      "index_entries": {
+        "bytes": 7677321,
+        "sha256": "b11c8781993bb1e7ca96bb3a7aced60e4cbcfbe23db44540e86198fa738099fe"
+      },
+      "raw_index": {
+        "identity": {
+          "bytes": 8847161,
+          "sha256": "9371d2db354e38927503c930bfc11bd1bc912050abe7085efb96aa121d8246f0"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-20261222/index",
+        "physical_mode": 384
+      },
+      "shared_config": {
+        "identity": {
+          "bytes": 389,
+          "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/config",
+        "physical_mode": 384
+      },
+      "sparse_checkout": {
+        "identity": {
+          "bytes": 481540,
+          "sha256": "fb1eeef43824dd6b6fe16f405835426acfcf2372bc44bf0c6079bade7fd51cac"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-20261222/info/sparse-checkout",
+        "physical_mode": 384
+      },
+      "status": {
+        "bytes": 2140,
+        "sha256": "143c57b8c56e537e82f9d6073267418dbaed8be31e050df3f2dba8e396ebdd40"
+      },
+      "tree": "ebdbf3174633b3d070539758409595de3931c6e5",
+      "worktree": "/home/qian-qi/chain-hia-913b-node-init-cleanup-20261222",
+      "worktree_config": {
+        "identity": {
+          "bytes": 81,
+          "sha256": "f7045e05b581a31e95c9d400466ef8a631e7003eb480bd8ef3066087bc487036"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-20261222/config.worktree",
+        "physical_mode": 384
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-node-init-cleanup-publish-20261222": {
+      "head": "cdd51efb50d261195ba36755d28acd9bb4045483",
+      "head_file": {
+        "identity": {
+          "bytes": 74,
+          "sha256": "8f34679256d7f4f6ea240036144811673d3cf367868014811182258fd0103b88"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-publish-20261222/HEAD",
+        "physical_mode": 384
+      },
+      "index_entries": {
+        "bytes": 7680005,
+        "sha256": "606418b1dbb4eb1648f60fa6ca7097529e8cea20600c27a70735f9cbe1713d18"
+      },
+      "raw_index": {
+        "identity": {
+          "bytes": 8852171,
+          "sha256": "0204faa2ed7d1f612a5583296650895381235f894f8adc307f9cd51131b216d4"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-publish-20261222/index",
+        "physical_mode": 384
+      },
+      "shared_config": {
+        "identity": {
+          "bytes": 389,
+          "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/config",
+        "physical_mode": 384
+      },
+      "sparse_checkout": {
+        "identity": {
+          "bytes": 176743,
+          "sha256": "aaaad65f898a498be086f222373235a606cb4cc8001478814273a7433763ab3a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-publish-20261222/info/sparse-checkout",
+        "physical_mode": 384
+      },
+      "status": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tree": "a75f1c27542e4c111790a3fdb7daec9b6543a20e",
+      "worktree": "/home/qian-qi/chain-hia-913b-node-init-cleanup-publish-20261222",
+      "worktree_config": {
+        "identity": {
+          "bytes": 105,
+          "sha256": "ad9e0b82c391643af393a42fe8e1a43bb4b7b9e84743c6b78c4d481029f10f14"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-cleanup-publish-20261222/config.worktree",
+        "physical_mode": 384
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-node-init-io-20261222": {
+      "head": "5da4c687f9b75f55820425a6e9caae4fc772e91f",
+      "head_file": {
+        "identity": {
+          "bytes": 69,
+          "sha256": "fdb03b02984ccca021994b232d2688f185ad240b092a8e080faa6f7254f3ec1a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-20261222/HEAD",
+        "physical_mode": 384
+      },
+      "index_entries": {
+        "bytes": 7669740,
+        "sha256": "62b9d58ea407c179bd9d86491927fc1ae4df0d9cd7627497552f00bacb66a1e8"
+      },
+      "raw_index": {
+        "identity": {
+          "bytes": 8838456,
+          "sha256": "d25e91e4ccf3bc9e5a4b7e764cc6c7ba7efa0301909ceb7d472dde5762d4d60a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-20261222/index",
+        "physical_mode": 384
+      },
+      "shared_config": {
+        "identity": {
+          "bytes": 389,
+          "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/config",
+        "physical_mode": 384
+      },
+      "sparse_checkout": {
+        "identity": {
+          "bytes": 303987,
+          "sha256": "41928402896a4e45246b77dc6f00926347268c1b698697451457aaed58461074"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-20261222/info/sparse-checkout",
+        "physical_mode": 384
+      },
+      "status": {
+        "bytes": 2264,
+        "sha256": "2e276f569395c10a5eb61a7e454315c5ce56559cc081d0ef38424826a741deae"
+      },
+      "tree": "0e1f267c1dc47aaa3a09341ee35b37c50fe04220",
+      "worktree": "/home/qian-qi/chain-hia-913b-node-init-io-20261222",
+      "worktree_config": {
+        "identity": {
+          "bytes": 81,
+          "sha256": "f7045e05b581a31e95c9d400466ef8a631e7003eb480bd8ef3066087bc487036"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-20261222/config.worktree",
+        "physical_mode": 384
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-node-init-io-publish-20261222": {
+      "head": "37c544164179c15349cedc25a99fd25a61fce8ea",
+      "head_file": {
+        "identity": {
+          "bytes": 69,
+          "sha256": "3fe82a711d8f54eb822fd417b25733f5d372eaed74af39387a511af8976aaff0"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-publish-20261222/HEAD",
+        "physical_mode": 384
+      },
+      "index_entries": {
+        "bytes": 7675009,
+        "sha256": "09e4bd326485ec75ecef435d5245738bb2e2646db7994c5a7fd6337f4b93c43c"
+      },
+      "raw_index": {
+        "identity": {
+          "bytes": 8846288,
+          "sha256": "ca48deef7be0a28659400abb2b4f5feff569f5efae99ae0d5b9e04a74d3a1621"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-publish-20261222/index",
+        "physical_mode": 384
+      },
+      "shared_config": {
+        "identity": {
+          "bytes": 389,
+          "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/config",
+        "physical_mode": 384
+      },
+      "sparse_checkout": {
+        "identity": {
+          "bytes": 176743,
+          "sha256": "aaaad65f898a498be086f222373235a606cb4cc8001478814273a7433763ab3a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-publish-20261222/info/sparse-checkout",
+        "physical_mode": 384
+      },
+      "status": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tree": "ebdbf3174633b3d070539758409595de3931c6e5",
+      "worktree": "/home/qian-qi/chain-hia-913b-node-init-io-publish-20261222",
+      "worktree_config": {
+        "identity": {
+          "bytes": 105,
+          "sha256": "ad9e0b82c391643af393a42fe8e1a43bb4b7b9e84743c6b78c4d481029f10f14"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-index-validation-20261222/.git/worktrees/chain-hia-913b-node-init-io-publish-20261222/config.worktree",
+        "physical_mode": 384
+      }
+    }
+  },
+  "qualification_result_replaced": false,
+  "quiescence_after": {
+    "argv": [
+      "/usr/bin/systemctl",
+      "--user",
+      "show",
+      "hepta-runtime-job-1a2a3833049-d253-13e4e",
+      "--no-pager",
+      "--property=LoadState,ActiveState,SubState,MainPID,ExecMainPID,ControlGroup,KillMode"
+    ],
+    "exit_code": 0,
+    "job_id": "1a2a3833049-d253-13e4e",
+    "no_task_descendants_observed": true,
+    "original_pids_present": {
+      "4111880": false,
+      "4112371": false
+    },
+    "stderr": "",
+    "stdout": "MainPID=0\nExecMainPID=0\nControlGroup=\nKillMode=control-group\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+    "unrelated_processes_enumerated": false
+  },
+  "quiescence_before": {
+    "argv": [
+      "/usr/bin/systemctl",
+      "--user",
+      "show",
+      "hepta-runtime-job-1a2a3833049-d253-13e4e",
+      "--no-pager",
+      "--property=LoadState,ActiveState,SubState,MainPID,ExecMainPID,ControlGroup,KillMode"
+    ],
+    "exit_code": 0,
+    "job_id": "1a2a3833049-d253-13e4e",
+    "no_task_descendants_observed": true,
+    "original_pids_present": {
+      "4111880": false,
+      "4112371": false
+    },
+    "stderr": "",
+    "stdout": "MainPID=0\nExecMainPID=0\nControlGroup=\nKillMode=control-group\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+    "unrelated_processes_enumerated": false
+  },
+  "repository_after": {
+    "head": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+    "head_file": {
+      "identity": {
+        "bytes": 66,
+        "sha256": "db57ed50da6e8b618c0b84a5df24dd837bf78fbe907a7371fd59a1a06f1b0f07"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/.git/HEAD",
+      "physical_mode": 384
+    },
+    "index_entries": {
+      "bytes": 7737798,
+      "sha256": "44d44c6de8170c968ec6121d5078df598463fa3579d575c3c4bf090979f3cd76"
+    },
+    "raw_index": {
+      "identity": {
+        "bytes": 8920222,
+        "sha256": "1cdad6efa8b80bb86b0c851d126f4bcb58d9beab8f6ea4af9fd80da0f1a5bb61"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/.git/index",
+      "physical_mode": 420
+    },
+    "shared_config": {
+      "identity": {
+        "bytes": 362,
+        "sha256": "ae8195cf574ef6b7cf7d4b3c7858acd3126f499e00ead971aff5988037ffd3eb"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/.git/config",
+      "physical_mode": 384
+    },
+    "sparse_checkout": {
+      "identity": {
+        "bytes": 261411,
+        "sha256": "7672f318320c021b687b35d2ce60d7b75d49e4ab9a4e88c736ae176a4d8a886c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/.git/info/sparse-checkout",
+      "physical_mode": 384
+    },
+    "status": {
+      "bytes": 10202,
+      "sha256": "c4971ea00ac2f9cdb973c65da3b031ae2471a052bd4513110bb29f783bde2e9d"
+    },
+    "tree": "60a252910fc22841509b3d8796042ee73ea687c4",
+    "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+    "worktree_config": null
+  },
+  "repository_before": {
+    "head": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+    "head_file": {
+      "identity": {
+        "bytes": 66,
+        "sha256": "db57ed50da6e8b618c0b84a5df24dd837bf78fbe907a7371fd59a1a06f1b0f07"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/.git/HEAD",
+      "physical_mode": 384
+    },
+    "index_entries": {
+      "bytes": 7737798,
+      "sha256": "44d44c6de8170c968ec6121d5078df598463fa3579d575c3c4bf090979f3cd76"
+    },
+    "raw_index": {
+      "identity": {
+        "bytes": 8920222,
+        "sha256": "1cdad6efa8b80bb86b0c851d126f4bcb58d9beab8f6ea4af9fd80da0f1a5bb61"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/.git/index",
+      "physical_mode": 420
+    },
+    "shared_config": {
+      "identity": {
+        "bytes": 362,
+        "sha256": "ae8195cf574ef6b7cf7d4b3c7858acd3126f499e00ead971aff5988037ffd3eb"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/.git/config",
+      "physical_mode": 384
+    },
+    "sparse_checkout": {
+      "identity": {
+        "bytes": 261411,
+        "sha256": "7672f318320c021b687b35d2ce60d7b75d49e4ab9a4e88c736ae176a4d8a886c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/.git/info/sparse-checkout",
+      "physical_mode": 384
+    },
+    "status": {
+      "bytes": 10202,
+      "sha256": "c4971ea00ac2f9cdb973c65da3b031ae2471a052bd4513110bb29f783bde2e9d"
+    },
+    "tree": "60a252910fc22841509b3d8796042ee73ea687c4",
+    "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+    "worktree_config": null
+  },
+  "retained_worker_failure": {
+    "complete_suite_executions": 27,
+    "execution": {
+      "identity": {
+        "bytes": 2745,
+        "sha256": "1dedcbe36daf1acd42459eb242d5285f6af3904bf35d1d83c35b7ab19f26a6d9"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-execute-worker-r2/result.json"
+    },
+    "qualification": {
+      "identity": {
+        "bytes": 1734595,
+        "sha256": "f4a481d83555ff62ef310d4947e2cbf5c15082b51f9fee7c07ec4be28e09b951"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r2/result.json"
+    },
+    "runtime": {
+      "identity": {
+        "bytes": 727,
+        "sha256": "48916605d437d28e71fbf390cf41ac5088995ae0c00d10da9c0ff74da6262b9f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-format-rebind-design-r1/r1/worker-r2-terminal.api.json"
+    }
+  },
+  "runtime_derivation_sources": [
+    {
+      "identity": {
+        "bytes": 10544,
+        "sha256": "1f6da3939168883f361ba1e6e7474bc03c74a96b9a32a78c7770bcd4fb59fb4a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/auth_delta_candidate/run_signed_h1.py"
+    },
+    {
+      "identity": {
+        "bytes": 30404,
+        "sha256": "418092a054684a752aa2088483217d1a5288aa9a1ef1f1b552e145643311d52f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/tests/check_worker_task_lock_consumer.py"
+    },
+    {
+      "identity": {
+        "bytes": 24316,
+        "sha256": "b3fb6ee7e3b860168091837926cd2fce09610ff54173497f4b7eeb8531092c70"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_profiles_current_v1/qualification_common.py"
+    }
+  ],
+  "runtime_environment": {
+    "allowed_changed_keys": [
+      "TMPDIR"
+    ],
+    "derivation": "Original runtime filter and declared H request environment; only TMPDIR is redirected to the fresh diagnostic directory.",
+    "diagnostic_recorded": {
+      "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+      "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+      "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+      "PATH": "/usr/bin:/bin",
+      "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "TMPDIR": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp"
+    },
+    "original_recorded": {
+      "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+      "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+      "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+      "PATH": "/usr/bin:/bin",
+      "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "TMPDIR": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r2/tmp"
+    },
+    "selected_profiles": {},
+    "unrecorded_ambient_equality_claimed": false
+  },
+  "same_original_cargo_elf_used": true,
+  "schema": "trnm.remote808.original-full-worker-suite-strace-diagnostic.v1",
+  "source_after": {
+    "identity": {
+      "bytes": 1050781,
+      "sha256": "6d434a64db385e83201c714e8828a2acda5dc1684f4d06cb3e2452c3864b9d01"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/source-after.json"
+  },
+  "source_before": {
+    "identity": {
+      "bytes": 1050781,
+      "sha256": "6d434a64db385e83201c714e8828a2acda5dc1684f4d06cb3e2452c3864b9d01"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/source-before.json"
+  },
+  "source_manifest": {
+    "identity": {
+      "bytes": 3215034,
+      "sha256": "f15f781a359c4e3113e382f86a93abb668a9b6bad74b242077be41519df6d997"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-native-format-rebind-r1/source-manifest.json"
+  },
+  "source_repository_protected_and_same_elf_interval_unchanged": true,
+  "started_unix_ns": 1798041648744547205,
+  "status": "OBSERVED_ONE_ORIGINAL_FULL_SUITE_WITH_STRACE",
+  "strace": {
+    "identity": {
+      "bytes": 2087432,
+      "sha256": "28f957c227012de0b18d1bd7fff2d396cb693ea60ed8013be68de071e84b5001"
+    },
+    "path": "/usr/bin/strace"
+  },
+  "test_observation": {
+    "complete_original_roster_executed": true,
+    "failed": 0,
+    "failed_names": [],
+    "focus_test_status": "ok",
+    "full_412_tests_announced": true,
+    "observed_roster_count": 412,
+    "passed": 412,
+    "status": "PASS",
+    "summary": [
+      [
+        "ok",
+        "412",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  "trace_scope_notes": [
+    "Only the same original task-lock Cargo ELF and its descendant processes/threads were traced; no build, old-path restoration, filter or repeated suite was performed.",
+    "vDSO clock reads need not appear as clock_gettime syscalls.",
+    "strace instrumentation can affect timing; this is not a replacement qualification or an established original failure cause.",
+    "The sidecar .state.json.snapshot.lock flock-to-close interval is the lock lifetime; the snapshot data descriptor may outlive the guard."
+  ],
+  "traces": [
+    {
+      "identity": {
+        "bytes": 565453,
+        "sha256": "b9139816fb53fd6a707cca2920590534ee8a288bce616b825276d01b348686cb"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41875"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "926c95c5e98adfa7144519b3bcfa5f86ac55378295e39a66f8e1819e21584605"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41876"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "78d86d4f7ac9072970a05f1f3a52dd1a10fb980c90d69a54ed6b7a0c90d4fd93"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41877"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "49e4d988e0e47527650463f4eaa57df771bef02368863bcd4991b2c8e4fd9268"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41878"
+    },
+    {
+      "identity": {
+        "bytes": 3526,
+        "sha256": "4c1a7d01a08ce7f0ee81922fbad990ab3e69e7802c2273e5fac177c925d2dcd6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41879"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "0f71f999f31cc36c3552a9f880c490df7c6ff6dc91c6f394b929384952b5e674"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41880"
+    },
+    {
+      "identity": {
+        "bytes": 1158,
+        "sha256": "ac4e1a5320f770f3cf305f693e76d134e9239552c5f127f3a4d425e87351c236"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41881"
+    },
+    {
+      "identity": {
+        "bytes": 3904,
+        "sha256": "1003fef431442d6bb426f29905417774be000b63aaca7daa2c94cfb5a95bebf6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41882"
+    },
+    {
+      "identity": {
+        "bytes": 4949,
+        "sha256": "2f40a9564b723380d311de672ae008471a5ff9d84b38ac9a2950a40b0b5ed0d6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41890"
+    },
+    {
+      "identity": {
+        "bytes": 7509,
+        "sha256": "d838670c91fc3e73d47c5a2564ce52fb8ce4ff8ff53bbc953fe4a4e4caf5b4de"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41891"
+    },
+    {
+      "identity": {
+        "bytes": 7884,
+        "sha256": "514a1349dcda597be2ba70b6323970e597682d823f694d3396a19ad56ad6f3c6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41892"
+    },
+    {
+      "identity": {
+        "bytes": 4846,
+        "sha256": "e81c440c539d02d876364681eaa58510733eeca76e8903b441dd0dde02745083"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41893"
+    },
+    {
+      "identity": {
+        "bytes": 1995,
+        "sha256": "7540337cf7e99b67e52e571746676385694187063a41c1efc3718c7ff6ee53ec"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41894"
+    },
+    {
+      "identity": {
+        "bytes": 1995,
+        "sha256": "6a58f83f8c121e18d353ecd2c856eeda031b0ff1a59558dd551655c5f831cd5b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41895"
+    },
+    {
+      "identity": {
+        "bytes": 9229,
+        "sha256": "2af18f0e83a7b06208a64755a141d956c9870f21955d731a3c8f21c0b17340a6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41896"
+    },
+    {
+      "identity": {
+        "bytes": 56336,
+        "sha256": "ae763186ca11189700aa4ec1acedbe420622eec92b18b5fcc1d94ab38fc79644"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41897"
+    },
+    {
+      "identity": {
+        "bytes": 8529,
+        "sha256": "7942a4229f3df5601eb96c9dc4d9a06a42e9a27e788406bb6edb0ca1a66a6bd7"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41898"
+    },
+    {
+      "identity": {
+        "bytes": 28038,
+        "sha256": "94dee1cc7e6f33bc14682381da0f7ee474512ac217c3d7c78bbca687b9445407"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41899"
+    },
+    {
+      "identity": {
+        "bytes": 292,
+        "sha256": "1e2d05c2968ce2f80ec14fff068ebf753443cf0b12f87e9b60ae01150c18064b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41900"
+    },
+    {
+      "identity": {
+        "bytes": 22056,
+        "sha256": "da1efe5c0dcf605f332286472c9f9b5e3db7e17770a984fde8ce32b5ecc10ca2"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41913"
+    },
+    {
+      "identity": {
+        "bytes": 27840,
+        "sha256": "4cfb99624511ee0a5bae70d82f9875e351845b29992b068192a147ea5b7c51bf"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41914"
+    },
+    {
+      "identity": {
+        "bytes": 170,
+        "sha256": "a219fdb10e702fed759aba971b52c88d199115291a74b76f9a77b4d150c9f070"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41917"
+    },
+    {
+      "identity": {
+        "bytes": 6708,
+        "sha256": "003dcbad0ca11267358b34aab1727a0076dd280d3655abc94b882212a68603c0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41918"
+    },
+    {
+      "identity": {
+        "bytes": 28174,
+        "sha256": "cae813f2a25da47b4f2c8535d48ac96a4b78403aa41b5eb5bc846bbfa8bdd76c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41919"
+    },
+    {
+      "identity": {
+        "bytes": 7892,
+        "sha256": "b9707303c236f160b2b4e1513af7a64e854e04fd1096588d7f93fca2796151b6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41920"
+    },
+    {
+      "identity": {
+        "bytes": 71313,
+        "sha256": "9b9b7f29e1e5c8648b5ce2cb5fee9895ecdbb019cf22e7ba63b04d180ff9e730"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41921"
+    },
+    {
+      "identity": {
+        "bytes": 6765,
+        "sha256": "58ffdd9cb58340a752078bc206858a935e40a7bec0f45f998d7ad9f76a0470ec"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41927"
+    },
+    {
+      "identity": {
+        "bytes": 27522,
+        "sha256": "3b9f6dae0042c373caef7ac00871cfbfc8c4e3058ad161afac6052d14c7a42fa"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41928"
+    },
+    {
+      "identity": {
+        "bytes": 17384,
+        "sha256": "1e63b7e51c8ebc249b8fd234b58df4481982809ca9cafaee5f7c5620bea9ef5c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41929"
+    },
+    {
+      "identity": {
+        "bytes": 28103,
+        "sha256": "5923001793e9a8d40d4f2f180fbb87dc1abf835abc5aa9e33d2d0d18ecb226ab"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41930"
+    },
+    {
+      "identity": {
+        "bytes": 170,
+        "sha256": "94910093cca94bd5cb8c5defd01dbc1f6c142092523adfbf85b209ac78be6523"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41931"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "32fa367adbec3ed3dd073fbeb6b67f823a12a014d82879ec298abf4166e0ba32"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41985"
+    },
+    {
+      "identity": {
+        "bytes": 1417,
+        "sha256": "42e26709d97bfc044dc6a355fe6059421d6c2f00a0a8b86cb2ce83d118e7b6a3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41986"
+    },
+    {
+      "identity": {
+        "bytes": 27545,
+        "sha256": "48d50949de4286fb9e69e2a105be8c2d6d39c5960a049aed3238462be487df95"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41987"
+    },
+    {
+      "identity": {
+        "bytes": 16546,
+        "sha256": "292c384e71b12b9b4a392fda88ac0756b8e4731de7fd2c4559e3d91d44351a52"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41988"
+    },
+    {
+      "identity": {
+        "bytes": 16613,
+        "sha256": "4c0e43dfce877f337a5003af6f9b0438f0ed4d0611a283d2e42db51c30c019bd"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41989"
+    },
+    {
+      "identity": {
+        "bytes": 56767,
+        "sha256": "49cb3714c8c72c88b73684e030861f9312c3c9dce8a9ef5e6891b862b785663b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41990"
+    },
+    {
+      "identity": {
+        "bytes": 56767,
+        "sha256": "b199a2c0078e64b6154430cadf95470f5d12a382ddbea078ad30265de9eafde5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41991"
+    },
+    {
+      "identity": {
+        "bytes": 1470,
+        "sha256": "117cf50816112bdc73d86b0c193602eb0c322b9b0085d314a774bc84cd4af866"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41992"
+    },
+    {
+      "identity": {
+        "bytes": 351,
+        "sha256": "0512df918eebf3bc84d9764025457d407c4364a41cbc286999ec506c6ce5d658"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41993"
+    },
+    {
+      "identity": {
+        "bytes": 1470,
+        "sha256": "4021f276ade65835a92174a3fd21af84dec4811912b2d412a6dcead934154cc6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41994"
+    },
+    {
+      "identity": {
+        "bytes": 352,
+        "sha256": "96dcc29c9bebb6eb0a4574e84e00cfce518b166e4c76d6f63fa5c20f01c6ea5d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.41995"
+    },
+    {
+      "identity": {
+        "bytes": 232,
+        "sha256": "de501479a6f22756fb3bc9816c7bb1a296b8d19ab33f191fa9d2ab30e9ac4f7c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42005"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "0fd738cf3c0dbaf179303caed14dee182e6176af8171952fb1230f7b6e6150b5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42006"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f1d452c8958ea0075c884a54e791ef43230483ec01260b72326a1640e6bb9d8c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42007"
+    },
+    {
+      "identity": {
+        "bytes": 13514,
+        "sha256": "2f79c66c909f67c1705cdbd9d0ebd6de61a63b5f9e6782ad3e637c50e8c4dd3a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42008"
+    },
+    {
+      "identity": {
+        "bytes": 56767,
+        "sha256": "4c6eeed7bc7682f9571990d9b054e59be0fd23043971a9f8cee8924316f74350"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42009"
+    },
+    {
+      "identity": {
+        "bytes": 1471,
+        "sha256": "3ff1a7ca08341f49a68c004aee116e4cbf852fff54de691c51211e55a8b20893"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42010"
+    },
+    {
+      "identity": {
+        "bytes": 353,
+        "sha256": "a425c8bba94afb80bcbab2e268b09dd1a886ae112a977cad0d20c2c2a787d809"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42011"
+    },
+    {
+      "identity": {
+        "bytes": 894,
+        "sha256": "01c38f48e9ca51bc8e7ba93f02d8983a6391f70d49385c8f8b563e451df6da8b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42012"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "be32b406c42746c72c7268d3673a5a424afc7e664f90781c87b13c1bcd0dc4ca"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42013"
+    },
+    {
+      "identity": {
+        "bytes": 27776,
+        "sha256": "ee18a438583536d8ec600872c88e46af752cc6e28f170e5d5b95edc31ac92e76"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42014"
+    },
+    {
+      "identity": {
+        "bytes": 18552,
+        "sha256": "d4db3431f91f84bb372b453c001ec83f70b50158a022d663f1105126068cab4e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42146"
+    },
+    {
+      "identity": {
+        "bytes": 20285,
+        "sha256": "0d2d2ea7424babc98a9c244d8d11d12cf249cab9a91bbafa32989497eed141d6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42149"
+    },
+    {
+      "identity": {
+        "bytes": 2119,
+        "sha256": "65c0220094f185a73328916c8e92546b1bc22276af3378d9c7aebc913b8a9284"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42153"
+    },
+    {
+      "identity": {
+        "bytes": 2127,
+        "sha256": "b1d36d5abc46ad447694057f08e4a73ef5f3e284e6c04c78915bcfcea8df1467"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42154"
+    },
+    {
+      "identity": {
+        "bytes": 24645,
+        "sha256": "44b4a501159803fc78c25305905fc69deaca9b777546ef3c04da038c36182e82"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42186"
+    },
+    {
+      "identity": {
+        "bytes": 2119,
+        "sha256": "639ff5fb81b74c717e5ef60dfbd6e5476e78dfd69cf8896ff4069d6f32a13330"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42197"
+    },
+    {
+      "identity": {
+        "bytes": 2659,
+        "sha256": "378e59e05a33dc9e01bab24f254a24393c2f6025e2ecae743bd8b540cd4d5d0d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42198"
+    },
+    {
+      "identity": {
+        "bytes": 17064,
+        "sha256": "5fafc518ce979c87555723ef46a2e01d1c7feb606443dc9e51cc87558216984e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42203"
+    },
+    {
+      "identity": {
+        "bytes": 2119,
+        "sha256": "250da67491a3ec96ce03b7c86a1bcde75079e89bcfc505805bfcc6b60a5fc6ef"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42205"
+    },
+    {
+      "identity": {
+        "bytes": 2127,
+        "sha256": "62e564a805fdd8e6b1053897b1ef471798894e925c956fd630e52b6d263e3900"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42206"
+    },
+    {
+      "identity": {
+        "bytes": 4442,
+        "sha256": "b3826f5b48a8e5b81c4c61114d0214bcc3f0bf0eb756f0108cecb305b2899bbc"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42208"
+    },
+    {
+      "identity": {
+        "bytes": 73152,
+        "sha256": "543650bfcc5e7ca8fe323d977b06e033aeb9c67c1ea62a7b0c155fa745ac8528"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42210"
+    },
+    {
+      "identity": {
+        "bytes": 2119,
+        "sha256": "daaed4760ffd3b00422af46118bf6ac0ad2a0c3365df750bb729452d3a029f88"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42212"
+    },
+    {
+      "identity": {
+        "bytes": 2127,
+        "sha256": "e988cebf2ee416bd7845b18ab6abd0b862e5495e4fb236662d6c1db11c10dee1"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42213"
+    },
+    {
+      "identity": {
+        "bytes": 2030,
+        "sha256": "e7dc516c21830f3fdd1ed16398d1f41bf65d7f8fcf01ba555005e8023e163460"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42229"
+    },
+    {
+      "identity": {
+        "bytes": 2029,
+        "sha256": "16909326d27d62c6273a48772a94867382cf28062e5b961ffe8b0a6895c8e839"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42242"
+    },
+    {
+      "identity": {
+        "bytes": 2037,
+        "sha256": "1cbb8453f268ce8f17fc87d8946c81b8fde00ea6d05d7f34dd150654c5cfbcd0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42243"
+    },
+    {
+      "identity": {
+        "bytes": 5046,
+        "sha256": "10c46d9040130270c23d19fb2209f67b05a12078b665698be1f4d0ee50c231b4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42252"
+    },
+    {
+      "identity": {
+        "bytes": 3642,
+        "sha256": "123bd14e69b306f792efa0bee6c59615070d07c44e8f4c00d0fc3820306c2c55"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42254"
+    },
+    {
+      "identity": {
+        "bytes": 14324,
+        "sha256": "3f76f7a54ccaf3d6001a0650d428722f8fa4e40300af651bd0dd6b0f6987bd5f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42255"
+    },
+    {
+      "identity": {
+        "bytes": 4336,
+        "sha256": "5054ab6e24146ac3d645920cd6be0717fb4706139399b382377fddbcf54c510e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42257"
+    },
+    {
+      "identity": {
+        "bytes": 3389,
+        "sha256": "b2e131d6ac00f27d5698d189114663ca7687b5b30e4cc4fb6386ba725d586606"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42258"
+    },
+    {
+      "identity": {
+        "bytes": 3293,
+        "sha256": "d6a13d83b002f84328b0b3147d69d5f5dc626ea2866769b41f004eb43769cf44"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42259"
+    },
+    {
+      "identity": {
+        "bytes": 3140,
+        "sha256": "74433f258e2ddc24cda721792ed4d9f4a817ae2dc58bbca87868c7595238ed61"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42262"
+    },
+    {
+      "identity": {
+        "bytes": 3222,
+        "sha256": "46606cb5a2c8e8b6a493919c7299abe67bcee317f5f60f38cc48a25bdf8e75e0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42263"
+    },
+    {
+      "identity": {
+        "bytes": 965,
+        "sha256": "34d7ef9c85713a36a183a29a6cbbb6968b7d44357140f632829771a3decdc260"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42267"
+    },
+    {
+      "identity": {
+        "bytes": 965,
+        "sha256": "d71fbd7aa2b95c37c4417d881737dd3d3eb3217e8128043d0dc37743a155138f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42270"
+    },
+    {
+      "identity": {
+        "bytes": 3293,
+        "sha256": "198589136d2d380a8cd58fd019ac6dd10a0e81ff94e4b2248bf07afc2d4f319f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42271"
+    },
+    {
+      "identity": {
+        "bytes": 965,
+        "sha256": "220400b63e13bb1b0b001a3d8d6b94ec9e20b8de74eb808f2472276c3f7ea341"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42272"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "3366eada2e2fa7f6f8ccd68771d975070ec43368cb119f21366489787a83e0a5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42273"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9dcd71735d667a140180c668d5a74651987bf336af0320688b2c2b3bf70e821f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42274"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "497c73ad9f97e20702ac098da14e18bd723e6b96541b3a8fedeaec29faf10a5e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42275"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "41f726f4f2a4fb3c99123e724dd05b823c9ce992cca722d73ee7357fbe3cb9db"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42276"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "76592def573ff52e553d93bbb63413f3b93ce15499896d3b2b491e2f6702fc18"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42277"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "2a701413d46909495a4efa93ca065c751cd114eacd9dc1c93239e84e60f8223e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42278"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "a8ffdb7f5d5f971ce983b7fcbb77a0063e53d0c6bcfd5f0087d43db9be22db50"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42279"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "c5657e4317cbe422b270411d720c409e2cdc47bf024dc396db982da732280fb0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42280"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "e2af8ab6ce8abc4b85060fed6d07b752ea6d42ab7890e17eb299cbacaafebf60"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42281"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "e303d7cbd78f643d4febb91deefd12ee75cd3b4463d3fe7a3f82f9928a34c00a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42354"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "01e3d1fc363745431d03b9e09bebe6fac0ed2a2b9b1127c593e1b17beb323858"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42359"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9bdd8f84e53263b4223e2dd1492fdc3a391a74b6759cad11318d29f7cfc4339b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42392"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "19f354424df91efdbb5cafd788d78744a461271227c454987ed61a1b10a94609"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42393"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "8214f79fc95e823b541a0fdcae7f8914d95715c520ac0204ba8cec2e37589608"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42394"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "3996e85974f5ea930e3549ebdffe089fa4d442dc722170b98857b60108a76180"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42395"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "6c1905ac8aa9408837d66d7268ce49f43cf981352a951e36f9608e07bf435383"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42396"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9c75a1a6157795c363d2fcec1d8ff7b3b61abedfb4c4ec9a560a3d57c3b2d64b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42397"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9a724a40b858069643de0a41169b85acdf7a22d295a54d64397f512750e85eb3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42399"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "ec487cba60572af29dd6c5e5e55f89ef7ad9d7f1427cb07f5e4bd3581c12eaa0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42400"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9fc4919e21ae02526cc1336e950a7243c8fd8d8a9f45b0546cf21bac7c46fa47"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42401"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "fe87aa79e6c314ac351133f573abfcd5025186af4b7745003b6973bd7190325f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42402"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "c9e13171da4f7d15f79aa106d3148912dae4aebf0febedc00d58b235cb6f39cb"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42403"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "7a8ab6665ad8b3a1e01999b6733be1ec5c90e23e1bc1ed0465743993400ae500"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42404"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "c90521abf05bf87d25040a257aeed665c5d9d863a0eb88e58d8cf3c0d0cf0350"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42405"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "a63b99659d3513ae727967cac77890984b08c2249642a79d53e88567663fa813"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42406"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "49e8034f1af999e2fbde9ec9ab64a7efd3aae0e599648bbd9f812b4a3ed56978"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42407"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "6348bcd50272d906d2c1bf7fb4d5434ef355cbdadf7900d69b1b39e785823956"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42408"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "6095c79e1f1aa02109ab51576964798d05d2bd4cf6e8e928417316d3cf583f6e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42409"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f7ae64b95adc3f486853f20573de431eb03b5892d909e8b89e6b88af16389ea3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42410"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "e05b195b835298044eb0eb0abef4ff8f2e5d3de03855aafcc22152ff864e4124"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42411"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "0863f06a1c987e819c9cc63f1a998267e0eb21631080e58f84a4e823364d683b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42413"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "5e286929bf13f3c3741f62f0479a6742fd2ce70c0a3a47871da000690c9fe550"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42414"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "151296ec4f4ebe71ccfdc0ce78b90e1d0d7a461a58966356d271e26fc840fbb8"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42415"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "98045b0b705dd950fa03ffb71bca184f1c4dfa736be43fa35a96a01250b5bcec"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42416"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "e9aa7c9e1fa3eff5f0f8bbda9b55b41b730dc772703faabbd42eac61bc00606b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42417"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "431b699900ffa23a17d2bd036d2a0adbded886d8590406f966fca11b30b5bf7e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42418"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "6892981a1f98dcf2ed33d65fb7d484f5c5125f0db37941c5d8582c58c2b7e65c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42419"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "10b7ff8f6416bdfe30d93cd97463fababeadb02815bb46080d405bdc7d24b5c4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42420"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "daa605961e2bd6cd6971cef1ff27755f98918ff4ab5dfd4d27528873f401fb3a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42421"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "d0d0ada195058f934eea088139448061767cb8efdd3e95c7a4338345f7a9fc69"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42422"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "247143903e24dc77cbffb9a13a02069ee2eed00d22ba2b33ab88365828dab021"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42424"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "3733033e4b61a0f5a4d2f01ba1e9458ea6256e9b0f8716eae33ee3aa0a8745d8"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42425"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f25e33a756d1fcab42d9dfe139d80fe44211a51f7765d05bc360cf6b60d0d3a6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42426"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f9abdba97a9441b4cc0fff1cfb7d405d0223f4dab58134b83c182745361b8659"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42427"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "0720d30599ef7588a95d8492dc9b10a8c649c717fe9f343c75b86c12f19f1a1a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42429"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "cc47a262aac059389073564992249c8289980638af86ec2d8de01c8d6350da6e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42430"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "ea21e09f9b9384d8b7817c33fea727ec8705f746560c17f8cab8c518a88f9c01"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42431"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "700f4b8b633813c80f6c2f497abd291dbcfb0742ab7aa28cdfc8b01f3bd446d5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42432"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "a4029992df2a8a84fcf1979bc2d6451309f70412ab91f48b0f0c06fc437dc96d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42433"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "050075c45ad1da212b7cc75f19b2e28d83df433ea2bed3aaa42074575fa2ed58"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42434"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "5266c3a130d012b4996250fc9abab516eef6a8c4128260c07d7ebb3c730c2faf"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42435"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "7d127ea1d60a088f54337e2576398f4a9dbaf9788b0932f8656937abe6188d1d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42436"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "3e909bc50cc3683071dc3ac3d8acf8d38a98775e41ca7592511ed66e699ba36f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42437"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "b1e8aace358eb3e48de0dd2a5fcb6903a1c241e9cbabe48f08f55114464b5006"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42438"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9947bbe7b5f1f9406a58010cf8eb9a4e7015a8928cd3b83a3343d45f18c4ff6f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42440"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "3385dc007d46b6abe79a2242f0eac7e0ab4a524527a6e1a20689dc444f31ff02"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42441"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "7e3fc31d3cfc3296b72112a21391286e82815d293fbb7b42c9c8c772327e6aa3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42442"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "57056f402cf9e2b5df15c6eb3b386dee2a8eade4ac57be7ef01df990346ba14f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42443"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "45a25eed550d4ff6e3f2ad8722cdabf8ea61000e0fbfe9a139a8d2c4dd1c4bd8"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42444"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f13ecc2991500fa2e74a6aa9364c2de0d24bbb85a61e5a61b6e6f49c3d7151b4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42445"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "4f6578c8a65016106b6d23330447a9eb82d0663e78e1ebf580b02fff5be4c378"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42446"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "df6eb80bb796f0e673114057e7443dcacc81503f0ab34bf7839833c67d37ef22"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42447"
+    },
+    {
+      "identity": {
+        "bytes": 6750,
+        "sha256": "8347c9e1a574705fac5de0ed652dda833602265f2004ef3b8fb1d3e0cef5cf6a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42448"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "5f344eb4e585d9c2c025535aea299efccba48624eaa4c00f1eaabbe68b484251"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42449"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "c304dd5b97796fabe8e12f023fe103c68d360d7334a6a2ccd93cbfc8ffe4c0eb"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42451"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "973c26fa482e9c0f3b28ee0035bf58eb253e73d02825d49e5ce81bad3daf534a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42452"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "1c860681345da786af33ef04455f521e1b05c689cb22cb4cc0174cb6903d230b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42453"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "5b7be33cd5a8d1b9db895833c9a89b91b0d5d78a7dddd8eb5702db3c05bac4da"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42454"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "1607c7a085bbfea9fbf50bf4d390f8141ddfca582a1910a2df9e5ef5701fb6c0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42455"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "8fb0987e669bc0f03efa381eb480826d25d0b52d3d7d518823ebe5eb84cb6b85"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42456"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "227b6fc742b288da7c26ed5654ffc2f86b7c67da090aac67cb5a4a20ef424b73"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42457"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "5fee8f2abecbaac708e6641fb51b8b5dddd613ba64b4462e096441eeeb9d2bb6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42458"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "0d899f39927603ae4ec390222438c0c4220f47646b0f12e37406c21566a99657"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42459"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9e3e5ff3010b1785fe858f5fda1ac017c3d9b25d358f92ca1e3a5ec782950002"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42460"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "64a5edb17b596a2160f2b4dca30fa570f39303ce5edf9c182aa9716ceb7a9a32"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42461"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "889f150dac464735fb9c3bc89bdaefdf51f34207e59e98311be8928e40ab90d1"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42462"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "7b14790d4af6292c2de058615b5c8dded9bce5aa1abcc7f7d4d819558f946178"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42463"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "6e3ea3d37f8e1bdcdb3ddf0e413d79958d2912d2f4438290fd326338757c1609"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42464"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "bbb022f39936cab336fd0eaab84fe655289505f3362313d9076aa88e1743d985"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42465"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "ee685431dcc4d3833c749cba3907425c663d4d1a77e48a036e25531b6a7d8820"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42466"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "a7cc493e437015ba48f5ff27018edd0a4c16e542d6edfa947e20beb466de8da0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42468"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "27b2cf8f2f36f48b0a068c078a8c70865864e4ae6e0266054f0a21e00c5853cb"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42469"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "8b3107dfe5ea68a2f23c0a52c5926c145ed5512463a413a1fe9b5b9d5c398225"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42470"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "97b1587143b7cd72a11271a59b875fa58197555a9beb48eca70049ad21844bc5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42471"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "08366b5f78f6297cd45541bb494291470ab04b7624b74039cbac6e19e2b03896"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42472"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "700f2170b1b0cddddb9a29d44455eceb47e8476802e26f993443c043d0c2cd0a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42473"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "2f560b06dd981b0f77712ac9ef9c56a15cb6c8afbd0ce9c8b1ac732bbd3e430c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42474"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "99f355c2999ff246920dd8f58519cd8b4af0f2451f4b771cafa26e498c85639d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42475"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "46e8adee0e5ac1b4f9bb4bc5f83acb104e17b2d7c976eb7aca6508098b6c5e95"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42476"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "0629a13b50c236446b0cda04cbb90a4df205360caeb25b6fc1e3bcae22584f8d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42478"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "26e474ab135f24fa46ec17affbc02afda40ac602c5d3344e2b3d1362e7b8a7c2"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42479"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f09d4a1c574409f39e84b25ced021144ebb2bb2334882e3c4dbf895628a1e924"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42480"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "17c67ebe3941365929bb4e5c2abb5f532eb6af68564057ae4c3b00da46d4fef0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42481"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "d7d5d317dd19da2541f30c29be52c966f7b36d332958bd4b544b38fb3e7441a2"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42482"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "03cdc964ace145759f3e1d4ed8279f2f1edf8aa9297954f07ff22f6c555a8394"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42483"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "2b5b9029b1db7edad7e4dd3af75cc12359a3c366cc385760bacaa68f58ad2068"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42484"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "01de11025d4e3ef847daf0ef8c180283ef82e0a02128b5260308367357b07146"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42485"
+    },
+    {
+      "identity": {
+        "bytes": 2752,
+        "sha256": "1bb396eb85bc479928246fb877c3a45303b297c0399aecdafea7b1be2ef01016"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42486"
+    },
+    {
+      "identity": {
+        "bytes": 6879,
+        "sha256": "d004f72ce1d193e7e25719230f90d60721858570a812cc300b8a3f8384562f56"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42487"
+    },
+    {
+      "identity": {
+        "bytes": 27636,
+        "sha256": "90e919bf2f024930adb577dc80752490dcff567c81cb7abd5bc17c60f17c6bcf"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42488"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f16e66af7cf8bdffc775cdb8dc15c292cb853b02828efac50e1c2cee6f76373c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42492"
+    },
+    {
+      "identity": {
+        "bytes": 6993,
+        "sha256": "929eaaaf54cdf46db710daaf5e81674fb53da08f235051d9fbc7e4dffcc40500"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42493"
+    },
+    {
+      "identity": {
+        "bytes": 27590,
+        "sha256": "6cbb8c6eac63fac7833d306e803b493bce903205e07475aa880e07a1f9a2560a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42495"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "6f7597b6bbe33b19a6a7a6c474eb6256a92592a0d3b7917faaac2aa1bb033a87"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42497"
+    },
+    {
+      "identity": {
+        "bytes": 6651,
+        "sha256": "2ab5b41741739b32e58da60870b1a9ce9874fb855241cfe4bc9f8c5dc5e7fa2b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42498"
+    },
+    {
+      "identity": {
+        "bytes": 27868,
+        "sha256": "ee841816a9647a60fcfcba41b1c44aea5c302c9420706f0cff1fe3e24c1922bd"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42500"
+    },
+    {
+      "identity": {
+        "bytes": 6879,
+        "sha256": "a54cdc749cfb27c1e4532a113c5d3bdbb820275babd63561918f7a557de4df8f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42503"
+    },
+    {
+      "identity": {
+        "bytes": 27544,
+        "sha256": "04a9a76f3d263f753ca71e44a121f5145b62c2b81b2bd88b1b7ac091c5a6b422"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42504"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "034011987eea3d1159d36b53a6400b7b8d5af85044405906aad4a77c3fded740"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42508"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "0eae2c44edd703aeda4506b788f3741af4c900ed4471b163733d41e6f22c4f18"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42510"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "b654f2ca2e0eaa5b5d94d469cb1e53a0e5fdd68c669b2ca1ccb3cc93fa6334f2"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42511"
+    },
+    {
+      "identity": {
+        "bytes": 13995,
+        "sha256": "9a952d284f789264320b1dc02690313f8ae557215f83c8a41cf5eb8e56b1d441"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42512"
+    },
+    {
+      "identity": {
+        "bytes": 27660,
+        "sha256": "d760ffc517636d15fba4d5cce667492d08db76b7197c7f77264f33088c12f5ef"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42514"
+    },
+    {
+      "identity": {
+        "bytes": 27604,
+        "sha256": "bcc1eaade9de081374511fb7d3be0752e44b3dc15c2275db18c44ac1b6d95ddd"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42529"
+    },
+    {
+      "identity": {
+        "bytes": 7962,
+        "sha256": "d6e8af66d24e28e0bfab496a803f739740e05b1fb99bf915e9b17b8741f11ad9"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42533"
+    },
+    {
+      "identity": {
+        "bytes": 4725,
+        "sha256": "2ec271debe032b2ef3aaec8be3c1c97b779e03bc32225413cec40bb246805e6f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42534"
+    },
+    {
+      "identity": {
+        "bytes": 2296,
+        "sha256": "fd31c14201ed4769e10834910ab2526731519aa36d2322530c27246500959e63"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42536"
+    },
+    {
+      "identity": {
+        "bytes": 1023,
+        "sha256": "b0b8ae364764d9e6ba6df1743d7821781cd66a270eb5bf45801b0540408e8985"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42537"
+    },
+    {
+      "identity": {
+        "bytes": 458,
+        "sha256": "9e260cdf35eb6539a76f7d4463d59b63037a75594279e28507e3969f1f3c0ee6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42539"
+    },
+    {
+      "identity": {
+        "bytes": 728,
+        "sha256": "3f297415ced800c9335823e273c6ec953c1b3afb4aacbb9223e260c8ab4a1594"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42540"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "dac966a2899898f39ce0929fdb986bbc3dac7f554ade512f569b6a352414c35f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42543"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "28cbafadb86e0c9d062cfead43f4ed50140e3397ccbc1195a9538f3ee5470fcd"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42544"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "c25be004a804f240d5d2ac8c0ea8f8e9fd21a73e08d93fc701884b42a77a0df9"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42545"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "3d9a4259b2a968798042b8189859930a3eb80e7659c9cd0e7a25ecad97774029"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42546"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "0a1a67e097d2709c694abc07a311dc388c6fcea33a6b55b3fb0f50dcf91180d7"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42547"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "6f4fc561a3110470a478085f2a8a428a08dcc7ce5eff1c73c04a3741afc8a380"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42548"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "e7728bae8f5feea5451f6a589e4554bd344b214a38fb96b043b23e8d7c34105c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42549"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "100b89bf6f27992b06517102d580c01bbbab81c2e316d3e261004fbe73cb1811"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42550"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "0f6e2364bfd2507094ded20f4720cd9a6cf85a99b2eea5caa746b3821f811eda"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42551"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "d053be44a28be93a47dcd0de5ea0ac2065d76cf60f8c701956ddfcc14898342e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42552"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "b318622eb5c7911ca9d572716554f799ae560905722224b7c155202e787157f7"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42553"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "96aa82dc6b1dced3b552000367414c17f2946fbc0e579f50c1410898ee7435fc"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42554"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "c2c61801b03cd13d046baa04533af7150bd54dd854f1cb27d9a236c21ce816ab"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42555"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "979a2a166916db97c5eccb466304c5e57b53fa8c4224a516589464a481871a69"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42557"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "363856c686aa617418d8924d381a8377f4a84bb095653aa0342194e85f236b4c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42558"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "5064d33a485db20bbdc669de8fba785daf21ae582b7efeb192f1e77256a05b4a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42559"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f991c6e7c85294c8fd91395e787b5745e841553a42848f1dc5e9c36e74ffff81"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42560"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "a9012852a6354b57531cfa81ef6f0ac9deb6858f4de068c92556f6d50e1f7541"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42561"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "5213a7977030d66ba72ada43087c69ab14470d464e978d88f2a4cb69d4a3c173"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42562"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "2ba41754dbe5c663e47f0a8647d28988a6d377bed0f70bf01bcd0412e973078f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42564"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9d688de77c847598c6e8d6301b1b3f75656a53f97f91204071c12747691c8b2b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42565"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "c6ae6f4261bdc9eb6d4c4e3cfc5b687cb6e8bb915ee48878616ab0361690b498"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42566"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "dec3dba76abcd538bc0488e6018d4f8d88c62fc4a4401a6fe599e2cd730d4b4f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42567"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "8499c02bd190deafaa69c522bbd0679b6792a8e2c32bf8141bba64302041ecf4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42568"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "6cc984696660e628eae89983d322346dd58b3eba024602036c8b2f57cdee1983"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42570"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f3b356f51167d28513e9680758e2026a9c0678a2a3687c707ed22256882ba414"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42571"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "d265dfc052e63b075eabbb61f8ef3e45e24f7fd44ac7330410a975fda26bb1d3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42572"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "dfe6780ca3a17928fd06808fd3e50c20782f38ae21bfb54661796803fc80aa4e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42573"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "3d9dd99851789398b7e50d96b6bc620521d8bb61739796d1d687f7813bc43423"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42574"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "be1458fb0e8edbe900880eb18914cf24ace31202c6ac847ea0987c8584aa1497"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42575"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "d07b3d5cacd9dfbeae22ceda47b013983bf26c0e8e9fc80c6a04e179c533ec60"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42576"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "52bc8ad0c4a52fcb941f6ade3e06a1b27c9e895fe93ec0d75a5211aeadafdfb6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42577"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "1ac70ffe489e5f7571197668a25032d2ddf8df36b75353678e8827bc363f7270"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42578"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9c7bdeaf70a6fbf9125223e6822cf0cbf373bb4c07bcba246dad1f9c0d6f8188"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42580"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "b525fa20360fd2e8be480b1484b959820c1db9962a9859d8340ab30daaa85937"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42581"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "04b0d63614c9612cd37d0e94a641cfb2d02c29deef8aef50f481ca7fab5bde5f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42582"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "3aec217e4f8a1396b30d60728124368ec63dd9d20f5caf63b1e50ffb663f64f3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42583"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "a09271962132ad17c08fe4e913fcdaf473a026ded56bc31ee0ebbc9bd678b812"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42584"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "82d629cb7e82cc68c155741963f6e271755a459bd90f29b13bd2792785a05389"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42585"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "690a0369202a1a51398559a5c748b04405d2b8f3c555c89d73e47d78356ef337"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42586"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "3fc68b64c3235a4ecbed8e3b64d51c87e8c44a7296b13b9420ddb08134e46c77"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42587"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "acaa4c2e4f7277aeefd8ce55c16420fd90ee9fc2ff9437fcc831681956efa81b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42588"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "dd1e50b5cef196194ee65694e2a9134c345148394aef7dff02af7645d3158ba4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42589"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "12d7fef4ed7cb642d73b4313726afc37a6bcedd88852ac570787a2512a26c555"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42590"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9a93f064c20348284dce6435a9aa729628b2e7994a60e5f826918864bc6b4cf6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42591"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9909a5af81abf5cba538668a1744cde5a2e22eabcb9e0462332f5258af74ab80"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42592"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "4afdcf61a8db4309c3760b8814041863a359b46385577a4b54a08921d499df0c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42593"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f1553cb384c863912e0d2dc4dcfedef37fac6671a635814d5ecd4240f6b45599"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42594"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "0cff947bcc49b19538503b593ac84010909955afe2d9e621d79f4ae3319326a1"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42596"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9ab8be87bc15198b046384ac98f591d153f5461eb279f9f69448048cb51c3a44"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42597"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "6ec77a932397c0a4558b2b811b0629705a6b53e218f49264b172968b939ed638"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42598"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "d76e4cf932fefd8e038e163c9259a1bd3b99107222239dfa155f17987d73d123"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42599"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "d0e789b78df72fe940822da0b717541d06cd496b5013aefcf041877edac9dca9"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42600"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "2c6b17c3fbabe51bb98f1d21ddf261173b5fdb2742dc5c3349114e8abff4eb22"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42601"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "095db3beb28e452897e1f4c057550e4a410f8d9f711c0effecbfe7025c15df5b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42602"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "4aaf1209dca3d90f0c0f6943787c80a5521b77bdb3a014f36ddddf0e1a38f178"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42603"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "2977a1e3e642a11ce754ce8c5e9b8f4d5953822776c142f7749f3b58fbdbf2d2"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42604"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "7e895b58ab8e9e62a92a33ffe11a52c2351e6a965bdeb2ae82c412697b2b56b0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42605"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "05a3d29d97f88166bcf2501466bff1e2f1d3e9f117f3bab7b4146804f779b863"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42606"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f5e60d925885a436beee76f013e7cd5408315ac4fa4723113568de93a1617848"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42607"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "d0f03fdd5c3db5325518612993a26b0705d5822c6f9e34d6f6ba08d6612e0a44"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42609"
+    },
+    {
+      "identity": {
+        "bytes": 3384,
+        "sha256": "908bbaa8cc9e4f154691797df1afa3bfe17db3bde6b9534dd8e3ac78fc98ec53"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42610"
+    },
+    {
+      "identity": {
+        "bytes": 3427,
+        "sha256": "31a8564c9a9c1e94c820ab56422e229687f740e6bcccb8747db0b11779fef281"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42611"
+    },
+    {
+      "identity": {
+        "bytes": 3487,
+        "sha256": "f6e9188c4eebe7951c9f684966bac220d5fad3a611e4f94b4f26e1830b2a210f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42614"
+    },
+    {
+      "identity": {
+        "bytes": 5645,
+        "sha256": "3d728ea9ea31563e42f32ec445f83ed36b04245f0ab2d407b5bd3d783d28253c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42617"
+    },
+    {
+      "identity": {
+        "bytes": 7830,
+        "sha256": "1329032cc4a0fb05d26f9a11873bbef83310cac060ecfc2ca1285549860590bf"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42621"
+    },
+    {
+      "identity": {
+        "bytes": 5468,
+        "sha256": "d11ce8b8333980fea910162434770f6b5e3a61fe8081c01c5a94b088c580e032"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42627"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "aeacbf045a9be2859e7e210eb493e0776965cc44dbb244f53de468ee6afc2729"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42631"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9250cfc42ec0e44bb8cbd95f1662150454bd2ea4f9a6bbdb0e0e982517514678"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42632"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "1dd63699b36e763756f81a96d5f1c21c7b07a77f09f51c1a27c7d52d1a4b2f89"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42633"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "e4d2c8b38325a55edcd022685504f4f92d71cb0b2cab1b946aad302569f8f9fc"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42634"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "fbb0869a379841b7eef8481b54345c0f939c8011f48ae0bffffbfc66f397f85b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42636"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "bc75676909f2fe97b74399f4918363d9f725458949bf336f92b1af045a68caf3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42637"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "20770380766235496e4500a530ae23934851a644268743bdc2de676abe14a016"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42638"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "c31b287c9476e476c8b2fdb566a5754095f8c215a97978f6a5d32be6a78ef310"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42639"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "4d4cb95b61343907df438dfb42472d4aecf93b32e47a544c47f3637b7bad073c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42640"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "5b515ca6854603112073b3c5c2a29692ec90d9d22a25d9263a3bf0e80bb22dea"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42641"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "23fb64b9d40cdf6b81c96d15dabe27a69594426fbad95a6e1244ac814200755e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42642"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "742b5abb66efbb24c05c99e216e69dfeada816873a5d11a787155bfcee21cf44"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42643"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f08d8cb3814000474f0fa486f8986a2e04ebc9d88905e1ff5d66a16ed0efdee5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42645"
+    },
+    {
+      "identity": {
+        "bytes": 2154,
+        "sha256": "8b23218bd6d63274841f9232ab3bb6843fc4cee87fb9887e0153e1acfd4bc269"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42646"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "b283fbf0caed06c5ff90489258f9b80d2efda69300b91f4ec0b8579f047547cb"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42647"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "c3d940c5ccd717fe4f0b550eb893967772123070c84abbe27423e1a8f86b57eb"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42648"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "27b87e6d20503998ec2a55ac098b3a6f8cc9f229e5923bcd33b809243c2c12a0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42649"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "e8443b8ecfd992352e7913354d7a0754920740c6e1083156fcd68d434404b2ac"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42650"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "401b89bec1b8ec2dab45224de7f93125d64701799e880f76c765152237815875"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42651"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "013a6d9fe5f3988ac70ce43b09fa88333f922427950b9546dbfc95cfefe4a4b2"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42652"
+    },
+    {
+      "identity": {
+        "bytes": 943,
+        "sha256": "12593384f2539c988da91772b22d70c5b863c3af70186d057962522ed94efa11"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42653"
+    },
+    {
+      "identity": {
+        "bytes": 27545,
+        "sha256": "2507ccd1e2387765fc24684207cedb3ab68f4305eb7b0e4876f0e1680ef3250b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42654"
+    },
+    {
+      "identity": {
+        "bytes": 2590,
+        "sha256": "c45a4f2781e9cdbc454e43b01676447cf9c6ff8149c2c4d6b2685538707f41a6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42664"
+    },
+    {
+      "identity": {
+        "bytes": 27393,
+        "sha256": "29342ff81ee3cd1ae32184a67bd15c64207571a9d0520d154456fe24bcb64490"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42665"
+    },
+    {
+      "identity": {
+        "bytes": 27393,
+        "sha256": "3e1ed644137b484f299e05de3a41a3268633c83ed85e2eacaddc20d14075087f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42670"
+    },
+    {
+      "identity": {
+        "bytes": 27393,
+        "sha256": "cb0fd98572499a4eb812807c2eeea380e25051290f8ead954c2d7da470788589"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42677"
+    },
+    {
+      "identity": {
+        "bytes": 21578,
+        "sha256": "73416d5d55fc0f4f85face19749cce68aa92ff319bb35fc375fcae9c4dd97034"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42682"
+    },
+    {
+      "identity": {
+        "bytes": 70266,
+        "sha256": "5085bb76fe034c341a7b7b421dab33468c6bf4f48c06edad49a7411b79783477"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42683"
+    },
+    {
+      "identity": {
+        "bytes": 71083,
+        "sha256": "129f1458735addb51193a3f5400c2cf7858ad52c390e306da5321dda31e05cb3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42694"
+    },
+    {
+      "identity": {
+        "bytes": 21114,
+        "sha256": "213df3395336c2ce1b353de9efdcad48f32fad456484d4b82636ea4632d8a91b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42696"
+    },
+    {
+      "identity": {
+        "bytes": 70230,
+        "sha256": "7ea7e35fd175d7d638cfee3174f156fc4e9f51558c65176cdc1b3fb3930aa11a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42697"
+    },
+    {
+      "identity": {
+        "bytes": 71030,
+        "sha256": "d57aad58441b1300efa4eb9ff34ed4ab3d81600d38a4dd1ec7335e16514fda20"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42698"
+    },
+    {
+      "identity": {
+        "bytes": 21065,
+        "sha256": "3d514dcf7f851bc5d1c2ede73b607c2edb269c3dd45be509698e178587403b2e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42710"
+    },
+    {
+      "identity": {
+        "bytes": 70254,
+        "sha256": "fd91a5b624f42ca532214df9f2499ac9f704682d92d7771c793691b7e19b8ef4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42711"
+    },
+    {
+      "identity": {
+        "bytes": 71065,
+        "sha256": "d2aad15bca4d490edf77230a8f8fce3b248b5fcc94fdb9165f52eef51f738961"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42712"
+    },
+    {
+      "identity": {
+        "bytes": 21878,
+        "sha256": "3ac7514f9de625a5ac24ea9a9a7b030cc7e3e246330ae9675a8f1a9303cc1dbc"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42715"
+    },
+    {
+      "identity": {
+        "bytes": 70278,
+        "sha256": "b85476f76e17495917913e1a73f1682a76a611b74b8957653fa1697be1cafd96"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42716"
+    },
+    {
+      "identity": {
+        "bytes": 71011,
+        "sha256": "ccbc0e0e4e48381b514d8dab7b1607475d3ff5526aa87ec92bb164ea4519c0ec"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42720"
+    },
+    {
+      "identity": {
+        "bytes": 23678,
+        "sha256": "aafa9f9987c065efacb19fe4b7e120ffeec93311a67b5234619ce51f065869bc"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42721"
+    },
+    {
+      "identity": {
+        "bytes": 70254,
+        "sha256": "d93ada1bed69000e6c98a66cb916cf514c6d6ff7659f8d08a83368c1bf3533d3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42722"
+    },
+    {
+      "identity": {
+        "bytes": 70976,
+        "sha256": "61ccad4681d1d1827839a8d0f3ba5887045c3b1fdcff1673a02c4e00d1387ab7"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42724"
+    },
+    {
+      "identity": {
+        "bytes": 46560,
+        "sha256": "9787bd9c56c521ba9d381ee271cf4750847a859e0a1dde6f6ed5ce671f065a4f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42746"
+    },
+    {
+      "identity": {
+        "bytes": 70144,
+        "sha256": "11e156fd081cfcaf5bb3cad748a11e7611267f12646f4f7316e46a4124a4c7e1"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42747"
+    },
+    {
+      "identity": {
+        "bytes": 70742,
+        "sha256": "ccedf7481b10689808c19cfc17d943981d36014dc4546133b2bc71625ec55d11"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42755"
+    },
+    {
+      "identity": {
+        "bytes": 70742,
+        "sha256": "a47555bb8369c00f4b02129892b966fe4270e2821fef02401ce4becfe3e439bf"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42759"
+    },
+    {
+      "identity": {
+        "bytes": 24314,
+        "sha256": "81a2590fae9b17a0d65ef0c8c8056536815a24adac809323470a967eb74b4867"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42773"
+    },
+    {
+      "identity": {
+        "bytes": 70241,
+        "sha256": "84f141411744fe0f1f25d0b661880a00b1b92b5854c4e6404c70dcc439bdca26"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42774"
+    },
+    {
+      "identity": {
+        "bytes": 70959,
+        "sha256": "2c523816553e3ef902826c2373d983e0c71dcf3da9c74e36dd1f13019f84f615"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42778"
+    },
+    {
+      "identity": {
+        "bytes": 24328,
+        "sha256": "8fd5e1407a03de1ef619fee179ffafbce083a33a6e1ba80dbc7180229a00326b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42783"
+    },
+    {
+      "identity": {
+        "bytes": 70253,
+        "sha256": "3bf620a4098a08a53691800c1be0ba8abd62fe054520e4e2504c773aa93f8212"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42784"
+    },
+    {
+      "identity": {
+        "bytes": 70977,
+        "sha256": "fb9239da06adf56db762b8afa57c18319ec2df0c5575967e7616114a7d560619"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42788"
+    },
+    {
+      "identity": {
+        "bytes": 21943,
+        "sha256": "524232bc57931805644a4e2f182dd221b06a52fde96b2efb305c2781317ed803"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42795"
+    },
+    {
+      "identity": {
+        "bytes": 70278,
+        "sha256": "b2f77fead79e37226f34b8e5a9d5f6dc76a0130feea8840a68d91a9ba35e6188"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42796"
+    },
+    {
+      "identity": {
+        "bytes": 71101,
+        "sha256": "9ee21aaf83b484d8089e84498446fa7c719a54ebaea59b826497712420ff7589"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42808"
+    },
+    {
+      "identity": {
+        "bytes": 23176,
+        "sha256": "24c17b4667a7a75c7d9cdeff25089fa820d5b2c3866f04f733505d5219f8412b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42809"
+    },
+    {
+      "identity": {
+        "bytes": 70254,
+        "sha256": "32d81a0168e6e6260656773c8ae8acbaa02ca8531c86870ec34b9f81049d743e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42810"
+    },
+    {
+      "identity": {
+        "bytes": 71066,
+        "sha256": "0edfbc4c33dc0c4275cddb4b376635c733fa4dbfb705e8c237df401023de1af7"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42811"
+    },
+    {
+      "identity": {
+        "bytes": 21462,
+        "sha256": "d937e5a93b7771f45a7113fde01906f938b4d3a346e349c1acd5a41caad5f260"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42813"
+    },
+    {
+      "identity": {
+        "bytes": 70242,
+        "sha256": "212958efc2eb11d9d92b057e3fa44744f4f688827870c4861d2db03bb4a8abb7"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42814"
+    },
+    {
+      "identity": {
+        "bytes": 71048,
+        "sha256": "8ddb4b45198b7d41a07b8b90d4728328402f6fa123a11045f0483f71104b5291"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42817"
+    },
+    {
+      "identity": {
+        "bytes": 21074,
+        "sha256": "e7aaa533b7a33db7155055e01ae01f1126e63d3999121fb22b0e7c3d7394c822"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42821"
+    },
+    {
+      "identity": {
+        "bytes": 70266,
+        "sha256": "d405c7156c1384e94195d6b509df75e13ea49bd3a45f48e2a3e4ff1977bb7ee4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42822"
+    },
+    {
+      "identity": {
+        "bytes": 71083,
+        "sha256": "006e6160af5849c6ce269584accdef44e7316b4c5b37d913618691f5c3e5a105"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42823"
+    },
+    {
+      "identity": {
+        "bytes": 20546,
+        "sha256": "685c6cbfc365d7e0396e8c8bcb37dc98461cfeadc409214d2cf0729b06ed861a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42824"
+    },
+    {
+      "identity": {
+        "bytes": 70213,
+        "sha256": "902bf6ee5e4dd1b70bf2f40ed86db5abb2abeee3d057c01da182767597f2fdda"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42825"
+    },
+    {
+      "identity": {
+        "bytes": 70835,
+        "sha256": "87f68275a39b36fa1b3348f60cade5f3feb3eb6a9a1edd7e56d0353f1a29253a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42826"
+    },
+    {
+      "identity": {
+        "bytes": 20482,
+        "sha256": "cf3c067abe9dfbe092e8c116761f847775ccc15d5ce3505be2ae5f8397f39ece"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42827"
+    },
+    {
+      "identity": {
+        "bytes": 70225,
+        "sha256": "511cdcd0c0b91b7d717288db0069b56b950581e0f6ee12a66debabae101ccb72"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42828"
+    },
+    {
+      "identity": {
+        "bytes": 70853,
+        "sha256": "a4783696a77442ea0cdf0a82c663200ba04de5974589c2146b95eac24f919649"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42838"
+    },
+    {
+      "identity": {
+        "bytes": 21561,
+        "sha256": "2b579c20f96686cfbb2098e7e154dd01bf0234de3a990c609eb011c9e026a16b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42840"
+    },
+    {
+      "identity": {
+        "bytes": 70190,
+        "sha256": "261a0593a09c2624385c19ea0eeb77947880b6c8d0a15e827877c0ea1b290184"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42841"
+    },
+    {
+      "identity": {
+        "bytes": 70801,
+        "sha256": "23f3d4695f10730491245f5b04c2c5998aebeac6ba772d3615a2dcc1b74a1fb4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42845"
+    },
+    {
+      "identity": {
+        "bytes": 2590,
+        "sha256": "dabe02bd88dd5007d6e9c54510c9c352806407ad6d7a7fd18949de03e0cda8e3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42848"
+    },
+    {
+      "identity": {
+        "bytes": 27393,
+        "sha256": "2c15422de49e8d7cfcadc492e7b33160aed826627b6843b4aaf2c1a08e089678"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42849"
+    },
+    {
+      "identity": {
+        "bytes": 27393,
+        "sha256": "1b7143a2a290d6099a31e2d7f4732695458c1ee52952877ef9e92c1634e6d3fd"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42850"
+    },
+    {
+      "identity": {
+        "bytes": 27491,
+        "sha256": "1deb48d6574aaaaef15f9dca32beca6deea468ad16bb28c4b403bcbcf82bc82e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42851"
+    },
+    {
+      "identity": {
+        "bytes": 2590,
+        "sha256": "8bca0f04d01119d72a1dd522efbf667f2773cac360578ff5db29f85d3725b9c0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42852"
+    },
+    {
+      "identity": {
+        "bytes": 27393,
+        "sha256": "34cca3e1a957492e16a78d20bb1679090d622299ce2fd671fa41747386dc786e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42853"
+    },
+    {
+      "identity": {
+        "bytes": 27393,
+        "sha256": "6033395f1cfcab025ddcfa4db83fb884ce4c45efffad0f7fe1dfef7597fc3659"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42854"
+    },
+    {
+      "identity": {
+        "bytes": 27491,
+        "sha256": "b599ee87568a78bf7c462ca530ebdd01337474bef9bebfa29bfc32e08eee2d65"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42855"
+    },
+    {
+      "identity": {
+        "bytes": 10990,
+        "sha256": "e146abe57fee093b608ca629628f1a8f31a616f0508ba07447d4c245c5acc086"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42856"
+    },
+    {
+      "identity": {
+        "bytes": 70102,
+        "sha256": "7c83a90cbbb5d61738e16c5a3afd5cf7945a6bda573424f0ddbfbb32aff4a820"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42857"
+    },
+    {
+      "identity": {
+        "bytes": 11321,
+        "sha256": "64cbcea05fc8c671c4f1b3a1f42ab0f37167516cd670bbce3f82a3599e7f8d32"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42858"
+    },
+    {
+      "identity": {
+        "bytes": 70080,
+        "sha256": "ad67b7ba7d38bfbbf7dba768b8b3cbc5d0c8607a1190d1063f0dae856394e06f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42859"
+    },
+    {
+      "identity": {
+        "bytes": 10986,
+        "sha256": "8cb741595f7baf6d238f9df51a680cab6fdbf65cc7bc864ab4ca811c44f7c8f4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42861"
+    },
+    {
+      "identity": {
+        "bytes": 70068,
+        "sha256": "013be418c09a0c10f21f5f27e0d05425e6a2401704ce70616a5ce3255bf737e9"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42862"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "b105e2dea9e8282f03c75333b5ab3f24b11ecfb129179b9f19cf1b59fed57dc8"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42863"
+    },
+    {
+      "identity": {
+        "bytes": 3251,
+        "sha256": "f795f4bbad9ea406b93934f96c16267b9eef0358c9c563cc013b0ff3133828c5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42864"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "bea4e2c094b1e5819fe0424abd23482def1eb08247b6530e06197e528aa93f1d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42866"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "0b16945e169214ba529c101e8657f4a6a717f1600c12529da40c1e4702b4abb2"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42867"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "7aef73ceab5f1b86a7b878956fa7c6871be52ed615474bf357a1dc0809f72eb3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42869"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "65a47a89a79049078bfc6beed4a5e9b20b5e5c1fffc243e2fc84eb02a140fdf0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42870"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f1a3f4600a3e70b8289ac1f70dcddfb462fc781551db1e3aca43712f88c662ee"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42871"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9acbc186e685498beb0ce48b6b5a9cff4f1d75da5dd88cbdd16ad8c31326bc11"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42872"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "c64d8f302e4214e205f6182afe54bfaa8fe425483416eddc05fc4831f06e4ebf"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42873"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "62f61c22e165d202847708e9dbe0d22f4e72adb9871cb496b825b2828ee9a404"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42874"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "5a8f50b1b8d48f164998d08e66c379ae49ca2f08dcf7a3acb7cbf4ddd3c69a21"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42875"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "3240b5b1f433510347e7ac8a84d48e6c2f678c1dd0333931daf8ce6199a20a90"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42876"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "646f5a5cd40004062c16f2caec82013a09cf8ca07988b75072be224bfd8e8672"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42877"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "8fc3c231748dc63df2ed7f9e715fb8c7f1fb885c68216923f54355f1099df43d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42878"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "913a66626672ce99f86ce8f9eb84f2f8de379740bedb903b7b8d7f80fbbfbe88"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42879"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "7efad4de0dc96b2596770daf96c288fbe191e2ee175e970d7f7a26fa9793111c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42880"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "4a027e79622d1119fe5956ba39d44f06a78db03fe47a2cf5dbe0a56affa6a93a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42881"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "58e481ccbc6e21181675e975d866a032440809d21f30b644703e3e4d51143d84"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42882"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "057e90447467e2a2279bc983840bb3f6e7c37b4c159bf1427c86e8bd02124ba3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42883"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "df2a1d76dbd47f4f00ca5a1e43566f9a8a8db593cbc3d45227a00f117006cc83"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42884"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "4a42d81a1376fc54dd903a2c415ee347db61471933ab90a88fbbd717299c5ded"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42885"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "89b7a3c3824816494c8231a3aff523c6238c509295fe0b76975dd7cc6b193ffd"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42886"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f143a5f9f93b0faa570e02da7fabc005789861489a715c4c78106c7015455e00"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42887"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "69ff958eb56a202ed932a09fc591d844bc6f5de4b6067045782fee4bc3c8dd8b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42888"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "ddb235ab4350945730cdc26bfa4b5a66cba711b07388b4c7844d5bfaa0e58a82"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42889"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "527d5bffc3da465861ed5e5809279f9ae5d6630e7c95dfd50b6ee3d701a9b319"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42890"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "5117a5fc0a78da2e714ed7ff1e8a4d27b712298d85161f891c8f4cedcdc4c9e5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42891"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "7f1ff556b97b77165c6f559d24401daecb15586787c3dc88badc904479060efa"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42892"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "a33747bd68e8324ac0d274af54348ecd5354a4f5ab30cc838dc9ea8891f4bb98"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42893"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "e6e96c906da3faed24d7db398f548637df9364c5b3c5be1b62503a896e125a71"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42894"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "3c9de1f1dc1fc71c0ced38ef1732e27c47341c818ba7d7578bd60427a7b8718d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42895"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f8d0e9859a25abd7b4630e5d7a8245d26a265f3e4226a75b20cbaf329d97cdf9"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42896"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "1f76d6543179e83490faca6e24e184c7f7697df6e720540049d332b758ad2c03"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42897"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "4c928b18929fea4f79dc3c72ede37ced5ed1ddd9ff59af61d64b6979891da18e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42898"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "d1c2cc3e09c4540327963f75849249c2f4c16b63b86901d3a69791d9db0f0cff"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42899"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "fa393d715c42c1e3f1e947c56c84618daa03557ad51604c3dea2ff5e3110d870"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42900"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "55c4316a4cdcfbd573cf0bf44d657d67b87c4e65d384bdad30132626aa5a85f8"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42901"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "41ecc04d330629abab4179e1087967dbc2b98fbee2cc982297f9328f26896a63"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42902"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "ce597bd641dbcaa0be53ea4a792ce4dde0c2deff065d0dd6427b61ba1ae2c8d6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42903"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "7d9d100bff227222b241e31323b54ce20fca7218778e8c34a7c8bd465f8dc55c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42904"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "b0dc013b7fe0ba0f7baa3793dd9265a3fa71156987c1fed6b8fc61bc70f8f372"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42905"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "e076f60232b3786e66dcc5da41f4dca21af27f258effc54a72e2a3400b45b653"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42906"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f582574a7b3814cf09d84f8520e56bc3c14288637f580d1826b6db0393976bf4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42908"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "a7ffcadd02c7da1356a9d58fbc59c02c2a4b93f633efc2aad21cc5e1c735527c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42909"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "a85cb7b90919453317b91670282a118923ec284f5c7b6284649a0a78100f3cb9"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42910"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "af1a746ac375fe80d8ffc18ddc9f0d17904972ddcdfbba000e21182991c3cdee"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42911"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "87326956724bd3b342c07c4e32c9833f10470e25286dd120b5b5d2bc6192918d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42912"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "86886aa6238dc8132200c85d0bef893a29c8913f88b072259503edf68493220a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42913"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "2e7efcd9ba536832e7e1963049e8fe0f5326b4209f0c6547569b0841e6162d67"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42914"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "8736580311e31b0fba104c06bcf5d3ca1a0644411644deffd01b359dbeebbee1"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42915"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "b7f595602c6e3c622d6b94ec8fb5280df535124fe0952688472b594322ab0aa1"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42916"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "2b697fcd69dc64cb381ea8a350ab2b8604811b3469dc9b7ea4e52fdc6dabbc02"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42917"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "ba21fe5ea3c3e8d899183c954da0da84f1ebf94fc6cd2fb30d23ee58c4292daf"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42919"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "338ee4534f2c44a8a3db34b7dea4237aa3d26a00f25ec189a5c001d342be5556"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42921"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "3af775414877b8d64bda9637f6ce854093c1de76a72d98fb7719c046a4eef3ce"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42922"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "25b5a972635abcf07ad29a594d4614bbe85023f7aef5b1f85a2eb9da6856de7b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42923"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "0bbc6abde3c7f5325198ae3fd745179cb1f9217a1a13952da4950371e6914809"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42924"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "beb4c244879351001ecda30c1ac488f7d93997c457e56a7b81e12953582822cf"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42925"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "77590caf26812dbe33ffd345b614d6d263200989f687f1aed636afead99e93f7"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42926"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "de4b180e194c0e4f87bee8e82faba70554ea432d790a69bedaf942172c7070b5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42927"
+    },
+    {
+      "identity": {
+        "bytes": 22160,
+        "sha256": "b49f418738b7f2dfbeaa84986ccfdbe620e80ddf06a2d5a83163dd653b5c0959"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42928"
+    },
+    {
+      "identity": {
+        "bytes": 70296,
+        "sha256": "0ea3e2330c6d78cdb1fd226501c40a6289b620992dd5101fdc178487fe4ca7ed"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42929"
+    },
+    {
+      "identity": {
+        "bytes": 71129,
+        "sha256": "8e997616d82b075c7cd725b1a3bbb022ebd4c58333232fe16101128e4f5df38a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42940"
+    },
+    {
+      "identity": {
+        "bytes": 21867,
+        "sha256": "51ab707a5091717021f66f06e2dcf9ee22e25a2ad2a5e39ed6eef47048fe753d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42941"
+    },
+    {
+      "identity": {
+        "bytes": 70254,
+        "sha256": "6ce553179bdc44493f2859ecca180a3e29b58acf881476811a51fc5a7e7fcaaa"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42942"
+    },
+    {
+      "identity": {
+        "bytes": 70976,
+        "sha256": "03780791ec63e30ac64871c2b1451a10ff1a6cfca8a4afc0de2b0c3ff691ec85"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42950"
+    },
+    {
+      "identity": {
+        "bytes": 20232,
+        "sha256": "250522edecc7ab623a14881c5a55310b0d8e379d7eddc8ba78c164770305803f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42952"
+    },
+    {
+      "identity": {
+        "bytes": 70284,
+        "sha256": "3a2a4129ef6e07b52338004a11d33e12c40f8745562dc4cabe524c5a8a6f09b6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42953"
+    },
+    {
+      "identity": {
+        "bytes": 71024,
+        "sha256": "2bf4543363d26558b43f54849baabd405268ed96a8894ecb6cd77190541b4fe7"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42957"
+    },
+    {
+      "identity": {
+        "bytes": 19747,
+        "sha256": "564539a2fa0b572b010404f66f3bacc2e634315ca8fd8f863e44fbe1570ded39"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42961"
+    },
+    {
+      "identity": {
+        "bytes": 70278,
+        "sha256": "5ef9b4d2ee12252a46d1617f85c87a992923b3be809894a78d0d94e291895f93"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42962"
+    },
+    {
+      "identity": {
+        "bytes": 71015,
+        "sha256": "0976261f205b97613672a2799eff6c8ac500872e7f153517eeee15e37a03bc8a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42965"
+    },
+    {
+      "identity": {
+        "bytes": 19842,
+        "sha256": "5b03df22deb8d522c5034eec123b92629edc56bad2004beaf812b2b1eefb57d8"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42969"
+    },
+    {
+      "identity": {
+        "bytes": 70308,
+        "sha256": "f034bece314c3921871c3a0aca28c42819ca2a5222c9a3a9d9cf1f10b91cba09"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42970"
+    },
+    {
+      "identity": {
+        "bytes": 71147,
+        "sha256": "f40a726271eb001fe4d6357cafab9e70d07d3a525909022fb7574d1f25511b3b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42972"
+    },
+    {
+      "identity": {
+        "bytes": 20339,
+        "sha256": "144940d32961b2e9e2810dc09b592d079be1368f00724a34c22fe1b717f2437f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42975"
+    },
+    {
+      "identity": {
+        "bytes": 70302,
+        "sha256": "3f8a012fda735ca446413d5e2c7b0ad0728650d46c2355d8e9d1f91f70dfbfdc"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42976"
+    },
+    {
+      "identity": {
+        "bytes": 71138,
+        "sha256": "4dcd5a86552e5d24944dec4b27664c139042f969e823765842f6939c6df89851"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42977"
+    },
+    {
+      "identity": {
+        "bytes": 1780,
+        "sha256": "21f671615964c74d63a6d30061dba1d26b923ebb50aed9d1d53a165b6c10ecc7"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42993"
+    },
+    {
+      "identity": {
+        "bytes": 27543,
+        "sha256": "dca08f0c606b2311a71b557f501ef4c5026be6bff5140b701f2b9a0a3f4a6fd4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42995"
+    },
+    {
+      "identity": {
+        "bytes": 27514,
+        "sha256": "bd915e3445a8cd2713c8a85ad378896d4fdb1f6127525b98b6d2dce083f7950c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.42997"
+    },
+    {
+      "identity": {
+        "bytes": 21647,
+        "sha256": "9b1ffc979880e17c3a2af2ad911e1660810e2197ea3b7e77355d669abd6e2710"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43003"
+    },
+    {
+      "identity": {
+        "bytes": 70005,
+        "sha256": "e6eb8445b2a71c446427273da84e3b3bb52cb107d41c648392679ad0908616d3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43004"
+    },
+    {
+      "identity": {
+        "bytes": 70693,
+        "sha256": "6a7fc7db64057b546dd2a69e334604a9994b9b79e2a20ff93a5f62929aac9f1e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43009"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "64dbeafb0b96adedc5e70645a4fa1fa630658bbd457c8e60cf598a3865b43dee"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43010"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "0093b181872f11455cb18d14ffa014795c39126cf638c8c776263f6bcf55a8a7"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43011"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "06717df02fe2c31d6eed1637ba22a66526cea442fc806c84fd715dad202a66c4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43012"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "d78fd155506959e308da4630f590107ae93cb05cdabb7ef92e0425912a9edff4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43013"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "e60319bab22281a40c17cee86358a41708fcbbd11b1eae49b713064196f6db47"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43014"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "2a6fe96109ad0b7da40be7b9b41abe320cc965de4b77493771a397f15be6dcd9"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43015"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "88c20a233f4d25a89642ebae8b885bad91891e74d8a4f72315ec77eeabb5ae0a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43016"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "7c0bf88509a49151a794e739e8f0cce575cb39e193c38991e47c16b6b877eb95"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43017"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "757ce380990bb69338528fdef18e2e9557a75060d0169cd0e2923b0340364677"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43018"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "6291c9d1286ff70bc0575aae8bc5e5284b90bde2a939f8b0a78a87d7a8ab808d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43019"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "8c2813a6ffdf894808f0b38d86016d7a448999f9c5f25bcc85b89dc1bbed724e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43020"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "e6c2bb1a31eb26bc956eff36806199e7ba145ac5a94794e8279a97e0e65370d2"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43021"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "1196144c493408d399ab653e72e4597003e1cdf3d03d4e1382492b1cbdee0a52"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43022"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "6636ef6a26b0bdf15d26b9fa10e46696adb4ffaa462cb101c38eb5ffb3650145"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43023"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "e85cc1e7ca8f3400258f5076f817ed565c1c9ccb71f69bc7da63379037a014bd"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43024"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "46a4d617379a1307e92119ffe10bf9ecf4df4a2f76f552ebcdb781b0379b9bd3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43025"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "92bc12d3d0393d93b1adfffd6bd94e6e60b717cba7861ba59e63ef4245353552"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43026"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "e8733b8ed814016caae82490104d4ef3a30442951e5a13c985fe655e0f1bf825"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43027"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "6538d2555dfa53e94364f278e84f9b2167507aedcaf6003dacde6be67709f9a2"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43028"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "ec9cab87689c2ad5e3cfa3f56b7d7cc884316c7cb548ffd43409c151fc0d7cf3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43029"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "a15269f877b02ae9aac05da0d6ad33cecf87fb331db1b9196af3bb92cb135f2a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43030"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "abe2dfa16e059882387fc9e618b816ccb8619de85d5c102d60c2f95873a7732e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43031"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "ed4e1e984f57db7f15c7fbd4b75671f53c85f634b4e11715f29815bf58195b9f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43032"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "2a67ac174e1d929580bc2bdb4de5ba77d7677a50ac7eede8308cfdf167ea979e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43033"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "b0d3a3b518367d05d0e786223e9883b9dcb5aebeec751db1362440b5cd9800e2"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43034"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "8824f1b2de1665003e94772a21922de3604b1b95fd220df114befb7af672ebca"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43035"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "0720a6ecdfc37cc2ec324278837bd1e25226ea96651b41e16d5bee22d8a6338c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43036"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9fcd24f8fe2e4679d8d3e31580cf870918fb2510bcbc38abf75f77832feb69e0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43037"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "30c39f7e165ac9d2d733f8205e3147e4eaff4b2c51e34df1f1e379a3939bdb93"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43038"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "8e81f0212d6cab280584a8711d89a6c34978993cf0cac699532b8066dc580d94"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43039"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "7f777db2254f5b2e8e38f8473220dab975bbbfc0c556c9e6b135b914196faa15"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43040"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "59be411cc0489b0353778f9f1f0cac0a375e64a084c5234be6e42ca60e294939"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43041"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "7aad3ae912f03645116e08dac4f306bdf166c8b746b256414c374eed1cdd5048"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43042"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "e297261aabac936d94b2863111e9502b763f154c087d93fd57d1e1a090cd9d2d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43043"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "ee87b3dd37a3667cc8c1fb0804c651f67e47ea09fd342f607aba3ed8896a2fb9"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43044"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "6d1b54aaef9c5c3d6f9455c04285fd6b623e7b26e6fc90c4bd82ffd341e54822"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43045"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "638fcc07fce02bffcf956eb3c684b2b07a1ae554e354421e1449c7083b0211cd"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43046"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "3e9365690bf620eaffcea201e3b7796b76fa018cd071c5c4c89cb37d40333092"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43047"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "126bb020801abc366f05c890e52531e66368355703615ff5599ebb082fdc2ae8"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43049"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f217a6345fe34633a72055e7c6554c8507cff34c2b69d489b18cdbfa572bbdd5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43101"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "53fb404a9ab1cebb53ae2caa30189ff24777676181388135611c165b510266f3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43131"
+    },
+    {
+      "identity": {
+        "bytes": 4250,
+        "sha256": "db5ef1b41e47bd28532638f8942a0930f110ac314d6f82b22954b84182f3031d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43132"
+    },
+    {
+      "identity": {
+        "bytes": 1096,
+        "sha256": "6f3220ed67ca36f24920f45823438500c86ec3734e173c4ae66021ca60490cff"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43133"
+    },
+    {
+      "identity": {
+        "bytes": 1096,
+        "sha256": "d17170350dea322c33202d002ea776d78acd73682c8cd83bf6739733ab4ae161"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43134"
+    },
+    {
+      "identity": {
+        "bytes": 1096,
+        "sha256": "b696f90da079b0c60c7618231036ce56cda5931173da41c794ada26dcdb1ce42"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43135"
+    },
+    {
+      "identity": {
+        "bytes": 2357,
+        "sha256": "f316b53f9f3ffef803a4da30c3cb68960d7f239ad9e8581a05f5e3c78430a796"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43136"
+    },
+    {
+      "identity": {
+        "bytes": 1096,
+        "sha256": "5768273c5e4c65cb8fbb6989eb8cff9be5342e01420b75b3f499adf69a72438a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43137"
+    },
+    {
+      "identity": {
+        "bytes": 1096,
+        "sha256": "f3b857510f6d98a266ff3533004d8f72f5acec7d86069362e73328cce5c9b0ba"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43138"
+    },
+    {
+      "identity": {
+        "bytes": 1183,
+        "sha256": "f352de65ecf5eca78c026e514213a8a3b16f9cbe90de2098b2ba8ce11bc7c32c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43139"
+    },
+    {
+      "identity": {
+        "bytes": 1539,
+        "sha256": "c658dd03c21a05fba0ab2c5dddc006be92a56311cd68f1fc8375ab3dfb419b5c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43140"
+    },
+    {
+      "identity": {
+        "bytes": 5339,
+        "sha256": "7fa0514af0dd9e153a69c6bd618844f7abb082ad2e2902afc2a1bfd8645748dd"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43152"
+    },
+    {
+      "identity": {
+        "bytes": 7168,
+        "sha256": "bd91f51676a29b30b340b6e90a6ea211814850b621430e77b66e043f088a00c6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43154"
+    },
+    {
+      "identity": {
+        "bytes": 1944,
+        "sha256": "d370ba9ffb825fc775a9d68c2598a8d43379f98e291843806c9962e9c4a61eee"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43155"
+    },
+    {
+      "identity": {
+        "bytes": 4591,
+        "sha256": "46014129b709a9d86890302cf999e5297290482e0682962fd58e5e9ef04a2310"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43156"
+    },
+    {
+      "identity": {
+        "bytes": 5867,
+        "sha256": "826cf87045416b13b3dfbdd5462b709338901963496ce766544a43e592f77dbb"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43159"
+    },
+    {
+      "identity": {
+        "bytes": 8505,
+        "sha256": "30897a3125af4b43f04466cd6b17b9e90676eb923885fe624c6e2fbe3ee81810"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43163"
+    },
+    {
+      "identity": {
+        "bytes": 4590,
+        "sha256": "c456d91ef352e62dd90147b0065e75d1f58c835cfae6a48b8c2503bfa0984d8e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43165"
+    },
+    {
+      "identity": {
+        "bytes": 7427,
+        "sha256": "e861402e0df9f3387e0f52d26047f996d179fe99fdfe257ff73f40fb3fda3251"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43172"
+    },
+    {
+      "identity": {
+        "bytes": 2250,
+        "sha256": "574ede342f39c0d91ccb2640e93ffc1e94e1cc9e248244422a8c246d2e2ce71e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43176"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "0da1bc0e131b90aaa4f17704aa8683a38679e494370e4a7cd45507e32a763874"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43177"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "1b5acca94497418efed495daef7530061365515733bf81863d7fcea56cf346de"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43178"
+    },
+    {
+      "identity": {
+        "bytes": 71741,
+        "sha256": "be3bd0f5e402a049189b1dd63dd86cc76699eb62a0bc4aa784e124065e958984"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43184"
+    },
+    {
+      "identity": {
+        "bytes": 70461,
+        "sha256": "578905ec7ea6861c7efe5d70d3223594357293364b9fd8ce219d7397616118a5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43188"
+    },
+    {
+      "identity": {
+        "bytes": 70553,
+        "sha256": "d368d9daa64404ec84bdaaa75e6547c7a8427b71968ed81d884885e57baac26d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43196"
+    },
+    {
+      "identity": {
+        "bytes": 71439,
+        "sha256": "a69ecaf627efa0133a63e1fcb6e130f0e24651228da896ef9c8b10822ebac83c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43197"
+    },
+    {
+      "identity": {
+        "bytes": 71476,
+        "sha256": "7feb4b978c33ddeca8c186cad5113d657b976fb86a8e813ec09e4dc85b03064e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43200"
+    },
+    {
+      "identity": {
+        "bytes": 70801,
+        "sha256": "75e66faecf13721d65ef3666b3a62c928e01d5ede0d9ec8fffbd91e3b5e39a3c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43201"
+    },
+    {
+      "identity": {
+        "bytes": 73731,
+        "sha256": "b40850ad27b78473cb78846bba01a5b34eee84550093952889c7b96f54474f87"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43202"
+    },
+    {
+      "identity": {
+        "bytes": 70460,
+        "sha256": "dbeeaa6ad3b8575fd9d817fe45c81e103c4d9ae06b0bc94694140e895d1a451f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43203"
+    },
+    {
+      "identity": {
+        "bytes": 70552,
+        "sha256": "0825c788734ad613d9634082a7114e0eac26dad124fcdedb658548193ebd14bc"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43204"
+    },
+    {
+      "identity": {
+        "bytes": 71438,
+        "sha256": "ae419dc4d275d18869cd0d3b3eeafb0cf92c89aba287a7fdd16362ac1586799a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43205"
+    },
+    {
+      "identity": {
+        "bytes": 71475,
+        "sha256": "9dabb930d72b5fce9655da8df727f0c5885dbed08eb4781eee9849a339248b6e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43207"
+    },
+    {
+      "identity": {
+        "bytes": 70800,
+        "sha256": "83129999f0663fcf08d4abf9d4ec5b66971390a0319156a6955b66366e7717be"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43220"
+    },
+    {
+      "identity": {
+        "bytes": 4552,
+        "sha256": "6504900e653695e6fe09d846cb3028f2459185aecc62981e1101ec30f5d78152"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43234"
+    },
+    {
+      "identity": {
+        "bytes": 7250,
+        "sha256": "3c0c8bf8f227606e3ddccaf8dfda417fde14e9d2d22068e9cdf35e60bb97af53"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43235"
+    },
+    {
+      "identity": {
+        "bytes": 48850,
+        "sha256": "5328478a784acde92e4e9e1525f6258333e4c7418098aa6cd6c17f188edd5344"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43236"
+    },
+    {
+      "identity": {
+        "bytes": 46846,
+        "sha256": "04b913c580d9c12a473f77bebb10f650944d38146bda1c2be69a136fff27fcf4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43237"
+    },
+    {
+      "identity": {
+        "bytes": 33152,
+        "sha256": "b883eb330673152880a94d2ccc4027129098d0834584aa285ebea18dcccf0657"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43238"
+    },
+    {
+      "identity": {
+        "bytes": 13413,
+        "sha256": "7bf91098a0f13bcb47c37257676618d0415f23d48a22bbdb9e41499588da8d80"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43239"
+    },
+    {
+      "identity": {
+        "bytes": 36723,
+        "sha256": "058dda2f367ff6aa34d04767ec09f6219c86ffcbc2a48e88d8aa63f56e20f816"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43240"
+    },
+    {
+      "identity": {
+        "bytes": 24735,
+        "sha256": "3caaa9784a2eeb64df54cad9ee3efc7c61e5d888a2f6856604e7565fa6b73fde"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43241"
+    },
+    {
+      "identity": {
+        "bytes": 11418,
+        "sha256": "5d395c946455acc531b6dbd2c501e6b3a5e4079626763272d08767dcbfe1dc19"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43242"
+    },
+    {
+      "identity": {
+        "bytes": 3192,
+        "sha256": "74287a7fa473f1ef21177e34fe68ee6cbe6f2fd9fe2707af1759c38f2d76513a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43243"
+    },
+    {
+      "identity": {
+        "bytes": 4668,
+        "sha256": "8ec0f989302f3bdc7e242fe7e7bd88f849fa4359a633318c40a7d686c6da9132"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43253"
+    },
+    {
+      "identity": {
+        "bytes": 3214,
+        "sha256": "6df34ed4d06c62b8f16668456b71f6183a1f0ade3ef81413bf0fde355af90b43"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43255"
+    },
+    {
+      "identity": {
+        "bytes": 3645,
+        "sha256": "5311b68c5d29f8442d5f4351bc7b25834b5f96748994a574c613572dade68dd8"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43256"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "b9c034f6c95533169c6fabd99749d554de787c61ccb796dcb97a696b2f463fca"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43259"
+    },
+    {
+      "identity": {
+        "bytes": 2072,
+        "sha256": "4bc2761ca201e1755220cb03f9e359e0ba49a4a0837b602e299bfe4396180c77"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43260"
+    },
+    {
+      "identity": {
+        "bytes": 2167,
+        "sha256": "c9d0163eaf0e971a68358616c29959968514398146a590349238dee7b61d1be3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43261"
+    },
+    {
+      "identity": {
+        "bytes": 122020,
+        "sha256": "6baf66bbc2a80cda4ed326c93fd5a8b0f1a388cba31a7430c562d418942fa550"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43262"
+    },
+    {
+      "identity": {
+        "bytes": 5201,
+        "sha256": "80ab67c252398f14e53ba77aa3c70e038324cb18e268072af127b2ee1f3f1935"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43302"
+    },
+    {
+      "identity": {
+        "bytes": 11355,
+        "sha256": "31aa1a72187e7b299ca5aea2e9ea9a573237f38f32d0b54b024b31bea5e4658b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43303"
+    },
+    {
+      "identity": {
+        "bytes": 1864,
+        "sha256": "6f1c6d2e178f6fcdd9add22d8f694d06916ed585d8b0b66903e7aea5fed558e8"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43309"
+    },
+    {
+      "identity": {
+        "bytes": 7670,
+        "sha256": "b1860a7e6375c965afc51b6968b5272a438c25d7bd69b83818335296b1f831ba"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43311"
+    },
+    {
+      "identity": {
+        "bytes": 653,
+        "sha256": "b03d7565e921f539395168b847a028397498b5c7a7998ded319398373616105a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43314"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "c3185fa9160940a7b4d111c686f2780a5cae1e9c1f932d4ed32eb8253dd4107f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43315"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "f8760f6a137362ab18dd710b56c03b7fbcad62cb4748df3a18e255f6a5b3fbe4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43316"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "c668e6cb81cbe8e0bad0393468ee5ea559ec565ab7bbe97de0ff53370f656b2c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43317"
+    },
+    {
+      "identity": {
+        "bytes": 8392,
+        "sha256": "27559aa48385802501999e085f225d587d5ee034ed326246d58fb3e2bbe6e724"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43318"
+    },
+    {
+      "identity": {
+        "bytes": 3340,
+        "sha256": "5f147d143c6de58f20e65070964cd3c0881aea4eb1c318f32c3e1ba07adca45d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43319"
+    },
+    {
+      "identity": {
+        "bytes": 8392,
+        "sha256": "4504d26dd479102e35e63bfd876945ccda742d8e15fc622eef2b178cdb4495c2"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43330"
+    },
+    {
+      "identity": {
+        "bytes": 3207,
+        "sha256": "dfd9ee7bf162da5f509872ce820a4ad8b08b45e1e75b0e699acd33976af2105a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43331"
+    },
+    {
+      "identity": {
+        "bytes": 4545,
+        "sha256": "8ae04fbe1bf0912cfaf0fe9c72368c0193e8b7b088609b7a3dec810a68ab6599"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43332"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "5d71bf895aaf84a32f56b98b81546bb5b2ed4acfea56e2aae188723c06b610a6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43333"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "9a6942ef663d82ed1a063a802bd8d7ce54f67e51a0d387ff945695a36db95966"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43334"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "2a46d9caa5fd69ee36dcdeb20b560fd9590467263798b2423d8b05b2abe4cab7"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43335"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "2d32e37d51d3f8ce6e3939159fce403b35a8c997eb10a3cbf6925096a1fb53e0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43336"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "291b8980b38fa7d9904435d60ac861cfb09ab1177c68c06da6877299c295febe"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43337"
+    },
+    {
+      "identity": {
+        "bytes": 118,
+        "sha256": "30534b87e7e6493772718ff8be524cca0775e96b310a14c2df0da9fa72da1109"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/trace.43338"
+    }
+  ]
+}

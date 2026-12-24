@@ -1,0 +1,38 @@
+{
+  "base": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "fresh_directory": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock",
+  "native_sequence": {
+    "identity": {
+      "bytes": 36051,
+      "sha256": "36cb803373a308c90f03b8e94b84d9d5f7816cf7f996451ec617081b6275498f"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/native-sequence.json"
+  },
+  "native_sequence_output_rewritten": false,
+  "product_execution_performed": false,
+  "projection": {
+    "identity": {
+      "bytes": 22269,
+      "sha256": "075a944614cc4ad72a37fb617528de99617eb79026cfd1719153630e3c47003b"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/owner-output-rebinding-proof.json"
+  },
+  "retained_directory": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock",
+  "schema": "trnm.remote808.retained-clock-worker-input-selection.v1",
+  "source_manifest": {
+    "identity": {
+      "bytes": 3219704,
+      "sha256": "62159498b03180d4ff958f528d1800c18675a27baed5a488c34c12b4c42772d2"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/source-manifest.json"
+  },
+  "status": "BOUND_NOT_EXECUTED",
+  "verifier": {
+    "identity": {
+      "bytes": 11537,
+      "sha256": "9b463bf590cdea52c1909b8e471ec8af45294590e4667b255aef0008945f65f7"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-clock-owner-projection-design-r1/clock_owner_rebinding.py"
+  },
+  "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222"
+}

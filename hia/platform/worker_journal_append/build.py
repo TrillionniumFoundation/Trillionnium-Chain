@@ -8,7 +8,7 @@ import struct
 import subprocess
 import time
 from hia.platform.build import new_output
-from hia.platform.qualification_preflight import COMMAND, require_audit
+from hia.platform.worker_clock.preflight import run_audit as run_current_audit
 from hia.platform.worker_journal_append import contract
 from hia.platform.worker_journal_append.authoring.generate_emitter import reference, generate
 from hia.platform.worker_journal_read.build import build as build_reader
@@ -88,16 +88,7 @@ def build(output):
         shutil.copy2(REPOSITORY / name, target)
     tools = {name: identity(path) for name, path in TOOLS.items()}
     preflight = out / "preflight"
-    preflight.mkdir()
-    observed = subprocess.run(COMMAND, cwd=REPOSITORY, capture_output=True, timeout=30)
-    (preflight / "stdout.raw").write_bytes(observed.stdout)
-    (preflight / "stderr.raw").write_bytes(observed.stderr)
-    save(preflight / "receipt.json", {
-        "argv": COMMAND, "cwd": str(REPOSITORY), "exit_code": observed.returncode,
-        "timed_out": False, "timeout_seconds": 30,
-        "stdout": {"bytes": len(observed.stdout), "sha256": contract.digest(observed.stdout)},
-        "stderr": {"bytes": len(observed.stderr), "sha256": contract.digest(observed.stderr)}})
-    require_audit(preflight)
+    run_current_audit(REPOSITORY, preflight)
     reader_path, reader_proof = build_reader(out / "reader")
     image = reader_path.read_bytes()
     contract.reader(image)

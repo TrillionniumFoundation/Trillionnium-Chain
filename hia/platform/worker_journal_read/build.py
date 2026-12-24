@@ -7,7 +7,7 @@ import subprocess
 import fcntl
 import time
 from hia.platform.build import new_output
-from hia.platform.qualification_preflight import COMMAND, require_audit
+from hia.platform.worker_clock.preflight import run_audit as run_current_audit
 from hia.platform.worker_proc_identity.build import TOOLS, run_tool, instructions
 from hia.platform.worker_journal_read.authoring.generate_emitter import reference, generate
 from hia.platform.worker_journal_read import contract, validator
@@ -27,16 +27,9 @@ def build(output):
     root_names.update(path.relative_to(repository).as_posix()
                       for path in (repository / "trillionnium/crates").glob("*/Cargo.toml"))
     root_inputs = {name: contract.digest((repository / name).read_bytes()) for name in sorted(root_names)}
-    preflight = out / "preflight"; preflight.mkdir()
-    result = subprocess.run(COMMAND, cwd=repository, capture_output=True, timeout=30)
-    for stream in ("stdout", "stderr"):
-        (preflight / (stream+".raw")).write_bytes(getattr(result, stream))
-    preflight_receipt = {"argv": COMMAND, "cwd": str(repository), "exit_code": result.returncode,
-        "timed_out": False, "timeout_seconds": 30,
-        "stdout": {"bytes": len(result.stdout), "sha256": contract.digest(result.stdout)},
-        "stderr": {"bytes": len(result.stderr), "sha256": contract.digest(result.stderr)}}
-    (preflight / "receipt.json").write_text(json.dumps(preflight_receipt, sort_keys=True, indent=2)+"\n")
-    require_audit(preflight)
+    preflight = out / "preflight"
+    run_current_audit(repository, preflight)
+    preflight_receipt = json.loads((preflight / "receipt.json").read_bytes())
     (out / "inspection-tools").mkdir()
     for name, path in TOOLS.items():
         (out / "inspection-tools" / name).write_bytes(path.read_bytes())

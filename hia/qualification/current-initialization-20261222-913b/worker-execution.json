@@ -1,0 +1,83 @@
+{
+  "actual_product_result": {
+    "identity": {
+      "bytes": 1748779,
+      "sha256": "5e490a1ee8ffc99ee5767780760b1c23cd0f279922da40ea9d5df9805f574caa"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-worker-qualification-r1/result.json"
+  },
+  "base": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "child_pid": 1227903,
+  "commands_started": 1,
+  "exit_code": 0,
+  "finished_unix_ns": 1798081050539145423,
+  "full_source_union_interval_unchanged": true,
+  "historical_failure_cause_established": false,
+  "native_sequence": {
+    "identity": {
+      "bytes": 36051,
+      "sha256": "36cb803373a308c90f03b8e94b84d9d5f7816cf7f996451ec617081b6275498f"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/native-sequence.json"
+  },
+  "phase": "worker",
+  "prepared_phase_receipt": {
+    "identity": {
+      "bytes": 1116913,
+      "sha256": "21bbe302168a9e195f652fed5240004dd4b59425baf04f403442e8751ad3b4cd"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-worker-phase-preparation-r1/result.json"
+  },
+  "product_order": [
+    "node",
+    "worker"
+  ],
+  "repository_interval_unchanged": true,
+  "request": {
+    "identity": {
+      "bytes": 8668,
+      "sha256": "65632bb4251378fdcffe1243a20577010fbc6b425fcdc2ba9654af6e2c23cad0"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-worker-phase-preparation-r1/request.json"
+  },
+  "retained_history": {
+    "identity": {
+      "bytes": 10209,
+      "sha256": "d7e339a226552f229fc3196024fa7381a65501bd2ea1efb098d7d9330998de49"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-remote808-cohort-phase-design-r1/r2/retained-history.json"
+  },
+  "schema": "trnm.remote808.serial-phase-execution.v2",
+  "source_manifest_after": {
+    "identity": {
+      "bytes": 3219704,
+      "sha256": "62159498b03180d4ff958f528d1800c18675a27baed5a488c34c12b4c42772d2"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/source-manifest.json"
+  },
+  "source_manifest_before": {
+    "identity": {
+      "bytes": 3219704,
+      "sha256": "62159498b03180d4ff958f528d1800c18675a27baed5a488c34c12b4c42772d2"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/source-manifest.json"
+  },
+  "started_unix_ns": 1798079423128581922,
+  "status": "PASS",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 91,
+    "sha256": "be30e76372f4cb4427e2f6e678c08935b99e83c51d4bb9cdaf7a7b846030e4fa"
+  },
+  "task_serial_lock": {
+    "device": 2050,
+    "inode": 49975825,
+    "path": "/home/qian-qi/chain-hia-913b-ordinary-cohort-serial.lock"
+  },
+  "tree": "60a252910fc22841509b3d8796042ee73ea687c4",
+  "whole_host_exclusivity_claimed": false,
+  "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222"
+}

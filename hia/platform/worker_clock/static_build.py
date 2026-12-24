@@ -58,15 +58,18 @@ def identity(raw):
 
 def source_map():
     original.original_main_binding(ROOT)
-    from hia.tests import worker_journal_original_v2 as journal_reference
+    from hia.tests import worker_journal_original_v3 as journal_reference
     require(Path(journal_reference.__file__).resolve() == ROOT / journal_reference.READER_PATH,
             "Journal projection reader belongs to another checkout")
     binding = journal_reference.original_journal_binding(ROOT)
     require(binding["input"] == {"path": journal_reference.JOURNAL_PATH, **journal_reference.CANDIDATE}
-            and binding["projection_applied"] is True,
-            "Current clock publication requires the exact task identity directory sync revision")
+            and binding["projection_applied"] is True
+            and binding["ordinary_consumer_code_modified"] is True
+            and binding["complete_new_to_previous_to_original_source_inverses"] is True,
+            "Current clock publication requires the exact task identity lock repair revision")
     result = owner.sources()
-    for name in (*CALLERS, journal_reference.JOURNAL_PATH, journal_reference.READER_PATH):
+    for name in (*CALLERS, journal_reference.JOURNAL_PATH, journal_reference.READER_PATH,
+                 journal_reference.RETAINED_READER_PATH):
         result[name] = identity(read_source(ROOT, name))
     return dict(sorted(result.items()))
 

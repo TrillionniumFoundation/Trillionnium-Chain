@@ -295,10 +295,262 @@ fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {
     result
 }
 
-// Only task identities use this split. Generic journal replacement remains unchanged.
-// File data, rename, named-inode validation and the parent descriptor are prepared
-// while the snapshot lock is held. A successful ID still requires its own final
-// directory sync. The private callback gives tests a controlled completion point.
+// Task identities prepare and synchronize unpublished data without holding the
+// snapshot lock. Every commit rechecks the exact observed state while holding
+// the same lock inode. Generic journal replacement is unchanged.
+const TASK_IDENTITY_WAIT: std::time::Duration = std::time::Duration::from_millis(500);
+const TASK_IDENTITY_RETRY_PAUSE: std::time::Duration = std::time::Duration::from_millis(1);
+
+struct TaskIdentityWaitBudget {
+    remaining: std::time::Duration,
+}
+
+impl TaskIdentityWaitBudget {
+    fn new() -> Self {
+        Self {
+            remaining: TASK_IDENTITY_WAIT,
+        }
+    }
+
+    fn acquire(&mut self, file: &File) -> Result<()> {
+        self.acquire_with(
+            || try_lock(file, true),
+            std::time::Instant::now,
+            std::thread::sleep,
+        )
+    }
+
+    // The private clock and wait arguments let tests account for contention
+    // without scheduler-dependent sleeps. Production always uses Instant.
+    fn acquire_with<A, N, S>(&mut self, mut attempt: A, mut now: N, mut sleep: S) -> Result<()>
+    where
+        A: FnMut() -> Result<bool>,
+        N: FnMut() -> std::time::Instant,
+        S: FnMut(std::time::Duration),
+    {
+        let started = now();
+        let deadline = started + self.remaining;
+        let result = (|| -> Result<()> {
+            loop {
+                // Preserve the original successful-flock-before-deadline
+                // ordering, including a successful current commit at zero.
+                if attempt()? {
+                    return Ok(());
+                }
+                ensure!(now() < deadline, "worker journal lock deadline");
+                sleep(TASK_IDENTITY_RETRY_PAUSE);
+            }
+        })();
+        self.remaining = self
+            .remaining
+            .saturating_sub(now().saturating_duration_since(started));
+        result
+    }
+
+    fn conflict(&mut self, recheck_elapsed: std::time::Duration) -> Result<()> {
+        self.conflict_with(recheck_elapsed, std::time::Instant::now, std::thread::sleep)
+    }
+
+    fn conflict_with<N, S>(
+        &mut self,
+        recheck_elapsed: std::time::Duration,
+        mut now: N,
+        mut sleep: S,
+    ) -> Result<()>
+    where
+        N: FnMut() -> std::time::Instant,
+        S: FnMut(std::time::Duration),
+    {
+        self.remaining = self.remaining.saturating_sub(recheck_elapsed);
+        ensure!(!self.remaining.is_zero(), "worker journal lock deadline");
+        let started = now();
+        sleep(TASK_IDENTITY_RETRY_PAUSE);
+        self.remaining = self
+            .remaining
+            .saturating_sub(now().saturating_duration_since(started));
+        // No exhausted conflict starts another preparation or lock attempt.
+        // The charged backoff makes sustained conflicts finite; it promises
+        // neither FIFO admission nor successful allocation under contention.
+        ensure!(!self.remaining.is_zero(), "worker journal lock deadline");
+        Ok(())
+    }
+}
+
+struct TaskIdentityLock {
+    path: std::path::PathBuf,
+    file: File,
+}
+
+impl TaskIdentityLock {
+    fn open(path: &Path) -> Result<Self> {
+        let base = path
+            .file_name()
+            .ok_or_else(|| anyhow!("journal filename required"))?;
+        let mut lock_name = std::ffi::OsString::from(".");
+        lock_name.push(base);
+        lock_name.push(".snapshot.lock");
+        let lock_path = parent(path).join(lock_name);
+        fs::create_dir_all(parent(path))?;
+        let file = open_regular(&lock_path, true, true)?;
+        Ok(Self {
+            path: lock_path,
+            file,
+        })
+    }
+
+    fn acquire(&self, budget: &mut TaskIdentityWaitBudget) -> Result<()> {
+        budget.acquire(&self.file)?;
+        check_named_file(&self.path, &self.file)
+    }
+
+    fn release(&self) -> Result<()> {
+        #[cfg(unix)]
+        {
+            // Keep this non-cloned descriptor alive across every phase. A
+            // cloned descriptor would share the flock and prevent release.
+            rustix::fs::flock(&self.file, rustix::fs::FlockOperation::Unlock)?;
+            Ok(())
+        }
+        #[cfg(not(unix))]
+        {
+            anyhow::bail!("durable worker journal locking is unavailable on this platform")
+        }
+    }
+}
+
+struct TaskIdentityObservation {
+    last_task_id: u64,
+    bytes: Option<Vec<u8>>,
+    #[cfg(unix)]
+    identity: Option<(u64, u64)>,
+    // Retaining the old descriptor excludes inode-reuse ABA while its
+    // unpublished successor is being prepared.
+    _file: Option<File>,
+}
+
+impl TaskIdentityObservation {
+    fn read(path: &Path) -> Result<Self> {
+        match open_regular(path, false, false) {
+            Ok(mut file) => {
+                let metadata = file.metadata()?;
+                ensure!(metadata.len() <= 4096, "worker task state byte capacity");
+                let mut bytes = Vec::new();
+                Read::by_ref(&mut file).take(4097).read_to_end(&mut bytes)?;
+                ensure!(bytes.len() <= 4096, "worker task state byte capacity");
+                check_named_file(path, &file)?;
+                let state = serde_json::from_slice::<crate::WorkerState>(&bytes)?;
+                #[cfg(unix)]
+                let identity = {
+                    use std::os::unix::fs::MetadataExt;
+                    Some((metadata.dev(), metadata.ino()))
+                };
+                Ok(Self {
+                    last_task_id: state.last_task_id,
+                    bytes: Some(bytes),
+                    #[cfg(unix)]
+                    identity,
+                    _file: Some(file),
+                })
+            }
+            Err(error)
+                if error
+                    .downcast_ref::<std::io::Error>()
+                    .is_some_and(|io| io.kind() == std::io::ErrorKind::NotFound) =>
+            {
+                Ok(Self {
+                    last_task_id: 1000,
+                    bytes: None,
+                    #[cfg(unix)]
+                    identity: None,
+                    _file: None,
+                })
+            }
+            Err(error) => Err(error),
+        }
+    }
+
+    fn matches(&self, current: &Self) -> bool {
+        if self.bytes != current.bytes {
+            return false;
+        }
+        #[cfg(unix)]
+        {
+            self.identity == current.identity
+        }
+        #[cfg(not(unix))]
+        {
+            // Lock acquisition refuses this platform before observation.
+            self.bytes.is_none() && current.bytes.is_none()
+        }
+    }
+}
+
+struct PreparedTaskIdentity {
+    temporary: std::path::PathBuf,
+    file: File,
+    renamed: bool,
+}
+
+impl PreparedTaskIdentity {
+    fn new<S>(path: &Path, bytes: &[u8], sync_file: &mut S) -> Result<Self>
+    where
+        S: FnMut(&File) -> std::io::Result<()>,
+    {
+        let base = path
+            .file_name()
+            .ok_or_else(|| anyhow!("journal filename required"))?;
+        let mut random = [0_u8; 16];
+        getrandom::fill(&mut random).map_err(|error| anyhow!("snapshot entropy: {error}"))?;
+        let mut temporary_name = std::ffi::OsString::from(".");
+        temporary_name.push(base);
+        temporary_name.push(format!(".{}.tmp", hex::encode(random)));
+        let temporary = parent(path).join(temporary_name);
+        let mut options = OpenOptions::new();
+        options.write(true).create_new(true);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::OpenOptionsExt;
+            options
+                .mode(0o600)
+                .custom_flags(rustix::fs::OFlags::NOFOLLOW.bits() as i32);
+        }
+        // Do not assume ownership or arrange cleanup before O_EXCL succeeds.
+        let file = options.open(&temporary)?;
+        let mut prepared = Self {
+            temporary,
+            file,
+            renamed: false,
+        };
+        prepared.file.write_all(bytes)?;
+        sync_file(&prepared.file)?;
+        check_named_file(&prepared.temporary, &prepared.file)?;
+        Ok(prepared)
+    }
+
+    fn publish(&mut self, path: &Path) -> Result<File> {
+        // Every visible target has synchronized data. An earlier allocator's
+        // directory sync can therefore safely include a later rename.
+        check_named_file(&self.temporary, &self.file)?;
+        fs::rename(&self.temporary, path)?;
+        self.renamed = true;
+        check_named_file(path, &self.file)?;
+        Ok(File::open(parent(path))?)
+    }
+}
+
+impl Drop for PreparedTaskIdentity {
+    fn drop(&mut self) {
+        // A renamed target is never cleanup state, even if its subsequent
+        // named-inode check, directory open or directory sync fails.
+        if !self.renamed && check_named_file(&self.temporary, &self.file).is_ok() {
+            let _ = fs::remove_file(&self.temporary);
+        }
+    }
+}
+
+// Keep the original rename-error regression on the same preparation/commit
+// implementation. The production allocator uses the two-lock-phase path.
+#[cfg(test)]
 fn write_task_identity_snapshot<F>(
     path: &Path,
     bytes: &[u8],
@@ -308,47 +560,35 @@ fn write_task_identity_snapshot<F>(
 where
     F: FnOnce(&File) -> std::io::Result<()>,
 {
-    let base = path
-        .file_name()
-        .ok_or_else(|| anyhow!("journal filename required"))?;
-    let mut random = [0_u8; 16];
-    getrandom::fill(&mut random).map_err(|error| anyhow!("snapshot entropy: {error}"))?;
-    let mut temporary_name = std::ffi::OsString::from(".");
-    temporary_name.push(base);
-    temporary_name.push(format!(".{}.tmp", hex::encode(random)));
-    let temporary = parent(path).join(temporary_name);
-    let mut options = OpenOptions::new();
-    options.write(true).create_new(true);
-    #[cfg(unix)]
+    let mut sync_file = File::sync_all;
+    let mut prepared = PreparedTaskIdentity::new(path, bytes, &mut sync_file)?;
+    let directory = prepared.publish(path)?;
+    drop(guard);
+    sync_directory(&directory).map_err(anyhow::Error::from)
+}
+
+fn advance_task_identity(last_task_id: u64) -> Result<(u64, Vec<u8>)> {
+    #[cfg(worker_task_state_hia)]
     {
-        use std::os::unix::fs::OpenOptionsExt;
-        options
-            .mode(0o600)
-            .custom_flags(rustix::fs::OFlags::NOFOLLOW.bits() as i32);
+        use trnm_worker_task_state_boundary::AdvanceError;
+
+        let advanced = trnm_worker_task_state_boundary::advance(last_task_id)
+            .ok_or_else(|| anyhow!("native worker task state profile unavailable"))?
+            .map_err(|error| match error {
+                AdvanceError::Exhausted => anyhow!("worker task identity exhausted"),
+                AdvanceError::InvalidResponse => anyhow!("invalid native worker task state output"),
+            })?;
+        Ok((advanced.identity(), advanced.json().to_vec()))
     }
-    let mut file = options.open(&temporary)?;
-    let mut renamed = false;
-    let prepared = (|| -> Result<File> {
-        file.write_all(bytes)?;
-        file.sync_all()?;
-        check_named_file(&temporary, &file)?;
-        fs::rename(&temporary, path)?;
-        renamed = true;
-        check_named_file(path, &file)?;
-        Ok(File::open(parent(path))?)
-    })();
-    match prepared {
-        Ok(directory) => {
-            drop(guard);
-            sync_directory(&directory).map_err(anyhow::Error::from)
-        }
-        Err(error) => {
-            // Only an unrenamed temporary path is still ours to clean up.
-            if !renamed {
-                let _ = fs::remove_file(&temporary);
-            }
-            Err(error)
-        }
+    #[cfg(not(worker_task_state_hia))]
+    {
+        let last_task_id = last_task_id
+            .checked_add(1)
+            .ok_or_else(|| anyhow!("worker task identity exhausted"))?;
+        let state = crate::WorkerState { last_task_id };
+        let mut bytes = serde_json::to_vec_pretty(&state)?;
+        bytes.push(b'\n');
+        Ok((last_task_id, bytes))
     }
 }
 
@@ -360,52 +600,41 @@ fn next_task_id_with_directory_sync<F>(path: &Path, sync_directory: F) -> Result
 where
     F: FnOnce(&File) -> std::io::Result<()>,
 {
-    let guard = lock_snapshot(path)?;
-    let state = match open_regular(path, false, false) {
-        Ok(mut file) => {
-            ensure!(
-                file.metadata()?.len() <= 4096,
-                "worker task state byte capacity"
-            );
-            let mut bytes = Vec::new();
-            Read::by_ref(&mut file).take(4097).read_to_end(&mut bytes)?;
-            ensure!(bytes.len() <= 4096, "worker task state byte capacity");
-            check_named_file(path, &file)?;
-            serde_json::from_slice::<crate::WorkerState>(&bytes)?
-        }
-        Err(error)
-            if error
-                .downcast_ref::<std::io::Error>()
-                .is_some_and(|io| io.kind() == std::io::ErrorKind::NotFound) =>
-        {
-            crate::WorkerState { last_task_id: 1000 }
-        }
-        Err(error) => return Err(error),
-    };
-    #[cfg(worker_task_state_hia)]
-    {
-        use trnm_worker_task_state_boundary::AdvanceError;
+    next_task_id_with_syncs(path, File::sync_all, sync_directory)
+}
 
-        let advanced = trnm_worker_task_state_boundary::advance(state.last_task_id)
-            .ok_or_else(|| anyhow!("native worker task state profile unavailable"))?
-            .map_err(|error| match error {
-                AdvanceError::Exhausted => anyhow!("worker task identity exhausted"),
-                AdvanceError::InvalidResponse => anyhow!("invalid native worker task state output"),
-            })?;
-        write_task_identity_snapshot(path, advanced.json(), guard, sync_directory)?;
-        Ok(advanced.identity())
-    }
-    #[cfg(not(worker_task_state_hia))]
-    {
-        let mut state = state;
-        state.last_task_id = state
-            .last_task_id
-            .checked_add(1)
-            .ok_or_else(|| anyhow!("worker task identity exhausted"))?;
-        let mut bytes = serde_json::to_vec_pretty(&state)?;
-        bytes.push(b'\n');
-        write_task_identity_snapshot(path, &bytes, guard, sync_directory)?;
-        Ok(state.last_task_id)
+fn next_task_id_with_syncs<S, F>(path: &Path, mut sync_file: S, sync_directory: F) -> Result<u64>
+where
+    S: FnMut(&File) -> std::io::Result<()>,
+    F: FnOnce(&File) -> std::io::Result<()>,
+{
+    let snapshot_lock = TaskIdentityLock::open(path)?;
+    let mut budget = TaskIdentityWaitBudget::new();
+    snapshot_lock.acquire(&mut budget)?;
+    let mut observed = TaskIdentityObservation::read(path)?;
+    let mut proposed = advance_task_identity(observed.last_task_id)?;
+    snapshot_lock.release()?;
+
+    loop {
+        let mut prepared = PreparedTaskIdentity::new(path, &proposed.1, &mut sync_file)?;
+        snapshot_lock.acquire(&mut budget)?;
+        let recheck_started = std::time::Instant::now();
+        let current = TaskIdentityObservation::read(path)?;
+        if !observed.matches(&current) {
+            let next_proposed = advance_task_identity(current.last_task_id)?;
+            let recheck_elapsed = recheck_started.elapsed();
+            snapshot_lock.release()?;
+            drop(prepared);
+            observed = current;
+            proposed = next_proposed;
+            budget.conflict(recheck_elapsed)?;
+            continue;
+        }
+
+        let directory = prepared.publish(path)?;
+        drop(snapshot_lock);
+        sync_directory(&directory)?;
+        return Ok(proposed.0);
     }
 }
 
@@ -504,5 +733,415 @@ mod task_identity_directory_sync_tests {
             .to_string_lossy()
             .ends_with(".tmp")));
         assert!(lock_snapshot(&path).is_ok());
+    }
+}
+
+#[cfg(all(test, unix))]
+mod task_identity_optimistic_commit_tests {
+    use super::*;
+    use std::cell::Cell;
+    use std::os::unix::fs::MetadataExt;
+    use std::sync::mpsc;
+    use std::time::{Duration, Instant};
+
+    fn assert_no_temporary_files(directory: &Path) {
+        assert!(fs::read_dir(directory).unwrap().all(|entry| !entry
+            .unwrap()
+            .file_name()
+            .to_string_lossy()
+            .ends_with(".tmp")));
+    }
+
+    fn stored_identity(path: &Path) -> u64 {
+        serde_json::from_slice::<crate::WorkerState>(&fs::read(path).unwrap())
+            .unwrap()
+            .last_task_id
+    }
+
+    fn named_identity(path: &Path) -> (u64, u64) {
+        let metadata = fs::symlink_metadata(path).unwrap();
+        (metadata.dev(), metadata.ino())
+    }
+
+    #[test]
+    fn blocked_data_sync_allows_a_later_commit_and_recomputes_the_stale_identity() {
+        let temporary = tempfile::tempdir().unwrap();
+        let path = temporary.path().join("state.json");
+        let first_path = path.clone();
+        let (entered_tx, entered_rx) = mpsc::channel();
+        let (release_tx, release_rx) = mpsc::channel();
+        let (finished_tx, finished_rx) = mpsc::channel();
+        let first = std::thread::spawn(move || {
+            let mut preparations = 0;
+            let result = next_task_id_with_syncs(
+                &first_path,
+                |file| {
+                    preparations += 1;
+                    if preparations == 1 {
+                        entered_tx
+                            .send(())
+                            .map_err(|error| std::io::Error::other(error.to_string()))?;
+                        release_rx
+                            .recv_timeout(Duration::from_secs(10))
+                            .map_err(|error| std::io::Error::other(error.to_string()))?;
+                    }
+                    file.sync_all()
+                },
+                File::sync_all,
+            );
+            let _ = finished_tx.send(result.as_ref().copied().map_err(ToString::to_string));
+            (result, preparations)
+        });
+
+        let entered = entered_rx.recv_timeout(Duration::from_secs(10));
+        let absent_before_second = entered.as_ref().ok().map(|_| {
+            fs::symlink_metadata(&path)
+                .is_err_and(|error| error.kind() == std::io::ErrorKind::NotFound)
+        });
+        let second = entered.as_ref().ok().map(|_| next_task_id(&path));
+        let state_before_release = second.as_ref().and_then(|result| {
+            result.as_ref().ok().map(|_| {
+                fs::read(&path).and_then(|bytes| {
+                    serde_json::from_slice::<crate::WorkerState>(&bytes)
+                        .map(|state| state.last_task_id)
+                        .map_err(std::io::Error::other)
+                })
+            })
+        });
+        let finished_before_release = finished_rx.try_recv();
+
+        // Release and join before any assertion, including when the second
+        // call failed, so a regressed implementation cannot strand this test.
+        let _ = release_tx.send(());
+        let (first_result, preparations) = first.join().expect("first allocator panicked");
+        assert!(entered.is_ok(), "first data-sync point was not reached");
+        assert_eq!(absent_before_second, Some(true));
+        assert!(
+            matches!(finished_before_release, Err(mpsc::TryRecvError::Empty)),
+            "the first allocation returned before its data sync completed"
+        );
+        assert_eq!(
+            second
+                .expect("second allocation was not attempted")
+                .unwrap(),
+            1001
+        );
+        assert_eq!(
+            state_before_release
+                .expect("second allocation did not finish")
+                .unwrap(),
+            1001
+        );
+        assert_eq!(first_result.unwrap(), 1002);
+        assert_eq!(preparations, 2, "the stale candidate must be discarded");
+        assert_eq!(stored_identity(&path), 1002);
+        assert_no_temporary_files(temporary.path());
+        assert_eq!(next_task_id(&path).unwrap(), 1003);
+    }
+
+    #[test]
+    fn failed_data_sync_leaves_absent_or_existing_state_unchanged() {
+        for initialized in [false, true] {
+            let temporary = tempfile::tempdir().unwrap();
+            let path = temporary.path().join("state.json");
+            let expected_next = if initialized {
+                assert_eq!(next_task_id(&path).unwrap(), 1001);
+                1002
+            } else {
+                1001
+            };
+            let before = initialized.then(|| (fs::read(&path).unwrap(), named_identity(&path)));
+            let directory_sync_called = Cell::new(false);
+            let error = next_task_id_with_syncs(
+                &path,
+                |_| Err(std::io::Error::other("injected task-data sync error")),
+                |_| {
+                    directory_sync_called.set(true);
+                    Ok(())
+                },
+            )
+            .unwrap_err();
+            assert_eq!(error.to_string(), "injected task-data sync error");
+            assert!(!directory_sync_called.get());
+            match before {
+                Some((bytes, identity)) => {
+                    assert_eq!(fs::read(&path).unwrap(), bytes);
+                    assert_eq!(named_identity(&path), identity);
+                }
+                None => assert!(fs::symlink_metadata(&path)
+                    .is_err_and(|error| error.kind() == std::io::ErrorKind::NotFound)),
+            }
+            assert_no_temporary_files(temporary.path());
+            assert_eq!(next_task_id(&path).unwrap(), expected_next);
+        }
+    }
+
+    #[test]
+    fn directory_sync_error_retains_the_published_target_and_releases_ownership() {
+        let temporary = tempfile::tempdir().unwrap();
+        let path = temporary.path().join("state.json");
+        let error = next_task_id_with_syncs(&path, File::sync_all, |_| {
+            Err(std::io::Error::other(
+                "injected committed directory-sync error",
+            ))
+        })
+        .unwrap_err();
+        assert_eq!(error.to_string(), "injected committed directory-sync error");
+        assert_eq!(stored_identity(&path), 1001);
+        assert_no_temporary_files(temporary.path());
+        assert_eq!(next_task_id(&path).unwrap(), 1002);
+    }
+
+    #[test]
+    fn replaced_snapshot_lock_inode_is_refused_before_publication() {
+        use std::os::unix::fs::OpenOptionsExt;
+
+        let temporary = tempfile::tempdir().unwrap();
+        let path = temporary.path().join("state.json");
+        assert_eq!(next_task_id(&path).unwrap(), 1001);
+        let before = (fs::read(&path).unwrap(), named_identity(&path));
+        let lock_path = temporary.path().join(".state.json.snapshot.lock");
+        let moved_lock = temporary.path().join("retained-original-lock");
+        let mut replacement = None;
+        let error = next_task_id_with_syncs(
+            &path,
+            |file| {
+                file.sync_all()?;
+                fs::rename(&lock_path, &moved_lock)?;
+                replacement = Some(
+                    OpenOptions::new()
+                        .read(true)
+                        .write(true)
+                        .create_new(true)
+                        .mode(0o600)
+                        .open(&lock_path)?,
+                );
+                Ok(())
+            },
+            File::sync_all,
+        )
+        .unwrap_err();
+        assert_eq!(error.to_string(), "worker journal inode was replaced");
+        assert_eq!(fs::read(&path).unwrap(), before.0);
+        assert_eq!(named_identity(&path), before.1);
+        assert_no_temporary_files(temporary.path());
+        assert!(replacement.as_ref().unwrap().metadata().unwrap().is_file());
+        let original_lock = open_regular(&moved_lock, true, false).unwrap();
+        assert!(
+            try_lock(&original_lock, true).unwrap(),
+            "a rejected commit must release the retained original lock"
+        );
+    }
+
+    #[test]
+    fn state_recheck_requires_exact_bytes_and_the_original_inode() {
+        for replace_inode in [false, true] {
+            let temporary = tempfile::tempdir().unwrap();
+            let path = temporary.path().join("state.json");
+            assert_eq!(next_task_id(&path).unwrap(), 1001);
+            let before = fs::read(&path).unwrap();
+            let before_identity = named_identity(&path);
+            let mut changed = vec![b' '];
+            changed.extend_from_slice(&before);
+            let mut preparations = 0;
+            let mut observed_replacement_identity = None;
+            let result = next_task_id_with_syncs(
+                &path,
+                |file| {
+                    preparations += 1;
+                    file.sync_all()?;
+                    if preparations == 1 {
+                        let guard = lock_snapshot(&path)
+                            .map_err(|error| std::io::Error::other(error.to_string()))?;
+                        if replace_inode {
+                            // Exactly the same complete bytes on a new inode
+                            // must not be mistaken for the observed snapshot.
+                            atomic_write(&path, &before)
+                                .map_err(|error| std::io::Error::other(error.to_string()))?;
+                        } else {
+                            // The same decoded value and inode with different
+                            // complete bytes must also force another proposal.
+                            let mut current = open_regular(&path, true, false)
+                                .map_err(|error| std::io::Error::other(error.to_string()))?;
+                            current.set_len(0)?;
+                            current.seek(SeekFrom::Start(0))?;
+                            current.write_all(&changed)?;
+                            current.sync_all()?;
+                        }
+                        let metadata = fs::symlink_metadata(&path)?;
+                        observed_replacement_identity = Some((metadata.dev(), metadata.ino()));
+                        drop(guard);
+                    }
+                    Ok(())
+                },
+                File::sync_all,
+            );
+            assert_eq!(result.unwrap(), 1002);
+            assert_eq!(preparations, 2);
+            if replace_inode {
+                assert_ne!(observed_replacement_identity.unwrap(), before_identity);
+            } else {
+                assert_eq!(observed_replacement_identity.unwrap(), before_identity);
+            }
+            assert_eq!(stored_identity(&path), 1002);
+            assert_no_temporary_files(temporary.path());
+            assert_eq!(next_task_id(&path).unwrap(), 1003);
+        }
+    }
+
+    #[test]
+    fn prepublication_cleanup_does_not_unlink_a_replacement_temporary() {
+        use std::os::unix::fs::OpenOptionsExt;
+
+        let temporary = tempfile::tempdir().unwrap();
+        let path = temporary.path().join("state.json");
+        let moved = temporary.path().join("retained-original-candidate");
+        let mut substituted_path = None;
+        let error = next_task_id_with_syncs(
+            &path,
+            |_| {
+                let candidate = fs::read_dir(temporary.path())?
+                    .map(|entry| entry.map(|entry| entry.path()))
+                    .collect::<std::io::Result<Vec<_>>>()?
+                    .into_iter()
+                    .find(|candidate| {
+                        candidate
+                            .file_name()
+                            .is_some_and(|name| name.to_string_lossy().ends_with(".tmp"))
+                    })
+                    .ok_or_else(|| std::io::Error::other("candidate path not found"))?;
+                fs::rename(&candidate, &moved)?;
+                let mut unrelated = OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .mode(0o600)
+                    .open(&candidate)?;
+                unrelated.write_all(b"unrelated replacement")?;
+                substituted_path = Some(candidate);
+                Err(std::io::Error::other("injected replaced temporary failure"))
+            },
+            File::sync_all,
+        )
+        .unwrap_err();
+        assert_eq!(error.to_string(), "injected replaced temporary failure");
+        assert!(fs::symlink_metadata(&path)
+            .is_err_and(|error| error.kind() == std::io::ErrorKind::NotFound));
+        assert_eq!(
+            fs::read(substituted_path.unwrap()).unwrap(),
+            b"unrelated replacement"
+        );
+        assert!(moved.is_file());
+        assert!(lock_snapshot(&path).is_ok());
+    }
+
+    #[test]
+    fn one_wait_budget_spans_acquisitions_rechecks_and_every_conflict_retry() {
+        let origin = Instant::now();
+        let elapsed = Cell::new(Duration::ZERO);
+        let attempts = Cell::new(0);
+        let mut budget = TaskIdentityWaitBudget::new();
+        budget
+            .acquire_with(
+                || {
+                    let previous = attempts.get();
+                    attempts.set(previous + 1);
+                    Ok(previous != 0)
+                },
+                || origin + elapsed.get(),
+                |requested| {
+                    assert_eq!(requested, Duration::from_millis(1));
+                    elapsed.set(elapsed.get() + Duration::from_millis(300));
+                },
+            )
+            .unwrap();
+        assert_eq!(budget.remaining, Duration::from_millis(200));
+
+        // Unlocked preparation may be slow. Its elapsed time is not a new
+        // timeout and is not charged as ownership contention.
+        elapsed.set(elapsed.get() + Duration::from_secs(60));
+        attempts.set(0);
+        budget
+            .acquire_with(
+                || {
+                    let previous = attempts.get();
+                    attempts.set(previous + 1);
+                    Ok(previous != 0)
+                },
+                || origin + elapsed.get(),
+                |requested| {
+                    assert_eq!(requested, Duration::from_millis(1));
+                    elapsed.set(elapsed.get() + Duration::from_millis(150));
+                },
+            )
+            .unwrap();
+        assert_eq!(budget.remaining, Duration::from_millis(50));
+
+        let error = budget
+            .conflict_with(
+                Duration::from_millis(49),
+                || origin + elapsed.get(),
+                |requested| elapsed.set(elapsed.get() + requested),
+            )
+            .unwrap_err();
+        assert_eq!(error.to_string(), "worker journal lock deadline");
+        assert!(budget.remaining.is_zero());
+
+        // A held matching current commit keeps the original successful-lock
+        // priority. A new conflict at zero must instead stop before any wait
+        // or another optimistic preparation.
+        budget
+            .acquire_with(|| Ok(true), || origin + elapsed.get(), |_| unreachable!())
+            .unwrap();
+        let called = Cell::new(false);
+        let error = budget
+            .conflict_with(
+                Duration::ZERO,
+                || origin + elapsed.get(),
+                |_| called.set(true),
+            )
+            .unwrap_err();
+        assert_eq!(error.to_string(), "worker journal lock deadline");
+        assert!(!called.get());
+        assert!(budget.remaining.is_zero());
+
+        // Even zero-cost mismatching observations consume the same finite
+        // contention budget. The bound follows the 500 ms / 1 ms policy,
+        // not the number of allocator threads or a special retry count.
+        let mut repeated = TaskIdentityWaitBudget::new();
+        let mut successful_retries = 0;
+        loop {
+            let result = repeated.conflict_with(
+                Duration::ZERO,
+                || origin + elapsed.get(),
+                |requested| elapsed.set(elapsed.get() + requested),
+            );
+            if let Err(error) = result {
+                assert_eq!(error.to_string(), "worker journal lock deadline");
+                break;
+            }
+            successful_retries += 1;
+            assert!(
+                successful_retries < 500,
+                "conflicts unexpectedly replenished the wait budget"
+            );
+        }
+        assert_eq!(successful_retries, 499);
+        assert!(repeated.remaining.is_zero());
+
+        // Nonblocking flock still wins if it succeeds on the final attempt,
+        // even when that syscall itself takes the remaining interval.
+        let mut successful_final = TaskIdentityWaitBudget::new();
+        successful_final.remaining = Duration::from_millis(2);
+        successful_final
+            .acquire_with(
+                || {
+                    elapsed.set(elapsed.get() + Duration::from_millis(3));
+                    Ok(true)
+                },
+                || origin + elapsed.get(),
+                |_| unreachable!(),
+            )
+            .unwrap();
+        assert!(successful_final.remaining.is_zero());
     }
 }

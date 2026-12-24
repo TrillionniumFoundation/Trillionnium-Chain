@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "/usr/bin/bash",
+    "scripts/project-preflight.sh",
+    "--dev"
+  ],
+  "cleanup": [],
+  "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+  "env": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-current-convergence-eof-node-qualification-r1/targets/default",
+    "CARGO_TERM_COLOR": "never",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "HOME": "/home/qian-qi",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TMPDIR": "/home/qian-qi/chain-hia-913b-current-convergence-eof-node-qualification-r1/tmp/default",
+    "TRNM_HIA_RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+  },
+  "label": "original-project-preflight",
+  "launch_error": null,
+  "returncode": 0,
+  "seconds": 0.11503824079409242,
+  "stderr": {
+    "bytes": 0,
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-node-qualification-r1/commands/003-original-project-preflight/stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 180,
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-node-qualification-r1/commands/003-original-project-preflight/stdout.raw",
+    "sha256": "55e771738c734d3b716639c42c2696cfd547e64f1687ddf414a3d76b5d45e7cd"
+  },
+  "timed_out": false
+}

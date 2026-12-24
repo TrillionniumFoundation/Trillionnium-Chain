@@ -1,0 +1,17 @@
+{
+  "args": [
+    "-B",
+    "/home/qian-qi/chain-hia-913b-current-convergence-publication-controls-r1/capture-journal-parent-admission-r6.py",
+    "--inputs",
+    "/home/qian-qi/chain-hia-913b-current-convergence-parent-admission-publication-design-r1/completed-bind-r11-worker-r4-r1/capture-inputs.json",
+    "--inputs-sha256",
+    "5643c8d9a2f24bb764f4a1a2a97bba29c454de1e15c73707e9a07e44d121d8b7",
+    "--output",
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-capture-r6-r11-worker-r4"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+  "executable": "/usr/bin/python3.12",
+  "host": "desktop",
+  "idempotency_key": "chain-913b-p0-actual-capture-node-r11-worker-r4-r6",
+  "timeout_seconds": 43200
+}

@@ -1,0 +1,272 @@
+{
+  "actual_execution_started": false,
+  "base": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "build": {
+    "argv": [
+      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/Cargo.toml",
+      "-p",
+      "trnm-worker-agent",
+      "--target-dir",
+      "/home/qian-qi/chain-hia-913b-current-worker-diagnostic-build-r1/target",
+      "--message-format=json",
+      "--no-run",
+      "--features",
+      "worker-decisions-candidate,worker-task-lock-candidate,worker-task-state-candidate"
+    ],
+    "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium",
+    "environment_recorded": {
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_NET_OFFLINE": "true",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-current-worker-diagnostic-build-r1/target",
+      "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+      "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+      "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+      "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+      "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+      "TMPDIR": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r1/tmp"
+    },
+    "only_argv_change": "--target-dir value",
+    "only_recorded_environment_change": "CARGO_TARGET_DIR",
+    "ordinary_tests_executed": false,
+    "selected_profiles": {
+      "TRNM_WORKER_ACK_APPEND_PROFILE": "selfhost",
+      "TRNM_WORKER_DECISIONS_PROFILE": "selfhost",
+      "TRNM_WORKER_INGRESS_FLUSH_UPDATE_PROFILE": "selfhost",
+      "TRNM_WORKER_LOG_APPEND_PROFILE": "selfhost",
+      "TRNM_WORKER_TASK_LOCK_PROFILE": "selfhost"
+    },
+    "temporary_directory": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r1/tmp",
+    "timeout_seconds": 900
+  },
+  "guards": [
+    "Same final 3919 bytes and physical modes before/after",
+    "Original raw Git index/HEAD/config/status and seven protected worktrees unchanged",
+    "Original task serial lock held for each actual phase",
+    "Original cancelled job remains quiescent",
+    "Cargo stdout/stderr and complete compiler-artifact/build-script JSON preserved",
+    "New selected unit event compared with original features/target/profile; output path deliberately new",
+    "Exactly one later original case; no 27-suite retry; no passing qualification claimed"
+  ],
+  "new_elf_identity_will_be_reported_independently": true,
+  "node_research_or_other_packages_added": false,
+  "original_500ms_and_1ms_and_8threads_not_modified": true,
+  "original_build_command": {
+    "identity": {
+      "bytes": 2654,
+      "sha256": "4bc057b1efc485ea0af49807c61af5c91976602a9189a1d6c604ee9706a40e20"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-cancelled-observation-r1/commands/089-all-current-tests-build/command.json"
+  },
+  "original_build_stdout": {
+    "identity": {
+      "bytes": 90536,
+      "sha256": "01a1c1ee5c6be5913813ec7f8fbacd9f8c82c30101af87ae735163766a173e3b"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-cancelled-observation-r1/commands/089-all-current-tests-build/stdout.raw"
+  },
+  "original_elf_recreated_or_recovered_claimed": false,
+  "original_image_availability": {
+    "identity": {
+      "bytes": 40842,
+      "sha256": "4a5a2c1c0d897d22589fa410786efad5f745ccdbdb596b6d4f70e86e2a946fb2"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-worker-original-image-availability-r1/result.json"
+  },
+  "original_run_command": {
+    "identity": {
+      "bytes": 1600,
+      "sha256": "0ee14a79711a06986ae76ff94b8c2ea6e023b15003810434c567a018336657ed"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-cancelled-observation-r1/commands/091-all-current-trnm-worker-agent-run/command.json"
+  },
+  "output": "/home/qian-qi/chain-hia-913b-current-worker-diagnostic-build-r1",
+  "prior_cancelled_observation": {
+    "identity": {
+      "bytes": 616793,
+      "sha256": "6a2467470b9118a98960001a7c4451085816fef793673fe68b889985e0b347f0"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-cancelled-observation-r1/result.json"
+  },
+  "prior_trace_guard_failure": {
+    "identity": {
+      "bytes": 1688,
+      "sha256": "7ea5efe7aba9f902706cc89d96ce2c510cdef59a67fc172cab5e88259da8f3bc"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-worker-lock-trace-diagnostic-r1/result.json"
+  },
+  "schema": "trnm.remote808.fresh-worker-diagnostic-build-plan.v1",
+  "source_count": 3919,
+  "source_manifest": {
+    "identity": {
+      "bytes": 3215034,
+      "sha256": "f15f781a359c4e3113e382f86a93abb668a9b6bad74b242077be41519df6d997"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-native-format-rebind-r1/source-manifest.json"
+  },
+  "source_physical_modes_required": true,
+  "status": "PREPARED_NOT_EXECUTED",
+  "target": "/home/qian-qi/chain-hia-913b-current-worker-diagnostic-build-r1/target",
+  "test_proposal": {
+    "artifact_identity": null,
+    "artifact_path": null,
+    "artifact_source": "new actual Cargo compiler-artifact event: target.name=trnm-worker-agent, profile.test=true, executable inside fresh target",
+    "exact_case": "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen",
+    "exact_case_executions": 1,
+    "original_flags": [
+      "--test-threads=1",
+      "--format=pretty",
+      "--show-output"
+    ],
+    "output": "/home/qian-qi/chain-hia-913b-current-worker-lock-trace-diagnostic-r2",
+    "recorded_runtime_environment": {
+      "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+      "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+      "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+      "PATH": "/usr/bin:/bin",
+      "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "TMPDIR": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r1/tmp"
+    },
+    "requires_explicit_short_timing_silence_before_launch": true,
+    "strace_syscalls": [
+      "flock",
+      "open",
+      "openat",
+      "openat2",
+      "write",
+      "writev",
+      "pwrite64",
+      "fsync",
+      "fdatasync",
+      "rename",
+      "renameat",
+      "renameat2",
+      "close",
+      "clock_gettime",
+      "clock_nanosleep",
+      "nanosleep",
+      "futex"
+    ],
+    "timeout_seconds": 900
+  },
+  "toolchain_version_probes": [
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "-Vv"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+      "environment_recorded": {
+        "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+        "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+      },
+      "original_command": {
+        "identity": {
+          "bytes": 1404,
+          "sha256": "065c8936b6ebd9d0caa209034c8b3ea0bedd6266b261c88e9364f0d1cd0a38e4"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-cancelled-observation-r1/commands/001-rust-toolchain/command.json"
+      },
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-cancelled-observation-r1/commands/001-rust-toolchain/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 196,
+          "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-cancelled-observation-r1/commands/001-rust-toolchain/stdout.raw"
+      },
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--print",
+        "sysroot"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+      "environment_recorded": {
+        "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+        "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+      },
+      "original_command": {
+        "identity": {
+          "bytes": 1422,
+          "sha256": "2556640fd05adbf7fa0c0a90d063d42fa0366b41764632bf0b840538cc7c2589"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-cancelled-observation-r1/commands/002-rust-toolchain/command.json"
+      },
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-cancelled-observation-r1/commands/002-rust-toolchain/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 65,
+          "sha256": "1487047a34753d4eafa78aa97693d98ab5ea8d9e428839bfbf10dc9f40926223"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-cancelled-observation-r1/commands/002-rust-toolchain/stdout.raw"
+      },
+      "timeout_seconds": 10
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+      "environment_recorded": {
+        "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+        "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+      },
+      "original_command": {
+        "identity": {
+          "bytes": 1409,
+          "sha256": "3295727e149a3514d96fdc1a6c1915d44ad2d0dbe17227999ee49e0ed4ef4dab"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-cancelled-observation-r1/commands/003-rust-toolchain/command.json"
+      },
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-cancelled-observation-r1/commands/003-rust-toolchain/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 36,
+          "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-cancelled-observation-r1/commands/003-rust-toolchain/stdout.raw"
+      },
+      "timeout_seconds": 10
+    }
+  ],
+  "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222"
+}

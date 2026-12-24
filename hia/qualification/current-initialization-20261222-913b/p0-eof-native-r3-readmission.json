@@ -1,0 +1,39 @@
+{
+  "all_six_steps_required": true,
+  "clock_verifier_modified": false,
+  "configuration": {
+    "identity": {
+      "bytes": 11339,
+      "sha256": "add769ccc3400543d3eb510a8d20131d9038cee6c48366fc6abcd4d39d4736b6"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/native-inputs-r3/config.json"
+  },
+  "failed_execution": {
+    "identity": {
+      "bytes": 27892,
+      "sha256": "1241b8f68d92323f88988fa3edb4470678977fe0db4235e886400ae5bc0d9f47"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-native-r2/result.json"
+  },
+  "full_source_union_verified": true,
+  "original_clock_namespace_retained": true,
+  "original_clock_verifier": {
+    "identity": {
+      "bytes": 11537,
+      "sha256": "9b463bf590cdea52c1909b8e471ec8af45294590e4667b255aef0008945f65f7"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-clock-owner-projection-design-r1/clock_owner_rebinding.py"
+  },
+  "prior_native_prefix_reused": false,
+  "product_executed": false,
+  "publication_written": false,
+  "schema": "trnm.remote808.eof-native-no-write-retry.v1",
+  "source_generation": {
+    "identity": {
+      "bytes": 1130322,
+      "sha256": "018584851a09114ec596ed8aad0ab83882d3d65568793f4164c871f6fc58dcd1"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-r1/result.json"
+  },
+  "status": "SOURCE_RECHECKED_NOT_EXECUTED"
+}

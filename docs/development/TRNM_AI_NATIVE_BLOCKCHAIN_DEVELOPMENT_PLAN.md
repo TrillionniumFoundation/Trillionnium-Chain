@@ -21407,3 +21407,19 @@ Node 独立验证已执行 8,949 次 Direct 与 8,951 次 Selfhost 调用，以�
 当前清单记录 1,115 个 HIA 源文件、558 个内核单元和 257 个基础单元；26 个旧包全部保留，退役数仍为零。system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research 和 retirement 九项全局门槛继续开放。下一项具体消费者是 Worker shell 程序分类；Node 的 marker 打开、元数据验证及 owner lock 生命周期仍需继续迁移。本批不改变默认激活和整栈删除条件。
 
 实现及真实执行证据见 [Worker 格式入口](../../hia/qualification/worker-audit-format-20261223-c9ac/README.md)、[Node 目录同步](../../hia/qualification/node-directory-sync-20261223-c9ac/README.md) 和 [仓库集成检查](../../hia/qualification/chain-native-integration-20261223-c9ac/README.md)。
+
+## 2026-12-22（America/New_York）：普通 Node 初始化多入口与当前 Worker 配置合流
+
+本轮以实际提交 `8089632b9307882fdade69e20d951bcdcf6d3d15` 为合流基线，把普通 Node 初始化的 marker、路径、守卫和 schema 四个 HIA 入口接入已包含目录同步的当前源码。marker 入口保留原打开标志、描述符元数据观察和先关闭再比较上下文的顺序；路径入口消费一次原始 `symlink_metadata` 观察，传播原始拥有所有权的 I/O 错误；守卫入口检查原始 worker 数量、目录种类、目录项原始字节和完整 device/inode；schema 入口消费原始 SQLite 观察及全部排序后的键值字节。默认路径、原错误标签和已有初始化进程切点继续作为实际消费者对照。
+
+原五成员初始化归档增加四个纯 HIA 成员，形成九成员初始化归档；目录同步保持独立两成员归档。当前发布器在同一实际工作区执行两个真实 builder，绑定同一份完整源码字节清单，读取每个实际对象、归档和生成记录。六个生成文件不进入自己的来源清单。所有六个文件先完成验证和临时文件读回，再逐个替换；失败时保留已替换文件及实际状态，不把六次替换描述为一次原子事务。编译、安装和实际 Node 执行分别记录。
+
+合流投影完整重建实际远端五个 Git blob 和此前准备版本的完整字节，仅用于原有测试、库边界及增量注册的来源比对。编译器和 Cargo 始终读取实际合流源码。旧 Node19 接受记录继续为 null；新的真实父提交是上述 `8089632`，不制造未发生的历史验收。增量注册按当前基础单元的所有权追加测试和调用者，保留已合入的目录同步、Worker 审计格式与注册位置修正。
+
+Node 验收入口保留两种配置、每种四项原单元测试及一项原进程切点集成测试、六个实际 Cargo ELF 及六份捕获副本、八次跨配置和后端的 CLI 调用，以及原严格 Clippy 和格式检查；完整命令清单为 44 项。九成员初始化归档和两成员目录归档分别在实际 ELF 的只读可执行加载段核对完整机器代码及实际重定位目标。原初始化负向检查与新增目录归档负向检查分别记录，默认 ELF 必须拒绝携带所选原生入口。
+
+Worker 当前配置入口消费该真实远端提交的 v16 审计格式基线，保留九种配置及每种三个完整测试套件。九个普通可执行文件与 27 个套件 ELF 共 36 个最终实际文件分别绑定源码和角色。新增父基线读取核对实际 Git、原始报告和原始字节；十次模拟 ABI 调用单独记录。既有配置拒绝、ELF 检查、ACK 时钟边界、原测试线程和原超时继续生效。
+
+实际合流按 Worker 四类发布、当前 decisions/clock 发布、Node 九加二发布的顺序生成，然后冻结完整源码和物理权限，再串行执行两组实际消费者验证。先前 Worker 的失败、取消和缺少最终报告的运行按原观察保留；先前 Node 的成功及各有限静态、纯函数和原生测试保留各自范围，后续合流结果不重标旧报告。实现入口见 [Node 当前验收](../../hia/platform/node_initialization_current_v1/QUALIFICATION.md)、[Node 双归档发布](../../hia/platform/node_initialization_current_v1/PUBLICATION.md) 和 [Worker 当前合流入口](../../hia/platform/worker_profiles_current_v1/qualify_remote_v16.py)。
+
+本批验收范围是上述普通消费者的具体迁移和来源合流。全局 system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 仍需各自的完整证据。继续开发目标是 Worker shell 程序分类，以及 Node marker 打开、元数据获取和 owner lock 生命周期。完整重写、默认生产激活和旧包退役需各自完成条件。

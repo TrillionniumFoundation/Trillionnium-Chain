@@ -1,0 +1,3627 @@
+{
+  "actual_image_identities": {
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/four-combined/debug/deps/flush_bounded_runtime-b3ffd51d9cd60a79": {
+      "bytes": 1318568,
+      "sha256": "974f6f7a57a2193194c0bf59b1caf55e4960660a80d27e063495b1f4f945f70c"
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/four-combined/debug/deps/private_submit_stdio-92cc9d36cb657601": {
+      "bytes": 1636504,
+      "sha256": "48184cefad4ef65e27a2bae477b4d6cdf6addbf16d1c83e46a01aa1d23dedba5"
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/four-combined/debug/deps/trnm_worker_agent-adb16482ed28452d": {
+      "bytes": 7469480,
+      "sha256": "2de01dfd411055ee8538df63adaff97fa38c6a85ebd8cdbbde6f921b9b1caf99"
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/four-combined/debug/trnm-worker-agent": {
+      "bytes": 6068760,
+      "sha256": "f7ce9df507bf9a88d5df0e6e9349ac3145cf1c53dc5bd3cc744d9c71fb0ab79c"
+    }
+  },
+  "actual_test_paths": {
+    "flush_bounded_runtime": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/four-combined/debug/deps/flush_bounded_runtime-b3ffd51d9cd60a79",
+    "private_submit_stdio": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/four-combined/debug/deps/private_submit_stdio-92cc9d36cb657601",
+    "trnm-worker-agent": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/four-combined/debug/deps/trnm_worker_agent-adb16482ed28452d"
+  },
+  "actual_worker_path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/four-combined/debug/trnm-worker-agent",
+  "build_scripts": [
+    {
+      "identity": {
+        "bytes": 1086144,
+        "sha256": "2a71c619a3101d0809796efa60ead3220d928e9e267367a95492ca397c06786f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/four-combined/debug/build/trnm-worker-task-state-boundary-1742eac94573712f/build-script-build"
+    }
+  ],
+  "cargo_test_worker": {
+    "current_profile_load_regions": [
+      {
+        "address": 4206592,
+        "bytes": 16384,
+        "file_offset": 4194304,
+        "identity": {
+          "bytes": 16384,
+          "sha256": "99cbc84dc08a15f74f0bc88dc997acc536d467d3b5f0c23515b9b63911fc3feb"
+        },
+        "region": ".wtl_lock_rx",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 16384,
+        "segment_file_offset": 4194304,
+        "segment_flags": 5,
+        "segment_header_offset": 512,
+        "segment_index": 8
+      },
+      {
+        "address": 4222976,
+        "bytes": 4096,
+        "file_offset": 4210688,
+        "identity": {
+          "bytes": 4096,
+          "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+        },
+        "region": ".wtl_lock_rw",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 4096,
+        "segment_file_offset": 4210688,
+        "segment_flags": 6,
+        "segment_header_offset": 568,
+        "segment_index": 9
+      },
+      {
+        "address": 2286528,
+        "bytes": 27697,
+        "file_offset": 2282432,
+        "identity": {
+          "bytes": 27697,
+          "sha256": "75d003f7a0236e023fda02cd72a40f9f816c2112a2f8f1e870ea9dfdacfa0f08"
+        },
+        "region": "task-lock-path",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3013344,
+        "segment_file_offset": 992064,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2286017,
+        "bytes": 511,
+        "file_offset": 2281921,
+        "identity": {
+          "bytes": 511,
+          "sha256": "7015ab60e0d53af4a8e7e953a8366074a374c5d61e4015c3fb8c767e10319fd1"
+        },
+        "region": "task-lock-adapter",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3013344,
+        "segment_file_offset": 992064,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 4153344,
+        "bytes": 49152,
+        "file_offset": 4141056,
+        "identity": {
+          "bytes": 49152,
+          "sha256": "d9dab1692594e1f09b7a6fefdea362dff59f9afae253ee7a9458e4bb535bf8d6"
+        },
+        "region": ".wja_read_rx",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 49152,
+        "segment_file_offset": 4141056,
+        "segment_flags": 5,
+        "segment_header_offset": 400,
+        "segment_index": 6
+      },
+      {
+        "address": 4202496,
+        "bytes": 4096,
+        "file_offset": 4190208,
+        "identity": {
+          "bytes": 4096,
+          "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+        },
+        "region": ".wja_read_rw",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 4096,
+        "segment_file_offset": 4190208,
+        "segment_flags": 6,
+        "segment_header_offset": 456,
+        "segment_index": 7
+      },
+      {
+        "address": 2398635,
+        "bytes": 1397,
+        "file_offset": 2394539,
+        "identity": {
+          "bytes": 1397,
+          "sha256": "db22dcd0b01169814d4df7ce09504007981376fc7d72ccbe61b302c311c1c2e0"
+        },
+        "region": "ack/ack-adapter.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3013344,
+        "segment_file_offset": 992064,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2400032,
+        "bytes": 2681,
+        "file_offset": 2395936,
+        "identity": {
+          "bytes": 2681,
+          "sha256": "5f635c209a49c0ecd002d2eeed6867884cb99e5b4c4c6ee30f92c680b52bd8ef"
+        },
+        "region": "ack/append-shared.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3013344,
+        "segment_file_offset": 992064,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2402720,
+        "bytes": 153659,
+        "file_offset": 2398624,
+        "identity": {
+          "bytes": 153659,
+          "sha256": "c6e52fb08f8ccfd8fd64b0db72acabe9f8985ec506d43d4b13292aad261a84f7"
+        },
+        "region": "ack/append-policy.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3013344,
+        "segment_file_offset": 992064,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2556384,
+        "bytes": 65234,
+        "file_offset": 2552288,
+        "identity": {
+          "bytes": 65234,
+          "sha256": "8e41082b973e2a11625a5f775938d6f6d38e8024a80484caadef310fa7ef5b4a"
+        },
+        "region": "ack/ack-encoder.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3013344,
+        "segment_file_offset": 992064,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2621618,
+        "bytes": 228,
+        "file_offset": 2617522,
+        "identity": {
+          "bytes": 228,
+          "sha256": "354904815f3e957ae501004988b92c0669e9023555eed6e19f933042ed556df2"
+        },
+        "region": "ack/clock-adapter.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3013344,
+        "segment_file_offset": 992064,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2621856,
+        "bytes": 6709,
+        "file_offset": 2617760,
+        "identity": {
+          "bytes": 6709,
+          "sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+        },
+        "region": "ack/clock-millis.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3013344,
+        "segment_file_offset": 992064,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2314225,
+        "bytes": 1357,
+        "file_offset": 2310129,
+        "identity": {
+          "bytes": 1357,
+          "sha256": "ea29e2b2ff0c4753bf16e291f824a575e455af1dcff16a718d75c58fbabb85e1"
+        },
+        "region": "log/log-adapter.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3013344,
+        "segment_file_offset": 992064,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2315584,
+        "bytes": 83051,
+        "file_offset": 2311488,
+        "identity": {
+          "bytes": 83051,
+          "sha256": "4df0fe387e98b44b58962f5c0bd8832e891f53bde4ff661760851c788b518980"
+        },
+        "region": "log/log-encoder.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3013344,
+        "segment_file_offset": 992064,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2628576,
+        "bytes": 117106,
+        "file_offset": 2624480,
+        "identity": {
+          "bytes": 117106,
+          "sha256": "16c077c1b23793652ba26bcffc29d8b2bb1348bf43a21f3214771f6f20a08b54"
+        },
+        "region": "ingress",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3013344,
+        "segment_file_offset": 992064,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      }
+    ],
+    "decisions": {
+      "all_unselected_decision_entries_absent": true,
+      "artifact": {
+        "bytes": 6068760,
+        "sha256": "f7ce9df507bf9a88d5df0e6e9349ac3145cf1c53dc5bd3cc744d9c71fb0ab79c"
+      },
+      "artifact_role": "ordinary",
+      "clock": {
+        "calls": [
+          {
+            "call_address": 2621689,
+            "got_address": 4144224,
+            "plt_address": 4009488,
+            "relocation_type": 7,
+            "symbol": "clock_gettime"
+          },
+          {
+            "call_address": 2621749,
+            "symbol": "wnow_millis_hia",
+            "target_address": 2621856
+          },
+          {
+            "call_address": 2621793,
+            "got_address": 4144216,
+            "plt_address": 4009472,
+            "relocation_type": 7,
+            "symbol": "__errno_location"
+          }
+        ],
+        "full_genuine_conversion_text": true,
+        "objects": [
+          {
+            "code": {
+              "bytes": 228,
+              "sha256": "8293828098d87b4cb766fb1123929b26e18901b7109bfd2ab8c890c893365dd1"
+            },
+            "complete_native_object": true,
+            "load_segment": {
+              "address": 996160,
+              "file_bytes": 3013344,
+              "file_offset": 992064,
+              "flags": "R-X",
+              "memory_bytes": 3013344
+            },
+            "relocation_slots": [
+              {
+                "addend": -4,
+                "offset": 72,
+                "symbol": "clock_gettime",
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 132,
+                "symbol": "wnow_millis_hia",
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 176,
+                "symbol": "__errno_location",
+                "type": 4
+              }
+            ],
+            "role": "clock_platform",
+            "symbol": "trnm_worker_now_ms_v1",
+            "text_address": 2621618
+          },
+          {
+            "code": {
+              "bytes": 6709,
+              "sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+            },
+            "complete_native_object": true,
+            "load_segment": {
+              "address": 996160,
+              "file_bytes": 3013344,
+              "file_offset": 992064,
+              "flags": "R-X",
+              "memory_bytes": 3013344
+            },
+            "relocation_slots": [],
+            "role": "clock_millis",
+            "symbol": "wnow_millis_hia",
+            "text_address": 2621856
+          }
+        ],
+        "undeclared_instruction_changes": false
+      },
+      "clock_owner": "ack_append",
+      "objects": [],
+      "required_symbols": [
+        "trnm_worker_ack_flush_verdict_hia_v1",
+        "trnm_worker_adapter_attempt_transition_hia_v1",
+        "trnm_worker_adapter_error_truncate_hia_v2",
+        "trnm_worker_adapter_retry_config_hia_v2",
+        "trnm_worker_adapter_terminal_strip_hia_v1",
+        "trnm_worker_assigned_eligibility_hia_v1",
+        "trnm_worker_audit_cell_fragment_hia_v1",
+        "trnm_worker_audit_display_labels_hia_v1",
+        "trnm_worker_audit_index_group_wig2_hia_v1",
+        "trnm_worker_audit_index_validate_hia_v1",
+        "trnm_worker_audit_index_wire_hia_v1",
+        "trnm_worker_audit_index_wire_measure_hia_v1",
+        "trnm_worker_audit_jsonl_line_hia_v1",
+        "trnm_worker_audit_jsonl_line_measure_hia_v1",
+        "trnm_worker_audit_lookup_hia_v1",
+        "trnm_worker_audit_path_format_hia_v1",
+        "trnm_worker_audit_provenance_hia_v1",
+        "trnm_worker_audit_query_layout_hia_v1",
+        "trnm_worker_audit_query_layout_measure_hia_v1",
+        "trnm_worker_audit_query_offsets_hia_v1",
+        "trnm_worker_audit_query_row_hia_v1",
+        "trnm_worker_audit_query_row_measure_hia_v1",
+        "trnm_worker_audit_reputation_fragment_hia_v1",
+        "trnm_worker_audit_reputation_hia_v1",
+        "trnm_worker_audit_select_hia_v1",
+        "trnm_worker_audit_table_tokens_hia_v1",
+        "trnm_worker_llm_attempt_transition_hia_v1",
+        "trnm_worker_model_output_hia_v1",
+        "trnm_worker_workflow_templates_hia_v1"
+      ],
+      "selected": false,
+      "shared_clock_objects": {
+        "clock-adapter.o": {
+          "identity": {
+            "bytes": 1368,
+            "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f"
+          },
+          "paths": [
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/ack_append/objects/clock-adapter.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/log_append/ack/objects/clock-adapter.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/adapter.o"
+          ]
+        },
+        "clock-millis.o": {
+          "identity": {
+            "bytes": 7304,
+            "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af"
+          },
+          "paths": [
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/ack_append/objects/clock-millis.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/log_append/ack/objects/clock-millis.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/conversion-renamed.o"
+          ]
+        }
+      }
+    },
+    "ingress": {
+      "artifact": {
+        "bytes": 6068760,
+        "sha256": "f7ce9df507bf9a88d5df0e6e9349ac3145cf1c53dc5bd3cc744d9c71fb0ab79c"
+      },
+      "complete_native_objects": 1,
+      "text": {
+        "code": {
+          "bytes": 117106,
+          "sha256": "16c077c1b23793652ba26bcffc29d8b2bb1348bf43a21f3214771f6f20a08b54"
+        },
+        "complete_native_object": true,
+        "object_imports": [],
+        "object_relocations": 0,
+        "symbol": "trnm_worker_ingress_flush_update_hia_v1",
+        "text_address": 2628576
+      }
+    },
+    "journal": {
+      "ack": {
+        "append_projection": {
+          "address": 2400032,
+          "all_retained_bytes_read_back": true,
+          "linked_text": {
+            "bytes": 2681,
+            "sha256": "5f635c209a49c0ecd002d2eeed6867884cb99e5b4c4c6ee30f92c680b52bd8ef"
+          },
+          "resolved_relocations": [
+            {
+              "addend": -4,
+              "offset": 218,
+              "relative": 2466,
+              "symbol": "f0",
+              "target_address": 2402720,
+              "type": 4
+            },
+            {
+              "addend": 42724,
+              "offset": 432,
+              "relative": 1795604,
+              "symbol": "wja_reader_image",
+              "target_address": 4153344,
+              "type": 2
+            },
+            {
+              "addend": 44260,
+              "offset": 456,
+              "relative": 1797116,
+              "symbol": "wja_reader_image",
+              "target_address": 4153344,
+              "type": 2
+            },
+            {
+              "addend": 45028,
+              "offset": 475,
+              "relative": 1797865,
+              "symbol": "wja_reader_image",
+              "target_address": 4153344,
+              "type": 2
+            },
+            {
+              "addend": 3044,
+              "offset": 507,
+              "relative": 1755849,
+              "symbol": "wja_reader_image",
+              "target_address": 4153344,
+              "type": 2
+            },
+            {
+              "addend": 5092,
+              "offset": 585,
+              "relative": 1757819,
+              "symbol": "wja_reader_image",
+              "target_address": 4153344,
+              "type": 2
+            },
+            {
+              "addend": -4,
+              "offset": 721,
+              "relative": 1963,
+              "symbol": "f0",
+              "target_address": 2402720,
+              "type": 4
+            },
+            {
+              "addend": 45028,
+              "offset": 942,
+              "relative": 1797398,
+              "symbol": "wja_reader_image",
+              "target_address": 4153344,
+              "type": 2
+            },
+            {
+              "addend": 5860,
+              "offset": 1174,
+              "relative": 1757998,
+              "symbol": "wja_reader_image",
+              "target_address": 4153344,
+              "type": 2
+            },
+            {
+              "addend": 46052,
+              "offset": 1213,
+              "relative": 1798151,
+              "symbol": "wja_reader_image",
+              "target_address": 4153344,
+              "type": 2
+            },
+            {
+              "addend": 47588,
+              "offset": 1559,
+              "relative": 1799341,
+              "symbol": "wja_reader_image",
+              "target_address": 4153344,
+              "type": 2
+            },
+            {
+              "addend": 49148,
+              "offset": 2488,
+              "relative": 1799972,
+              "symbol": "wja_reader_image",
+              "target_address": 4153344,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2548,
+              "relative": 1799911,
+              "symbol": "wja_reader_image",
+              "target_address": 4153344,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2562,
+              "relative": 1799897,
+              "symbol": "wja_reader_image",
+              "target_address": 4153344,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2599,
+              "relative": 1799860,
+              "symbol": "wja_reader_image",
+              "target_address": 4153344,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2608,
+              "relative": 1799851,
+              "symbol": "wja_reader_image",
+              "target_address": 4153344,
+              "type": 2
+            }
+          ],
+          "status": "PASS"
+        },
+        "artifact": {
+          "bytes": 6068760,
+          "sha256": "f7ce9df507bf9a88d5df0e6e9349ac3145cf1c53dc5bd3cc744d9c71fb0ab79c"
+        },
+        "executable_stack": false,
+        "immediate_binding": true,
+        "needed": [
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "reader_image_exact": true,
+        "relro": true,
+        "rwx": false,
+        "single_embedded_reader_cache": true,
+        "text": {
+          "ack-adapter.o": {
+            "all_bytes_read_back": true,
+            "relocations": [
+              {
+                "addend": -4,
+                "offset": 186,
+                "relative": 222793,
+                "symbol": "trnm_worker_now_ms_v1",
+                "target_address": 2621618,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 420,
+                "relative": 157325,
+                "symbol": "wjaa_encode_hia",
+                "target_address": 2556384,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 502,
+                "relative": 891,
+                "symbol": "trnm_worker_journal_append_v1",
+                "target_address": 2400032,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 1049,
+                "relative": 221930,
+                "symbol": "trnm_worker_now_ms_v1",
+                "target_address": 2621618,
+                "type": 4
+              }
+            ],
+            "text_bytes": 1397,
+            "text_sha256": "db22dcd0b01169814d4df7ce09504007981376fc7d72ccbe61b302c311c1c2e0"
+          },
+          "ack-encoder.o": {
+            "all_bytes_read_back": true,
+            "relocations": [],
+            "text_bytes": 65234,
+            "text_sha256": "8e41082b973e2a11625a5f775938d6f6d38e8024a80484caadef310fa7ef5b4a"
+          },
+          "append-policy.o": {
+            "all_bytes_read_back": true,
+            "relocations": [],
+            "text_bytes": 153659,
+            "text_sha256": "c6e52fb08f8ccfd8fd64b0db72acabe9f8985ec506d43d4b13292aad261a84f7"
+          },
+          "append-shared.o": {
+            "all_bytes_read_back": true,
+            "relocations": [
+              {
+                "addend": -4,
+                "offset": 218,
+                "relative": 2466,
+                "symbol": "f0",
+                "target_address": 2402720,
+                "type": 4
+              },
+              {
+                "addend": 42724,
+                "offset": 432,
+                "relative": 1795604,
+                "symbol": "wja_reader_image",
+                "target_address": 4153344,
+                "type": 2
+              },
+              {
+                "addend": 44260,
+                "offset": 456,
+                "relative": 1797116,
+                "symbol": "wja_reader_image",
+                "target_address": 4153344,
+                "type": 2
+              },
+              {
+                "addend": 45028,
+                "offset": 475,
+                "relative": 1797865,
+                "symbol": "wja_reader_image",
+                "target_address": 4153344,
+                "type": 2
+              },
+              {
+                "addend": 3044,
+                "offset": 507,
+                "relative": 1755849,
+                "symbol": "wja_reader_image",
+                "target_address": 4153344,
+                "type": 2
+              },
+              {
+                "addend": 5092,
+                "offset": 585,
+                "relative": 1757819,
+                "symbol": "wja_reader_image",
+                "target_address": 4153344,
+                "type": 2
+              },
+              {
+                "addend": -4,
+                "offset": 721,
+                "relative": 1963,
+                "symbol": "f0",
+                "target_address": 2402720,
+                "type": 4
+              },
+              {
+                "addend": 45028,
+                "offset": 942,
+                "relative": 1797398,
+                "symbol": "wja_reader_image",
+                "target_address": 4153344,
+                "type": 2
+              },
+              {
+                "addend": 5860,
+                "offset": 1174,
+                "relative": 1757998,
+                "symbol": "wja_reader_image",
+                "target_address": 4153344,
+                "type": 2
+              },
+              {
+                "addend": 46052,
+                "offset": 1213,
+                "relative": 1798151,
+                "symbol": "wja_reader_image",
+                "target_address": 4153344,
+                "type": 2
+              },
+              {
+                "addend": 47588,
+                "offset": 1559,
+                "relative": 1799341,
+                "symbol": "wja_reader_image",
+                "target_address": 4153344,
+                "type": 2
+              },
+              {
+                "addend": 49148,
+                "offset": 2488,
+                "relative": 1799972,
+                "symbol": "wja_reader_image",
+                "target_address": 4153344,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2548,
+                "relative": 1799911,
+                "symbol": "wja_reader_image",
+                "target_address": 4153344,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2562,
+                "relative": 1799897,
+                "symbol": "wja_reader_image",
+                "target_address": 4153344,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2599,
+                "relative": 1799860,
+                "symbol": "wja_reader_image",
+                "target_address": 4153344,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2608,
+                "relative": 1799851,
+                "symbol": "wja_reader_image",
+                "target_address": 4153344,
+                "type": 2
+              }
+            ],
+            "text_bytes": 2681,
+            "text_sha256": "5f635c209a49c0ecd002d2eeed6867884cb99e5b4c4c6ee30f92c680b52bd8ef"
+          },
+          "clock-adapter.o": {
+            "all_bytes_read_back": true,
+            "relocations": [
+              {
+                "addend": -4,
+                "offset": 72,
+                "relative": 1387794,
+                "symbol": "clock_gettime",
+                "target_address": 4009488,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 132,
+                "relative": 102,
+                "symbol": "wnow_millis_hia",
+                "target_address": 2621856,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 176,
+                "relative": 1387674,
+                "symbol": "__errno_location",
+                "target_address": 4009472,
+                "type": 4
+              }
+            ],
+            "text_bytes": 228,
+            "text_sha256": "354904815f3e957ae501004988b92c0669e9023555eed6e19f933042ed556df2"
+          },
+          "clock-millis.o": {
+            "all_bytes_read_back": true,
+            "relocations": [],
+            "text_bytes": 6709,
+            "text_sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+          }
+        }
+      },
+      "caller_supplied_timestamp": true,
+      "complete_log_native_objects": 8,
+      "complete_relocations": 25,
+      "log_text": {
+        "log-adapter.o": {
+          "all_bytes_read_back": true,
+          "relocations": [
+            {
+              "addend": -4,
+              "offset": 314,
+              "relative": 1041,
+              "symbol": "wjla_encode_hia",
+              "target_address": 2315584,
+              "type": 4
+            },
+            {
+              "addend": -4,
+              "offset": 396,
+              "relative": 85407,
+              "symbol": "trnm_worker_journal_append_v1",
+              "target_address": 2400032,
+              "type": 4
+            }
+          ],
+          "text_bytes": 1357,
+          "text_sha256": "ea29e2b2ff0c4753bf16e291f824a575e455af1dcff16a718d75c58fbabb85e1"
+        },
+        "log-encoder.o": {
+          "all_bytes_read_back": true,
+          "relocations": [],
+          "text_bytes": 83051,
+          "text_sha256": "4df0fe387e98b44b58962f5c0bd8832e891f53bde4ff661760851c788b518980"
+        }
+      },
+      "one_shared_append_reader_cache": true,
+      "thin_contract": {
+        "defined_globals": [
+          "trnm_worker_journal_append_log_borrowed_v1",
+          "trnm_worker_journal_log_append_event_v1",
+          "trnm_worker_journal_log_append_progress_v1",
+          "wjla_encode_hia"
+        ],
+        "reader_or_cache_storage": false,
+        "required_imports": [
+          "trnm_worker_journal_append_v1"
+        ],
+        "single_shared_append_required": true,
+        "standalone_start": false
+      }
+    },
+    "task_lock": {
+      "artifact": {
+        "bytes": 6068760,
+        "sha256": "f7ce9df507bf9a88d5df0e6e9349ac3145cf1c53dc5bd3cc744d9c71fb0ab79c"
+      },
+      "complete_adapter_text": {
+        "bytes": 511,
+        "relocations": [
+          {
+            "addend": -4,
+            "kind": 4,
+            "name": "wtl_path_hia",
+            "offset": 245,
+            "relative": 262,
+            "target": 2286528
+          },
+          {
+            "addend": 2276,
+            "kind": 2,
+            "name": "",
+            "offset": 306,
+            "relative": 1922545,
+            "target": 4206592
+          },
+          {
+            "addend": 4324,
+            "kind": 2,
+            "name": "",
+            "offset": 410,
+            "relative": 1924489,
+            "target": 4206592
+          },
+          {
+            "addend": 4580,
+            "kind": 2,
+            "name": "",
+            "offset": 465,
+            "relative": 1924690,
+            "target": 4206592
+          }
+        ],
+        "sha256": "7015ab60e0d53af4a8e7e953a8366074a374c5d61e4015c3fb8c767e10319fd1"
+      },
+      "elf_type": 3,
+      "exact_hia_path_instructions": true,
+      "exact_lock_image": true,
+      "lock_rw_bytes": 4096,
+      "lock_rx_bytes": 16384,
+      "relro": true,
+      "rwx": false,
+      "single_embedded_statx_cache": true,
+      "stack_executable": false
+    }
+  },
+  "local_dependency_roster": [
+    "trnm-types",
+    "trnm-worker-agent",
+    "trnm-worker-task-state-boundary"
+  ],
+  "mode": "four-combined",
+  "preserved_test_worker": {
+    "lossless_path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/artifacts/f7ce9df507bf9a88d5df0e6e9349ac3145cf1c53dc5bd3cc744d9c71fb0ab79c.elf.xz",
+    "original": {
+      "bytes": 6068760,
+      "sha256": "f7ce9df507bf9a88d5df0e6e9349ac3145cf1c53dc5bd3cc744d9c71fb0ab79c"
+    },
+    "stored": {
+      "bytes": 1382376,
+      "sha256": "1aa6d38336104c9796d33ea258e67e96a0fea349c5c8aac159da38ccbf4ee332"
+    }
+  },
+  "preserved_worker": {
+    "lossless_path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/artifacts/be6afa65228728bb1424039df78ff75f80f448b195d49e86e442899ee4d79b0e.elf.xz",
+    "original": {
+      "bytes": 6116760,
+      "sha256": "be6afa65228728bb1424039df78ff75f80f448b195d49e86e442899ee4d79b0e"
+    },
+    "stored": {
+      "bytes": 1387688,
+      "sha256": "61958b690f08b797c76a52d055a0dbd4e1515d90e022813545c79d7a98ef78c7"
+    }
+  },
+  "selected_profiles": {
+    "TRNM_WORKER_ACK_APPEND_PROFILE": "selfhost",
+    "TRNM_WORKER_INGRESS_FLUSH_UPDATE_PROFILE": "selfhost",
+    "TRNM_WORKER_LOG_APPEND_PROFILE": "selfhost",
+    "TRNM_WORKER_TASK_LOCK_PROFILE": "selfhost"
+  },
+  "status": "PASS",
+  "strict_clippy": {
+    "exit_code": 0,
+    "status": "PASS"
+  },
+  "suites": {
+    "flush_bounded_runtime": {
+      "execution": {
+        "complete_roster_executed": true,
+        "exit_code": 0,
+        "failed": 0,
+        "failed_names": [],
+        "log_branch_observations": {},
+        "passed": 5,
+        "status": "PASS",
+        "summary": [
+          [
+            "ok",
+            "5",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "timed_out": false
+      },
+      "filtered": false,
+      "inspection": {
+        "current_profile_load_regions": [],
+        "decisions": {
+          "artifact": {
+            "bytes": 1318568,
+            "sha256": "974f6f7a57a2193194c0bf59b1caf55e4960660a80d27e063495b1f4f945f70c"
+          },
+          "artifact_role": "ordinary",
+          "objects": [],
+          "required_symbols": [
+            "trnm_worker_ack_flush_verdict_hia_v1",
+            "trnm_worker_adapter_attempt_transition_hia_v1",
+            "trnm_worker_adapter_error_truncate_hia_v2",
+            "trnm_worker_adapter_retry_config_hia_v2",
+            "trnm_worker_adapter_terminal_strip_hia_v1",
+            "trnm_worker_assigned_eligibility_hia_v1",
+            "trnm_worker_audit_cell_fragment_hia_v1",
+            "trnm_worker_audit_display_labels_hia_v1",
+            "trnm_worker_audit_index_group_wig2_hia_v1",
+            "trnm_worker_audit_index_validate_hia_v1",
+            "trnm_worker_audit_index_wire_hia_v1",
+            "trnm_worker_audit_index_wire_measure_hia_v1",
+            "trnm_worker_audit_jsonl_line_hia_v1",
+            "trnm_worker_audit_jsonl_line_measure_hia_v1",
+            "trnm_worker_audit_lookup_hia_v1",
+            "trnm_worker_audit_path_format_hia_v1",
+            "trnm_worker_audit_provenance_hia_v1",
+            "trnm_worker_audit_query_layout_hia_v1",
+            "trnm_worker_audit_query_layout_measure_hia_v1",
+            "trnm_worker_audit_query_offsets_hia_v1",
+            "trnm_worker_audit_query_row_hia_v1",
+            "trnm_worker_audit_query_row_measure_hia_v1",
+            "trnm_worker_audit_reputation_fragment_hia_v1",
+            "trnm_worker_audit_reputation_hia_v1",
+            "trnm_worker_audit_select_hia_v1",
+            "trnm_worker_audit_table_tokens_hia_v1",
+            "trnm_worker_llm_attempt_transition_hia_v1",
+            "trnm_worker_model_output_hia_v1",
+            "trnm_worker_workflow_templates_hia_v1"
+          ],
+          "selected": false
+        },
+        "ingress": {
+          "artifact": {
+            "bytes": 1318568,
+            "sha256": "974f6f7a57a2193194c0bf59b1caf55e4960660a80d27e063495b1f4f945f70c"
+          },
+          "complete_native_objects": 0,
+          "symbols": []
+        },
+        "journal": {
+          "ack": {
+            "ack_sections": [],
+            "ack_symbols": [],
+            "artifact": {
+              "bytes": 1318568,
+              "sha256": "974f6f7a57a2193194c0bf59b1caf55e4960660a80d27e063495b1f4f945f70c"
+            },
+            "needed": [
+              "libgcc_s.so.1",
+              "libc.so.6",
+              "ld-linux-x86-64.so.2"
+            ]
+          },
+          "complete_log_native_objects": 0,
+          "log_symbols": []
+        },
+        "task_lock": {
+          "artifact": {
+            "bytes": 1318568,
+            "sha256": "974f6f7a57a2193194c0bf59b1caf55e4960660a80d27e063495b1f4f945f70c"
+          },
+          "task_lock_sections": [],
+          "task_lock_symbols": []
+        }
+      },
+      "preserved": {
+        "lossless_path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/artifacts/974f6f7a57a2193194c0bf59b1caf55e4960660a80d27e063495b1f4f945f70c.elf.xz",
+        "original": {
+          "bytes": 1318568,
+          "sha256": "974f6f7a57a2193194c0bf59b1caf55e4960660a80d27e063495b1f4f945f70c"
+        },
+        "stored": {
+          "bytes": 428068,
+          "sha256": "bf135e683180b13c1088227729f5f3fe7f0508ae13e0d1e88a3dfcfffb947d1f"
+        }
+      },
+      "roster": [
+        "fifo_replay_is_rejected_without_waiting_for_a_writer",
+        "real_commit_timeout_stops_without_retry_or_reveal",
+        "real_reveal_timeout_stops_without_retry_or_acknowledgement",
+        "real_transaction_adapter_output_limit_is_enforced",
+        "replay_byte_and_record_limits_precede_adapter_effects"
+      ]
+    },
+    "private_submit_stdio": {
+      "execution": {
+        "complete_roster_executed": true,
+        "exit_code": 0,
+        "failed": 0,
+        "failed_names": [],
+        "log_branch_observations": {},
+        "passed": 5,
+        "status": "PASS",
+        "summary": [
+          [
+            "ok",
+            "5",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "timed_out": false
+      },
+      "filtered": false,
+      "inspection": {
+        "current_profile_load_regions": [],
+        "decisions": {
+          "artifact": {
+            "bytes": 1636504,
+            "sha256": "48184cefad4ef65e27a2bae477b4d6cdf6addbf16d1c83e46a01aa1d23dedba5"
+          },
+          "artifact_role": "ordinary",
+          "objects": [],
+          "required_symbols": [
+            "trnm_worker_ack_flush_verdict_hia_v1",
+            "trnm_worker_adapter_attempt_transition_hia_v1",
+            "trnm_worker_adapter_error_truncate_hia_v2",
+            "trnm_worker_adapter_retry_config_hia_v2",
+            "trnm_worker_adapter_terminal_strip_hia_v1",
+            "trnm_worker_assigned_eligibility_hia_v1",
+            "trnm_worker_audit_cell_fragment_hia_v1",
+            "trnm_worker_audit_display_labels_hia_v1",
+            "trnm_worker_audit_index_group_wig2_hia_v1",
+            "trnm_worker_audit_index_validate_hia_v1",
+            "trnm_worker_audit_index_wire_hia_v1",
+            "trnm_worker_audit_index_wire_measure_hia_v1",
+            "trnm_worker_audit_jsonl_line_hia_v1",
+            "trnm_worker_audit_jsonl_line_measure_hia_v1",
+            "trnm_worker_audit_lookup_hia_v1",
+            "trnm_worker_audit_path_format_hia_v1",
+            "trnm_worker_audit_provenance_hia_v1",
+            "trnm_worker_audit_query_layout_hia_v1",
+            "trnm_worker_audit_query_layout_measure_hia_v1",
+            "trnm_worker_audit_query_offsets_hia_v1",
+            "trnm_worker_audit_query_row_hia_v1",
+            "trnm_worker_audit_query_row_measure_hia_v1",
+            "trnm_worker_audit_reputation_fragment_hia_v1",
+            "trnm_worker_audit_reputation_hia_v1",
+            "trnm_worker_audit_select_hia_v1",
+            "trnm_worker_audit_table_tokens_hia_v1",
+            "trnm_worker_llm_attempt_transition_hia_v1",
+            "trnm_worker_model_output_hia_v1",
+            "trnm_worker_workflow_templates_hia_v1"
+          ],
+          "selected": false
+        },
+        "ingress": {
+          "artifact": {
+            "bytes": 1636504,
+            "sha256": "48184cefad4ef65e27a2bae477b4d6cdf6addbf16d1c83e46a01aa1d23dedba5"
+          },
+          "complete_native_objects": 0,
+          "symbols": []
+        },
+        "journal": {
+          "ack": {
+            "ack_sections": [],
+            "ack_symbols": [],
+            "artifact": {
+              "bytes": 1636504,
+              "sha256": "48184cefad4ef65e27a2bae477b4d6cdf6addbf16d1c83e46a01aa1d23dedba5"
+            },
+            "needed": [
+              "libgcc_s.so.1",
+              "libc.so.6",
+              "ld-linux-x86-64.so.2"
+            ]
+          },
+          "complete_log_native_objects": 0,
+          "log_symbols": []
+        },
+        "task_lock": {
+          "artifact": {
+            "bytes": 1636504,
+            "sha256": "48184cefad4ef65e27a2bae477b4d6cdf6addbf16d1c83e46a01aa1d23dedba5"
+          },
+          "task_lock_sections": [],
+          "task_lock_symbols": []
+        }
+      },
+      "preserved": {
+        "lossless_path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/artifacts/48184cefad4ef65e27a2bae477b4d6cdf6addbf16d1c83e46a01aa1d23dedba5.elf.xz",
+        "original": {
+          "bytes": 1636504,
+          "sha256": "48184cefad4ef65e27a2bae477b4d6cdf6addbf16d1c83e46a01aa1d23dedba5"
+        },
+        "stored": {
+          "bytes": 516976,
+          "sha256": "c44b75a3be721fc4375703f8e54156c2265dec82a5d0d93db83417c592d73ff3"
+        }
+      },
+      "roster": [
+        "automatic_commit_flush_dry_run_redacts_private_salt_in_real_cli_output",
+        "automatic_submit_keeps_reveal_secret_only_in_private_journal",
+        "explicit_manual_submit_hides_reveal_template_but_retains_chosen_salt",
+        "explicit_non_submit_workflow_keeps_existing_manual_reveal_output",
+        "manual_commit_flush_dry_run_redacts_chosen_salt_in_real_cli_output"
+      ]
+    },
+    "trnm-worker-agent": {
+      "execution": {
+        "complete_roster_executed": true,
+        "exit_code": 0,
+        "failed": 0,
+        "failed_names": [],
+        "log_branch_observations": {
+          "already_acked_after_lock-error": {
+            "ack_exists": true,
+            "acked": [
+              42
+            ],
+            "case": "already_acked_after_lock-error",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": null
+          },
+          "already_acked_after_lock-success": {
+            "ack_exists": true,
+            "acked": [
+              42
+            ],
+            "case": "already_acked_after_lock-success",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"done\",\"note\":\"already_acked_after_lock\"}\n"
+          },
+          "already_acked_skip-error": {
+            "ack_exists": false,
+            "acked": [
+              42
+            ],
+            "case": "already_acked_skip-error",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": null
+          },
+          "already_acked_skip-success": {
+            "ack_exists": false,
+            "acked": [
+              42
+            ],
+            "case": "already_acked_skip-success",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"done\",\"note\":\"already_acked_skip\"}\n"
+          },
+          "concurrent_replay_skip-error": {
+            "ack_exists": false,
+            "acked": [],
+            "case": "concurrent_replay_skip-error",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": null
+          },
+          "concurrent_replay_skip-success": {
+            "ack_exists": false,
+            "acked": [],
+            "case": "concurrent_replay_skip-success",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"pending\",\"note\":\"concurrent_replay_skip\"}\n"
+          },
+          "dry_run_only-error": {
+            "ack_exists": false,
+            "acked": [],
+            "case": "dry_run_only-error",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": null
+          },
+          "dry_run_only-success": {
+            "ack_exists": false,
+            "acked": [],
+            "case": "dry_run_only-success",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"pending\",\"note\":\"dry_run_only\"}\n"
+          },
+          "event-error": {
+            "ack_exists": true,
+            "acked": [],
+            "case": "event-error",
+            "commands": "commit\nreveal\n",
+            "event": null,
+            "ingress": "{\"request_id\":\"log-request\",\"task_id\":42,\"channel\":\"fixture\",\"user_id\":\"u\",\"session_id\":\"s\",\"text\":\"owned fixture\",\"idempotency_key\":\"once\",\"status\":\"REVEAL_SUBMITTED\",\"created_at_unix_ms\":0,\"assigned_worker\":null,\"assigned_at_unix_ms\":null,\"model_output\":null,\"provider_request_id\":null,\"provenance_schema_version\":null,\"llm_provenance\":null,\"result_hash\":null,\"verifier_status\":\"accepted\",\"resolution_code\":\"idempotent_ok\",\"commit_tx_hash\":\"c0ffee01\",\"reveal_tx_hash\":\"decaf001\",\"adapter_error\":null,\"reputation_delta\":null}\n",
+            "now_calls": 2,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"processing\",\"note\":\"adapter=$OWNED/adapter retries=0 backoff_ms=0\"}\n"
+          },
+          "final-progress-error": {
+            "ack_exists": true,
+            "acked": [],
+            "case": "final-progress-error",
+            "commands": "commit\nreveal\n",
+            "event": "{\"ts_unix_ms\":79228162514264337593543950345,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"event_type\":\"ack_written\",\"task_id\":42,\"status\":\"accepted\",\"reason_code\":\"idempotent_ok\",\"commit_rc\":0,\"reveal_rc\":0}\n",
+            "ingress": "{\"request_id\":\"log-request\",\"task_id\":42,\"channel\":\"fixture\",\"user_id\":\"u\",\"session_id\":\"s\",\"text\":\"owned fixture\",\"idempotency_key\":\"once\",\"status\":\"REVEAL_SUBMITTED\",\"created_at_unix_ms\":0,\"assigned_worker\":null,\"assigned_at_unix_ms\":null,\"model_output\":null,\"provider_request_id\":null,\"provenance_schema_version\":null,\"llm_provenance\":null,\"result_hash\":null,\"verifier_status\":\"accepted\",\"resolution_code\":\"idempotent_ok\",\"commit_tx_hash\":\"c0ffee01\",\"reveal_tx_hash\":\"decaf001\",\"adapter_error\":null,\"reputation_delta\":null}\n",
+            "now_calls": 3,
+            "progress": "x\n"
+          },
+          "ingress-error": {
+            "ack_exists": true,
+            "acked": [],
+            "case": "ingress-error",
+            "commands": "commit\nreveal\n",
+            "event": null,
+            "ingress": "x\n",
+            "now_calls": 1,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"processing\",\"note\":\"adapter=$OWNED/adapter retries=0 backoff_ms=0\"}\n"
+          },
+          "processing-error": {
+            "ack_exists": false,
+            "acked": [],
+            "case": "processing-error",
+            "commands": null,
+            "event": null,
+            "ingress": null,
+            "now_calls": 1,
+            "progress": "x\n"
+          },
+          "terminal-nohash": {
+            "ack_exists": true,
+            "acked": [],
+            "case": "terminal-nohash",
+            "commands": "commit\nreveal\n",
+            "event": "{\"ts_unix_ms\":79228162514264337593543950345,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"event_type\":\"ack_written\",\"task_id\":42,\"status\":\"failed\",\"reason_code\":\"missing_tx_hash_receipt\",\"commit_rc\":0,\"reveal_rc\":0}\n",
+            "ingress": "{\"request_id\":\"log-request\",\"task_id\":42,\"channel\":\"fixture\",\"user_id\":\"u\",\"session_id\":\"s\",\"text\":\"owned fixture\",\"idempotency_key\":\"once\",\"status\":\"FAILED_SUBMISSION\",\"created_at_unix_ms\":0,\"assigned_worker\":null,\"assigned_at_unix_ms\":null,\"model_output\":null,\"provider_request_id\":null,\"provenance_schema_version\":null,\"llm_provenance\":null,\"result_hash\":null,\"verifier_status\":\"failed\",\"resolution_code\":\"missing_tx_hash_receipt\",\"commit_tx_hash\":null,\"reveal_tx_hash\":null,\"adapter_error\":null,\"reputation_delta\":null}\n",
+            "now_calls": 3,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"processing\",\"note\":\"adapter=$OWNED/adapter retries=0 backoff_ms=0\"}\n{\"ts_unix_ms\":79228162514264337593543950346,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"failed\",\"note\":\"missing_tx_hash_receipt\"}\n"
+          },
+          "terminal-ok": {
+            "ack_exists": true,
+            "acked": [
+              42
+            ],
+            "case": "terminal-ok",
+            "commands": "commit\nreveal\n",
+            "event": "{\"ts_unix_ms\":79228162514264337593543950345,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"event_type\":\"ack_written\",\"task_id\":42,\"status\":\"accepted\",\"reason_code\":\"idempotent_ok\",\"commit_rc\":0,\"reveal_rc\":0}\n",
+            "ingress": "{\"request_id\":\"log-request\",\"task_id\":42,\"channel\":\"fixture\",\"user_id\":\"u\",\"session_id\":\"s\",\"text\":\"owned fixture\",\"idempotency_key\":\"once\",\"status\":\"REVEAL_SUBMITTED\",\"created_at_unix_ms\":0,\"assigned_worker\":null,\"assigned_at_unix_ms\":null,\"model_output\":null,\"provider_request_id\":null,\"provenance_schema_version\":null,\"llm_provenance\":null,\"result_hash\":null,\"verifier_status\":\"accepted\",\"resolution_code\":\"idempotent_ok\",\"commit_tx_hash\":\"c0ffee01\",\"reveal_tx_hash\":\"decaf001\",\"adapter_error\":null,\"reputation_delta\":null}\n",
+            "now_calls": 3,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"processing\",\"note\":\"adapter=$OWNED/adapter retries=0 backoff_ms=0\"}\n{\"ts_unix_ms\":79228162514264337593543950346,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"done\",\"note\":\"idempotent_ok\"}\n"
+          },
+          "terminal-reject": {
+            "ack_exists": true,
+            "acked": [],
+            "case": "terminal-reject",
+            "commands": "commit\n",
+            "event": "{\"ts_unix_ms\":79228162514264337593543950345,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"event_type\":\"ack_written\",\"task_id\":42,\"status\":\"rejected\",\"reason_code\":\"commit_rejected_skip_reveal\",\"commit_rc\":10,\"reveal_rc\":-1}\n",
+            "ingress": "{\"request_id\":\"log-request\",\"task_id\":42,\"channel\":\"fixture\",\"user_id\":\"u\",\"session_id\":\"s\",\"text\":\"owned fixture\",\"idempotency_key\":\"once\",\"status\":\"REJECTED\",\"created_at_unix_ms\":0,\"assigned_worker\":null,\"assigned_at_unix_ms\":null,\"model_output\":null,\"provider_request_id\":null,\"provenance_schema_version\":null,\"llm_provenance\":null,\"result_hash\":null,\"verifier_status\":\"rejected\",\"resolution_code\":\"commit_rejected_skip_reveal\",\"commit_tx_hash\":null,\"reveal_tx_hash\":null,\"adapter_error\":null,\"reputation_delta\":null}\n",
+            "now_calls": 3,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"processing\",\"note\":\"adapter=$OWNED/adapter retries=0 backoff_ms=0\"}\n{\"ts_unix_ms\":79228162514264337593543950346,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"rejected\",\"note\":\"commit_rejected_skip_reveal\"}\n"
+          }
+        },
+        "passed": 434,
+        "status": "PASS",
+        "summary": [
+          [
+            "ok",
+            "434",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "timed_out": false
+      },
+      "filtered": false,
+      "inspection": {
+        "current_profile_load_regions": [
+          {
+            "address": 5492736,
+            "bytes": 16384,
+            "file_offset": 5480448,
+            "identity": {
+              "bytes": 16384,
+              "sha256": "99cbc84dc08a15f74f0bc88dc997acc536d467d3b5f0c23515b9b63911fc3feb"
+            },
+            "region": ".wtl_lock_rx",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 16384,
+            "segment_file_offset": 5480448,
+            "segment_flags": 5,
+            "segment_header_offset": 512,
+            "segment_index": 8
+          },
+          {
+            "address": 5509120,
+            "bytes": 4096,
+            "file_offset": 5496832,
+            "identity": {
+              "bytes": 4096,
+              "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+            },
+            "region": ".wtl_lock_rw",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 4096,
+            "segment_file_offset": 5496832,
+            "segment_flags": 6,
+            "segment_header_offset": 568,
+            "segment_index": 9
+          },
+          {
+            "address": 4161840,
+            "bytes": 27697,
+            "file_offset": 4157744,
+            "identity": {
+              "bytes": 27697,
+              "sha256": "75d003f7a0236e023fda02cd72a40f9f816c2112a2f8f1e870ea9dfdacfa0f08"
+            },
+            "region": "task-lock-path",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3857680,
+            "segment_file_offset": 1300384,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          },
+          {
+            "address": 4161329,
+            "bytes": 511,
+            "file_offset": 4157233,
+            "identity": {
+              "bytes": 511,
+              "sha256": "c38cbdfccf2a0a9ab72563324dd43e5b397b7b71ee3dace4ab06893c790c6184"
+            },
+            "region": "task-lock-adapter",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3857680,
+            "segment_file_offset": 1300384,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          },
+          {
+            "address": 5439488,
+            "bytes": 49152,
+            "file_offset": 5427200,
+            "identity": {
+              "bytes": 49152,
+              "sha256": "d9dab1692594e1f09b7a6fefdea362dff59f9afae253ee7a9458e4bb535bf8d6"
+            },
+            "region": ".wja_read_rx",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 49152,
+            "segment_file_offset": 5427200,
+            "segment_flags": 5,
+            "segment_header_offset": 400,
+            "segment_index": 6
+          },
+          {
+            "address": 5488640,
+            "bytes": 4096,
+            "file_offset": 5476352,
+            "identity": {
+              "bytes": 4096,
+              "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+            },
+            "region": ".wja_read_rw",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 4096,
+            "segment_file_offset": 5476352,
+            "segment_flags": 6,
+            "segment_header_offset": 456,
+            "segment_index": 7
+          },
+          {
+            "address": 4273947,
+            "bytes": 1397,
+            "file_offset": 4269851,
+            "identity": {
+              "bytes": 1397,
+              "sha256": "db22dcd0b01169814d4df7ce09504007981376fc7d72ccbe61b302c311c1c2e0"
+            },
+            "region": "ack/ack-adapter.o",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3857680,
+            "segment_file_offset": 1300384,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          },
+          {
+            "address": 4275344,
+            "bytes": 2681,
+            "file_offset": 4271248,
+            "identity": {
+              "bytes": 2681,
+              "sha256": "2b7ffa7012f905e45e63e91116a2f2700e5a1d3f7e26698d721aacecc300e217"
+            },
+            "region": "ack/append-shared.o",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3857680,
+            "segment_file_offset": 1300384,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          },
+          {
+            "address": 4278032,
+            "bytes": 153659,
+            "file_offset": 4273936,
+            "identity": {
+              "bytes": 153659,
+              "sha256": "c6e52fb08f8ccfd8fd64b0db72acabe9f8985ec506d43d4b13292aad261a84f7"
+            },
+            "region": "ack/append-policy.o",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3857680,
+            "segment_file_offset": 1300384,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          },
+          {
+            "address": 4431696,
+            "bytes": 65234,
+            "file_offset": 4427600,
+            "identity": {
+              "bytes": 65234,
+              "sha256": "8e41082b973e2a11625a5f775938d6f6d38e8024a80484caadef310fa7ef5b4a"
+            },
+            "region": "ack/ack-encoder.o",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3857680,
+            "segment_file_offset": 1300384,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          },
+          {
+            "address": 4496930,
+            "bytes": 228,
+            "file_offset": 4492834,
+            "identity": {
+              "bytes": 228,
+              "sha256": "141321665c3404cbca8ec2ac6f0bc86cdfbbdf216dce8d985bb8e4a9634a12ff"
+            },
+            "region": "ack/clock-adapter.o",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3857680,
+            "segment_file_offset": 1300384,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          },
+          {
+            "address": 4497168,
+            "bytes": 6709,
+            "file_offset": 4493072,
+            "identity": {
+              "bytes": 6709,
+              "sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+            },
+            "region": "ack/clock-millis.o",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3857680,
+            "segment_file_offset": 1300384,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          },
+          {
+            "address": 4189537,
+            "bytes": 1357,
+            "file_offset": 4185441,
+            "identity": {
+              "bytes": 1357,
+              "sha256": "ea29e2b2ff0c4753bf16e291f824a575e455af1dcff16a718d75c58fbabb85e1"
+            },
+            "region": "log/log-adapter.o",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3857680,
+            "segment_file_offset": 1300384,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          },
+          {
+            "address": 4190896,
+            "bytes": 83051,
+            "file_offset": 4186800,
+            "identity": {
+              "bytes": 83051,
+              "sha256": "4df0fe387e98b44b58962f5c0bd8832e891f53bde4ff661760851c788b518980"
+            },
+            "region": "log/log-encoder.o",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3857680,
+            "segment_file_offset": 1300384,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          },
+          {
+            "address": 4503888,
+            "bytes": 117106,
+            "file_offset": 4499792,
+            "identity": {
+              "bytes": 117106,
+              "sha256": "16c077c1b23793652ba26bcffc29d8b2bb1348bf43a21f3214771f6f20a08b54"
+            },
+            "region": "ingress",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3857680,
+            "segment_file_offset": 1300384,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          }
+        ],
+        "decisions": {
+          "all_unselected_decision_entries_absent": true,
+          "artifact": {
+            "bytes": 7469480,
+            "sha256": "2de01dfd411055ee8538df63adaff97fa38c6a85ebd8cdbbde6f921b9b1caf99"
+          },
+          "artifact_role": "unit-test",
+          "clock": {
+            "calls": [
+              {
+                "call_address": 4497001,
+                "got_address": 5429360,
+                "plt_address": 5162144,
+                "relocation_type": 7,
+                "symbol": "clock_gettime"
+              },
+              {
+                "call_address": 4497061,
+                "symbol": "wnow_millis_hia",
+                "target_address": 4497168
+              },
+              {
+                "call_address": 4497105,
+                "got_address": 5429352,
+                "plt_address": 5162128,
+                "relocation_type": 7,
+                "symbol": "__errno_location"
+              }
+            ],
+            "full_genuine_conversion_text": true,
+            "objects": [
+              {
+                "code": {
+                  "bytes": 228,
+                  "sha256": "8293828098d87b4cb766fb1123929b26e18901b7109bfd2ab8c890c893365dd1"
+                },
+                "complete_native_object": true,
+                "load_segment": {
+                  "address": 1304480,
+                  "file_bytes": 3857680,
+                  "file_offset": 1300384,
+                  "flags": "R-X",
+                  "memory_bytes": 3857680
+                },
+                "relocation_slots": [
+                  {
+                    "addend": -4,
+                    "offset": 72,
+                    "symbol": "clock_gettime",
+                    "type": 4
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 132,
+                    "symbol": "wnow_millis_hia",
+                    "type": 4
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 176,
+                    "symbol": "__errno_location",
+                    "type": 4
+                  }
+                ],
+                "role": "clock_platform",
+                "symbol": "trnm_worker_now_ms_v1",
+                "text_address": 4496930
+              },
+              {
+                "code": {
+                  "bytes": 6709,
+                  "sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+                },
+                "complete_native_object": true,
+                "load_segment": {
+                  "address": 1304480,
+                  "file_bytes": 3857680,
+                  "file_offset": 1300384,
+                  "flags": "R-X",
+                  "memory_bytes": 3857680
+                },
+                "relocation_slots": [],
+                "role": "clock_millis",
+                "symbol": "wnow_millis_hia",
+                "text_address": 4497168
+              }
+            ],
+            "undeclared_instruction_changes": false
+          },
+          "clock_owner": "ack_append",
+          "objects": [],
+          "required_symbols": [
+            "trnm_worker_ack_flush_verdict_hia_v1",
+            "trnm_worker_adapter_attempt_transition_hia_v1",
+            "trnm_worker_adapter_error_truncate_hia_v2",
+            "trnm_worker_adapter_retry_config_hia_v2",
+            "trnm_worker_adapter_retry_policy_hia_v1",
+            "trnm_worker_adapter_terminal_strip_hia_v1",
+            "trnm_worker_assigned_eligibility_hia_v1",
+            "trnm_worker_audit_cell_fragment_hia_v1",
+            "trnm_worker_audit_display_labels_hia_v1",
+            "trnm_worker_audit_index_group_wig2_hia_v1",
+            "trnm_worker_audit_index_validate_hia_v1",
+            "trnm_worker_audit_index_wire_hia_v1",
+            "trnm_worker_audit_index_wire_measure_hia_v1",
+            "trnm_worker_audit_jsonl_line_hia_v1",
+            "trnm_worker_audit_jsonl_line_measure_hia_v1",
+            "trnm_worker_audit_lookup_hia_v1",
+            "trnm_worker_audit_path_format_hia_v1",
+            "trnm_worker_audit_provenance_hia_v1",
+            "trnm_worker_audit_query_layout_hia_v1",
+            "trnm_worker_audit_query_layout_measure_hia_v1",
+            "trnm_worker_audit_query_offsets_hia_v1",
+            "trnm_worker_audit_query_row_hia_v1",
+            "trnm_worker_audit_query_row_measure_hia_v1",
+            "trnm_worker_audit_reputation_fragment_hia_v1",
+            "trnm_worker_audit_reputation_hia_v1",
+            "trnm_worker_audit_select_hia_v1",
+            "trnm_worker_audit_table_tokens_hia_v1",
+            "trnm_worker_llm_attempt_transition_hia_v1",
+            "trnm_worker_model_output_hia_v1",
+            "trnm_worker_workflow_templates_hia_v1"
+          ],
+          "selected": false,
+          "shared_clock_objects": {
+            "clock-adapter.o": {
+              "identity": {
+                "bytes": 1368,
+                "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f"
+              },
+              "paths": [
+                "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/ack_append/objects/clock-adapter.o",
+                "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/log_append/ack/objects/clock-adapter.o",
+                "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/adapter.o"
+              ]
+            },
+            "clock-millis.o": {
+              "identity": {
+                "bytes": 7304,
+                "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af"
+              },
+              "paths": [
+                "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/ack_append/objects/clock-millis.o",
+                "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/log_append/ack/objects/clock-millis.o",
+                "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/conversion-renamed.o"
+              ]
+            }
+          }
+        },
+        "ingress": {
+          "artifact": {
+            "bytes": 7469480,
+            "sha256": "2de01dfd411055ee8538df63adaff97fa38c6a85ebd8cdbbde6f921b9b1caf99"
+          },
+          "complete_native_objects": 1,
+          "text": {
+            "code": {
+              "bytes": 117106,
+              "sha256": "16c077c1b23793652ba26bcffc29d8b2bb1348bf43a21f3214771f6f20a08b54"
+            },
+            "complete_native_object": true,
+            "object_imports": [],
+            "object_relocations": 0,
+            "symbol": "trnm_worker_ingress_flush_update_hia_v1",
+            "text_address": 4503888
+          }
+        },
+        "journal": {
+          "ack": {
+            "append_projection": {
+              "address": 4275344,
+              "all_retained_bytes_read_back": true,
+              "linked_text": {
+                "bytes": 2681,
+                "sha256": "2b7ffa7012f905e45e63e91116a2f2700e5a1d3f7e26698d721aacecc300e217"
+              },
+              "resolved_relocations": [
+                {
+                  "addend": -4,
+                  "offset": 218,
+                  "relative": 2466,
+                  "symbol": "f0",
+                  "target_address": 4278032,
+                  "type": 4
+                },
+                {
+                  "addend": 42724,
+                  "offset": 432,
+                  "relative": 1206436,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5439488,
+                  "type": 2
+                },
+                {
+                  "addend": 44260,
+                  "offset": 456,
+                  "relative": 1207948,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5439488,
+                  "type": 2
+                },
+                {
+                  "addend": 45028,
+                  "offset": 475,
+                  "relative": 1208697,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5439488,
+                  "type": 2
+                },
+                {
+                  "addend": 3044,
+                  "offset": 507,
+                  "relative": 1166681,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5439488,
+                  "type": 2
+                },
+                {
+                  "addend": 5092,
+                  "offset": 585,
+                  "relative": 1168651,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5439488,
+                  "type": 2
+                },
+                {
+                  "addend": -4,
+                  "offset": 721,
+                  "relative": 1963,
+                  "symbol": "f0",
+                  "target_address": 4278032,
+                  "type": 4
+                },
+                {
+                  "addend": 45028,
+                  "offset": 942,
+                  "relative": 1208230,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5439488,
+                  "type": 2
+                },
+                {
+                  "addend": 5860,
+                  "offset": 1174,
+                  "relative": 1168830,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5439488,
+                  "type": 2
+                },
+                {
+                  "addend": 46052,
+                  "offset": 1213,
+                  "relative": 1208983,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5439488,
+                  "type": 2
+                },
+                {
+                  "addend": 47588,
+                  "offset": 1559,
+                  "relative": 1210173,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5439488,
+                  "type": 2
+                },
+                {
+                  "addend": 49148,
+                  "offset": 2488,
+                  "relative": 1210804,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5439488,
+                  "type": 2
+                },
+                {
+                  "addend": 49147,
+                  "offset": 2548,
+                  "relative": 1210743,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5439488,
+                  "type": 2
+                },
+                {
+                  "addend": 49147,
+                  "offset": 2562,
+                  "relative": 1210729,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5439488,
+                  "type": 2
+                },
+                {
+                  "addend": 49147,
+                  "offset": 2599,
+                  "relative": 1210692,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5439488,
+                  "type": 2
+                },
+                {
+                  "addend": 49147,
+                  "offset": 2608,
+                  "relative": 1210683,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5439488,
+                  "type": 2
+                }
+              ],
+              "status": "PASS"
+            },
+            "artifact": {
+              "bytes": 7469480,
+              "sha256": "2de01dfd411055ee8538df63adaff97fa38c6a85ebd8cdbbde6f921b9b1caf99"
+            },
+            "executable_stack": false,
+            "immediate_binding": true,
+            "needed": [
+              "libgcc_s.so.1",
+              "libc.so.6",
+              "ld-linux-x86-64.so.2"
+            ],
+            "reader_image_exact": true,
+            "relro": true,
+            "rwx": false,
+            "single_embedded_reader_cache": true,
+            "text": {
+              "ack-adapter.o": {
+                "all_bytes_read_back": true,
+                "relocations": [
+                  {
+                    "addend": -4,
+                    "offset": 186,
+                    "relative": 222793,
+                    "symbol": "trnm_worker_now_ms_v1",
+                    "target_address": 4496930,
+                    "type": 4
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 420,
+                    "relative": 157325,
+                    "symbol": "wjaa_encode_hia",
+                    "target_address": 4431696,
+                    "type": 4
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 502,
+                    "relative": 891,
+                    "symbol": "trnm_worker_journal_append_v1",
+                    "target_address": 4275344,
+                    "type": 4
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 1049,
+                    "relative": 221930,
+                    "symbol": "trnm_worker_now_ms_v1",
+                    "target_address": 4496930,
+                    "type": 4
+                  }
+                ],
+                "text_bytes": 1397,
+                "text_sha256": "db22dcd0b01169814d4df7ce09504007981376fc7d72ccbe61b302c311c1c2e0"
+              },
+              "ack-encoder.o": {
+                "all_bytes_read_back": true,
+                "relocations": [],
+                "text_bytes": 65234,
+                "text_sha256": "8e41082b973e2a11625a5f775938d6f6d38e8024a80484caadef310fa7ef5b4a"
+              },
+              "append-policy.o": {
+                "all_bytes_read_back": true,
+                "relocations": [],
+                "text_bytes": 153659,
+                "text_sha256": "c6e52fb08f8ccfd8fd64b0db72acabe9f8985ec506d43d4b13292aad261a84f7"
+              },
+              "append-shared.o": {
+                "all_bytes_read_back": true,
+                "relocations": [
+                  {
+                    "addend": -4,
+                    "offset": 218,
+                    "relative": 2466,
+                    "symbol": "f0",
+                    "target_address": 4278032,
+                    "type": 4
+                  },
+                  {
+                    "addend": 42724,
+                    "offset": 432,
+                    "relative": 1206436,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5439488,
+                    "type": 2
+                  },
+                  {
+                    "addend": 44260,
+                    "offset": 456,
+                    "relative": 1207948,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5439488,
+                    "type": 2
+                  },
+                  {
+                    "addend": 45028,
+                    "offset": 475,
+                    "relative": 1208697,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5439488,
+                    "type": 2
+                  },
+                  {
+                    "addend": 3044,
+                    "offset": 507,
+                    "relative": 1166681,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5439488,
+                    "type": 2
+                  },
+                  {
+                    "addend": 5092,
+                    "offset": 585,
+                    "relative": 1168651,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5439488,
+                    "type": 2
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 721,
+                    "relative": 1963,
+                    "symbol": "f0",
+                    "target_address": 4278032,
+                    "type": 4
+                  },
+                  {
+                    "addend": 45028,
+                    "offset": 942,
+                    "relative": 1208230,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5439488,
+                    "type": 2
+                  },
+                  {
+                    "addend": 5860,
+                    "offset": 1174,
+                    "relative": 1168830,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5439488,
+                    "type": 2
+                  },
+                  {
+                    "addend": 46052,
+                    "offset": 1213,
+                    "relative": 1208983,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5439488,
+                    "type": 2
+                  },
+                  {
+                    "addend": 47588,
+                    "offset": 1559,
+                    "relative": 1210173,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5439488,
+                    "type": 2
+                  },
+                  {
+                    "addend": 49148,
+                    "offset": 2488,
+                    "relative": 1210804,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5439488,
+                    "type": 2
+                  },
+                  {
+                    "addend": 49147,
+                    "offset": 2548,
+                    "relative": 1210743,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5439488,
+                    "type": 2
+                  },
+                  {
+                    "addend": 49147,
+                    "offset": 2562,
+                    "relative": 1210729,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5439488,
+                    "type": 2
+                  },
+                  {
+                    "addend": 49147,
+                    "offset": 2599,
+                    "relative": 1210692,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5439488,
+                    "type": 2
+                  },
+                  {
+                    "addend": 49147,
+                    "offset": 2608,
+                    "relative": 1210683,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5439488,
+                    "type": 2
+                  }
+                ],
+                "text_bytes": 2681,
+                "text_sha256": "2b7ffa7012f905e45e63e91116a2f2700e5a1d3f7e26698d721aacecc300e217"
+              },
+              "clock-adapter.o": {
+                "all_bytes_read_back": true,
+                "relocations": [
+                  {
+                    "addend": -4,
+                    "offset": 72,
+                    "relative": 665138,
+                    "symbol": "clock_gettime",
+                    "target_address": 5162144,
+                    "type": 4
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 132,
+                    "relative": 102,
+                    "symbol": "wnow_millis_hia",
+                    "target_address": 4497168,
+                    "type": 4
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 176,
+                    "relative": 665018,
+                    "symbol": "__errno_location",
+                    "target_address": 5162128,
+                    "type": 4
+                  }
+                ],
+                "text_bytes": 228,
+                "text_sha256": "141321665c3404cbca8ec2ac6f0bc86cdfbbdf216dce8d985bb8e4a9634a12ff"
+              },
+              "clock-millis.o": {
+                "all_bytes_read_back": true,
+                "relocations": [],
+                "text_bytes": 6709,
+                "text_sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+              }
+            }
+          },
+          "caller_supplied_timestamp": true,
+          "complete_log_native_objects": 8,
+          "complete_relocations": 25,
+          "log_text": {
+            "log-adapter.o": {
+              "all_bytes_read_back": true,
+              "relocations": [
+                {
+                  "addend": -4,
+                  "offset": 314,
+                  "relative": 1041,
+                  "symbol": "wjla_encode_hia",
+                  "target_address": 4190896,
+                  "type": 4
+                },
+                {
+                  "addend": -4,
+                  "offset": 396,
+                  "relative": 85407,
+                  "symbol": "trnm_worker_journal_append_v1",
+                  "target_address": 4275344,
+                  "type": 4
+                }
+              ],
+              "text_bytes": 1357,
+              "text_sha256": "ea29e2b2ff0c4753bf16e291f824a575e455af1dcff16a718d75c58fbabb85e1"
+            },
+            "log-encoder.o": {
+              "all_bytes_read_back": true,
+              "relocations": [],
+              "text_bytes": 83051,
+              "text_sha256": "4df0fe387e98b44b58962f5c0bd8832e891f53bde4ff661760851c788b518980"
+            }
+          },
+          "one_shared_append_reader_cache": true,
+          "thin_contract": {
+            "defined_globals": [
+              "trnm_worker_journal_append_log_borrowed_v1",
+              "trnm_worker_journal_log_append_event_v1",
+              "trnm_worker_journal_log_append_progress_v1",
+              "wjla_encode_hia"
+            ],
+            "reader_or_cache_storage": false,
+            "required_imports": [
+              "trnm_worker_journal_append_v1"
+            ],
+            "single_shared_append_required": true,
+            "standalone_start": false
+          }
+        },
+        "task_lock": {
+          "artifact": {
+            "bytes": 7469480,
+            "sha256": "2de01dfd411055ee8538df63adaff97fa38c6a85ebd8cdbbde6f921b9b1caf99"
+          },
+          "complete_adapter_text": {
+            "bytes": 511,
+            "relocations": [
+              {
+                "addend": -4,
+                "kind": 4,
+                "name": "wtl_path_hia",
+                "offset": 245,
+                "relative": 262,
+                "target": 4161840
+              },
+              {
+                "addend": 2276,
+                "kind": 2,
+                "name": "",
+                "offset": 306,
+                "relative": 1333377,
+                "target": 5492736
+              },
+              {
+                "addend": 4324,
+                "kind": 2,
+                "name": "",
+                "offset": 410,
+                "relative": 1335321,
+                "target": 5492736
+              },
+              {
+                "addend": 4580,
+                "kind": 2,
+                "name": "",
+                "offset": 465,
+                "relative": 1335522,
+                "target": 5492736
+              }
+            ],
+            "sha256": "c38cbdfccf2a0a9ab72563324dd43e5b397b7b71ee3dace4ab06893c790c6184"
+          },
+          "elf_type": 3,
+          "exact_hia_path_instructions": true,
+          "exact_lock_image": true,
+          "lock_rw_bytes": 4096,
+          "lock_rx_bytes": 16384,
+          "relro": true,
+          "rwx": false,
+          "single_embedded_statx_cache": true,
+          "stack_executable": false
+        }
+      },
+      "preserved": {
+        "lossless_path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/artifacts/2de01dfd411055ee8538df63adaff97fa38c6a85ebd8cdbbde6f921b9b1caf99.elf.xz",
+        "original": {
+          "bytes": 7469480,
+          "sha256": "2de01dfd411055ee8538df63adaff97fa38c6a85ebd8cdbbde6f921b9b1caf99"
+        },
+        "stored": {
+          "bytes": 1731052,
+          "sha256": "4d2ed098ab87c8446e5f3e1403a9b1d3c05583f32fb981b0a4c114cd6a28006a"
+        }
+      },
+      "roster": [
+        "assigned::tests::format_skip_summary_keeps_reason_counts_sorted_for_grep_stability",
+        "assigned::tests::format_skip_summary_preserves_none_sentinel_for_zero_skip_runs",
+        "assigned::tests::run_assigned_summary_line_keeps_operator_visible_handoff_tokens_stable",
+        "audit::artifact::tests::a_live_writer_lock_is_not_reported_as_an_empty_artifact",
+        "audit::artifact::tests::exact_stream_bound_includes_eof_and_limits_a_growing_reader",
+        "audit::artifact::tests::fifo_without_a_writer_is_refused_by_nonblocking_regular_file_check",
+        "audit::artifact::tests::path_aliases_nonregular_inputs_and_untrusted_permissions_are_refused",
+        "audit::artifact::tests::pretty_index_and_jsonl_keep_original_format_and_missing_file_errors",
+        "audit::artifact::tests::query_bounds_both_export_and_pretty_index_before_reporting_records",
+        "audit::artifact::tests::replacement_growth_and_same_length_metadata_change_after_open_are_refused",
+        "audit::artifact::tests::sparse_oversize_invalid_utf8_and_oversize_record_fail_closed",
+        "audit::artifact::tests::validation_to_lock_hardlink_change_is_refused",
+        "audit::artifact::tests::validation_to_lock_permission_change_is_refused",
+        "command_runtime_exec::tests::real_llm_caller_parses_json_above_pipe_capacity",
+        "command_runtime_exec::tests::successful_leader_still_cleans_descendants_that_close_their_pipes",
+        "command_runtime_exec::tests::worker_deadline_includes_descendant_pipe_lifetime",
+        "command_runtime_exec::tests::worker_drains_both_streams_above_pipe_capacity",
+        "command_runtime_exec::tests::worker_rejects_aggregate_output_over_budget",
+        "command_runtime_exec::tests::worker_stdin_is_eof_and_nonzero_status_is_preserved",
+        "command_runtime_exec::tests::worker_timeout_kills_group_before_delayed_effect",
+        "command_runtime_exec::tests::worker_zero_deadline_refuses_before_spawn",
+        "command_runtime_exec::unix::descendant_owner::tests::concurrent_groups_do_not_reap_an_unrelated_direct_child",
+        "command_runtime_exec::unix::descendant_owner::tests::malformed_proc_numeric_snapshot_retries_without_accepting_partial_ownership",
+        "command_runtime_exec::unix::descendant_owner::tests::proc_identity_uses_last_comm_parenthesis_and_exact_starttime",
+        "command_runtime_exec::unix::descendant_owner::tests::proc_snapshot_retry_preserves_wait_errors_permissions_and_deadline",
+        "command_runtime_exec::unix::descendant_owner::tests::successful_leader_reaps_two_ordinary_descendant_generations",
+        "command_runtime_exec::unix::descendant_owner::tests::vanished_pidfd_race_refuses_live_or_reused_process_identity",
+        "command_runtime_exec::unix::permission_failure_is_never_excused_for_a_live_child",
+        "flush_submission::native_ack_append::consumer_tests::actual_flush_ack_deadline_preserves_history_and_releases_outer_lock",
+        "flush_submission::native_ack_append::consumer_tests::actual_flush_followup_failure_retains_the_completed_native_ack",
+        "flush_submission::native_ack_append::consumer_tests::actual_flush_writes_complete_native_ack_before_followup_effects",
+        "flush_submission::native_ack_append::error_tests::nul_path_error_preserves_all_original_standard_observations",
+        "flush_submission::native_ack_append::native_ack_json_error::tests::all_reachable_history_reasons_preserve_original_serde_and_anyhow_errors",
+        "flush_submission::native_ack_append::native_ack_json_error::tests::final_possible_history_column_uses_constant_prefix_storage_with_linear_work",
+        "flush_submission::native_ack_append::native_ack_json_error::tests::generic_public_factory_covers_the_other_four_reasons_without_admitting_them_to_ack",
+        "flush_submission::native_ack_append::native_ack_json_error::tests::invalid_reasons_categories_phases_and_positions_refuse_before_prefix_reads",
+        "flush_submission::native_ack_append::native_ack_json_error::tests::virtual_prefix_preserves_real_positions_including_multibyte_input_columns",
+        "flush_submission::native_ingress_flush_update::tests::native_ingress_all_terminal_transitions_match_original_errors",
+        "flush_submission::native_ingress_flush_update::tests::native_ingress_first_state_error_and_long_display_are_exact",
+        "flush_submission::native_ingress_flush_update::tests::native_ingress_flush_keeps_durable_ack_before_state_failure",
+        "flush_submission::native_ingress_flush_update::tests::native_ingress_no_match_leaves_snapshot_and_digest_unchanged",
+        "flush_submission::native_ingress_flush_update::tests::native_ingress_none_and_empty_fields_remain_distinct",
+        "flush_submission::native_ingress_flush_update::tests::native_ingress_preserves_all_fields_and_provenance_options",
+        "flush_submission::native_log_append::consumer_tests::flush_all_early_progress_branches_match_original_bytes_and_clock_counts",
+        "flush_submission::native_log_append::consumer_tests::flush_all_early_progress_errors_preserve_original_effect_order",
+        "flush_submission::native_log_append::consumer_tests::flush_event_failure_keeps_ack_and_ingress_before_final_progress",
+        "flush_submission::native_log_append::consumer_tests::flush_final_progress_failure_keeps_ack_ingress_event_and_three_calls",
+        "flush_submission::native_log_append::consumer_tests::flush_ingress_failure_keeps_ack_and_prevents_event_and_final_progress",
+        "flush_submission::native_log_append::consumer_tests::flush_processing_error_prevents_command_ack_and_later_timestamps",
+        "flush_submission::native_log_append::consumer_tests::flush_terminal_states_write_event_final_progress_and_three_original_timestamps",
+        "flush_submission::native_task_lock::tests::actual_flush_consumer_observes_original_lock_contention",
+        "flush_submission::native_task_lock::tests::actual_flush_error_drops_native_guard_before_return",
+        "flush_submission::native_task_lock::tests::native_and_original_owners_share_one_inode_lock",
+        "flush_submission::native_task_lock::tests::native_failure_preserves_original_io_and_domain_errors",
+        "flush_submission::native_task_lock::tests::native_guard_releases_during_caller_unwind",
+        "flush_submission::tests::classify_flush_ack_does_not_reuse_persisted_reveal_hash_without_duplicate_receipt",
+        "flush_submission::tests::classify_flush_ack_keeps_blank_persisted_commit_receipt_fail_closed_during_duplicate_resume",
+        "flush_submission::tests::classify_flush_ack_keeps_blank_persisted_reveal_receipt_fail_closed_during_duplicate_resume",
+        "flush_submission::tests::classify_flush_ack_prefers_rejection_on_terminal_commit",
+        "flush_submission::tests::classify_flush_ack_reports_idempotent_when_hashes_present",
+        "flush_submission::tests::classify_flush_ack_reuses_trimmed_persisted_hashes_during_duplicate_resume",
+        "flush_submission::tests::classify_flush_ack_treats_blank_live_receipt_hashes_as_missing_evidence",
+        "flush_submission::tests::normalize_adapter_tx_hash_trims_bom_and_zero_width_fillers",
+        "flush_submission::tests::receipt_hash_observed_only_reuses_trimmed_previous_hash_for_duplicates",
+        "flush_submission::tests::stage_tx_hash_for_ack_canonicalizes_boundary_fillers_in_persisted_duplicate_receipts",
+        "flush_submission::tests::stage_tx_hash_for_ack_does_not_reuse_previous_hash_for_non_duplicate_blank_receipt",
+        "flush_submission::tests::stage_tx_hash_for_ack_prefers_fresh_duplicate_receipt_over_persisted_hash",
+        "flush_submission::tests::stage_tx_hash_for_ack_reuses_previous_hash_when_duplicate_receipt_has_only_invisible_fillers",
+        "flush_submission::tests::stage_tx_hash_for_ack_reuses_previous_hash_when_duplicate_receipt_is_blank",
+        "flush_submission::tests::verifier_status_mapping_keeps_retryable_flush_failures_distinct_from_rejections",
+        "proof_adapter::terminal_control_tests::selected_auditable_values_preserve_original_none_empty_and_controls",
+        "proof_adapter::terminal_control_tests::selected_standard_response_parser_preserves_original_fields_and_errors",
+        "proof_adapter::terminal_control_tests::selected_terminal_cleanup_matches_original_unicode_and_states",
+        "proof_adapter::tests::adapter_label_normalization_peels_nested_and_shell_escaped_quote_wrappers",
+        "proof_adapter::tests::adapter_label_normalization_peels_smart_and_localized_quote_wrappers",
+        "proof_adapter::tests::build_proof_adapter_accepts_default_and_fraud_and_tee_receipt_and_zk_aliases",
+        "proof_adapter::tests::build_proof_adapter_accepts_separator_aliases_for_receipt_modes",
+        "proof_adapter::tests::last_balanced_json_object_ignores_braces_inside_strings",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_crlf_fenced_multiline_json_payload",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_after_ansi_apc_logs",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_after_ansi_csi_logs",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_after_ansi_dcs_logs",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_after_ansi_osc_logs",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_after_ansi_pm_logs",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_after_raw_control_byte_noise",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_embedded_in_log_line",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_prefix_before_trailing_logs",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_with_raw_control_byte_prefix",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_with_utf8_bom_prefix",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_with_whitespace_then_bom_prefix",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_with_zero_width_filler_prefix",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_last_json_line_after_noise",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_multiline_json_payload",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_rejects_without_json_line",
+        "proof_adapter::tests::standard_proof_adapter_reports_verifier_decision_and_reason_code",
+        "proof_adapter::tests::tee_receipt_adapter_parse_response_requires_auditable_fields",
+        "proof_adapter::tests::zk_receipt_adapter_parse_response_requires_auditable_fields",
+        "tests::adapter_error_classification_enforces_contract_precedence_for_ambiguous_contexts",
+        "tests::adapter_error_classification_is_unified_failed_adapter",
+        "tests::adapter_error_classification_maps_mv2_fail_closed_receipt_contract_codes",
+        "tests::adapter_error_signal_maps_retryability_to_penalty_tier",
+        "tests::assigned_skip_reason_reports_devnet_smoke_gating_causes",
+        "tests::attach_llm_provenance_accepts_agent_protocol_aliases",
+        "tests::attach_llm_provenance_drops_overlong_and_controlled_v1_labels",
+        "tests::attach_llm_provenance_drops_unsupported_agent_protocol",
+        "tests::attach_llm_provenance_keeps_schema_empty_without_structured_fields",
+        "tests::attach_llm_provenance_keeps_v1_when_v2_fields_are_invalid",
+        "tests::attach_llm_provenance_normalizes_agent_protocol_casing",
+        "tests::attach_llm_provenance_normalizes_compliance_profile_casing",
+        "tests::attach_llm_provenance_normalizes_space_separated_compliance_profile",
+        "tests::attach_llm_provenance_persists_provider_request_id",
+        "tests::attach_llm_provenance_rejects_boundary_separators_in_compliance_profile",
+        "tests::attach_llm_provenance_rejects_invalid_compliance_profile_chars",
+        "tests::attach_llm_provenance_rejects_invisible_fillers_in_v1_labels",
+        "tests::attach_llm_provenance_rejects_mixed_adjacent_separators_in_compliance_profile",
+        "tests::attach_llm_provenance_rejects_non_ascii_or_invisible_agent_protocol_aliases",
+        "tests::attach_llm_provenance_rejects_non_canonical_provider_request_id",
+        "tests::attach_llm_provenance_rejects_repeated_separators_in_compliance_profile",
+        "tests::attach_llm_provenance_trims_whitespace_and_drops_empty_fields",
+        "tests::attach_llm_provenance_uses_v2_when_protocol_or_compliance_present",
+        "tests::backoff_delay_is_exponential_and_saturating",
+        "tests::backoff_delay_keeps_63rd_shift_for_small_base_before_saturating",
+        "tests::backoff_delay_saturates_at_attempt_64_even_for_small_base",
+        "tests::backoff_delay_stays_monotonic_after_saturation",
+        "tests::bounded_state_log_loaders_reject_oversized_and_malformed_input",
+        "tests::config_defaults_apply_when_cli_and_env_missing",
+        "tests::config_invalid_values_fallback_to_default",
+        "tests::deterministic_rejection_codes_are_stable",
+        "tests::duplicate_commit_still_executes_reveal_gate",
+        "tests::enterprise_audit_export_accepts_case_and_whitespace_drift_for_v2_schema",
+        "tests::enterprise_audit_export_accepts_separator_aliases_for_schema_version",
+        "tests::enterprise_audit_export_accepts_separator_aliases_for_v1_schema_version",
+        "tests::enterprise_audit_export_drops_v2_only_fields_when_schema_is_not_v2",
+        "tests::enterprise_audit_export_fail_closed_on_noncanonical_schema_tag",
+        "tests::enterprise_audit_export_flattens_v2_provenance_for_agent_and_compliance",
+        "tests::enterprise_audit_export_gates_fingerprint_when_schema_exists_without_labels",
+        "tests::enterprise_audit_export_keeps_backward_compat_when_provenance_absent",
+        "tests::enterprise_audit_export_normalizes_mcp_sse_aliases_for_v2_schema",
+        "tests::enterprise_audit_export_normalizes_mcp_streamable_http_aliases_for_v2_schema",
+        "tests::enterprise_audit_export_normalizes_mcp_websocket_aliases_for_v2_schema",
+        "tests::enterprise_audit_export_re_normalizes_legacy_persisted_provenance_fields",
+        "tests::enterprise_audit_export_re_normalizes_legacy_provider_request_id",
+        "tests::enterprise_audit_export_trims_boundary_bom_from_provider_request_id",
+        "tests::exp_backoff_delay_keeps_63rd_shift_for_small_base_before_saturating",
+        "tests::exp_backoff_delay_saturates_at_attempt_64_even_for_small_base",
+        "tests::exp_backoff_delay_saturates_without_overflow",
+        "tests::export_audit_detects_markdown_output_extension",
+        "tests::export_audit_index_contains_task_status_provider_model_and_fingerprint_keys",
+        "tests::export_audit_index_drops_non_ascii_or_controlled_fingerprints",
+        "tests::export_audit_index_normalizes_agent_protocol_aliases_to_canonical_keys",
+        "tests::export_audit_index_normalizes_compliance_profile_aliases_to_canonical_keys",
+        "tests::export_audit_index_normalizes_uppercase_fingerprint_variants",
+        "tests::export_audit_index_trims_and_drops_blank_provider_model_or_fingerprint_values",
+        "tests::export_audit_markdown_contains_provenance_fingerprint_fields",
+        "tests::export_audit_markdown_normalizes_multiline_cells_to_single_line",
+        "tests::flush_submissions_requires_tx_hash_receipts_for_terminal_acceptance",
+        "tests::flush_submissions_reuses_persisted_reveal_tx_hash_for_duplicate_reveal_resume",
+        "tests::flush_submissions_reuses_persisted_tx_hash_for_duplicate_resume_acceptance",
+        "tests::idempotent_only_accepts_duplicate",
+        "tests::is_task_acked_only_true_for_accepted_records",
+        "tests::llm_adapter_accepts_last_json_line_when_stdout_has_noise",
+        "tests::llm_adapter_non_retriable_fails_fast",
+        "tests::llm_adapter_non_timeout_path_is_ok",
+        "tests::llm_adapter_policy_rejects_zero_timeout_and_falls_back_to_default",
+        "tests::llm_adapter_prompt_shell_chars_are_treated_as_plain_text",
+        "tests::llm_adapter_rejects_stdout_without_any_json_line",
+        "tests::llm_adapter_retry_budget_exhausted_returns_last_error",
+        "tests::llm_adapter_retry_skips_zero_backoff_sleep_between_retriable_attempts",
+        "tests::llm_adapter_retry_succeeds_within_budget",
+        "tests::llm_adapter_tee_receipt_path_uses_adapter_parse_response_validation",
+        "tests::llm_adapter_timeout_triggers",
+        "tests::market_verification_reputation_tiers_remain_strictly_ordered",
+        "tests::message_ingress_backward_compat_defaults_provider_request_id",
+        "tests::normalized_agent_protocol_accepts_future_version_suffixes",
+        "tests::normalized_agent_protocol_accepts_punctuation_variants_for_aliases",
+        "tests::normalized_agent_protocol_accepts_websocket_aliases",
+        "tests::normalized_agent_protocol_rejects_oversized_alias_input",
+        "tests::normalized_compliance_profile_accepts_64_char_boundary",
+        "tests::normalized_compliance_profile_accepts_alphanumeric_when_contains_alpha",
+        "tests::normalized_compliance_profile_accepts_backslash_separators_and_normalizes_to_hyphen",
+        "tests::normalized_compliance_profile_accepts_dot_separators_and_normalizes_to_hyphen",
+        "tests::normalized_compliance_profile_accepts_slash_separators_and_normalizes_to_hyphen",
+        "tests::normalized_compliance_profile_accepts_space_separators_and_normalizes_to_hyphen",
+        "tests::normalized_compliance_profile_canonicalizes_underscore_to_hyphen",
+        "tests::normalized_compliance_profile_rejects_adjacent_dot_separators",
+        "tests::normalized_compliance_profile_rejects_adjacent_mixed_path_separators",
+        "tests::normalized_compliance_profile_rejects_adjacent_space_separators",
+        "tests::normalized_compliance_profile_rejects_control_whitespace_separators",
+        "tests::normalized_compliance_profile_rejects_newline_separators",
+        "tests::normalized_compliance_profile_rejects_numeric_only_values",
+        "tests::normalized_compliance_profile_rejects_over_64_chars",
+        "tests::normalized_compliance_profile_rejects_single_token_values",
+        "tests::normalized_compliance_profile_rejects_values_starting_with_digit",
+        "tests::normalized_provenance_label_accepts_ascii_audit_text",
+        "tests::normalized_provenance_label_rejects_embedded_control_characters",
+        "tests::normalized_provenance_label_rejects_non_ascii_homoglyphs",
+        "tests::normalized_provider_request_id_accepts_boundary_and_rejects_overflow",
+        "tests::normalized_provider_request_id_rejects_colon_and_non_alnum_edges",
+        "tests::parse_command_spec_accepts_non_shell_binary",
+        "tests::parse_command_spec_rejects_invalid_quote",
+        "tests::parse_command_spec_rejects_shell_interpreter_programs",
+        "tests::parse_tx_hash_accepts_128_char_receipts_for_real_cli_compat",
+        "tests::parse_tx_hash_accepts_angle_bracket_wrapped_receipts",
+        "tests::parse_tx_hash_accepts_backtick_wrapped_receipt_keys",
+        "tests::parse_tx_hash_accepts_colon_style_receipts",
+        "tests::parse_tx_hash_accepts_fullwidth_bracket_wrapped_receipts",
+        "tests::parse_tx_hash_accepts_fullwidth_delimiter_receipts",
+        "tests::parse_tx_hash_accepts_hyphenated_json_receipt_keys",
+        "tests::parse_tx_hash_accepts_json_receipts_embedded_in_log_lines",
+        "tests::parse_tx_hash_accepts_json_receipts_without_quotes_around_hash",
+        "tests::parse_tx_hash_accepts_json_style_receipts_with_newlines_and_tabs_around_colon",
+        "tests::parse_tx_hash_accepts_json_style_receipts_with_whitespace_after_colon",
+        "tests::parse_tx_hash_accepts_json_style_receipts_with_whitespace_before_colon",
+        "tests::parse_tx_hash_accepts_localized_quote_wrapped_receipts",
+        "tests::parse_tx_hash_accepts_mixed_case_json_alias_receipts",
+        "tests::parse_tx_hash_accepts_nested_shell_escaped_and_localized_quote_wrapped_receipts",
+        "tests::parse_tx_hash_accepts_quoted_and_trailing_punctuated_tokens",
+        "tests::parse_tx_hash_accepts_shell_escaped_quote_wrapped_receipt_values",
+        "tests::parse_tx_hash_accepts_short_failure_receipts_without_0x_prefix",
+        "tests::parse_tx_hash_accepts_single_quoted_json_style_receipts",
+        "tests::parse_tx_hash_accepts_smart_quoted_receipt_keys",
+        "tests::parse_tx_hash_accepts_smart_quoted_receipts",
+        "tests::parse_tx_hash_accepts_smart_quoted_transaction_hash_alias_with_fullwidth_colon",
+        "tests::parse_tx_hash_accepts_space_separated_receipt_keys",
+        "tests::parse_tx_hash_accepts_space_separated_receipt_keys_with_tab_delimiter_padding",
+        "tests::parse_tx_hash_accepts_transaction_hash_alias_receipts",
+        "tests::parse_tx_hash_accepts_unicode_dash_receipt_keys",
+        "tests::parse_tx_hash_accepts_uppercase_receipt_keys",
+        "tests::parse_tx_hash_ignores_invisible_fillers_inside_receipt_key",
+        "tests::parse_tx_hash_rejects_malformed_or_partial_values",
+        "tests::parse_tx_hash_rejects_receipts_over_128_chars",
+        "tests::parse_tx_hash_strips_bom_and_zero_width_fillers_around_receipt_value",
+        "tests::persisted_ack_hashes_for_task_canonicalizes_legacy_wrapped_hex_receipts",
+        "tests::persisted_ack_hashes_for_task_canonicalizes_shell_escaped_quote_wrapped_hex_receipts",
+        "tests::persisted_ack_hashes_for_task_extracts_tx_hash_from_receipt_blob_entries",
+        "tests::persisted_ack_hashes_for_task_ignores_blank_wrapped_hash_entries",
+        "tests::persisted_ack_hashes_for_task_ignores_newer_other_task_records",
+        "tests::persisted_ack_hashes_for_task_merges_hashes_across_failed_resume_attempts",
+        "tests::query_audit_export_by_provenance_fingerprint_accepts_deeply_nested_quotes",
+        "tests::query_audit_export_by_provenance_fingerprint_accepts_outer_quote_wrappers_before_validation",
+        "tests::query_audit_export_by_provenance_fingerprint_accepts_quoted_lookup",
+        "tests::query_audit_export_by_provenance_fingerprint_accepts_repeated_nested_quote_wrappers",
+        "tests::query_audit_export_by_provenance_fingerprint_accepts_repeated_shell_escaped_quote_wrappers",
+        "tests::query_audit_export_by_provenance_fingerprint_accepts_shell_escaped_outer_quote_wrappers",
+        "tests::query_audit_export_by_provenance_fingerprint_accepts_very_deep_quote_wrappers",
+        "tests::query_audit_export_by_provenance_fingerprint_normalizes_lookup",
+        "tests::query_audit_export_by_provenance_fingerprint_rejects_blank_or_oversized_lookup",
+        "tests::query_audit_export_by_provenance_fingerprint_trims_boundary_bom_before_lookup",
+        "tests::query_audit_export_by_provenance_fingerprint_trims_fillers_after_quote_peeling",
+        "tests::query_audit_export_by_task_id_uses_index_offsets",
+        "tests::query_audit_output_serializes_normalized_fingerprint_only_when_present",
+        "tests::query_audit_rejects_markdown_exports_fail_closed",
+        "tests::reputation_delta_maps_market_penalty_and_reward_signals",
+        "tests::reputation_label_round_trips_back_to_canonical_signal_and_impact",
+        "tests::reputation_score_impact_pair_round_trips_fail_closed_on_hybrid_tuples",
+        "tests::reputation_surface_axes_fail_closed_on_cross_signal_hybrids",
+        "tests::reputation_surface_axes_round_trip_back_to_canonical_signal_and_impact",
+        "tests::reputation_tier_round_trips_back_to_canonical_signal_and_impact",
+        "tests::run_adapter_with_retry_does_not_sleep_after_deterministic_terminal_rejection",
+        "tests::run_adapter_with_retry_does_not_sleep_after_retry_budget_exhaustion",
+        "tests::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_duplicate_hash_is_malformed",
+        "tests::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_slo_violation_hash_is_malformed",
+        "tests::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_success_hash_is_malformed",
+        "tests::run_adapter_with_retry_ignores_malformed_duplicate_receipt_hash_and_keeps_last_seen_hash",
+        "tests::run_adapter_with_retry_ignores_malformed_nonce_rejected_receipt_hash_and_keeps_last_seen_hash",
+        "tests::run_adapter_with_retry_keeps_last_seen_tx_hash_after_retriable_exhaustion",
+        "tests::run_adapter_with_retry_prefers_latest_success_receipt_hash_over_prior_retry_hash",
+        "tests::run_adapter_with_retry_prefers_newest_tx_hash_from_duplicate_terminal_receipt",
+        "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_duplicate_terminal_receipt",
+        "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_nonce_rejected_terminal_receipt",
+        "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_slo_violation_terminal_receipt",
+        "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_successful_retry",
+        "tests::run_adapter_with_retry_preserves_last_seen_tx_hash_after_successful_retry",
+        "tests::run_adapter_with_retry_preserves_last_seen_tx_hash_before_duplicate_terminal_stop",
+        "tests::run_adapter_with_retry_preserves_last_seen_tx_hash_before_slo_violation_terminal_stop",
+        "tests::run_adapter_with_retry_retries_with_exponential_backoff_schedule",
+        "tests::run_adapter_with_retry_skips_zero_backoff_sleep_between_retriable_attempts",
+        "tests::run_adapter_with_retry_stops_after_duplicate_terminal_receipt",
+        "tests::run_adapter_with_retry_stops_after_nonce_rejected_terminal_receipt",
+        "tests::run_adapter_with_retry_stops_after_slo_violation_terminal_receipt",
+        "tests::slo_violation_commit_skips_reveal_execution_gate",
+        "tests::task_lock_prevents_parallel_replay_for_same_task",
+        "tests::terminal_commit_reject_skips_reveal_execution_gate",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_error::tests_adapter_path_classification_error_maps::tests_adapter_path_classification_error_maps_core::adapter_error_classification_maps_mv2_fail_closed_receipt_contract_codes_core",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_error::tests_adapter_path_classification_error_maps::tests_adapter_path_classification_error_maps_tail::adapter_error_classification_maps_mv2_fail_closed_receipt_contract_codes_tail",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_error::tests_adapter_path_classification_error_precedence::adapter_error_classification_enforces_contract_precedence_for_ambiguous_contexts",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_error::tests_adapter_path_classification_error_unified::adapter_error_classification_is_unified_failed_adapter",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_output::verify_model_output_enforces_trimmed_empty_and_char_limit_boundaries",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::adapter_error_signal_maps_retryability_to_penalty_tier",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::apply_reputation_signal_updates_record_via_single_mapping_path",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_impact_table_matches_signal_order_and_mapping_helpers",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_signal_order_matches_descending_tier_and_delta",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_surfaces_export_single_deterministic_table",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_surfaces_form_a_strictly_descending_score_ladder",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_surfaces_keep_all_score_axes_unique_per_signal",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_table_keeps_dense_tiers_and_unit_penalty_steps",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_table_keeps_label_delta_and_tier_lookups_one_to_one",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_weight_bps_descends_monotonically_with_tiers",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::market_verification_reputation_tiers_remain_strictly_ordered",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_delta_maps_market_penalty_and_reward_signals",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_delta_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_impact_exposes_stable_labels_deltas_and_tiers",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_label_lookup_accepts_benign_formatting_variants",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_label_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_rank_ordinal_matches_canonical_signal_order",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_score_impact_exposes_stable_labels_and_deltas",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_score_impact_pair_round_trips_fail_closed_on_hybrid_tuples",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_score_impact_remains_one_to_one_across_signals",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_surface_exposes_label_delta_tier_and_weight_via_single_mapping_path",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_surface_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_tier_delta_and_label_ordering_stay_monotonic",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_tier_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_tiers_match_score_ordering",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_weight_bps_exposes_dense_deterministic_rank_surface",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_weight_bps_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::verifier_rejection_penalty_sits_between_retryable_and_non_retriable_adapter_failures",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_bps_from_best_exposes_deterministic_distance_from_accepted",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_bps_from_best_lookup_fails_closed_on_non_canonical_values",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_bps_from_best_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_bps_from_best_stays_strictly_increasing_across_canonical_order",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_bps_from_worst_exposes_deterministic_distance_from_lowest_surface",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_bps_from_worst_lookup_fails_closed_on_non_canonical_values",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_bps_from_worst_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_pair_lookup_fails_closed_on_cross_signal_hybrids",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_pair_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_numeric_surface_exports_stay_one_to_one_per_signal",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_rank_gap_and_score_axes_stay_in_lockstep",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_score_bps_lookup_fails_closed_on_non_canonical_values",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_score_bps_normalizes_canonical_deltas_into_signed_basis_points",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_score_bps_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_score_bps_stays_strictly_descending_across_canonical_order",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_surface_export::exported_canonical_reputation_surfaces_fail_closed_on_cross_signal_hybrids",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_surface_export::exported_canonical_reputation_surfaces_keep_strictly_descending_score_bps",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_surface_export::exported_canonical_reputation_surfaces_keep_unique_score_bps_per_signal",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_surface_export::exported_canonical_reputation_surfaces_round_trip_through_all_helper_axes",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::exp_backoff_delay_saturates_without_overflow",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::exp_backoff_delay_stays_monotonic_across_shift_cap_and_saturation",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::llm_adapter_non_retriable_fails_fast",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::llm_adapter_retry_budget_exhausted_returns_last_error",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::llm_adapter_retry_succeeds_within_budget",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_nonce_rejected_hash_is_malformed",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_ignores_malformed_nonce_rejected_receipt_hash_and_keeps_last_seen_hash",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_latest_nonce_rejected_receipt_hash_and_stops",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_latest_slo_violation_receipt_hash_and_stops",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_nonce_rejected_terminal_receipt",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_slo_violation_terminal_receipt",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_stops_after_retriable_failure_followed_by_deterministic_rejection",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_zero_backoff_retries_successfully",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::tx_backoff_delay_saturates_without_overflow",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::tx_backoff_delay_stays_monotonic_across_shift_cap_and_saturation",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::tx_retry_policy_falls_back_per_field_when_other_env_value_is_invisible_filler_only",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::tx_retry_policy_mixes_partial_cli_overrides_with_env_fallbacks",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::tx_retry_policy_strips_bidi_isolates_and_variation_selectors_inside_env_values",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::tx_retry_policy_strips_invisible_fillers_around_env_values",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::tx_retry_policy_treats_invisible_filler_only_env_values_as_missing",
+        "tests::transition_request_status_accepts_benign_formatting_variants",
+        "tests::transition_request_status_rejects_malformed_state_with_stable_diagnostic",
+        "tests::truncate_for_error_marks_truncated_payloads",
+        "tests::tx_retry_policy_accepts_fullwidth_digits_and_signs_from_env_values",
+        "tests::tx_retry_policy_accepts_zero_and_cli_overrides_invalid_env",
+        "tests::tx_retry_policy_allows_per_field_cli_override_while_preserving_other_env_value",
+        "tests::tx_retry_policy_falls_back_per_field_when_only_one_env_value_is_invalid",
+        "tests::tx_retry_policy_ignores_embedded_bom_fillers_in_env_values",
+        "tests::tx_retry_policy_ignores_embedded_control_wrappers_in_env_values",
+        "tests::tx_retry_policy_ignores_embedded_invisible_fillers_in_env_values",
+        "tests::tx_retry_policy_reads_process_env_and_preserves_cli_precedence",
+        "tests::tx_retry_policy_rejects_negative_env_values_per_field",
+        "tests::tx_retry_policy_rejects_negative_fullwidth_env_values",
+        "tests::tx_retry_policy_rejects_negative_unicode_minus_env_values",
+        "tests::tx_retry_policy_resolves_cli_and_env_sources_without_process_env_mutation",
+        "tests::tx_retry_policy_treats_blank_env_values_as_missing",
+        "tests::tx_retry_policy_trims_bom_and_invisible_fillers_around_env_values",
+        "tests::tx_retry_policy_trims_control_wrappers_around_env_values",
+        "tests::tx_retry_policy_trims_fullwidth_spaces_around_unicode_env_values",
+        "tests::tx_retry_policy_trims_quote_wrapped_env_values",
+        "tests::tx_retry_policy_trims_unicode_quotes_wrapped_env_values",
+        "tests::tx_retry_policy_trims_whitespace_wrapped_env_values",
+        "tests::validate_audit_export_index_accepts_current_version",
+        "tests::validate_audit_export_index_rejects_out_of_bounds_offsets_fail_closed",
+        "tests::validate_audit_export_index_rejects_total_record_mismatch_fail_closed",
+        "tests::validate_audit_export_index_rejects_unknown_version_fail_closed",
+        "tests::verifier_rejection_penalty_sits_between_retryable_and_non_retriable_adapter_failures",
+        "tests::verify_model_output_enforces_trimmed_empty_and_char_limit_boundaries",
+        "tests::zero_backoff_delay_remains_zero_across_retries",
+        "tests_adapter_retry::selected_backoff_matches_original_full_width_policy",
+        "tests_adapter_retry::selected_llm_retry_matches_original_result_and_sleep_order",
+        "tests_adapter_retry::selected_transaction_retry_matches_original_result_and_sleep_order",
+        "tests_adapter_retry::selected_transaction_transition_matches_original_receipt_priority",
+        "tests_clock::active_clock_preserves_original_observation",
+        "tests_commit_salt_security::durable::competing_local_threads_reuse_one_kernel_locked_journal",
+        "tests_commit_salt_security::durable::conflicting_result_or_worker_cannot_invent_second_commitment",
+        "tests_commit_salt_security::durable::corrupted_incomplete_and_publicly_readable_logs_fail_closed",
+        "tests_commit_salt_security::durable::excessive_existing_log_is_not_read_into_unbounded_memory",
+        "tests_commit_salt_security::durable::first_private_commit_survives_restart_and_keeps_exact_bytes_without_new_row",
+        "tests_commit_salt_security::durable::manual_submit_keeps_explicit_salt_and_creates_an_owner_only_synced_log",
+        "tests_commit_salt_security::durable::manual_submit_rejects_public_symlink_hardlink_and_incomplete_logs",
+        "tests_commit_salt_security::durable::private_replay_quotes_untrusted_worker_without_changing_commit_identity",
+        "tests_commit_salt_security::durable::retained_identity_mutation_or_link_alias_never_overwrites_original_bytes",
+        "tests_commit_salt_security::durable::symlink_input_never_opens_or_mutates_a_target",
+        "tests_commit_salt_security::equal_public_task_identity_does_not_predict_unrevealed_commit_salts",
+        "tests_error_truncate::selected_diagnostic_text_matches_original_scalars_and_large_inputs",
+        "tests_error_truncate::selected_failed_adapter_stderr_matches_original_diagnostic",
+        "tests_error_truncate::selected_invalid_adapter_stdout_matches_original_diagnostic",
+        "tests_journal_security::append_refuses_an_incomplete_or_corrupt_prior_record",
+        "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen",
+        "tests_journal_security::corrupt_ack_refuses_flush_before_any_adapter_or_progress",
+        "tests_journal_security::exhausted_task_identity_refuses_without_panic_or_rewinding",
+        "tests_journal_security::journal_replay_limits_refuse_before_record_allocation",
+        "tests_journal_security::lock_owner_child_exits_without_running_destructors",
+        "tests_journal_security::malformed_ingress_refuses_instead_of_dropping_records",
+        "tests_journal_security::nonregular_ack_path_is_an_error_not_empty_history",
+        "tests_journal_security::oversized_task_state_and_lock_deadline_refuse_without_mutation",
+        "tests_journal_security::stable_task_lock_inode_and_symlink_refusal",
+        "tests_journal_security::stale_ingress_snapshot_refuses_without_losing_committed_updates",
+        "tests_journal_security::task_lock_is_recoverable_after_process_exit",
+        "tests_numeric_config::selected_numeric_config_borrows_large_utf8_and_preserves_cli_short_circuit",
+        "tests_numeric_config::selected_numeric_config_preserves_actual_transaction_policy_caller",
+        "tests_numeric_config::selected_numeric_resolvers_match_original_full_width_precedence",
+        "worker_journal::task_identity_directory_sync_tests::later_identity_finishes_while_prior_directory_sync_is_pending",
+        "worker_journal::task_identity_directory_sync_tests::prior_directory_sync_error_propagates_after_later_success",
+        "worker_journal::task_identity_directory_sync_tests::rename_error_keeps_the_original_target_and_releases_the_guard",
+        "worker_journal::task_identity_optimistic_commit_tests::blocked_data_sync_allows_a_later_commit_and_recomputes_the_stale_identity",
+        "worker_journal::task_identity_optimistic_commit_tests::directory_sync_error_retains_the_published_target_and_releases_ownership",
+        "worker_journal::task_identity_optimistic_commit_tests::failed_data_sync_leaves_absent_or_existing_state_unchanged",
+        "worker_journal::task_identity_optimistic_commit_tests::one_wait_budget_spans_acquisitions_rechecks_and_every_conflict_retry",
+        "worker_journal::task_identity_optimistic_commit_tests::prepublication_cleanup_does_not_unlink_a_replacement_temporary",
+        "worker_journal::task_identity_optimistic_commit_tests::replaced_snapshot_lock_inode_is_refused_before_publication",
+        "worker_journal::task_identity_optimistic_commit_tests::state_recheck_requires_exact_bytes_and_the_original_inode",
+        "workflow_ops::tests::build_commit_and_reveal_templates_are_stable",
+        "workflow_ops::tests::build_run_once_output_carries_expected_fields",
+        "workflow_ops::tests::command_templates_quote_entire_untrusted_shell_arguments",
+        "workflow_ops::tests::compute_commit_hash_stays_deterministic",
+        "workflow_ops::tests::compute_result_and_salt_matches_core_payload_hashing",
+        "workflow_ops::tests::submit_log_contract_line_keeps_operator_handoff_tokens_stable"
+      ]
+    }
+  },
+  "worker": {
+    "current_profile_load_regions": [
+      {
+        "address": 4239360,
+        "bytes": 16384,
+        "file_offset": 4227072,
+        "identity": {
+          "bytes": 16384,
+          "sha256": "99cbc84dc08a15f74f0bc88dc997acc536d467d3b5f0c23515b9b63911fc3feb"
+        },
+        "region": ".wtl_lock_rx",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 16384,
+        "segment_file_offset": 4227072,
+        "segment_flags": 5,
+        "segment_header_offset": 512,
+        "segment_index": 8
+      },
+      {
+        "address": 4255744,
+        "bytes": 4096,
+        "file_offset": 4243456,
+        "identity": {
+          "bytes": 4096,
+          "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+        },
+        "region": ".wtl_lock_rw",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 4096,
+        "segment_file_offset": 4243456,
+        "segment_flags": 6,
+        "segment_header_offset": 568,
+        "segment_index": 9
+      },
+      {
+        "address": 2295568,
+        "bytes": 27697,
+        "file_offset": 2291472,
+        "identity": {
+          "bytes": 27697,
+          "sha256": "75d003f7a0236e023fda02cd72a40f9f816c2112a2f8f1e870ea9dfdacfa0f08"
+        },
+        "region": "task-lock-path",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3034064,
+        "segment_file_offset": 1001360,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2295057,
+        "bytes": 511,
+        "file_offset": 2290961,
+        "identity": {
+          "bytes": 511,
+          "sha256": "3f05fe8d39f1a9edcdbe627a35d218bfad1306b90c18212afb39f2e288573ba3"
+        },
+        "region": "task-lock-adapter",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3034064,
+        "segment_file_offset": 1001360,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 4186112,
+        "bytes": 49152,
+        "file_offset": 4173824,
+        "identity": {
+          "bytes": 49152,
+          "sha256": "d9dab1692594e1f09b7a6fefdea362dff59f9afae253ee7a9458e4bb535bf8d6"
+        },
+        "region": ".wja_read_rx",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 49152,
+        "segment_file_offset": 4173824,
+        "segment_flags": 5,
+        "segment_header_offset": 400,
+        "segment_index": 6
+      },
+      {
+        "address": 4235264,
+        "bytes": 4096,
+        "file_offset": 4222976,
+        "identity": {
+          "bytes": 4096,
+          "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+        },
+        "region": ".wja_read_rw",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 4096,
+        "segment_file_offset": 4222976,
+        "segment_flags": 6,
+        "segment_header_offset": 456,
+        "segment_index": 7
+      },
+      {
+        "address": 2407675,
+        "bytes": 1397,
+        "file_offset": 2403579,
+        "identity": {
+          "bytes": 1397,
+          "sha256": "db22dcd0b01169814d4df7ce09504007981376fc7d72ccbe61b302c311c1c2e0"
+        },
+        "region": "ack/ack-adapter.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3034064,
+        "segment_file_offset": 1001360,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2409072,
+        "bytes": 2681,
+        "file_offset": 2404976,
+        "identity": {
+          "bytes": 2681,
+          "sha256": "0bb8c13be10422c2cb0b6ccde17df7811b2a6f68f04ce263159f607ef4d36609"
+        },
+        "region": "ack/append-shared.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3034064,
+        "segment_file_offset": 1001360,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2411760,
+        "bytes": 153659,
+        "file_offset": 2407664,
+        "identity": {
+          "bytes": 153659,
+          "sha256": "c6e52fb08f8ccfd8fd64b0db72acabe9f8985ec506d43d4b13292aad261a84f7"
+        },
+        "region": "ack/append-policy.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3034064,
+        "segment_file_offset": 1001360,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2565424,
+        "bytes": 65234,
+        "file_offset": 2561328,
+        "identity": {
+          "bytes": 65234,
+          "sha256": "8e41082b973e2a11625a5f775938d6f6d38e8024a80484caadef310fa7ef5b4a"
+        },
+        "region": "ack/ack-encoder.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3034064,
+        "segment_file_offset": 1001360,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2630658,
+        "bytes": 228,
+        "file_offset": 2626562,
+        "identity": {
+          "bytes": 228,
+          "sha256": "0af676a08d0b0127697b5cb5adc0c3b76427a92ef4874b340e431395402e0bdf"
+        },
+        "region": "ack/clock-adapter.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3034064,
+        "segment_file_offset": 1001360,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2630896,
+        "bytes": 6709,
+        "file_offset": 2626800,
+        "identity": {
+          "bytes": 6709,
+          "sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+        },
+        "region": "ack/clock-millis.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3034064,
+        "segment_file_offset": 1001360,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2323265,
+        "bytes": 1357,
+        "file_offset": 2319169,
+        "identity": {
+          "bytes": 1357,
+          "sha256": "ea29e2b2ff0c4753bf16e291f824a575e455af1dcff16a718d75c58fbabb85e1"
+        },
+        "region": "log/log-adapter.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3034064,
+        "segment_file_offset": 1001360,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2324624,
+        "bytes": 83051,
+        "file_offset": 2320528,
+        "identity": {
+          "bytes": 83051,
+          "sha256": "4df0fe387e98b44b58962f5c0bd8832e891f53bde4ff661760851c788b518980"
+        },
+        "region": "log/log-encoder.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3034064,
+        "segment_file_offset": 1001360,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2637616,
+        "bytes": 117106,
+        "file_offset": 2633520,
+        "identity": {
+          "bytes": 117106,
+          "sha256": "16c077c1b23793652ba26bcffc29d8b2bb1348bf43a21f3214771f6f20a08b54"
+        },
+        "region": "ingress",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 3034064,
+        "segment_file_offset": 1001360,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      }
+    ],
+    "decisions": {
+      "all_unselected_decision_entries_absent": true,
+      "artifact": {
+        "bytes": 6116760,
+        "sha256": "be6afa65228728bb1424039df78ff75f80f448b195d49e86e442899ee4d79b0e"
+      },
+      "artifact_role": "ordinary",
+      "clock": {
+        "calls": [
+          {
+            "call_address": 2630729,
+            "got_address": 4175256,
+            "plt_address": 4039504,
+            "relocation_type": 7,
+            "symbol": "clock_gettime"
+          },
+          {
+            "call_address": 2630789,
+            "symbol": "wnow_millis_hia",
+            "target_address": 2630896
+          },
+          {
+            "call_address": 2630833,
+            "got_address": 4175248,
+            "plt_address": 4039488,
+            "relocation_type": 7,
+            "symbol": "__errno_location"
+          }
+        ],
+        "full_genuine_conversion_text": true,
+        "objects": [
+          {
+            "code": {
+              "bytes": 228,
+              "sha256": "8293828098d87b4cb766fb1123929b26e18901b7109bfd2ab8c890c893365dd1"
+            },
+            "complete_native_object": true,
+            "load_segment": {
+              "address": 1005456,
+              "file_bytes": 3034064,
+              "file_offset": 1001360,
+              "flags": "R-X",
+              "memory_bytes": 3034064
+            },
+            "relocation_slots": [
+              {
+                "addend": -4,
+                "offset": 72,
+                "symbol": "clock_gettime",
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 132,
+                "symbol": "wnow_millis_hia",
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 176,
+                "symbol": "__errno_location",
+                "type": 4
+              }
+            ],
+            "role": "clock_platform",
+            "symbol": "trnm_worker_now_ms_v1",
+            "text_address": 2630658
+          },
+          {
+            "code": {
+              "bytes": 6709,
+              "sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+            },
+            "complete_native_object": true,
+            "load_segment": {
+              "address": 1005456,
+              "file_bytes": 3034064,
+              "file_offset": 1001360,
+              "flags": "R-X",
+              "memory_bytes": 3034064
+            },
+            "relocation_slots": [],
+            "role": "clock_millis",
+            "symbol": "wnow_millis_hia",
+            "text_address": 2630896
+          }
+        ],
+        "undeclared_instruction_changes": false
+      },
+      "clock_owner": "ack_append",
+      "objects": [],
+      "required_symbols": [
+        "trnm_worker_ack_flush_verdict_hia_v1",
+        "trnm_worker_adapter_attempt_transition_hia_v1",
+        "trnm_worker_adapter_error_truncate_hia_v2",
+        "trnm_worker_adapter_retry_config_hia_v2",
+        "trnm_worker_adapter_terminal_strip_hia_v1",
+        "trnm_worker_assigned_eligibility_hia_v1",
+        "trnm_worker_audit_cell_fragment_hia_v1",
+        "trnm_worker_audit_display_labels_hia_v1",
+        "trnm_worker_audit_index_group_wig2_hia_v1",
+        "trnm_worker_audit_index_validate_hia_v1",
+        "trnm_worker_audit_index_wire_hia_v1",
+        "trnm_worker_audit_index_wire_measure_hia_v1",
+        "trnm_worker_audit_jsonl_line_hia_v1",
+        "trnm_worker_audit_jsonl_line_measure_hia_v1",
+        "trnm_worker_audit_lookup_hia_v1",
+        "trnm_worker_audit_path_format_hia_v1",
+        "trnm_worker_audit_provenance_hia_v1",
+        "trnm_worker_audit_query_layout_hia_v1",
+        "trnm_worker_audit_query_layout_measure_hia_v1",
+        "trnm_worker_audit_query_offsets_hia_v1",
+        "trnm_worker_audit_query_row_hia_v1",
+        "trnm_worker_audit_query_row_measure_hia_v1",
+        "trnm_worker_audit_reputation_fragment_hia_v1",
+        "trnm_worker_audit_reputation_hia_v1",
+        "trnm_worker_audit_select_hia_v1",
+        "trnm_worker_audit_table_tokens_hia_v1",
+        "trnm_worker_llm_attempt_transition_hia_v1",
+        "trnm_worker_model_output_hia_v1",
+        "trnm_worker_workflow_templates_hia_v1"
+      ],
+      "selected": false,
+      "shared_clock_objects": {
+        "clock-adapter.o": {
+          "identity": {
+            "bytes": 1368,
+            "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f"
+          },
+          "paths": [
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/ack_append/objects/clock-adapter.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/log_append/ack/objects/clock-adapter.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/adapter.o"
+          ]
+        },
+        "clock-millis.o": {
+          "identity": {
+            "bytes": 7304,
+            "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af"
+          },
+          "paths": [
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/ack_append/objects/clock-millis.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/log_append/ack/objects/clock-millis.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/conversion-renamed.o"
+          ]
+        }
+      }
+    },
+    "ingress": {
+      "artifact": {
+        "bytes": 6116760,
+        "sha256": "be6afa65228728bb1424039df78ff75f80f448b195d49e86e442899ee4d79b0e"
+      },
+      "complete_native_objects": 1,
+      "text": {
+        "code": {
+          "bytes": 117106,
+          "sha256": "16c077c1b23793652ba26bcffc29d8b2bb1348bf43a21f3214771f6f20a08b54"
+        },
+        "complete_native_object": true,
+        "object_imports": [],
+        "object_relocations": 0,
+        "symbol": "trnm_worker_ingress_flush_update_hia_v1",
+        "text_address": 2637616
+      }
+    },
+    "journal": {
+      "ack": {
+        "append_projection": {
+          "address": 2409072,
+          "all_retained_bytes_read_back": true,
+          "linked_text": {
+            "bytes": 2681,
+            "sha256": "0bb8c13be10422c2cb0b6ccde17df7811b2a6f68f04ce263159f607ef4d36609"
+          },
+          "resolved_relocations": [
+            {
+              "addend": -4,
+              "offset": 218,
+              "relative": 2466,
+              "symbol": "f0",
+              "target_address": 2411760,
+              "type": 4
+            },
+            {
+              "addend": 42724,
+              "offset": 432,
+              "relative": 1819332,
+              "symbol": "wja_reader_image",
+              "target_address": 4186112,
+              "type": 2
+            },
+            {
+              "addend": 44260,
+              "offset": 456,
+              "relative": 1820844,
+              "symbol": "wja_reader_image",
+              "target_address": 4186112,
+              "type": 2
+            },
+            {
+              "addend": 45028,
+              "offset": 475,
+              "relative": 1821593,
+              "symbol": "wja_reader_image",
+              "target_address": 4186112,
+              "type": 2
+            },
+            {
+              "addend": 3044,
+              "offset": 507,
+              "relative": 1779577,
+              "symbol": "wja_reader_image",
+              "target_address": 4186112,
+              "type": 2
+            },
+            {
+              "addend": 5092,
+              "offset": 585,
+              "relative": 1781547,
+              "symbol": "wja_reader_image",
+              "target_address": 4186112,
+              "type": 2
+            },
+            {
+              "addend": -4,
+              "offset": 721,
+              "relative": 1963,
+              "symbol": "f0",
+              "target_address": 2411760,
+              "type": 4
+            },
+            {
+              "addend": 45028,
+              "offset": 942,
+              "relative": 1821126,
+              "symbol": "wja_reader_image",
+              "target_address": 4186112,
+              "type": 2
+            },
+            {
+              "addend": 5860,
+              "offset": 1174,
+              "relative": 1781726,
+              "symbol": "wja_reader_image",
+              "target_address": 4186112,
+              "type": 2
+            },
+            {
+              "addend": 46052,
+              "offset": 1213,
+              "relative": 1821879,
+              "symbol": "wja_reader_image",
+              "target_address": 4186112,
+              "type": 2
+            },
+            {
+              "addend": 47588,
+              "offset": 1559,
+              "relative": 1823069,
+              "symbol": "wja_reader_image",
+              "target_address": 4186112,
+              "type": 2
+            },
+            {
+              "addend": 49148,
+              "offset": 2488,
+              "relative": 1823700,
+              "symbol": "wja_reader_image",
+              "target_address": 4186112,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2548,
+              "relative": 1823639,
+              "symbol": "wja_reader_image",
+              "target_address": 4186112,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2562,
+              "relative": 1823625,
+              "symbol": "wja_reader_image",
+              "target_address": 4186112,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2599,
+              "relative": 1823588,
+              "symbol": "wja_reader_image",
+              "target_address": 4186112,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2608,
+              "relative": 1823579,
+              "symbol": "wja_reader_image",
+              "target_address": 4186112,
+              "type": 2
+            }
+          ],
+          "status": "PASS"
+        },
+        "artifact": {
+          "bytes": 6116760,
+          "sha256": "be6afa65228728bb1424039df78ff75f80f448b195d49e86e442899ee4d79b0e"
+        },
+        "executable_stack": false,
+        "immediate_binding": true,
+        "needed": [
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "reader_image_exact": true,
+        "relro": true,
+        "rwx": false,
+        "single_embedded_reader_cache": true,
+        "text": {
+          "ack-adapter.o": {
+            "all_bytes_read_back": true,
+            "relocations": [
+              {
+                "addend": -4,
+                "offset": 186,
+                "relative": 222793,
+                "symbol": "trnm_worker_now_ms_v1",
+                "target_address": 2630658,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 420,
+                "relative": 157325,
+                "symbol": "wjaa_encode_hia",
+                "target_address": 2565424,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 502,
+                "relative": 891,
+                "symbol": "trnm_worker_journal_append_v1",
+                "target_address": 2409072,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 1049,
+                "relative": 221930,
+                "symbol": "trnm_worker_now_ms_v1",
+                "target_address": 2630658,
+                "type": 4
+              }
+            ],
+            "text_bytes": 1397,
+            "text_sha256": "db22dcd0b01169814d4df7ce09504007981376fc7d72ccbe61b302c311c1c2e0"
+          },
+          "ack-encoder.o": {
+            "all_bytes_read_back": true,
+            "relocations": [],
+            "text_bytes": 65234,
+            "text_sha256": "8e41082b973e2a11625a5f775938d6f6d38e8024a80484caadef310fa7ef5b4a"
+          },
+          "append-policy.o": {
+            "all_bytes_read_back": true,
+            "relocations": [],
+            "text_bytes": 153659,
+            "text_sha256": "c6e52fb08f8ccfd8fd64b0db72acabe9f8985ec506d43d4b13292aad261a84f7"
+          },
+          "append-shared.o": {
+            "all_bytes_read_back": true,
+            "relocations": [
+              {
+                "addend": -4,
+                "offset": 218,
+                "relative": 2466,
+                "symbol": "f0",
+                "target_address": 2411760,
+                "type": 4
+              },
+              {
+                "addend": 42724,
+                "offset": 432,
+                "relative": 1819332,
+                "symbol": "wja_reader_image",
+                "target_address": 4186112,
+                "type": 2
+              },
+              {
+                "addend": 44260,
+                "offset": 456,
+                "relative": 1820844,
+                "symbol": "wja_reader_image",
+                "target_address": 4186112,
+                "type": 2
+              },
+              {
+                "addend": 45028,
+                "offset": 475,
+                "relative": 1821593,
+                "symbol": "wja_reader_image",
+                "target_address": 4186112,
+                "type": 2
+              },
+              {
+                "addend": 3044,
+                "offset": 507,
+                "relative": 1779577,
+                "symbol": "wja_reader_image",
+                "target_address": 4186112,
+                "type": 2
+              },
+              {
+                "addend": 5092,
+                "offset": 585,
+                "relative": 1781547,
+                "symbol": "wja_reader_image",
+                "target_address": 4186112,
+                "type": 2
+              },
+              {
+                "addend": -4,
+                "offset": 721,
+                "relative": 1963,
+                "symbol": "f0",
+                "target_address": 2411760,
+                "type": 4
+              },
+              {
+                "addend": 45028,
+                "offset": 942,
+                "relative": 1821126,
+                "symbol": "wja_reader_image",
+                "target_address": 4186112,
+                "type": 2
+              },
+              {
+                "addend": 5860,
+                "offset": 1174,
+                "relative": 1781726,
+                "symbol": "wja_reader_image",
+                "target_address": 4186112,
+                "type": 2
+              },
+              {
+                "addend": 46052,
+                "offset": 1213,
+                "relative": 1821879,
+                "symbol": "wja_reader_image",
+                "target_address": 4186112,
+                "type": 2
+              },
+              {
+                "addend": 47588,
+                "offset": 1559,
+                "relative": 1823069,
+                "symbol": "wja_reader_image",
+                "target_address": 4186112,
+                "type": 2
+              },
+              {
+                "addend": 49148,
+                "offset": 2488,
+                "relative": 1823700,
+                "symbol": "wja_reader_image",
+                "target_address": 4186112,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2548,
+                "relative": 1823639,
+                "symbol": "wja_reader_image",
+                "target_address": 4186112,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2562,
+                "relative": 1823625,
+                "symbol": "wja_reader_image",
+                "target_address": 4186112,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2599,
+                "relative": 1823588,
+                "symbol": "wja_reader_image",
+                "target_address": 4186112,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2608,
+                "relative": 1823579,
+                "symbol": "wja_reader_image",
+                "target_address": 4186112,
+                "type": 2
+              }
+            ],
+            "text_bytes": 2681,
+            "text_sha256": "0bb8c13be10422c2cb0b6ccde17df7811b2a6f68f04ce263159f607ef4d36609"
+          },
+          "clock-adapter.o": {
+            "all_bytes_read_back": true,
+            "relocations": [
+              {
+                "addend": -4,
+                "offset": 72,
+                "relative": 1408770,
+                "symbol": "clock_gettime",
+                "target_address": 4039504,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 132,
+                "relative": 102,
+                "symbol": "wnow_millis_hia",
+                "target_address": 2630896,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 176,
+                "relative": 1408650,
+                "symbol": "__errno_location",
+                "target_address": 4039488,
+                "type": 4
+              }
+            ],
+            "text_bytes": 228,
+            "text_sha256": "0af676a08d0b0127697b5cb5adc0c3b76427a92ef4874b340e431395402e0bdf"
+          },
+          "clock-millis.o": {
+            "all_bytes_read_back": true,
+            "relocations": [],
+            "text_bytes": 6709,
+            "text_sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+          }
+        }
+      },
+      "caller_supplied_timestamp": true,
+      "complete_log_native_objects": 8,
+      "complete_relocations": 25,
+      "log_text": {
+        "log-adapter.o": {
+          "all_bytes_read_back": true,
+          "relocations": [
+            {
+              "addend": -4,
+              "offset": 314,
+              "relative": 1041,
+              "symbol": "wjla_encode_hia",
+              "target_address": 2324624,
+              "type": 4
+            },
+            {
+              "addend": -4,
+              "offset": 396,
+              "relative": 85407,
+              "symbol": "trnm_worker_journal_append_v1",
+              "target_address": 2409072,
+              "type": 4
+            }
+          ],
+          "text_bytes": 1357,
+          "text_sha256": "ea29e2b2ff0c4753bf16e291f824a575e455af1dcff16a718d75c58fbabb85e1"
+        },
+        "log-encoder.o": {
+          "all_bytes_read_back": true,
+          "relocations": [],
+          "text_bytes": 83051,
+          "text_sha256": "4df0fe387e98b44b58962f5c0bd8832e891f53bde4ff661760851c788b518980"
+        }
+      },
+      "one_shared_append_reader_cache": true,
+      "thin_contract": {
+        "defined_globals": [
+          "trnm_worker_journal_append_log_borrowed_v1",
+          "trnm_worker_journal_log_append_event_v1",
+          "trnm_worker_journal_log_append_progress_v1",
+          "wjla_encode_hia"
+        ],
+        "reader_or_cache_storage": false,
+        "required_imports": [
+          "trnm_worker_journal_append_v1"
+        ],
+        "single_shared_append_required": true,
+        "standalone_start": false
+      }
+    },
+    "task_lock": {
+      "artifact": {
+        "bytes": 6116760,
+        "sha256": "be6afa65228728bb1424039df78ff75f80f448b195d49e86e442899ee4d79b0e"
+      },
+      "complete_adapter_text": {
+        "bytes": 511,
+        "relocations": [
+          {
+            "addend": -4,
+            "kind": 4,
+            "name": "wtl_path_hia",
+            "offset": 245,
+            "relative": 262,
+            "target": 2295568
+          },
+          {
+            "addend": 2276,
+            "kind": 2,
+            "name": "",
+            "offset": 306,
+            "relative": 1946273,
+            "target": 4239360
+          },
+          {
+            "addend": 4324,
+            "kind": 2,
+            "name": "",
+            "offset": 410,
+            "relative": 1948217,
+            "target": 4239360
+          },
+          {
+            "addend": 4580,
+            "kind": 2,
+            "name": "",
+            "offset": 465,
+            "relative": 1948418,
+            "target": 4239360
+          }
+        ],
+        "sha256": "3f05fe8d39f1a9edcdbe627a35d218bfad1306b90c18212afb39f2e288573ba3"
+      },
+      "elf_type": 3,
+      "exact_hia_path_instructions": true,
+      "exact_lock_image": true,
+      "lock_rw_bytes": 4096,
+      "lock_rx_bytes": 16384,
+      "relro": true,
+      "rwx": false,
+      "single_embedded_statx_cache": true,
+      "stack_executable": false
+    }
+  }
+}

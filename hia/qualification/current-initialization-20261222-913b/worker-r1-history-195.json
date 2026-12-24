@@ -1,0 +1,43 @@
+{
+  "error": {
+    "message": "[Errno 2] No such file or directory: '/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r1/all-current/debug/deps/trnm_worker_agent-22e301322b6a2ccd'",
+    "type": "FileNotFoundError"
+  },
+  "exact_test_name": "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen",
+  "expected_test_count": 1,
+  "finished_unix_ns": 1798034738719733017,
+  "ordinary_qualification_reexecuted": false,
+  "original_test_deadline_changed": false,
+  "original_test_threads_changed": false,
+  "production_failure_cause_established": false,
+  "qualification_result_replaced": false,
+  "quiescence_before": {
+    "argv": [
+      "/usr/bin/systemctl",
+      "--user",
+      "show",
+      "hepta-runtime-job-1a2a3183e8d-d253-134e4",
+      "--no-pager",
+      "--property=LoadState,ActiveState,SubState,MainPID,ExecMainPID,ControlGroup,KillMode"
+    ],
+    "exit_code": 0,
+    "no_task_descendants_observed": true,
+    "original_pids_present": {
+      "3849924": false,
+      "3850275": false
+    },
+    "stderr": "",
+    "stdout": "MainPID=0\nExecMainPID=0\nControlGroup=\nKillMode=control-group\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+    "unrelated_processes_enumerated": false
+  },
+  "retained_observation": {
+    "identity": {
+      "bytes": 616793,
+      "sha256": "6a2467470b9118a98960001a7c4451085816fef793673fe68b889985e0b347f0"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-cancelled-observation-r1/result.json"
+  },
+  "schema": "trnm.remote808.original-worker-case-strace-diagnostic.v1",
+  "started_unix_ns": 1798034738665426630,
+  "status": "DIAGNOSTIC_NOT_COMPLETED"
+}

@@ -1,0 +1,37 @@
+{
+  "all_3756_prospective_pins_match_graph": true,
+  "all_other_parsed_fields_identical": true,
+  "all_other_raw_bytes_identical": true,
+  "apply_to_active_or_publication_worktree_performed": false,
+  "before": {
+    "bytes": 769569,
+    "sha256": "d47cf88ddf60c024772a847bd546d5e8bd561743453da97fc07e088d6af9a276"
+  },
+  "candidate": {
+    "bytes": 769569,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-actual808-opaque-plan-pin-repair-design-r1/candidate/config/pon/pq-cross-branch-corpus-v1.json",
+    "sha256": "2eeddcf00bad02b9c04ccb89741b47b9fd1064a3663074f47c1929138fae62e8"
+  },
+  "complete_raw_inverse_matches_original": true,
+  "exact_changed_value_bytes": 40,
+  "exact_value_offset": 24410,
+  "field": [
+    "pinned_blobs",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+  ],
+  "new_git_blob": "c6244302ee457a4ee9069d76534ee3bda0907977",
+  "old_git_blob": "b2ae015e25125378a2da3e72b5720b4f13aeb5a9",
+  "prefix_identity": {
+    "bytes": 24410,
+    "sha256": "f7103f47882e4dd8a422aad67aa7e464fa950e51b522112d8c1842c144952dc6"
+  },
+  "publication_only_projection_permitted": false,
+  "schema": "trnm.actual808.single-plan-source-pin-repair.v1",
+  "source_domain": "REAL_NODE_NATIVE_AND_NODE_QUALIFICATION_INPUT",
+  "status": "PREPARED_NOT_APPLIED",
+  "suffix_identity": {
+    "bytes": 745119,
+    "sha256": "c6e8e901093f47bfc5dbb1897daded15aa7d2b377fd852769dba600f46d9115a"
+  }
+}

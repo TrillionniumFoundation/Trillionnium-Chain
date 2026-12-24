@@ -1,0 +1,38 @@
+{
+  "schema": "trnm.remote808.clock-owner-output-path-rebinding-source-review.v1",
+  "status": "SOURCE_REVIEW_ACCEPTED",
+  "helper": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-clock-owner-projection-design-r1/clock_owner_rebinding.py",
+    "identity": {
+      "bytes": 11537,
+      "sha256": "9b463bf590cdea52c1909b8e471ec8af45294590e4667b255aef0008945f65f7"
+    }
+  },
+  "retained_validation": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-clock-owner-projection-design-r1/validation-r1/result.json",
+    "identity": {
+      "bytes": 24458,
+      "sha256": "949057c5fc1d6917927969e5cfaaecf05aa58d30915c2064342988ef747ce6fe"
+    }
+  },
+  "reviewed_whole_source": true,
+  "observations": [
+    "Full owner JSON bytes and all fields must agree after replacing only four exact output prefixes at link_argv indices 15,16,17,21.",
+    "Both manifests bind their own full owner receipt. Only owner_build may differ, preserving canonical bytes elsewhere; the binding changes only its one exact MANIFEST_SHA256 line.",
+    "The exact 95-entry source map and fresh source-before/after maps remain equal. Outer source/tool/command gates remain required.",
+    "Four complete owner outputs, two whole static object files, the full archive and exact hex are compared; old artifacts remain bound to fixed old report/publication identities.",
+    "The retained validation contains 27 actual path/frame records with an end-of-read check. This review does not re-run verification or assert a new filesystem interval.",
+    "The helper explicitly reports false for fresh metadata and binding equality and does not relabel the failed native phase."
+  ],
+  "caller_requirements": [
+    "Pass only the current fresh-six output/clock directory and retain the returned exact directory/proof references.",
+    "Bind all six real current commands and current source/tool intervals separately. Never reuse r2 proof as evidence of a fresh r3 build.",
+    "Keep retained published provenance separate from the distinct fresh owner receipt and fresh metadata."
+  ],
+  "blocking_findings": [],
+  "tests_reexecuted": false,
+  "native_compiler_executed": false,
+  "product_execution_performed": false,
+  "source_or_publication_written": false,
+  "original_failure_reclassified": false
+}

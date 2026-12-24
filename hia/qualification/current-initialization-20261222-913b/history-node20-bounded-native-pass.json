@@ -1,0 +1,156 @@
+{
+  "actual19_receipt": null,
+  "actual_accepted_node19_parent": null,
+  "actual_node_error_taxonomy_qualified": false,
+  "actual_tests": [
+    "actual_node_adapter_preserves_default_and_ordinary_errors",
+    "begin_counts_and_empty_intent_keep_all_u64_bits",
+    "complete_bytes_and_chunk_boundaries_are_not_prefix_matches",
+    "continuations_refuse_stale_reordered_or_rebound_requests",
+    "malformed_precedes_capacity_and_all_unused_spans_remain_unchanged",
+    "raw_chunk_offsets_and_lengths_retain_full_u64_values",
+    "schema_decision_matches_frozen_map_oracle"
+  ],
+  "artifact_interval_unchanged": true,
+  "blocked_launch_attempts": [],
+  "candidate_source_count": 7,
+  "cargo_executed": false,
+  "commands": {
+    "bytes": 19159,
+    "path": "/home/qian-qi/chain-hia-913b-node-init-schema-validation-design-r1/bounded-validation-r1/commands.json",
+    "sha256": "29cb4e4bd2261e878566d5a56292d35cdc719066b65b0a18637935233b92f2d0"
+  },
+  "compiler": {
+    "bytes": 673903,
+    "path": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "compiler_receipt": {
+    "bytes": 1869,
+    "sha256": "887b67259cef5034b4be82ce870da565a5ab5f7942cc5e34eeff5e01d0d93a15"
+  },
+  "compiler_wire": {
+    "bytes": 19402,
+    "sha256": "e135bc38b7a99457ffa82bd7a0dc777f7fb00c560263e2767cefb2315f9e5b32"
+  },
+  "complete_hia_text": {
+    "bytes": 19791,
+    "sha256": "fe5a0eff2fc8ea759a324c8c6bd1897887897f88bc410ee422b6503454942d55"
+  },
+  "configuration": {
+    "bytes": 5697,
+    "path": "/home/qian-qi/chain-hia-913b-node-init-schema-validation-design-r1/controls/bounded-validation-config-r1.json",
+    "sha256": "a32c16aa37daddeb985fedf9efd2ac187d857af37e7918cad9cdc02b14010d3d"
+  },
+  "controller": {
+    "bytes": 35862,
+    "path": "/home/qian-qi/chain-hia-913b-node-init-schema-validation-design-r1/controls/bounded_validate-r1.py",
+    "sha256": "21a4b0815f13050acd26a4b477546da5cec046a9d3fcb3809ac4872029cde079"
+  },
+  "exact_candidate_node_schema_region": {
+    "bytes": 1119,
+    "sha256": "e35f4410eb9322fa1b9385c3b92e84ecbad1611678dfd8fb6c2f83c45e4ba565"
+  },
+  "finished_at": "2026-12-23T07:42:55.842498+00:00",
+  "harness_path_only_relocation_inverse_equal": true,
+  "hepta_python_source_count": 186,
+  "hepta_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "hia_compiler_executed": true,
+  "input_interval": {
+    "bytes": 2171515,
+    "path": "/home/qian-qi/chain-hia-913b-node-init-schema-validation-design-r1/bounded-validation-r1/input-interval.json",
+    "sha256": "817b536c2e511d203c3b66280c90136f64bf4bc7cbc7bf7adcfed48d991db723"
+  },
+  "input_interval_unchanged": true,
+  "interval_errors": [],
+  "linked_hia_text_offset": 726112,
+  "native_compiler_invocations": 1,
+  "native_entry_executed": true,
+  "native_entry_execution_attempted": true,
+  "node_executed": false,
+  "old_archive_read_or_linked": false,
+  "old_source_preparation_evidence_preserved": true,
+  "original_object": {
+    "bytes": 20368,
+    "path": "/home/qian-qi/chain-hia-913b-node-init-schema-validation-design-r1/bounded-validation-r1/machine/node_init_schema_validation.original.o",
+    "sha256": "e6636c25f51a4cf45213d050426c67deba4ffc73a474e395106bc4f955697c92"
+  },
+  "prepared_source_count": 2377,
+  "previous_candidate_source_count": 7,
+  "publication_updated": false,
+  "renamed_object": {
+    "bytes": 20400,
+    "path": "/home/qian-qi/chain-hia-913b-node-init-schema-validation-design-r1/bounded-validation-r1/machine/node_init_schema_validation.o",
+    "sha256": "c130b60497d534e80ff283304034905b9359935028f2a50096a21c82142bb569"
+  },
+  "rustc_executed": true,
+  "same_generated_object_linked_and_executed": true,
+  "schema": "trnm.node-init-schema.bounded-validation.v1",
+  "scope": "BOUNDED_STANDALONE_HIA_AND_TYPED_BOUNDARY_ONLY",
+  "source_contract_is_historical_preparation_statement": true,
+  "source_view_interval_unchanged": true,
+  "standalone_box_error_fixture_only": true,
+  "started_at": "2026-12-23T07:42:48.132787+00:00",
+  "status": "PASS",
+  "strict_store_library_inverse_to_frozen19": true,
+  "test_elf": {
+    "bytes": 6938664,
+    "path": "/home/qian-qi/chain-hia-913b-node-init-schema-validation-design-r1/bounded-validation-r1/machine/schema-boundary-tests.elf",
+    "sha256": "dfeae85f87050c1457669046649fcf4a34e2529425bb13c0788e43d583127fe6"
+  },
+  "test_results": [
+    {
+      "finished": true,
+      "id": "schema_decision_matches_frozen_map_oracle",
+      "passed": true,
+      "process_returncode": 0,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "complete_bytes_and_chunk_boundaries_are_not_prefix_matches",
+      "passed": true,
+      "process_returncode": 0,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "begin_counts_and_empty_intent_keep_all_u64_bits",
+      "passed": true,
+      "process_returncode": 0,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "continuations_refuse_stale_reordered_or_rebound_requests",
+      "passed": true,
+      "process_returncode": 0,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "raw_chunk_offsets_and_lengths_retain_full_u64_values",
+      "passed": true,
+      "process_returncode": 0,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "malformed_precedes_capacity_and_all_unused_spans_remain_unchanged",
+      "passed": true,
+      "process_returncode": 0,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "actual_node_adapter_preserves_default_and_ordinary_errors",
+      "passed": true,
+      "process_returncode": 0,
+      "started": true
+    }
+  ],
+  "tests_finished": 7,
+  "tests_passed": 7,
+  "tests_started": 7,
+  "whole_node_qualified": false
+}

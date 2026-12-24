@@ -1,0 +1,63 @@
+{
+  "base": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "cargo_executed": false,
+  "error": {
+    "message": "Set HIA_TOOLCHAIN_ROOT to the checkout in hia/toolchain.lock.json",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r1/native_sequence.py\", line 588, in current_refresh\n    manifest=installer.common.verify_generated(profile,directory)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_profiles_current_v1/common.py\", line 81, in verify_generated\n    require(manifest[\"sources\"]==module.sources(),\"Current generated source closure is stale\")\n                                 ^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_profiles_current_v1/ingress_flush_update.py\", line 121, in sources\n    proof, _ = _current_authoring()\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_profiles_current_v1/ingress_flush_update.py\", line 100, in _current_authoring\n    expected, metadata = generate()\n                         ^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_ingress_flush_update/authoring/generate_update.py\", line 434, in generate\n    pinned_toolchain()\n  File \"/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/tools/toolchain.py\", line 33, in pinned_toolchain\n    raise RuntimeError(\"Set HIA_TOOLCHAIN_ROOT to the checkout in hia/toolchain.lock.json\")\nRuntimeError: Set HIA_TOOLCHAIN_ROOT to the checkout in hia/toolchain.lock.json\n",
+    "type": "RuntimeError"
+  },
+  "functional_equivalence_claim": false,
+  "journal_transition": {
+    "identity": {
+      "bytes": 1155784,
+      "sha256": "ad2857a221f0d61c25bffdd7d7806720d1da7ff4ac6097a20785959cce3c7727"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-source-transition-r1/result.json"
+  },
+  "native_entry_executed": false,
+  "node_executed": false,
+  "ordinary_consumer_code_modified": true,
+  "ordinary_worker_executed": false,
+  "original_installer_admission_or_cli_called": false,
+  "original_installer_control": {
+    "identity": {
+      "bytes": 20260,
+      "sha256": "dd94143e263e353ccff611d4325bea2ba3adb7df3cbd5ae49cbaba1372a038b6"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_profiles_current_v1/install_current_journal_v3.py"
+  },
+  "parent_admission_transition": {
+    "identity": {
+      "bytes": 2537431,
+      "sha256": "577c157777a4bdd24be356faadb23e76e578aab2d61882cf7314c0f76b648009"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-r1/result.json"
+  },
+  "partial_writes_are_not_a_success": true,
+  "previous_native_sequence": {
+    "identity": {
+      "bytes": 29533,
+      "sha256": "58e62cb177db3c4dfa25c17eb14495c37e6c05bfd1014af886e55ce78245031c"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/native-sequence.json"
+  },
+  "previous_source_manifest": {
+    "identity": {
+      "bytes": 3216526,
+      "sha256": "20798a7ba362a2f0f7a436fc0f180dbb12517865e63710abae957c4e85deed4b"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/source-manifest.json"
+  },
+  "publication_checkpoint": {
+    "identity": {
+      "bytes": 57550,
+      "sha256": "2e940b88c1ce2eeba7f0b480622611d00b5b19300122bde09fa5e845d10f184d"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-repair-checkpoint-r1/result.json"
+  },
+  "publication_only": true,
+  "schema": "trnm.worker-four-profiles-current-parent-admission-installation.v1",
+  "status": "FAIL",
+  "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+  "write_progress": []
+}

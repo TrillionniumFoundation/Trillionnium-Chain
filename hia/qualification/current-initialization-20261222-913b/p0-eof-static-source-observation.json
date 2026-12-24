@@ -1,0 +1,1461 @@
+{
+  "all_observed_whitespace": [
+    {
+      "changed_file": true,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 324,
+      "path": "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py"
+    },
+    {
+      "changed_file": true,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 321,
+      "path": "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py"
+    },
+    {
+      "changed_file": true,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 321,
+      "path": "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 3213,
+      "path": "hia/platform/worker_journal_append/emitter.hepta"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 2760,
+      "path": "hia/platform/worker_journal_read/emitter.hepta"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 6,
+      "path": "hia/qualification/node-directory-sync-20261223-c9ac/logs/final/default/007-default-unit-test-0/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 6,
+      "path": "hia/qualification/node-directory-sync-20261223-c9ac/logs/final/default/008-default-unit-test-1/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 6,
+      "path": "hia/qualification/node-directory-sync-20261223-c9ac/logs/final/default/009-default-unit-test-2/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 6,
+      "path": "hia/qualification/node-directory-sync-20261223-c9ac/logs/final/default/010-default-unit-test-3/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 10,
+      "path": "hia/qualification/node-directory-sync-20261223-c9ac/logs/final/default/011-default-initialization-process-cuts/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 6,
+      "path": "hia/qualification/node-directory-sync-20261223-c9ac/logs/final/selected/007-selected-unit-test-0/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 6,
+      "path": "hia/qualification/node-directory-sync-20261223-c9ac/logs/final/selected/008-selected-unit-test-1/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 6,
+      "path": "hia/qualification/node-directory-sync-20261223-c9ac/logs/final/selected/009-selected-unit-test-2/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 6,
+      "path": "hia/qualification/node-directory-sync-20261223-c9ac/logs/final/selected/010-selected-unit-test-3/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 10,
+      "path": "hia/qualification/node-directory-sync-20261223-c9ac/logs/final/selected/011-selected-initialization-process-cuts/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 13,
+      "path": "hia/qualification/node-directory-sync-20261223-c9ac/logs/native/rust-execute.stdout"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 6,
+      "path": "hia/qualification/worker-audit-format-20261223-c9ac/controls/independent-mock-abi/run.stdout"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "trailing-whitespace"
+      ],
+      "line": 9,
+      "path": "hia/qualification/worker-audit-format-20261223-c9ac/failures/r1/format-observation/stdout.log"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "trailing-whitespace"
+      ],
+      "line": 113,
+      "path": "hia/qualification/worker-audit-format-20261223-c9ac/failures/r1/format-observation/stdout.log"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "trailing-whitespace"
+      ],
+      "line": 120,
+      "path": "hia/qualification/worker-audit-format-20261223-c9ac/failures/r1/format-observation/stdout.log"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 19,
+      "path": "hia/qualification/worker-audit-format-20261223-c9ac/qualification/commands/012-default-flush_bounded_runtime-full-suite/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 19,
+      "path": "hia/qualification/worker-audit-format-20261223-c9ac/qualification/commands/014-default-private_submit_stdio-full-suite/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 19,
+      "path": "hia/qualification/worker-audit-format-20261223-c9ac/qualification/commands/082-selfhost-flush_bounded_runtime-full-suite/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 19,
+      "path": "hia/qualification/worker-audit-format-20261223-c9ac/qualification/commands/084-selfhost-private_submit_stdio-full-suite/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 19,
+      "path": "hia/qualification/worker-audit-format-20261223-c9ac/selfhost-u32-r5/qualification/commands/012-default-flush_bounded_runtime-full-suite/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 19,
+      "path": "hia/qualification/worker-audit-format-20261223-c9ac/selfhost-u32-r5/qualification/commands/014-default-private_submit_stdio-full-suite/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 19,
+      "path": "hia/qualification/worker-audit-format-20261223-c9ac/selfhost-u32-r5/qualification/commands/082-selfhost-flush_bounded_runtime-full-suite/stdout.raw"
+    },
+    {
+      "changed_file": false,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 19,
+      "path": "hia/qualification/worker-audit-format-20261223-c9ac/selfhost-u32-r5/qualification/commands/084-selfhost-private_submit_stdio-full-suite/stdout.raw"
+    },
+    {
+      "changed_file": true,
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 65,
+      "path": "hia/tests/node_init_guard_source.rs"
+    }
+  ],
+  "all_original_sources_read_and_rechecked": true,
+  "base": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "changed_source_count": 157,
+  "changed_source_paths": [
+    "config/hia-migration-additions-v2.json",
+    "config/pon/pq-cross-branch-corpus-v1.json",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "hia/components.json",
+    "hia/platform/node_init_guard_validation_v1/CONTRACT.md",
+    "hia/platform/node_init_guard_validation_v1/PUBLICATION.md",
+    "hia/platform/node_init_guard_validation_v1/QUALIFICATION.md",
+    "hia/platform/node_init_guard_validation_v1/install_publication.py",
+    "hia/platform/node_init_guard_validation_v1/node_init_elf.py",
+    "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+    "hia/platform/node_init_guard_validation_v1/qualification_controller.py",
+    "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_init_guard_validation_v1/qualify.py",
+    "hia/platform/node_init_guard_validation_v1/source_census.py",
+    "hia/platform/node_init_guard_validation_v1/static_build.py",
+    "hia/platform/node_init_guard_validation_v1/store_chain.py",
+    "hia/platform/node_init_guard_validation_v1/store_inverse.json",
+    "hia/platform/node_init_guard_validation_v1/store_original.py",
+    "hia/platform/node_init_guard_validation_v1/validate.hepta",
+    "hia/platform/node_init_marker_validation_v1/CONTRACT.md",
+    "hia/platform/node_init_marker_validation_v1/PUBLICATION.md",
+    "hia/platform/node_init_marker_validation_v1/QUALIFICATION.md",
+    "hia/platform/node_init_marker_validation_v1/install_publication.py",
+    "hia/platform/node_init_marker_validation_v1/node_init_elf.py",
+    "hia/platform/node_init_marker_validation_v1/qualification_common.py",
+    "hia/platform/node_init_marker_validation_v1/qualification_controller.py",
+    "hia/platform/node_init_marker_validation_v1/qualify.py",
+    "hia/platform/node_init_marker_validation_v1/static_build.py",
+    "hia/platform/node_init_marker_validation_v1/store_chain.py",
+    "hia/platform/node_init_marker_validation_v1/store_inverse.json",
+    "hia/platform/node_init_marker_validation_v1/store_original.py",
+    "hia/platform/node_init_marker_validation_v1/validate.hepta",
+    "hia/platform/node_init_path_validation_v1/CONTRACT.md",
+    "hia/platform/node_init_path_validation_v1/PUBLICATION.md",
+    "hia/platform/node_init_path_validation_v1/QUALIFICATION.md",
+    "hia/platform/node_init_path_validation_v1/install_publication.py",
+    "hia/platform/node_init_path_validation_v1/node_init_elf.py",
+    "hia/platform/node_init_path_validation_v1/qualification_common.py",
+    "hia/platform/node_init_path_validation_v1/qualification_controller.py",
+    "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_init_path_validation_v1/qualify.py",
+    "hia/platform/node_init_path_validation_v1/source_census.py",
+    "hia/platform/node_init_path_validation_v1/static_build.py",
+    "hia/platform/node_init_path_validation_v1/store_chain.py",
+    "hia/platform/node_init_path_validation_v1/store_inverse.json",
+    "hia/platform/node_init_path_validation_v1/store_original.py",
+    "hia/platform/node_init_path_validation_v1/validate.hepta",
+    "hia/platform/node_init_schema_validation_v1/CONTRACT.md",
+    "hia/platform/node_init_schema_validation_v1/PUBLICATION.md",
+    "hia/platform/node_init_schema_validation_v1/QUALIFICATION.md",
+    "hia/platform/node_init_schema_validation_v1/install_publication.py",
+    "hia/platform/node_init_schema_validation_v1/node_init_elf.py",
+    "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+    "hia/platform/node_init_schema_validation_v1/qualification_controller.py",
+    "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_init_schema_validation_v1/qualify.py",
+    "hia/platform/node_init_schema_validation_v1/source_census.py",
+    "hia/platform/node_init_schema_validation_v1/static_build.py",
+    "hia/platform/node_init_schema_validation_v1/store_chain.py",
+    "hia/platform/node_init_schema_validation_v1/store_inverse.json",
+    "hia/platform/node_init_schema_validation_v1/store_original.py",
+    "hia/platform/node_init_schema_validation_v1/validate.hepta",
+    "hia/platform/node_initialization_current_v1/PUBLICATION.md",
+    "hia/platform/node_initialization_current_v1/QUALIFICATION.md",
+    "hia/platform/node_initialization_current_v1/directory_archive.py",
+    "hia/platform/node_initialization_current_v1/install_publication.py",
+    "hia/platform/node_initialization_current_v1/merged_projection.py",
+    "hia/platform/node_initialization_current_v1/node_init_elf.py",
+    "hia/platform/node_initialization_current_v1/projection_contract.json",
+    "hia/platform/node_initialization_current_v1/qualification_common.py",
+    "hia/platform/node_initialization_current_v1/qualification_controller.py",
+    "hia/platform/node_initialization_current_v1/qualification_test_fixtures.py",
+    "hia/platform/node_initialization_current_v1/qualify.py",
+    "hia/platform/node_initialization_current_v1/source_census.py",
+    "hia/platform/worker_clock/static_build.py",
+    "hia/platform/worker_decisions/static_build.py",
+    "hia/platform/worker_journal_ack_append/build.py",
+    "hia/platform/worker_journal_append/build.py",
+    "hia/platform/worker_journal_lock/build.py",
+    "hia/platform/worker_journal_log_append/build.py",
+    "hia/platform/worker_journal_read/build.py",
+    "hia/platform/worker_profiles_current_v1/QUALIFICATION.md",
+    "hia/platform/worker_profiles_current_v1/README.md",
+    "hia/platform/worker_profiles_current_v1/__init__.py",
+    "hia/platform/worker_profiles_current_v1/ack_append.py",
+    "hia/platform/worker_profiles_current_v1/build.py",
+    "hia/platform/worker_profiles_current_v1/check_profiles.py",
+    "hia/platform/worker_profiles_current_v1/common.py",
+    "hia/platform/worker_profiles_current_v1/historical-publication.json",
+    "hia/platform/worker_profiles_current_v1/ingress_flush_update.py",
+    "hia/platform/worker_profiles_current_v1/install_current_journal_v3.py",
+    "hia/platform/worker_profiles_current_v1/install_publication.py",
+    "hia/platform/worker_profiles_current_v1/log_append.py",
+    "hia/platform/worker_profiles_current_v1/parent_remote_v16.py",
+    "hia/platform/worker_profiles_current_v1/parent_remote_v16_journal_v3.py",
+    "hia/platform/worker_profiles_current_v1/qualification_common.py",
+    "hia/platform/worker_profiles_current_v1/qualify.py",
+    "hia/platform/worker_profiles_current_v1/qualify_remote_v16.py",
+    "hia/platform/worker_profiles_current_v1/qualify_remote_v16_journal_v3.py",
+    "hia/platform/worker_profiles_current_v1/task_lock.py",
+    "hia/platform/worker_task_lock/build.py",
+    "hia/tests/node_init_cleanup_original_v15.py",
+    "hia/tests/node_init_cleanup_qualify_original_v15.py",
+    "hia/tests/node_init_guard_source.rs",
+    "hia/tests/node_init_path_plain_source.rs",
+    "hia/tests/node_init_schema_source.rs",
+    "hia/tests/rust_node_init_guard_validation_boundary.rs",
+    "hia/tests/rust_node_init_marker_validation_boundary.rs",
+    "hia/tests/rust_node_init_path_validation_boundary.rs",
+    "hia/tests/rust_node_init_schema_validation_boundary.rs",
+    "hia/tests/test_node_init_guard_validation_publication.py",
+    "hia/tests/test_node_init_guard_validation_qualification.py",
+    "hia/tests/test_node_init_marker_validation_original.py",
+    "hia/tests/test_node_init_marker_validation_publication.py",
+    "hia/tests/test_node_init_marker_validation_qualification.py",
+    "hia/tests/test_node_init_path_validation_publication.py",
+    "hia/tests/test_node_init_path_validation_qualification.py",
+    "hia/tests/test_node_init_schema_validation_publication.py",
+    "hia/tests/test_node_init_schema_validation_qualification.py",
+    "hia/tests/test_node_initialization_current_qualification.py",
+    "hia/tests/test_worker_current_profiles.py",
+    "hia/tests/worker_journal_original_v3.py",
+    "trillionnium/crates/trnm-pon-node/src/store.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.hex",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_marker_validation.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs",
+    "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/ack_append_current_build.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/ingress_flush_update_current_build.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/log_append_current_build.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_sections.ld",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_selfhost.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ingress_flush_update_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ingress_flush_update_selfhost.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ingress_flush_update_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/log_append_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/log_append_selfhost.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/log_append_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/task_lock_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/task_lock_sections.ld",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/task_lock_selfhost.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/task_lock_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/task_lock_current_build.rs"
+  ],
+  "closure_source_identities": {
+    "hia/platform/node_init_guard_validation_v1/install_publication.py": {
+      "bytes": 31639,
+      "sha256": "842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3"
+    },
+    "hia/platform/node_init_guard_validation_v1/qualification_common.py": {
+      "bytes": 49656,
+      "sha256": "f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb"
+    },
+    "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py": {
+      "bytes": 17237,
+      "sha256": "259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839"
+    },
+    "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py": {
+      "bytes": 17198,
+      "sha256": "df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49"
+    },
+    "hia/platform/node_init_schema_validation_v1/install_publication.py": {
+      "bytes": 32627,
+      "sha256": "82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d"
+    },
+    "hia/platform/node_init_schema_validation_v1/qualification_common.py": {
+      "bytes": 54041,
+      "sha256": "d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef"
+    },
+    "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py": {
+      "bytes": 17232,
+      "sha256": "7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f"
+    },
+    "hia/platform/node_initialization_current_v1/install_publication.py": {
+      "bytes": 33986,
+      "sha256": "10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b"
+    },
+    "hia/platform/node_initialization_current_v1/merged_projection.py": {
+      "bytes": 11133,
+      "sha256": "75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa"
+    },
+    "hia/tests/node_init_guard_source.rs": {
+      "bytes": 2695,
+      "sha256": "94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819"
+    }
+  },
+  "generated_dependents": [
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json"
+  ],
+  "introduced_source_whitespace": [
+    {
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 324,
+      "path": "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py"
+    },
+    {
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 321,
+      "path": "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py"
+    },
+    {
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 321,
+      "path": "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py"
+    },
+    {
+      "kinds": [
+        "blank-lines-at-eof"
+      ],
+      "line": 65,
+      "path": "hia/tests/node_init_guard_source.rs"
+    }
+  ],
+  "native_or_product_executed": false,
+  "project_imports_performed": false,
+  "raw_index": {
+    "bytes": 8920222,
+    "sha256": "1cdad6efa8b80bb86b0c851d126f4bcb58d9beab8f6ea4af9fd80da0f1a5bb61"
+  },
+  "research_targets": [],
+  "retained_qualified_capture": {
+    "identity": {
+      "bytes": 2395110,
+      "sha256": "dea23012675cc47bf31a4210340995d6570bdd057a00be00813fba7405a3c4ca"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-capture-r6-r11-worker-r4-names-r1/result.json"
+  },
+  "schema": "trnm.remote808.eof-full-source-static-observation.v1",
+  "seed_paths": [
+    "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+    "hia/tests/node_init_guard_source.rs"
+  ],
+  "source_count": 3923,
+  "source_dependency_closure": [
+    "hia/platform/node_init_guard_validation_v1/install_publication.py",
+    "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+    "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_init_schema_validation_v1/install_publication.py",
+    "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+    "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_initialization_current_v1/install_publication.py",
+    "hia/platform/node_initialization_current_v1/merged_projection.py",
+    "hia/tests/node_init_guard_source.rs"
+  ],
+  "source_dependency_edges": [
+    {
+      "context": "        \"259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839\"",
+      "kind": "sha256",
+      "line": 271,
+      "offset": 11804,
+      "owner": "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+      "token": "259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839"
+    },
+    {
+      "context": "HISTORICAL_PIN = {\"bytes\":17237, \"sha256\":\"259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839\"}",
+      "kind": "sha256",
+      "line": 52,
+      "offset": 1765,
+      "owner": "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+      "token": "259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839"
+    },
+    {
+      "context": "        \"259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839\",",
+      "kind": "sha256",
+      "line": 727,
+      "offset": 23627,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+      "token": "259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839"
+    },
+    {
+      "context": "      \"sha256\": \"259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839\"",
+      "kind": "sha256",
+      "line": 636,
+      "offset": 25744,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+      "token": "259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839"
+    },
+    {
+      "context": "        \"259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839\",",
+      "kind": "sha256",
+      "line": 728,
+      "offset": 23708,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+      "token": "259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839"
+    },
+    {
+      "context": "      \"sha256\": \"259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839\"",
+      "kind": "sha256",
+      "line": 1115,
+      "offset": 46189,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+      "token": "259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839"
+    },
+    {
+      "context": "        \"sha256\": \"259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839\"",
+      "kind": "sha256",
+      "line": 11472,
+      "offset": 536638,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+      "token": "259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839"
+    },
+    {
+      "context": "          \"sha256\": \"259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839\"",
+      "kind": "sha256",
+      "line": 21758,
+      "offset": 1044501,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+      "token": "259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839"
+    },
+    {
+      "context": "            \"sha256\": \"259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839\"",
+      "kind": "sha256",
+      "line": 31973,
+      "offset": 1569491,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+      "token": "259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839"
+    },
+    {
+      "context": "              \"sha256\": \"259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839\"",
+      "kind": "sha256",
+      "line": 42117,
+      "offset": 2111303,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+      "token": "259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839"
+    },
+    {
+      "context": "                \"sha256\": \"259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839\"",
+      "kind": "sha256",
+      "line": 52171,
+      "offset": 2668914,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+      "token": "259f8dc6a43376deb263f278a00249803e2fdeb4ae00d5e14b46020f282da839"
+    },
+    {
+      "context": "    \"sha256\": \"df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49\"",
+      "kind": "sha256",
+      "line": 54,
+      "offset": 1774,
+      "owner": "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+      "target": "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+      "token": "df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49"
+    },
+    {
+      "context": "        \"df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49\",",
+      "kind": "sha256",
+      "line": 937,
+      "offset": 30809,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+      "target": "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+      "token": "df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49"
+    },
+    {
+      "context": "      \"sha256\": \"df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49\"",
+      "kind": "sha256",
+      "line": 804,
+      "offset": 33178,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+      "target": "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+      "token": "df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49"
+    },
+    {
+      "context": "        \"df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49\",",
+      "kind": "sha256",
+      "line": 938,
+      "offset": 30890,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+      "target": "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+      "token": "df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49"
+    },
+    {
+      "context": "      \"sha256\": \"df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49\"",
+      "kind": "sha256",
+      "line": 1283,
+      "offset": 53623,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+      "token": "df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49"
+    },
+    {
+      "context": "        \"sha256\": \"df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49\"",
+      "kind": "sha256",
+      "line": 11640,
+      "offset": 544408,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+      "token": "df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49"
+    },
+    {
+      "context": "          \"sha256\": \"df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49\"",
+      "kind": "sha256",
+      "line": 21926,
+      "offset": 1052607,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+      "token": "df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49"
+    },
+    {
+      "context": "            \"sha256\": \"df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49\"",
+      "kind": "sha256",
+      "line": 32141,
+      "offset": 1577933,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+      "token": "df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49"
+    },
+    {
+      "context": "              \"sha256\": \"df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49\"",
+      "kind": "sha256",
+      "line": 42285,
+      "offset": 2120081,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+      "token": "df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49"
+    },
+    {
+      "context": "                \"sha256\": \"df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49\"",
+      "kind": "sha256",
+      "line": 52339,
+      "offset": 2678028,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+      "token": "df379edd4c95b8e75a97fc671f32fecca24016be22397a8b35c59c655035be49"
+    },
+    {
+      "context": "        \"7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f\",",
+      "kind": "sha256",
+      "line": 1012,
+      "offset": 33451,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+      "token": "7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f"
+    },
+    {
+      "context": "      \"sha256\": \"7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f\"",
+      "kind": "sha256",
+      "line": 864,
+      "offset": 35910,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+      "token": "7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f"
+    },
+    {
+      "context": "        \"7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f\",",
+      "kind": "sha256",
+      "line": 1013,
+      "offset": 33532,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+      "token": "7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f"
+    },
+    {
+      "context": "      \"sha256\": \"7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f\"",
+      "kind": "sha256",
+      "line": 1343,
+      "offset": 56355,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+      "token": "7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f"
+    },
+    {
+      "context": "        \"sha256\": \"7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f\"",
+      "kind": "sha256",
+      "line": 11700,
+      "offset": 547260,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+      "token": "7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f"
+    },
+    {
+      "context": "          \"sha256\": \"7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f\"",
+      "kind": "sha256",
+      "line": 21986,
+      "offset": 1055579,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+      "token": "7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f"
+    },
+    {
+      "context": "            \"sha256\": \"7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f\"",
+      "kind": "sha256",
+      "line": 32201,
+      "offset": 1581025,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+      "token": "7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f"
+    },
+    {
+      "context": "              \"sha256\": \"7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f\"",
+      "kind": "sha256",
+      "line": 42345,
+      "offset": 2123293,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+      "token": "7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f"
+    },
+    {
+      "context": "                \"sha256\": \"7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f\"",
+      "kind": "sha256",
+      "line": 52399,
+      "offset": 2681360,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+      "token": "7e8475bae63f5d74d1c8d547ee07124c96dc03a40c814e8f3f403d4555873f7f"
+    },
+    {
+      "context": "    \"hia/tests/node_init_guard_source.rs\": (2695, \"94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819\"),",
+      "kind": "sha256",
+      "line": 122,
+      "offset": 6579,
+      "owner": "hia/platform/node_init_guard_validation_v1/install_publication.py",
+      "target": "hia/tests/node_init_guard_source.rs",
+      "token": "94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819"
+    },
+    {
+      "context": "        \"94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819\"",
+      "kind": "sha256",
+      "line": 418,
+      "offset": 17563,
+      "owner": "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+      "target": "hia/tests/node_init_guard_source.rs",
+      "token": "94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819"
+    },
+    {
+      "context": "        \"94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819\"",
+      "kind": "sha256",
+      "line": 469,
+      "offset": 19669,
+      "owner": "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+      "target": "hia/tests/node_init_guard_source.rs",
+      "token": "94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819"
+    },
+    {
+      "context": "        \"94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819\",",
+      "kind": "sha256",
+      "line": 2912,
+      "offset": 98618,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+      "target": "hia/tests/node_init_guard_source.rs",
+      "token": "94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819"
+    },
+    {
+      "context": "      \"sha256\": \"94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819\"",
+      "kind": "sha256",
+      "line": 2384,
+      "offset": 103357,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+      "target": "hia/tests/node_init_guard_source.rs",
+      "token": "94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819"
+    },
+    {
+      "context": "        \"94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819\",",
+      "kind": "sha256",
+      "line": 2913,
+      "offset": 98699,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+      "target": "hia/tests/node_init_guard_source.rs",
+      "token": "94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819"
+    },
+    {
+      "context": "      \"sha256\": \"94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819\"",
+      "kind": "sha256",
+      "line": 2863,
+      "offset": 123802,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/tests/node_init_guard_source.rs",
+      "token": "94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819"
+    },
+    {
+      "context": "        \"sha256\": \"94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819\"",
+      "kind": "sha256",
+      "line": 13220,
+      "offset": 617747,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/tests/node_init_guard_source.rs",
+      "token": "94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819"
+    },
+    {
+      "context": "          \"sha256\": \"94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819\"",
+      "kind": "sha256",
+      "line": 23506,
+      "offset": 1129106,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/tests/node_init_guard_source.rs",
+      "token": "94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819"
+    },
+    {
+      "context": "            \"sha256\": \"94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819\"",
+      "kind": "sha256",
+      "line": 33721,
+      "offset": 1657592,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/tests/node_init_guard_source.rs",
+      "token": "94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819"
+    },
+    {
+      "context": "              \"sha256\": \"94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819\"",
+      "kind": "sha256",
+      "line": 43865,
+      "offset": 2202900,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/tests/node_init_guard_source.rs",
+      "token": "94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819"
+    },
+    {
+      "context": "                \"sha256\": \"94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819\"",
+      "kind": "sha256",
+      "line": 53919,
+      "offset": 2764007,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/tests/node_init_guard_source.rs",
+      "token": "94b62acc6b630273d4e930b0c6a88df4184f00e9040cb9d3e249b49250f62819"
+    },
+    {
+      "context": "        \"sha256\": \"d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef\"",
+      "kind": "sha256",
+      "line": 26,
+      "offset": 709,
+      "owner": "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+      "token": "d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef"
+    },
+    {
+      "context": "        \"d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef\",",
+      "kind": "sha256",
+      "line": 1002,
+      "offset": 33075,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+      "token": "d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef"
+    },
+    {
+      "context": "      \"sha256\": \"d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef\"",
+      "kind": "sha256",
+      "line": 856,
+      "offset": 35522,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+      "token": "d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef"
+    },
+    {
+      "context": "        \"d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef\",",
+      "kind": "sha256",
+      "line": 1003,
+      "offset": 33156,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+      "token": "d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef"
+    },
+    {
+      "context": "      \"sha256\": \"d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef\"",
+      "kind": "sha256",
+      "line": 1335,
+      "offset": 55967,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+      "token": "d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef"
+    },
+    {
+      "context": "        \"sha256\": \"d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef\"",
+      "kind": "sha256",
+      "line": 11692,
+      "offset": 546856,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+      "token": "d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef"
+    },
+    {
+      "context": "          \"sha256\": \"d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef\"",
+      "kind": "sha256",
+      "line": 21978,
+      "offset": 1055159,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+      "token": "d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef"
+    },
+    {
+      "context": "            \"sha256\": \"d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef\"",
+      "kind": "sha256",
+      "line": 32193,
+      "offset": 1580589,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+      "token": "d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef"
+    },
+    {
+      "context": "              \"sha256\": \"d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef\"",
+      "kind": "sha256",
+      "line": 42337,
+      "offset": 2122841,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+      "token": "d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef"
+    },
+    {
+      "context": "                \"sha256\": \"d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef\"",
+      "kind": "sha256",
+      "line": 52391,
+      "offset": 2680892,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+      "token": "d2e8865c6fb7796b877af5bd1ea7fd3399951361ea49055b5c73bd059ac1d0ef"
+    },
+    {
+      "context": "PARENT_PIN = (31639, '842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3')",
+      "kind": "sha256",
+      "line": 20,
+      "offset": 671,
+      "owner": "hia/platform/node_init_schema_validation_v1/install_publication.py",
+      "target": "hia/platform/node_init_guard_validation_v1/install_publication.py",
+      "token": "842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3"
+    },
+    {
+      "context": "        \"842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3\"",
+      "kind": "sha256",
+      "line": 267,
+      "offset": 11624,
+      "owner": "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+      "target": "hia/platform/node_init_guard_validation_v1/install_publication.py",
+      "token": "842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3"
+    },
+    {
+      "context": "        \"842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3\",",
+      "kind": "sha256",
+      "line": 707,
+      "offset": 22896,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+      "target": "hia/platform/node_init_guard_validation_v1/install_publication.py",
+      "token": "842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3"
+    },
+    {
+      "context": "      \"sha256\": \"842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3\"",
+      "kind": "sha256",
+      "line": 620,
+      "offset": 24989,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/install_publication.py",
+      "token": "842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3"
+    },
+    {
+      "context": "        \"842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3\",",
+      "kind": "sha256",
+      "line": 708,
+      "offset": 22977,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+      "target": "hia/platform/node_init_guard_validation_v1/install_publication.py",
+      "token": "842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3"
+    },
+    {
+      "context": "      \"sha256\": \"842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3\"",
+      "kind": "sha256",
+      "line": 1099,
+      "offset": 45434,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/install_publication.py",
+      "token": "842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3"
+    },
+    {
+      "context": "        \"sha256\": \"842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3\"",
+      "kind": "sha256",
+      "line": 11456,
+      "offset": 535851,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/install_publication.py",
+      "token": "842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3"
+    },
+    {
+      "context": "          \"sha256\": \"842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3\"",
+      "kind": "sha256",
+      "line": 21742,
+      "offset": 1043682,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/install_publication.py",
+      "token": "842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3"
+    },
+    {
+      "context": "            \"sha256\": \"842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3\"",
+      "kind": "sha256",
+      "line": 31957,
+      "offset": 1568640,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/install_publication.py",
+      "token": "842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3"
+    },
+    {
+      "context": "              \"sha256\": \"842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3\"",
+      "kind": "sha256",
+      "line": 42101,
+      "offset": 2110420,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/install_publication.py",
+      "token": "842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3"
+    },
+    {
+      "context": "                \"sha256\": \"842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3\"",
+      "kind": "sha256",
+      "line": 52155,
+      "offset": 2667999,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/install_publication.py",
+      "token": "842ac56a428a5e3e60a8ed1f1133119d7b52ed796c1c7580c4d680586791aac3"
+    },
+    {
+      "context": "        \"sha256\": \"f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb\"",
+      "kind": "sha256",
+      "line": 26,
+      "offset": 708,
+      "owner": "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+      "token": "f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb"
+    },
+    {
+      "context": "        \"f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb\"",
+      "kind": "sha256",
+      "line": 247,
+      "offset": 10790,
+      "owner": "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+      "token": "f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb"
+    },
+    {
+      "context": "        \"f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb\",",
+      "kind": "sha256",
+      "line": 717,
+      "offset": 23253,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+      "token": "f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb"
+    },
+    {
+      "context": "      \"sha256\": \"f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb\"",
+      "kind": "sha256",
+      "line": 628,
+      "offset": 25358,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+      "token": "f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb"
+    },
+    {
+      "context": "        \"f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb\",",
+      "kind": "sha256",
+      "line": 718,
+      "offset": 23334,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+      "token": "f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb"
+    },
+    {
+      "context": "      \"sha256\": \"f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb\"",
+      "kind": "sha256",
+      "line": 1107,
+      "offset": 45803,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+      "token": "f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb"
+    },
+    {
+      "context": "        \"sha256\": \"f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb\"",
+      "kind": "sha256",
+      "line": 11464,
+      "offset": 536236,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+      "token": "f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb"
+    },
+    {
+      "context": "          \"sha256\": \"f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb\"",
+      "kind": "sha256",
+      "line": 21750,
+      "offset": 1044083,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+      "token": "f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb"
+    },
+    {
+      "context": "            \"sha256\": \"f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb\"",
+      "kind": "sha256",
+      "line": 31965,
+      "offset": 1569057,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+      "token": "f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb"
+    },
+    {
+      "context": "              \"sha256\": \"f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb\"",
+      "kind": "sha256",
+      "line": 42109,
+      "offset": 2110853,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+      "token": "f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb"
+    },
+    {
+      "context": "                \"sha256\": \"f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb\"",
+      "kind": "sha256",
+      "line": 52163,
+      "offset": 2668448,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+      "token": "f012e64ff3448f1307c7bc933572b1386fb5d9d4959a122d64419b8763aac9cb"
+    },
+    {
+      "context": "    HISTORY + \"install_publication.py\": {\"bytes\": 32627, \"sha256\": \"82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d\"},",
+      "kind": "sha256",
+      "line": 39,
+      "offset": 1755,
+      "owner": "hia/platform/node_initialization_current_v1/install_publication.py",
+      "target": "hia/platform/node_init_schema_validation_v1/install_publication.py",
+      "token": "82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d"
+    },
+    {
+      "context": "SOURCE_PINS = {'hia/platform/node_init_schema_validation_v1/store_chain.py': {'bytes': 8338, 'sha256': 'e07a4a818a8b6d150c598bee767bd7ab1a2b14724c24c8aba4c723ac9bcbf0d4'}, 'hia/platform/node_init_schema_validation_v1/install_publication.py': {'bytes': 32627, 'sha256': '82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d'}, 'hia/platform/node_directory_sync_v1/store_original.py': {'bytes': 1490, 'sha256': '0f02d2fde58df233f15034a2b17409e11669ccaa69f1b4059a0f2f1dfebe8f1f'}, 'hia/platform/node_directory_sync_v1/store_inverse.json': {'bytes': 863, 'sha256': '4191f16a468b1e64305292d104a89f96cb96aa9a4be4f63e05e0a4994de30b85'}, 'hia/platform/node_initialization_current_v1/source_census.py': {'bytes': 7027, 'sha256': '8614e626ca28d44d5c7bc7d5a2ce39c33539953293499975b9f966788c8aa78a'}}",
+      "kind": "sha256",
+      "line": 13,
+      "offset": 730,
+      "owner": "hia/platform/node_initialization_current_v1/merged_projection.py",
+      "target": "hia/platform/node_init_schema_validation_v1/install_publication.py",
+      "token": "82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d"
+    },
+    {
+      "context": "        \"82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d\",",
+      "kind": "sha256",
+      "line": 992,
+      "offset": 32716,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+      "target": "hia/platform/node_init_schema_validation_v1/install_publication.py",
+      "token": "82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d"
+    },
+    {
+      "context": "      \"sha256\": \"82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d\"",
+      "kind": "sha256",
+      "line": 848,
+      "offset": 35151,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/install_publication.py",
+      "token": "82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d"
+    },
+    {
+      "context": "        \"82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d\",",
+      "kind": "sha256",
+      "line": 993,
+      "offset": 32797,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+      "target": "hia/platform/node_init_schema_validation_v1/install_publication.py",
+      "token": "82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d"
+    },
+    {
+      "context": "      \"sha256\": \"82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d\"",
+      "kind": "sha256",
+      "line": 1327,
+      "offset": 55596,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/install_publication.py",
+      "token": "82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d"
+    },
+    {
+      "context": "        \"sha256\": \"82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d\"",
+      "kind": "sha256",
+      "line": 11684,
+      "offset": 546469,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/install_publication.py",
+      "token": "82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d"
+    },
+    {
+      "context": "          \"sha256\": \"82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d\"",
+      "kind": "sha256",
+      "line": 21970,
+      "offset": 1054756,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/install_publication.py",
+      "token": "82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d"
+    },
+    {
+      "context": "            \"sha256\": \"82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d\"",
+      "kind": "sha256",
+      "line": 32185,
+      "offset": 1580170,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/install_publication.py",
+      "token": "82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d"
+    },
+    {
+      "context": "              \"sha256\": \"82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d\"",
+      "kind": "sha256",
+      "line": 42329,
+      "offset": 2122406,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/install_publication.py",
+      "token": "82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d"
+    },
+    {
+      "context": "                \"sha256\": \"82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d\"",
+      "kind": "sha256",
+      "line": 52383,
+      "offset": 2680441,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_init_schema_validation_v1/install_publication.py",
+      "token": "82b3f177ef3aba5ef2a43b1662cfb6446d1239384a2cdf1a7ba1d51cfe1cdd8d"
+    },
+    {
+      "context": "        \"10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b\",",
+      "kind": "sha256",
+      "line": 1067,
+      "offset": 35382,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+      "target": "hia/platform/node_initialization_current_v1/install_publication.py",
+      "token": "10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b"
+    },
+    {
+      "context": "      \"sha256\": \"10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b\"",
+      "kind": "sha256",
+      "line": 908,
+      "offset": 37907,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+      "target": "hia/platform/node_initialization_current_v1/install_publication.py",
+      "token": "10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b"
+    },
+    {
+      "context": "        \"10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b\",",
+      "kind": "sha256",
+      "line": 1068,
+      "offset": 35463,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+      "target": "hia/platform/node_initialization_current_v1/install_publication.py",
+      "token": "10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b"
+    },
+    {
+      "context": "      \"sha256\": \"10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b\"",
+      "kind": "sha256",
+      "line": 1387,
+      "offset": 58352,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_initialization_current_v1/install_publication.py",
+      "token": "10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b"
+    },
+    {
+      "context": "        \"sha256\": \"10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b\"",
+      "kind": "sha256",
+      "line": 11744,
+      "offset": 549345,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_initialization_current_v1/install_publication.py",
+      "token": "10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b"
+    },
+    {
+      "context": "          \"sha256\": \"10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b\"",
+      "kind": "sha256",
+      "line": 22030,
+      "offset": 1057752,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_initialization_current_v1/install_publication.py",
+      "token": "10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b"
+    },
+    {
+      "context": "            \"sha256\": \"10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b\"",
+      "kind": "sha256",
+      "line": 32245,
+      "offset": 1583286,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_initialization_current_v1/install_publication.py",
+      "token": "10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b"
+    },
+    {
+      "context": "              \"sha256\": \"10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b\"",
+      "kind": "sha256",
+      "line": 42389,
+      "offset": 2125642,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_initialization_current_v1/install_publication.py",
+      "token": "10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b"
+    },
+    {
+      "context": "                \"sha256\": \"10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b\"",
+      "kind": "sha256",
+      "line": 52443,
+      "offset": 2683797,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_initialization_current_v1/install_publication.py",
+      "token": "10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b"
+    },
+    {
+      "context": "PROJECTION_PIN = {\"bytes\": 11133, \"sha256\": \"75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa\"}",
+      "kind": "sha256",
+      "line": 37,
+      "offset": 1603,
+      "owner": "hia/platform/node_initialization_current_v1/install_publication.py",
+      "target": "hia/platform/node_initialization_current_v1/merged_projection.py",
+      "token": "75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa"
+    },
+    {
+      "context": "        \"75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa\",",
+      "kind": "sha256",
+      "line": 1072,
+      "offset": 35562,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+      "target": "hia/platform/node_initialization_current_v1/merged_projection.py",
+      "token": "75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa"
+    },
+    {
+      "context": "      \"sha256\": \"75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa\"",
+      "kind": "sha256",
+      "line": 912,
+      "offset": 38093,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+      "target": "hia/platform/node_initialization_current_v1/merged_projection.py",
+      "token": "75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa"
+    },
+    {
+      "context": "        \"75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa\",",
+      "kind": "sha256",
+      "line": 1073,
+      "offset": 35643,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+      "target": "hia/platform/node_initialization_current_v1/merged_projection.py",
+      "token": "75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa"
+    },
+    {
+      "context": "      \"sha256\": \"75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa\"",
+      "kind": "sha256",
+      "line": 1391,
+      "offset": 58538,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_initialization_current_v1/merged_projection.py",
+      "token": "75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa"
+    },
+    {
+      "context": "        \"sha256\": \"75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa\"",
+      "kind": "sha256",
+      "line": 11748,
+      "offset": 549539,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_initialization_current_v1/merged_projection.py",
+      "token": "75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa"
+    },
+    {
+      "context": "          \"sha256\": \"75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa\"",
+      "kind": "sha256",
+      "line": 22034,
+      "offset": 1057954,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_initialization_current_v1/merged_projection.py",
+      "token": "75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa"
+    },
+    {
+      "context": "            \"sha256\": \"75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa\"",
+      "kind": "sha256",
+      "line": 32249,
+      "offset": 1583496,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_initialization_current_v1/merged_projection.py",
+      "token": "75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa"
+    },
+    {
+      "context": "              \"sha256\": \"75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa\"",
+      "kind": "sha256",
+      "line": 42393,
+      "offset": 2125860,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_initialization_current_v1/merged_projection.py",
+      "token": "75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa"
+    },
+    {
+      "context": "                \"sha256\": \"75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa\"",
+      "kind": "sha256",
+      "line": 52447,
+      "offset": 2684023,
+      "owner": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "target": "hia/platform/node_initialization_current_v1/merged_projection.py",
+      "token": "75a015708c81255707c36db30166ddc5332986295f3002785cf191d0715f51aa"
+    }
+  ],
+  "source_frames_or_bytes_modified": false,
+  "source_index_modified": false,
+  "source_manifest": {
+    "identity": {
+      "bytes": 3219780,
+      "sha256": "9c156d24bbbb6244b0e51be48d4e3be3d108ce6be30496b815de63e2b660df10"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/source-manifest.json"
+  },
+  "source_total_bytes": 115370932,
+  "status": "SOURCE_OBSERVED_BEFORE_REPAIR",
+  "whitespace_scope": "added or changed source lines versus HEAD; unchanged legacy findings are diagnostic and do not authorize changes; final staged git diff --check remains authoritative",
+  "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222"
+}

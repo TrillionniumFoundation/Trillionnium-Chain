@@ -1,0 +1,50 @@
+{
+  "copy": {
+    "identity": {
+      "bytes": 8920222,
+      "sha256": "1cdad6efa8b80bb86b0c851d126f4bcb58d9beab8f6ea4af9fd80da0f1a5bb61"
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-native-rebind-git-diagnosis-r1/index-observation-r1/observed-index.raw"
+  },
+  "entries_end": 8674676,
+  "entry_count": 54012,
+  "extensions": [
+    {
+      "body": {
+        "bytes": 245518,
+        "sha256": "edda0bab6b8ff3785489a269602409a2a75c98e0aff0ef5d501c5bd2f6305e36"
+      },
+      "offset": 8674676,
+      "signature": "TREE"
+    }
+  ],
+  "git_index_version": 3,
+  "mutation_actor_established": false,
+  "original_checksum_valid": true,
+  "path_object_mode_flags_identity": {
+    "bytes": 8521777,
+    "sha256": "c058b7f0465c690a3fc8eca4c006cc976329060998d733738998d189d6610006"
+  },
+  "products_executed": false,
+  "schema": "trnm.remote808.current-raw-index-observation.v1",
+  "source": {
+    "identity": {
+      "bytes": 8920222,
+      "sha256": "1cdad6efa8b80bb86b0c851d126f4bcb58d9beab8f6ea4af9fd80da0f1a5bb61"
+    },
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/.git/index",
+    "stat": {
+      "ctime_ns": 1798021117049963661,
+      "dev": 2050,
+      "ino": 50204797,
+      "mtime_ns": 1798021116859969734,
+      "nlink": 1
+    }
+  },
+  "source_index_unchanged_during_read": true,
+  "source_or_index_writes": false,
+  "stat_fields_sha256": "8ef4b26e2de4037a63f18d55665de995455c84de2e3f999bc8f10185f4263f98",
+  "status": "READ_ONLY_INDEX_CAPTURED"
+}

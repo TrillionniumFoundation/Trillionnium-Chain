@@ -1,0 +1,48 @@
+{
+  "argv": [
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/all-current/debug/build/trnm-worker-task-state-boundary-3f37104f95ee9e64/build-script-build"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/source-refusals/source/trillionnium/crates/trnm-worker-task-state-boundary",
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TMPDIR": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/tmp"
+  },
+  "exit_code": 101,
+  "launch_error": null,
+  "name": "log_append-stale-archive",
+  "process_returncode": 101,
+  "selected_profiles": {
+    "TRNM_WORKER_ACK_APPEND_PROFILE": "selfhost",
+    "TRNM_WORKER_LOG_APPEND_PROFILE": "selfhost"
+  },
+  "source_after": {
+    "bytes": 121656,
+    "sha256": "40bf36f6bab73a69ac4d7ccc7464ee0db903dd41658357f5cf96235e29cc7eb2"
+  },
+  "source_before": {
+    "bytes": 121656,
+    "sha256": "40bf36f6bab73a69ac4d7ccc7464ee0db903dd41658357f5cf96235e29cc7eb2"
+  },
+  "source_unchanged": true,
+  "stderr": {
+    "bytes": 430,
+    "sha256": "61d87fed852e72cbd25124e37322f1494607f6ef9439f232a9e3b07da3161972"
+  },
+  "stdout": {
+    "bytes": 45621,
+    "sha256": "efb2d204138b7ffdb4546f29dae52dc0216cb1343e93e2bd796e8c6ea10a7d6c"
+  },
+  "timed_out": false,
+  "timeout_seconds": 900,
+  "wall_seconds": 1.9349546069279313
+}

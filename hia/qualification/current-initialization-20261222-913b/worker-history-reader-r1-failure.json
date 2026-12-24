@@ -1,0 +1,29 @@
+{
+  "capture_control": {
+    "identity": {
+      "bytes": 263391,
+      "sha256": "b09c3d52ddd2df56be8545005a3b6cfdbbdd4041a659105a6f1c2d2bfd625dbb"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-publication-controls-r1/capture-worker-history.py"
+  },
+  "current_checkout_or_index_written": false,
+  "error": {
+    "message": "Historical Worker complete command path/roster differs",
+    "type": "ValueError"
+  },
+  "finished_unix_ns": 1798038385959583695,
+  "full_capture_executed": false,
+  "new_product_success_bound": false,
+  "pending_configuration": {
+    "identity": {
+      "bytes": 134239,
+      "sha256": "55e6f887d89d0e9fffc414646fa94f5defff68d3b0043c366ee9604d252370cc"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-history-binding-design-r1/candidate-r1/capture-inputs-worker-history-pending.json"
+  },
+  "product_or_native_or_tests_executed": false,
+  "publisher_executed": false,
+  "schema": "trnm.remote808.retained-history-live-validation.v1",
+  "started_unix_ns": 1798038385328613615,
+  "status": "FAIL"
+}

@@ -1,0 +1,1211 @@
+{
+  "actual_original_elf": {
+    "identity": {
+      "bytes": 6364616,
+      "sha256": "31d155b0186820890fda5967ef887959d8ff3418812d6a5736108de02449a0ae"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/task-lock/debug/deps/trnm_worker_agent-4422991b7ef156ee"
+  },
+  "all_input_bytes_and_frames_unchanged": true,
+  "eight_worker_thread_creation": [
+    {
+      "duration_us": 84,
+      "end_us": 1798041674939948,
+      "incomplete": false,
+      "line": 1,
+      "raw": "1798041674.939864 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x77cf0c5f7990, parent_tid=0x77cf0c5f7990, exit_signal=0, stack=0x77cf0c3f7000, stack_size=0x1fff00, tls=0x77cf0c5f76c0} => {parent_tid=[43236]}, 88) = 43236 <0.000084>",
+      "returncode": 43236,
+      "start_us": 1798041674939864,
+      "syscall": "clone3",
+      "tid": 43235
+    },
+    {
+      "duration_us": 169,
+      "end_us": 1798041674940425,
+      "incomplete": false,
+      "line": 2,
+      "raw": "1798041674.940256 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x77cf0c7f8990, parent_tid=0x77cf0c7f8990, exit_signal=0, stack=0x77cf0c5f8000, stack_size=0x1fff00, tls=0x77cf0c7f86c0} => {parent_tid=[43237]}, 88) = 43237 <0.000169>",
+      "returncode": 43237,
+      "start_us": 1798041674940256,
+      "syscall": "clone3",
+      "tid": 43235
+    },
+    {
+      "duration_us": 164,
+      "end_us": 1798041674940832,
+      "incomplete": false,
+      "line": 3,
+      "raw": "1798041674.940668 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x77cf0c9f9990, parent_tid=0x77cf0c9f9990, exit_signal=0, stack=0x77cf0c7f9000, stack_size=0x1fff00, tls=0x77cf0c9f96c0} => {parent_tid=[43238]}, 88) = 43238 <0.000164>",
+      "returncode": 43238,
+      "start_us": 1798041674940668,
+      "syscall": "clone3",
+      "tid": 43235
+    },
+    {
+      "duration_us": 242,
+      "end_us": 1798041674941363,
+      "incomplete": false,
+      "line": 4,
+      "raw": "1798041674.941121 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x77cf0cbfa990, parent_tid=0x77cf0cbfa990, exit_signal=0, stack=0x77cf0c9fa000, stack_size=0x1fff00, tls=0x77cf0cbfa6c0} => {parent_tid=[43239]}, 88) = 43239 <0.000242>",
+      "returncode": 43239,
+      "start_us": 1798041674941121,
+      "syscall": "clone3",
+      "tid": 43235
+    },
+    {
+      "duration_us": 87,
+      "end_us": 1798041674941710,
+      "incomplete": false,
+      "line": 5,
+      "raw": "1798041674.941623 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x77cf0cdfb990, parent_tid=0x77cf0cdfb990, exit_signal=0, stack=0x77cf0cbfb000, stack_size=0x1fff00, tls=0x77cf0cdfb6c0} => {parent_tid=[43240]}, 88) = 43240 <0.000087>",
+      "returncode": 43240,
+      "start_us": 1798041674941623,
+      "syscall": "clone3",
+      "tid": 43235
+    },
+    {
+      "duration_us": 79,
+      "end_us": 1798041674942095,
+      "incomplete": false,
+      "line": 6,
+      "raw": "1798041674.942016 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x77cf0cffc990, parent_tid=0x77cf0cffc990, exit_signal=0, stack=0x77cf0cdfc000, stack_size=0x1fff00, tls=0x77cf0cffc6c0} => {parent_tid=[43241]}, 88) = 43241 <0.000079>",
+      "returncode": 43241,
+      "start_us": 1798041674942016,
+      "syscall": "clone3",
+      "tid": 43235
+    },
+    {
+      "duration_us": 92,
+      "end_us": 1798041674942538,
+      "incomplete": false,
+      "line": 7,
+      "raw": "1798041674.942446 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x77cf0d3fe990, parent_tid=0x77cf0d3fe990, exit_signal=0, stack=0x77cf0d1fe000, stack_size=0x1fff00, tls=0x77cf0d3fe6c0} => {parent_tid=[43242]}, 88) = 43242 <0.000092>",
+      "returncode": 43242,
+      "start_us": 1798041674942446,
+      "syscall": "clone3",
+      "tid": 43235
+    },
+    {
+      "duration_us": 93,
+      "end_us": 1798041674942919,
+      "incomplete": false,
+      "line": 8,
+      "raw": "1798041674.942826 clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x77cf0d1fd990, parent_tid=0x77cf0d1fd990, exit_signal=0, stack=0x77cf0cffd000, stack_size=0x1fff00, tls=0x77cf0d1fd6c0} => {parent_tid=[43243]}, 88) = 43243 <0.000093>",
+      "returncode": 43243,
+      "start_us": 1798041674942826,
+      "syscall": "clone3",
+      "tid": 43235
+    }
+  ],
+  "execve_during_lock_descriptor_interval": [],
+  "focus_case": "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen",
+  "focus_case_thread": 43235,
+  "focus_lock_path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock",
+  "focus_tids": [
+    43235,
+    43236,
+    43237,
+    43238,
+    43239,
+    43240,
+    43241,
+    43242,
+    43243
+  ],
+  "full_suite_process_creation_count": 113,
+  "harness_begin": {
+    "duration_us": 49,
+    "end_us": 1798041674938751,
+    "incomplete": false,
+    "line": 2385,
+    "raw": "1798041674.938702 write(1</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/stdout.raw>, \"test tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen ... \", 99) = 99 <0.000049>",
+    "returncode": 99,
+    "start_us": 1798041674938702,
+    "syscall": "write",
+    "tid": 41875
+  },
+  "harness_next_test": {
+    "duration_us": 28,
+    "end_us": 1798041675256942,
+    "incomplete": false,
+    "line": 2391,
+    "raw": "1798041675.256914 write(1</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/stdout.raw>, \"test tests_journal_security::corrupt_ack_refuses_flush_before_any_adapter_or_progress ... \", 90) = 90 <0.000028>",
+    "returncode": 90,
+    "start_us": 1798041675256914,
+    "syscall": "write",
+    "tid": 41875
+  },
+  "incomplete_process_events_during_lock_descriptor_interval": [],
+  "input_manifest": {
+    "identity": {
+      "bytes": 193097,
+      "sha256": "fa6cc217ffe6565d90fde5638c3c2e719d67bafa2b0b8814b832618e5daa490c"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/timing-analysis-r1/input-identities.json"
+  },
+  "inter_lock_gaps": [
+    {
+      "next_tid": 43242,
+      "previous_close_end_to_next_success_start_us": 2,
+      "previous_tid": 43243
+    },
+    {
+      "next_tid": 43239,
+      "previous_close_end_to_next_success_start_us": 492,
+      "previous_tid": 43242
+    },
+    {
+      "next_tid": 43241,
+      "previous_close_end_to_next_success_start_us": 463,
+      "previous_tid": 43239
+    },
+    {
+      "next_tid": 43238,
+      "previous_close_end_to_next_success_start_us": 108,
+      "previous_tid": 43241
+    },
+    {
+      "next_tid": 43240,
+      "previous_close_end_to_next_success_start_us": 203,
+      "previous_tid": 43238
+    },
+    {
+      "next_tid": 43237,
+      "previous_close_end_to_next_success_start_us": 497,
+      "previous_tid": 43240
+    },
+    {
+      "next_tid": 43236,
+      "previous_close_end_to_next_success_start_us": 218,
+      "previous_tid": 43237
+    },
+    {
+      "next_tid": 43235,
+      "previous_close_end_to_next_success_start_us": 6007,
+      "previous_tid": 43236
+    }
+  ],
+  "limits": [
+    "Times come from this strace run, whose instrumentation may affect scheduling and syscall duration.",
+    "The original failing runs had no per-lock timing. This passing run cannot establish the earlier failure cause.",
+    "No successful non-thread fork/clone or execve was observed during the target sidecar descriptor interval if the corresponding lists are empty; this is not a claim about untraced host processes.",
+    "The upper lock bound is successful flock entry through sidecar close return; directory fsync is counted separately."
+  ],
+  "original_failure_cause_established": false,
+  "process_births_during_lock_descriptor_interval": [],
+  "process_births_in_focus_case": [],
+  "qualifications_replaced": false,
+  "schema": "trnm.remote808.original-full-suite-journal-syscall-analysis.v1",
+  "scope": "Only the already-completed one original full 412-case task-lock suite; no tests or builds executed by this analysis.",
+  "status": "OBSERVED_EXISTING_TRACE",
+  "summary": {
+    "all_directory_fsync_after_guard_close": true,
+    "all_successful_before_original_500ms_deadline": true,
+    "concurrent_worker_threads": 8,
+    "execve_during_lock_descriptor_interval": 0,
+    "failed_nonblocking_attempts": 573,
+    "incomplete_process_events_during_lock_descriptor_interval": 0,
+    "later_parent_allocations": 1,
+    "max_directory_fsync_us": 39519,
+    "max_file_fsync_us": 57132,
+    "max_hold_upper_bound_us": 58733,
+    "max_observed_poll_us": 2315,
+    "max_wait_us": 196055,
+    "process_births_during_lock_descriptor_interval": 0,
+    "successful_locks": 9
+  },
+  "test_status": {
+    "complete_original_roster_executed": true,
+    "failed": 0,
+    "failed_names": [],
+    "focus_test_status": "ok",
+    "full_412_tests_announced": true,
+    "observed_roster_count": 412,
+    "passed": 412,
+    "status": "PASS",
+    "summary": [
+      [
+        "ok",
+        "412",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  "thread_lock_timeline": [
+    {
+      "directory_fsync_us": 4905,
+      "directory_sync_begins_after_sidecar_close": true,
+      "events": {
+        "acquired": {
+          "duration_us": 119,
+          "end_us": 1798041674945058,
+          "incomplete": false,
+          "line": 3,
+          "raw": "1798041674.944939 flock(5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = 0 <0.000119>",
+          "returncode": 0,
+          "start_us": 1798041674944939,
+          "syscall": "flock",
+          "tid": 43243
+        },
+        "directory_fsync": {
+          "duration_us": 4905,
+          "end_us": 1798041674983040,
+          "incomplete": false,
+          "line": 11,
+          "raw": "1798041674.978135 fsync(14</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm>) = 0 <0.004905>",
+          "returncode": 0,
+          "start_us": 1798041674978135,
+          "syscall": "fsync",
+          "tid": 43243
+        },
+        "file_fsync": {
+          "duration_us": 31476,
+          "end_us": 1798041674977474,
+          "incomplete": false,
+          "line": 7,
+          "raw": "1798041674.945998 fsync(13</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.883f2da9280dd9bcb64e67ed756a16db.tmp>) = 0 <0.031476>",
+          "returncode": 0,
+          "start_us": 1798041674945998,
+          "syscall": "fsync",
+          "tid": 43243
+        },
+        "first_flock": {
+          "duration_us": 119,
+          "end_us": 1798041674945058,
+          "incomplete": false,
+          "line": 3,
+          "raw": "1798041674.944939 flock(5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = 0 <0.000119>",
+          "returncode": 0,
+          "start_us": 1798041674944939,
+          "syscall": "flock",
+          "tid": 43243
+        },
+        "guard_close": {
+          "duration_us": 39,
+          "end_us": 1798041674978072,
+          "incomplete": false,
+          "line": 10,
+          "raw": "1798041674.978033 close(5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>) = 0 <0.000039>",
+          "returncode": 0,
+          "start_us": 1798041674978033,
+          "syscall": "close",
+          "tid": 43243
+        },
+        "open": {
+          "duration_us": 193,
+          "end_us": 1798041674944225,
+          "incomplete": false,
+          "line": 2,
+          "raw": "1798041674.944032 openat(AT_FDCWD</home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent>, \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock\", O_RDWR|O_CREAT|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC, 0600) = 5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock> <0.000193>",
+          "returncode": 5,
+          "start_us": 1798041674944032,
+          "syscall": "openat",
+          "tid": 43243
+        },
+        "rename": {
+          "duration_us": 47,
+          "end_us": 1798041674977697,
+          "incomplete": false,
+          "line": 8,
+          "raw": "1798041674.977650 rename(\"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.883f2da9280dd9bcb64e67ed756a16db.tmp\", \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/state.json\") = 0 <0.000047>",
+          "returncode": 0,
+          "start_us": 1798041674977650,
+          "syscall": "rename",
+          "tid": 43243
+        },
+        "write": {
+          "duration_us": 31,
+          "end_us": 1798041674945938,
+          "incomplete": false,
+          "line": 6,
+          "raw": "1798041674.945907 write(13</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.883f2da9280dd9bcb64e67ed756a16db.tmp>, \"{\\n  \\\"last_task_id\\\": 1001\\n}\\n\", 27) = 27 <0.000031>",
+          "returncode": 27,
+          "start_us": 1798041674945907,
+          "syscall": "write",
+          "tid": 43243
+        }
+      },
+      "failed_nonblocking_attempts": 0,
+      "file_fsync_us": 31476,
+      "first_flock_to_success_return_us": 119,
+      "hold_acquire_return_to_close_start_us": 32975,
+      "hold_acquire_start_to_close_end_us": 33133,
+      "max_observed_poll_us": 0,
+      "open_to_success_return_us": 1026,
+      "poll_calls": 0,
+      "relative_acquire_start_us": 6237,
+      "requested_poll_ns": 1000000,
+      "successful_flock_calls": 1,
+      "task_id": 1001,
+      "tid": 43243
+    },
+    {
+      "directory_fsync_us": 39519,
+      "directory_sync_begins_after_sidecar_close": true,
+      "events": {
+        "acquired": {
+          "duration_us": 19,
+          "end_us": 1798041674978093,
+          "incomplete": false,
+          "line": 51,
+          "raw": "1798041674.978074 flock(6</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = 0 <0.000019>",
+          "returncode": 0,
+          "start_us": 1798041674978074,
+          "syscall": "flock",
+          "tid": 43242
+        },
+        "directory_fsync": {
+          "duration_us": 39519,
+          "end_us": 1798041675028029,
+          "incomplete": false,
+          "line": 60,
+          "raw": "1798041674.988510 fsync(13</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm>) = 0 <0.039519>",
+          "returncode": 0,
+          "start_us": 1798041674988510,
+          "syscall": "fsync",
+          "tid": 43242
+        },
+        "file_fsync": {
+          "duration_us": 7793,
+          "end_us": 1798041674987834,
+          "incomplete": false,
+          "line": 56,
+          "raw": "1798041674.980041 fsync(5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.a916d245feeeb7150178710e458ea215.tmp>) = 0 <0.007793>",
+          "returncode": 0,
+          "start_us": 1798041674980041,
+          "syscall": "fsync",
+          "tid": 43242
+        },
+        "first_flock": {
+          "duration_us": 99,
+          "end_us": 1798041674945071,
+          "incomplete": false,
+          "line": 3,
+          "raw": "1798041674.944972 flock(6</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = -1 EAGAIN (Resource temporarily unavailable) <0.000099>",
+          "returncode": -1,
+          "start_us": 1798041674944972,
+          "syscall": "flock",
+          "tid": 43242
+        },
+        "guard_close": {
+          "duration_us": 25,
+          "end_us": 1798041674988459,
+          "incomplete": false,
+          "line": 59,
+          "raw": "1798041674.988434 close(6</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>) = 0 <0.000025>",
+          "returncode": 0,
+          "start_us": 1798041674988434,
+          "syscall": "close",
+          "tid": 43242
+        },
+        "open": {
+          "duration_us": 189,
+          "end_us": 1798041674944290,
+          "incomplete": false,
+          "line": 2,
+          "raw": "1798041674.944101 openat(AT_FDCWD</home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent>, \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock\", O_RDWR|O_CREAT|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC, 0600) = 6</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock> <0.000189>",
+          "returncode": 6,
+          "start_us": 1798041674944101,
+          "syscall": "openat",
+          "tid": 43242
+        },
+        "rename": {
+          "duration_us": 103,
+          "end_us": 1798041674988104,
+          "incomplete": false,
+          "line": 57,
+          "raw": "1798041674.988001 rename(\"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.a916d245feeeb7150178710e458ea215.tmp\", \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/state.json\") = 0 <0.000103>",
+          "returncode": 0,
+          "start_us": 1798041674988001,
+          "syscall": "rename",
+          "tid": 43242
+        },
+        "write": {
+          "duration_us": 53,
+          "end_us": 1798041674979966,
+          "incomplete": false,
+          "line": 55,
+          "raw": "1798041674.979913 write(5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.a916d245feeeb7150178710e458ea215.tmp>, \"{\\n  \\\"last_task_id\\\": 1002\\n}\\n\", 27) = 27 <0.000053>",
+          "returncode": 27,
+          "start_us": 1798041674979913,
+          "syscall": "write",
+          "tid": 43242
+        }
+      },
+      "failed_nonblocking_attempts": 24,
+      "file_fsync_us": 7793,
+      "first_flock_to_success_return_us": 33121,
+      "hold_acquire_return_to_close_start_us": 10341,
+      "hold_acquire_start_to_close_end_us": 10385,
+      "max_observed_poll_us": 1272,
+      "open_to_success_return_us": 33992,
+      "poll_calls": 24,
+      "relative_acquire_start_us": 39372,
+      "requested_poll_ns": 1000000,
+      "successful_flock_calls": 1,
+      "task_id": 1002,
+      "tid": 43242
+    },
+    {
+      "directory_fsync_us": 5073,
+      "directory_sync_begins_after_sidecar_close": true,
+      "events": {
+        "acquired": {
+          "duration_us": 20,
+          "end_us": 1798041674988971,
+          "incomplete": false,
+          "line": 63,
+          "raw": "1798041674.988951 flock(9</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = 0 <0.000020>",
+          "returncode": 0,
+          "start_us": 1798041674988951,
+          "syscall": "flock",
+          "tid": 43239
+        },
+        "directory_fsync": {
+          "duration_us": 5073,
+          "end_us": 1798041675038653,
+          "incomplete": false,
+          "line": 72,
+          "raw": "1798041675.033580 fsync(5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm>) = 0 <0.005073>",
+          "returncode": 0,
+          "start_us": 1798041675033580,
+          "syscall": "fsync",
+          "tid": 43239
+        },
+        "file_fsync": {
+          "duration_us": 41995,
+          "end_us": 1798041675032675,
+          "incomplete": false,
+          "line": 68,
+          "raw": "1798041674.990680 fsync(6</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.f60a8f8c1fe6d083903964725a6eda75.tmp>) = 0 <0.041995>",
+          "returncode": 0,
+          "start_us": 1798041674990680,
+          "syscall": "fsync",
+          "tid": 43239
+        },
+        "first_flock": {
+          "duration_us": 193,
+          "end_us": 1798041674945321,
+          "incomplete": false,
+          "line": 3,
+          "raw": "1798041674.945128 flock(9</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = -1 EAGAIN (Resource temporarily unavailable) <0.000193>",
+          "returncode": -1,
+          "start_us": 1798041674945128,
+          "syscall": "flock",
+          "tid": 43239
+        },
+        "guard_close": {
+          "duration_us": 25,
+          "end_us": 1798041675033511,
+          "incomplete": false,
+          "line": 71,
+          "raw": "1798041675.033486 close(9</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>) = 0 <0.000025>",
+          "returncode": 0,
+          "start_us": 1798041675033486,
+          "syscall": "close",
+          "tid": 43239
+        },
+        "open": {
+          "duration_us": 133,
+          "end_us": 1798041674944561,
+          "incomplete": false,
+          "line": 2,
+          "raw": "1798041674.944428 openat(AT_FDCWD</home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent>, \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock\", O_RDWR|O_CREAT|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC, 0600) = 9</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock> <0.000133>",
+          "returncode": 9,
+          "start_us": 1798041674944428,
+          "syscall": "openat",
+          "tid": 43239
+        },
+        "rename": {
+          "duration_us": 140,
+          "end_us": 1798041675033070,
+          "incomplete": false,
+          "line": 69,
+          "raw": "1798041675.032930 rename(\"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.f60a8f8c1fe6d083903964725a6eda75.tmp\", \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/state.json\") = 0 <0.000140>",
+          "returncode": 0,
+          "start_us": 1798041675032930,
+          "syscall": "rename",
+          "tid": 43239
+        },
+        "write": {
+          "duration_us": 53,
+          "end_us": 1798041674990592,
+          "incomplete": false,
+          "line": 67,
+          "raw": "1798041674.990539 write(6</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.f60a8f8c1fe6d083903964725a6eda75.tmp>, \"{\\n  \\\"last_task_id\\\": 1003\\n}\\n\", 27) = 27 <0.000053>",
+          "returncode": 27,
+          "start_us": 1798041674990539,
+          "syscall": "write",
+          "tid": 43239
+        }
+      },
+      "failed_nonblocking_attempts": 30,
+      "file_fsync_us": 41995,
+      "first_flock_to_success_return_us": 43843,
+      "hold_acquire_return_to_close_start_us": 44515,
+      "hold_acquire_start_to_close_end_us": 44560,
+      "max_observed_poll_us": 1349,
+      "open_to_success_return_us": 44543,
+      "poll_calls": 30,
+      "relative_acquire_start_us": 50249,
+      "requested_poll_ns": 1000000,
+      "successful_flock_calls": 1,
+      "task_id": 1003,
+      "tid": 43239
+    },
+    {
+      "directory_fsync_us": 4786,
+      "directory_sync_begins_after_sidecar_close": true,
+      "events": {
+        "acquired": {
+          "duration_us": 39,
+          "end_us": 1798041675034013,
+          "incomplete": false,
+          "line": 131,
+          "raw": "1798041675.033974 flock(7</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = 0 <0.000039>",
+          "returncode": 0,
+          "start_us": 1798041675033974,
+          "syscall": "flock",
+          "tid": 43241
+        },
+        "directory_fsync": {
+          "duration_us": 4786,
+          "end_us": 1798041675079634,
+          "incomplete": false,
+          "line": 140,
+          "raw": "1798041675.074848 fsync(5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm>) = 0 <0.004786>",
+          "returncode": 0,
+          "start_us": 1798041675074848,
+          "syscall": "fsync",
+          "tid": 43241
+        },
+        "file_fsync": {
+          "duration_us": 38347,
+          "end_us": 1798041675074001,
+          "incomplete": false,
+          "line": 136,
+          "raw": "1798041675.035654 fsync(9</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.ddfd8cf40fb648993d170e1b7086104d.tmp>) = 0 <0.038347>",
+          "returncode": 0,
+          "start_us": 1798041675035654,
+          "syscall": "fsync",
+          "tid": 43241
+        },
+        "first_flock": {
+          "duration_us": 83,
+          "end_us": 1798041674945084,
+          "incomplete": false,
+          "line": 3,
+          "raw": "1798041674.945001 flock(7</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = -1 EAGAIN (Resource temporarily unavailable) <0.000083>",
+          "returncode": -1,
+          "start_us": 1798041674945001,
+          "syscall": "flock",
+          "tid": 43241
+        },
+        "guard_close": {
+          "duration_us": 42,
+          "end_us": 1798041675074772,
+          "incomplete": false,
+          "line": 139,
+          "raw": "1798041675.074730 close(7</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>) = 0 <0.000042>",
+          "returncode": 0,
+          "start_us": 1798041675074730,
+          "syscall": "close",
+          "tid": 43241
+        },
+        "open": {
+          "duration_us": 160,
+          "end_us": 1798041674944307,
+          "incomplete": false,
+          "line": 2,
+          "raw": "1798041674.944147 openat(AT_FDCWD</home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent>, \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock\", O_RDWR|O_CREAT|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC, 0600) = 7</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock> <0.000160>",
+          "returncode": 7,
+          "start_us": 1798041674944147,
+          "syscall": "openat",
+          "tid": 43241
+        },
+        "rename": {
+          "duration_us": 113,
+          "end_us": 1798041675074340,
+          "incomplete": false,
+          "line": 137,
+          "raw": "1798041675.074227 rename(\"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.ddfd8cf40fb648993d170e1b7086104d.tmp\", \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/state.json\") = 0 <0.000113>",
+          "returncode": 0,
+          "start_us": 1798041675074227,
+          "syscall": "rename",
+          "tid": 43241
+        },
+        "write": {
+          "duration_us": 48,
+          "end_us": 1798041675035576,
+          "incomplete": false,
+          "line": 135,
+          "raw": "1798041675.035528 write(9</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.ddfd8cf40fb648993d170e1b7086104d.tmp>, \"{\\n  \\\"last_task_id\\\": 1004\\n}\\n\", 27) = 27 <0.000048>",
+          "returncode": 27,
+          "start_us": 1798041675035528,
+          "syscall": "write",
+          "tid": 43241
+        }
+      },
+      "failed_nonblocking_attempts": 64,
+      "file_fsync_us": 38347,
+      "first_flock_to_success_return_us": 89012,
+      "hold_acquire_return_to_close_start_us": 40717,
+      "hold_acquire_start_to_close_end_us": 40798,
+      "max_observed_poll_us": 1270,
+      "open_to_success_return_us": 89866,
+      "poll_calls": 64,
+      "relative_acquire_start_us": 95272,
+      "requested_poll_ns": 1000000,
+      "successful_flock_calls": 1,
+      "task_id": 1004,
+      "tid": 43241
+    },
+    {
+      "directory_fsync_us": 5828,
+      "directory_sync_begins_after_sidecar_close": true,
+      "events": {
+        "acquired": {
+          "duration_us": 79,
+          "end_us": 1798041675074959,
+          "incomplete": false,
+          "line": 181,
+          "raw": "1798041675.074880 flock(10</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = 0 <0.000079>",
+          "returncode": 0,
+          "start_us": 1798041675074880,
+          "syscall": "flock",
+          "tid": 43238
+        },
+        "directory_fsync": {
+          "duration_us": 5828,
+          "end_us": 1798041675091022,
+          "incomplete": false,
+          "line": 190,
+          "raw": "1798041675.085194 fsync(5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm>) = 0 <0.005828>",
+          "returncode": 0,
+          "start_us": 1798041675085194,
+          "syscall": "fsync",
+          "tid": 43238
+        },
+        "file_fsync": {
+          "duration_us": 7816,
+          "end_us": 1798041675084373,
+          "incomplete": false,
+          "line": 186,
+          "raw": "1798041675.076557 fsync(6</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.e92a697ac1e6b95842217e991a1d4103.tmp>) = 0 <0.007816>",
+          "returncode": 0,
+          "start_us": 1798041675076557,
+          "syscall": "fsync",
+          "tid": 43238
+        },
+        "first_flock": {
+          "duration_us": 135,
+          "end_us": 1798041674945293,
+          "incomplete": false,
+          "line": 3,
+          "raw": "1798041674.945158 flock(10</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = -1 EAGAIN (Resource temporarily unavailable) <0.000135>",
+          "returncode": -1,
+          "start_us": 1798041674945158,
+          "syscall": "flock",
+          "tid": 43238
+        },
+        "guard_close": {
+          "duration_us": 23,
+          "end_us": 1798041675085111,
+          "incomplete": false,
+          "line": 189,
+          "raw": "1798041675.085088 close(10</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>) = 0 <0.000023>",
+          "returncode": 0,
+          "start_us": 1798041675085088,
+          "syscall": "close",
+          "tid": 43238
+        },
+        "open": {
+          "duration_us": 118,
+          "end_us": 1798041674944604,
+          "incomplete": false,
+          "line": 2,
+          "raw": "1798041674.944486 openat(AT_FDCWD</home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent>, \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock\", O_RDWR|O_CREAT|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC, 0600) = 10</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock> <0.000118>",
+          "returncode": 10,
+          "start_us": 1798041674944486,
+          "syscall": "openat",
+          "tid": 43238
+        },
+        "rename": {
+          "duration_us": 110,
+          "end_us": 1798041675084681,
+          "incomplete": false,
+          "line": 187,
+          "raw": "1798041675.084571 rename(\"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.e92a697ac1e6b95842217e991a1d4103.tmp\", \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/state.json\") = 0 <0.000110>",
+          "returncode": 0,
+          "start_us": 1798041675084571,
+          "syscall": "rename",
+          "tid": 43238
+        },
+        "write": {
+          "duration_us": 49,
+          "end_us": 1798041675076476,
+          "incomplete": false,
+          "line": 185,
+          "raw": "1798041675.076427 write(6</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.e92a697ac1e6b95842217e991a1d4103.tmp>, \"{\\n  \\\"last_task_id\\\": 1005\\n}\\n\", 27) = 27 <0.000049>",
+          "returncode": 27,
+          "start_us": 1798041675076427,
+          "syscall": "write",
+          "tid": 43238
+        }
+      },
+      "failed_nonblocking_attempts": 89,
+      "file_fsync_us": 7816,
+      "first_flock_to_success_return_us": 129801,
+      "hold_acquire_return_to_close_start_us": 10129,
+      "hold_acquire_start_to_close_end_us": 10231,
+      "max_observed_poll_us": 2315,
+      "open_to_success_return_us": 130473,
+      "poll_calls": 89,
+      "relative_acquire_start_us": 136178,
+      "requested_poll_ns": 1000000,
+      "successful_flock_calls": 1,
+      "task_id": 1005,
+      "tid": 43238
+    },
+    {
+      "directory_fsync_us": 4928,
+      "directory_sync_begins_after_sidecar_close": true,
+      "events": {
+        "acquired": {
+          "duration_us": 88,
+          "end_us": 1798041675085402,
+          "incomplete": false,
+          "line": 203,
+          "raw": "1798041675.085314 flock(8</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = 0 <0.000088>",
+          "returncode": 0,
+          "start_us": 1798041675085314,
+          "syscall": "flock",
+          "tid": 43240
+        },
+        "directory_fsync": {
+          "duration_us": 4928,
+          "end_us": 1798041675135537,
+          "incomplete": false,
+          "line": 212,
+          "raw": "1798041675.130609 fsync(5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm>) = 0 <0.004928>",
+          "returncode": 0,
+          "start_us": 1798041675130609,
+          "syscall": "fsync",
+          "tid": 43240
+        },
+        "file_fsync": {
+          "duration_us": 42876,
+          "end_us": 1798041675129668,
+          "incomplete": false,
+          "line": 208,
+          "raw": "1798041675.086792 fsync(7</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.e64957ab73b8d36aa2725f69d997abf5.tmp>) = 0 <0.042876>",
+          "returncode": 0,
+          "start_us": 1798041675086792,
+          "syscall": "fsync",
+          "tid": 43240
+        },
+        "first_flock": {
+          "duration_us": 64,
+          "end_us": 1798041674945093,
+          "incomplete": false,
+          "line": 3,
+          "raw": "1798041674.945029 flock(8</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = -1 EAGAIN (Resource temporarily unavailable) <0.000064>",
+          "returncode": -1,
+          "start_us": 1798041674945029,
+          "syscall": "flock",
+          "tid": 43240
+        },
+        "guard_close": {
+          "duration_us": 39,
+          "end_us": 1798041675130538,
+          "incomplete": false,
+          "line": 211,
+          "raw": "1798041675.130499 close(8</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>) = 0 <0.000039>",
+          "returncode": 0,
+          "start_us": 1798041675130499,
+          "syscall": "close",
+          "tid": 43240
+        },
+        "open": {
+          "duration_us": 141,
+          "end_us": 1798041674944353,
+          "incomplete": false,
+          "line": 2,
+          "raw": "1798041674.944212 openat(AT_FDCWD</home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent>, \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock\", O_RDWR|O_CREAT|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC, 0600) = 8</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock> <0.000141>",
+          "returncode": 8,
+          "start_us": 1798041674944212,
+          "syscall": "openat",
+          "tid": 43240
+        },
+        "rename": {
+          "duration_us": 116,
+          "end_us": 1798041675130033,
+          "incomplete": false,
+          "line": 209,
+          "raw": "1798041675.129917 rename(\"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.e64957ab73b8d36aa2725f69d997abf5.tmp\", \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/state.json\") = 0 <0.000116>",
+          "returncode": 0,
+          "start_us": 1798041675129917,
+          "syscall": "rename",
+          "tid": 43240
+        },
+        "write": {
+          "duration_us": 53,
+          "end_us": 1798041675086697,
+          "incomplete": false,
+          "line": 207,
+          "raw": "1798041675.086644 write(7</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.e64957ab73b8d36aa2725f69d997abf5.tmp>, \"{\\n  \\\"last_task_id\\\": 1006\\n}\\n\", 27) = 27 <0.000053>",
+          "returncode": 27,
+          "start_us": 1798041675086644,
+          "syscall": "write",
+          "tid": 43240
+        }
+      },
+      "failed_nonblocking_attempts": 100,
+      "file_fsync_us": 42876,
+      "first_flock_to_success_return_us": 140373,
+      "hold_acquire_return_to_close_start_us": 45097,
+      "hold_acquire_start_to_close_end_us": 45224,
+      "max_observed_poll_us": 1351,
+      "open_to_success_return_us": 141190,
+      "poll_calls": 100,
+      "relative_acquire_start_us": 146612,
+      "requested_poll_ns": 1000000,
+      "successful_flock_calls": 1,
+      "task_id": 1006,
+      "tid": 43240
+    },
+    {
+      "directory_fsync_us": 38019,
+      "directory_sync_begins_after_sidecar_close": true,
+      "events": {
+        "acquired": {
+          "duration_us": 30,
+          "end_us": 1798041675131065,
+          "incomplete": false,
+          "line": 263,
+          "raw": "1798041675.131035 flock(12</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = 0 <0.000030>",
+          "returncode": 0,
+          "start_us": 1798041675131035,
+          "syscall": "flock",
+          "tid": 43237
+        },
+        "directory_fsync": {
+          "duration_us": 38019,
+          "end_us": 1798041675179279,
+          "incomplete": false,
+          "line": 272,
+          "raw": "1798041675.141260 fsync(5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm>) = 0 <0.038019>",
+          "returncode": 0,
+          "start_us": 1798041675141260,
+          "syscall": "fsync",
+          "tid": 43237
+        },
+        "file_fsync": {
+          "duration_us": 7912,
+          "end_us": 1798041675140468,
+          "incomplete": false,
+          "line": 268,
+          "raw": "1798041675.132556 fsync(6</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.4e92f1b406f515e51d25cbe6593c5bc2.tmp>) = 0 <0.007912>",
+          "returncode": 0,
+          "start_us": 1798041675132556,
+          "syscall": "fsync",
+          "tid": 43237
+        },
+        "first_flock": {
+          "duration_us": 23,
+          "end_us": 1798041674945503,
+          "incomplete": false,
+          "line": 3,
+          "raw": "1798041674.945480 flock(12</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = -1 EAGAIN (Resource temporarily unavailable) <0.000023>",
+          "returncode": -1,
+          "start_us": 1798041674945480,
+          "syscall": "flock",
+          "tid": 43237
+        },
+        "guard_close": {
+          "duration_us": 48,
+          "end_us": 1798041675141182,
+          "incomplete": false,
+          "line": 271,
+          "raw": "1798041675.141134 close(12</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>) = 0 <0.000048>",
+          "returncode": 0,
+          "start_us": 1798041675141134,
+          "syscall": "close",
+          "tid": 43237
+        },
+        "open": {
+          "duration_us": 115,
+          "end_us": 1798041674944795,
+          "incomplete": false,
+          "line": 2,
+          "raw": "1798041674.944680 openat(AT_FDCWD</home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent>, \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock\", O_RDWR|O_CREAT|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC, 0600) = 12</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock> <0.000115>",
+          "returncode": 12,
+          "start_us": 1798041674944680,
+          "syscall": "openat",
+          "tid": 43237
+        },
+        "rename": {
+          "duration_us": 124,
+          "end_us": 1798041675140770,
+          "incomplete": false,
+          "line": 269,
+          "raw": "1798041675.140646 rename(\"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.4e92f1b406f515e51d25cbe6593c5bc2.tmp\", \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/state.json\") = 0 <0.000124>",
+          "returncode": 0,
+          "start_us": 1798041675140646,
+          "syscall": "rename",
+          "tid": 43237
+        },
+        "write": {
+          "duration_us": 56,
+          "end_us": 1798041675132464,
+          "incomplete": false,
+          "line": 267,
+          "raw": "1798041675.132408 write(6</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.4e92f1b406f515e51d25cbe6593c5bc2.tmp>, \"{\\n  \\\"last_task_id\\\": 1007\\n}\\n\", 27) = 27 <0.000056>",
+          "returncode": 27,
+          "start_us": 1798041675132408,
+          "syscall": "write",
+          "tid": 43237
+        }
+      },
+      "failed_nonblocking_attempts": 130,
+      "file_fsync_us": 7912,
+      "first_flock_to_success_return_us": 185585,
+      "hold_acquire_return_to_close_start_us": 10069,
+      "hold_acquire_start_to_close_end_us": 10147,
+      "max_observed_poll_us": 2219,
+      "open_to_success_return_us": 186385,
+      "poll_calls": 130,
+      "relative_acquire_start_us": 192333,
+      "requested_poll_ns": 1000000,
+      "successful_flock_calls": 1,
+      "task_id": 1007,
+      "tid": 43237
+    },
+    {
+      "directory_fsync_us": 4936,
+      "directory_sync_begins_after_sidecar_close": true,
+      "events": {
+        "acquired": {
+          "duration_us": 29,
+          "end_us": 1798041675141429,
+          "incomplete": false,
+          "line": 275,
+          "raw": "1798041675.141400 flock(11</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = 0 <0.000029>",
+          "returncode": 0,
+          "start_us": 1798041675141400,
+          "syscall": "flock",
+          "tid": 43236
+        },
+        "directory_fsync": {
+          "duration_us": 4936,
+          "end_us": 1798041675189670,
+          "incomplete": false,
+          "line": 284,
+          "raw": "1798041675.184734 fsync(5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm>) = 0 <0.004936>",
+          "returncode": 0,
+          "start_us": 1798041675184734,
+          "syscall": "fsync",
+          "tid": 43236
+        },
+        "file_fsync": {
+          "duration_us": 41475,
+          "end_us": 1798041675184087,
+          "incomplete": false,
+          "line": 280,
+          "raw": "1798041675.142612 fsync(7</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.0a9fcff1974fcf0f19d0bb4189ffc539.tmp>) = 0 <0.041475>",
+          "returncode": 0,
+          "start_us": 1798041675142612,
+          "syscall": "fsync",
+          "tid": 43236
+        },
+        "first_flock": {
+          "duration_us": 105,
+          "end_us": 1798041674945479,
+          "incomplete": false,
+          "line": 3,
+          "raw": "1798041674.945374 flock(11</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = -1 EAGAIN (Resource temporarily unavailable) <0.000105>",
+          "returncode": -1,
+          "start_us": 1798041674945374,
+          "syscall": "flock",
+          "tid": 43236
+        },
+        "guard_close": {
+          "duration_us": 22,
+          "end_us": 1798041675184687,
+          "incomplete": false,
+          "line": 283,
+          "raw": "1798041675.184665 close(11</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>) = 0 <0.000022>",
+          "returncode": 0,
+          "start_us": 1798041675184665,
+          "syscall": "close",
+          "tid": 43236
+        },
+        "open": {
+          "duration_us": 186,
+          "end_us": 1798041674944720,
+          "incomplete": false,
+          "line": 2,
+          "raw": "1798041674.944534 openat(AT_FDCWD</home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent>, \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock\", O_RDWR|O_CREAT|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC, 0600) = 11</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock> <0.000186>",
+          "returncode": 11,
+          "start_us": 1798041674944534,
+          "syscall": "openat",
+          "tid": 43236
+        },
+        "rename": {
+          "duration_us": 107,
+          "end_us": 1798041675184380,
+          "incomplete": false,
+          "line": 281,
+          "raw": "1798041675.184273 rename(\"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.0a9fcff1974fcf0f19d0bb4189ffc539.tmp\", \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/state.json\") = 0 <0.000107>",
+          "returncode": 0,
+          "start_us": 1798041675184273,
+          "syscall": "rename",
+          "tid": 43236
+        },
+        "write": {
+          "duration_us": 47,
+          "end_us": 1798041675142555,
+          "incomplete": false,
+          "line": 279,
+          "raw": "1798041675.142508 write(7</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.0a9fcff1974fcf0f19d0bb4189ffc539.tmp>, \"{\\n  \\\"last_task_id\\\": 1008\\n}\\n\", 27) = 27 <0.000047>",
+          "returncode": 27,
+          "start_us": 1798041675142508,
+          "syscall": "write",
+          "tid": 43236
+        }
+      },
+      "failed_nonblocking_attempts": 136,
+      "file_fsync_us": 41475,
+      "first_flock_to_success_return_us": 196055,
+      "hold_acquire_return_to_close_start_us": 43236,
+      "hold_acquire_start_to_close_end_us": 43287,
+      "max_observed_poll_us": 2306,
+      "open_to_success_return_us": 196895,
+      "poll_calls": 136,
+      "relative_acquire_start_us": 202698,
+      "requested_poll_ns": 1000000,
+      "successful_flock_calls": 1,
+      "task_id": 1008,
+      "tid": 43236
+    },
+    {
+      "directory_fsync_us": 5030,
+      "directory_sync_begins_after_sidecar_close": true,
+      "events": {
+        "acquired": {
+          "duration_us": 15,
+          "end_us": 1798041675190709,
+          "incomplete": false,
+          "line": 11,
+          "raw": "1798041675.190694 flock(5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = 0 <0.000015>",
+          "returncode": 0,
+          "start_us": 1798041675190694,
+          "syscall": "flock",
+          "tid": 43235
+        },
+        "directory_fsync": {
+          "duration_us": 5030,
+          "end_us": 1798041675254532,
+          "incomplete": false,
+          "line": 20,
+          "raw": "1798041675.249502 fsync(7</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm>) = 0 <0.005030>",
+          "returncode": 0,
+          "start_us": 1798041675249502,
+          "syscall": "fsync",
+          "tid": 43235
+        },
+        "file_fsync": {
+          "duration_us": 57132,
+          "end_us": 1798041675248643,
+          "incomplete": false,
+          "line": 16,
+          "raw": "1798041675.191511 fsync(6</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.fa69bf5e9326dc66a953bbbbdcd4155e.tmp>) = 0 <0.057132>",
+          "returncode": 0,
+          "start_us": 1798041675191511,
+          "syscall": "fsync",
+          "tid": 43235
+        },
+        "first_flock": {
+          "duration_us": 15,
+          "end_us": 1798041675190709,
+          "incomplete": false,
+          "line": 11,
+          "raw": "1798041675.190694 flock(5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>, LOCK_EX|LOCK_NB) = 0 <0.000015>",
+          "returncode": 0,
+          "start_us": 1798041675190694,
+          "syscall": "flock",
+          "tid": 43235
+        },
+        "guard_close": {
+          "duration_us": 29,
+          "end_us": 1798041675249427,
+          "incomplete": false,
+          "line": 19,
+          "raw": "1798041675.249398 close(5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock>) = 0 <0.000029>",
+          "returncode": 0,
+          "start_us": 1798041675249398,
+          "syscall": "close",
+          "tid": 43235
+        },
+        "open": {
+          "duration_us": 23,
+          "end_us": 1798041675190539,
+          "incomplete": false,
+          "line": 10,
+          "raw": "1798041675.190516 openat(AT_FDCWD</home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent>, \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock\", O_RDWR|O_CREAT|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC, 0600) = 5</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.snapshot.lock> <0.000023>",
+          "returncode": 5,
+          "start_us": 1798041675190516,
+          "syscall": "openat",
+          "tid": 43235
+        },
+        "rename": {
+          "duration_us": 113,
+          "end_us": 1798041675248968,
+          "incomplete": false,
+          "line": 17,
+          "raw": "1798041675.248855 rename(\"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.fa69bf5e9326dc66a953bbbbdcd4155e.tmp\", \"/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/state.json\") = 0 <0.000113>",
+          "returncode": 0,
+          "start_us": 1798041675248855,
+          "syscall": "rename",
+          "tid": 43235
+        },
+        "write": {
+          "duration_us": 39,
+          "end_us": 1798041675191454,
+          "incomplete": false,
+          "line": 15,
+          "raw": "1798041675.191415 write(6</home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/tmp/.tmp9lCLlm/.state.json.fa69bf5e9326dc66a953bbbbdcd4155e.tmp>, \"{\\n  \\\"last_task_id\\\": 1009\\n}\\n\", 27) = 27 <0.000039>",
+          "returncode": 27,
+          "start_us": 1798041675191415,
+          "syscall": "write",
+          "tid": 43235
+        }
+      },
+      "failed_nonblocking_attempts": 0,
+      "file_fsync_us": 57132,
+      "first_flock_to_success_return_us": 15,
+      "hold_acquire_return_to_close_start_us": 58689,
+      "hold_acquire_start_to_close_end_us": 58733,
+      "max_observed_poll_us": 0,
+      "open_to_success_return_us": 193,
+      "poll_calls": 0,
+      "relative_acquire_start_us": 251992,
+      "requested_poll_ns": 1000000,
+      "successful_flock_calls": 1,
+      "task_id": 1009,
+      "tid": 43235
+    }
+  ],
+  "trace_bytes": 7364264,
+  "trace_files": 547,
+  "trace_result": {
+    "identity": {
+      "bytes": 184270,
+      "sha256": "05d56b4fa2694491f2b5313ef30e88e9c4d8510e44128f19d9ddb67a629726ac"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-worker-full-suite-trace-diagnostic-r1/result.json"
+  }
+}

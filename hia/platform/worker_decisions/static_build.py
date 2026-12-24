@@ -136,13 +136,15 @@ def save(path, value):
 def source_map():
     from hia.tests import worker_audit_original as audit_reference
     audit_reference.original_audit_binding(ROOT)
-    from hia.tests import worker_journal_original_v2 as journal_reference
+    from hia.tests import worker_journal_original_v3 as journal_reference
     require(Path(journal_reference.__file__).resolve() == ROOT / journal_reference.READER_PATH,
             "Journal projection reader belongs to another checkout")
     binding = journal_reference.original_journal_binding(ROOT)
     require(binding["input"] == {"path": journal_reference.JOURNAL_PATH, **journal_reference.CANDIDATE}
-            and binding["projection_applied"] is True,
-            "Current decisions publication requires the exact task identity directory sync revision")
+            and binding["projection_applied"] is True
+            and binding["ordinary_consumer_code_modified"] is True
+            and binding["complete_new_to_previous_to_original_source_inverses"] is True,
+            "Current decisions publication requires the exact task identity lock repair revision")
     paths = {ROOT / name for name in CALLERS}
     paths.update((Path(audit_reference.__file__),
                   ROOT / "hia/tests/test_worker_audit_original.py",
@@ -233,7 +235,8 @@ def source_map():
                   ROOT / "hia/tests/test_worker_llm_attempt_transition.py",
                   ROOT / "hia/tests/test_worker_retry_main_original.py",
                   ROOT / "hia/src/worker_agent/llm_attempt_transition.md"))
-    paths.update((ROOT / journal_reference.JOURNAL_PATH, ROOT / journal_reference.READER_PATH))
+    paths.update((ROOT / journal_reference.JOURNAL_PATH, ROOT / journal_reference.READER_PATH,
+                  ROOT / journal_reference.RETAINED_READER_PATH))
     paths.update((Path(__file__), ROOT / "hia/toolchain.lock.json",
                   ROOT / "hia/tools/toolchain.py",
                   ROOT / "hia/platform/worker_journal_write/contract.py"))

@@ -1,0 +1,54 @@
+{
+  "schema": "trnm.remote808.clock-owner-path-projection-original-runtime.v1",
+  "status": "PASS",
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-hia-913b-current-convergence-clock-owner-projection-design-r1/validate-r1.py"
+    ],
+    "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+    "env": {
+      "PATH": "/usr/bin:/bin",
+      "HOME": "/home/qian-qi",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_OPTIONAL_LOCKS": "0"
+    },
+    "timeout_seconds": 180,
+    "idempotency_key": "chain-913b-clock-owner-output-path-projection-validate-r1"
+  },
+  "launch_response_text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/chain-hia-913b-current-convergence-clock-owner-projection-design-r1/validate-r1.py\"\n    ],\n    \"created_unix_ms\": 1798054142602,\n    \"cwd\": \"/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222\",\n    \"env_keys\": [\n      \"GIT_NO_LAZY_FETCH\",\n      \"GIT_OPTIONAL_LOCKS\",\n      \"HOME\",\n      \"LANG\",\n      \"LC_ALL\",\n      \"PATH\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a460e28a-d253-15394\",\n    \"idempotency_key\": \"chain-913b-clock-owner-output-path-projection-validate-r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a460e28a-d253-15394\",\n    \"request_digest\": \"e95c1ad9945cf3714cf1c5baddffe69cef39d8f081464fdba8b06e6aa6121bf7\",\n    \"request_fingerprint\": 16815344630493934449,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a460e28a-d253-15394\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a460e28a-d253-15394\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+  "status_response_text": "{\n  \"at_unix_ms\": 1798054143366,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a460e28a-d253-15394\",\n  \"launch_nonce\": \"54b90149392acb1c67c94c579d837f10\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 246,\n      \"stored\": 246\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+  "read_response_text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a460e28a-d253-15394\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226964656e74697479223a207b226279746573223a2032343435382c2022736861323536223a202239343930353763356663316436393137393237393639653563666161656366303561613538643330393135633230363433343239383865663734376365366665227d2c202270617468223a20222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d63757272656e742d636f6e76657267656e63652d636c6f636b2d6f776e65722d70726f6a656374696f6e2d64657369676e2d72312f76616c69646174696f6e2d72312f726573756c742e6a736f6e222c2022737461747573223a202250415353227d0a\",\n    \"eof\": true,\n    \"next_offset\": 246,\n    \"offset\": 0,\n    \"size\": 246,\n    \"text\": \"{\\\"identity\\\": {\\\"bytes\\\": 24458, \\\"sha256\\\": \\\"949057c5fc1d6917927969e5cfaaecf05aa58d30915c2064342988ef747ce6fe\\\"}, \\\"path\\\": \\\"/home/qian-qi/chain-hia-913b-current-convergence-clock-owner-projection-design-r1/validation-r1/result.json\\\", \\\"status\\\": \\\"PASS\\\"}\\n\"\n  }\n}",
+  "job_id": "1a2a460e28a-d253-15394",
+  "launch_nonce": "54b90149392acb1c67c94c579d837f10",
+  "control": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-clock-owner-projection-design-r1/validate-r1.py",
+    "identity": {
+      "bytes": 2915,
+      "sha256": "acbfd81c815a81db8b98aa44d8c715cdb60fdaf807998b3074054f22251bba9e"
+    }
+  },
+  "helper": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-clock-owner-projection-design-r1/clock_owner_rebinding.py",
+    "identity": {
+      "bytes": 11537,
+      "sha256": "9b463bf590cdea52c1909b8e471ec8af45294590e4667b255aef0008945f65f7"
+    }
+  },
+  "validation": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-clock-owner-projection-design-r1/validation-r1/result.json",
+    "identity": {
+      "bytes": 24458,
+      "sha256": "949057c5fc1d6917927969e5cfaaecf05aa58d30915c2064342988ef747ce6fe"
+    }
+  },
+  "actual_source_or_publication_writes": 0,
+  "actual_compiler_executions": 0,
+  "actual_product_executions": 0,
+  "automatic_retry": false
+}

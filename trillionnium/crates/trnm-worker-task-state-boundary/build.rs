@@ -8,12 +8,16 @@ use std::{
 };
 
 const SOURCE: &str = "../../../hia/src/worker_agent/task_state_advance.hepta";
+#[path = "ack_append_current_build.rs"]
 mod ack_append_build;
 mod clock_build;
 mod decisions_build;
+#[path = "ingress_flush_update_current_build.rs"]
 mod ingress_flush_update_build;
+#[path = "log_append_current_build.rs"]
 mod log_append_build;
 mod private_owner_bridge_build;
+#[path = "task_lock_current_build.rs"]
 mod task_lock_build;
 const SOURCE_SHA: &str = "c2d98be27ead133f92716cbab7ecb4cc00626e2cc4b3143e5d4423500b38fbd9";
 const ARCHIVE: &str = "native/selfhost.hex";

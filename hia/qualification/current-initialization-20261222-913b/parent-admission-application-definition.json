@@ -1,0 +1,215 @@
+{
+  "actual_parent_verification_executed": false,
+  "all_inputs_bytes_modes_frames_unchanged": true,
+  "application_controller_imported_or_executed": false,
+  "controller": {
+    "identity": {
+      "bytes": 23880,
+      "sha256": "3fd02391821231b60f084ca4e0479b122cedf1b829b657a6a894f2cfa601937d"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/controls/apply-source-r1.py"
+  },
+  "controller_functions": [
+    "require",
+    "identity",
+    "frame",
+    "read",
+    "fixed",
+    "document",
+    "save_bytes",
+    "save",
+    "root_snapshot",
+    "native_snapshot",
+    "administrative_frames",
+    "status_rows",
+    "load_phase",
+    "add_source",
+    "preflight",
+    "apply",
+    "main"
+  ],
+  "current_checkout_read_or_modified": false,
+  "git_commands_executed": 0,
+  "inputs": {
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/candidate-r1/hia/platform/worker_profiles_current_v1/parent_remote_v16_journal_v3.py": {
+      "frame": [
+        2050,
+        1586097,
+        33188,
+        1,
+        31797,
+        1798051196153338163,
+        1798051196153338163
+      ],
+      "identity": {
+        "bytes": 31797,
+        "sha256": "f10d8fa6c42ae6abb1ce5061b27b618e6de0ac14b48e0debe8fc8051cc8aef40"
+      },
+      "physical_mode": 420
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/candidate-r1/hia/platform/worker_profiles_current_v1/qualify_remote_v16_journal_v3.py": {
+      "frame": [
+        2050,
+        1586098,
+        33188,
+        1,
+        12770,
+        1798051196222114561,
+        1798051196222114561
+      ],
+      "identity": {
+        "bytes": 12770,
+        "sha256": "297b84435fc9fe190a375681452d9d70a8a25aaf4106d019d9e8df5661c42a32"
+      },
+      "physical_mode": 420
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/controls/application-inputs.pending-r1.json": {
+      "frame": [
+        2050,
+        1586692,
+        33152,
+        1,
+        9797,
+        1798051727895014532,
+        1798051728015752122
+      ],
+      "identity": {
+        "bytes": 9797,
+        "sha256": "72d5b7e04be2c46f50594ec3ee8567c5a0da4bfa6da09e1baf8d96ab100f6dac"
+      },
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/controls/apply-source-r1.py": {
+      "frame": [
+        2050,
+        1586652,
+        33152,
+        1,
+        23880,
+        1798051667768006624,
+        1798051667878445602
+      ],
+      "identity": {
+        "bytes": 23880,
+        "sha256": "3fd02391821231b60f084ca4e0479b122cedf1b829b657a6a894f2cfa601937d"
+      },
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/definition-r1/application-interface.json": {
+      "frame": [
+        2050,
+        1586699,
+        33152,
+        1,
+        4372,
+        1798051729798248290,
+        1798051729829700722
+      ],
+      "identity": {
+        "bytes": 4372,
+        "sha256": "a24e3536bc70c02eae0cd3be103c73e9d41fdfc6a032f30da6fa8ebef41b4dd0"
+      },
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/definition-r1/candidate-files.json": {
+      "frame": [
+        2050,
+        1586109,
+        33152,
+        1,
+        374,
+        1798051196361110209,
+        1798051196361110209
+      ],
+      "identity": {
+        "bytes": 374,
+        "sha256": "3b7d80686b533864ec0396594b8c7dacae42b8b6dc9ca67cec1142a64a47c1d9"
+      },
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/definition-r1/result.json": {
+      "frame": [
+        2050,
+        1586131,
+        33152,
+        1,
+        10884,
+        1798051197474825466,
+        1798051197474825466
+      ],
+      "identity": {
+        "bytes": 10884,
+        "sha256": "60275e677c4b56a20b56264ccf110e215729c7626f597f65461ab71dc451777f"
+      },
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/phase-r5/phase_contracts.py": {
+      "frame": [
+        2050,
+        1586111,
+        33152,
+        1,
+        22430,
+        1798051196843404200,
+        1798051196843404200
+      ],
+      "identity": {
+        "bytes": 22430,
+        "sha256": "41b3f9bc95f3f4aca9b3a95a6ba53533d105e68f882d803d16caf814df76e4f3"
+      },
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/phase-r5/prepare_phase.py": {
+      "frame": [
+        2050,
+        1586122,
+        33152,
+        1,
+        17928,
+        1798051196999090232,
+        1798051196999090232
+      ],
+      "identity": {
+        "bytes": 17928,
+        "sha256": "868c3e37f9ba5b6eaa2d0e1c3e983d469f3a1ab4bffbfaf6a9a7102b0f235e74"
+      },
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/phase-r5/serial_phase.py": {
+      "frame": [
+        2050,
+        1586124,
+        33152,
+        1,
+        7533,
+        1798051197073701734,
+        1798051197073701734
+      ],
+      "identity": {
+        "bytes": 7533,
+        "sha256": "5152df278051cc95c8a68901cbc70b6e62288e58b7cad626f00cb8c53ac84d40"
+      },
+      "physical_mode": 384
+    }
+  },
+  "interface": {
+    "identity": {
+      "bytes": 4372,
+      "sha256": "a24e3536bc70c02eae0cd3be103c73e9d41fdfc6a032f30da6fa8ebef41b4dd0"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/definition-r1/application-interface.json"
+  },
+  "native_execution_performed": false,
+  "pending_configuration": {
+    "identity": {
+      "bytes": 9797,
+      "sha256": "72d5b7e04be2c46f50594ec3ee8567c5a0da4bfa6da09e1baf8d96ab100f6dac"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/controls/application-inputs.pending-r1.json"
+  },
+  "product_execution_performed": false,
+  "python_ast_and_compile_only": true,
+  "schema": "trnm.remote808.journal-parent-admission-application-definition.v1",
+  "status": "SOURCE_DEFINITION_VERIFIED_PENDING_ROOT_REVIEW_AND_APPLICATION",
+  "tests_executed": 0
+}

@@ -8,7 +8,7 @@ import shutil
 import subprocess
 
 from hia.platform.build import new_output
-from hia.platform.qualification_preflight import COMMAND, require_audit
+from hia.platform.worker_clock.preflight import run_audit as run_current_audit
 from hia.platform.worker_journal_append import build as append_build
 from hia.platform.worker_journal_append import contract as append_contract
 from hia.platform.worker_journal_ack_encode import build as encoder_build
@@ -135,15 +135,7 @@ def build(output):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / name, target)
     preflight = out / "preflight"
-    preflight.mkdir()
-    gate = subprocess.run(COMMAND, cwd=ROOT, capture_output=True, timeout=30)
-    (preflight / "stdout.raw").write_bytes(gate.stdout)
-    (preflight / "stderr.raw").write_bytes(gate.stderr)
-    save(preflight / "receipt.json", {
-        "argv": COMMAND, "cwd": str(ROOT), "exit_code": gate.returncode,
-        "timed_out": False, "timeout_seconds": 30,
-        "stdout": identity(preflight / "stdout.raw"), "stderr": identity(preflight / "stderr.raw")})
-    require_audit(preflight)
+    run_current_audit(ROOT, preflight)
     build_tools = {name: identity(Path("/usr/bin", name).resolve(strict=True))
                    for name in ("as", "ld", "nm", "objcopy")}
     append = out / "append"

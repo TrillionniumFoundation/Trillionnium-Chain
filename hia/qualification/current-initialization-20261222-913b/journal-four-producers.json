@@ -1,0 +1,69 @@
+{
+  "ordinary_worker_executed": false,
+  "package_retirement_accepted": false,
+  "production_activation": false,
+  "profiles": {
+    "ack_append": {
+      "directory": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/four-native/ack_append",
+      "manifest": {
+        "bytes": 45910,
+        "sha256": "1f5d77c2baf0c6780a043d98e918993772e5a12a3d543b1f4aa6177fc7eb9a1c"
+      },
+      "native_archive": {
+        "bytes": 294282,
+        "sha256": "9697a14c13884190ad6d10b786eacfeb581d9248bc042f28db16f89ba743dc08"
+      },
+      "scope": "actual native producer and its original static gates; ordinary Worker qualification remains separate",
+      "source_count": 223,
+      "status": "PASS"
+    },
+    "ingress_flush_update": {
+      "directory": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/four-native/ingress_flush_update",
+      "manifest": {
+        "bytes": 18095,
+        "sha256": "0db0e3dae66ff6f193f59e3e292d59e1e906c9492947c761da331e4ac3904d1f"
+      },
+      "native_archive": {
+        "bytes": 117982,
+        "sha256": "b77dffad88636f3be907bf7f4be9dc8a082034e1771024cfdc5159707fd3975d"
+      },
+      "scope": "actual native producer and its original static gates; ordinary Worker qualification remains separate",
+      "source_count": 95,
+      "status": "PASS"
+    },
+    "log_append": {
+      "directory": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/four-native/log_append",
+      "manifest": {
+        "bytes": 47273,
+        "sha256": "27dbd19b71a131ee14bb3a5f36af8bc115ec6baddb7ca158163a42470afad819"
+      },
+      "native_archive": {
+        "bytes": 87710,
+        "sha256": "4068a69b7fc770774939f4d66da0ec311dfb0728d8c592567c8833e38ebec556"
+      },
+      "scope": "actual native producer and its original static gates; ordinary Worker qualification remains separate",
+      "source_count": 252,
+      "status": "PASS"
+    },
+    "task_lock": {
+      "directory": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/four-native/task_lock",
+      "manifest": {
+        "bytes": 27802,
+        "sha256": "4e9303d1822b92033c5d68dbe463903fe07dc0c38290a5f57ffa805d694743b5"
+      },
+      "native_archive": {
+        "bytes": 51506,
+        "sha256": "8a2e8a394f8a26fe9929775785bfe1be6382434aeaa879855a54f6275fe945ce"
+      },
+      "scope": "actual native producer and its original static gates; ordinary Worker qualification remains separate",
+      "source_count": 153,
+      "status": "PASS"
+    }
+  },
+  "schema": "trnm.worker-four-profiles-current-production.v1",
+  "source_unchanged": true,
+  "standalone_and_log_shared_ack_byte_equal": true,
+  "status": "PASS",
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "trnm.remote808.journal-parent-native-definition-runtime-originals.v1",
+  "definition_request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-hia-913b-journal-parent-native-definition-r1.py",
+      "--payload",
+      "/home/qian-qi/chain-hia-913b-journal-parent-native-definition-payload-r1.json"
+    ],
+    "cwd": "/home/qian-qi",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "LANGUAGE": "C"
+    },
+    "timeout_seconds": 600,
+    "idempotency_key": "chain-913b-journal-parent-native-definition-r1"
+  },
+  "launch_tool_text": [
+    "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/chain-hia-913b-journal-parent-native-definition-r1.py\",\n      \"--payload\",\n      \"/home/qian-qi/chain-hia-913b-journal-parent-native-definition-payload-r1.json\"\n    ],\n    \"created_unix_ms\": 1798051996161,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [\n      \"GIT_NO_LAZY_FETCH\",\n      \"GIT_OPTIONAL_LOCKS\",\n      \"LANG\",\n      \"LANGUAGE\",\n      \"LC_ALL\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a4402201-d253-15042\",\n    \"idempotency_key\": \"chain-913b-journal-parent-native-definition-r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a4402201-d253-15042\",\n    \"request_digest\": \"acdf348862c176d7c93a7b947e6a91317636060c756c6ab931215536c2438e46\",\n    \"request_fingerprint\": 12456732854707123927,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a4402201-d253-15042\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a4402201-d253-15042\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+  ],
+  "terminal_tool_text": [
+    "{\n  \"at_unix_ms\": 1798052100753,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a4402201-d253-15042\",\n  \"launch_nonce\": \"8add1669901169f725af3853add2d509\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1318,\n      \"stored\": 1318\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+  ],
+  "logs_tool_text": [
+    "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a4402201-d253-15042\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226e61746976655f636f6e74726f6c6c6572223a207b226964656e74697479223a207b226279746573223a2037313238382c2022736861323536223a202238613162373533383836343232636534663633383134383033356566653836383632383965336134643737623066313136366566313965666133373864373736227d2c202270617468223a20222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d63757272656e742d636f6e76657267656e63652d6a6f75726e616c2d706172656e742d6e61746976652d64657369676e2d72312f63616e6469646174652d72312f6e61746976655f73657175656e63652e7079227d2c20226e6f64655f61646170746572223a207b226964656e74697479223a207b226279746573223a2032323434312c2022736861323536223a202262323762356461623463303735396662623738663562333530626362656564613431636563613336383663636339386134336138376139343435646461666536227d2c202270617468223a20222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d63757272656e742d636f6e76657267656e63652d6a6f75726e616c2d706172656e742d6e61746976652d64657369676e2d72312f63616e6469646174652d72312f6e6f64655f736f757263655f726562696e642e7079227d2c202270656e64696e675f636f6e66696775726174696f6e223a207b226964656e74697479223a207b226279746573223a20363037362c2022736861323536223a202264386534653237313863323636663565326136613163303732396338336534333366326133633439353862653839376234383032646561643635616661373938227d2c202270617468223a20222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d63757272656e742d636f6e76657267656e63652d6a6f75726e616c2d706172656e742d6e61746976652d64657369676e2d72312f63616e6469646174652d72312f696e707574732d70656e64696e672d72312e6a736f6e227d2c2022726573756c74223a207b226964656e74697479223a207b226279746573223a2031303138332c2022736861323536223a202266666466653530333164633436613931366236623463373931343036623335663165613832363832373661383063376339373638333930613965613039623238227d2c202270617468223a20222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d63757272656e742d636f6e76657267656e63652d6a6f75726e616c2d706172656e742d6e61746976652d64657369676e2d72312f646566696e6974696f6e2d72312f726573756c742e6a736f6e227d2c2022736f757263655f64696666223a207b226964656e74697479223a207b226279746573223a2037353930352c2022736861323536223a202262316138653638363138366131353936613334376335373564353039343932663330313630626439396463623236306562613730363635343466323665376165227d2c202270617468223a20222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d63757272656e742d636f6e76657267656e63652d6a6f75726e616c2d706172656e742d6e61746976652d64657369676e2d72312f646566696e6974696f6e2d72312f736f757263652e64696666227d2c2022737461747573223a2022444546494e4954494f4e535f56455249464945445f50454e44494e475f41435455414c5f534f555243455f41444d495353494f4e227d0a\",\n    \"eof\": true,\n    \"next_offset\": 1318,\n    \"offset\": 0,\n    \"size\": 1318,\n    \"text\": \"{\\\"native_controller\\\": {\\\"identity\\\": {\\\"bytes\\\": 71288, \\\"sha256\\\": \\\"8a1b753886422ce4f638148035efe8686289e3a4d77b0f1166ef19efa378d776\\\"}, \\\"path\\\": \\\"/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r1/native_sequence.py\\\"}, \\\"node_adapter\\\": {\\\"identity\\\": {\\\"bytes\\\": 22441, \\\"sha256\\\": \\\"b27b5dab4c0759fbb78f5b350bcbeeda41ceca3686ccc98a43a87a9445ddafe6\\\"}, \\\"path\\\": \\\"/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r1/node_source_rebind.py\\\"}, \\\"pending_configuration\\\": {\\\"identity\\\": {\\\"bytes\\\": 6076, \\\"sha256\\\": \\\"d8e4e2718c266f5e2a6a1c0729c83e433f2a3c4958be897b4802dead65afa798\\\"}, \\\"path\\\": \\\"/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r1/inputs-pending-r1.json\\\"}, \\\"result\\\": {\\\"identity\\\": {\\\"bytes\\\": 10183, \\\"sha256\\\": \\\"ffdfe5031dc46a916b6b4c791406b35f1ea8268276a80c7c9768390a9ea09b28\\\"}, \\\"path\\\": \\\"/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/definition-r1/result.json\\\"}, \\\"source_diff\\\": {\\\"identity\\\": {\\\"bytes\\\": 75905, \\\"sha256\\\": \\\"b1a8e686186a1596a347c575d509492f30160bd99dcb260eba7066544f26e7ae\\\"}, \\\"path\\\": \\\"/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/definition-r1/source.diff\\\"}, \\\"status\\\": \\\"DEFINITIONS_VERIFIED_PENDING_ACTUAL_SOURCE_ADMISSION\\\"}\\n\"\n  }\n}"
+  ],
+  "definition_result": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/definition-r1/result.json",
+    "identity": {
+      "bytes": 10183,
+      "sha256": "ffdfe5031dc46a916b6b4c791406b35f1ea8268276a80c7c9768390a9ea09b28"
+    }
+  },
+  "ready_configuration": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r1/inputs-ready-r1.json",
+    "identity": {
+      "bytes": 7412,
+      "sha256": "d7db75b58fb5f2836c7a2decc0eb6bca417aff3ad070bb2602cfca2b525bcfde"
+    }
+  },
+  "ready_write_tool_text": [
+    "{\"mode\":384,\"sha256\":\"d7db75b58fb5f2836c7a2decc0eb6bca417aff3ad070bb2602cfca2b525bcfde\",\"size\":7412,\"version\":\"2050:1588707:7412:1798052463143895869:1798052463159964051\",\"written\":7412}"
+  ],
+  "source_only_definition": true,
+  "native_execution_performed": false
+}

@@ -1,0 +1,172 @@
+{
+  "schema": "trnm.p0-to-joint17.capture-and-final-merge-bounded-peer-review.v1",
+  "status": "READ_ONLY_INTERFACE_REVIEW_NO_CONCRETE_BLOCKER_FOUND",
+  "reviewer": "root/joint27",
+  "method": {
+    "complete_fixed_sources_read": true,
+    "semantic_scope_limited_to_named_functions": true,
+    "all_eight_source_identities_modes_and_read_versions_unchanged": true,
+    "candidate_modules_imported": 0,
+    "merger_executed": false,
+    "capture_executed": false,
+    "renderer_executed": false,
+    "materializer_executed": false,
+    "native_or_product_tests_reexecuted": false,
+    "actual_runtime_final_reports_read_by_this_review": false,
+    "protected_or_execution_source_written": false
+  },
+  "inputs": [
+    {
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-publication-controls-r1/capture-journal-parent-admission-r6.py",
+      "identity": {
+        "bytes": 92536,
+        "sha256": "1c289ba8bfca4707b17a55a087dcc537ebc7d371c40802332c541b063f85c7b0"
+      },
+      "mode": 432
+    },
+    {
+      "path": "/home/qian-qi/chain-hia-913b-joint17-parent-materializer-journal-design-r1/candidate-r4/materialize_parent.py",
+      "identity": {
+        "bytes": 101067,
+        "sha256": "ad697af814277861e7d423eb61934677c8c336f2d77c2d04170cffacbdf817a5"
+      },
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-hia-913b-joint17-parent-materializer-journal-design-r1/render-actual-parent-ready-r4.py",
+      "identity": {
+        "bytes": 7845,
+        "sha256": "02b44caeda47ebee536b5f42b6f9276cd59db055eed08045b5b9fd7054606f87"
+      },
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-hia-913b-joint17-parent-materializer-journal-design-r1/peer-interface-review-node-pipeline-r1.json",
+      "identity": {
+        "bytes": 9020,
+        "sha256": "1348adf130e406462c62a9521ee284906e1d26a5cdc0b7bc53ba763342e3594f"
+      },
+      "mode": 432
+    },
+    {
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-parent-admission-publication-design-r1/merge-node-r11-worker-r4-completed-evidence-r1.py",
+      "identity": {
+        "bytes": 9977,
+        "sha256": "0634a30bb1fde4d9f201b1f0931e7ed628502defe20a071a1817e75988030134"
+      },
+      "mode": 432
+    },
+    {
+      "path": "/home/qian-qi/chain-hia-913b-joint17-native-design-r1/candidate-r3/native_sequence.py",
+      "identity": {
+        "bytes": 39009,
+        "sha256": "19389eb3e6e955bc2ff290edf7b797152c6ec9e9dc04ec76617f57cb2d540283"
+      },
+      "mode": 432
+    },
+    {
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/phase-r5/phase_contracts.py",
+      "identity": {
+        "bytes": 22430,
+        "sha256": "41b3f9bc95f3f4aca9b3a95a6ba53533d105e68f882d803d16caf814df76e4f3"
+      },
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_profiles_current_v1/parent_remote_v16_journal_v3.py",
+      "identity": {
+        "bytes": 31797,
+        "sha256": "f10d8fa6c42ae6abb1ce5061b27b618e6de0ac14b48e0debe8fc8051cc8aef40"
+      },
+      "mode": 420
+    }
+  ],
+  "functions_reviewed": {
+    "final_merger": [
+      "decode",
+      "exact",
+      "ref_read",
+      "create",
+      "main"
+    ],
+    "p0_capture": [
+      "worker_parent_binding",
+      "capture_phase_dispatch",
+      "artifacts",
+      "main automatic reports and original report copy loop"
+    ],
+    "p0_phase_controls": [
+      "product_result"
+    ],
+    "p0_current_parent_reader": [
+      "validate_report",
+      "verify_parent exact decision entry check"
+    ],
+    "joint17_renderer": [
+      "main"
+    ],
+    "joint17_materializer": [
+      "validate_parent exact original Worker admission matching"
+    ],
+    "joint17_native": [
+      "refresh_check"
+    ]
+  },
+  "findings": [
+    {
+      "id": "completed_handoff_admission",
+      "details": "The merger accepts only the fixed pending capture packet and a caller-pinned complete handoff at its fixed pathname. It rejects duplicate JSON keys at every decoded object level, requires two-key path/identity references with strict nonnegative integer byte counts and SHA256 shape, observes regular single-link nonsymlink files, and closes byte/metadata-frame intervals. Both products must be completed, naturally terminal and neither cancelled nor timed out in the complete handoff."
+    },
+    {
+      "id": "retained801_and43",
+      "details": "The merger requires exactly801 baseline additional reports and43 controls, deep-copies the packet, allows only additions or identical reuse in those two collections, verifies all801 values and the43-control prefix are unchanged, and restores/checks every unrelated field. The six Node/Worker execution/runtime/launch references remain pending for the separate final binder; merge output is not a ready capture or actual qualification."
+    },
+    {
+      "id": "unique_actual_worker_parent",
+      "details": "The exact actual Worker parent_baseline_binding must be absent from baseline additional report values. The only permitted skipped increment is worker-r4-actual-parent-baseline-binding.json and only when its complete ref equals that actual parent ref. The skipped original is still read and recorded in the merge receipt. Every other increment and final additional-report value must differ from the actual parent ref. The retained handoff and previous packet bytes are unchanged."
+    },
+    {
+      "id": "capture_to_joint17",
+      "details": "Fixed capture-r6 automatically assigns worker-parent-binding.json directly from the completed Worker result parent_baseline_binding. It preserves that complete original ref, copies its exact bytes and refuses normalized role collisions. Joint17 validate_parent requires exactly one captured original_reports value whose original ref equals the completed Worker parent_baseline_binding, then verifies copied and committed original proof bytes. Thus the merger exclusion and automatic capture assignment satisfy the downstream uniqueness ABI without modifying any existing proof."
+    },
+    {
+      "id": "real_decision_census",
+      "details": "Capture-r6 does not hardcode30 or31 decision members. It binds the exact current admission helper and actual product evidence. The pinned current parent_remote_v16_journal_v3.verify_parent explicitly requires30 loaded decision entries ending in audit_path_format. Joint17 native refresh_check separately requires parent30 to fresh31, preserving all original object metadata and complete member bytes and appending only shell_program.o; independent clock2 stays exact. A prior human handoff summary of31 for P0 is not an execution gate and must not be propagated as P0 scope."
+    },
+    {
+      "id": "full_product_scope",
+      "details": "The fixed P0 phase gate requires all9 Worker configurations,27 complete suites,36 unique actual final ELF paths and successful final controls. P0 Node remains44 commands,6 Cargo ELF,8 CLI,5 original tests per profile,9 initialization members plus2 separate directory members. No narrowed product selection or current qualification reuse was introduced by the final merger."
+    },
+    {
+      "id": "actual_ready_boundary",
+      "details": "The pinned Joint17 renderer requires a real P0 post/capture and independent remote ref for one non808 commit whose sole predecessor is808. It changes only six pending configuration fields and retains every existing layer/control/deadline, then emits READY_CONFIGURATION_PREPARED_NOT_EXECUTED. This review did not fabricate those refs, write a READY packet or execute the renderer."
+    }
+  ],
+  "required_final_merge_baseline": {
+    "additional_original_reports": 801,
+    "control_inputs": 43
+  },
+  "six_product_refs_remain_for_separate_binder": true,
+  "automatic_worker_parent_filename": "worker-parent-binding.json",
+  "only_omittable_incremental_alias": "worker-r4-actual-parent-baseline-binding.json",
+  "required_additional_exact_actual_worker_parent_ref_count": 0,
+  "required_captured_exact_actual_worker_parent_ref_count": 1,
+  "worker_decision_counts": {
+    "p0_admitted_entries": 30,
+    "joint17_required_parent": 30,
+    "joint17_fresh_members": 31,
+    "only_new_member": "shell_program.o",
+    "independent_clock_members": 2
+  },
+  "actual_p0_post": null,
+  "actual_p0_capture": null,
+  "actual_independent_remote_readback": null,
+  "concrete_blockers_found_in_reviewed_scope": [],
+  "remaining_actual_obligations": [
+    "Retain the actual Worker final natural terminal, original result and all final guard evidence.",
+    "Pin and merge the actual completed handoff, then bind the six actual product references using the fixed binder.",
+    "Run the fixed capture and assert exactly one original report equals the actual Worker parent proof.",
+    "Complete the original-hook source publication, normal fast-forward push and independent remote readback before rendering any Joint17 ready input."
+  ],
+  "research_targets": []
+}

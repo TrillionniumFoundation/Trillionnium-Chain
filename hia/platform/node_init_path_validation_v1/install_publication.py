@@ -1,0 +1,518 @@
+"""Source-bound seven-member ordinary initialization pathname publication.
+
+All six predecessor members stay exact. Static preparation is distinct from
+installation, which requires the actual accepted marker parent and receipt.
+This prepared source revision keeps both actual parent identities unbound.
+"""
+from __future__ import annotations
+import argparse
+import importlib.util
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import sys
+
+ROOT = Path(__file__).absolute().parents[3]
+PREFIX = "hia/platform/node_init_path_validation_v1/"
+PARENT_PATH = "hia/platform/node_init_marker_validation_v1/install_publication.py"
+PARENT_PIN = (29524, "5fdf7ce1fe6db334a20cb885190f921d4303d1b30a850abfbc9ae0fa5392a5e9")
+
+def _parent():
+    path = ROOT / PARENT_PATH
+    if any(p.is_symlink() for p in (path, *path.parents)):
+        raise ValueError("linked predecessor publisher")
+    before = path.stat()
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+        raise ValueError("predecessor publisher is not one regular file")
+    import hashlib
+    raw = path.read_bytes()
+    if (len(raw), hashlib.sha256(raw).hexdigest()) != PARENT_PIN:
+        raise ValueError("unchanged predecessor publisher differs")
+    spec = importlib.util.spec_from_file_location("_node_init_marker_publication_parent", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    after = path.stat()
+    if (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (
+        after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns
+    ) or path.read_bytes() != raw:
+        raise ValueError("predecessor publisher changed during import")
+    return module
+
+BASE = _parent()
+PublicationError = BASE.PublicationError
+require = BASE.require
+identity = BASE.identity
+canonical_json = BASE.canonical_json
+parse_json = BASE.parse_json
+relative_name = BASE.relative_name
+root_path = BASE.root_path
+read_regular = BASE.read_regular
+validate_source_map = BASE.validate_source_map
+archive_members = BASE.archive_members
+write_new = BASE.write_new
+install_files = BASE.install_files
+NATIVE = BASE.NATIVE
+BOUNDARY = BASE.BOUNDARY
+NODE = BASE.NODE
+PUBLICATION_NAMES = BASE.PUBLICATION_NAMES
+COMPILER_SHA256 = BASE.COMPILER_SHA256
+COMPILER = BASE.COMPILER
+TOOLCHAIN_COMMIT = BASE.TOOLCHAIN_COMMIT
+SCHEMA = "trnm.node-init-io.complete-path-source-bound-installation.v4"
+STATIC_SCHEMA = "trnm.node-init-io.complete-path-static-publication.v4"
+FOUNDATION_ID = "platform/node-init-path-validation-v1"
+STEP = PREFIX + "validate.hepta"
+PUBLIC_SYMBOL = "trnm_node_init_path_validate_hia_v1"
+COMPONENT_DELTA = b',\n    "platform/node_init_path_validation_v1/validate.hepta": []'
+PARENT_COMPONENTS = {"bytes": 1099982, "sha256": "95da6b5b4106c01433b33a74a2e9897fe7a434711258b911be796ca6684e277a"}
+PARENT_MIGRATION = {"bytes": 204877, "sha256": "f9a4ea5d7b63da91f75b729bd67a0191bf8a2cefe6db9743ad41684196bb2042"}
+IMMUTABLE = BASE.IMMUTABLE
+PATH_SOURCES = tuple(PREFIX + name for name in ("validate.hepta", "CONTRACT.md", "static_build.py"))
+NATIVE_SOURCES = BASE.NATIVE_SOURCES + PATH_SOURCES
+SUPPORT_SOURCES = BASE.SUPPORT_SOURCES
+TOOLING_SOURCES = BASE.TOOLING_SOURCES
+# A source-only candidate cannot silently omit its later qualification owner.
+# These real files must exist before publication; placeholders are not accepted.
+QUALIFICATION_SOURCES = tuple(PREFIX + name for name in (
+    "qualify.py", "qualification_common.py", "node_init_elf.py",
+    "qualification_controller.py", "QUALIFICATION.md",
+)) + ("hia/tests/test_node_init_path_validation_qualification.py",)
+REUSED_CALLERS = tuple(PREFIX + name for name in (
+    "static_build.py", "install_publication.py", "PUBLICATION.md", "store_original.py",
+    "store_inverse.json", "store_chain.py", "source_census.py", "qualification_test_fixtures.py",
+)) + (
+    BOUNDARY + "src/node_init_path_validation.rs",
+    "hia/tests/rust_node_init_path_validation_boundary.rs",
+    "hia/tests/node_init_path_plain_source.rs",
+    "hia/tests/test_node_init_path_validation_publication.py",
+    *QUALIFICATION_SOURCES,
+)
+FOUNDATION_TESTS = (PREFIX + "CONTRACT.md", *REUSED_CALLERS)
+FOUNDATION_SCOPE = (
+    "Optional ordinary Node initialization pathname metadata verdict under the "
+    "existing hia-node-init-io-native feature and TRNM_NODE_INIT_IO_PROFILE=selfhost. "
+    "Node performs exactly one unchanged symlink_metadata observation. The NPV1 "
+    "HIA owner accepts regular, non-symlink, single-link metadata or NotFound; "
+    "other metadata receives Namespace and other errors propagate their original "
+    "owned io::Error. Full-width u64 link counts and original path/call ordering "
+    "remain intact. Only the two ordinary initialization precheck loops select "
+    "this owner; the unchanged plain helper remains the default and test oracle. "
+    "All six predecessor objects, marker close-before-comparison, cleanup/read "
+    "operations, SQLite ownership, four initialization cuts and error mapping "
+    "remain unchanged. Static preparation, bounded standalone tests and limited "
+    "Node qualification are separate scopes. No whole Node, SQLite I/O profile, "
+    "physical power-loss, whole-chain completion, retirement or production "
+    "activation is asserted."
+)
+REQUIRED_CALLERS = tuple(sorted(set((*BASE.REQUIRED_CALLERS, *FOUNDATION_TESTS))))
+REVIEWED = {name: pin for name, pin in BASE.REVIEWED.items()
+            if name not in (NODE + "src/store.rs", BOUNDARY + "src/lib.rs")}
+REVIEWED.update({
+    STEP: (6150, "9baf097213c01986e7ed29377f9355c15c71d682fd72505a0f7a4cbf36064fdc"),
+    PREFIX + "CONTRACT.md": (8584, "ff478f3efa94eb92d6c06b966e27026f15d715a621ce1a5cd89eb2bfef7bcccf"),
+    PREFIX + "store_inverse.json": (10877, "59dc133bd3d770d4652302fe099bbda1e6007ab55ffba63ac42dd74cc94360ef"),
+    PREFIX + "store_original.py": (3357, "757797c54101eb478ff91604ca0fa2ac142f7b9e5ceddc910993135676fda86d"),
+    PREFIX + "store_chain.py": (7970, "0e96ba201c481e8293f9672d5a79030dcddcfb74b8c76be2a0186d2a7d1adddd"),
+    PREFIX + "source_census.py": (6678, "899c5a67352b9afa4c409ef8dadc4a507e467549362edeb0756d1a9e6a0c026f"),
+    BOUNDARY + "src/node_init_path_validation.rs": (4165, "3f09bc19b54552ffbf40b8f08060e1e5a8357f8631134b3f649b49dacff6ebf5"),
+    "hia/tests/rust_node_init_path_validation_boundary.rs": (13465, "f451951b9233a5774241c1348e1832a0ef42aeecddac32cf953f7ab497cf2c1b"),
+    "hia/tests/node_init_path_plain_source.rs": (1607, "c149efb67c638013f7f09f30b8b210b26b91da14e801fbb9982320da91619146"),
+})
+REVIEWED_CURRENT_CALLERS = {
+    NODE + "src/store.rs": (399811, "ceabc41c0eb64c5ba9b8cf69d438aeae07233c1b3442fc6ca17d711618cadc83"),
+    BOUNDARY + "src/lib.rs": (3145, "db412ca3656a2f57a9143d69194621a631aa091f674764b1dc3fe4cba191d18e"),
+}
+CURRENT_CALLER_PATHS = (NODE + "src/store.rs", BOUNDARY + "src/lib.rs")
+PATH_MEMBER = "node_init_path_validation.o"
+MEMBER_ORDER = BASE.MEMBER_ORDER + (PATH_MEMBER,)
+PUBLIC_SYMBOLS = BASE.PUBLIC_SYMBOLS + (PUBLIC_SYMBOL,)
+PRIVATE_STEP_SYMBOLS = BASE.PRIVATE_STEP_SYMBOLS
+TRANSPORT_CALLS = BASE.TRANSPORT_CALLS
+ORIGINALS = {**BASE.ORIGINALS, "node_init_path_validation":
+    {"bytes": 6968, "sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00"}}
+ARCHIVE = {"bytes": 65656, "sha256": "1c8b4c6cb118e6fa47482107e3ce249cbc4e49df98c08bfcd10d49cca6656426"}
+ARCHIVE_HEX = {"bytes": 131313, "sha256": "ff2062246aa2914d85b36285395a531d982a7dd613b5ca3112033582115899b6"}
+MEMBERS = {**BASE.MEMBERS, PATH_MEMBER: {
+    "object": {"bytes": 7000, "sha256": "b0979922dd426bfb89202be396eb3d4751a707f5627859a870e4b661f958e8d6"},
+    "text": {"bytes": 6388, "sha256": "93fc25e1452b2021f95a0270c3628660e8e8cf0a3fe8243ce76ece92a08adfa3"},
+    "defined_symbols": [PUBLIC_SYMBOL], "relocation_sections": {},
+}}
+# These are deliberately null in the prepared revision. Filling them requires
+# a separately reviewed actual-parent source revision and fresh same-cohort evidence.
+ACTUAL_NODE17_COMMIT = None
+ACTUAL_NODE17_RECEIPT = None
+
+def foundation_record():
+    return {"id": FOUNDATION_ID, "node_integration_complete": False,
+            "retirement_accepted": False, "scope": FOUNDATION_SCOPE,
+            "sources": [STEP], "tests": list(FOUNDATION_TESTS)}
+
+def predecessor_extensions():
+    previous = {owner: paths + list(BASE.REUSED_CALLERS)
+                for owner, paths in BASE.predecessor_extensions().items()}
+    previous[BASE.BASE.FOUNDATION_ID] = list(BASE.REUSED_CALLERS)
+    return previous
+
+def registration_parent(raw_files):
+    """Return only the exact prepared seventeenth registration, after strict inverse."""
+    for name, (size, sha) in IMMUTABLE.items():
+        require(identity(raw_files[name]) == {"bytes": size, "sha256": sha},
+                "immutable registration identity differs: " + name)
+    raw_components = raw_files["hia/components.json"]
+    components = parse_json(raw_components, "complete components")
+    require(set(components) == {"schema", "includes"}
+            and components["schema"] == "trnm.hia.component-includes.v1"
+            and isinstance(components["includes"], dict), "component shape differs")
+    require(components["includes"].pop("platform/node_init_path_validation_v1/validate.hepta", None) == []
+            and len(components["includes"]) == 763, "complete pathname include registration differs")
+    require(raw_components.count(COMPONENT_DELTA) == 1, "missing exact pathname include fragment")
+    prior_components = raw_components.replace(COMPONENT_DELTA, b"", 1)
+    require(identity(prior_components) == PARENT_COMPONENTS, "complete prepared seventeenth component graph differs")
+    migration = parse_json(raw_files["config/hia-migration-additions-v2.json"], "additive migration")
+    require(migration.get("schema") == "trnm.hia.migration.additions.v2"
+            and migration.get("whole_chain_native") is False
+            and migration.get("production_activation") is False, "migration execution scope differs")
+    foundations = migration.get("native_foundations")
+    extensions = migration.get("caller_extensions")
+    require(isinstance(foundations, list) and len(foundations) == 70
+            and isinstance(extensions, dict), "complete pathname migration shape differs")
+    require(foundations[-1] == foundation_record(), "pathname foundation differs")
+    foundations.pop()
+    require(extensions.pop(BASE.FOUNDATION_ID, None) == list(REUSED_CALLERS),
+            "existing marker caller extension differs")
+    for owner, previous in predecessor_extensions().items():
+        require(extensions.get(owner) == previous + list(REUSED_CALLERS),
+                "existing initialization caller extension differs: " + owner)
+        extensions[owner] = previous
+    prior_migration = canonical_json(migration)
+    require(identity(prior_migration) == PARENT_MIGRATION, "complete prepared seventeenth migration graph differs")
+    restored = dict(raw_files)
+    restored["hia/components.json"] = prior_components
+    restored["config/hia-migration-additions-v2.json"] = prior_migration
+    return restored
+
+def validate_registration(raw_files):
+    restored = registration_parent(raw_files)
+    prior = BASE.validate_registration(restored)
+    return {
+        "prior_include_entries": 763, "current_include_entries": 764,
+        "prior_additional_foundations": 69, "current_additional_foundations": 70,
+        "prior_registration_exact": prior,
+        "prior_component_bytes": identity(restored["hia/components.json"]),
+        "prior_migration_bytes": identity(restored["config/hia-migration-additions-v2.json"]),
+        "encoder_source_owner_unchanged": True, "initialization_io_source_owner_unchanged": True,
+        "cleanup_source_owner_unchanged": True, "marker_source_owner_unchanged": True, "source_ownership_file_unchanged": True,
+        "global_gates_unchanged": True, "open_gates": prior["open_gates"],
+        "whole_chain_native": False, "retirement_accepted": False,
+    }
+
+def _support_module(root, name):
+    raw = read_regular(root, name)
+    size, sha = REVIEWED[name]
+    require(identity(raw) == {"bytes": size, "sha256": sha}, "pathname support reader differs")
+    spec = importlib.util.spec_from_file_location("_node_path_" + Path(name).stem, root / name)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    require(read_regular(root, name) == raw, "pathname support reader changed during import")
+    return module
+
+def caller_sources(root, additional=()):
+    root = root_path(root)
+    required = tuple(REQUIRED_CALLERS) + tuple(additional)
+    bound_inputs = BASE.caller_sources(root, required)
+    return _support_module(root, PREFIX + "source_census.py").caller_sources(
+        root, required, bound_inputs=bound_inputs)
+
+def path_source_binding(root):
+    result = _support_module(root, PREFIX + "store_chain.py").current_binding(root)
+    for field, name in (("store_chain", NODE + "src/store.rs"),
+                        ("library_chain", BOUNDARY + "src/lib.rs")):
+        size, sha = BASE.REVIEWED_CURRENT_CALLERS[name]
+        require(result[field]["marker"] == {"bytes": size, "sha256": sha},
+                "pathname inverse does not restore exact prepared seventeenth consumer")
+    return result
+
+def capture_sources(root, callers):
+    require(set(REVIEWED_CURRENT_CALLERS) == set(CURRENT_CALLER_PATHS),
+            "pathname consumer has not been bound")
+    names = sorted(set(NATIVE_SOURCES + SUPPORT_SOURCES + TOOLING_SOURCES + tuple(callers)))
+    raw = {name: read_regular(root, name) for name in names}
+    for name, (size, sha) in {**REVIEWED, **REVIEWED_CURRENT_CALLERS, PARENT_PATH: PARENT_PIN}.items():
+        require(identity(raw[name]) == {"bytes": size, "sha256": sha},
+                "reviewed source identity differs: " + name)
+    registration = validate_registration(raw)
+    registration["selected_path_source_binding"] = path_source_binding(root)
+    registration["original_c_witness"] = _support_module(root, PREFIX + "source_census.py").witness_binding(root)
+    return {name: identity(value) for name, value in raw.items()}, registration
+
+def _path_receipt(record, source_map):
+    stem = "node_init_path_validation"
+    require(set(record) == {"original", "renamed", "export", "receipt"}
+            and record["original"] == ORIGINALS[stem]
+            and record["renamed"] == MEMBERS[PATH_MEMBER]["object"]
+            and record["export"] == PUBLIC_SYMBOL, "pathname original/renamed object record differs")
+    receipt = record["receipt"]
+    require(receipt.get("schema") == "trnm.hia.selfhost-build.v1"
+            and receipt.get("ok") is True and receipt.get("kind") == "object"
+            and receipt.get("status") == "native_emitted_not_executed"
+            and receipt.get("exports") == ["f0"] and receipt.get("compiler_sha256") == COMPILER_SHA256
+            and receipt.get("artifact_bytes") == ORIGINALS[stem]["bytes"]
+            and receipt.get("artifact_sha256") == ORIGINALS[stem]["sha256"]
+            and receipt.get("object_sha256") == ORIGINALS[stem]["sha256"],
+            "pathname Selfhost receipt differs")
+    require(receipt.get("claims") == {
+        "direct_machine_code": True, "external_linker_used": False, "fallback_used": False,
+        "python_emitter_used": False, "self_hosted": True, "whole_native_delivery_qualified": False,
+    }, "pathname emission scope differs")
+    chain = receipt.get("chain_migration", {})
+    require(chain.get("backend") == "selfhost" and chain.get("toolchain_revision") == TOOLCHAIN_COMMIT
+            and chain.get("toolchain_repository") == "TrillionniumFoundation/Hepta"
+            and chain.get("whole_chain_native") is False and chain.get("hosted_build_driver") is True
+            and chain.get("source_sha256") == source_map[STEP]["sha256"]
+            and chain.get("composed_source_sha256") == source_map[STEP]["sha256"]
+            and chain.get("inputs") == [
+                {"path": STEP.removeprefix("hia/"), "sha256": source_map[STEP]["sha256"]},
+                {"path": "components.json", "sha256": source_map["hia/components.json"]["sha256"]},
+            ], "pathname receipt does not bind complete current registry")
+
+def validate_static_manifest(manifest, source_map, callers):
+    validate_source_map(source_map)
+    fields = {
+        "schema", "status", "profile", "target", "source_files", "support_files", "tooling_files",
+        "compiler", "archive", "archive_hex", "archive_members", "member_order", "public_symbols",
+        "private_step_symbols", "transport_calls", "build_records", "caller_sources",
+        "minimum_caller_binding_present", "source_interval_unchanged", "native_io_executed_by_this_build",
+        "whole_node_qualified", "production_activation", "prior_six_manifest", "prior_six_archive_unchanged",
+    }
+    require(isinstance(manifest, dict) and set(manifest) == fields, "seven-member manifest fields differ")
+    require(manifest["schema"] == STATIC_SCHEMA and manifest["status"] == "EMITTED_NOT_EXECUTED"
+            and manifest["profile"] == "selfhost" and manifest["target"] == "x86_64-unknown-linux-gnu",
+            "seven-member manifest profile or scope differs")
+    for key, value in (
+        ("minimum_caller_binding_present", True), ("source_interval_unchanged", True),
+        ("prior_six_archive_unchanged", True), ("native_io_executed_by_this_build", False),
+        ("whole_node_qualified", False), ("production_activation", False),
+    ):
+        require(manifest[key] is value, "seven-member manifest claim differs: " + key)
+    require(set(REQUIRED_CALLERS) <= set(callers), "complete mandatory caller roster missing")
+    groups = (("source_files", NATIVE_SOURCES), ("support_files", SUPPORT_SOURCES),
+              ("tooling_files", TOOLING_SOURCES), ("caller_sources", tuple(callers)))
+    expected_names = set(NATIVE_SOURCES + SUPPORT_SOURCES + TOOLING_SOURCES + tuple(callers))
+    require(set(source_map) == expected_names, "complete source roster differs")
+    merged = {}
+    for key, names in groups:
+        require(manifest[key] == {name: source_map[name] for name in names},
+                "seven-member source group differs: " + key)
+        for name, value in manifest[key].items():
+            require(name not in merged or merged[name] == value, "conflicting source identity")
+            merged[name] = value
+    require(merged == source_map, "source binding union omits inputs")
+    require(manifest["compiler"] == COMPILER and manifest["archive"] == ARCHIVE
+            and manifest["archive_hex"] == ARCHIVE_HEX, "compiler or seven-member archive differs")
+    require(manifest["member_order"] == list(MEMBER_ORDER)
+            and manifest["archive_members"] == MEMBERS
+            and manifest["public_symbols"] == list(PUBLIC_SYMBOLS)
+            and manifest["private_step_symbols"] == list(PRIVATE_STEP_SYMBOLS)
+            and manifest["transport_calls"] == TRANSPORT_CALLS,
+            "seven-member symbol/relocation roster differs")
+    prior_names = set(BASE.NATIVE_SOURCES + BASE.SUPPORT_SOURCES + BASE.TOOLING_SOURCES + tuple(callers))
+    prior_sources = {name: source_map[name] for name in prior_names}
+    prior = manifest["prior_six_manifest"]
+    BASE.validate_static_manifest(prior, prior_sources, callers)
+    require(prior["archive"] == BASE.ARCHIVE
+            and {name: manifest["archive_members"][name] for name in BASE.MEMBER_ORDER} == BASE.MEMBERS,
+            "original six-member composition changed")
+    records = manifest["build_records"]
+    require(isinstance(records, dict) and set(records) == set(ORIGINALS), "HIA build roster differs")
+    require({name: records[name] for name in BASE.ORIGINALS} == prior["build_records"],
+            "six-member predecessor build record not retained")
+    _path_receipt(records["node_init_path_validation"], source_map)
+    return merged
+
+def validate_archive(raw, encoded):
+    require(identity(raw) == ARCHIVE and identity(encoded) == ARCHIVE_HEX,
+            "complete seven-member archive or encoded bytes differ")
+    require(encoded == (raw.hex() + "\n").encode("ascii"), "archive encoding is not canonical lowercase hex")
+    members = archive_members(raw)
+    require(tuple(members) == MEMBER_ORDER, "complete seven-member archive member order differs")
+    for name, data in members.items():
+        require(identity(data) == MEMBERS[name]["object"], "complete member identity differs: " + name)
+    require({name: identity(members[name]) for name in BASE.MEMBER_ORDER}
+            == {name: BASE.MEMBERS[name]["object"] for name in BASE.MEMBER_ORDER},
+            "retained six-member predecessor changed")
+    return members
+
+def render_binding(manifest_raw, source_map):
+    validate_source_map(source_map)
+    mid = identity(manifest_raw)
+    lines = [
+        "// Generated by hia/platform/node_init_path_validation_v1/install_publication.py.",
+        "// Source/archive binding only; emission is not Node qualification.",
+        "pub const MANIFEST_BYTES: usize = " + str(mid["bytes"]) + ";",
+        'pub const MANIFEST_SHA256: &str = "' + mid["sha256"] + '";',
+        "pub const ARCHIVE_BYTES: usize = " + str(ARCHIVE["bytes"]) + ";",
+        'pub const ARCHIVE_SHA256: &str = "' + ARCHIVE["sha256"] + '";',
+        "pub const ARCHIVE_HEX_BYTES: usize = " + str(ARCHIVE_HEX["bytes"]) + ";",
+        'pub const ARCHIVE_HEX_SHA256: &str = "' + ARCHIVE_HEX["sha256"] + '";',
+        'pub const COMPILER_SHA256: &str = "' + COMPILER_SHA256 + '";',
+        'pub const TOOLCHAIN_COMMIT: &str = "' + TOOLCHAIN_COMMIT + '";',
+        "pub const SOURCES: &[(&str, usize, &str)] = &[",
+    ]
+    for name, value in sorted(source_map.items()):
+        lines.extend(("    (", "        " + json.dumps(name, ensure_ascii=False) + ",",
+                      "        " + str(value["bytes"]) + ",",
+                      '        "' + value["sha256"] + '",', "    ),"))
+    lines.extend(("];", ""))
+    import re
+    return re.sub(
+        r'(?m)^(pub const [A-Z0-9_]+: &str =) ("[0-9a-f]{64}";)$',
+        lambda match: match[1] + "\n    " + match[2] if len(match[0]) > 100 else match[0],
+        "\n".join(lines)).encode("utf-8")
+
+def prepared_publication(root, build_directory, source_map, callers):
+    root, build_directory = root_path(root), root_path(build_directory)
+    require(caller_sources(root, callers) == tuple(callers), "caller closure changed after capture")
+    manifest_raw = read_regular(build_directory, PUBLICATION_NAMES[1])
+    manifest = parse_json(manifest_raw, "complete static publication")
+    validate_static_manifest(manifest, source_map, callers)
+    raw = read_regular(build_directory, "libtrnm_node_init_io_hia.a")
+    encoded = read_regular(build_directory, PUBLICATION_NAMES[0])
+    validate_archive(raw, encoded)
+    for stem, expected in ORIGINALS.items():
+        require(identity(read_regular(build_directory, stem + ".original.o")) == expected,
+                "original emitted object differs")
+    for name, expected in MEMBERS.items():
+        require(identity(read_regular(build_directory, name)) == expected["object"],
+                "emitted member differs")
+    require(capture_sources(root, callers)[0] == source_map, "source interval changed before publication")
+    return {PUBLICATION_NAMES[0]: encoded, PUBLICATION_NAMES[1]: manifest_raw,
+            PUBLICATION_NAMES[2]: render_binding(manifest_raw, source_map)}
+
+def build_command(root, output, compiler, callers):
+    return [sys.executable, str(root / (PREFIX + "static_build.py")),
+            "--source-root", str(root), "--tooling-root", str(root),
+            "--output-dir", str(output), "--compiler", str(compiler),
+            "--compiler-sha256", COMPILER_SHA256, "--caller-root", str(root),
+            *[item for name in callers for item in ("--caller-source", name)]]
+
+def actual_parent_binding(root, install=False, receipt_path=None):
+    if not install:
+        require(receipt_path is None, "parent receipt is only consumed by actual installation")
+        return {"commit": ACTUAL_NODE17_COMMIT, "receipt": ACTUAL_NODE17_RECEIPT,
+                "actual_parent_bound": False}
+    import re
+    require(isinstance(ACTUAL_NODE17_COMMIT, str)
+            and re.fullmatch(r"[0-9a-f]{40}", ACTUAL_NODE17_COMMIT) is not None
+            and isinstance(ACTUAL_NODE17_RECEIPT, dict),
+            "actual17 commit and installed six-member receipt are unbound")
+    expected = ACTUAL_NODE17_RECEIPT
+    require(set(expected) == {"path", "bytes", "sha256"} and receipt_path is not None,
+            "actual17 receipt identity is incomplete")
+    path = Path(receipt_path).absolute()
+    require(str(path) == expected["path"], "actual17 receipt path differs")
+    raw = read_regular(root_path(path.parent), path.name)
+    require(identity(raw) == {name: expected[name] for name in ("bytes", "sha256")},
+            "actual17 receipt bytes differ")
+    prior = parse_json(raw, "actual17 installation")
+    expected_publication = previous_installation(prior)
+    environment = dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_OPTIONAL_LOCKS="0")
+    command = ["git", "-c", "gc.auto=0", "rev-parse", "--verify", "HEAD"]
+    completed = subprocess.run(command, cwd=root, env=environment, capture_output=True, timeout=30)
+    require(completed.returncode == 0 and not completed.stderr
+            and completed.stdout == (ACTUAL_NODE17_COMMIT + "\n").encode(),
+            "actual source HEAD does not match accepted17 commit")
+    require(read_regular(path.parent, path.name) == raw, "actual17 receipt interval changed")
+    return {"commit": ACTUAL_NODE17_COMMIT, "receipt": expected,
+            "actual_parent_bound": True, "expected_publication": expected_publication}
+
+def prepare(root, output, compiler, additional=(), install=False, expected_existing=None):
+    root = root_path(root)
+    parent_binding = actual_parent_binding(root, install, expected_existing)
+    output = Path(output).absolute()
+    require(not output.exists() and not output.is_symlink() and root not in output.parents,
+            "publication output must be new and external to sources")
+    root_path(output.parent)
+    callers = caller_sources(root, additional)
+    source_map, registration = capture_sources(root, callers)
+    compiler = Path(compiler).absolute()
+    require(identity(read_regular(compiler.parent, compiler.name)) == COMPILER, "pinned compiler differs")
+    output.mkdir(mode=0o700)
+    args = build_command(root, output / "static", compiler, callers)
+    completed = subprocess.run(args, cwd=root, capture_output=True, timeout=600)
+    write_new(output / "static.stdout.raw", completed.stdout)
+    write_new(output / "static.stderr.raw", completed.stderr)
+    write_new(output / "static.command.json", canonical_json({
+        "argv": args, "cwd": str(root), "returncode": completed.returncode,
+        "stdout": identity(completed.stdout), "stderr": identity(completed.stderr),
+    }))
+    require(completed.returncode == 0 and not completed.stderr, "static build failed; original streams retained")
+    files = prepared_publication(root, output / "static", source_map, callers)
+    prepared = output / "prepared" / NATIVE
+    prepared.mkdir(parents=True)
+    for name, raw in files.items():
+        write_new(prepared / name, raw)
+    require(capture_sources(root, callers)[0] == source_map, "source interval changed before installation")
+    require(actual_parent_binding(root, install, expected_existing) == parent_binding,
+            "actual17 parent interval changed before installation")
+    installed = install_files(root, files, parent_binding["expected_publication"]) if install else None
+    require(actual_parent_binding(root, install, expected_existing) == parent_binding,
+            "actual17 parent interval changed after installation")
+    require(capture_sources(root, callers)[0] == source_map, "source interval changed after installation")
+    result = {
+        "schema": SCHEMA, "status": "INSTALLED_NOT_EXECUTED" if install else "PREPARED_NOT_EXECUTED",
+        "source_root": str(root), "source_map": source_map, "source_count": len(source_map),
+        "actual17_parent": parent_binding,
+        "caller_sources": list(callers), "registration": registration,
+        "publication": {name: identity(raw) for name, raw in files.items()},
+        "archive": ARCHIVE, "archive_members": MEMBERS, "installation": installed,
+        "prior_six_archive": BASE.ARCHIVE, "prior_six_members_unchanged": True,
+        "source_interval_unchanged": True, "native_io_executed": False,
+        "cargo_executed": False, "whole_node_qualified": False, "production_activation": False,
+    }
+    write_new(output / "result.json", canonical_json(result))
+    return result
+
+def previous_installation(previous):
+    require(previous.get("schema") == BASE.SCHEMA, "actual17 installer receipt schema differs")
+    require(previous.get("status") == "INSTALLED_NOT_EXECUTED"
+            and previous.get("archive") == BASE.ARCHIVE
+            and previous.get("archive_members") == BASE.MEMBERS
+            and previous.get("source_interval_unchanged") is True,
+            "actual17 accepted complete installation receipt differs")
+    expected = previous.get("publication")
+    require(isinstance(expected, dict) and set(expected) == set(PUBLICATION_NAMES),
+            "actual17 installation file group differs")
+    for row in expected.values():
+        require(isinstance(row, dict) and set(row) == {"bytes", "sha256"}
+                and type(row["bytes"]) is int and row["bytes"] > 0
+                and isinstance(row["sha256"], str) and len(row["sha256"]) == 64
+                and all(c in "0123456789abcdef" for c in row["sha256"]),
+                "actual17 installation file identity differs")
+    return expected
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--compiler", type=Path, default=os.environ.get("HIA_NATIVE_COMPILER"))
+    parser.add_argument("--compiler-sha256", default=os.environ.get("HIA_NATIVE_COMPILER_SHA256", COMPILER_SHA256))
+    parser.add_argument("--caller-source", action="append", default=[])
+    parser.add_argument("--install", action="store_true")
+    parser.add_argument("--expected-existing", type=Path,
+                        help="exact accepted actual17 six-member installer result; required by --install")
+    args = parser.parse_args()
+    if args.compiler is None or args.compiler_sha256 != COMPILER_SHA256:
+        parser.error("exact pinned Selfhost compiler path and SHA256 are required")
+    if args.expected_existing and not args.install:
+        parser.error("--expected-existing requires --install")
+    if args.install and args.expected_existing is None:
+        parser.error("--install requires the exact actual17 accepted receipt")
+    result = prepare(args.root, args.output_dir, args.compiler, args.caller_source,
+                     args.install, args.expected_existing)
+    print(json.dumps({"status": result["status"], "source_count": result["source_count"],
+                      "archive": result["archive"], "publication": result["publication"]}, sort_keys=True))
+
+if __name__ == "__main__":
+    main()

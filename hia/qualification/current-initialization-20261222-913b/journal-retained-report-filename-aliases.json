@@ -1,0 +1,35 @@
+{
+  "schema": "trnm.remote808.journal-capture-retained-report-map.v1",
+  "prior_capture_inputs": {
+    "identity": {
+      "bytes": 135403,
+      "sha256": "9f4d0d889d3cb761a65f3f05b66070b5586f4e806343056115ce5e5f5c8da711"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-history-command-roster-repair-design-r1/candidate-r2/capture-inputs-worker-history-pending-r2.json"
+  },
+  "prior_additional_count": 377,
+  "additional_report_filename_aliases": {
+    "source-admission.json": {
+      "retained_filename": "pre-journal-source-admission.json",
+      "original_reference": {
+        "identity": {
+          "bytes": 19001,
+          "sha256": "9be687248937873c9d983f7babfc1834fa6ab46532bb3ee9d50f2bb00aadbd54"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-source-admission-r1/admission/result.json"
+      }
+    },
+    "source-assembly.json": {
+      "retained_filename": "pre-journal-source-assembly.json",
+      "original_reference": {
+        "identity": {
+          "bytes": 14653,
+          "sha256": "7c72cfefa8018da96f5d949279cacc2bd5875c2f248112081415c40a5c26c2e7"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-source-assembly-r1/result.json"
+      }
+    }
+  },
+  "original_report_bytes_or_status_rewritten": false,
+  "scope": "Only publication-copy filenames distinguish old source admission/assembly from the separately applied journal repair; all original referenced files remain unchanged."
+}

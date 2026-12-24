@@ -1,0 +1,2502 @@
+{
+  "actual_cargo_events": {
+    "identity": {
+      "bytes": 79672,
+      "sha256": "86aca9d544af37a1bc8976e59bf868cac285f2764b559657cf2dae5e9e6963c4"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r2/commands/009-default-tests-build/stdout.raw"
+  },
+  "actual_default_command": {
+    "identity": {
+      "bytes": 2275,
+      "sha256": "d18c1f71bdfa6721996464eee460d8ce590a1578669f1f87841f1ff2c041967d"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r2/commands/009-default-tests-build/command.json"
+  },
+  "cargo_executed": false,
+  "command": {
+    "argv": [
+      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/Cargo.toml",
+      "-p",
+      "trnm-worker-agent",
+      "--target-dir",
+      "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default",
+      "--message-format=json",
+      "--no-run"
+    ],
+    "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium",
+    "directory": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r2/commands/009-default-tests-build",
+    "environment": {
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_NET_OFFLINE": "true",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default",
+      "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+      "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+      "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+      "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+      "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+      "TMPDIR": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r2/tmp"
+    },
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-tests-build",
+    "process_returncode": 0,
+    "selected_profiles": {},
+    "source_after": {
+      "bytes": 120949,
+      "sha256": "c15293c732e166d165fe4958eb2fe53c904b0f43308efcacf95581362a2098a9"
+    },
+    "source_before": {
+      "bytes": 120949,
+      "sha256": "c15293c732e166d165fe4958eb2fe53c904b0f43308efcacf95581362a2098a9"
+    },
+    "source_unchanged": true,
+    "stderr": {
+      "bytes": 545,
+      "sha256": "70c8c67766d459fa617d434c5b3b0d5ef1993f656b40409ab511e9ad4761a365"
+    },
+    "stdout": {
+      "bytes": 79672,
+      "sha256": "86aca9d544af37a1bc8976e59bf868cac285f2764b559657cf2dae5e9e6963c4"
+    },
+    "timed_out": false,
+    "timeout_seconds": 900,
+    "wall_seconds": 13.875133865047246
+  },
+  "dependency_artifacts": {
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libanstream-94eb9063bb041c94.rlib": {
+      "features": [
+        "auto",
+        "default",
+        "wincon"
+      ],
+      "identity": {
+        "bytes": 428656,
+        "sha256": "08e3e33d73e7bf527f0828d44bb1bd5537785a7588f2cfc6ea5beddcaf75e9b9"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#anstream@1.0.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "anstream",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anstream-1.0.0/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libanstyle-c63953be657392ad.rlib": {
+      "features": [
+        "default",
+        "std"
+      ],
+      "identity": {
+        "bytes": 270032,
+        "sha256": "6298657a81393170725a2cb3a1c56a5ce96f2e8e44cf696a4848ab9879ec35ca"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#anstyle@1.0.14",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "anstyle",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anstyle-1.0.14/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libanstyle_parse-53dd4a3c0517c63b.rlib": {
+      "features": [
+        "default",
+        "utf8"
+      ],
+      "identity": {
+        "bytes": 200466,
+        "sha256": "ff5c7c985c0c646b9a6d685309cfccd704ab3f50f7992c6029d00a914b22c479"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#anstyle-parse@1.0.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "anstyle_parse",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anstyle-parse-1.0.0/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libanstyle_query-f37e8427cab36377.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 15512,
+        "sha256": "7f043c38f61d696301b486114a27e2fb42329527b51c70b91d021a9c49606346"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#anstyle-query@1.1.5",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "anstyle_query",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anstyle-query-1.1.5/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libanyhow-2b596a6e957b0f0f.rlib": {
+      "features": [
+        "default",
+        "std"
+      ],
+      "identity": {
+        "bytes": 811302,
+        "sha256": "61952b75f88002119381094cb391f85e3966666169a827f64ba7590786950fd3"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.103",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "anyhow",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.103/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libbitflags-0ae8635f413e6d95.rlib": {
+      "features": [
+        "std"
+      ],
+      "identity": {
+        "bytes": 279588,
+        "sha256": "68533d2df7027f57e1218697a936ba63636768d96b556916a8b029862b55b5cb"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#bitflags@2.11.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "bitflags",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.11.0/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libblock_buffer-022e9d7379ec98cd.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 53380,
+        "sha256": "082a52acbfb8313171a767d0a6cb2501d8f8ddd571d210afc9e3ef6d13b8b6c7"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#block-buffer@0.10.4",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2018",
+        "kind": [
+          "lib"
+        ],
+        "name": "block_buffer",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/block-buffer-0.10.4/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libblock_buffer-cc1ce899f1c72cf4.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 88380,
+        "sha256": "6bbdefcf4342d24e199b4b06de497f7712ca5a06c2c2dfe12b63a2e43cd473fc"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#block-buffer@0.12.1",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "block_buffer",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/block-buffer-0.12.1/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libcfg_if-cc3921fbd46ed034.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 7110,
+        "sha256": "01d26f9e419c5ba2ac5bd362cad2e143eaf8c8afa2873a7fd663129aa4681d5c"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#cfg-if@1.0.4",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2018",
+        "kind": [
+          "lib"
+        ],
+        "name": "cfg_if",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/cfg-if-1.0.4/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libclap-951eef0d26f993c6.rlib": {
+      "features": [
+        "color",
+        "default",
+        "derive",
+        "error-context",
+        "help",
+        "std",
+        "suggestions",
+        "usage"
+      ],
+      "identity": {
+        "bytes": 14138,
+        "sha256": "78abd70767717158e83013120278e6ec01aba10c2dfbf9e45d90c9a20512da18"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#clap@4.6.7",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "clap",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.7/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libclap_builder-2ca2064a2cb8bc72.rlib": {
+      "features": [
+        "color",
+        "error-context",
+        "help",
+        "std",
+        "suggestions",
+        "usage"
+      ],
+      "identity": {
+        "bytes": 7312662,
+        "sha256": "ed476d723d059c27695d6e373306366ecc44fd60077b7bbba496ee4fcf868fbc"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#clap_builder@4.6.7",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "clap_builder",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/clap_builder-4.6.7/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libclap_derive-d0c7b9b90f381d41.so": {
+      "features": [
+        "default"
+      ],
+      "identity": {
+        "bytes": 4034888,
+        "sha256": "520cc815e57265be5bac11a79476580d6822debacb9f81fa78b0cdf5e9ef0bb0"
+      },
+      "mode": 448,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#clap_derive@4.6.7",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "proc-macro"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "proc-macro"
+        ],
+        "name": "clap_derive",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/clap_derive-4.6.7/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libclap_lex-e46039d3be0581f0.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 196642,
+        "sha256": "a4246c4e3b87741501973c63a2652093bbbc5e5a911fe3a8a1ca7e98a930be7b"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#clap_lex@1.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "clap_lex",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/clap_lex-1.1.0/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libcolorchoice-6f21e345f8f97072.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 25490,
+        "sha256": "91f5542f6cdb209ca880f0a5b8b7679d989f0c46b00ab1cdba4d1c04c680b12b"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#colorchoice@1.0.5",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "colorchoice",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/colorchoice-1.0.5/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libcpufeatures-4c6c180409ea1532.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 45664,
+        "sha256": "47436b969dfb23aaeb103bc2829f278d817b4975e200fd21e656f7614e42a140"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#cpufeatures@0.3.1",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "cpufeatures",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/cpufeatures-0.3.1/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libcpufeatures-bb94c12fd6ffc57b.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 41056,
+        "sha256": "fc5761128826fabde142e8ed166eef9bd33e6d5332b75eeb13ec6254f63893e8"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#cpufeatures@0.2.17",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2018",
+        "kind": [
+          "lib"
+        ],
+        "name": "cpufeatures",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/cpufeatures-0.2.17/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libcrypto_common-32a84a61a3eb6332.rlib": {
+      "features": [
+        "std"
+      ],
+      "identity": {
+        "bytes": 30672,
+        "sha256": "2bb2e9042943ae6bfc99fddce766e541c8187848def15997d2c758ddcbbcc240"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#crypto-common@0.1.7",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2018",
+        "kind": [
+          "lib"
+        ],
+        "name": "crypto_common",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/crypto-common-0.1.7/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libcrypto_common-ebb8c6ca3effcc88.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 1556918,
+        "sha256": "7a5dee51fcee518fc38d93347e1d3f6c2c648ea3bec4ce990737f1bc76c27ce9"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#crypto-common@0.2.2",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "crypto_common",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/crypto-common-0.2.2/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libcurve25519_dalek-c714064a69266c38.rlib": {
+      "features": [
+        "digest",
+        "precomputed-tables",
+        "zeroize"
+      ],
+      "identity": {
+        "bytes": 1843062,
+        "sha256": "c9406258275dee5f70016a4e36d3085bfcb85dbb155c0fd8590d94859fed8c83"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@5.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "curve25519_dalek",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/curve25519-dalek-5.1.0/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libcurve25519_dalek_derive-3d4acd3a9ced01c1.so": {
+      "features": [],
+      "identity": {
+        "bytes": 3197584,
+        "sha256": "70ab692250a14ed007496bafa635c24e51ff5c6089b6756156a334b64eba3d74"
+      },
+      "mode": 448,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek-derive@0.1.1",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "proc-macro"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "proc-macro"
+        ],
+        "name": "curve25519_dalek_derive",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/curve25519-dalek-derive-0.1.1/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libdigest-8364cf172238a69d.rlib": {
+      "features": [
+        "alloc",
+        "block-buffer",
+        "core-api",
+        "default",
+        "std"
+      ],
+      "identity": {
+        "bytes": 176198,
+        "sha256": "b10d5e51c154b3671cdb99ea64bfad9abd9acc466b750fa9646f99d8cf968ebe"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#digest@0.10.7",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2018",
+        "kind": [
+          "lib"
+        ],
+        "name": "digest",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/digest-0.10.7/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libdigest-d0275ecdc5635a1b.rlib": {
+      "features": [
+        "block-api",
+        "default"
+      ],
+      "identity": {
+        "bytes": 214606,
+        "sha256": "d1590b75ec8d6ba540e78dc308082244573be7ffb075f06380a27c089989b2b4"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#digest@0.11.3",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "digest",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/digest-0.11.3/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libed25519-67452eb30683ad6a.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 112788,
+        "sha256": "179c95b0fb4627931594c53047c9801c25155dfb1481a17091ed34fe1cb8fe68"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#ed25519@3.0.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "ed25519",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/ed25519-3.0.0/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libed25519_dalek-ebe8b2ba8f007912.rlib": {
+      "features": [
+        "default",
+        "fast",
+        "zeroize"
+      ],
+      "identity": {
+        "bytes": 189256,
+        "sha256": "6db5f97ef41f474829be683b873f15480b5c0abdbcd504af8507be9e0fa934fc"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#ed25519-dalek@3.0.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "ed25519_dalek",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/ed25519-dalek-3.0.0/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libfastrand-6bf94f70c67954a8.rlib": {
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "identity": {
+        "bytes": 211866,
+        "sha256": "3d8f023973c2e9370b538484309b330792bcf9ac11f78106eeb0b9a56e4aa816"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#fastrand@2.3.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2018",
+        "kind": [
+          "lib"
+        ],
+        "name": "fastrand",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/fastrand-2.3.0/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libgeneric_array-443559cedb433ad2.rlib": {
+      "features": [
+        "more_lengths"
+      ],
+      "identity": {
+        "bytes": 814572,
+        "sha256": "de76d08c3cf11970f2fee36220ae2e02f34fcd52517fd3b8ba776287d98960cd"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2015",
+        "kind": [
+          "lib"
+        ],
+        "name": "generic_array",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/generic-array-0.14.7/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libgetrandom-f889480cddf76bd8.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 139206,
+        "sha256": "6390e13be8d73aeff9e41dbb3b4e624d4e3549f74bb6c494fec2c8ab69a631ce"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.2",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "getrandom",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.4.2/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libheck-03f2e35355a91fa0.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 331598,
+        "sha256": "1029c07cda3923c56a5f62e7c27c273226e25d1b126c7d99f52103e94c54324c"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#heck@0.5.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "heck",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/heck-0.5.0/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libhex-2fc7d26d85c71ab4.rlib": {
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "identity": {
+        "bytes": 359538,
+        "sha256": "4976d1eaa186eef6b7adc8e1e89fe7f2f356aa63bf3441a2662eea925f8e72b1"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#hex@0.4.3",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2018",
+        "kind": [
+          "lib"
+        ],
+        "name": "hex",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hex-0.4.3/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libhybrid_array-6fb7efd0e2683abe.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 1213000,
+        "sha256": "3ea50209eef4e472ae176f52db61223fcc7c3a919e4e84b007eb64177f19bb3f"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#hybrid-array@0.4.15",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "hybrid_array",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.15/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libis_terminal_polyfill-9afc37c604a81c92.rlib": {
+      "features": [
+        "default"
+      ],
+      "identity": {
+        "bytes": 11210,
+        "sha256": "8dd5ff7f3daac91322b3e0f4030c403760799bf2b9c9fe39ec7644ab050de447"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#is_terminal_polyfill@1.70.2",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "is_terminal_polyfill",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/is_terminal_polyfill-1.70.2/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libitoa-812a2061b055b717.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 139120,
+        "sha256": "41fbbc97857f40a44c1c2aae48eb981a8f3d5c310f080a20b4da850e5d457c5a"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#itoa@1.0.18",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "itoa",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/itoa-1.0.18/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/liblibc-06f87f0e4ef831a4.rlib": {
+      "features": [
+        "default",
+        "std"
+      ],
+      "identity": {
+        "bytes": 4011858,
+        "sha256": "db053c20592a626dfa53000f3cdd314d1580e689440fc517008a6e70a2d314f0"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#libc@0.2.184",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "libc",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.184/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/liblinux_raw_sys-95ce8cc111601395.rlib": {
+      "features": [
+        "auxvec",
+        "elf",
+        "errno",
+        "general",
+        "ioctl",
+        "no_std",
+        "prctl"
+      ],
+      "identity": {
+        "bytes": 1424584,
+        "sha256": "d1be2263d16753259fbe64854a8b7cf8f9442eb7fd2d801189604cdb8f2af86c"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#linux-raw-sys@0.12.1",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "linux_raw_sys",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.12.1/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libmemchr-2c0b9e58475ea957.rlib": {
+      "features": [
+        "alloc",
+        "std"
+      ],
+      "identity": {
+        "bytes": 1865230,
+        "sha256": "ffca04a6b57575bff466e8bd64a6460f8c05b3d06faa770c69016696ee5c9684"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#memchr@2.8.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "memchr",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/memchr-2.8.0/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libonce_cell-a4f39f56a6a7e0f1.rlib": {
+      "features": [
+        "alloc",
+        "race",
+        "std"
+      ],
+      "identity": {
+        "bytes": 230764,
+        "sha256": "13aab0a0f4415b2aeecd0081fb3e23565fe3d95f6c496e777c9c7baa3a7b1a14"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#once_cell@1.21.4",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "once_cell",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/once_cell-1.21.4/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libproc_macro2-d03d30e9a100686c.rlib": {
+      "features": [
+        "default",
+        "proc-macro"
+      ],
+      "identity": {
+        "bytes": 1212320,
+        "sha256": "de85b61a50ca7841d7f2fc983906b0c3da44c6252f7e17d93fa11064e0013d17"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "proc_macro2",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/proc-macro2-1.0.106/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libquote-a06cac21d3e471b4.rlib": {
+      "features": [
+        "default",
+        "proc-macro"
+      ],
+      "identity": {
+        "bytes": 491772,
+        "sha256": "4817e4788d511be84eb4855261bc797d48ec781c33b83326027066f6b5b4da44"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "quote",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/quote-1.0.45/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/librustc_version-8adf6217f72f95cd.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 423608,
+        "sha256": "71a451403b0eed6592374a75fb143f08d5b78c90db742ec4b0373688cf1c2de1"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rustc_version@0.4.1",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2018",
+        "kind": [
+          "lib"
+        ],
+        "name": "rustc_version",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rustc_version-0.4.1/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/librustix-f5620c89f7e0e3ad.rlib": {
+      "features": [
+        "alloc",
+        "default",
+        "fs",
+        "process",
+        "std"
+      ],
+      "identity": {
+        "bytes": 6625676,
+        "sha256": "e57c6eb4147faeb94f8ff596ad99eacf1fa371a5a27c308b75983e9dfa70db93"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "rustix",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rustix-1.1.6/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libsemver-50705a0234f248fe.rlib": {
+      "features": [
+        "default",
+        "std"
+      ],
+      "identity": {
+        "bytes": 404372,
+        "sha256": "991ad26b830ca6d0455a1510dc6ced0f8a4f7ba2ad9d2204459e8c4cc5f30572"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#semver@1.0.27",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2018",
+        "kind": [
+          "lib"
+        ],
+        "name": "semver",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/semver-1.0.27/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libserde-390b72111f9869ea.rlib": {
+      "features": [
+        "default",
+        "derive",
+        "serde_derive",
+        "std"
+      ],
+      "identity": {
+        "bytes": 928330,
+        "sha256": "237959824064407da70fa9fde3b4c716ee81869e232e2d1c23bb500dd28ea3c5"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "serde",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libserde_core-1a4d65d02224c82d.rlib": {
+      "features": [
+        "result",
+        "std"
+      ],
+      "identity": {
+        "bytes": 4946314,
+        "sha256": "6cf359cbe90ee571e169cbf296962e98fe0f73d3627a0a9f4254d9c0036f906e"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "serde_core",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libserde_derive-99c1ebd2c03e9e14.so": {
+      "features": [
+        "default"
+      ],
+      "identity": {
+        "bytes": 4686736,
+        "sha256": "d055a3dff0fb6377a7b8b6863ee251c3695114a2fd416aeaf929a899b93ae53b"
+      },
+      "mode": 448,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_derive@1.0.229",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "proc-macro"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "proc-macro"
+        ],
+        "name": "serde_derive",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde_derive-1.0.229/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libserde_json-84bdf67e8a4f8ab2.rlib": {
+      "features": [
+        "default",
+        "std"
+      ],
+      "identity": {
+        "bytes": 2407242,
+        "sha256": "59e8ea9c253c5f91221b307a0581cbe2492575e4571332ea53dd18d8101dbfba"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "serde_json",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.149/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libsha2-3c80aa37d1b9c9e3.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 765812,
+        "sha256": "653e925241cc429bc1c3b6a2876d30135f598bd5f4b89e4a5d900f8d32acbe41"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.11.1",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "sha2",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.1/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libsha2-968cc9a72c77f5d0.rlib": {
+      "features": [
+        "default",
+        "std"
+      ],
+      "identity": {
+        "bytes": 716250,
+        "sha256": "e9ab7a9c1cc724b31798c7a4e996001f25744a11a2af37939bdda4e50199718d"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2018",
+        "kind": [
+          "lib"
+        ],
+        "name": "sha2",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libshell_escape-8fd23aa779138d98.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 60448,
+        "sha256": "6872d6ffa62267376e595db2d6f8b13833ce34fcd2cfa27e212126ea40b1ff4f"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#shell-escape@0.1.5",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2015",
+        "kind": [
+          "lib"
+        ],
+        "name": "shell_escape",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/shell-escape-0.1.5/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libshlex-a7c69f9969bd3958.rlib": {
+      "features": [
+        "default",
+        "std"
+      ],
+      "identity": {
+        "bytes": 140016,
+        "sha256": "fd9d441129a3c9bdf2e283ed3001df1aae4056aa6e396d80e4c42e304ae95cd5"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#shlex@1.3.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2015",
+        "kind": [
+          "lib"
+        ],
+        "name": "shlex",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/shlex-1.3.0/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libsignature-98993f84894e98ec.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 61648,
+        "sha256": "f19273838cb9e7768d085992d2740ccf69af7708d766cdb47568fd5e1c9d6367"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#signature@3.0.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "signature",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/signature-3.0.0/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libstrsim-31fb402d09ed14c9.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 448422,
+        "sha256": "063db281589eb1fb051c19510bdea372c6b650321444fbf20dc9fb0b2f4e187b"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#strsim@0.11.1",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2015",
+        "kind": [
+          "lib"
+        ],
+        "name": "strsim",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/strsim-0.11.1/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libsubtle-f541c7273a1d6368.rlib": {
+      "features": [
+        "const-generics"
+      ],
+      "identity": {
+        "bytes": 124076,
+        "sha256": "ed92b4723b9a2f115a6fe3b9f6abe0ae54fbb66dc5ad9f0ceae48716875cf768"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#subtle@2.6.1",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2018",
+        "kind": [
+          "lib"
+        ],
+        "name": "subtle",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/subtle-2.6.1/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libsyn-8c5d879646087e28.rlib": {
+      "features": [
+        "clone-impls",
+        "default",
+        "derive",
+        "full",
+        "parsing",
+        "printing",
+        "proc-macro"
+      ],
+      "identity": {
+        "bytes": 8775168,
+        "sha256": "c6b468b2870cc61be47096e21dcefe16b4a79fffddcb25aa38636d853d8d0fbe"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#syn@2.0.117",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "syn",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/syn-2.0.117/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libsyn-b8ab90a471536f39.rlib": {
+      "features": [
+        "clone-impls",
+        "default",
+        "derive",
+        "full",
+        "parsing",
+        "printing",
+        "proc-macro"
+      ],
+      "identity": {
+        "bytes": 8820426,
+        "sha256": "2d8e154e0bd1d35f0f951a928138684b7c21c330591aad56772e31bcacc5e01b"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#syn@3.0.9",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "syn",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/syn-3.0.9/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libtempfile-4dc0fa091f04c54d.rlib": {
+      "features": [
+        "default",
+        "getrandom"
+      ],
+      "identity": {
+        "bytes": 714684,
+        "sha256": "8c59cc6268d319921928c14ed4e80bbca65c84e1ea865144b9e9e73f673195aa"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#tempfile@3.27.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "tempfile",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/tempfile-3.27.0/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libtrnm_types-cf10240cc844e483.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 3149752,
+        "sha256": "9642a68b9aa731eba5cebc86d0747acde938ea843730afb015c13991063d9dde"
+      },
+      "mode": 384,
+      "package_id": "path+file:///home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-types#0.1.0",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_types",
+        "src_path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-types/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libtypenum-031fbdd68d92c830.rlib": {
+      "features": [
+        "const-generics"
+      ],
+      "identity": {
+        "bytes": 3640932,
+        "sha256": "1c9b7dc611ab97eeb3182e38146fcfce1e587ce94627ebd1e589079bddf9aa17"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#typenum@1.20.1",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2018",
+        "kind": [
+          "lib"
+        ],
+        "name": "typenum",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/typenum-1.20.1/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libunicode_ident-1cb145901fcfda59.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 54484,
+        "sha256": "2421f8cb3853eca41fe1055326564189ba11c0efee403dae96d6f8a77539c31a"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#unicode-ident@1.0.24",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "unicode_ident",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-ident-1.0.24/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libutf8parse-e51cb6a92906670c.rlib": {
+      "features": [
+        "default"
+      ],
+      "identity": {
+        "bytes": 32878,
+        "sha256": "5e0356ccb3cd0a832e34e810fb2904b0f69effc98aad9f5883b005715992786b"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#utf8parse@0.2.2",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2018",
+        "kind": [
+          "lib"
+        ],
+        "name": "utf8parse",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/utf8parse-0.2.2/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libversion_check-b134c9fa90cd7f7d.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 475996,
+        "sha256": "74460643dacc9586a3a142044389306ac2a8bf094c56e38d312172d7a697a270"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#version_check@0.9.5",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2015",
+        "kind": [
+          "lib"
+        ],
+        "name": "version_check",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libwait_timeout-bbf05214dbd3d562.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 248836,
+        "sha256": "03e9f5cf6fcc33560ecea4c3775f7682bd67cbe833b4ba87c6b3dae457a08460"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#wait-timeout@0.2.1",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2015",
+        "kind": [
+          "lib"
+        ],
+        "name": "wait_timeout",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wait-timeout-0.2.1/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libzeroize-e0e1c0f6624fbadb.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 436166,
+        "sha256": "dc26505f8d530995f2cb43fa835278d12c4c2cbd33ec432e64a0ce6a7580bf18"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#zeroize@1.9.1",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "zeroize",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/zeroize-1.9.1/src/lib.rs",
+        "test": true
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libzmij-d0f0be0e981a2a4e.rlib": {
+      "features": [],
+      "identity": {
+        "bytes": 509350,
+        "sha256": "95c3eee0555d30981cf7f6bcea6c3e974b67f17ce986a750c9708c2f40f33d1e"
+      },
+      "mode": 384,
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "zmij",
+        "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.21/src/lib.rs",
+        "test": true
+      }
+    }
+  },
+  "direct_dependencies": {
+    "anyhow": {
+      "event": {
+        "executable": null,
+        "features": [
+          "default",
+          "std"
+        ],
+        "filenames": [
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libanyhow-2b596a6e957b0f0f.rlib",
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libanyhow-2b596a6e957b0f0f.rmeta"
+        ],
+        "fresh": true,
+        "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.103/Cargo.toml",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.103",
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "reason": "compiler-artifact",
+        "target": {
+          "crate_types": [
+            "lib"
+          ],
+          "doc": true,
+          "doctest": true,
+          "edition": "2021",
+          "kind": [
+            "lib"
+          ],
+          "name": "anyhow",
+          "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.103/src/lib.rs",
+          "test": true
+        }
+      },
+      "identity": {
+        "bytes": 811302,
+        "sha256": "61952b75f88002119381094cb391f85e3966666169a827f64ba7590786950fd3"
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libanyhow-2b596a6e957b0f0f.rlib"
+    },
+    "getrandom": {
+      "event": {
+        "executable": null,
+        "features": [],
+        "filenames": [
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libgetrandom-f889480cddf76bd8.rlib",
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libgetrandom-f889480cddf76bd8.rmeta"
+        ],
+        "fresh": true,
+        "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.4.2/Cargo.toml",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.2",
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "reason": "compiler-artifact",
+        "target": {
+          "crate_types": [
+            "lib"
+          ],
+          "doc": true,
+          "doctest": true,
+          "edition": "2024",
+          "kind": [
+            "lib"
+          ],
+          "name": "getrandom",
+          "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.4.2/src/lib.rs",
+          "test": true
+        }
+      },
+      "identity": {
+        "bytes": 139206,
+        "sha256": "6390e13be8d73aeff9e41dbb3b4e624d4e3549f74bb6c494fec2c8ab69a631ce"
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libgetrandom-f889480cddf76bd8.rlib"
+    },
+    "hex": {
+      "event": {
+        "executable": null,
+        "features": [
+          "alloc",
+          "default",
+          "std"
+        ],
+        "filenames": [
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libhex-2fc7d26d85c71ab4.rlib",
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libhex-2fc7d26d85c71ab4.rmeta"
+        ],
+        "fresh": true,
+        "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hex-0.4.3/Cargo.toml",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#hex@0.4.3",
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "reason": "compiler-artifact",
+        "target": {
+          "crate_types": [
+            "lib"
+          ],
+          "doc": true,
+          "doctest": true,
+          "edition": "2018",
+          "kind": [
+            "lib"
+          ],
+          "name": "hex",
+          "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hex-0.4.3/src/lib.rs",
+          "test": true
+        }
+      },
+      "identity": {
+        "bytes": 359538,
+        "sha256": "4976d1eaa186eef6b7adc8e1e89fe7f2f356aa63bf3441a2662eea925f8e72b1"
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libhex-2fc7d26d85c71ab4.rlib"
+    },
+    "rustix": {
+      "event": {
+        "executable": null,
+        "features": [
+          "alloc",
+          "default",
+          "fs",
+          "process",
+          "std"
+        ],
+        "filenames": [
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/librustix-f5620c89f7e0e3ad.rlib",
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/librustix-f5620c89f7e0e3ad.rmeta"
+        ],
+        "fresh": true,
+        "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rustix-1.1.6/Cargo.toml",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6",
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "reason": "compiler-artifact",
+        "target": {
+          "crate_types": [
+            "lib"
+          ],
+          "doc": true,
+          "doctest": true,
+          "edition": "2021",
+          "kind": [
+            "lib"
+          ],
+          "name": "rustix",
+          "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rustix-1.1.6/src/lib.rs",
+          "test": true
+        }
+      },
+      "identity": {
+        "bytes": 6625676,
+        "sha256": "e57c6eb4147faeb94f8ff596ad99eacf1fa371a5a27c308b75983e9dfa70db93"
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/librustix-f5620c89f7e0e3ad.rlib"
+    },
+    "serde": {
+      "event": {
+        "executable": null,
+        "features": [
+          "default",
+          "derive",
+          "serde_derive",
+          "std"
+        ],
+        "filenames": [
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libserde-390b72111f9869ea.rlib",
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libserde-390b72111f9869ea.rmeta"
+        ],
+        "fresh": true,
+        "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/Cargo.toml",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229",
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "reason": "compiler-artifact",
+        "target": {
+          "crate_types": [
+            "lib"
+          ],
+          "doc": true,
+          "doctest": true,
+          "edition": "2021",
+          "kind": [
+            "lib"
+          ],
+          "name": "serde",
+          "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs",
+          "test": true
+        }
+      },
+      "identity": {
+        "bytes": 928330,
+        "sha256": "237959824064407da70fa9fde3b4c716ee81869e232e2d1c23bb500dd28ea3c5"
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libserde-390b72111f9869ea.rlib"
+    },
+    "serde_json": {
+      "event": {
+        "executable": null,
+        "features": [
+          "default",
+          "std"
+        ],
+        "filenames": [
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libserde_json-84bdf67e8a4f8ab2.rlib",
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libserde_json-84bdf67e8a4f8ab2.rmeta"
+        ],
+        "fresh": true,
+        "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.149/Cargo.toml",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149",
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "reason": "compiler-artifact",
+        "target": {
+          "crate_types": [
+            "lib"
+          ],
+          "doc": true,
+          "doctest": true,
+          "edition": "2021",
+          "kind": [
+            "lib"
+          ],
+          "name": "serde_json",
+          "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.149/src/lib.rs",
+          "test": true
+        }
+      },
+      "identity": {
+        "bytes": 2407242,
+        "sha256": "59e8ea9c253c5f91221b307a0581cbe2492575e4571332ea53dd18d8101dbfba"
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libserde_json-84bdf67e8a4f8ab2.rlib"
+    },
+    "sha2": {
+      "event": {
+        "executable": null,
+        "features": [
+          "default",
+          "std"
+        ],
+        "filenames": [
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libsha2-968cc9a72c77f5d0.rlib",
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libsha2-968cc9a72c77f5d0.rmeta"
+        ],
+        "fresh": false,
+        "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/Cargo.toml",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9",
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "3",
+          "overflow_checks": true,
+          "test": false
+        },
+        "reason": "compiler-artifact",
+        "target": {
+          "crate_types": [
+            "lib"
+          ],
+          "doc": true,
+          "doctest": true,
+          "edition": "2018",
+          "kind": [
+            "lib"
+          ],
+          "name": "sha2",
+          "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/src/lib.rs",
+          "test": true
+        }
+      },
+      "identity": {
+        "bytes": 716250,
+        "sha256": "e9ab7a9c1cc724b31798c7a4e996001f25744a11a2af37939bdda4e50199718d"
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libsha2-968cc9a72c77f5d0.rlib"
+    },
+    "tempfile": {
+      "event": {
+        "executable": null,
+        "features": [
+          "default",
+          "getrandom"
+        ],
+        "filenames": [
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libtempfile-4dc0fa091f04c54d.rlib",
+          "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libtempfile-4dc0fa091f04c54d.rmeta"
+        ],
+        "fresh": false,
+        "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/tempfile-3.27.0/Cargo.toml",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#tempfile@3.27.0",
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "reason": "compiler-artifact",
+        "target": {
+          "crate_types": [
+            "lib"
+          ],
+          "doc": true,
+          "doctest": true,
+          "edition": "2021",
+          "kind": [
+            "lib"
+          ],
+          "name": "tempfile",
+          "src_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/tempfile-3.27.0/src/lib.rs",
+          "test": true
+        }
+      },
+      "identity": {
+        "bytes": 714684,
+        "sha256": "8c59cc6268d319921928c14ed4e80bbca65c84e1ea865144b9e9e73f673195aa"
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r2/default/debug/deps/libtempfile-4dc0fa091f04c54d.rlib"
+    }
+  },
+  "edition": "2021",
+  "missing_artifacts": [],
+  "new_dependencies_fetched": false,
+  "original_main": {
+    "identity": {
+      "bytes": 78851,
+      "sha256": "047fa77a03660bd33310ccff706a49ded4ad7c66d30d98cd620cecd0e538f27c"
+    },
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent/src/main.rs"
+  },
+  "qualification": {
+    "identity": {
+      "bytes": 1734595,
+      "sha256": "f4a481d83555ff62ef310d4947e2cbf5c15082b51f9fee7c07ec4be28e09b951"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r2/result.json"
+  },
+  "rustc": {
+    "identity": {
+      "bytes": 644784,
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    },
+    "mode": 493,
+    "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+  },
+  "schema": "trnm.worker-journal.component-actual-default-dependencies.v1",
+  "status": "PINNED_EXISTING_DEFAULT_ARTIFACTS",
+  "tests_executed": 0,
+  "workspace": {
+    "identity": {
+      "bytes": 2325,
+      "sha256": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9"
+    },
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/Cargo.toml"
+  }
+}

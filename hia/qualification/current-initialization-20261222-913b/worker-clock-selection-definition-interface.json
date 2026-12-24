@@ -1,0 +1,95 @@
+{
+  "schema": "trnm.remote808.retained-clock-preparation-interface.v1",
+  "status": "SOURCE_ONLY_PENDING_ACTUAL_COMPLETE_NATIVE_PASS",
+  "prepare": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/phase-r5/prepare_phase_clock_selection_r6.py",
+    "identity": {
+      "bytes": 21713,
+      "sha256": "56d920de78d31f1b541ebe29a90930ec8f7a60810189a14ae58e94e51ee3aa28"
+    }
+  },
+  "phase_contracts": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/phase-r5/phase_contracts.py",
+    "identity": {
+      "bytes": 22430,
+      "sha256": "41b3f9bc95f3f4aca9b3a95a6ba53533d105e68f882d803d16caf814df76e4f3"
+    }
+  },
+  "serial": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/phase-r5/serial_phase.py",
+    "identity": {
+      "bytes": 7533,
+      "sha256": "5152df278051cc95c8a68901cbc70b6e62288e58b7cad626f00cb8c53ac84d40"
+    }
+  },
+  "worker_clock_input_selection": {
+    "directory": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock",
+    "projection": null,
+    "selector": null
+  },
+  "projection_reference_rule": "actual qualified native.outputs.clock_native/owner-output-rebinding-proof.json; exact path/identity; failed r3 proof is not a success binding",
+  "selector_schema": "trnm.remote808.retained-clock-worker-input-selection.v1",
+  "actual_selector_status": "BOUND_NOT_EXECUTED",
+  "actual_selector_fields": [
+    "schema",
+    "status",
+    "base",
+    "worktree",
+    "source_manifest",
+    "native_sequence",
+    "fresh_directory",
+    "retained_directory",
+    "projection",
+    "verifier",
+    "native_sequence_output_rewritten",
+    "product_execution_performed"
+  ],
+  "actual_selector_false_fields": [
+    "native_sequence_output_rewritten",
+    "product_execution_performed"
+  ],
+  "mandatory_request_control_inputs": [
+    "actual new prepare source",
+    "Root fixed 11537-byte verifier source",
+    "actual selector JSON reference",
+    "actual fresh projection JSON reference"
+  ],
+  "prepared_receipt_preserves": "original phase() includes the identical control_inputs/argv/native/source refs; input_configuration binds the whole selection field",
+  "original_sources_not_modified": [
+    "phase_contracts.py",
+    "serial_phase.py",
+    "prepare_phase.py",
+    "all current product qualifiers and native producers"
+  ],
+  "changed_existing_function": "worker_command",
+  "new_function": "select_worker_clock_input",
+  "original_prepare_definitions_byte_identical": 9,
+  "new_worker_argv_clock_pair": [
+    "--clock-native",
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock"
+  ],
+  "original_native_outputs_clock_native": "remains actual fresh generation directory; never rewritten",
+  "source_map_requirement": "all 95 retained clock source entries match final union and actual worktree bytes",
+  "preparation_proof_requirement": "invoke the fixed original verifier over the selected fresh directory; complete returned proof equals original JSON including all 27 frames",
+  "downstream_original_gates": [
+    "clock_inputs exact live3/source_map/archive/hex",
+    "inspect_linked_text owner report/2 objects/full text/3 relocations/R-X",
+    "Ack shared2 full-object byte equality",
+    "all profile native snapshots and original rejection controls"
+  ],
+  "capture_requirement": "preserve fresh generation and retained consumption as separate origins; revalidate the same full clock projection at final capture",
+  "node_prepare_unchanged": true,
+  "node_scope": {
+    "commands": 44,
+    "elfs": 6,
+    "cli": 8,
+    "original_tests_per_profile": 5
+  },
+  "worker_scope": {
+    "profiles": 9,
+    "suites": 27,
+    "final_elf_paths": 36
+  },
+  "product_qualification_performed": false,
+  "native_generation_performed": false
+}

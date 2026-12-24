@@ -1,0 +1,199 @@
+{
+  "schema": "trnm.remote808.node-full-qualification-fixed-profile-cache-assessment.v1",
+  "status": "CROSS_RUN_COMPILED_CACHE_REUSE_NOT_ADMITTED_BY_FIXED_PROFILE",
+  "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+  "original_cancelled_job": {
+    "job_id": "1a2a4e609eb-d253-1619e",
+    "launch_nonce": "aa61a36a959fb18b05713a322bf0bdc9",
+    "full_scope_pass": false,
+    "completed_commands": 21,
+    "expected_commands": 44,
+    "timed_out": false
+  },
+  "reviewed_sources": {
+    "qualification": {
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/node_initialization_current_v1/qualify.py",
+      "identity": {
+        "bytes": 34805,
+        "sha256": "0fe41de7c498e5755a9233cf6ab43b8847b464a190c3eec92d192e8d1935d2f0"
+      }
+    },
+    "common": {
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/node_initialization_current_v1/qualification_common.py",
+      "identity": {
+        "bytes": 37168,
+        "sha256": "39f972fc92401b791bf893c20f8df25f5f6b89c028193bd37b3fe7f5d23b3610"
+      }
+    },
+    "plan_controller": {
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/node_initialization_current_v1/qualification_controller.py",
+      "identity": {
+        "bytes": 10083,
+        "sha256": "7dd6be4ea94d99317c724950e70448ea9bc2d12009b37ca5068c7080aeccd58b"
+      }
+    },
+    "phase_preparation": {
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/phase-r5/prepare_phase.py",
+      "identity": {
+        "bytes": 17928,
+        "sha256": "868c3e37f9ba5b6eaa2d0e1c3e983d469f3a1ab4bffbfaf6a9a7102b0f235e74"
+      }
+    }
+  },
+  "reviewed_plan": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-plan-r10/plan.json",
+    "identity": {
+      "bytes": 41531,
+      "sha256": "d2ca86bc09acddb96de3aed4bd3dbfad6d04704e627de70bf19f151a164e88c2"
+    }
+  },
+  "current_source_readmission": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r10-cancellation-observation-r1/current-readmission-r1/result.json",
+    "identity": {
+      "bytes": 37708,
+      "sha256": "352e7c61c97f463c6eba2bd46194fdf781716104da739c84f582a526b688f49a"
+    }
+  },
+  "findings": [
+    {
+      "functions": [
+        "qualification_controller.prepare",
+        "qualify.qualify",
+        "prepare_phase.fresh",
+        "prepare_phase.node_command"
+      ],
+      "finding": "The preparation controller, phase preparation and qualifier each require a fresh nonexistent canonical external product output. A new full run cannot begin with a preexisting qualification output containing copied old target directories.",
+      "exact_guards": [
+        "not path.exists()",
+        "not output.exists()",
+        "not p.exists() and not p.is_symlink()"
+      ]
+    },
+    {
+      "functions": [
+        "qualification_common.environment"
+      ],
+      "finding": "The complete child environment is constructed from exactly home, rust_bin, cargo_home, hia_toolchain_root, hia_compiler. CARGO_TARGET_DIR and TMPDIR are derived beneath the current product output. Arbitrary target or cache settings cannot be supplied through this interface.",
+      "settings_keys": [
+        "home",
+        "rust_bin",
+        "cargo_home",
+        "hia_toolchain_root",
+        "hia_compiler"
+      ],
+      "cargo_incremental": "0",
+      "cargo_build_jobs": "2",
+      "cargo_net_offline": "true"
+    },
+    {
+      "functions": [
+        "qualify.cargo_environment",
+        "qualify.execute_mode"
+      ],
+      "finding": "Every artifact-producing Cargo action receives a separate target namespace per profile; ordinary, unit, integration and clippy have eight distinct namespaces. There is no seed-copy or cross-run cache admission operation between fresh output creation and these builds.",
+      "roles": [
+        "ordinary",
+        "unit",
+        "integration",
+        "clippy"
+      ],
+      "profiles": [
+        "default",
+        "selected"
+      ]
+    },
+    {
+      "functions": [
+        "prepare_phase.environment"
+      ],
+      "finding": "The fixed phase environment explicitly refuses ambient RUSTC_WRAPPER, RUSTFLAGS and CARGO_ENCODED_RUSTFLAGS overrides. A wrapper injection is outside the admitted request."
+    },
+    {
+      "functions": [
+        "qualification_common.artifact_event",
+        "qualify.initialization_build_binding",
+        "qualify.build_binding",
+        "qualify.qualify"
+      ],
+      "finding": "Artifacts, build-script OUT_DIR and native archive link-search paths must resolve within the current dedicated target directory. Final checks reread actual and copied ELF bytes, build-script stdout and source-bound native archive bytes. Pointing at retained R9/R10 target output would violate these path and interval requirements."
+    },
+    {
+      "functions": [
+        "qualification_controller.execution_plan",
+        "prepare_phase.node_command"
+      ],
+      "finding": "The fixed execution plan records the exact Cargo environments/argv, full44 count, two profiles, 6 ELF roles, original five tests per profile and eight CLI invocations. No shortened suffix or replayed successful receipt is admitted."
+    }
+  ],
+  "actual_target_namespaces": [
+    {
+      "profile": "default",
+      "action": "clippy",
+      "target": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r10/targets/default/clippy"
+    },
+    {
+      "profile": "default",
+      "action": "integration-build",
+      "target": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r10/targets/default/integration"
+    },
+    {
+      "profile": "default",
+      "action": "ordinary-build",
+      "target": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r10/targets/default/ordinary"
+    },
+    {
+      "profile": "default",
+      "action": "unit-build",
+      "target": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r10/targets/default/unit"
+    },
+    {
+      "profile": "selected",
+      "action": "clippy",
+      "target": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r10/targets/selected/clippy"
+    },
+    {
+      "profile": "selected",
+      "action": "integration-build",
+      "target": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r10/targets/selected/integration"
+    },
+    {
+      "profile": "selected",
+      "action": "ordinary-build",
+      "target": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r10/targets/selected/ordinary"
+    },
+    {
+      "profile": "selected",
+      "action": "unit-build",
+      "target": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r10/targets/selected/unit"
+    }
+  ],
+  "existing_download_cache": {
+    "path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+    "already_shared_by_original_profiles": true,
+    "compiled_target_cache_reuse_claimed": false
+  },
+  "qualification_of_conclusion": "This assessment identifies the absence of an admitted cross-run compiled-cache interface in the fixed controls. Cargo compiler-artifact freshness is not itself rejected by the artifact parser; that fact does not authorize inserting old target files or modifying Cargo configuration outside the prepared plan.",
+  "continuation_requirements": {
+    "full44_every_run": true,
+    "original_argv_env_cwd_deadlines_resources_retained": true,
+    "source_native_index_protected_guards_retained": true,
+    "all_6_elf_8_cli_and_original5_tests_per_profile_retained": true,
+    "resume_partial_as_pass": false,
+    "new_compiled_cache_feature_requires_versioned_reviewed_source_and_rebound_source_contract": true
+  },
+  "performed": {
+    "source_only_contract_review": true,
+    "independent_source_readmission": true,
+    "product_run": false,
+    "native_emission": false,
+    "compiler_cache_copy": false,
+    "cargo_configuration_write": false,
+    "source_or_index_write": false,
+    "old_evidence_modified": false,
+    "r11_launched": false,
+    "worker_r4_launched": false,
+    "runtime_policy_modified": false,
+    "signals_sent": false
+  },
+  "research_targets": []
+}

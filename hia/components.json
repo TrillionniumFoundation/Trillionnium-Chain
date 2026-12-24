@@ -45817,7 +45817,11 @@
         ],
         "source": "platform/node_init_cleanup_v1/step.hepta"
       }
-    ]
+    ],
+    "platform/node_init_marker_validation_v1/validate.hepta": [],
+    "platform/node_init_path_validation_v1/validate.hepta": [],
+    "platform/node_init_guard_validation_v1/validate.hepta": [],
+    "platform/node_init_schema_validation_v1/validate.hepta": []
   },
   "schema": "trnm.hia.component-includes.v1"
 }

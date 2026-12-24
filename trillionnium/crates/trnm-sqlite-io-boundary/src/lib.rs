@@ -20,7 +20,15 @@ pub mod node_directory_sync;
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
 pub mod node_init_cleanup;
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_init_guard_validation;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
 pub mod node_init_io;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_init_marker_validation;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_init_path_validation;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_init_schema_validation;
 
 mod ledger;
 #[cfg(target_os = "linux")]

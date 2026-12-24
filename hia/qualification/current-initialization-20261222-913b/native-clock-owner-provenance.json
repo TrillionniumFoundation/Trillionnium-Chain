@@ -1,0 +1,738 @@
+{
+  "all_four_owner_outputs_equal": true,
+  "all_inputs_unchanged": true,
+  "all_other_owner_report_fields_equal": true,
+  "archive": {
+    "bytes": 8992,
+    "sha256": "db6018ba7491f6fe02496a3c04e1f26b895f5d97b97de42ac6d75f70b0a03704"
+  },
+  "archive_hex": {
+    "bytes": 18172,
+    "sha256": "442bbe25473e7316615a67fb362e8af30e8dabc28c6d0eb9d3bc3edeb582a085"
+  },
+  "both_complete_static_objects_equal": true,
+  "compiler_executed": false,
+  "complete_owner_outputs": {
+    "adapter.o": {
+      "bytes": 1368,
+      "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f"
+    },
+    "conversion-renamed.o": {
+      "bytes": 7304,
+      "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af"
+    },
+    "owned.map": {
+      "bytes": 50,
+      "sha256": "8177bfeb15699829f014449110b8e70e3e5db13994f4583b674e4f116010613b"
+    },
+    "owner.so": {
+      "bytes": 18040,
+      "sha256": "fcff3bffa852e35ba3418650649b25c09cacea2bde48e79ed90b771724284797"
+    }
+  },
+  "complete_static_archive_and_hex_equal": true,
+  "complete_static_objects": {
+    "adapter.o": {
+      "bytes": 1368,
+      "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f"
+    },
+    "conversion-renamed.o": {
+      "bytes": 7304,
+      "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af"
+    }
+  },
+  "fresh_binding_equals_retained": false,
+  "fresh_directory": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock",
+  "fresh_metadata_only_differences": [
+    "worker_clock_source.json:owner_build",
+    "worker_clock_binding.rs:MANIFEST_SHA256"
+  ],
+  "fresh_owner_report": {
+    "frame": [
+      2050,
+      9719584,
+      33152,
+      1,
+      1000,
+      1000,
+      23658,
+      1798073366769983217,
+      1798073366769983217
+    ],
+    "identity": {
+      "bytes": 23658,
+      "sha256": "507f088d1965f049915a2cb5461a56f470fec757a19a41522177c0a2daa254d9"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/owner/build.json",
+    "physical_mode": 384
+  },
+  "fresh_publications": {
+    "worker_clock_binding.rs": {
+      "frame": [
+        2050,
+        9719642,
+        33152,
+        1,
+        1000,
+        1000,
+        12923,
+        1798073366893690510,
+        1798073366893690510
+      ],
+      "identity": {
+        "bytes": 12923,
+        "sha256": "68c8481acbbd30d2ca4d2c989f9336c7d9f82887524d3b5e5100d27d10f42ad9"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/worker_clock_binding.rs",
+      "physical_mode": 384
+    },
+    "worker_clock_selfhost.hex": {
+      "frame": [
+        2050,
+        9719631,
+        33152,
+        1,
+        1000,
+        1000,
+        18172,
+        1798073366805239566,
+        1798073366805239566
+      ],
+      "identity": {
+        "bytes": 18172,
+        "sha256": "442bbe25473e7316615a67fb362e8af30e8dabc28c6d0eb9d3bc3edeb582a085"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/worker_clock_selfhost.hex",
+      "physical_mode": 384
+    },
+    "worker_clock_source.json": {
+      "frame": [
+        2050,
+        9719641,
+        33152,
+        1,
+        1000,
+        1000,
+        17819,
+        1798073366892465256,
+        1798073366892465256
+      ],
+      "identity": {
+        "bytes": 17819,
+        "sha256": "e94a17edd81197e7e6a2d3db9f892f7cdeff0dd97d06a96edd8580371674ec4c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/worker_clock_source.json",
+      "physical_mode": 384
+    }
+  },
+  "fresh_source_map_exactly_equals_retained": true,
+  "fresh_source_metadata_equals_retained": false,
+  "inputs": {
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/adapter.o": {
+      "frame": [
+        2050,
+        5670395,
+        33152,
+        1,
+        1000,
+        1000,
+        1368,
+        1798043908201939154,
+        1798043908201939154
+      ],
+      "identity": {
+        "bytes": 1368,
+        "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/adapter.o",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/conversion-renamed.o": {
+      "frame": [
+        2050,
+        5670396,
+        33152,
+        1,
+        1000,
+        1000,
+        7304,
+        1798043908202224355,
+        1798043908202224355
+      ],
+      "identity": {
+        "bytes": 7304,
+        "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/conversion-renamed.o",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/libtrnm_worker_clock_hia.a": {
+      "frame": [
+        2050,
+        5670397,
+        33152,
+        1,
+        1000,
+        1000,
+        8992,
+        1798043908222992629,
+        1798043908222992629
+      ],
+      "identity": {
+        "bytes": 8992,
+        "sha256": "db6018ba7491f6fe02496a3c04e1f26b895f5d97b97de42ac6d75f70b0a03704"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/libtrnm_worker_clock_hia.a",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/owner/adapter.o": {
+      "frame": [
+        2050,
+        5818196,
+        33152,
+        1,
+        1000,
+        1000,
+        1368,
+        1798043907870596001,
+        1798043907870596001
+      ],
+      "identity": {
+        "bytes": 1368,
+        "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/owner/adapter.o",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/owner/build.json": {
+      "frame": [
+        2050,
+        5818209,
+        33152,
+        1,
+        1000,
+        1000,
+        23630,
+        1798043908201161427,
+        1798043908201161427
+      ],
+      "identity": {
+        "bytes": 23630,
+        "sha256": "8bbef641eb971fca8382d6a64b352f582966d7b2a51bec723b5975b380903457"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/owner/build.json",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/owner/conversion-renamed.o": {
+      "frame": [
+        2050,
+        5818187,
+        33152,
+        1,
+        1000,
+        1000,
+        7304,
+        1798043907504838590,
+        1798043907504838590
+      ],
+      "identity": {
+        "bytes": 7304,
+        "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/owner/conversion-renamed.o",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/owner/owned.map": {
+      "frame": [
+        2050,
+        5818202,
+        33188,
+        1,
+        1000,
+        1000,
+        50,
+        1798015443097365403,
+        1798043908110996070
+      ],
+      "identity": {
+        "bytes": 50,
+        "sha256": "8177bfeb15699829f014449110b8e70e3e5db13994f4583b674e4f116010613b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/owner/owned.map",
+      "physical_mode": 420
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/owner/owner.so": {
+      "frame": [
+        2050,
+        5818203,
+        33216,
+        1,
+        1000,
+        1000,
+        18040,
+        1798043908128995517,
+        1798043908129774249
+      ],
+      "identity": {
+        "bytes": 18040,
+        "sha256": "fcff3bffa852e35ba3418650649b25c09cacea2bde48e79ed90b771724284797"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/owner/owner.so",
+      "physical_mode": 448
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/worker_clock_binding.rs": {
+      "frame": [
+        2050,
+        5670411,
+        33152,
+        1,
+        1000,
+        1000,
+        12923,
+        1798043908319297353,
+        1798043908319297353
+      ],
+      "identity": {
+        "bytes": 12923,
+        "sha256": "9b3ed0dd560263a317b7893fd5347847285790fca132ef12f72b6bdc6d541854"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/worker_clock_binding.rs",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/worker_clock_selfhost.hex": {
+      "frame": [
+        2050,
+        5670407,
+        33152,
+        1,
+        1000,
+        1000,
+        18172,
+        1798043908230313455,
+        1798043908230313455
+      ],
+      "identity": {
+        "bytes": 18172,
+        "sha256": "442bbe25473e7316615a67fb362e8af30e8dabc28c6d0eb9d3bc3edeb582a085"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/worker_clock_selfhost.hex",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/worker_clock_source.json": {
+      "frame": [
+        2050,
+        5670410,
+        33152,
+        1,
+        1000,
+        1000,
+        17819,
+        1798043908318783888,
+        1798043908318783888
+      ],
+      "identity": {
+        "bytes": 17819,
+        "sha256": "a7d92ed29c5494a68f433aaa13e9c71fd8721c4eca2309ef854ee451f6956f87"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/worker_clock_source.json",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/adapter.o": {
+      "frame": [
+        2050,
+        9719585,
+        33152,
+        1,
+        1000,
+        1000,
+        1368,
+        1798073366770904503,
+        1798073366770904503
+      ],
+      "identity": {
+        "bytes": 1368,
+        "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/adapter.o",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/conversion-renamed.o": {
+      "frame": [
+        2050,
+        9719587,
+        33152,
+        1,
+        1000,
+        1000,
+        7304,
+        1798073366771228643,
+        1798073366771228643
+      ],
+      "identity": {
+        "bytes": 7304,
+        "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/conversion-renamed.o",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/libtrnm_worker_clock_hia.a": {
+      "frame": [
+        2050,
+        9719592,
+        33152,
+        1,
+        1000,
+        1000,
+        8992,
+        1798073366796468394,
+        1798073366796468394
+      ],
+      "identity": {
+        "bytes": 8992,
+        "sha256": "db6018ba7491f6fe02496a3c04e1f26b895f5d97b97de42ac6d75f70b0a03704"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/libtrnm_worker_clock_hia.a",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/owner/adapter.o": {
+      "frame": [
+        2050,
+        9719577,
+        33152,
+        1,
+        1000,
+        1000,
+        1368,
+        1798073366416642416,
+        1798073366416642416
+      ],
+      "identity": {
+        "bytes": 1368,
+        "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/owner/adapter.o",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/owner/build.json": {
+      "frame": [
+        2050,
+        9719584,
+        33152,
+        1,
+        1000,
+        1000,
+        23658,
+        1798073366769983217,
+        1798073366769983217
+      ],
+      "identity": {
+        "bytes": 23658,
+        "sha256": "507f088d1965f049915a2cb5461a56f470fec757a19a41522177c0a2daa254d9"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/owner/build.json",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/owner/conversion-renamed.o": {
+      "frame": [
+        2050,
+        9719567,
+        33152,
+        1,
+        1000,
+        1000,
+        7304,
+        1798073366045865666,
+        1798073366045865666
+      ],
+      "identity": {
+        "bytes": 7304,
+        "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/owner/conversion-renamed.o",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/owner/owned.map": {
+      "frame": [
+        2050,
+        9719576,
+        33188,
+        1,
+        1000,
+        1000,
+        50,
+        1798015443097365403,
+        1798073366661017013
+      ],
+      "identity": {
+        "bytes": 50,
+        "sha256": "8177bfeb15699829f014449110b8e70e3e5db13994f4583b674e4f116010613b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/owner/owned.map",
+      "physical_mode": 420
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/owner/owner.so": {
+      "frame": [
+        2050,
+        9719579,
+        33216,
+        1,
+        1000,
+        1000,
+        18040,
+        1798073366678472252,
+        1798073366679564197
+      ],
+      "identity": {
+        "bytes": 18040,
+        "sha256": "fcff3bffa852e35ba3418650649b25c09cacea2bde48e79ed90b771724284797"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/owner/owner.so",
+      "physical_mode": 448
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/source-after.json": {
+      "frame": [
+        2050,
+        9719640,
+        33152,
+        1,
+        1000,
+        1000,
+        14944,
+        1798073366892149870,
+        1798073366892149870
+      ],
+      "identity": {
+        "bytes": 14944,
+        "sha256": "64d4a76421bcf65c9462ea30c532fe3adf2d2a4c50f18f7c680f50f695e9fc16"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/source-after.json",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/source-before.json": {
+      "frame": [
+        2050,
+        9719145,
+        33152,
+        1,
+        1000,
+        1000,
+        14944,
+        1798073365507448896,
+        1798073365507448896
+      ],
+      "identity": {
+        "bytes": 14944,
+        "sha256": "64d4a76421bcf65c9462ea30c532fe3adf2d2a4c50f18f7c680f50f695e9fc16"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/source-before.json",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/worker_clock_binding.rs": {
+      "frame": [
+        2050,
+        9719642,
+        33152,
+        1,
+        1000,
+        1000,
+        12923,
+        1798073366893690510,
+        1798073366893690510
+      ],
+      "identity": {
+        "bytes": 12923,
+        "sha256": "68c8481acbbd30d2ca4d2c989f9336c7d9f82887524d3b5e5100d27d10f42ad9"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/worker_clock_binding.rs",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/worker_clock_selfhost.hex": {
+      "frame": [
+        2050,
+        9719631,
+        33152,
+        1,
+        1000,
+        1000,
+        18172,
+        1798073366805239566,
+        1798073366805239566
+      ],
+      "identity": {
+        "bytes": 18172,
+        "sha256": "442bbe25473e7316615a67fb362e8af30e8dabc28c6d0eb9d3bc3edeb582a085"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/worker_clock_selfhost.hex",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/worker_clock_source.json": {
+      "frame": [
+        2050,
+        9719641,
+        33152,
+        1,
+        1000,
+        1000,
+        17819,
+        1798073366892465256,
+        1798073366892465256
+      ],
+      "identity": {
+        "bytes": 17819,
+        "sha256": "e94a17edd81197e7e6a2d3db9f892f7cdeff0dd97d06a96edd8580371674ec4c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/clock/worker_clock_source.json",
+      "physical_mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_binding.rs": {
+      "frame": [
+        2050,
+        55886375,
+        33188,
+        1,
+        1000,
+        1000,
+        12923,
+        1798043909350594467,
+        1798043909354957847
+      ],
+      "identity": {
+        "bytes": 12923,
+        "sha256": "9b3ed0dd560263a317b7893fd5347847285790fca132ef12f72b6bdc6d541854"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_binding.rs",
+      "physical_mode": 420
+    },
+    "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_selfhost.hex": {
+      "frame": [
+        2050,
+        7370126,
+        33188,
+        1,
+        1000,
+        1000,
+        18172,
+        1798015443857163384,
+        1798015443857163384
+      ],
+      "identity": {
+        "bytes": 18172,
+        "sha256": "442bbe25473e7316615a67fb362e8af30e8dabc28c6d0eb9d3bc3edeb582a085"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_selfhost.hex",
+      "physical_mode": 420
+    },
+    "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_source.json": {
+      "frame": [
+        2050,
+        55886370,
+        33188,
+        1,
+        1000,
+        1000,
+        17819,
+        1798043909344958154,
+        1798043909348958031
+      ],
+      "identity": {
+        "bytes": 17819,
+        "sha256": "a7d92ed29c5494a68f433aaa13e9c71fd8721c4eca2309ef854ee451f6956f87"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_source.json",
+      "physical_mode": 420
+    }
+  },
+  "native_entry_executed": false,
+  "original_failed_evidence_reclassified": false,
+  "owner_report_complete_byte_inverse_equal": true,
+  "permitted_owner_link_argv_indices": [
+    15,
+    16,
+    17,
+    21
+  ],
+  "product_execution_performed": false,
+  "retained_directory": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock",
+  "retained_owner_report": {
+    "frame": [
+      2050,
+      5818209,
+      33152,
+      1,
+      1000,
+      1000,
+      23630,
+      1798043908201161427,
+      1798043908201161427
+    ],
+    "identity": {
+      "bytes": 23630,
+      "sha256": "8bbef641eb971fca8382d6a64b352f582966d7b2a51bec723b5975b380903457"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/owner/build.json",
+    "physical_mode": 384
+  },
+  "retained_publications": {
+    "worker_clock_binding.rs": {
+      "frame": [
+        2050,
+        55886375,
+        33188,
+        1,
+        1000,
+        1000,
+        12923,
+        1798043909350594467,
+        1798043909354957847
+      ],
+      "identity": {
+        "bytes": 12923,
+        "sha256": "9b3ed0dd560263a317b7893fd5347847285790fca132ef12f72b6bdc6d541854"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_binding.rs",
+      "physical_mode": 420
+    },
+    "worker_clock_selfhost.hex": {
+      "frame": [
+        2050,
+        7370126,
+        33188,
+        1,
+        1000,
+        1000,
+        18172,
+        1798015443857163384,
+        1798015443857163384
+      ],
+      "identity": {
+        "bytes": 18172,
+        "sha256": "442bbe25473e7316615a67fb362e8af30e8dabc28c6d0eb9d3bc3edeb582a085"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_selfhost.hex",
+      "physical_mode": 420
+    },
+    "worker_clock_source.json": {
+      "frame": [
+        2050,
+        55886370,
+        33188,
+        1,
+        1000,
+        1000,
+        17819,
+        1798043909344958154,
+        1798043909348958031
+      ],
+      "identity": {
+        "bytes": 17819,
+        "sha256": "a7d92ed29c5494a68f433aaa13e9c71fd8721c4eca2309ef854ee451f6956f87"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_source.json",
+      "physical_mode": 420
+    }
+  },
+  "retained_published_provenance_preserved": true,
+  "schema": "trnm.remote808.clock-owner-output-path-rebinding.v1",
+  "source_or_publication_written": false,
+  "status": "PASS"
+}

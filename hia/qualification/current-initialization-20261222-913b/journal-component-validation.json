@@ -1,0 +1,180 @@
+{
+  "administrative_state_unchanged": true,
+  "candidate": {
+    "identity": {
+      "bytes": 42158,
+      "sha256": "d21b7835b49726447edbe40295663e40a314fb52ad967ad3f90b1fdf52814c15"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/candidate-r1/trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+  },
+  "captured_sources": {
+    "journal": {
+      "identity": {
+        "bytes": 42158,
+        "sha256": "d21b7835b49726447edbe40295663e40a314fb52ad967ad3f90b1fdf52814c15"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-journal-component-validation-design-r1/validation-r1/sources/worker_journal.rs"
+    },
+    "original_main": {
+      "identity": {
+        "bytes": 78851,
+        "sha256": "047fa77a03660bd33310ccff706a49ded4ad7c66d30d98cd620cecd0e538f27c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-journal-component-validation-design-r1/validation-r1/sources/original_main.rs"
+    },
+    "original_tests": {
+      "identity": {
+        "bytes": 8041,
+        "sha256": "86b07c3cac29974ca2b67116ffb68f6145c1d6c59bf45614eb15c640c4ce8cce"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-journal-component-validation-design-r1/validation-r1/sources/original_tests_journal_security.rs"
+    }
+  },
+  "commands": [
+    {
+      "identity": {
+        "bytes": 2240,
+        "sha256": "6e412c7d19a5081a348fc2fba5fe001a79006d4d50825913122015cde3e7e9b7"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-journal-component-validation-design-r1/validation-r1/commands/00-original-dev-preflight/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 2205,
+        "sha256": "c13f6c0eac8af1f96849dbeb6c27cfaaa7657a3a44872600d4a0c1e99ccd844a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-journal-component-validation-design-r1/validation-r1/commands/01-rustc-version/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 4010,
+        "sha256": "3bb0ac091c640d2d94307d371afe6299c28d536ae545a36cdeb928ebeff6d0cd"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-journal-component-validation-design-r1/validation-r1/commands/02-compile/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 2251,
+        "sha256": "ea71ff34864b476e8b4e5e308b4f893b3b1ed719a251be719447cd1d7d32627b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-journal-component-validation-design-r1/validation-r1/commands/03-list/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 2292,
+        "sha256": "50e3b2a3a80b52a17c67ef259c1cf674d1edee2eaed66f760f7d38b984132eff"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-journal-component-validation-design-r1/validation-r1/commands/04-run-once/command.json"
+    }
+  ],
+  "component_executable": {
+    "identity": {
+      "bytes": 7749160,
+      "sha256": "24863f424b5041c2d75ee4ec9adce31f7e40e05fe940fa94df63dece8bfb1d49"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-worker-journal-component-validation-design-r1/validation-r1/journal-component-tests",
+    "physical_mode": 448
+  },
+  "component_only": true,
+  "default_dependency_binding": {
+    "identity": {
+      "bytes": 81826,
+      "sha256": "d3b0132e556c4ee5d1ce82fecb24e942abb90373668a5fd5abbcd3660bab2c3e"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-worker-journal-component-validation-design-r1/actual-default-dependencies.json"
+  },
+  "existing_default_dependencies_unchanged": true,
+  "expected_roster": [
+    "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen",
+    "worker_journal::task_identity_directory_sync_tests::later_identity_finishes_while_prior_directory_sync_is_pending",
+    "worker_journal::task_identity_directory_sync_tests::prior_directory_sync_error_propagates_after_later_success",
+    "worker_journal::task_identity_directory_sync_tests::rename_error_keeps_the_original_target_and_releases_the_guard",
+    "worker_journal::task_identity_optimistic_commit_tests::blocked_data_sync_allows_a_later_commit_and_recomputes_the_stale_identity",
+    "worker_journal::task_identity_optimistic_commit_tests::directory_sync_error_retains_the_published_target_and_releases_ownership",
+    "worker_journal::task_identity_optimistic_commit_tests::failed_data_sync_leaves_absent_or_existing_state_unchanged",
+    "worker_journal::task_identity_optimistic_commit_tests::one_wait_budget_spans_acquisitions_rechecks_and_every_conflict_retry",
+    "worker_journal::task_identity_optimistic_commit_tests::prepublication_cleanup_does_not_unlink_a_replacement_temporary",
+    "worker_journal::task_identity_optimistic_commit_tests::replaced_snapshot_lock_inode_is_refused_before_publication",
+    "worker_journal::task_identity_optimistic_commit_tests::state_recheck_requires_exact_bytes_and_the_original_inode"
+  ],
+  "finished_unix_ns": 1798042869568610133,
+  "full_worker_qualification": false,
+  "harness": {
+    "identity": {
+      "bytes": 1351,
+      "sha256": "24fc45593b62ba6f3f7dc55c4858780b522ae15f2fb39e071c174be9c78e90e1"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-worker-journal-component-validation-design-r1/validation-r1/sources/component.rs"
+  },
+  "listed_roster": [
+    "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen",
+    "worker_journal::task_identity_directory_sync_tests::later_identity_finishes_while_prior_directory_sync_is_pending",
+    "worker_journal::task_identity_directory_sync_tests::prior_directory_sync_error_propagates_after_later_success",
+    "worker_journal::task_identity_directory_sync_tests::rename_error_keeps_the_original_target_and_releases_the_guard",
+    "worker_journal::task_identity_optimistic_commit_tests::blocked_data_sync_allows_a_later_commit_and_recomputes_the_stale_identity",
+    "worker_journal::task_identity_optimistic_commit_tests::directory_sync_error_retains_the_published_target_and_releases_ownership",
+    "worker_journal::task_identity_optimistic_commit_tests::failed_data_sync_leaves_absent_or_existing_state_unchanged",
+    "worker_journal::task_identity_optimistic_commit_tests::one_wait_budget_spans_acquisitions_rechecks_and_every_conflict_retry",
+    "worker_journal::task_identity_optimistic_commit_tests::prepublication_cleanup_does_not_unlink_a_replacement_temporary",
+    "worker_journal::task_identity_optimistic_commit_tests::replaced_snapshot_lock_inode_is_refused_before_publication",
+    "worker_journal::task_identity_optimistic_commit_tests::state_recheck_requires_exact_bytes_and_the_original_inode"
+  ],
+  "new_dependencies_fetched": false,
+  "node_or_cargo_executed": false,
+  "original_case_modified": false,
+  "original_deadlines_modified": false,
+  "original_source_slices": {
+    "WorkerState": {
+      "end": 3320,
+      "identity": {
+        "bytes": 87,
+        "sha256": "9c465d99f799ccb44fe159e620d4ce7eefbcfa90afd4cd59ddc58e34dd0de776"
+      },
+      "start": 3233
+    },
+    "case": {
+      "end": 7156,
+      "identity": {
+        "bytes": 883,
+        "sha256": "818dd15ba1eaffbca33b8dc5d57e3e0f6cbdcb487d5aa00bcbd7fef7bf1eaada"
+      },
+      "start": 6273
+    },
+    "next_task_id": {
+      "end": 7186,
+      "identity": {
+        "bytes": 100,
+        "sha256": "e742ba0c7b6e81d87d6255ac44ddc7400d270b9353e58069f1dfbb5e9c056950"
+      },
+      "start": 7086
+    }
+  },
+  "passed_roster": [
+    "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen",
+    "worker_journal::task_identity_directory_sync_tests::later_identity_finishes_while_prior_directory_sync_is_pending",
+    "worker_journal::task_identity_directory_sync_tests::prior_directory_sync_error_propagates_after_later_success",
+    "worker_journal::task_identity_directory_sync_tests::rename_error_keeps_the_original_target_and_releases_the_guard",
+    "worker_journal::task_identity_optimistic_commit_tests::blocked_data_sync_allows_a_later_commit_and_recomputes_the_stale_identity",
+    "worker_journal::task_identity_optimistic_commit_tests::directory_sync_error_retains_the_published_target_and_releases_ownership",
+    "worker_journal::task_identity_optimistic_commit_tests::failed_data_sync_leaves_absent_or_existing_state_unchanged",
+    "worker_journal::task_identity_optimistic_commit_tests::one_wait_budget_spans_acquisitions_rechecks_and_every_conflict_retry",
+    "worker_journal::task_identity_optimistic_commit_tests::prepublication_cleanup_does_not_unlink_a_replacement_temporary",
+    "worker_journal::task_identity_optimistic_commit_tests::replaced_snapshot_lock_inode_is_refused_before_publication",
+    "worker_journal::task_identity_optimistic_commit_tests::state_recheck_requires_exact_bytes_and_the_original_inode"
+  ],
+  "protected_worktrees_unchanged": true,
+  "publication_checkpoint": {
+    "identity": {
+      "bytes": 57550,
+      "sha256": "2e940b88c1ce2eeba7f0b480622611d00b5b19300122bde09fa5e845d10f184d"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-repair-checkpoint-r1/result.json"
+  },
+  "schema": "trnm.worker-journal.component-validation.v1",
+  "source_interval_unchanged": true,
+  "started_unix_ns": 1798042856427066638,
+  "status": "PASS",
+  "tests_executed": 11,
+  "tests_execution_started": true,
+  "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222"
+}

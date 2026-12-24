@@ -1,0 +1,664 @@
+{
+  "actual_controller_signal": 15,
+  "authoritative_terminal": {
+    "at_unix_ms": 1798059075590,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": true,
+    "exit_code": -2,
+    "job_id": "1a2a48aed1a-d253-15876",
+    "launch_nonce": "0974cdb2c051c54172f65419fa5629e4",
+    "log_bytes": {
+      "stderr": {
+        "seen": 1412,
+        "stored": 1412
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "cancelled",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "cancellation_origin": "UNKNOWN",
+  "cancellation_requested_by_this_agent": false,
+  "completed_command_count": 31,
+  "completed_commands": [
+    {
+      "label": "before-git-head",
+      "reference": {
+        "identity": {
+          "bytes": 2212,
+          "sha256": "e3b7787f55609f4bb764c89eba59a67a04317946d63452a40ab16c2321a93f73"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/000-before-git-head/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.004314777906984091,
+      "timed_out": false
+    },
+    {
+      "label": "before-git-index",
+      "reference": {
+        "identity": {
+          "bytes": 2214,
+          "sha256": "ba469b143387b641f08f1eb3420b1c574ac91f535760a95120d8d6a99c66bb72"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/001-before-git-index/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.1143529829569161,
+      "timed_out": false
+    },
+    {
+      "label": "before-git-tracked-status",
+      "reference": {
+        "identity": {
+          "bytes": 2260,
+          "sha256": "17a6548256e0530aefa9fef9a3e8b8adf262d19a9521c759d5f0febadf183fe4"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/002-before-git-tracked-status/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.064630760345608,
+      "timed_out": false
+    },
+    {
+      "label": "original-project-preflight",
+      "reference": {
+        "identity": {
+          "bytes": 2223,
+          "sha256": "9e14086755db42e799716f031c2b65b58a435a396c88877cc9e70ffcadaf6393"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/003-original-project-preflight/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.11506029916927218,
+      "timed_out": false
+    },
+    {
+      "label": "rustc-version",
+      "reference": {
+        "identity": {
+          "bytes": 2208,
+          "sha256": "462afff8113054eb6f9fcf9f8f312fbd71a2b7e84ff3e4bc494022fb105654af"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/004-rustc-version/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.032767928671091795,
+      "timed_out": false
+    },
+    {
+      "label": "versioned-binding-regressions",
+      "reference": {
+        "identity": {
+          "bytes": 2354,
+          "sha256": "f7635d4c04219f52f3e1c49207e360a0a159dd237e0771d6c6505e4b9d89c4b1"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/005-versioned-binding-regressions/command.json"
+      },
+      "returncode": 0,
+      "seconds": 33.80224219104275,
+      "timed_out": false
+    },
+    {
+      "label": "default-metadata",
+      "reference": {
+        "identity": {
+          "bytes": 2464,
+          "sha256": "2f8278a89056ed1bca6b45d5a696bbcf67cd7cee838a80ba7297e1854e56a826"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/006-default-metadata/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.5659519848413765,
+      "timed_out": false
+    },
+    {
+      "label": "default-ordinary-build",
+      "reference": {
+        "identity": {
+          "bytes": 2514,
+          "sha256": "524504d05c8f4be1e2ed49d4959caaca13deef4458593e427b1161a6061efd45"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/007-default-ordinary-build/command.json"
+      },
+      "returncode": 0,
+      "seconds": 102.13619808387011,
+      "timed_out": false
+    },
+    {
+      "label": "default-unit-build",
+      "reference": {
+        "identity": {
+          "bytes": 2491,
+          "sha256": "b3e4cf8cdf2cade31c7038619eb01335158aef49de629936ab3983d6f592e892"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/008-default-unit-build/command.json"
+      },
+      "returncode": 0,
+      "seconds": 581.7203013179824,
+      "timed_out": false
+    },
+    {
+      "label": "default-integration-build",
+      "reference": {
+        "identity": {
+          "bytes": 2539,
+          "sha256": "216860f83c0ef65a49a88a72e87ead5427e1b74cb86ffecceec9e96061bbb88b"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/009-default-integration-build/command.json"
+      },
+      "returncode": 0,
+      "seconds": 283.4792144051753,
+      "timed_out": false
+    },
+    {
+      "label": "default-unit-roster",
+      "reference": {
+        "identity": {
+          "bytes": 2276,
+          "sha256": "384ef0d552ceb8e490d2112075c82661ebd610cbdef9ae1b304d9687c7bc0723"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/010-default-unit-roster/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.008366267196834087,
+      "timed_out": false
+    },
+    {
+      "label": "default-ignored-child-roster",
+      "reference": {
+        "identity": {
+          "bytes": 2374,
+          "sha256": "2a4f52811b818ca39b037463c8ed25d1abab48c623c02fae40efbeb946f7b863"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/011-default-ignored-child-roster/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.008223016280680895,
+      "timed_out": false
+    },
+    {
+      "label": "default-integration-roster",
+      "reference": {
+        "identity": {
+          "bytes": 2355,
+          "sha256": "70e1d4c6a9aa0b08db1d14c45039cbdb3860967a28d15e42f0596fcf54aae2d9"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/012-default-integration-roster/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.004108646884560585,
+      "timed_out": false
+    },
+    {
+      "label": "default-unit-test-0",
+      "reference": {
+        "identity": {
+          "bytes": 2382,
+          "sha256": "08e5dd988025b3ba7dcf2e661807e2ad6a9f6d9cd64b73149a78a12d4ba8db8c"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/013-default-unit-test-0/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.008129734080284834,
+      "timed_out": false
+    },
+    {
+      "label": "default-unit-test-1",
+      "reference": {
+        "identity": {
+          "bytes": 2370,
+          "sha256": "43caad58be7be65ce9b35e8c3337ec84f0588ed23191791fe3f03a7ba89c2669"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/014-default-unit-test-1/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.9667365620844066,
+      "timed_out": false
+    },
+    {
+      "label": "default-unit-test-2",
+      "reference": {
+        "identity": {
+          "bytes": 2379,
+          "sha256": "1cfa2ad3fba166a16f635f8dc062987b9c23b5fa8092ca1c5d039f41a15bb11e"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/015-default-unit-test-2/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.9673694120720029,
+      "timed_out": false
+    },
+    {
+      "label": "default-unit-test-3",
+      "reference": {
+        "identity": {
+          "bytes": 2392,
+          "sha256": "b0d2d59e093ee9d242689d50359bbf9b475204ce222dc1f8ef2d93070773bc5d"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/016-default-unit-test-3/command.json"
+      },
+      "returncode": 0,
+      "seconds": 1.4190130471251905,
+      "timed_out": false
+    },
+    {
+      "label": "default-initialization-process-cuts",
+      "reference": {
+        "identity": {
+          "bytes": 2410,
+          "sha256": "b7d16756eb9352ccc65e093d7abc63c67fe356d8e961be8c3e5dc44873722d70"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/017-default-initialization-process-cuts/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.4159023039974272,
+      "timed_out": false
+    },
+    {
+      "label": "default-strict-clippy",
+      "reference": {
+        "identity": {
+          "bytes": 2591,
+          "sha256": "e5755acf89520260babaa3618c84f2a2bf72116e348dae6d1d0c133ec09baccc"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/018-default-strict-clippy/command.json"
+      },
+      "returncode": 0,
+      "seconds": 77.33082677982748,
+      "timed_out": false
+    },
+    {
+      "label": "selected-metadata",
+      "reference": {
+        "identity": {
+          "bytes": 2578,
+          "sha256": "b99bdd94348b1829b863f19c62ef14fdcdeb26f679368cfa0e425608e296fa8b"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/019-selected-metadata/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.41584729263558984,
+      "timed_out": false
+    },
+    {
+      "label": "selected-ordinary-build",
+      "reference": {
+        "identity": {
+          "bytes": 2613,
+          "sha256": "ac24b78ff0c99a618be14d71bff77a3b67d1be4ad2138328744a567c76ef62f3"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/020-selected-ordinary-build/command.json"
+      },
+      "returncode": 0,
+      "seconds": 107.95121231907979,
+      "timed_out": false
+    },
+    {
+      "label": "selected-unit-build",
+      "reference": {
+        "identity": {
+          "bytes": 2590,
+          "sha256": "50af01d11683bc3d99fa2823bd03f4183ead4589463b121b97950ccfaf395f3e"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/021-selected-unit-build/command.json"
+      },
+      "returncode": 0,
+      "seconds": 587.7804085849784,
+      "timed_out": false
+    },
+    {
+      "label": "selected-integration-build",
+      "reference": {
+        "identity": {
+          "bytes": 2639,
+          "sha256": "ff90967f403d51766f5216dc7e0bb90fc7c4e1096b90a485633a233f3dee93a4"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/022-selected-integration-build/command.json"
+      },
+      "returncode": 0,
+      "seconds": 288.09662242699414,
+      "timed_out": false
+    },
+    {
+      "label": "selected-unit-roster",
+      "reference": {
+        "identity": {
+          "bytes": 2325,
+          "sha256": "95acbea3abeccecd68d9e77531c7e4180d5a98bc2b788bca37ea7ff5f60a9bb2"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/023-selected-unit-roster/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.0652475031092763,
+      "timed_out": false
+    },
+    {
+      "label": "selected-ignored-child-roster",
+      "reference": {
+        "identity": {
+          "bytes": 2425,
+          "sha256": "1407f9ba012e94f1d49445a7d96a9b8a61f4f71df4e312545dec8fcc40e152e4"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/024-selected-ignored-child-roster/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.008453228045254946,
+      "timed_out": false
+    },
+    {
+      "label": "selected-integration-roster",
+      "reference": {
+        "identity": {
+          "bytes": 2406,
+          "sha256": "4414e89b25a965d95eaacca6831b04dd986bf11d8df3d3cd1b33e8c079a34729"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/025-selected-integration-roster/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.003986966330558062,
+      "timed_out": false
+    },
+    {
+      "label": "selected-unit-test-0",
+      "reference": {
+        "identity": {
+          "bytes": 2431,
+          "sha256": "905b6734dcac2b9ae9ee143f627f50c6d49a23e07bfaaaa7dda03db045c1ced9"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/026-selected-unit-test-0/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.0322838188149035,
+      "timed_out": false
+    },
+    {
+      "label": "selected-unit-test-1",
+      "reference": {
+        "identity": {
+          "bytes": 2421,
+          "sha256": "f816c886b075b4c8b949221aef8904254b0e4dab46e10dc2142631fa45630a64"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/027-selected-unit-test-1/command.json"
+      },
+      "returncode": 0,
+      "seconds": 1.3182183247990906,
+      "timed_out": false
+    },
+    {
+      "label": "selected-unit-test-2",
+      "reference": {
+        "identity": {
+          "bytes": 2430,
+          "sha256": "df82ac3a15d0ebb79209f58cbdb810b274740ee1867b2a171bc03a4d74476e59"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/028-selected-unit-test-2/command.json"
+      },
+      "returncode": 0,
+      "seconds": 1.4687035428360105,
+      "timed_out": false
+    },
+    {
+      "label": "selected-unit-test-3",
+      "reference": {
+        "identity": {
+          "bytes": 2443,
+          "sha256": "5b8e6d9ffcc58046351722d37eeff816ead214cbe000c655320039b0d0cf1cce"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/029-selected-unit-test-3/command.json"
+      },
+      "returncode": 0,
+      "seconds": 2.1207596557214856,
+      "timed_out": false
+    },
+    {
+      "label": "selected-initialization-process-cuts",
+      "reference": {
+        "identity": {
+          "bytes": 2460,
+          "sha256": "e9953f4c2483640a491504197b20b1133cd86c8b906ec028fd9e572d44adaf36"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/030-selected-initialization-process-cuts/command.json"
+      },
+      "returncode": 0,
+      "seconds": 0.515836067032069,
+      "timed_out": false
+    }
+  ],
+  "current_source_revalidation_performed_by_this_observer": false,
+  "executing_control": {
+    "identity": {
+      "bytes": 7688,
+      "sha256": "360d5f606a091aa3b59e0d64f5005f37e69ca0f11e1f7fc8156b67248f0d019f"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r8-cancellation-observation-r1/controls/observe.py"
+  },
+  "final_source_manifest": {
+    "identity": {
+      "bytes": 3219780,
+      "sha256": "9c156d24bbbb6244b0e51be48d4e3be3d108ce6be30496b815de63e2b660df10"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/source-manifest.json"
+  },
+  "git_or_current_worktree_write_performed": false,
+  "inner_qualification_result": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/result.json",
+    "state": "ABSENT"
+  },
+  "job_id": "1a2a48aed1a-d253-15876",
+  "launch_nonce": "0974cdb2c051c54172f65419fa5629e4",
+  "observations": [
+    {
+      "argv": [
+        "/usr/bin/systemctl",
+        "--user",
+        "show",
+        "hepta-runtime-job-1a2a48aed1a-d253-15876",
+        "--no-pager",
+        "--property=LoadState,ActiveState,SubState,MainPID,ControlGroup,KillMode,ExecMainCode,ExecMainStatus,Result,InvocationID,Description"
+      ],
+      "exact_job_cgroup_members": [],
+      "observed_unix_ns": 1798059455295461218,
+      "other_process_arguments_read": false,
+      "returncode": 0,
+      "same_uid_cgroup_unreadable": [],
+      "sample": 0,
+      "state": {
+        "ActiveState": "inactive",
+        "ControlGroup": "",
+        "Description": "hepta-runtime-job-1a2a48aed1a-d253-15876.service",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "InvocationID": "",
+        "KillMode": "control-group",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "Result": "success",
+        "SubState": "dead"
+      },
+      "stderr": "",
+      "stdout": "MainPID=0\nResult=success\nExecMainCode=0\nExecMainStatus=0\nControlGroup=\nKillMode=control-group\nDescription=hepta-runtime-job-1a2a48aed1a-d253-15876.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\nInvocationID=\n",
+      "vanished_during_scan": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/systemctl",
+        "--user",
+        "show",
+        "hepta-runtime-job-1a2a48aed1a-d253-15876",
+        "--no-pager",
+        "--property=LoadState,ActiveState,SubState,MainPID,ControlGroup,KillMode,ExecMainCode,ExecMainStatus,Result,InvocationID,Description"
+      ],
+      "exact_job_cgroup_members": [],
+      "observed_unix_ns": 1798059455560395504,
+      "other_process_arguments_read": false,
+      "returncode": 0,
+      "same_uid_cgroup_unreadable": [],
+      "sample": 1,
+      "state": {
+        "ActiveState": "inactive",
+        "ControlGroup": "",
+        "Description": "hepta-runtime-job-1a2a48aed1a-d253-15876.service",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "InvocationID": "",
+        "KillMode": "control-group",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "Result": "success",
+        "SubState": "dead"
+      },
+      "stderr": "",
+      "stdout": "MainPID=0\nResult=success\nExecMainCode=0\nExecMainStatus=0\nControlGroup=\nKillMode=control-group\nDescription=hepta-runtime-job-1a2a48aed1a-d253-15876.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\nInvocationID=\n",
+      "vanished_during_scan": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/systemctl",
+        "--user",
+        "show",
+        "hepta-runtime-job-1a2a48aed1a-d253-15876",
+        "--no-pager",
+        "--property=LoadState,ActiveState,SubState,MainPID,ControlGroup,KillMode,ExecMainCode,ExecMainStatus,Result,InvocationID,Description"
+      ],
+      "exact_job_cgroup_members": [],
+      "observed_unix_ns": 1798059455835308207,
+      "other_process_arguments_read": false,
+      "returncode": 0,
+      "same_uid_cgroup_unreadable": [],
+      "sample": 2,
+      "state": {
+        "ActiveState": "inactive",
+        "ControlGroup": "",
+        "Description": "hepta-runtime-job-1a2a48aed1a-d253-15876.service",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "InvocationID": "",
+        "KillMode": "control-group",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "Result": "success",
+        "SubState": "dead"
+      },
+      "stderr": "",
+      "stdout": "MainPID=0\nResult=success\nExecMainCode=0\nExecMainStatus=0\nControlGroup=\nKillMode=control-group\nDescription=hepta-runtime-job-1a2a48aed1a-d253-15876.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\nInvocationID=\n",
+      "vanished_during_scan": 0
+    }
+  ],
+  "original_input_interval_unchanged": true,
+  "outer_error": {
+    "message": "Serial controller received signal 15",
+    "type": "KeyboardInterrupt"
+  },
+  "outer_execution_result": {
+    "identity": {
+      "bytes": 2729,
+      "sha256": "7c4339f0780c05f6255049bb79187c736849674e104cb6105b7e412c18d4a29b"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-execute-node-r8/result.json"
+  },
+  "partial_command_directories": [
+    {
+      "command_report_absent": true,
+      "directory": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/031-selected-strict-clippy",
+      "streams": {
+        "stderr": {
+          "identity": {
+            "bytes": 3817,
+            "sha256": "6d3e99bf45fe406bd3785778ed48078efec9ebc6c62f3c8e209f8c0a32a73339"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/031-selected-strict-clippy/stderr.raw"
+        },
+        "stdout": {
+          "identity": {
+            "bytes": 115659,
+            "sha256": "7989219b1832684ac74203e6d00423f7ded0e2dbb3fac033a5dee2c37d6f7ef0"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r8/commands/031-selected-strict-clippy/stdout.raw"
+        }
+      }
+    }
+  ],
+  "product_or_native_execution_performed_by_this_observer": false,
+  "product_pass_claimed": false,
+  "quiescent": true,
+  "repository_interval_recorded_by_original_controller": true,
+  "retained_originals": {
+    "outer_failure": {
+      "identity": {
+        "bytes": 980,
+        "sha256": "0b871e492c577ecbb1d09dae64b1ea3343f5dbbef116b625605870a99a947e03"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r8-cancellation-observation-r1/retained/execute-node-failure.txt"
+    },
+    "outer_result": {
+      "identity": {
+        "bytes": 2729,
+        "sha256": "7c4339f0780c05f6255049bb79187c736849674e104cb6105b7e412c18d4a29b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r8-cancellation-observation-r1/retained/execute-node-result.json"
+    }
+  },
+  "runtime_originals": {
+    "node-r8-launch": {
+      "identity": {
+        "bytes": 1762,
+        "sha256": "07997534f7ed66b48a5f79378493eb4ac554a37ccbda398f0213b83768bbd334"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r8-cancellation-observation-r1/runtime/node-r8-launch.json"
+    },
+    "node-r8-tail-command-and-template-read": {
+      "identity": {
+        "bytes": 39367,
+        "sha256": "58263caadc81305dd18975baf78251fbda02efc5668af4bc3ac14f3c7451be1a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r8-cancellation-observation-r1/runtime/node-r8-tail-command-and-template-read.json"
+    },
+    "node-r8-terminal": {
+      "identity": {
+        "bytes": 732,
+        "sha256": "cdecb1db7f1e8d6a0e994ee01ae7962f2b61851c7a3fedc70b4db7adad596b7b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r8-cancellation-observation-r1/runtime/node-r8-terminal.json"
+    },
+    "node-r8-terminal-command-search": {
+      "identity": {
+        "bytes": 2925,
+        "sha256": "bb99da45be5c6e4a764e5d86a21b16fe31936a4888cc4692e5bec45f5639ccfa"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r8-cancellation-observation-r1/runtime/node-r8-terminal-command-search.json"
+    },
+    "node-r8-terminal-read": {
+      "identity": {
+        "bytes": 4602,
+        "sha256": "838412f23fbaeb7ef8abffca6f001b8c175e7643b35240e1471071ab2bee9a8a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r8-cancellation-observation-r1/runtime/node-r8-terminal-read.json"
+    }
+  },
+  "schema": "trnm.remote808.node-cancellation-observation.v1",
+  "signals_sent_by_this_observer": false,
+  "source_interval_recorded_by_original_controller": true,
+  "status": "QUIESCENT_CANCELLED_EXECUTION_RECORDED",
+  "worker_r4_launched": false
+}

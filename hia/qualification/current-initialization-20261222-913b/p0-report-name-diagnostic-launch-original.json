@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import ast,json,hashlib,os,stat,re\nfrom pathlib import Path\nP=\"/home/qian-qi/chain-hia-913b-current-convergence-parent-admission-publication-design-r1/completed-bind-r11-worker-r4-r1/capture-inputs.json\"\nS=\"/home/qian-qi/chain-hia-913b-current-convergence-publication-controls-r1/capture-journal-parent-admission-r6.py\"\ndef read(p,sha=None):\n fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\n try:\n  a=os.fstat(fd);assert stat.S_ISREG(a.st_mode) and a.st_nlink==1\n  data=b\"\"\n  while x:=os.read(fd,65536):data+=x\n  b=os.fstat(fd);assert (a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns,a.st_ctime_ns)==(b.st_dev,b.st_ino,b.st_size,b.st_mtime_ns,b.st_ctime_ns)\n finally:os.close(fd)\n if sha:assert hashlib.sha256(data).hexdigest()==sha\n return data\nraw=read(P,\"5643c8d9a2f24bb764f4a1a2a97bba29c454de1e15c73707e9a07e44d121d8b7\");c=json.loads(raw)\nsrc=read(S,\"1c289ba8bfca4707b17a55a087dcc537ebc7d371c40802332c541b063f85c7b0\")\ntree=ast.parse(src);main=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==\"main\")\nnames=[]\nfor n in ast.walk(main):\n if isinstance(n,ast.Assign) and 1020<=n.lineno<=1074:\n  t=n.targets[0]\n  if isinstance(t,ast.Name) and t.id==\"reports\":names += [ast.literal_eval(k) for k in n.value.keys]\n  if isinstance(t,ast.Subscript) and isinstance(t.value,ast.Name) and t.value.id==\"reports\" and isinstance(t.slice,ast.Constant):names.append(t.slice.value)\nconstants={}\nfor n in tree.body:\n if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id==\"ADMISSION_RETAINED\":constants[n.targets[0].id]=ast.literal_eval(n.value)\nfor group in (\"native\",\"node\",\"worker\"):\n for name in constants[\"ADMISSION_RETAINED\"][group]:names.append(\"pre-admission-\"+group+\"-\"+name+\".json\")\nfor k,suffix in ((\"phase_executions\",\"-execution.json\"),(\"runtime_completion\",\"-runtime.json\"),(\"runtime_launches\",\"-launch.json\")):\n names += [name+suffix for name in c[k]]\nfor name in (\"node\",\"worker\"):names += [name+\"-request.json\",name+\"-prepared.json\"]\nhistory_ref=c[\"retained_history\"];history=json.loads(read(history_ref[\"path\"],history_ref[\"identity\"][\"sha256\"]))\nhistorical=[\"history-\"+x[\"name\"]+\".json\" for x in history[\"references\"]]\nautomatic=set(names)\nadditional=c[\"additional_original_reports\"]\nbad=[{\"name\":n,\"reason\":\"automatic-key\" if n in automatic else \"invalid-name\",\"reference\":v} for n,v in additional.items() if n in automatic or re.fullmatch(r\"[A-Za-z0-9_.-]+[.]json\",n) is None]\nrole={}\nfor origin,ns in ((\"automatic\",names),(\"additional\",additional),(\"history\",historical)):\n for n in ns:role.setdefault(n.removesuffix(\".json\").replace(\"-\",\"_\"),[]).append({\"origin\":origin,\"name\":n})\ndups={r:ns for r,ns in role.items() if len(ns)>1}\nprint(json.dumps({\"schema\":\"trnm.capture-report-key-diagnostic.v1\",\"input\":{\"path\":P,\"identity\":{\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}},\"automatic_count\":len(names),\"additional_count\":len(additional),\"history_count\":len(historical),\"invalid_or_colliding\":bad,\"role_collisions\":dups,\"existing_aliases\":c.get(\"additional_report_filename_aliases\"),\"capture_output_exists\":Path(\"/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-capture-r6-r11-worker-r4\").exists(),\"source_or_index_written\":False},sort_keys=True))\n"
+    ],
+    "created_unix_ms": 1798070055696,
+    "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a553b310-d253-16bad",
+    "idempotency_key": "chain-913b-p0-capture-report-key-diagnostic-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a553b310-d253-16bad",
+    "request_digest": "a76e5c49caedf7ac31381ff73a2da51e51455ff0a18aac13990bc9539354bedf",
+    "request_fingerprint": 12064681923779098540,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a553b310-d253-16bad"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a553b310-d253-16bad"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import ast,importlib.util,json,os,sys\nfrom pathlib import Path\nrefs={\"native\":{\"path\":\"/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/candidate-r1/native_sequence.py\",\"identity\":{\"bytes\":88600,\"sha256\":\"09de35ae05236ab5610fefccdc10da1587876d17ef0e46699650958f7f93af94\"}},\"adapter\":{\"path\":\"/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/candidate-r1/node_source_rebind.py\",\"identity\":{\"bytes\":17348,\"sha256\":\"e66adc2d47fc07ca71e28746c50c0bae58f6f706f076f72da16da8c274bd87a1\"}},\"contract\":{\"path\":\"/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/candidate-r1/eof_source_contract.py\",\"identity\":{\"bytes\":10890,\"sha256\":\"7534730cf0b2490268295ac4fc4447baf493c77e82f76360e825ddd0447e1b34\"}},\"generation\":{\"identity\":{\"bytes\":1130322,\"sha256\":\"018584851a09114ec596ed8aad0ab83882d3d65568793f4164c871f6fc58dcd1\"},\"path\":\"/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-r1/result.json\"}}\nroot=Path(\"/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1\")\nout=root/\"native-inputs-r1\"\nsys.path.insert(0,str(root/\"candidate-r1\"))\nimport eof_source_contract as eof\nq=eof.q\nfor row in (refs[\"native\"],refs[\"adapter\"],refs[\"contract\"]):\n raw=q.fixed(row);ast.parse(raw.decode(),filename=row[\"path\"])\ng,manifest=eof.verify_generation(refs[\"generation\"])\nprevious=q.fixed_json(g[\"pre_eof_native_execution\"])\nold=q.fixed_json(previous[\"configuration\"]);c=dict(old)\nc.update(schema=\"trnm.remote808.eof-source-native-generation-input.v1\",status=\"READY\",\n source_admission=refs[\"generation\"],assembly_result=refs[\"generation\"],eof_source_transition=refs[\"generation\"],\n source_manifest=g[\"source_manifest_after\"],source_transition_control=g[\"controller\"],\n output=\"/home/qian-qi/chain-hia-913b-current-convergence-eof-native-r1\")\ncontrols={}\nfor row in old[\"controls\"]:\n path=row[\"path\"]\n if path.startswith(str(eof.ROOT)+\"/\"):\n  relative=path[len(str(eof.ROOT))+1:]\n  if relative in g[\"source_changes\"]:row={\"path\":path,\"identity\":g[\"source_changes\"][relative][\"after\"][\"identity\"]}\n controls[path]=row\nfor row in (refs[\"native\"],refs[\"adapter\"],refs[\"contract\"],g[\"controller\"]):controls[row[\"path\"]]=row\nc[\"controls\"]=list(controls.values())\nfor row in c[\"controls\"]:q.fixed(row)\nspec=importlib.util.spec_from_file_location(\"_eof_native\",refs[\"native\"][\"path\"])\nn=importlib.util.module_from_spec(spec);spec.loader.exec_module(n)\nm,current=q.source_manifest(c[\"source_manifest\"],eof.ROOT)\nn.readmitted_sources(c,m,current);checkpoint,baseline,frames=n.checkpoint_publications(c,current)\ntransition=n.source_transition(c,checkpoint,m,current)\nq.require(transition==g and set(baseline)==set(n.PUBLICATIONS) and len(baseline)==26,\"New generation native entry differs\")\nq.require(not out.exists() and not Path(c[\"output\"]).exists(),\"Native request/output must be fresh\")\nout.mkdir(mode=0o700)\nref=q.save(out/\"config.json\",c)\nresult=q.save(out/\"result.json\",{\"schema\":\"trnm.remote808.eof-native-input-preparation.v1\",\"status\":\"PASS\",\n \"configuration\":ref,\"source_generation\":refs[\"generation\"],\"source_count\":len(current[\"files\"]),\"publications\":len(baseline),\n \"full_source_interval_verified\":True,\"source_or_publication_written\":False,\"native_or_product_executed\":False,\n \"controls\":refs,\"previous_configuration\":previous[\"configuration\"]})\nprint(json.dumps({\"status\":\"READY\",\"configuration\":ref,\"result\":result,\"executable\":\"/usr/bin/python3.12\",\n \"argv\":[\"-B\",refs[\"native\"][\"path\"],\"--config\",ref[\"path\"],\"--config-sha256\",ref[\"identity\"][\"sha256\"]]},sort_keys=True))\n"
+    ],
+    "created_unix_ms": 1798072631128,
+    "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a57aff58-d253-16f23",
+    "idempotency_key": "chain-913b-p0-eof-native-input-preparation-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a57aff58-d253-16f23",
+    "request_digest": "cf9f884bb120c8e26cdf404b75657a5dd26bb42524fcff5de064697aee213a1c",
+    "request_fingerprint": 14960826345823717602,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a57aff58-d253-16f23"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a57aff58-d253-16f23"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

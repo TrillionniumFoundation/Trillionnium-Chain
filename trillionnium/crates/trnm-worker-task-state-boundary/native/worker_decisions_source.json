@@ -582,8 +582,8 @@
   "self_hosted": true,
   "sources": {
     "hia/components.json": {
-      "bytes": 1100394,
-      "sha256": "8827dcf63d8d2874093a067065c86d87f28db0714dfcd55e983b8d7d04e2035b"
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
     },
     "hia/platform/worker_decisions/audit_display_cli.py": {
       "bytes": 26144,
@@ -622,8 +622,8 @@
       "sha256": "aeab1b75590b57a4476cd264a9adeeed4dcc0d8abbd75ce860a80aeb2cba46a3"
     },
     "hia/platform/worker_decisions/static_build.py": {
-      "bytes": 26535,
-      "sha256": "b7c84f4d6a0df74f40583324eea5cbeb3850de9c3b7ec5ea6d28f6676902607d"
+      "bytes": 26752,
+      "sha256": "639f680c62f96eff241e5719cf1e0481b39292a9834454f4b3b1541f731c27ba"
     },
     "hia/platform/worker_journal_write/contract.py": {
       "bytes": 10053,
@@ -1133,6 +1133,10 @@
       "bytes": 5548,
       "sha256": "ad1c489432e54c57377ec08892dc1952bda929bc211122512e3d01c3af84d24f"
     },
+    "hia/tests/worker_journal_original_v3.py": {
+      "bytes": 18231,
+      "sha256": "08c06b056e3ac6072818b597641ba23356535a1b250c1c9abdad0a4cd2c95719"
+    },
     "hia/toolchain.lock.json": {
       "bytes": 221,
       "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
@@ -1170,8 +1174,8 @@
       "sha256": "43bdd773503c60fbcdc51a9cd595deea7894f214faa98457168b95424c7e65c2"
     },
     "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs": {
-      "bytes": 17316,
-      "sha256": "ad9d72872e44e5a04a84581584eed4506f0ddd2429716689c57f7a975385facc"
+      "bytes": 42158,
+      "sha256": "d21b7835b49726447edbe40295663e40a314fb52ad967ad3f90b1fdf52814c15"
     },
     "trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs": {
       "bytes": 10067,
@@ -1182,8 +1186,8 @@
       "sha256": "02577c2e29d6a9ccd14fe2cf912b0b6469dd44a61b36eee6a45ae495bffcee3f"
     },
     "trillionnium/crates/trnm-worker-task-state-boundary/build.rs": {
-      "bytes": 8455,
-      "sha256": "403013505f43d2a42f2f7244bd3ba28e932ba07a70bfda4052f010d2d7aefe45"
+      "bytes": 8624,
+      "sha256": "c87969077119a184e1e8c276f554fb67247b5db32a73f932748749c0baf9718e"
     },
     "trillionnium/crates/trnm-worker-task-state-boundary/clock_build.rs": {
       "bytes": 8150,

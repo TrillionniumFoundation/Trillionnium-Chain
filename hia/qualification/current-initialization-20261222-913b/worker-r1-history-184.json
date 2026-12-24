@@ -1,0 +1,51 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import ast,hashlib,runpy\nfrom pathlib import Path\np=Path(\"/home/qian-qi/chain-hia-913b-current-worker-diagnostic-build-design-r1/trace_once_r2.py\"); b=p.read_bytes()\nassert len(b)==10934 and hashlib.sha256(b).hexdigest()==\"d2eceaaf029dcda70f681179defb6e088a21eb555387898e3c05a32f4f73468b\"\nast.parse(b)\nrunpy.run_path(str(p),run_name=\"__main__\")\n"
+    ],
+    "created_unix_ms": 1798036187958,
+    "cwd": "/home/qian-qi",
+    "env_keys": [
+      "CARGO_HOME",
+      "GIT_NO_LAZY_FETCH",
+      "GIT_NO_REPLACE_OBJECTS",
+      "GIT_OPTIONAL_LOCKS",
+      "GIT_TERMINAL_PROMPT",
+      "HIA_NATIVE_COMPILER",
+      "HIA_NATIVE_COMPILER_SHA256",
+      "HIA_TOOLCHAIN_ROOT",
+      "HOME",
+      "LANG",
+      "LANGUAGE",
+      "LC_ALL",
+      "PATH",
+      "PYTHONDONTWRITEBYTECODE",
+      "RUSTC",
+      "TRNM_HIA_RUSTC"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a34eeb36-d253-139d9",
+    "idempotency_key": "chain-913b-current-worker-fresh-elf-exact-case-strace-r2",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a34eeb36-d253-139d9",
+    "request_digest": "261a97129c9355a11d73221331c98fbfa6133db0f2769f59947472bd28960a14",
+    "request_fingerprint": 2745673029027845537,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a34eeb36-d253-139d9"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a34eeb36-d253-139d9"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

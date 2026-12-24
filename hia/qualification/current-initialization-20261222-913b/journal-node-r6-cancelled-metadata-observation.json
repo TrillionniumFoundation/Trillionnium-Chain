@@ -1,0 +1,81 @@
+{
+  "schema": "trnm.remote808.cancelled-node-runtime-metadata-observation.v1",
+  "status": "ORIGINAL_CANCELLATION_REQUEST_OBSERVED_NOT_PRODUCT_QUALIFICATION",
+  "job_id": "1a2a3cfc0f6-d253-145f2",
+  "launch_nonce": "b8268d5d6997d91ed649675a1c76266b",
+  "cancel_request_observed": true,
+  "cancel_request_at_unix_ms": 1798046439615,
+  "exit_at_unix_ms": 1798046446913,
+  "cancel_request_precedes_exit_ms": 7298,
+  "recorded_request_origin": "not recorded in the four observed metadata files",
+  "origin_inferred": false,
+  "controller_signal_previously_observed": 15,
+  "signals_sent_by_this_observer": false,
+  "process_cancel_requested_by_this_observer": false,
+  "original_observation": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r6-cancellation-observation-r1/result.json",
+    "identity": {
+      "bytes": 19728,
+      "sha256": "c7bc52012be673415e3764abf3abaa35eafe85c6d94a1b4d4b75100d19e0f862"
+    }
+  },
+  "read_only_scope": "single_owned_cancelled_job_directory_names_only",
+  "metadata_references": [
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3cfc0f6-d253-145f2/cancel-request.json",
+      "identity": {
+        "bytes": 118,
+        "sha256": "a505607962305e7d370e6af628291e64900f16478eddf4d17b4f663039f2ffd6"
+      }
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3cfc0f6-d253-145f2/exit.json",
+      "identity": {
+        "bytes": 501,
+        "sha256": "62a430a8a706d8b49e8872cef575a8b035dc513b70d673cde39903bac50b60f8"
+      }
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3cfc0f6-d253-145f2/exit.witness.json",
+      "identity": {
+        "bytes": 208,
+        "sha256": "c5a7b66ae382d8b37eb429e8de1cb7c20265d09a587431450ed58951db7e500f"
+      }
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3cfc0f6-d253-145f2/owner-intent.json",
+      "identity": {
+        "bytes": 332,
+        "sha256": "651e51cd637e6247c30128d3d2325f78a94a0239c51b555c9ae049ae1bdc4e82"
+      }
+    }
+  ],
+  "original_tool_text": {
+    "directory_listing_launch_request": {
+      "host": "desktop",
+      "executable": "/usr/bin/python3.12",
+      "args": [
+        "-B",
+        "-"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-current-convergence-journal-publication-design-r1",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "LANG": "C",
+        "LC_ALL": "C"
+      },
+      "timeout_seconds": 60,
+      "idempotency_key": "chain-913b-node-r6-own-cancellation-metadata-filenames-r1",
+      "stdin": "import os, stat, json\np='/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3cfc0f6-d253-145f2'\ns=os.lstat(p)\nassert stat.S_ISDIR(s.st_mode) and not stat.S_ISLNK(s.st_mode)\na=[]\nfor e in os.scandir(p):\n q=e.stat(follow_symlinks=False)\n a.append({'name':e.name,'mode':stat.S_IMODE(q.st_mode),'bytes':q.st_size,'regular':stat.S_ISREG(q.st_mode),'symlink':stat.S_ISLNK(q.st_mode)})\nprint(json.dumps({'scope':'single_owned_cancelled_job_directory_names_only','path':p,'files':sorted(a,key=lambda x:x['name'])},sort_keys=True))\n"
+    },
+    "directory_listing_launch": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-\"\n    ],\n    \"created_unix_ms\": 1798048360943,\n    \"cwd\": \"/home/qian-qi/chain-hia-913b-current-convergence-journal-publication-design-r1\",\n    \"env_keys\": [\n      \"LANG\",\n      \"LC_ALL\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a408a9ef-d253-14b88\",\n    \"idempotency_key\": \"chain-913b-node-r6-own-cancellation-metadata-filenames-r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a408a9ef-d253-14b88\",\n    \"request_digest\": \"597d9bc2dcd1358ea80ce7636fc2d294e5e7819858eb3f8d49cf845811438a99\",\n    \"request_fingerprint\": 6448481502695077262,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a408a9ef-d253-14b88\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a408a9ef-d253-14b88\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+    "directory_listing_terminal": "{\n  \"at_unix_ms\": 1798048361692,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a408a9ef-d253-14b88\",\n  \"launch_nonce\": \"d2e9e28705eedcece66508dca04b6ec0\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1305,\n      \"stored\": 1305\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+    "directory_listing_read": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a408a9ef-d253-14b88\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2266696c6573223a205b7b226279746573223a203131382c20226d6f6465223a203338342c20226e616d65223a202263616e63656c2d726571756573742e6a736f6e222c2022726567756c6172223a20747275652c202273796d6c696e6b223a2066616c73657d2c207b226279746573223a203131372c20226d6f6465223a203338342c20226e616d65223a20226368696c642e6a736f6e222c2022726567756c6172223a20747275652c202273796d6c696e6b223a2066616c73657d2c207b226279746573223a203530312c20226d6f6465223a203338342c20226e616d65223a2022657869742e6a736f6e222c2022726567756c6172223a20747275652c202273796d6c696e6b223a2066616c73657d2c207b226279746573223a203230382c20226d6f6465223a203338342c20226e616d65223a2022657869742e7769746e6573732e6a736f6e222c2022726567756c6172223a20747275652c202273796d6c696e6b223a2066616c73657d2c207b226279746573223a2039372c20226d6f6465223a203338342c20226e616d65223a20226c61756e63682e6a736f6e222c2022726567756c6172223a20747275652c202273796d6c696e6b223a2066616c73657d2c207b226279746573223a20302c20226d6f6465223a203338342c20226e616d65223a20226c61756e63682e6c6f636b222c2022726567756c6172223a20747275652c202273796d6c696e6b223a2066616c73657d2c207b226279746573223a203333322c20226d6f6465223a203338342c20226e616d65223a20226f776e65722d696e74656e742e6a736f6e222c2022726567756c6172223a20747275652c202273796d6c696e6b223a2066616c73657d2c207b226279746573223a20302c20226d6f6465223a203338342c20226e616d65223a20226f776e65722e6c6f636b222c2022726567756c6172223a20747275652c202273796d6c696e6b223a2066616c73657d2c207b226279746573223a20313934372c20226d6f6465223a203338342c20226e616d65223a2022726571756573742e6a736f6e222c2022726567756c6172223a20747275652c202273796d6c696e6b223a2066616c73657d2c207b226279746573223a2034303436332c20226d6f6465223a203434382c20226e616d65223a202272756e6e65722e7079222c2022726567756c6172223a20747275652c202273796d6c696e6b223a2066616c73657d2c207b226279746573223a203333322c20226d6f6465223a203338342c20226e616d65223a2022737461727465642e6a736f6e222c2022726567756c6172223a20747275652c202273796d6c696e6b223a2066616c73657d2c207b226279746573223a20313330302c20226d6f6465223a203338342c20226e616d65223a20227374646572722e6c6f67222c2022726567756c6172223a20747275652c202273796d6c696e6b223a2066616c73657d2c207b226279746573223a20302c20226d6f6465223a203338342c20226e616d65223a20227374646f75742e6c6f67222c2022726567756c6172223a20747275652c202273796d6c696e6b223a2066616c73657d5d2c202270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f68657074612d72756e74696d652d6d61632d776f726b65722f6a6f62732f31613261336366633066362d643235332d3134356632222c202273636f7065223a202273696e676c655f6f776e65645f63616e63656c6c65645f6a6f625f6469726563746f72795f6e616d65735f6f6e6c79227d0a\",\n    \"eof\": true,\n    \"next_offset\": 1305,\n    \"offset\": 0,\n    \"size\": 1305,\n    \"text\": \"{\\\"files\\\": [{\\\"bytes\\\": 118, \\\"mode\\\": 384, \\\"name\\\": \\\"cancel-request.json\\\", \\\"regular\\\": true, \\\"symlink\\\": false}, {\\\"bytes\\\": 117, \\\"mode\\\": 384, \\\"name\\\": \\\"child.json\\\", \\\"regular\\\": true, \\\"symlink\\\": false}, {\\\"bytes\\\": 501, \\\"mode\\\": 384, \\\"name\\\": \\\"exit.json\\\", \\\"regular\\\": true, \\\"symlink\\\": false}, {\\\"bytes\\\": 208, \\\"mode\\\": 384, \\\"name\\\": \\\"exit.witness.json\\\", \\\"regular\\\": true, \\\"symlink\\\": false}, {\\\"bytes\\\": 97, \\\"mode\\\": 384, \\\"name\\\": \\\"launch.json\\\", \\\"regular\\\": true, \\\"symlink\\\": false}, {\\\"bytes\\\": 0, \\\"mode\\\": 384, \\\"name\\\": \\\"launch.lock\\\", \\\"regular\\\": true, \\\"symlink\\\": false}, {\\\"bytes\\\": 332, \\\"mode\\\": 384, \\\"name\\\": \\\"owner-intent.json\\\", \\\"regular\\\": true, \\\"symlink\\\": false}, {\\\"bytes\\\": 0, \\\"mode\\\": 384, \\\"name\\\": \\\"owner.lock\\\", \\\"regular\\\": true, \\\"symlink\\\": false}, {\\\"bytes\\\": 1947, \\\"mode\\\": 384, \\\"name\\\": \\\"request.json\\\", \\\"regular\\\": true, \\\"symlink\\\": false}, {\\\"bytes\\\": 40463, \\\"mode\\\": 448, \\\"name\\\": \\\"runner.py\\\", \\\"regular\\\": true, \\\"symlink\\\": false}, {\\\"bytes\\\": 332, \\\"mode\\\": 384, \\\"name\\\": \\\"started.json\\\", \\\"regular\\\": true, \\\"symlink\\\": false}, {\\\"bytes\\\": 1300, \\\"mode\\\": 384, \\\"name\\\": \\\"stderr.log\\\", \\\"regular\\\": true, \\\"symlink\\\": false}, {\\\"bytes\\\": 0, \\\"mode\\\": 384, \\\"name\\\": \\\"stdout.log\\\", \\\"regular\\\": true, \\\"symlink\\\": false}], \\\"path\\\": \\\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3cfc0f6-d253-145f2\\\", \\\"scope\\\": \\\"single_owned_cancelled_job_directory_names_only\\\"}\\n\"\n  }\n}",
+    "metadata_read": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3cfc0f6-d253-145f2/cancel-request.json\",\"sha256\":\"a505607962305e7d370e6af628291e64900f16478eddf4d17b4f663039f2ffd6\",\"size\":118,\"text\":\"{\\\"at_unix_ms\\\": 1798046439615, \\\"job_id\\\": \\\"1a2a3cfc0f6-d253-145f2\\\", \\\"launch_nonce\\\": \\\"b8268d5d6997d91ed649675a1c76266b\\\"}\\n\",\"version\":\"2050:17849477:118:1798046439615273418:1798046439619973842\"},{\"eof\":true,\"path\":\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3cfc0f6-d253-145f2/exit.json\",\"sha256\":\"62a430a8a706d8b49e8872cef575a8b035dc513b70d673cde39903bac50b60f8\",\"size\":501,\"text\":\"{\\\"at_unix_ms\\\": 1798046446913, \\\"cancelled\\\": true, \\\"exit_code\\\": -2, \\\"job_id\\\": \\\"1a2a3cfc0f6-d253-145f2\\\", \\\"launch_nonce\\\": \\\"b8268d5d6997d91ed649675a1c76266b\\\", \\\"log_bytes\\\": {\\\"stderr\\\": {\\\"seen\\\": 1300, \\\"stored\\\": 1300}, \\\"stdout\\\": {\\\"seen\\\": 0, \\\"stored\\\": 0}}, \\\"log_errors\\\": {\\\"stderr\\\": null, \\\"stdout\\\": null}, \\\"log_synced\\\": {\\\"stderr\\\": true, \\\"stdout\\\": true}, \\\"log_truncated\\\": {\\\"stderr\\\": false, \\\"stdout\\\": false}, \\\"output_complete\\\": true, \\\"output_durable\\\": true, \\\"terminal_publication_protocol\\\": 1, \\\"timed_out\\\": false}\\n\",\"version\":\"2050:17849478:501:1798046446913741720:1798046446919741529\"},{\"eof\":true,\"path\":\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3cfc0f6-d253-145f2/exit.witness.json\",\"sha256\":\"c5a7b66ae382d8b37eb429e8de1cb7c20265d09a587431450ed58951db7e500f\",\"size\":208,\"text\":\"{\\\"exit_sha256\\\": \\\"62a430a8a706d8b49e8872cef575a8b035dc513b70d673cde39903bac50b60f8\\\", \\\"job_id\\\": \\\"1a2a3cfc0f6-d253-145f2\\\", \\\"launch_nonce\\\": \\\"b8268d5d6997d91ed649675a1c76266b\\\", \\\"terminal_publication_protocol\\\": 1}\\n\",\"version\":\"2050:17849479:208:1798046446926555011:1798046446931741147\"},{\"eof\":true,\"path\":\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3cfc0f6-d253-145f2/owner-intent.json\",\"sha256\":\"651e51cd637e6247c30128d3d2325f78a94a0239c51b555c9ae049ae1bdc4e82\",\"size\":332,\"text\":\"{\\\"at_unix_ms\\\": 1798044631953, \\\"invocation_id\\\": \\\"1040e85023e64633b543b6c00cc16691\\\", \\\"job_id\\\": \\\"1a2a3cfc0f6-d253-145f2\\\", \\\"launch_nonce\\\": \\\"b8268d5d6997d91ed649675a1c76266b\\\", \\\"supervisor_identity\\\": {\\\"kind\\\": \\\"proc_start_ticks\\\", \\\"value\\\": \\\"8c55b477-233a-4771-995a-6f666f6299b3:339472661\\\"}, \\\"supervisor_pid\\\": 129373, \\\"supervisor_uid\\\": 1000}\",\"version\":\"2050:17848721:332:1798044631953569908:1798044631953569908\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+  },
+  "raw_tool_json_preserved_as_strings": true,
+  "previous_results_relabelled": false,
+  "product_pass_claimed": false,
+  "new_node_run_unmodified": true,
+  "actual_product_or_native_execution_performed": false
+}

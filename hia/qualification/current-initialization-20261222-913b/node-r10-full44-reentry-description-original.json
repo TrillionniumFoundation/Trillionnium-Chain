@@ -1,0 +1,257 @@
+{
+  "schema": "trnm.remote808.node-fixed-full44-reentry-description.v1",
+  "status": "DESCRIPTIVE_ONLY_NEW_RUN_NOT_PREPARED_OR_LAUNCHED",
+  "current_source_readmission": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-r10-cancellation-observation-r1/current-readmission-r1/result.json",
+    "identity": {
+      "bytes": 37708,
+      "sha256": "352e7c61c97f463c6eba2bd46194fdf781716104da739c84f582a526b688f49a"
+    }
+  },
+  "original_run": "R10_CANCELLED_NOT_PASS",
+  "original_entry_requests": [
+    {
+      "stage": "plan",
+      "reference": {
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/controls/node-r10-plan-launch.request.json",
+        "identity": {
+          "bytes": 1644,
+          "sha256": "acafd36a7f548e959399e34ccd840459133bc21f90bcbae471368dcb44b576bb"
+        }
+      },
+      "request": {
+        "host": "desktop",
+        "executable": "/usr/bin/python3.12",
+        "args": [
+          "-B",
+          "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/node_initialization_current_v1/qualification_controller.py",
+          "prepare",
+          "--root",
+          "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+          "--plan-dir",
+          "/home/qian-qi/chain-hia-913b-current-convergence-node-plan-r10",
+          "--run-output",
+          "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r10"
+        ],
+        "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+        "env": {
+          "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_NO_REPLACE_OBJECTS": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+          "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+          "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+          "HOME": "/home/qian-qi",
+          "LANG": "C",
+          "LANGUAGE": "C",
+          "LC_ALL": "C",
+          "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "TRNM_HIA_RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+        },
+        "timeout_seconds": 43200,
+        "idempotency_key": "chain-913b-current-convergence-journal-parent-node-r10-plan-r1"
+      }
+    },
+    {
+      "stage": "phase_preparation",
+      "reference": {
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/controls/node-r10-phase-prepare-launch.request.json",
+        "identity": {
+          "bytes": 1699,
+          "sha256": "8f3ba0f1e79b56b41ac4dde0033eb040727b12ec2427d9606197ca289c3772cf"
+        }
+      },
+      "request": {
+        "host": "desktop",
+        "executable": "/usr/bin/python3.12",
+        "args": [
+          "-B",
+          "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/phase-r5/prepare_phase.py",
+          "phase",
+          "--inputs",
+          "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/controls/node-r10-phase-inputs.ready-r1.json",
+          "--inputs-sha256",
+          "a81be782c3eceb52254be4fadda5a61574a6914a8b9be8a5c95ae175a2be49ef",
+          "--output",
+          "/home/qian-qi/chain-hia-913b-current-convergence-node-phase-preparation-r10"
+        ],
+        "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+        "env": {
+          "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_NO_REPLACE_OBJECTS": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+          "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+          "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+          "HOME": "/home/qian-qi",
+          "LANG": "C",
+          "LANGUAGE": "C",
+          "LC_ALL": "C",
+          "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "TRNM_HIA_RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+        },
+        "timeout_seconds": 43200,
+        "idempotency_key": "chain-913b-current-convergence-journal-parent-node-r10-phase-prepare-r1"
+      }
+    },
+    {
+      "stage": "full44_serial_execution",
+      "reference": {
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/controls/node-r10-full-launch.request.json",
+        "identity": {
+          "bytes": 1541,
+          "sha256": "9d5f1ad6a0902a83b9ff2bb69a310f75e7857462a5c4ba6dbd005b0d157db786"
+        }
+      },
+      "request": {
+        "host": "desktop",
+        "executable": "/usr/bin/python3.12",
+        "args": [
+          "-B",
+          "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/phase-r5/serial_phase.py",
+          "--request",
+          "/home/qian-qi/chain-hia-913b-current-convergence-node-phase-preparation-r10/request.json",
+          "--request-sha256",
+          "5cdece0c0de19e0d57785d34a1fec6cc720fc0f3610e13b024bc44d01f9bad59"
+        ],
+        "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+        "env": {
+          "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+          "GIT_NO_LAZY_FETCH": "1",
+          "GIT_NO_REPLACE_OBJECTS": "1",
+          "GIT_OPTIONAL_LOCKS": "0",
+          "GIT_TERMINAL_PROMPT": "0",
+          "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+          "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+          "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+          "HOME": "/home/qian-qi",
+          "LANG": "C",
+          "LANGUAGE": "C",
+          "LC_ALL": "C",
+          "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "TRNM_HIA_RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+        },
+        "timeout_seconds": 43200,
+        "idempotency_key": "chain-913b-current-convergence-journal-parent-node-r10-full44-r1"
+      }
+    }
+  ],
+  "qualification_source": {
+    "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/node_initialization_current_v1/qualify.py",
+    "identity": {
+      "bytes": 34805,
+      "sha256": "0fe41de7c498e5755a9233cf6ab43b8847b464a190c3eec92d192e8d1935d2f0"
+    }
+  },
+  "phase_contracts": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/phase-r5/phase_contracts.py",
+    "identity": {
+      "bytes": 22430,
+      "sha256": "41b3f9bc95f3f4aca9b3a95a6ba53533d105e68f882d803d16caf814df76e4f3"
+    }
+  },
+  "serial_phase_source": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/phase-r5/serial_phase.py",
+    "identity": {
+      "bytes": 7533,
+      "sha256": "5152df278051cc95c8a68901cbc70b6e62288e58b7cad626f00cb8c53ac84d40"
+    }
+  },
+  "original_inner_request": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-node-phase-preparation-r10/request.json",
+    "identity": {
+      "bytes": 6473,
+      "sha256": "5cdece0c0de19e0d57785d34a1fec6cc720fc0f3610e13b024bc44d01f9bad59"
+    }
+  },
+  "full44_inner_entry": [
+    "/usr/bin/python3.12",
+    "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/node_initialization_current_v1/qualify.py",
+    "--root",
+    "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+    "--output",
+    "/home/qian-qi/chain-hia-913b-current-convergence-node-qualification-r10",
+    "--source-contract",
+    "/home/qian-qi/chain-hia-913b-current-convergence-node-plan-r10/source-contract.json",
+    "--source-contract-sha256",
+    "4e22507f3ef4a15863ca85c1ee52d19ec9aed5c2552a6cc21899fb311a2c0eea"
+  ],
+  "original_runtime_deadlines_seconds": {
+    "plan": 43200,
+    "phase_preparation": 43200,
+    "full44_serial_execution": 43200
+  },
+  "original_runtime_resource_overrides": {
+    "cpu_quota_percent": null,
+    "memory_max_bytes": null,
+    "nice": null
+  },
+  "original_inner_deadlines_seconds": {
+    "cargo_metadata_build_and_clippy": 1800,
+    "scoped_rustfmt": 1800,
+    "git_snapshot_commands": 60,
+    "preflight": 120,
+    "rustc_version": 60,
+    "versioned_binding_regressions": 300,
+    "roster_commands": 120,
+    "each_original_test": 300,
+    "each_cli_invocation": 120
+  },
+  "original_child_build_jobs": "2",
+  "reentry_procedure": [
+    "Root first decides whether to authorize a new full run. This description does not prepare or start R11.",
+    "Use the same pinned qualification_controller.py prepare entry, original executable, cwd, sixteen-variable environment, 43200-second runtime deadline and default resource policy. Only allocate fresh plan/output names and a fresh stable operation identity after verifying they do not exist. Preserve R9/R10 outputs and identities.",
+    "Read and pin the actual new plan/source-contract/result. Require PREPARED_NOT_EXECUTED, the complete44 plan and unchanged source/toolchain/native bindings. A new plan path or identity is not a preexisting PASS.",
+    "Derive a fresh version of the original reviewed phase inputs from actual newly pinned plan and source-contract references. Retain native R4 as the actual preceding PASS, all original history/control/source/index/protected guards, and the same five-test/profile, six-ELF and eight-CLI scope. Run the same pinned prepare_phase.py phase entry with a fresh output and the actual input SHA.",
+    "Read and pin the actual READY phase request and prepared receipt. Start the same pinned serial_phase.py --request <actual-new-request> --request-sha256 <actual-new-request-full-sha> with all original argv/environment/cwd/deadlines/resources preserved, a fresh stable operation identity and fresh evidence/product outputs. Execute all44 commands from the beginning.",
+    "If any tool launch result is unknown, reconcile the same exact persisted request and idempotency identity. Do not issue a second identity or replay into existing output.",
+    "Only a natural complete Node PASS plus all source/native/index/protected final guards can supply previous_execution for a newly prepared Worker4 request using the original fixed clock selector and r6 preparation controls."
+  ],
+  "required_new_actual_references": {
+    "plan": null,
+    "source_contract": null,
+    "prepared_phase_receipt": null,
+    "request": null,
+    "full_launch": null
+  },
+  "no_shortened_scope": true,
+  "no_tail_resume": true,
+  "no_old_receipt_relabeling": true,
+  "no_compiled_cache_injection": true,
+  "no_source_or_profile_changes_performed": true,
+  "bounded_cancellation_metadata_conclusion": {
+    "sources": "Exact R9/R10 runtime cancel-request, owner-intent, started, request, exit metadata and exact-job audit rows only.",
+    "audit_fields": [
+      "action",
+      "at_unix_ms",
+      "host",
+      "outcome",
+      "subject"
+    ],
+    "cancel_request_fields": [
+      "at_unix_ms",
+      "job_id",
+      "launch_nonce"
+    ],
+    "mechanism": "Explicit runtime process_cancel_intent followed by process_cancel for each exact job, with non-timeout cancelled terminals.",
+    "reason": null,
+    "actor": null,
+    "owner_fields_identify": "The launched job supervisor, not the caller of process_cancel.",
+    "other_work_content_inspected": false,
+    "private_path_search": false,
+    "runtime_or_service_modified": false
+  },
+  "product_execution_performed": false,
+  "scheduled_tasks_created": false,
+  "research_targets": []
+}

@@ -1,0 +1,40 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-hia-913b-remote808-cohort-phase-design-r1/r4/serial_phase.py",
+      "--request",
+      "/home/qian-qi/chain-hia-913b-current-convergence-node-phase-preparation-r1/request.json",
+      "--request-sha256",
+      "da30c4092d811751b54756523e64ea84723e3fc08db0c57b158f6f7b59852a9e"
+    ],
+    "created_unix_ms": 1798018650323,
+    "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+    "env_keys": [
+      "PATH",
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a24350d3-d253-11dfa",
+    "idempotency_key": "chain-913b-remote808-current-node-execution-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a24350d3-d253-11dfa",
+    "request_digest": "3e69876439677b78a8ac8cab3df94613d54ce4dd25945b94cefaeac830d641ec",
+    "request_fingerprint": 4497274567435713400,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a24350d3-d253-11dfa"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a24350d3-d253-11dfa"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
