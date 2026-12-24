@@ -1,0 +1,106 @@
+{
+  "authority": false,
+  "bundle": "0734148067626b79c985a8ee405529551c252e93f9554840529fe4737f3d510a",
+  "calibration_scores": {
+    "best_single": [
+      "3623",
+      "4455"
+    ],
+    "current": [
+      "832",
+      "1485"
+    ],
+    "mean_merge": [
+      "401",
+      "495"
+    ],
+    "pooled": [
+      "3623",
+      "4455"
+    ]
+  },
+  "candidate": "e229f2bd651c6e9b98095066a1d71228abf122fbd0d8e9d3014410d66f1d6171",
+  "chosen": "best_single",
+  "control_artifacts": {
+    "best_single": "1a4952610075aab2aeed61725c35f492f509a0d7aed2b02e5dc8eb904f9d889e",
+    "current": "1ef836a1499ea49c01d40c9bcaab8960a9039998d0a88ecb8789eb871849aa45",
+    "mean_merge": "8c6f2987a287da7e184e2e98de481697c0d8cf14ed27ca517eb962f2e7f8fad2",
+    "pooled": "2dadf2d1eae153b909f7cd0c0d2062df58ac5417c0ad37c040367c4c59e2b105"
+  },
+  "native_bytes": 13261,
+  "native_id": "0c4967af2c47aec41b5a80d73c162d75fa985bc3ce14aab08decf8f6960e7aa6",
+  "new_independent_files": 0,
+  "old_candidate": "03c7231077e8da4cab09bdc224773e7986546c722e75bc71433b60f70c569223",
+  "original_bundle": "579b9a311007b785fc2d836ebd65a34d1b4bcbf567d7d27af63e4f2197dca89e",
+  "original_chosen": "best_single",
+  "partitions": {
+    "calibration": {
+      "files": 33,
+      "rows": 125,
+      "tasks_digest": "e4cf015441b8583e22139756fa74110ac54ea2a0ce91172b1e1a1e4dabf3df82"
+    },
+    "consumer": {
+      "files": 34,
+      "rows": 430,
+      "tasks_digest": "4b2c11d65997be5aad1f23abca140b66656bf596c1fee6ac0ceed1d73be2c770"
+    },
+    "evaluation_a": {
+      "files": 33,
+      "rows": 371,
+      "tasks_digest": "e59b5fe5753a28eeecaa36d6d5f859e4f2b1599586859862fef7eeaf254a109b"
+    },
+    "evaluation_b": {
+      "files": 31,
+      "rows": 302,
+      "tasks_digest": "efa515a275dfe01263afedcbead471a1037fa77abaf03542e3c7b6b144e1d7f9"
+    },
+    "train": {
+      "files": 189,
+      "rows": 1601,
+      "tasks_digest": "6a2670d0d37dad591480d6e9afd4d44bb96bbb020b7b2be29cc2d78ce5e1cbd3"
+    }
+  },
+  "payment": false,
+  "pins": {
+    "full_observations": "8bc7c5f5ee5e926bad6e2fda47694ddc1b68bf264d64e866c3ed824adf839aeb",
+    "numpy_version": "2.3.5",
+    "pinned_interfaces": "6fad764dfa67a2c0a9ec531456c8d61588ddc3f4de08780850b970a94e07c702",
+    "plan": "7ea64e68c7576969dfbdf501c8f37bd983117e6a",
+    "programs": {
+      "public_fit_quality.py": "b1403c84737c56e5b32629c68f56ca54d25088f930a6161ab20b349e951ae78e",
+      "public_fit_quality_seal.py": "0bef97a85a32880db2eeb19269c771eafa469bd8fc0bbe2a6465ecdfd9a8b61e"
+    },
+    "protocol": "4c21b0f67608ddba792a802822f230627deb6737eea29c4abcecda3676002f80",
+    "source": "8089632b9307882fdade69e20d951bcdcf6d3d15"
+  },
+  "production": false,
+  "schema": "public-file-weighted-ridge-lock-v1",
+  "training": {
+    "artifact_bytes": 13480,
+    "experts": 3,
+    "folds": [
+      {
+        "files": 43,
+        "rows": 512
+      },
+      {
+        "files": 36,
+        "rows": 185
+      },
+      {
+        "files": 34,
+        "rows": 387
+      },
+      {
+        "files": 44,
+        "rows": 330
+      },
+      {
+        "files": 32,
+        "rows": 187
+      }
+    ],
+    "integer_parameters": 3855,
+    "solves": 19
+  }
+}
