@@ -1,0 +1,1329 @@
+{
+  "alpha": "1/160",
+  "exhaustive": {
+    "first_crossing_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "never": 12861,
+    "orders": 12870,
+    "positives_first": 7,
+    "probability": "1/1430",
+    "reversed_both": 0,
+    "reversed_either": 18,
+    "shared_both": 9,
+    "shared_either": 9
+  },
+  "fixed": {
+    "drift": {
+      "at_16356": {
+        "arms": [
+          {
+            "final_sum_bounds_ppm": [
+              -15702760000,
+              17011240000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": 654240000,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              -15702760000,
+              17011240000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": 654240000,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              -16357000000,
+              16357000000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": 0,
+            "target_sum_ppm": -1635650000
+          },
+          {
+            "final_sum_bounds_ppm": [
+              -16357000000,
+              16357000000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": 0,
+            "target_sum_ppm": -1635650000
+          }
+        ],
+        "current": "unresolved",
+        "first_decisive_group": null,
+        "first_joint_group": null,
+        "observed_groups": 32712
+      },
+      "first_decisive_round": 32713,
+      "full": {
+        "arms": [
+          {
+            "final_sum_bounds_ppm": [
+              0,
+              0
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": 32713,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": 0,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              0,
+              0
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": 32713,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": 0,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              0,
+              0
+            ],
+            "first_certified": 31078,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": 0,
+            "target_sum_ppm": -1635650000
+          },
+          {
+            "final_sum_bounds_ppm": [
+              0,
+              0
+            ],
+            "first_certified": 31078,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": 0,
+            "target_sum_ppm": -1635650000
+          }
+        ],
+        "current": "ruled_out",
+        "first_decisive_group": 65425,
+        "first_joint_group": null,
+        "observed_groups": 65426
+      }
+    },
+    "failed_retention": {
+      "at_16356": {
+        "arms": [
+          {
+            "final_sum_bounds_ppm": [
+              -15539200000,
+              17174800000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": 817800000,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              -15539200000,
+              17174800000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": 817800000,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              -17338360000,
+              15375640000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": -981360000,
+            "target_sum_ppm": -1635650000
+          },
+          {
+            "final_sum_bounds_ppm": [
+              -17338360000,
+              15375640000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": -981360000,
+            "target_sum_ppm": -1635650000
+          }
+        ],
+        "current": "unresolved",
+        "first_decisive_group": null,
+        "first_joint_group": null,
+        "observed_groups": 32712
+      },
+      "first_decisive_round": 32405,
+      "full": {
+        "arms": [
+          {
+            "final_sum_bounds_ppm": [
+              1635650000,
+              1635650000
+            ],
+            "first_certified": 31156,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": 1635650000,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              1635650000,
+              1635650000
+            ],
+            "first_certified": 31156,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": 1635650000,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              -1962780000,
+              -1962780000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": 32405,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": -1962780000,
+            "target_sum_ppm": -1635650000
+          },
+          {
+            "final_sum_bounds_ppm": [
+              -1962780000,
+              -1962780000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": 32405,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": -1962780000,
+            "target_sum_ppm": -1635650000
+          }
+        ],
+        "current": "ruled_out",
+        "first_decisive_group": 64810,
+        "first_joint_group": null,
+        "observed_groups": 65426
+      }
+    },
+    "positive": {
+      "at_16356": {
+        "arms": [
+          {
+            "final_sum_bounds_ppm": [
+              -15702760000,
+              17011240000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": 654240000,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              -15702760000,
+              17011240000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": 654240000,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              -16357000000,
+              16357000000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": 0,
+            "target_sum_ppm": -1635650000
+          },
+          {
+            "final_sum_bounds_ppm": [
+              -16357000000,
+              16357000000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": 0,
+            "target_sum_ppm": -1635650000
+          }
+        ],
+        "current": "unresolved",
+        "first_decisive_group": null,
+        "first_joint_group": null,
+        "observed_groups": 32712
+      },
+      "first_decisive_round": 31078,
+      "full": {
+        "arms": [
+          {
+            "final_sum_bounds_ppm": [
+              17011240000,
+              17011240000
+            ],
+            "first_certified": 24208,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": 17011240000,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              17011240000,
+              17011240000
+            ],
+            "first_certified": 24208,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": 17011240000,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              0,
+              0
+            ],
+            "first_certified": 31078,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": 0,
+            "target_sum_ppm": -1635650000
+          },
+          {
+            "final_sum_bounds_ppm": [
+              0,
+              0
+            ],
+            "first_certified": 31078,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": 0,
+            "target_sum_ppm": -1635650000
+          }
+        ],
+        "current": "certified",
+        "first_decisive_group": 62156,
+        "first_joint_group": 62156,
+        "observed_groups": 65426
+      }
+    },
+    "severe_negative": {
+      "at_16356": {
+        "arms": [
+          {
+            "final_sum_bounds_ppm": [
+              -15702760000,
+              17011240000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": 654240000,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              -15702760000,
+              17011240000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": 654240000,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              -16357000000,
+              16357000000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": 0,
+            "target_sum_ppm": -1635650000
+          },
+          {
+            "final_sum_bounds_ppm": [
+              -16357000000,
+              16357000000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 16356,
+            "size": 32713,
+            "sum_ppm": 0,
+            "target_sum_ppm": -1635650000
+          }
+        ],
+        "current": "unresolved",
+        "first_decisive_group": null,
+        "first_joint_group": null,
+        "observed_groups": 32712
+      },
+      "first_decisive_round": 24862,
+      "full": {
+        "arms": [
+          {
+            "final_sum_bounds_ppm": [
+              -15702760000,
+              -15702760000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": 24862,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": -15702760000,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              -15702760000,
+              -15702760000
+            ],
+            "first_certified": null,
+            "first_evidence": null,
+            "first_impossible": 24862,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": -15702760000,
+            "target_sum_ppm": 0
+          },
+          {
+            "final_sum_bounds_ppm": [
+              0,
+              0
+            ],
+            "first_certified": 31078,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": 0,
+            "target_sum_ppm": -1635650000
+          },
+          {
+            "final_sum_bounds_ppm": [
+              0,
+              0
+            ],
+            "first_certified": 31078,
+            "first_evidence": null,
+            "first_impossible": null,
+            "seen": 32713,
+            "size": 32713,
+            "sum_ppm": 0,
+            "target_sum_ppm": -1635650000
+          }
+        ],
+        "current": "ruled_out",
+        "first_decisive_group": 49723,
+        "first_joint_group": null,
+        "observed_groups": 65426
+      }
+    }
+  },
+  "numpy": "2.3.5",
+  "paths": 512,
+  "protocol": "462ac85e4fc4b3adf3e57fa860698ef1afd997ebe93062489801f59c00c37f81",
+  "scenarios": [
+    {
+      "invalid_parent_positives_first": {
+        "full": {
+          "arms": [
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": null,
+              "first_evidence": 18,
+              "first_impossible": 1000,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 0,
+              "target_sum_ppm": 0
+            },
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": null,
+              "first_evidence": 18,
+              "first_impossible": 1000,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 0,
+              "target_sum_ppm": 0
+            },
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": 951,
+              "first_evidence": 130,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 0,
+              "target_sum_ppm": -50000000
+            },
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": 951,
+              "first_evidence": 130,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 0,
+              "target_sum_ppm": -50000000
+            }
+          ],
+          "current": "ruled_out",
+          "first_decisive_group": 1999,
+          "first_joint_group": 260,
+          "observed_groups": 2000
+        },
+        "looks": [
+          {
+            "certified": false,
+            "current": "statistical_only",
+            "ever_gain_evidence": true,
+            "ever_joint": true,
+            "rounds": 500
+          },
+          {
+            "certified": false,
+            "current": "statistical_only",
+            "ever_gain_evidence": true,
+            "ever_joint": true,
+            "rounds": 900
+          },
+          {
+            "certified": false,
+            "current": "ruled_out",
+            "ever_gain_evidence": true,
+            "ever_joint": true,
+            "rounds": 1000
+          }
+        ]
+      },
+      "looks": [
+        {
+          "certified": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "ever_gain_evidence": {
+            "count": 2,
+            "proportion": 0.00390625,
+            "wilson95": [
+              0.0010718890803936704,
+              0.014129407144654047
+            ]
+          },
+          "ever_joint": {
+            "count": 2,
+            "proportion": 0.00390625,
+            "wilson95": [
+              0.0010718890803936704,
+              0.014129407144654047
+            ]
+          },
+          "rounds": 500
+        },
+        {
+          "certified": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "ever_gain_evidence": {
+            "count": 2,
+            "proportion": 0.00390625,
+            "wilson95": [
+              0.0010718890803936704,
+              0.014129407144654047
+            ]
+          },
+          "ever_joint": {
+            "count": 2,
+            "proportion": 0.00390625,
+            "wilson95": [
+              0.0010718890803936704,
+              0.014129407144654047
+            ]
+          },
+          "rounds": 900
+        },
+        {
+          "certified": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "ever_gain_evidence": {
+            "count": 2,
+            "proportion": 0.00390625,
+            "wilson95": [
+              0.0010718890803936704,
+              0.014129407144654047
+            ]
+          },
+          "ever_joint": {
+            "count": 2,
+            "proportion": 0.00390625,
+            "wilson95": [
+              0.0010718890803936704,
+              0.014129407144654047
+            ]
+          },
+          "rounds": 1000
+        }
+      ],
+      "positives": 500,
+      "reversed": false,
+      "seed": 2026122500,
+      "support_ppm": 500000
+    },
+    {
+      "invalid_parent_positives_first": {
+        "full": {
+          "arms": [
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": null,
+              "first_evidence": 18,
+              "first_impossible": 1000,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 0,
+              "target_sum_ppm": 0
+            },
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": null,
+              "first_evidence": null,
+              "first_impossible": 1000,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 0,
+              "target_sum_ppm": 0
+            },
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": 951,
+              "first_evidence": 130,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 0,
+              "target_sum_ppm": -50000000
+            },
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": 951,
+              "first_evidence": 130,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 0,
+              "target_sum_ppm": -50000000
+            }
+          ],
+          "current": "ruled_out",
+          "first_decisive_group": 1999,
+          "first_joint_group": null,
+          "observed_groups": 2000
+        },
+        "looks": [
+          {
+            "certified": false,
+            "current": "unresolved",
+            "ever_gain_evidence": true,
+            "ever_joint": false,
+            "rounds": 500
+          },
+          {
+            "certified": false,
+            "current": "unresolved",
+            "ever_gain_evidence": true,
+            "ever_joint": false,
+            "rounds": 900
+          },
+          {
+            "certified": false,
+            "current": "ruled_out",
+            "ever_gain_evidence": true,
+            "ever_joint": false,
+            "rounds": 1000
+          }
+        ]
+      },
+      "looks": [
+        {
+          "certified": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "ever_gain_evidence": {
+            "count": 2,
+            "proportion": 0.00390625,
+            "wilson95": [
+              0.0010718890803936704,
+              0.014129407144654047
+            ]
+          },
+          "ever_joint": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "rounds": 500
+        },
+        {
+          "certified": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "ever_gain_evidence": {
+            "count": 2,
+            "proportion": 0.00390625,
+            "wilson95": [
+              0.0010718890803936704,
+              0.014129407144654047
+            ]
+          },
+          "ever_joint": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "rounds": 900
+        },
+        {
+          "certified": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "ever_gain_evidence": {
+            "count": 2,
+            "proportion": 0.00390625,
+            "wilson95": [
+              0.0010718890803936704,
+              0.014129407144654047
+            ]
+          },
+          "ever_joint": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "rounds": 1000
+        }
+      ],
+      "positives": 500,
+      "reversed": true,
+      "seed": 2026122501,
+      "support_ppm": 500000
+    },
+    {
+      "invalid_parent_positives_first": {
+        "full": {
+          "arms": [
+            {
+              "final_sum_bounds_ppm": [
+                50000000,
+                50000000
+              ],
+              "first_certified": 901,
+              "first_evidence": 18,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 50000000,
+              "target_sum_ppm": 0
+            },
+            {
+              "final_sum_bounds_ppm": [
+                50000000,
+                50000000
+              ],
+              "first_certified": 901,
+              "first_evidence": 18,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 50000000,
+              "target_sum_ppm": 0
+            },
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": 951,
+              "first_evidence": 130,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 0,
+              "target_sum_ppm": -50000000
+            },
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": 951,
+              "first_evidence": 130,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 0,
+              "target_sum_ppm": -50000000
+            }
+          ],
+          "current": "certified",
+          "first_decisive_group": 1902,
+          "first_joint_group": 260,
+          "observed_groups": 2000
+        },
+        "looks": [
+          {
+            "certified": false,
+            "current": "statistical_only",
+            "ever_gain_evidence": true,
+            "ever_joint": true,
+            "rounds": 500
+          },
+          {
+            "certified": false,
+            "current": "statistical_only",
+            "ever_gain_evidence": true,
+            "ever_joint": true,
+            "rounds": 900
+          },
+          {
+            "certified": true,
+            "current": "certified",
+            "ever_gain_evidence": true,
+            "ever_joint": true,
+            "rounds": 1000
+          }
+        ]
+      },
+      "looks": [
+        {
+          "certified": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "ever_joint": {
+            "count": 167,
+            "proportion": 0.326171875,
+            "wilson95": [
+              0.2869892121795722,
+              0.36794352547408626
+            ]
+          },
+          "rounds": 500
+        },
+        {
+          "certified": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "ever_joint": {
+            "count": 512,
+            "proportion": 1.0,
+            "wilson95": [
+              0.9925530242771171,
+              1.0
+            ]
+          },
+          "rounds": 900
+        },
+        {
+          "certified": {
+            "count": 512,
+            "proportion": 1.0,
+            "wilson95": [
+              0.9925530242771171,
+              1.0
+            ]
+          },
+          "ever_joint": {
+            "count": 512,
+            "proportion": 1.0,
+            "wilson95": [
+              0.9925530242771171,
+              1.0
+            ]
+          },
+          "rounds": 1000
+        }
+      ],
+      "positives": 550,
+      "reversed": false,
+      "seed": 2026122502,
+      "support_ppm": 500000
+    },
+    {
+      "invalid_parent_positives_first": {
+        "full": {
+          "arms": [
+            {
+              "final_sum_bounds_ppm": [
+                6000000,
+                6000000
+              ],
+              "first_certified": 994,
+              "first_evidence": 166,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 6000000,
+              "target_sum_ppm": 0
+            },
+            {
+              "final_sum_bounds_ppm": [
+                6000000,
+                6000000
+              ],
+              "first_certified": 994,
+              "first_evidence": 166,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 6000000,
+              "target_sum_ppm": 0
+            },
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": 951,
+              "first_evidence": 130,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 0,
+              "target_sum_ppm": -50000000
+            },
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": 951,
+              "first_evidence": 130,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 0,
+              "target_sum_ppm": -50000000
+            }
+          ],
+          "current": "certified",
+          "first_decisive_group": 1987,
+          "first_joint_group": 331,
+          "observed_groups": 2000
+        },
+        "looks": [
+          {
+            "certified": false,
+            "current": "statistical_only",
+            "ever_gain_evidence": true,
+            "ever_joint": true,
+            "rounds": 500
+          },
+          {
+            "certified": false,
+            "current": "statistical_only",
+            "ever_gain_evidence": true,
+            "ever_joint": true,
+            "rounds": 900
+          },
+          {
+            "certified": true,
+            "current": "certified",
+            "ever_gain_evidence": true,
+            "ever_joint": true,
+            "rounds": 1000
+          }
+        ]
+      },
+      "looks": [
+        {
+          "certified": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "ever_joint": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "rounds": 500
+        },
+        {
+          "certified": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "ever_joint": {
+            "count": 512,
+            "proportion": 1.0,
+            "wilson95": [
+              0.9925530242771171,
+              1.0
+            ]
+          },
+          "rounds": 900
+        },
+        {
+          "certified": {
+            "count": 512,
+            "proportion": 1.0,
+            "wilson95": [
+              0.9925530242771171,
+              1.0
+            ]
+          },
+          "ever_joint": {
+            "count": 512,
+            "proportion": 1.0,
+            "wilson95": [
+              0.9925530242771171,
+              1.0
+            ]
+          },
+          "rounds": 1000
+        }
+      ],
+      "positives": 575,
+      "reversed": false,
+      "seed": 2026122503,
+      "support_ppm": 40000
+    },
+    {
+      "invalid_parent_positives_first": {
+        "full": {
+          "arms": [
+            {
+              "final_sum_bounds_ppm": [
+                50000000,
+                50000000
+              ],
+              "first_certified": 901,
+              "first_evidence": 18,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 50000000,
+              "target_sum_ppm": 0
+            },
+            {
+              "final_sum_bounds_ppm": [
+                50000000,
+                50000000
+              ],
+              "first_certified": 967,
+              "first_evidence": null,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 50000000,
+              "target_sum_ppm": 0
+            },
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": 951,
+              "first_evidence": 130,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 0,
+              "target_sum_ppm": -50000000
+            },
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": 951,
+              "first_evidence": 130,
+              "first_impossible": null,
+              "seen": 1000,
+              "size": 1000,
+              "sum_ppm": 0,
+              "target_sum_ppm": -50000000
+            }
+          ],
+          "current": "certified",
+          "first_decisive_group": 1933,
+          "first_joint_group": 1933,
+          "observed_groups": 2000
+        },
+        "looks": [
+          {
+            "certified": false,
+            "current": "unresolved",
+            "ever_gain_evidence": true,
+            "ever_joint": false,
+            "rounds": 500
+          },
+          {
+            "certified": false,
+            "current": "unresolved",
+            "ever_gain_evidence": true,
+            "ever_joint": false,
+            "rounds": 900
+          },
+          {
+            "certified": true,
+            "current": "certified",
+            "ever_gain_evidence": true,
+            "ever_joint": true,
+            "rounds": 1000
+          }
+        ]
+      },
+      "looks": [
+        {
+          "certified": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "ever_joint": {
+            "count": 8,
+            "proportion": 0.015625,
+            "wilson95": [
+              0.007938224978408945,
+              0.03052603275313371
+            ]
+          },
+          "rounds": 500
+        },
+        {
+          "certified": {
+            "count": 0,
+            "proportion": 0.0,
+            "wilson95": [
+              0.0,
+              0.007446975722882739
+            ]
+          },
+          "ever_joint": {
+            "count": 512,
+            "proportion": 1.0,
+            "wilson95": [
+              0.9925530242771171,
+              1.0
+            ]
+          },
+          "rounds": 900
+        },
+        {
+          "certified": {
+            "count": 512,
+            "proportion": 1.0,
+            "wilson95": [
+              0.9925530242771171,
+              1.0
+            ]
+          },
+          "ever_joint": {
+            "count": 512,
+            "proportion": 1.0,
+            "wilson95": [
+              0.9925530242771171,
+              1.0
+            ]
+          },
+          "rounds": 1000
+        }
+      ],
+      "positives": 550,
+      "reversed": true,
+      "seed": 2026122504,
+      "support_ppm": 500000
+    }
+  ],
+  "schema": "trajectory-useful-learning/capacity-v3/finite-synthetic/synthetic-results"
+}
