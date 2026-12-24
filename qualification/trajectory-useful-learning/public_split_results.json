@@ -1,0 +1,609 @@
+{
+  "additional_alpha_ppm": 0,
+  "adoption_authorized": false,
+  "binaries": {
+    "head_contract_merge": "1f5098568cffbb3c0de96063686229b9d1fd921517a3d015c1584b7f943e84fe",
+    "replay": "08938b55fdc4cd150ac7282fdc2bee10c6bd20c74a0484af0afcdd3072855b35"
+  },
+  "consensus_work_admitted": false,
+  "costs": {
+    "evaluation_cpu_ns": null,
+    "resident_bytes": null,
+    "retained_byte_seconds": null,
+    "serving_p95_ns": null,
+    "training_cpu_ns": null,
+    "transferred_bytes": null
+  },
+  "costs_measured": false,
+  "credit_authorized": false,
+  "disclosure_authorized": false,
+  "execution_authenticated": false,
+  "experiment_plan": "f7d75d3f88b8bba6d99a83adcb0c680cfed3bf1e",
+  "external_payment_executed": false,
+  "hepta": "835bddb18d66eaad8da9b495942c698816129f13",
+  "historical_decision": "Aborted",
+  "independence_authenticated": false,
+  "individual_values": null,
+  "known_excluded": 358,
+  "models": {
+    "candidate": {
+      "domain_margin": {
+        "airline": {
+          "bias": {
+            "mean_ppm": 213.227,
+            "negative": 11,
+            "positive": 7,
+            "zero": 15
+          },
+          "deletion_clip_gap": {
+            "mean_ppm": 673.824,
+            "negative": 5,
+            "positive": 8,
+            "zero": 20
+          },
+          "joint": {
+            "mean_ppm": 2426.906,
+            "negative": 11,
+            "positive": 17,
+            "zero": 5
+          },
+          "mean_absolute_bias_ppm": 1956.994,
+          "offsetting_signed": 9,
+          "opposite_sign": 2,
+          "separate": {
+            "mean_ppm": 2640.132,
+            "negative": 11,
+            "positive": 17,
+            "zero": 5
+          },
+          "signed_clip_gap": {
+            "mean_ppm": 368.935,
+            "negative": 0,
+            "positive": 9,
+            "zero": 24
+          },
+          "tasks": 33,
+          "unequal_sign": 2
+        },
+        "overall": {
+          "bias": {
+            "mean_ppm": 1064.193,
+            "negative": 16,
+            "positive": 64,
+            "zero": 29
+          },
+          "deletion_clip_gap": {
+            "mean_ppm": 1218.481,
+            "negative": 10,
+            "positive": 65,
+            "zero": 34
+          },
+          "joint": {
+            "mean_ppm": 2078.063,
+            "negative": 15,
+            "positive": 87,
+            "zero": 7
+          },
+          "mean_absolute_bias_ppm": 1653.07,
+          "offsetting_signed": 25,
+          "opposite_sign": 4,
+          "separate": {
+            "mean_ppm": 3142.257,
+            "negative": 13,
+            "positive": 89,
+            "zero": 7
+          },
+          "signed_clip_gap": {
+            "mean_ppm": 178.008,
+            "negative": 0,
+            "positive": 25,
+            "zero": 84
+          },
+          "tasks": 109,
+          "unequal_sign": 4
+        },
+        "retail": {
+          "bias": {
+            "mean_ppm": 1433.692,
+            "negative": 5,
+            "positive": 57,
+            "zero": 14
+          },
+          "deletion_clip_gap": {
+            "mean_ppm": 1454.977,
+            "negative": 5,
+            "positive": 57,
+            "zero": 14
+          },
+          "joint": {
+            "mean_ppm": 1926.592,
+            "negative": 4,
+            "positive": 70,
+            "zero": 2
+          },
+          "mean_absolute_bias_ppm": 1521.104,
+          "offsetting_signed": 16,
+          "opposite_sign": 2,
+          "separate": {
+            "mean_ppm": 3360.284,
+            "negative": 2,
+            "positive": 72,
+            "zero": 2
+          },
+          "signed_clip_gap": {
+            "mean_ppm": 95.105,
+            "negative": 0,
+            "positive": 16,
+            "zero": 60
+          },
+          "tasks": 76,
+          "unequal_sign": 2
+        },
+        "unit_check": {
+          "positive_envelopes": 87,
+          "reserved_units": 0,
+          "tasks": 109,
+          "total_units": 1,
+          "within_task_conserved": true
+        }
+      },
+      "joint_margin": {
+        "airline": {
+          "bias": {
+            "mean_ppm": 213.227,
+            "negative": 11,
+            "positive": 7,
+            "zero": 15
+          },
+          "deletion_clip_gap": {
+            "mean_ppm": 673.824,
+            "negative": 5,
+            "positive": 8,
+            "zero": 20
+          },
+          "joint": {
+            "mean_ppm": 2426.906,
+            "negative": 11,
+            "positive": 17,
+            "zero": 5
+          },
+          "mean_absolute_bias_ppm": 1956.994,
+          "offsetting_signed": 9,
+          "opposite_sign": 2,
+          "separate": {
+            "mean_ppm": 2640.132,
+            "negative": 11,
+            "positive": 17,
+            "zero": 5
+          },
+          "signed_clip_gap": {
+            "mean_ppm": 368.935,
+            "negative": 0,
+            "positive": 9,
+            "zero": 24
+          },
+          "tasks": 33,
+          "unequal_sign": 2
+        },
+        "overall": {
+          "bias": {
+            "mean_ppm": 64.555,
+            "negative": 11,
+            "positive": 7,
+            "zero": 91
+          },
+          "deletion_clip_gap": {
+            "mean_ppm": 204.002,
+            "negative": 5,
+            "positive": 8,
+            "zero": 96
+          },
+          "joint": {
+            "mean_ppm": 734.751,
+            "negative": 11,
+            "positive": 17,
+            "zero": 81
+          },
+          "mean_absolute_bias_ppm": 592.484,
+          "offsetting_signed": 9,
+          "opposite_sign": 2,
+          "separate": {
+            "mean_ppm": 799.306,
+            "negative": 11,
+            "positive": 17,
+            "zero": 81
+          },
+          "signed_clip_gap": {
+            "mean_ppm": 111.696,
+            "negative": 0,
+            "positive": 9,
+            "zero": 100
+          },
+          "tasks": 109,
+          "unequal_sign": 2
+        },
+        "retail": {
+          "bias": {
+            "mean_ppm": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "zero": 76
+          },
+          "deletion_clip_gap": {
+            "mean_ppm": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "zero": 76
+          },
+          "joint": {
+            "mean_ppm": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "zero": 76
+          },
+          "mean_absolute_bias_ppm": 0.0,
+          "offsetting_signed": 0,
+          "opposite_sign": 0,
+          "separate": {
+            "mean_ppm": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "zero": 76
+          },
+          "signed_clip_gap": {
+            "mean_ppm": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "zero": 76
+          },
+          "tasks": 76,
+          "unequal_sign": 0
+        },
+        "unit_check": {
+          "positive_envelopes": 17,
+          "reserved_units": 0,
+          "tasks": 109,
+          "total_units": 1,
+          "within_task_conserved": true
+        }
+      }
+    },
+    "reference": {
+      "domain_margin": {
+        "airline": {
+          "bias": {
+            "mean_ppm": -2057.556,
+            "negative": 15,
+            "positive": 3,
+            "zero": 15
+          },
+          "deletion_clip_gap": {
+            "mean_ppm": -69.562,
+            "negative": 7,
+            "positive": 4,
+            "zero": 22
+          },
+          "joint": {
+            "mean_ppm": -2097.329,
+            "negative": 19,
+            "positive": 8,
+            "zero": 6
+          },
+          "mean_absolute_bias_ppm": 2358.345,
+          "offsetting_signed": 10,
+          "opposite_sign": 8,
+          "separate": {
+            "mean_ppm": -4154.885,
+            "negative": 27,
+            "positive": 0,
+            "zero": 6
+          },
+          "signed_clip_gap": {
+            "mean_ppm": 584.237,
+            "negative": 0,
+            "positive": 10,
+            "zero": 23
+          },
+          "tasks": 33,
+          "unequal_sign": 8
+        },
+        "overall": {
+          "bias": {
+            "mean_ppm": -742.599,
+            "negative": 53,
+            "positive": 32,
+            "zero": 24
+          },
+          "deletion_clip_gap": {
+            "mean_ppm": 85.734,
+            "negative": 14,
+            "positive": 35,
+            "zero": 60
+          },
+          "joint": {
+            "mean_ppm": -1043.117,
+            "negative": 66,
+            "positive": 34,
+            "zero": 9
+          },
+          "mean_absolute_bias_ppm": 1100.575,
+          "offsetting_signed": 48,
+          "opposite_sign": 17,
+          "separate": {
+            "mean_ppm": -1785.716,
+            "negative": 77,
+            "positive": 23,
+            "zero": 9
+          },
+          "signed_clip_gap": {
+            "mean_ppm": 316.363,
+            "negative": 0,
+            "positive": 48,
+            "zero": 61
+          },
+          "tasks": 109,
+          "unequal_sign": 19
+        },
+        "retail": {
+          "bias": {
+            "mean_ppm": -171.63,
+            "negative": 38,
+            "positive": 29,
+            "zero": 9
+          },
+          "deletion_clip_gap": {
+            "mean_ppm": 153.165,
+            "negative": 7,
+            "positive": 31,
+            "zero": 38
+          },
+          "joint": {
+            "mean_ppm": -585.367,
+            "negative": 47,
+            "positive": 26,
+            "zero": 3
+          },
+          "mean_absolute_bias_ppm": 554.438,
+          "offsetting_signed": 38,
+          "opposite_sign": 9,
+          "separate": {
+            "mean_ppm": -756.998,
+            "negative": 50,
+            "positive": 23,
+            "zero": 3
+          },
+          "signed_clip_gap": {
+            "mean_ppm": 200.05,
+            "negative": 0,
+            "positive": 38,
+            "zero": 38
+          },
+          "tasks": 76,
+          "unequal_sign": 11
+        },
+        "unit_check": {
+          "positive_envelopes": 34,
+          "reserved_units": 0,
+          "tasks": 109,
+          "total_units": 1,
+          "within_task_conserved": true
+        }
+      },
+      "joint_margin": {
+        "airline": {
+          "bias": {
+            "mean_ppm": -2057.556,
+            "negative": 15,
+            "positive": 3,
+            "zero": 15
+          },
+          "deletion_clip_gap": {
+            "mean_ppm": -69.562,
+            "negative": 7,
+            "positive": 4,
+            "zero": 22
+          },
+          "joint": {
+            "mean_ppm": -2097.329,
+            "negative": 19,
+            "positive": 8,
+            "zero": 6
+          },
+          "mean_absolute_bias_ppm": 2358.345,
+          "offsetting_signed": 10,
+          "opposite_sign": 8,
+          "separate": {
+            "mean_ppm": -4154.885,
+            "negative": 27,
+            "positive": 0,
+            "zero": 6
+          },
+          "signed_clip_gap": {
+            "mean_ppm": 584.237,
+            "negative": 0,
+            "positive": 10,
+            "zero": 23
+          },
+          "tasks": 33,
+          "unequal_sign": 8
+        },
+        "overall": {
+          "bias": {
+            "mean_ppm": -622.93,
+            "negative": 15,
+            "positive": 3,
+            "zero": 91
+          },
+          "deletion_clip_gap": {
+            "mean_ppm": -21.06,
+            "negative": 7,
+            "positive": 4,
+            "zero": 98
+          },
+          "joint": {
+            "mean_ppm": -634.971,
+            "negative": 19,
+            "positive": 8,
+            "zero": 82
+          },
+          "mean_absolute_bias_ppm": 713.994,
+          "offsetting_signed": 10,
+          "opposite_sign": 8,
+          "separate": {
+            "mean_ppm": -1257.901,
+            "negative": 27,
+            "positive": 0,
+            "zero": 82
+          },
+          "signed_clip_gap": {
+            "mean_ppm": 176.879,
+            "negative": 0,
+            "positive": 10,
+            "zero": 99
+          },
+          "tasks": 109,
+          "unequal_sign": 8
+        },
+        "retail": {
+          "bias": {
+            "mean_ppm": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "zero": 76
+          },
+          "deletion_clip_gap": {
+            "mean_ppm": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "zero": 76
+          },
+          "joint": {
+            "mean_ppm": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "zero": 76
+          },
+          "mean_absolute_bias_ppm": 0.0,
+          "offsetting_signed": 0,
+          "opposite_sign": 0,
+          "separate": {
+            "mean_ppm": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "zero": 76
+          },
+          "signed_clip_gap": {
+            "mean_ppm": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "zero": 76
+          },
+          "tasks": 76,
+          "unequal_sign": 0
+        },
+        "unit_check": {
+          "positive_envelopes": 8,
+          "reserved_units": 0,
+          "tasks": 109,
+          "total_units": 1,
+          "within_task_conserved": true
+        }
+      }
+    }
+  },
+  "net_value": null,
+  "new_independent_groups": 0,
+  "new_trial_attempts": 0,
+  "original_summary_reproduced": true,
+  "panel": "06c71ef75ca75dd7593a7263d5c3db45caa6656e292266ab6dffaed77cbe8128",
+  "production_activation": false,
+  "protocol_sha256": "85e66257ce28b00625d546a1dee7150ed481cc9b7cbde197fe349949bde02b0d",
+  "replay_only": true,
+  "results_sha256": "5be0dc5fc34aeca87882b7da74bc9040d6825e5ed6ed7e699cb7d346a952ac0e",
+  "reward_authorized": false,
+  "schema": "trajectory-useful-learning/public-teacher-split-v1",
+  "source_truth_authenticated": false,
+  "synthetic_budget_only": true,
+  "work": {
+    "airline": {
+      "bottleneck_changes": {
+        "candidate": 0,
+        "reference": 0
+      },
+      "direct_heads": 297,
+      "direct_rebuilds": 99,
+      "exact_games": 132,
+      "inventory": {
+        "alias": 66,
+        "both_teachers": 18,
+        "changed": 46,
+        "duplicate": 46,
+        "duplicate_assignment": 1,
+        "empty_slots": 20,
+        "idempotent_retries": 66,
+        "missing_inventory": 1,
+        "no_teacher": 5,
+        "one_teacher": 10,
+        "partial": 46,
+        "slots": 66,
+        "unknown_task": 66,
+        "wrong_teacher": 46
+      },
+      "native": {
+        "original_replay_calls": 4,
+        "original_replay_rows": 2596,
+        "original_stat_calls": 4,
+        "original_stat_rows": 3825,
+        "retrained_replay_calls": 297,
+        "retrained_replay_rows": 85734,
+        "shard_stat_calls": 92,
+        "shard_stat_rows": 1583,
+        "spot_replay_calls": 27,
+        "spot_replay_rows": 17523,
+        "spot_stat_calls": 27,
+        "spot_stat_rows": 27550
+      },
+      "rust_rebuilds": 9
+    },
+    "retail": {
+      "bottleneck_changes": {
+        "candidate": 0,
+        "reference": 0
+      },
+      "direct_heads": 684,
+      "direct_rebuilds": 228,
+      "exact_games": 304,
+      "inventory": {
+        "alias": 152,
+        "both_teachers": 68,
+        "changed": 143,
+        "duplicate": 143,
+        "duplicate_assignment": 1,
+        "empty_slots": 9,
+        "idempotent_retries": 152,
+        "missing_inventory": 1,
+        "no_teacher": 1,
+        "one_teacher": 7,
+        "partial": 143,
+        "slots": 152,
+        "unknown_task": 152,
+        "wrong_teacher": 143
+      },
+      "native": {
+        "original_replay_calls": 4,
+        "original_replay_rows": 7524,
+        "original_stat_calls": 4,
+        "original_stat_rows": 14908,
+        "retrained_replay_calls": 684,
+        "retrained_replay_rows": 420888,
+        "shard_stat_calls": 286,
+        "shard_stat_rows": 6142,
+        "spot_replay_calls": 27,
+        "spot_replay_rows": 50787,
+        "spot_stat_calls": 27,
+        "spot_stat_rows": 109704
+      },
+      "rust_rebuilds": 9
+    }
+  }
+}
