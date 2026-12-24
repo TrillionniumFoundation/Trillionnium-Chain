@@ -1,0 +1,1859 @@
+{
+  "admission": false,
+  "audit": {
+    "all_checked_aggregates_equal": true,
+    "source": "8c21a366faf8b2f42ab8aaeab380ea0375ca8594b576883b03d59dd8a3e20dc2"
+  },
+  "consensus": false,
+  "credit": false,
+  "full_limits": [
+    {
+      "airline": 16773970,
+      "gap_ppm": -12360.704006,
+      "retail": 3246,
+      "tie": 0
+    },
+    {
+      "airline": 16777216,
+      "gap_ppm": 17097.651212,
+      "retail": 0,
+      "tie": 0
+    }
+  ],
+  "historical_exclusions": 423,
+  "host": {
+    "blas": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.30"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.30"
+      }
+    ],
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "inventory": {
+    "authorized_simulation_slots": 109,
+    "duplicate_slots_added": 0,
+    "incomplete_blocked": true,
+    "reassignment_blocked": true,
+    "withdrawn_blocked": true
+  },
+  "new_independent_groups": 0,
+  "paired": [
+    {
+      "complete_agreement": true,
+      "domain": "retail",
+      "matching_batches": 91,
+      "policy": "rounds",
+      "role": "reference",
+      "runs": [
+        {
+          "analysis_cpu_ns": 292605463,
+          "analyst_ns": 1139571095,
+          "batches": 91,
+          "cap_cpu_ns": [
+            2385901262,
+            2496724439,
+            2588842959,
+            2662555857,
+            2692721865,
+            2703709254,
+            2713892768
+          ],
+          "children_us": 1578348,
+          "coordinates": 85242912,
+          "cpu_ns": 2717919095,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3780608,
+            "2": null,
+            "3": 3780608,
+            "4": 3780608,
+            "6": 3780608
+          },
+          "method": "original",
+          "ordering_cpu_ns": 736204,
+          "pipe_bytes": 105179223,
+          "projection_cpu_ns": [
+            98665057,
+            69908595,
+            57203474,
+            42798085,
+            7586504,
+            8284452,
+            7423092
+          ],
+          "scored": 5438530,
+          "stdin_bytes": 99740689,
+          "stdout_bytes": 5438534,
+          "wall_ns": 2558792144
+        },
+        {
+          "analysis_cpu_ns": 200408500,
+          "analyst_ns": 888520936,
+          "batches": 91,
+          "cap_cpu_ns": [
+            1818648144,
+            1889159855,
+            1964996071,
+            2032681083,
+            2079946105,
+            2087477529,
+            2096499146
+          ],
+          "changes": {
+            "changed": 17826,
+            "nontrivial": 17826,
+            "snapshots": 7,
+            "suffix_entries": 11739
+          },
+          "children_us": 1212209,
+          "coordinates": 85242912,
+          "cpu_ns": 2100729936,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3780608,
+            "2": 3528704,
+            "3": 3780608,
+            "4": 3780608,
+            "6": 3780608
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 9729721,
+          "pipe_bytes": 105179223,
+          "projection_cpu_ns": [
+            59984807,
+            34989981,
+            35225941,
+            35762318,
+            15169064,
+            4581339,
+            4965329
+          ],
+          "scored": 5438530,
+          "stdin_bytes": 99740689,
+          "stdout_bytes": 5438534,
+          "wall_ns": 1985205282
+        },
+        {
+          "analysis_cpu_ns": 211012818,
+          "analyst_ns": 868930345,
+          "batches": 91,
+          "cap_cpu_ns": [
+            1739053606,
+            1831099951,
+            1929315844,
+            1999086533,
+            2048627669,
+            2059988824,
+            2070744358
+          ],
+          "changes": {
+            "changed": 17826,
+            "nontrivial": 17826,
+            "snapshots": 7,
+            "suffix_entries": 11739
+          },
+          "children_us": 1207198,
+          "coordinates": 85242912,
+          "cpu_ns": 2076128345,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3780608,
+            "2": 3612590,
+            "3": 3780608,
+            "4": 3780608,
+            "6": 3780608
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 8476578,
+          "pipe_bytes": 105179223,
+          "projection_cpu_ns": [
+            41070347,
+            42498629,
+            49005830,
+            35674548,
+            21892155,
+            6543014,
+            5851717
+          ],
+          "scored": 5438530,
+          "stdin_bytes": 99740689,
+          "stdout_bytes": 5438534,
+          "wall_ns": 2008649417
+        },
+        {
+          "analysis_cpu_ns": 482259247,
+          "analyst_ns": 1181574071,
+          "batches": 91,
+          "cap_cpu_ns": [
+            1976626445,
+            2181059002,
+            2331649618,
+            2482086549,
+            2551081854,
+            2570215439,
+            2590390012
+          ],
+          "children_us": 1420500,
+          "coordinates": 85242912,
+          "cpu_ns": 2602074071,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3780608,
+            "2": 3276800,
+            "3": 3780608,
+            "4": 3780608,
+            "6": 3780608
+          },
+          "method": "original",
+          "ordering_cpu_ns": 853008,
+          "pipe_bytes": 105179223,
+          "projection_cpu_ns": [
+            105302035,
+            158385846,
+            85873636,
+            76170031,
+            26070024,
+            14161896,
+            15442771
+          ],
+          "scored": 5438530,
+          "stdin_bytes": 99740689,
+          "stdout_bytes": 5438534,
+          "wall_ns": 2563442466
+        }
+      ],
+      "saved": [
+        {
+          "analysis_cpu_ns": 92196963,
+          "cpu_ns": 617189159,
+          "wall_ns": 573586862
+        },
+        {
+          "analysis_cpu_ns": 271246429,
+          "cpu_ns": 525945726,
+          "wall_ns": 554793049
+        }
+      ]
+    },
+    {
+      "complete_agreement": true,
+      "domain": "retail",
+      "matching_batches": 220,
+      "policy": "width",
+      "role": "reference",
+      "runs": [
+        {
+          "analysis_cpu_ns": 634144030,
+          "analyst_ns": 1679282278,
+          "batches": 220,
+          "cap_cpu_ns": [
+            2394760842,
+            2677524632,
+            3100965397,
+            3199348061,
+            3252011507,
+            3271088759,
+            3290053553
+          ],
+          "children_us": 1626216,
+          "coordinates": 85242848,
+          "cpu_ns": 3305498278,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3780608,
+            "2": null,
+            "3": 3402752,
+            "4": 3780608,
+            "6": 3780608
+          },
+          "method": "original",
+          "ordering_cpu_ns": 193589453,
+          "pipe_bytes": 105180124,
+          "projection_cpu_ns": [
+            89171903,
+            210947200,
+            68350564,
+            29696424,
+            13731166,
+            14537045,
+            14120275
+          ],
+          "scored": 5438526,
+          "stdin_bytes": 99741594,
+          "stdout_bytes": 5438530,
+          "wall_ns": 3260758450
+        },
+        {
+          "analysis_cpu_ns": 446915901,
+          "analyst_ns": 1581124861,
+          "batches": 220,
+          "cap_cpu_ns": [
+            2576759093,
+            2769126978,
+            2995816712,
+            3187817960,
+            3240648343,
+            3264608121,
+            3287989880
+          ],
+          "changes": {
+            "changed": 8194,
+            "nontrivial": 8194,
+            "snapshots": 8,
+            "suffix_entries": 11739
+          },
+          "children_us": 1716159,
+          "coordinates": 85242848,
+          "cpu_ns": 3297283861,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3780608,
+            "2": null,
+            "3": 3528704,
+            "4": 3780608,
+            "6": 3780608
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 263743329,
+          "pipe_bytes": 105180124,
+          "projection_cpu_ns": [
+            14356846,
+            33672382,
+            75303993,
+            17887694,
+            18406124,
+            12986290,
+            10559243
+          ],
+          "scored": 5438526,
+          "stdin_bytes": 99741594,
+          "stdout_bytes": 5438530,
+          "wall_ns": 3236963477
+        },
+        {
+          "analysis_cpu_ns": 295972085,
+          "analyst_ns": 1564883277,
+          "batches": 220,
+          "cap_cpu_ns": [
+            3303836434,
+            3408501862,
+            3701654424,
+            3802241337,
+            3872344875,
+            3884280343,
+            3895520017
+          ],
+          "changes": {
+            "changed": 8194,
+            "nontrivial": 8194,
+            "snapshots": 8,
+            "suffix_entries": 11739
+          },
+          "children_us": 2350283,
+          "coordinates": 85242848,
+          "cpu_ns": 3915166277,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3780608,
+            "2": null,
+            "3": null,
+            "4": 3780608,
+            "6": 3780608
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 169024061,
+          "pipe_bytes": 105180124,
+          "projection_cpu_ns": [
+            8130709,
+            21036814,
+            48847189,
+            17947052,
+            18762013,
+            6107196,
+            6117051
+          ],
+          "scored": 5438526,
+          "stdin_bytes": 99741594,
+          "stdout_bytes": 5438530,
+          "wall_ns": 3885865581
+        },
+        {
+          "analysis_cpu_ns": 465987248,
+          "analyst_ns": 1742568477,
+          "batches": 220,
+          "cap_cpu_ns": [
+            3487062752,
+            3651080711,
+            3786329918,
+            3888874120,
+            3945663462,
+            3972488688,
+            3992857589
+          ],
+          "children_us": 2265073,
+          "coordinates": 85242848,
+          "cpu_ns": 4007641477,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3780608,
+            "2": null,
+            "3": null,
+            "4": 3780608,
+            "6": 3780608
+          },
+          "method": "original",
+          "ordering_cpu_ns": 123308856,
+          "pipe_bytes": 105180124,
+          "projection_cpu_ns": [
+            94420122,
+            85445075,
+            65749865,
+            43022939,
+            19119263,
+            19676482,
+            15244646
+          ],
+          "scored": 5438526,
+          "stdin_bytes": 99741594,
+          "stdout_bytes": 5438530,
+          "wall_ns": 3873596570
+        }
+      ],
+      "saved": [
+        {
+          "analysis_cpu_ns": 187228129,
+          "cpu_ns": 8214417,
+          "wall_ns": 23794973
+        },
+        {
+          "analysis_cpu_ns": 170015163,
+          "cpu_ns": 92475200,
+          "wall_ns": -12269011
+        }
+      ]
+    },
+    {
+      "complete_agreement": true,
+      "domain": "retail",
+      "matching_batches": 80,
+      "policy": "rounds",
+      "role": "candidate",
+      "runs": [
+        {
+          "analysis_cpu_ns": 104862692,
+          "analyst_ns": 1599690557,
+          "batches": 80,
+          "cap_cpu_ns": [
+            4450538122,
+            4467676352,
+            4512957426,
+            4529393943,
+            4543551493,
+            4558759215,
+            4566887214
+          ],
+          "children_us": 2979805,
+          "coordinates": 75052032,
+          "cpu_ns": 4579495557,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3038225,
+            "2": null,
+            "3": null,
+            "4": null,
+            "6": 3038225
+          },
+          "method": "original",
+          "ordering_cpu_ns": 842762,
+          "pipe_bytes": 104462194,
+          "projection_cpu_ns": [
+            16718617,
+            10500295,
+            39715213,
+            11197001,
+            11690123,
+            9018323,
+            5180358
+          ],
+          "scored": 4801600,
+          "stdin_bytes": 99660590,
+          "stdout_bytes": 4801604,
+          "wall_ns": 4569005047
+        },
+        {
+          "analysis_cpu_ns": 65809635,
+          "analyst_ns": 824240321,
+          "batches": 80,
+          "cap_cpu_ns": [
+            2493947747,
+            2507373710,
+            2518020002,
+            2526539143,
+            2534530649,
+            2545301817,
+            2564080295
+          ],
+          "changes": {
+            "changed": 4195,
+            "nontrivial": 198,
+            "snapshots": 7,
+            "suffix_entries": 37
+          },
+          "children_us": 1775290,
+          "coordinates": 75052032,
+          "cpu_ns": 2599530321,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3038225,
+            "2": null,
+            "3": 3038225,
+            "4": 3038225,
+            "6": 3038225
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 14631525,
+          "pipe_bytes": 104462194,
+          "projection_cpu_ns": [
+            4548370,
+            8314476,
+            7445696,
+            6157251,
+            5623478,
+            5810375,
+            13278464
+          ],
+          "scored": 4801600,
+          "stdin_bytes": 99660590,
+          "stdout_bytes": 4801604,
+          "wall_ns": 2547339397
+        },
+        {
+          "analysis_cpu_ns": 46004400,
+          "analyst_ns": 702310722,
+          "batches": 80,
+          "cap_cpu_ns": [
+            2128071953,
+            2136627618,
+            2143037764,
+            2150488387,
+            2160191838,
+            2166059278,
+            2172189078
+          ],
+          "changes": {
+            "changed": 4195,
+            "nontrivial": 198,
+            "snapshots": 7,
+            "suffix_entries": 37
+          },
+          "children_us": 1477456,
+          "coordinates": 75052032,
+          "cpu_ns": 2179766722,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3038225,
+            "2": null,
+            "3": 3038225,
+            "4": 3038225,
+            "6": 3038225
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 11473962,
+          "pipe_bytes": 104462194,
+          "projection_cpu_ns": [
+            6005025,
+            5326656,
+            4029578,
+            5080971,
+            6441674,
+            3963370,
+            3683164
+          ],
+          "scored": 4801600,
+          "stdin_bytes": 99660590,
+          "stdout_bytes": 4801604,
+          "wall_ns": 2105904990
+        },
+        {
+          "analysis_cpu_ns": 41327619,
+          "analyst_ns": 733122217,
+          "batches": 80,
+          "cap_cpu_ns": [
+            2394730734,
+            2403422281,
+            2416750128,
+            2422748403,
+            2428701870,
+            2435420375,
+            2442375441
+          ],
+          "children_us": 1720528,
+          "coordinates": 75052032,
+          "cpu_ns": 2453650217,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3038225,
+            "2": null,
+            "3": 3038225,
+            "4": 3038225,
+            "6": 3038225
+          },
+          "method": "original",
+          "ordering_cpu_ns": 889422,
+          "pipe_bytes": 104462194,
+          "projection_cpu_ns": [
+            8529726,
+            4090599,
+            11066857,
+            3903551,
+            3492721,
+            4662299,
+            4692444
+          ],
+          "scored": 4801600,
+          "stdin_bytes": 99660590,
+          "stdout_bytes": 4801604,
+          "wall_ns": 2458699688
+        }
+      ],
+      "saved": [
+        {
+          "analysis_cpu_ns": 39053057,
+          "cpu_ns": 1979965236,
+          "wall_ns": 2021665650
+        },
+        {
+          "analysis_cpu_ns": -4676781,
+          "cpu_ns": 273883495,
+          "wall_ns": 352794698
+        }
+      ]
+    },
+    {
+      "complete_agreement": true,
+      "domain": "retail",
+      "matching_batches": 88,
+      "policy": "width",
+      "role": "candidate",
+      "runs": [
+        {
+          "analysis_cpu_ns": 113974463,
+          "analyst_ns": 1021982286,
+          "batches": 88,
+          "cap_cpu_ns": [
+            2431017577,
+            2447121660,
+            2488826079,
+            2549508523,
+            2560415162,
+            2578993392,
+            2588740768
+          ],
+          "children_us": 1692885,
+          "coordinates": 75052032,
+          "cpu_ns": 2714867286,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3038225,
+            "2": null,
+            "3": 3038225,
+            "4": 3038225,
+            "6": 3038225
+          },
+          "method": "original",
+          "ordering_cpu_ns": 26363881,
+          "pipe_bytes": 104462250,
+          "projection_cpu_ns": [
+            8657637,
+            4797580,
+            6305741,
+            45458799,
+            8078325,
+            8293415,
+            6019085
+          ],
+          "scored": 4801600,
+          "stdin_bytes": 99660646,
+          "stdout_bytes": 4801604,
+          "wall_ns": 2577747254
+        },
+        {
+          "analysis_cpu_ns": 89868397,
+          "analyst_ns": 1054301043,
+          "batches": 88,
+          "cap_cpu_ns": [
+            2856497102,
+            2868713950,
+            2876709843,
+            2885555009,
+            2892923640,
+            2901249543,
+            2907593481
+          ],
+          "changes": {
+            "changed": 4195,
+            "nontrivial": 198,
+            "snapshots": 8,
+            "suffix_entries": 37
+          },
+          "children_us": 1864626,
+          "coordinates": 75052032,
+          "cpu_ns": 2918927043,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3038225,
+            "2": null,
+            "3": 3038225,
+            "4": 3038225,
+            "6": 3038225
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 49862914,
+          "pipe_bytes": 104462250,
+          "projection_cpu_ns": [
+            8259164,
+            6174576,
+            5041583,
+            5980558,
+            5303061,
+            5693832,
+            3552709
+          ],
+          "scored": 4801600,
+          "stdin_bytes": 99660646,
+          "stdout_bytes": 4801604,
+          "wall_ns": 2769659988
+        },
+        {
+          "analysis_cpu_ns": 84249332,
+          "analyst_ns": 983912555,
+          "batches": 88,
+          "cap_cpu_ns": [
+            2605097222,
+            2618582005,
+            2633572104,
+            2640928437,
+            2651076960,
+            2667167357,
+            2679219257
+          ],
+          "changes": {
+            "changed": 4195,
+            "nontrivial": 198,
+            "snapshots": 8,
+            "suffix_entries": 37
+          },
+          "children_us": 1701853,
+          "coordinates": 75052032,
+          "cpu_ns": 2685765555,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3038225,
+            "2": null,
+            "3": 3038225,
+            "4": 3038225,
+            "6": 3038225
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 26511649,
+          "pipe_bytes": 104462250,
+          "projection_cpu_ns": [
+            9752433,
+            6821568,
+            9004803,
+            5035264,
+            6769982,
+            13092863,
+            7260770
+          ],
+          "scored": 4801600,
+          "stdin_bytes": 99660646,
+          "stdout_bytes": 4801604,
+          "wall_ns": 2554190038
+        },
+        {
+          "analysis_cpu_ns": 59424853,
+          "analyst_ns": 818218736,
+          "batches": 88,
+          "cap_cpu_ns": [
+            2286759353,
+            2296930710,
+            2304878091,
+            2314033948,
+            2322052685,
+            2330169167,
+            2338150639
+          ],
+          "children_us": 1525843,
+          "coordinates": 75052032,
+          "cpu_ns": 2344061736,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3038225,
+            "2": null,
+            "3": 3038225,
+            "4": 3038225,
+            "6": 3038225
+          },
+          "method": "original",
+          "ordering_cpu_ns": 20596409,
+          "pipe_bytes": 104462250,
+          "projection_cpu_ns": [
+            7572223,
+            4871600,
+            4926982,
+            6243078,
+            5114531,
+            5063926,
+            5036104
+          ],
+          "scored": 4801600,
+          "stdin_bytes": 99660646,
+          "stdout_bytes": 4801604,
+          "wall_ns": 2245852483
+        }
+      ],
+      "saved": [
+        {
+          "analysis_cpu_ns": 24106066,
+          "cpu_ns": -204059757,
+          "wall_ns": -191912734
+        },
+        {
+          "analysis_cpu_ns": -24824479,
+          "cpu_ns": -341703819,
+          "wall_ns": -308337555
+        }
+      ]
+    },
+    {
+      "complete_agreement": true,
+      "domain": "airline",
+      "matching_batches": 97,
+      "policy": "rounds",
+      "role": "reference",
+      "runs": [
+        {
+          "analysis_cpu_ns": 826194047,
+          "analyst_ns": 1431942055,
+          "batches": 97,
+          "cap_cpu_ns": [
+            1796436615,
+            1934690212,
+            2062938619,
+            2195360824,
+            2325639798,
+            2456094793,
+            2579754911
+          ],
+          "children_us": 1154466,
+          "coordinates": 87093248,
+          "cpu_ns": 2586408055,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": 1573888,
+            "3": 1773568,
+            "4": 1773568,
+            "6": 1773568
+          },
+          "method": "original",
+          "ordering_cpu_ns": 711938,
+          "pipe_bytes": 105311527,
+          "projection_cpu_ns": [
+            156969050,
+            110783261,
+            107760459,
+            115378806,
+            113995775,
+            117119769,
+            103474989
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757347,
+          "stdout_bytes": 5554180,
+          "wall_ns": 2532434648
+        },
+        {
+          "analysis_cpu_ns": 305442586,
+          "analyst_ns": 892915948,
+          "batches": 97,
+          "cap_cpu_ns": [
+            1804210924,
+            1878969068,
+            1945163914,
+            1989840860,
+            2033330555,
+            2067496220,
+            2133111086
+          ],
+          "changes": {
+            "changed": 23041,
+            "nontrivial": 23041,
+            "snapshots": 7,
+            "suffix_entries": 49152
+          },
+          "children_us": 1248186,
+          "coordinates": 87093248,
+          "cpu_ns": 2141101948,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": 1684778,
+            "3": 1773568,
+            "4": 1773568,
+            "6": 1773568
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 14424487,
+          "pipe_bytes": 105311527,
+          "projection_cpu_ns": [
+            74196548,
+            52765698,
+            42529745,
+            28148343,
+            26330241,
+            20558764,
+            46488760
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757347,
+          "stdout_bytes": 5554180,
+          "wall_ns": 2118639173
+        },
+        {
+          "analysis_cpu_ns": 307838014,
+          "analyst_ns": 930689945,
+          "batches": 97,
+          "cap_cpu_ns": [
+            1827581293,
+            1887747961,
+            1944929122,
+            2001086891,
+            2072321356,
+            2106778884,
+            2175014733
+          ],
+          "changes": {
+            "changed": 23041,
+            "nontrivial": 23041,
+            "snapshots": 7,
+            "suffix_entries": 49152
+          },
+          "children_us": 1251551,
+          "coordinates": 87093248,
+          "cpu_ns": 2182240945,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": 1640448,
+            "3": 1773568,
+            "4": 1773568,
+            "6": 1773568
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 8923602,
+          "pipe_bytes": 105311527,
+          "projection_cpu_ns": [
+            74091531,
+            40312831,
+            38007596,
+            36349721,
+            41521136,
+            19736011,
+            48895586
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757347,
+          "stdout_bytes": 5554180,
+          "wall_ns": 2159192565
+        },
+        {
+          "analysis_cpu_ns": 1342848609,
+          "analyst_ns": 2517315519,
+          "batches": 97,
+          "cap_cpu_ns": [
+            3177500710,
+            3398376772,
+            3676833740,
+            3990209625,
+            4158330236,
+            4362673033,
+            4500604636
+          ],
+          "children_us": 1997509,
+          "coordinates": 87093248,
+          "cpu_ns": 4514824519,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": null,
+            "4": 1684778,
+            "6": 1773568
+          },
+          "method": "original",
+          "ordering_cpu_ns": 1307183,
+          "pipe_bytes": 105311527,
+          "projection_cpu_ns": [
+            192961120,
+            193007343,
+            244746010,
+            277103157,
+            143369284,
+            180074303,
+            110280209
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757347,
+          "stdout_bytes": 5554180,
+          "wall_ns": 4466262841
+        }
+      ],
+      "saved": [
+        {
+          "analysis_cpu_ns": 520751461,
+          "cpu_ns": 445306107,
+          "wall_ns": 413795475
+        },
+        {
+          "analysis_cpu_ns": 1035010595,
+          "cpu_ns": 2332583574,
+          "wall_ns": 2307070276
+        }
+      ]
+    },
+    {
+      "complete_agreement": true,
+      "domain": "airline",
+      "matching_batches": 111,
+      "policy": "width",
+      "role": "reference",
+      "runs": [
+        {
+          "analysis_cpu_ns": 1251787973,
+          "analyst_ns": 2387225961,
+          "batches": 111,
+          "cap_cpu_ns": [
+            3466058222,
+            3655835637,
+            3830268522,
+            3969266951,
+            4128140251,
+            4254078657,
+            4357425854
+          ],
+          "children_us": 1977774,
+          "coordinates": 87093248,
+          "cpu_ns": 4364999961,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": null,
+            "4": 1684778,
+            "6": 1773568
+          },
+          "method": "original",
+          "ordering_cpu_ns": 379153414,
+          "pipe_bytes": 105311619,
+          "projection_cpu_ns": [
+            128153276,
+            156799559,
+            141285913,
+            115897646,
+            127946077,
+            110475313,
+            92076775
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757439,
+          "stdout_bytes": 5554180,
+          "wall_ns": 4195201425
+        },
+        {
+          "analysis_cpu_ns": 272806131,
+          "analyst_ns": 1401760511,
+          "batches": 111,
+          "cap_cpu_ns": [
+            2475479746,
+            2526955787,
+            2984253166,
+            3034250874,
+            3080432748,
+            3113631426,
+            3145283215
+          ],
+          "changes": {
+            "changed": 8192,
+            "nontrivial": 8192,
+            "snapshots": 8,
+            "suffix_entries": 49152
+          },
+          "children_us": 1751794,
+          "coordinates": 87093248,
+          "cpu_ns": 3153554511,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": 1640448,
+            "4": 1773568,
+            "6": 1773568
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 124487888,
+          "pipe_bytes": 105311619,
+          "projection_cpu_ns": [
+            5804156,
+            18862823,
+            55711115,
+            18490079,
+            21253556,
+            13040660,
+            15155854
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757439,
+          "stdout_bytes": 5554180,
+          "wall_ns": 3159002721
+        },
+        {
+          "analysis_cpu_ns": 184942390,
+          "analyst_ns": 998775172,
+          "batches": 111,
+          "cap_cpu_ns": [
+            2253510567,
+            2294825732,
+            2341142140,
+            2369669825,
+            2397499298,
+            2418301866,
+            2441633256
+          ],
+          "changes": {
+            "changed": 8192,
+            "nontrivial": 8192,
+            "snapshots": 8,
+            "suffix_entries": 49152
+          },
+          "children_us": 1449473,
+          "coordinates": 87093248,
+          "cpu_ns": 2448248172,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": 1773568,
+            "4": 1773568,
+            "6": 1773568
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 98148222,
+          "pipe_bytes": 105311619,
+          "projection_cpu_ns": [
+            4546727,
+            16582133,
+            24945383,
+            11904953,
+            9937468,
+            8691096,
+            10186408
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757439,
+          "stdout_bytes": 5554180,
+          "wall_ns": 2397981231
+        },
+        {
+          "analysis_cpu_ns": 844799792,
+          "analyst_ns": 1609499246,
+          "batches": 111,
+          "cap_cpu_ns": [
+            2202249539,
+            2347155252,
+            2470673057,
+            2584772787,
+            2697980830,
+            2801958611,
+            2903826405
+          ],
+          "children_us": 1304285,
+          "coordinates": 87093248,
+          "cpu_ns": 2913784246,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": 1773568,
+            "4": 1773568,
+            "6": 1773568
+          },
+          "method": "original",
+          "ordering_cpu_ns": 126947894,
+          "pipe_bytes": 105311619,
+          "projection_cpu_ns": [
+            119581977,
+            120940266,
+            101533845,
+            97304259,
+            97353172,
+            91096507,
+            90041872
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757439,
+          "stdout_bytes": 5554180,
+          "wall_ns": 2925875452
+        }
+      ],
+      "saved": [
+        {
+          "analysis_cpu_ns": 978981842,
+          "cpu_ns": 1211445450,
+          "wall_ns": 1036198704
+        },
+        {
+          "analysis_cpu_ns": 659857402,
+          "cpu_ns": 465536074,
+          "wall_ns": 527894221
+        }
+      ]
+    },
+    {
+      "complete_agreement": true,
+      "domain": "airline",
+      "matching_batches": 97,
+      "policy": "rounds",
+      "role": "candidate",
+      "runs": [
+        {
+          "analysis_cpu_ns": 1085424132,
+          "analyst_ns": 2212921472,
+          "batches": 97,
+          "cap_cpu_ns": [
+            2694047971,
+            2896420071,
+            3251883378,
+            3421302550,
+            3627810782,
+            3812949436,
+            3961675155
+          ],
+          "children_us": 1763993,
+          "coordinates": 87093248,
+          "cpu_ns": 3976914472,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": 1573888,
+            "4": 1773568,
+            "6": 1773568
+          },
+          "method": "original",
+          "ordering_cpu_ns": 870123,
+          "pipe_bytes": 105311527,
+          "projection_cpu_ns": [
+            155754400,
+            144617022,
+            176023774,
+            145460577,
+            180704094,
+            162980840,
+            119013302
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757347,
+          "stdout_bytes": 5554180,
+          "wall_ns": 3930830395
+        },
+        {
+          "analysis_cpu_ns": 313577092,
+          "analyst_ns": 1328679253,
+          "batches": 97,
+          "cap_cpu_ns": [
+            3075523560,
+            3154104373,
+            3241567245,
+            3287177365,
+            3335746000,
+            3380715728,
+            3453413334
+          ],
+          "changes": {
+            "changed": 23041,
+            "nontrivial": 23041,
+            "snapshots": 7,
+            "suffix_entries": 49152
+          },
+          "children_us": 2134591,
+          "coordinates": 87093248,
+          "cpu_ns": 3463270253,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": null,
+            "4": 1773568,
+            "6": 1773568
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 14166153,
+          "pipe_bytes": 105311527,
+          "projection_cpu_ns": [
+            59929794,
+            54586318,
+            56492957,
+            28610264,
+            32275822,
+            23580955,
+            43934829
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757347,
+          "stdout_bytes": 5554180,
+          "wall_ns": 3422984910
+        },
+        {
+          "analysis_cpu_ns": 549159596,
+          "analyst_ns": 1795910996,
+          "batches": 97,
+          "cap_cpu_ns": [
+            3474903420,
+            3659453549,
+            3798209222,
+            3900966676,
+            3985501578,
+            4074769263,
+            4164164845
+          ],
+          "changes": {
+            "changed": 23041,
+            "nontrivial": 23041,
+            "snapshots": 7,
+            "suffix_entries": 49152
+          },
+          "children_us": 2376646,
+          "coordinates": 87093248,
+          "cpu_ns": 4172556996,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": null,
+            "4": 1720268,
+            "6": 1773568
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 61276487,
+          "pipe_bytes": 105311527,
+          "projection_cpu_ns": [
+            76220776,
+            131503795,
+            61796008,
+            60317641,
+            51669699,
+            59731099,
+            46644091
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757347,
+          "stdout_bytes": 5554180,
+          "wall_ns": 4059531281
+        },
+        {
+          "analysis_cpu_ns": 1257043976,
+          "analyst_ns": 2682929836,
+          "batches": 97,
+          "cap_cpu_ns": [
+            3939821736,
+            4155584528,
+            4355629137,
+            4539319640,
+            4708936887,
+            4863158764,
+            4976233748
+          ],
+          "children_us": 2302866,
+          "coordinates": 87093248,
+          "cpu_ns": 4985795836,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": null,
+            "4": 1507328,
+            "6": 1773568
+          },
+          "method": "original",
+          "ordering_cpu_ns": 937132,
+          "pipe_bytes": 105311527,
+          "projection_cpu_ns": [
+            381507790,
+            166607079,
+            171576659,
+            160734106,
+            147175826,
+            138209511,
+            90295873
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757347,
+          "stdout_bytes": 5554180,
+          "wall_ns": 4873322808
+        }
+      ],
+      "saved": [
+        {
+          "analysis_cpu_ns": 771847040,
+          "cpu_ns": 513644219,
+          "wall_ns": 507845485
+        },
+        {
+          "analysis_cpu_ns": 707884380,
+          "cpu_ns": 813238840,
+          "wall_ns": 813791527
+        }
+      ]
+    },
+    {
+      "complete_agreement": true,
+      "domain": "airline",
+      "matching_batches": 111,
+      "policy": "width",
+      "role": "candidate",
+      "runs": [
+        {
+          "analysis_cpu_ns": 1017806655,
+          "analyst_ns": 2019922532,
+          "batches": 111,
+          "cap_cpu_ns": [
+            2888530281,
+            3096154392,
+            3233150733,
+            3343384603,
+            3455437927,
+            3563108344,
+            3669507864
+          ],
+          "children_us": 1658989,
+          "coordinates": 87093248,
+          "cpu_ns": 3678911532,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": 1507328,
+            "4": 1773568,
+            "6": 1773568
+          },
+          "method": "original",
+          "ordering_cpu_ns": 230453406,
+          "pipe_bytes": 105311619,
+          "projection_cpu_ns": [
+            146956506,
+            177437559,
+            95884509,
+            88392871,
+            96696871,
+            92135614,
+            89849319
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757439,
+          "stdout_bytes": 5554180,
+          "wall_ns": 3646517645
+        },
+        {
+          "analysis_cpu_ns": 260763953,
+          "analyst_ns": 929809652,
+          "batches": 111,
+          "cap_cpu_ns": [
+            2073320271,
+            2111702706,
+            2158896853,
+            2193318348,
+            2228984010,
+            2256560153,
+            2284534892
+          ],
+          "changes": {
+            "changed": 8192,
+            "nontrivial": 8192,
+            "snapshots": 8,
+            "suffix_entries": 49152
+          },
+          "children_us": 1363693,
+          "coordinates": 87093248,
+          "cpu_ns": 2293502652,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": 1773568,
+            "4": 1773568,
+            "6": 1773568
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 160041306,
+          "pipe_bytes": 105311619,
+          "projection_cpu_ns": [
+            13831165,
+            14676081,
+            21287146,
+            12947192,
+            16306530,
+            11047939,
+            10626594
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757439,
+          "stdout_bytes": 5554180,
+          "wall_ns": 2297949464
+        },
+        {
+          "analysis_cpu_ns": 186987272,
+          "analyst_ns": 1019622383,
+          "batches": 111,
+          "cap_cpu_ns": [
+            2322247178,
+            2364167577,
+            2408018029,
+            2441671785,
+            2470010387,
+            2502102179,
+            2545449247
+          ],
+          "changes": {
+            "changed": 8192,
+            "nontrivial": 8192,
+            "snapshots": 8,
+            "suffix_entries": 49152
+          },
+          "children_us": 1533942,
+          "coordinates": 87093248,
+          "cpu_ns": 2553564383,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": 1773568,
+            "4": 1773568,
+            "6": 1773568
+          },
+          "method": "delta",
+          "ordering_cpu_ns": 89034183,
+          "pipe_bytes": 105311619,
+          "projection_cpu_ns": [
+            5171897,
+            13720912,
+            16884282,
+            11768610,
+            11197731,
+            18091398,
+            21118259
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757439,
+          "stdout_bytes": 5554180,
+          "wall_ns": 2519784887
+        },
+        {
+          "analysis_cpu_ns": 1704268912,
+          "analyst_ns": 2747231688,
+          "batches": 111,
+          "cap_cpu_ns": [
+            2825268278,
+            3206211837,
+            3679530472,
+            3959864498,
+            4241162642,
+            4400380323,
+            4524473903
+          ],
+          "children_us": 1793337,
+          "coordinates": 87093248,
+          "cpu_ns": 4540568688,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": 1507328,
+            "4": 1684778,
+            "6": 1773568
+          },
+          "method": "original",
+          "ordering_cpu_ns": 132544262,
+          "pipe_bytes": 105311619,
+          "projection_cpu_ns": [
+            157015209,
+            309058979,
+            419626575,
+            212065091,
+            236653484,
+            128832745,
+            108472567
+          ],
+          "scored": 5554176,
+          "stdin_bytes": 99757439,
+          "stdout_bytes": 5554180,
+          "wall_ns": 4540174349
+        }
+      ],
+      "saved": [
+        {
+          "analysis_cpu_ns": 757042702,
+          "cpu_ns": 1385408880,
+          "wall_ns": 1348568181
+        },
+        {
+          "analysis_cpu_ns": 1517281640,
+          "cpu_ns": 1987004305,
+          "wall_ns": 2020389462
+        }
+      ]
+    }
+  ],
+  "plan": "d167715946e3de61988852da66dba3bc1de08978",
+  "previous_decision": "Aborted",
+  "previous_plan": "8292338faab68c6baa7b2b487b7800831a375cc1",
+  "production": false,
+  "real_beneficiary": null,
+  "reward": false,
+  "schema": "public-delta-v1",
+  "screen_result": {
+    "candidate": {
+      "exact_zeros": 12,
+      "hit_fraction": "0",
+      "maximum_positive_gap_ppm": 0.0,
+      "mean_absolute_retail_ppm": 0.0,
+      "mean_width_ppm": 0.0,
+      "negative": 0,
+      "positive": 0,
+      "rare_coalitions": 0,
+      "strict_pairs": 0,
+      "strict_signs": 0,
+      "unit_hit_probability": 0.0
+    },
+    "reference": {
+      "exact_zeros": 0,
+      "hit_fraction": "1950220410157/712412277857280",
+      "maximum_positive_gap_ppm": 12360.704006,
+      "mean_absolute_retail_ppm": 0.289612,
+      "mean_width_ppm": 0.0,
+      "negative": 3,
+      "positive": 9,
+      "rare_coalitions": 3246,
+      "strict_pairs": 66,
+      "strict_signs": 12,
+      "unit_hit_probability": 0.0027374884891409666
+    }
+  },
+  "sources": {
+    "public_allocate.py": "6dd235ef348f1fd8598695197303d5693b13157d5dda2f4a9abcfd5b264dfbe2",
+    "public_allocate_protocol.md": "e692da1b421973403db5effcfbdaa411fcdc98977ba58469c46417f189d89344",
+    "public_allocate_run.py": "d78d4580a74b701f2c15517643d2fc7fcc60f9de9fccbdbbe00b76e9eaba7228",
+    "public_budget_exact.py": "1499fddffaf2dcb8309e356579386e4fd987a2fdf1391d5734553871ed2c973d",
+    "public_budget_full.py": "e0d5382402fea46bb2f36fcfe8248c1603abbf346778d85ab9908e3b3afc6952",
+    "public_budget_native.py": "87d11856ee281ff5b77911b6893b6a6a35932eccdc300d4385c964a0d22ff2b4",
+    "public_budget_tail.py": "5514475dcd2bc50cd4eccc4ae212cbe21164ce05b4d42243b399f23cd6d2a0b0",
+    "public_conditional.py": "61df835a0a68f38488720af1e07523b3cc0abe465d7da75c56a670946da18dab",
+    "public_delta.py": "808d2cd243508cff89625335e29919131c1801565635a97e4cc5d0bf535b2502",
+    "public_delta_protocol.md": "022cc0d2a16e3227681d32410f3ba2cd24c6accbf50cc2aa26c269e66a02f9b5",
+    "public_delta_run.py": "e7e8b7c2a47d898bf7c5bd6bec87e64dab42a301c1d0dcb213cd301acbb6b546",
+    "public_extreme.py": "3571863285225c2fae1ea157cbbe05b553c8e9d25d7d31956d30b3adfb0977cc",
+    "public_extreme_native.py": "9ae4f4fc6c998ebe77663d7727210bd3ea6b886d915848f0ea6503545fac6170",
+    "public_extreme_protocol.md": "803b41da31c82bfca3ecccab69296c38070a46f4b2c10ff07c28dacfd0954d20",
+    "public_extreme_run.py": "6e323121d0f9c748f4ef751fa161d9afe6253c385b6fe66761a298c8233d8cf5",
+    "public_extreme_score.rs": "2b207e3f1bb48b910200ecc201bda1abae8392cc453ee6b6a2e4e8625c680c08",
+    "public_prefix.py": "0f2c75e8561c9b0a705897aa11e468ca1d882ba3eeb30d79119611fdd4d3b455",
+    "public_prefix_protocol.md": "dc15ddd9912e9943aaa93e0ca61655d6433b9ef05c59efb9c64a945950d47fe6",
+    "public_prefix_run.py": "caeecf5dec8b1065e7fa432d8527cc71685bac660e8b6ddc5709001ea100ea79"
+  },
+  "work": {
+    "binary": {
+      "head_contract_merge": "1f5098568cffbb3c0de96063686229b9d1fd921517a3d015c1584b7f943e84fe",
+      "replay": "08938b55fdc4cd150ac7282fdc2bee10c6bd20c74a0484af0afcdd3072855b35",
+      "shadow": "2bdccd922653c519766e88045d6cdc2997d9f3a583bd86aaaa0796a50f68787a"
+    },
+    "compile": {
+      "analyst_ns": 14762119,
+      "children_us": 815108,
+      "cpu_ns": 829870119,
+      "executable": "ab150ce7d6d89cb8a063597deb799ab3ce4807aa974c0e6ac6e1dfa19bc1b681",
+      "toolchain": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "wall_ns": 1155514790
+    },
+    "full": {
+      "analyst_ns": 2134840616,
+      "batches": 172,
+      "children_us": 3180370,
+      "coordinates": 174186496,
+      "coverage": {
+        "candidate": {
+          "airline": {
+            "full_masks": 4096,
+            "max_features": 433,
+            "min_features": 433,
+            "rows": 1773568,
+            "unique_inputs": 433,
+            "untouched": 0
+          },
+          "retail": {
+            "full_masks": 4096,
+            "max_features": 923,
+            "min_features": 923,
+            "rows": 3780608,
+            "unique_inputs": 923,
+            "untouched": 0
+          }
+        },
+        "reference": {
+          "airline": {
+            "full_masks": 4096,
+            "max_features": 433,
+            "min_features": 433,
+            "rows": 1773568,
+            "unique_inputs": 433,
+            "untouched": 0
+          },
+          "retail": {
+            "full_masks": 4096,
+            "max_features": 923,
+            "min_features": 923,
+            "rows": 3780608,
+            "unique_inputs": 923,
+            "untouched": 0
+          }
+        }
+      },
+      "cpu_ns": 5315210616,
+      "pipe_bytes": 111570734,
+      "scored": 11108352,
+      "stdin_bytes": 100462378,
+      "stdout_bytes": 11108356,
+      "wall_ns": 5407511600
+    },
+    "full_ordinal_check": {
+      "analyst_ns": 182753851,
+      "children_us": 0,
+      "cpu_ns": 182753851,
+      "wall_ns": 182762069
+    },
+    "histograms": {
+      "analyst_ns": 27879824,
+      "children_us": 0,
+      "conflict_bins": [
+        43,
+        121
+      ],
+      "cpu_ns": 27879824,
+      "steps": 2530,
+      "wall_ns": 27887461
+    },
+    "legacy_spots": {
+      "analyst_ns": 1927644445,
+      "checked_values": 28,
+      "children_us": 349202,
+      "cpu_ns": 2276846445,
+      "direct_heads": 42,
+      "expanded_winners": 35420,
+      "legacy_rows": 18984,
+      "pipe_bytes": 6260817,
+      "replay_calls": 42,
+      "replay_rows": 18984,
+      "stat_calls": 0,
+      "stat_rows": 0,
+      "stdin_bytes": 4076392,
+      "stdout_bytes": 2184425,
+      "wall_ns": 2264600916
+    },
+    "original_consumer_and_inventory": {
+      "analyst_ns": 384906761,
+      "calls": 6,
+      "children_us": 14476,
+      "cpu_ns": 399382761,
+      "logits": 119493,
+      "pipe_bytes": 979542,
+      "rows": 7590,
+      "wall_ns": 397484278
+    },
+    "paired_experiment": {
+      "analyst_ns": 47366359585,
+      "batches": 3580,
+      "children_us": 55177367,
+      "coordinates": 2675851264,
+      "cpu_ns": 102543726585,
+      "pipe_bytes": 3362120332,
+      "scored": 170787840,
+      "wall_ns": 100524636975
+    },
+    "paired_validation": {
+      "analyst_ns": 248780146,
+      "children_us": 0,
+      "cpu_ns": 248780146,
+      "directions": 672,
+      "local_masks": 229376,
+      "pairs": 3696,
+      "representative_points": 56,
+      "wall_ns": 249235422
+    },
+    "prepare": {
+      "analyst_ns": 2571116105,
+      "children_us": 370163,
+      "cpu_ns": 2941279105,
+      "pipe_bytes": 10152876,
+      "replay_calls": 8,
+      "replay_rows": 10120,
+      "stat_calls": 8,
+      "stat_rows": 18733,
+      "stdin_bytes": 8526319,
+      "stdout_bytes": 1626557,
+      "wall_ns": 2935496106
+    },
+    "program": {
+      "analyst_ns": 62607308915,
+      "children_us": 60189196,
+      "cpu_ns": 122796504915,
+      "model_pipe_bytes": 3495583129,
+      "wall_ns": 121156884628
+    },
+    "screen_support_and_shares": {
+      "analyst_ns": 585410992,
+      "children_us": 0,
+      "cpu_ns": 585410992,
+      "wall_ns": 585459810
+    },
+    "shards": {
+      "analyst_ns": 510066699,
+      "children_us": 280931,
+      "cpu_ns": 790997699,
+      "pipe_bytes": 4498828,
+      "replay_calls": 0,
+      "replay_rows": 0,
+      "stat_calls": 52,
+      "stat_rows": 7725,
+      "stdin_bytes": 2733976,
+      "stdout_bytes": 1764852,
+      "wall_ns": 756212880
+    },
+    "shared_fit": {
+      "analyst_ns": 4829036753,
+      "children_us": 0,
+      "coefficient_bytes": 99041280,
+      "cpu_ns": 4829036753,
+      "heads": 24576,
+      "regional_masks": 8192,
+      "wall_ns": 4841356637
+    }
+  }
+}
