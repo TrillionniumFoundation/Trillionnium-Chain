@@ -1,0 +1,238 @@
+{
+  "schema": "trnm.node.v12.original-host-prerequisite-provenance-and-current-ci-metadata.v1",
+  "status": "HOLD_NO_EXACT_CURRENT_COMPLETED_ORIGINAL_HOST_QUALIFIED_RUN",
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "pull_request": {
+    "number": 949,
+    "state": "open",
+    "draft": true,
+    "head_ref": "feature/chain-hia-native",
+    "base_ref": "main",
+    "observed_latest_public_commit": "74795613dcb993c8d9bbcca7caddcbe9da9eeb01",
+    "core": "24e83faea5a9e1de20e1fd7b8bdae31d284ec06a",
+    "previous_evidence_head": "aad0d042dec3724c43328b0dd19a7022dfad42a1"
+  },
+  "exact_public_current_core_source_metadata": {
+    "original_host_wrapper": {
+      "path": "scripts/ci/run_from_zero_host.py",
+      "git_blob": "df0643a36ab7110d0b5af9d13cd9e291bbf022f0",
+      "scope": "Official original fixed CI Host-parent wrapper."
+    },
+    "host_parent_contract": {
+      "path": "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs",
+      "git_blob": "c70b9948f48d8349f63420b6c82d70ef9cf2afa6",
+      "scope": "Public source documentation identifies administrator-only provision/start/place into fixed parent; no new host behavior probed."
+    },
+    "required_baseline": {
+      "path": ".github/workflows/trnm-required-baseline.yml",
+      "git_blob": "eb5c0f6b243980ac38b1ed6a1e1ace2117727ebf",
+      "default_main_workflow_blob": "7837ff18f48b3cb9b0d38f161fc8f27a9fdbf919",
+      "triggers": [
+        "pull_request",
+        "push:main",
+        "workflow_dispatch"
+      ],
+      "runner_labels": [
+        "ubuntu-24.04",
+        "ubuntu-24.04-arm"
+      ],
+      "source_selector": "TRNM_EXPECTED_SOURCE_SHA = github.sha for workflow_dispatch; pinned checkout and source verification before/after",
+      "original_host_wrapper_invocation_line": 116
+    },
+    "priority_acceptance": {
+      "path": ".github/workflows/pon-priority-acceptance.yml",
+      "git_blob": "d44a2288c0ee0a20778df24cd69e9cc300fd8a75",
+      "triggers": [
+        "push:designated existing fix branch",
+        "pull_request"
+      ],
+      "runner_labels": [
+        "ubuntu-24.04",
+        "ubuntu-24.04-arm"
+      ],
+      "original_host_wrapper_invocation_lines": [
+        171,
+        348
+      ]
+    },
+    "legacy_reorg": {
+      "path": ".github/workflows/pon-legacy-reorg-cost-20261104.yml",
+      "git_blob": "03b21821453e7fe5f93e8c4d044718f99b8d632f",
+      "triggers": [
+        "push:designated existing fix branch"
+      ],
+      "original_host_wrapper_invocation_line": 609
+    }
+  },
+  "observed_exact_commit_workflow_metadata": [
+    {
+      "sha": "24e83faea5a9e1de20e1fd7b8bdae31d284ec06a",
+      "event": "pull_request",
+      "error": false,
+      "count": 0,
+      "runs": []
+    },
+    {
+      "sha": "24e83faea5a9e1de20e1fd7b8bdae31d284ec06a",
+      "event": "push",
+      "error": false,
+      "count": 6,
+      "runs": [
+        {
+          "id": 51658969734,
+          "name": "hia-native-migration",
+          "status": "completed",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 51658969609,
+          "name": "hia-bench-corrected-evidence",
+          "status": "completed",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 51658969607,
+          "name": "HIA current V48 complete consumers with G47 recovery digests",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 51658969616,
+          "name": "Current V48 complete retained native profiles with G47 digests",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 51658969649,
+          "name": "hia-control-guard-cli",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 51658969636,
+          "name": "HIA current V48 complete combinations with G47 recovery digests",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "sha": "aad0d042dec3724c43328b0dd19a7022dfad42a1",
+      "event": "pull_request",
+      "error": false,
+      "count": 0,
+      "runs": []
+    },
+    {
+      "sha": "aad0d042dec3724c43328b0dd19a7022dfad42a1",
+      "event": "push",
+      "error": false,
+      "count": 5,
+      "runs": [
+        {
+          "id": 51659713802,
+          "name": "hia-native-migration",
+          "status": "completed",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 51659713711,
+          "name": "hia-bench-corrected-evidence",
+          "status": "completed",
+          "conclusion": "cancelled"
+        },
+        {
+          "id": 51659713637,
+          "name": "HIA current V48 complete consumers with G47 recovery digests",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 51659713672,
+          "name": "Current V48 complete retained native profiles with G47 digests",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 51659713809,
+          "name": "HIA current V48 complete combinations with G47 recovery digests",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "sha": "74795613dcb993c8d9bbcca7caddcbe9da9eeb01",
+      "event": "pull_request",
+      "count": 0,
+      "runs": []
+    },
+    {
+      "sha": "74795613dcb993c8d9bbcca7caddcbe9da9eeb01",
+      "event": "push",
+      "count": 5,
+      "runs": [
+        {
+          "id": 51661372957,
+          "name": "HIA current V48 complete consumers with G47 recovery digests",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 51661373060,
+          "name": "Current V48 complete retained native profiles with G47 digests",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 51661372899,
+          "name": "HIA current V48 complete combinations with G47 recovery digests",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 51661372868,
+          "name": "hia-native-migration",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 51661372866,
+          "name": "hia-bench-corrected-evidence",
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "sha": "24e83faea5a9e1de20e1fd7b8bdae31d284ec06a",
+      "event": "workflow_dispatch",
+      "count": 0,
+      "runs": []
+    },
+    {
+      "sha": "aad0d042dec3724c43328b0dd19a7022dfad42a1",
+      "event": "workflow_dispatch",
+      "count": 0,
+      "runs": []
+    },
+    {
+      "sha": "74795613dcb993c8d9bbcca7caddcbe9da9eeb01",
+      "event": "workflow_dispatch",
+      "count": 0,
+      "runs": []
+    }
+  ],
+  "existing_authorized_route": {
+    "status": "AVAILABLE_WORKFLOW_DEFINITION_ACTIONS_WRITE_AUTHORIZATION_NOT_VERIFIED",
+    "method": "Use existing trnm-required-baseline workflow_dispatch on frozen current verified feature branch ref if existing Actions-write authorization permits, then accept only exact matching run head SHA and actual original source/artifact receipts. A branch/tag ref is required; cannot relabel an old core SHA.",
+    "dispatch_performed": false,
+    "source_workflow_changes_necessary": false,
+    "local_host_provisioning": false,
+    "guard_relaxation": false,
+    "runner_settings_or_spend_changes": false
+  },
+  "scope": "Read-only original workflow/source and existing run status metadata, no logs/artifact content or security diagnostics. No exact current completed Host-qualified run or authorized current artifact established. Earlier historical actual Host prerequisite failures remain separate; no evidence of current ordinary Node full qualification.",
+  "whole_node_qualified": false,
+  "production_activation": false
+}
