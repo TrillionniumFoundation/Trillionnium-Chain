@@ -1,0 +1,129 @@
+name: Experimental HIA RequestStatus bounded scalar physical ARM64 replay
+on:
+  push:
+    branches: [feature/chain-hia-native]
+    paths:
+      - .github/workflows/hia-request-status-scalar-native-arm-replay.yml
+      - scripts/ci/hia_request_status_scalar_native_arm_replay.py
+      - scripts/ci/test_hia_request_status_scalar_native_arm_replay.py
+      - hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/**
+      - hia/components.json
+      - hia/src/codec/json_primitives.hepta
+      - hia/src/control_plane/core.hepta
+      - hia/src/crypto/sha256_stream.hepta
+      - hia/src/oracle/values.hepta
+      - hia/src/types/request_status.hepta
+      - hia/tests/rust_request_status_reference.rs
+      - hia/tests/test_request_status.py
+      - hia/toolchain.lock.json
+      - hia/tools/toolchain.py
+      - rust-toolchain.toml
+      - trillionnium/Cargo.lock
+      - trillionnium/crates/trnm-types/src/request_status/mod.rs
+      - trillionnium/crates/trnm-types/src/request_status/models.rs
+      - trillionnium/crates/trnm-types/src/request_status/parsing.rs
+      - trillionnium/crates/trnm-types/src/request_status/selected.rs
+      - trillionnium/crates/trnm-types/src/request_status/transitions.rs
+permissions:
+  contents: read
+concurrency:
+  group: hia-request-status-scalar-arm64-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  native-arm64-experimental-replay:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event_name == 'push' && github.ref == 'refs/heads/feature/chain-hia-native'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HIA_DIAGNOSTIC_HEAD: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/hia-request-status-scalar-native-arm-replay.yml
+            /scripts/ci/hia_request_status_scalar_native_arm_replay.py
+            /scripts/ci/test_hia_request_status_scalar_native_arm_replay.py
+            /hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/
+            /hia/src/**/*.hepta
+            /hia/platform/**/*.hepta
+            /hia/storage/**/*.hepta
+            /hia/components.json
+            /hia/tests/rust_request_status_reference.rs
+            /hia/tests/test_request_status.py
+            /hia/toolchain.lock.json
+            /hia/tools/toolchain.py
+            /rust-toolchain.toml
+            /trillionnium/Cargo.lock
+            /trillionnium/crates/trnm-types/src/request_status/mod.rs
+            /trillionnium/crates/trnm-types/src/request_status/models.rs
+            /trillionnium/crates/trnm-types/src/request_status/parsing.rs
+            /trillionnium/crates/trnm-types/src/request_status/selected.rs
+            /trillionnium/crates/trnm-types/src/request_status/transitions.rs
+          persist-credentials: false
+      - name: Verify native ARM64 runner and locked public source/toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Linux aarch64"
+          test "$RUNNER_OS/$RUNNER_ARCH" = "Linux/ARM64"
+          test "$(git rev-parse HEAD)" = "$HIA_DIAGNOSTIC_HEAD"
+          export GIT_TERMINAL_PROMPT=0
+          old=1b25848bf5db26fa990039872fc076c0617745c1
+          git -c credential.helper= -c http.extraHeader= fetch --no-tags --depth=1 --filter=blob:none origin "$old"
+          test "$(git rev-parse FETCH_HEAD)" = "$old"
+          test "$(git rev-parse "$old^{tree}")" = cc15fbbbc9b38b5fe6868cbe42338299b97f486b
+          original="$RUNNER_TEMP/hia-request-status-original"
+          git worktree add --detach --no-checkout "$original" "$old"
+          git -C "$original" sparse-checkout set --no-cone '/trillionnium/' '/rust-toolchain.toml' '/hia/tests/rust_request_status_reference.rs'
+          git -C "$original" -c credential.helper= -c http.extraHeader= checkout --detach "$old"
+          test "$(git -C "$original" rev-parse HEAD)" = "$old"
+          dst="$RUNNER_TEMP/hia-request-status-hepta"
+          pin=f33d8da316de8fdf27b504371f1a5310997ff548
+          git init -q "$dst"
+          git -C "$dst" config credential.helper ""
+          git -C "$dst" config http.extraHeader ""
+          git -C "$dst" remote add origin https://github.com/TrillionniumFoundation/Hepta.git
+          git -C "$dst" -c protocol.version=2 fetch --depth=1 --filter=blob:none origin "$pin"
+          git -C "$dst" sparse-checkout set --cone hepta
+          git -C "$dst" checkout --detach "$pin"
+          test "$(git -C "$dst" rev-parse HEAD)" = "$pin"
+          test "$(git -C "$dst" rev-parse HEAD^{tree})" = 378bc0dc613befc7006f1514bd2229357ae0d07c
+          rustup toolchain install 1.95.0 --profile minimal
+          export CARGO_HOME="$RUNNER_TEMP/hia-request-status-cargo"
+          mkdir -p "$CARGO_HOME"
+          cargo +1.95.0 fetch --locked --manifest-path "$original/trillionnium/Cargo.toml"
+      - name: Execute source-bound original reference and archived native ARM64 object
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$(dirname "$(rustup which --toolchain 1.95.0 rustc)"):$PATH"
+          export CARGO_HOME="$RUNNER_TEMP/hia-request-status-cargo" CARGO_NET_OFFLINE=true
+          export HIA_REQUEST_STATUS_HISTORICAL_ROOT="$RUNNER_TEMP/hia-request-status-original"
+          python3 -B scripts/ci/test_hia_request_status_scalar_native_arm_replay.py -v
+          out="$RUNNER_TEMP/hia-request-status-scalar-arm64"
+          mkdir -p "$out"
+          python3 -B scripts/ci/hia_request_status_scalar_native_arm_replay.py \
+            --mode hosted-arm64 --head "$HIA_DIAGNOSTIC_HEAD" \
+            --hepta "$RUNNER_TEMP/hia-request-status-hepta" --historical-root "$HIA_REQUEST_STATUS_HISTORICAL_ROOT" --output "$out/report.json"
+      - name: Retain only sanitized outcome
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/hia-request-status-scalar-arm64"
+          mkdir -p "$out"
+          if test ! -f "$out/report.json"; then
+            printf '%s\n' '{"schema":"TRNM-REQUEST-STATUS-SCALAR-HOSTED-ARM64-OBSERVATION-v1","status":"FAIL_SETUP_OR_CONTROLS","hosted_physical_arm64_qualified":false,"full_mixed_byte_f0_qualified":false,"production_activation":false,"whole_chain_qualified":false}' > "$out/report.json"
+          fi
+          test "$(stat -c %s "$out/report.json")" -lt 16384
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hia-request-status-scalar-arm64-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-request-status-scalar-arm64/report.json
+          if-no-files-found: error
+          retention-days: 7
