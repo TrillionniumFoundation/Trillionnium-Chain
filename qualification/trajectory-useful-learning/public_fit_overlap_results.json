@@ -1,0 +1,642 @@
+{
+  "authority": false,
+  "components": {
+    "retained": {
+      "components": 85,
+      "files": 85,
+      "rows": 888
+    },
+    "training_or_calibration": {
+      "components": 212,
+      "files": 235,
+      "rows": 1941
+    }
+  },
+  "inventory": "65b4d9bda0bd9402933aff57c521cebfa5133cf32ac3af73743c7f2478c3d8eb",
+  "new_independent_files": 0,
+  "observations": {
+    "consumer": {
+      "original": {
+        "components": {
+          "composition": {
+            "multiple_evaluation_partitions": {
+              "components": 0,
+              "files": 0,
+              "rows": 0
+            },
+            "retained": {
+              "components": 30,
+              "files": 30,
+              "rows": 294
+            },
+            "training_or_calibration": {
+              "components": 2,
+              "files": 4,
+              "rows": 136
+            }
+          },
+          "statistics": {
+            "cluster_gate": false,
+            "groups": 30,
+            "losses": 4,
+            "mean": "21173447/1800829800",
+            "sign_tail": "163/256",
+            "wins": 4
+          }
+        },
+        "deletions": {
+          "complete": {
+            "cluster_gate": false,
+            "groups": 34,
+            "losses": 4,
+            "mean": "52663367/2040940440",
+            "net_rows": -10,
+            "rows": 430,
+            "sign_tail": "193/512",
+            "wins": 6
+          },
+          "empty": 0,
+          "gate_count": 0,
+          "ranges": {
+            "groups": [
+              "34",
+              "34"
+            ],
+            "losses": [
+              "4",
+              "4"
+            ],
+            "mean": [
+              "52663367/2040940440",
+              "82677197/2040940440"
+            ],
+            "net_rows": [
+              "-10",
+              "-10"
+            ],
+            "sign_tail": [
+              "193/512",
+              "193/512"
+            ],
+            "wins": [
+              "6",
+              "6"
+            ]
+          },
+          "remove_all": {
+            "cluster_gate": false,
+            "groups": 34,
+            "losses": 4,
+            "mean": "82677197/2040940440",
+            "net_rows": -10,
+            "rows": 424,
+            "sign_tail": "193/512",
+            "wins": 6
+          },
+          "subsets": 64,
+          "uncertain": 6
+        },
+        "perfect": {
+          "cluster_gate": true,
+          "groups": 30,
+          "losses": 0,
+          "mean": "588925867/1800829800",
+          "sign_tail": "1/32768",
+          "wins": 15
+        }
+      },
+      "ridge": {
+        "components": {
+          "composition": {
+            "multiple_evaluation_partitions": {
+              "components": 0,
+              "files": 0,
+              "rows": 0
+            },
+            "retained": {
+              "components": 30,
+              "files": 30,
+              "rows": 294
+            },
+            "training_or_calibration": {
+              "components": 2,
+              "files": 4,
+              "rows": 136
+            }
+          },
+          "statistics": {
+            "cluster_gate": false,
+            "groups": 30,
+            "losses": 1,
+            "mean": "-169/31240",
+            "sign_tail": "1/2",
+            "wins": 2
+          }
+        },
+        "deletions": {
+          "complete": {
+            "cluster_gate": false,
+            "groups": 34,
+            "losses": 2,
+            "mean": "-2003/381128",
+            "net_rows": 2,
+            "rows": 430,
+            "sign_tail": "11/16",
+            "wins": 2
+          },
+          "empty": 0,
+          "gate_count": 0,
+          "ranges": {
+            "groups": [
+              "34",
+              "34"
+            ],
+            "losses": [
+              "2",
+              "2"
+            ],
+            "mean": [
+              "-2003/381128",
+              "-2003/381128"
+            ],
+            "net_rows": [
+              "2",
+              "2"
+            ],
+            "sign_tail": [
+              "11/16",
+              "11/16"
+            ],
+            "wins": [
+              "2",
+              "2"
+            ]
+          },
+          "remove_all": {
+            "cluster_gate": false,
+            "groups": 34,
+            "losses": 2,
+            "mean": "-2003/381128",
+            "net_rows": 2,
+            "rows": 424,
+            "sign_tail": "11/16",
+            "wins": 2
+          },
+          "subsets": 64,
+          "uncertain": 6
+        },
+        "perfect": {
+          "cluster_gate": true,
+          "groups": 30,
+          "losses": 0,
+          "mean": "5284639/25726140",
+          "sign_tail": "1/512",
+          "wins": 9
+        }
+      }
+    },
+    "evaluation_a": {
+      "original": {
+        "components": {
+          "composition": {
+            "multiple_evaluation_partitions": {
+              "components": 0,
+              "files": 0,
+              "rows": 0
+            },
+            "retained": {
+              "components": 28,
+              "files": 28,
+              "rows": 317
+            },
+            "training_or_calibration": {
+              "components": 2,
+              "files": 5,
+              "rows": 54
+            }
+          },
+          "statistics": {
+            "cluster_gate": false,
+            "groups": 28,
+            "losses": 4,
+            "mean": "-14613827/863095100",
+            "sign_tail": "163/256",
+            "wins": 4
+          }
+        },
+        "deletions": {
+          "complete": {
+            "cluster_gate": false,
+            "groups": 33,
+            "losses": 4,
+            "mean": "-23823988/2373511525",
+            "net_rows": -2,
+            "rows": 371,
+            "sign_tail": "1/2",
+            "wins": 5
+          },
+          "empty": 0,
+          "gate_count": 0,
+          "ranges": {
+            "groups": [
+              "33",
+              "33"
+            ],
+            "losses": [
+              "4",
+              "4"
+            ],
+            "mean": [
+              "-23823988/2373511525",
+              "-56858137/6103315350"
+            ],
+            "net_rows": [
+              "-2",
+              "-2"
+            ],
+            "sign_tail": [
+              "1/2",
+              "1/2"
+            ],
+            "wins": [
+              "5",
+              "5"
+            ]
+          },
+          "remove_all": {
+            "cluster_gate": false,
+            "groups": 33,
+            "losses": 4,
+            "mean": "-56858137/6103315350",
+            "net_rows": -2,
+            "rows": 362,
+            "sign_tail": "1/2",
+            "wins": 5
+          },
+          "subsets": 512,
+          "uncertain": 9
+        },
+        "perfect": {
+          "cluster_gate": true,
+          "groups": 28,
+          "losses": 0,
+          "mean": "10913958481/37976184400",
+          "sign_tail": "1/32768",
+          "wins": 15
+        }
+      },
+      "ridge": {
+        "components": {
+          "composition": {
+            "multiple_evaluation_partitions": {
+              "components": 0,
+              "files": 0,
+              "rows": 0
+            },
+            "retained": {
+              "components": 28,
+              "files": 28,
+              "rows": 317
+            },
+            "training_or_calibration": {
+              "components": 2,
+              "files": 5,
+              "rows": 54
+            }
+          },
+          "statistics": {
+            "cluster_gate": false,
+            "groups": 28,
+            "losses": 1,
+            "mean": "697887/101540600",
+            "sign_tail": "3/16",
+            "wins": 4
+          }
+        },
+        "deletions": {
+          "complete": {
+            "cluster_gate": false,
+            "groups": 33,
+            "losses": 2,
+            "mean": "11029177/2513129850",
+            "net_rows": 6,
+            "rows": 371,
+            "sign_tail": "11/32",
+            "wins": 4
+          },
+          "empty": 0,
+          "gate_count": 0,
+          "ranges": {
+            "groups": [
+              "33",
+              "33"
+            ],
+            "losses": [
+              "2",
+              "2"
+            ],
+            "mean": [
+              "2233879/538527825",
+              "11029177/2513129850"
+            ],
+            "net_rows": [
+              "6",
+              "6"
+            ],
+            "sign_tail": [
+              "11/32",
+              "11/32"
+            ],
+            "wins": [
+              "4",
+              "4"
+            ]
+          },
+          "remove_all": {
+            "cluster_gate": false,
+            "groups": 33,
+            "losses": 2,
+            "mean": "2233879/538527825",
+            "net_rows": 6,
+            "rows": 362,
+            "sign_tail": "11/32",
+            "wins": 4
+          },
+          "subsets": 512,
+          "uncertain": 9
+        },
+        "perfect": {
+          "cluster_gate": true,
+          "groups": 28,
+          "losses": 0,
+          "mean": "24792122479/113928553200",
+          "sign_tail": "1/512",
+          "wins": 9
+        }
+      }
+    },
+    "evaluation_b": {
+      "original": {
+        "components": {
+          "composition": {
+            "multiple_evaluation_partitions": {
+              "components": 0,
+              "files": 0,
+              "rows": 0
+            },
+            "retained": {
+              "components": 27,
+              "files": 27,
+              "rows": 277
+            },
+            "training_or_calibration": {
+              "components": 2,
+              "files": 4,
+              "rows": 25
+            }
+          },
+          "statistics": {
+            "cluster_gate": false,
+            "groups": 27,
+            "losses": 3,
+            "mean": "1132837/122448348",
+            "sign_tail": "93/256",
+            "wins": 5
+          }
+        },
+        "deletions": {
+          "complete": {
+            "cluster_gate": false,
+            "groups": 31,
+            "losses": 4,
+            "mean": "521497/41349660",
+            "net_rows": -6,
+            "rows": 302,
+            "sign_tail": "193/512",
+            "wins": 6
+          },
+          "empty": 0,
+          "gate_count": 0,
+          "ranges": {
+            "groups": [
+              "30",
+              "31"
+            ],
+            "losses": [
+              "4",
+              "4"
+            ],
+            "mean": [
+              "60057353/4920609540",
+              "58819/4001580"
+            ],
+            "net_rows": [
+              "-6",
+              "-6"
+            ],
+            "sign_tail": [
+              "193/512",
+              "193/512"
+            ],
+            "wins": [
+              "6",
+              "6"
+            ]
+          },
+          "remove_all": {
+            "cluster_gate": false,
+            "groups": 30,
+            "losses": 4,
+            "mean": "3399691/238094010",
+            "net_rows": -6,
+            "rows": 296,
+            "sign_tail": "193/512",
+            "wins": 6
+          },
+          "subsets": 64,
+          "uncertain": 6
+        },
+        "perfect": {
+          "cluster_gate": true,
+          "groups": 27,
+          "losses": 0,
+          "mean": "18922793/81632232",
+          "sign_tail": "1/2048",
+          "wins": 11
+        }
+      },
+      "ridge": {
+        "components": {
+          "composition": {
+            "multiple_evaluation_partitions": {
+              "components": 0,
+              "files": 0,
+              "rows": 0
+            },
+            "retained": {
+              "components": 27,
+              "files": 27,
+              "rows": 277
+            },
+            "training_or_calibration": {
+              "components": 2,
+              "files": 4,
+              "rows": 25
+            }
+          },
+          "statistics": {
+            "cluster_gate": false,
+            "groups": 27,
+            "losses": 2,
+            "mean": "126733/27210744",
+            "sign_tail": "1/2",
+            "wins": 3
+          }
+        },
+        "deletions": {
+          "complete": {
+            "cluster_gate": false,
+            "groups": 31,
+            "losses": 2,
+            "mean": "380199/93725896",
+            "net_rows": 2,
+            "rows": 302,
+            "sign_tail": "1/2",
+            "wins": 3
+          },
+          "empty": 0,
+          "gate_count": 0,
+          "ranges": {
+            "groups": [
+              "30",
+              "31"
+            ],
+            "losses": [
+              "2",
+              "2"
+            ],
+            "mean": [
+              "380199/93725896",
+              "126733/30234160"
+            ],
+            "net_rows": [
+              "2",
+              "2"
+            ],
+            "sign_tail": [
+              "1/2",
+              "1/2"
+            ],
+            "wins": [
+              "3",
+              "3"
+            ]
+          },
+          "remove_all": {
+            "cluster_gate": false,
+            "groups": 30,
+            "losses": 2,
+            "mean": "126733/30234160",
+            "net_rows": 2,
+            "rows": 296,
+            "sign_tail": "1/2",
+            "wins": 3
+          },
+          "subsets": 64,
+          "uncertain": 6
+        },
+        "perfect": {
+          "cluster_gate": false,
+          "groups": 27,
+          "losses": 0,
+          "mean": "36727/274856",
+          "sign_tail": "1/64",
+          "wins": 6
+        }
+      }
+    }
+  },
+  "payment": false,
+  "pins": {
+    "model_task_windows_oracle.py": "54fd6c2e6b26d5f14d56fae25d14e394f23fe69f5252cc954c0098fd68546816",
+    "public_fit_overlap.py": "2b50e194aeff8bf7b409e5e5f941c5ceaa8dc998aa08cf24cb10625aed2b7ffe",
+    "public_fit_overlap_run.py": "1ea22be3de9774bd5eacfd63f467644331e3972a96b2a453b6f3c5f3ef53408b"
+  },
+  "plan": "4172298be1b5a2a3bfe9eb99ccd9b3cd24c3d26a",
+  "previous": "a5770b7faec447fd222981ca2bbc27357ab08f0b9b97f39dfec6fc6a8fee6d14",
+  "production": false,
+  "protocol": "c4eaeb623eb0af715f512e7f2ded6beaec5eb7424b8401516276b21d12ab49b5",
+  "public": {
+    "accepted_independent": false,
+    "controlled": [
+      {
+        "content_and_label": 0,
+        "distinct_groups": 6,
+        "features_and_label": 0,
+        "features_in_old": 0,
+        "matched": {
+          "id": 0,
+          "source_content_sha256": 0,
+          "source_group": 0,
+          "source_path": 0
+        },
+        "per_class": [
+          2,
+          2,
+          2
+        ],
+        "rows": 6,
+        "same_path_content_features_label": 0
+      },
+      {
+        "content_and_label": 0,
+        "distinct_groups": 6,
+        "features_and_label": 0,
+        "features_in_old": 0,
+        "matched": {
+          "id": 0,
+          "source_content_sha256": 0,
+          "source_group": 0,
+          "source_path": 0
+        },
+        "per_class": [
+          2,
+          2,
+          2
+        ],
+        "rows": 6,
+        "same_path_content_features_label": 0
+      }
+    ],
+    "historical": {
+      "content_and_label": 24,
+      "distinct_groups": 25,
+      "features_and_label": 24,
+      "features_in_old": 24,
+      "matched": {
+        "id": 0,
+        "source_content_sha256": 24,
+        "source_group": 25,
+        "source_path": 25
+      },
+      "per_class": [
+        3,
+        2,
+        20
+      ],
+      "rows": 25,
+      "same_path_content_features_label": 24
+    },
+    "historical_selection": "minimum-task-id-per-file-from-historical-evaluation-a; no new holdout",
+    "historical_source": "9fedf7ecbbe07177069c030592b4e03dcffebb81",
+    "identity": {
+      "config/pon/model-evidence-v3.json": "d665b9aa8f48e0ac90055868e5716ec133f2546497c6fbb4128d6934dfcb5eb0",
+      "formal/pon-nakamoto-v1/vectors/model-task-windows-v1.json": "9fa725df386ee99dfe9292afc10502a038f665204cb8bf6d6fd137a5fe2f0194",
+      "formal/pon-nakamoto-v1/vectors/model-task-windows-v1.manifest.json": "a96d431758900ac703c92d2035a853ac5df9269b2d91a926e2e57be7049e039a"
+    },
+    "new_files": 0
+  },
+  "qualification": false,
+  "quality": "ba0a04009de5210b075b24ce05461c7171bb64dba8d80515fcbd2633f23aef78",
+  "schema": "public-locked-file-sensitivity-v1"
+}
