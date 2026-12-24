@@ -21,3 +21,22 @@ The [Hepta study](https://github.com/TrillionniumFoundation/hepta-private-ci/tre
 ## Reproduction state
 
 Run the repository preflight from its root before using the individual commands in these reports. Probe-based tests and real socket tests are different. The isolated development environment refuses to bind the checkpoint socket. In one 241-test Python run, 203 passed and 38 ended at that operation with EPERM. The [dedicated GitHub workflow](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/51602813507) was queued at 15:39 UTC. It targets a fixed earlier commit and tests the native packages plus four socket-dependent Python modules. Its status cannot certify later study code. The separate producer compatibility build is documented in [the consumer report](public_consumer.md).
+
+## Measuring the gap between contribution, use and cost
+
+The following tests reuse exposed evidence. No new subject, evaluation
+budget or deployable model was admitted. Each question has a different
+denominator.
+
+| Question | Result |
+|---|---|
+| Do zero observations imply zero contribution? | [Complete fixed population](public_budget.md) and [independent reconstruction](public_budget_rebuild.md) distinguish twelve tiny nonzero effects from twelve exact zeros. In one problem, 128 paths miss every decisive retail coalition with probability 70.41%. |
+| Can the same observations be used more effectively? | [Conditional averaging](public_conditional.md) increases the number of nonzero estimates from zero to twelve at 1,847 domain reads. It does not establish their signs. [Extremal bounds](public_extreme.md) establish nine positives and three negatives without prior global scores. This still calls for all 8,192 local fits. |
+| What can be proved before complete evaluation? | [Paired prefix bounds](public_prefix.md) distinguish 19 orderings at a budget where separate intervals distinguish one. [Allocation by width](public_allocate.md) increases that to 52 at equal row count but can lose at equal CPU time. |
+| Does faster accounting change the outcome? | [Reusing the ordered table](public_delta.md) reproduces the requested rows and rational bounds for 16 pairs. Sorting and bound computation fall from 11.525 to 3.822 CPU seconds. Two paired total readouts regress and other stages vary. |
+| How should action utility be bounded? | [Partially identified outcomes](public_outcomes.md) separate incorrect complete actions from incomplete candidates under a stated cost model. The generic calculator has only synthetic examples and does not grant credit. |
+
+The [socket job](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/51602813507/job/159495509281)
+was still queued at 17:29 UTC. A later local Python run covering 320
+tests had 282 passes and the same 38 bind errors. The isolated checkpoint
+probe cannot replace the actual socket recovery tests.
