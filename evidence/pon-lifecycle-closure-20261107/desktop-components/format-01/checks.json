@@ -12,7 +12,7 @@
   {
     "name": "workspace-format-before",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "fmt",
       "--manifest-path",
       "trillionnium/Cargo.toml",
@@ -26,7 +26,7 @@
   {
     "name": "format-new-rust",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "/redacted/host-path-00002244",
       "--edition",
       "2021",
       "trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs",
@@ -49,7 +49,7 @@
   {
     "name": "workspace-format-after",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "fmt",
       "--manifest-path",
       "trillionnium/Cargo.toml",

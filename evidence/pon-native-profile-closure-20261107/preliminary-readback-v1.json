@@ -19018,10 +19018,10 @@
     }
   ],
   "retained_fixture_directories": [
-    "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/tmp/pon-query-observer-v1-aup0ax_o",
-    "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/tmp/pon-query-observer-v1-aup0ax_o-retained-1",
-    "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/tmp/pon-query-observer-v1-m8m4nx9g",
-    "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/tmp/pon-query-observer-v1-m8m4nx9g-retained-1"
+    "/redacted/host-path-00017280",
+    "/redacted/host-path-00017281",
+    "/redacted/host-path-00017325",
+    "/redacted/host-path-00017326"
   ],
   "retained_manifests": [
     {
@@ -19080,9 +19080,9 @@
           "sha256": "5f55e5344627291449beddc45056c5d41946bb62cf507656570e505373518611"
         }
       ],
-      "original_directory": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/tmp/pon-query-observer-v1-m8m4nx9g",
+      "original_directory": "/redacted/host-path-00017325",
       "reason": "native_exit_1",
-      "retained_directory": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/tmp/pon-query-observer-v1-m8m4nx9g-retained-1",
+      "retained_directory": "/redacted/host-path-00017326",
       "runner_sha256": "1f594585e170fde0ed55f888c0d13ab80a68fc118e3b7643799c214ef040b742",
       "schema": "pon-grouped-query-retained-native-failure-v1",
       "source_commit": "0a0ac0cc9d33f4ddea01c72938a131ad2a946105"
@@ -19153,9 +19153,9 @@
           "sha256": "4a99606d0cc99c2ff265a1eb7be9aa8fc171710bbf9d63333dfe42f44c59b9a1"
         }
       ],
-      "original_directory": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/tmp/pon-query-observer-v1-aup0ax_o",
+      "original_directory": "/redacted/host-path-00017280",
       "reason": "native_exit_86",
-      "retained_directory": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/tmp/pon-query-observer-v1-aup0ax_o-retained-1",
+      "retained_directory": "/redacted/host-path-00017281",
       "runner_sha256": "1f594585e170fde0ed55f888c0d13ab80a68fc118e3b7643799c214ef040b742",
       "schema": "pon-grouped-query-retained-native-failure-v1",
       "source_commit": "0a0ac0cc9d33f4ddea01c72938a131ad2a946105"

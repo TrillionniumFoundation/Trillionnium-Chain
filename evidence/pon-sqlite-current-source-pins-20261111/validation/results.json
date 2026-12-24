@@ -119,7 +119,7 @@
       "scripts/ci/w1_qrom_current_ci.py",
       "named",
       "--out",
-      "/home/qq/work/chain-sqlite-advisory-20261110-checks/current-pins-frozen-0500/impl"
+      "/redacted/host-path-00044120"
     ],
     "exit_code": 0,
     "expected_exit_code": 0,
@@ -136,7 +136,7 @@
       "scripts/ci/w1_qrom_current_ci.py",
       "drift",
       "--out",
-      "/home/qq/work/chain-sqlite-advisory-20261110-checks/current-pins-frozen-0500/impl"
+      "/redacted/host-path-00044120"
     ],
     "exit_code": 0,
     "expected_exit_code": 0,
@@ -152,7 +152,7 @@
       "python3",
       "scripts/w1_qrom_current_implementation_audit.py",
       "--output",
-      "/home/qq/work/chain-sqlite-advisory-20261110-checks/current-pins-frozen-0500/impl/implementation.json"
+      "/redacted/host-path-00044121"
     ],
     "exit_code": 0,
     "expected_exit_code": 0,
@@ -171,7 +171,7 @@
       "--roster-sha256",
       "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed",
       "--output",
-      "/home/qq/work/chain-sqlite-advisory-20261110-checks/current-pins-frozen-0500/closure"
+      "/redacted/host-path-00044119"
     ],
     "exit_code": 0,
     "expected_exit_code": 0,
@@ -190,7 +190,7 @@
       "--roster-sha256",
       "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed",
       "--output",
-      "/home/qq/work/chain-sqlite-advisory-20261110-checks/current-pins-frozen-0500/closure"
+      "/redacted/host-path-00044119"
     ],
     "exit_code": 0,
     "expected_exit_code": 0,

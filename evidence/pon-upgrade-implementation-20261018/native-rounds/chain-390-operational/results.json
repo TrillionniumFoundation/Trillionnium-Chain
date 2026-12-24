@@ -18,7 +18,7 @@
     {
       "name": "task-fixture-plan",
       "command": [
-        "/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/examples/hepta_task_fixture",
+        "/redacted/host-path-00030348",
         "plan",
         "1792330177"
       ],
@@ -31,9 +31,9 @@
     {
       "name": "task-fixture-prepare",
       "command": [
-        "/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/examples/hepta_task_fixture",
+        "/redacted/host-path-00030348",
         "prepare",
-        "/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-390-operational/task-fixture",
+        "/redacted/host-path-00030071",
         "1792330177",
         "authenticated-v1",
         "ca86e5456c6983525449d7a5acf55eccd2a6c16666553324419e0cc104783e03"
@@ -47,8 +47,8 @@
     {
       "name": "continuous-growth-100-blocks",
       "command": [
-        "/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/examples/continuous_pipeline",
-        "/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-390-operational/continuous-growth",
+        "/redacted/host-path-00030346",
+        "/redacted/host-path-00029948",
         "100",
         "8",
         "1000",
@@ -64,7 +64,7 @@
     {
       "name": "public-v3-mixed",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--release",
         "--offline",
@@ -88,7 +88,7 @@
     {
       "name": "public-v3-multiprocess",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--release",
         "--offline",
@@ -115,7 +115,7 @@
     {
       "name": "public-roles-restart",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--release",
         "--offline",
@@ -142,7 +142,7 @@
     {
       "name": "submit-recovery",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--release",
         "--offline",
@@ -166,7 +166,7 @@
     {
       "name": "native-process-cuts",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--release",
         "--offline",
@@ -191,7 +191,7 @@
     {
       "name": "data-availability",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--release",
         "--offline",

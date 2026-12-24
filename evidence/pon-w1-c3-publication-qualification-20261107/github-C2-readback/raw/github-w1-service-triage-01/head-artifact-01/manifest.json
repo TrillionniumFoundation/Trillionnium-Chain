@@ -4,7 +4,7 @@
   "api_size_in_bytes": 5630716,
   "archive": {
     "bytes": 5630716,
-    "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/02-original-artifact-zip.stdout",
+    "path": "/redacted/host-path-00026901",
     "sha256": "ea3bbb909bd39ad5935f206298114e9bfed77b03c5ab26f1142e39f4f9e6f4f4"
   },
   "artifact_id": 13594760529,
@@ -21,12 +21,12 @@
       "label": "00-identity",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/00-identity.stderr",
+        "path": "/redacted/host-path-00026896",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 10,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/00-identity.stdout",
+        "path": "/redacted/host-path-00026897",
         "sha256": "fb88b106e2b46b960c918f6e5607cb876d7978fb7bfe11eb0f401e44e8971981"
       }
     },
@@ -40,12 +40,12 @@
       "label": "01-artifact-metadata",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/01-artifact-metadata.stderr",
+        "path": "/redacted/host-path-00026898",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 811,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/01-artifact-metadata.stdout",
+        "path": "/redacted/host-path-00026899",
         "sha256": "019f054c00f9ec14aa6dd47a982fc3f6ca6a27e8bf94f7a4afcb857357ae00d9"
       }
     },
@@ -59,12 +59,12 @@
       "label": "02-original-artifact-zip",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/02-original-artifact-zip.stderr",
+        "path": "/redacted/host-path-00026900",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 5630716,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/02-original-artifact-zip.stdout",
+        "path": "/redacted/host-path-00026901",
         "sha256": "ea3bbb909bd39ad5935f206298114e9bfed77b03c5ab26f1142e39f4f9e6f4f4"
       }
     }
@@ -483,103 +483,103 @@
     {
       "bytes": 7607168,
       "member": "fresh-service/fresh/report.json",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/fresh-service/fresh/report.json",
+      "path": "/redacted/host-path-00026917",
       "sha256": "71e2eaa17dba3d3bdc0b70b41269b34f73ba58d28e50eca3ba007da9e08fcacb"
     },
     {
       "bytes": 8919,
       "member": "fresh-service/manifest.json",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/fresh-service/manifest.json",
+      "path": "/redacted/host-path-00026918",
       "sha256": "82a69278cf62c643a808149bdc5a62ef9a7fdccd54c79192ce6f17b679ce2ae0"
     },
     {
       "bytes": 1634,
       "member": "fresh-service-host/after-provision.json",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/fresh-service-host/after-provision.json",
+      "path": "/redacted/host-path-00026905",
       "sha256": "fa356c775c3b457282050a441fdcd3fdf5befad7c8c94e612b487dbde3184c20"
     },
     {
       "bytes": 2801,
       "member": "fresh-service-host/before-provision.json",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/fresh-service-host/before-provision.json",
+      "path": "/redacted/host-path-00026906",
       "sha256": "6f9608fec67c36613452d6dd028d6abc0b4705dcd4fdee30a69e1d1ed494b02f"
     },
     {
       "bytes": 353,
       "member": "fresh-service-host/child-result.json",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/fresh-service-host/child-result.json",
+      "path": "/redacted/host-path-00026907",
       "sha256": "7a883b0c765493318c236c586de94295c5d78bfa7c4e951de9994f54d86449da"
     },
     {
       "bytes": 7701,
       "member": "fresh-service-host/controller-result.json",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/fresh-service-host/controller-result.json",
+      "path": "/redacted/host-path-00026908",
       "sha256": "9656d13659363510dc249756875c6270e81ef8ab4634e47d3017df98b8e52283"
     },
     {
       "bytes": 1711,
       "member": "fresh-service-host/inside-after.json",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/fresh-service-host/inside-after.json",
+      "path": "/redacted/host-path-00026909",
       "sha256": "0ff0d7abcf0cde9c23af7da75a292d9626da0d29497102e9abbd2a1d6aad1cc8"
     },
     {
       "bytes": 1699,
       "member": "fresh-service-host/inside-before.json",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/fresh-service-host/inside-before.json",
+      "path": "/redacted/host-path-00026910",
       "sha256": "ee5d148cf06123f32eb9963caa372d7cc30b7b3fc974c780d916e7c71b3083bd"
     },
     {
       "bytes": 1667,
       "member": "fresh-service-host/outside-after.json",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/fresh-service-host/outside-after.json",
+      "path": "/redacted/host-path-00026911",
       "sha256": "990c82e561db50c8ecfbb046996299f19c9ad90dd9c93ddbc2efd02ca3c89268"
     },
     {
       "bytes": 921,
       "member": "fresh-service-host/prepare-build/process.json",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/fresh-service-host/prepare-build/process.json",
+      "path": "/redacted/host-path-00026913",
       "sha256": "1e287f1631705d54d5d9072e1956baa01b6ba7453e102ef4a0d422fa60df2a2b"
     },
     {
       "bytes": 7069,
       "member": "fresh-service-host/prepare-build/stderr",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/fresh-service-host/prepare-build/stderr",
+      "path": "/redacted/host-path-00026914",
       "sha256": "a891c33599605ad866c032ca309cc2d1c2c6917879f26df042b33a5cdfaf577e"
     },
     {
       "bytes": 108363,
       "member": "fresh-service-host/prepare-build/stdout",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/fresh-service-host/prepare-build/stdout",
+      "path": "/redacted/host-path-00026915",
       "sha256": "07463d779d11315268b4880e11f6032f8b8241c14de5af904dd597790179a2a7"
     },
     {
       "bytes": 3406,
       "member": "fresh-service-host/prepare-build.json",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/fresh-service-host/prepare-build.json",
+      "path": "/redacted/host-path-00026912",
       "sha256": "20f3a458c080cbfcb24b177d000eea23185edf76e1acccb3bece40aaaad32f20"
     },
     {
       "bytes": 229,
       "member": "fresh-service-host/unprovisioned-parent.json",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/fresh-service-host/unprovisioned-parent.json",
+      "path": "/redacted/host-path-00026916",
       "sha256": "8141d0f99d8dde3a4ebd71cdd60aabe3fd6528da8a8e126ab36ac94264db1d22"
     },
     {
       "bytes": 3306,
       "member": "public-fixture-parent.json",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/public-fixture-parent.json",
+      "path": "/redacted/host-path-00026919",
       "sha256": "c983b54567c8d4773591b8e1bd44aac2311991b884d6abd34320378de42116d9"
     },
     {
       "bytes": 423,
       "member": "source-after.json",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/source-after.json",
+      "path": "/redacted/host-path-00026920",
       "sha256": "863fe8c81b74365a4a69b65eec394208068feb304d8fe1ed13db9294eeba0738"
     },
     {
       "bytes": 423,
       "member": "source.json",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/selected-text/source.json",
+      "path": "/redacted/host-path-00026921",
       "sha256": "863fe8c81b74365a4a69b65eec394208068feb304d8fe1ed13db9294eeba0738"
     }
   ],

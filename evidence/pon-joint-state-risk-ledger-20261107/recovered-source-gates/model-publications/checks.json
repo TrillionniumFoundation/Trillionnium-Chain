@@ -6,7 +6,7 @@
       "argv": [
         "git",
         "fetch",
-        "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/finite-models-final.bundle",
+        "/redacted/host-path-00018106",
         "HEAD"
       ],
       "returncode": 0,
@@ -54,7 +54,7 @@
     {
       "name": "1-8527ec98-finite-state",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "formal/pon-nakamoto-v1/finite_joint_state_tests.py",
         "-v"
       ],
@@ -66,7 +66,7 @@
     {
       "name": "1-8527ec98-ci-contract",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "scripts/ci/check_ci_contract.py"
       ],
       "returncode": 0,
@@ -140,7 +140,7 @@
     {
       "name": "2-628ec7f3-finite-state",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "formal/pon-nakamoto-v1/finite_joint_state_tests.py",
         "-v"
       ],
@@ -152,7 +152,7 @@
     {
       "name": "2-628ec7f3-event-coverage",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "formal/pon-nakamoto-v1/certificate_event_coverage_tests.py",
         "-v"
       ],
@@ -164,7 +164,7 @@
     {
       "name": "2-628ec7f3-ci-contract",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "scripts/ci/check_ci_contract.py"
       ],
       "returncode": 0,
@@ -238,7 +238,7 @@
     {
       "name": "3-6615ffa3-finite-state",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "formal/pon-nakamoto-v1/finite_joint_state_tests.py",
         "-v"
       ],
@@ -250,7 +250,7 @@
     {
       "name": "3-6615ffa3-event-coverage",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "formal/pon-nakamoto-v1/certificate_event_coverage_tests.py",
         "-v"
       ],
@@ -262,7 +262,7 @@
     {
       "name": "3-6615ffa3-ci-contract",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "scripts/ci/check_ci_contract.py"
       ],
       "returncode": 0,
@@ -273,7 +273,7 @@
     {
       "name": "3-6615ffa3-ci-negative-tests",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "scripts/ci/test_ci_contract.py"
       ],
       "returncode": 0,

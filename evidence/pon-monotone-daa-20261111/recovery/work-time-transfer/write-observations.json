@@ -1,13 +1,13 @@
 {
   "additional_part_reads_by_this_agent": 0,
   "all_parts_excluded_from_final_publication": true,
-  "canonical_archive_path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery.tar.gz",
+  "canonical_archive_path": "/redacted/host-path-00003990",
   "canonical_archive_result": "PENDING_SEPARATE_OWNER_VERIFICATION; not inferred from any part receipt",
   "canonical_archive_transfer_owner": "/root/daa_native_audit",
   "canonical_archive_upload_id": "work-time-recovery-upload-v1-7f73",
   "independent_part00_observation": {
     "host": "desktop",
-    "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part00",
+    "path": "/redacted/host-path-00003984",
     "raw_result": {
       "content": [
         {
@@ -25,7 +25,7 @@
   },
   "initial_remote_file_info": [
     {
-      "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery.tar.gz",
+      "path": "/redacted/host-path-00003990",
       "result": {
         "status": "fulfilled",
         "value": {
@@ -43,7 +43,7 @@
       }
     },
     {
-      "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part00",
+      "path": "/redacted/host-path-00003984",
       "result": {
         "status": "fulfilled",
         "value": {
@@ -61,7 +61,7 @@
       }
     },
     {
-      "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part01",
+      "path": "/redacted/host-path-00003985",
       "result": {
         "status": "fulfilled",
         "value": {
@@ -79,7 +79,7 @@
       }
     },
     {
-      "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part02",
+      "path": "/redacted/host-path-00003986",
       "result": {
         "status": "fulfilled",
         "value": {
@@ -97,7 +97,7 @@
       }
     },
     {
-      "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part03",
+      "path": "/redacted/host-path-00003987",
       "result": {
         "status": "fulfilled",
         "value": {
@@ -115,7 +115,7 @@
       }
     },
     {
-      "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part04",
+      "path": "/redacted/host-path-00003988",
       "result": {
         "status": "fulfilled",
         "value": {
@@ -133,7 +133,7 @@
       }
     },
     {
-      "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part05",
+      "path": "/redacted/host-path-00003989",
       "result": {
         "status": "fulfilled",
         "value": {
@@ -163,7 +163,7 @@
         "local_path": "/workspace/scratch/7f73fe002713/daa-work-time-recovery-transfer-v1/work-time-recovery-transfer-v1.part00",
         "name": "work-time-recovery-transfer-v1.part00",
         "offset": 0,
-        "remote_path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part00",
+        "remote_path": "/redacted/host-path-00003984",
         "sha256": "b982fd3781ed6d938da80bc8abb72c1850c7e838a55605719762f03fea903b57"
       },
       {
@@ -172,7 +172,7 @@
         "local_path": "/workspace/scratch/7f73fe002713/daa-work-time-recovery-transfer-v1/work-time-recovery-transfer-v1.part01",
         "name": "work-time-recovery-transfer-v1.part01",
         "offset": 921600,
-        "remote_path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part01",
+        "remote_path": "/redacted/host-path-00003985",
         "sha256": "356c1e79108e125f80eecb144ab486a80159348a6921eb3c67dc2c3f4956f2f1"
       },
       {
@@ -181,7 +181,7 @@
         "local_path": "/workspace/scratch/7f73fe002713/daa-work-time-recovery-transfer-v1/work-time-recovery-transfer-v1.part02",
         "name": "work-time-recovery-transfer-v1.part02",
         "offset": 1843200,
-        "remote_path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part02",
+        "remote_path": "/redacted/host-path-00003986",
         "sha256": "70b2428c12362a99751ad1ae80253444eef3fa49c74cc7b9a973bc73fa4525b5"
       },
       {
@@ -190,7 +190,7 @@
         "local_path": "/workspace/scratch/7f73fe002713/daa-work-time-recovery-transfer-v1/work-time-recovery-transfer-v1.part03",
         "name": "work-time-recovery-transfer-v1.part03",
         "offset": 2764800,
-        "remote_path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part03",
+        "remote_path": "/redacted/host-path-00003987",
         "sha256": "f7911da5ae6d8e82a797034f3ea4e52022dfd69db881d03cc64624b966c19555"
       },
       {
@@ -199,7 +199,7 @@
         "local_path": "/workspace/scratch/7f73fe002713/daa-work-time-recovery-transfer-v1/work-time-recovery-transfer-v1.part04",
         "name": "work-time-recovery-transfer-v1.part04",
         "offset": 3686400,
-        "remote_path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part04",
+        "remote_path": "/redacted/host-path-00003988",
         "sha256": "4a841131a8d13c3c7553116db1f98014612f326845e22daf57deb416c773ea99"
       },
       {
@@ -208,12 +208,12 @@
         "local_path": "/workspace/scratch/7f73fe002713/daa-work-time-recovery-transfer-v1/work-time-recovery-transfer-v1.part05",
         "name": "work-time-recovery-transfer-v1.part05",
         "offset": 4608000,
-        "remote_path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part05",
+        "remote_path": "/redacted/host-path-00003989",
         "sha256": "63671f8ebb7b8eb5776a97e43bbb7cf7e9ab3ba826325885a3291dcaf2b58b40"
       }
     ],
     "publication_policy": "create-only; on uncertain acknowledgement inspect the same path size and SHA256 before any retry",
-    "remote_archive_path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery.tar.gz",
+    "remote_archive_path": "/redacted/host-path-00003990",
     "schema": "pon-work-time-recovery-transfer-v1",
     "source_path": "/workspace/scratch/7f73fe002713/daa-evidence-stage/python/work-time-recovery.tar.gz"
   },
@@ -227,7 +227,7 @@
       "expected_version": "absent",
       "local_read_started_at_utc": "2026-11-12T00:40:48.243Z",
       "part": "work-time-recovery-transfer-v1.part00",
-      "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part00",
+      "path": "/redacted/host-path-00003984",
       "remote_write_returned_at_utc": "2026-11-12T00:43:56.691Z",
       "remote_write_started_at_utc": "2026-11-12T00:41:56.268Z",
       "result": {
@@ -249,7 +249,7 @@
       "expected_version": "absent",
       "local_read_started_at_utc": "2026-11-12T00:40:48.243Z",
       "part": "work-time-recovery-transfer-v1.part01",
-      "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part01",
+      "path": "/redacted/host-path-00003985",
       "remote_write_returned_at_utc": "2026-11-12T00:45:57.474Z",
       "remote_write_started_at_utc": "2026-11-12T00:41:56.483Z",
       "result": {
@@ -271,7 +271,7 @@
       "expected_version": "absent",
       "local_read_started_at_utc": "2026-11-12T00:40:48.243Z",
       "part": "work-time-recovery-transfer-v1.part02",
-      "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part02",
+      "path": "/redacted/host-path-00003986",
       "remote_write_returned_at_utc": "2026-11-12T00:47:57.582Z",
       "remote_write_started_at_utc": "2026-11-12T00:41:56.537Z",
       "result": {
@@ -293,7 +293,7 @@
       "expected_version": "absent",
       "local_read_started_at_utc": "2026-11-12T00:40:48.243Z",
       "part": "work-time-recovery-transfer-v1.part03",
-      "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part03",
+      "path": "/redacted/host-path-00003987",
       "remote_write_returned_at_utc": "2026-11-12T00:47:57.807Z",
       "remote_write_started_at_utc": "2026-11-12T00:43:57.344Z",
       "result": {
@@ -315,7 +315,7 @@
       "expected_version": "absent",
       "local_read_started_at_utc": "2026-11-12T00:40:48.243Z",
       "part": "work-time-recovery-transfer-v1.part04",
-      "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part04",
+      "path": "/redacted/host-path-00003988",
       "remote_write_returned_at_utc": "2026-11-12T00:45:57.693Z",
       "remote_write_started_at_utc": "2026-11-12T00:43:57.323Z",
       "result": {
@@ -337,7 +337,7 @@
       "expected_version": "absent",
       "local_read_started_at_utc": "2026-11-12T00:40:48.243Z",
       "part": "work-time-recovery-transfer-v1.part05",
-      "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/work-time-recovery-transfer-v1.part05",
+      "path": "/redacted/host-path-00003989",
       "remote_write_returned_at_utc": "2026-11-12T00:41:48.342Z",
       "remote_write_started_at_utc": "2026-11-12T00:40:53.973Z",
       "result": {

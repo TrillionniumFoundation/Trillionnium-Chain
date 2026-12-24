@@ -6,14 +6,14 @@ ADMITTED 2 2e90bae3f69d55c6ff7388eec2e9de96348123e5d559c6769316684fed125ef6
 MAKING_HEIGHT 3
 Traceback (most recent call last):
   File "<stdin>", line 13, in <module>
-  File "/home/qian-qi/Documents/chain-pr204-continuation-20260929-w2v1wt_g/source/formal/pon-nakamoto-v1/ledger.py", line 394, in make
+  File "/redacted/host-path-00002626", line 394, in make
     state,receipts=self.execute_application(self.state_at(parent),txs,height,miner,parent)
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/Documents/chain-pr204-continuation-20260929-w2v1wt_g/source/formal/pon-nakamoto-v1/ledger.py", line 325, in execute_application
+  File "/redacted/host-path-00002626", line 325, in execute_application
     state,receipts,_=self.native_session.execute(parent_state,transactions,height,miner,parent_id,
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/Documents/chain-pr204-continuation-20260929-w2v1wt_g/source/formal/pon-nakamoto-v1/native_session.py", line 248, in execute
+  File "/redacted/host-path-00002627", line 248, in execute
     require(isinstance(result['receipts'], list)
-  File "/home/qian-qi/Documents/chain-pr204-continuation-20260929-w2v1wt_g/source/formal/pon-nakamoto-v1/native_session.py", line 34, in require
+  File "/redacted/host-path-00002627", line 34, in require
     raise ValueError(code)
 ValueError: SESSION_RECEIPTS

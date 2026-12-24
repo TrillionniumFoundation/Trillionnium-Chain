@@ -42,7 +42,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-throughput-20261106-1eed/provider-temp/trnm-pq-provider-3.5.9.8DrdJ490/install/bin/openssl",
+        "/redacted/host-path-00023344",
         "version"
       ],
       "command_sha256": "7c10157132d4c4377f5e65e847b40ded00400ce578bee00d510a906f89a41839",
@@ -87,7 +87,7 @@
       ],
       "command_sha256": "9f006793ca4e49931ef086a9fe48a2ec67d7a9039edab0a52340f8b468e332e2",
       "environment_overrides": {
-        "CARGO_HOME": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-fuzz"
+        "CARGO_HOME": "/redacted/host-path-00017235"
       },
       "label": "locked-fuzz-graph",
       "ordinal": 6,
@@ -181,7 +181,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+        "/redacted/host-path-00022537",
         "-B",
         "-m",
         "unittest",
@@ -202,7 +202,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+        "/redacted/host-path-00022537",
         "-B",
         "-m",
         "unittest",
@@ -223,7 +223,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+        "/redacted/host-path-00022537",
         "-B",
         "-m",
         "unittest",
@@ -244,7 +244,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+        "/redacted/host-path-00022537",
         "-B",
         "-m",
         "unittest",
@@ -352,7 +352,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+        "/redacted/host-path-00022537",
         "-B",
         "scripts/ci/test_ci_source_integrity.py"
       ],
@@ -366,7 +366,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+        "/redacted/host-path-00022537",
         "-B",
         "scripts/ci/test_ci_contract.py"
       ],
@@ -380,7 +380,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+        "/redacted/host-path-00022537",
         "-B",
         "scripts/refresh_distributed_source_inventory.py",
         "--check"
@@ -395,7 +395,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+        "/redacted/host-path-00022537",
         "-B",
         "scripts/ci/check_repository.py"
       ],
@@ -592,7 +592,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+        "/redacted/host-path-00022537",
         "-B",
         "formal/pon-nakamoto-v1/test_demand_evidence.py",
         "-v"
@@ -608,7 +608,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+        "/redacted/host-path-00022537",
         "-B",
         "formal/pon-nakamoto-v1/test_upgrade_policy.py",
         "-v"
@@ -624,7 +624,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+        "/redacted/host-path-00022537",
         "-B",
         "scripts/ci/test_pq_research_integration.py"
       ],
@@ -644,7 +644,7 @@
   "expected_source_sha": "732b8ff5e8cae74bb0fb6490550d9984f2f5b0d6",
   "frozen_original_driver_sha256": "f32c38ce97270511783051b48b1249c7ce0e93af0c4e728077cdddfaeef64b64",
   "full_node_target_inventory_executed": false,
-  "fuzz_cargo_home_override": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-fuzz",
+  "fuzz_cargo_home_override": "/redacted/host-path-00017235",
   "loaded_driver_sha256": "84d7264a9e1572cc3f53a4ef1d0400787bc88fa98b76cfe4dfc84dbc408716f3",
   "loaded_original_driver_sha256": "f32c38ce97270511783051b48b1249c7ce0e93af0c4e728077cdddfaeef64b64",
   "original_driver_relative_path": "formal/pon-nakamoto-v1/experiments/validate_grouped_fresh_work_v0.py",
@@ -656,11 +656,11 @@
   "prior_fresh_floor_gates": 21,
   "prior_resource_transfer_gates": 24,
   "production_activation": false,
-  "repository": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/repo",
+  "repository": "/redacted/host-path-00017243",
   "runners": {
-    "authority": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/target-canonical-v1/release/examples/grouped_verification_authority_v0",
-    "fresh": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/target-canonical-v1/release/examples/grouped_fresh_admission_v0",
-    "grouped": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/target-canonical-v1/release/examples/pon_routed_int257_grouped"
+    "authority": "/redacted/host-path-00017246",
+    "fresh": "/redacted/host-path-00017245",
+    "grouped": "/redacted/host-path-00017247"
   },
   "schema": "pon-grouped-profile-closure-validation-plan-v1",
   "source_validation_is_not_qualification": true,

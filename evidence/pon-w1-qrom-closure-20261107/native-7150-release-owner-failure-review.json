@@ -151,7 +151,7 @@
       "--test-threads=2"
     ],
     "consensus_admission": false,
-    "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+    "cwd": "/redacted/host-path-00022668",
     "elapsed_seconds": 2700.0664454959333,
     "exit_code": -9,
     "expectation_met": false,
@@ -181,7 +181,7 @@
     ],
     "node_binary": "trnm_pon_node-d0b5619ab979ee7c",
     "node_binary_launch_stderr_line": 340,
-    "node_binary_launch_text": "     Running unittests src/lib.rs (/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/debug/deps/trnm_pon_node-d0b5619ab979ee7c)",
+    "node_binary_launch_text": "     Running unittests src/lib.rs (/redacted/host-path-00022596)",
     "node_harness_failure_detail_section_retained": false,
     "node_harness_final_result_retained": false,
     "outer_harness_start": {

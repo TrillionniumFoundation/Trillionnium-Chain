@@ -15,15 +15,15 @@
     Checking pkcs8 v0.11.0
     Checking ml-dsa v0.1.1
     Checking tempfile v3.27.0
-    Checking trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary)
-    Checking trnm-crypto-primitives v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-crypto-primitives)
-    Checking trnm-service-settlement v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-service-settlement)
-    Checking trnm-mvcc-fee v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-mvcc-fee)
-    Checking trnm-data-availability v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-data-availability)
-    Checking trnm-release-bundle v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-release-bundle)
-    Checking trnm-types v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-types)
-    Checking trnm-peer-lease v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-peer-lease)
-    Checking trnm-pon-node v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-pon-node)
+    Checking trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00020628)
+    Checking trnm-crypto-primitives v0.1.0 (/redacted/host-path-00020194)
+    Checking trnm-service-settlement v0.1.0 (/redacted/host-path-00020624)
+    Checking trnm-mvcc-fee v0.1.0 (/redacted/host-path-00020432)
+    Checking trnm-data-availability v0.1.0 (/redacted/host-path-00020228)
+    Checking trnm-release-bundle v0.1.0 (/redacted/host-path-00020614)
+    Checking trnm-types v0.1.0 (/redacted/host-path-00020651)
+    Checking trnm-peer-lease v0.1.0 (/redacted/host-path-00020465)
+    Checking trnm-pon-node v0.1.0 (/redacted/host-path-00020479)
     Checking utf8parse v0.2.2
     Checking anstyle-parse v1.0.0
     Checking colorchoice v1.0.5
@@ -31,24 +31,24 @@
     Checking anstyle-query v1.1.5
     Checking anstyle v1.0.14
     Checking anstream v1.0.0
-    Checking trnm-checkpoint-types v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-checkpoint-types)
+    Checking trnm-checkpoint-types v0.1.0 (/redacted/host-path-00020186)
     Checking strsim v0.11.1
     Checking clap_lex v1.1.0
    Compiling heck v0.5.0
    Compiling clap_derive v4.6.0
     Checking clap_builder v4.6.0
     Checking clap v4.6.0
-    Checking trnm-checkpoint-store v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-checkpoint-store)
+    Checking trnm-checkpoint-store v0.1.0 (/redacted/host-path-00020177)
     Checking wait-timeout v0.2.1
     Checking shlex v1.3.0
     Checking shell-escape v0.1.5
-    Checking trnm-audit-events v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-audit-events)
-    Checking trnm-executor v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-executor)
-    Checking trnm-research-protocol v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-research-protocol)
-    Checking trnm-bench v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-bench)
-    Checking trnm-governance-guard v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-governance-guard)
-    Checking trnm-escrow-vault v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-escrow-vault)
-    Checking trnm-worker-agent v0.1.0 (/home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-worker-agent)
+    Checking trnm-audit-events v0.1.0 (/redacted/host-path-00020169)
+    Checking trnm-executor v0.1.0 (/redacted/host-path-00020256)
+    Checking trnm-research-protocol v0.1.0 (/redacted/host-path-00020618)
+    Checking trnm-bench v0.1.0 (/redacted/host-path-00020173)
+    Checking trnm-governance-guard v0.1.0 (/redacted/host-path-00020260)
+    Checking trnm-escrow-vault v0.1.0 (/redacted/host-path-00020252)
+    Checking trnm-worker-agent v0.1.0 (/redacted/host-path-00020679)
 error: could not compile `trnm-pon-node` (test "pq_tls_cli") due to 1 previous error
 warning: build failed, waiting for other jobs to finish...
 error: could not compile `trnm-pon-node` (lib test) due to 6 previous errors

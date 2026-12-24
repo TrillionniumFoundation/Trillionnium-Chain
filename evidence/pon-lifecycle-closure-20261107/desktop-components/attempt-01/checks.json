@@ -22,10 +22,10 @@
   {
     "name": "lifecycle-query",
     "argv": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "formal/pon-nakamoto-v1/lifecycle_query_evidence.py",
       "--out",
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/attempt-01/lifecycle-query"
+      "/redacted/host-path-00018608"
     ],
     "exit": 0,
     "elapsed_seconds": 0.5802584008779377
@@ -33,7 +33,7 @@
   {
     "name": "journal-library-check",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "check",
       "--profile",
       "test",
@@ -53,7 +53,7 @@
   {
     "name": "journal-native-tests",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "test",
       "--profile",
       "test",
@@ -76,7 +76,7 @@
   {
     "name": "journal-native-examples",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "build",
       "--profile",
       "test",

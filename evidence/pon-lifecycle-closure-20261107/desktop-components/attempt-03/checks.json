@@ -12,7 +12,7 @@
   {
     "name": "journal-reader-tests",
     "argv": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "-m",
       "unittest",
       "discover",
@@ -28,12 +28,12 @@
   {
     "name": "journal-independent-reader",
     "argv": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "formal/pon-nakamoto-v1/native_owner_journal.py",
       "--run",
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/attempt-02/native-owner-journal/run.json",
+      "/redacted/host-path-00018621",
       "--output",
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/attempt-03/journal-checked.json"
+      "/redacted/host-path-00018623"
     ],
     "exit": 0,
     "elapsed_seconds": 0.35566684580408037
@@ -41,12 +41,12 @@
   {
     "name": "certificate-composition",
     "argv": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "formal/pon-nakamoto-v1/certificate_composition_evidence.py",
       "--native-run",
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/attempt-02/native-owner-journal/run.json",
+      "/redacted/host-path-00018621",
       "--output-dir",
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/attempt-03/certificate-composition"
+      "/redacted/host-path-00018622"
     ],
     "exit": 0,
     "elapsed_seconds": 1.2092026721220464
@@ -54,7 +54,7 @@
   {
     "name": "strict-new-native-clippy",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo-clippy",
+      "/redacted/host-path-00002240",
       "clippy",
       "--profile",
       "test",

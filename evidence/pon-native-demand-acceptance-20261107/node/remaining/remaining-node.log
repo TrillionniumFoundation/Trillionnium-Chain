@@ -1,5 +1,5 @@
     Finished `test` profile [unoptimized + debuginfo] target(s) in 0.24s
-     Running tests/model_composition_v4.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/model_composition_v4-8ca9dd0d4c460304)
+     Running tests/model_composition_v4.rs (/redacted/host-path-00032651)
 
 running 4 tests
 test native_composition_rewards_reorg_reopen_and_continuity_cleanup ... ok
@@ -9,7 +9,7 @@ test two_native_generations_use_the_actual_nonzero_parent_once ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 580.06s
 
-     Running tests/model_evidence_v3.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/model_evidence_v3-c1903a1bb3fe577b)
+     Running tests/model_evidence_v3.rs (/redacted/host-path-00032652)
 
 running 6 tests
 test combined_continuity_and_model_evidence_complete_native_lifecycle_and_cleanup ... ok
@@ -21,7 +21,7 @@ test zero_gain_and_noop_cannot_become_positive_by_consistent_signatures ... ok
 
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 512.62s
 
-     Running tests/native_active_anchor.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_active_anchor-c9caacb70b20b12e)
+     Running tests/native_active_anchor.rs (/redacted/host-path-00032654)
 
 running 2 tests
 test retained_never_active_funding_cannot_borrow_an_actual_generation_number ... ok
@@ -29,7 +29,7 @@ test retained_never_active_payment_cannot_be_reported_as_historical_active_payme
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.49s
 
-     Running tests/native_compact_execution.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_compact_execution-a0ea612a6b216e57)
+     Running tests/native_compact_execution.rs (/redacted/host-path-00032655)
 
 running 5 tests
 test native_compact_cancellation_keeps_both_checked_phases_and_has_no_publication ... ok
@@ -40,7 +40,7 @@ test native_compact_signed_overlay_zero_nonce_reentry_matches_real_admission_and
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.71s
 
-     Running tests/native_demand_evidence.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_demand_evidence-0939034586a5d8d0)
+     Running tests/native_demand_evidence.rs (/redacted/host-path-00032656)
 
 running 2 tests
 test complete_contract_real_arbitration_reconciles_after_restart_reorg_and_epoch ... ok
@@ -48,7 +48,7 @@ test ordinary_growth_task_keeps_native_evidence_without_claiming_full_contract .
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 28.11s
 
-     Running tests/native_growth_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_growth_cli-f39cf9060ff6a84d)
+     Running tests/native_growth_cli.rs (/redacted/host-path-00032657)
 
 running 5 tests
 test capacity_observe_refuses_complete_state_reference_before_creating_store ... ok
@@ -59,7 +59,7 @@ test native_growth_v2_cli_signed_packet_remote_admission_and_cold_current_snapsh
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.90s
 
-     Running tests/native_growth_public_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_growth_public_cli-93245e744c72e52b)
+     Running tests/native_growth_public_cli.rs (/redacted/host-path-00032658)
 
 running 4 tests
 test growth_public_cli_original_serve_exposes_fixed_growth_head ... ok
@@ -69,7 +69,7 @@ test growth_public_cli_still_open_stdin_obeys_command_deadline_before_dispatch .
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.24s
 
-     Running tests/native_node.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_node-5936921b7f3bbf53)
+     Running tests/native_node.rs (/redacted/host-path-00032659)
 
 running 31 tests
 test abrupt_child ... ignored, owned subprocess helper, invoked by the process-cut tests
@@ -129,7 +129,7 @@ failures:
 test result: FAILED. 28 passed; 2 failed; 1 ignored; 0 measured; 0 filtered out; finished in 95.78s
 
 error: test failed, to rerun pass `-p trnm-pon-node --test native_node`
-     Running tests/native_task_operation_v2.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_task_operation_v2-519457f21f1f0d14)
+     Running tests/native_task_operation_v2.rs (/redacted/host-path-00032660)
 
 running 3 tests
 test ordinary_task_cannot_claim_full_contract_v2_admission ... ok
@@ -138,7 +138,7 @@ test unknown_output_uses_native_once_fence_and_real_delivery_on_both_backends ..
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.42s
 
-     Running tests/no_gain_fees.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/no_gain_fees-cf270654917258a3)
+     Running tests/no_gain_fees.rs (/redacted/host-path-00032661)
 
 running 2 tests
 test native_no_gain_evaluation_task_fee_survives_reopen_and_reorg_without_double_payment ... ok
@@ -146,21 +146,21 @@ test native_no_gain_training_task_fee_survives_reopen_and_reorg_without_double_p
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.85s
 
-     Running tests/nonce_speculation_cost.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/nonce_speculation_cost-a8ccdee27fe5aa7a)
+     Running tests/nonce_speculation_cost.rs (/redacted/host-path-00032662)
 
 running 1 test
 test complete_native_repeated_sender_operation_cost ... ignored, exact pre/post binary complete actual256signed-tx native make/admit/activate/reopen comparison; new output directory required
 
 test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests/one_zero_task_preparation_lifecycle.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/one_zero_task_preparation_lifecycle-5ab4738c7c051514)
+     Running tests/one_zero_task_preparation_lifecycle.rs (/redacted/host-path-00032663)
 
 running 1 test
 test signed_one_zero_rank_one_work_uses_actual_parent_authority_in_both_directions ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.92s
 
-     Running tests/operation_local_parent.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/operation_local_parent-230cbd019231b4b7)
+     Running tests/operation_local_parent.rs (/redacted/host-path-00032664)
 
 running 2 tests
 test every_new_operation_rereads_actual_kv_and_preserves_material_error_order ... ok
@@ -168,7 +168,7 @@ test registered_and_explicit_packets_match_active_inactive_parent_and_reopen ...
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.56s
 
-     Running tests/operator_actors.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/operator_actors-b7df59287d78078a)
+     Running tests/operator_actors.rs (/redacted/host-path-00032665)
 
 running 12 tests
 test actual_native_renewal_transfer_parent_binding_reopen_and_heavier_fork ... ok
@@ -186,14 +186,14 @@ test weak_actor_key_and_cross_context_approval_refused ... ok
 
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.14s
 
-     Running tests/pinned_peer_polling.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pinned_peer_polling-b515e98ce2dc5014)
+     Running tests/pinned_peer_polling.rs (/redacted/host-path-00032666)
 
 running 1 test
 test actual_paid_pinned_v3_follows_qualified_native_chain_and_reuses_only_durable_admission ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.73s
 
-     Running tests/pool_mining.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pool_mining-481cfee15f0f58e7)
+     Running tests/pool_mining.rs (/redacted/host-path-00032668)
 
 running 10 tests
 test actual_cli_retains_signed_group_then_mines_with_wall_clock_and_refuses_logical_clock ... ok
@@ -209,7 +209,7 @@ test wall_clock_miner_waits_when_native_median_itself_is_still_in_the_future ...
 
 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.83s
 
-     Running tests/pq_account_native.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pq_account_native-849a9b2ca26b3b56)
+     Running tests/pq_account_native.rs (/redacted/host-path-00032673)
 
 running 11 tests
 test account_cases::account_forks_keep_the_original_state_nonce_owner_without_shared_credits ... ok
@@ -226,7 +226,7 @@ test real_pq_transport_dispatch_consumes_qtx1_through_w1_and_native_account_owne
 
 test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.26s
 
-     Running tests/pq_migration_inventory.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pq_migration_inventory-91ab3a1445dd9441)
+     Running tests/pq_migration_inventory.rs (/redacted/host-path-00032675)
 
 running 5 tests
 test fixed_admitted_checkpoint_keeps_inventory_across_forks_reorg_and_cold_open ... ok
@@ -237,7 +237,7 @@ test inventory_requires_independent_source_pins_and_actual_admission ... ok
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.89s
 
-     Running tests/protected_ingress.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/protected_ingress-5fecfcf361fcba4b)
+     Running tests/protected_ingress.rs (/redacted/host-path-00032676)
 
 running 13 tests
 test attack_body_counts_survive_response_loss_without_guessing_partial_writes ... ok
@@ -256,7 +256,7 @@ test sustained_protected_socket_cost_campaign ... ignored, release-only sustaine
 
 test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 9.49s
 
-     Running tests/public_cache_modes.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_cache_modes-11ebe7517ac0e403)
+     Running tests/public_cache_modes.rs (/redacted/host-path-00032677)
 
 running 4 tests
 test arithmetic_profile_then_rejection_cache_is_refused ... ok
@@ -266,7 +266,7 @@ test rejection_cache_then_arithmetic_profile_is_refused ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests/public_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_cli-91fff1936f900ea0)
+     Running tests/public_cli.rs (/redacted/host-path-00032678)
 
 running 3 tests
 test actual_cli_explicit_v3_bootstrap_mines_and_refuses_v2_namespace_reuse ... ok
@@ -289,7 +289,7 @@ failures:
 test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s
 
 error: test failed, to rerun pass `-p trnm-pon-node --test public_cli`
-     Running tests/public_evaluation.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_evaluation-c894a2cda8c87bd8)
+     Running tests/public_evaluation.rs (/redacted/host-path-00032679)
 
 running 8 tests
 test actual_store_reopen_and_heavier_fork_remove_native_evaluation_state ... ok
@@ -303,7 +303,7 @@ test scattered_evidence_is_context_count_and_size_bound_and_active_cleanup_is_sa
 
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.85s
 
-     Running tests/public_intake_v2.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_intake_v2-986a187331701696)
+     Running tests/public_intake_v2.rs (/redacted/host-path-00032680)
 
 running 2 tests
 test one_packet_history_preserves_partial_progress_and_independent_validation ... FAILED
@@ -330,7 +330,7 @@ failures:
 test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.90s
 
 error: test failed, to rerun pass `-p trnm-pon-node --test public_intake_v2`
-     Running tests/public_pool_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_pool_cli-b49faaebc1ed30ab)
+     Running tests/public_pool_cli.rs (/redacted/host-path-00032681)
 
 running 5 tests
 test actual_pinned_peer_cli_follows_native_blocks_and_closes_shared_owner ... PUBLIC_HOST_KERNEL_PARENT
@@ -365,7 +365,7 @@ failures:
 test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.16s
 
 error: test failed, to rerun pass `-p trnm-pon-node --test public_pool_cli`
-     Running tests/public_pool_v3.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_pool_v3-da5ba04c1344fb39)
+     Running tests/public_pool_v3.rs (/redacted/host-path-00032682)
 
 running 3 tests
 test both_actual_socket_cross_version_clients_reject_without_body_or_fallback ... ok
@@ -374,7 +374,7 @@ test serving_cannot_enable_pool_and_lifetime_has_explicit_72h_bound ... ok
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
 
-     Running tests/public_submit_recovery.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_submit_recovery-4b00023c9adde414)
+     Running tests/public_submit_recovery.rs (/redacted/host-path-00032683)
 
 running 24 tests
 test actual_absolute_epoch_call_cap_and_current_clock_fail_closed ... ok
@@ -404,7 +404,7 @@ test actual_two_signed_budget_absences_spread_attempts_and_keep_real_final_ack .
 
 test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.77s
 
-     Running tests/public_v3_from_zero.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_from_zero-d56e3765ecaa2661)
+     Running tests/public_v3_from_zero.rs (/redacted/host-path-00032684)
 
 running 6 tests
 test caller_cpu_clock_keeps_missing_overflow_and_wrong_owner_distinct ... ok
@@ -416,7 +416,7 @@ test from_zero_signed_business_reports_confirmation_in_original_pressure_window_
 
 test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 22.00s
 
-     Running tests/public_v3_multiprocess.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_multiprocess-fcb89e2264ef8369)
+     Running tests/public_v3_multiprocess.rs (/redacted/host-path-00032685)
 
 running 25 tests
 test arithmetic_campaign_configuration_requires_the_original_measured_backend ... ok
@@ -447,7 +447,7 @@ test valid_work_state_root_replays_are_paid_without_admission ... ok
 
 test result: ok. 17 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 1.66s
 
-     Running tests/public_v3_observation_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_observation_cli-66fa1e2213f07623)
+     Running tests/public_v3_observation_cli.rs (/redacted/host-path-00032686)
 
 running 6 tests
 test actual_opt_in_capture_and_default_output_keep_the_same_public_context ... ok
@@ -459,7 +459,7 @@ test retention_loss_is_explicit_and_pre_join_kill_does_not_publish_completion ..
 
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.09s
 
-     Running tests/public_v3_observer.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_observer-8e4238097f1609f8)
+     Running tests/public_v3_observer.rs (/redacted/host-path-00032687)
 
 running 2 tests
 test external_read_only_observer_survives_shutdown_with_actual_paid_snapshot_counts ... ok
@@ -467,7 +467,7 @@ test refusal_retains_partial_challenge_cost_without_body_or_ticket_claim ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
 
-     Running tests/public_v3_request_accounting.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_request_accounting-538a6561d0c91d3c)
+     Running tests/public_v3_request_accounting.rs (/redacted/host-path-00032688)
 
 running 4 tests
 test actual_depletion::actual_replay_depletion_public_recovery_and_same_epoch_reopen ... ok
@@ -477,7 +477,7 @@ test real_observer_capacity_overflow_does_not_refuse_concurrent_honest_reads ...
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.35s
 
-     Running tests/public_v3_service_campaign.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_service_campaign-f74a4088b8b258c5)
+     Running tests/public_v3_service_campaign.rs (/redacted/host-path-00032689)
 
 running 2 tests
 test network_only_business::network_only_business_confirmations_survive_rotating_false_work ... ok
@@ -485,7 +485,7 @@ test public_v3_mixed_calls_reopen_with_complete_failure_denominators ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.31s
 
-     Running tests/qualified_tasks.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/qualified_tasks-fc33a6bf9fc032d1)
+     Running tests/qualified_tasks.rs (/redacted/host-path-00032695)
 
 running 4 tests
 test expiry_precedes_expensive_proof_and_a_heavier_branch_removes_registration_and_meter ... ok
@@ -495,7 +495,7 @@ test validator_rejects_signed_false_recipe_even_with_manually_constructed_valid_
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.21s
 
-     Running tests/release_finality_v2.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/release_finality_v2-d98892ce8afb716c)
+     Running tests/release_finality_v2.rs (/redacted/host-path-00032697)
 
 running 4 tests
 test native_reader_enforces_adversarial_corpus_without_python ... ok
@@ -505,7 +505,7 @@ test unchanged_python_reference_regenerates_exact_fixture_bytes ... ignored, req
 
 test result: ok. 2 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.18s
 
-     Running tests/task_lifecycle.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/task_lifecycle-1128e10b82ca11a6)
+     Running tests/task_lifecycle.rs (/redacted/host-path-00032698)
 
 running 4 tests
 test evaluation_storage_revision_changes_transaction_network_even_with_the_same_wall_clock ... ok
@@ -515,7 +515,7 @@ test v2_genesis_and_statement_never_reinterpret_v1_store ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.41s
 
-     Running tests/task_lifecycle_v3.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/task_lifecycle_v3-e6987cdff0cc56dd)
+     Running tests/task_lifecycle_v3.rs (/redacted/host-path-00032699)
 
 running 3 tests
 test atomic_renew_preserves_used_output_meter_and_revoke_reorg_state ... ok
@@ -524,7 +524,7 @@ test v3_never_reinterprets_v2_genesis_store_network_or_tag22_authority ... ok
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.53s
 
-     Running tests/task_lifecycle_v4.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/task_lifecycle_v4-0f27f527790a0549)
+     Running tests/task_lifecycle_v4.rs (/redacted/host-path-00032700)
 
 running 4 tests
 test actual_900_preview_905_delayed_inclusion_999_reorg_preserves_certificate_and_local_prune ... ignored, explicit release-only 1001-height logical continuity receipt campaign
@@ -534,7 +534,7 @@ test overlap_profile_is_fresh_and_refuses_v3_source_raw_store_standalone19_and_f
 
 test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.96s
 
-     Running tests/task_output_root_parity.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/task_output_root_parity-9b10c865533e0dcd)
+     Running tests/task_output_root_parity.rs (/redacted/host-path-00032701)
 
 running 2 tests
 test first_repeated_and_maintenance_atomic_packets_equal_complete_native_recomputation ... ok
@@ -542,7 +542,7 @@ test signed_v1_first_and_repeated_packets_equal_complete_native_recomputation ..
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
 
-     Running tests/work_fuzz_semantics.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/work_fuzz_semantics-a1a7d698348c87df)
+     Running tests/work_fuzz_semantics.rs (/redacted/host-path-00032707)
 
 running 6 tests
 test cancellation_is_identical_at_early_middle_and_last_observation ... ok
@@ -554,33 +554,33 @@ test target_predecessor_and_wrong_task_reject_before_replay ... ok
 
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
 
-     Running tests/work_header_binding.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/work_header_binding-0b9d7aac802b08a5)
+     Running tests/work_header_binding.rs (/redacted/host-path-00032708)
 
 running 1 test
 test complete_w1_proofs_cannot_move_between_header_fields_or_growth_domains ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
 
-     Running tests/zero_task_preparation_lifecycle.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/zero_task_preparation_lifecycle-daa81760735002b0)
+     Running tests/zero_task_preparation_lifecycle.rs (/redacted/host-path-00032709)
 
 running 1 test
 test signed_zero_preparation_never_replaces_parent_renewal_revocation_or_expiry ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.18s
 
-     Running unittests examples/account_archive_vectors.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/account_archive_vectors-2d367f478f34add6)
+     Running unittests examples/account_archive_vectors.rs (/redacted/host-path-00032710)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests examples/account_execution_vectors.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/account_execution_vectors-c6f465cae80e6a4d)
+     Running unittests examples/account_execution_vectors.rs (/redacted/host-path-00032711)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests examples/continuous_pipeline.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/continuous_pipeline-94f46af4780413f2)
+     Running unittests examples/continuous_pipeline.rs (/redacted/host-path-00032717)
 
 running 13 tests
 test tests::batch_compaction_preserves_owned_obligations_across_later_panic_and_retry ... ok
@@ -599,7 +599,7 @@ test tests::shutdown_preserves_success_and_reports_panicked_server ... ok
 
 test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 
-     Running unittests examples/distributed_pipeline.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/distributed_pipeline-a0adc486b7bcb60d)
+     Running unittests examples/distributed_pipeline.rs (/redacted/host-path-00032718)
 
 running 9 tests
 test tests::actual_local_packet_content_is_checked_after_full_admission ... ok
@@ -614,19 +614,19 @@ test tests::strict_config_rejects_unknown_fields ... ok
 
 test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.03s
 
-     Running unittests examples/hepta_task_fixture.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/hepta_task_fixture-917a5d09e45b5ebd)
+     Running unittests examples/hepta_task_fixture.rs (/redacted/host-path-00032719)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests examples/history_state_cost.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/history_state_cost-a73a5b18688c4c0f)
+     Running unittests examples/history_state_cost.rs (/redacted/host-path-00032720)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests examples/lifecycle_atomic_continuity.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/lifecycle_atomic_continuity-ad17efc5ed41f5e1)
+     Running unittests examples/lifecycle_atomic_continuity.rs (/redacted/host-path-00032721)
 
 running 2 tests
 test tests::cannot_report_short_or_unbounded_campaign_as_continuity ... ok
@@ -634,7 +634,7 @@ test tests::empirical_cost_report_retains_denominator_and_tail_resolution ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests examples/lifecycle_continuity.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/lifecycle_continuity-953255ee5522839f)
+     Running unittests examples/lifecycle_continuity.rs (/redacted/host-path-00032722)
 
 running 2 tests
 test tests::cannot_report_short_or_unbounded_campaign_as_continuity ... ok
@@ -642,7 +642,7 @@ test tests::empirical_cost_report_retains_denominator_and_tail_resolution ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests examples/llm_zero_gain_round.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/llm_zero_gain_round-17a691b2d19cd29e)
+     Running unittests examples/llm_zero_gain_round.rs (/redacted/host-path-00032723)
 
 running 8 tests
 test public_report::tests::non_scalar_or_invalid_contract_outputs_fail_without_echoing_the_value ... ok
@@ -656,19 +656,19 @@ test tests::ratio_rejects_boolean_zero_denominator_and_out_of_range ... ok
 
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.22s
 
-     Running unittests examples/native_reorg_query_cost.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/native_reorg_query_cost-4730f83651fa4d31)
+     Running unittests examples/native_reorg_query_cost.rs (/redacted/host-path-00032724)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests examples/operator_owned_finite_mining.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/operator_owned_finite_mining-180568c30d4d80f0)
+     Running unittests examples/operator_owned_finite_mining.rs (/redacted/host-path-00032725)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests examples/operator_pool_fixture.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/operator_pool_fixture-c4b37b258524a11f)
+     Running unittests examples/operator_pool_fixture.rs (/redacted/host-path-00032726)
 
 running 2 tests
 test tests::actual_offline161_inputs_execute20_native_blocks_and_reopen_public_only ... ok
@@ -676,13 +676,13 @@ test tests::distinct_transfer_signer_allowed_but_requester_conflict_wrong_source
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.48s
 
-     Running unittests examples/pon_w1_budget_report.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_budget_report-d20a57be9d2d50a4)
+     Running unittests examples/pon_w1_budget_report.rs (/redacted/host-path-00032730)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests examples/pon_w1_cost_matrix_v2.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_cost_matrix_v2-08939d7a5754e946)
+     Running unittests examples/pon_w1_cost_matrix_v2.rs (/redacted/host-path-00032731)
 
 running 5 tests
 test tests::all_thirteen_preparations_reused_across_challenges_preserve_full_w1 ... ok
@@ -693,7 +693,7 @@ test w1_material::tests::material_bytes_require_exact_length_and_canonical_field
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
 
-     Running unittests examples/pon_w1_false_trace_reuse_v1.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_false_trace_reuse_v1-8ba9688cc6e5524d)
+     Running unittests examples/pon_w1_false_trace_reuse_v1.rs (/redacted/host-path-00032732)
 
 running 5 tests
 test tests::exhausted_hash_search_keeps_every_miss_without_a_candidate ... ok
@@ -704,7 +704,7 @@ test w1_material::tests::material_bytes_require_exact_length_and_canonical_field
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 
-     Running unittests examples/pon_w1_legal_strategy_v1.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_legal_strategy_v1-b18760cc0ab4856c)
+     Running unittests examples/pon_w1_legal_strategy_v1.rs (/redacted/host-path-00032733)
 
 running 8 tests
 test tests::exact_shards_reject_unfrozen_targets_horizons_and_extra_arguments ... ok
@@ -718,7 +718,7 @@ test w1_material::tests::material_bytes_require_exact_length_and_canonical_field
 
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
 
-     Running unittests examples/pon_w1_legal_strategy_v3.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_legal_strategy_v3-58692e35398d3ba3)
+     Running unittests examples/pon_w1_legal_strategy_v3.rs (/redacted/host-path-00032734)
 
 running 6 tests
 test tests::exact_shards_reject_unfrozen_targets_horizons_and_extra_arguments ... ok
@@ -730,7 +730,7 @@ test w1_material::tests::material_bytes_require_exact_length_and_canonical_field
 
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
 
-     Running unittests examples/pon_w1_preparation_strategy_v4.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_preparation_strategy_v4-3eff4c358cb2e4a6)
+     Running unittests examples/pon_w1_preparation_strategy_v4.rs (/redacted/host-path-00032735)
 
 running 9 tests
 test tests::all_six_structures_match_full_limb_and_independent_scalar_replay ... ok
@@ -745,7 +745,7 @@ test w1_material::tests::material_bytes_require_exact_length_and_canonical_field
 
 test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
 
-     Running unittests examples/pon_w1_reused_cost_v3.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_reused_cost_v3-94295f232782ca98)
+     Running unittests examples/pon_w1_reused_cost_v3.rs (/redacted/host-path-00032736)
 
 running 4 tests
 test tests::independent_search_domain_binds_each_fixed_coordinate ... ok
@@ -755,7 +755,7 @@ test w1_material::tests::material_bytes_require_exact_length_and_canonical_field
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 
-     Running unittests examples/public_pool_fixture.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/public_pool_fixture-4d780c38987ef1f3)
+     Running unittests examples/public_pool_fixture.rs (/redacted/host-path-00032738)
 
 running 0 tests
 

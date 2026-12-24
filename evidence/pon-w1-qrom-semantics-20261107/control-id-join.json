@@ -17,9 +17,9 @@
         "-Wall",
         "-Wextra",
         "-Werror",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-join-v1/w1_zkr_control_id.c",
+        "/redacted/host-path-00022659",
         "-o",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-join-v1/w1-zkr-control-id"
+        "/redacted/host-path-00022658"
       ],
       "exit_code": 0,
       "stderr": "",
@@ -50,7 +50,7 @@
     },
     "self_test": {
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-join-v1/w1-zkr-control-id",
+        "/redacted/host-path-00022658",
         "--self-test"
       ],
       "exit_code": 0,
@@ -96,8 +96,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-join-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-join-v1/join.zkr",
+          "/redacted/host-path-00022658",
+          "/redacted/host-path-00022657",
           "18",
           "4"
         ],

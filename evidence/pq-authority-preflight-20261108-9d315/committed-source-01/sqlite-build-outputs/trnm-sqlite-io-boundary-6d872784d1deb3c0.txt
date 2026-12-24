@@ -36,8 +36,8 @@ cargo:rerun-if-env-changed=SQLITE3_INCLUDE_DIR
 cargo:rerun-if-env-changed=SQLITE3_STATIC
 cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
 cargo:rerun-if-env-changed=CARGO_ENCODED_RUSTFLAGS
-cargo:rerun-if-changed=/home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.37.0/sqlite3/sqlite3.c
-cargo:rerun-if-changed=/home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.37.0/build.rs
+cargo:rerun-if-changed=/redacted/host-path-00001359
+cargo:rerun-if-changed=/redacted/host-path-00001358
 cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu
 CC_x86_64-unknown-linux-gnu = None
 cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu
@@ -110,9 +110,9 @@ ARFLAGS_x86_64_unknown_linux_gnu = None
 cargo:rerun-if-env-changed=ARFLAGS_x86_64-unknown-linux-gnu
 ARFLAGS_x86_64-unknown-linux-gnu = None
 cargo:rustc-link-lib=static=trnm_sqlite_layout_witness
-cargo:rustc-link-search=native=/home/qian-qi/work/chain-pq-authority-20261108-9d315/target/debug/build/trnm-sqlite-io-boundary-6d872784d1deb3c0/out
-cargo:rerun-if-changed=/home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.37.0/sqlite3/sqlite3.c
-cargo:rerun-if-changed=/home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.37.0/build.rs
+cargo:rustc-link-search=native=/redacted/host-path-00022095
+cargo:rerun-if-changed=/redacted/host-path-00001359
+cargo:rerun-if-changed=/redacted/host-path-00001358
 cargo:rustc-cfg=trnm_sqlite_layout_witness
 cargo:rustc-env=TRNM_SQLITE3_BUILD_FENCE=sqlite-3.51.3-normal-native-linux-layout-v3
 cargo:rustc-env=TRNM_SQLITE3_AMALGAMATION_SHA256=9512509b1bccb7461f79bea8aad6280ae4699e925fa4804381b71f59e7efb0c5

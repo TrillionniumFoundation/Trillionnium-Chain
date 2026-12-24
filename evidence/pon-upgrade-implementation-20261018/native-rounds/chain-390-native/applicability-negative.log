@@ -32,7 +32,7 @@ test_quorum_profile_cannot_reuse_legacy_configuration_or_claim_another_owner (__
 FAIL: test_native_authenticated_profile_is_explicit_local_source_navigation (__main__.ApplicabilityTests.test_native_authenticated_profile_is_explicit_local_source_navigation)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-performance/scripts/ci/test_applicability.py", line 145, in test_native_authenticated_profile_is_explicit_local_source_navigation
+  File "/redacted/host-path-00030077", line 145, in test_native_authenticated_profile_is_explicit_local_source_navigation
     self.assertEqual(len(result['profiles']), 18)
 AssertionError: 19 != 18
 

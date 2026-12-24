@@ -815,7 +815,7 @@
     {
       "name": "public-readiness-evidence-negative-tests",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/runtime-env/bin/python3",
+        "/redacted/host-path-00000410",
         "scripts/ci/test_public_readiness_evidence.py"
       ],
       "returncode": 0,
@@ -828,17 +828,17 @@
     {
       "name": "full-native-reference-regression",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/runtime-env/bin/python3",
+        "/redacted/host-path-00000410",
         "scripts/run_evaluation_qualification.py",
         "--native-node",
         "--source",
         "5f584bd53f33c48aa96aca74201f1310d00f821d",
         "--out",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/public-readiness-qualification-20261001-a/baseline",
+        "/redacted/host-path-00000358",
         "--target",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/Trillionnium-Chain/trillionnium/target",
+        "/redacted/host-path-00000100",
         "--cargo-home",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/cargo-home"
+        "/redacted/host-path-00000106"
       ],
       "returncode": 1,
       "timed_out": false,

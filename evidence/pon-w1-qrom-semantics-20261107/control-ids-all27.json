@@ -17,9 +17,9 @@
         "-Wall",
         "-Wextra",
         "-Werror",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1_zkr_control_id.c",
+        "/redacted/host-path-00022656",
         "-o",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id"
+        "/redacted/host-path-00022655"
       ],
       "exit_code": 0,
       "stderr": "",
@@ -50,7 +50,7 @@
     },
     "self_test": {
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
+        "/redacted/host-path-00022655",
         "--self-test"
       ],
       "exit_code": 0,
@@ -96,8 +96,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/identity.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022628",
           "18",
           "4"
         ],
@@ -140,8 +140,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/join.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022629",
           "18",
           "4"
         ],
@@ -184,8 +184,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/join_povw.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022630",
           "18",
           "4"
         ],
@@ -228,8 +228,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/join_unwrap_povw.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022631",
           "18",
           "4"
         ],
@@ -272,8 +272,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_14.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022632",
           "18",
           "4"
         ],
@@ -316,8 +316,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_15.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022633",
           "18",
           "4"
         ],
@@ -360,8 +360,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_16.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022634",
           "18",
           "4"
         ],
@@ -404,8 +404,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_17.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022635",
           "18",
           "4"
         ],
@@ -448,8 +448,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_18.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022636",
           "18",
           "4"
         ],
@@ -492,8 +492,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_19.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022637",
           "18",
           "4"
         ],
@@ -536,8 +536,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_20.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022638",
           "18",
           "4"
         ],
@@ -580,8 +580,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_21.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022639",
           "18",
           "4"
         ],
@@ -624,8 +624,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_22.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022640",
           "18",
           "4"
         ],
@@ -668,8 +668,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_povw_14.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022641",
           "18",
           "4"
         ],
@@ -712,8 +712,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_povw_15.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022642",
           "18",
           "4"
         ],
@@ -756,8 +756,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_povw_16.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022643",
           "18",
           "4"
         ],
@@ -800,8 +800,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_povw_17.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022644",
           "18",
           "4"
         ],
@@ -844,8 +844,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_povw_18.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022645",
           "18",
           "4"
         ],
@@ -888,8 +888,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_povw_19.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022646",
           "18",
           "4"
         ],
@@ -932,8 +932,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_povw_20.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022647",
           "18",
           "4"
         ],
@@ -976,8 +976,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_povw_21.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022648",
           "18",
           "4"
         ],
@@ -1020,8 +1020,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/lift_rv32im_v2_povw_22.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022649",
           "18",
           "4"
         ],
@@ -1064,8 +1064,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/resolve.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022650",
           "18",
           "4"
         ],
@@ -1108,8 +1108,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/resolve_povw.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022651",
           "18",
           "4"
         ],
@@ -1152,8 +1152,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/resolve_unwrap_povw.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022652",
           "18",
           "4"
         ],
@@ -1196,8 +1196,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/union.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022653",
           "18",
           "4"
         ],
@@ -1240,8 +1240,8 @@
       "matches_fixed_catalog": true,
       "native_run": {
         "command": [
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/w1-zkr-control-id",
-          "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/semantics-zkr/native-all27-v1/unwrap_povw.zkr",
+          "/redacted/host-path-00022655",
+          "/redacted/host-path-00022654",
           "18",
           "4"
         ],

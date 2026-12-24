@@ -72,29 +72,29 @@
    Compiling ml-dsa v0.1.1
    Compiling getrandom v0.4.2
    Compiling linux-raw-sys v0.12.1
-   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/build-native/trillionnium/crates/trnm-verification-profiles)
+   Compiling trnm-verification-profiles v0.1.0 (/redacted/host-path-00006262)
    Compiling fs2 v0.4.3
    Compiling curve25519-dalek-derive v0.1.1
    Compiling serde_derive v1.0.228
    Compiling borsh-derive v1.8.0
    Compiling thiserror-impl v1.0.69
    Compiling openssl-macros v0.1.1
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/build-native/trillionnium/crates/trnm-sqlite-io-boundary)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00006257)
    Compiling ed25519-dalek v2.2.0
    Compiling fastrand v2.3.0
-   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/build-native/trillionnium/crates/trnm-mempool)
-   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/build-native/trillionnium/crates/trnm-transport)
-   Compiling trnm-protocol v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/build-native/trillionnium/crates/trnm-protocol)
+   Compiling trnm-mempool v0.1.0 (/redacted/host-path-00006248)
+   Compiling trnm-transport v0.1.0 (/redacted/host-path-00006260)
+   Compiling trnm-protocol v0.1.0 (/redacted/host-path-00006253)
    Compiling tempfile v3.27.0
    Compiling rusqlite v0.39.0
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/build-native/trillionnium/crates/trnm-crypto-primitives)
-   Compiling trnm-task-kernel v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/build-native/trillionnium/crates/trnm-task-kernel)
-   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/build-native/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/build-native/trillionnium/crates/trnm-mvcc-fee)
-   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/build-native/trillionnium/crates/trnm-service-settlement)
-   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/build-native/trillionnium/crates/trnm-pon-node)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00006243)
+   Compiling trnm-task-kernel v0.1.0 (/redacted/host-path-00006259)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00006244)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/host-path-00006249)
+   Compiling trnm-service-settlement v0.1.0 (/redacted/host-path-00006256)
+   Compiling trnm-pon-node v0.1.0 (/redacted/host-path-00006252)
     Finished `test` profile [unoptimized] target(s) in 3m 46s
-     Running unittests src/lib.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/target/debug/deps/trnm_pon_node-3d075b189916f208)
+     Running unittests src/lib.rs (/redacted/host-path-00008527)
 
 running 68 tests
 test ingress::public_v3::work_arithmetic::tests::actual_paid_arithmetic_tcp_rejects_current_bad_products_then_activates_exact_valid_packet ... ok

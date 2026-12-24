@@ -43,22 +43,22 @@
   "source_inputs": {
     "core_gate_summary": {
       "bytes": 7345,
-      "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-core-gates-690f-v1/summary.json",
+      "path": "/redacted/host-path-00032530",
       "sha256": "7ae138b863ab5c0469fb6a635d43e9ebd5b8f9109daa36e1de52363f719c23d9"
     },
     "core_source_snapshot": {
       "bytes": 2320287,
-      "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-core-gates-690f-v1/source.json",
+      "path": "/redacted/host-path-00032529",
       "sha256": "9c7791917a4721a2b7d70397a09109ac44dba4a9364e02813d41c0e30e83c9d6"
     },
     "core_stderr": {
       "bytes": 7091,
-      "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-core-gates-690f-v1/core-suites/stderr.log",
+      "path": "/redacted/host-path-00032512",
       "sha256": "12c04586aa96e2b0ba5c149517b983aad35aed42194ddd9fdb8ff6722be26633"
     },
     "core_stdout": {
       "bytes": 44667,
-      "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-core-gates-690f-v1/core-suites/stdout.log",
+      "path": "/redacted/host-path-00032513",
       "sha256": "e02cd5ff3bb86d3f12fa30f522ec7a2180a56604e0fb82eb9da0ff139702fc59"
     }
   },
@@ -67,7 +67,7 @@
     {
       "cargo_target": "unittests src/lib.rs",
       "declared_tests": 153,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/trnm_mvcc_fee-d84608d7777c78ee",
+      "executable": "/redacted/host-path-00032702",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 8,
@@ -83,7 +83,7 @@
     {
       "cargo_target": "tests/capacity_progress.rs",
       "declared_tests": 9,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/capacity_progress-7693071852bf8c5f",
+      "executable": "/redacted/host-path-00032624",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -99,7 +99,7 @@
     {
       "cargo_target": "tests/checkpoint_tile_material_v1.rs",
       "declared_tests": 5,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/checkpoint_tile_material_v1-41ab5b3b181d3d0e",
+      "executable": "/redacted/host-path-00032625",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -115,7 +115,7 @@
     {
       "cargo_target": "tests/checkpoint_tile_policy_v1.rs",
       "declared_tests": 1,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/checkpoint_tile_policy_v1-11d60c2b53a39919",
+      "executable": "/redacted/host-path-00032627",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -131,7 +131,7 @@
     {
       "cargo_target": "tests/continuity_v1.rs",
       "declared_tests": 6,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/continuity_v1-ca0eebfd816af8d6",
+      "executable": "/redacted/host-path-00032631",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -147,7 +147,7 @@
     {
       "cargo_target": "tests/evaluation_quorum_v2.rs",
       "declared_tests": 6,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_quorum_v2-21ba1ca84bded307",
+      "executable": "/redacted/host-path-00032638",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -163,7 +163,7 @@
     {
       "cargo_target": "tests/incremental_prefix.rs",
       "declared_tests": 8,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/incremental_prefix-10b232654470fae2",
+      "executable": "/redacted/host-path-00032645",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -179,7 +179,7 @@
     {
       "cargo_target": "tests/model_evolution_v5.rs",
       "declared_tests": 4,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/model_evolution_v5-f1213e11974103ef",
+      "executable": "/redacted/host-path-00032653",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -195,7 +195,7 @@
     {
       "cargo_target": "tests/pon_commitment.rs",
       "declared_tests": 16,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pon_commitment-2293d8add97de130",
+      "executable": "/redacted/host-path-00032667",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -211,7 +211,7 @@
     {
       "cargo_target": "tests/pq2_authority_capacity.rs",
       "declared_tests": 2,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pq2_authority_capacity-550c7f6652f72b19",
+      "executable": "/redacted/host-path-00032669",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -227,7 +227,7 @@
     {
       "cargo_target": "tests/pq3_quota_authority.rs",
       "declared_tests": 8,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pq3_quota_authority-c350d9530f1c0b73",
+      "executable": "/redacted/host-path-00032670",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -243,7 +243,7 @@
     {
       "cargo_target": "tests/pq4_task_authority.rs",
       "declared_tests": 9,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pq4_task_authority-6d43dbfca1b5fa3e",
+      "executable": "/redacted/host-path-00032671",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -259,7 +259,7 @@
     {
       "cargo_target": "tests/pq5_task_renewal.rs",
       "declared_tests": 17,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pq5_task_renewal-dea0525873396ccd",
+      "executable": "/redacted/host-path-00032672",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -275,7 +275,7 @@
     {
       "cargo_target": "tests/pq_account_owner.rs",
       "declared_tests": 8,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pq_account_owner-e710b87026bfe5f4",
+      "executable": "/redacted/host-path-00032674",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -291,7 +291,7 @@
     {
       "cargo_target": "tests/qualified_task_lifecycle_v2.rs",
       "declared_tests": 8,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/qualified_task_lifecycle_v2-a36e8279fd4b4dce",
+      "executable": "/redacted/host-path-00032690",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -307,7 +307,7 @@
     {
       "cargo_target": "tests/qualified_task_lifecycle_v3.rs",
       "declared_tests": 1,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/qualified_task_lifecycle_v3-25e31cc07af85f85",
+      "executable": "/redacted/host-path-00032692",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -323,7 +323,7 @@
     {
       "cargo_target": "tests/qualified_task_lifecycle_v4.rs",
       "declared_tests": 3,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/qualified_task_lifecycle_v4-73dded547aac673d",
+      "executable": "/redacted/host-path-00032694",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -339,7 +339,7 @@
     {
       "cargo_target": "unittests examples/borrowed_non_account_allocations.rs",
       "declared_tests": 1,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/borrowed_non_account_allocations-fba33f54fb040274",
+      "executable": "/redacted/host-path-00032712",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -355,7 +355,7 @@
     {
       "cargo_target": "unittests examples/borrowed_non_account_cost.rs",
       "declared_tests": 0,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/borrowed_non_account_cost-4056cb8c88ac4309",
+      "executable": "/redacted/host-path-00032713",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -371,7 +371,7 @@
     {
       "cargo_target": "unittests examples/checkpoint_tile_material_v1.rs",
       "declared_tests": 0,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/checkpoint_tile_material_v1-df2da0f7dd3c6c63",
+      "executable": "/redacted/host-path-00032714",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -387,7 +387,7 @@
     {
       "cargo_target": "unittests examples/continuity_transition_vectors.rs",
       "declared_tests": 0,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/continuity_transition_vectors-211124f2afb8154f",
+      "executable": "/redacted/host-path-00032715",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -403,7 +403,7 @@
     {
       "cargo_target": "unittests examples/continuity_vectors.rs",
       "declared_tests": 0,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/continuity_vectors-46fe4463fd7dac43",
+      "executable": "/redacted/host-path-00032716",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -419,7 +419,7 @@
     {
       "cargo_target": "unittests examples/pon_commitment_resource_bounds.rs",
       "declared_tests": 0,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_commitment_resource_bounds-e705a492cbee58df",
+      "executable": "/redacted/host-path-00032727",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -435,7 +435,7 @@
     {
       "cargo_target": "unittests examples/pon_execute.rs",
       "declared_tests": 0,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_execute-477f4d6474f60424",
+      "executable": "/redacted/host-path-00032728",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -451,7 +451,7 @@
     {
       "cargo_target": "unittests examples/pon_execute_session.rs",
       "declared_tests": 0,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_execute_session-e1f265a788da0a27",
+      "executable": "/redacted/host-path-00032729",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -467,7 +467,7 @@
     {
       "cargo_target": "unittests src/lib.rs",
       "declared_tests": 65,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/trnm_protocol-9821288ca0b24160",
+      "executable": "/redacted/host-path-00032705",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 2,
@@ -483,7 +483,7 @@
     {
       "cargo_target": "tests/integer_evolution_v3.rs",
       "declared_tests": 2,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/integer_evolution_v3-c23ebac35b07b61f",
+      "executable": "/redacted/host-path-00032646",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -499,7 +499,7 @@
     {
       "cargo_target": "tests/qualified_task_lifecycle_v2.rs",
       "declared_tests": 4,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/qualified_task_lifecycle_v2-c6b97c8e3e568d55",
+      "executable": "/redacted/host-path-00032691",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -515,7 +515,7 @@
     {
       "cargo_target": "tests/qualified_task_lifecycle_v3.rs",
       "declared_tests": 2,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/qualified_task_lifecycle_v3-b78761713d1ac2ef",
+      "executable": "/redacted/host-path-00032693",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -531,7 +531,7 @@
     {
       "cargo_target": "tests/qualified_work_task.rs",
       "declared_tests": 4,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/qualified_work_task-1a51fc03ec3a8589",
+      "executable": "/redacted/host-path-00032696",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -547,7 +547,7 @@
     {
       "cargo_target": "unittests examples/pon_wire.rs",
       "declared_tests": 0,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_wire-279fddbb51451ab3",
+      "executable": "/redacted/host-path-00032737",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,
@@ -563,7 +563,7 @@
     {
       "cargo_target": "unittests src/lib.rs",
       "declared_tests": 56,
-      "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/trnm_service_settlement-ea8ef1b53f7dbeaa",
+      "executable": "/redacted/host-path-00032706",
       "failed": 0,
       "filtered_out": 0,
       "ignored": 0,

@@ -22,7 +22,7 @@
       "--expected-head",
       "bd696c35f8b838823fad7ccf2868582554f33559",
       "--output",
-      "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-static-01/source-before.json"
+      "/redacted/host-path-00023358"
     ],
     "extra_env": {},
     "exit_code": 0,
@@ -34,7 +34,7 @@
   {
     "name": "format",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "fmt",
       "--manifest-path",
@@ -53,7 +53,7 @@
   {
     "name": "graph-workspace",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "metadata",
       "--locked",
@@ -73,7 +73,7 @@
   {
     "name": "graph-fuzz",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "metadata",
       "--locked",
@@ -140,7 +140,7 @@
       "--expected-head",
       "bd696c35f8b838823fad7ccf2868582554f33559",
       "--output",
-      "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-static-01/source-after.json"
+      "/redacted/host-path-00023357"
     ],
     "extra_env": {},
     "exit_code": 0,

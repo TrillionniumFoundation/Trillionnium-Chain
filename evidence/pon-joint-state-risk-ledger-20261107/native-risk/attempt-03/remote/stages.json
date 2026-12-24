@@ -11,7 +11,7 @@
   {
     "stage": "rustfmt",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "/redacted/host-path-00002244",
       "--edition",
       "2021",
       "trillionnium/crates/trnm-pon-node/src/native_risk_ledger.rs",
@@ -23,7 +23,7 @@
   {
     "stage": "reader-tests",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "-m",
       "unittest",
       "discover",
@@ -39,12 +39,12 @@
   {
     "stage": "independent-reader",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "formal/pon-nakamoto-v1/native_risk_ledger.py",
       "--run",
-      "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/native-risk-attempt-02/native-run/run.json",
+      "/redacted/host-path-00018115",
       "--output",
-      "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/native-risk-attempt-03/checked.json"
+      "/redacted/host-path-00018116"
     ],
     "returncode": 0,
     "elapsed_seconds": 0.1787933160085231
@@ -52,7 +52,7 @@
   {
     "stage": "native-tests",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "test",
       "--locked",
       "--offline",
@@ -73,7 +73,7 @@
   {
     "stage": "strict-clippy",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "clippy",
       "--locked",
       "--offline",

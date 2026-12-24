@@ -9,7 +9,7 @@
       "cancellation_event_field_state": "ABSENT_BY_SCHEMA",
       "comparison": {
         "bytes": 214153,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/common-rayon2-abba-A-01/generation-arm-1/result.json",
+        "path": "/redacted/host-path-00026091",
         "sha256": "1c20ddb6496e9576ad84d77f9af1e9220a3ef50fe257d0593d6a651103b4f8bc"
       },
       "finite_statistics": {
@@ -81,13 +81,13 @@
       "id": "generation-arm-1",
       "outer_process": {
         "bytes": 6206,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/common-rayon2-abba-A-01/observe-generation-arm-1/result.json",
+        "path": "/redacted/host-path-00026579",
         "sha256": "d10369060b24c0288608516c9c0a14f000344f3b141b76c565587ed45ef666b6"
       },
       "planned_rows": 40,
       "receipt": {
         "bytes": 257014,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-balanced-run-01/proof/checkpoint/succinct.bin",
+        "path": "/redacted/host-path-00026842",
         "sha256": "585808f32353a272c310595fa31b33f1ba160add53490c1673bf7fa6c6bc2e57"
       }
     },
@@ -96,7 +96,7 @@
       "cancellation_event_field_state": "ABSENT_BY_SCHEMA",
       "comparison": {
         "bytes": 214717,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/common-rayon2-abba-A-01/generation-arm-2/result.json",
+        "path": "/redacted/host-path-00026335",
         "sha256": "d1a0d767680d1304231088911461b0b42dd7a19a8f6a3f3f282ed073c1c29a3d"
       },
       "finite_statistics": {
@@ -168,47 +168,47 @@
       "id": "generation-arm-2",
       "outer_process": {
         "bytes": 5732,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/common-rayon2-abba-A-01/observe-generation-arm-2/result.json",
+        "path": "/redacted/host-path-00026585",
         "sha256": "1053ad641392ca3f6f64a7aabd2208ddfc38bc5f3fb5131c7ac250c896deb14e"
       },
       "planned_rows": 40,
       "receipt": {
         "bytes": 257014,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/sequential-unfunded-run-01/postwin/checkpoint/succinct.bin",
+        "path": "/redacted/host-path-00028038",
         "sha256": "033586595c7c203acc48b48e16d969b1376a833244fa82f3b64edfdcc35033c2"
       }
     }
   ],
   "authoritative_launch_response": {
     "bytes": 1702,
-    "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/common-rayon2-abba-observation-02/authoritative-launch-response.json",
+    "path": "/redacted/host-path-00026594",
     "sha256": "78f9c079ae591884716f81ed0ba219eeec9bcbc8e67995c6ac3fecdd9b058d31"
   },
   "authoritative_terminal": {
     "bytes": 729,
-    "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/common-rayon2-abba-observation-02/authoritative-job-terminal.json",
+    "path": "/redacted/host-path-00026593",
     "sha256": "bc60fa2975e8f00844df1bf83ec0144c21caa89d6ddb4e567ab35f348fa0b099"
   },
   "binding": {
     "bytes": 3043,
-    "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/common-rayon2-abba-binding-01/binding.json",
+    "path": "/redacted/host-path-00026590",
     "sha256": "8a3f3961e29692b7ade104b5060a40d0f467853031d776dd66e8ddb7b6f8a7af"
   },
   "first_readback_failure": {
     "job_id": "1a1b7d01012-12894-c66",
     "request": {
       "bytes": 12264,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/common-rayon2-abba-observation-02/first-readback-request.json",
+      "path": "/redacted/host-path-00026595",
       "sha256": "33520b9004b377811674c1aa10311513082b06fdf22951ed62c9dadc51166c50"
     },
     "stderr": {
       "bytes": 106,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/common-rayon2-abba-observation-02/first-readback-stderr.log",
+      "path": "/redacted/host-path-00026596",
       "sha256": "4039c45913285b45dab3ce96582ae5dbf0be871959d6fd7cf40e9c355240d5c8"
     },
     "terminal": {
       "bytes": 726,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/common-rayon2-abba-observation-02/first-readback-terminal.json",
+      "path": "/redacted/host-path-00026597",
       "sha256": "25b7075c1ca80480909c284e45f6aa9bdb2814e3a8f4c396ebc84b19a02f2ddb"
     }
   },
@@ -226,30 +226,30 @@
   "raw_file_hashes_equal_before_after_readback": true,
   "raw_result": {
     "bytes": 44814,
-    "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/common-rayon2-abba-A-01/result.json",
+    "path": "/redacted/host-path-00026588",
     "sha256": "4394fef1f6f862bae295ba53dfcf29cdcafb28e502dfc6fd40c773ecfd92c98f"
   },
   "raw_row_count": 80,
   "readback_complete": true,
   "readback_script": {
     "bytes": 10578,
-    "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/common-rayon2-abba-observation-02/readback02.py",
+    "path": "/redacted/host-path-00026599",
     "sha256": "1ac13102c99509de5fafaf9a571a814aa4bbe1e5ecb06950789a3038de2d1f4b"
   },
   "row_raw_pins_record": {
     "bytes": 95503,
-    "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/common-rayon2-abba-observation-02/row-pins.json",
+    "path": "/redacted/host-path-00026600",
     "sha256": "fa07b78f69254064a9399c68776c164e114b8d289a712b8ef0b69957b86e8887"
   },
   "schema": "TRNM-W1-COMMON-RAYON2-ACTUAL-READBACK1",
   "source_after": {
     "bytes": 423,
-    "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/common-rayon2-abba-A-01/audit/source-after.json",
+    "path": "/redacted/host-path-00026077",
     "sha256": "e2e1d88b8bb08d6da57361287d3f76df9f78299fb5a44b45d3bdb0ea61c08556"
   },
   "source_before": {
     "bytes": 423,
-    "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/common-rayon2-abba-A-01/audit/source-before.json",
+    "path": "/redacted/host-path-00026084",
     "sha256": "e2e1d88b8bb08d6da57361287d3f76df9f78299fb5a44b45d3bdb0ea61c08556"
   },
   "source_states_after": {

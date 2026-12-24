@@ -817,7 +817,7 @@
     {
       "name": "evidence-source-negative-tests",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/runtime-env/bin/python",
+        "/redacted/host-path-00000409",
         "scripts/ci/test_evidence_sources.py"
       ],
       "returncode": 0,
@@ -830,7 +830,7 @@
     {
       "name": "evidence-source-preparation",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/runtime-env/bin/python",
+        "/redacted/host-path-00000409",
         "scripts/ci/prepare_evidence_sources.py"
       ],
       "returncode": 0,
@@ -843,7 +843,7 @@
     {
       "name": "public-readiness-evidence-negative-tests",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/runtime-env/bin/python",
+        "/redacted/host-path-00000409",
         "scripts/ci/test_public_readiness_evidence.py"
       ],
       "returncode": 0,
@@ -856,17 +856,17 @@
     {
       "name": "full-native-reference-regression",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/runtime-env/bin/python",
+        "/redacted/host-path-00000409",
         "scripts/run_evaluation_qualification.py",
         "--native-node",
         "--source",
         "879a9e286841255fee323f449c06bc4e9211842a",
         "--out",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/public-readiness-qualification-20261001-e/baseline",
+        "/redacted/host-path-00000396",
         "--target",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target",
+        "/redacted/host-path-00000107",
         "--cargo-home",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/cargo-home"
+        "/redacted/host-path-00000106"
       ],
       "returncode": 1,
       "timed_out": false,
