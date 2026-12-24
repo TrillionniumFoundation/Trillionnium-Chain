@@ -1,0 +1,53 @@
+name: Cell utility native socket qualification
+on:
+  push:
+    branches: [feature/chain-cell-utility-20261224-e814]
+    paths: [.github/workflows/cell-utility-socket-qualification.yml]
+permissions:
+  contents: read
+jobs:
+  checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_BUILD_JOBS: "2"
+      RUST_TEST_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out the exact study revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Check the study branch and build the real checkpoint executable
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          bash scripts/project-preflight.sh
+          cd trillionnium
+          rustc --version
+          cargo build --locked -p trnm-checkpoint-store
+          sha256sum target/debug/trnm-external-node-checkpoint-v2
+      - name: Exercise process recovery with real local sockets
+        shell: bash
+        run: |
+          set -euo pipefail
+          export TRNM_CHECKPOINT_BIN="$PWD/trillionnium/target/debug/trnm-external-node-checkpoint-v2"
+          cd qualification/trajectory-useful-learning
+          python3 -B -m unittest -v test_checkpoint_completion test_checkpoint_owner \
+            test_checkpoint_shared_history test_hepta_g4_trial_native_owner
+      - name: Test both native packages even if a Python assertion failed
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd trillionnium
+          cargo test --locked --no-fail-fast -p trnm-checkpoint-store -p trnm-checkpoint-types
+      - name: Verify tracked files remained unchanged
+        if: always()
+        run: git diff --exit-code HEAD --
