@@ -2,7 +2,7 @@
 // Source/archive binding only; emission is not Node qualification.
 pub const MANIFEST_BYTES: usize = 215087;
 pub const MANIFEST_SHA256: &str =
-    "67a52e08631aa55be74646b3098fdd71b24e6fb852f380a555a084ca352e7788";
+    "8201c5d806945674866e53a5471705908af27b53307c6938a02bf7cc08c86cba";
 pub const ARCHIVE_BYTES: usize = 47426;
 pub const ARCHIVE_SHA256: &str = "ef3f0b0168dd3ec047c1a57d0f7acb2eb01bd9e454c6a173f230f0591cecd0f4";
 pub const ARCHIVE_HEX_BYTES: usize = 94853;
@@ -929,8 +929,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/scalar_cpu_metered_fact_tests.rs",
-        27759,
-        "ce7f13d373b9b240c6611a6cbdf375aab0ed01fa1b777e1b31c75fa7ac53ac20",
+        28145,
+        "ddeddee85bc30faf72be0832642b8207e20be4e04a946bacab393b29a2796705",
     ),
     (
         "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/scalar_cpu_native_completion_tests.rs",
