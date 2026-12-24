@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the fixed error-boundary roster and retained CI count regression.
+"""Check the separate error-boundary and native snapshot CI rosters.
 
 Transcript checks are not fresh native execution or global acceptance.
 """
@@ -27,6 +27,29 @@ def accepts(pattern, text):
 
 
 class RecentBatchSuiteCount(unittest.TestCase):
+    def test_native_snapshot_source_pin_and_exact_count(self):
+        path = 'trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs'
+        source = (ROOT / path).read_text()
+        # A #[should_panic(...)] attribute can appear between #[test] and fn.
+        names = re.findall(r'(?m)^#\[test\]\s*(?:#\[[^\n]*\]\s*)*fn (\w+)\(', source)
+        self.assertEqual(len(names), 23)
+        self.assertEqual(len(set(names)), 23)
+        self.assertIn('page_failure_keeps_original_error_when_observation_is_unavailable', names)
+        self.assertIn('a_successful_page_still_requires_its_observation', names)
+        text = WORKFLOW.read_text()
+        blob = subprocess.check_output(['git', 'hash-object', path], cwd=ROOT, text=True).strip()
+        self.assertIn(f'test "$(git hash-object {path})" = {blob}\n', text)
+        self.assertIn('--lib store::native_authenticated_tests:: -- --show-output '
+                      '--test-threads=1 2>&1 | tee "$OUT/native-snapshots.log"\n', text)
+        patterns = re.findall(r"grep -E '([^']+)' \"\$OUT/native-snapshots.log\"", text)
+        self.assertEqual(patterns, [r'^test result: ok\. 23 passed; 0 failed; 0 ignored;'])
+        good = 'test result: ok. 23 passed; 0 failed; 0 ignored;'
+        self.assertTrue(accepts(patterns[0], good))
+        for old, new in (('23', '21'), ('23', '22'), ('23', '24'), ('ok.', 'FAILED.'),
+                         ('0 failed', '1 failed'), ('0 ignored', '1 ignored')):
+            with self.subTest(new=new):
+                self.assertFalse(accepts(patterns[0], good.replace(old, new)))
+
     def test_guard_retains_exact_current_count_and_original_failure_limits(self):
         self.assertEqual(guard(), r'^test result: ok\. 16 passed; 0 failed; 0 ignored;')
 

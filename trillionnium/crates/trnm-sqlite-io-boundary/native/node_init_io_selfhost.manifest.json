@@ -138,7 +138,7 @@
         "kind": "object",
         "object_sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d",
         "ok": true,
-        "output": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/hia-epoch-emission-v1/fresh-node15/static/node_init_cleanup_step.original.o",
+        "output": "/tmp/trnm-node-02709bb2-2e8b5fdd960e-selfhost/static/node_init_cleanup_step.original.o",
         "output_profile_selection": "selfhost_elf",
         "schema": "trnm.hia.selfhost-build.v1",
         "status": "native_emitted_not_executed"
@@ -194,7 +194,7 @@
         "kind": "object",
         "object_sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c",
         "ok": true,
-        "output": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/hia-epoch-emission-v1/fresh-node15/static/prior-three/node_init_io_step.original.o",
+        "output": "/tmp/trnm-node-02709bb2-2e8b5fdd960e-selfhost/static/prior-three/node_init_io_step.original.o",
         "output_profile_selection": "selfhost_elf",
         "schema": "trnm.hia.selfhost-build.v1",
         "status": "native_emitted_not_executed"
@@ -250,7 +250,7 @@
         "kind": "object",
         "object_sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f",
         "ok": true,
-        "output": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/hia-epoch-emission-v1/fresh-node15/static/prior-three/node_init_marker_encode.original.o",
+        "output": "/tmp/trnm-node-02709bb2-2e8b5fdd960e-selfhost/static/prior-three/node_init_marker_encode.original.o",
         "output_profile_selection": "selfhost_elf",
         "schema": "trnm.hia.selfhost-build.v1",
         "status": "native_emitted_not_executed"
@@ -1039,8 +1039,8 @@
       "sha256": "4753e28e3ca9cb5c4a6ad6852bb624d58a2ef00fa6187e7feed84abe33475557"
     },
     "trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs": {
-      "bytes": 55792,
-      "sha256": "ae673ce5027eb5a1780ff85680d151a4a599ccd60a4c4bfdb184a59544c80f2e"
+      "bytes": 57291,
+      "sha256": "2e8b5fdd960e03e56726c06b2e14b8dbef7b22d13acf549a7f619c2fd39cba5d"
     },
     "trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs": {
       "bytes": 48177,
@@ -2356,7 +2356,7 @@
           "kind": "object",
           "object_sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c",
           "ok": true,
-          "output": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/hia-epoch-emission-v1/fresh-node15/static/prior-three/node_init_io_step.original.o",
+          "output": "/tmp/trnm-node-02709bb2-2e8b5fdd960e-selfhost/static/prior-three/node_init_io_step.original.o",
           "output_profile_selection": "selfhost_elf",
           "schema": "trnm.hia.selfhost-build.v1",
           "status": "native_emitted_not_executed"
@@ -2412,7 +2412,7 @@
           "kind": "object",
           "object_sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f",
           "ok": true,
-          "output": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/hia-epoch-emission-v1/fresh-node15/static/prior-three/node_init_marker_encode.original.o",
+          "output": "/tmp/trnm-node-02709bb2-2e8b5fdd960e-selfhost/static/prior-three/node_init_marker_encode.original.o",
           "output_profile_selection": "selfhost_elf",
           "schema": "trnm.hia.selfhost-build.v1",
           "status": "native_emitted_not_executed"
@@ -3201,8 +3201,8 @@
         "sha256": "4753e28e3ca9cb5c4a6ad6852bb624d58a2ef00fa6187e7feed84abe33475557"
       },
       "trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs": {
-        "bytes": 55792,
-        "sha256": "ae673ce5027eb5a1780ff85680d151a4a599ccd60a4c4bfdb184a59544c80f2e"
+        "bytes": 57291,
+        "sha256": "2e8b5fdd960e03e56726c06b2e14b8dbef7b22d13acf549a7f619c2fd39cba5d"
       },
       "trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs": {
         "bytes": 48177,

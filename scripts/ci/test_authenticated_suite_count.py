@@ -327,14 +327,15 @@ WORKSPACE_FEATURE_WORKFLOWS = (
 WORKSPACE_EXPECTED_FEATURES = {
     # V32/V33/V37/V39/V40/V41/V42 explicitly added these inactive declarations and their
     # exact forwarding edges under the separate matching graph authorities.
-    # --all-features selects all seven; future additions still require review.
+    # Node init I/O is separately forwarded to the SQLite boundary.
+    # Future additions still require review.
     'trnm-pon-node': ['default', 'hia-classical-auth-native',
                       'hia-generation-checked-bulk-fold-native',
                       'hia-generation-dispatch-native',
                       'hia-generation-local-mutation-native',
                       'hia-generation-payment-native',
                       'hia-generation-prepare-native', 'hia-generation-settlement-native',
-                      'hia-generation-verify-native',
+                      'hia-generation-verify-native', 'hia-node-init-io-native',
                       'pq-native-openssl', 'pq-root-v3'],
     'trnm-mvcc-fee': ['default', 'pq-native-openssl'],
 }
@@ -476,6 +477,28 @@ class WorkspaceArtifactFeatures(unittest.TestCase):
                 declared = tomllib.loads(manifest.read_text())['features']
                 self.assertEqual(sorted(declared), features)
                 self.assertEqual(declared['default'], [])
+                if crate == 'trnm-pon-node':
+                    self.assertEqual(declared['hia-node-init-io-native'],
+                                     ['trnm-sqlite-io-boundary/hia-node-init-io-native'])
+
+    def test_node_init_profile_only_in_all_feature_cargo_steps(self):
+        setting = 'TRNM_NODE_INIT_IO_PROFILE'
+        for path, has_ancestry in WORKSPACE_FEATURE_WORKFLOWS:
+            with self.subTest(workflow=path.name):
+                text = path.read_text()
+                steps = re.split(r'(?m)^ +\- name: ', text)
+                expected = ['build', 'native_controls', 'clippy'] if has_ancestry else ['build']
+                configured = []
+                for step in steps:
+                    if setting not in step:
+                        continue
+                    self.assertIn('cargo +1.95.0 ', step)
+                    self.assertIn('--all-features', step)
+                    self.assertEqual(step.count(setting + ': selfhost\n'), 1)
+                    configured.append(re.search(r'(?m)^ +id: (\w+)$', step)[1])
+                self.assertEqual(configured, expected)
+                self.assertIn('"RUST_TEST_THREADS", "TRNM_NODE_INIT_IO_PROFILE")', text)
+                self.assertIn('assert env["TRNM_NODE_INIT_IO_PROFILE"] == "selfhost"', text)
 
     def test_exact_per_crate_features_pass_actual_workflow_assertions(self):
         for path, has_ancestry in WORKSPACE_FEATURE_WORKFLOWS:
