@@ -47,21 +47,22 @@ class ExpandedTests(unittest.TestCase):
             v.count(dict(exposed_identities=cap-61),(),())
 
 
-def exercise(binary,mode):
+def exercise(binary,mode,*,version=v,more=()):
     initial,batch,draws = fixture(mode)
     spec = json.loads((old.HERE/"public_inputs_v2.json").read_bytes())
     bad = [legacy.Origin(root("test archived slurp"),root("unseen intent"),(spec["assets"]["test"],)),
            legacy.Origin(root("new alias"),spec["units"][0],(root("new file"),))]
-    rows = tuple(sorted((*catalog(initial),*bad),key=lambda x:x.identity))
-    pin = v.inventory(OWNER,rows)
+    cases = [(b,"exposed SLURP source") for b in bad]+list(more)
+    rows = tuple(sorted((*catalog(initial),*(b for b,_ in cases)),key=lambda x:x.identity))
+    pin = version.inventory(OWNER,rows)
     checks = []
     with fresh(binary) as (directory,unused):
-        def call(req,stage="normal",code=0):
+        def call(req,stage="normal",code=0,api=version):
             message = dict(rows=[asdict(r) for r in rows],
                            request={} if stage=="enroll" else
-                           dict(schema=v.NS+"/request",catalogue=pin,operation=req))
-            p = subprocess.run([sys.executable,"-B",old.HERE/"public_inputs_v2.py",binary,
-                                directory,stage,pin],input=canonical(message),capture_output=True,timeout=30)
+                           dict(schema=api.NS+"/request",catalogue=api.inventory(OWNER,rows),operation=req))
+            p = subprocess.run([sys.executable,"-B",api.__file__,binary,
+                                directory,stage,api.inventory(OWNER,rows)],input=canonical(message),capture_output=True,timeout=30)
             gate.require(p.returncode==code,f"{stage} {p.returncode} {p.stdout[:160]} {p.stderr[:500]}")
             if code in (82,84):
                 gate.require(not p.stdout,"crash response")
@@ -78,13 +79,16 @@ def exercise(binary,mode):
                 before = contents(directory)
                 older(binary,directory,rows,v.catalogue.inventory(OWNER,rows),req,code=2)
                 gate.require(contents(directory)==before,"V1 changed fixture")
+                if more:
+                    call(req,code=2,api=v)
+                    gate.require(contents(directory)==before,"V2 changed fixture")
             if i==2:
-                for alt in bad:
+                for alt,reason in cases:
                     fields = replace(event.groups[0],exposure_root=alt.identity)
                     fake = replace(event,groups=(fields,*event.groups[1:]))
                     before = contents(directory)
                     refusal = call(_request(operation(i),previous,fake,None),code=2)
-                    gate.require(refusal["detail"]=="exposed SLURP source",str(refusal))
+                    gate.require(refusal["detail"]==reason,str(refusal))
                     gate.require(contents(directory)==before,"wrote before refusal")
             if i in (1,3):
                 stage,code,route = (("after-intent",84,"original-retried") if i==1 else
@@ -102,13 +106,18 @@ def exercise(binary,mode):
         with connect(binary,directory) as client:
             with refused(ValueError):
                 wrapped(client,rows).status()
-            owner = v.Owner(OWNER,client.client,client.objects,rows=rows,registered=pin)
+            if more:
+                with refused(ValueError):
+                    v.Owner(OWNER,client.client,client.objects,rows=rows,
+                            registered=v.inventory(OWNER,rows)).status()
+            owner = version.Owner(OWNER,client.client,client.objects,rows=rows,registered=pin)
             status = owner.status()
             report = status["report"]
-            gate.require(report["exposed_identities"]==485 and not report["credit_authorized"] and
+            gate.require(report["exposed_identities"]==485+len(more) and not report["credit_authorized"] and
                          client.client.count()==len(events),"native count or authority")
             return dict(recovered=checks,total=report["exposed_identities"],operations=len(events),
-                        denied_without_write=["previous_profile","SLURP test","SLURP intent"],
+                        denied_without_write=["previous_profile","SLURP test","SLURP intent"]+
+                        (["V2 profile","mini airline","mini retail","mini telecom"] if more else []),
                         credit=report["credit_authorized"])
 
 

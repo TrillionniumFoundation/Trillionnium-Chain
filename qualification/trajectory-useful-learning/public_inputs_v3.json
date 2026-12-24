@@ -1,0 +1,27 @@
+{
+  "assets": {
+    "airline": "41788956547a100fb8e34baf159f36dd1f07f0765798a5fdaf917576c5dba9d0",
+    "retail": "6d6badb43b716adca31591b0b40e15fd493b49adddaa8e2c47035bb557549257",
+    "telecom": "04fad1a6fb3ff8804be31c54cf5a993b64868e37683c226e014e7adbf60841d9"
+  },
+  "panels": {
+    "airline": {
+      "repeated": 50,
+      "roster": "22984b8061eb265099dcd6e5b0213d49c24a8a8603c1ff8a14e81546d72328d6",
+      "tasks": 50
+    },
+    "retail": {
+      "repeated": 114,
+      "roster": "676417b2f5b2620a51e375a6e1fb8de60e879a953bc82441bcd5b087ee908371",
+      "tasks": 114
+    },
+    "telecom": {
+      "repeated": 114,
+      "roster": "48f465d96f97cc9c48edac65ff06fa2d8776800ef320b10e5858301d93c8dcc2",
+      "tasks": 114
+    }
+  },
+  "previous": "143ea12a62c569be4ba5047c020b190db29377378c450e68c3b532919326fef7",
+  "profile": "hepta-mini-public-exposure-v1",
+  "revision": "9daa383b5fe51615248e320759c86a9e100ba5fa"
+}

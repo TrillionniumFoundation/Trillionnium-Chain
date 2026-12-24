@@ -87,16 +87,16 @@ class Witness(witness.CatalogueWitness):
         return intent.Witness.apply(self,supplied["operation"])
 
 
-def run(binary,base,stage,pin,message):
+def run(binary,base,stage,pin,message,*,agent_type=Witness,roster=inventory):
     gate.require(stage in ("enroll","normal","after-intent","exit-before-export","exit-after-export"),
                  "unknown stage")
     closed(message,"rows request","V2 message")
     rows = witness._rows(message["rows"])
-    gate.require(pin==inventory(intent.OWNER,rows),"invalid registered V2 profile")
+    gate.require(pin==roster(intent.OWNER,rows),"invalid registered profile")
     probe = intent.MeteredProbe(binary,base,dict(native_calls=0,copied_bytes=0),stage)
     objects = ImmutableObjects(base/"objects")
     try:
-        agent = Witness(probe,objects,base/"witness",rows=rows,registered=pin)
+        agent = agent_type(probe,objects,base/"witness",rows=rows,registered=pin)
         if stage=="enroll":
             gate.require(message["request"]=={},"enrollment request")
             agent.enroll_empty_fixture()
@@ -107,13 +107,17 @@ def run(binary,base,stage,pin,message):
         objects.close()
 
 
-if __name__=="__main__":
+def cli(agent_type,roster):
     if len(sys.argv)!=5:
         raise SystemExit("supply probe, disposable fixture, stage and independent roster pin")
     try:
         reply = run(Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3],sys.argv[4],
-                    decode(sys.stdin.buffer.read(MAX_OBJECT_BYTES+1)))
+                    decode(sys.stdin.buffer.read(MAX_OBJECT_BYTES+1)),agent_type=agent_type,roster=roster)
     except (ValueError,OSError,CompareFailed,NativeRefusal) as error:
         sys.stdout.buffer.write(canonical(dict(refused=type(error).__name__,detail=str(error))))
         raise SystemExit(2) from None
     sys.stdout.buffer.write(canonical(reply))
+
+
+if __name__=="__main__":
+    cli(Witness,inventory)

@@ -1,0 +1,38 @@
+{
+  "fixed-order": {
+    "credit": false,
+    "denied_without_write": [
+      "previous_profile",
+      "SLURP test",
+      "SLURP intent",
+      "V2 profile",
+      "mini airline",
+      "mini retail",
+      "mini telecom"
+    ],
+    "operations": 6,
+    "recovered": [
+      "original-retried",
+      "target-verified"
+    ],
+    "total": 488
+  },
+  "uniform-without-replacement": {
+    "credit": false,
+    "denied_without_write": [
+      "previous_profile",
+      "SLURP test",
+      "SLURP intent",
+      "V2 profile",
+      "mini airline",
+      "mini retail",
+      "mini telecom"
+    ],
+    "operations": 6,
+    "recovered": [
+      "original-retried",
+      "target-verified"
+    ],
+    "total": 488
+  }
+}
