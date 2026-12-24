@@ -1,0 +1,179 @@
+{
+  "alias_controls": {
+    "changed_spacing": "reused normalized",
+    "old_asset": "prior catalogue",
+    "renamed": "reused blob",
+    "same_counts": "reused features",
+    "same_path": "reused path",
+    "same_words": "reused tokens"
+  },
+  "authority": false,
+  "independent_owner": false,
+  "observed_new_files": 0,
+  "payment": false,
+  "plan": "96d8ea869871aebcff590acd0ba41740777f66ad",
+  "prior_contents_complete": false,
+  "prior_inventory": "193ac3b8215680b0364a81534812da9c8136903ca3fe1f518df5f0380a2e90ef",
+  "production": false,
+  "programs": {
+    "public_fit_capacity_sources.py": "08d0f514c21f28e073a3aba7515a7249082570fef0ba2a10f45309f079c34971",
+    "public_fit_window.py": "f21920bad1c6354e3c4caf1e35ab1be3824eab759ee146c4cb4bff3b08b47685",
+    "public_fit_window_archive.py": "ef18354ec3905a87dd83b7c8940468aa9afb666a104b9966c8a173d2c63281d2",
+    "public_fit_window_run.py": "fcdee9180ae93ea5fc92883c9e83bedbe5080dbbe9777b07a08e7db6e7f90bba",
+    "public_inputs_v1.py": "65c05ed48ec280c3a116b3f4bc3568364ee120ce843b9f504a0746af8da79f6a",
+    "public_inputs_v2.py": "2b8fb5cd77b6100cfa4cc416be73f92eea9e41ea621ce4916985e8563b216bc7",
+    "public_inputs_v3.py": "4795a8621715a684e035e5b45b53d723254cf3197ce8d7b865f22bc723d3117c",
+    "public_inputs_v4.py": "d4fc6ecf810dea1d151143b80fbc0e7b96245a674a1229ef3a010779be6c3037",
+    "public_inputs_v5.py": "aea3dcefec933b42820ce488b2f8bfe3fbb2604fb4cc7d60c6db980d5c07ea1a",
+    "public_native_fit.py": "a50a851bf4efb7bcce540eabc807b77dec694e2c6b0f809333c08dc24f18a3d6",
+    "useful_learning_gate.py": "2aad0fd4532a2f78104b417feab281e1cd4da9252a07e2fa336999ad3b40bede"
+  },
+  "prospective_predictions": 0,
+  "protocol": "1d4600904dd18409ff5dccbe63aca3b50a558bc84a41ccb8387f7282c06565e8",
+  "qualification": false,
+  "real_window_ready": false,
+  "registry": {
+    "active_files": 320,
+    "after": {
+      "features": {
+        "extra_occurrences": 34,
+        "multiple_classes": 0,
+        "multiple_paths": 7,
+        "unique": 2795
+      },
+      "normalized": {
+        "extra_occurrences": 0,
+        "multiple_classes": 0,
+        "multiple_paths": 0,
+        "unique": 2829
+      },
+      "task": {
+        "extra_occurrences": 0,
+        "multiple_classes": 0,
+        "multiple_paths": 0,
+        "unique": 2829
+      },
+      "tokens": {
+        "extra_occurrences": 33,
+        "multiple_classes": 0,
+        "multiple_paths": 6,
+        "unique": 2796
+      }
+    },
+    "all_known": 35795,
+    "all_pieces": 2946,
+    "before": {
+      "features": {
+        "extra_occurrences": 151,
+        "multiple_classes": 0,
+        "multiple_paths": 108,
+        "unique": 2795
+      },
+      "normalized": {
+        "extra_occurrences": 117,
+        "multiple_classes": 0,
+        "multiple_paths": 102,
+        "unique": 2829
+      },
+      "task": {
+        "extra_occurrences": 0,
+        "multiple_classes": 0,
+        "multiple_paths": 0,
+        "unique": 2946
+      },
+      "tokens": {
+        "extra_occurrences": 150,
+        "multiple_classes": 0,
+        "multiple_paths": 108,
+        "unique": 2796
+      }
+    },
+    "old_files": 324,
+    "prior": "6f67c82b78993559b037ce774b4b1719992cacedcf8950bd44e6675b20d7cd7e",
+    "public_encoded": 358,
+    "public_raw": 23073,
+    "selected": 2829,
+    "split_overlap": {
+      "features": {
+        "distinct_across_partitions": 6,
+        "rows_matching_train_or_calibration": {
+          "consumer": 6,
+          "evaluation_a": 9,
+          "evaluation_b": 6
+        }
+      },
+      "normalized": {
+        "distinct_across_partitions": 0,
+        "rows_matching_train_or_calibration": {
+          "consumer": 0,
+          "evaluation_a": 0,
+          "evaluation_b": 0
+        }
+      },
+      "tokens": {
+        "distinct_across_partitions": 5,
+        "rows_matching_train_or_calibration": {
+          "consumer": 6,
+          "evaluation_a": 9,
+          "evaluation_b": 6
+        }
+      }
+    },
+    "tags": {
+      "blob": 346,
+      "features": 2795,
+      "file": 324,
+      "normalized": 2829,
+      "origin": 0,
+      "path": 328,
+      "task": 2946,
+      "tokens": 2796
+    },
+    "unknown_content_objects": 22
+  },
+  "schema": "public-source-window-inventory-research-v1",
+  "simulation": {
+    "all_witnesses_rolled_back_undetectable": true,
+    "rejections": {
+      "cross_role": "reused origin",
+      "early": "ordering",
+      "encoded_prior": "prior catalogue",
+      "expired": "expired",
+      "incomplete": "incomplete or oversized",
+      "late": "ordering",
+      "new_scope": "unregistered scope",
+      "no_independent_owner": "real independent owner unavailable",
+      "prior_file": "reused path",
+      "prior_generation": "stale checkpoint",
+      "real_inventory": "incomplete content history",
+      "replay": "incomplete or oversized",
+      "same_body": "reused blob",
+      "same_lineage": "reused origin",
+      "same_origin": "reused origin",
+      "self_registered_batch": "stale checkpoint",
+      "sequence": "ordering",
+      "swapped": "unregistered or reordered batch",
+      "withdrawal": "withdrawn",
+      "wrong_module": "package owner"
+    },
+    "structural": {
+      "authority": false,
+      "fresh_files": 0,
+      "independent": false,
+      "model_evaluations": 0,
+      "payment": false,
+      "production": false,
+      "projected_records": 540,
+      "qualification": false,
+      "rows_per_part": [
+        20,
+        20,
+        20
+      ],
+      "schema": "public-source-window-inventory-research-v1",
+      "structural_check": true,
+      "synthetic": true
+    }
+  },
+  "training": "b062a2a4e9fa49c6adf6cceacb1af4a2022fddb7cd1e36be786160ddf762476d"
+}
