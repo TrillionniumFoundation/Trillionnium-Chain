@@ -5,8 +5,8 @@
   "files": [
     {
       "key": "recovery_current",
-      "source": "/home/qq/work/chain-cell-four-gates-2bfb-current-records.tar.gz",
-      "destination": "/home/qian-qi/work/chain-cell-four-gates-2bfb-recovered-original-current.tar.gz",
+      "source": "/redacted/host-path-00041348",
+      "destination": "/redacted/host-path-00015249",
       "size": 286100,
       "sha256": "38519564908a3bd7afbaed914c866f06331b4b421532dbce86b2ebef145b0954",
       "source_version": "66306:46184481:286100:1794446790021187875:1794446790021187875",
@@ -16,8 +16,8 @@
     },
     {
       "key": "recovery_prior",
-      "source": "/home/qq/work/chain-cell-four-gates-2bfb-prior-records-snapshot-20261112-1/remote-prior-records.tar.gz",
-      "destination": "/home/qian-qi/work/chain-cell-four-gates-2bfb-recovered-original-prior.tar.gz",
+      "source": "/redacted/host-path-00041360",
+      "destination": "/redacted/host-path-00015250",
       "size": 183220,
       "sha256": "64c3d37283e682830f65cd9b9a90d39e806f3f029aa2af5e9c9f9457900b80cc",
       "source_version": "66306:48778622:183220:1794443675664480624:1794443675664480624",
@@ -27,8 +27,8 @@
     },
     {
       "key": "before_source_bundle",
-      "source": "/home/qq/work/cell-four-before-source-2bfb.bundle",
-      "destination": "/home/qian-qi/work/chain-cell-four-gates-2bfb-recovered-before-source.bundle",
+      "source": "/redacted/host-path-00039136",
+      "destination": "/redacted/host-path-00015248",
       "size": 3994,
       "sha256": "36913620ab2d97421b42f4402cb62cae29a98de01c611c7a9a814f0945a63651",
       "source_version": "66306:46184476:3994:1794445759304166149:1794445759304166149",
@@ -49,7 +49,7 @@
   "transport_observations": [
     {
       "tool": "h_view",
-      "path": "ssh://ai395/home/qq/work",
+      "path": "ssh://ai395/redacted/host-path-00039132",
       "outcome": "SSH255 / connection closed on LAN helper; no file content obtained"
     },
     {
@@ -70,7 +70,7 @@
     },
     {
       "tool": "h_binary_read",
-      "path": "/home/qq/.local/state/hepta-runtime-mac-worker/terminals/dpty-cb538e6e36f881514e60a801bae986577fcb2c23b9fe4efdd308ec9eabda30d3/output.log",
+      "path": "/redacted/host-path-00034947",
       "size": 6254,
       "sha256": "8983fd6aa1b1e685624ba114c424a4d149d3f46f4a35f429e2f65e4cee0427e4",
       "outcome": "read complete original directory-list output, which established exact archive paths"
@@ -86,7 +86,7 @@
     "migration_attempt": "Started copy/inventory operation to /dev/shm/chain-cell-storage-2bfb; no completion receipt. Do not assert completion or deletion.",
     "tool_failure": "exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
     "platform_state": "unavailable",
-    "subsequent_ai395_probe": "h_view ssh://ai395/home/qq/work returned SSH255; Connection closed by configured host",
+    "subsequent_ai395_probe": "h_view ssh://ai395/redacted/host-path-00039132 returned SSH255; Connection closed by configured host",
     "recovery_policy": "Continue from independently verified desktop C3 and recovered original retained evidence. Any newly assembled archive gets its own observed identity. No native rerun attribution."
   }
 }

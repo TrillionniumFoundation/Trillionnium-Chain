@@ -29,26 +29,26 @@
   "cargo_config_before": [],
   "command_environment": {
     "CARGO_BUILD_JOBS": "2",
-    "CARGO_HOME": "/home/qq/.cargo",
-    "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-convergence-f2568-target",
+    "CARGO_HOME": "/redacted/host-path-00034065",
+    "CARGO_TARGET_DIR": "/redacted/host-path-00042951",
     "CARGO_TERM_COLOR": "never",
     "GIT_NO_REPLACE_OBJECTS": "1",
     "GIT_OPTIONAL_LOCKS": "0",
     "GIT_TERMINAL_PROMPT": "0",
     "LC_ALL": "C",
     "OPENSSL_CONF": "/dev/null",
-    "OPENSSL_DIR": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
-    "OPENSSL_MODULES": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+    "OPENSSL_DIR": "/redacted/host-path-00040477",
+    "OPENSSL_MODULES": "/redacted/host-path-00040485",
     "OPENSSL_STATIC": "1",
-    "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "PATH": "/redacted/host-path-00034960",
     "PYTHONDONTWRITEBYTECODE": "1",
     "RUSTUP_AUTO_INSTALL": "0",
     "RUSTUP_TOOLCHAIN": "1.95.0",
     "RUST_TEST_THREADS": "1",
-    "TEMP": "/home/qq/work/chain-cell-storage-convergence-differential02-tmp",
-    "TMP": "/home/qq/work/chain-cell-storage-convergence-differential02-tmp",
-    "TMPDIR": "/home/qq/work/chain-cell-storage-convergence-differential02-tmp",
-    "TRNM_PQ_OPENSSL": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+    "TEMP": "/redacted/host-path-00042569",
+    "TMP": "/redacted/host-path-00042569",
+    "TMPDIR": "/redacted/host-path-00042569",
+    "TRNM_PQ_OPENSSL": "/redacted/host-path-00040478",
     "TRNM_PQ_OPENSSL_SHA256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
     "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
   },
@@ -122,12 +122,12 @@
       "state": "passed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-cell-storage-convergence-differential02/preflight.stderr.log",
+        "path": "/redacted/host-path-00042580",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 182,
-        "path": "/home/qq/work/chain-cell-storage-convergence-differential02/preflight.stdout.log",
+        "path": "/redacted/host-path-00042581",
         "sha256": "b47768e49448992440ff194cb210f19365c6d23f5aef97e4589703fcafdde70b"
       },
       "temporary_filesystem": "verified persistent local block filesystem"
@@ -142,7 +142,7 @@
         "--expected-head",
         "097f59f505f8ec42f72e3b8255e6cb7822a70646",
         "--output",
-        "/home/qq/work/chain-cell-storage-convergence-differential02/source-before.json"
+        "/redacted/host-path-00042592"
       ],
       "elapsed_seconds": 1.571161444997415,
       "errors": [],
@@ -207,12 +207,12 @@
       "state": "passed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-cell-storage-convergence-differential02/source-before.stderr.log",
+        "path": "/redacted/host-path-00042593",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 423,
-        "path": "/home/qq/work/chain-cell-storage-convergence-differential02/source-before.stdout.log",
+        "path": "/redacted/host-path-00042594",
         "sha256": "2efcfb3f9bc4076eb55b6b2456b32effcc38c612080cb68cd393270a6b1f3f07"
       },
       "temporary_filesystem": "verified persistent local block filesystem"
@@ -327,12 +327,12 @@
       "state": "passed",
       "stderr": {
         "bytes": 2364,
-        "path": "/home/qq/work/chain-cell-storage-convergence-differential02/server-original-red.stderr.log",
+        "path": "/redacted/host-path-00042584",
         "sha256": "130c05fd233e1c09ef5d9d0c16ee5a485cc7690f83f3c59721240967fbf5044b"
       },
       "stdout": {
         "bytes": 853,
-        "path": "/home/qq/work/chain-cell-storage-convergence-differential02/server-original-red.stdout.log",
+        "path": "/redacted/host-path-00042585",
         "sha256": "05bb38bccd3f290c8d2df9d3c8874279577466e59fd2ef1b89b97b782d5a184d"
       },
       "temporary_filesystem": "verified persistent local block filesystem"
@@ -418,12 +418,12 @@
       "state": "failed",
       "stderr": {
         "bytes": 3486,
-        "path": "/home/qq/work/chain-cell-storage-convergence-differential02/server-candidate-green.stderr.log",
+        "path": "/redacted/host-path-00042582",
         "sha256": "e01ef0de31db47f63a98eac4fdeaf3009f8a2b687b9a540977073c49dfab6127"
       },
       "stdout": {
         "bytes": 622,
-        "path": "/home/qq/work/chain-cell-storage-convergence-differential02/server-candidate-green.stdout.log",
+        "path": "/redacted/host-path-00042583",
         "sha256": "ac8dee38d806d94be73b398a4537a1b0b9fe329871470a66da70769e873d9618"
       },
       "temporary_filesystem": "verified persistent local block filesystem"
@@ -527,12 +527,12 @@
       "state": "passed",
       "stderr": {
         "bytes": 1169,
-        "path": "/home/qq/work/chain-cell-storage-convergence-differential02/announcement-clamp-mutation-red.stderr.log",
+        "path": "/redacted/host-path-00042572",
         "sha256": "df9fc95c0de166f4b267f793728f8ef347c666427f5ca81ca952600a73502a15"
       },
       "stdout": {
         "bytes": 400,
-        "path": "/home/qq/work/chain-cell-storage-convergence-differential02/announcement-clamp-mutation-red.stdout.log",
+        "path": "/redacted/host-path-00042573",
         "sha256": "4f303a6f78c25ac70e1d5c04fd9cb4b75aad4dc21d05b4f55ae0af0a8e36de95"
       },
       "temporary_filesystem": "verified persistent local block filesystem"
@@ -629,12 +629,12 @@
       "state": "passed",
       "stderr": {
         "bytes": 876,
-        "path": "/home/qq/work/chain-cell-storage-convergence-differential02/announcement-candidate-green.stderr.log",
+        "path": "/redacted/host-path-00042570",
         "sha256": "fee44e941ef57d2cd0fbdce21a894e940e400bb06b8937c5cf13028e6e6b6968"
       },
       "stdout": {
         "bytes": 246,
-        "path": "/home/qq/work/chain-cell-storage-convergence-differential02/announcement-candidate-green.stdout.log",
+        "path": "/redacted/host-path-00042571",
         "sha256": "ef49ed1df0b90371f71f1f766994f2806cd87d1ec6a7878294fc5b387b664286"
       },
       "temporary_filesystem": "verified persistent local block filesystem"
@@ -649,7 +649,7 @@
         "--expected-head",
         "097f59f505f8ec42f72e3b8255e6cb7822a70646",
         "--output",
-        "/home/qq/work/chain-cell-storage-convergence-differential02/source-after.json"
+        "/redacted/host-path-00042589"
       ],
       "elapsed_seconds": 1.5613739201799035,
       "errors": [],
@@ -714,12 +714,12 @@
       "state": "passed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-cell-storage-convergence-differential02/source-after.stderr.log",
+        "path": "/redacted/host-path-00042590",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 423,
-        "path": "/home/qq/work/chain-cell-storage-convergence-differential02/source-after.stdout.log",
+        "path": "/redacted/host-path-00042591",
         "sha256": "2efcfb3f9bc4076eb55b6b2456b32effcc38c612080cb68cd393270a6b1f3f07"
       },
       "temporary_filesystem": "verified persistent local block filesystem"
@@ -795,7 +795,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-convergence-differential02-tmp",
+      "path": "/redacted/host-path-00042569",
       "used_bytes": 1281730654208
     },
     "out": {
@@ -808,7 +808,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-convergence-differential02",
+      "path": "/redacted/host-path-00042568",
       "used_bytes": 1281730654208
     },
     "root": {
@@ -821,7 +821,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02",
+      "path": "/redacted/host-path-00042791",
       "used_bytes": 1281730654208
     },
     "target": {
@@ -834,7 +834,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-convergence-f2568-target",
+      "path": "/redacted/host-path-00042951",
       "used_bytes": 1281730654208
     }
   },
@@ -849,7 +849,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-convergence-differential02-tmp",
+      "path": "/redacted/host-path-00042569",
       "used_bytes": 1281563648000
     },
     "out": {
@@ -862,7 +862,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-convergence-differential02",
+      "path": "/redacted/host-path-00042568",
       "used_bytes": 1281563648000
     },
     "root": {
@@ -875,7 +875,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02",
+      "path": "/redacted/host-path-00042791",
       "used_bytes": 1281563648000
     },
     "target": {
@@ -888,105 +888,105 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-convergence-f2568-target",
+      "path": "/redacted/host-path-00042951",
       "used_bytes": 1281563648000
     }
   },
   "passed": false,
   "paths": {
-    "native_tmp": "/home/qq/work/chain-cell-storage-convergence-differential02-tmp",
-    "out": "/home/qq/work/chain-cell-storage-convergence-differential02",
-    "provider_path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/validated-provider.json",
-    "provider_receipt_path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/observations/pq-provider/provider.json",
-    "root": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02",
-    "target": "/home/qq/work/chain-cell-storage-convergence-f2568-target"
+    "native_tmp": "/redacted/host-path-00042569",
+    "out": "/redacted/host-path-00042568",
+    "provider_path": "/redacted/host-path-00040487",
+    "provider_receipt_path": "/redacted/host-path-00040475",
+    "root": "/redacted/host-path-00042791",
+    "target": "/redacted/host-path-00042951"
   },
   "provider_after": {
     "actual_version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
     "exports": {
       "OPENSSL_CONF": "/dev/null",
-      "OPENSSL_DIR": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
-      "OPENSSL_MODULES": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+      "OPENSSL_DIR": "/redacted/host-path-00040477",
+      "OPENSSL_MODULES": "/redacted/host-path-00040485",
       "OPENSSL_STATIC": "1",
-      "TRNM_PQ_OPENSSL": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+      "TRNM_PQ_OPENSSL": "/redacted/host-path-00040478",
       "TRNM_PQ_OPENSSL_SHA256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
       "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
     },
     "native_backend_inputs": [
       {
         "bytes": 8985944,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+        "path": "/redacted/host-path-00040478",
         "sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62"
       },
       {
         "bytes": 3449,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/opensslv.h",
+        "path": "/redacted/host-path-00040480",
         "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
       },
       {
         "bytes": 4729,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/configuration.h",
+        "path": "/redacted/host-path-00040479",
         "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
       },
       {
         "bytes": 12442360,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libcrypto.a",
+        "path": "/redacted/host-path-00040483",
         "sha256": "17042eb9e4235d2b7051c7253add6f3fda619a324c6d6e3e3b35c46157196b0e"
       },
       {
         "bytes": 2149026,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libssl.a",
+        "path": "/redacted/host-path-00040484",
         "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
       }
     ],
     "preparation_script": {
       "bytes": 8110,
-      "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/scripts/ci/prepare_pq_provider.sh",
+      "path": "/redacted/host-path-00042803",
       "sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa"
     },
     "receipt": {
       "backend_exported": true,
-      "build_directory": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV",
-      "cli_executable": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+      "build_directory": "/redacted/host-path-00040476",
+      "cli_executable": "/redacted/host-path-00040478",
       "cli_sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
       "cli_version_output": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
       "elapsed_wall_seconds": 60,
       "exit_code": 0,
       "github_actions_reported": false,
       "independent_cryptographic_implementation_claim": false,
-      "install_prefix": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
+      "install_prefix": "/redacted/host-path-00040477",
       "last_stage": "complete",
       "ml_dsa_65_sign_verify_and_wrong_message_rejection": true,
       "native_backend_inputs": [
         {
           "bytes": 8985944,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+          "path": "/redacted/host-path-00040478",
           "sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62"
         },
         {
           "bytes": 3449,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/opensslv.h",
+          "path": "/redacted/host-path-00040480",
           "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
         },
         {
           "bytes": 4729,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/configuration.h",
+          "path": "/redacted/host-path-00040479",
           "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
         },
         {
           "bytes": 12442360,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libcrypto.a",
+          "path": "/redacted/host-path-00040483",
           "sha256": "17042eb9e4235d2b7051c7253add6f3fda619a324c6d6e3e3b35c46157196b0e"
         },
         {
           "bytes": 2149026,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libssl.a",
+          "path": "/redacted/host-path-00040484",
           "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
         }
       ],
       "native_rust_pq_tests_run_by_preparation": false,
       "openssl_conf": "/dev/null",
-      "openssl_modules": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+      "openssl_modules": "/redacted/host-path-00040485",
       "preparation_script_sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa",
       "production_activation": false,
       "result": "PREPARED_AND_SMOKE_VERIFIED",
@@ -1003,12 +1003,12 @@
     },
     "receipt_file": {
       "bytes": 3067,
-      "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/observations/pq-provider/provider.json",
+      "path": "/redacted/host-path-00040475",
       "sha256": "f8caa27f65326ca7891999adeba8b282a54f7f5fbb82f33220e525ae98ea6e2e"
     },
     "validation_file": {
       "bytes": 1155,
-      "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/validated-provider.json",
+      "path": "/redacted/host-path-00040487",
       "sha256": "c000e5f1b3b987e485a1440820c131b6df4b591e0c5d9631623ee3f0dda18468"
     }
   },
@@ -1016,88 +1016,88 @@
     "actual_version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
     "exports": {
       "OPENSSL_CONF": "/dev/null",
-      "OPENSSL_DIR": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
-      "OPENSSL_MODULES": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+      "OPENSSL_DIR": "/redacted/host-path-00040477",
+      "OPENSSL_MODULES": "/redacted/host-path-00040485",
       "OPENSSL_STATIC": "1",
-      "TRNM_PQ_OPENSSL": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+      "TRNM_PQ_OPENSSL": "/redacted/host-path-00040478",
       "TRNM_PQ_OPENSSL_SHA256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
       "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
     },
     "native_backend_inputs": [
       {
         "bytes": 8985944,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+        "path": "/redacted/host-path-00040478",
         "sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62"
       },
       {
         "bytes": 3449,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/opensslv.h",
+        "path": "/redacted/host-path-00040480",
         "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
       },
       {
         "bytes": 4729,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/configuration.h",
+        "path": "/redacted/host-path-00040479",
         "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
       },
       {
         "bytes": 12442360,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libcrypto.a",
+        "path": "/redacted/host-path-00040483",
         "sha256": "17042eb9e4235d2b7051c7253add6f3fda619a324c6d6e3e3b35c46157196b0e"
       },
       {
         "bytes": 2149026,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libssl.a",
+        "path": "/redacted/host-path-00040484",
         "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
       }
     ],
     "preparation_script": {
       "bytes": 8110,
-      "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/scripts/ci/prepare_pq_provider.sh",
+      "path": "/redacted/host-path-00042803",
       "sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa"
     },
     "receipt": {
       "backend_exported": true,
-      "build_directory": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV",
-      "cli_executable": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+      "build_directory": "/redacted/host-path-00040476",
+      "cli_executable": "/redacted/host-path-00040478",
       "cli_sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
       "cli_version_output": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
       "elapsed_wall_seconds": 60,
       "exit_code": 0,
       "github_actions_reported": false,
       "independent_cryptographic_implementation_claim": false,
-      "install_prefix": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
+      "install_prefix": "/redacted/host-path-00040477",
       "last_stage": "complete",
       "ml_dsa_65_sign_verify_and_wrong_message_rejection": true,
       "native_backend_inputs": [
         {
           "bytes": 8985944,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+          "path": "/redacted/host-path-00040478",
           "sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62"
         },
         {
           "bytes": 3449,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/opensslv.h",
+          "path": "/redacted/host-path-00040480",
           "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
         },
         {
           "bytes": 4729,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/configuration.h",
+          "path": "/redacted/host-path-00040479",
           "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
         },
         {
           "bytes": 12442360,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libcrypto.a",
+          "path": "/redacted/host-path-00040483",
           "sha256": "17042eb9e4235d2b7051c7253add6f3fda619a324c6d6e3e3b35c46157196b0e"
         },
         {
           "bytes": 2149026,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libssl.a",
+          "path": "/redacted/host-path-00040484",
           "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
         }
       ],
       "native_rust_pq_tests_run_by_preparation": false,
       "openssl_conf": "/dev/null",
-      "openssl_modules": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+      "openssl_modules": "/redacted/host-path-00040485",
       "preparation_script_sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa",
       "production_activation": false,
       "result": "PREPARED_AND_SMOKE_VERIFIED",
@@ -1114,12 +1114,12 @@
     },
     "receipt_file": {
       "bytes": 3067,
-      "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/observations/pq-provider/provider.json",
+      "path": "/redacted/host-path-00040475",
       "sha256": "f8caa27f65326ca7891999adeba8b282a54f7f5fbb82f33220e525ae98ea6e2e"
     },
     "validation_file": {
       "bytes": 1155,
-      "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/validated-provider.json",
+      "path": "/redacted/host-path-00040487",
       "sha256": "c000e5f1b3b987e485a1440820c131b6df4b591e0c5d9631623ee3f0dda18468"
     }
   },
@@ -1127,12 +1127,12 @@
   "removed_inherited_environment_names": [],
   "runner_after": {
     "bytes": 53837,
-    "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/evidence/cell-storage-convergence-f2568-20261109/tools/run_discovery_convergence_differential.py",
+    "path": "/redacted/host-path-00042798",
     "sha256": "0062ab0290065261d06a04a79ab29b89a70a3068ccb8c6bb56c9d3012106a042"
   },
   "runner_before": {
     "bytes": 53837,
-    "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/evidence/cell-storage-convergence-f2568-20261109/tools/run_discovery_convergence_differential.py",
+    "path": "/redacted/host-path-00042798",
     "sha256": "0062ab0290065261d06a04a79ab29b89a70a3068ccb8c6bb56c9d3012106a042"
   },
   "schema": "cell-auth-convergence-differential-v1",
@@ -1143,7 +1143,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02",
+        "/redacted/host-path-00042791",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -1157,7 +1157,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-convergence-differential02",
+        "/redacted/host-path-00042568",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -1171,7 +1171,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-convergence-f2568-target",
+        "/redacted/host-path-00042951",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -1185,7 +1185,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-convergence-differential02-tmp",
+        "/redacted/host-path-00042569",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -1210,7 +1210,7 @@
     },
     {
       "command": [
-        "/home/qq/.cargo/bin/rustup",
+        "/redacted/host-path-00034068",
         "which",
         "--toolchain",
         "1.95.0",
@@ -1219,11 +1219,11 @@
       "exit_code": 0,
       "label": "rustc-path",
       "stderr": "",
-      "stdout": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc\n"
+      "stdout": "/redacted/host-path-00034958\n"
     },
     {
       "command": [
-        "/home/qq/.cargo/bin/rustup",
+        "/redacted/host-path-00034068",
         "which",
         "--toolchain",
         "1.95.0",
@@ -1232,7 +1232,7 @@
       "exit_code": 0,
       "label": "cargo-path",
       "stderr": "",
-      "stdout": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo\n"
+      "stdout": "/redacted/host-path-00034955\n"
     },
     {
       "command": [
@@ -1274,7 +1274,7 @@
       "exit_code": 0,
       "label": "initial-root",
       "stderr": "",
-      "stdout": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02\n"
+      "stdout": "/redacted/host-path-00042791\n"
     },
     {
       "command": [
@@ -1302,7 +1302,7 @@
     },
     {
       "command": [
-        "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+        "/redacted/host-path-00040478",
         "version"
       ],
       "exit_code": 0,
@@ -2017,7 +2017,7 @@
     },
     {
       "command": [
-        "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+        "/redacted/host-path-00040478",
         "version"
       ],
       "exit_code": 0,
@@ -2030,7 +2030,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02",
+        "/redacted/host-path-00042791",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -2044,7 +2044,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-convergence-differential02",
+        "/redacted/host-path-00042568",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -2058,7 +2058,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-convergence-f2568-target",
+        "/redacted/host-path-00042951",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -2072,7 +2072,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-convergence-differential02-tmp",
+        "/redacted/host-path-00042569",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -2091,7 +2091,7 @@
     },
     "committed_red_fixtures": {
       "bytes": 68436,
-      "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/evidence/cell-storage-convergence-f2568-20261109/controls/original-auth-server-tests.rs",
+      "path": "/redacted/host-path-00042797",
       "sha256": "cf247a21ddd167f23aff7a662eb7aa397d70c7aa58e6a0d272bf1af5cb034253"
     },
     "mutation": {
@@ -2133,17 +2133,17 @@
       "files": {
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs": {
           "bytes": 8420,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs",
+          "path": "/redacted/host-path-00042813",
           "sha256": "e51a5e9777578dfa378dbd17db3d79850822c5a5da31dbc99b11936f0cbd48c1"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs": {
           "bytes": 57292,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs",
+          "path": "/redacted/host-path-00042814",
           "sha256": "14fee1a9ca78f97f39cea6a4fb68a1bfa04cec7b43e1c8e2368d7dfa55921a63"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs": {
           "bytes": 88583,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs",
+          "path": "/redacted/host-path-00042815",
           "sha256": "77f7d593f2eb8f45b00603fadcd2cded5755c617fb57eb3e979d4cf3daa17d64"
         }
       },
@@ -2158,17 +2158,17 @@
       "files": {
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs": {
           "bytes": 8281,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs",
+          "path": "/redacted/host-path-00042813",
           "sha256": "9d7dbb4cd360a4e7100e1f385aac17620822786567f4ddc3766ca90fee39a5bb"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs": {
           "bytes": 50682,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs",
+          "path": "/redacted/host-path-00042814",
           "sha256": "1fac53a2a16ef8f6c5b2a8ed480ec5be8bebdec3a5c764585639e5a085659690"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs": {
           "bytes": 68436,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs",
+          "path": "/redacted/host-path-00042815",
           "sha256": "cf247a21ddd167f23aff7a662eb7aa397d70c7aa58e6a0d272bf1af5cb034253"
         }
       },
@@ -2183,17 +2183,17 @@
       "files": {
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs": {
           "bytes": 8281,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs",
+          "path": "/redacted/host-path-00042813",
           "sha256": "9d7dbb4cd360a4e7100e1f385aac17620822786567f4ddc3766ca90fee39a5bb"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs": {
           "bytes": 50682,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs",
+          "path": "/redacted/host-path-00042814",
           "sha256": "1fac53a2a16ef8f6c5b2a8ed480ec5be8bebdec3a5c764585639e5a085659690"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs": {
           "bytes": 68436,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs",
+          "path": "/redacted/host-path-00042815",
           "sha256": "cf247a21ddd167f23aff7a662eb7aa397d70c7aa58e6a0d272bf1af5cb034253"
         }
       },
@@ -2204,17 +2204,17 @@
       "files": {
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs": {
           "bytes": 8420,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs",
+          "path": "/redacted/host-path-00042813",
           "sha256": "e51a5e9777578dfa378dbd17db3d79850822c5a5da31dbc99b11936f0cbd48c1"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs": {
           "bytes": 57292,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs",
+          "path": "/redacted/host-path-00042814",
           "sha256": "14fee1a9ca78f97f39cea6a4fb68a1bfa04cec7b43e1c8e2368d7dfa55921a63"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs": {
           "bytes": 88583,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs",
+          "path": "/redacted/host-path-00042815",
           "sha256": "77f7d593f2eb8f45b00603fadcd2cded5755c617fb57eb3e979d4cf3daa17d64"
         }
       },
@@ -2225,17 +2225,17 @@
       "files": {
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs": {
           "bytes": 8420,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs",
+          "path": "/redacted/host-path-00042813",
           "sha256": "e51a5e9777578dfa378dbd17db3d79850822c5a5da31dbc99b11936f0cbd48c1"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs": {
           "bytes": 57292,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs",
+          "path": "/redacted/host-path-00042814",
           "sha256": "14fee1a9ca78f97f39cea6a4fb68a1bfa04cec7b43e1c8e2368d7dfa55921a63"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs": {
           "bytes": 88583,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs",
+          "path": "/redacted/host-path-00042815",
           "sha256": "77f7d593f2eb8f45b00603fadcd2cded5755c617fb57eb3e979d4cf3daa17d64"
         }
       },
@@ -2248,17 +2248,17 @@
       "files": {
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs": {
           "bytes": 8420,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs",
+          "path": "/redacted/host-path-00042813",
           "sha256": "e51a5e9777578dfa378dbd17db3d79850822c5a5da31dbc99b11936f0cbd48c1"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs": {
           "bytes": 57251,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs",
+          "path": "/redacted/host-path-00042814",
           "sha256": "663e0c92afe2792a709f695838ba2ee539f0987cb3d842d0278d03c8f92b4c9d"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs": {
           "bytes": 88583,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs",
+          "path": "/redacted/host-path-00042815",
           "sha256": "77f7d593f2eb8f45b00603fadcd2cded5755c617fb57eb3e979d4cf3daa17d64"
         }
       },
@@ -2271,17 +2271,17 @@
       "files": {
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs": {
           "bytes": 8420,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs",
+          "path": "/redacted/host-path-00042813",
           "sha256": "e51a5e9777578dfa378dbd17db3d79850822c5a5da31dbc99b11936f0cbd48c1"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs": {
           "bytes": 57251,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs",
+          "path": "/redacted/host-path-00042814",
           "sha256": "663e0c92afe2792a709f695838ba2ee539f0987cb3d842d0278d03c8f92b4c9d"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs": {
           "bytes": 88583,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs",
+          "path": "/redacted/host-path-00042815",
           "sha256": "77f7d593f2eb8f45b00603fadcd2cded5755c617fb57eb3e979d4cf3daa17d64"
         }
       },
@@ -2292,17 +2292,17 @@
       "files": {
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs": {
           "bytes": 8420,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs",
+          "path": "/redacted/host-path-00042813",
           "sha256": "e51a5e9777578dfa378dbd17db3d79850822c5a5da31dbc99b11936f0cbd48c1"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs": {
           "bytes": 57292,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs",
+          "path": "/redacted/host-path-00042814",
           "sha256": "14fee1a9ca78f97f39cea6a4fb68a1bfa04cec7b43e1c8e2368d7dfa55921a63"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs": {
           "bytes": 88583,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs",
+          "path": "/redacted/host-path-00042815",
           "sha256": "77f7d593f2eb8f45b00603fadcd2cded5755c617fb57eb3e979d4cf3daa17d64"
         }
       },
@@ -2313,17 +2313,17 @@
       "files": {
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs": {
           "bytes": 8420,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs",
+          "path": "/redacted/host-path-00042813",
           "sha256": "e51a5e9777578dfa378dbd17db3d79850822c5a5da31dbc99b11936f0cbd48c1"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs": {
           "bytes": 57292,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs",
+          "path": "/redacted/host-path-00042814",
           "sha256": "14fee1a9ca78f97f39cea6a4fb68a1bfa04cec7b43e1c8e2368d7dfa55921a63"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs": {
           "bytes": 88583,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs",
+          "path": "/redacted/host-path-00042815",
           "sha256": "77f7d593f2eb8f45b00603fadcd2cded5755c617fb57eb3e979d4cf3daa17d64"
         }
       },
@@ -2334,17 +2334,17 @@
       "files": {
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs": {
           "bytes": 8420,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs",
+          "path": "/redacted/host-path-00042813",
           "sha256": "e51a5e9777578dfa378dbd17db3d79850822c5a5da31dbc99b11936f0cbd48c1"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs": {
           "bytes": 57292,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth.rs",
+          "path": "/redacted/host-path-00042814",
           "sha256": "14fee1a9ca78f97f39cea6a4fb68a1bfa04cec7b43e1c8e2368d7dfa55921a63"
         },
         "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs": {
           "bytes": 88583,
-          "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-native02/trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/auth_tests.rs",
+          "path": "/redacted/host-path-00042815",
           "sha256": "77f7d593f2eb8f45b00603fadcd2cded5755c617fb57eb3e979d4cf3daa17d64"
         }
       },
@@ -2356,36 +2356,36 @@
   "toolchain": {
     "cargo": {
       "bytes": 42185192,
-      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "path": "/redacted/host-path-00034955",
       "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66",
       "version_output": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\nrelease: 1.95.0\ncommit-hash: f2d3ce0bd7f24a49f8f72d9000448f8838c4e850\ncommit-date: 2026-03-21\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.2 (sys:0.20.4 vendored)\nlibcurl: 8.15.0-DEV (sys:0.4.83+curl-8.15.0 vendored ssl:OpenSSL/3.5.4)\nssl: OpenSSL 3.5.4 30 Sep 2025\nos: Ubuntu 26.4.0 (resolute) [64-bit]"
     },
     "rustc": {
       "bytes": 644784,
-      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "path": "/redacted/host-path-00034958",
       "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6",
       "version_output": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2"
     },
     "rustup": {
       "bytes": 21347088,
-      "path": "/home/qq/.cargo/bin/rustup",
+      "path": "/redacted/host-path-00034068",
       "sha256": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55"
     }
   },
   "toolchain_after": {
     "cargo": {
       "bytes": 42185192,
-      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "path": "/redacted/host-path-00034955",
       "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
     },
     "rustc": {
       "bytes": 644784,
-      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "path": "/redacted/host-path-00034958",
       "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
     },
     "rustup": {
       "bytes": 21347088,
-      "path": "/home/qq/.cargo/bin/rustup",
+      "path": "/redacted/host-path-00034068",
       "sha256": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55"
     }
   },

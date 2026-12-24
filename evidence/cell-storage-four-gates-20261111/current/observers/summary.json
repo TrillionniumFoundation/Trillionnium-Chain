@@ -7,7 +7,7 @@
         "scripts/project-preflight.sh",
         "--audit"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 64360502,
       "ended_unix_ns": 1794445152164486135,
       "exit_code": 0,
@@ -32,7 +32,7 @@
         "--expected-head",
         "030de92be05bfd4f73e199098c12dfeaedf29b17"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 12890578849,
       "ended_unix_ns": 1794445165055505268,
       "exit_code": 0,
@@ -49,10 +49,10 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "/redacted/host-path-00034958",
         "-Vv"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32301062,
       "ended_unix_ns": 1794445165088772616,
       "exit_code": 0,
@@ -69,10 +69,10 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "-V"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 16186970,
       "ended_unix_ns": 1794445165105866533,
       "exit_code": 0,
@@ -89,7 +89,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "run",
         "--release",
         "--locked",
@@ -103,7 +103,7 @@
         "--example",
         "cell_residency_observer"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 565345688,
       "ended_unix_ns": 1794445165671802199,
       "exit_code": 0,
@@ -120,7 +120,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "build",
         "--release",
         "--locked",
@@ -134,7 +134,7 @@
         "--example",
         "cell_sealed_research_paged_next_use_v1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 164962855,
       "ended_unix_ns": 1794445165837965180,
       "exit_code": 0,
@@ -159,7 +159,7 @@
         "--expected-head",
         "030de92be05bfd4f73e199098c12dfeaedf29b17"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 11135967153,
       "ended_unix_ns": 1794445176974783033,
       "exit_code": 0,
@@ -178,19 +178,19 @@
   "completed": true,
   "environment": {
     "CARGO_BUILD_JOBS": "2",
-    "CARGO_HOME": "/home/qq/.cargo",
+    "CARGO_HOME": "/redacted/host-path-00034065",
     "CARGO_INCREMENTAL": "0",
-    "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-four-gates-2bfb-target-c1",
-    "LD_LIBRARY_PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "CARGO_TARGET_DIR": "/redacted/host-path-00041408",
+    "LD_LIBRARY_PATH": "/redacted/host-path-00034962",
     "OPENSSL_CONF": "/dev/null",
-    "OPENSSL_DIR": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
-    "OPENSSL_MODULES": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+    "OPENSSL_DIR": "/redacted/host-path-00040477",
+    "OPENSSL_MODULES": "/redacted/host-path-00040485",
     "OPENSSL_STATIC": "1",
-    "RUSTC": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
-    "RUSTDOC": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "RUSTC": "/redacted/host-path-00034958",
+    "RUSTDOC": "/redacted/host-path-00034959",
     "RUST_TEST_THREADS": "1",
-    "TMPDIR": "/home/qq/work/chain-cell-four-gates-2bfb-c3-observers/tmp",
-    "TRNM_PQ_OPENSSL": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+    "TMPDIR": "/redacted/host-path-00041345",
+    "TRNM_PQ_OPENSSL": "/redacted/host-path-00040478",
     "TRNM_PQ_OPENSSL_SHA256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
     "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
   },
@@ -198,7 +198,7 @@
   "lane": "observers",
   "production_qualified": false,
   "provider_pin_unchanged": true,
-  "root": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+  "root": "/redacted/host-path-00040489",
   "runner_sha256": "2ec4016fd414fb95ea9731f9157a9856fc2ee5b0c49e7457ebd908290c611c5e",
   "schema": "cell-storage-four-gates-execution-v1",
   "source": "030de92be05bfd4f73e199098c12dfeaedf29b17",
