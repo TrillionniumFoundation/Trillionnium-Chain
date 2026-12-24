@@ -1,0 +1,111 @@
+name: Experimental HIA Ack external-byte native replay
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [main]
+    paths:
+      - .github/workflows/hia-ack-external-byte-native-replay.yml
+      - scripts/ci/hia_ack_external_byte_native_replay.py
+      - scripts/ci/test_hia_ack_external_byte_native_replay.py
+      - hia/qualification/chain-ack-external-byte-cross-target-20261224/**
+      - hia/src/worker_agent/ack_flush_verdict.hepta
+      - hia/src/node/sqlite_auth_borrowed_rows_structure.hepta
+      - hia/tests/test_worker_ack_flush_verdict.py
+      - hia/tests/worker_ack_flush_original.py
+      - hia/tests/rust_worker_ack_flush_value_observer.rs
+      - trillionnium/crates/trnm-worker-agent/src/flush_submission.rs
+      - hia/toolchain.lock.json
+      - hia/tools/toolchain.py
+      - config/hia-migration-v1.json
+      - scripts/ci/hia_arm64_abr1_borrowed.py
+      - scripts/ci/hia_arm64_abr1_driver.rs
+      - .github/workflows/hia-arm64-abr1-borrowed.yml
+      - rust-toolchain.toml
+permissions:
+  contents: read
+jobs:
+  native-ack-experimental-replay:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event.pull_request.number == 949 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/chain-hia-native'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: X64
+          - runner: ubuntu-24.04-arm
+            arch: ARM64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HIA_DIAGNOSTIC_HEAD: ${{ github.event.pull_request.head.sha }}
+      EXPECTED_RUNNER_ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/hia-ack-external-byte-native-replay.yml
+            /scripts/ci/hia_ack_external_byte_native_replay.py
+            /scripts/ci/test_hia_ack_external_byte_native_replay.py
+            /hia/qualification/chain-ack-external-byte-cross-target-20261224/
+            /hia/src/worker_agent/ack_flush_verdict.hepta
+            /hia/src/node/sqlite_auth_borrowed_rows_structure.hepta
+            /hia/tests/test_worker_ack_flush_verdict.py
+            /hia/tests/worker_ack_flush_original.py
+            /hia/tests/rust_worker_ack_flush_value_observer.rs
+            /trillionnium/crates/trnm-worker-agent/src/flush_submission.rs
+            /hia/toolchain.lock.json
+            /hia/tools/toolchain.py
+            /config/hia-migration-v1.json
+            /scripts/ci/hia_arm64_abr1_borrowed.py
+            /scripts/ci/hia_arm64_abr1_driver.rs
+            /.github/workflows/hia-arm64-abr1-borrowed.yml
+            /rust-toolchain.toml
+          persist-credentials: false
+      - name: Verify actual native runner and reject tampered replay inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_OS/$RUNNER_ARCH" = "Linux/$EXPECTED_RUNNER_ARCH"
+          case "$RUNNER_ARCH" in
+            X64) test "$(uname -sm)" = "Linux x86_64" ;;
+            ARM64) test "$(uname -sm)" = "Linux aarch64" ;;
+            *) exit 1 ;;
+          esac
+          python3 -B scripts/ci/test_hia_ack_external_byte_native_replay.py -v
+      - name: Prepare locked public Hepta and native LLVM
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          dst="$RUNNER_TEMP/hia-ack-byte-hepta"
+          pin=f33d8da316de8fdf27b504371f1a5310997ff548
+          git init -q "$dst"
+          git -C "$dst" config credential.helper ""
+          git -C "$dst" config http.extraHeader ""
+          git -C "$dst" remote add origin https://github.com/TrillionniumFoundation/Hepta.git
+          git -C "$dst" -c protocol.version=2 fetch --depth=1 --filter=blob:none origin "$pin"
+          git -C "$dst" sparse-checkout set --cone hepta docs
+          git -C "$dst" checkout --detach "$pin"
+          test "$(git -C "$dst" rev-parse HEAD)" = "$pin"
+          sudo apt-get -o Acquire::Retries=1 update
+          sudo apt-get -o Acquire::Retries=1 install --no-install-recommends -y 'clang-20=1:20.1.2-0ubuntu1~24.04.3' lld-18
+          test "$(dpkg-query -W -f='${Version}' clang-20)" = '1:20.1.2-0ubuntu1~24.04.3'
+      - name: Execute frozen native Ack ELF and freshly compiled native Ack
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_ack_external_byte_native_replay.py \
+            --mode hosted --head "$HIA_DIAGNOSTIC_HEAD" \
+            --output "$RUNNER_TEMP/hia-ack-native-replay" \
+            --hepta "$RUNNER_TEMP/hia-ack-byte-hepta" \
+            --clang /usr/bin/clang-20 --linker /usr/bin/ld.lld-18
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-ack-native-replay-${{ matrix.arch }}-${{ env.HIA_DIAGNOSTIC_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-ack-native-replay/
+          if-no-files-found: error
+          retention-days: 7
