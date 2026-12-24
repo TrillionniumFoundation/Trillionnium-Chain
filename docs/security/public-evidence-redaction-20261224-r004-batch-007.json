@@ -1,0 +1,1210 @@
+{
+  "schema": "public-evidence-redaction.v2",
+  "scope": "Verified raw evidence local paths. Redacted derivatives are not original hash-bound evidence.",
+  "source_ref": "821b87f24c26478a6a29614a90dbbebe47647d22",
+  "batch": 7,
+  "source_backup_sha256": "9551ec732a1362354cfd6511006e0792d7605e0a6dd9c2c5ebcd75eb578e8c6a",
+  "paths": [
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-a2292c48db67d98b6874-response.json",
+      "source_sha256": "8df2f2abac6bed09030af0dc3a41ef26935ca5f683409cda9665b034658e1990",
+      "redacted_sha256": "f44cf2a354812ef115fc2629bf3d859e77c08e6c3e1a9adadd85d38f84be1dcf",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-a2292c48db67d98b6874-result.json",
+      "source_sha256": "135b29eb24d8db5a1dced04e1f256307549ee7009dc93f84f2663029f1978456",
+      "redacted_sha256": "39958eebe82ab7e3a0df850dc365e029b3f95976076086dfb795af40569f813b",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-a2292c48db67d98b6874-store/11d984a79ff5996c315cc36c572b9096a1d645109e4c311f9af463826299d59a.json",
+      "source_sha256": "11d984a79ff5996c315cc36c572b9096a1d645109e4c311f9af463826299d59a",
+      "redacted_sha256": "3a16e6b480dcc864deb3df133db9518fe183182bed0db170730386f2f2c844c4",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-a2292c48db67d98b6874-store/82e5756451bbba7e3e95f30c36b73f8661a33f2bc1282ae7167a4bb6822cff9a.ref.json",
+      "source_sha256": "553a0a06533c71436ed09cc12e818734ab393f2fb09d100752697d9cd944663e",
+      "redacted_sha256": "8579c045498e113ea54449246929f32c64598fc686739e5778f77d3f11231d05",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-a2292c48db67d98b6874-store/f212c17c1acb0cc882208fcf46b036b01b2bbe9efbdc74a49d8f73ba410a9320.ref.json",
+      "source_sha256": "f35ebb7eeb76b5b6d56831d4390f736ca4f587613a627c4622639664adf008cc",
+      "redacted_sha256": "2dbf9c2583ab787532216e470847f58073cfea1bf5357af0f7f38072ef96482c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-a2292c48db67d98b6874-store/requests/35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5.done.json",
+      "source_sha256": "c5f144b58072bdc64571c701244432cf97ce6067db12518485b3a8520caede5a",
+      "redacted_sha256": "681f2032a0f59f7a0c280ee503644d3663e71770f98ef5ff16af70d2d714618b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-a2292c48db67d98b6874-store/requests/35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5.pending.json",
+      "source_sha256": "b4b7da5e7823b2596005945b9bf51e3ed6a64578e7617c4b6117eab65406ca74",
+      "redacted_sha256": "50515a5a1a2f937bace3217d43e0f517e82c88634a636f76b5fe83f88791709d",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-a2292c48db67d98b6874-store/requests/e513914ee0862a00c733c730c820443f0cfeecb1993d79d1b594dcc3bb6d3179.done.json",
+      "source_sha256": "ce2a8a5795755f5dbbf4f4828502ce3bad41752d243f603d78b581f05b173949",
+      "redacted_sha256": "6dc78fe7cbe897985681a10c6b9472fa8e1d93f3bc2c88f84fa8b7938b61f7f6",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-ec2577d19a8c95a29815-cold.jsonl",
+      "source_sha256": "8e7ae0f6fd6d7430dad6e8ae75f11196fb259dc2259bfee1d10ffe3db553be97",
+      "redacted_sha256": "aff669da8828fa009b310876271af97397557cebaef0356eea067a9c4ea082f1",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-ec2577d19a8c95a29815-hot.jsonl",
+      "source_sha256": "d482b6cec0d5d44f127624c024f412c86c0f2b20845637282a765d9444462f17",
+      "redacted_sha256": "96c47c18d8a05d6c41a7e64e3e121d906a1fe89109a6095a5e3785e06fa5b5e5",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-ec2577d19a8c95a29815-response.json",
+      "source_sha256": "64534f4bcceac374b01b253faf7c4a65c2fb770037d9893d1f8b2176187a2c87",
+      "redacted_sha256": "66fbee3fdaa78fd4a60fc2964f0a7eb25e19be98073445261b941400de1bc5fb",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-ec2577d19a8c95a29815-result.json",
+      "source_sha256": "bffc348c6951aca4d741f234c56fdab68a7f24f83314d7c95e39e955e93381c7",
+      "redacted_sha256": "a466bee8b42ba9e6c0875591771460fa17697b5731d6184232670a7765a7407b",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-ec2577d19a8c95a29815-store/13c32521597a7b2afe244d32c028d54c72a8e2979b25a800fc63377d25a723e1.json",
+      "source_sha256": "13c32521597a7b2afe244d32c028d54c72a8e2979b25a800fc63377d25a723e1",
+      "redacted_sha256": "790a9cdd951e9d10ba54024badb9313f754b8dfc3405aaa38c6e4e38db641e84",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-ec2577d19a8c95a29815-store/30c7460853861adc51334477880e96610093dc0fedf6aae5efc4b294a78f09af.ref.json",
+      "source_sha256": "40b9d47d1d9ca19db9b206ff04c0391b785784caafdc6666c3a305db12bd6a31",
+      "redacted_sha256": "59fdbbf861d8dd82f6d392b1a4c96579c236f0c5e71490cc01350f92e5b898a1",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-ec2577d19a8c95a29815-store/7f4f286c4698e4ffc41b3284118b5bb38b50312817629816e869cf5d32ef0d10.ref.json",
+      "source_sha256": "c1203071c2827061b30299f6ca93a3198d8e3d8e27e559114cdce74e25f9f6eb",
+      "redacted_sha256": "6ccc2e5d01998ebbcf842252cb5c794508192558e5e564acd7ff69a71b763d6a",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-ec2577d19a8c95a29815-store/requests/35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5.done.json",
+      "source_sha256": "b2c90e547ec8cb46a1c59d4911cfe56142871d1b91d8fec5e153ac8755f00bed",
+      "redacted_sha256": "e105415c25b8458c747519d2a640f463385fbcc42a21052cba3b0a171aa61d05",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-ec2577d19a8c95a29815-store/requests/35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5.pending.json",
+      "source_sha256": "3b26c5fa8a8a71d38145030c5d6c2be58c4ffca1f9afd4cb109164411ab32fda",
+      "redacted_sha256": "6a4a6e9f45ceec5bdd479681cddf99428f6483754c4c3bad7c7898973d242a2d",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe-ec2577d19a8c95a29815-store/requests/e513914ee0862a00c733c730c820443f0cfeecb1993d79d1b594dcc3bb6d3179.done.json",
+      "source_sha256": "9188836ca83f719106fdd253b967a821923f33d4815f001279f1da05b276d0d4",
+      "redacted_sha256": "0a7928340c52894b6350760ec582372c459fb91481a6a596e85b5f15a7a8c8ea",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/probe_recover-ec2577d19a8c95a29815-result.json",
+      "source_sha256": "3edbd1b195bcfaf33114391bdd27ca2109f4b5a6a853cf93cb9cc51ecc5b6605",
+      "redacted_sha256": "777086c3d0288396ddd424bcb9de50fbae14d1dfdf78953cdf8f05f19f062517",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/train-result.json",
+      "source_sha256": "0f7794b07b9843ad8685eff828ae7da9777aaa34180ba5beab92dfcc7da46e61",
+      "redacted_sha256": "52105c2bb0dd448635593d44e9a76394c9d9612b359ff3b888b5e43d7f8ffd5b",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/training-command.json",
+      "source_sha256": "b60f367434cae5fa3f8a082432d28266713f8880ec12bbeaf2ebc1d06d0ee99f",
+      "redacted_sha256": "77e7d3f938984db3b587ee165094c394891ca4ebf51844e46e01ebe2b7a979cf",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/training.log",
+      "source_sha256": "eeec91a6a4147357d3307840c110a34b03accd2ca186a6c3555ed50b292e4150",
+      "redacted_sha256": "61ad7d5d8f7e31c111062c4edc23448bf2354f82f3fc88b224419fd5cbbed7d2",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/training/execution-plan.json",
+      "source_sha256": "38cbadd273d931f4d2a57207ccb86dbf54687fa1650a582c40793f49a6d74979",
+      "redacted_sha256": "b4239426f0d6ee6af0ae5cf58273fd06fdf02488f164552e2169229c3e0e4c5b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/training/worker/actual-receipt.json",
+      "source_sha256": "dec78839efdcc37e375df7503a89d092ae65af9723c442b09bd2aa455de27f5d",
+      "redacted_sha256": "89ff5cbea593cf94fcf8e734730d430aa4899a6a0e7fc9a35bbdc814adeeba9c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/model/training/worker/parent-material.json",
+      "source_sha256": "bd48860a27bd532078eaffb514013c2e27b2999f0876643b64b8907895da0d2a",
+      "redacted_sha256": "7b8501e9e6d0bc2c88080371387964f31e35f4e1226b0ac27e64ade229558cc9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/test-admission.json",
+      "source_sha256": "93f1361f240c14b3fe33d989a6ae25473d880a716686f608cfd4ab3f43045f43",
+      "redacted_sha256": "e2328873a8503609ee9494999213c43b4348dc5787ffc720ce2db13e0cfb4b32",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/no-update-v9/test.log",
+      "source_sha256": "4074b7b62f79fede96d9d7e1fe917fbe58f6f0df55f6fad13345dff5fdd7be8b",
+      "redacted_sha256": "8ac935dafa1355464b745bf755580e30f9836083ca9e4c1e4e065e94586b7094",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/source-receipts/compile-failure-6e0f0c8.json",
+      "source_sha256": "5dd1fd9c177e17ba5419adf6c6a6cfa1399a5c65efe4a77a8530d838da9a042d",
+      "redacted_sha256": "a72d6c94790f8247ec14812b19cac00fcb8def7e81317f7fe740672d9d86385b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-adoption-20261108/source-receipts/controls-edf03ec.json",
+      "source_sha256": "7ae0f6dcbc101867700b102af87f16183fe3754c2d3dad57320aa102dc3f4ada",
+      "redacted_sha256": "4a48bacc63d438b2e3a0f1b03169e5ce2a865f6a3dbfb7089b19e7b83caf3660",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/controls-before-archive.json",
+      "source_sha256": "e012d28e2d170c8fcf77f14ebc77fc4b79347bd06f75faa2303f65ba50535bde",
+      "redacted_sha256": "d26cb075134d6abcea406c734e9b3667ce240166b0d0eea4ea01ad5472716784",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/export-manifest.json",
+      "source_sha256": "28523b53429d8094760ff67206e95139ae4b868dee1ed9ae80b923882027f351",
+      "redacted_sha256": "72a6333c918bb8864295cff05f862c39916067063f2a758b2597eb3f5157bd82",
+      "redactions": 517
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/maintenance/attempt-1.json",
+      "source_sha256": "16b35cb332d5bcb6153b44d3bec57b585b3d6610b47a9201d95a90c4574884f7",
+      "redacted_sha256": "ffe910e902794ac92a073b6588bd22aa8e50a2556111ea67948b4a28cdbe53b8",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/maintenance/attempt-2.json",
+      "source_sha256": "8ef03f98d78245ba2759b20c83042c0483a9cd0cef05bccd16d635a31c32cea5",
+      "redacted_sha256": "3f0849c9632f3b9aec78fcbbf8387b7f39218facdb9cf66458014e9abd315af3",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v3/archive-list-command.json",
+      "source_sha256": "d69441095f2b49202a23265620c153bc5f4fb0ce15fd24d1d50438e280af8a36",
+      "redacted_sha256": "f087dc1efb23c97efc1644846605d508a561f1c369dcea150506b1dcf545f653",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v3/archive-list.stderr.log",
+      "source_sha256": "b68f1255c34c39f0c698ef26fc77742351fb42d3e58a6e61b104420fc0ace871",
+      "redacted_sha256": "eb2287c2a48f9421acadf11c868f9ea25811d844dd308de3fe06026bd9efdd0f",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/archive-list-command.json",
+      "source_sha256": "56f2858e8238c4813da02187fbe28ab9239e97b9eae68d931d30114fb7407c46",
+      "redacted_sha256": "d28be9e93a3fb4f229503d03bc4bbe01ac5616b615a1a027696feaf2c20467dd",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/archive-list.stderr.log",
+      "source_sha256": "202acc1b71a1257ded9046ca29d9154a3cdfc0fd0a78605131d86f62e694238c",
+      "redacted_sha256": "a440217bc694bfa2d1a31c40ba38d2aef5a305dad78d8f14c1fb38c879ada184",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/archive-list.stdout.json",
+      "source_sha256": "2f5aa3529f0019d4b6b6719d8b2e6a04cb657e40567dbf9898e5a58563b80bdf",
+      "redacted_sha256": "c27c8f3ad5092965dfd4264f36b409b98177739bcef37d0e85a10f91b8bea9da",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/compiled-runtime.json",
+      "source_sha256": "765ea086ee5b43991acdaed093595a0f416b0b9c0b6c7f342a0b4736fe5baecc",
+      "redacted_sha256": "6acc040f63e57406a78874eab8ea1cd908de5f891c06ebf92c83a6a7a82761e9",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/evidence/dataset.json",
+      "source_sha256": "7d94144fac8766d5e51377eaf1d3acb3b6a0a922f9078effddc07f928a1722e8",
+      "redacted_sha256": "78f711b46d044b9352fd4194c05fe4d40e263c01dd2a39231f32519b9e19707f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/evidence/isolated-owner-paths.json",
+      "source_sha256": "7b93bdf52a50bd889cf1bab7a3c27b01eb6454f6d881d1b0c84005b094ef1fcd",
+      "redacted_sha256": "ce2fc669d1e6cb49cc89099e8279ff55f2e199ab35115b7fa0b7be5c2bfe722c",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/evidence/process-00-prepare.stdout",
+      "source_sha256": "5c849af0909e0cf402697812a9edd349d26dfbef185da0beea9d6857788e5efc",
+      "redacted_sha256": "9f6b46dbed810baa7262f9c1757cd57ada82b0b8498fe932417adb4189abbe28",
+      "redactions": 8
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/evidence/process-01-probe.stdout",
+      "source_sha256": "7e81c55a2b82c0779533cd0a33abdfa1b1a5b7a90972e0508181de818ec06866",
+      "redacted_sha256": "65ae0f4b71443688ebb0af726546230437a399ed3369c6d0d14a2e459a8e5f71",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/evidence/process-02-train.stdout",
+      "source_sha256": "3d7a0367dc5c7f554180e06bdbaf85254172b83c5699ec06e98364c884724db7",
+      "redacted_sha256": "bdd9babe84f69e0196085dfb94a90821da105240c5223ed41f7c10f0aba5ea45",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/evidence/process-03-evaluate.stdout",
+      "source_sha256": "f73e0801242a0f6fb4482b8afbe67c09e30c270b84649488085fdadb1dfcaf60",
+      "redacted_sha256": "c12649962969b4f00b16307bec0d6305a08baa70d1599408e569ce24ef419030",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/evidence/source-use-delivered.json",
+      "source_sha256": "b3fc8ebe4015241f63c500ca35065ac48f34c5dfaa4c55604552acfba0c18dfe",
+      "redacted_sha256": "195f44166dcf494b890e450abe4ce48ff7ff7f8a503361d6362558e6a8ecc0dc",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/model-config.json",
+      "source_sha256": "792f6f86cf02a240f9a7bfd2eba5f537c9c6abb7d78a6d38a18161e4cadab7df",
+      "redacted_sha256": "634e30181fa114468aa46790d7250fa158650a781153d387e38d560f7a23a3e6",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/model/candidate-eval.jsonl",
+      "source_sha256": "ebd748dc2e4224365f99adf8bcc482948a4d7cca26a9b225f236980840b42b9a",
+      "redacted_sha256": "c7eefc9603e677d5b1b0e83a16cc69f7875470e28ea3942eb00ee3dc8a9966a2",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/model/evaluate-result.json",
+      "source_sha256": "03c8d97dbe8842b8f705c630b61a04da4e8633742ac5b8a36c9c0f929a1f00a9",
+      "redacted_sha256": "f39659ab4b716537981219ea6190a82882166f17189a7711719d12ca46537787",
+      "redactions": 17
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/model/frozen.json",
+      "source_sha256": "7e872dc2ed24f90c0eb04831f0826ac332958d6f1887713767bedddc37f0d54c",
+      "redacted_sha256": "f44d64bfb316102ff589d3c09d9cdda175d16b14ea5bb90630bd44a67e1fc120",
+      "redactions": 54
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/model/parent-eval.jsonl",
+      "source_sha256": "064e96bc062129943f537fffe1930d11977599c934052d8a177d830d5b1b6107",
+      "redacted_sha256": "667d7c92332335e703e12416e015805754af6cbab033e7b432c1d41c4d893678",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/model/prepare-result.json",
+      "source_sha256": "f106ab2195e8aaf1fcda94f74e37cf06e944bd679c110445ec897d8c848e3ed1",
+      "redacted_sha256": "a42f53f5ad82eb73dc649c15db32fa965fef515a06ea0ffb51304a73e409d9e5",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/model/probe-ddb2bf5b12f3c5d285b6-hot.jsonl",
+      "source_sha256": "65686657683d1f1cb1bb559d8887e163670084bcfba2e9dc8fde1758944217c0",
+      "redacted_sha256": "1a4b0cb6d3160bd2f419b2036b0da94768ec926016c55e82abff59e890bba5c8",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/model/probe-ddb2bf5b12f3c5d285b6-response.json",
+      "source_sha256": "110909c15449e41281eba344110441a81cbddd1190cdcfc3f4bad6403d91b50e",
+      "redacted_sha256": "37598876c6e2ffe68ea8df1aa67a07e0648e98fab6694a496e2a9954f79122d7",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/model/probe-ddb2bf5b12f3c5d285b6-result.json",
+      "source_sha256": "9030f1a5339bb42a0108318d21da72cb9ce705fd6736f57a71c4dc08dc8f70c6",
+      "redacted_sha256": "dd99513502de5c71306d596e240399588fb662c8a2863b5d0601551c7b890bdf",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/model/train-result.json",
+      "source_sha256": "94207c51cbb59a6a76937e90459899f9bcb63dcc5b0bf83bc6cb693f5ff8df37",
+      "redacted_sha256": "ccf95cb38f500ef648148af3aaadb974aa224740026b7d8c9dc72d65ea026aed",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/model/training-command.json",
+      "source_sha256": "aed62c1432f8691f8d936f8f16b01600f6c6dd5436a6335aaa586116cd4453e6",
+      "redacted_sha256": "0ddf2a72e508860a52a306d9ab77b5594219461058b000db00c1ccfcad9f61c3",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/model/training.log",
+      "source_sha256": "a40b1b568755f8341109f06256f30470451b8c84e575f255e329b3cf4d29a5b0",
+      "redacted_sha256": "225aeedfc837352f1e7d4efab59d5f29e061a8ef94e25af4acf30f5611703c42",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/model/training/worker/actual-receipt.json",
+      "source_sha256": "af40b809bebfbb673aa82465a2343f3b64a160099cd4b3a0a79e9ed2aa21b603",
+      "redacted_sha256": "88040edc8b858c3c6ca998b3947ff13984f82d70c52ae294807b64b4e74ad2ff",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/model/training/worker/parent-material.json",
+      "source_sha256": "4d6614c02613d1d97c8ace9a7e723c726950ce44493ad9c62260266d9c37e4b4",
+      "redacted_sha256": "3791477b651419ef111a4eb0b538df6d53820b6e3bd874c228fdc362e21e03a9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/original-refusal.json",
+      "source_sha256": "87f7e0ff61a2d7487662818ffecc0056cc064ac5c4d1fd6fb1250b1b1e3f08b2",
+      "redacted_sha256": "d1f636cdcf6bd9cbe243e8bb00d4c8c650bf3a85f7dfabb12d7b92b02894d967",
+      "redactions": 17
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/test-admission.json",
+      "source_sha256": "f3b006e8196d2deca7343722876e811f99fd060dc53b79a475b4ed14ef2669e8",
+      "redacted_sha256": "f942c591a22900d35ee17d0c068565ac9dee9a35d377fd15054289a27fec4590",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v4/test.log",
+      "source_sha256": "5bba35cd9151b83ab51e164a6100d439737c188bc9e0e7359f1ad889bdb0e8b5",
+      "redacted_sha256": "0dd0215cac4d2f4b7ef7dd1e6308d2cfc471c338ef121f48e843f9b38672fc03",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/archive-list-command.json",
+      "source_sha256": "3d5f8d665180c78db07825619fd5b548f6d58f67dad2ce68c4c672a6f82977bc",
+      "redacted_sha256": "a1173ff2e7afa0ea556bf8735fef8422d393fed926c11c744c07443e36a93e28",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/archive-list.stderr.log",
+      "source_sha256": "108f60f03cd48085e4239549b95039b2359e1f4e73e0792f70b4ef9412c3681e",
+      "redacted_sha256": "fdc049dcb5dee2518b38987cf229e8d681091f99c8015af0b4dfcf9d9e43c22e",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/archive-list.stdout.json",
+      "source_sha256": "2f5aa3529f0019d4b6b6719d8b2e6a04cb657e40567dbf9898e5a58563b80bdf",
+      "redacted_sha256": "c27c8f3ad5092965dfd4264f36b409b98177739bcef37d0e85a10f91b8bea9da",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/compiled-runtime.json",
+      "source_sha256": "ddd2adda39c36d83be32fdaf0728ccc0532bd7d0702b7b3570b920893e5deeca",
+      "redacted_sha256": "441ba5cde06c52f2405d8650443a19098003551b905d9ea517face8ae60162a5",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/evidence/dataset.json",
+      "source_sha256": "7d94144fac8766d5e51377eaf1d3acb3b6a0a922f9078effddc07f928a1722e8",
+      "redacted_sha256": "78f711b46d044b9352fd4194c05fe4d40e263c01dd2a39231f32519b9e19707f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/evidence/isolated-owner-paths.json",
+      "source_sha256": "dfffea06d6706891b9a339aac9b1ea212ab23f35adf1c32f436dff5bc7e6c9e6",
+      "redacted_sha256": "01f8a08ec069f2309936b4c8162ff040788303106e4f28c27ddd2ea77a032dd2",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/evidence/next-use-delivered.json",
+      "source_sha256": "c840aad3d70c0cf1ef141cb080cfdc909bc31758c5f8f47383b9f4675546a226",
+      "redacted_sha256": "ca72caaff7d6886b47768b4da310095181c34f0b5a4feda20feeac2f9c32ec7d",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/evidence/process-00-prepare.stdout",
+      "source_sha256": "8db780ab2cb7725b236a2c9e98ad63fa3ac7660b74495a173da54aeb76117178",
+      "redacted_sha256": "4dafadc2ba0f6f66324c08c9b2f52851aa2beaf39e9b9371525d66fab206097b",
+      "redactions": 8
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/evidence/process-01-probe.stdout",
+      "source_sha256": "674745ae28d4000fec33b82e416d51a457c87777ea4fc88e46c664b04c97cd55",
+      "redacted_sha256": "d86005ef77f82906fb4d60d37e472865557bf9b6302d92939588a016f5710991",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/evidence/process-02-train.stdout",
+      "source_sha256": "ccdc23eec7ff2d3984713f01677b9dc45f1640051ad252c18fad9acfe98a5ca2",
+      "redacted_sha256": "cfa22071fb00fd0c1a070458d14414809348cd213cdacfccbd353c1bdcd3f44b",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/evidence/process-03-evaluate.stdout",
+      "source_sha256": "b202b1e4f27637062b3da8f7b05fd7213a1479d89279b6a30230e1f5ec5e171d",
+      "redacted_sha256": "ac94f75d8690530168462ac47a1cfdc1f2168962669730527be81f0715b37f0a",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/evidence/process-04-probe.stdout",
+      "source_sha256": "eceda4fb4a28c23b15f561fb528c369e88e171745f9f4dbac1863a9f1e717ebe",
+      "redacted_sha256": "bb5e3086ee3bee4cf7d665f8b5d082904fb6b212da9a3383756609825771e5d4",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/evidence/source-use-delivered.json",
+      "source_sha256": "2ee215b99cbf7b35511aaa4bede22b8dfae25c965f5b898eeec2afe4c1b4ae5e",
+      "redacted_sha256": "be228eef1f9e112914dc733dff431ec2a5050e61782e7f7db0727c9e43007009",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/execution-result.json",
+      "source_sha256": "d37cffde886a5b8db8f2812fb2db2469d85e4d7d981bd519dbcf1ae600791a1c",
+      "redacted_sha256": "995a4272fc58ce141cfe0a79cec128df2ab2caf9b56ed1e184964ac0faf67df2",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model-config.json",
+      "source_sha256": "f22ad71a1ea6fa95f0be67655b87b2fad04b417212c0e2d4eff30a60100e57e3",
+      "redacted_sha256": "db9431eba18707903eeed65db8f890edd1adb82f467575d61300a3d69d35f262",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/candidate-eval.jsonl",
+      "source_sha256": "8f3b491d5717776f3c40421c021619463ad8394022bf088fad375152da649689",
+      "redacted_sha256": "45001862caf30b8a0699dac54c7b6513e3fcd6745d67651abbcbe15c852b397d",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/evaluate-result.json",
+      "source_sha256": "a4994a755e55cc58c51bc54e5361432cf600c11f445f3888ed54a5a3432f0406",
+      "redacted_sha256": "ccc322a90c56324c72d00a74f509d3c1fdd0aab87b4f58ef983c8bc6bfdca0b0",
+      "redactions": 17
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/frozen.json",
+      "source_sha256": "a08dd4704f5c0fab0c6021a7c0cabaceb521686e832a34c51dcc9b899df3384d",
+      "redacted_sha256": "f0b5b1c1e12b5b292c6ea77b7cb58c118e58fc82c879618350c778d27cc55bf4",
+      "redactions": 54
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/parent-eval.jsonl",
+      "source_sha256": "8677dc2f9081ad596ec3295e33fc1f51b84c1e17a5444ff09cb7dc7735742a74",
+      "redacted_sha256": "a83ee1c7e90db5da7779cc5d499ee5b159c975eddbb3259e02f9dd3761b2bbde",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/prepare-result.json",
+      "source_sha256": "5cb1fdd45eec5dbcadf840cbbeed0e8884408c2bce1f7543236bf6983efb4960",
+      "redacted_sha256": "022f0cdf36101bb0fadbae22c036c3c4f3c018064e5f9c3a0299fbbf5282963f",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/probe-3ad7eaee2f3724398f8f-hot.jsonl",
+      "source_sha256": "7c3740950e930516ca51288ddd99fdb4a33dec0f490729654dc757dc45411658",
+      "redacted_sha256": "4f732be74e6610ed0809f36cdee11dcba20ee5d1d3dc5bd59a3e5f646ee4910a",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/probe-3ad7eaee2f3724398f8f-response.json",
+      "source_sha256": "65c6b1066f8d47fd63b6a3243605f578faa3ef5046bac5f6897de2fe74ad3cfb",
+      "redacted_sha256": "6ef652389efe9771168cecfad80a1e1cae49eea6699453ec3fd7e372099a4f79",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/probe-3ad7eaee2f3724398f8f-result.json",
+      "source_sha256": "45b79115bd0978453d760229073b94b0ad145afb6beeb7a878d2735c9d30442c",
+      "redacted_sha256": "68e2a620201bd43220684b7ed07c6287d03b8a8628032d0b016cb1a1225fc486",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/probe-b7f05e681ae02b07cfcd-hot.jsonl",
+      "source_sha256": "89ce709b569a4e833d5365ccff32665302ebea848c930b831810c1408241a6f4",
+      "redacted_sha256": "77825d3de1b49ac27e4a6aed9633d13df1ae98c89cd1d686d77f2c87a1dbcbdc",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/probe-b7f05e681ae02b07cfcd-response.json",
+      "source_sha256": "26bf745c1d35e014f18e9647a9c96981b807ecf0c5723b832b48b1af46baf996",
+      "redacted_sha256": "eb1e75e1b044c98c408deb02fec86c80f3f1ce6bb843d742d37d721e82affe55",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/probe-b7f05e681ae02b07cfcd-result.json",
+      "source_sha256": "f3e47f68aae195a57c2ddf55b7a03077802d4cae51ae10c1c6043500b6a8fa10",
+      "redacted_sha256": "9d070f541d43659475dfc035473f3e975cca0539166aec9524e31b9209fc2eb7",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/train-result.json",
+      "source_sha256": "b35550ddb7fa21d40cd705a0e2ed0ff79755353b3bab73d0d4b77f3400723f55",
+      "redacted_sha256": "eab16ff8f1d835084a5c1a27833d2988432fe740958588ea631ccd3436fb4110",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/training-command.json",
+      "source_sha256": "9ee7aabf58cc52ab106f23727add6edf3dcb7f6624f48b0f6535f8a812c45798",
+      "redacted_sha256": "5d3993ba68594939ac8695461c12b39e25322e163e9acc4851a7b601b5d824e3",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/training.log",
+      "source_sha256": "235b72ac687b8bf795943fb82a958639303aec920ae147f57a57444b9725aca2",
+      "redacted_sha256": "a0527068c034a8e6fab579356f5d243cb9102bb6ce1875ca5d05c4930d9a7349",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/training/worker/actual-receipt.json",
+      "source_sha256": "c3c95b6ed5903ccc74a7fa4ee5c6ea729ac1fce04b1f28b25fa9bab9ae57f5a5",
+      "redacted_sha256": "ec2e6bc11241230609a16bf136caa4d73ab238cd6102000180e6357a37cf3e5d",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/model/training/worker/parent-material.json",
+      "source_sha256": "beedb75c2b2f2b0db73d93b3a6e2c8eb0cd8278277abe6e36ad1867d143a8d6a",
+      "redacted_sha256": "db53f279cf8ce5a8478cfd1afc9d8549c83204f139a19a5c232085f0fb605947",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/test-admission.json",
+      "source_sha256": "ed4dd8b6c14058b95db6841d525d3ce29e17dcce8b56d8df2f5d3fc5a06819f0",
+      "redacted_sha256": "16be4a040575fd0e363b8e866f5f674a3e4d9238021f96b16e83e80c4f095445",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v5/test.log",
+      "source_sha256": "d16b53f6a31b1f0db644384dc5da5ebe9b0c06501dbf38bf9afdb904b4d45040",
+      "redacted_sha256": "3729edc9f637b4922aacabd93a903d4ffe543d49c2f9866deb1424fab7b3aad0",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/archive-list-command.json",
+      "source_sha256": "c0bf65c5424c2116cc325e0657b507080a2b561b78ef8463d6307cc8657e9f8e",
+      "redacted_sha256": "94d7b48b481bf34f575b2553fd010585b3dc3d73b907f24058216b5a22924333",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/archive-list.stderr.log",
+      "source_sha256": "ea367ac276d985ce605dbed5d757dcdd2da8ae6e9ef7912235b09830ce0ba0eb",
+      "redacted_sha256": "f9cde7496515cab1290e288db084c6402cd949396df1bd295a9923c24c4f20e6",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/archive-list.stdout.json",
+      "source_sha256": "2f5aa3529f0019d4b6b6719d8b2e6a04cb657e40567dbf9898e5a58563b80bdf",
+      "redacted_sha256": "c27c8f3ad5092965dfd4264f36b409b98177739bcef37d0e85a10f91b8bea9da",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/compiled-runtime.json",
+      "source_sha256": "847976f3139fc4a73c7bba1a5471431f4dfc3047f9080af0afadf90a0f5a1746",
+      "redacted_sha256": "3f1d542d9e64b63640f46bd13f6c46ec7fbb77c9ccd062e9441aa102ebd4576e",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/evidence/dataset.json",
+      "source_sha256": "7d94144fac8766d5e51377eaf1d3acb3b6a0a922f9078effddc07f928a1722e8",
+      "redacted_sha256": "78f711b46d044b9352fd4194c05fe4d40e263c01dd2a39231f32519b9e19707f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/evidence/isolated-owner-paths.json",
+      "source_sha256": "be11f543dd5e938028cf23b0164409103df599febb5e38e87dab5f56f418d113",
+      "redacted_sha256": "1e75b4a374324ce672b4adcdb0b338756bdf0b76200ccf32ee01cbd283e4d2ec",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/evidence/next-use-delivered.json",
+      "source_sha256": "efb717a5ddd4b89cdd25e5482fa4617e99a34fb034afbd9a76a17a27fd8a2b17",
+      "redacted_sha256": "94c993f88e343123876dc732fad69ef38024103c11d30c53bbbf4d58fcacae90",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/evidence/process-00-prepare.stdout",
+      "source_sha256": "9d9069eaae79572890fc247746ebf4a86e1aabe433f5da573b52c9a29d3e0e27",
+      "redacted_sha256": "8e74349e844a38bd81947bc6019bf797a7e1d58b3a67c3d09208c107b8429e19",
+      "redactions": 8
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/evidence/process-01-probe.stdout",
+      "source_sha256": "cb18a33308c3eb6cb9c3bd394bcb453102f3b4e59619886bf05994dde43f7b74",
+      "redacted_sha256": "3dee60bdd138b4c638900a489cfbae1a8060478fb7987f70c6384e558a3caa5f",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/evidence/process-02-train.stdout",
+      "source_sha256": "0c0fec6d4f89b171fa61973b2fd718383d7173182444c8cbed69720093240840",
+      "redacted_sha256": "7fa31275237bb8611427e22e06cb6d4429714f72fc88efd0440963fbff2a0c9d",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/evidence/process-03-evaluate.stdout",
+      "source_sha256": "0e712e2b4b91c39db59d88abdd3386d2727127607e8a37af878541132d6ece18",
+      "redacted_sha256": "51bb1230b7e2ab67a5f4ce3b6125de70b692aec41a3afbf08a61ee3608feb5d4",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/evidence/process-04-probe.stdout",
+      "source_sha256": "84b1120f8a9ebcbbea9a8b07b5a945d4cdf4f192df769db663815d4a2b622719",
+      "redacted_sha256": "1ef15f7c04d9223473a40d913fa0c0a0fabfc190b4e602a8b785fccf0903d815",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/evidence/source-use-delivered.json",
+      "source_sha256": "4b9d5610e207ffc8a385e471545d3abf7a1d5532354c144d31f10cb1df0d8e44",
+      "redacted_sha256": "d4f8dcb00b7227cf25bacb85de299fe6aa63e652827a22141040ac6898259ad2",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/execution-result.json",
+      "source_sha256": "2326cc799e43840dc01508209f080d1803a79ae519938238804b82ae4db734b5",
+      "redacted_sha256": "0b547f23655ab11d96c395df1d826da349e4ce435418b3ff4a40a8686292cc90",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model-config.json",
+      "source_sha256": "13853c638f032cdf9bcbdafb1b38418f56a6dc69f3014fc911cc9642e0506c2a",
+      "redacted_sha256": "27b8e89878aa5d20ff08a3cfec382ad58a68db5e84e5f9d0fb95dae6c0e26559",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/candidate-eval.jsonl",
+      "source_sha256": "f0ff5067fdca676399b9cf9c4ae9d6c92fb363ddb2998cdb1ab1432758bbced2",
+      "redacted_sha256": "60fa0be0cf8e1063f7734a105f88a98b6496c5fd576586e3988996993aa5d023",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/evaluate-result.json",
+      "source_sha256": "7a9c7ef45dad48dce9318b1fc6bf38f064ec2e074e6ae58b7cf42e79acced18f",
+      "redacted_sha256": "6229bed35c61293b07887b20a282e601b98073710e53ec241f141a8c0067100e",
+      "redactions": 17
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/frozen.json",
+      "source_sha256": "4e7f93f39d0d57d758888c227e8eda8678b44ac41573769d9bdec1acd2f4505b",
+      "redacted_sha256": "beb7de85a886d778cda57df30ab0ff3d23a172c5cad1f53482f48d16290062ef",
+      "redactions": 54
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/parent-eval.jsonl",
+      "source_sha256": "f4417010bf2d3d4ddb59482270b694b9d57358e5e3a74ce186f3cf4847e3ad09",
+      "redacted_sha256": "a1c5254daa4da0bf36d0661c25ac9d4d666c9c901243ee49d54b61dcfa63bef5",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/prepare-result.json",
+      "source_sha256": "2e70364b0ca1e55fb25b5fe1b3f36bbee71d0b2dff12f8d9b03ac27b3d5676d3",
+      "redacted_sha256": "da5459ffb7b8a7337d6356cc81cd2b3c5374694b39102145dea390b5d938d5c7",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/probe-092f9cd084c11919dc16-hot.jsonl",
+      "source_sha256": "46b013c6bfbca698048da73759ac95842b38380270ca59078bab3df33423a1e7",
+      "redacted_sha256": "d3aeb9a33e6bb434f455273cf568bed83a4876f6c53010508772113a46cc4fec",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/probe-092f9cd084c11919dc16-response.json",
+      "source_sha256": "abedc40f316f7f976e1612450f2a7b7566b3f842790a5ff00a4e56e76fb6c2a1",
+      "redacted_sha256": "b7e3dd19e11766e8bb42df234a197e21b12f94b243077270a2fa9feaf63c3255",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/probe-092f9cd084c11919dc16-result.json",
+      "source_sha256": "15677b1f89b4e41b95ab85c72ac989e6619df8ae1572cd320c2d196e4deb8b03",
+      "redacted_sha256": "661e00f1b7e0ebce3ead3140fc023e604262255407e00f32c42b4f9a256fa37b",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/probe-b0f5fd44197d6e472db3-hot.jsonl",
+      "source_sha256": "796e063e1356a67f80fda6f2ff733f88971a4d6777dd7f4cd6e23ffc29c5331e",
+      "redacted_sha256": "97316a6b1e38f29a7dfdc4ca8cfa034a8ca63a1b838c57d1f63b55515b561d0b",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/probe-b0f5fd44197d6e472db3-response.json",
+      "source_sha256": "14556f3e25c56bc56b0c190812e4c29c87f1a20efd1a5accd2bef9760fe94699",
+      "redacted_sha256": "50942fc556cae74c779f73d6c30680c7637a690fd9a58d979f1b44ee9bb5b3a8",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/probe-b0f5fd44197d6e472db3-result.json",
+      "source_sha256": "f6399d3a66e6c590b0bc9e8ee339d38f61749348ccef5fb12d72d004b5663419",
+      "redacted_sha256": "04f46a87dd262ad88db70927b4e8f01d2d497faa3231b835cde1f76a070b7250",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/train-result.json",
+      "source_sha256": "b75df88b6868c2013bcde264a1198e2f5f2df394ff7c2d8b9d0ae2c526f0f615",
+      "redacted_sha256": "050bd11624cbb3825f1d9e5dd09bfb08c0bf43bdcdb0fd8846633b62d0a17680",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/training-command.json",
+      "source_sha256": "cf659b79942bb0621194bca981f72473eecc4308616dc939214e4fdd61fd55a3",
+      "redacted_sha256": "f0efca089d049f7aa5f38c040c4d0f79473c045fe38d0d4a382b182c7747ddf8",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/training.log",
+      "source_sha256": "80ffa61134dfe7f4ecbd8ad926247f20b6eec0f76f415ec2aeffc3a8dfba7f2e",
+      "redacted_sha256": "6ac5e1437e9a3a23d0c19efc85d3b34fc0a3861a92c11b79f84c9557d9d2001c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/training/worker/actual-receipt.json",
+      "source_sha256": "ffea5e326f1f568938adf0526a4051717fcced9677695ed4d5fb4aab794ca45f",
+      "redacted_sha256": "d140319c8e6cd7c316b6f0bf92d37dce08f44124064ccaf7a3385d7fbcd30a3a",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/model/training/worker/parent-material.json",
+      "source_sha256": "2fe1a54620f21c0b57281c85ef14fe86c8523f37315b64c1ff0e2ec33f1d3752",
+      "redacted_sha256": "2305103ad17f02a3ca6601814e64fec1dc7f174d462f27ba7b9988228bbf220f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/test-admission.json",
+      "source_sha256": "9b89074205be1d7fb137380d13b429e754e5cb70911281cc5f260ba9ff2ebb02",
+      "redacted_sha256": "f10e13676d454800957e0f15883c07d1d99c35b91c7d9372c0fca480e01ed60d",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v6/test.log",
+      "source_sha256": "f0b01ac396c7e1f380e6c0aaeb5ec44d1411092b807b2688df54244e8aa1f464",
+      "redacted_sha256": "f43817304e351c7f1901d323f583d267faf689c9be78da6cbe8570439d8d71b9",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/archive-list-command.json",
+      "source_sha256": "1fc5f6a2c307a0bb6bdff5b155814630417b05e4f4f0976ce7112871ea0b83a3",
+      "redacted_sha256": "f1c9e24518b93bd64d9a2b6e2eedc1e47eb60aec0c4fe387858eccdeaa21046f",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/archive-list.stderr.log",
+      "source_sha256": "1bc449b529778e030fb7f664b6ac40c060834c6c069a0c64f5ba3efb84157ad5",
+      "redacted_sha256": "10ad5c4750c7cfe57f3c14e6865c76fa073d08dbff7087e2cc215ce1aa82d610",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/archive-list.stdout.json",
+      "source_sha256": "2f5aa3529f0019d4b6b6719d8b2e6a04cb657e40567dbf9898e5a58563b80bdf",
+      "redacted_sha256": "c27c8f3ad5092965dfd4264f36b409b98177739bcef37d0e85a10f91b8bea9da",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/compiled-runtime.json",
+      "source_sha256": "c67b4cfc9f5c772272ba890c8ac5082946fc4d727b003be2bc5a58db7715743f",
+      "redacted_sha256": "61ed5f9668df4dd66f7165069c2ffeeac6908618c5c459be0dc6c8a7c542f47e",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/evidence/dataset.json",
+      "source_sha256": "7d94144fac8766d5e51377eaf1d3acb3b6a0a922f9078effddc07f928a1722e8",
+      "redacted_sha256": "78f711b46d044b9352fd4194c05fe4d40e263c01dd2a39231f32519b9e19707f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/evidence/isolated-owner-paths.json",
+      "source_sha256": "d44fa0b56beac4465229df14561f0e8e1c2779c3152a4986ae3a60fe8b90b64e",
+      "redacted_sha256": "4831cfd3234c38c696134f0bb6ff00106660a7b33904a0ca261eac610618f9ee",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/evidence/next-use-delivered.json",
+      "source_sha256": "a0a1273756e063667db7a63286be2a39dc25ba28e21f560b720f5109a8825a89",
+      "redacted_sha256": "5bc6d742e6a72a8c85c014ff202e3a6a08de4908c73452ac59f9707df08bc7c0",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/evidence/process-00-prepare.stdout",
+      "source_sha256": "73b0f2c97684cb106e44235bf4459741f159dae64746bc40a98855d9ecac197d",
+      "redacted_sha256": "0af3bbd6199c57af51bcce82fb6a071263d937978ed4b6e423753bab12f9c0d8",
+      "redactions": 8
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/evidence/process-01-probe.stdout",
+      "source_sha256": "caa9039651b20ecc2dcf0a3b48d0401f9e5dc62fdca03b8fdbb268e0a45833a9",
+      "redacted_sha256": "03a71b88ffeeb7655c19e53785961a331a04d73fdaab70c91d500b8eb5d4e1bf",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/evidence/process-02-train.stdout",
+      "source_sha256": "52e4a0becc4a8cf1998b7f7b24cc5124cda307c4271f5049eb4f280fc9daebcc",
+      "redacted_sha256": "bf28fead8271fb26d4e30c17029b15b8908c687a7b4f4fd1007dc25b5688071f",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/evidence/process-03-evaluate.stdout",
+      "source_sha256": "d050e6ec527bd9a4588e7312a660d1caa50d4344d8c105d53ed9fab1677e6005",
+      "redacted_sha256": "b5aae52f40503b6a4906cb78a19938ecc14b1137b8e51e60f0fc85d4b2cbde9a",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/evidence/process-04-probe.stdout",
+      "source_sha256": "db820f68a2e9559162cc2b6393a48eaf6323a1c423be4cf357f9c2a6ee8fc534",
+      "redacted_sha256": "05e7a1ebdbc2fbea4e998cd930269dc9a458955637f5089bee147d5b7fb0cfa1",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/evidence/source-use-delivered.json",
+      "source_sha256": "0608d01e8c321446922c5121ff046f6183cead30efbca4d9c2f60cf15b8517c3",
+      "redacted_sha256": "a4271349c43d715803577b9941bbc779afe517366ba1fcf3706bcad2078b53f3",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/execution-result.json",
+      "source_sha256": "5f67af2bd1c6c03c260824b2cb65e2b3845060a55ebc9536d582de1efffac846",
+      "redacted_sha256": "4c2a94411a6a224eea3241921e7b6b49a6d6bf60f1c47450112f0bf5876a512b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model-config.json",
+      "source_sha256": "d283d994ce300d658dbff48c033a88b378ecf36ca9a5469c30421a06b1454d2d",
+      "redacted_sha256": "c5636c8d00e40a705df8f3f1832aae9709c9f8eca5c5abdfe5e041de5f392e16",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/candidate-eval.jsonl",
+      "source_sha256": "2fd7558bfc3ae54f73601ad8786b6d6ed08507262b2254b91f70dbc1be6ad3d0",
+      "redacted_sha256": "4b57ead960657f2381f52884fc6bc50c7d2ddff4e98741a822910c57159b44d3",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/evaluate-result.json",
+      "source_sha256": "553e9f1a0367716696ad96630c188de26dfc37eccb592045b429397fe0f0be88",
+      "redacted_sha256": "556d30301d53fe86bda44802650881052b0380df8d02411dd1ff0163544c0b86",
+      "redactions": 17
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/frozen.json",
+      "source_sha256": "55c431aa359340498556b48064075c379d3e79c08925b487405ed1c712ada1cb",
+      "redacted_sha256": "f1d889c204ee87b9d751db6096d0e9c76cd09b2c630b309754b3ed5fdb1510d3",
+      "redactions": 54
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/parent-eval.jsonl",
+      "source_sha256": "51fc609dec8ea9718ef61d85020ecb88a49cb244c8ef87f50d4fbb037bdedf9a",
+      "redacted_sha256": "ed8d098a39a67ec1346fe93c544fbf1de6ff2426ebc4703362de0dd2cba2d8bb",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/prepare-result.json",
+      "source_sha256": "2800c2d298de241bdb0c849c7217a421f75824a24afc0113a6bc480d75c11b3e",
+      "redacted_sha256": "2d6cfa84a4ec434c2ff15eaf3888291c18f7f101063108d04019b73b8045a9c9",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/probe-3b6e3c68e5abf0063cb5-hot.jsonl",
+      "source_sha256": "1661418949c8053e665b204cdf191a766cd451fad4623ad9ae63bc878e66723e",
+      "redacted_sha256": "d297280fbd503ad0848a8ff5b2ffc70a4071408c154b7eb1966666a226e3b490",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/probe-3b6e3c68e5abf0063cb5-response.json",
+      "source_sha256": "f3bba7847e14df78aef80ddc9469020f9070c6817cd4167d0dcf6d039e9f2e1e",
+      "redacted_sha256": "5d9bec0cb3935e6e0757bea1f6ec11ca78b34b61310ca67bc942597e5b671b46",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/probe-3b6e3c68e5abf0063cb5-result.json",
+      "source_sha256": "5e400a79ef1219fbb0f78d7b449aa584027842f4f0c394b4e9684505969c81a4",
+      "redacted_sha256": "98d5446f67b01ae8e116df06d7e9bcf6d4bd4703bd65b9932fe90f39e61bfdf7",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/probe-569887db00bb3e2fa0c7-hot.jsonl",
+      "source_sha256": "d1d0b48b811d3350ac5e51f68fd91fc71bdcc2c1b2e297be00e32bcd94e5a6c9",
+      "redacted_sha256": "005cebdfc8084d1b70f3aa71ca8731ba6a34b280cea5bfc301cabb2aab7b0ae0",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/probe-569887db00bb3e2fa0c7-response.json",
+      "source_sha256": "940a0920ae3c4782e6938a237936342faf340ff158d0e3e7b6f363e110038262",
+      "redacted_sha256": "b9aa3dd087b7d2b67c26b7a09624bf74d1cc2058995a04275307028f96b1f743",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/probe-569887db00bb3e2fa0c7-result.json",
+      "source_sha256": "ccf155aa4a794550d05151077933a9a71efd61217298d33b8456a3693f6c353d",
+      "redacted_sha256": "1d0e21a95ff11f9be3ebb71fc37205399b282d30c999054ff1ff86c70a0aaf98",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/train-result.json",
+      "source_sha256": "8c9c4851ef286d6b851be52847cc7cbb045f49d75235480d93cd421c6ef51a47",
+      "redacted_sha256": "2e634594477d1284978606f82109bf1bf5fe44eeb80e072bb47046a43bf8d568",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/training-command.json",
+      "source_sha256": "5df8023f95b00f5be00716f8545efedd921c0d9ef4150c3866632b63994df279",
+      "redacted_sha256": "5ad0ddba5b5cb62363f5a266f597a36d64d0fd5ec070012766ab01d0d50d1017",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/training.log",
+      "source_sha256": "b55ad96bfc30b0c4323caab3f0d07379c03428c2d48d38ca5d684659663e4d63",
+      "redacted_sha256": "95c233e4dcee00407f3cb624828f65b682421328506aa77bac06f2a3772ff719",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/training/worker/actual-receipt.json",
+      "source_sha256": "10a1e17352cb6c9e10c66c32a7957cb85dd71f5d441126c7d917a65b27e612a4",
+      "redacted_sha256": "eea328196ce227176a3a30ca889e1791dc22c5af69880bc172a1d7ea9b024c1a",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/model/training/worker/parent-material.json",
+      "source_sha256": "45dc89c3c8aae922152033254d26d208ff064e9a2f4dbb677cedc51f95468220",
+      "redacted_sha256": "e1f74f46f74b5b90c23d9790933a610dedbc270500cbfaf3bf2f4e80e3c9057f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/test-admission.json",
+      "source_sha256": "ad7eb74e8812b2b7970571315f9d5eac7e17246f3ab1c7841473ba31acfabd5a",
+      "redacted_sha256": "bee8e67c7cd242a788ff5948fb5968990a6eec5f62795a19c58f190324213f99",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v7/test.log",
+      "source_sha256": "c481f4e923a125336135d544385b91a9a66df1ab783701ba803c722409aafb92",
+      "redacted_sha256": "6e55a4a17a5e57cfd2940124d0022e403d269f753e0607f52bb1c26152eea7e9",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/archive-list-command.json",
+      "source_sha256": "04b3929c0a6453e21f5a4a004a96996377ad1105cc5a60267061a2f541779bc3",
+      "redacted_sha256": "2de8803d5bc825aa254e61c34090fbe91d8902223240d8e1628db831acf98b7d",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/archive-list.stderr.log",
+      "source_sha256": "6c446c49ed8b0c94d1c95c1a380048797ca4069c8ecff22b626b101839948791",
+      "redacted_sha256": "6f6eb57173aea9404749a41c64efde074751fe79fa92f196b23b46266dafb7b1",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/archive-list.stdout.json",
+      "source_sha256": "2f5aa3529f0019d4b6b6719d8b2e6a04cb657e40567dbf9898e5a58563b80bdf",
+      "redacted_sha256": "c27c8f3ad5092965dfd4264f36b409b98177739bcef37d0e85a10f91b8bea9da",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/compiled-runtime.json",
+      "source_sha256": "696f8b1e0455fde046ce8aee89da6d8a0fff2600f77983e0ad6c72eded6de5cb",
+      "redacted_sha256": "6bbd5a74bfee9da5a441c0dbf65519970eba023798af665d6eb58233ee53c4bd",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/evidence/dataset.json",
+      "source_sha256": "7d94144fac8766d5e51377eaf1d3acb3b6a0a922f9078effddc07f928a1722e8",
+      "redacted_sha256": "78f711b46d044b9352fd4194c05fe4d40e263c01dd2a39231f32519b9e19707f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/evidence/isolated-owner-paths.json",
+      "source_sha256": "1180fd9e4e878c79c29cd1284b9b5ec5eb4db3d9514459740c1fd1eb99639091",
+      "redacted_sha256": "8545c04b671f525c7fe99265e2c55f27d814d97f0a0a2bcbd671f9203859263f",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/evidence/next-use-cold-owner.json",
+      "source_sha256": "512c4b857b7471778fefd560af53eb307a0d6109e184b5475338d586e3feacf2",
+      "redacted_sha256": "ea1db89816733cabf2612d5db355a96d38930022ec7a111954850925b5ff97b3",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/evidence/next-use-delivered.json",
+      "source_sha256": "d9e3f66898a8ac416ed136bd8c729d3559fe9a1c09088c5be1f6b1650bc9fc9f",
+      "redacted_sha256": "61715f0258416b39d4c23c6dd99c1afba5799c30c86e2da773911b6b85e46059",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/evidence/process-00-prepare.stdout",
+      "source_sha256": "ca9ccb7a726854b9b3d78567afeb005da59defdd55aed9b06ddda46b9d423466",
+      "redacted_sha256": "9656517ff43c64a4215f7b0877333f8149d1e9e1677975ca71a3d7852e714b0c",
+      "redactions": 8
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/evidence/process-01-probe.stdout",
+      "source_sha256": "7493a41844a4539df0b816d571221a380f18e4f6294209c1822a6c2c15a078b9",
+      "redacted_sha256": "0ab17094e1229d41afd1031001d4222ecbed6110665ae02c79eb17de51d2d761",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/evidence/process-02-train.stdout",
+      "source_sha256": "10f370b3722b003e40ec1fd075e78ef0c8c70ff9fa3bfc4ff9c427a4a43dfc08",
+      "redacted_sha256": "7dc8bcae532a4c4bcd93680f19041dd6f9b8e83701c29f52778c5f291b901a29",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/evidence/process-03-evaluate.stdout",
+      "source_sha256": "8334593762d03c9162cded8db12ffa70f23f2ad08e4a0e65a4fd219b4fd78f2a",
+      "redacted_sha256": "9f3e66d5cc11a098e02cf5f2c2a9d626ee4a69db4d5a0bb54f6b0ed07e495414",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/evidence/process-04-probe.stdout",
+      "source_sha256": "6f8a6b56f116fad5e33157daa79a9801881b5426f880cec4020c60d236e79a80",
+      "redacted_sha256": "9a46b3ed4a9ff4569c977a10e7ec1a1ac861583a600168a29cadfa96dabdf16d",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/evidence/process-05-probe_recover.stdout",
+      "source_sha256": "160b7ab5a357be87728ad2c5d1e3a1fde6e9b3078e56413e2d8e8fda411e5222",
+      "redacted_sha256": "955fba41158a6eda908646e98f5bcf07535b1a5fb9a485a7626708acbe2da2d4",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/evidence/source-use-delivered.json",
+      "source_sha256": "997612ae5a39521aeb3f8a4bbdfd0e5660dc510afd8ca238ab99d1e94ec651ab",
+      "redacted_sha256": "628e441c1b9c463a6ec83d7c11f9728006d765fbc9cea9d3e259bc34feeef382",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/execution-result.json",
+      "source_sha256": "bc346edf32a4b7ce07aa197cee887cc62c871cd8b13bb11b9cee483f2fcca1f1",
+      "redacted_sha256": "d44f6717f7f9e4a91d19a63ebdd42429ffbb89fadb1cff2ab882f8111774a0b0",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model-config.json",
+      "source_sha256": "f9168954f22ae265306c911b5c6470559d54c77a1e050bc45f9b81db2b425afe",
+      "redacted_sha256": "1417d1eb14775879e2a358ef155d76cd60392e6674cc4c7f97b7c08fb9f64e36",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/0839d010bcb2a3b4b5b074bfa6470d3f139c0333269922d555fc4ea2d6096e6a.ref.json",
+      "source_sha256": "dd6159d3cd245d9007b14da51e1eaf4a1c589c0bd5441654d6909c4ed9dfe293",
+      "redacted_sha256": "31e5f32073be6361fb9a4c09b203e795a3fe4f22f6694bd287903794ff73e4ac",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/099e8a86986cb265c2f515f275db218f3898330f1abb39b001d11e3f2082c0f2.json",
+      "source_sha256": "099e8a86986cb265c2f515f275db218f3898330f1abb39b001d11e3f2082c0f2",
+      "redacted_sha256": "21da17aa3fe060705d2d25911f738a9faaace1daefb40804f64a373fd560deb0",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/0cf2972c24db77cf295f9c705ca24abe2e08d54114e2637de96127964cbf4d14.ref.json",
+      "source_sha256": "c78f814ebb4199207a2e55236a294e207b2393abc95db99ea2e95194e62a33de",
+      "redacted_sha256": "2192ada55671e35a5ca737af0afbcdcc2894a0fd9cd86940b6f66e60dd3696c1",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/2efef56d3aa48425a70fff13af95a7f370cabc7515c7cacabe8c5fe81ab00313.ref.json",
+      "source_sha256": "2d70f4061a2dc021125aafacc755c6ca305b88d27a6047f9e84ff83eb68650b0",
+      "redacted_sha256": "c873543cba83ae9e7ae841acb038f2a78e37d6eec9cdbcbd87cc31c6bf8987d6",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/34a5478a9c854df089be816fbe3f8f4f78c0c072fccb8dc91534bc968a51f4f0.json",
+      "source_sha256": "34a5478a9c854df089be816fbe3f8f4f78c0c072fccb8dc91534bc968a51f4f0",
+      "redacted_sha256": "982b8a8aa466631dfac84893e3a5c8ef0ff47573f2b44fda27185bf428b2f9b7",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/47a98d5634165b2f5f8a356bdb0c61d572e5ba29130324842e93c18279dd9ae6.ref.json",
+      "source_sha256": "7a420ec5e1ca76d815f7f1af24ed83ca48952a169ed1fb730842eed48aec5bdf",
+      "redacted_sha256": "a0ee702dd6928cd014cc3497fcabf2b9f9ac9d79d61abf9f454bad78a53a6388",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/64513a0f95e9b0846b4d7827e9125e7a152a4f989dd53fb1e39de109c3acd420.ref.json",
+      "source_sha256": "ba58b838e5fc46e2bae5e56bb1fe225148b407848855e39b5adb58a2054b1da9",
+      "redacted_sha256": "b5302ebad9b928f4a7fe688abd81f817a883fa92ccdf4a36a0705f443ee07423",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/771236c5452422930a57d8555b9f16478b8cbf978fd75c9b8345ae7e9e104da8.ref.json",
+      "source_sha256": "7c533ec261bf4c1c93d3ce1e30883c57881617ad6cda15c07c1d65a8a09c088a",
+      "redacted_sha256": "dd8807a0dd7c8b35a68f7060c21fa0406d9b1c278cd31d2f6703238d4faeefc0",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/7f172d58f3e64671f26520b3f0dbddba104eb3cbaaaefb99f97530f7c3f0e3a2.ref.json",
+      "source_sha256": "1eea4d37d43e72cf301eda3739af9462bc963982723c5152aae65b02893d3d25",
+      "redacted_sha256": "83e874a373b5e7d4badf2855cb733a2dba921099efc53ae83e1b38104946ed36",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/cac42dd8fe8aa3e84ea396da8b19d8630e3eefb4ef13a2be85784231ea39dae2.ref.json",
+      "source_sha256": "ef44138b9eb1533f3cab3133fa573780c6b0b1f9b22fd6b64a2adfe8b37d8515",
+      "redacted_sha256": "1caa85363bb444f0c9932d4fa06ab5560cfd2aaa4d8b744485ee6630370e8a36",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/d867bac62202a4da1bae76718204ad16e5ae58f9efcf521a1d2127330ef1f3f5.json",
+      "source_sha256": "d867bac62202a4da1bae76718204ad16e5ae58f9efcf521a1d2127330ef1f3f5",
+      "redacted_sha256": "c1c56ffe592aa7d276393939995cb8d358ada07b350c16add97b3fd060728a4e",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/ed12dc86f50a3b655ee9360e5a3eaa9fff0e33f9f31ee0d1b601ad4349b7d04b.json",
+      "source_sha256": "ed12dc86f50a3b655ee9360e5a3eaa9fff0e33f9f31ee0d1b601ad4349b7d04b",
+      "redacted_sha256": "6c936b5497d6ad85ee61862d9c21297ee15905c6b6ca41b08fdd4c83cc53b30e",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/requests/0d7747c147a11c599baec1d1ff76814df290f6a1a2a3b240c7ab3dbdc10f86e6.done.json",
+      "source_sha256": "48600afd2ecb1990fa58f0da26d394a7de90e8a2870b83b6baea78f21334de82",
+      "redacted_sha256": "a9284bf381d5a3e562ef9ce149cc4d9f4de7052c97fa1da748897ffc547638c4",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/requests/1093af64dae0ae7d4aad533b1d438825edf8897912f6c465d0bdc58a03cede3a.done.json",
+      "source_sha256": "9343a27bba83f4344b60aea58f6ea33d9f6a9cfa6643528f245d5dab2763533d",
+      "redacted_sha256": "ddfd3918af3e5655d214d119caed46127336a7f3e85ad981a053fe31ad3a2a05",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/requests/35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5.done.json",
+      "source_sha256": "d335dd0448ecfc86d153b9db18d71a0d540625183388adb55eed020d44edd43a",
+      "redacted_sha256": "90c0bbd1d8112cce49b45a359f13a7937cd95aa71cbfae4f9c7a9a315bf89f19",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/requests/35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5.pending.json",
+      "source_sha256": "4b858c8c6c1cd4e846e635eb1b7cfa4a9510edc55a13f488e56b98429a44e217",
+      "redacted_sha256": "5809fc65a4f156babecf0e8bb16ccee54d268b0c18755d176128244248fd4166",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/requests/4fc39a4b1f8b4a3842560d927d47eabdaefa02e140b20e2f16016884d124b1f4.done.json",
+      "source_sha256": "178d768301f8b7f53fb333be5e02c36ef620e739b6e14541b8386a61ed8b948a",
+      "redacted_sha256": "f5417f745ea7bbb86c196f177acb30736e380df9d000af8102e4e70e16556824",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval-store/requests/a715c72baa3eb0628e7f44a6c5aba00a279be37c68f718ad391a53c5617b33a5.done.json",
+      "source_sha256": "709fb4108675aba405b4b36500279b09c5fd4566c56f5f939b3535f4d9ca5800",
+      "redacted_sha256": "d1144d0498e2990f65580c6331f57f91af79cd3479337bf0ec086055120f3a61",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/candidate-eval.jsonl",
+      "source_sha256": "351fbd3c2fa2c79e19e503a524bd021fe2bef785112af06ce96eacf4eca26c8b",
+      "redacted_sha256": "f13ee542b00284e85df4bce8baabfe4cc32dd7f99a2f58fa79c976100f13eade",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/evaluate-result.json",
+      "source_sha256": "813217d4903b2656711fdcdc1c8176cd7da2b31c5fb73bb456e08c3aeb7ea10c",
+      "redacted_sha256": "3367fca2784d47793bbc7fd72ea7dbe9b00ac10474db6656542170b492c5e257",
+      "redactions": 17
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/frozen.json",
+      "source_sha256": "0c23c05e31a285edaca57ea0fad02545fcd3c1326bb8b413ccc2353085960e31",
+      "redacted_sha256": "eb7beff18f69c1b40809e6d66bfb2a9f28e0dc3231c2bcf4337119b333b9c4fd",
+      "redactions": 54
+    }
+  ],
+  "held_active_exact_paths": 29
+}

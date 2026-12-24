@@ -1021,7 +1021,7 @@
     "candidate": {
       "adapter": "6d3ad4295d628df7e5d0927f9044f46dd4375511b2788eeb1606a2cb6d48aa34",
       "contract": "fa676279f85d221afbd8ff426adce107dc2831c4205f7523adb5857b9d13cc3c",
-      "directory": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/training/worker",
+      "directory": "/redacted/host-path-00038315",
       "file_sha256": "9ed906784ad969209386762f514ba2d209899c7180076d52306c268b7587e64d",
       "generation": 2,
       "operation_id": "learning-d9fb-native-v4-train",
@@ -1097,7 +1097,7 @@
                   }
                 ]
               },
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/parent-eval-store/14ada8949d9e442290e588cf7ec1bee4789ac34072d024742458e1353852cf02.safetensors",
+              "path": "/redacted/host-path-00038293",
               "sha256": "14ada8949d9e442290e588cf7ec1bee4789ac34072d024742458e1353852cf02"
             },
             "correct": true,
@@ -1107,7 +1107,7 @@
               "byte_length": 3403,
               "kind": "probe",
               "metadata": {},
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/parent-eval-store/0c319576abb7d97bd66c5bdad5de797661ee07b24ff05631b279394f6c95c300.json",
+              "path": "/redacted/host-path-00038292",
               "sha256": "0c319576abb7d97bd66c5bdad5de797661ee07b24ff05631b279394f6c95c300"
             },
             "expected_output": "yes",
@@ -1187,7 +1187,7 @@
                   }
                 ]
               },
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/parent-eval-store/c3c40861d14e0f72bc088b3662139287deaafc90aa773e54bda29c362b690c4f.safetensors",
+              "path": "/redacted/host-path-00038297",
               "sha256": "c3c40861d14e0f72bc088b3662139287deaafc90aa773e54bda29c362b690c4f"
             },
             "correct": true,
@@ -1197,7 +1197,7 @@
               "byte_length": 3405,
               "kind": "probe",
               "metadata": {},
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/parent-eval-store/e37dba529b9a177c4713e25d6ad4bda87c687d6f29017116090d76bfb10f1ea7.json",
+              "path": "/redacted/host-path-00038298",
               "sha256": "e37dba529b9a177c4713e25d6ad4bda87c687d6f29017116090d76bfb10f1ea7"
             },
             "expected_output": "no",
@@ -1277,7 +1277,7 @@
                   }
                 ]
               },
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/parent-eval-store/039626386868aea52022131445657e632bf27165d38113a34f91094804263335.safetensors",
+              "path": "/redacted/host-path-00038291",
               "sha256": "039626386868aea52022131445657e632bf27165d38113a34f91094804263335"
             },
             "correct": true,
@@ -1287,7 +1287,7 @@
               "byte_length": 3402,
               "kind": "probe",
               "metadata": {},
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/parent-eval-store/a27e6774a140fc3e699b9ee89e65a117fc3904d2cc571e4708fdeaaf7eee7fe7.json",
+              "path": "/redacted/host-path-00038295",
               "sha256": "a27e6774a140fc3e699b9ee89e65a117fc3904d2cc571e4708fdeaaf7eee7fe7"
             },
             "expected_output": "yes",
@@ -1367,7 +1367,7 @@
                   }
                 ]
               },
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/parent-eval-store/c37a0ee1b76766ea0894843e89bd19a7ee82cbd619f60f26f85c481693379b54.safetensors",
+              "path": "/redacted/host-path-00038296",
               "sha256": "c37a0ee1b76766ea0894843e89bd19a7ee82cbd619f60f26f85c481693379b54"
             },
             "correct": false,
@@ -1377,7 +1377,7 @@
               "byte_length": 3405,
               "kind": "probe",
               "metadata": {},
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/parent-eval-store/19cbf597f8fbf35a7179b6b5ee5220d4c54dc4eb625eba841750cffbc61deef0.json",
+              "path": "/redacted/host-path-00038294",
               "sha256": "19cbf597f8fbf35a7179b6b5ee5220d4c54dc4eb625eba841750cffbc61deef0"
             },
             "expected_output": "no",
@@ -1464,7 +1464,7 @@
                   }
                 ]
               },
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/candidate-eval-store/e9bcff13483cb851787c0e3b622d19fb2cae568f8226cd43d0cf180a752886c9.safetensors",
+              "path": "/redacted/host-path-00038283",
               "sha256": "e9bcff13483cb851787c0e3b622d19fb2cae568f8226cd43d0cf180a752886c9"
             },
             "correct": false,
@@ -1474,7 +1474,7 @@
               "byte_length": 3411,
               "kind": "probe",
               "metadata": {},
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/candidate-eval-store/d9c3d984cb938452093ca0161c16914f92591bd9237f5d607f081962d37fa4ed.json",
+              "path": "/redacted/host-path-00038282",
               "sha256": "d9c3d984cb938452093ca0161c16914f92591bd9237f5d607f081962d37fa4ed"
             },
             "expected_output": "yes",
@@ -1554,7 +1554,7 @@
                   }
                 ]
               },
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/candidate-eval-store/48c20b3109eca5b8a990ed7d997593f258a679a7c7574a2d19656f02a50b2836.safetensors",
+              "path": "/redacted/host-path-00038278",
               "sha256": "48c20b3109eca5b8a990ed7d997593f258a679a7c7574a2d19656f02a50b2836"
             },
             "correct": true,
@@ -1564,7 +1564,7 @@
               "byte_length": 3411,
               "kind": "probe",
               "metadata": {},
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/candidate-eval-store/2d2d2cacb9d028aa7eb607f3f87aa75007d5042de18d4d9175e8293d3481d444.json",
+              "path": "/redacted/host-path-00038277",
               "sha256": "2d2d2cacb9d028aa7eb607f3f87aa75007d5042de18d4d9175e8293d3481d444"
             },
             "expected_output": "no",
@@ -1644,7 +1644,7 @@
                   }
                 ]
               },
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/candidate-eval-store/89c91685c43d1a1b5b841d64a199a5d7dc0a09686fdec46ab93731dfe3a5c59e.safetensors",
+              "path": "/redacted/host-path-00038280",
               "sha256": "89c91685c43d1a1b5b841d64a199a5d7dc0a09686fdec46ab93731dfe3a5c59e"
             },
             "correct": false,
@@ -1654,7 +1654,7 @@
               "byte_length": 3410,
               "kind": "probe",
               "metadata": {},
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/candidate-eval-store/562e0f211c1cd045c658317024d4ae7c7c6748e48f230c9d7a58003338c184c0.json",
+              "path": "/redacted/host-path-00038279",
               "sha256": "562e0f211c1cd045c658317024d4ae7c7c6748e48f230c9d7a58003338c184c0"
             },
             "expected_output": "yes",
@@ -1734,7 +1734,7 @@
                   }
                 ]
               },
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/candidate-eval-store/12db989d58552c8d34c88c7807059992b5e0cd8695ecbc0a1aeb67c425e29715.safetensors",
+              "path": "/redacted/host-path-00038276",
               "sha256": "12db989d58552c8d34c88c7807059992b5e0cd8695ecbc0a1aeb67c425e29715"
             },
             "correct": false,
@@ -1744,7 +1744,7 @@
               "byte_length": 3409,
               "kind": "probe",
               "metadata": {},
-              "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/native-v4/model/candidate-eval-store/d5d716c3a01bf6dce8fcfed9fac57795c1bdf9e312cf02376c784e6ef29769a1.json",
+              "path": "/redacted/host-path-00038281",
               "sha256": "d5d716c3a01bf6dce8fcfed9fac57795c1bdf9e312cf02376c784e6ef29769a1"
             },
             "expected_output": "no",
