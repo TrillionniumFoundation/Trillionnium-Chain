@@ -9,7 +9,7 @@
     Checking crypto-common v0.1.7
    Compiling sha2-asm v0.6.4
     Checking digest v0.10.7
-    Checking trnm-mempool v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-mempool)
+    Checking trnm-mempool v0.1.0 (/redacted/host-path-00044097)
     Checking cpufeatures v0.2.17
     Checking sha2 v0.10.9
    Compiling proc-macro2 v1.0.106
@@ -61,13 +61,13 @@
     Checking signature v3.0.0
     Checking ml-dsa v0.1.1
    Compiling anyhow v1.0.103
-    Checking trnm-protocol v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-protocol)
+    Checking trnm-protocol v0.1.0 (/redacted/host-path-00044102)
    Compiling openssl-sys v0.9.117
    Compiling openssl v0.10.81
     Checking foreign-types-shared v0.1.1
     Checking foreign-types v0.3.2
    Compiling openssl-macros v0.1.1
-    Checking trnm-crypto-primitives v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-crypto-primitives)
+    Checking trnm-crypto-primitives v0.1.0 (/redacted/host-path-00044092)
     Checking fastrand v2.3.0
     Checking once_cell v1.21.4
     Checking tempfile v3.27.0
@@ -90,18 +90,18 @@
    Compiling borsh v1.8.0
    Compiling borsh-derive v1.8.0
     Checking fs2 v0.4.3
-    Checking trnm-verification-profiles v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-verification-profiles)
-    Checking trnm-mvcc-fee v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-mvcc-fee)
-    Checking trnm-data-availability v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-sqlite-io-boundary)
-    Checking trnm-task-kernel v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-task-kernel)
+    Checking trnm-verification-profiles v0.1.0 (/redacted/host-path-00044111)
+    Checking trnm-mvcc-fee v0.1.0 (/redacted/host-path-00044098)
+    Checking trnm-data-availability v0.1.0 (/redacted/host-path-00044093)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00044106)
+    Checking trnm-task-kernel v0.1.0 (/redacted/host-path-00044108)
    Compiling nix v0.30.1
-    Checking trnm-transport v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-transport)
-    Checking trnm-service-settlement v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-service-settlement)
-    Checking trnm-release-bundle v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-release-bundle)
-    Checking trnm-pon-node v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-pon-node)
-    Checking trnm-types v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-types)
-    Checking trnm-peer-lease v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-peer-lease)
+    Checking trnm-transport v0.1.0 (/redacted/host-path-00044109)
+    Checking trnm-service-settlement v0.1.0 (/redacted/host-path-00044105)
+    Checking trnm-release-bundle v0.1.0 (/redacted/host-path-00044103)
+    Checking trnm-pon-node v0.1.0 (/redacted/host-path-00044101)
+    Checking trnm-types v0.1.0 (/redacted/host-path-00044110)
+    Checking trnm-peer-lease v0.1.0 (/redacted/host-path-00044100)
     Checking utf8parse v0.2.2
     Checking anstyle-parse v1.0.0
     Checking anstyle-query v1.1.5
@@ -109,24 +109,24 @@
     Checking is_terminal_polyfill v1.70.2
     Checking anstyle v1.0.14
     Checking anstream v1.0.0
-    Checking trnm-checkpoint-types v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-checkpoint-types)
+    Checking trnm-checkpoint-types v0.1.0 (/redacted/host-path-00044090)
     Checking clap_lex v1.1.0
    Compiling heck v0.5.0
     Checking strsim v0.11.1
     Checking clap_builder v4.6.0
    Compiling clap_derive v4.6.0
     Checking clap v4.6.0
-    Checking trnm-checkpoint-store v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-checkpoint-store)
+    Checking trnm-checkpoint-store v0.1.0 (/redacted/host-path-00044089)
     Checking wait-timeout v0.2.1
-    Checking trnm-audit-events v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-audit-events)
+    Checking trnm-audit-events v0.1.0 (/redacted/host-path-00044087)
     Checking shell-escape v0.1.5
-    Checking trnm-executor v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-executor)
-    Checking trnm-research-protocol v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-research-protocol)
-    Checking trnm-bench v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-bench)
-    Checking trnm-worker-agent v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-worker-agent)
-    Checking trnm-escrow-vault v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-escrow-vault)
-    Checking trnm-governance-guard v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-governance-guard)
-    Checking trnm-state-import v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-state-import)
-    Checking trnm-oracle v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-oracle)
-    Checking trnm-control-plane v0.1.0 (/home/qq/work/chain-hepta-accounting-d9bb-20261109/trillionnium/crates/trnm-control-plane)
+    Checking trnm-executor v0.1.0 (/redacted/host-path-00044095)
+    Checking trnm-research-protocol v0.1.0 (/redacted/host-path-00044104)
+    Checking trnm-bench v0.1.0 (/redacted/host-path-00044088)
+    Checking trnm-worker-agent v0.1.0 (/redacted/host-path-00044112)
+    Checking trnm-escrow-vault v0.1.0 (/redacted/host-path-00044094)
+    Checking trnm-governance-guard v0.1.0 (/redacted/host-path-00044096)
+    Checking trnm-state-import v0.1.0 (/redacted/host-path-00044107)
+    Checking trnm-oracle v0.1.0 (/redacted/host-path-00044099)
+    Checking trnm-control-plane v0.1.0 (/redacted/host-path-00044091)
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 2m 13s

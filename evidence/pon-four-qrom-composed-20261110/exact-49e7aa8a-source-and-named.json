@@ -15,7 +15,7 @@
   "argv": [
     "python3",
     "-c",
-    "import subprocess,json,sys,pathlib; root=pathlib.Path(\"/home/qq/work/chain-four-qrom-composed-20261110-checks\"); impl=root/\"current-implementation\"; closure=root/\"current-closure\"; impl.mkdir(); closure.mkdir(); cmds=[[\"python3\",\"scripts/ci/test_ci_source_integrity.py\",\"-v\"],[\"python3\",\"scripts/ci/check_repository.py\"],[\"python3\",\"scripts/ci/w1_qrom_current_ci.py\",\"named\",\"--repo-root\",str(pathlib.Path.cwd()),\"--out\",str(impl)],[\"python3\",\"scripts/ci/w1_qrom_current_ci.py\",\"drift\",\"--repo-root\",str(pathlib.Path.cwd()),\"--out\",str(impl)],[\"python3\",\"scripts/ci/w1_qrom_closure_current_controls.py\",\"run\",\"--roster-sha256\",\"f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed\",\"--output\",str(closure)],[\"python3\",\"scripts/ci/w1_qrom_closure_current_controls.py\",\"check\",\"--roster-sha256\",\"f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed\",\"--output\",str(closure)]]; results=[]\nfor cmd in cmds:\n print(\"EXECUTING \"+json.dumps(cmd),flush=True); r=subprocess.run(cmd,timeout=300); results.append({\"argv\":cmd,\"exit_code\":r.returncode}); print(\"COMMAND_RESULT \"+json.dumps(results[-1]),flush=True)\nprint(\"EXACT_SOURCE_COMMAND_RESULTS \"+json.dumps(results),flush=True); sys.exit(int(any(x[\"exit_code\"] for x in results)))"
+    "import subprocess,json,sys,pathlib; root=pathlib.Path(\"/redacted/host-path-00043482\"); impl=root/\"current-implementation\"; closure=root/\"current-closure\"; impl.mkdir(); closure.mkdir(); cmds=[[\"python3\",\"scripts/ci/test_ci_source_integrity.py\",\"-v\"],[\"python3\",\"scripts/ci/check_repository.py\"],[\"python3\",\"scripts/ci/w1_qrom_current_ci.py\",\"named\",\"--repo-root\",str(pathlib.Path.cwd()),\"--out\",str(impl)],[\"python3\",\"scripts/ci/w1_qrom_current_ci.py\",\"drift\",\"--repo-root\",str(pathlib.Path.cwd()),\"--out\",str(impl)],[\"python3\",\"scripts/ci/w1_qrom_closure_current_controls.py\",\"run\",\"--roster-sha256\",\"f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed\",\"--output\",str(closure)],[\"python3\",\"scripts/ci/w1_qrom_closure_current_controls.py\",\"check\",\"--roster-sha256\",\"f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed\",\"--output\",str(closure)]]; results=[]\nfor cmd in cmds:\n print(\"EXECUTING \"+json.dumps(cmd),flush=True); r=subprocess.run(cmd,timeout=300); results.append({\"argv\":cmd,\"exit_code\":r.returncode}); print(\"COMMAND_RESULT \"+json.dumps(results[-1]),flush=True)\nprint(\"EXACT_SOURCE_COMMAND_RESULTS \"+json.dumps(results),flush=True); sys.exit(int(any(x[\"exit_code\"] for x in results)))"
   ],
   "before": {
     "base": null,
@@ -30,7 +30,7 @@
     "tracked_entries": 26592,
     "tracked_worktree_verified": true
   },
-  "cwd": "/home/qq/work/chain-four-qrom-composed-20261110",
+  "cwd": "/redacted/host-path-00043481",
   "elapsed_ns": 26347849443,
   "environment": {
     "CARGO_BUILD_JOBS": null,

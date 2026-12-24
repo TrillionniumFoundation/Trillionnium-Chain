@@ -8,7 +8,7 @@
         "python3",
         "scripts/pon_branch_work_schedule_reader.py",
         "--raw-dir",
-        "/home/qian-qi/pon-fixed-probability-contract-20261108-63b38-evidence/native-schedule/pgh2-growth",
+        "/redacted/host-path-00010099",
         "--report-sha256",
         "5a80454acc7f899d3440bdfdda2a7856df5030c3bf7ba089e96abe8a405add04"
       ],
@@ -24,7 +24,7 @@
         "python3",
         "scripts/ci/test_pon_branch_work_schedule_reader.py",
         "--raw-dir",
-        "/home/qian-qi/pon-fixed-probability-contract-20261108-63b38-evidence/native-schedule/pgh2-growth",
+        "/redacted/host-path-00010099",
         "--report-sha256",
         "5a80454acc7f899d3440bdfdda2a7856df5030c3bf7ba089e96abe8a405add04",
         "-v"
@@ -43,7 +43,7 @@
         "python3",
         "scripts/pon_branch_work_schedule_reader.py",
         "--raw-dir",
-        "/home/qian-qi/pon-fixed-probability-contract-20261108-63b38-evidence/native-schedule/pnh1-authenticated",
+        "/redacted/host-path-00010100",
         "--report-sha256",
         "e3fd4c236991529124ab5a493c31c0559694403aa57ec570267f8ac7ad0fec6d"
       ],
@@ -59,7 +59,7 @@
         "python3",
         "scripts/ci/test_pon_branch_work_schedule_reader.py",
         "--raw-dir",
-        "/home/qian-qi/pon-fixed-probability-contract-20261108-63b38-evidence/native-schedule/pnh1-authenticated",
+        "/redacted/host-path-00010100",
         "--report-sha256",
         "e3fd4c236991529124ab5a493c31c0559694403aa57ec570267f8ac7ad0fec6d",
         "-v"

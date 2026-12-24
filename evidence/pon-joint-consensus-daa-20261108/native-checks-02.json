@@ -2,7 +2,7 @@
   {
     "name": "consensus-unit",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--offline",
@@ -20,7 +20,7 @@
   {
     "name": "native-retained",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--offline",
@@ -40,7 +40,7 @@
   {
     "name": "strict-clippy",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "clippy",
       "--offline",

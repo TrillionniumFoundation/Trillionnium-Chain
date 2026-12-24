@@ -15,7 +15,7 @@
   "argv": [
     "python3",
     "-c",
-    "import subprocess,json,pathlib,sys,hashlib;out=pathlib.Path(\"/home/qq/work/chain-four-qrom-composed-20261110-checks\"); tracked=subprocess.check_output([\"git\",\"ls-files\",\"-z\"]).decode().split(\"\\0\"); fuzz=[p for p in tracked if p.endswith(\"Cargo.toml\") and \"fuzz\" in pathlib.PurePosixPath(p).parts]; print(\"TRACKED_FUZZ_MANIFESTS \"+json.dumps(fuzz),flush=True);assert fuzz; cmds=[[\"cargo\",\"metadata\",\"--manifest-path\",p,\"--locked\",\"--offline\",\"--format-version\",\"1\"] for p in fuzz]+[[\"cargo\",\"test\",\"--locked\",\"--offline\",\"--manifest-path\",\"trillionnium/Cargo.toml\",\"-p\",\"trnm-crypto-primitives\",\"-p\",\"trnm-checkpoint-types\",\"-p\",\"trnm-verification-profiles\",\"--all-targets\",\"--all-features\"],[\"cargo\",\"clippy\",\"--locked\",\"--offline\",\"--manifest-path\",\"trillionnium/Cargo.toml\",\"--workspace\",\"--all-targets\",\"--all-features\",\"--\",\"-D\",\"warnings\"]]; results=[]\nfor i,cmd in enumerate(cmds):\n print(\"EXECUTING \"+json.dumps(cmd),flush=True)\n try:\n  if cmd[1]==\"metadata\":\n   r=subprocess.run(cmd,capture_output=True,timeout=120); raw=r.stdout; name=\"a13-native-1130-\"+str(i)+\".stdout\";(out/name).write_bytes(raw);print(r.stderr.decode(errors=\"replace\"),flush=True);print(\"METADATA_OUTPUT \"+json.dumps({\"file\":name,\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}),flush=True);code=r.returncode\n  else:code=subprocess.run(cmd,timeout=600).returncode\n except subprocess.TimeoutExpired:code=124\n results.append({\"argv\":cmd,\"exit_code\":code});print(\"RESULT \"+json.dumps(results[-1]),flush=True)\nprint(\"COMMAND_RESULTS \"+json.dumps(results),flush=True);sys.exit(int(any(r[\"exit_code\"] for r in results)))"
+    "import subprocess,json,pathlib,sys,hashlib;out=pathlib.Path(\"/redacted/host-path-00043482\"); tracked=subprocess.check_output([\"git\",\"ls-files\",\"-z\"]).decode().split(\"\\0\"); fuzz=[p for p in tracked if p.endswith(\"Cargo.toml\") and \"fuzz\" in pathlib.PurePosixPath(p).parts]; print(\"TRACKED_FUZZ_MANIFESTS \"+json.dumps(fuzz),flush=True);assert fuzz; cmds=[[\"cargo\",\"metadata\",\"--manifest-path\",p,\"--locked\",\"--offline\",\"--format-version\",\"1\"] for p in fuzz]+[[\"cargo\",\"test\",\"--locked\",\"--offline\",\"--manifest-path\",\"trillionnium/Cargo.toml\",\"-p\",\"trnm-crypto-primitives\",\"-p\",\"trnm-checkpoint-types\",\"-p\",\"trnm-verification-profiles\",\"--all-targets\",\"--all-features\"],[\"cargo\",\"clippy\",\"--locked\",\"--offline\",\"--manifest-path\",\"trillionnium/Cargo.toml\",\"--workspace\",\"--all-targets\",\"--all-features\",\"--\",\"-D\",\"warnings\"]]; results=[]\nfor i,cmd in enumerate(cmds):\n print(\"EXECUTING \"+json.dumps(cmd),flush=True)\n try:\n  if cmd[1]==\"metadata\":\n   r=subprocess.run(cmd,capture_output=True,timeout=120); raw=r.stdout; name=\"a13-native-1130-\"+str(i)+\".stdout\";(out/name).write_bytes(raw);print(r.stderr.decode(errors=\"replace\"),flush=True);print(\"METADATA_OUTPUT \"+json.dumps({\"file\":name,\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}),flush=True);code=r.returncode\n  else:code=subprocess.run(cmd,timeout=600).returncode\n except subprocess.TimeoutExpired:code=124\n results.append({\"argv\":cmd,\"exit_code\":code});print(\"RESULT \"+json.dumps(results[-1]),flush=True)\nprint(\"COMMAND_RESULTS \"+json.dumps(results),flush=True);sys.exit(int(any(r[\"exit_code\"] for r in results)))"
   ],
   "before": {
     "base": null,
@@ -30,13 +30,13 @@
     "tracked_entries": 26605,
     "tracked_worktree_verified": true
   },
-  "cwd": "/home/qq/work/chain-four-qrom-composed-20261110",
+  "cwd": "/redacted/host-path-00043481",
   "elapsed_ns": 112381293487,
   "environment": {
     "CARGO_BUILD_JOBS": "2",
     "CARGO_ENCODED_RUSTFLAGS": null,
     "CARGO_INCREMENTAL": "0",
-    "CARGO_TARGET_DIR": "/home/qq/work/chain-four-qrom-composed-20261110-checks/native-target",
+    "CARGO_TARGET_DIR": "/redacted/host-path-00043485",
     "GITHUB_RUN_ATTEMPT": null,
     "GITHUB_RUN_ID": null,
     "OPENSSL_DIR": null,
