@@ -3246,8 +3246,8 @@ class MergedQualificationLaneTests(unittest.TestCase):
         ), '    python3 formal/pon-nakamoto-v1/stateful_tail.py\n'),
         'joint_consensus_qualification': ('repository-truth',
             '    python3 formal/pon-nakamoto-v1/test_joint_consensus_boundaries.py -v\n', (
-            '    python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --current-source-v5 --check\n',
-            '    python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py --current-source-v5\n',
+            '    python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --current-source-v6 --check\n',
+            '    python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py --current-source-v6\n',
             '    python3 formal/pon-nakamoto-v1/test_dynamic_participation_v1.py\n',
             '    python3 formal/pon-nakamoto-v1/test_joint_production_tail_v1.py\n',
         ), '    python3 formal/pon-nakamoto-v1/certificate_event_coverage_tests.py -v\n'),

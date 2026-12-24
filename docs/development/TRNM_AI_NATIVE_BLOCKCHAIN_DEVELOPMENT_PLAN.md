@@ -21441,3 +21441,9 @@ Node ingress 的非法 job context 回归改用实际 job bodies 的有界解析
 [交接命令](../../scripts/run_llm_cell_native_handoff.py)与[启动检查](../../scripts/llm_cell_host_handoff.py)采用本仓库 `685d9d765fd1afa3a7a53f59cbc09c79ab9667ec` 的四个交接及测试文件。显式选择 `--consumer-mode cell-host-v2` 执行时，操作者须分别提供 `--evidence-recovery-frontier-file` 和 `--evidence-recovery-frontier-trust-file` 两个绝对路径。旧调用需要迁移。缺失、重复或相对路径须拒绝，原始模式不接收这两个参数。只读元数据检查不授予进程执行权。
 
 恢复边界与签名者信任由独立操作者提供，禁止从 Cell 清单推导信任。接收端负责验真、权限、恢复、加载与实际使用。传递启动参数不代表 Hepta 主干可接收，也不签发 FinalUse、资金或生产授权。
+
+## 2026-12-23 · 联合共识来源 V6
+
+[显式 V6 清单](../../config/pon/joint-consensus-current-source-v6.json)对应公开提交 `7debaa806b1ce0b72a4dac49355a8b22c8e23a3f` 的 23 个列名文件。相对 V5，只有 Node 的 `Cargo.toml`、`src/store.rs` 两项变化。前者声明可选的 HIA 初始化 I/O，后者接入该路径并在发布读取结果前复核 SQLite 状态。默认特性、历史原生审核标识、13 项未决义务、18 项未知参数、`HOLD_NO_GO` 和全部否定字段保持原状。此记录只验证列名文件，不授予执行、发布或共识资格。
+
+在完整 Git 历史下执行 [检查器](../../formal/pon-nakamoto-v1/joint_consensus_qualification.py) 的 `--current-source-v6 --check` 及[回归测试](../../formal/pon-nakamoto-v1/test_joint_consensus_qualification.py) 的 `--current-source-v6`。前者只检查合同一致性，`--require-qualified` 必须以 3 拒绝。未显式选择时仍使用冻结合同，旧选择器对当前文件必须拒绝。V1 至 V5 的正例只在临时目录内恢复固定 Git 字节。缺少任一历史对象均须报告失败。

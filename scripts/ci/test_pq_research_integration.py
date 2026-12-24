@@ -292,6 +292,41 @@ class CorpusGateTests(unittest.TestCase):
         self.assertIs(result["cryptographic_acceptance"], False)
         self.assertIs(result["node_activated"], False)
 
+    def test_joint_current_source_v6_requires_prior_maps_fixtures_and_exact_new_bytes(self):
+        paths = (
+            "config/pon/joint-consensus-current-source-v3.json",
+            "config/pon/joint-consensus-current-source-v4.json",
+            "config/pon/joint-consensus-current-source-v5.json",
+            "config/pon/joint-consensus-current-source-v6.json",
+            "formal/pon-nakamoto-v1/vectors/joint-current-source-v2-inputs.json",
+            "formal/pon-nakamoto-v1/vectors/joint-current-source-v3-inputs.json",
+            "formal/pon-nakamoto-v1/vectors/joint-current-source-v4-inputs.json",
+        )
+        self.assertTrue(set(paths).issubset(NATIVE_REQUIRED_PATHS))
+        original = copy.deepcopy(self.manifest)
+        for name in paths:
+            with self.subTest(name=name):
+                self.manifest = copy.deepcopy(original)
+                self.manifest["required_paths"].remove(name)
+                del self.manifest["pinned_blobs"][name]
+                self.save()
+                with self.assertRaises(IntegrityError):
+                    check(self.root)
+                self.manifest = copy.deepcopy(original)
+                self.save()
+                path = self.root / name
+                raw = path.read_bytes()
+                try:
+                    path.write_bytes(raw + b"\n")
+                    with self.assertRaisesRegex(IntegrityError, "changed source"):
+                        check(self.root)
+                finally:
+                    path.write_bytes(raw)
+        result = check(self.root)
+        self.assertEqual(result["status"], "HOLD_NO_GO")
+        self.assertIs(result["node_activated"], False)
+        self.assertIs(result["cryptographic_acceptance"], False)
+
     def test_current_system_audit_requires_each_path_and_pin(self):
         self.assertTrue(set(SYSTEM_AUDIT_20261218_PATHS).issubset(NATIVE_REQUIRED_PATHS))
         original = copy.deepcopy(self.manifest)

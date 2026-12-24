@@ -44,21 +44,34 @@ V4_INPUT_SHA256 = {
 }
 
 
-def check_historical_git_bytes(commit, name, raw, expected):
+NODE_MANIFEST = "trillionnium/crates/trnm-pon-node/Cargo.toml"
+NODE_STORE = "trillionnium/crates/trnm-pon-node/src/store.rs"
+HISTORICAL_STORE = "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820"
+V5_ANCHOR = "3e92b5f8e2079175a98300bb68c979d094a8ce2d"
+V5_NODE = "85e1469ad6e5b23c8e31771f16c364202ba054b3d6321081120c07fc9938dddb"
+
+
+def historical_source(commit, name, expected):
     """The fixture's claim is checked against independently fixed Git bytes."""
     original = subprocess.check_output(
         ["/usr/bin/git", "--no-replace-objects", "show", commit + ":" + name], cwd=q.ROOT,
         env={"PATH": "/usr/bin:/bin", "GIT_NO_REPLACE_OBJECTS": "1", "GIT_NO_LAZY_FETCH": "1",
              "GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0"},
         stderr=subprocess.PIPE, timeout=30)
-    if hashlib.sha256(original).hexdigest() != expected or original != raw:
+    if hashlib.sha256(original).hexdigest() != expected:
+        raise AssertionError("historical Git source digest: " + name)
+    return original
+
+
+def check_historical_git_bytes(commit, name, raw, expected):
+    if historical_source(commit, name, expected) != raw:
         raise AssertionError("historical Git source digest: " + name)
 
 
 def copy_contract_scope(root):
     paths = set(q.SOURCE_PATHS) | {
         q.MANIFEST, q.CURRENT_MANIFEST, q.CURRENT_V2_MANIFEST, q.CURRENT_V3_MANIFEST,
-        q.CURRENT_V4_MANIFEST, q.CURRENT_V5_MANIFEST}
+        q.CURRENT_V4_MANIFEST, q.CURRENT_V5_MANIFEST, q.CURRENT_V6_MANIFEST}
     paths.update(path for path, _ in q.OBLIGATIONS.values())
     for path in paths:
         target = root / path
@@ -67,7 +80,7 @@ def copy_contract_scope(root):
 
 
 def restore_v1_test_inputs(root):
-    """Restore exactly two historical bytes in a disposable test scope only.
+    """Restore historical V1 inputs in a disposable test scope only.
 
     The V1 reader still refuses the real current Cargo files. These independently
     anchored fixture bytes retain its original positive and refusal regressions;
@@ -85,10 +98,11 @@ def restore_v1_test_inputs(root):
             raise AssertionError("historical V1 fixture digest: " + name)
         check_historical_git_bytes("38d70ae2c253fcc42db52f05d316fb16ab99b3b6", name, raw, expected)
         (root / name).write_bytes(raw)
+    (root / NODE_STORE).write_bytes(historical_source(fixture["source_commit"], NODE_STORE, HISTORICAL_STORE))
 
 
 def restore_v2_test_inputs(root):
-    """Restore the V39 Node manifest only inside the disposable V2 test scope."""
+    """Restore the V39 Node inputs only inside the disposable V2 test scope."""
     fixture = json.loads((q.ROOT / V2_INPUTS).read_text())
     if (fixture.get("schema") != "trnm-joint-current-source-v2-fixture-v1"
             or fixture.get("source_commit") != "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b"
@@ -101,10 +115,11 @@ def restore_v2_test_inputs(root):
             raise AssertionError("historical V2 fixture digest: " + name)
         check_historical_git_bytes("523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b", name, raw, expected)
         (root / name).write_bytes(raw)
+    (root / NODE_STORE).write_bytes(historical_source(fixture["source_commit"], NODE_STORE, HISTORICAL_STORE))
 
 
 def restore_v3_test_inputs(root):
-    """Restore the V40 Node manifest only inside the disposable V3 test scope."""
+    """Restore the V40 Node inputs only inside the disposable V3 test scope."""
     fixture = json.loads((q.ROOT / V3_INPUTS).read_text())
     if (fixture.get("schema") != "trnm-joint-current-source-v3-fixture-v1"
             or fixture.get("source_commit") != "f8b26a32b3767600c15be1167bf76b5dc7eb4a04"
@@ -117,6 +132,7 @@ def restore_v3_test_inputs(root):
             raise AssertionError("historical V3 fixture digest: " + name)
         check_historical_git_bytes("f8b26a32b3767600c15be1167bf76b5dc7eb4a04", name, raw, expected)
         (root / name).write_bytes(raw)
+    (root / NODE_STORE).write_bytes(historical_source(fixture["source_commit"], NODE_STORE, HISTORICAL_STORE))
 
 
 def restore_v4_test_inputs(root):
@@ -134,6 +150,13 @@ def restore_v4_test_inputs(root):
             raise AssertionError("historical V4 fixture digest: " + name)
         check_historical_git_bytes(anchor, name, raw, expected)
         (root / name).write_bytes(raw)
+    (root / NODE_STORE).write_bytes(historical_source(fixture["source_commit"], NODE_STORE, HISTORICAL_STORE))
+
+
+def restore_v5_test_inputs(root):
+    """Require the original settlement bytes in a disposable positive fixture."""
+    for name, expected in ((NODE_MANIFEST, V5_NODE), (NODE_STORE, HISTORICAL_STORE)):
+        (root / name).write_bytes(historical_source(V5_ANCHOR, name, expected))
 
 
 class JointQualificationTests(unittest.TestCase):
@@ -143,16 +166,19 @@ class JointQualificationTests(unittest.TestCase):
     current_source_v3 = False
     current_source_v4 = False
     current_source_v5 = False
+    current_source_v6 = False
 
     def inspect(self, root):
         return q.inspect(root, current_source=self.current_source,
                          current_source_v2=self.current_source_v2,
                          current_source_v3=self.current_source_v3,
                          current_source_v4=self.current_source_v4,
-                         current_source_v5=self.current_source_v5)
+                         current_source_v5=self.current_source_v5,
+                         current_source_v6=self.current_source_v6)
 
     def cli(self, argv):
-        selector = (["--current-source-v5"] if self.current_source_v5
+        selector = (["--current-source-v6"] if self.current_source_v6
+                    else ["--current-source-v5"] if self.current_source_v5
                     else ["--current-source-v4"] if self.current_source_v4
                     else ["--current-source-v3"] if self.current_source_v3
                     else ["--current-source-v2"] if self.current_source_v2
@@ -163,7 +189,8 @@ class JointQualificationTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory(prefix="joint-qualification-")
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        self.manifest = (q.CURRENT_V5_MANIFEST if self.current_source_v5
+        self.manifest = (q.CURRENT_V6_MANIFEST if self.current_source_v6
+                         else q.CURRENT_V5_MANIFEST if self.current_source_v5
                          else q.CURRENT_V4_MANIFEST if self.current_source_v4
                          else q.CURRENT_V3_MANIFEST if self.current_source_v3
                          else q.CURRENT_V2_MANIFEST if self.current_source_v2
@@ -178,6 +205,8 @@ class JointQualificationTests(unittest.TestCase):
             restore_v3_test_inputs(self.root)
         elif self.current_source_v4:
             restore_v4_test_inputs(self.root)
+        elif self.current_source_v5:
+            restore_v5_test_inputs(self.root)
 
     def write(self, data):
         (self.root / self.manifest).write_text(json.dumps(data))
@@ -1014,6 +1043,7 @@ class CurrentSourceV5Tests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         copy_contract_scope(self.root)
+        restore_v5_test_inputs(self.root)
 
     def inspect(self):
         return q.inspect(self.root, current_source_v5=True)
@@ -1047,7 +1077,8 @@ class CurrentSourceV5Tests(unittest.TestCase):
         self.assertEqual(changes, {name})
         expected = "85e1469ad6e5b23c8e31771f16c364202ba054b3d6321081120c07fc9938dddb"
         self.assertEqual(current["source_sha256"][name], expected)
-        raw = (q.ROOT / name).read_bytes()
+        raw = (self.root / name).read_bytes()
+        check_historical_git_bytes(V5_ANCHOR, name, raw, expected)
         self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
         current["source_sha256"] = previous["source_sha256"]
         self.assertEqual(current, previous)
@@ -1175,6 +1206,144 @@ class CurrentSourceV5Tests(unittest.TestCase):
 
 
 
+class CurrentSourceV6Tests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="joint-source-v6-")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        copy_contract_scope(self.root)
+        self.path = self.root / q.CURRENT_V6_MANIFEST
+        self.raw = self.path.read_bytes()
+        self.history = ((q.MANIFEST, "BASE"), (q.CURRENT_MANIFEST, "V1"),
+                        (q.CURRENT_V2_MANIFEST, "V2"), (q.CURRENT_V3_MANIFEST, "V3"),
+                        (q.CURRENT_V4_MANIFEST, "V4"), (q.CURRENT_V5_MANIFEST, "V5"))
+
+    def inspect(self):
+        return q.inspect(self.root, current_source_v6=True)
+
+    def test_only_reviewed_node_io_and_read_epoch_change(self):
+        prior = (self.root / q.CURRENT_V5_MANIFEST).read_bytes()
+        self.assertEqual(hashlib.sha256(prior).hexdigest(),
+                         "50668ca9321dbeba185c6566a749441de7124432acaec0215afb538546b75640")
+        self.assertEqual(hashlib.sha256(self.raw).hexdigest(),
+                         "ae607d9586673d912aed2d38e42f5acbfd798af0e385f98fca7fbfd407b6822b")
+        data = json.loads(prior)
+        for name, old, new in (
+            (NODE_MANIFEST, V5_NODE, "1ca2fdc7b4fa0f0655bef61c062ecdb62ecd6543f09abc4b160ef6069fcfb2d4"),
+            (NODE_STORE, HISTORICAL_STORE, "c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6"),
+        ):
+            self.assertEqual(data["source_sha256"][name], old)
+            data["source_sha256"][name] = new
+            self.assertEqual(hashlib.sha256((self.root / name).read_bytes()).hexdigest(), new)
+        self.assertEqual(self.raw, (json.dumps(data, indent=2, sort_keys=True) + "\n").encode())
+        report = self.inspect()
+        self.assertEqual(report["source_selection"], "explicit-current-source-v6")
+        self.assertEqual(report["selected_manifest"], q.CURRENT_V6_MANIFEST)
+        self.assertEqual(report["current_source_review_commit"], "7debaa806b1ce0b72a4dac49355a8b22c8e23a3f")
+        self.assertEqual(report["reviewed_source_map_sha256"],
+                         "7e9cce3ed862dd940e1bdbffd30431ff32d26f0f812d0b7bdc617f5cd7aba0bc")
+        self.assertEqual(report["previous_current_contract_sha256"], hashlib.sha256(prior).hexdigest())
+        for i, (name, _) in enumerate(self.history[1:-1], start=1):
+            self.assertEqual(report[f"frozen_v{i}_contract_sha256"],
+                             hashlib.sha256((self.root / name).read_bytes()).hexdigest())
+        self.assertEqual((report["source_files_checked"], report["unknown_parameter_count"],
+                          len(report["open_obligations"])), (23, 18, 13))
+        self.assertEqual(report["qualification"], "HOLD_NO_GO")
+        for name in ("production_activation", "finalized", "execution_authority", "native_execution_performed",
+                     "native_semantics_formally_verified", "current_repository_ancestry_verified",
+                     "full_build_closure_verified", "security_probability_calibrated"):
+            self.assertIs(report[name], False)
+
+    def test_prior_selectors_refuse_live_bytes_and_v6_refuses_historical_sources(self):
+        with self.assertRaisesRegex(q.QualificationError, "SOURCE_DIGEST_MISMATCH"):
+            q.inspect(self.root)
+        for index, restore in enumerate((restore_v1_test_inputs, restore_v2_test_inputs,
+                                         restore_v3_test_inputs, restore_v4_test_inputs,
+                                         restore_v5_test_inputs), start=1):
+            option = "current_source" if index == 1 else f"current_source_v{index}"
+            copy_contract_scope(self.root)
+            with self.subTest(index=index):
+                with self.assertRaisesRegex(q.QualificationError, "SOURCE_DIGEST_MISMATCH"):
+                    q.inspect(self.root, **{option: True})
+                restore(self.root)
+                self.assertEqual(q.inspect(self.root, **{option: True})["qualification"], "HOLD_NO_GO")
+                with self.assertRaisesRegex(q.QualificationError, "SOURCE_DIGEST_MISMATCH"):
+                    self.inspect()
+
+    def test_one_historical_input_alone_and_manual_repin_both_refuse(self):
+        for name, digest in ((NODE_MANIFEST, V5_NODE), (NODE_STORE, HISTORICAL_STORE)):
+            with self.subTest(name=name):
+                copy_contract_scope(self.root)
+                (self.root / name).write_bytes(historical_source(V5_ANCHOR, name, digest))
+                with self.assertRaisesRegex(q.QualificationError, "SOURCE_DIGEST_MISMATCH:" + name):
+                    self.inspect()
+                data = json.loads(self.raw)
+                data["source_sha256"][name] = digest
+                self.path.write_text(json.dumps(data))
+                with self.assertRaisesRegex(q.QualificationError, "REVIEWED_SOURCE_MAP"):
+                    self.inspect()
+
+    def test_v6_requires_exact_bytes_and_no_fallback_or_relabel(self):
+        for name, _ in self.history:
+            self.path.write_bytes((self.root / name).read_bytes())
+            with self.subTest(name=name), self.assertRaisesRegex(q.QualificationError, "REVIEWED_SOURCE_MAP"):
+                self.inspect()
+        self.path.write_bytes(self.raw + b"\n")
+        with self.assertRaisesRegex(q.QualificationError, "CURRENT_V6_CONTRACT"):
+            self.inspect()
+        self.path.unlink()
+        with self.assertRaises(q.QualificationError):
+            self.inspect()
+
+    def test_all_predecessors_remain_immutable(self):
+        for name, label in self.history:
+            with self.subTest(name=name):
+                file = self.root / name
+                raw = file.read_bytes()
+                file.write_bytes(raw + b"\n")
+                with self.assertRaisesRegex(q.QualificationError, "CURRENT_" + label + "_CONTRACT"):
+                    self.inspect()
+                file.write_bytes(raw)
+
+    def test_predecessors_selected_contract_and_both_sources_are_rechecked(self):
+        targets = [(name, "CURRENT_" + label + "_CHANGED_DURING_INSPECTION") for name, label in self.history]
+        targets.append((q.CURRENT_V6_MANIFEST, "CONTRACT_CHANGED_DURING_INSPECTION"))
+        targets.extend((name, "SOURCE_CHANGED_DURING_INSPECTION:" + name) for name in (NODE_MANIFEST, NODE_STORE))
+        for name, code in targets:
+            with self.subTest(name=name):
+                file = self.root / name
+                raw = file.read_bytes()
+                audit = q.audit_contract
+                def mutate(*args, **kwargs):
+                    result = audit(*args, **kwargs)
+                    file.write_bytes(raw + b"\n")
+                    return result
+                with patch.object(q, "audit_contract", side_effect=mutate), self.assertRaisesRegex(
+                        q.QualificationError, code):
+                    self.inspect()
+                file.write_bytes(raw)
+
+    def test_v6_cannot_be_combined_with_a_prior_selector(self):
+        for prior in ("current_source", "current_source_v2", "current_source_v3",
+                      "current_source_v4", "current_source_v5"):
+            with self.subTest(prior=prior), self.assertRaisesRegex(q.QualificationError, "SOURCE_SELECTION"):
+                q.inspect(self.root, current_source_v6=True, **{prior: True})
+            with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as refusal:
+                q.main(["--root", str(self.root), "--current-source-v6", "--" + prior.replace("_", "-"), "--check"])
+            self.assertEqual(refusal.exception.code, 2)
+
+    def test_v6_consistency_never_grants_qualification(self):
+        for option, expected in (("--check", 0), ("--require-qualified", 3)):
+            with redirect_stdout(io.StringIO()) as output:
+                code = q.main(["--root", str(self.root), "--current-source-v6", option])
+            result = json.loads(output.getvalue())
+            self.assertEqual(code, expected)
+            self.assertEqual(result["qualification"], "HOLD_NO_GO")
+            self.assertIs(result["production_activation"], False)
+            if expected == 3:
+                self.assertEqual(result["qualification_request"], "REFUSED_UNPROVED_JOINT_CONSENSUS")
+
+
 if __name__ == "__main__":
     selection = argparse.ArgumentParser(add_help=False)
     source = selection.add_mutually_exclusive_group()
@@ -1183,10 +1352,12 @@ if __name__ == "__main__":
     source.add_argument("--current-source-v3", action="store_true")
     source.add_argument("--current-source-v4", action="store_true")
     source.add_argument("--current-source-v5", action="store_true")
+    source.add_argument("--current-source-v6", action="store_true")
     args, remaining = selection.parse_known_args()
     JointQualificationTests.current_source = args.current_source
     JointQualificationTests.current_source_v2 = args.current_source_v2
     JointQualificationTests.current_source_v3 = args.current_source_v3
     JointQualificationTests.current_source_v4 = args.current_source_v4
     JointQualificationTests.current_source_v5 = args.current_source_v5
+    JointQualificationTests.current_source_v6 = args.current_source_v6
     unittest.main(argv=[sys.argv[0], *remaining])

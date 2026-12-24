@@ -1154,6 +1154,16 @@ JOINT_CURRENT_SOURCE_V2_REQUIRED_PATHS = frozenset((
     "scripts/ci/test_pq_research_integration.py",
 ))
 NATIVE_REQUIRED_PATHS |= JOINT_CURRENT_SOURCE_V2_REQUIRED_PATHS
+# Keep the V2 roster intact and require every later selector and its fixtures.
+NATIVE_REQUIRED_PATHS |= frozenset((
+    "config/pon/joint-consensus-current-source-v3.json",
+    "config/pon/joint-consensus-current-source-v4.json",
+    "config/pon/joint-consensus-current-source-v5.json",
+    "config/pon/joint-consensus-current-source-v6.json",
+    "formal/pon-nakamoto-v1/vectors/joint-current-source-v2-inputs.json",
+    "formal/pon-nakamoto-v1/vectors/joint-current-source-v3-inputs.json",
+    "formal/pon-nakamoto-v1/vectors/joint-current-source-v4-inputs.json",
+))
 
 
 # Dated review, raw observations and advisory-reader code/policy inputs.
