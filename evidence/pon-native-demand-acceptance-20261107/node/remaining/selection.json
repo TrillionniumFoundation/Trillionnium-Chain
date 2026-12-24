@@ -124,7 +124,7 @@
     "zero_task_preparation_lifecycle"
   ],
   "command": [
-    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "/redacted/host-path-00002239",
     "test",
     "--locked",
     "--offline",
@@ -262,7 +262,7 @@
   "inventory_target_count": 91,
   "original_audit": {
     "bytes": 189970,
-    "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-evidence-tools/original-node-failed-inventory-v1.json",
+    "path": "/redacted/host-path-00032574",
     "sha256": "d906a690639ee78b6b38e1a97e27904e1a1b7a540f9206cadbde03aa40adbc70"
   },
   "original_completed_target_totals": {
@@ -274,7 +274,7 @@
   },
   "original_terminal": {
     "bytes": 735,
-    "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-evidence-tools/original-node-terminal-status.json",
+    "path": "/redacted/host-path-00032575",
     "sha256": "1ad19471b75c6b97570592289ebabe6bd1d486dca60d6bcb794a9dd40137e949"
   },
   "policy": "Run every incomplete or not-observed-started target exactly once. Never replace an original completed failure.",

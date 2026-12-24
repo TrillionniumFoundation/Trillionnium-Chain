@@ -48,12 +48,12 @@
         "synthetic_input_files": [
           {
             "bytes": 209,
-            "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-evidence-tools/union-attribution-check-v1/synthetic-terminal-running.json",
+            "path": "/redacted/host-path-00032592",
             "sha256": "b3c77cdf53a5201d8f437683f83fff08fa3b3cc9d9ca6e0ea55f1b146b7484b6"
           },
           {
             "bytes": 212,
-            "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-evidence-tools/union-attribution-check-v1/synthetic-terminal-boolean-exit.json",
+            "path": "/redacted/host-path-00032591",
             "sha256": "49e54c5df2fdf4cdd18b1dbd2c441a2795080a4f5bb090a3c3b38d5ec6715c16"
           }
         ]
@@ -78,7 +78,7 @@
   "failed": 0,
   "helper": {
     "bytes": 29432,
-    "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-evidence-tools/audit_failed_node_observation_recovery_v1.py",
+    "path": "/redacted/host-path-00032537",
     "sha256": "3add13fa42e47103c90d6e35c98c7be0accccc739963bad26aabcb8c930900cf"
   },
   "node_live_log_read": false,
@@ -89,12 +89,12 @@
   "scope": "Synthetic parser and readiness boundary checks only; no claim about actual remainder results.",
   "script": {
     "bytes": 7949,
-    "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-evidence-tools/check_union_attribution_recovery_v1.py",
+    "path": "/redacted/host-path-00032542",
     "sha256": "4181e1b0a81ffbae92a21a102497e102840193823f4f560759caa797391b9f10"
   },
   "union_auditor": {
     "bytes": 33408,
-    "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-evidence-tools/audit_node_union_coverage_recovery_v1.py",
+    "path": "/redacted/host-path-00032538",
     "sha256": "5ada449347923c1b51bd85d179e931f73a8af7cae6cfb65765d28f1fbaac4650"
   }
 }

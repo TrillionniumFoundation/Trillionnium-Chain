@@ -18,7 +18,7 @@
         "--expected-head",
         "6e48656b51fc9bd85de386b3f01f41daa6e35069",
         "--output",
-        "/home/qian-qi/work/native-fullpath-qualification-20261108-3dfc/inventory-reconciliation/source-before.json"
+        "/redacted/host-path-00029053"
       ]
     },
     {
@@ -109,7 +109,7 @@
     {
       "name": "cargo-default",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "metadata",
         "--locked",
@@ -123,7 +123,7 @@
     {
       "name": "cargo-all-features",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "metadata",
         "--locked",
@@ -138,7 +138,7 @@
     {
       "name": "format",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "fmt",
         "--manifest-path",
@@ -151,7 +151,7 @@
     {
       "name": "strict-clippy",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "clippy",
         "--locked",
@@ -174,7 +174,7 @@
     {
       "name": "native-retained-tests",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--locked",
@@ -198,7 +198,7 @@
     {
       "name": "native-kernel-tests",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--locked",
@@ -229,7 +229,7 @@
         "--expected-head",
         "6e48656b51fc9bd85de386b3f01f41daa6e35069",
         "--output",
-        "/home/qian-qi/work/native-fullpath-qualification-20261108-3dfc/inventory-reconciliation/source-after.json"
+        "/redacted/host-path-00029052"
       ]
     }
   ]
