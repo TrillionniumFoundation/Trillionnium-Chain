@@ -1,0 +1,1440 @@
+{
+  "bindings": {
+    "worker_group_signal_v1": {
+      "allocated_sections_and_relocation_payloads_unchanged": true,
+      "public_step_symbol": "trnm_worker_group_signal_step_hia_v1",
+      "public_symbol_adaptation": {
+        "after": {
+          "bytes": 10992,
+          "sha256": "ce0b2a2b7fda620404ebf7ad382ea9e61b23ea37d9b76aa78ebe511088e25709"
+        },
+        "all_symbols": [
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "index": 0,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 3,
+              "name": "",
+              "other": 0,
+              "section": ".text",
+              "type": 3,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 3,
+              "name": "",
+              "other": 0,
+              "section": ".text",
+              "type": 3,
+              "value": 0
+            },
+            "index": 1,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "$x",
+              "other": 0,
+              "section": ".text",
+              "type": 0,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "$x",
+              "other": 0,
+              "section": ".text",
+              "type": 0,
+              "value": 0
+            },
+            "index": 2,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 1156,
+              "info": 2,
+              "name": "__hia_aarch64_fn_0",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 1156,
+              "info": 2,
+              "name": "__hia_aarch64_fn_0",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 0
+            },
+            "index": 3,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 3920,
+              "info": 2,
+              "name": "__hia_aarch64_fn_1",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 1156
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 3920,
+              "info": 2,
+              "name": "__hia_aarch64_fn_1",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 1156
+            },
+            "index": 4,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 716,
+              "info": 2,
+              "name": "__hia_aarch64_fn_2",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 5076
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 716,
+              "info": 2,
+              "name": "__hia_aarch64_fn_2",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 5076
+            },
+            "index": 5,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 932,
+              "info": 2,
+              "name": "__hia_aarch64_fn_3",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 5792
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 932,
+              "info": 2,
+              "name": "__hia_aarch64_fn_3",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 5792
+            },
+            "index": 6,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 1100,
+              "info": 2,
+              "name": "__hia_aarch64_fn_4",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 6724
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 1100,
+              "info": 2,
+              "name": "__hia_aarch64_fn_4",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 6724
+            },
+            "index": 7,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 928,
+              "info": 2,
+              "name": "__hia_aarch64_fn_5",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 7824
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 928,
+              "info": 2,
+              "name": "__hia_aarch64_fn_5",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 7824
+            },
+            "index": 8,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 1,
+              "bytes": 736,
+              "info": 18,
+              "name": "trnm_worker_group_signal_step_hia_v1",
+              "other": 0,
+              "section": ".text",
+              "type": 2,
+              "value": 8752
+            },
+            "before": {
+              "binding": 1,
+              "bytes": 736,
+              "info": 18,
+              "name": "f0",
+              "other": 0,
+              "section": ".text",
+              "type": 2,
+              "value": 8752
+            },
+            "index": 9,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 1,
+              "bytes": 0,
+              "info": 16,
+              "name": "abort",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "before": {
+              "binding": 1,
+              "bytes": 0,
+              "info": 16,
+              "name": "abort",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "index": 10,
+            "table": ".symtab"
+          }
+        ],
+        "allocated_sections": [
+          {
+            "alignment": 16,
+            "flags": 6,
+            "identity": {
+              "bytes": 9488,
+              "sha256": "2cf51c35bff8f344198b27b3822dbd79941b0f0262994500fcae94455a338a51"
+            },
+            "section": ".text"
+          }
+        ],
+        "before": {
+          "bytes": 10960,
+          "sha256": "637bcdc16b3128d7aaf7ed1931627f55c70bf5208ea629112c9a6bb34f5dd0db"
+        },
+        "complete_local_and_global_symbol_semantics_preserved": true,
+        "other_flags_changed": false,
+        "relocation_payloads": [
+          {
+            "entries": 21,
+            "payload": {
+              "bytes": 504,
+              "sha256": "8ae1da8b838cdb16ec4c9e69faf767fd0cc0a65e3484398e0328f1442e467319"
+            },
+            "section": ".rela.text",
+            "symbol_table": ".symtab",
+            "target": ".text"
+          }
+        ],
+        "renamed_symbol": {
+          "from": "f0",
+          "to": "trnm_worker_group_signal_step_hia_v1"
+        },
+        "section_names_and_associations_preserved": true,
+        "standard_metadata_changes": [
+          {
+            "after": 64,
+            "before": 0,
+            "field": "sh_flags",
+            "meaning": "SHF_INFO_LINK",
+            "section": ".rela.text"
+          }
+        ]
+      },
+      "public_symbol_object": {
+        "bytes": 10992,
+        "sha256": "ce0b2a2b7fda620404ebf7ad382ea9e61b23ea37d9b76aa78ebe511088e25709"
+      },
+      "public_transport_symbol": "trnm_worker_group_kill_once_v1",
+      "raw": {
+        "bytes": 10960,
+        "sha256": "637bcdc16b3128d7aaf7ed1931627f55c70bf5208ea629112c9a6bb34f5dd0db"
+      },
+      "transport": {
+        "bytes": 856,
+        "sha256": "399a042c6d27b2b143b9fdad396376f7291fcc39d69bc93e0a29c1bf7a6234d6"
+      }
+    },
+    "worker_pidfd_v1": {
+      "allocated_sections_and_relocation_payloads_unchanged": true,
+      "public_step_symbol": "trnm_worker_pidfd_step_hia_v1",
+      "public_symbol_adaptation": {
+        "after": {
+          "bytes": 10424,
+          "sha256": "9f28e266a885978ceae52ecc53cf8a78d44c69a9da679a85e916e3dd3da1eabf"
+        },
+        "all_symbols": [
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "index": 0,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 3,
+              "name": "",
+              "other": 0,
+              "section": ".text",
+              "type": 3,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 3,
+              "name": "",
+              "other": 0,
+              "section": ".text",
+              "type": 3,
+              "value": 0
+            },
+            "index": 1,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "$x",
+              "other": 0,
+              "section": ".text",
+              "type": 0,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "$x",
+              "other": 0,
+              "section": ".text",
+              "type": 0,
+              "value": 0
+            },
+            "index": 2,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 1156,
+              "info": 2,
+              "name": "__hia_aarch64_fn_0",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 1156,
+              "info": 2,
+              "name": "__hia_aarch64_fn_0",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 0
+            },
+            "index": 3,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 3356,
+              "info": 2,
+              "name": "__hia_aarch64_fn_1",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 1156
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 3356,
+              "info": 2,
+              "name": "__hia_aarch64_fn_1",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 1156
+            },
+            "index": 4,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 716,
+              "info": 2,
+              "name": "__hia_aarch64_fn_2",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 4512
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 716,
+              "info": 2,
+              "name": "__hia_aarch64_fn_2",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 4512
+            },
+            "index": 5,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 932,
+              "info": 2,
+              "name": "__hia_aarch64_fn_3",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 5228
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 932,
+              "info": 2,
+              "name": "__hia_aarch64_fn_3",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 5228
+            },
+            "index": 6,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 1100,
+              "info": 2,
+              "name": "__hia_aarch64_fn_4",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 6160
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 1100,
+              "info": 2,
+              "name": "__hia_aarch64_fn_4",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 6160
+            },
+            "index": 7,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 928,
+              "info": 2,
+              "name": "__hia_aarch64_fn_5",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 7260
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 928,
+              "info": 2,
+              "name": "__hia_aarch64_fn_5",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 7260
+            },
+            "index": 8,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 1,
+              "bytes": 736,
+              "info": 18,
+              "name": "trnm_worker_pidfd_step_hia_v1",
+              "other": 0,
+              "section": ".text",
+              "type": 2,
+              "value": 8188
+            },
+            "before": {
+              "binding": 1,
+              "bytes": 736,
+              "info": 18,
+              "name": "f0",
+              "other": 0,
+              "section": ".text",
+              "type": 2,
+              "value": 8188
+            },
+            "index": 9,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 1,
+              "bytes": 0,
+              "info": 16,
+              "name": "abort",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "before": {
+              "binding": 1,
+              "bytes": 0,
+              "info": 16,
+              "name": "abort",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "index": 10,
+            "table": ".symtab"
+          }
+        ],
+        "allocated_sections": [
+          {
+            "alignment": 16,
+            "flags": 6,
+            "identity": {
+              "bytes": 8924,
+              "sha256": "2cdbdae01f7d6745996f9b713d25b479c092f70a80f6c0871eb08313e4922548"
+            },
+            "section": ".text"
+          }
+        ],
+        "before": {
+          "bytes": 10400,
+          "sha256": "691c4f01eedca65172370d28cac4af6fbc8218c1d457047325c1f5dc7173c1f0"
+        },
+        "complete_local_and_global_symbol_semantics_preserved": true,
+        "other_flags_changed": false,
+        "relocation_payloads": [
+          {
+            "entries": 21,
+            "payload": {
+              "bytes": 504,
+              "sha256": "e260a1d669fc0c47f64c53da36a5ff27500a604003bec2ef41e72d509a05eec4"
+            },
+            "section": ".rela.text",
+            "symbol_table": ".symtab",
+            "target": ".text"
+          }
+        ],
+        "renamed_symbol": {
+          "from": "f0",
+          "to": "trnm_worker_pidfd_step_hia_v1"
+        },
+        "section_names_and_associations_preserved": true,
+        "standard_metadata_changes": [
+          {
+            "after": 64,
+            "before": 0,
+            "field": "sh_flags",
+            "meaning": "SHF_INFO_LINK",
+            "section": ".rela.text"
+          }
+        ]
+      },
+      "public_symbol_object": {
+        "bytes": 10424,
+        "sha256": "9f28e266a885978ceae52ecc53cf8a78d44c69a9da679a85e916e3dd3da1eabf"
+      },
+      "public_transport_symbol": "trnm_worker_pidfd_open_once_v1",
+      "raw": {
+        "bytes": 10400,
+        "sha256": "691c4f01eedca65172370d28cac4af6fbc8218c1d457047325c1f5dc7173c1f0"
+      },
+      "transport": {
+        "bytes": 864,
+        "sha256": "9ba600f7af1596495e77e3bb15d44de3aa60ac6afbf10046c1c7dd2fc63370eb"
+      }
+    },
+    "worker_waitid_v1": {
+      "allocated_sections_and_relocation_payloads_unchanged": true,
+      "public_step_symbol": "trnm_worker_waitid_step_hia_v1",
+      "public_symbol_adaptation": {
+        "after": {
+          "bytes": 13040,
+          "sha256": "f5ac90fd41c42fbe56ebe2d6c105502c93393b9089565e45940ba70f55eda8a1"
+        },
+        "all_symbols": [
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "index": 0,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 3,
+              "name": "",
+              "other": 0,
+              "section": ".text",
+              "type": 3,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 3,
+              "name": "",
+              "other": 0,
+              "section": ".text",
+              "type": 3,
+              "value": 0
+            },
+            "index": 1,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "$x",
+              "other": 0,
+              "section": ".text",
+              "type": 0,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "$x",
+              "other": 0,
+              "section": ".text",
+              "type": 0,
+              "value": 0
+            },
+            "index": 2,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 1156,
+              "info": 2,
+              "name": "__hia_aarch64_fn_0",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 1156,
+              "info": 2,
+              "name": "__hia_aarch64_fn_0",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 0
+            },
+            "index": 3,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 5692,
+              "info": 2,
+              "name": "__hia_aarch64_fn_1",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 1156
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 5692,
+              "info": 2,
+              "name": "__hia_aarch64_fn_1",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 1156
+            },
+            "index": 4,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 880,
+              "info": 2,
+              "name": "__hia_aarch64_fn_2",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 6848
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 880,
+              "info": 2,
+              "name": "__hia_aarch64_fn_2",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 6848
+            },
+            "index": 5,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 932,
+              "info": 2,
+              "name": "__hia_aarch64_fn_3",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 7728
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 932,
+              "info": 2,
+              "name": "__hia_aarch64_fn_3",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 7728
+            },
+            "index": 6,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 1100,
+              "info": 2,
+              "name": "__hia_aarch64_fn_4",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 8660
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 1100,
+              "info": 2,
+              "name": "__hia_aarch64_fn_4",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 8660
+            },
+            "index": 7,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 928,
+              "info": 2,
+              "name": "__hia_aarch64_fn_5",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 9760
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 928,
+              "info": 2,
+              "name": "__hia_aarch64_fn_5",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 9760
+            },
+            "index": 8,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 1,
+              "bytes": 736,
+              "info": 18,
+              "name": "trnm_worker_waitid_step_hia_v1",
+              "other": 0,
+              "section": ".text",
+              "type": 2,
+              "value": 10688
+            },
+            "before": {
+              "binding": 1,
+              "bytes": 736,
+              "info": 18,
+              "name": "f0",
+              "other": 0,
+              "section": ".text",
+              "type": 2,
+              "value": 10688
+            },
+            "index": 9,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 1,
+              "bytes": 0,
+              "info": 16,
+              "name": "abort",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "before": {
+              "binding": 1,
+              "bytes": 0,
+              "info": 16,
+              "name": "abort",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "index": 10,
+            "table": ".symtab"
+          }
+        ],
+        "allocated_sections": [
+          {
+            "alignment": 16,
+            "flags": 6,
+            "identity": {
+              "bytes": 11424,
+              "sha256": "718060b783c6ab745c6623db4fc96309dd91569fb0907ffa5894c9bd38b61b0f"
+            },
+            "section": ".text"
+          }
+        ],
+        "before": {
+          "bytes": 13016,
+          "sha256": "b09fe3584effcd1acbcf874dba481f3c3bb448e17fdc7acafbcc181d42da6cb2"
+        },
+        "complete_local_and_global_symbol_semantics_preserved": true,
+        "other_flags_changed": false,
+        "relocation_payloads": [
+          {
+            "entries": 26,
+            "payload": {
+              "bytes": 624,
+              "sha256": "2d8183b276c1b9c8c21559c9776ba9004b4f5bcaf752869cd0ab11c1324cca4b"
+            },
+            "section": ".rela.text",
+            "symbol_table": ".symtab",
+            "target": ".text"
+          }
+        ],
+        "renamed_symbol": {
+          "from": "f0",
+          "to": "trnm_worker_waitid_step_hia_v1"
+        },
+        "section_names_and_associations_preserved": true,
+        "standard_metadata_changes": [
+          {
+            "after": 64,
+            "before": 0,
+            "field": "sh_flags",
+            "meaning": "SHF_INFO_LINK",
+            "section": ".rela.text"
+          }
+        ]
+      },
+      "public_symbol_object": {
+        "bytes": 13040,
+        "sha256": "f5ac90fd41c42fbe56ebe2d6c105502c93393b9089565e45940ba70f55eda8a1"
+      },
+      "public_transport_symbol": "trnm_worker_waitid_once_v1",
+      "raw": {
+        "bytes": 13016,
+        "sha256": "b09fe3584effcd1acbcf874dba481f3c3bb448e17fdc7acafbcc181d42da6cb2"
+      },
+      "transport": {
+        "bytes": 872,
+        "sha256": "afd9abdb307dd08ef4bb3f8e060b3167b0dedab218c0be6d1cc03f1336ba4231"
+      }
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "cc",
+        "-dumpmachine"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/compiler-target.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 18,
+          "sha256": "811b17aa02eb472140fbd7c338e99ac8770181c999ed2ea78797163dfd0fbd5b"
+        },
+        "path": "/output/compiler-target.stdout"
+      },
+      "tag": "compiler-target"
+    },
+    {
+      "argv": [
+        "cc",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/compiler-version.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 231,
+          "sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc"
+        },
+        "path": "/output/compiler-version.stdout"
+      },
+      "tag": "compiler-version"
+    },
+    {
+      "argv": [
+        "objcopy",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/objcopy-version.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 288,
+          "sha256": "3df2cf516e08305a4006632067f9b836cd285f7636af259661a73e6618e0ea44"
+        },
+        "path": "/output/objcopy-version.stdout"
+      },
+      "tag": "objcopy-version"
+    },
+    {
+      "argv": [
+        "ld",
+        "--version"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/linker-version.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 281,
+          "sha256": "cfff299abc32f737f1cb856667d31ff328f3755d06d98bc093a3ed8e98d4339e"
+        },
+        "path": "/output/linker-version.stdout"
+      },
+      "tag": "linker-version"
+    },
+    {
+      "argv": [
+        "objcopy",
+        "--redefine-sym",
+        "f0=trnm_worker_waitid_step_hia_v1",
+        "/inputs/worker_waitid_v1.raw.o",
+        "/output/worker_waitid_v1.step.o"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/worker_waitid_v1-bind-public-name.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/worker_waitid_v1-bind-public-name.stdout"
+      },
+      "tag": "worker_waitid_v1-bind-public-name"
+    },
+    {
+      "argv": [
+        "cc",
+        "-c",
+        "/inputs/worker_waitid_v1.S",
+        "-o",
+        "/output/worker_waitid_v1.transport.o"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/worker_waitid_v1-build-transport.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/worker_waitid_v1-build-transport.stdout"
+      },
+      "tag": "worker_waitid_v1-build-transport"
+    },
+    {
+      "argv": [
+        "objdump",
+        "-dr",
+        "/output/worker_waitid_v1.transport.o"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/worker_waitid_v1-inspect-transport.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 364,
+          "sha256": "54f6d6bce0d62a2537d31000ac172bb8b54c20dbf16fbc2886bea026ab7450e0"
+        },
+        "path": "/output/worker_waitid_v1-inspect-transport.stdout"
+      },
+      "tag": "worker_waitid_v1-inspect-transport"
+    },
+    {
+      "argv": [
+        "objcopy",
+        "--redefine-sym",
+        "f0=trnm_worker_pidfd_step_hia_v1",
+        "/inputs/worker_pidfd_v1.raw.o",
+        "/output/worker_pidfd_v1.step.o"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/worker_pidfd_v1-bind-public-name.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/worker_pidfd_v1-bind-public-name.stdout"
+      },
+      "tag": "worker_pidfd_v1-bind-public-name"
+    },
+    {
+      "argv": [
+        "cc",
+        "-c",
+        "/inputs/worker_pidfd_v1.S",
+        "-o",
+        "/output/worker_pidfd_v1.transport.o"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/worker_pidfd_v1-build-transport.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/worker_pidfd_v1-build-transport.stdout"
+      },
+      "tag": "worker_pidfd_v1-build-transport"
+    },
+    {
+      "argv": [
+        "objdump",
+        "-dr",
+        "/output/worker_pidfd_v1.transport.o"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/worker_pidfd_v1-inspect-transport.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 313,
+          "sha256": "0a683379c858885024c9230b268ae89535e224a831cb3f68b3ba0937221da331"
+        },
+        "path": "/output/worker_pidfd_v1-inspect-transport.stdout"
+      },
+      "tag": "worker_pidfd_v1-inspect-transport"
+    },
+    {
+      "argv": [
+        "objcopy",
+        "--redefine-sym",
+        "f0=trnm_worker_group_signal_step_hia_v1",
+        "/inputs/worker_group_signal_v1.raw.o",
+        "/output/worker_group_signal_v1.step.o"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/worker_group_signal_v1-bind-public-name.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/worker_group_signal_v1-bind-public-name.stdout"
+      },
+      "tag": "worker_group_signal_v1-bind-public-name"
+    },
+    {
+      "argv": [
+        "cc",
+        "-c",
+        "/inputs/worker_group_signal_v1.S",
+        "-o",
+        "/output/worker_group_signal_v1.transport.o"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/worker_group_signal_v1-build-transport.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/worker_group_signal_v1-build-transport.stdout"
+      },
+      "tag": "worker_group_signal_v1-build-transport"
+    },
+    {
+      "argv": [
+        "objdump",
+        "-dr",
+        "/output/worker_group_signal_v1.transport.o"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/worker_group_signal_v1-inspect-transport.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 293,
+          "sha256": "6554f684c70ab5eda5b10a9302df7f060e1d6761c8fce2150d0e282f9bc5d385"
+        },
+        "path": "/output/worker_group_signal_v1-inspect-transport.stdout"
+      },
+      "tag": "worker_group_signal_v1-inspect-transport"
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wl,-z,noexecstack",
+        "-Wl,-z,relro,-z,now",
+        "-Wl,-Map,/output/link.map",
+        "/inputs/smoke.c",
+        "/output/worker_waitid_v1.step.o",
+        "/output/worker_waitid_v1.transport.o",
+        "/output/worker_pidfd_v1.step.o",
+        "/output/worker_pidfd_v1.transport.o",
+        "/output/worker_group_signal_v1.step.o",
+        "/output/worker_group_signal_v1.transport.o",
+        "-o",
+        "/output/worker-io-smoke"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/link-real-hia-and-transports.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/link-real-hia-and-transports.stdout"
+      },
+      "tag": "link-real-hia-and-transports"
+    },
+    {
+      "argv": [
+        "/output/worker-io-smoke"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/actual-owned-process-smoke.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 236,
+          "sha256": "82674c897119232534854bf95730f484a99f3f1edb4f76c44349d7f7a87903b0"
+        },
+        "path": "/output/actual-owned-process-smoke.stdout"
+      },
+      "tag": "actual-owned-process-smoke"
+    }
+  ],
+  "compiler_self_hosted": false,
+  "executable": {
+    "bytes": 72840,
+    "sha256": "ddf50251c3e803a4730cf64843db696d9254657f7ba9d4a8d6f2102a45b721fc"
+  },
+  "hia_machine_code_and_relocations_changed_by_renaming": false,
+  "hia_objects_compiled_by_this_smoke_driver": false,
+  "link_map": {
+    "bytes": 21705,
+    "sha256": "74a6c90e0daba6af36e4e9be81b5c4f29855f7492904d6e84dee5602cb3062da"
+  },
+  "native_hia_products_executed": 3,
+  "observed": {
+    "all_children_reaped": true,
+    "all_pidfds_closed": true,
+    "components": 3,
+    "created_children": 2,
+    "hia_calls": 10,
+    "own_group_signals": 1,
+    "pidfd_acquisitions": 1,
+    "pidfd_reaps": 1,
+    "status": "NATIVE_ARM64_WORKER_IO_SMOKE_PASS",
+    "wnowait_observations": 2
+  },
+  "original_full_rust_component_tests_executed": false,
+  "original_hia_sources_recompiled_on_host": true,
+  "platform": {
+    "kernel": "6.12.76-linuxkit",
+    "machine": "aarch64",
+    "system": "Linux",
+    "uid": 501
+  },
+  "research_targets": [],
+  "schema": "trnm.worker-io.direct-aarch64-native-smoke.v1",
+  "source_files": {
+    "driver.py": {
+      "bytes": 13431,
+      "sha256": "38576ee6142e657e3505790ea3e2383461d8e8abaa0babf94209d25d1c3c82b2"
+    },
+    "smoke.c": {
+      "bytes": 9024,
+      "sha256": "ac0720617bba111022a9f8dbffddaeb6826c39c74949c0ba3b4f7c827bf8eb8c"
+    },
+    "worker_group_signal_v1.S": {
+      "bytes": 398,
+      "sha256": "419134d118713a6fe06f749a92dd2cf1adf8421eb6136abdb8aa9f9fc123d2b3"
+    },
+    "worker_group_signal_v1.raw.o": {
+      "bytes": 10960,
+      "sha256": "637bcdc16b3128d7aaf7ed1931627f55c70bf5208ea629112c9a6bb34f5dd0db"
+    },
+    "worker_pidfd_v1.S": {
+      "bytes": 413,
+      "sha256": "4c0345a349ebfa8510a5cb7905e611a81cc1f9723f7b1af6b598ed1d86076b10"
+    },
+    "worker_pidfd_v1.raw.o": {
+      "bytes": 10400,
+      "sha256": "691c4f01eedca65172370d28cac4af6fbc8218c1d457047325c1f5dc7173c1f0"
+    },
+    "worker_waitid_v1.S": {
+      "bytes": 423,
+      "sha256": "9fce13cc9e210536c63caf52af86f38f7cf3564fb5223e6279a3a56905cdb86b"
+    },
+    "worker_waitid_v1.raw.o": {
+      "bytes": 13016,
+      "sha256": "b09fe3584effcd1acbcf874dba481f3c3bb448e17fdc7acafbcc181d42da6cb2"
+    }
+  },
+  "standard_symbol_renaming_used": true,
+  "status": "ACTUAL_FRESH_DIRECT_AARCH64_WORKER_IO_SMOKE_PASS",
+  "whole_chain_native": false,
+  "whole_worker_qualified": false
+}

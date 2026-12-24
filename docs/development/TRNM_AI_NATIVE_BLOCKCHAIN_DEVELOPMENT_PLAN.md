@@ -21554,3 +21554,11 @@ The original 7 rejection tests, NDS1 8,949 vectors / 128 filesystem cases / 4 AB
 Evidence and the exact producer are in [the direct AArch64 qualification](../../hia/qualification/nds1-m04-direct-aarch64-913b/README.md). The original Linux report, command outputs, raw objects, linked executables and 119 compiler/runtime dependency identities are retained. Explicit public receipt projections replace private artifact paths and retain original statuses and identities.
 
 This component execution used native Linux ARM64 in an ARM64-hosted VM. The original source-admission failure and historical x86 fixture remain identified as their original roles. Full current Node / Worker, stock cross-target build integration, hosted CI, self hosting and retirement retain their own acceptance obligations. All nine global gates remain open; retired packages remain zero.
+
+## Worker direct AArch64 syscall transport observations (913b)
+
+Four exact, actually executed Linux AArch64 adapters are now retained for waitid, pidfd acquisition, owned process-group signaling and borrowed-pipe read/fcntl. The [bounded component evidence](../../hia/qualification/worker-direct-aarch64-913b/README.md) records new direct HIA objects from fixed Hepta `62649f3b05e84ef1309837de52958ca6df8fb923`, native ARM Linux execution, all original command streams and both retained initial failures.
+
+The three process interfaces passed a controlled two-child C smoke (10 HIA calls; pidfd acquisition, WNOWAIT observation, P_PIDFD reap and own-group signal). Borrowed pipe passed its unchanged 3 Rust protocol tests with 22,456 event/budget traces and a separate real-kernel boundary run (3 pipes, 29 HIA calls, 9 reads, 9 fcntls). Raw objects, standard public-symbol adaptation, full code/call proofs, compiler dependencies and complete byte inverses are retained.
+
+The actual source context was `2d4f58eb8d7b3955b49abc4e2f4a9dfba86d4083`; the unchanged tested HIA inputs and pipe test are explicitly matched to publication parent `bf173077855644155b7fc2ce214a999cdcfb8dd3`. This is bounded component evidence. ARM Cargo producer activation, the 176/53 suites, full Worker/Node qualification, self-hosted compiler qualification and whole-chain target closure remain separate obligations. Open global gates: 9. Retired packages: 0.

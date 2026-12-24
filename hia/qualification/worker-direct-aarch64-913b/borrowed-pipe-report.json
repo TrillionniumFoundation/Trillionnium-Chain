@@ -1,0 +1,1566 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-dumpmachine"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1030270083,
+      "returncode": 0,
+      "started_monotonic_ns": 1027345375,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compiler-target.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 18,
+          "sha256": "811b17aa02eb472140fbd7c338e99ac8770181c999ed2ea78797163dfd0fbd5b"
+        },
+        "path": "/output/commands/compiler-target.stdout"
+      },
+      "tag": "compiler-target",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "--version"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1033397125,
+      "returncode": 0,
+      "started_monotonic_ns": 1030953958,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compiler-version.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 253,
+          "sha256": "5cff681ee6fa3598c2114fe54268535ad5e1a1f92f82647fc89022c8f18c3183"
+        },
+        "path": "/output/commands/compiler-version.stdout"
+      },
+      "tag": "compiler-version",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "objcopy",
+        "--version"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1039319083,
+      "returncode": 0,
+      "started_monotonic_ns": 1034023625,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/object-tool-version.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 288,
+          "sha256": "3df2cf516e08305a4006632067f9b836cd285f7636af259661a73e6618e0ea44"
+        },
+        "path": "/output/commands/object-tool-version.stdout"
+      },
+      "tag": "object-tool-version",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "ld",
+        "--version"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1045823333,
+      "returncode": 0,
+      "started_monotonic_ns": 1040011083,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/native-linker-version.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 281,
+          "sha256": "cfff299abc32f737f1cb856667d31ff328f3755d06d98bc093a3ed8e98d4339e"
+        },
+        "path": "/output/commands/native-linker-version.stdout"
+      },
+      "tag": "native-linker-version",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "rustup",
+        "which",
+        "--toolchain",
+        "1.95.0",
+        "rustc"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1084527166,
+      "returncode": 0,
+      "started_monotonic_ns": 1046591625,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/native-rustc-path.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 72,
+          "sha256": "b5a02a3eee5dc02b9b0ecef05a334b619f19d12dfc95215dd8333dd55804bbf7"
+        },
+        "path": "/output/commands/native-rustc-path.stdout"
+      },
+      "tag": "native-rustc-path",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--version"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1157814541,
+      "returncode": 0,
+      "started_monotonic_ns": 1085652958,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/native-rustc-version.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 36,
+          "sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148"
+        },
+        "path": "/output/commands/native-rustc-version.stdout"
+      },
+      "tag": "native-rustc-version",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "-vV"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1173488083,
+      "returncode": 0,
+      "started_monotonic_ns": 1159083583,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/native-rustc-verbose.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 197,
+          "sha256": "9e52f76a6e81c8cce82c76c2ee87a3c9999e56d92106b19142416460b9d2c727"
+        },
+        "path": "/output/commands/native-rustc-verbose.stdout"
+      },
+      "tag": "native-rustc-verbose",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--print",
+        "sysroot"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1193492666,
+      "returncode": 0,
+      "started_monotonic_ns": 1174301250,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/native-rust-sysroot.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 62,
+          "sha256": "7646cf159c07aa8bcc33ddf2129697809d28a385f76cf804b2190e23e79c5a9a"
+        },
+        "path": "/output/commands/native-rust-sysroot.stdout"
+      },
+      "tag": "native-rust-sysroot",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "objcopy",
+        "--redefine-sym",
+        "f0=trnm_worker_pipe_step_hia_v1",
+        "/inputs/worker_pipe_borrowed_v1.raw.o",
+        "/output/work/worker-pipe-step.o"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1196065791,
+      "returncode": 0,
+      "started_monotonic_ns": 1194272583,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/bind-public-step-name.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/bind-public-step-name.stdout"
+      },
+      "tag": "bind-public-step-name",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-fPIC",
+        "-MD",
+        "-MF",
+        "/output/work/transport.d",
+        "-c",
+        "/inputs/linux_aarch64.S",
+        "-o",
+        "/output/work/worker-pipe-transport.o"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1233679625,
+      "returncode": 0,
+      "started_monotonic_ns": 1196988416,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compile-two-syscall-transport.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compile-two-syscall-transport.stdout"
+      },
+      "tag": "compile-two-syscall-transport",
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "objdump",
+        "-dr",
+        "/output/work/worker-pipe-transport.o"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1237382666,
+      "returncode": 0,
+      "started_monotonic_ns": 1234520583,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/inspect-two-syscall-transport.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 466,
+          "sha256": "d90ef2871659b6ebb12c4dc484fedd7d4669b05201dff9aad4d52fb2a99227bb"
+        },
+        "path": "/output/commands/inspect-two-syscall-transport.stdout"
+      },
+      "tag": "inspect-two-syscall-transport",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--edition",
+        "2021",
+        "-O",
+        "-Dwarnings",
+        "--emit=link,dep-info",
+        "--test",
+        "--crate-name",
+        "borrowed_pipe_step",
+        "-C",
+        "linker=/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-C",
+        "link-arg=/output/work/worker-pipe-step.o",
+        "-C",
+        "link-arg=-Wl,-z,noexecstack",
+        "-C",
+        "link-arg=-Wl,-Map=/output/work/tests.map",
+        "/inputs/rust_worker_pipe_borrowed_step.rs",
+        "-o",
+        "/output/work/original-pipe-step-tests"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1828225000,
+      "returncode": 0,
+      "started_monotonic_ns": 1238053541,
+      "stderr": {
+        "identity": {
+          "bytes": 157,
+          "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+        },
+        "path": "/output/commands/compile-original-three-boundary-tests.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compile-original-three-boundary-tests.stdout"
+      },
+      "tag": "compile-original-three-boundary-tests",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-MD",
+        "-MF",
+        "/output/work/smoke.d",
+        "-Wl,-z,noexecstack",
+        "-Wl,-z,relro,-z,now",
+        "-Wl,-Map,/output/work/smoke.map",
+        "/inputs/smoke.c",
+        "/output/work/worker-pipe-step.o",
+        "/output/work/worker-pipe-transport.o",
+        "-o",
+        "/output/work/borrowed-pipe-native-smoke"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1954241750,
+      "returncode": 0,
+      "started_monotonic_ns": 1829138375,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compile-native-borrowed-fd-boundaries.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compile-native-borrowed-fd-boundaries.stdout"
+      },
+      "tag": "compile-native-borrowed-fd-boundaries",
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "/output/work/original-pipe-step-tests"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1972394500,
+      "returncode": 0,
+      "started_monotonic_ns": 1967359708,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/tests-plt-disassembly.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 30348,
+          "sha256": "349d79fc485215cae56f9e154c4fa96d351209536c85e5e308aa0c94e90a96b6"
+        },
+        "path": "/output/commands/tests-plt-disassembly.stdout"
+      },
+      "tag": "tests-plt-disassembly",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "/output/work/borrowed-pipe-native-smoke"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1978352292,
+      "returncode": 0,
+      "started_monotonic_ns": 1976446208,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/native-smoke-plt-disassembly.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 3154,
+          "sha256": "54a933496c07133412c977868e2a7882542c32745d422bfc816c9defa3a6da6a"
+        },
+        "path": "/output/commands/native-smoke-plt-disassembly.stdout"
+      },
+      "tag": "native-smoke-plt-disassembly",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-prog-name=cc1"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1982580625,
+      "returncode": 0,
+      "started_monotonic_ns": 1980317167,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compiler-location-cc1.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 42,
+          "sha256": "d5c654a1875f19ac386022bc2bd70fd5abfbd4763c05dd26b6d46dba33f81559"
+        },
+        "path": "/output/commands/compiler-location-cc1.stdout"
+      },
+      "tag": "compiler-location-cc1",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-prog-name=as"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1985544167,
+      "returncode": 0,
+      "started_monotonic_ns": 1983278958,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compiler-location-as.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 3,
+          "sha256": "8b97bca79750847558d488e2ea4de79903c9c71c9af27ecf1b3dff5dba2abdd9"
+        },
+        "path": "/output/commands/compiler-location-as.stdout"
+      },
+      "tag": "compiler-location-as",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-prog-name=collect2"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1988434667,
+      "returncode": 0,
+      "started_monotonic_ns": 1986284375,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compiler-location-collect2.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 47,
+          "sha256": "dde85d8b62afd12cbf5d29f705464488dc175713b8f380a8f36a62b51cf70c2a"
+        },
+        "path": "/output/commands/compiler-location-collect2.stdout"
+      },
+      "tag": "compiler-location-collect2",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-prog-name=ld"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1991182333,
+      "returncode": 0,
+      "started_monotonic_ns": 1989111708,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compiler-location-ld.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 3,
+          "sha256": "3b6cb8ae51045d062a7c7de7cc488ad8785144cfbc0a7fc9546ed52429e0d97f"
+        },
+        "path": "/output/commands/compiler-location-ld.stdout"
+      },
+      "tag": "compiler-location-ld",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=libgcc.a"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1994497375,
+      "returncode": 0,
+      "started_monotonic_ns": 1992098042,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compiler-library-libgcc-a.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 43,
+          "sha256": "81e61cf695a3d3cc114d197be50974f84befc3dcd42334c93cb295c6caf3a363"
+        },
+        "path": "/output/commands/compiler-library-libgcc-a.stdout"
+      },
+      "tag": "compiler-library-libgcc-a",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=libgcc_s.so.1"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 1997434417,
+      "returncode": 0,
+      "started_monotonic_ns": 1995153417,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compiler-library-libgcc_s-so-1.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 75,
+          "sha256": "48f8d93f255cecf8f87c38930f0fd80ac1f05eb4e435bc9e5c418515fc17dc03"
+        },
+        "path": "/output/commands/compiler-library-libgcc_s-so-1.stdout"
+      },
+      "tag": "compiler-library-libgcc_s-so-1",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=crtbeginS.o"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2000504833,
+      "returncode": 0,
+      "started_monotonic_ns": 1998093500,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compiler-library-crtbeginS-o.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 46,
+          "sha256": "e1dc4403c426872ab6318fa98b2b54ed6c67ae1ca6bce2dc1dc46f8e85ac37ec"
+        },
+        "path": "/output/commands/compiler-library-crtbeginS-o.stdout"
+      },
+      "tag": "compiler-library-crtbeginS-o",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=crtendS.o"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2003425167,
+      "returncode": 0,
+      "started_monotonic_ns": 2001223292,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compiler-library-crtendS-o.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 44,
+          "sha256": "181747a676ba577433ed343cc579dec283581b0a0311d8db08b8cf8af39b3f41"
+        },
+        "path": "/output/commands/compiler-library-crtendS-o.stdout"
+      },
+      "tag": "compiler-library-crtendS-o",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=Scrt1.o"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2006335667,
+      "returncode": 0,
+      "started_monotonic_ns": 2004293167,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compiler-library-Scrt1-o.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 69,
+          "sha256": "8f910ac7cceab95aba3981780852ec8c280bdde992b6f0a2da886e5f6bfab3ff"
+        },
+        "path": "/output/commands/compiler-library-Scrt1-o.stdout"
+      },
+      "tag": "compiler-library-Scrt1-o",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=crti.o"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2009455375,
+      "returncode": 0,
+      "started_monotonic_ns": 2007028167,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compiler-library-crti-o.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 68,
+          "sha256": "d51189896b40c57b3f01c26900f34cfc36dba9b4d9e1ecce033c9e8ac20d5598"
+        },
+        "path": "/output/commands/compiler-library-crti-o.stdout"
+      },
+      "tag": "compiler-library-crti-o",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=crtn.o"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2012425375,
+      "returncode": 0,
+      "started_monotonic_ns": 2010133417,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compiler-library-crtn-o.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 68,
+          "sha256": "691caa9b20e728a0c59c938a40bc7ad12bdbd3fbac25a027ddf223973444337c"
+        },
+        "path": "/output/commands/compiler-library-crtn-o.stdout"
+      },
+      "tag": "compiler-library-crtn-o",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=libc.so"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2015176625,
+      "returncode": 0,
+      "started_monotonic_ns": 2013134042,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compiler-library-libc-so.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 69,
+          "sha256": "1733cd2877f8f4be5533904aa44d959a102d21c60d4b7d02ffc115bcfd888d5f"
+        },
+        "path": "/output/commands/compiler-library-libc-so.stdout"
+      },
+      "tag": "compiler-library-libc-so",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=libm.so"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2018362417,
+      "returncode": 0,
+      "started_monotonic_ns": 2015962667,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/compiler-library-libm-so.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 69,
+          "sha256": "c7da89016e6bb8a7763491b5f244ddab5e22f48ad9c55a996446217f26cd63ec"
+        },
+        "path": "/output/commands/compiler-library-libm-so.stdout"
+      },
+      "tag": "compiler-library-libm-so",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/bin/aarch64-linux-gnu-as"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2030422042,
+      "returncode": 0,
+      "started_monotonic_ns": 2019984542,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/dependency-ldd-595695f1775a.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 567,
+          "sha256": "53ebc703fc694ca155641179f60abde19749ec689736118849e433f339ea2674"
+        },
+        "path": "/output/commands/dependency-ldd-595695f1775a.stdout"
+      },
+      "tag": "dependency-ldd-595695f1775a",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/bin/aarch64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2036810167,
+      "returncode": 0,
+      "started_monotonic_ns": 2031134042,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/dependency-ldd-140aab9bc5fe.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 155,
+          "sha256": "b2b9a3d17a8a1b4c8ff4ca1f9fc6273c76b3e3d3b0b80b00560744f274e61aa6"
+        },
+        "path": "/output/commands/dependency-ldd-140aab9bc5fe.stdout"
+      },
+      "tag": "dependency-ldd-140aab9bc5fe",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/bin/aarch64-linux-gnu-ld.bfd"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2042660250,
+      "returncode": 0,
+      "started_monotonic_ns": 2037528875,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/dependency-ldd-6b6136f5b78c.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 619,
+          "sha256": "c77aee72258ef91a5bba8673007bd8ac066249e506fac98871d533b01fcd2e51"
+        },
+        "path": "/output/commands/dependency-ldd-6b6136f5b78c.stdout"
+      },
+      "tag": "dependency-ldd-6b6136f5b78c",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/bin/aarch64-linux-gnu-objcopy"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2049813250,
+      "returncode": 0,
+      "started_monotonic_ns": 2043711792,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/dependency-ldd-bd534eae9dfc.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 467,
+          "sha256": "cdc2f75ae690b1a104efb86f2fb4f961faa85e1889e1e22e82a81dbf0fcec794"
+        },
+        "path": "/output/commands/dependency-ldd-bd534eae9dfc.stdout"
+      },
+      "tag": "dependency-ldd-bd534eae9dfc",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/bin/python3.13"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2055496375,
+      "returncode": 0,
+      "started_monotonic_ns": 2050584625,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/dependency-ldd-8544b3b66ceb.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 367,
+          "sha256": "cfe2acebba6992c30146f6b4386fba4b682821e67a04b3a5132f13750c930c71"
+        },
+        "path": "/output/commands/dependency-ldd-8544b3b66ceb.stdout"
+      },
+      "tag": "dependency-ldd-8544b3b66ceb",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/libexec/gcc/aarch64-linux-gnu/14/cc1"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2061802625,
+      "returncode": 0,
+      "started_monotonic_ns": 2056277667,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/dependency-ldd-48d6bbd208ed.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 659,
+          "sha256": "821e35f84b2394bd6595b50e8ebc3b8690758d56a7595fa7c6b96cb25686edd8"
+        },
+        "path": "/output/commands/dependency-ldd-48d6bbd208ed.stdout"
+      },
+      "tag": "dependency-ldd-48d6bbd208ed",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/libexec/gcc/aarch64-linux-gnu/14/collect2"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2065229000,
+      "returncode": 0,
+      "started_monotonic_ns": 2062607042,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/dependency-ldd-3830897892a6.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 155,
+          "sha256": "03029e1ed2b65a0e4a280ef483a9550bdf65eac82028a4172ae9f95b32ef2b4c"
+        },
+        "path": "/output/commands/dependency-ldd-3830897892a6.stdout"
+      },
+      "tag": "dependency-ldd-3830897892a6",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2071815417,
+      "returncode": 0,
+      "started_monotonic_ns": 2065978083,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/dependency-ldd-2297b72c9bac.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 932,
+          "sha256": "aef90e03b5cdcb35f4bebd125c726cb689fce82b28c69c86d3e4c3b549ff64c6"
+        },
+        "path": "/output/commands/dependency-ldd-2297b72c9bac.stdout"
+      },
+      "tag": "dependency-ldd-2297b72c9bac",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/output/work/original-pipe-step-tests",
+        "--list",
+        "--format",
+        "terse"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2428335209,
+      "returncode": 0,
+      "started_monotonic_ns": 2425463875,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/original-three-test-roster.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 164,
+          "sha256": "bd406bb3ef2a09994368fdffb37f6ef834b17b620cadadc60d271a6e014e09ba"
+        },
+        "path": "/output/commands/original-three-test-roster.stdout"
+      },
+      "tag": "original-three-test-roster",
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/output/work/original-pipe-step-tests",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2622086667,
+      "returncode": 0,
+      "started_monotonic_ns": 2428985667,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/original-three-boundary-tests.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 370,
+          "sha256": "d7c3edc4844d5da5acf63d327eaf5b18565870e8f774ddc4ca9c81d9caa9ab2d"
+        },
+        "path": "/output/commands/original-three-boundary-tests.stdout"
+      },
+      "tag": "original-three-boundary-tests",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/output/work/borrowed-pipe-native-smoke"
+      ],
+      "cwd": "/output",
+      "finished_monotonic_ns": 2625776167,
+      "returncode": 0,
+      "started_monotonic_ns": 2623111709,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/output/commands/actual-borrowed-pipe-boundaries.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 361,
+          "sha256": "73aefbc6e443fc5247b37671d837e03b83d0978c931cffc9bbcdbe2d973fd584"
+        },
+        "path": "/output/commands/actual-borrowed-pipe-boundaries.stdout"
+      },
+      "tag": "actual-borrowed-pipe-boundaries",
+      "timed_out": false,
+      "timeout_seconds": 30
+    }
+  ],
+  "compiler_dependencies": {
+    "identity": {
+      "bytes": 53992,
+      "sha256": "72aa7669de1b117d0d13f05db843c2192b844835bfef27ba5fe56d17277d4a28"
+    },
+    "path": "/output/compiler-dependencies.json"
+  },
+  "executables": {
+    "native_boundary": {
+      "executable": {
+        "bytes": 71984,
+        "sha256": "94d91d5ef19d031e6a41ade92d7820813f0093f42006cc57af211e97c67d924f"
+      },
+      "gnu_stack_flags": 6,
+      "load_segments": [
+        {
+          "address": 0,
+          "file_bytes": 28784,
+          "flags": 5,
+          "memory_bytes": 28784,
+          "offset": 0
+        },
+        {
+          "address": 130360,
+          "file_bytes": 752,
+          "flags": 6,
+          "memory_bytes": 776,
+          "offset": 64824
+        }
+      ],
+      "writable_executable_loads": 0
+    },
+    "original_tests": {
+      "executable": {
+        "bytes": 7049400,
+        "sha256": "3fba303682c806dce546c3265de162213c208eb6fe29a863470299b47469073a"
+      },
+      "gnu_stack_flags": 6,
+      "load_segments": [
+        {
+          "address": 0,
+          "file_bytes": 758588,
+          "flags": 5,
+          "memory_bytes": 758588,
+          "offset": 0
+        },
+        {
+          "address": 817088,
+          "file_bytes": 37400,
+          "flags": 6,
+          "memory_bytes": 37664,
+          "offset": 817088
+        }
+      ],
+      "writable_executable_loads": 0
+    }
+  },
+  "fresh_hia_compilation_in_container": false,
+  "linked_code_binding": {
+    "identity": {
+      "bytes": 17394,
+      "sha256": "3bc015e74dc173fd0b076afb2b91aa47be32d024dc46caf01cde41901ffd84d6"
+    },
+    "path": "/output/linked-code-binding.json"
+  },
+  "object": {
+    "bytes": 22200,
+    "sha256": "f148668dbf5c0146fb1f385da3cfca1f439bcc7b44a88ef066d033e4146606b4"
+  },
+  "observed": {
+    "append_budget_preserved": true,
+    "closed_pipe_fds": 6,
+    "created_children": 0,
+    "created_pipes": 3,
+    "eagain_preserved": true,
+    "eof_owner_close_remained_in_driver": true,
+    "hia_calls": 29,
+    "over_limit_bytes_consumed": true,
+    "raw_fcntls": 9,
+    "raw_reads": 9,
+    "real_ebadf_preserved": true,
+    "status": "ACTUAL_NATIVE_ARM64_BORROWED_PIPE_BOUNDARY_PASS",
+    "stdout_limit_kept_stderr_unread": true
+  },
+  "original_boundary_tests_passed": 3,
+  "original_four_rust_bridge_tests_executed": false,
+  "original_full_worker_tests_executed": false,
+  "original_hia_sources_changed": false,
+  "original_protocol_absent_case": 1,
+  "original_protocol_traces": 22456,
+  "original_rust_boundary_test_source_changed": false,
+  "original_test_roster": [
+    "all_kernel_errno_and_nonblocking_flags_are_preserved",
+    "invalid_and_short_frames_refuse_atomically",
+    "original_read_order_budget_eof_and_eight_attempts"
+  ],
+  "platform": {
+    "gid": 20,
+    "kernel": "6.12.76-linuxkit",
+    "machine": "aarch64",
+    "system": "Linux",
+    "uid": 501
+  },
+  "public_symbol_adaptation": {
+    "after": {
+      "bytes": 22224,
+      "sha256": "5729464e1bfdbbb1410fd0a1972601cfebddea41d09d20328ff6988adf2991c6"
+    },
+    "all_symbols": [
+      {
+        "after": {
+          "binding": 0,
+          "bytes": 0,
+          "info": 0,
+          "name": "",
+          "other": 0,
+          "section": "",
+          "type": 0,
+          "value": 0
+        },
+        "before": {
+          "binding": 0,
+          "bytes": 0,
+          "info": 0,
+          "name": "",
+          "other": 0,
+          "section": "",
+          "type": 0,
+          "value": 0
+        },
+        "index": 0,
+        "table": ".symtab"
+      },
+      {
+        "after": {
+          "binding": 0,
+          "bytes": 0,
+          "info": 3,
+          "name": "",
+          "other": 0,
+          "section": ".text",
+          "type": 3,
+          "value": 0
+        },
+        "before": {
+          "binding": 0,
+          "bytes": 0,
+          "info": 3,
+          "name": "",
+          "other": 0,
+          "section": ".text",
+          "type": 3,
+          "value": 0
+        },
+        "index": 1,
+        "table": ".symtab"
+      },
+      {
+        "after": {
+          "binding": 0,
+          "bytes": 0,
+          "info": 0,
+          "name": "$x",
+          "other": 0,
+          "section": ".text",
+          "type": 0,
+          "value": 0
+        },
+        "before": {
+          "binding": 0,
+          "bytes": 0,
+          "info": 0,
+          "name": "$x",
+          "other": 0,
+          "section": ".text",
+          "type": 0,
+          "value": 0
+        },
+        "index": 2,
+        "table": ".symtab"
+      },
+      {
+        "after": {
+          "binding": 0,
+          "bytes": 1156,
+          "info": 2,
+          "name": "__hia_aarch64_fn_0",
+          "other": 2,
+          "section": ".text",
+          "type": 2,
+          "value": 0
+        },
+        "before": {
+          "binding": 0,
+          "bytes": 1156,
+          "info": 2,
+          "name": "__hia_aarch64_fn_0",
+          "other": 2,
+          "section": ".text",
+          "type": 2,
+          "value": 0
+        },
+        "index": 3,
+        "table": ".symtab"
+      },
+      {
+        "after": {
+          "binding": 0,
+          "bytes": 14080,
+          "info": 2,
+          "name": "__hia_aarch64_fn_1",
+          "other": 2,
+          "section": ".text",
+          "type": 2,
+          "value": 1156
+        },
+        "before": {
+          "binding": 0,
+          "bytes": 14080,
+          "info": 2,
+          "name": "__hia_aarch64_fn_1",
+          "other": 2,
+          "section": ".text",
+          "type": 2,
+          "value": 1156
+        },
+        "index": 4,
+        "table": ".symtab"
+      },
+      {
+        "after": {
+          "binding": 0,
+          "bytes": 1084,
+          "info": 2,
+          "name": "__hia_aarch64_fn_2",
+          "other": 2,
+          "section": ".text",
+          "type": 2,
+          "value": 15236
+        },
+        "before": {
+          "binding": 0,
+          "bytes": 1084,
+          "info": 2,
+          "name": "__hia_aarch64_fn_2",
+          "other": 2,
+          "section": ".text",
+          "type": 2,
+          "value": 15236
+        },
+        "index": 5,
+        "table": ".symtab"
+      },
+      {
+        "after": {
+          "binding": 0,
+          "bytes": 1208,
+          "info": 2,
+          "name": "__hia_aarch64_fn_3",
+          "other": 2,
+          "section": ".text",
+          "type": 2,
+          "value": 16320
+        },
+        "before": {
+          "binding": 0,
+          "bytes": 1208,
+          "info": 2,
+          "name": "__hia_aarch64_fn_3",
+          "other": 2,
+          "section": ".text",
+          "type": 2,
+          "value": 16320
+        },
+        "index": 6,
+        "table": ".symtab"
+      },
+      {
+        "after": {
+          "binding": 0,
+          "bytes": 1100,
+          "info": 2,
+          "name": "__hia_aarch64_fn_4",
+          "other": 2,
+          "section": ".text",
+          "type": 2,
+          "value": 17528
+        },
+        "before": {
+          "binding": 0,
+          "bytes": 1100,
+          "info": 2,
+          "name": "__hia_aarch64_fn_4",
+          "other": 2,
+          "section": ".text",
+          "type": 2,
+          "value": 17528
+        },
+        "index": 7,
+        "table": ".symtab"
+      },
+      {
+        "after": {
+          "binding": 0,
+          "bytes": 928,
+          "info": 2,
+          "name": "__hia_aarch64_fn_5",
+          "other": 2,
+          "section": ".text",
+          "type": 2,
+          "value": 18628
+        },
+        "before": {
+          "binding": 0,
+          "bytes": 928,
+          "info": 2,
+          "name": "__hia_aarch64_fn_5",
+          "other": 2,
+          "section": ".text",
+          "type": 2,
+          "value": 18628
+        },
+        "index": 8,
+        "table": ".symtab"
+      },
+      {
+        "after": {
+          "binding": 1,
+          "bytes": 736,
+          "info": 18,
+          "name": "trnm_worker_pipe_step_hia_v1",
+          "other": 0,
+          "section": ".text",
+          "type": 2,
+          "value": 19556
+        },
+        "before": {
+          "binding": 1,
+          "bytes": 736,
+          "info": 18,
+          "name": "f0",
+          "other": 0,
+          "section": ".text",
+          "type": 2,
+          "value": 19556
+        },
+        "index": 9,
+        "table": ".symtab"
+      },
+      {
+        "after": {
+          "binding": 1,
+          "bytes": 0,
+          "info": 16,
+          "name": "abort",
+          "other": 0,
+          "section": "",
+          "type": 0,
+          "value": 0
+        },
+        "before": {
+          "binding": 1,
+          "bytes": 0,
+          "info": 16,
+          "name": "abort",
+          "other": 0,
+          "section": "",
+          "type": 0,
+          "value": 0
+        },
+        "index": 10,
+        "table": ".symtab"
+      }
+    ],
+    "allocated_sections": [
+      {
+        "alignment": 16,
+        "flags": 6,
+        "identity": {
+          "bytes": 20292,
+          "sha256": "0fea79ba2c0c19dc6fe697ac39499aa2f672f94a6781ef55aedb7ca80853b65e"
+        },
+        "section": ".text"
+      }
+    ],
+    "before": {
+      "bytes": 22200,
+      "sha256": "f148668dbf5c0146fb1f385da3cfca1f439bcc7b44a88ef066d033e4146606b4"
+    },
+    "complete_local_and_global_symbol_semantics_preserved": true,
+    "other_flags_changed": false,
+    "relocation_payloads": [
+      {
+        "entries": 39,
+        "payload": {
+          "bytes": 936,
+          "sha256": "f32437390374e9b9b66ce043bc4e13a57f25ac78daceebe1feb9c8bd429c588d"
+        },
+        "section": ".rela.text",
+        "symbol_table": ".symtab",
+        "target": ".text"
+      }
+    ],
+    "renamed_symbol": {
+      "from": "f0",
+      "to": "trnm_worker_pipe_step_hia_v1"
+    },
+    "section_names_and_associations_preserved": true,
+    "standard_metadata_changes": [
+      {
+        "after": 64,
+        "before": 0,
+        "field": "sh_flags",
+        "meaning": "SHF_INFO_LINK",
+        "section": ".rela.text"
+      }
+    ]
+  },
+  "public_symbol_object": {
+    "bytes": 22224,
+    "sha256": "5729464e1bfdbbb1410fd0a1972601cfebddea41d09d20328ff6988adf2991c6"
+  },
+  "research_targets": [],
+  "schema": "trnm.worker-pipe.direct-aarch64-native-boundary.v1",
+  "self_hosted_compiler": false,
+  "source_files": {
+    "driver.py": {
+      "bytes": 23830,
+      "sha256": "9388026edc6bcdf98c9405ca042ae562442bcd2d988cf20a14034d1a107fe932"
+    },
+    "linux_aarch64.S": {
+      "bytes": 651,
+      "sha256": "72e7ade8a3fd52aba9996840b7ce93b0a3d7c0c6a9e77b427d6949267d8df7cf"
+    },
+    "rust_worker_pipe_borrowed_step.rs": {
+      "bytes": 8460,
+      "sha256": "55e133089802aa48f5acb76241346d258be09821b468f425c7b449068a197f27"
+    },
+    "smoke.c": {
+      "bytes": 7090,
+      "sha256": "757d2a08006af2615162db6dae24f6aceeec44b2183bec1a8e05793e1f990c52"
+    },
+    "worker_pipe_borrowed_v1.raw.o": {
+      "bytes": 22200,
+      "sha256": "f148668dbf5c0146fb1f385da3cfca1f439bcc7b44a88ef066d033e4146606b4"
+    }
+  },
+  "status": "ACTUAL_FRESH_DIRECT_AARCH64_BORROWED_PIPE_BOUNDARIES_PASS",
+  "transport": {
+    "bytes": 928,
+    "sha256": "ba585ffe7c03860c22712d490198e0fa97fd2a618a6f730b6ca4352f5d6ee82f"
+  },
+  "whole_worker_qualified": false
+}
