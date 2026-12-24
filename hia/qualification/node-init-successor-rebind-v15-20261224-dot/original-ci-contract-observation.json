@@ -1,0 +1,43 @@
+{
+  "actual": {
+    "command": [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts/ci",
+      "-p",
+      "test_ci_contract.py"
+    ],
+    "current_source_parent": "dfd8865efda5812b4cb7e1f2bdc9f65bb0176a49",
+    "duration_seconds": 212.62102220579982,
+    "exit": 0,
+    "original_reported_seconds": 211.993,
+    "source_count_after": 4129,
+    "source_map_sha256": "0bc38db3eb1b83c011fde2afda7c9fb8000c4835c210117447914bf0a01adc89",
+    "stderr": {
+      "bytes": 330,
+      "sha256": "574ee9bfa617500c35182712c997e6a27dc578ee831102e78233d105fcebc14b"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "test_count": 228
+  },
+  "actual_tests": {
+    "duration_seconds": 211.993,
+    "failed": 0,
+    "passed": 228
+  },
+  "authority": "HOLD",
+  "production_activation": false,
+  "published_core_commit": "267a99d5958fe50fafc3c4c56b89c50ad65c06bd",
+  "raw_result": {
+    "bytes": 671,
+    "sha256": "74a5e71026f730e0841dbc74b2d44348cfc3ec2394f732316b40ac1ff97b19db"
+  },
+  "schema": "trnm.v15.original-current-ci-contract-observation.v1",
+  "scope": "Exact current original CI contract suite only; no full physical PQ, current selected Worker, whole Node or production qualification.",
+  "source_and_mode_readback_after_run": true
+}
