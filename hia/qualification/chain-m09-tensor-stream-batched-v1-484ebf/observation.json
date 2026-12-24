@@ -1,0 +1,201 @@
+{
+  "full64GiB_read_qualified": false,
+  "functional": {
+    "old_vs_candidate_complete_private_state": {
+      "actual_backends": [
+        "direct",
+        "selfhost"
+      ],
+      "actual_test_pass": true,
+      "actual_total_calls": 416,
+      "complete_state_bytes_per_comparison": 1247,
+      "old_candidate_byte_exact_comparisons": 208,
+      "public_updates_per_case_set": 84,
+      "segmentation_cases_per_backend": 10,
+      "wall_seconds": 49.155
+    },
+    "unchanged_original_private_layout": {
+      "actual_native_calls": 160,
+      "actual_original_good_layout_and_altered_payload_refusal_preserved": true,
+      "actual_test_pass": true,
+      "calls_per_backend": 80,
+      "wall_seconds": 156.495
+    }
+  },
+  "native_tensor_owner_qualified": false,
+  "ordinary_caller_added": false,
+  "paired_cost": {
+    "actual_candidate_speedup_over_previous_native_p50": {
+      "direct_native": 2.2278344770145733,
+      "selfhost_native": 2.3261931623661205
+    },
+    "actual_full_digest_match": true,
+    "candidate_actual_core_sha256": "f4a285fae8f1477ddca56a4fd8e6b646a1251718451ef93360a92569df7e903b",
+    "candidate_actual_native_artifact_sha256": {
+      "direct": "e94827a5a452c9affb2f547d4233b90512a6dbb8943fdc1f1f5454a9dc9d1ec9",
+      "selfhost": "c53df2e457b676198b91ddae13df89f2e7f4939227756a136980dddad866f961"
+    },
+    "header_bytes": 118,
+    "interpretation": "The bounded staging-copy/counter publication change improves actual native median cost by 2.23x/2.33x; the result remains about 39.8x/37.0x slower than its paired original Rust SHA2+asm reference. Functional parity does not satisfy performance activation.",
+    "new_current_measured_cost": {
+      "direct_native": {
+        "max_ns": 1104329955,
+        "min_ns": 890490398,
+        "p50_ns": 934609484,
+        "p50_ratio_vs_original": 39.784622220409766,
+        "p95_ns": 1104329955
+      },
+      "rust_sha2_asm": {
+        "max_ns": 30387273,
+        "min_ns": 23070744,
+        "p50_ns": 23491727,
+        "p50_ratio_vs_original": 1.0,
+        "p95_ns": 30387273
+      },
+      "selfhost_native": {
+        "max_ns": 1097729682,
+        "min_ns": 849480112,
+        "p50_ns": 868232945,
+        "p50_ratio_vs_original": 36.95909393975164,
+        "p95_ns": 1097729682
+      }
+    },
+    "old_actual_core_sha256": "6d9aac889b3f4c4bce0d7a5d11ed1a0613eca0a4e29c88a82d2056940f1aa10e",
+    "old_actual_native_artifact_sha256": {
+      "direct": "16feda5ef9f549e019a7c0418e06661a416b79d53eb748aff27e2623b1d43670",
+      "selfhost": "0749c03dbf4105e15a2a332cbf82df4a8d15a5fe979fcdddd0c4072444ae337e"
+    },
+    "old_current_measured_cost": {
+      "direct_native": {
+        "max_ns": 4018768691,
+        "min_ns": 1961700107,
+        "p50_ns": 2082155231,
+        "p50_ratio_vs_original": 88.8126662074231,
+        "p95_ns": 4018768691
+      },
+      "rust_sha2_asm": {
+        "max_ns": 30542397,
+        "min_ns": 23045869,
+        "p50_ns": 23444350,
+        "p50_ratio_vs_original": 1.0,
+        "p95_ns": 30542397
+      },
+      "selfhost_native": {
+        "max_ns": 2525272053,
+        "min_ns": 1902889262,
+        "p50_ns": 2019677540,
+        "p50_ratio_vs_original": 86.14773026336836,
+        "p95_ns": 2525272053
+      }
+    },
+    "original_rust_benchmark_binary_sha256": "38ea0571ababa248bf8a08ae92df825395ba72e6fcb783f4e3217ca7bf27ccb6",
+    "original_rust_benchmark_source_sha256": "849f04552d5b3df192719b5106882d937edd985a00f1d13724f762f2ba32acfe",
+    "projected_dependency_lock_sha256": "ecf8d0fa7038133cdf2df9aa6c069126b9303d1e54975c495661f8ea50bab9b5",
+    "public_synthetic_payload": {
+      "bytes": 4194446,
+      "sha256": "217ab45e36e594f62be37b105972cc2ea0c8f29646eed637f23efafaaf022ed6"
+    },
+    "repetitions_per_arm": 15,
+    "same_one_cpu_affinity": true,
+    "same_original_rust_binary_and_dependency_graph": true,
+    "updates": 67
+  },
+  "performance_acceptance": false,
+  "production_activation": false,
+  "published_source_parent": "484ebfcd1767c15a9bea4c03603d589003f7e8c9",
+  "retained_observation_identities": {
+    "full_paired_result_identity": {
+      "bytes": 10461,
+      "sha256": "16b40a7c0448e54563c702be09a39d42e8a7cfe62324177b6849818180153fca"
+    },
+    "new_actual_paired_stdout_identity": {
+      "bytes": 3106,
+      "sha256": "af3def061af334e759460bb059df872f1a5399d30a52d499e0b9a9f5288b76fb"
+    },
+    "old_actual_paired_stdout_identity": {
+      "bytes": 2449,
+      "sha256": "877264169eb511fb0e47d5d367ae152c53182f3a001b0a668e505b194aadf128"
+    },
+    "original_private_layout_stderr_identity": {
+      "bytes": 300,
+      "sha256": "a0e0816174df0fa2a6363e1d52231d9830c2c94b7fc4c2f6e688a29cc3dd178c"
+    },
+    "prepare_identity": {
+      "bytes": 569647,
+      "sha256": "fe58d4627db8ea4a56fe58a933b45cfc4f6bd1c3b04095dfdabc424f3d05a88c"
+    },
+    "state_parity_receipt_identity": {
+      "bytes": 328,
+      "sha256": "b38cd77bb52b9192e75f69d73b391d173066ff072e3695177d91a8c02418b175"
+    },
+    "state_parity_stderr_identity": {
+      "bytes": 323,
+      "sha256": "3fa8c79355e8a4d0a5b81a64ef0358a4fa47f147c565efa635ce5b347b4d7b31"
+    }
+  },
+  "retirement_accepted": false,
+  "schema": "trnm.hia.m09.tensor-stream-batched-staging-qualification.v1",
+  "selected_default_activation": false,
+  "source_scope": {
+    "all_source_before_after_exact": true,
+    "base_components_unchanged": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "candidate_new_files": {
+      "hia/src/data_availability/cell_tensor_stream_readback_batched_v1.hepta": {
+        "bytes": 117080,
+        "sha256": "aaa61590b4a2265c89b17a641c1c2816cdeddb8b722518eed99a5453c5c9c5c7"
+      },
+      "hia/tests/benchmark_da_cell_tensor_stream_batched_v1.py": {
+        "bytes": 4413,
+        "sha256": "06a008d3d8f1e1fd7bf9e853b50a4d5ceb458ba36fbcb1ae93aa1be1917664c0"
+      },
+      "hia/tests/fixtures/cell_tensor_stream_readback_batched_v1_tail.hepta.txt": {
+        "bytes": 4383,
+        "sha256": "4ef5489c33259a93d376ab725c79d840f521fde24245fda428c489c58853c5ef"
+      },
+      "hia/tests/tensor_stream_readback_batched_v1.py": {
+        "bytes": 2684,
+        "sha256": "319c8fcfe9bb4f45a36970f514e4adbefe9a25de702e9f93d3ee625b6bfe0c2e"
+      },
+      "hia/tests/test_da_cell_tensor_stream_readback_batched_v1.py": {
+        "bytes": 7831,
+        "sha256": "60d02bd9917ffc6da2d64870a85df5e98150427c47b5ec6500990b436294ec24"
+      }
+    },
+    "candidate_staging_tail": {
+      "bytes": 4383,
+      "sha256": "4ef5489c33259a93d376ab725c79d840f521fde24245fda428c489c58853c5ef"
+    },
+    "committed_original_copy_scope": 2148,
+    "copied_input_count": 2988,
+    "materialized_unchanged_original_blobs": 35,
+    "retained_original_source": {
+      "bytes": 113556,
+      "sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6"
+    },
+    "retained_original_staging_tail": {
+      "bytes": 867,
+      "sha256": "83c9235269b8d887942ee9e537f8c1998b04ced5b995e69f15ed886bc6b1242d"
+    },
+    "shared_sha_source_unchanged": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "workspace_lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    }
+  },
+  "status": "STANDALONE_FUNCTIONAL_PASS_PERFORMANCE_HOLD",
+  "transformation": {
+    "all_existing_refusal_assertions_retained": true,
+    "all_previous_source_and_base_registry_retained": true,
+    "counter_case": "Within the already checked update extent, copy at most the remaining staging-block space. Publish the same total; before the unchanged compression publish pending=63 to reproduce the original final-byte entry state, then publish pending=0. Partial final chunks publish the same pending value. No subsequent owner/time/I/O behavior is selected.",
+    "only_staging_loop_replaced_after_original_preflight": true,
+    "original_complete_entry_preflight_initialization_finalization_and_compression_unchanged": true,
+    "original_feed_helper_retained": true
+  },
+  "whole_chain_native": false
+}

@@ -1,0 +1,58 @@
+block b16(v111:readbuf,v112:u64,v113:u64,v114:mutbuf,b16_limit:u64)
+  batch_total_at:u64 = const() {"value":1088}
+  batch_pending_at:u64 = const() {"value":1096}
+  batch_initial_total:u64 = call(v114,batch_total_at) {"function":"tr_get"}
+  batch_initial_pending:u64 = call(v114,batch_pending_at) {"function":"tr_get"}
+  batch_zero:u64 = const() {"value":0}
+  jump batch_next(v111,v112,v113,v114,batch_zero,batch_initial_total,batch_initial_pending)
+block batch_next(next_input:readbuf,next_start:u64,next_length:u64,next_state:mutbuf,next_done:u64,next_total:u64,next_pending:u64)
+  batch_more:bool = compare.lt(next_done,next_length)
+  branch batch_more batch_extent(next_input,next_start,next_length,next_state,next_done,next_total,next_pending) batch_success()
+block batch_extent(ext_input:readbuf,ext_start:u64,ext_length:u64,ext_state:mutbuf,ext_done:u64,ext_total:u64,ext_pending:u64)
+  ext_block:u64 = const() {"value":64}
+  ext_left:u64 = int.sub.wrap(ext_length,ext_done)
+  ext_room:u64 = int.sub.wrap(ext_block,ext_pending)
+  ext_smaller:bool = compare.lt(ext_left,ext_room)
+  ext_take:u64 = select(ext_smaller,ext_left,ext_room)
+  ext_read_at:u64 = int.add.wrap(ext_start,ext_done)
+  ext_base:u64 = const() {"value":1104}
+  ext_write_at:u64 = int.add.wrap(ext_base,ext_pending)
+  ext_zero:u64 = const() {"value":0}
+  jump batch_copy(ext_input,ext_start,ext_length,ext_state,ext_done,ext_total,ext_pending,ext_take,ext_read_at,ext_write_at,ext_zero)
+block batch_copy(cp_input:readbuf,cp_start:u64,cp_length:u64,cp_state:mutbuf,cp_done:u64,cp_total:u64,cp_pending:u64,cp_take:u64,cp_read_at:u64,cp_write_at:u64,cp_index:u64)
+  cp_more:bool = compare.lt(cp_index,cp_take)
+  branch cp_more batch_byte(cp_input,cp_start,cp_length,cp_state,cp_done,cp_total,cp_pending,cp_take,cp_read_at,cp_write_at,cp_index) batch_publish(cp_input,cp_start,cp_length,cp_state,cp_done,cp_total,cp_pending,cp_take)
+block batch_byte(byte_input:readbuf,byte_start:u64,byte_length:u64,byte_state:mutbuf,byte_done:u64,byte_total:u64,byte_pending:u64,byte_take:u64,byte_read_at:u64,byte_write_at:u64,byte_index:u64)
+  byte_source64:u64 = int.add.wrap(byte_read_at,byte_index)
+  byte_dest64:u64 = int.add.wrap(byte_write_at,byte_index)
+  byte_source:usize = int.cast(byte_source64) {"mode":"wrap"}
+  byte_dest:usize = int.cast(byte_dest64) {"mode":"wrap"}
+  byte_value:u8 = buffer.load(byte_input,byte_source)
+  _ = buffer.store(byte_state,byte_dest,byte_value)
+  byte_one:u64 = const() {"value":1}
+  byte_next:u64 = int.add.wrap(byte_index,byte_one)
+  jump batch_copy(byte_input,byte_start,byte_length,byte_state,byte_done,byte_total,byte_pending,byte_take,byte_read_at,byte_write_at,byte_next)
+block batch_publish(pub_input:readbuf,pub_start:u64,pub_length:u64,pub_state:mutbuf,pub_done:u64,pub_total:u64,pub_pending:u64,pub_take:u64)
+  pub_new_total:u64 = int.add.wrap(pub_total,pub_take)
+  pub_new_done:u64 = int.add.wrap(pub_done,pub_take)
+  pub_new_pending:u64 = int.add.wrap(pub_pending,pub_take)
+  pub_total_at:u64 = const() {"value":1088}
+  pub_total_written:u64 = call(pub_state,pub_total_at,pub_new_total) {"function":"tr_put"}
+  pub_block:u64 = const() {"value":64}
+  pub_full:bool = compare.eq(pub_new_pending,pub_block)
+  branch pub_full batch_compress(pub_input,pub_start,pub_length,pub_state,pub_new_done,pub_new_total) batch_record(pub_input,pub_start,pub_length,pub_state,pub_new_done,pub_new_total,pub_new_pending)
+block batch_compress(comp_input:readbuf,comp_start:u64,comp_length:u64,comp_state:mutbuf,comp_done:u64,comp_total:u64)
+  comp_pending_at:u64 = const() {"value":1096}
+  comp_previous:u64 = const() {"value":63}
+  comp_pending_written:u64 = call(comp_state,comp_pending_at,comp_previous) {"function":"tr_put"}
+  comp_original:u64 = call(comp_state) {"function":"tr_sha_compress"}
+  comp_zero:u64 = const() {"value":0}
+  jump batch_record(comp_input,comp_start,comp_length,comp_state,comp_done,comp_total,comp_zero)
+block batch_record(rec_input:readbuf,rec_start:u64,rec_length:u64,rec_state:mutbuf,rec_done:u64,rec_total:u64,rec_pending:u64)
+  rec_pending_at:u64 = const() {"value":1096}
+  rec_pending_written:u64 = call(rec_state,rec_pending_at,rec_pending) {"function":"tr_put"}
+  jump batch_next(rec_input,rec_start,rec_length,rec_state,rec_done,rec_total,rec_pending)
+block batch_success()
+  batch_success_code:u64 = const() {"value":0}
+  ret(batch_success_code)
+end
