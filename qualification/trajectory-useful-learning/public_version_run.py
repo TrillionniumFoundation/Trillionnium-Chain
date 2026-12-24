@@ -15,7 +15,14 @@ PLAN = "7093644cff3f13ba248d4d72f93cec6d03861f2d"
 PROTOCOL = "9dce2c920b1bbe7ce1656182639d3bbf075d622dff4ee00937adeae61778b2d6"
 FORMAL = ("contract_wire","llm_adapter_contract","model_acceptance","model_consumer_context",
           "model_window_history","strict_signature","test_llm_adapter_contract",
-          "test_model_acceptance","test_model_consumer_context","test_model_window_history")
+          "test_model_acceptance","test_model_consumer_context","test_model_window_history",
+          "model_generation_sequence","test_model_generation_sequence_context",
+          "test_model_generation_sequence_parent")
+READ_ONLY = ("trillionnium/crates/trnm-pon-node/Cargo.toml",
+             "trillionnium/crates/trnm-pon-node/src/cell_native_v1.rs",
+             "trillionnium/crates/trnm-pon-node/src/release_owner/consumer.rs",
+             "trillionnium/crates/trnm-data-availability/src/cell/adoption_boundary.rs",
+             "scripts/cell_learning_iteration_join.py")
 FILES = ("public_version.py","public_version_probe.rs","public_version_run.py",
          "public_version_history.py","public_version_build.py","public_consumer_build.py")
 
@@ -34,6 +41,7 @@ def pins():
     items = {name:digest(HERE/name) for name in FILES}
     formal = {name+".py":digest(CHAIN/"formal/pon-nakamoto-v1"/(name+".py")) for name in FORMAL}
     return dict(plan=PLAN,protocol=PROTOCOL,fixtures=HASHES,files=items,formal=formal,
+                source_review={n:sha256(git_bytes(CHAIN,'HEAD',n)).hexdigest() for n in READ_ONLY},
                 native=check.NATIVE,history=check.HISTORY,mapping=check.FIXED_MAP)
 
 

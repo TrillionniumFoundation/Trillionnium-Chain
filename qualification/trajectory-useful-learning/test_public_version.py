@@ -38,13 +38,31 @@ class VersionTests(unittest.TestCase):
         h = self.history
         self.assertEqual(h["verified_rows"],3)
         self.assertTrue(h["coherent_alternate_label_passed_without_plan"])
-        self.assertEqual(h["rejected"]["coherent_alternate_label"],"candidate_binding")
-        self.assertEqual(h["rejected"]["alternate_plan_and_label"],"plan_identity")
+        self.assertEqual(h["rejected"]["coherent_alternate_label"],"GENERATION_SEQUENCE_CANDIDATE_BINDING")
+        self.assertEqual(h["rejected"]["alternate_plan_and_label"],"GENERATION_SEQUENCE_PLAN_BINDING")
         self.assertEqual(h["retained_previous_despite_improvement"],["safety_hold","consent_withdrawn"])
-        self.assertEqual(len(h["rejected"]),12)
+        self.assertEqual(len(h["rejected"]),14)
         self.assertEqual(h["rejected"],self.report["history"]["rejected"])
         self.assertEqual(list(map(v.pin,h["generations"])),v.FIXTURE["ordered_reports"])
         self.assertFalse(any(h[k] for k in ("actual_installation","benefit","reward","production")))
+
+    def test_preexisting_generation_and_release_owners(self):
+        h = self.history
+        self.assertEqual(h["sequence_schema"],"pon-model-context-bound-generation-sequence-v2")
+        self.assertEqual(h["rejected"]["wrong_initial"],"GENERATION_SEQUENCE_INITIAL_MODEL")
+        self.assertEqual(h["rejected"]["context_only_fixture_as_parent"],
+                         "GENERATION_SEQUENCE_PARENT_CONTROL_BINDING")
+        retained = h["separate_parent_fixture"]
+        self.assertEqual(retained["schema"],"pon-model-parent-bound-generation-sequence-v3")
+        self.assertTrue(retained["retained_predecessor_evaluated"])
+        self.assertEqual(retained["path"],["adopted","no_update","adopted"])
+        review = h["release_control"]
+        self.assertEqual(review,self.report["history"]["release_control"])
+        self.assertTrue(review["common_v3_parent_result"])
+        self.assertEqual(review["qualification"],"HOLD_NO_GO")
+        self.assertEqual(review["statuses"],dict(complete="MATERIAL_REVIEW_COMPLETE",
+                                                missing="UNRESOLVED",same_operator="CONFLICT"))
+        self.assertFalse(any(review[k] for k in ("external_use","operator_association","production")))
 
     def test_declared_relationship_and_missing_evidence(self):
         wrong = deepcopy(v.FIXTURE)

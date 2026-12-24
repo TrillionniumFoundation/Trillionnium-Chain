@@ -126,24 +126,67 @@
     "production": false,
     "rejected": {
       "adopted_model": "CONSUMER_BENEFIT_MODEL_BINDING",
-      "alternate_plan_and_label": "plan_identity",
+      "alternate_plan_and_label": "GENERATION_SEQUENCE_PLAN_BINDING",
       "candidate_model": "CONSUMER_BENEFIT_MODEL_BINDING",
-      "coherent_alternate_label": "candidate_binding",
+      "coherent_alternate_label": "GENERATION_SEQUENCE_CANDIDATE_BINDING",
+      "context_only_fixture_as_parent": "GENERATION_SEQUENCE_PARENT_CONTROL_BINDING",
       "immediate_use": "CONSUMER_BENEFIT_FUTURE_USE",
-      "late_first_use": "CONSUMER_CONTEXT_CAUSAL_ORDER",
-      "missing_plan": "plan_count",
+      "late_first_use": "GENERATION_SEQUENCE_PREDECESSOR_USE",
+      "missing_plan": "GENERATION_SEQUENCE_PLAN_COUNT",
       "other_assessment": "CONSUMER_CONTEXT_BINDING",
       "predecessor_chain": "PROSPECTIVE_PREDECESSOR",
       "predecessor_model": "CONSUMER_BENEFIT_MODEL_BINDING",
       "reordered_context": "CONSUMER_CONTEXT_BINDING",
-      "repeated_plan": "plan_identity"
+      "repeated_plan": "GENERATION_SEQUENCE_PLAN_BINDING",
+      "wrong_initial": "GENERATION_SEQUENCE_INITIAL_MODEL"
+    },
+    "release_control": {
+      "common_v3_parent_result": true,
+      "external_use": false,
+      "missing": [
+        "independent-control review",
+        "actual predecessor installation",
+        "authorized untouched future tasks",
+        "real neural training and service use",
+        "original learning actor-to-control binding"
+      ],
+      "operator_association": false,
+      "production": false,
+      "qualification": "HOLD_NO_GO",
+      "release_sources": {
+        "campaign_gate.py": "2231848ed5cba91845950787695819b8089b47bda6c56c4492bf8fbcdc9ed3bd",
+        "control_separation.py": "27f7f5a71612d657a9eafd7fd922fbf0d4af286ff3a5c2948c475b049cf4f386",
+        "protocol.py": "f91a5e61ce796217a7ea862cfcc8ceb0369a5512280b113b21175fd65618f961",
+        "test_control_separation.py": "2636bb1895996ed7769563afd888bf434479b00acbabe7e3503504d288bc5abe",
+        "test_learning_control_join.py": "bea663ab6f379842566f03efd9a4b1c93e2ba2da4443caf8bc74950081116727"
+      },
+      "statuses": {
+        "complete": "MATERIAL_REVIEW_COMPLETE",
+        "missing": "UNRESOLVED",
+        "same_operator": "CONFLICT"
+      }
     },
     "retained_previous_despite_improvement": [
       "safety_hold",
       "consent_withdrawn"
     ],
     "reward": false,
-    "schema": "synthetic-consumer-history-check-v1",
+    "schema": "synthetic-consumer-history-check-v2",
+    "separate_parent_fixture": {
+      "installed": false,
+      "path": [
+        "adopted",
+        "no_update",
+        "adopted"
+      ],
+      "production": false,
+      "reference": "8a8300f61310c367f4636c510bf8f6ab088e3e163d5572212505aec46bd2967d",
+      "retained_predecessor_evaluated": true,
+      "reward": false,
+      "schema": "pon-model-parent-bound-generation-sequence-v3"
+    },
+    "sequence": "910577e7bb93af02347a4646de170edb073ff8706c0d63a394f68f1eeb74b2a6",
+    "sequence_schema": "pon-model-context-bound-generation-sequence-v2",
     "verified_rows": 3
   },
   "labels": {
@@ -191,11 +234,11 @@
   "pins": {
     "files": {
       "public_consumer_build.py": "851c89baf7c92468fae90f912f2c922496ab17108538d01ea4ada82d71abc662",
-      "public_version.py": "33bbafa2a1f3a84864acdf474cdb32f319c233375a592e6d2fab0bdebdacb833",
+      "public_version.py": "673fe4951c733d762825646eaece4d989fb9890155448986227862a1f5183176",
       "public_version_build.py": "8f3281cec103ad7d4e3c0728298830a2e846dfd503f7657192f89ab64a528baf",
-      "public_version_history.py": "38bcab224ce20f15f78f575d7a021644415976ad7402509adbaf6a232cb0ea2e",
+      "public_version_history.py": "2a676edd5f920fe5818861b23fdf6eae0fca20d2633a3cb7ccb41788568e746d",
       "public_version_probe.rs": "af338945ac673d09f44844c57a73f99c1bdfac2701e0dd11a11a21d9c9097106",
-      "public_version_run.py": "0b080fd47cf5d3d35967e800a772ebe51371a4b8fb7bfc0d6ccd9226000308d7"
+      "public_version_run.py": "3ad40369c0d11664a019eb971b4396d438b7b3921e4c66d9bfd779d22d1097b9"
     },
     "fixtures": {
       "formal/pon-nakamoto-v1/vectors/cell-complete-version-v1.json": "12be018a805506efc4f8dc9ba47186f7c95a67565e29d1f611429d6b199e0bc1",
@@ -209,18 +252,28 @@
       "llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
       "model_acceptance.py": "41a6bd3664c89c31bb49d64c3db8d93ea36968a25321f6bf01db385a4bc1c09e",
       "model_consumer_context.py": "f672afc9146dca5d193e2477a3dbf7a810097f0cf90e035403706b2acc1cd0dc",
+      "model_generation_sequence.py": "4856def24098bb5f5145441412e3b7e12bbac875371ce8a6d880f48bcdb43247",
       "model_window_history.py": "9e0c97757bd9dce37b38b8a77029b7e4833c7343ca3861779baf73553e538632",
       "strict_signature.py": "73bc57699d1104d568130d565a090a555bfb13e9c70748cc77a84f3594e2a49e",
       "test_llm_adapter_contract.py": "a1e9ca018f5e37b4e2e94d6ea2861f25bcc0304be17e47df1776597c97320219",
       "test_model_acceptance.py": "0f98adcbf51f61275b111402bef009c0147aeed28b60fae9b6c45701be03a368",
       "test_model_consumer_context.py": "a2364c34b6fa20358656d6be2f7a34501ec7e39012a1263413125d9c6d862259",
+      "test_model_generation_sequence_context.py": "5d2af8af8c90ba3719dc231ffebd8eb46f3d0a103e6134a8429c8e31038e2be4",
+      "test_model_generation_sequence_parent.py": "d4fecc04584df77afecd0155082ecdd717b6a7591799f2b8d29c85c7742856aa",
       "test_model_window_history.py": "a5521ba916a5f82c5be4753dc64c5e1fd580947742430c80b0d61a97ed040a06"
     },
-    "history": "2a2910a376822737b8cdb5c6f73a94df6e4aed1ceebe1819b0bd4ab75d69249f",
+    "history": "54590ee2cddec8b177c23707817dfc4041d707677accdc360a7cd65c4b1eb076",
     "mapping": "175bc8c490bca4db2a4ecadec421069073a49d7dab0bb0736402a761747fc1ad",
     "native": "938133d279edfbb22b5a36caa3b3e033f1ead3487350579d52d8533b30c6bba6",
     "plan": "7093644cff3f13ba248d4d72f93cec6d03861f2d",
-    "protocol": "9dce2c920b1bbe7ce1656182639d3bbf075d622dff4ee00937adeae61778b2d6"
+    "protocol": "9dce2c920b1bbe7ce1656182639d3bbf075d622dff4ee00937adeae61778b2d6",
+    "source_review": {
+      "scripts/cell_learning_iteration_join.py": "dae48842510ff454b7a8bcdef71576ec7e6d0d6d22e31cb819ea300fa608e230",
+      "trillionnium/crates/trnm-data-availability/src/cell/adoption_boundary.rs": "0d874b199487eccb71d6a5ed9504614410668c2d698c268da0881d744fb6e4e6",
+      "trillionnium/crates/trnm-pon-node/Cargo.toml": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012",
+      "trillionnium/crates/trnm-pon-node/src/cell_native_v1.rs": "d807c924d7e9657d4126d9092d32585427fccba8144133066deb3ea7db54fe26",
+      "trillionnium/crates/trnm-pon-node/src/release_owner/consumer.rs": "03a9ec5e9e88e5e8647a3cccd933b29e3cc46a378bcb0cffe4110890d068a020"
+    }
   },
   "production": false,
   "reward": false,

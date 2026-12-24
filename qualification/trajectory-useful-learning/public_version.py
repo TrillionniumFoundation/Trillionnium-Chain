@@ -7,7 +7,7 @@ import json
 # Regression identifiers for independent repository fixtures, pinned after observing them.
 # This artificial pairing cannot establish that the three artifacts describe the same model.
 NATIVE = "938133d279edfbb22b5a36caa3b3e033f1ead3487350579d52d8533b30c6bba6"
-HISTORY = "2a2910a376822737b8cdb5c6f73a94df6e4aed1ceebe1819b0bd4ab75d69249f"
+HISTORY = "54590ee2cddec8b177c23707817dfc4041d707677accdc360a7cd65c4b1eb076"
 FIXED_MAP = "175bc8c490bca4db2a4ecadec421069073a49d7dab0bb0736402a761747fc1ad"
 FIXTURE = dict(
     schema="synthetic-window-correspondence-v1",
