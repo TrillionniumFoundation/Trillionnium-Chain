@@ -63,6 +63,76 @@ def migration_inventory(root=ROOT):
     return inventory
 
 
+# The retained initialization qualification explicitly registers these exact
+# ordinary Rust/C boundary witnesses as test callers. This finite owner/path
+# authority is not a native-source exception and does not admit arbitrary
+# files outside hia/. Every prior witness must remain registered.
+_NODE_TEST_PREFIX = "trillionnium/crates/trnm-sqlite-io-boundary/"
+_NODE_TEST_WITNESSES = {
+    "platform/sqlite-node-init-marker-encode": frozenset({
+        _NODE_TEST_PREFIX + "src/node_init_marker_validation.rs",
+        _NODE_TEST_PREFIX + "unix_layout_witness.c",
+        _NODE_TEST_PREFIX + "src/node_init_path_validation.rs",
+        _NODE_TEST_PREFIX + "src/node_init_guard_validation.rs",
+        _NODE_TEST_PREFIX + "src/node_init_schema_validation.rs",
+    }),
+    "platform/node-init-io-v1": frozenset({
+        _NODE_TEST_PREFIX + "src/node_init_marker_validation.rs",
+        _NODE_TEST_PREFIX + "unix_layout_witness.c",
+        _NODE_TEST_PREFIX + "src/node_init_path_validation.rs",
+        _NODE_TEST_PREFIX + "src/node_init_guard_validation.rs",
+        _NODE_TEST_PREFIX + "src/node_init_schema_validation.rs",
+    }),
+    "platform/node-init-cleanup-v1": frozenset({
+        _NODE_TEST_PREFIX + "src/node_init_marker_validation.rs",
+        _NODE_TEST_PREFIX + "unix_layout_witness.c",
+        _NODE_TEST_PREFIX + "src/node_init_path_validation.rs",
+        _NODE_TEST_PREFIX + "src/node_init_guard_validation.rs",
+        _NODE_TEST_PREFIX + "src/node_init_schema_validation.rs",
+    }),
+    "platform/node-init-marker-validation-v1": frozenset({
+        _NODE_TEST_PREFIX + "src/node_init_marker_validation.rs",
+        _NODE_TEST_PREFIX + "unix_layout_witness.c",
+        _NODE_TEST_PREFIX + "src/node_init_path_validation.rs",
+        _NODE_TEST_PREFIX + "src/node_init_guard_validation.rs",
+        _NODE_TEST_PREFIX + "src/node_init_schema_validation.rs",
+    }),
+    "platform/node-init-path-validation-v1": frozenset({
+        _NODE_TEST_PREFIX + "src/node_init_path_validation.rs",
+        _NODE_TEST_PREFIX + "src/node_init_guard_validation.rs",
+        _NODE_TEST_PREFIX + "src/node_init_schema_validation.rs",
+    }),
+    "platform/node-init-guards-v1": frozenset({
+        _NODE_TEST_PREFIX + "src/node_init_guard_validation.rs",
+        _NODE_TEST_PREFIX + "src/node_init_schema_validation.rs",
+    }),
+    "platform/node-init-schema-v1": frozenset({
+        _NODE_TEST_PREFIX + "src/node_init_schema_validation.rs",
+    }),
+}
+
+
+def external_test_witnesses(records):
+    """Validate exact pre-existing Node boundary caller authorities, not native sources."""
+    present = {row["id"] for row in records}
+    expected = {(owner, path) for owner, paths in _NODE_TEST_WITNESSES.items()
+                if owner in present for path in paths}
+    observed = set()
+    for row in records:
+        for name in row["tests"]:
+            if not isinstance(name, str):
+                raise ValueError("Invalid migration test path")
+            if name.startswith("hia/"):
+                continue
+            pair = (row["id"], name)
+            if pair not in expected:
+                raise ValueError("Unregistered external migration test witness: " + name)
+            observed.add(pair)
+    if observed != expected:
+        raise ValueError("Retained Node test witness roster differs")
+    return frozenset(path for _, path in observed)
+
+
 def source_inventory(inventory, root=ROOT):
     """Account for kernels, runtime owners and their native qualification callers."""
     components = inventory["components"]
@@ -92,13 +162,16 @@ def source_inventory(inventory, root=ROOT):
         declared.extend(row["sources"])
     if set(tests) & {name for name in declared if isinstance(name, str)}:
         raise ValueError("A native source cannot substitute for a migration test caller")
+    if any(not isinstance(name, str) or not name.startswith("hia/") for name in declared):
+        raise ValueError("Escaping native source path")
+    external_witness_paths = external_test_witnesses(records)
     references = declared + tests
     for name in references:
         if not isinstance(name, str):
             raise ValueError("Invalid migration source/test path")
         relative = Path(name)
         if (relative.is_absolute() or ".." in relative.parts or relative.as_posix() != name
-                or not name.startswith("hia/")):
+                or (not name.startswith("hia/") and name not in external_witness_paths)):
             raise ValueError("Escaping migration source/test path")
         current = root
         for part in relative.parts:

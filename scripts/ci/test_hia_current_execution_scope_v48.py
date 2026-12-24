@@ -92,6 +92,65 @@ class ActualSourceScope(unittest.TestCase):
         with self.assertRaises(ValueError):
             scope.admit(previous.declared_scope())
 
+    def test_current_node_and_registry_authority_extends_but_does_not_relabel_v48(self):
+        historical = scope.document()
+        current = scope.declared_scope()
+        transition = current["current_source_transition"]
+        self.assertIs(transition["historical_execution_qualifies_current"], False)
+        self.assertEqual(transition["historical_authority_sha256"], scope.DOCUMENT_SHA256)
+        updates = transition["updates"]
+        self.assertEqual(set(updates), {"cargo_authority_sha256", "source_sha256"})
+        self.assertEqual(set(updates["cargo_authority_sha256"]),
+                         {"trillionnium/crates/trnm-pon-node/Cargo.toml"})
+        self.assertEqual(set(updates["source_sha256"]), {"hia/components.json"})
+        for group, rows in updates.items():
+            self.assertEqual(set(current[group]), set(historical[group]))
+            self.assertEqual({name for name in historical[group]
+                              if historical[group][name] != current[group][name]}, set(rows))
+            for name, row in rows.items():
+                self.assertEqual(row["previous"], historical[group][name])
+                self.assertEqual(row["current"], current[group][name])
+                self.assertEqual(row["current"], scope.identity(scope.ordinary(scope.ROOT, name)))
+        # An old V48 scope lacking this transition cannot qualify today's source.
+        old_scope = copy.deepcopy(current)
+        del old_scope["current_source_transition"]
+        for group in updates:
+            old_scope[group] = historical[group]
+        with self.assertRaises(ValueError):
+            scope.admit(old_scope)
+        for changed in (False, None, {}, {"historical_execution_qualifies_current": True}):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                scope.admit({**current, "current_source_transition": changed})
+
+    def test_current_source_transition_refuses_unknown_or_unbound_authority(self):
+        historical = scope.document()
+        original = scope.CURRENT_SOURCE_TRANSITION
+        path = "trillionnium/crates/trnm-pon-node/Cargo.toml"
+        cases = []
+        for key, value in (
+                ("historical_execution_qualifies_current", True),
+                ("historical_authority_sha256", "0" * 64),
+                ("reviewed_predecessor", "0" * 40)):
+            changed = copy.deepcopy(original)
+            changed[key] = value
+            cases.append(changed)
+        for key, value in (("previous", {"bytes": 1, "sha256": "0" * 64}),
+                           ("current", {"bytes": True, "sha256": "0" * 64}),
+                           ("current", original["updates"]["cargo_authority_sha256"][path]["previous"])):
+            changed = copy.deepcopy(original)
+            changed["updates"]["cargo_authority_sha256"][path][key] = value
+            cases.append(changed)
+        changed = copy.deepcopy(original)
+        changed["updates"]["cargo_authority_sha256"]["trillionnium/Cargo.lock"] = (
+            changed["updates"]["cargo_authority_sha256"][path])
+        cases.append(changed)
+        changed = copy.deepcopy(original)
+        del changed["updates"]["source_sha256"]["hia/components.json"]
+        cases.append(changed)
+        for value in cases:
+            with patch.object(scope, "CURRENT_SOURCE_TRANSITION", value), self.assertRaises(ValueError):
+                scope.current_source_authority(historical)
+
     def test_all_current_entrypoints_and_plain_profile_helpers_are_source_bound(self):
         value = scope.declared_scope()
         needed = set(scope.ROUTING_FILES) | {

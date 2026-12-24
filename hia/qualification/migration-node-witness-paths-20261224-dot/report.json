@@ -1,0 +1,163 @@
+{
+  "base_commit": "4e6de45cde63be5df266388683c2470d046eb5bd",
+  "checker_sha256": "6f2639eacf679926de28b8aecfef821d4ec46c187b600d96ec0aa3142d156697",
+  "full_registered_census": {
+    "all_hia_source_files": 1121,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 263,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "historical_full_materialization_observation": {
+    "migration_checker": "FAIL: Escaping migration source/test path",
+    "observed_external_pairs": 26,
+    "registered_refs_all_present": true,
+    "unique_external_files": 5
+  },
+  "initial_candidate_control_failure": {
+    "expected": 26,
+    "observed_candidate_allowlist_count": 27,
+    "removed_only_unregistered_pair": [
+      "platform/node-init-path-validation-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c"
+    ]
+  },
+  "production_activation": false,
+  "retirement_refusal": {
+    "exit_code": 2,
+    "message": "Old stack retirement is not accepted: trnm-types, trnm-executor, trnm-bench, trnm-mempool, trnm-worker-agent, trnm-oracle, trnm-research-protocol, trnm-protocol, trnm-peer-lease, trnm-data-availability, trnm-task-kernel, trnm-mvcc-fee, trnm-service-settlement, trnm-control-plane, trnm-state-import, trnm-release-bundle, trnm-checkpoint-store, trnm-checkpoint-types, trnm-crypto-primitives, trnm-verification-profiles, trnm-transport, trnm-audit-events, trnm-governance-guard, trnm-escrow-vault, trnm-pon-node, trnm-sqlite-io-boundary"
+  },
+  "schema": "trnm.hia.external-node-witness-controls.v1",
+  "scope": "exact current existing owner/path caller witness registration and negative controls only; no native archive publication or execution claim",
+  "test_sha256": "e64e5dc31bf82a8658fb887ec9219afc50ff9e2dd5c59baa6f3d1db2be00503b",
+  "tests_run": 5,
+  "tests_success": true,
+  "verified_pairs": [
+    [
+      "platform/node-init-cleanup-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs"
+    ],
+    [
+      "platform/node-init-cleanup-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_marker_validation.rs"
+    ],
+    [
+      "platform/node-init-cleanup-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs"
+    ],
+    [
+      "platform/node-init-cleanup-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs"
+    ],
+    [
+      "platform/node-init-cleanup-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c"
+    ],
+    [
+      "platform/node-init-guards-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs"
+    ],
+    [
+      "platform/node-init-guards-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs"
+    ],
+    [
+      "platform/node-init-io-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs"
+    ],
+    [
+      "platform/node-init-io-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_marker_validation.rs"
+    ],
+    [
+      "platform/node-init-io-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs"
+    ],
+    [
+      "platform/node-init-io-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs"
+    ],
+    [
+      "platform/node-init-io-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c"
+    ],
+    [
+      "platform/node-init-marker-validation-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs"
+    ],
+    [
+      "platform/node-init-marker-validation-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_marker_validation.rs"
+    ],
+    [
+      "platform/node-init-marker-validation-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs"
+    ],
+    [
+      "platform/node-init-marker-validation-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs"
+    ],
+    [
+      "platform/node-init-marker-validation-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c"
+    ],
+    [
+      "platform/node-init-path-validation-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs"
+    ],
+    [
+      "platform/node-init-path-validation-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs"
+    ],
+    [
+      "platform/node-init-path-validation-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs"
+    ],
+    [
+      "platform/node-init-schema-v1",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs"
+    ],
+    [
+      "platform/sqlite-node-init-marker-encode",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs"
+    ],
+    [
+      "platform/sqlite-node-init-marker-encode",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_marker_validation.rs"
+    ],
+    [
+      "platform/sqlite-node-init-marker-encode",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs"
+    ],
+    [
+      "platform/sqlite-node-init-marker-encode",
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs"
+    ],
+    [
+      "platform/sqlite-node-init-marker-encode",
+      "trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c"
+    ]
+  ],
+  "whole_chain_native": false
+}

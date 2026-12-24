@@ -19,6 +19,32 @@ DOCUMENT = "scripts/ci/hia_current_execution_scope_v48.json"
 # The implementation may be reviewed before the final carrier is committed.
 # An unfrozen draft is refused, including when an old V45 document is supplied.
 DOCUMENT_SHA256 = '8b1d8c5ad16e496daecba1289eb369678a6648e04c69b6597ad977edcf437509'
+# This additive source-authority transition does not replace the frozen V48
+# document or its historical V45/V47 comparisons. The actual execution source
+# snapshot must contain these reviewed current bytes, never the historical
+# bytes or a calculated-on-demand substitute. Existing V48 receipts without the
+# transition cannot qualify this source interval.
+CURRENT_SOURCE_TRANSITION = {
+    "schema": "trnm.generation-current-source-transition.v48.1",
+    "reviewed_predecessor": "4e6de45cde63be5df266388683c2470d046eb5bd",
+    "historical_authority_sha256": DOCUMENT_SHA256,
+    "historical_execution_qualifies_current": False,
+    "updates": {
+        "cargo_authority_sha256": {
+            "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+                "previous": {"bytes": 3777, "sha256": "85e1469ad6e5b23c8e31771f16c364202ba054b3d6321081120c07fc9938dddb"},
+                "current": {"bytes": 3924, "sha256": "1ca2fdc7b4fa0f0655bef61c062ecdb62ecd6543f09abc4b160ef6069fcfb2d4"},
+            },
+        },
+        "source_sha256": {
+            "hia/components.json": {
+                "previous": {"bytes": 1085559, "sha256": "6bcaf57af03d9dd4beb0e559f50b99c2cd08f495d89732276a9ae855ba827247"},
+                "current": {"bytes": 1100655, "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"},
+            },
+        },
+    },
+}
+
 SCHEMA = "trnm.generation-current-execution-scope.v48"
 REPORT_SCHEMA = "trnm.generation-current-consumers-public-ci.v48"
 JOIN_SCHEMA = "trnm.generation-current-consumers-joined.v48"
@@ -179,11 +205,53 @@ def historical_routing(value, root=ROOT):
     return recorded
 
 
+def current_source_authority(value):
+    """Derive an exact current interval from the unchanged historical document."""
+    transition = json.loads(json.dumps(CURRENT_SOURCE_TRANSITION))
+    exact(sorted(transition), [
+        "historical_authority_sha256", "historical_execution_qualifies_current",
+        "reviewed_predecessor", "schema", "updates",
+    ], "Current source transition fields changed")
+    exact(transition["schema"], "trnm.generation-current-source-transition.v48.1",
+          "Current source transition namespace changed")
+    exact(transition["reviewed_predecessor"], "4e6de45cde63be5df266388683c2470d046eb5bd",
+          "Current source transition predecessor changed")
+    exact(transition["historical_authority_sha256"], DOCUMENT_SHA256,
+          "Current source transition lost the historical authority")
+    exact(transition["historical_execution_qualifies_current"], False,
+          "Historical sources cannot qualify current execution")
+    admitted = {
+        "cargo_authority_sha256": {"trillionnium/crates/trnm-pon-node/Cargo.toml"},
+        "source_sha256": {"hia/components.json"},
+    }
+    exact(sorted(transition["updates"]), sorted(admitted), "Unexpected current source authority group")
+    maps = {}
+    for group, names in admitted.items():
+        updates = transition["updates"][group]
+        exact(sorted(updates), sorted(names), "Unexpected current source authority path")
+        current = dict(value[group])
+        for name, row in updates.items():
+            exact(sorted(row), ["current", "previous"], "Current source identity fields changed")
+            exact(row["previous"], value[group].get(name),
+                  "Current source transition does not bind the historical authority: " + name)
+            observed = row["current"]
+            require(type(observed) is dict and set(observed) == {"bytes", "sha256"}
+                    and type(observed["bytes"]) is int and observed["bytes"] > 0
+                    and type(observed["sha256"]) is str
+                    and re.fullmatch(r"[0-9a-f]{64}", observed["sha256"])
+                    and observed != row["previous"],
+                    "Invalid explicit successor source identity: " + name)
+            current[name] = observed
+        maps[group] = current
+    return maps, transition
+
+
 def declared_scope(root=ROOT):
     """A source-only declaration; all execution qualification flags stay false."""
     value = document(root)
     require(len(READER_SOURCES) == len(set(READER_SOURCES)), "Duplicate current reader source")
     history = historical_routing(value, root)
+    current, transition = current_source_authority(value)
     return {"schema": SCHEMA, "document": {"path": DOCUMENT, **identity(ordinary(root, DOCUMENT))},
             "cargo_input_schema": value["cargo_input_schema"],
             "cargo_graph_schema": value["cargo_graph_schema"],
@@ -191,10 +259,11 @@ def declared_scope(root=ROOT):
             "common_components": value["common_components"], "components": value["components"],
             "test_libraries": value["test_libraries"],
             "required_common_tests": value["required_common_tests"],
-            "cargo_authority_sha256": value["cargo_authority_sha256"],
+            "cargo_authority_sha256": current["cargo_authority_sha256"],
             "retained_execution_sources": value["retained_execution_sources"],
             "historical_routing": history,
-            "source_sha256": value["source_sha256"],
+            "source_sha256": current["source_sha256"],
+            "current_source_transition": transition,
             "reader_sources": {name: identity(ordinary(root, name)) for name in READER_SOURCES},
             "historical_execution_qualifies_current": False,
             "source_controls_are_native_qualification": False,

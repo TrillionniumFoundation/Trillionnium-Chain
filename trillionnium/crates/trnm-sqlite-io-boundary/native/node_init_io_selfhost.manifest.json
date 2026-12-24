@@ -194,7 +194,7 @@
         "kind": "object",
         "object_sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d",
         "ok": true,
-        "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o",
+        "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o",
         "output_profile_selection": "selfhost_elf",
         "schema": "trnm.hia.selfhost-build.v1",
         "status": "native_emitted_not_executed"
@@ -250,7 +250,7 @@
         "kind": "object",
         "object_sha256": "dc81e5f8ac14f7c9991e4217fe198b6c575b7ffda359e8e7a8cc6690d4114384",
         "ok": true,
-        "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/node_init_guard_validation.original.o",
+        "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/node_init_guard_validation.original.o",
         "output_profile_selection": "selfhost_elf",
         "schema": "trnm.hia.selfhost-build.v1",
         "status": "native_emitted_not_executed"
@@ -306,7 +306,7 @@
         "kind": "object",
         "object_sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c",
         "ok": true,
-        "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o",
+        "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o",
         "output_profile_selection": "selfhost_elf",
         "schema": "trnm.hia.selfhost-build.v1",
         "status": "native_emitted_not_executed"
@@ -362,7 +362,7 @@
         "kind": "object",
         "object_sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f",
         "ok": true,
-        "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o",
+        "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o",
         "output_profile_selection": "selfhost_elf",
         "schema": "trnm.hia.selfhost-build.v1",
         "status": "native_emitted_not_executed"
@@ -418,7 +418,7 @@
         "kind": "object",
         "object_sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354",
         "ok": true,
-        "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o",
+        "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o",
         "output_profile_selection": "selfhost_elf",
         "schema": "trnm.hia.selfhost-build.v1",
         "status": "native_emitted_not_executed"
@@ -474,7 +474,7 @@
         "kind": "object",
         "object_sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00",
         "ok": true,
-        "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/node_init_path_validation.original.o",
+        "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/node_init_path_validation.original.o",
         "output_profile_selection": "selfhost_elf",
         "schema": "trnm.hia.selfhost-build.v1",
         "status": "native_emitted_not_executed"
@@ -530,7 +530,7 @@
         "kind": "object",
         "object_sha256": "e6636c25f51a4cf45213d050426c67deba4ffc73a474e395106bc4f955697c92",
         "ok": true,
-        "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/node_init_schema_validation.original.o",
+        "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/node_init_schema_validation.original.o",
         "output_profile_selection": "selfhost_elf",
         "schema": "trnm.hia.selfhost-build.v1",
         "status": "native_emitted_not_executed"
@@ -542,6 +542,14 @@
     }
   },
   "caller_sources": {
+    ".github/workflows/pon-baseline-diagnostic-readback.yml": {
+      "bytes": 28363,
+      "sha256": "b74cf39cfa11f1fb3b2c345e3271d8203ac71942597e98bbaf70d3ccad6da6bc"
+    },
+    ".github/workflows/pon-branch-encoding-acceptance.yml": {
+      "bytes": 17634,
+      "sha256": "7088b212c1d721e87703f0d9c9626fa0a04329b397ecdc7e35f56bdaa101dee8"
+    },
     "AGENTS.md": {
       "bytes": 1416,
       "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
@@ -563,8 +571,8 @@
       "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
     },
     "config/hia-migration-additions-v2.json": {
-      "bytes": 242416,
-      "sha256": "9dffbd6b121b78090e9c71010ca1877f82c796ade8c24d0ec8efc7d583c57ef7"
+      "bytes": 244458,
+      "sha256": "0d2a3cd73f04c92038a0b70cb8e83248517d84392de353accadd50f35529ab38"
     },
     "config/hia-migration-v1.json": {
       "bytes": 613313,
@@ -711,8 +719,8 @@
       "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
     },
     "config/pon/pq-cross-branch-corpus-v1.json": {
-      "bytes": 769569,
-      "sha256": "2eeddcf00bad02b9c04ccb89741b47b9fd1064a3663074f47c1929138fae62e8"
+      "bytes": 773037,
+      "sha256": "c600db8e0839f2f6db9177fe73fb0623f0a68c60ce3076e395d772decf95d566"
     },
     "config/pon/pq-initial-root-material-required-tests-v1.json": {
       "bytes": 11991,
@@ -901,6 +909,10 @@
     "config/systemd/trnmponpublic.slice": {
       "bytes": 325,
       "sha256": "74eb36a63559bf8603c15ddd3753a1db143684a2cefd84cce5aff10a76bbd622"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "bytes": 1866280,
+      "sha256": "1e092d57c6f64d88c7f3464c2b32364001b6bab35b66f45e9ee20fc10433c792"
     },
     "formal/pon-nakamoto-v1/vectors/accepted-block/expected.json": {
       "bytes": 868,
@@ -1417,6 +1429,14 @@
     "hia/platform/node_initialization_current_v1/source_census.py": {
       "bytes": 7027,
       "sha256": "8614e626ca28d44d5c7bc7d5a2ce39c33539953293499975b9f966788c8aa78a"
+    },
+    "hia/platform/node_initialization_successor_v1/README.md": {
+      "bytes": 4174,
+      "sha256": "d56d8501dad274f3a53c12659f74ab4666d6aa79dc42bf99ddca283c09271efe"
+    },
+    "hia/platform/node_initialization_successor_v1/rebind.py": {
+      "bytes": 20135,
+      "sha256": "9df093fb6489758f06c7f3175a6589ad82019a1beaa861fafbcec717f9b5c60e"
     },
     "hia/platform/qualification_preflight.py": {
       "bytes": 1904,
@@ -2710,6 +2730,18 @@
       "bytes": 878,
       "sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636"
     },
+    "hia/qualification/migration-node-witness-paths-20261224-dot/report.json": {
+      "bytes": 6192,
+      "sha256": "55e9ae6db5b4d3b9002ffac4c27c9316650d0e0c018a791b992475ad80179275"
+    },
+    "hia/qualification/work-schedule-history-precheck-20261224-dot/report.json": {
+      "bytes": 8744,
+      "sha256": "3a53ab6346aacfe8a5a29b10fefe3081915df7460c37a783a627f213da82f1e6"
+    },
+    "hia/qualification/worker-shell-program-20261224-dot/report.json": {
+      "bytes": 2316,
+      "sha256": "be6272da608e4b892f742e7a91b491e2a4d2decca9a16ab25ccef3345d69883c"
+    },
     "hia/src/bench/text.hepta": {
       "bytes": 15039,
       "sha256": "70ece596e813feb515afe8c3abd08122fe6c44ef85bc80f47d17bc071ec5350d"
@@ -2725,6 +2757,14 @@
     "hia/src/codec/json_primitives.hepta": {
       "bytes": 8258,
       "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/consensus/WORK_SCHEDULE_HISTORY_PRECHECK.md": {
+      "bytes": 1978,
+      "sha256": "d791b97cadba0392c7fd4567b64c9b1d722bd0920fccd67465b6d264bc7ff9ee"
+    },
+    "hia/src/consensus/work_schedule_history_precheck.hepta": {
+      "bytes": 11129,
+      "sha256": "cdee67c7032c74e7ab37454b269fd25ac3cb90104f8fbdb0fcb2cb606030c022"
     },
     "hia/src/control_plane/core.hepta": {
       "bytes": 109130,
@@ -2814,6 +2854,14 @@
       "bytes": 6619,
       "sha256": "58fd7785688ac0899436ca8889014c84c0410173c0151734dcb9bfbfca004fdf"
     },
+    "hia/src/worker_agent/shell_program_classification.hepta": {
+      "bytes": 5672,
+      "sha256": "9d4be2a21b580ff3c386f588719dfb0329c17149007cd70841fd0df88885fd3f"
+    },
+    "hia/src/worker_agent/shell_program_classification.md": {
+      "bytes": 1675,
+      "sha256": "8bdb0664d03d98f4a1ebc2ad6dafae914574ddde8d88a23d148cf9677b94b6af"
+    },
     "hia/src/worker_agent/task_lock_path.hepta": {
       "bytes": 27965,
       "sha256": "c0d62ef31b52830dd8a8921a2e285e0f962a11e70a4689ab499e0294b927ce60"
@@ -2890,6 +2938,10 @@
       "bytes": 6238,
       "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
     },
+    "hia/tests/rust_consensus_work_schedule_history_precheck_reference.rs": {
+      "bytes": 5881,
+      "sha256": "dabfec346044d6d7ec2dcd3469040d233d4ef5a00af766076e065204be6f3674"
+    },
     "hia/tests/rust_node_directory_sync_boundary.rs": {
       "bytes": 4532,
       "sha256": "db0c8d3881136bb5fa5e36adf070a04d3cee6ff96f61e7eb7a92f26485e756da"
@@ -2918,9 +2970,17 @@
       "bytes": 18951,
       "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
     },
+    "hia/tests/test_consensus_work_schedule_history_precheck.py": {
+      "bytes": 5027,
+      "sha256": "4baabf6e4c7d80bb7ec2a4a46c22fa43c1f1c45f2ba585680a48270a37a6593b"
+    },
     "hia/tests/test_elf_object_storage.py": {
       "bytes": 6014,
       "sha256": "c54777071154c0ade586aaee1253c713b1df6c18023ca82423f279f1b7fcc64f"
+    },
+    "hia/tests/test_migration_external_node_witness_paths.py": {
+      "bytes": 3092,
+      "sha256": "e64e5dc31bf82a8658fb887ec9219afc50ff9e2dd5c59baa6f3d1db2be00503b"
     },
     "hia/tests/test_node_directory_sync_original.py": {
       "bytes": 1605,
@@ -3009,6 +3069,10 @@
     "hia/tests/test_node_initialization_current_qualification.py": {
       "bytes": 12571,
       "sha256": "8e6811ad3614fcda46fdd38632f32e0d770f92b20ec69a90a021a3652fdf6aa0"
+    },
+    "hia/tests/test_node_initialization_successor_rebind.py": {
+      "bytes": 3459,
+      "sha256": "cd66b5080481dd2d1fdf5e6a6900cb28c3000565a4e4b601f20918d587d16a8d"
     },
     "hia/tests/test_worker_audit_active_scope.py": {
       "bytes": 5519,
@@ -3106,6 +3170,10 @@
       "bytes": 6183,
       "sha256": "2a5633bb72847f670f4b30d48807e626d79a300000f5e45b4227e9367f888eb8"
     },
+    "hia/tests/test_worker_shell_program.py": {
+      "bytes": 6633,
+      "sha256": "9d030a4561f27a9c85fc09623d63f8a558dafe6a61165a758f008ef8a66498ec"
+    },
     "hia/tests/test_worker_task_lock.py": {
       "bytes": 5648,
       "sha256": "71600e7da1ac97e5d580e07b024da736d803ac81306c33f86c2ad4f0d1b536e7"
@@ -3127,8 +3195,8 @@
       "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
     },
     "hia/tools/check_migration.py": {
-      "bytes": 11536,
-      "sha256": "aa74d6f500e04e3207cd538ce547b548b10c7f66f93b3848d2ac2fccd64aefdf"
+      "bytes": 15150,
+      "sha256": "6f2639eacf679926de28b8aecfef821d4ec46c187b600d96ec0aa3142d156697"
     },
     "hia/tools/generate_worker_automatic_submission_record.py": {
       "bytes": 17138,
@@ -3158,9 +3226,17 @@
       "bytes": 86,
       "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
     },
+    "scripts/ci/hia_current_execution_scope_v48.py": {
+      "bytes": 17376,
+      "sha256": "7368caf9bca0d763e7f81cdeceae650ed4c064bcfd6688085f51a1bf06b90ff6"
+    },
     "scripts/ci/project_boundary.py": {
       "bytes": 12796,
       "sha256": "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c"
+    },
+    "scripts/ci/test_hia_current_execution_scope_v48.py": {
+      "bytes": 39892,
+      "sha256": "adc82d456f7ecf9fc11ff3d329271220c259b50cdc8c92d3f1deca617e5c2836"
     },
     "scripts/project-preflight.sh": {
       "bytes": 242,
@@ -10607,7 +10683,7 @@
           "kind": "object",
           "object_sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d",
           "ok": true,
-          "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o",
+          "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o",
           "output_profile_selection": "selfhost_elf",
           "schema": "trnm.hia.selfhost-build.v1",
           "status": "native_emitted_not_executed"
@@ -10663,7 +10739,7 @@
           "kind": "object",
           "object_sha256": "dc81e5f8ac14f7c9991e4217fe198b6c575b7ffda359e8e7a8cc6690d4114384",
           "ok": true,
-          "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/node_init_guard_validation.original.o",
+          "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/node_init_guard_validation.original.o",
           "output_profile_selection": "selfhost_elf",
           "schema": "trnm.hia.selfhost-build.v1",
           "status": "native_emitted_not_executed"
@@ -10719,7 +10795,7 @@
           "kind": "object",
           "object_sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c",
           "ok": true,
-          "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o",
+          "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o",
           "output_profile_selection": "selfhost_elf",
           "schema": "trnm.hia.selfhost-build.v1",
           "status": "native_emitted_not_executed"
@@ -10775,7 +10851,7 @@
           "kind": "object",
           "object_sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f",
           "ok": true,
-          "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o",
+          "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o",
           "output_profile_selection": "selfhost_elf",
           "schema": "trnm.hia.selfhost-build.v1",
           "status": "native_emitted_not_executed"
@@ -10831,7 +10907,7 @@
           "kind": "object",
           "object_sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354",
           "ok": true,
-          "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o",
+          "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o",
           "output_profile_selection": "selfhost_elf",
           "schema": "trnm.hia.selfhost-build.v1",
           "status": "native_emitted_not_executed"
@@ -10887,7 +10963,7 @@
           "kind": "object",
           "object_sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00",
           "ok": true,
-          "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/node_init_path_validation.original.o",
+          "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/node_init_path_validation.original.o",
           "output_profile_selection": "selfhost_elf",
           "schema": "trnm.hia.selfhost-build.v1",
           "status": "native_emitted_not_executed"
@@ -10899,6 +10975,14 @@
       }
     },
     "caller_sources": {
+      ".github/workflows/pon-baseline-diagnostic-readback.yml": {
+        "bytes": 28363,
+        "sha256": "b74cf39cfa11f1fb3b2c345e3271d8203ac71942597e98bbaf70d3ccad6da6bc"
+      },
+      ".github/workflows/pon-branch-encoding-acceptance.yml": {
+        "bytes": 17634,
+        "sha256": "7088b212c1d721e87703f0d9c9626fa0a04329b397ecdc7e35f56bdaa101dee8"
+      },
       "AGENTS.md": {
         "bytes": 1416,
         "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
@@ -10920,8 +11004,8 @@
         "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
       },
       "config/hia-migration-additions-v2.json": {
-        "bytes": 242416,
-        "sha256": "9dffbd6b121b78090e9c71010ca1877f82c796ade8c24d0ec8efc7d583c57ef7"
+        "bytes": 244458,
+        "sha256": "0d2a3cd73f04c92038a0b70cb8e83248517d84392de353accadd50f35529ab38"
       },
       "config/hia-migration-v1.json": {
         "bytes": 613313,
@@ -11068,8 +11152,8 @@
         "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
       },
       "config/pon/pq-cross-branch-corpus-v1.json": {
-        "bytes": 769569,
-        "sha256": "2eeddcf00bad02b9c04ccb89741b47b9fd1064a3663074f47c1929138fae62e8"
+        "bytes": 773037,
+        "sha256": "c600db8e0839f2f6db9177fe73fb0623f0a68c60ce3076e395d772decf95d566"
       },
       "config/pon/pq-initial-root-material-required-tests-v1.json": {
         "bytes": 11991,
@@ -11258,6 +11342,10 @@
       "config/systemd/trnmponpublic.slice": {
         "bytes": 325,
         "sha256": "74eb36a63559bf8603c15ddd3753a1db143684a2cefd84cce5aff10a76bbd622"
+      },
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "bytes": 1866280,
+        "sha256": "1e092d57c6f64d88c7f3464c2b32364001b6bab35b66f45e9ee20fc10433c792"
       },
       "formal/pon-nakamoto-v1/vectors/accepted-block/expected.json": {
         "bytes": 868,
@@ -11774,6 +11862,14 @@
       "hia/platform/node_initialization_current_v1/source_census.py": {
         "bytes": 7027,
         "sha256": "8614e626ca28d44d5c7bc7d5a2ce39c33539953293499975b9f966788c8aa78a"
+      },
+      "hia/platform/node_initialization_successor_v1/README.md": {
+        "bytes": 4174,
+        "sha256": "d56d8501dad274f3a53c12659f74ab4666d6aa79dc42bf99ddca283c09271efe"
+      },
+      "hia/platform/node_initialization_successor_v1/rebind.py": {
+        "bytes": 20135,
+        "sha256": "9df093fb6489758f06c7f3175a6589ad82019a1beaa861fafbcec717f9b5c60e"
       },
       "hia/platform/qualification_preflight.py": {
         "bytes": 1904,
@@ -13067,6 +13163,18 @@
         "bytes": 878,
         "sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636"
       },
+      "hia/qualification/migration-node-witness-paths-20261224-dot/report.json": {
+        "bytes": 6192,
+        "sha256": "55e9ae6db5b4d3b9002ffac4c27c9316650d0e0c018a791b992475ad80179275"
+      },
+      "hia/qualification/work-schedule-history-precheck-20261224-dot/report.json": {
+        "bytes": 8744,
+        "sha256": "3a53ab6346aacfe8a5a29b10fefe3081915df7460c37a783a627f213da82f1e6"
+      },
+      "hia/qualification/worker-shell-program-20261224-dot/report.json": {
+        "bytes": 2316,
+        "sha256": "be6272da608e4b892f742e7a91b491e2a4d2decca9a16ab25ccef3345d69883c"
+      },
       "hia/src/bench/text.hepta": {
         "bytes": 15039,
         "sha256": "70ece596e813feb515afe8c3abd08122fe6c44ef85bc80f47d17bc071ec5350d"
@@ -13082,6 +13190,14 @@
       "hia/src/codec/json_primitives.hepta": {
         "bytes": 8258,
         "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+      },
+      "hia/src/consensus/WORK_SCHEDULE_HISTORY_PRECHECK.md": {
+        "bytes": 1978,
+        "sha256": "d791b97cadba0392c7fd4567b64c9b1d722bd0920fccd67465b6d264bc7ff9ee"
+      },
+      "hia/src/consensus/work_schedule_history_precheck.hepta": {
+        "bytes": 11129,
+        "sha256": "cdee67c7032c74e7ab37454b269fd25ac3cb90104f8fbdb0fcb2cb606030c022"
       },
       "hia/src/control_plane/core.hepta": {
         "bytes": 109130,
@@ -13171,6 +13287,14 @@
         "bytes": 6619,
         "sha256": "58fd7785688ac0899436ca8889014c84c0410173c0151734dcb9bfbfca004fdf"
       },
+      "hia/src/worker_agent/shell_program_classification.hepta": {
+        "bytes": 5672,
+        "sha256": "9d4be2a21b580ff3c386f588719dfb0329c17149007cd70841fd0df88885fd3f"
+      },
+      "hia/src/worker_agent/shell_program_classification.md": {
+        "bytes": 1675,
+        "sha256": "8bdb0664d03d98f4a1ebc2ad6dafae914574ddde8d88a23d148cf9677b94b6af"
+      },
       "hia/src/worker_agent/task_lock_path.hepta": {
         "bytes": 27965,
         "sha256": "c0d62ef31b52830dd8a8921a2e285e0f962a11e70a4689ab499e0294b927ce60"
@@ -13247,6 +13371,10 @@
         "bytes": 6238,
         "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
       },
+      "hia/tests/rust_consensus_work_schedule_history_precheck_reference.rs": {
+        "bytes": 5881,
+        "sha256": "dabfec346044d6d7ec2dcd3469040d233d4ef5a00af766076e065204be6f3674"
+      },
       "hia/tests/rust_node_directory_sync_boundary.rs": {
         "bytes": 4532,
         "sha256": "db0c8d3881136bb5fa5e36adf070a04d3cee6ff96f61e7eb7a92f26485e756da"
@@ -13275,9 +13403,17 @@
         "bytes": 18951,
         "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
       },
+      "hia/tests/test_consensus_work_schedule_history_precheck.py": {
+        "bytes": 5027,
+        "sha256": "4baabf6e4c7d80bb7ec2a4a46c22fa43c1f1c45f2ba585680a48270a37a6593b"
+      },
       "hia/tests/test_elf_object_storage.py": {
         "bytes": 6014,
         "sha256": "c54777071154c0ade586aaee1253c713b1df6c18023ca82423f279f1b7fcc64f"
+      },
+      "hia/tests/test_migration_external_node_witness_paths.py": {
+        "bytes": 3092,
+        "sha256": "e64e5dc31bf82a8658fb887ec9219afc50ff9e2dd5c59baa6f3d1db2be00503b"
       },
       "hia/tests/test_node_directory_sync_original.py": {
         "bytes": 1605,
@@ -13366,6 +13502,10 @@
       "hia/tests/test_node_initialization_current_qualification.py": {
         "bytes": 12571,
         "sha256": "8e6811ad3614fcda46fdd38632f32e0d770f92b20ec69a90a021a3652fdf6aa0"
+      },
+      "hia/tests/test_node_initialization_successor_rebind.py": {
+        "bytes": 3459,
+        "sha256": "cd66b5080481dd2d1fdf5e6a6900cb28c3000565a4e4b601f20918d587d16a8d"
       },
       "hia/tests/test_worker_audit_active_scope.py": {
         "bytes": 5519,
@@ -13463,6 +13603,10 @@
         "bytes": 6183,
         "sha256": "2a5633bb72847f670f4b30d48807e626d79a300000f5e45b4227e9367f888eb8"
       },
+      "hia/tests/test_worker_shell_program.py": {
+        "bytes": 6633,
+        "sha256": "9d030a4561f27a9c85fc09623d63f8a558dafe6a61165a758f008ef8a66498ec"
+      },
       "hia/tests/test_worker_task_lock.py": {
         "bytes": 5648,
         "sha256": "71600e7da1ac97e5d580e07b024da736d803ac81306c33f86c2ad4f0d1b536e7"
@@ -13484,8 +13628,8 @@
         "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
       },
       "hia/tools/check_migration.py": {
-        "bytes": 11536,
-        "sha256": "aa74d6f500e04e3207cd538ce547b548b10c7f66f93b3848d2ac2fccd64aefdf"
+        "bytes": 15150,
+        "sha256": "6f2639eacf679926de28b8aecfef821d4ec46c187b600d96ec0aa3142d156697"
       },
       "hia/tools/generate_worker_automatic_submission_record.py": {
         "bytes": 17138,
@@ -13515,9 +13659,17 @@
         "bytes": 86,
         "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
       },
+      "scripts/ci/hia_current_execution_scope_v48.py": {
+        "bytes": 17376,
+        "sha256": "7368caf9bca0d763e7f81cdeceae650ed4c064bcfd6688085f51a1bf06b90ff6"
+      },
       "scripts/ci/project_boundary.py": {
         "bytes": 12796,
         "sha256": "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c"
+      },
+      "scripts/ci/test_hia_current_execution_scope_v48.py": {
+        "bytes": 39892,
+        "sha256": "adc82d456f7ecf9fc11ff3d329271220c259b50cdc8c92d3f1deca617e5c2836"
       },
       "scripts/project-preflight.sh": {
         "bytes": 242,
@@ -20949,7 +21101,7 @@
             "kind": "object",
             "object_sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d",
             "ok": true,
-            "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o",
+            "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o",
             "output_profile_selection": "selfhost_elf",
             "schema": "trnm.hia.selfhost-build.v1",
             "status": "native_emitted_not_executed"
@@ -21005,7 +21157,7 @@
             "kind": "object",
             "object_sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c",
             "ok": true,
-            "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o",
+            "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o",
             "output_profile_selection": "selfhost_elf",
             "schema": "trnm.hia.selfhost-build.v1",
             "status": "native_emitted_not_executed"
@@ -21061,7 +21213,7 @@
             "kind": "object",
             "object_sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f",
             "ok": true,
-            "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o",
+            "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o",
             "output_profile_selection": "selfhost_elf",
             "schema": "trnm.hia.selfhost-build.v1",
             "status": "native_emitted_not_executed"
@@ -21117,7 +21269,7 @@
             "kind": "object",
             "object_sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354",
             "ok": true,
-            "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o",
+            "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o",
             "output_profile_selection": "selfhost_elf",
             "schema": "trnm.hia.selfhost-build.v1",
             "status": "native_emitted_not_executed"
@@ -21173,7 +21325,7 @@
             "kind": "object",
             "object_sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00",
             "ok": true,
-            "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/node_init_path_validation.original.o",
+            "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/node_init_path_validation.original.o",
             "output_profile_selection": "selfhost_elf",
             "schema": "trnm.hia.selfhost-build.v1",
             "status": "native_emitted_not_executed"
@@ -21185,6 +21337,14 @@
         }
       },
       "caller_sources": {
+        ".github/workflows/pon-baseline-diagnostic-readback.yml": {
+          "bytes": 28363,
+          "sha256": "b74cf39cfa11f1fb3b2c345e3271d8203ac71942597e98bbaf70d3ccad6da6bc"
+        },
+        ".github/workflows/pon-branch-encoding-acceptance.yml": {
+          "bytes": 17634,
+          "sha256": "7088b212c1d721e87703f0d9c9626fa0a04329b397ecdc7e35f56bdaa101dee8"
+        },
         "AGENTS.md": {
           "bytes": 1416,
           "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
@@ -21206,8 +21366,8 @@
           "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
         },
         "config/hia-migration-additions-v2.json": {
-          "bytes": 242416,
-          "sha256": "9dffbd6b121b78090e9c71010ca1877f82c796ade8c24d0ec8efc7d583c57ef7"
+          "bytes": 244458,
+          "sha256": "0d2a3cd73f04c92038a0b70cb8e83248517d84392de353accadd50f35529ab38"
         },
         "config/hia-migration-v1.json": {
           "bytes": 613313,
@@ -21354,8 +21514,8 @@
           "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
         },
         "config/pon/pq-cross-branch-corpus-v1.json": {
-          "bytes": 769569,
-          "sha256": "2eeddcf00bad02b9c04ccb89741b47b9fd1064a3663074f47c1929138fae62e8"
+          "bytes": 773037,
+          "sha256": "c600db8e0839f2f6db9177fe73fb0623f0a68c60ce3076e395d772decf95d566"
         },
         "config/pon/pq-initial-root-material-required-tests-v1.json": {
           "bytes": 11991,
@@ -21544,6 +21704,10 @@
         "config/systemd/trnmponpublic.slice": {
           "bytes": 325,
           "sha256": "74eb36a63559bf8603c15ddd3753a1db143684a2cefd84cce5aff10a76bbd622"
+        },
+        "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+          "bytes": 1866280,
+          "sha256": "1e092d57c6f64d88c7f3464c2b32364001b6bab35b66f45e9ee20fc10433c792"
         },
         "formal/pon-nakamoto-v1/vectors/accepted-block/expected.json": {
           "bytes": 868,
@@ -22060,6 +22224,14 @@
         "hia/platform/node_initialization_current_v1/source_census.py": {
           "bytes": 7027,
           "sha256": "8614e626ca28d44d5c7bc7d5a2ce39c33539953293499975b9f966788c8aa78a"
+        },
+        "hia/platform/node_initialization_successor_v1/README.md": {
+          "bytes": 4174,
+          "sha256": "d56d8501dad274f3a53c12659f74ab4666d6aa79dc42bf99ddca283c09271efe"
+        },
+        "hia/platform/node_initialization_successor_v1/rebind.py": {
+          "bytes": 20135,
+          "sha256": "9df093fb6489758f06c7f3175a6589ad82019a1beaa861fafbcec717f9b5c60e"
         },
         "hia/platform/qualification_preflight.py": {
           "bytes": 1904,
@@ -23353,6 +23525,18 @@
           "bytes": 878,
           "sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636"
         },
+        "hia/qualification/migration-node-witness-paths-20261224-dot/report.json": {
+          "bytes": 6192,
+          "sha256": "55e9ae6db5b4d3b9002ffac4c27c9316650d0e0c018a791b992475ad80179275"
+        },
+        "hia/qualification/work-schedule-history-precheck-20261224-dot/report.json": {
+          "bytes": 8744,
+          "sha256": "3a53ab6346aacfe8a5a29b10fefe3081915df7460c37a783a627f213da82f1e6"
+        },
+        "hia/qualification/worker-shell-program-20261224-dot/report.json": {
+          "bytes": 2316,
+          "sha256": "be6272da608e4b892f742e7a91b491e2a4d2decca9a16ab25ccef3345d69883c"
+        },
         "hia/src/bench/text.hepta": {
           "bytes": 15039,
           "sha256": "70ece596e813feb515afe8c3abd08122fe6c44ef85bc80f47d17bc071ec5350d"
@@ -23368,6 +23552,14 @@
         "hia/src/codec/json_primitives.hepta": {
           "bytes": 8258,
           "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+        },
+        "hia/src/consensus/WORK_SCHEDULE_HISTORY_PRECHECK.md": {
+          "bytes": 1978,
+          "sha256": "d791b97cadba0392c7fd4567b64c9b1d722bd0920fccd67465b6d264bc7ff9ee"
+        },
+        "hia/src/consensus/work_schedule_history_precheck.hepta": {
+          "bytes": 11129,
+          "sha256": "cdee67c7032c74e7ab37454b269fd25ac3cb90104f8fbdb0fcb2cb606030c022"
         },
         "hia/src/control_plane/core.hepta": {
           "bytes": 109130,
@@ -23457,6 +23649,14 @@
           "bytes": 6619,
           "sha256": "58fd7785688ac0899436ca8889014c84c0410173c0151734dcb9bfbfca004fdf"
         },
+        "hia/src/worker_agent/shell_program_classification.hepta": {
+          "bytes": 5672,
+          "sha256": "9d4be2a21b580ff3c386f588719dfb0329c17149007cd70841fd0df88885fd3f"
+        },
+        "hia/src/worker_agent/shell_program_classification.md": {
+          "bytes": 1675,
+          "sha256": "8bdb0664d03d98f4a1ebc2ad6dafae914574ddde8d88a23d148cf9677b94b6af"
+        },
         "hia/src/worker_agent/task_lock_path.hepta": {
           "bytes": 27965,
           "sha256": "c0d62ef31b52830dd8a8921a2e285e0f962a11e70a4689ab499e0294b927ce60"
@@ -23533,6 +23733,10 @@
           "bytes": 6238,
           "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
         },
+        "hia/tests/rust_consensus_work_schedule_history_precheck_reference.rs": {
+          "bytes": 5881,
+          "sha256": "dabfec346044d6d7ec2dcd3469040d233d4ef5a00af766076e065204be6f3674"
+        },
         "hia/tests/rust_node_directory_sync_boundary.rs": {
           "bytes": 4532,
           "sha256": "db0c8d3881136bb5fa5e36adf070a04d3cee6ff96f61e7eb7a92f26485e756da"
@@ -23561,9 +23765,17 @@
           "bytes": 18951,
           "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
         },
+        "hia/tests/test_consensus_work_schedule_history_precheck.py": {
+          "bytes": 5027,
+          "sha256": "4baabf6e4c7d80bb7ec2a4a46c22fa43c1f1c45f2ba585680a48270a37a6593b"
+        },
         "hia/tests/test_elf_object_storage.py": {
           "bytes": 6014,
           "sha256": "c54777071154c0ade586aaee1253c713b1df6c18023ca82423f279f1b7fcc64f"
+        },
+        "hia/tests/test_migration_external_node_witness_paths.py": {
+          "bytes": 3092,
+          "sha256": "e64e5dc31bf82a8658fb887ec9219afc50ff9e2dd5c59baa6f3d1db2be00503b"
         },
         "hia/tests/test_node_directory_sync_original.py": {
           "bytes": 1605,
@@ -23652,6 +23864,10 @@
         "hia/tests/test_node_initialization_current_qualification.py": {
           "bytes": 12571,
           "sha256": "8e6811ad3614fcda46fdd38632f32e0d770f92b20ec69a90a021a3652fdf6aa0"
+        },
+        "hia/tests/test_node_initialization_successor_rebind.py": {
+          "bytes": 3459,
+          "sha256": "cd66b5080481dd2d1fdf5e6a6900cb28c3000565a4e4b601f20918d587d16a8d"
         },
         "hia/tests/test_worker_audit_active_scope.py": {
           "bytes": 5519,
@@ -23749,6 +23965,10 @@
           "bytes": 6183,
           "sha256": "2a5633bb72847f670f4b30d48807e626d79a300000f5e45b4227e9367f888eb8"
         },
+        "hia/tests/test_worker_shell_program.py": {
+          "bytes": 6633,
+          "sha256": "9d030a4561f27a9c85fc09623d63f8a558dafe6a61165a758f008ef8a66498ec"
+        },
         "hia/tests/test_worker_task_lock.py": {
           "bytes": 5648,
           "sha256": "71600e7da1ac97e5d580e07b024da736d803ac81306c33f86c2ad4f0d1b536e7"
@@ -23770,8 +23990,8 @@
           "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
         },
         "hia/tools/check_migration.py": {
-          "bytes": 11536,
-          "sha256": "aa74d6f500e04e3207cd538ce547b548b10c7f66f93b3848d2ac2fccd64aefdf"
+          "bytes": 15150,
+          "sha256": "6f2639eacf679926de28b8aecfef821d4ec46c187b600d96ec0aa3142d156697"
         },
         "hia/tools/generate_worker_automatic_submission_record.py": {
           "bytes": 17138,
@@ -23801,9 +24021,17 @@
           "bytes": 86,
           "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
         },
+        "scripts/ci/hia_current_execution_scope_v48.py": {
+          "bytes": 17376,
+          "sha256": "7368caf9bca0d763e7f81cdeceae650ed4c064bcfd6688085f51a1bf06b90ff6"
+        },
         "scripts/ci/project_boundary.py": {
           "bytes": 12796,
           "sha256": "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c"
+        },
+        "scripts/ci/test_hia_current_execution_scope_v48.py": {
+          "bytes": 39892,
+          "sha256": "adc82d456f7ecf9fc11ff3d329271220c259b50cdc8c92d3f1deca617e5c2836"
         },
         "scripts/project-preflight.sh": {
           "bytes": 242,
@@ -31220,7 +31448,7 @@
               "kind": "object",
               "object_sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d",
               "ok": true,
-              "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o",
+              "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o",
               "output_profile_selection": "selfhost_elf",
               "schema": "trnm.hia.selfhost-build.v1",
               "status": "native_emitted_not_executed"
@@ -31276,7 +31504,7 @@
               "kind": "object",
               "object_sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c",
               "ok": true,
-              "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o",
+              "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o",
               "output_profile_selection": "selfhost_elf",
               "schema": "trnm.hia.selfhost-build.v1",
               "status": "native_emitted_not_executed"
@@ -31332,7 +31560,7 @@
               "kind": "object",
               "object_sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f",
               "ok": true,
-              "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o",
+              "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o",
               "output_profile_selection": "selfhost_elf",
               "schema": "trnm.hia.selfhost-build.v1",
               "status": "native_emitted_not_executed"
@@ -31388,7 +31616,7 @@
               "kind": "object",
               "object_sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354",
               "ok": true,
-              "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o",
+              "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o",
               "output_profile_selection": "selfhost_elf",
               "schema": "trnm.hia.selfhost-build.v1",
               "status": "native_emitted_not_executed"
@@ -31400,6 +31628,14 @@
           }
         },
         "caller_sources": {
+          ".github/workflows/pon-baseline-diagnostic-readback.yml": {
+            "bytes": 28363,
+            "sha256": "b74cf39cfa11f1fb3b2c345e3271d8203ac71942597e98bbaf70d3ccad6da6bc"
+          },
+          ".github/workflows/pon-branch-encoding-acceptance.yml": {
+            "bytes": 17634,
+            "sha256": "7088b212c1d721e87703f0d9c9626fa0a04329b397ecdc7e35f56bdaa101dee8"
+          },
           "AGENTS.md": {
             "bytes": 1416,
             "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
@@ -31421,8 +31657,8 @@
             "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
           },
           "config/hia-migration-additions-v2.json": {
-            "bytes": 242416,
-            "sha256": "9dffbd6b121b78090e9c71010ca1877f82c796ade8c24d0ec8efc7d583c57ef7"
+            "bytes": 244458,
+            "sha256": "0d2a3cd73f04c92038a0b70cb8e83248517d84392de353accadd50f35529ab38"
           },
           "config/hia-migration-v1.json": {
             "bytes": 613313,
@@ -31569,8 +31805,8 @@
             "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
           },
           "config/pon/pq-cross-branch-corpus-v1.json": {
-            "bytes": 769569,
-            "sha256": "2eeddcf00bad02b9c04ccb89741b47b9fd1064a3663074f47c1929138fae62e8"
+            "bytes": 773037,
+            "sha256": "c600db8e0839f2f6db9177fe73fb0623f0a68c60ce3076e395d772decf95d566"
           },
           "config/pon/pq-initial-root-material-required-tests-v1.json": {
             "bytes": 11991,
@@ -31759,6 +31995,10 @@
           "config/systemd/trnmponpublic.slice": {
             "bytes": 325,
             "sha256": "74eb36a63559bf8603c15ddd3753a1db143684a2cefd84cce5aff10a76bbd622"
+          },
+          "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+            "bytes": 1866280,
+            "sha256": "1e092d57c6f64d88c7f3464c2b32364001b6bab35b66f45e9ee20fc10433c792"
           },
           "formal/pon-nakamoto-v1/vectors/accepted-block/expected.json": {
             "bytes": 868,
@@ -32275,6 +32515,14 @@
           "hia/platform/node_initialization_current_v1/source_census.py": {
             "bytes": 7027,
             "sha256": "8614e626ca28d44d5c7bc7d5a2ce39c33539953293499975b9f966788c8aa78a"
+          },
+          "hia/platform/node_initialization_successor_v1/README.md": {
+            "bytes": 4174,
+            "sha256": "d56d8501dad274f3a53c12659f74ab4666d6aa79dc42bf99ddca283c09271efe"
+          },
+          "hia/platform/node_initialization_successor_v1/rebind.py": {
+            "bytes": 20135,
+            "sha256": "9df093fb6489758f06c7f3175a6589ad82019a1beaa861fafbcec717f9b5c60e"
           },
           "hia/platform/qualification_preflight.py": {
             "bytes": 1904,
@@ -33568,6 +33816,18 @@
             "bytes": 878,
             "sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636"
           },
+          "hia/qualification/migration-node-witness-paths-20261224-dot/report.json": {
+            "bytes": 6192,
+            "sha256": "55e9ae6db5b4d3b9002ffac4c27c9316650d0e0c018a791b992475ad80179275"
+          },
+          "hia/qualification/work-schedule-history-precheck-20261224-dot/report.json": {
+            "bytes": 8744,
+            "sha256": "3a53ab6346aacfe8a5a29b10fefe3081915df7460c37a783a627f213da82f1e6"
+          },
+          "hia/qualification/worker-shell-program-20261224-dot/report.json": {
+            "bytes": 2316,
+            "sha256": "be6272da608e4b892f742e7a91b491e2a4d2decca9a16ab25ccef3345d69883c"
+          },
           "hia/src/bench/text.hepta": {
             "bytes": 15039,
             "sha256": "70ece596e813feb515afe8c3abd08122fe6c44ef85bc80f47d17bc071ec5350d"
@@ -33583,6 +33843,14 @@
           "hia/src/codec/json_primitives.hepta": {
             "bytes": 8258,
             "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+          },
+          "hia/src/consensus/WORK_SCHEDULE_HISTORY_PRECHECK.md": {
+            "bytes": 1978,
+            "sha256": "d791b97cadba0392c7fd4567b64c9b1d722bd0920fccd67465b6d264bc7ff9ee"
+          },
+          "hia/src/consensus/work_schedule_history_precheck.hepta": {
+            "bytes": 11129,
+            "sha256": "cdee67c7032c74e7ab37454b269fd25ac3cb90104f8fbdb0fcb2cb606030c022"
           },
           "hia/src/control_plane/core.hepta": {
             "bytes": 109130,
@@ -33672,6 +33940,14 @@
             "bytes": 6619,
             "sha256": "58fd7785688ac0899436ca8889014c84c0410173c0151734dcb9bfbfca004fdf"
           },
+          "hia/src/worker_agent/shell_program_classification.hepta": {
+            "bytes": 5672,
+            "sha256": "9d4be2a21b580ff3c386f588719dfb0329c17149007cd70841fd0df88885fd3f"
+          },
+          "hia/src/worker_agent/shell_program_classification.md": {
+            "bytes": 1675,
+            "sha256": "8bdb0664d03d98f4a1ebc2ad6dafae914574ddde8d88a23d148cf9677b94b6af"
+          },
           "hia/src/worker_agent/task_lock_path.hepta": {
             "bytes": 27965,
             "sha256": "c0d62ef31b52830dd8a8921a2e285e0f962a11e70a4689ab499e0294b927ce60"
@@ -33748,6 +34024,10 @@
             "bytes": 6238,
             "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
           },
+          "hia/tests/rust_consensus_work_schedule_history_precheck_reference.rs": {
+            "bytes": 5881,
+            "sha256": "dabfec346044d6d7ec2dcd3469040d233d4ef5a00af766076e065204be6f3674"
+          },
           "hia/tests/rust_node_directory_sync_boundary.rs": {
             "bytes": 4532,
             "sha256": "db0c8d3881136bb5fa5e36adf070a04d3cee6ff96f61e7eb7a92f26485e756da"
@@ -33776,9 +34056,17 @@
             "bytes": 18951,
             "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
           },
+          "hia/tests/test_consensus_work_schedule_history_precheck.py": {
+            "bytes": 5027,
+            "sha256": "4baabf6e4c7d80bb7ec2a4a46c22fa43c1f1c45f2ba585680a48270a37a6593b"
+          },
           "hia/tests/test_elf_object_storage.py": {
             "bytes": 6014,
             "sha256": "c54777071154c0ade586aaee1253c713b1df6c18023ca82423f279f1b7fcc64f"
+          },
+          "hia/tests/test_migration_external_node_witness_paths.py": {
+            "bytes": 3092,
+            "sha256": "e64e5dc31bf82a8658fb887ec9219afc50ff9e2dd5c59baa6f3d1db2be00503b"
           },
           "hia/tests/test_node_directory_sync_original.py": {
             "bytes": 1605,
@@ -33867,6 +34155,10 @@
           "hia/tests/test_node_initialization_current_qualification.py": {
             "bytes": 12571,
             "sha256": "8e6811ad3614fcda46fdd38632f32e0d770f92b20ec69a90a021a3652fdf6aa0"
+          },
+          "hia/tests/test_node_initialization_successor_rebind.py": {
+            "bytes": 3459,
+            "sha256": "cd66b5080481dd2d1fdf5e6a6900cb28c3000565a4e4b601f20918d587d16a8d"
           },
           "hia/tests/test_worker_audit_active_scope.py": {
             "bytes": 5519,
@@ -33964,6 +34256,10 @@
             "bytes": 6183,
             "sha256": "2a5633bb72847f670f4b30d48807e626d79a300000f5e45b4227e9367f888eb8"
           },
+          "hia/tests/test_worker_shell_program.py": {
+            "bytes": 6633,
+            "sha256": "9d030a4561f27a9c85fc09623d63f8a558dafe6a61165a758f008ef8a66498ec"
+          },
           "hia/tests/test_worker_task_lock.py": {
             "bytes": 5648,
             "sha256": "71600e7da1ac97e5d580e07b024da736d803ac81306c33f86c2ad4f0d1b536e7"
@@ -33985,8 +34281,8 @@
             "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
           },
           "hia/tools/check_migration.py": {
-            "bytes": 11536,
-            "sha256": "aa74d6f500e04e3207cd538ce547b548b10c7f66f93b3848d2ac2fccd64aefdf"
+            "bytes": 15150,
+            "sha256": "6f2639eacf679926de28b8aecfef821d4ec46c187b600d96ec0aa3142d156697"
           },
           "hia/tools/generate_worker_automatic_submission_record.py": {
             "bytes": 17138,
@@ -34016,9 +34312,17 @@
             "bytes": 86,
             "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
           },
+          "scripts/ci/hia_current_execution_scope_v48.py": {
+            "bytes": 17376,
+            "sha256": "7368caf9bca0d763e7f81cdeceae650ed4c064bcfd6688085f51a1bf06b90ff6"
+          },
           "scripts/ci/project_boundary.py": {
             "bytes": 12796,
             "sha256": "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c"
+          },
+          "scripts/ci/test_hia_current_execution_scope_v48.py": {
+            "bytes": 39892,
+            "sha256": "adc82d456f7ecf9fc11ff3d329271220c259b50cdc8c92d3f1deca617e5c2836"
           },
           "scripts/project-preflight.sh": {
             "bytes": 242,
@@ -41420,7 +41724,7 @@
                 "kind": "object",
                 "object_sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d",
                 "ok": true,
-                "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o",
+                "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o",
                 "output_profile_selection": "selfhost_elf",
                 "schema": "trnm.hia.selfhost-build.v1",
                 "status": "native_emitted_not_executed"
@@ -41476,7 +41780,7 @@
                 "kind": "object",
                 "object_sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c",
                 "ok": true,
-                "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o",
+                "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o",
                 "output_profile_selection": "selfhost_elf",
                 "schema": "trnm.hia.selfhost-build.v1",
                 "status": "native_emitted_not_executed"
@@ -41532,7 +41836,7 @@
                 "kind": "object",
                 "object_sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f",
                 "ok": true,
-                "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o",
+                "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o",
                 "output_profile_selection": "selfhost_elf",
                 "schema": "trnm.hia.selfhost-build.v1",
                 "status": "native_emitted_not_executed"
@@ -41544,6 +41848,14 @@
             }
           },
           "caller_sources": {
+            ".github/workflows/pon-baseline-diagnostic-readback.yml": {
+              "bytes": 28363,
+              "sha256": "b74cf39cfa11f1fb3b2c345e3271d8203ac71942597e98bbaf70d3ccad6da6bc"
+            },
+            ".github/workflows/pon-branch-encoding-acceptance.yml": {
+              "bytes": 17634,
+              "sha256": "7088b212c1d721e87703f0d9c9626fa0a04329b397ecdc7e35f56bdaa101dee8"
+            },
             "AGENTS.md": {
               "bytes": 1416,
               "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
@@ -41565,8 +41877,8 @@
               "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
             },
             "config/hia-migration-additions-v2.json": {
-              "bytes": 242416,
-              "sha256": "9dffbd6b121b78090e9c71010ca1877f82c796ade8c24d0ec8efc7d583c57ef7"
+              "bytes": 244458,
+              "sha256": "0d2a3cd73f04c92038a0b70cb8e83248517d84392de353accadd50f35529ab38"
             },
             "config/hia-migration-v1.json": {
               "bytes": 613313,
@@ -41713,8 +42025,8 @@
               "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
             },
             "config/pon/pq-cross-branch-corpus-v1.json": {
-              "bytes": 769569,
-              "sha256": "2eeddcf00bad02b9c04ccb89741b47b9fd1064a3663074f47c1929138fae62e8"
+              "bytes": 773037,
+              "sha256": "c600db8e0839f2f6db9177fe73fb0623f0a68c60ce3076e395d772decf95d566"
             },
             "config/pon/pq-initial-root-material-required-tests-v1.json": {
               "bytes": 11991,
@@ -41903,6 +42215,10 @@
             "config/systemd/trnmponpublic.slice": {
               "bytes": 325,
               "sha256": "74eb36a63559bf8603c15ddd3753a1db143684a2cefd84cce5aff10a76bbd622"
+            },
+            "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+              "bytes": 1866280,
+              "sha256": "1e092d57c6f64d88c7f3464c2b32364001b6bab35b66f45e9ee20fc10433c792"
             },
             "formal/pon-nakamoto-v1/vectors/accepted-block/expected.json": {
               "bytes": 868,
@@ -42419,6 +42735,14 @@
             "hia/platform/node_initialization_current_v1/source_census.py": {
               "bytes": 7027,
               "sha256": "8614e626ca28d44d5c7bc7d5a2ce39c33539953293499975b9f966788c8aa78a"
+            },
+            "hia/platform/node_initialization_successor_v1/README.md": {
+              "bytes": 4174,
+              "sha256": "d56d8501dad274f3a53c12659f74ab4666d6aa79dc42bf99ddca283c09271efe"
+            },
+            "hia/platform/node_initialization_successor_v1/rebind.py": {
+              "bytes": 20135,
+              "sha256": "9df093fb6489758f06c7f3175a6589ad82019a1beaa861fafbcec717f9b5c60e"
             },
             "hia/platform/qualification_preflight.py": {
               "bytes": 1904,
@@ -43712,6 +44036,18 @@
               "bytes": 878,
               "sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636"
             },
+            "hia/qualification/migration-node-witness-paths-20261224-dot/report.json": {
+              "bytes": 6192,
+              "sha256": "55e9ae6db5b4d3b9002ffac4c27c9316650d0e0c018a791b992475ad80179275"
+            },
+            "hia/qualification/work-schedule-history-precheck-20261224-dot/report.json": {
+              "bytes": 8744,
+              "sha256": "3a53ab6346aacfe8a5a29b10fefe3081915df7460c37a783a627f213da82f1e6"
+            },
+            "hia/qualification/worker-shell-program-20261224-dot/report.json": {
+              "bytes": 2316,
+              "sha256": "be6272da608e4b892f742e7a91b491e2a4d2decca9a16ab25ccef3345d69883c"
+            },
             "hia/src/bench/text.hepta": {
               "bytes": 15039,
               "sha256": "70ece596e813feb515afe8c3abd08122fe6c44ef85bc80f47d17bc071ec5350d"
@@ -43727,6 +44063,14 @@
             "hia/src/codec/json_primitives.hepta": {
               "bytes": 8258,
               "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+            },
+            "hia/src/consensus/WORK_SCHEDULE_HISTORY_PRECHECK.md": {
+              "bytes": 1978,
+              "sha256": "d791b97cadba0392c7fd4567b64c9b1d722bd0920fccd67465b6d264bc7ff9ee"
+            },
+            "hia/src/consensus/work_schedule_history_precheck.hepta": {
+              "bytes": 11129,
+              "sha256": "cdee67c7032c74e7ab37454b269fd25ac3cb90104f8fbdb0fcb2cb606030c022"
             },
             "hia/src/control_plane/core.hepta": {
               "bytes": 109130,
@@ -43816,6 +44160,14 @@
               "bytes": 6619,
               "sha256": "58fd7785688ac0899436ca8889014c84c0410173c0151734dcb9bfbfca004fdf"
             },
+            "hia/src/worker_agent/shell_program_classification.hepta": {
+              "bytes": 5672,
+              "sha256": "9d4be2a21b580ff3c386f588719dfb0329c17149007cd70841fd0df88885fd3f"
+            },
+            "hia/src/worker_agent/shell_program_classification.md": {
+              "bytes": 1675,
+              "sha256": "8bdb0664d03d98f4a1ebc2ad6dafae914574ddde8d88a23d148cf9677b94b6af"
+            },
             "hia/src/worker_agent/task_lock_path.hepta": {
               "bytes": 27965,
               "sha256": "c0d62ef31b52830dd8a8921a2e285e0f962a11e70a4689ab499e0294b927ce60"
@@ -43892,6 +44244,10 @@
               "bytes": 6238,
               "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
             },
+            "hia/tests/rust_consensus_work_schedule_history_precheck_reference.rs": {
+              "bytes": 5881,
+              "sha256": "dabfec346044d6d7ec2dcd3469040d233d4ef5a00af766076e065204be6f3674"
+            },
             "hia/tests/rust_node_directory_sync_boundary.rs": {
               "bytes": 4532,
               "sha256": "db0c8d3881136bb5fa5e36adf070a04d3cee6ff96f61e7eb7a92f26485e756da"
@@ -43920,9 +44276,17 @@
               "bytes": 18951,
               "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
             },
+            "hia/tests/test_consensus_work_schedule_history_precheck.py": {
+              "bytes": 5027,
+              "sha256": "4baabf6e4c7d80bb7ec2a4a46c22fa43c1f1c45f2ba585680a48270a37a6593b"
+            },
             "hia/tests/test_elf_object_storage.py": {
               "bytes": 6014,
               "sha256": "c54777071154c0ade586aaee1253c713b1df6c18023ca82423f279f1b7fcc64f"
+            },
+            "hia/tests/test_migration_external_node_witness_paths.py": {
+              "bytes": 3092,
+              "sha256": "e64e5dc31bf82a8658fb887ec9219afc50ff9e2dd5c59baa6f3d1db2be00503b"
             },
             "hia/tests/test_node_directory_sync_original.py": {
               "bytes": 1605,
@@ -44011,6 +44375,10 @@
             "hia/tests/test_node_initialization_current_qualification.py": {
               "bytes": 12571,
               "sha256": "8e6811ad3614fcda46fdd38632f32e0d770f92b20ec69a90a021a3652fdf6aa0"
+            },
+            "hia/tests/test_node_initialization_successor_rebind.py": {
+              "bytes": 3459,
+              "sha256": "cd66b5080481dd2d1fdf5e6a6900cb28c3000565a4e4b601f20918d587d16a8d"
             },
             "hia/tests/test_worker_audit_active_scope.py": {
               "bytes": 5519,
@@ -44108,6 +44476,10 @@
               "bytes": 6183,
               "sha256": "2a5633bb72847f670f4b30d48807e626d79a300000f5e45b4227e9367f888eb8"
             },
+            "hia/tests/test_worker_shell_program.py": {
+              "bytes": 6633,
+              "sha256": "9d030a4561f27a9c85fc09623d63f8a558dafe6a61165a758f008ef8a66498ec"
+            },
             "hia/tests/test_worker_task_lock.py": {
               "bytes": 5648,
               "sha256": "71600e7da1ac97e5d580e07b024da736d803ac81306c33f86c2ad4f0d1b536e7"
@@ -44129,8 +44501,8 @@
               "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
             },
             "hia/tools/check_migration.py": {
-              "bytes": 11536,
-              "sha256": "aa74d6f500e04e3207cd538ce547b548b10c7f66f93b3848d2ac2fccd64aefdf"
+              "bytes": 15150,
+              "sha256": "6f2639eacf679926de28b8aecfef821d4ec46c187b600d96ec0aa3142d156697"
             },
             "hia/tools/generate_worker_automatic_submission_record.py": {
               "bytes": 17138,
@@ -44160,9 +44532,17 @@
               "bytes": 86,
               "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
             },
+            "scripts/ci/hia_current_execution_scope_v48.py": {
+              "bytes": 17376,
+              "sha256": "7368caf9bca0d763e7f81cdeceae650ed4c064bcfd6688085f51a1bf06b90ff6"
+            },
             "scripts/ci/project_boundary.py": {
               "bytes": 12796,
               "sha256": "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c"
+            },
+            "scripts/ci/test_hia_current_execution_scope_v48.py": {
+              "bytes": 39892,
+              "sha256": "adc82d456f7ecf9fc11ff3d329271220c259b50cdc8c92d3f1deca617e5c2836"
             },
             "scripts/project-preflight.sh": {
               "bytes": 242,
@@ -51530,7 +51910,7 @@
                   "kind": "object",
                   "object_sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c",
                   "ok": true,
-                  "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o",
+                  "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o",
                   "output_profile_selection": "selfhost_elf",
                   "schema": "trnm.hia.selfhost-build.v1",
                   "status": "native_emitted_not_executed"
@@ -51586,7 +51966,7 @@
                   "kind": "object",
                   "object_sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f",
                   "ok": true,
-                  "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/node-publication/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o",
+                  "output": "/tmp/trnm-node-successor-final-r2-installed/initialization-static/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o",
                   "output_profile_selection": "selfhost_elf",
                   "schema": "trnm.hia.selfhost-build.v1",
                   "status": "native_emitted_not_executed"
@@ -51598,6 +51978,14 @@
               }
             },
             "caller_sources": {
+              ".github/workflows/pon-baseline-diagnostic-readback.yml": {
+                "bytes": 28363,
+                "sha256": "b74cf39cfa11f1fb3b2c345e3271d8203ac71942597e98bbaf70d3ccad6da6bc"
+              },
+              ".github/workflows/pon-branch-encoding-acceptance.yml": {
+                "bytes": 17634,
+                "sha256": "7088b212c1d721e87703f0d9c9626fa0a04329b397ecdc7e35f56bdaa101dee8"
+              },
               "AGENTS.md": {
                 "bytes": 1416,
                 "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
@@ -51619,8 +52007,8 @@
                 "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
               },
               "config/hia-migration-additions-v2.json": {
-                "bytes": 242416,
-                "sha256": "9dffbd6b121b78090e9c71010ca1877f82c796ade8c24d0ec8efc7d583c57ef7"
+                "bytes": 244458,
+                "sha256": "0d2a3cd73f04c92038a0b70cb8e83248517d84392de353accadd50f35529ab38"
               },
               "config/hia-migration-v1.json": {
                 "bytes": 613313,
@@ -51767,8 +52155,8 @@
                 "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
               },
               "config/pon/pq-cross-branch-corpus-v1.json": {
-                "bytes": 769569,
-                "sha256": "2eeddcf00bad02b9c04ccb89741b47b9fd1064a3663074f47c1929138fae62e8"
+                "bytes": 773037,
+                "sha256": "c600db8e0839f2f6db9177fe73fb0623f0a68c60ce3076e395d772decf95d566"
               },
               "config/pon/pq-initial-root-material-required-tests-v1.json": {
                 "bytes": 11991,
@@ -51957,6 +52345,10 @@
               "config/systemd/trnmponpublic.slice": {
                 "bytes": 325,
                 "sha256": "74eb36a63559bf8603c15ddd3753a1db143684a2cefd84cce5aff10a76bbd622"
+              },
+              "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+                "bytes": 1866280,
+                "sha256": "1e092d57c6f64d88c7f3464c2b32364001b6bab35b66f45e9ee20fc10433c792"
               },
               "formal/pon-nakamoto-v1/vectors/accepted-block/expected.json": {
                 "bytes": 868,
@@ -52473,6 +52865,14 @@
               "hia/platform/node_initialization_current_v1/source_census.py": {
                 "bytes": 7027,
                 "sha256": "8614e626ca28d44d5c7bc7d5a2ce39c33539953293499975b9f966788c8aa78a"
+              },
+              "hia/platform/node_initialization_successor_v1/README.md": {
+                "bytes": 4174,
+                "sha256": "d56d8501dad274f3a53c12659f74ab4666d6aa79dc42bf99ddca283c09271efe"
+              },
+              "hia/platform/node_initialization_successor_v1/rebind.py": {
+                "bytes": 20135,
+                "sha256": "9df093fb6489758f06c7f3175a6589ad82019a1beaa861fafbcec717f9b5c60e"
               },
               "hia/platform/qualification_preflight.py": {
                 "bytes": 1904,
@@ -53766,6 +54166,18 @@
                 "bytes": 878,
                 "sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636"
               },
+              "hia/qualification/migration-node-witness-paths-20261224-dot/report.json": {
+                "bytes": 6192,
+                "sha256": "55e9ae6db5b4d3b9002ffac4c27c9316650d0e0c018a791b992475ad80179275"
+              },
+              "hia/qualification/work-schedule-history-precheck-20261224-dot/report.json": {
+                "bytes": 8744,
+                "sha256": "3a53ab6346aacfe8a5a29b10fefe3081915df7460c37a783a627f213da82f1e6"
+              },
+              "hia/qualification/worker-shell-program-20261224-dot/report.json": {
+                "bytes": 2316,
+                "sha256": "be6272da608e4b892f742e7a91b491e2a4d2decca9a16ab25ccef3345d69883c"
+              },
               "hia/src/bench/text.hepta": {
                 "bytes": 15039,
                 "sha256": "70ece596e813feb515afe8c3abd08122fe6c44ef85bc80f47d17bc071ec5350d"
@@ -53781,6 +54193,14 @@
               "hia/src/codec/json_primitives.hepta": {
                 "bytes": 8258,
                 "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+              },
+              "hia/src/consensus/WORK_SCHEDULE_HISTORY_PRECHECK.md": {
+                "bytes": 1978,
+                "sha256": "d791b97cadba0392c7fd4567b64c9b1d722bd0920fccd67465b6d264bc7ff9ee"
+              },
+              "hia/src/consensus/work_schedule_history_precheck.hepta": {
+                "bytes": 11129,
+                "sha256": "cdee67c7032c74e7ab37454b269fd25ac3cb90104f8fbdb0fcb2cb606030c022"
               },
               "hia/src/control_plane/core.hepta": {
                 "bytes": 109130,
@@ -53870,6 +54290,14 @@
                 "bytes": 6619,
                 "sha256": "58fd7785688ac0899436ca8889014c84c0410173c0151734dcb9bfbfca004fdf"
               },
+              "hia/src/worker_agent/shell_program_classification.hepta": {
+                "bytes": 5672,
+                "sha256": "9d4be2a21b580ff3c386f588719dfb0329c17149007cd70841fd0df88885fd3f"
+              },
+              "hia/src/worker_agent/shell_program_classification.md": {
+                "bytes": 1675,
+                "sha256": "8bdb0664d03d98f4a1ebc2ad6dafae914574ddde8d88a23d148cf9677b94b6af"
+              },
               "hia/src/worker_agent/task_lock_path.hepta": {
                 "bytes": 27965,
                 "sha256": "c0d62ef31b52830dd8a8921a2e285e0f962a11e70a4689ab499e0294b927ce60"
@@ -53946,6 +54374,10 @@
                 "bytes": 6238,
                 "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
               },
+              "hia/tests/rust_consensus_work_schedule_history_precheck_reference.rs": {
+                "bytes": 5881,
+                "sha256": "dabfec346044d6d7ec2dcd3469040d233d4ef5a00af766076e065204be6f3674"
+              },
               "hia/tests/rust_node_directory_sync_boundary.rs": {
                 "bytes": 4532,
                 "sha256": "db0c8d3881136bb5fa5e36adf070a04d3cee6ff96f61e7eb7a92f26485e756da"
@@ -53974,9 +54406,17 @@
                 "bytes": 18951,
                 "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
               },
+              "hia/tests/test_consensus_work_schedule_history_precheck.py": {
+                "bytes": 5027,
+                "sha256": "4baabf6e4c7d80bb7ec2a4a46c22fa43c1f1c45f2ba585680a48270a37a6593b"
+              },
               "hia/tests/test_elf_object_storage.py": {
                 "bytes": 6014,
                 "sha256": "c54777071154c0ade586aaee1253c713b1df6c18023ca82423f279f1b7fcc64f"
+              },
+              "hia/tests/test_migration_external_node_witness_paths.py": {
+                "bytes": 3092,
+                "sha256": "e64e5dc31bf82a8658fb887ec9219afc50ff9e2dd5c59baa6f3d1db2be00503b"
               },
               "hia/tests/test_node_directory_sync_original.py": {
                 "bytes": 1605,
@@ -54065,6 +54505,10 @@
               "hia/tests/test_node_initialization_current_qualification.py": {
                 "bytes": 12571,
                 "sha256": "8e6811ad3614fcda46fdd38632f32e0d770f92b20ec69a90a021a3652fdf6aa0"
+              },
+              "hia/tests/test_node_initialization_successor_rebind.py": {
+                "bytes": 3459,
+                "sha256": "cd66b5080481dd2d1fdf5e6a6900cb28c3000565a4e4b601f20918d587d16a8d"
               },
               "hia/tests/test_worker_audit_active_scope.py": {
                 "bytes": 5519,
@@ -54162,6 +54606,10 @@
                 "bytes": 6183,
                 "sha256": "2a5633bb72847f670f4b30d48807e626d79a300000f5e45b4227e9367f888eb8"
               },
+              "hia/tests/test_worker_shell_program.py": {
+                "bytes": 6633,
+                "sha256": "9d030a4561f27a9c85fc09623d63f8a558dafe6a61165a758f008ef8a66498ec"
+              },
               "hia/tests/test_worker_task_lock.py": {
                 "bytes": 5648,
                 "sha256": "71600e7da1ac97e5d580e07b024da736d803ac81306c33f86c2ad4f0d1b536e7"
@@ -54183,8 +54631,8 @@
                 "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
               },
               "hia/tools/check_migration.py": {
-                "bytes": 11536,
-                "sha256": "aa74d6f500e04e3207cd538ce547b548b10c7f66f93b3848d2ac2fccd64aefdf"
+                "bytes": 15150,
+                "sha256": "6f2639eacf679926de28b8aecfef821d4ec46c187b600d96ec0aa3142d156697"
               },
               "hia/tools/generate_worker_automatic_submission_record.py": {
                 "bytes": 17138,
@@ -54214,9 +54662,17 @@
                 "bytes": 86,
                 "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
               },
+              "scripts/ci/hia_current_execution_scope_v48.py": {
+                "bytes": 17376,
+                "sha256": "7368caf9bca0d763e7f81cdeceae650ed4c064bcfd6688085f51a1bf06b90ff6"
+              },
               "scripts/ci/project_boundary.py": {
                 "bytes": 12796,
                 "sha256": "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c"
+              },
+              "scripts/ci/test_hia_current_execution_scope_v48.py": {
+                "bytes": 39892,
+                "sha256": "adc82d456f7ecf9fc11ff3d329271220c259b50cdc8c92d3f1deca617e5c2836"
               },
               "scripts/project-preflight.sh": {
                 "bytes": 242,

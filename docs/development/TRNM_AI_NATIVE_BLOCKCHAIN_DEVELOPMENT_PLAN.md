@@ -21423,3 +21423,20 @@ Worker 当前配置入口消费该真实远端提交的 v16 审计格式基线�
 实际合流按 Worker 四类发布、当前 decisions/clock 发布、Node 九加二发布的顺序生成，然后冻结完整源码和物理权限，再串行执行两组实际消费者验证。先前 Worker 的失败、取消和缺少最终报告的运行按原观察保留；先前 Node 的成功及各有限静态、纯函数和原生测试保留各自范围，后续合流结果不重标旧报告。实现入口见 [Node 当前验收](../../hia/platform/node_initialization_current_v1/QUALIFICATION.md)、[Node 双归档发布](../../hia/platform/node_initialization_current_v1/PUBLICATION.md) 和 [Worker 当前合流入口](../../hia/platform/worker_profiles_current_v1/qualify_remote_v16.py)。
 
 本批验收范围是上述普通消费者的具体迁移和来源合流。全局 system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 仍需各自的完整证据。继续开发目标是 Worker shell 程序分类，以及 Node marker 打开、元数据获取和 owner lock 生命周期。完整重写、默认生产激活和旧包退役需各自完成条件。
+
+
+## 2026-12-24：Worker shell 程序分类独立 HIA 候选
+
+新增无导入的 HIA 词法分类内核，保留 Linux 上原有 Path 文件名及 ASCII 大小写语义、全部十一种已拒绝解释器名称、尾部斜杠与点组件、Unicode UTF-8 和嵌入 NUL 的词法行为。三处实际 Rust 原函数的完整字节分别固定，作为独立真实 Rust 对照；本次没有执行 shell 或更改实际调用者。
+
+固定 Selfhost 与 Direct 后端对 2,016 个字符串共执行 4,032 次原生调用，三项测试全部通过，输入与两个哨兵缓冲区保持不变。初始 SSA 重名失败和修复记录保留在[独立候选验收](../../hia/qualification/worker-shell-program-20261224-dot/report.json)。当前仅登记独立候选基础；后续仍需完成实际普通 Worker 选定入口、历史原文绑定、归档及完整调用者验收，九项全局门槛与 26 个旧包退役条件不变。
+
+
+## 2026-12-24：工作调度历史预检查独立 HIA 候选
+
+在已校验父分支上下文投影上，保持原 Rust 命名空间、父块、高度、目标、时间非递减及中位时间的首错顺序，候选块与整分支时钟资格分别饱和计算。实际原 Rust 锁定依赖差分 5,472 组，Direct/Selfhost 各 5,511 个用例通过，共 11,022 次真实原生调用；完整证据及失败记录见[独立资格报告](../../hia/qualification/work-schedule-history-precheck-20261224-dot/report.json)。未切换普通 Node 消费者，也未实现父历史真实性、工作证明重放、累计工作/历史声明构造或生产共识授权；consensus-research 与退休门禁继续 OPEN。
+
+
+## 2026-12-24：全量迁移清单的实际 Node 调用方路径判定
+
+在实际远端 4e6de45 的完整已注册源码物料上，原检查器拒绝先前 Node marker/path/guard/schema 已登记的五个 Rust/C 调用方见证（七个所属单元共 26 个路径引用）。本次仅明确这组既有 owner-id/path 归属，保持 HIA 原生源码必须在 hia/ 下、绝对/穿越/符号链接/缺件拒绝及旧包退役门槛不变；新增加、错属、缺件及将外部见证作为原生源码均明确拒绝。实际五项控制通过及初次候选的额外未登记项修复见[见证路径控制](../../hia/qualification/migration-node-witness-paths-20261224-dot/report.json)。该修复需要按真实变更源码重新绑定既有 Node 归档，不能凭清单通过代替普通 Node 运行验收。

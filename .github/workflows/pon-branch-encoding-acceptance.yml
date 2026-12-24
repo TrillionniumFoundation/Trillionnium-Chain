@@ -200,6 +200,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # The added Node initialization feature is an explicit native x86_64
+          # GNU Selfhost profile. Limit selection to this all-features command;
+          # retain the exact command, default-feature steps and ARM refusal.
+          if [ "$(uname -s)" = Linux ] && [ "$(uname -m)" = x86_64 ]; then
+            export TRNM_NODE_INIT_IO_PROFILE=selfhost
+            {
+              printf 'selection=requested_not_qualified\nprofile=%s\n' "$TRNM_NODE_INIT_IO_PROFILE"
+              printf 'source='; git rev-parse HEAD
+              sha256sum trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json \
+                trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.hex \
+                trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json \
+                trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.hex
+            } > "$OUT/node-init-profile.txt"
+          fi
           cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --all-targets --all-features -- -D warnings 2>&1 | tee "$OUT/clippy.log"
       - name: Recheck exact source and hash native logs
         if: always()
