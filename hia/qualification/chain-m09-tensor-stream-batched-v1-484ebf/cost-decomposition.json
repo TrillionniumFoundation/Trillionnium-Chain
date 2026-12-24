@@ -1,0 +1,48 @@
+{
+  "actual_median_decomposition": {
+    "direct_native": {
+      "measured_p50_reduction_ns": 1147545747,
+      "measured_reduction_fraction": 0.5511336186249987,
+      "new_ns_per_payload_byte": 222.82072149695097,
+      "new_p50_ns": 934609484,
+      "old_ns_per_payload_byte": 496.4076855441696,
+      "old_p50_ns": 2082155231,
+      "paired_rust_ns_per_payload_byte": 5.60067455869023,
+      "residual_whole_benchmark_fraction": 0.44886638137500134
+    },
+    "selfhost_native": {
+      "measured_p50_reduction_ns": 1151444595,
+      "measured_reduction_fraction": 0.5701130859731203,
+      "new_ns_per_payload_byte": 206.99585714060927,
+      "new_p50_ns": 868232945,
+      "old_ns_per_payload_byte": 481.5123475185996,
+      "old_p50_ns": 2019677540,
+      "paired_rust_ns_per_payload_byte": 5.60067455869023,
+      "residual_whole_benchmark_fraction": 0.42988691402687973
+    }
+  },
+  "batched_staging_chunks": 65605,
+  "compression_only_timing_identifiable": false,
+  "final_pending_bytes": 14,
+  "full_paired_result_sha256": "16b40a7c0448e54563c702be09a39d42e8a7cfe62324177b6849818180153fca",
+  "hot_staging_loop_counter_calls_excluding_unchanged_preflight_compression": {
+    "new_counter_byte_reads": 1072,
+    "new_counter_byte_writes": 1573984,
+    "new_get": 134,
+    "new_put": 196748,
+    "old_counter_byte_reads": 100666704,
+    "old_counter_byte_writes": 67111136,
+    "old_get": 12583338,
+    "old_put": 8388892
+  },
+  "interpretation": "Measured reduction reflects eliminated redundant per-byte staging counter work and loop restructuring; residual whole-path time includes unchanged compression, staging copy, ABI/framing/finalization and other original benchmark costs. Compression-only time is not separately identifiable.",
+  "partial_ending_chunks": 67,
+  "performance_acceptance": false,
+  "prior_observation_sha256": "3faea49eee68bc81579c7fe4135e835391610279406d59177b8fbb87f44edc71",
+  "production_activation": false,
+  "same_complete_payload_blocks": 65538,
+  "same_payload_bytes": 4194446,
+  "same_update_count": 67,
+  "schema": "trnm.hia.m09.tensor-stream-batched-v1-static-operation-census.v1",
+  "scope": "Existing current paired public benchmark and source operation counts only; not separately timed stages"
+}

@@ -1,0 +1,159 @@
+{
+  "actual_proof_identity": {
+    "bytes": 6608,
+    "sha256": "825d50883d7c3dc6284c12cb637a322132b95955d5bc2bef022058dcdceff297"
+  },
+  "actual_public_synthetic_cases": {
+    "actual_total": 132,
+    "ordinary_geometry_refusals_per_role": 5,
+    "positive_per_role": 28,
+    "roles": {
+      "direct-bulk": {
+        "actual_calls": 33,
+        "actual_shared_artifact_sha256": "a3df7419b992f490c5a247fe3f02b340dbefdf4b9ec3ecdd105df41be2708782",
+        "core_sha256": "3f2e798389a83e64111f8b408f1887f9d8b55c33392217e1673c7dcd077083a0",
+        "exact_public_byte_semantics": true,
+        "fallback_used": false,
+        "object": {
+          "bytes": 2616,
+          "sha256": "c3f9654d1fedabbf08b0ec9070a3c62bd917c21750aa25e72520535871fe6934"
+        },
+        "rep_movsb_observed": false,
+        "source": {
+          "bytes": 1366,
+          "sha256": "56ca32f04e8d206bdbc16b420edb2825fb97eddd627ec3ff515dd5d1ac5b61b6"
+        },
+        "standard_memcpy_relocation": true,
+        "static_disassembly_identity": {
+          "bytes": 15816,
+          "sha256": "b0ab2b3431ae389171fd5b49e470648f2cf7f9fd0a59551d3e0d20376b6b4dfe"
+        },
+        "static_relocation_identity": {
+          "bytes": 435,
+          "sha256": "c95a6aed3a66027c4e45eef65b8cdcc2f63d25ad31f5433cc8c0f669c383f896"
+        },
+        "undefined_symbols": [
+          "abort",
+          "memcpy"
+        ]
+      },
+      "direct-loop": {
+        "actual_calls": 33,
+        "actual_shared_artifact_sha256": "316b82bd65f853eca58e400df5a060a459f734e46b86432f30b998a8b63b3cc8",
+        "core_sha256": "c04f89aaa634f650a7c1e5e7ebda96813fb443366214b14c6f0067ee7298b637",
+        "exact_public_byte_semantics": true,
+        "fallback_used": false,
+        "object": {
+          "bytes": 3184,
+          "sha256": "c7ec990f2f5d98700c075c638db2f8a60f3c9127add166b0052fcac93c70f583"
+        },
+        "rep_movsb_observed": false,
+        "source": {
+          "bytes": 1784,
+          "sha256": "65744caa3b806c88620a610531361f870126a89908ac30a936fc7db6d0e8850a"
+        },
+        "standard_memcpy_relocation": false,
+        "static_disassembly_identity": {
+          "bytes": 20519,
+          "sha256": "d9c13409f94daecdfcb38ad2cc7ecf3f511da9dccb96e4cf904e0312c76dbd35"
+        },
+        "static_relocation_identity": {
+          "bytes": 349,
+          "sha256": "4420ead56d514b09be6b4f7722fc0a3219c37715eed5337f9483857ddc2148e0"
+        },
+        "undefined_symbols": [
+          "abort"
+        ]
+      },
+      "selfhost-bulk": {
+        "actual_calls": 33,
+        "actual_shared_artifact_sha256": "ebf44e7672fc4c8ae4cf5e08fbe8c947cc05cc6b6cd01f2b7b8bb5e50f9b1c01",
+        "core_sha256": "3f2e798389a83e64111f8b408f1887f9d8b55c33392217e1673c7dcd077083a0",
+        "exact_public_byte_semantics": true,
+        "fallback_used": false,
+        "object": {
+          "bytes": 1800,
+          "sha256": "c784e0df56ac270fda9614173def69f089bf77d63646a0061532dbc36a1c3bbb"
+        },
+        "rep_movsb_observed": true,
+        "source": {
+          "bytes": 1366,
+          "sha256": "56ca32f04e8d206bdbc16b420edb2825fb97eddd627ec3ff515dd5d1ac5b61b6"
+        },
+        "standard_memcpy_relocation": false,
+        "static_disassembly_identity": {
+          "bytes": 10393,
+          "sha256": "b2be4006a6da6d9820280c2692e8924dca1442b93f7a3f8d411aad60bf1149c8"
+        },
+        "static_relocation_identity": {
+          "bytes": 40,
+          "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
+        },
+        "undefined_symbols": []
+      },
+      "selfhost-loop": {
+        "actual_calls": 33,
+        "actual_shared_artifact_sha256": "4a692ef543b2a9b157d26a50684358f98cf8b19bad473230bbfd731d5280816c",
+        "core_sha256": "c04f89aaa634f650a7c1e5e7ebda96813fb443366214b14c6f0067ee7298b637",
+        "exact_public_byte_semantics": true,
+        "fallback_used": false,
+        "object": {
+          "bytes": 2416,
+          "sha256": "52c92c5bbfa9ae03e11f0e9d3baec3736b9037a0f3cf3dc841092a98e8fb6b98"
+        },
+        "rep_movsb_observed": false,
+        "source": {
+          "bytes": 1784,
+          "sha256": "65744caa3b806c88620a610531361f870126a89908ac30a936fc7db6d0e8850a"
+        },
+        "standard_memcpy_relocation": false,
+        "static_disassembly_identity": {
+          "bytes": 15026,
+          "sha256": "478c0ad13bd12525d1733f743378e52ad7ce226c567dba521c00d10720cc3478"
+        },
+        "static_relocation_identity": {
+          "bytes": 40,
+          "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
+        },
+        "undefined_symbols": []
+      }
+    }
+  },
+  "actual_receipt_identity": {
+    "bytes": 1124,
+    "sha256": "ed9862b58dfae097df6b77bfa0d950927e18fb80cea6488b99ad7b2307a65b1b"
+  },
+  "chain_consumer_qualified": false,
+  "conclusion": "Pinned direct machine object genuinely uses standard memcpy relocation; pinned Selfhost object lowers to rep movsb with no undefined symbols or relocations. Actual generic byte-loop and bulk-copy behavior agreed on every public synthetic buffer case.",
+  "initial_standard_canonical_source_path_refusal_preserved": true,
+  "native_transfer_timing_measured": false,
+  "primitive": "buffer.copy_range(mutbuf,readbuf,usize,usize,usize)",
+  "production_activation": false,
+  "public_chain_source_parent": "484ebfcd1767c15a9bea4c03603d589003f7e8c9",
+  "reviewed_toolchain_git_blobs": {
+    "docs/HIA_SELFHOST_CORE_SUPPORT.json": "006f05833b7c17bdebab2ad66fd411e6a69d299f",
+    "hepta/hia_opcodes.py": "eb2d086258503e6e4e9b5aa16ccb059eebe1d4b3",
+    "hepta/hia_program_native.py": "892558f203f95ca8bd3e4eaf546c1a2556c66a2d",
+    "tools/hia_selfhost_bulk.py": "4f5b524ef96859e13037362222b97ac7f589f51c"
+  },
+  "schema": "trnm.hia.generic-public-buffer-copy-range-capability-observation.v1",
+  "security_or_hash_behavior_probed": false,
+  "selfhost_compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "semantics": "Reviewed checked disjoint offset copy; input/read-only and distinct output, both entire ranges checked before any write, zero extent leaves bytes unchanged.",
+  "toolchain_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "unchanged_base_source_inputs": 816,
+  "witness_source_identities": {
+    "hia/src/experimental/generic_public_buffer_bulk.hepta": {
+      "bytes": 1366,
+      "sha256": "56ca32f04e8d206bdbc16b420edb2825fb97eddd627ec3ff515dd5d1ac5b61b6"
+    },
+    "hia/src/experimental/generic_public_buffer_loop.hepta": {
+      "bytes": 1784,
+      "sha256": "65744caa3b806c88620a610531361f870126a89908ac30a936fc7db6d0e8850a"
+    },
+    "hia/tests/generic_public_buffer_copy_range_witness.py": {
+      "bytes": 4327,
+      "sha256": "cb22258a7bfb9c328cd852be228493616822c295e98217e005b46841eb2e98e7"
+    }
+  }
+}
