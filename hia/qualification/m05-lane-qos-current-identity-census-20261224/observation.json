@@ -1,0 +1,133 @@
+{
+  "schema": "trnm.m05.lane-qos-eight-field-current-identity-census.v1",
+  "status": "PASS_CURRENT_RETAINED_IDENTITY_ONLY_NO_DISTINCT_NUMERIC_GAP",
+  "authority": "HOLD_FULL_LANE_QUOTA",
+  "current_commit": "6ae9a241237e1f932941f5538a3bf3dcca9e9217",
+  "current_tree": "a5f6994f1830b20ea4a0ef163d8782868c4f74c4",
+  "current_scope": {
+    "path": "hia/platform/node_initialization_successor_v14/scope.json",
+    "git_blob": "686a2743221155bd92e0d63430d80fb3c39fb03a",
+    "source_role": "retained_role_source_rosters.package",
+    "current_registry": {
+      "path": "config/hia-migration-additions-v2.json",
+      "git_blob": "5033c57e04329eda63ccf377cb7b48a35c158b3c",
+      "role": "caller_extensions.mempool/lane_quota"
+    }
+  },
+  "current_exact_source_identities": {
+    "trillionnium/crates/trnm-mempool/src/lib.rs": {
+      "bytes": 190508,
+      "sha256": "5f345690dbb4d4bd0c3cb62e4aa87ba6433b5f92e0a834fe5c03b589b049bd55",
+      "git_blob": "32f2595108cbd9ba1324de65ebd65222c5ae7e8a",
+      "role_index": 27
+    },
+    "trillionnium/crates/trnm-mempool/src/qos_native.rs": {
+      "bytes": 5194,
+      "sha256": "72c57e817a6e07839bb8d793b305e371fc3c412ca9bc88a185d67b0f94455be6",
+      "git_blob": "46ec590d78e96992814600d53efebc88be664206",
+      "role_index": 28
+    },
+    "trillionnium/crates/trnm-mempool/src/qos_native_tests.rs": {
+      "bytes": 3489,
+      "sha256": "63f717abddbc806c69dc14f0c1dd8f3fa070beb399cc16fd652d38068b6a7b13",
+      "git_blob": "c017d5bc349b2d876e4e923c3f3969e8d42b3a08",
+      "role_index": 29
+    },
+    "hia/src/mempool/lane_quota.hepta": {
+      "bytes": 19850,
+      "sha256": "8f53ea9a7799568382372fa70fd0b4ad89485204866ff7668e42be923919de6a",
+      "git_blob": "514b7b8734bafc0958243597f244d8f7b36c355f",
+      "role_index": 8
+    },
+    "hia/tests/test_mempool_quota.py": {
+      "bytes": 23267,
+      "sha256": "02c70693e5d770f77e985284ed0388fd0f03bcea5826838c4e3d30100c57ed82",
+      "git_blob": "2208e997c93863c20909f43d9fb4a9dcc9df14c1",
+      "role_index": 17
+    },
+    "hia/tests/rust_mempool_snapshot_reference.rs": {
+      "bytes": 1778,
+      "sha256": "2aba249e9efe69849207a7c147b860a47d9f67c569b08f059908b7c5999d4455",
+      "git_blob": "0ba7177f27ae828dd3d399a23561f6e868c68747",
+      "role_index": 14
+    }
+  },
+  "physical_current_identity_readback_all_six_exact": true,
+  "published_current_git_blob_readback_all_six_exact": true,
+  "existing_role": {
+    "rust_api": "LaneAdmissionGate::qos_snapshot",
+    "default": "unchanged original Rust qos_snapshot_rust",
+    "explicit_feature": "hia-mempool-qos-native",
+    "explicit_profile": "TRNM_MEMPOOL_QOS_PROFILE=selfhost",
+    "hia": "lane_quota.hepta opcode25 lane_full_snapshot",
+    "request_bytes": 56,
+    "output_bytes": 64,
+    "public_output_fields": [
+      "normal_queued",
+      "critical_queued",
+      "total_queued",
+      "normal_headroom",
+      "critical_headroom",
+      "total_headroom",
+      "fresh_normal_admissible",
+      "fresh_critical_admissible"
+    ],
+    "scope": "read-only supplied-count public snapshot only; first six fields are numeric counts/headroom, remaining flags are already observed by historical exact API parity. No new policy decision or owner qualification."
+  },
+  "previous_actual_evidence": [
+    {
+      "path": "hia/platform/mempool_qos_consumer_v1/qualification-ordinary-x64.json",
+      "bytes": 15747,
+      "sha256": "a7989d17733d2331698bfcf08fbd25d5e1226ed9f6b19de991e827cdfacf46c2",
+      "git_blob": "d4a033b0cd24fc6efb024dedc928448d8347bc8f",
+      "schema": "trnm.m05.ordinary-read-only-qos.selected-native-qualification.v1",
+      "scope": "historical explicit x64 ordinary selected and original Rust public API",
+      "actual_original_selected_runtime_pairs": 792,
+      "all_eight_public_fields_exact": true,
+      "actual_existing_hia_tests": 7,
+      "actual_selected_full_package_tests": 424,
+      "actual_default_full_package_tests": 420,
+      "selected_default_strict_clippy_pass": true,
+      "native_profile_explicit_only": true,
+      "production_activation": false,
+      "whole_node_qualified": false
+    },
+    {
+      "path": "hia/qualification/chain-m05-qos-cross-target-20261224/observation.json",
+      "bytes": 16081,
+      "sha256": "4e4c81f7439a53a7a9464fed2e18cc3aa172b583dc6319030f2363691e9168a0",
+      "git_blob": "c538095311d6d60469d425436d442948553d5607",
+      "schema": "trnm-hia-m05-qos-cross-target-observation-v1",
+      "status": "PASS_FINITE_STANDALONE_M05_QOS_PUBLIC_VALUE_ORACLE_HOLD_PRODUCTION",
+      "scope": "historical original public 792 eight-field values within 5690 complete guarded records, actual x64 LLVM and AArch64 QEMU LLVM and stock x64 Direct",
+      "actual_original_public_eight_field_rows": 792,
+      "actual_complete_guarded_records": 5690,
+      "physical_arm64_qualified": false,
+      "selected_cross_target_owner_qualified": false,
+      "production_activation": false
+    },
+    {
+      "path": "hia/qualification/m05-m00-combined-c6cc-v7-dot/report.json",
+      "bytes": 32175,
+      "sha256": "7df127276d1682ba82bd3c37551c0b2cbd4b57b3d5ddbdb66dbcba20fb7b6c13",
+      "git_blob": "79d7cf162daa2d24e3fef844088b02b2f3af7e80",
+      "schema": "trnm.m05-m00-combined-c6cc-v7-qualification.v1",
+      "status": "PASS_CURRENT_EXPLICIT_M00_M05",
+      "scope": "historical V7 combined two-package original default and explicit selected readonly value scopes",
+      "actual_two_package_selected_tests": 708,
+      "actual_two_package_default_tests": 703,
+      "selected_default_strict_pass": true,
+      "production_activation": false,
+      "whole_node_qualified": false
+    }
+  ],
+  "conclusion": "The ordinary read-only numeric snapshot already has exact retained current source and historical actual qualified oracle evidence. No distinct unported numeric projection established. No new source or runtime test is justified by this identity census. Earlier evidence remains attributed to original recorded intervals, not reclassified as a new runtime result.",
+  "full_lane_quota_qualification_accepted": false,
+  "admission_dequeue_fairness_queue_mutation_or_authority_qualification_added": false,
+  "new_runtime_evidence": false,
+  "new_migration": false,
+  "new_source_or_test_execution": false,
+  "production_activation": false,
+  "retirement_accepted": false,
+  "whole_chain_native": false
+}
