@@ -1,0 +1,86 @@
+{
+  "candidate_source_pins": {
+    "hia/src/service_settlement/payment_report_v1.hepta": "13036827a678794c05fcf4a4785eb2f6cf6f9a62631aea6c728b452207342cbc",
+    "hia/tests/rust_native_budget_payment_report_v1_reference.rs": "57b198eaf52961b1b3f249fedc835bdbb21b997a83a71441c874045e485c5438",
+    "hia/tests/test_native_budget_payment_report_v1.py": "82c7a98316553cea6e7fc7f10bf9f24f3507e3f6cc59cfad11d2cc3f0261b8ee"
+  },
+  "contract": {
+    "input": "136-byte PMRPTV01 typed projection frame; block/state root/operation fixed 32 bytes, height/generation/gross debit/beneficiary credit little-endian u64",
+    "output": "compact serde_json::to_vec of original seven-field report Value with lexicographically ordered JSON map keys, lowercase hex and exact decimal u64; success return exact byte extent, 100 malformed tag/extent, 102 insufficient output capacity; no output mutation on refusal",
+    "scratch": "required three-span native ABI, entirely untouched",
+    "semantic_scope": "historical payment display/export only; no inverse decoder, no payment eligibility, execution authority, persistence, or claim/journal construction"
+  },
+  "ordinary_boundary": {
+    "default_selected": false,
+    "existing_consumer": "NativeTaskEvidenceV1::report (demand_evidence.rs:62) invokes self.journal.report() after retained checked journal acquisition (line 514); private formatter embedded as historical_payment at evidence.rs:155,171",
+    "global_components_changed": false,
+    "node_integration_complete": false,
+    "production_activation": false,
+    "remaining": "explicit non-authorizing ordinary diagnostic selection and nested Value conversion not implemented; original checked journal and native owner readback, source context, authority, default and persistence remain intact",
+    "retirement_accepted": false
+  },
+  "original": {
+    "binary_sha256": "8f5fc1d085e8e3ea5244b06df4070ad39401e1c7d741803e9f6046976823020d",
+    "original_witness": "actual private payment_report; ordinary checked journal absence and authority=false; typed synthetic observations only, no accepted payments constructed",
+    "profile": "locked/offline original current Rust 1.95.0, serde_json 1.0.157",
+    "reference_rows": 15,
+    "retained_tests": [
+      "evidence_snapshot_preserves_binding_and_checks_exact_prefix",
+      "evidence_export_rechecks_live_journal_instead_of_trusting_a_cached_report"
+    ],
+    "synthetic_capture_sha256": "4c4b7b826b601f109656586619e67b215c7c63d33bf9a4691cb275b9f836632b",
+    "tests_passed": 3
+  },
+  "public_data": "only public synthetic typed data and aggregate status/digests; no historical evidence materialized",
+  "qualification": {
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "covers": "u64 decimal widths through maximum, lowercase 256-bit hex, exact/tail capacities, malformed tag and frame length, untouched output on refusal, input and scratch unchanged; no physical funding or accepted-payment claim",
+    "direct": {
+      "artifact_sha256": "79b30e5530d43979819f4ab2a19cfe8287bbd044cbe1aab89ed7bb02c468e42f",
+      "capacity_refusals": 16,
+      "exact_positive": 30,
+      "malformed_refusals": 4
+    },
+    "native_observations": 100,
+    "original_rows": 15,
+    "passes": 1,
+    "result": "PASS",
+    "selfhost": {
+      "artifact_sha256": "171606e10172023690bb8c25ec52edcc884275a0d169a06b24d67487bb60cb32",
+      "capacity_refusals": 16,
+      "exact_positive": 30,
+      "malformed_refusals": 4
+    },
+    "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548"
+  },
+  "reference_commit": "1b25848bf5db26fa990039872fc076c0617745c1",
+  "reference_source_files_verified": 2263,
+  "reference_source_pins": {
+    "hia/components.json": {
+      "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/toolchain.lock.json": {
+      "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "trillionnium/Cargo.lock": {
+      "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/demand_evidence.rs": {
+      "git_blob": "0d05d7cb955092467e67f5dce368ee4ec73b9f87",
+      "sha256": "dcdb348bab08bc75f39cdf3c86ce9c0b5ab00530cddf09f572f5544d5e680a92"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_budget.rs": {
+      "git_blob": "7c2efcb189f7908b8923f95207a892ae36cfe423",
+      "sha256": "ca9cbdcf910d777d703793fcb0667426f3003c7c76b4c99feb750dc01815fe81"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_budget/evidence.rs": {
+      "git_blob": "e3a81fb1b7a14f6428802e7ba99287a3610383d5",
+      "sha256": "70f4e6622d2e1d1277f1adf7a09009a032060078831edd315d21c04b2fa94d78"
+    }
+  },
+  "reference_tree": "cc15fbbbc9b38b5fe6868cbe42338299b97f486b",
+  "schema": "trnm.hia.native-budget-payment-report-current-v1"
+}
