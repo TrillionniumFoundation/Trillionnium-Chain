@@ -1,0 +1,20 @@
+{
+  "production_activation": false,
+  "roles": {
+    "direct": {
+      "candidate_artifact_sha256": "47777fa87032b51e58492b443c5bc14c84cb3783e5dbbbee6606b49ae0ebbfe0",
+      "original_artifact_sha256": "8115fb58e846d33285f7897ab242e888ebecd92d28bf6c86f4432ba855d460ae",
+      "refusals": 154,
+      "same_complete_arguments": true
+    },
+    "selfhost": {
+      "candidate_artifact_sha256": "af687aaf3270aab14389e7fdb2a22b7a0dea7746dccfa8ac546cb28c6bf2b8db",
+      "original_artifact_sha256": "d84515c12e8c6f6fcebf60a6be0df405d5417f2dd85bdde63efcc16b45df6387",
+      "refusals": 154,
+      "same_complete_arguments": true
+    }
+  },
+  "schema": "trnm.m17.bprof-ln3-atomic-refusals.v1",
+  "source": "hia/tests/test_bench_profile.py:554-569",
+  "status": "PASS_EXACT_RETAINED_PROFILE_ATOMIC_REFUSAL_ROSTER"
+}

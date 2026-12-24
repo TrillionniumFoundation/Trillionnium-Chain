@@ -1,0 +1,159 @@
+{
+  "actual_calls": 8,
+  "actual_precision": 128,
+  "all_four_initial_scratch_patterns_actual_both_backends": true,
+  "footprint": {
+    "bytes": 536,
+    "sha256": "aae34b42d324cf998122ee5dad652ba8806f22a496cb98d52ed11ce4a26063a5"
+  },
+  "footprint_ranges": [
+    [
+      0,
+      520
+    ],
+    [
+      992,
+      1000
+    ],
+    [
+      1008,
+      1016
+    ]
+  ],
+  "independent_directed_400bit_endpoints_round_equal": true,
+  "independent_mpfr_version": "4.2.1",
+  "ln3_binary64_bits": "3ff193ea7aad030b",
+  "production_activation": false,
+  "roles": {
+    "direct": {
+      "actual_rows": [
+        {
+          "complete_scratch": {
+            "bytes": 1041,
+            "sha256": "73ff399cd8fe7ba0c1c0dc7f07f83e525e36ab79b60600b824c0edfb12843136"
+          },
+          "input_scratch": {
+            "bytes": 1041,
+            "sha256": "612b129d85371da757ca47f9c8169434118e261ad99c09fe20e04d49ce9a6b01"
+          },
+          "output": {
+            "bytes": 33,
+            "sha256": "94ce102abf9956b09c5eaf93c33787dcfa3cb320fd8fed2ebd5c1ade75d480e4"
+          }
+        },
+        {
+          "complete_scratch": {
+            "bytes": 1041,
+            "sha256": "f950bdaaf5ce56edc07384a4b6b900c485e5400882882777395765d4a8903a6b"
+          },
+          "input_scratch": {
+            "bytes": 1041,
+            "sha256": "de3c1b8f05276b4b29099e1955834f49c8cee84c7bb1b216d17c7038571aa42a"
+          },
+          "output": {
+            "bytes": 33,
+            "sha256": "94ce102abf9956b09c5eaf93c33787dcfa3cb320fd8fed2ebd5c1ade75d480e4"
+          }
+        },
+        {
+          "complete_scratch": {
+            "bytes": 1041,
+            "sha256": "60c2bb8eb72d45b2a900af8b6c15822e6fdf9f68cc35c970c847cb95eb6a2eaa"
+          },
+          "input_scratch": {
+            "bytes": 1041,
+            "sha256": "982786b61006ddb76816307fefa84e727a46e7d4dd696fa667566572238b68a7"
+          },
+          "output": {
+            "bytes": 33,
+            "sha256": "94ce102abf9956b09c5eaf93c33787dcfa3cb320fd8fed2ebd5c1ade75d480e4"
+          }
+        },
+        {
+          "complete_scratch": {
+            "bytes": 1041,
+            "sha256": "e337ce44ecd030b5bce1ac1dcda32f1ba4bd610794793b84e34f774c36b43a81"
+          },
+          "input_scratch": {
+            "bytes": 1041,
+            "sha256": "c3b0cee9198789bf010b648ad82fd66e95f16cc6fca830a26382c6917b19266d"
+          },
+          "output": {
+            "bytes": 33,
+            "sha256": "94ce102abf9956b09c5eaf93c33787dcfa3cb320fd8fed2ebd5c1ade75d480e4"
+          }
+        }
+      ],
+      "artifact_sha256": "160b0a10b0152acee20167db97f9ce3fb474f3e6d694bed11a64e0147afd9d4a"
+    },
+    "selfhost": {
+      "actual_rows": [
+        {
+          "complete_scratch": {
+            "bytes": 1041,
+            "sha256": "73ff399cd8fe7ba0c1c0dc7f07f83e525e36ab79b60600b824c0edfb12843136"
+          },
+          "input_scratch": {
+            "bytes": 1041,
+            "sha256": "612b129d85371da757ca47f9c8169434118e261ad99c09fe20e04d49ce9a6b01"
+          },
+          "output": {
+            "bytes": 33,
+            "sha256": "94ce102abf9956b09c5eaf93c33787dcfa3cb320fd8fed2ebd5c1ade75d480e4"
+          }
+        },
+        {
+          "complete_scratch": {
+            "bytes": 1041,
+            "sha256": "f950bdaaf5ce56edc07384a4b6b900c485e5400882882777395765d4a8903a6b"
+          },
+          "input_scratch": {
+            "bytes": 1041,
+            "sha256": "de3c1b8f05276b4b29099e1955834f49c8cee84c7bb1b216d17c7038571aa42a"
+          },
+          "output": {
+            "bytes": 33,
+            "sha256": "94ce102abf9956b09c5eaf93c33787dcfa3cb320fd8fed2ebd5c1ade75d480e4"
+          }
+        },
+        {
+          "complete_scratch": {
+            "bytes": 1041,
+            "sha256": "60c2bb8eb72d45b2a900af8b6c15822e6fdf9f68cc35c970c847cb95eb6a2eaa"
+          },
+          "input_scratch": {
+            "bytes": 1041,
+            "sha256": "982786b61006ddb76816307fefa84e727a46e7d4dd696fa667566572238b68a7"
+          },
+          "output": {
+            "bytes": 33,
+            "sha256": "94ce102abf9956b09c5eaf93c33787dcfa3cb320fd8fed2ebd5c1ade75d480e4"
+          }
+        },
+        {
+          "complete_scratch": {
+            "bytes": 1041,
+            "sha256": "e337ce44ecd030b5bce1ac1dcda32f1ba4bd610794793b84e34f774c36b43a81"
+          },
+          "input_scratch": {
+            "bytes": 1041,
+            "sha256": "c3b0cee9198789bf010b648ad82fd66e95f16cc6fca830a26382c6917b19266d"
+          },
+          "output": {
+            "bytes": 33,
+            "sha256": "94ce102abf9956b09c5eaf93c33787dcfa3cb320fd8fed2ebd5c1ade75d480e4"
+          }
+        }
+      ],
+      "artifact_sha256": "d86c5f9f64bf8ef1396d8e223fc6de78ed7a6e6fd9629c7a0469362b24fb8293"
+    }
+  },
+  "schema": "trnm.m17.bprof-ln3-existing-constant-footprint.v1",
+  "scope": "ordinary numeric existing ln(3) constant only. No new HIA program or stock compiler mutation. A future isolated constant fold must replay the complete exact scratch footprint and preserve untouched ranges.",
+  "source": {
+    "bytes": 24593,
+    "sha256": "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c"
+  },
+  "status": "PASS_EXISTING_NATIVE_CONSTANT_AND_EXACT_FOOTPRINT",
+  "untouched_bytes_exact_all_calls": true
+}
