@@ -1,0 +1,335 @@
+{
+  "actual_benefit_verified": false,
+  "additional_alpha_ppm": 0,
+  "adoption_authorized": false,
+  "committed": false,
+  "consensus_work_admitted": false,
+  "costs_measured": false,
+  "credit_authorized": false,
+  "deployment": false,
+  "disclosure_authorized": false,
+  "disposition": "Refused",
+  "domains": {
+    "airline": {
+      "controls": {
+        "common_rollback_detected": false,
+        "common_rollback_returned_old_scores": true,
+        "old_scores_restored_at_new_revision": true,
+        "refusals": [
+          "other_domain",
+          "different_role",
+          "generation",
+          "revision",
+          "model_id",
+          "nonbinary",
+          "zero_batch",
+          "oversize_batch",
+          "truncated",
+          "appended",
+          "early",
+          "expired",
+          "expired_during",
+          "clock_regression",
+          "unregistered_domain",
+          "unregistered_role",
+          "wrong_generation",
+          "zero_revision",
+          "wrong_model",
+          "encoder",
+          "feature_order",
+          "action_order",
+          "missing_head",
+          "swapped_head",
+          "action_count",
+          "row_width",
+          "parameter",
+          "truncated_state",
+          "extra_state",
+          "oversize_state",
+          "changed_weight_bytes",
+          "missing_cache",
+          "missing_external",
+          "switch_in_flight",
+          "stale_after_switch",
+          "aba_old_revision",
+          "stale_writer",
+          "stale_repair",
+          "rollback_writer",
+          "premature_next",
+          "mixed_old",
+          "mixed_new",
+          "stale_restart_2",
+          "stale_restart_3",
+          "withdrawn_in_flight",
+          "stale_after_withdrawal",
+          "withdrawn",
+          "isolated_rollback"
+        ],
+        "restarts": [
+          "old_only",
+          "blocked_until_repair",
+          "new_only"
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "abstentions": 0,
+          "action_disagreements": 0,
+          "all_five_outputs_identical": true,
+          "edge_disagreements": 0,
+          "elapsed_ns": [
+            3985498,
+            6408056,
+            2696407,
+            2790619,
+            2307692
+          ],
+          "logits": 9735,
+          "panel_disagreements": 0,
+          "request_bytes": 41635,
+          "response_bytes": 40244,
+          "rows": 649,
+          "score_disagreements": 0,
+          "selected_head_rows": [
+            331,
+            318
+          ],
+          "snapshot_bytes": 8329,
+          "tasks": 17
+        },
+        "parent": {
+          "abstentions": 0,
+          "action_disagreements": 0,
+          "all_five_outputs_identical": true,
+          "edge_disagreements": 0,
+          "elapsed_ns": [
+            3803112,
+            5082898,
+            2514032,
+            2648144,
+            3042890
+          ],
+          "logits": 9735,
+          "panel_disagreements": 0,
+          "request_bytes": 41635,
+          "response_bytes": 40244,
+          "rows": 649,
+          "score_disagreements": 0,
+          "selected_head_rows": [
+            649
+          ],
+          "snapshot_bytes": 4426,
+          "tasks": 17
+        },
+        "reference": {
+          "abstentions": 0,
+          "action_disagreements": 0,
+          "all_five_outputs_identical": true,
+          "edge_disagreements": 0,
+          "elapsed_ns": [
+            3356964,
+            1994528,
+            2814882,
+            5387838,
+            2710103
+          ],
+          "logits": 9735,
+          "panel_disagreements": 0,
+          "request_bytes": 41635,
+          "response_bytes": 40244,
+          "rows": 649,
+          "score_disagreements": 0,
+          "selected_head_rows": [
+            649
+          ],
+          "snapshot_bytes": 4426,
+          "tasks": 17
+        }
+      }
+    },
+    "retail": {
+      "controls": {
+        "common_rollback_detected": false,
+        "common_rollback_returned_old_scores": true,
+        "old_scores_restored_at_new_revision": true,
+        "refusals": [
+          "other_domain",
+          "different_role",
+          "generation",
+          "revision",
+          "model_id",
+          "nonbinary",
+          "zero_batch",
+          "oversize_batch",
+          "truncated",
+          "appended",
+          "early",
+          "expired",
+          "expired_during",
+          "clock_regression",
+          "unregistered_domain",
+          "unregistered_role",
+          "wrong_generation",
+          "zero_revision",
+          "wrong_model",
+          "encoder",
+          "feature_order",
+          "action_order",
+          "missing_head",
+          "swapped_head",
+          "action_count",
+          "row_width",
+          "parameter",
+          "truncated_state",
+          "extra_state",
+          "oversize_state",
+          "changed_weight_bytes",
+          "missing_cache",
+          "missing_external",
+          "switch_in_flight",
+          "stale_after_switch",
+          "aba_old_revision",
+          "stale_writer",
+          "stale_repair",
+          "rollback_writer",
+          "premature_next",
+          "mixed_old",
+          "mixed_new",
+          "stale_restart_2",
+          "stale_restart_3",
+          "withdrawn_in_flight",
+          "stale_after_withdrawal",
+          "withdrawn",
+          "isolated_rollback"
+        ],
+        "restarts": [
+          "old_only",
+          "blocked_until_repair",
+          "new_only"
+        ]
+      },
+      "roles": {
+        "candidate": {
+          "abstentions": 0,
+          "action_disagreements": 0,
+          "all_five_outputs_identical": true,
+          "edge_disagreements": 0,
+          "elapsed_ns": [
+            6054180,
+            6296179,
+            7970680,
+            11179783,
+            4934736
+          ],
+          "logits": 30096,
+          "panel_disagreements": 0,
+          "request_bytes": 120483,
+          "response_bytes": 124152,
+          "rows": 1881,
+          "score_disagreements": 0,
+          "selected_head_rows": [
+            908,
+            973
+          ],
+          "snapshot_bytes": 8902,
+          "tasks": 38
+        },
+        "parent": {
+          "abstentions": 0,
+          "action_disagreements": 0,
+          "all_five_outputs_identical": true,
+          "edge_disagreements": 0,
+          "elapsed_ns": [
+            7541362,
+            8898807,
+            5593080,
+            15952042,
+            5063159
+          ],
+          "logits": 30096,
+          "panel_disagreements": 0,
+          "request_bytes": 120483,
+          "response_bytes": 124152,
+          "rows": 1881,
+          "score_disagreements": 0,
+          "selected_head_rows": [
+            1881
+          ],
+          "snapshot_bytes": 4739,
+          "tasks": 38
+        },
+        "reference": {
+          "abstentions": 0,
+          "action_disagreements": 0,
+          "all_five_outputs_identical": true,
+          "edge_disagreements": 0,
+          "elapsed_ns": [
+            5545868,
+            4664537,
+            5309603,
+            5838647,
+            5494401
+          ],
+          "logits": 30096,
+          "panel_disagreements": 0,
+          "request_bytes": 120483,
+          "response_bytes": 124152,
+          "rows": 1881,
+          "score_disagreements": 0,
+          "selected_head_rows": [
+            1881
+          ],
+          "snapshot_bytes": 4739,
+          "tasks": 38
+        }
+      }
+    }
+  },
+  "executable": "2bdccd922653c519766e88045d6cdc2997d9f3a583bd86aaaa0796a50f68787a",
+  "execution_authenticated": false,
+  "external_payment_executed": false,
+  "final_use_granted": false,
+  "freeze": "ec5b241dd7014e63ede94402e15501a33eb94ef732fc3599317bbd9d1891785d",
+  "fresh_groups": 0,
+  "gate_decision": null,
+  "head_source": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7",
+  "historical_decision": "Aborted",
+  "independence_authenticated": false,
+  "independent_consumer_verified": false,
+  "independent_controller": false,
+  "installed": false,
+  "native_bins": {
+    "head_contract_merge": "1f5098568cffbb3c0de96063686229b9d1fd921517a3d015c1584b7f943e84fe",
+    "native_route": "1d1f75b7f22a2d3803104dc6d5ad85cd743cf9edb0f9ef79fcc4e5b6bca2b1fe",
+    "replay": "08938b55fdc4cd150ac7282fdc2bee10c6bd20c74a0484af0afcdd3072855b35"
+  },
+  "new_attempts": 0,
+  "old_pins": {
+    "exposure": "48e02d3ba88491437515056bc61bd5b3fcafd6255617a42675ce6224be92a541",
+    "groups": "4a3749f8c24c3ea7d43f643f0807f89977a9ff90942bb029bd87d8bd6b652909",
+    "models": "4b80c090e2237b287b06bf222c3b55e0189851b91c419989148b77eb8e4925c9",
+    "panel": "06c71ef75ca75dd7593a7263d5c3db45caa6656e292266ab6dffaed77cbe8128"
+  },
+  "plan": "e75739089d75ef0b8539477c06484c84a6461c86",
+  "production_activation": false,
+  "production_node_compatible": false,
+  "protocol_sha256": "d91a05792a27708ebf6a57511ad940fa21234ffac91d7b3b8757c5d5030564c1",
+  "real_users": 0,
+  "reason": "offline_shadow_only",
+  "replay_only": true,
+  "resource_failures": null,
+  "reward_authorized": false,
+  "schema": "trajectory-useful-learning/q24-shadow-v1",
+  "scores_only": true,
+  "source_truth_authenticated": false,
+  "sources": {
+    "public_shadow_controls.py": "c5d7d3b2625f07f097c7221cc0a1393f1a34fdf96c51b12de9ad66d351c9a515",
+    "public_shadow_run.py": "bb29b96399a6417513102a322da4ffe1e0d37ce03d1ff3087a76bcd42701d924",
+    "public_shadow_score.rs": "615e024b9cb61c2cbc30e5e89bf01e2085a9271fa785f5d913972d396e519a03",
+    "public_shadow_wire.py": "9f9674985b8d083aaeb8ad48c56a96c768d52ecb5ee4351ac208264f9aac3c45"
+  },
+  "timed_cold_processes": 30,
+  "tool_calls": 0,
+  "tree": "4270a0c10f1773d1cb64a09f3d27d1c094b3a8a5",
+  "upstream": "d5a5bf1022fbac224599fbf21e2bdbfa3532af14"
+}
