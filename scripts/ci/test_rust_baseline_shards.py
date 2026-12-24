@@ -70,7 +70,7 @@ class RustShardTests(unittest.TestCase):
         self.assertEqual(Counter(actual), Counter(code_lines(full)))
         self.assertEqual(sum(re.search(r'(?:^| )cargo test ', line) is not None for line in actual), 6)
         self.assertEqual(sum('--exact --ignored --nocapture --test-threads=1' in line for line in actual), 4)
-        self.assertIn('cargo clippy --locked --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features -- -D warnings', actual)
+        self.assertIn('TRNM_NODE_INIT_IO_PROFILE=selfhost cargo clippy --locked --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features -- -D warnings', actual)
         for before, after in [('cargo fmt ', 'true # cargo fmt '),
                               ('cargo test --locked ', 'cargo test --unlocked '),
                               ('--exact --ignored --nocapture', '--exact --nocapture'),
@@ -83,12 +83,42 @@ class RustShardTests(unittest.TestCase):
                     shards.recipes(self.root)
         (self.root / 'scripts/ci/ci_job.sh').write_text(self.full)
 
+    def test_node_init_io_is_scoped_to_the_four_native_all_feature_calls(self):
+        from check_ci_contract import check_independent_conformance
+        required = {'repository-truth', 'protocol-contract', 'rust-baseline',
+                    'fuzz-smoke', 'external-evidence-contract'}
+        key = 'TRNM_NODE_INIT_IO_PROFILE'
+        profile = key + '=selfhost '
+        commands = [line.strip() for line in self.full.splitlines() if key in line]
+        self.assertEqual(len(commands), 4)
+        self.assertEqual([script.count(key) for script in
+                          (self.scripts['runtime'], self.scripts['quality'])], [1, 2])
+        check_independent_conformance(self.full, required)
+        for cmd in commands:
+            self.assertTrue(cmd.startswith(profile + 'cargo '))
+            self.assertIn('--all-features', cmd)
+            # Exercise command-local assignment in Bash without invoking Cargo.
+            probe = ('set -eu\n'
+                     'unset ' + key + '\n'
+                     'cargo() { test "$' + key + '" = selfhost; }\n' +
+                     cmd.split(' 2>&1', 1)[0] + '\n'
+                     'test -z "${' + key + '+selected}"\n')
+            subprocess.run(['bash', '-c', probe], check=True)
+            for replacement in ('', key + '=other '):
+                changed = self.full.replace(cmd, cmd.replace(profile, replacement))
+                with self.subTest(command=cmd, setting=replacement), self.assertRaises(ValueError):
+                    check_independent_conformance(changed, required)
+        leaked = self.full.replace('set -euo pipefail\n',
+                                   'set -euo pipefail\nexport ' + profile.strip() + '\n', 1)
+        with self.assertRaises(ValueError):
+            check_independent_conformance(leaked, required)
+
     def test_native_release_moves_as_one_exact_block_after_quality_dependencies(self):
         from check_ci_contract import NATIVE_RELEASE_BLOCK, RUST_DOCS, RUST_CLIPPY
         self.assertTrue(self.scripts['quality'].endswith(
             RUST_DOCS + RUST_CLIPPY + NATIVE_RELEASE_BLOCK))
         self.assertNotIn('trnm_native_receipt_root=', self.scripts['runtime'])
-        self.assertIn('cargo test --locked --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features',
+        self.assertIn('TRNM_NODE_INIT_IO_PROFILE=selfhost cargo test --locked --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features',
                       self.scripts['runtime'])
         for script in self.scripts.values():
             subprocess.run(['bash', '-n'], input=script, text=True, check=True)
