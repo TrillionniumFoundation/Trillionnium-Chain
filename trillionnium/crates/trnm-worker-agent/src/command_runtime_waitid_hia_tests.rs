@@ -8,8 +8,18 @@ use std::{
     time::Duration,
 };
 
+#[cfg(target_arch = "aarch64")]
+const TEST_PYTHON: &str = "/usr/bin/python3";
+#[cfg(not(target_arch = "aarch64"))]
+const TEST_PYTHON: &str = "/usr/bin/python3.12";
+
+#[cfg(target_arch = "aarch64")]
+const TEST_SYSCALL_NUMBER: u32 = 95;
+#[cfg(not(target_arch = "aarch64"))]
+const TEST_SYSCALL_NUMBER: u32 = 247;
+
 fn paused_child(code: u8) -> Child {
-    Command::new("/usr/bin/python3.12")
+    Command::new(TEST_PYTHON)
         .args([
             "-c",
             &format!("import sys; sys.stdin.buffer.read(); sys.exit({code})"),
@@ -223,7 +233,7 @@ fn fault_waitid(errno: u32) {
             code: 0x15,
             jt: 0,
             jf: 1,
-            value: 247,
+            value: TEST_SYSCALL_NUMBER,
         },
         Filter {
             code: 0x06,

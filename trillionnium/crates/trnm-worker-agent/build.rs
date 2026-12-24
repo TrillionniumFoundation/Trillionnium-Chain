@@ -1,4 +1,8 @@
 #[cfg(unix)]
+#[path = "build_worker_process_aarch64.rs"]
+mod worker_process_aarch64;
+
+#[cfg(unix)]
 #[path = "build_worker_group_signal.rs"]
 mod worker_group_signal;
 
@@ -15,6 +19,8 @@ mod worker_waitid;
 mod worker_pipe;
 
 fn main() {
+    #[cfg(unix)]
+    let direct_aarch64 = worker_process_aarch64::configure_if_selected();
     #[cfg(not(unix))]
     {
         println!("cargo::rustc-check-cfg=cfg(worker_group_signal_hia)");
@@ -25,7 +31,9 @@ fn main() {
         );
     }
     #[cfg(unix)]
-    worker_group_signal::configure();
+    if !direct_aarch64 {
+        worker_group_signal::configure();
+    }
     #[cfg(not(unix))]
     {
         println!("cargo::rustc-check-cfg=cfg(worker_pidfd_hia)");
@@ -36,7 +44,9 @@ fn main() {
         );
     }
     #[cfg(unix)]
-    worker_pidfd::configure();
+    if !direct_aarch64 {
+        worker_pidfd::configure();
+    }
     #[cfg(not(unix))]
     {
         println!("cargo::rustc-check-cfg=cfg(worker_waitid_hia)");
@@ -47,7 +57,9 @@ fn main() {
         );
     }
     #[cfg(unix)]
-    worker_waitid::configure();
+    if !direct_aarch64 {
+        worker_waitid::configure();
+    }
     #[cfg(not(unix))]
     {
         println!("cargo::rustc-check-cfg=cfg(worker_pipe_drain_hia)");
@@ -58,7 +70,9 @@ fn main() {
         );
     }
     #[cfg(unix)]
-    worker_pipe::configure();
+    if !direct_aarch64 {
+        worker_pipe::configure();
+    }
     const SHELL_PROFILE: &str = "TRNM_WORKER_SHELL_PROFILE";
     println!("cargo::rustc-check-cfg=cfg(worker_shell_program_hia)");
     println!("cargo::rerun-if-env-changed={SHELL_PROFILE}");

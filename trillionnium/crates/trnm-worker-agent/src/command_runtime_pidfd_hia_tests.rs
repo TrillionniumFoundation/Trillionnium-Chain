@@ -7,6 +7,11 @@ use std::{
     time::Duration,
 };
 
+#[cfg(target_arch = "aarch64")]
+const TEST_PYTHON: &str = "/usr/bin/python3";
+#[cfg(not(target_arch = "aarch64"))]
+const TEST_PYTHON: &str = "/usr/bin/python3.12";
+
 unsafe extern "C" {
     fn close(descriptor: i32) -> i32;
     fn fcntl(descriptor: i32, operation: i32, ...) -> i32;
@@ -16,7 +21,7 @@ fn fd_count() -> usize {
     std::fs::read_dir("/proc/self/fd").unwrap().count()
 }
 fn paused_child() -> Child {
-    Command::new("/usr/bin/python3.12")
+    Command::new(TEST_PYTHON)
         .args(["-c", "import sys; sys.stdin.buffer.read(); sys.exit(5)"])
         .stdin(Stdio::piped())
         .stdout(Stdio::null())

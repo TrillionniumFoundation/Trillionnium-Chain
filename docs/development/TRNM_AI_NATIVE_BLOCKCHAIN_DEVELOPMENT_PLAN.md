@@ -21544,3 +21544,12 @@ The original directory-sync and TCP-frame artifacts completed direct native exec
 All 7 original refusal tests, 8,949 NDS1 vectors, 128 filesystem calls, 4 NDS1 ABI guards, 10 original M04 TCP tests, the separate actual EINTR replay, 16,552 M04 guarded cases and 4 M04 ABI guards passed. The first image's GLIBC_2.39 loader failure remains in the archive; the compatible image reran all original obligations.
 
 The [native ARM64 observation](../../hia/qualification/nds1-m04-native-arm64-913b/README.md) retains the original report, exact streams, terminal and image identity. This closes the finite NDS1/M04 native ARM64 replay gap. Current full Node/Worker integration, fresh HIA recompilation on other targets, service budgets, model-loop acceptance and whole-chain gates continue independently. Nine global gates remain open and zero retained packages are retired.
+
+
+## Worker process I/O: actual native AArch64 component integration
+
+Fixed parent: `2d4f58eb8d7b3955b49abc4e2f4a9dfba86d4083`, tree `d101d8e8a49672f47d7e534e6702d16af057ec23`. The explicit `aarch64-direct` profile integrates existing Pipe, waitid, pidfd and group-signal HIA programs with the ordinary collector, preserving the collector and four production Rust bridges.
+
+On the same 2,906 final source files, native Linux AArch64 execution passed the original 15 and all-selected 38 tests, two unit builds, two ordinary Worker builds and two strict Clippy runs. All 20 component commands exited 0. Each selected executable binds eight full objects (50,224 executable bytes and 107 CALL26 sites); both unselected files exclude nine candidate symbols. The original full migration source gate and five changed handwritten Rust files' formatting check passed. Four fresh original x86 selfhost archives remain byte-identical, with current typed source bindings.
+
+[Component evidence](../../hia/qualification/worker-process-aarch64-component-913b/README.md) preserves all 28 source changes, original failures and raw runtime records. No new HIA program is introduced and no package is retired. Full Worker 9/27/36 qualification and nine global gates remain open. No whole-chain completion, production activation, hosted CI or selfhosted AArch64 compilation is claimed.

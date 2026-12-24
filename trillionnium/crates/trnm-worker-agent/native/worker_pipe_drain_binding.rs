@@ -1,9 +1,9 @@
 // Generated from the source-bound borrowed Worker pipe build.
 pub const ARCHIVE_BYTES: u64 = 19392;
 pub const ARCHIVE_SHA256: &str = "679521c6b48c28f5d5273f1344c8fb23409c90ac09432117964697005a9376b1";
-pub const MANIFEST_BYTES: u64 = 17962;
+pub const MANIFEST_BYTES: u64 = 17130;
 pub const MANIFEST_SHA256: &str =
-    "847eb54c3f5bc81c42f98802650106fe6f0ce14955880586ddb00fddc416b907";
+    "80ad49a4046cdd99c78a826ee017c1a6e8f2ff3c859a7eb308bebdb48867a564";
 pub const HEX_BYTES: u64 = 38785;
 pub const HEX_SHA256: &str = "cb05fad9b3e9cd2afc1c4afd917f8ff34bd8f92a208800952f6ee6d73e11c1ee";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
@@ -57,9 +57,9 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build.rs",
-        18327,
+        18644,
         420,
-        "1cd8bbd009d79a607733d19741f921502ad6bb7c2b5235111608dc11a717694c",
+        "8797ffa1826793383e97ac3d6fcac08201fa1db50f9debc981f1f29b6ac33c8a",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build_worker_pipe.rs",

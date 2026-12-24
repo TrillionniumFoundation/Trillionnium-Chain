@@ -1,0 +1,248 @@
+{
+  "actual_runtime": {
+    "complete": true,
+    "durable": true,
+    "job_id": "1a2aa1642cf-d253-20a5a",
+    "launch_nonce": "adb835f20ea291ff1f24e4f51b92e201",
+    "natural_exit": 0
+  },
+  "archive": {
+    "identity": {
+      "bytes": 30551292,
+      "sha256": "5db568d39f91a402014272e4031d27402919061cb3a0a44f0d7922c7774bb9de"
+    },
+    "members": 440,
+    "path": "artifacts.tar.xz"
+  },
+  "compiler": {
+    "backend": "aarch64-direct",
+    "repository": "TrillionniumFoundation/Hepta",
+    "revision": "62649f3b05e84ef1309837de52958ca6df8fb923",
+    "self_hosted": false,
+    "target": "aarch64-unknown-linux-gnu",
+    "tree": "189b18b3532ac745743e4deed2d560ec10250f27"
+  },
+  "existing_stock_toolchain_and_migration_registration_unchanged": true,
+  "five_handwritten_rustfmt_check": true,
+  "native_environment": {
+    "cpus": 2,
+    "hosted_on_arm64_macos": true,
+    "image_id": "sha256:8cac439f94b48a43483ffcfb5cb724dddf762f7e22e1a8638d60d43a0357fdee",
+    "locked_dependency_versions_unchanged": true,
+    "machine": "aarch64",
+    "memory_bytes": 2147483648,
+    "network": "none",
+    "pids_limit": 256,
+    "qemu_used": false,
+    "read_only_input": true,
+    "rust": "1.95.0",
+    "system": "Linux",
+    "user": "501:20"
+  },
+  "new_arm_receipt_output_projection_only": true,
+  "new_hepta_sources": 0,
+  "original_collector_and_four_production_bridges_unchanged": true,
+  "original_component_report": {
+    "archive_member": "component-validation-r2/products/result.json",
+    "identity": {
+      "bytes": 121732,
+      "sha256": "d6fa6cf7d232cc0556913b96f31de9163bc7527457d84b44c8a4dc53ed0ca531"
+    }
+  },
+  "original_failures": [
+    {
+      "archive_member": "source-preparation-r1/result.json",
+      "identity": {
+        "bytes": 2853,
+        "sha256": "d77c58855ce9400c48d40d123eae98408fd699ff121f8ad44c57e527db40cc01"
+      },
+      "kind": "source_preparation_missing_native_rustfmt",
+      "relabelled": false
+    },
+    {
+      "archive_member": "native-tool-extensions-r1/result.json",
+      "identity": {
+        "bytes": 7813,
+        "sha256": "cf7ffde325b9452ae4d0928a8c1e7f8f71b8dc8297f444027f04601b83d6ba85"
+      },
+      "kind": "tool_version_observer_expected_rust_version_for_clippy",
+      "relabelled": false
+    },
+    {
+      "archive_member": "component-validation-r1/products/result.json",
+      "identity": {
+        "bytes": 15597,
+        "sha256": "d3c392d58273529fc3dad22d39be9bfea06fa562e36890f49de4b14e9d5bed78"
+      },
+      "kind": "observer_nested_original_test_module_names",
+      "relabelled": false
+    }
+  ],
+  "original_four_x64_selfhost_archive_bytes_unchanged": true,
+  "original_full_migration": {
+    "all_hia_source_files": 1140,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 282,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "original_native_static_report": {
+    "archive_member": "native-static-host-r2/products/result.json",
+    "identity": {
+      "bytes": 203875,
+      "sha256": "9b5328740d4bc50a76f4c7826eb592c66410f2903be5150a923e3b9980ef730f"
+    }
+  },
+  "profiles": {
+    "default": {
+      "loaded_native_objects": 0,
+      "ordinary_binary": {
+        "bytes": 27425872,
+        "sha256": "55c2cf94086315b677b6528881563f91112a7fc8db7ed8a31b251e1a7e87cb1d"
+      },
+      "test_roster": [
+        "command_runtime_exec::tests::real_llm_caller_parses_json_above_pipe_capacity",
+        "command_runtime_exec::tests::successful_leader_still_cleans_descendants_that_close_their_pipes",
+        "command_runtime_exec::tests::worker_deadline_includes_descendant_pipe_lifetime",
+        "command_runtime_exec::tests::worker_drains_both_streams_above_pipe_capacity",
+        "command_runtime_exec::tests::worker_rejects_aggregate_output_over_budget",
+        "command_runtime_exec::tests::worker_stdin_is_eof_and_nonzero_status_is_preserved",
+        "command_runtime_exec::tests::worker_timeout_kills_group_before_delayed_effect",
+        "command_runtime_exec::tests::worker_zero_deadline_refuses_before_spawn",
+        "command_runtime_exec::unix::descendant_owner::tests::concurrent_groups_do_not_reap_an_unrelated_direct_child",
+        "command_runtime_exec::unix::descendant_owner::tests::malformed_proc_numeric_snapshot_retries_without_accepting_partial_ownership",
+        "command_runtime_exec::unix::descendant_owner::tests::proc_identity_uses_last_comm_parenthesis_and_exact_starttime",
+        "command_runtime_exec::unix::descendant_owner::tests::proc_snapshot_retry_preserves_wait_errors_permissions_and_deadline",
+        "command_runtime_exec::unix::descendant_owner::tests::successful_leader_reaps_two_ordinary_descendant_generations",
+        "command_runtime_exec::unix::descendant_owner::tests::vanished_pidfd_race_refuses_live_or_reused_process_identity",
+        "command_runtime_exec::unix::permission_failure_is_never_excused_for_a_live_child"
+      ],
+      "tests_passed": 15,
+      "unit_binary": {
+        "bytes": 35943176,
+        "sha256": "8ceb9e95f0dacc592a8530dd47c18a63731e7a61110d2ff76729a876b7fcba26"
+      }
+    },
+    "selected": {
+      "loaded_native_objects": 8,
+      "ordinary_binary": {
+        "bytes": 27541712,
+        "sha256": "249c6644876c35f2688f319b1203b8b96f233ed7191f8f0ed796b93e8477de42"
+      },
+      "test_roster": [
+        "command_runtime_exec::native_group_signal::tests::native_group_signal_errno_is_single_call_and_typed",
+        "command_runtime_exec::native_group_signal::tests::native_group_signal_fault_child",
+        "command_runtime_exec::native_group_signal::tests::native_group_signal_is_selected_once_in_actual_collector_cleanup",
+        "command_runtime_exec::native_group_signal::tests::native_group_signal_protocol_and_errno_domain",
+        "command_runtime_exec::native_group_signal::tests::native_group_signal_retains_exited_leader_cleanup_semantics",
+        "command_runtime_exec::native_group_signal::tests::native_group_signal_targets_created_group_and_preserves_owners",
+        "command_runtime_exec::native_pidfd::tests::native_pidfd_fault_child",
+        "command_runtime_exec::native_pidfd::tests::native_pidfd_is_selected_in_actual_collector_installation",
+        "command_runtime_exec::native_pidfd::tests::native_pidfd_protocol_and_errno_domain",
+        "command_runtime_exec::native_pidfd::tests::native_pidfd_real_errno_is_single_call_without_fd_leak",
+        "command_runtime_exec::native_pidfd::tests::native_pidfd_real_owner_flags_drop_and_child_identity",
+        "command_runtime_exec::native_pidfd::tests::native_pidfd_zero_descriptor_child",
+        "command_runtime_exec::native_pidfd::tests::native_pidfd_zero_is_owned_and_closed_once",
+        "command_runtime_exec::native_pipe::tests::empty_pipe_progress_append_and_original_eof_drop",
+        "command_runtime_exec::native_pipe::tests::limit_consumes_read_but_preserves_vec_budget_and_owner",
+        "command_runtime_exec::native_pipe::tests::nonblocking_preserves_flags_fd_ownership_and_rustix_error_type",
+        "command_runtime_exec::native_pipe::tests::stdout_limit_does_not_read_stderr_and_shared_budget_matches",
+        "command_runtime_exec::native_wait::tests::native_waitid_fault_child",
+        "command_runtime_exec::native_wait::tests::native_waitid_is_selected_in_the_actual_collector",
+        "command_runtime_exec::native_wait::tests::native_waitid_leader_nowait_keeps_owner_and_foreign_child",
+        "command_runtime_exec::native_wait::tests::native_waitid_pidfd_consumption_and_borrowed_lifetime",
+        "command_runtime_exec::native_wait::tests::native_waitid_protocol_and_errno_domain",
+        "command_runtime_exec::native_wait::tests::native_waitid_real_errno_does_not_retry_or_retype",
+        "command_runtime_exec::tests::real_llm_caller_parses_json_above_pipe_capacity",
+        "command_runtime_exec::tests::successful_leader_still_cleans_descendants_that_close_their_pipes",
+        "command_runtime_exec::tests::worker_deadline_includes_descendant_pipe_lifetime",
+        "command_runtime_exec::tests::worker_drains_both_streams_above_pipe_capacity",
+        "command_runtime_exec::tests::worker_rejects_aggregate_output_over_budget",
+        "command_runtime_exec::tests::worker_stdin_is_eof_and_nonzero_status_is_preserved",
+        "command_runtime_exec::tests::worker_timeout_kills_group_before_delayed_effect",
+        "command_runtime_exec::tests::worker_zero_deadline_refuses_before_spawn",
+        "command_runtime_exec::unix::descendant_owner::tests::concurrent_groups_do_not_reap_an_unrelated_direct_child",
+        "command_runtime_exec::unix::descendant_owner::tests::malformed_proc_numeric_snapshot_retries_without_accepting_partial_ownership",
+        "command_runtime_exec::unix::descendant_owner::tests::proc_identity_uses_last_comm_parenthesis_and_exact_starttime",
+        "command_runtime_exec::unix::descendant_owner::tests::proc_snapshot_retry_preserves_wait_errors_permissions_and_deadline",
+        "command_runtime_exec::unix::descendant_owner::tests::successful_leader_reaps_two_ordinary_descendant_generations",
+        "command_runtime_exec::unix::descendant_owner::tests::vanished_pidfd_race_refuses_live_or_reused_process_identity",
+        "command_runtime_exec::unix::permission_failure_is_never_excused_for_a_live_child"
+      ],
+      "tests_passed": 38,
+      "unit_binary": {
+        "bytes": 36682512,
+        "sha256": "3bd079d1263db440f4e09f7779a8a618a9e5045b0863743b5ffeb2e31a9dcd01"
+      }
+    }
+  },
+  "publication_parent": {
+    "commit": "2d4f58eb8d7b3955b49abc4e2f4a9dfba86d4083",
+    "full_tree_entries": 57477,
+    "tree": "d101d8e8a49672f47d7e534e6702d16af057ec23"
+  },
+  "qualified_source": {
+    "added_paths": 16,
+    "changes": 28,
+    "files": 2906,
+    "inverse": {
+      "bytes": 1151653,
+      "sha256": "9e794cf83b7367ab0f3e0f48d5750612e38e1444dac01119149074c9c49c110f"
+    },
+    "map": {
+      "bytes": 822267,
+      "sha256": "454f2c27434f8ce629c49a7fcde390d5b1a17122b04790c4800741d0153017e0"
+    },
+    "modified_parent_files": 12
+  },
+  "raw_receipts_and_complete_inverse_retained": true,
+  "research_targets": [],
+  "schema": "trnm.worker-process-aarch64.component-publication-evidence.v1",
+  "scope": {
+    "actual_component_commands": 20,
+    "clippy_runs": 2,
+    "default_absent_native_symbols": 9,
+    "fresh_native_static_commands": 10,
+    "full_current_node_qualified": false,
+    "full_worker_9_27_36_qualified": false,
+    "full_worker_unit_builds": 2,
+    "github_hosted_native": false,
+    "linux_aarch64_native_execution": true,
+    "native_archive_members": 8,
+    "native_direct_hia_objects": 4,
+    "open_global_gates": 9,
+    "ordinary_worker_builds": 2,
+    "original_collector_tests": 15,
+    "product_source_changes": 28,
+    "product_tests_reexecuted_by_publication": false,
+    "retired_packages": 0,
+    "selected_call26_bindings_per_executable": 107,
+    "selected_collector_tests": 38,
+    "selected_rx_bytes_per_executable": 50224,
+    "self_hosted_compiler": false,
+    "tested_source_files": 2906,
+    "whole_chain_native": false
+  },
+  "status": "ACTUAL_COMPONENT_EVIDENCE_ASSEMBLED_FOR_PUBLICATION"
+}

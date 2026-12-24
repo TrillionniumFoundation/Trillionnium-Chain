@@ -13,6 +13,16 @@ use std::{
 };
 use wait_timeout::ChildExt;
 
+#[cfg(target_arch = "aarch64")]
+const TEST_PYTHON: &str = "/usr/bin/python3";
+#[cfg(not(target_arch = "aarch64"))]
+const TEST_PYTHON: &str = "/usr/bin/python3.12";
+
+#[cfg(target_arch = "aarch64")]
+const TEST_SYSCALL_NUMBER: u32 = 129;
+#[cfg(not(target_arch = "aarch64"))]
+const TEST_SYSCALL_NUMBER: u32 = 62;
+
 unsafe extern "C" {
     fn prctl(operation: i32, ...) -> i32;
 }
@@ -35,7 +45,7 @@ impl Drop for OwnedChild {
 }
 fn spawn_owned(group: i32) -> OwnedChild {
     OwnedChild(
-        Command::new("/usr/bin/python3.12")
+        Command::new(TEST_PYTHON)
             .args(["-c", "import sys; sys.stdin.buffer.read(); sys.exit(7)"])
             .process_group(group)
             .stdin(Stdio::piped())
@@ -212,7 +222,7 @@ fn fault_kill(errno: u32) {
             code: 0x15,
             jt: 0,
             jf: 1,
-            value: 62,
+            value: TEST_SYSCALL_NUMBER,
         },
         Filter {
             code: 0x06,

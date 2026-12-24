@@ -1,9 +1,9 @@
 // Generated from the source-bound owned Worker group signal build.
 pub const ARCHIVE_BYTES: u64 = 9614;
 pub const ARCHIVE_SHA256: &str = "212824d7ccb44fff824d5a6c62d29e1a7bbf9fe1437baa658729157cc44e2337";
-pub const MANIFEST_BYTES: u64 = 20048;
+pub const MANIFEST_BYTES: u64 = 19122;
 pub const MANIFEST_SHA256: &str =
-    "905d64f47623121423f5ab7f2b3ae228f8365fda19ec7e120e5dcdacd768c26f";
+    "5015a7e85b5a4b6f8754c41864f1d7b94d35c826b84800ed2249623b6d11d9b5";
 pub const HEX_BYTES: u64 = 19229;
 pub const HEX_SHA256: &str = "9b1ab5d01ac2fb2f88581243174b91801836e0209f8ece7e50a107f39434948e";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
@@ -75,9 +75,9 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build.rs",
-        18327,
+        18644,
         420,
-        "1cd8bbd009d79a607733d19741f921502ad6bb7c2b5235111608dc11a717694c",
+        "8797ffa1826793383e97ac3d6fcac08201fa1db50f9debc981f1f29b6ac33c8a",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build_worker_group_signal.rs",
@@ -99,8 +99,8 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_group_signal_hia_tests.rs",
-        9596,
+        9913,
         420,
-        "d99d3ea5098384e2b1cd514c299e2fbcf1ccfcc1a084f67df7e8c3ac230e2111",
+        "3d5280bbbdf10bb0f0d16004b0c9cc5db3c3c7e935edb00b8ea5fff85609ab24",
     ),
 ];
