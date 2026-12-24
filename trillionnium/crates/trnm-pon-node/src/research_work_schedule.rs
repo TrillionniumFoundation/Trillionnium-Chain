@@ -15,6 +15,22 @@ use trnm_protocol::pon_wire::{hash, Hash, Header, HEADER_BYTES};
 pub const SCHEMA: &str = "pon-branch-work-schedule-research-v1";
 pub const MAX_RESEARCH_HEIGHT: u64 = 4096;
 
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+#[path = "research_work_schedule_native.rs"]
+mod history_precheck_native;
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+#[path = "research_work_schedule_native_composed.rs"]
+mod schedule_composed_native;
+
+/// Local research execution choice. Not part of Profile inputs, identity,
+/// consensus data, Node settings, or a peer-provided claim.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum HistoryPrecheckProfile {
+    Rust,
+    #[cfg(feature = "hia-research-schedule-precheck-native")]
+    HiaSelfhostChecked,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum NativeWire {
     Pnh1,
@@ -220,6 +236,22 @@ impl CheckedBranchSchedule {
         expected_parent: Hash,
         parent_first: &[HistoryHeader],
     ) -> Result<Self> {
+        Self::from_parent_first_with_precheck_profile(
+            profile,
+            expected_parent,
+            parent_first,
+            HistoryPrecheckProfile::Rust,
+        )
+    }
+
+    /// Reconstruct through the original checked authority first; an explicitly
+    /// selected native projection may only reproduce its final checked context.
+    pub fn from_parent_first_with_precheck_profile(
+        profile: &Profile,
+        expected_parent: Hash,
+        parent_first: &[HistoryHeader],
+        precheck: HistoryPrecheckProfile,
+    ) -> Result<Self> {
         ensure(
             parent_first.len() < MAX_RESEARCH_HEIGHT as usize,
             "SCHEDULE_HORIZON",
@@ -250,7 +282,7 @@ impl CheckedBranchSchedule {
         }
         let parent = *points.last().ok_or("SCHEDULE_HISTORY")?;
         ensure(parent.block == expected_parent, "SCHEDULE_EXPECTED_PARENT")?;
-        Ok(Self {
+        let original = Self {
             profile: profile.clone(),
             parent: parent.block,
             parent_height: parent.height,
@@ -264,7 +296,55 @@ impl CheckedBranchSchedule {
             required_target: required(profile, &points)?,
             cumulative_work,
             anchor: branch_anchor(profile, &points)?,
-        })
+        };
+        original.select_context_projection(&points, precheck)
+    }
+
+    fn select_context_projection(
+        self,
+        points: &[Point],
+        precheck: HistoryPrecheckProfile,
+    ) -> Result<Self> {
+        #[cfg(not(feature = "hia-research-schedule-precheck-native"))]
+        let _ = points;
+        match precheck {
+            HistoryPrecheckProfile::Rust => Ok(self),
+            #[cfg(feature = "hia-research-schedule-precheck-native")]
+            HistoryPrecheckProfile::HiaSelfhostChecked => {
+                let (target, anchor) = native_target_and_anchor(
+                    &self.profile,
+                    points,
+                    self.required_target,
+                    self.anchor,
+                )?;
+                let (median, maximum) = if let Some((last, prior)) = points.split_last() {
+                    if prior.is_empty() {
+                        // Genesis only: there is no accepted timestamp append.
+                        (self.median, self.max_ancestor_time)
+                    } else {
+                        let old_maximum = prior
+                            .iter()
+                            .map(|p| p.timestamp)
+                            .max()
+                            .ok_or("SCHEDULE_HISTORY")?;
+                        native_window_projection(prior, old_maximum, last.timestamp)?
+                    }
+                } else {
+                    return Err(Error::from("SCHEDULE_HISTORY"));
+                };
+                ensure(
+                    median == self.median && maximum == self.max_ancestor_time,
+                    "SCHEDULE_HIA_COMPOSED_CONTEXT_MISMATCH",
+                )?;
+                Ok(Self {
+                    required_target: target,
+                    anchor,
+                    median,
+                    max_ancestor_time: maximum,
+                    ..self
+                })
+            }
+        }
     }
 
     /// Pure historical result: no candidate timestamp, peer work, or wall clock.
@@ -303,7 +383,7 @@ impl CheckedBranchSchedule {
         ensure(self.anchor == Some(hint), "SCHEDULE_ANCHOR_MISMATCH")
     }
 
-    pub fn check_historical_header(&self, header: &Header) -> Result<HistoricalCheck> {
+    fn rust_historical_precheck(&self, header: &Header) -> Result<(u64, u64)> {
         let parent = Point {
             block: self.parent,
             height: self.parent_height,
@@ -313,6 +393,95 @@ impl CheckedBranchSchedule {
         check_link(&self.profile.inputs, header, parent)?;
         ensure(header.target == self.required_target, "SCHEDULE_TARGET")?;
         check_historical_time(&self.profile.inputs, header, parent, self.median)?;
+        Ok((
+            header
+                .timestamp
+                .saturating_sub(self.profile.inputs.future_skew_seconds),
+            self.max_ancestor_time
+                .max(header.timestamp)
+                .saturating_sub(self.profile.inputs.future_skew_seconds),
+        ))
+    }
+
+    #[cfg(feature = "hia-research-schedule-precheck-native")]
+    fn history_precheck_frame(
+        &self,
+        header: &Header,
+    ) -> [u8; history_precheck_native::INPUT_BYTES] {
+        let inputs = &self.profile.inputs;
+        let mut frame = [0; history_precheck_native::INPUT_BYTES];
+        frame[..8].copy_from_slice(b"NWSH0001");
+        for (index, value) in [
+            inputs.network,
+            inputs.parameters,
+            self.parent,
+            self.required_target,
+        ]
+        .iter()
+        .enumerate()
+        {
+            let offset = 8 + 32 * index;
+            frame[offset..offset + 32].copy_from_slice(value);
+        }
+        let (policy, activation): (u64, u64) = match inputs.policy {
+            Policy::FixedTarget => (0, 0),
+            Policy::AnchoredAsert {
+                activation_height, ..
+            } => (1, activation_height),
+        };
+        for (index, value) in [
+            self.parent_height,
+            self.parent_time,
+            self.median,
+            self.max_ancestor_time,
+            inputs.future_skew_seconds,
+            policy,
+            activation,
+        ]
+        .iter()
+        .enumerate()
+        {
+            let offset = 136 + 8 * index;
+            frame[offset..offset + 8].copy_from_slice(&value.to_le_bytes());
+        }
+        for (index, value) in [
+            header.network,
+            header.parameters,
+            header.parent,
+            header.target,
+        ]
+        .iter()
+        .enumerate()
+        {
+            let offset = 192 + 32 * index;
+            frame[offset..offset + 32].copy_from_slice(value);
+        }
+        frame[320..328].copy_from_slice(&header.height.to_le_bytes());
+        frame[328..336].copy_from_slice(&header.timestamp.to_le_bytes());
+        frame
+    }
+
+    pub fn check_historical_header(&self, header: &Header) -> Result<HistoricalCheck> {
+        self.check_historical_header_with_precheck_profile(header, HistoryPrecheckProfile::Rust)
+    }
+
+    /// Explicit research profile; defaults never select the executable. Rust
+    /// owns the checked parent and semantic refusal order even when the native
+    /// observation is selected. Accepted native thresholds must agree exactly.
+    pub fn check_historical_header_with_precheck_profile(
+        &self,
+        header: &Header,
+        precheck: HistoryPrecheckProfile,
+    ) -> Result<HistoricalCheck> {
+        let original = self.rust_historical_precheck(header);
+        let (eligible_at, branch_eligible_at) = match precheck {
+            HistoryPrecheckProfile::Rust => original?,
+            #[cfg(feature = "hia-research-schedule-precheck-native")]
+            HistoryPrecheckProfile::HiaSelfhostChecked => {
+                let observed = history_precheck_native::run(&self.history_precheck_frame(header));
+                reconcile_native_history_precheck(original, observed)?
+            }
+        };
         let block_work = consensus::required_work(self.required_target)?;
         Ok(HistoricalCheck {
             profile: self.profile.id,
@@ -323,13 +492,8 @@ impl CheckedBranchSchedule {
             required_target: self.required_target,
             block_work,
             cumulative_work: self.cumulative_work.checked_add(block_work)?,
-            eligible_at: header
-                .timestamp
-                .saturating_sub(self.profile.inputs.future_skew_seconds),
-            branch_eligible_at: self
-                .max_ancestor_time
-                .max(header.timestamp)
-                .saturating_sub(self.profile.inputs.future_skew_seconds),
+            eligible_at,
+            branch_eligible_at,
         })
     }
 
@@ -341,11 +505,21 @@ impl CheckedBranchSchedule {
         packet: &Packet,
         progress: &mut impl FnMut() -> Result<()>,
     ) -> Result<FullWorkCheck> {
+        self.check_pnh1_packet_with_precheck_profile(packet, HistoryPrecheckProfile::Rust, progress)
+    }
+
+    pub fn check_pnh1_packet_with_precheck_profile(
+        &self,
+        packet: &Packet,
+        precheck: HistoryPrecheckProfile,
+        progress: &mut impl FnMut() -> Result<()>,
+    ) -> Result<FullWorkCheck> {
         ensure(
             self.profile.inputs.wire == NativeWire::Pnh1,
             "SCHEDULE_WIRE",
         )?;
-        let historical = self.check_historical_header(&packet.header)?;
+        let historical =
+            self.check_historical_header_with_precheck_profile(&packet.header, precheck)?;
         packet.encode()?;
         ensure(
             packet.header.transactions == sequence_root("transactions", &packet.transactions),
@@ -371,11 +545,21 @@ impl CheckedBranchSchedule {
         packet: &GrowthPacket,
         progress: &mut impl FnMut() -> Result<()>,
     ) -> Result<FullWorkCheck> {
+        self.check_pgh2_packet_with_precheck_profile(packet, HistoryPrecheckProfile::Rust, progress)
+    }
+
+    pub fn check_pgh2_packet_with_precheck_profile(
+        &self,
+        packet: &GrowthPacket,
+        precheck: HistoryPrecheckProfile,
+        progress: &mut impl FnMut() -> Result<()>,
+    ) -> Result<FullWorkCheck> {
         ensure(
             self.profile.inputs.wire == NativeWire::Pgh2,
             "SCHEDULE_WIRE",
         )?;
-        let historical = self.check_historical_header(&packet.header.ledger)?;
+        let historical =
+            self.check_historical_header_with_precheck_profile(&packet.header.ledger, precheck)?;
         packet.encode()?;
         ensure(
             packet.header.ledger.transactions
@@ -546,8 +730,15 @@ impl IncrementalWorkSchedule {
     /// Export arithmetic about the next candidate without replaying ancestors.
     /// A terminal prefix at height 4096 is valid, but has no successor context.
     pub fn next_context(&self) -> Result<CheckedBranchSchedule> {
+        self.next_context_with_precheck_profile(HistoryPrecheckProfile::Rust)
+    }
+
+    pub fn next_context_with_precheck_profile(
+        &self,
+        precheck: HistoryPrecheckProfile,
+    ) -> Result<CheckedBranchSchedule> {
         let parent = self.points.last().ok_or("SCHEDULE_HISTORY")?;
-        Ok(CheckedBranchSchedule {
+        let original = CheckedBranchSchedule {
             profile: self.profile.clone(),
             parent: parent.block,
             parent_height: parent.height,
@@ -557,7 +748,33 @@ impl IncrementalWorkSchedule {
             required_target: required(&self.profile, &self.points)?,
             cumulative_work: self.cumulative_work,
             anchor: self.anchor,
-        })
+        };
+        original.select_context_projection(&self.points, precheck)
+    }
+
+    // If the optional context worker cannot reproduce a valid Rust context,
+    // run the original packet checks to retain an authoritative refusal.
+    // A successful original packet still does not permit native disagreement.
+    fn check_packet_with_context<T>(
+        &self,
+        precheck: HistoryPrecheckProfile,
+        check: impl FnOnce(&CheckedBranchSchedule, HistoryPrecheckProfile) -> Result<T>,
+    ) -> Result<T> {
+        let original = self.next_context()?;
+        #[cfg(feature = "hia-research-schedule-precheck-native")]
+        if precheck == HistoryPrecheckProfile::HiaSelfhostChecked {
+            return match original
+                .clone()
+                .select_context_projection(&self.points, precheck)
+            {
+                Ok(selected) => check(&selected, precheck),
+                Err(error) => {
+                    check(&original, HistoryPrecheckProfile::Rust)?;
+                    Err(error)
+                }
+            };
+        }
+        check(&original, precheck)
     }
 
     /// Every ordinary refusal, including a final cancellation, leaves self
@@ -567,14 +784,29 @@ impl IncrementalWorkSchedule {
         packet: &Packet,
         progress: &mut impl FnMut() -> Result<()>,
     ) -> Result<FullWorkCheck> {
+        self.append_pnh1_packet_with_precheck_profile(
+            packet,
+            HistoryPrecheckProfile::Rust,
+            progress,
+        )
+    }
+
+    pub fn append_pnh1_packet_with_precheck_profile(
+        &mut self,
+        packet: &Packet,
+        precheck: HistoryPrecheckProfile,
+        progress: &mut impl FnMut() -> Result<()>,
+    ) -> Result<FullWorkCheck> {
         ensure(
             self.profile.inputs.wire == NativeWire::Pnh1,
             "SCHEDULE_WIRE",
         )?;
         let block = packet.id()?;
         ensure(!self.seen.contains(&block), "SCHEDULE_DUPLICATE_BLOCK")?;
-        let checked = self.next_context()?.check_pnh1_packet(packet, progress)?;
-        self.finish_append(&packet.header, checked, progress)
+        let checked = self.check_packet_with_context(precheck, |context, selected| {
+            context.check_pnh1_packet_with_precheck_profile(packet, selected, progress)
+        })?;
+        self.finish_append(&packet.header, checked, precheck, progress)
     }
 
     /// Uses the actual PGH2 challenge, never the nested PNH1 ledger challenge.
@@ -583,14 +815,29 @@ impl IncrementalWorkSchedule {
         packet: &GrowthPacket,
         progress: &mut impl FnMut() -> Result<()>,
     ) -> Result<FullWorkCheck> {
+        self.append_pgh2_packet_with_precheck_profile(
+            packet,
+            HistoryPrecheckProfile::Rust,
+            progress,
+        )
+    }
+
+    pub fn append_pgh2_packet_with_precheck_profile(
+        &mut self,
+        packet: &GrowthPacket,
+        precheck: HistoryPrecheckProfile,
+        progress: &mut impl FnMut() -> Result<()>,
+    ) -> Result<FullWorkCheck> {
         ensure(
             self.profile.inputs.wire == NativeWire::Pgh2,
             "SCHEDULE_WIRE",
         )?;
         let block = packet.id()?;
         ensure(!self.seen.contains(&block), "SCHEDULE_DUPLICATE_BLOCK")?;
-        let checked = self.next_context()?.check_pgh2_packet(packet, progress)?;
-        self.finish_append(&packet.header.ledger, checked, progress)
+        let checked = self.check_packet_with_context(precheck, |context, selected| {
+            context.check_pgh2_packet_with_precheck_profile(packet, selected, progress)
+        })?;
+        self.finish_append(&packet.header.ledger, checked, precheck, progress)
     }
 
     // Only the two full-verification methods above may reach this publisher.
@@ -601,6 +848,7 @@ impl IncrementalWorkSchedule {
         &mut self,
         header: &Header,
         checked: FullWorkCheck,
+        precheck: HistoryPrecheckProfile,
         progress: &mut impl FnMut() -> Result<()>,
     ) -> Result<FullWorkCheck> {
         let parent = self.points.last().ok_or("SCHEDULE_HISTORY")?;
@@ -625,8 +873,25 @@ impl IncrementalWorkSchedule {
             target: header.target,
         };
         let next_work = checked.historical.cumulative_work;
-        let next_maximum = self.max_ancestor_time.max(header.timestamp);
+        let original_maximum = self.max_ancestor_time.max(header.timestamp);
+        let next_maximum: Result<u64> = match precheck {
+            HistoryPrecheckProfile::Rust => Ok(original_maximum),
+            #[cfg(feature = "hia-research-schedule-precheck-native")]
+            HistoryPrecheckProfile::HiaSelfhostChecked => {
+                native_window_projection(&self.points, self.max_ancestor_time, header.timestamp)
+                    .and_then(|(_, maximum)| {
+                        ensure(
+                            maximum == original_maximum,
+                            "SCHEDULE_HIA_COMPOSED_MAXIMUM_MISMATCH",
+                        )?;
+                        Ok(maximum)
+                    })
+            }
+        };
+        // Keep original final cancellation authority even if the optional
+        // process failed. No original or selected field has changed yet.
         progress()?;
+        let next_maximum = next_maximum?;
 
         self.points.push(point);
         self.seen.insert(checked.block);
@@ -634,6 +899,258 @@ impl IncrementalWorkSchedule {
         self.anchor = next_anchor;
         self.max_ancestor_time = next_maximum;
         Ok(checked)
+    }
+}
+
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+fn native_word(raw: &[u8], offset: usize) -> u64 {
+    u64::from_le_bytes(
+        raw[offset..offset + 8]
+            .try_into()
+            .expect("bounded private native route"),
+    )
+}
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+fn native_hash(raw: &[u8], offset: usize) -> Hash {
+    raw[offset..offset + 32]
+        .try_into()
+        .expect("bounded private native route")
+}
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+fn put_native_word(raw: &mut [u8], offset: usize, value: u64) {
+    raw[offset..offset + 8].copy_from_slice(&value.to_le_bytes());
+}
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+fn put_native_hash(raw: &mut [u8], offset: usize, value: Hash) {
+    raw[offset..offset + 32].copy_from_slice(&value);
+}
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+fn native_anchor_fields(raw: &mut [u8], anchor: Anchor, tag: u64) {
+    put_native_word(raw, 0, tag);
+    put_native_hash(raw, 8, anchor.target);
+    put_native_hash(raw, 72, anchor.key.profile);
+    put_native_hash(raw, 104, anchor.key.block);
+    put_native_word(raw, 136, anchor.height);
+    put_native_word(raw, 144, anchor.parent_time);
+}
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+fn native_target_args(
+    raw: &mut [u8],
+    config: &ProfileInputs,
+    first: u64,
+    parent: u64,
+    intervals: u64,
+) {
+    put_native_hash(raw, 40, config.pow_limit);
+    put_native_word(raw, 144, first);
+    put_native_word(raw, 152, parent);
+    put_native_word(raw, 160, intervals);
+    put_native_word(raw, 168, config.spacing_seconds);
+}
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+fn native_target_and_anchor(
+    profile: &Profile,
+    points: &[Point],
+    original_target: Hash,
+    original_anchor: Option<Anchor>,
+) -> Result<(Hash, Option<Anchor>)> {
+    let config = &profile.inputs;
+    let parent = points.last().ok_or("SCHEDULE_HISTORY")?;
+    let (policy, activation, half_life): (u64, u64, u64) = match config.policy {
+        Policy::FixedTarget => (0, 0, 0),
+        Policy::AnchoredAsert {
+            activation_height,
+            half_life_seconds,
+        } => (1, activation_height, half_life_seconds),
+    };
+    ensure(
+        points.len() <= MAX_RESEARCH_HEIGHT as usize,
+        "SCHEDULE_HORIZON",
+    )?;
+    let mut frame = Vec::with_capacity(160 + points.len() * 80);
+    frame.extend_from_slice(b"NWTG0001");
+    for word in [
+        0,
+        policy,
+        activation,
+        config.legacy_interval,
+        points.len() as u64,
+        config.spacing_seconds,
+        half_life,
+    ] {
+        frame.extend_from_slice(&word.to_le_bytes());
+    }
+    for hash in [profile.id, config.initial_target, config.pow_limit] {
+        frame.extend_from_slice(&hash);
+    }
+    for point in points {
+        frame.extend_from_slice(&point.block);
+        frame.extend_from_slice(&point.height.to_le_bytes());
+        frame.extend_from_slice(&point.timestamp.to_le_bytes());
+        frame.extend_from_slice(&point.target);
+    }
+    let observed_anchor = schedule_composed_native::route(&frame)?;
+    let mut expected_anchor = [0; schedule_composed_native::ROUTE_BYTES];
+    if let Some(anchor) = original_anchor {
+        native_anchor_fields(&mut expected_anchor, anchor, 1);
+    }
+    ensure(
+        observed_anchor == expected_anchor,
+        "SCHEDULE_HIA_COMPOSED_ANCHOR_MISMATCH",
+    )?;
+    let anchor = match native_word(&observed_anchor, 0) {
+        0 => None,
+        1 => Some(Anchor {
+            key: AnchorKey {
+                profile: native_hash(&observed_anchor, 72),
+                block: native_hash(&observed_anchor, 104),
+            },
+            height: native_word(&observed_anchor, 136),
+            target: native_hash(&observed_anchor, 8),
+            parent_time: native_word(&observed_anchor, 144),
+        }),
+        _ => return Err(Error::from("SCHEDULE_HIA_COMPOSED_ANCHOR_MISMATCH")),
+    };
+    ensure(
+        anchor == original_anchor,
+        "SCHEDULE_HIA_COMPOSED_ANCHOR_MISMATCH",
+    )?;
+    put_native_word(&mut frame, 8, 1);
+    let observed = schedule_composed_native::route(&frame)?;
+    let mut expected = [0; schedule_composed_native::ROUTE_BYTES];
+    let height = parent.height.checked_add(1).ok_or("SCHEDULE_HEIGHT")?;
+    match config.policy {
+        Policy::FixedTarget => {
+            put_native_word(&mut expected, 0, 2);
+            put_native_hash(&mut expected, 8, config.initial_target);
+        }
+        Policy::AnchoredAsert {
+            activation_height, ..
+        } if height <= activation_height && height % config.legacy_interval != 0 => {
+            put_native_word(&mut expected, 0, 3);
+            put_native_hash(&mut expected, 8, parent.target);
+        }
+        Policy::AnchoredAsert {
+            activation_height, ..
+        } if height <= activation_height => {
+            let index = height
+                .checked_sub(config.legacy_interval)
+                .ok_or("SCHEDULE_HISTORY")?;
+            let first = points
+                .get(usize::try_from(index).map_err(|_| "SCHEDULE_HISTORY")?)
+                .ok_or("SCHEDULE_HISTORY")?;
+            put_native_word(&mut expected, 0, 4);
+            put_native_hash(&mut expected, 8, parent.target);
+            native_target_args(
+                &mut expected,
+                config,
+                first.timestamp,
+                parent.timestamp,
+                config.legacy_interval,
+            );
+            put_native_word(&mut expected, 184, index);
+        }
+        Policy::AnchoredAsert {
+            half_life_seconds, ..
+        } => {
+            let anchor = original_anchor.ok_or("SCHEDULE_ANCHOR")?;
+            let intervals = height.checked_sub(anchor.height).ok_or("SCHEDULE_HEIGHT")?;
+            native_anchor_fields(&mut expected, anchor, 5);
+            native_target_args(
+                &mut expected,
+                config,
+                anchor.parent_time,
+                parent.timestamp,
+                intervals,
+            );
+            put_native_word(&mut expected, 176, half_life_seconds);
+        }
+    }
+    ensure(observed == expected, "SCHEDULE_HIA_COMPOSED_ROUTE_MISMATCH")?;
+    let projected_target = native_hash(&observed, 8);
+    // The actual original math owner consumes the exact native route arguments.
+    // Neither native transport supplies target arithmetic or work authority.
+    let target = match native_word(&observed, 0) {
+        2 | 3 => projected_target,
+        4 => consensus::retarget(
+            projected_target,
+            native_word(&observed, 144),
+            native_word(&observed, 152),
+            native_word(&observed, 160),
+            native_word(&observed, 168),
+            native_hash(&observed, 40),
+        )?,
+        5 => asert_target(AsertInputs {
+            anchor_target: projected_target,
+            time_delta: i128::from(native_word(&observed, 152))
+                - i128::from(native_word(&observed, 144)),
+            intervals: native_word(&observed, 160),
+            spacing_seconds: native_word(&observed, 168),
+            half_life_seconds: native_word(&observed, 176),
+            pow_limit: native_hash(&observed, 40),
+        })?,
+        _ => return Err(Error::from("SCHEDULE_HIA_COMPOSED_ROUTE_MISMATCH")),
+    };
+    ensure(
+        target == original_target,
+        "SCHEDULE_HIA_COMPOSED_TARGET_MISMATCH",
+    )?;
+    Ok((target, anchor))
+}
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+fn native_window_projection(
+    prior: &[Point],
+    prior_maximum: u64,
+    accepted: u64,
+) -> Result<(u64, u64)> {
+    ensure(!prior.is_empty(), "SCHEDULE_HISTORY")?;
+    let prior = &prior[prior.len().saturating_sub(11)..];
+    let mut frame = [0; 120];
+    frame[..8].copy_from_slice(b"NWSW0001");
+    put_native_word(&mut frame, 8, prior.len() as u64);
+    put_native_word(&mut frame, 16, prior_maximum);
+    put_native_word(&mut frame, 24, accepted);
+    let mut chronological: Vec<u64> = prior.iter().map(|p| p.timestamp).collect();
+    for (i, time) in chronological.iter().enumerate() {
+        put_native_word(&mut frame, 32 + 8 * i, *time);
+    }
+    let observed = schedule_composed_native::window(&frame)?;
+    chronological.push(accepted);
+    if chronological.len() > 11 {
+        chronological.remove(0);
+    }
+    let mut sorted = chronological.clone();
+    sorted.sort_unstable();
+    let mut expected = [0; schedule_composed_native::WINDOW_BYTES];
+    put_native_word(&mut expected, 0, chronological.len() as u64);
+    put_native_word(&mut expected, 8, sorted[sorted.len() / 2]);
+    put_native_word(&mut expected, 16, prior_maximum.max(accepted));
+    for (i, time) in chronological.iter().enumerate() {
+        put_native_word(&mut expected, 24 + 8 * i, *time);
+    }
+    ensure(
+        observed == expected,
+        "SCHEDULE_HIA_COMPOSED_WINDOW_MISMATCH",
+    )?;
+    Ok((native_word(&observed, 8), native_word(&observed, 16)))
+}
+
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+fn reconcile_native_history_precheck(
+    original: Result<(u64, u64)>,
+    observed: Result<history_precheck_native::Observation>,
+) -> Result<(u64, u64)> {
+    // Run the observation before this function. An authoritative refusal must
+    // keep its exact first error, including when the optional executable
+    // disagrees or fails. Only an original acceptance needs native acceptance.
+    let expected = original?;
+    match observed? {
+        history_precheck_native::Observation::Accepted(candidate, branch)
+            if (candidate, branch) == expected =>
+        {
+            Ok((candidate, branch))
+        }
+        _ => Err(Error::from("SCHEDULE_HIA_PRECHECK_MISMATCH")),
     }
 }
 
@@ -989,5 +1506,201 @@ mod incremental_boundary_tests {
             "SCHEDULE_DUPLICATE_BLOCK"
         );
         assert_eq!(prefix, terminal);
+    }
+}
+
+#[cfg(all(test, feature = "hia-research-schedule-precheck-native"))]
+mod hia_history_precheck_tests {
+    use super::*;
+    use history_precheck_native::Observation;
+
+    #[test]
+    fn authoritative_refusals_and_native_disagreement_fail_closed() {
+        assert_eq!(
+            reconcile_native_history_precheck(
+                Ok((0, u64::MAX)),
+                Ok(Observation::Accepted(0, u64::MAX))
+            )
+            .unwrap(),
+            (0, u64::MAX)
+        );
+        assert!(
+            reconcile_native_history_precheck(Ok((1, 2)), Ok(Observation::Accepted(1, 3))).is_err()
+        );
+        assert!(
+            reconcile_native_history_precheck(Ok((1, 2)), Ok(Observation::Refused(32))).is_err()
+        );
+        assert!(
+            reconcile_native_history_precheck(Ok((1, 2)), Err(Error::from("NATIVE_FAILED")))
+                .is_err()
+        );
+        for observed in [
+            Ok(Observation::Accepted(0, 0)),
+            Ok(Observation::Refused(37)),
+            Err(Error::from("NATIVE_FAILED")),
+        ] {
+            assert_eq!(
+                reconcile_native_history_precheck(Err(Error::from("SCHEDULE_NAMESPACE")), observed)
+                    .unwrap_err()
+                    .to_string(),
+                Error::from("SCHEDULE_NAMESPACE").to_string()
+            );
+        }
+    }
+
+    #[test]
+    fn selected_real_child_observes_exact_order_and_default_never_launches() {
+        let profile = Profile::new(ProfileInputs {
+            network: [1; 32],
+            parameters: [2; 32],
+            genesis: [3; 32],
+            genesis_time: u64::MAX - 10,
+            initial_target: [0x7f; 32],
+            pow_limit: [0x7f; 32],
+            legacy_interval: 16,
+            spacing_seconds: 10,
+            future_skew_seconds: u64::MAX,
+            wire: NativeWire::Pnh1,
+            policy: Policy::FixedTarget,
+        })
+        .unwrap();
+        let context = CheckedBranchSchedule::from_parent_first(&profile, [3; 32], &[]).unwrap();
+        let selected = HistoryPrecheckProfile::HiaSelfhostChecked;
+        let header = Header {
+            network: [1; 32],
+            parameters: [2; 32],
+            parent: [3; 32],
+            height: 1,
+            timestamp: u64::MAX,
+            target: [0x7f; 32],
+            miner: [4; 32],
+            transactions: [5; 32],
+            state: [6; 32],
+            receipts: [7; 32],
+            work_task: [8; 32],
+            nonce: 0,
+        };
+        let (initial, _) = history_precheck_native::test_observation();
+        let original = context.check_historical_header(&header).unwrap();
+        assert_eq!(history_precheck_native::test_observation().0, initial);
+        assert_eq!(
+            context
+                .check_historical_header_with_precheck_profile(&header, selected)
+                .unwrap(),
+            original
+        );
+        assert_eq!(
+            history_precheck_native::test_observation(),
+            (initial + 1, Some(Observation::Accepted(0, 0)))
+        );
+        for code in 32..=37 {
+            let mut bad = header.clone();
+            // Keep all applicable later faults to verify first-error priority.
+            if code <= 32 {
+                bad.network = [0; 32];
+            }
+            if code <= 33 {
+                bad.parent = [0; 32];
+            }
+            if code <= 34 {
+                bad.height = u64::MAX;
+            }
+            if code <= 35 {
+                bad.target = [0; 32];
+            }
+            bad.timestamp = if code <= 36 {
+                u64::MAX - 11
+            } else {
+                u64::MAX - 10
+            };
+            let before = history_precheck_native::test_observation().0;
+            let error = context
+                .check_historical_header(&bad)
+                .unwrap_err()
+                .to_string();
+            assert_eq!(history_precheck_native::test_observation().0, before);
+            assert_eq!(
+                context
+                    .check_historical_header_with_precheck_profile(&bad, selected)
+                    .unwrap_err()
+                    .to_string(),
+                error
+            );
+            assert_eq!(
+                history_precheck_native::test_observation(),
+                (before + 1, Some(Observation::Refused(code)))
+            );
+        }
+    }
+
+    #[test]
+    fn selected_context_observes_native_route_and_window_without_default_launch() {
+        let profile = Profile::new(ProfileInputs {
+            network: [1; 32],
+            parameters: [2; 32],
+            genesis: [3; 32],
+            genesis_time: 1000,
+            initial_target: [0x7f; 32],
+            pow_limit: [0x7f; 32],
+            legacy_interval: 16,
+            spacing_seconds: 10,
+            future_skew_seconds: 120,
+            wire: NativeWire::Pnh1,
+            policy: Policy::FixedTarget,
+        })
+        .unwrap();
+        let selected = HistoryPrecheckProfile::HiaSelfhostChecked;
+        let initial = schedule_composed_native::test_calls();
+        let original = CheckedBranchSchedule::from_parent_first(&profile, [3; 32], &[]).unwrap();
+        assert_eq!(schedule_composed_native::test_calls(), initial);
+        assert_eq!(
+            CheckedBranchSchedule::from_parent_first_with_precheck_profile(
+                &profile,
+                [3; 32],
+                &[],
+                selected
+            )
+            .unwrap(),
+            original
+        );
+        assert_eq!(
+            schedule_composed_native::test_calls(),
+            (initial.0 + 2, initial.1)
+        );
+        let header = Header {
+            network: [1; 32],
+            parameters: [2; 32],
+            parent: [3; 32],
+            height: 1,
+            timestamp: 1001,
+            target: [0x7f; 32],
+            miner: [4; 32],
+            transactions: [5; 32],
+            state: [6; 32],
+            receipts: [7; 32],
+            work_task: [8; 32],
+            nonce: 0,
+        };
+        original.check_historical_header(&header).unwrap();
+        let rows = [HistoryHeader {
+            block: [9; 32],
+            header,
+        }];
+        let next = CheckedBranchSchedule::from_parent_first(&profile, [9; 32], &rows).unwrap();
+        assert_eq!(
+            schedule_composed_native::test_calls(),
+            (initial.0 + 2, initial.1)
+        );
+        assert_eq!(
+            CheckedBranchSchedule::from_parent_first_with_precheck_profile(
+                &profile, [9; 32], &rows, selected
+            )
+            .unwrap(),
+            next
+        );
+        assert_eq!(
+            schedule_composed_native::test_calls(),
+            (initial.0 + 4, initial.1 + 1)
+        );
     }
 }

@@ -1,0 +1,3338 @@
+{
+  "authority": {
+    "hepta_final_use": false,
+    "independent_accepted": false,
+    "installation_authorized": false,
+    "prospective_accepted": false,
+    "public_reward_eligible": false,
+    "selection_authorized": false
+  },
+  "identities": {
+    "balanced": {
+      "analysis_source_sha256": "755348d9044b1bdb4289e3796ee602311e11902200a42b78155fb66b84e9d1cb",
+      "artifact": "66c51167b137de14cbde2060bd30057dd00a0e0658326d6b7243d6e7f914d556",
+      "contract": "a0e755ebb07d27983aeeebea5db3c9fd0856371f6743b76ae4b01aab65a085aa",
+      "profile": "0a9970333edb4e539a93318b3989d751dd1e9479d4457bc24742b36215865554",
+      "receipt_sha256": "2b5706ffdffdd7a451f2de460ccd46f14a1080292fd6f4b5cea547640ec0ca8f",
+      "supervisor_sha256": "7027c1db1f1ec9e0fc1590e3c0493b90df408007f95e25174df384932198d33c"
+    },
+    "confounded": {
+      "analysis_source_sha256": "755348d9044b1bdb4289e3796ee602311e11902200a42b78155fb66b84e9d1cb",
+      "artifact": "a746fd8dca7ff0e8550563a49367239d2be79186c834d917784927a7f43b908a",
+      "contract": "b38e704a709e29c499b27cb20a2a79e14ee66b262cab9f2d6fb74264dc054f74",
+      "profile": "0a9970333edb4e539a93318b3989d751dd1e9479d4457bc24742b36215865554",
+      "receipt_sha256": "5fd91baf9575129903d7d5a489d7bf6574d6e2a3ebb341ff5d2eeb83904c0abe",
+      "supervisor_sha256": "30489b60726b278b8f91283f376272c6d6b811c07fc2f87d5110c0b8129a4a4d"
+    },
+    "initialized": {
+      "analysis_source_sha256": "755348d9044b1bdb4289e3796ee602311e11902200a42b78155fb66b84e9d1cb",
+      "artifact": "9c0a398b30163bd48c4e8fb1e02f7b77c6bd3239e5084453ce292ea4fd85f7e1",
+      "contract": "72624967da63761b58267edee01640921daeb8a6a2aa15b41da6ec35a0fc9f33",
+      "profile": "0a9970333edb4e539a93318b3989d751dd1e9479d4457bc24742b36215865554",
+      "receipt_sha256": "67722b4ceec941ebab15712ca6ae8d5c703799deae6c40d26a5d8c35a7d70f44",
+      "supervisor_sha256": "590bc3c2e8c0845661071b3b30b59418fc538bd2c3a73678529137f9b1804c31"
+    }
+  },
+  "original_math_block_sha256": "41570993383f573f4c013260344e49e76e521a5fd39178ffcc8c123f4984f84b",
+  "original_worker_sha256": "bd332677a78cf63d217f06b7f8acf38d69e7ba753dbcc3585006cbbb376f8f72",
+  "paired": {
+    "balanced_vs_confounded": {
+      "exact_two_sided_mcnemar": [
+        28539857,
+        33554432
+      ],
+      "losses": 13,
+      "ties": 4,
+      "wins": 15
+    },
+    "balanced_vs_initialized": {
+      "exact_two_sided_mcnemar": [
+        1619,
+        2048
+      ],
+      "losses": 6,
+      "ties": 18,
+      "wins": 8
+    },
+    "confounded_vs_initialized": {
+      "exact_two_sided_mcnemar": [
+        1,
+        1
+      ],
+      "losses": 8,
+      "ties": 16,
+      "wins": 8
+    }
+  },
+  "prior_greedy_sha256": "7861ce8e0dc2071dc741e9f80aac4c0cee1f953891463864543eab03df0dc94f",
+  "profile": "0a9970333edb4e539a93318b3989d751dd1e9479d4457bc24742b36215865554",
+  "rows": [
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 45,
+        "logits_sha256": "d9a52266989c179a8bf2f84b0cc08aa31fa561b1203305ddd7af515630f17f5b",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.27870c0000000p+5",
+          "0x1.2a52200000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "86c31342",
+          "10291542"
+        ],
+        "scores_q32": [
+          158660132864,
+          160159760384
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 45,
+        "logits_sha256": "3a3f69925ba2982b1005c7c491e3d7859ac5170b3ef35a11fab716317906df6a",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.292a200000000p+5",
+          "0x1.1c21a00000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "10951442",
+          "d0100e42"
+        ],
+        "scores_q32": [
+          159539003392,
+          152541855744
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-01",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 45,
+        "logits_sha256": "c82bb5d4b5d0ed629b06ff5009da895bf6c5fc9bc07ed82376622be1dc5f561d",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes.\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.b0e2000000000p+4",
+          "0x1.d9584e0000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "0071d841",
+          "27acec41"
+        ],
+        "scores_q32": [
+          116201095168,
+          127062564864
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 2 greater than 3?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 45,
+        "logits_sha256": "6f3fbe5452d8e41a67f66c08b635dd28e197e413cdb8ba5ed4b7406129e159f4",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.2a4dda0000000p+5",
+          "0x1.2dc29a0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "ed261542",
+          "4de11642"
+        ],
+        "scores_q32": [
+          160150798336,
+          162006253568
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": false,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 45,
+        "logits_sha256": "7be1c791bbe226eda443a90891fd6549d05b9949ee3e3d98f78ac1e1c4b50d85",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2b53e20000000p+5",
+          "0x1.1ed39c0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "f1a91542",
+          "ce690f42"
+        ],
+        "scores_q32": [
+          160700317696,
+          153988857856
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-02",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 45,
+        "logits_sha256": "666ea44d9c95f101ebc8d15fa1de66c46ea94761d2b8a25665ea061aca689088",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes.\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.b314280000000p+4",
+          "0x1.dd83c80000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "148ad941",
+          "e4c1ee41"
+        ],
+        "scores_q32": [
+          116790558720,
+          128181895168
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 3 greater than 2?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "140f8b91aede6f516544fe35b40486444237e8ae1b2df4c8ec1a887dc5b49303",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.29c4d80000000p+5",
+          "0x1.2c5c220000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "6ce21442",
+          "112e1642"
+        ],
+        "scores_q32": [
+          159863472128,
+          161254490112
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "5e1ecda2784cc4289717875fe557dd36743ad18bde3d65031b88f29124ddec58",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2ba42c0000000p+5",
+          "0x1.2087ac0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "16d21542",
+          "d6431042"
+        ],
+        "scores_q32": [
+          160868696064,
+          154903347200
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-03",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "4ba23b85a223ae10973e5aba37e2ee0df49e87143e1514f1ff010aeb6e62e3d9",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes.\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.b3045c0000000p+4",
+          "0x1.d59fde0000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "2e82d941",
+          "efcfea41"
+        ],
+        "scores_q32": [
+          116773994496,
+          126063861760
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 16 greater than 19?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "62766281e2fadf4c415e648ca52dd570d03cb2208e9e56984aacf017d59600e0",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.2a0d760000000p+5",
+          "0x1.2aa43a0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "bb061542",
+          "1d521542"
+        ],
+        "scores_q32": [
+          160015761408,
+          160331939840
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": false,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "6bc1f869b5d7f39bfb3295e39f5dffd859f360704884c79c17c5ce62d2ec5031",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2bdee00000000p+5",
+          "0x1.1db7660000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "70ef1542",
+          "b3db0e42"
+        ],
+        "scores_q32": [
+          160991805440,
+          153392824320
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-04",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "d66f6dac04d16d4148889eee727d9f9513c54a1f311138dba3250e8b7d4d382e",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes.\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.b608760000000p+4",
+          "0x1.d6e11e0000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "3b04db41",
+          "8f70eb41"
+        ],
+        "scores_q32": [
+          117583601664,
+          126400716800
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 19 greater than 16?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "3d921deb3a28d6cb889cfd921d565bf40aea696b7f2428423488789d7ca798f3",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.277c920000000p+5",
+          "0x1.2814040000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "49be1342",
+          "020a1442"
+        ],
+        "scores_q32": [
+          158638161920,
+          158955765760
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "81a9b761642de8b087bff7eb6d42acf5f8d3edfc52336611c778e874708e3274",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.28f05e0000000p+5",
+          "0x1.19e9080000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "2f781442",
+          "84f40c42"
+        ],
+        "scores_q32": [
+          159417876480,
+          151349428224
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-05",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "2dfda560e4a815d7f5914149eca3d5be8a55c7710e699df92b494db44597b564",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes, 25 is greater than",
+        "scores_float32_hex": [
+          "0x1.b11c700000000p+4",
+          "0x1.d186f40000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "388ed841",
+          "7ac3e841"
+        ],
+        "scores_q32": [
+          116262371328,
+          124963995648
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 25 greater than 28?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "7ec6a75e79d217dea476a11b0de11b5db133f7bf0cd895c26c707eb8239e2d4c",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.2732ea0000000p+5",
+          "0x1.282f620000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "75991342",
+          "b1171442"
+        ],
+        "scores_q32": [
+          158483693568,
+          159013158912
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": false,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "00b1acd530145a95b0a286efca6ec5331cdec339ee5614992d58700230c7bdc5",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2943ea0000000p+5",
+          "0x1.19fb6c0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "f5a11442",
+          "b6fd0c42"
+        ],
+        "scores_q32": [
+          159593086976,
+          151387996160
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-06",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "c8e12fe978968307d7a747279398bd6744c0c00480ff34f5884a01d64be8df4c",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes, 28 is greater than",
+        "scores_float32_hex": [
+          "0x1.b2abee0000000p+4",
+          "0x1.d5cbb80000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "f755d941",
+          "dce5ea41"
+        ],
+        "scores_q32": [
+          116681269248,
+          126109843456
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 28 greater than 25?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "111937bde118fa3d062b843293ca832aec6bd7f61823f22c9564972f307c57d3",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.296f320000000p+5",
+          "0x1.2a249e0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "99b71442",
+          "4f121542"
+        ],
+        "scores_q32": [
+          159683854336,
+          160064323584
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "7f93a74e41e7bf17aad884e6b8f6a9de682a0ac3613820914dab4dc960da30b6",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2b90de0000000p+5",
+          "0x1.1c51d60000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "6fc81542",
+          "eb280e42"
+        ],
+        "scores_q32": [
+          160828211200,
+          152642961408
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-07",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "89f234da663f39f0d390531b8966d62e8ecad3a6514122dccd444aeb953e6a0d",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.b07a6a0000000p+4",
+          "0x1.cfbca40000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "353dd841",
+          "52dee741"
+        ],
+        "scores_q32": [
+          116092477440,
+          124483420160
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 47 greater than 53?"
+    },
+    {
+      "balanced": {
+        "chosen": "no",
+        "correct": false,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "3cf09709c1eb77aa74bf3074adf4eb6ff92efe5e451c4d433fdd70d16b4fbdb8",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2b04b80000000p+5",
+          "0x1.2abf800000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "5c821542",
+          "c05f1542"
+        ],
+        "scores_q32": [
+          160534298624,
+          160389136384
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": false,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "5fbe2f4d0213b50d9ed3b3229d3efa22c87f42b4504e8f8da7c5c1cdbb8864a0",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2bad8a0000000p+5",
+          "0x1.1c529a0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "c5d61542",
+          "4d290e42"
+        ],
+        "scores_q32": [
+          160888340480,
+          152644567040
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-08",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "1a432f50cdba87454a404685fd334c38314110393a2f20510840e6e9068b5bee",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.b4b68e0000000p+4",
+          "0x1.d0ef3a0000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "475bda41",
+          "9d77e841"
+        ],
+        "scores_q32": [
+          117229281280,
+          124804898816
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 53 greater than 47?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "267a2fda80be453679888d3475e9daa3269b74133b375e56f6415a3cf5f19f3b",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.2a54c40000000p+5",
+          "0x1.2caea80000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "622a1542",
+          "54571642"
+        ],
+        "scores_q32": [
+          160165298176,
+          161427554304
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "526817866bb74168733df42af40d2e4fbc45def96c12902331aa5ee0f430d6f4",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2bcbd40000000p+5",
+          "0x1.1e29960000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "eae51542",
+          "cb140f42"
+        ],
+        "scores_q32": [
+          160951861248,
+          153632292864
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-09",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "e4403ed753875f4a582d5f3edd0a4f6dedd2e296582d0c2807044f89204d2503",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.b1a1940000000p+4",
+          "0x1.d1719c0000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "cad0d841",
+          "ceb8e841"
+        ],
+        "scores_q32": [
+          116401979392,
+          124941615104
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 61 greater than 67?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "fbe6f84ed2d292568b689f03b244b7ccb2da379bc8d120a0d7631df615f65f5e",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.2a973e0000000p+5",
+          "0x1.2d05c40000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "9f4b1542",
+          "e2821642"
+        ],
+        "scores_q32": [
+          160304709632,
+          161610235904
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": false,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "9a0ecbbb18b1dcc4deb7b482c0a3ba5cde91b660468c6bafd625ea4e9feeba4b",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2c5ad60000000p+5",
+          "0x1.1f5d460000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "6b2d1642",
+          "a3ae0f42"
+        ],
+        "scores_q32": [
+          161251770368,
+          154277560320
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-10",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "d0036674ff5b753a37209bd27711e6863f5ca91bdef2ad912906493ec13d90a9",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.b3cc500000000p+4",
+          "0x1.d2985a0000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "28e6d941",
+          "2d4ce941"
+        ],
+        "scores_q32": [
+          116983660544,
+          125250674688
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 67 greater than 61?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "5e0b098ab3aa9cb8984924d8c3beeebadf7ea5f9837c1afade50626db384cadf",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.2b24240000000p+5",
+          "0x1.2d4e4c0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "12921542",
+          "26a71642"
+        ],
+        "scores_q32": [
+          160600195072,
+          161762344960
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "2b2657099788ab4862c9da43398b5b50fbf2e3fba38b48b30b1278194ea60de5",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2c7f5a0000000p+5",
+          "0x1.1fb1040000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "ad3f1642",
+          "82d80f42"
+        ],
+        "scores_q32": [
+          161328349184,
+          154453180416
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-11",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "290feb1c811bd4a98d43f004e8ad78e7976dae0da8484fe84c397a70d7bce876",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes.\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.af9a1a0000000p+4",
+          "0x1.cf40e60000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "0dcdd741",
+          "73a0e741"
+        ],
+        "scores_q32": [
+          115857268736,
+          124353667072
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 82 greater than 89?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "8e144dbbe2d09d76e80e7e063ae9ffc010ce820d30371a5167388de2becb05f6",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.2b03280000000p+5",
+          "0x1.2c39f00000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "94811542",
+          "f81c1642"
+        ],
+        "scores_q32": [
+          160531021824,
+          161182777344
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": false,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "4e0789088fe2bf54923963a060dcbbe788315208debb4e3fb4de84e60a125fd6",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2c37240000000p+5",
+          "0x1.1eb7140000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "921b1642",
+          "8a5b0f42"
+        ],
+        "scores_q32": [
+          161176911872,
+          153929023488
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-12",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "985f18373dd7cd099dc93a74fcbdaa3800560459fbc9af1642e37a5ee527aed8",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.aff6b00000000p+4",
+          "0x1.cde5a80000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "58fbd741",
+          "d4f2e641"
+        ],
+        "scores_q32": [
+          115954352128,
+          123989557248
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 89 greater than 82?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 49,
+        "logits_sha256": "6c8a701d4a1d43f0b37057ed8b0fec2e6b3beceded3bd443b3115dffd0a06f37",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.2a3d420000000p+5",
+          "0x1.2de8680000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "a11e1542",
+          "34f41642"
+        ],
+        "scores_q32": [
+          160115998720,
+          162085535744
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 49,
+        "logits_sha256": "1e22d18173bbc50e51d21185a092923e34eac62e78453c0b386cdc744b067e1e",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2d2d120000000p+5",
+          "0x1.245d5e0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "89961642",
+          "af2e1242"
+        ],
+        "scores_q32": [
+          161692663808,
+          156962111488
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-13",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 49,
+        "logits_sha256": "bc48ff8333316a667af70399b4f5a79839784af6661a842dac8fc56b1df3e150",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes.\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.b0c62e0000000p+4",
+          "0x1.d25e580000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "1763d841",
+          "2c2fe941"
+        ],
+        "scores_q32": [
+          116171923456,
+          125189849088
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 101 greater than 103?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 49,
+        "logits_sha256": "773cf5f7c72e3759cf1fe18739c2c62109bae9a97efc899019cd52f7569b3826",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.2942760000000p+5",
+          "0x1.2cec940000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "3ba11442",
+          "4a761642"
+        ],
+        "scores_q32": [
+          159590039552,
+          161557413888
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": false,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 49,
+        "logits_sha256": "8e4a35431678a7c4ee0f9044ee02f0cef273f36f458d5a42a063a17a0836f105",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2c697e0000000p+5",
+          "0x1.2363320000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "bf341642",
+          "99b11142"
+        ],
+        "scores_q32": [
+          161282506752,
+          156437463040
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-14",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 49,
+        "logits_sha256": "4725d36fe2505a4db5824c4c4254892b3b3b5431f409adeed82abb2d188aa906",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes.\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.af5cc60000000p+4",
+          "0x1.d041460000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "63aed741",
+          "a320e841"
+        ],
+        "scores_q32": [
+          115792961536,
+          124622495744
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 103 greater than 101?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 49,
+        "logits_sha256": "cffa73eefda59d9c5c3f290a7babbe51db7d8cec74fef4d9ca289f6c192f47ab",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.26de5c0000000p+5",
+          "0x1.295fae0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "2e6f1342",
+          "d7af1442"
+        ],
+        "scores_q32": [
+          158306369536,
+          159651315712
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 49,
+        "logits_sha256": "de95a572315be6dad02d39bf21e46c38805f8a9b26300059a911018790d7303c",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2ab3720000000p+5",
+          "0x1.20071c0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "b9591542",
+          "8e031042"
+        ],
+        "scores_q32": [
+          160363855872,
+          154633732096
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-15",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 49,
+        "logits_sha256": "2354a4a80eaaf17cdf70a570208b3f5c1dda7f8253e6552ccb35b0c280df4945",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes.\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.afd4d00000000p+4",
+          "0x1.d225dc0000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "68ead741",
+          "ee12e941"
+        ],
+        "scores_q32": [
+          115918831616,
+          125130620928
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 204 greater than 209?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 49,
+        "logits_sha256": "0947950b400a5f49b0eb6b36ea88dca6195d16636c846079db738ee5440a3e94",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.2673480000000p+5",
+          "0x1.28d4b20000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "a4391342",
+          "596a1442"
+        ],
+        "scores_q32": [
+          158081810432,
+          159359844352
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "no",
+        "correct": false,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 49,
+        "logits_sha256": "36a8fdab2de82c1c1e039bc467a3ea0e9e9d18918884876e5d6835afc27a0a55",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2a1ed40000000p+5",
+          "0x1.1f61240000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "6a0f1542",
+          "92b00f42"
+        ],
+        "scores_q32": [
+          160052183040,
+          154285670400
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-16",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 49,
+        "logits_sha256": "ced38ff617218299b28dab3933c7956a9b3d060a6113d8965765ce273c6eaafe",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.ad7e140000000p+4",
+          "0x1.cf3f9c0000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "0abfd641",
+          "ce9fe741"
+        ],
+        "scores_q32": [
+          115291013120,
+          124352315392
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Is 209 greater than 204?"
+    },
+    {
+      "balanced": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "5f0add3f07c40f56700c84d8dc1feaebf1fb9910e98a3d248210eccac3edee07",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.3108260000000p+5",
+          "0x1.2e7e700000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "13841842",
+          "383f1742"
+        ],
+        "scores_q32": [
+          163762716672,
+          162400174080
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "7541f4239d3b9ebbf1896c2ed7f1214a2fef578d6c7c5707821362d2bb14fdea",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.298bdc0000000p+5",
+          "0x1.2d3ece0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "eec51442",
+          "679f1642"
+        ],
+        "scores_q32": [
+          159743967232,
+          161729855488
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-17",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "2802386090df48f1b65e5ee59956d376dd6224c491c98aeb24169eb2d7e624c9",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes. The first character of the zebra",
+        "scores_float32_hex": [
+          "0x1.d458340000000p+4",
+          "0x1.ea2baa0000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "1a2cea41",
+          "d515f541"
+        ],
+        "scores_q32": [
+          125720281088,
+          131579158528
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of zebra use uppercase?"
+    },
+    {
+      "balanced": {
+        "chosen": "no",
+        "correct": false,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 48,
+        "logits_sha256": "01d7ac4120dcadc552d9ee1103d5f6a2426f6aebeb0f658d251375ab2e9cd58b",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2f51e20000000p+5",
+          "0x1.2ed2f20000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "f1a81742",
+          "79691742"
+        ],
+        "scores_q32": [
+          162843607040,
+          162577399808
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 48,
+        "logits_sha256": "80108b61a2d4d83e8febdd5bde90fdef7c3cf9b369fdd5f8c85fedc291a92134",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.24e9be0000000p+5",
+          "0x1.2cb55c0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "df741242",
+          "ae5a1642"
+        ],
+        "scores_q32": [
+          157256499200,
+          161441611776
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-18",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 48,
+        "logits_sha256": "070c6697f4ec3bee2a70b3e9497224b253706f6464080234ddeb700270d9acbd",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes.\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.d2e9460000000p+4",
+          "0x1.e3e6a80000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "a374e941",
+          "54f3f141"
+        ],
+        "scores_q32": [
+          125335527424,
+          129896185856
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of Zebra use uppercase?"
+    },
+    {
+      "balanced": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "49d1a64062d0ab164fa51fc39f45c82d94795b4c59ec9dc431b2458b02dd2ce4",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.3186180000000p+5",
+          "0x1.2fce7e0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "0cc31842",
+          "3fe71742"
+        ],
+        "scores_q32": [
+          164026843136,
+          163104931840
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "df0c0d899cd3e45f4263dffe9298f48f4da5ebeb5088e85c9e34ac6da11256f1",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.2290ca0000000p+5",
+          "0x1.29133a0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "65481142",
+          "9d891442"
+        ],
+        "scores_q32": [
+          155996209152,
+          159490981888
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-19",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "625276808c5011625df9be4b394049329507f427a5b52283df959b937d9bf9bf",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes. The first character of orchid is",
+        "scores_float32_hex": [
+          "0x1.dafbfe0000000p+4",
+          "0x1.eaaf180000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "ff7ded41",
+          "8c57f541"
+        ],
+        "scores_q32": [
+          127502639104,
+          131716972544
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of orchid use uppercase?"
+    },
+    {
+      "balanced": {
+        "chosen": "no",
+        "correct": false,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 48,
+        "logits_sha256": "db8978f5994f2d8ecd256fc929da90d4f582c56dbdfc6b542b93cef24e412eac",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2e8eaa0000000p+5",
+          "0x1.2e8aac0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "55471742",
+          "56451742"
+        ],
+        "scores_q32": [
+          162434203648,
+          162425831424
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 48,
+        "logits_sha256": "e86a658dc5fbc03a6949e1429fea108f665ecb3507636f2b2a1edb5e216aa8c3",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.220f700000000p+5",
+          "0x1.2b1cbc0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "b8071142",
+          "5e8e1542"
+        ],
+        "scores_q32": [
+          155724939264,
+          160584663040
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-20",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 48,
+        "logits_sha256": "f323073fb471d27eec7c96d5d320b7ec3ad8ca8487759810d9f751862ea201cb",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes.\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.ce6bbe0000000p+4",
+          "0x1.db71f80000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "df35e741",
+          "fcb8ed41"
+        ],
+        "scores_q32": [
+          124130156544,
+          127626346496
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of Orchid use uppercase?"
+    },
+    {
+      "balanced": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "3aa2f67f2e3b805516070ac8f4158d56f4cb25e01a9ef4632636ccb213dbe22b",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.30dc6e0000000p+5",
+          "0x1.303ed20000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "376e1842",
+          "691f1842"
+        ],
+        "scores_q32": [
+          163671031808,
+          163340500992
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "cbe9fa3fbaea30dbed3504309196e5cfbbf7778be0fe79d77917a5e91ff000d7",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.1cbad80000000p+5",
+          "0x1.26688c0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "6c5d0e42",
+          "46341342"
+        ],
+        "scores_q32": [
+          152863178752,
+          158059298816
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-21",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "1004a0ebd5685964123fdf1d640139d5236a53490bbb27e09ea0d931aabfda08",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes. The first character of the river",
+        "scores_float32_hex": [
+          "0x1.de9a4c0000000p+4",
+          "0x1.f813a00000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "264def41",
+          "d009fc41"
+        ],
+        "scores_q32": [
+          128473939968,
+          135312048128
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of river use uppercase?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "1debc1e2a7a459a144b9a2bdb8bb7be2359966baa9b3016750fe63fb34d8e672",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.2f2e220000000p+5",
+          "0x1.2f345c0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "11971742",
+          "2e9a1742"
+        ],
+        "scores_q32": [
+          162768633856,
+          162781691904
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "1e19cf68bdf7f6c29aa78d816825cd2c597d0201b0a7a63d3a140f517bad6b72",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.1feab40000000p+5",
+          "0x1.2a73980000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "5af50f42",
+          "cc391542"
+        ],
+        "scores_q32": [
+          154574159872,
+          160229949440
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-22",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "ef97f84672888eb8a0107a2e98bb529faad865ac489d7ed909ac739024be8427",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes. The first character of River is",
+        "scores_float32_hex": [
+          "0x1.d797740000000p+4",
+          "0x1.ed93560000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "bacbeb41",
+          "abc9f641"
+        ],
+        "scores_q32": [
+          126591909888,
+          132493172736
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of River use uppercase?"
+    },
+    {
+      "balanced": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "fe72e52d08134c79bc5c9693b429ea94e0322e5d5c2133c7828eb8c1a89fb321",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.31da2e0000000p+5",
+          "0x1.30e20e0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "17ed1842",
+          "07711842"
+        ],
+        "scores_q32": [
+          164203184128,
+          163682828288
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "890cdf4a0841368a10c39112e6ef3c10b53046189aea815fff195dd52f711556",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.22270a0000000p+5",
+          "0x1.2b03bc0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "85131142",
+          "de811542"
+        ],
+        "scores_q32": [
+          155774435328,
+          160532234240
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-23",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "d6812b2cadd89047d122ed6b4c6f1227e5ea615c8116ce044943cd2f8088eccc",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes. The first character of mountain is",
+        "scores_float32_hex": [
+          "0x1.dde0e80000000p+4",
+          "0x1.f3cb700000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "74f0ee41",
+          "b8e5f941"
+        ],
+        "scores_q32": [
+          128279543808,
+          134162612224
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of mountain use uppercase?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "148552c9602ef0c4e0c699e78cb3a2f71b242d1d161a67adbded3e8c20bc299a",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.3055380000000p+5",
+          "0x1.30a37c0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "9c2a1842",
+          "be511842"
+        ],
+        "scores_q32": [
+          163387473920,
+          163551608832
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "9e88c41bca62b9d39db793ddc25e1b70baea1b49a3948d55b0afb950bea9e799",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.22624a0000000p+5",
+          "0x1.2d0db40000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "25311142",
+          "da861642"
+        ],
+        "scores_q32": [
+          155898691584,
+          161626882048
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-24",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "11a6bc417a5884c0cc2be99d7ed310f7fe007894ef77ed817cea28038dfac4d3",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes. The first character of Mountain is",
+        "scores_float32_hex": [
+          "0x1.d35dd00000000p+4",
+          "0x1.e72a080000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "e8aee941",
+          "0495f341"
+        ],
+        "scores_q32": [
+          125457727488,
+          130772140032
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of Mountain use uppercase?"
+    },
+    {
+      "balanced": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "13c29814b0593d00e141f0cfd118b6c5f195fe556aed5ed4cd41871b1b2d06f7",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.30a2f00000000p+5",
+          "0x1.3087300000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "78511842",
+          "98431842"
+        ],
+        "scores_q32": [
+          163550461952,
+          163492265984
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "d7a77f5d3201201933fab6ad6e0e4c9b026112f532bde8f30976058935347256",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.1d695c0000000p+5",
+          "0x1.2804ea0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "aeb40e42",
+          "75021442"
+        ],
+        "scores_q32": [
+          153229164544,
+          158924095488
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-25",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "ef1a3343871d83044d3121e2971dd1d12fa0274227e47c3b2d99d682614c9003",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes. The first character of garden is",
+        "scores_float32_hex": [
+          "0x1.d8ed080000000p+4",
+          "0x1.ef37e00000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "8476ec41",
+          "f09bf741"
+        ],
+        "scores_q32": [
+          126950080512,
+          132934139904
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of garden use uppercase?"
+    },
+    {
+      "balanced": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "bc2ad7ae4cc913afb25e7112f24cf1e5a6bb1973d2fc9edef258b107b1377788",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.2fda1c0000000p+5",
+          "0x1.2ffa320000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "0eed1742",
+          "19fd1742"
+        ],
+        "scores_q32": [
+          163129294848,
+          163196583936
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "b1ba0439ec3f931418493d148849fba70637d64104caa1af7d03205b486dfe68",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.2092400000000p+5",
+          "0x1.2ad4fc0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "20491042",
+          "7e6a1542"
+        ],
+        "scores_q32": [
+          154925531136,
+          160434192384
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-26",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "c1d46fefc218da77c1b8e132ea229101118a4d425c86797e6354116769ebf5b6",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes. The first character of Garden is",
+        "scores_float32_hex": [
+          "0x1.d138140000000p+4",
+          "0x1.dfbda00000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "0a9ce841",
+          "d0deef41"
+        ],
+        "scores_q32": [
+          124881289216,
+          128779419648
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of Garden use uppercase?"
+    },
+    {
+      "balanced": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "6b9653c18db8452c802a67f34e85057022281052bc1f662ba9540fe9566339bc",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.300c000000000p+5",
+          "0x1.2eefc80000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "00061842",
+          "e4771742"
+        ],
+        "scores_q32": [
+          163233923072,
+          162637873152
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "8a0418fe324f8257af9ae085a27d9f2be7a064ce8321eee7377e86946fc2c3f9",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.2564220000000p+5",
+          "0x1.2d48520000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "11b21242",
+          "29a41642"
+        ],
+        "scores_q32": [
+          157513170944,
+          161749811200
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-27",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "3e9bb4f15356c7008785fa3fa742d1e181db81c208b5967d7ef16f8472922133",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes.\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.cc782a0000000p+4",
+          "0x1.e3dbf20000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "153ce641",
+          "f9edf141"
+        ],
+        "scores_q32": [
+          123606310912,
+          129884954624
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of silver use uppercase?"
+    },
+    {
+      "balanced": {
+        "chosen": "no",
+        "correct": false,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "1a6627fa10fe8ffdf459c6d5dcd43e2ecc34b1fd9c54eee99aa4339e0119b747",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2bb6cc0000000p+5",
+          "0x1.2b72d20000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "66db1542",
+          "69b91542"
+        ],
+        "scores_q32": [
+          160907755520,
+          160765198336
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "b6494ce12da72a7431c7d982d476fb25e421440cd1e9d5d3b4c4ef6aba558039",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.1f5d600000000p+5",
+          "0x1.28c58c0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "b0ae0f42",
+          "c6621442"
+        ],
+        "scores_q32": [
+          154277773312,
+          159328075776
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-28",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "77fe28caeb98819f8aee0ba86fef6312b50d7d0a00ce3fe4977b1b0bf04a66ef",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes.\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.bf469a0000000p+4",
+          "0x1.cfb2b80000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "4da3df41",
+          "5cd9e741"
+        ],
+        "scores_q32": [
+          120064679936,
+          124473016320
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of Silver use uppercase?"
+    },
+    {
+      "balanced": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "e1271a5fb57b8f0f1830183731d3f59e28f962bfa788b59d22fd7cde5832f33c",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.324fb60000000p+5",
+          "0x1.30f1ea0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "db271942",
+          "f5781842"
+        ],
+        "scores_q32": [
+          164449665024,
+          163716087808
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "d46d0eaec0c8fe15a7d5e0afc704cb5f779d11372b07b21aa8b576abbbd0e30f",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.26d1680000000p+5",
+          "0x1.2d60380000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "b4681342",
+          "1cb01642"
+        ],
+        "scores_q32": [
+          158279204864,
+          161799929856
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-29",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "7ed2411d7f7f30df17683c5dc39c524d28e347e96c7a448b2d40d81a88c3c1b4",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes.\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.d9aa8a0000000p+4",
+          "0x1.f2c8e80000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "45d5ec41",
+          "7464f941"
+        ],
+        "scores_q32": [
+          127148793856,
+          133891522560
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of copper use uppercase?"
+    },
+    {
+      "balanced": {
+        "chosen": "no",
+        "correct": false,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "23681ae8c05cea90f0eff43ed46bc699798e9acb5ff2df51d252010c182f96a0",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2f27640000000p+5",
+          "0x1.2e87ac0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "b2931742",
+          "d6431742"
+        ],
+        "scores_q32": [
+          162754494464,
+          162419539968
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "52a937e12857fe55753f591328a83478d180df8a128169c43193295526533a39",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.21c8040000000p+5",
+          "0x1.2b0ec80000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "02e41042",
+          "64871542"
+        ],
+        "scores_q32": [
+          155575156736,
+          160555401216
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-30",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "b1b489ac30c5e1be8a046259af71eab7bd5ef41423451ac79bae6305f9d7f685",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes. The first character of Copper is",
+        "scores_float32_hex": [
+          "0x1.d0b27e0000000p+4",
+          "0x1.e04d180000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "3f59e841",
+          "8c26f041"
+        ],
+        "scores_q32": [
+          124741214208,
+          128929857536
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of Copper use uppercase?"
+    },
+    {
+      "balanced": {
+        "chosen": "no",
+        "correct": true,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "f9fd60370fd7f8482649617895aa5ab92dd0ea3da36adb9242e95eaa773dc73a",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.30f7d40000000p+5",
+          "0x1.2f8f7e0000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "ea7b1842",
+          "bfc71742"
+        ],
+        "scores_q32": [
+          163728490496,
+          162972811264
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "bef8c94454cf3609255c08bac1b4b36080730ec320ddadde2a8ba243fcc2cc69",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.241e320000000p+5",
+          "0x1.2b71c40000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "190f1242",
+          "e2b81542"
+        ],
+        "scores_q32": [
+          156829630464,
+          160762986496
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-31",
+      "initialized": {
+        "chosen": "yes",
+        "correct": false,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "3cae388660704a255fb241573c559e28a73a7421a9081d76a2193a016ea184fc",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes. The first character of cedar is",
+        "scores_float32_hex": [
+          "0x1.d343c40000000p+4",
+          "0x1.ea23e20000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "e2a1e941",
+          "f111f541"
+        ],
+        "scores_q32": [
+          125430415360,
+          131570999296
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of cedar use uppercase?"
+    },
+    {
+      "balanced": {
+        "chosen": "no",
+        "correct": false,
+        "global_first_token_id": 4607,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "94f0d02531a8de93c5db611e42be3167fe44cab58982c552a164a6a1aa58c366",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 4607,
+        "prior_greedy_output": "no",
+        "scores_float32_hex": [
+          "0x1.2f00280000000p+5",
+          "0x1.2e79840000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "14801742",
+          "c23c1742"
+        ],
+        "scores_q32": [
+          162672214016,
+          162389852160
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "confounded": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10407,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "85ff5683906bab5d3cf6f9818828c3e895c93e7a554fd1115e2cf26a2c8a2fe2",
+        "prior_greedy_correct": true,
+        "prior_greedy_first_token_id": 10407,
+        "prior_greedy_output": "yes",
+        "scores_float32_hex": [
+          "0x1.23c3c80000000p+5",
+          "0x1.2d4c900000000p+5"
+        ],
+        "scores_float32_le_bytes": [
+          "e4e11142",
+          "48a61642"
+        ],
+        "scores_q32": [
+          156640018432,
+          161758707712
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-32",
+      "initialized": {
+        "chosen": "yes",
+        "correct": true,
+        "global_first_token_id": 10539,
+        "global_first_token_matches_prior_greedy": true,
+        "input_tokens": 47,
+        "logits_sha256": "b0c5280bce0493918a0c70ad4398b0ae6cc521da94e2c7ae64d6239832d2da30",
+        "prior_greedy_correct": false,
+        "prior_greedy_first_token_id": 10539,
+        "prior_greedy_output": "Yes.\nsystem\n",
+        "scores_float32_hex": [
+          "0x1.caebdc0000000p+4",
+          "0x1.dca1d60000000p+4"
+        ],
+        "scores_float32_le_bytes": [
+          "ee75e541",
+          "eb50ee41"
+        ],
+        "scores_q32": [
+          123190755328,
+          127944974336
+        ],
+        "token_ids": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ]
+      },
+      "prompt": "Answer with only yes or no. Does the first character of Cedar use uppercase?"
+    }
+  ],
+  "schema": "trnm-public-heldout-action-score-readback-v1",
+  "scores": {
+    "balanced": {
+      "action_vs_greedy": {
+        "exact_two_sided_mcnemar": [
+          1,
+          1
+        ],
+        "losses": 0,
+        "ties": 32,
+        "wins": 0
+      },
+      "correct": 18,
+      "families": {
+        "numeric": 7,
+        "uppercase": 11
+      },
+      "output_counts": {
+        "no": 14,
+        "yes": 18
+      },
+      "same_first_token": 32,
+      "total": 32
+    },
+    "confounded": {
+      "action_vs_greedy": {
+        "exact_two_sided_mcnemar": [
+          1,
+          1
+        ],
+        "losses": 0,
+        "ties": 32,
+        "wins": 0
+      },
+      "correct": 16,
+      "families": {
+        "numeric": 8,
+        "uppercase": 8
+      },
+      "output_counts": {
+        "no": 16,
+        "yes": 16
+      },
+      "same_first_token": 32,
+      "total": 32
+    },
+    "initialized": {
+      "action_vs_greedy": {
+        "exact_two_sided_mcnemar": [
+          1,
+          32768
+        ],
+        "losses": 0,
+        "ties": 16,
+        "wins": 16
+      },
+      "correct": 16,
+      "families": {
+        "numeric": 8,
+        "uppercase": 8
+      },
+      "output_counts": {
+        "yes": 32
+      },
+      "same_first_token": 32,
+      "total": 32
+    }
+  },
+  "tokenization": {
+    "action_tokens": [
+      [
+        4607
+      ],
+      [
+        10407
+      ]
+    ],
+    "alternate_tokenization_not_scored": {
+      " NO": [
+        10921
+      ],
+      " YES": [
+        718,
+        2097
+      ],
+      " no": [
+        787
+      ],
+      " yes": [
+        9805
+      ],
+      "No": [
+        5230
+      ],
+      "Yes": [
+        10539
+      ]
+    }
+  }
+}

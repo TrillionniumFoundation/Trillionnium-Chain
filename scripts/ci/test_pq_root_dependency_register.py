@@ -565,7 +565,15 @@ class ReviewedSourceTests(ContractCase):
         for relative in self.data["source_files_sha256"]:
             target = self.root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / relative, target)
+            historical = {
+                "trillionnium/Cargo.lock": "tests/fixtures/w1-lifetime-current-v2-lock-4e6de45/Cargo.lock",
+                "trillionnium/crates/trnm-pon-node/Cargo.toml": "tests/fixtures/pq-root-register-v3-822b9734/Cargo.toml",
+            }
+            source = ROOT / historical.get(relative, relative)
+            if relative in historical:
+                self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),
+                                 self.data["source_files_sha256"][relative])
+            shutil.copyfile(source, target)
         self.path = self.root / MANIFEST
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.write()

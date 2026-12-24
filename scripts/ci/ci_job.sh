@@ -21,7 +21,8 @@ case "${1:?required job}" in
     # A passing HOLD check does not certify whole-chain PQ or PQ-128.
     python3 scripts/ci/test_pq_lifetime_budget.py
     python3 scripts/ci/test_pq_lifetime_current_v2.py
-    python3 scripts/ci/pq_lifetime_current_v2.py
+    python3 scripts/ci/test_pq_lifetime_current_v3.py
+    python3 scripts/ci/pq_lifetime_current_v3.py
     python3 scripts/ci/test_pq_authority_effect_register.py
     python3 scripts/ci/pq_authority_effect_register.py
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_pq_root_recovery_policy_v1.py' -v
@@ -29,7 +30,8 @@ case "${1:?required job}" in
     python3 formal/pon-nakamoto-v1/test_pq_root_effect_readback_v2.py -v
     python3 formal/pon-nakamoto-v1/test_pq_root_journal_cleanup.py -v
     python3 scripts/ci/test_pq_root_dependency_register.py
-    python3 scripts/ci/pq_root_dependency_register.py
+    python3 scripts/ci/test_pq_root_dependency_register_current_v4.py
+    python3 scripts/ci/pq_root_dependency_register_current_v4.py
     python3 scripts/ci/test_run_pq_root_native_v3.py
     python3 scripts/ci/test_pq_root_custody_review_v1.py
     python3 scripts/ci/pq_root_custody_review_v1.py
@@ -61,7 +63,8 @@ case "${1:?required job}" in
     python3 scripts/w1_fri_query_replay.py --ideal-sampler-law
     # Current lifetime source observation is separate from historical positive replay.
     python3 scripts/ci/test_w1_lifetime_current_observation.py
-    python3 scripts/w1_lifetime_current_observation.py
+    python3 scripts/ci/test_w1_lifetime_current_observation_v3.py
+    python3 scripts/w1_lifetime_current_observation_v3.py
     python3 scripts/ci/test_w1_qrom_closure_current_controls.py
     python3 -m unittest discover -s scripts/ci -p 'test_pq_authority_surface_scan.py' -v
     python3 scripts/ci/pq_authority_surface_scan.py --summary-only

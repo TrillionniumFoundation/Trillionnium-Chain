@@ -16,6 +16,8 @@ consensus_authority = false
 default = []
 # Explicit Linux x86-64 HIA frame I/O; production remains disabled.
 hia-tcp-frame-native = ["trnm-transport/hia-tcp-frame-native"]
+# Separately selected Linux x86-64 borrowed ordinary socket setup only.
+hia-socket-nonblocking-native = ["trnm-transport/hia-socket-nonblocking-native"]
 # Explicit native ordinary initialization marker and file-I/O owner.
 hia-node-init-io-native = ["trnm-sqlite-io-boundary/hia-node-init-io-native"]
 # Compile-time ordinary M12 prepare consumer; preserves the existing V3 owner.
@@ -32,6 +34,8 @@ hia-generation-payment-native = ["hia-generation-checked-bulk-fold-native", "trn
 hia-generation-settlement-native = ["hia-generation-checked-bulk-fold-native", "trnm-service-settlement/hia-generation-settlement-native"]
 # Explicit development HIA verifier bridge; no production activation.
 hia-classical-auth-native = []
+# Explicit research-only checked history arithmetic; no native admission switch.
+hia-research-schedule-precheck-native = []
 pq-root-v3 = ["pq-native-openssl", "trnm-release-bundle/pq-root-v3"]
 # Explicit fresh native network-owner namespace and separately selected
 # PQG1/QTX1 transfer-only account import. This is not whole-chain PQ activation.

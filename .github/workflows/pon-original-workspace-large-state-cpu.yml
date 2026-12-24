@@ -91,21 +91,23 @@ jobs:
         # Limit selection to this all-features step; ARM remains unsupported.
         if [ "$(uname -s)" = Linux ] && [ "$(uname -m)" = x86_64 ]; then
           export TRNM_NODE_INIT_IO_PROFILE=selfhost
-          export TRNM_TCP_FRAME_PROFILE=selfhost
+          export TRNM_TCP_FRAME_PROFILE=selfhost TRNM_SOCKET_NONBLOCKING_PROFILE=selfhost
           {
-            printf 'selection=requested_not_qualified\nprofile=%s\ntcp_profile=%s\n' "$TRNM_NODE_INIT_IO_PROFILE" "$TRNM_TCP_FRAME_PROFILE"
+            printf 'selection=requested_not_qualified\nprofile=%s\ntcp_profile=%s\nnonblock_profile=%s\n' "$TRNM_NODE_INIT_IO_PROFILE" "$TRNM_TCP_FRAME_PROFILE" "$TRNM_SOCKET_NONBLOCKING_PROFILE"
             printf 'source='; git rev-parse HEAD
             sha256sum trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json \
               trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.hex \
               trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json \
               trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.hex \
               trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.manifest \
-              trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.hex
+              trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.hex \
+              trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.manifest \
+              trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.hex
           } > "$TRNM_CI_RECEIPT_DIR/node-init-build-profile.txt"
         else
-          unset TRNM_NODE_INIT_IO_PROFILE TRNM_TCP_FRAME_PROFILE
+          unset TRNM_NODE_INIT_IO_PROFILE TRNM_TCP_FRAME_PROFILE TRNM_SOCKET_NONBLOCKING_PROFILE
           {
-            printf 'selection=unsupported_not_selected\nprofile=unset\ntcp_profile=unset\n'
+            printf 'selection=unsupported_not_selected\nprofile=unset\ntcp_profile=unset\nnonblock_profile=unset\n'
             printf 'source='; git rev-parse HEAD
             uname -sm
           } > "$TRNM_CI_RECEIPT_DIR/node-init-build-profile.txt"
@@ -130,7 +132,7 @@ jobs:
                      "CARGO_BUILD_RUSTC_WRAPPER", "CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER")
         provider_keys = ("OPENSSL_DIR", "OPENSSL_STATIC", "OPENSSL_CONF", "OPENSSL_MODULES",
                          "TRNM_PQ_OPENSSL", "TRNM_PQ_OPENSSL_SHA256", "TRNM_PQ_OPENSSL_VERSION")
-        native_keys = ("TRNM_NODE_INIT_IO_PROFILE", "TRNM_TCP_FRAME_PROFILE")
+        native_keys = ("TRNM_NODE_INIT_IO_PROFILE", "TRNM_TCP_FRAME_PROFILE", "TRNM_SOCKET_NONBLOCKING_PROFILE")
         env = {key: os.environ.get(key) for key in common_keys + overrides + provider_keys + native_keys}
         env.update({key: value for key, value in os.environ.items()
                     if key.startswith("CARGO_PROFILE_") or
@@ -153,6 +155,7 @@ jobs:
         native_x64 = os.uname().sysname == "Linux" and os.uname().machine == "x86_64"
         assert env["TRNM_NODE_INIT_IO_PROFILE"] == ("selfhost" if native_x64 else None), "unexpected Node init profile"
         assert env["TRNM_TCP_FRAME_PROFILE"] == ("selfhost" if native_x64 else None), "unexpected TCP frame profile"
+        assert env["TRNM_SOCKET_NONBLOCKING_PROFILE"] == ("selfhost" if native_x64 else None), "unexpected socket nonblocking profile"
         assert not any(key.startswith("CARGO_PROFILE_") for key in env), "unexpected profile override"
         assert not any(value for key, value in env.items() if key.startswith("CARGO_TARGET_")
                        and key.endswith(("_RUSTFLAGS", "_LINKER", "_RUNNER"))), "unexpected target override"
@@ -189,7 +192,7 @@ jobs:
         finished = [row for row in rows if row.get("reason") == "build-finished"]
         assert len(finished) == 1 and finished[0]["success"] is True
         expected_features = {
-            "trnm-pon-node": ["default", "hia-classical-auth-native", "hia-generation-checked-bulk-fold-native", "hia-generation-dispatch-native", "hia-generation-local-mutation-native", "hia-generation-payment-native", "hia-generation-prepare-native", "hia-generation-settlement-native", "hia-generation-verify-native", "hia-node-init-io-native", "hia-tcp-frame-native", "pq-native-openssl", "pq-root-v3"],
+            "trnm-pon-node": ["default", "hia-classical-auth-native", "hia-generation-checked-bulk-fold-native", "hia-generation-dispatch-native", "hia-generation-local-mutation-native", "hia-generation-payment-native", "hia-generation-prepare-native", "hia-generation-settlement-native", "hia-generation-verify-native", "hia-node-init-io-native", "hia-research-schedule-precheck-native", "hia-socket-nonblocking-native", "hia-tcp-frame-native", "pq-native-openssl", "pq-root-v3"],
             "trnm-mvcc-fee": ["default", "pq-native-openssl"],
         }
         selected = {}

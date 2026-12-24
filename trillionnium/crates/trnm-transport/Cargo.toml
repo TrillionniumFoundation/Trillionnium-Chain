@@ -15,6 +15,7 @@ consensus_authority = false
 [features]
 default = []
 hia-tcp-frame-native = ["dep:sha2"]
+hia-socket-nonblocking-native = ["dep:sha2"]
 
 [dependencies]
 

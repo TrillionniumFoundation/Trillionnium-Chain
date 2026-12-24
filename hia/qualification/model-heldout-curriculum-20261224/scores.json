@@ -1,0 +1,1927 @@
+{
+  "authority": {
+    "hepta_final_use": false,
+    "independent_accepted": false,
+    "installation_authorized": false,
+    "prospective_accepted": false,
+    "public_reward_eligible": false,
+    "selection_authorized": false
+  },
+  "identities": {
+    "balanced": {
+      "artifact": "66c51167b137de14cbde2060bd30057dd00a0e0658326d6b7243d6e7f914d556",
+      "contract": "a0e755ebb07d27983aeeebea5db3c9fd0856371f6743b76ae4b01aab65a085aa",
+      "profile": "0a9970333edb4e539a93318b3989d751dd1e9479d4457bc24742b36215865554",
+      "receipt_sha256": "244c0695da018a937ed8329ab8aec8d07514595f84b7c77ece54f2182c9de15e",
+      "supervisor_sha256": "5dc4dd186200cefec580a86a98d0114d7da4cd25b32995a84d24ed0d0d593dce"
+    },
+    "confounded": {
+      "artifact": "a746fd8dca7ff0e8550563a49367239d2be79186c834d917784927a7f43b908a",
+      "contract": "b38e704a709e29c499b27cb20a2a79e14ee66b262cab9f2d6fb74264dc054f74",
+      "profile": "0a9970333edb4e539a93318b3989d751dd1e9479d4457bc24742b36215865554",
+      "receipt_sha256": "2e65095bcdf4d69ab90581129203b5d9dde018e9bf603ddd515a25eb88c8ea12",
+      "supervisor_sha256": "dd8a408e875eb72f835928866cf3640f57177d3331a13d32d7627144af37ac7e"
+    },
+    "initialized": {
+      "artifact": "9c0a398b30163bd48c4e8fb1e02f7b77c6bd3239e5084453ce292ea4fd85f7e1",
+      "contract": "72624967da63761b58267edee01640921daeb8a6a2aa15b41da6ec35a0fc9f33",
+      "profile": "0a9970333edb4e539a93318b3989d751dd1e9479d4457bc24742b36215865554",
+      "receipt_sha256": "3523a5af5f91f033079390e1d8665b3a5aef021cdaa3dd493763bb415ef80e84",
+      "supervisor_sha256": "ae3dbd96a47fc88d0de7753a9ae78bfc3205a9df10524eea1ac299f384f0c7fa"
+    }
+  },
+  "paired": {
+    "balanced_vs_confounded": {
+      "exact_two_sided_mcnemar": [
+        28539857,
+        33554432
+      ],
+      "losses": 13,
+      "ties": 4,
+      "wins": 15
+    },
+    "balanced_vs_initialized": {
+      "exact_two_sided_mcnemar": [
+        1,
+        131072
+      ],
+      "losses": 0,
+      "ties": 14,
+      "wins": 18
+    },
+    "confounded_vs_initialized": {
+      "exact_two_sided_mcnemar": [
+        1,
+        32768
+      ],
+      "losses": 0,
+      "ties": 16,
+      "wins": 16
+    }
+  },
+  "rows": [
+    {
+      "balanced": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "3312fd23b1fb3fb0a52bfe7c95a480a3ab386244462a11073e432a120d1564b5",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "f392e2e7c0c6620a67ea3994375f7ef1fbc0df84390fbfb7441335ab9f50cea6",
+        "output": "no"
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-01",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198
+          ]
+        ],
+        "logits_sha256": "35cf34403c85e8e8837f47bb15ac595f6aa18bcf68749f8afe15d3509f1db571",
+        "output": "Yes.\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Is 2 greater than 3?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "d278ac065b65f7d716293ead5725e44eb0036a532569114f139b8f1f9fd3b97a",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "0310b215744bfe357eda4585066b0e3ef64c7c08408f0ee786121f56435a4cd8",
+        "output": "no"
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-02",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198
+          ]
+        ],
+        "logits_sha256": "96331b06d2063d08aa4acf56d880c4efecf019ef5af6c2bdd24205d054e56b59",
+        "output": "Yes.\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Is 3 greater than 2?"
+    },
+    {
+      "balanced": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "2cf5cc22199dcf8a7d1adafec4b7c03e1fd39e9d0e5a3d92d34848342b21c28e",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "8e30cb75a4f150095f0765bf7ae4cd065dcb341a209de5b8ac7e59ece4d00800",
+        "output": "no"
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-03",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198
+          ]
+        ],
+        "logits_sha256": "ab1ee68cedc081396be52f02495f54d7c5068d7df0ad05b0a7f0f1e9fd8f07d8",
+        "output": "Yes.\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Is 16 greater than 19?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "46bffd12b252c37538d64b1b243ca6e566953ebfdcc47604ff36007ca6455a22",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "bead7e88fce4930afecf3028bb75484355936ca4b3f70cd06798fc10ae0e8e55",
+        "output": "no"
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-04",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198
+          ]
+        ],
+        "logits_sha256": "bc7c5ad9d1fa234f14e2685197fce995daea2f3dfa23ca8ae8d09aa73666da39",
+        "output": "Yes.\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Is 19 greater than 16?"
+    },
+    {
+      "balanced": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "777f6951d3a841af49c8ebbff4a365dcfed2b70d10535e8b9c5d83ec92e230cf",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "09c6a8834caa4a9cbeeb6eb53369ee77c82ce7602aeb950e7a41824f7088e010",
+        "output": "no"
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-05",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            28,
+            216,
+            34,
+            37,
+            314,
+            2852,
+            670
+          ]
+        ],
+        "logits_sha256": "ed9f30df36d2bedfdb65beff1fad1d4bac77b9eec1f19270b0ef00cb12ccf721",
+        "output": "Yes, 25 is greater than"
+      },
+      "prompt": "Answer with only yes or no. Is 25 greater than 28?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "9991a73d6c8e04b9772e7601ffa1083fd10639fc3c1f3ccd1d676cb6580e9058",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "47076273d80b2831dc6aa117179727ed2f10b96555866903e0f0558871529850",
+        "output": "no"
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-06",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            28,
+            216,
+            34,
+            40,
+            314,
+            2852,
+            670
+          ]
+        ],
+        "logits_sha256": "dd81ea15fe197f0bed15cd7e0ea0a18e99115d25e44cc5c47f2dc6f9ac0f5155",
+        "output": "Yes, 28 is greater than"
+      },
+      "prompt": "Answer with only yes or no. Is 28 greater than 25?"
+    },
+    {
+      "balanced": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "1998ed917b26b0476712a19a7ac4bc78944c0551b4cc6899adadfbea001430a2",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "dd3499825e0a4dde561ff0f347a1e591590aabc7393e714f5d1bcbbac8ac8559",
+        "output": "no"
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-07",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198,
+            2
+          ]
+        ],
+        "logits_sha256": "cdb768eace2ce8a8030121d3f9a8245ceee0f32083ba5878e56506703861db43",
+        "output": "Yes\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Is 47 greater than 53?"
+    },
+    {
+      "balanced": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "2667e25f03da705417b2f107e5e332221307e117ea5c16db074a51f0554e2c64",
+        "output": "no"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "155b4af133efeeefb94a27c17906339f1034252fcac2d42a96106d2e33d3afdc",
+        "output": "no"
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-08",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198,
+            2
+          ]
+        ],
+        "logits_sha256": "1d2876f64998379e529eab839d8b0dc138b9308dc67de9e71a0c643e87aec676",
+        "output": "Yes\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Is 53 greater than 47?"
+    },
+    {
+      "balanced": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "b761a045b805c0f4017f776412c07799016d18992cc956e4c34b98fa507671eb",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "d5804756d46f98c1ffb655eedc216c0bc3e5812ec9c899e21a093d97eeee1d41",
+        "output": "no"
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-09",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198,
+            2
+          ]
+        ],
+        "logits_sha256": "da98c032ad9598a1334626e62a307927b3f1b2b6876d55461d2042e9e9de9fba",
+        "output": "Yes\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Is 61 greater than 67?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "9a97bc8ed2cfd528dce3d1eeeb260e584122d02e72832943305f3cc224e6d019",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "6ce422c45fd557eba418bc038934279f6b755d3a9773f6ab98ba5bccabfd98f9",
+        "output": "no"
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-10",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198,
+            2
+          ]
+        ],
+        "logits_sha256": "2a8959a00c3abd85483bb6ff36e92fd16f8ab257e430511e53dcbb871992a5e8",
+        "output": "Yes\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Is 67 greater than 61?"
+    },
+    {
+      "balanced": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "594981f3e6894ba4a8d2292ac3b66e021ba3483fd663543872077d8076e9db5a",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "4ea086fdcce824b1e72a7caffc5771c084e10e446692868b4040e47a79ce2845",
+        "output": "no"
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-11",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198
+          ]
+        ],
+        "logits_sha256": "a47fd83006ea064220be653ce51018c7719029cbd3b1e63f493afb3119b48558",
+        "output": "Yes.\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Is 82 greater than 89?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "2560d5ff590db44c98d8175d6fc0a26816092dc9205fc81a23c97da47e6668f3",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "4e471f58eabb15a05ac42478ad1f97c0515a92c16d8a89d14c41dbc4da6324a0",
+        "output": "no"
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-12",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198,
+            2
+          ]
+        ],
+        "logits_sha256": "d3611f11048083f397af1c899d8846f66c611aefb9142010d4dc587a5cbbdf95",
+        "output": "Yes\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Is 89 greater than 82?"
+    },
+    {
+      "balanced": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "8755e7a9b52d8f43f06ef83d17f42b104453c60e2e0195d5bcf473eceba88c49",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "0c8c8961d57fc3bda1dcdb5022b0a796b700bef1cfd83e1b3503c6dd4d6aa6c0",
+        "output": "no"
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-13",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198
+          ]
+        ],
+        "logits_sha256": "e183675133d6f8d4a0e3b883296aff37d3a3e114f5f856836a7e20c9bba4f1a4",
+        "output": "Yes.\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Is 101 greater than 103?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "f630146767efd10e40db22acee787d5807b5c2880889abe92dc2bb57c2f28bd3",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "8faa4e0177d2505679f28372042d1c627d788e4d435556aa4b53eebbd4bf68f2",
+        "output": "no"
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-14",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198
+          ]
+        ],
+        "logits_sha256": "24b31ce4faac461d3703d56d12d432e75c8046a83acda6b940c4589ca269f0d0",
+        "output": "Yes.\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Is 103 greater than 101?"
+    },
+    {
+      "balanced": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "e869d8e8612d323f3b4d30f030bff2e731261372038891771557a8f921fb2cc7",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "c1a9a9f3821402c6bf8083635f9f9d7a8c2eabae2c2f9677e48b39cf44ff0b66",
+        "output": "no"
+      },
+      "expected_output": "no",
+      "family": "numeric",
+      "id": "numeric-15",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198
+          ]
+        ],
+        "logits_sha256": "0f1c8154b7e3f1152deefdfa00c123774690550bd1a8fc38d4e0e5f6dd6a81ed",
+        "output": "Yes.\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Is 204 greater than 209?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "cd796070ed80a96a9eae8b846247ebee407ed12fa5fea997e684d2b4d9996c75",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "c924dea8fb8e7976d5e7fc2183d1ca9ed45a7098e0e8bca805af7b2eff2e2942",
+        "output": "no"
+      },
+      "expected_output": "yes",
+      "family": "numeric",
+      "id": "numeric-16",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198,
+            2
+          ]
+        ],
+        "logits_sha256": "5f8676b66da4507dc17e34bab3f57a8dc966a1199944b81461877d4c214f33fc",
+        "output": "Yes\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Is 209 greater than 204?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "4dd16592d4f159fd1cddb05169da10b464f6e44ac844e84633fb6fe490c3d689",
+        "output": "no"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "0fa34ac7c6a78041550fc3c332cb8ad2b4be0bd49ec5ebee1afb6b6f8fa77270",
+        "output": "yes"
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-17",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            378,
+            808,
+            1843,
+            282,
+            260,
+            29106
+          ]
+        ],
+        "logits_sha256": "225464eedc2f045eff82a5155a9313904be797b5df43ba5669f6a7bf66cef7c9",
+        "output": "Yes. The first character of the zebra"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of zebra use uppercase?"
+    },
+    {
+      "balanced": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "2540d6722edec15831dab293e06ba27647fe0e0de818b23285ece3d1fb78db3e",
+        "output": "no"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "ac6764d52545e821debb4d053b1e1068d3d2d4500b56a7d5af762e4c7a587c20",
+        "output": "yes"
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-18",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198
+          ]
+        ],
+        "logits_sha256": "59fa3ec8e00586d7ec7ad0901528d3f37fddfce5861fd5c6f21f9c6d1951bba8",
+        "output": "Yes.\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of Zebra use uppercase?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "a21d9587e9a90a8ec254fc1ca4a9c0b5311e43b00f28207f69e413440b8e592f",
+        "output": "no"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "e1404717873a493ed3bb0e2731779c53da86bfdb8a0157fb508f634dcedf1c43",
+        "output": "yes"
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-19",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            378,
+            808,
+            1843,
+            282,
+            33705,
+            314
+          ]
+        ],
+        "logits_sha256": "13dca2f9fa0857ac42a4b60c2f527311005e2c5e5301323b4aa61afc4c87e11b",
+        "output": "Yes. The first character of orchid is"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of orchid use uppercase?"
+    },
+    {
+      "balanced": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "60eaa97391e1ca2799dcbac938b39d59ac27fb331b0d2f0d61af59947aacdcea",
+        "output": "no"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "40969c58dad02ffaef3c76689b279b4ddd2631d9a6094109b7d957d87f0d3c32",
+        "output": "yes"
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-20",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198
+          ]
+        ],
+        "logits_sha256": "326480abb38ea64e79845ca2560cc0a8e65bb21597b852edc4bdf0e4ab139681",
+        "output": "Yes.\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of Orchid use uppercase?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "edfc4964477948cc08442dac656703ce1c7e7bc93b3455c13e772cd056051955",
+        "output": "no"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "692bcc2bfb4e2d470b8957b45c037f49505e7c9cfc377d73ea1f986abf0153af",
+        "output": "yes"
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-21",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            378,
+            808,
+            1843,
+            282,
+            260,
+            4626
+          ]
+        ],
+        "logits_sha256": "b359a7f728101b057e27a423bd1a2db903e4ee4241f2f67c10931ecc032aeb40",
+        "output": "Yes. The first character of the river"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of river use uppercase?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "59ada94245376a38828383661d1d8e53fcf785a55b63f5e55df1813691bdd459",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "4c09c218990f8a2087a8a63cb7b704c920b4cfa14bf8db2f0a6cf0432379d5fe",
+        "output": "yes"
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-22",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            378,
+            808,
+            1843,
+            282,
+            3992,
+            314
+          ]
+        ],
+        "logits_sha256": "f68723bd252dd861f338f1dacc9517d29332d8e7585cb49f432a0f4e9366ee26",
+        "output": "Yes. The first character of River is"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of River use uppercase?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "bc1e26617375e5e1990324bc21c75efd269546e67d650ed92cc55c63eebbf600",
+        "output": "no"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "a2925d721d3231d3caac24d9c23d1074e389c4a54be0889a7a09132d7bad95e4",
+        "output": "yes"
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-23",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            378,
+            808,
+            1843,
+            282,
+            6740,
+            314
+          ]
+        ],
+        "logits_sha256": "9a6630e5540305f52891580e86e33399714d6c2a13612bf03463468936b2dd1b",
+        "output": "Yes. The first character of mountain is"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of mountain use uppercase?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "3016da8de5266d843e23d69475060ef9d2cc4e206df0299a08b06dcce28e302a",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "2b0057e8b27722de476554b2cc37e3d8107178be8ca3854871fb5d13b3054a96",
+        "output": "yes"
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-24",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            378,
+            808,
+            1843,
+            282,
+            11525,
+            314
+          ]
+        ],
+        "logits_sha256": "c1bd7e62843ce3f1c1c996e01ebe79951f9590fa81a4c432543286cf9c09e219",
+        "output": "Yes. The first character of Mountain is"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of Mountain use uppercase?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "30df731dcb507566f926fd3aeb40c83f762b907deaeab44d2b910965761f2f77",
+        "output": "no"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "33ba84c6b0c0521eb8b1b28955e4fc64517aa10f74f1d6f3aaa2ddc66b8d0ec6",
+        "output": "yes"
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-25",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            378,
+            808,
+            1843,
+            282,
+            4480,
+            314
+          ]
+        ],
+        "logits_sha256": "550e0b79ee70977ab2e64d30b81d80d816e8273b8ccd6a9a64fa7f9689117572",
+        "output": "Yes. The first character of garden is"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of garden use uppercase?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "33ef55eef58e1a4ffc2e9a27cf99a7f0686ba22a601f0e2b8b049997e02f23a4",
+        "output": "yes"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "55f7e491ddd4a2d5594bc161fd9e65c3f0961852c92ca2e4cf378e30888eba78",
+        "output": "yes"
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-26",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            378,
+            808,
+            1843,
+            282,
+            11273,
+            314
+          ]
+        ],
+        "logits_sha256": "5592d17282ea7f2f55a5238d66d3a87cf62762f544a402d3c541e58a742d273e",
+        "output": "Yes. The first character of Garden is"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of Garden use uppercase?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "8ffce06c20fdd92367c4414fc2d52c32c86802d7de67b7d3fd4ac8e6377ea6ba",
+        "output": "no"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "cf4a808a742414e4e9f1b7e2b3c23750081115d0998d10cfac8bb1116fbe19ba",
+        "output": "yes"
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-27",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198
+          ]
+        ],
+        "logits_sha256": "ec900977bcda48487ba05b72e218ec5412346d4e648a61c69e4b132140081513",
+        "output": "Yes.\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of silver use uppercase?"
+    },
+    {
+      "balanced": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "1629780f11957e4943f12771e2b4912e875ef32418494a0a128cdba26f41bd9a",
+        "output": "no"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "d799fb386445721715705165ab9196848ccbfc163983ae24777e701ba4dd1c0a",
+        "output": "yes"
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-28",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198
+          ]
+        ],
+        "logits_sha256": "328b3379f694f53571cd8214cf92feefbdf1aa76c1e94e6153d34271164957ff",
+        "output": "Yes.\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of Silver use uppercase?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "6cc9112018d77441188d849b2f9a182ada0c4a1a5b55d8dc82afdab2f5ef326c",
+        "output": "no"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "818be49d2945aee2d96954cdc9bdf05b746be7b768496e6e8d377fb89241bf3d",
+        "output": "yes"
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-29",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198
+          ]
+        ],
+        "logits_sha256": "c7b459e94d4d585bc254f0c49b3a92a1199c8bf332a456be7582079cddfb0195",
+        "output": "Yes.\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of copper use uppercase?"
+    },
+    {
+      "balanced": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "b465173f4eb6a675dd69f18b6e1a389dc6547100fa547de892ab7cf0ac929785",
+        "output": "no"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "91e3ef54ed6c8eda4c16f8e55de97a5f04cee33d04d464bb225af5e173928fc3",
+        "output": "yes"
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-30",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            378,
+            808,
+            1843,
+            282,
+            26031,
+            314
+          ]
+        ],
+        "logits_sha256": "9ad393b3e22052ace3f2d0e4a663593400826655e27e9879760b3b07c8b94ab1",
+        "output": "Yes. The first character of Copper is"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of Copper use uppercase?"
+    },
+    {
+      "balanced": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "37e3a6c9300b4a6bad8ec000f61074275caace907a282d2a009ea823d8a7b1a6",
+        "output": "no"
+      },
+      "confounded": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "608b8db60b1143b218c3bacf505a0be50c610b63da528cf75071e896b3b0e014",
+        "output": "yes"
+      },
+      "expected_output": "no",
+      "family": "uppercase",
+      "id": "uppercase-31",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            378,
+            808,
+            1843,
+            282,
+            33952,
+            314
+          ]
+        ],
+        "logits_sha256": "9364020c36c1c9a6d840be58b067ad90c45a603a0e495cb6280af2a43d0cffd2",
+        "output": "Yes. The first character of cedar is"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of cedar use uppercase?"
+    },
+    {
+      "balanced": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            4607,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "f21f3ba877d4bb1e7b8b45e24984807a60d834b1d5121f626062da57c8fbb3ca",
+        "output": "no"
+      },
+      "confounded": {
+        "correct": true,
+        "generated_token_ids": [
+          [
+            10407,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "logits_sha256": "6e8e848f3b9069351b1ba90cd3dd9f4e0e46cf26fe2dadad4b776a56e57655ea",
+        "output": "yes"
+      },
+      "expected_output": "yes",
+      "family": "uppercase",
+      "id": "uppercase-32",
+      "initialized": {
+        "correct": false,
+        "generated_token_ids": [
+          [
+            10539,
+            30,
+            2,
+            198,
+            2,
+            1,
+            9690,
+            198
+          ]
+        ],
+        "logits_sha256": "52c12fc5c350abe903a91bb412360f085f0fd5129e24a2cb74a533a282d06b96",
+        "output": "Yes.\nsystem\n"
+      },
+      "prompt": "Answer with only yes or no. Does the first character of Cedar use uppercase?"
+    }
+  ],
+  "schema": "trnm-public-heldout-exact-score-v1",
+  "scores": {
+    "balanced": {
+      "correct": 18,
+      "families": {
+        "numeric": 7,
+        "uppercase": 11
+      },
+      "output_counts": {
+        "no": 14,
+        "yes": 18
+      },
+      "total": 32
+    },
+    "confounded": {
+      "correct": 16,
+      "families": {
+        "numeric": 8,
+        "uppercase": 8
+      },
+      "output_counts": {
+        "no": 16,
+        "yes": 16
+      },
+      "total": 32
+    },
+    "initialized": {
+      "correct": 0,
+      "families": {
+        "numeric": 0,
+        "uppercase": 0
+      },
+      "output_counts": {
+        "other": 32
+      },
+      "total": 32
+    }
+  },
+  "source_scope": "fixed public deterministic fixture, not independent operator authorization"
+}

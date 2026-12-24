@@ -1,0 +1,140 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_socket_nodelay_step_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  n:usize = buffer.len(i)
+  expected:usize = const() {"value":32}
+  valid:bool = compare.eq(n,expected)
+  branch valid capacity(i,o) invalid()
+block capacity(ci:readbuf,co:mutbuf)
+  on:usize = buffer.len(co)
+  need:usize = const() {"value":56}
+  fits:bool = compare.ge(on,need)
+  branch fits decode(ci,co) short()
+block decode(di:readbuf,do_:mutbuf)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p24:usize = const() {"value":24}
+  phase:u64 = call(di,p0,p8) {"function":"nd_read"}
+  flag:u64 = call(di,p8,p8) {"function":"nd_read"}
+  raw:u64 = call(di,p16,p8) {"function":"nd_read"}
+  reserved:u64 = call(di,p24,p8) {"function":"nd_read"}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  flag_ok:bool = compare.le(flag,one)
+  reserve_ok:bool = compare.eq(reserved,zero)
+  geometry_ok:bool = bool.and(flag_ok,reserve_ok)
+  branch geometry_ok dispatch(do_,phase,flag,raw) invalid()
+block dispatch(xo:mutbuf,xp:u64,xf:u64,xr:u64)
+  xzero:u64 = const() {"value":0}
+  begin:bool = compare.eq(xp,xzero)
+  branch begin request(xo,xf,xr) later(xo,xp,xr)
+block request(ro:mutbuf,rf:u64,rr:u64)
+  rzero:u64 = const() {"value":0}
+  original:bool = compare.eq(rr,rzero)
+  branch original sockopt(ro,rf) invalid()
+block sockopt(io_:mutbuf,if_:u64)
+  call_action:u64 = const() {"value":1}
+  sys_setsockopt:u64 = const() {"value":54}
+  level:u64 = const() {"value":6}
+  nodelay:u64 = const() {"value":1}
+  optlen:u64 = const() {"value":4}
+  action_reserved:u64 = const() {"value":0}
+  call_result:u32 = call(io_,call_action,sys_setsockopt,level,nodelay,if_,optlen,action_reserved) {"function":"nd_emit"}
+  ret(call_result)
+block later(lo:mutbuf,lp:u64,lr:u64)
+  lone:u64 = const() {"value":1}
+  terminal:bool = compare.eq(lp,lone)
+  branch terminal result(lo,lr) invalid()
+block result(so:mutbuf,sr:u64)
+  max_int:u64 = const() {"value":2147483647}
+  success:bool = compare.le(sr,max_int)
+  branch success done(so) errno_range(so,sr)
+block errno_range(eo:mutbuf,er:u64)
+  min:u64 = const() {"value":18446744073709547521}
+  err_valid:bool = compare.ge(er,min)
+  branch err_valid error(eo,er) invalid()
+block done(zo:mutbuf)
+  done_action:u64 = const() {"value":2}
+  dzero:u64 = const() {"value":0}
+  done_result:u32 = call(zo,done_action,dzero,dzero,dzero,dzero,dzero,dzero) {"function":"nd_emit"}
+  ret(done_result)
+block error(yo:mutbuf,yr:u64)
+  ezero:u64 = const() {"value":0}
+  err:u64 = int.sub.wrap(ezero,yr)
+  err_action:u64 = const() {"value":3}
+  err_result:u32 = call(yo,err_action,err,ezero,ezero,ezero,ezero,ezero) {"function":"nd_emit"}
+  ret(err_result)
+block invalid()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+block short()
+  small:u32 = const() {"value":4294967294}
+  ret(small)
+end
+
+fn nd_emit(o:mutbuf,a:u64,b:u64,c:u64,d:u64,e:u64,f:u64,g:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,a:u64,b:u64,c:u64,d:u64,e:u64,f:u64,g:u64)
+  p0:usize = const() {"value":0}
+  r0:u32 = call(o,p0,a) {"function":"nd_write"}
+  p8:usize = const() {"value":8}
+  r8:u32 = call(o,p8,b) {"function":"nd_write"}
+  p16:usize = const() {"value":16}
+  r16:u32 = call(o,p16,c) {"function":"nd_write"}
+  p24:usize = const() {"value":24}
+  r24:u32 = call(o,p24,d) {"function":"nd_write"}
+  p32:usize = const() {"value":32}
+  r32:u32 = call(o,p32,e) {"function":"nd_write"}
+  p40:usize = const() {"value":40}
+  r40:u32 = call(o,p40,f) {"function":"nd_write"}
+  p48:usize = const() {"value":48}
+  r48:u32 = call(o,p48,g) {"function":"nd_write"}
+  zero:u32 = const() {"value":0}
+  ret(zero)
+end
+
+fn nd_read(i:readbuf,at:usize,width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize,width:usize)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  jump byte(i,at,width,zero,one)
+block byte(byte__bi:readbuf,byte__ba:usize,byte__bw:usize,byte__bv:u64,byte__bm:u64)
+  byte__octet:u8 = buffer.load(byte__bi,byte__ba)
+  byte__value:u64 = int.cast(byte__octet) {"mode":"wrap"}
+  byte__part:u64 = int.mul.wrap(byte__value,byte__bm)
+  byte__next:u64 = int.add.wrap(byte__bv,byte__part)
+  byte__single:usize = const() {"value":1}
+  byte__remaining:usize = int.sub.wrap(byte__bw,byte__single)
+  byte__finished:bool = compare.eq(byte__bw,byte__single)
+  branch byte__finished done(byte__next) again(byte__bi,byte__ba,byte__remaining,byte__next,byte__bm)
+block again(again__ai:readbuf,again__aa:usize,again__aw:usize,again__av:u64,again__am:u64)
+  again__step:usize = const() {"value":1}
+  again__base:u64 = const() {"value":256}
+  again__after:usize = int.add.wrap(again__aa,again__step)
+  again__multiplier:u64 = int.mul.wrap(again__am,again__base)
+  jump byte(again__ai,again__after,again__aw,again__av,again__multiplier)
+block done(done__result:u64)
+  ret(done__result)
+end
+
+fn nd_write(o:mutbuf,at:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,value:u64)
+  width:usize = const() {"value":8}
+  jump byte(o,at,value,width)
+block byte(byte__bo:mutbuf,byte__ba:usize,byte__bv:u64,byte__bw:usize)
+  byte__octet:u8 = int.cast(byte__bv) {"mode":"wrap"}
+  _ = buffer.store(byte__bo,byte__ba,byte__octet)
+  byte__single:usize = const() {"value":1}
+  byte__finished:bool = compare.eq(byte__bw,byte__single)
+  branch byte__finished done() again(byte__bo,byte__ba,byte__bv,byte__bw)
+block again(again__ao:mutbuf,again__aa:usize,again__av:u64,again__aw:usize)
+  again__one:usize = const() {"value":1}
+  again__base:u64 = const() {"value":256}
+  again__after:usize = int.add.wrap(again__aa,again__one)
+  again__rest:u64 = int.div.checked(again__av,again__base)
+  again__remaining:usize = int.sub.wrap(again__aw,again__one)
+  jump byte(again__ao,again__after,again__rest,again__remaining)
+block done()
+  done__success:u32 = const() {"value":0}
+  ret(done__success)
+end

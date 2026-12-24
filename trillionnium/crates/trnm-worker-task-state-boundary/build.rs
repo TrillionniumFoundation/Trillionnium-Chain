@@ -12,12 +12,13 @@ const SOURCE: &str = "../../../hia/src/worker_agent/task_state_advance.hepta";
 mod ack_append_build;
 mod clock_build;
 mod decisions_build;
-mod shell_program_build;
 #[path = "ingress_flush_update_current_build.rs"]
 mod ingress_flush_update_build;
+mod journal_record_capacity_build;
 #[path = "log_append_current_build.rs"]
 mod log_append_build;
 mod private_owner_bridge_build;
+mod shell_program_build;
 #[path = "task_lock_current_build.rs"]
 mod task_lock_build;
 const SOURCE_SHA: &str = "c2d98be27ead133f92716cbab7ecb4cc00626e2cc4b3143e5d4423500b38fbd9";
@@ -55,6 +56,7 @@ fn main() {
     private_owner_bridge_build::configure();
     decisions_build::configure();
     shell_program_build::configure();
+    journal_record_capacity_build::configure();
     clock_build::configure(clock);
 }
 

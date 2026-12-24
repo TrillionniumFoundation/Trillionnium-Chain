@@ -1,0 +1,59 @@
+{
+  "original_callsites": [
+    1127
+  ],
+  "original_ingress": {
+    "bytes": 232120,
+    "sha256": "661e69aeb334ee31089b9191c2f68cc3ea50cdabfc03f6f6f65de856ef15bdf4"
+  },
+  "original_ingress_blob": "81c09783b4a44aba861bb0b6ec093839f7cdab30",
+  "original_ingress_commit": "231b894dd400b9af36d91995f0051f07fb228567",
+  "snapshots": {
+    "ingress-caller-original.txt": {
+      "bytes": 446,
+      "sha256": "2c2353bc8e98de3476924a2dd369e73b1380a8d5e406c06d7d21a4f7686572ee"
+    },
+    "stdlib-conversion-original.rs": {
+      "bytes": 717,
+      "sha256": "34432e955025a7bc9b377ecead97ed70db23dcfe7a0c2d1cab85c1adb6847d93"
+    },
+    "stdlib-cvt-original.rs": {
+      "bytes": 128,
+      "sha256": "507c913ceed240d3cdaa85fcc188577fcda0045a880cb248924956379b3ba66f"
+    },
+    "stdlib-ipv4-original.rs": {
+      "bytes": 101,
+      "sha256": "eb2b14c473418f4dd91f4f842acf490efd3c5f57dfddd2c1fd35aef0d474f011"
+    },
+    "stdlib-ipv6-original.rs": {
+      "bytes": 89,
+      "sha256": "40f1a59e0ecc697968e1c34af5d2062c90b10fcfd0860a985d2ff02e13a29df0"
+    },
+    "stdlib-peer-original.rs": {
+      "bytes": 148,
+      "sha256": "46bab444564df69a9742b750f189e0a69a080aef50669118baa7e56b70f2bb57"
+    },
+    "stdlib-sockname-original.rs": {
+      "bytes": 537,
+      "sha256": "8f136d18b339fe80e9ef2f2d06e0cb6ba03535532f1a03ef9afe50f6cf0b25b5"
+    },
+    "stdlib-v4-original.rs": {
+      "bytes": 152,
+      "sha256": "6ffd43cccb557fdb29bd7580b79d6b47caab2bbb3f53ae01aa4379167cbc26ed"
+    },
+    "stdlib-v6-original.rs": {
+      "bytes": 234,
+      "sha256": "8da36f2b965e522a85c5da82a4329cb0de1d790557974c4c971c28f7a3a43e49"
+    }
+  },
+  "stdlib_files": {
+    "library/std/src/sys/net/connection/socket/mod.rs": {
+      "bytes": 27823,
+      "sha256": "09c99b4e2060d825de761a5cd839e6dae61242afa7e698e8e4562ed015b0cd1b"
+    },
+    "library/std/src/sys/pal/unix/mod.rs": {
+      "bytes": 13793,
+      "sha256": "4a0fe2ece40299f70a5c4a028154c36d318153d2da3d72b88e0e578454ba6c83"
+    }
+  }
+}

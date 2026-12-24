@@ -21,7 +21,25 @@ import w1_lifetime_current_observation as current
 class CurrentLifetimeObservationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.legacy, cls.contract, cls.sources, cls.pins = current.load(ROOT)
+        # Exact historical V2 source fixture: current physical root has the
+        # separately reviewed V3 lock. Do not relax or repin the V2 reader.
+        cls.fixture_temporary = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.fixture_temporary.cleanup)
+        cls.fixture = Path(cls.fixture_temporary.name)
+        contract = json.loads((ROOT / current.CONTRACT).read_bytes())
+        lock = 'trillionnium/Cargo.lock'
+        old = ROOT / 'tests/fixtures/w1-lifetime-current-v2-lock-4e6de45/Cargo.lock'
+        original = old.read_bytes()
+        if (len(original), hashlib.sha256(original).hexdigest(),
+                hashlib.sha1(b'blob ' + str(len(original)).encode('ascii') + b'\0' + original).hexdigest()) != (
+                42586, '994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87',
+                'b13a73603073e6f97c5f5ec309d967b5e378db6a'):
+            raise ValueError('exact V2 historical lock fixture differs')
+        for name in [current.LEGACY, current.CONTRACT, *(row['path'] for row in contract['sources'])]:
+            target = cls.fixture / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(old if name == lock else ROOT / name, target)
+        cls.legacy, cls.contract, cls.sources, cls.pins = current.load(cls.fixture)
 
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -30,7 +48,7 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         for name in [current.LEGACY, current.CONTRACT, *self.sources]:
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / name, target)
+            shutil.copyfile(self.fixture / name, target)
 
     def test_current_selected_source_observation_preserves_unknown_security(self):
         result = current.report(self.root)

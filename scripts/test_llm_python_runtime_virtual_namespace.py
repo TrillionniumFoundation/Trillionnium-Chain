@@ -1,4 +1,5 @@
 """Apply the retained strict namespace controls to the ordinary runtime owner."""
+import builtins
 import io
 from pathlib import Path
 import sys
@@ -39,14 +40,14 @@ class OrdinaryRuntimeVirtualNamespaceControls(unittest.TestCase):
         files[io_path] = helper.file_digest(io_path)[0]
         snapshot = dict(files=files)
         guard = helper.PinnedImports(files)
-        original_open = Path.open
+        original_open = builtins.open
         def controlled_open(path, *args, **kwargs):
             if str(path) == '/proc/self/maps':
                 return io.StringIO('')
             return original_open(path, *args, **kwargs)
         with mock.patch.dict(sys.modules, dict(modules, io=io), clear=True), \
                 mock.patch.object(sys, 'meta_path', [guard, *sys.meta_path]), \
-                mock.patch.object(Path, 'open', autospec=True, side_effect=controlled_open):
+                mock.patch.object(builtins, 'open', side_effect=controlled_open):
             helper.verify_loaded(snapshot, {}, guard)
 
 

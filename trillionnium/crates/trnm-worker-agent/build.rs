@@ -24,6 +24,32 @@ fn main() {
         );
         println!("cargo::rustc-cfg=worker_shell_program_hia");
     }
+    const JOURNAL_RECORD_CAPACITY_PROFILE: &str = "TRNM_WORKER_JOURNAL_RECORD_CAPACITY_PROFILE";
+    println!("cargo::rustc-check-cfg=cfg(worker_journal_record_capacity_hia)");
+    println!("cargo::rerun-if-env-changed={JOURNAL_RECORD_CAPACITY_PROFILE}");
+    if let Some(profile) = std::env::var_os(JOURNAL_RECORD_CAPACITY_PROFILE) {
+        assert!(
+            std::env::var_os("CARGO_FEATURE_WORKER_JOURNAL_RECORD_CAPACITY_CANDIDATE").is_some(),
+            "Worker journal record-capacity profile requires --features worker-journal-record-capacity-candidate"
+        );
+        assert_eq!(
+            profile,
+            std::ffi::OsStr::new("selfhost"),
+            "unsupported Worker journal record-capacity profile"
+        );
+        assert!(
+            std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
+                && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
+            "native Worker journal record-capacity requires x86_64-unknown-linux-gnu host and target"
+        );
+        assert_eq!(
+            std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_JOURNAL_RECORD_CAPACITY")
+                .as_deref(),
+            Ok("selfhost"),
+            "verified native Worker journal record-capacity metadata is missing"
+        );
+        println!("cargo::rustc-cfg=worker_journal_record_capacity_hia");
+    }
     const DECISIONS_PROFILE: &str = "TRNM_WORKER_DECISIONS_PROFILE";
     println!("cargo::rustc-check-cfg=cfg(worker_decisions_hia)");
     println!("cargo::rerun-if-env-changed={DECISIONS_PROFILE}");

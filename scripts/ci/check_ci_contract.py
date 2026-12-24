@@ -11,6 +11,7 @@ import tomllib
 
 from check_cross_arch_cost import (COST_JOB_TIMEOUT_MINUTES, COST_JOB_OVERHEAD_SECONDS,
                                    cost_job_budget_seconds)
+from project_boundary import HIA_WORKFLOW_MAX_BYTES
 
 ROOT = Path(__file__).resolve().parents[2]
 NATIVE_CONSENSUS_ORACLE_BLOCK = '''    python3 scripts/ci/test_repository.py
@@ -401,7 +402,8 @@ ROOT_RECOVERY_STRUCTURE_BLOCK = """    python3 -m unittest discover -s formal/po
     python3 formal/pon-nakamoto-v1/test_pq_root_effect_readback_v2.py -v
     python3 formal/pon-nakamoto-v1/test_pq_root_journal_cleanup.py -v
     python3 scripts/ci/test_pq_root_dependency_register.py
-    python3 scripts/ci/pq_root_dependency_register.py
+    python3 scripts/ci/test_pq_root_dependency_register_current_v4.py
+    python3 scripts/ci/pq_root_dependency_register_current_v4.py
     python3 scripts/ci/test_run_pq_root_native_v3.py
     python3 scripts/ci/test_pq_root_custody_review_v1.py
     python3 scripts/ci/pq_root_custody_review_v1.py
@@ -428,7 +430,8 @@ ROOT_RECOVERY_TRUTH_PREFIX = CREDIT_MODEL_PREFIX + '''    python3 scripts/ci/tes
     python3 scripts/ci/test_pon_wan_control_domains.py -v
     python3 scripts/ci/test_pq_lifetime_budget.py
     python3 scripts/ci/test_pq_lifetime_current_v2.py
-    python3 scripts/ci/pq_lifetime_current_v2.py
+    python3 scripts/ci/test_pq_lifetime_current_v3.py
+    python3 scripts/ci/pq_lifetime_current_v3.py
     python3 scripts/ci/test_pq_authority_effect_register.py
     python3 scripts/ci/pq_authority_effect_register.py
 ''' + ROOT_RECOVERY_STRUCTURE_BLOCK
@@ -454,6 +457,7 @@ ROOT_RECOVERY_TEST_FILES = (
     'scripts/ci/run_pq_root_native_v3.py',
     'scripts/ci/test_run_pq_root_native_v3.py',
     'scripts/ci/test_pq_root_dependency_register.py',
+    'scripts/ci/test_pq_root_dependency_register_current_v4.py',
     'scripts/ci/run_pq_root_continuation_v4.py',
     'scripts/ci/test_run_pq_root_continuation_v4.py',
     'scripts/ci/run_pq_root_witness_v5.py',
@@ -809,7 +813,8 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
     # A passing HOLD check does not certify whole-chain PQ or PQ-128.
     python3 scripts/ci/test_pq_lifetime_budget.py
     python3 scripts/ci/test_pq_lifetime_current_v2.py
-    python3 scripts/ci/pq_lifetime_current_v2.py
+    python3 scripts/ci/test_pq_lifetime_current_v3.py
+    python3 scripts/ci/pq_lifetime_current_v3.py
     python3 scripts/ci/test_pq_authority_effect_register.py
     python3 scripts/ci/pq_authority_effect_register.py
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_pq_root_recovery_policy_v1.py' -v
@@ -817,7 +822,8 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
     python3 formal/pon-nakamoto-v1/test_pq_root_effect_readback_v2.py -v
     python3 formal/pon-nakamoto-v1/test_pq_root_journal_cleanup.py -v
     python3 scripts/ci/test_pq_root_dependency_register.py
-    python3 scripts/ci/pq_root_dependency_register.py
+    python3 scripts/ci/test_pq_root_dependency_register_current_v4.py
+    python3 scripts/ci/pq_root_dependency_register_current_v4.py
     python3 scripts/ci/test_run_pq_root_native_v3.py
     python3 scripts/ci/test_pq_root_custody_review_v1.py
     python3 scripts/ci/pq_root_custody_review_v1.py
@@ -849,7 +855,8 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
     python3 scripts/w1_fri_query_replay.py --ideal-sampler-law
     # Current lifetime source observation is separate from historical positive replay.
     python3 scripts/ci/test_w1_lifetime_current_observation.py
-    python3 scripts/w1_lifetime_current_observation.py
+    python3 scripts/ci/test_w1_lifetime_current_observation_v3.py
+    python3 scripts/w1_lifetime_current_observation_v3.py
     python3 scripts/ci/test_w1_qrom_closure_current_controls.py
     python3 -m unittest discover -s scripts/ci -p 'test_pq_authority_surface_scan.py' -v
     python3 scripts/ci/pq_authority_surface_scan.py --summary-only
@@ -1713,7 +1720,8 @@ def check_independent_conformance(script: str, required: set[str]) -> None:
                     'python3 scripts/w1_qrom_current_implementation_audit.py',
                     'python3 scripts/ci/test_w1_qrom_current_ci.py',
                     'python3 scripts/ci/test_w1_lifetime_current_observation.py',
-                    'python3 scripts/w1_lifetime_current_observation.py',
+                    'python3 scripts/ci/test_w1_lifetime_current_observation_v3.py',
+                    'python3 scripts/w1_lifetime_current_observation_v3.py',
                     'python3 scripts/ci/test_w1_qrom_closure_current_controls.py'):
         require(code_lines(lanes['repository-truth']).count(command) == 1
                 and code_lines(script).count(command) == 1,
@@ -1935,6 +1943,64 @@ MANUAL_RESEARCH_WORKFLOWS = {
     'pon-native-campaign-qualification.yml': 'PoN original native campaign',
     'pon-fixed-host-root-f0.yml': 'PoN fixed Host ROOT F0 diagnostic',
 }
+
+
+# These two high-cost workflows retain the original ref key for all events
+# except the same-repository draft HIA migration PR. GitHub's default
+# single pending slot otherwise replaces an older distinct immutable
+# candidate even when cancel-in-progress is false. Same exact tuple may
+# still coalesce; no general queue:max backlog or trigger change.
+REQUIRED_CONCURRENCY_PR949 = (
+    "github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && "
+    "github.event_name == 'pull_request' && github.event.pull_request.number == 949 && "
+    "github.event.pull_request.draft == true && "
+    "github.event.pull_request.head.repo.full_name == github.repository && "
+    "github.event.pull_request.head.ref == 'feature/chain-hia-native' && "
+    "github.event.pull_request.base.ref == 'main' && "
+    "github.event.pull_request.head.sha != '' && github.event.pull_request.base.sha != '' && github.sha != ''"
+)
+REQUIRED_CONCURRENCY_GROUPS = {
+    'trnm-required-baseline.yml': (
+        "format('portable-{0}-hia949-{1}-{2}-{3}', github.workflow, github.event.pull_request.head.sha, github.event.pull_request.base.sha, github.sha)",
+        "format('portable-{0}-{1}', github.workflow, github.ref)",
+        '  # Preserve running head/merge evidence when a successor enters the queue.\n',
+        'name: trnm-required-baseline\non:\n  pull_request:\n  push:\n    branches: [main]\n  workflow_dispatch:\npermissions:\n  contents: read\n'),
+    'hia-native-migration.yml': (
+        None, None,
+        '',
+        'name: hia-native-migration\n# HIA component coverage plan: split-state-import-snapshot-margin-v1\non:\n  pull_request:\n  push:\n    branches: [feature/chain-hia-native]\n  workflow_dispatch:\npermissions:\n  contents: read\n'),
+}
+
+
+def check_required_run_concurrency(root: Path) -> None:
+    """Require the exact narrow immutable PR event key; do not qualify CI."""
+    for name, (protected, fallback, comment, prefix) in REQUIRED_CONCURRENCY_GROUPS.items():
+        path = root / '.github/workflows' / name
+        require(path.is_file() and not path.is_symlink(),
+                'required concurrency workflow source missing: ' + name)
+        text = path.read_text()
+        if name == 'hia-native-migration.yml':
+            # The existing 490,000-byte release fence leaves only 54 bytes
+            # on the reviewed source. GitHub's PR merge ref is unique within
+            # this repository and github.sha is its immutable merge object
+            # (which binds the head and base). This head-only HIA workflow
+            # needn't duplicate the longer baseline draft predicate.
+            require(len(path.read_bytes()) <= HIA_WORKFLOW_MAX_BYTES,
+                    'required concurrency HIA workflow exceeds the original byte cap')
+            group = "  group: hia-native-${{ github.ref=='refs/pull/949/merge'&&github.sha||github.ref }}\n"
+        else:
+            group = ('  group: ${{ ' + REQUIRED_CONCURRENCY_PR949 + ' && ' +
+                     protected + ' || ' + fallback + ' }}\n')
+        wanted = prefix + 'concurrency:\n' + group + comment + '  cancel-in-progress: false\nenv:\n'
+        require(text.startswith(wanted),
+                'exact qualified PR concurrency and original trigger/scope differ: ' + name)
+        # Duplicate/quoted/aliased root keys or a second YAML document must
+        # not override the exact checked prefix.
+        top = [line for line in text.splitlines()
+               if line and not line[0].isspace() and not line.startswith('#')]
+        require(top == ['name: ' + name.removesuffix('.yml'), 'on:', 'permissions:',
+                        'concurrency:', 'env:', 'jobs:'],
+                'required concurrency workflow top-level structure differs: ' + name)
 
 
 def check_manual_research_workflows(root: Path) -> None:
@@ -2464,6 +2530,7 @@ def validate(root: Path = ROOT) -> dict:
         require(source.is_file() and not source.is_symlink(),
                 'required useful Cell test source is missing: ' + name)
     check_manual_research_workflows(root)
+    check_required_run_concurrency(root)
     typed_pending_worker_controls = check_typed_pending_worker_controls(root)
     inline_source_pins = check_inline_source_pins(root)
     pq_release_authority_controls = check_pq_release_authority_controls(root)
@@ -2659,7 +2726,8 @@ def validate(root: Path = ROOT) -> dict:
     lane_pairs = re.findall(r'(?ms)^  ([a-z][a-z0-9-]*)\)\n(.*?)(?=^    ;;$)', script)
     for budget_command in ('    python3 scripts/ci/test_pq_lifetime_budget.py\n',
                            '    python3 scripts/ci/test_pq_lifetime_current_v2.py\n',
-                           '    python3 scripts/ci/pq_lifetime_current_v2.py\n',
+                           '    python3 scripts/ci/test_pq_lifetime_current_v3.py\n',
+                           '    python3 scripts/ci/pq_lifetime_current_v3.py\n',
                            '    python3 scripts/ci/test_pq_authority_effect_register.py\n',
                            '    python3 scripts/ci/pq_authority_effect_register.py\n',
                            "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_pq_root_recovery_policy_v1.py' -v\n"):

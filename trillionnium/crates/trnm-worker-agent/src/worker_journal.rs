@@ -129,12 +129,18 @@ fn read_locked(file: &mut File) -> Result<Vec<u8>> {
         "incomplete worker journal record"
     );
     let raw = std::str::from_utf8(&bytes)?;
+    #[cfg(not(worker_journal_record_capacity_hia))]
     ensure!(
         raw.lines()
             .filter(|line| !line.trim().is_empty())
             .take(MAX_LOG_RECORDS + 1)
             .count()
             <= MAX_LOG_RECORDS,
+        "worker journal record capacity"
+    );
+    #[cfg(worker_journal_record_capacity_hia)]
+    ensure!(
+        trnm_worker_task_state_boundary::journal_record_capacity::count(raw)? <= MAX_LOG_RECORDS,
         "worker journal record capacity"
     );
     Ok(bytes)
@@ -1143,5 +1149,109 @@ mod task_identity_optimistic_commit_tests {
             )
             .unwrap();
         assert!(successful_final.remaining.is_zero());
+    }
+}
+
+#[cfg(test)]
+mod journal_record_capacity_candidate_tests {
+    use super::*;
+
+    #[test]
+    fn actual_read_locked_record_capacity_preserves_utf8_and_framing_precedence() {
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path().join("capacity");
+        for (bytes, failure) in [
+            (&b"\xff"[..], "incomplete worker journal record"),
+            (&b"\xff\n"[..], "invalid utf-8"),
+            (&b"{}"[..], "incomplete worker journal record"),
+        ] {
+            fs::write(&path, bytes).unwrap();
+            let error = read_raw(&path).unwrap_err();
+            assert!(error.to_string().contains(failure), "{error}");
+            assert_eq!(fs::read(&path).unwrap(), bytes);
+        }
+        let full = File::create(&path).unwrap();
+        full.set_len(MAX_LOG_BYTES + 1).unwrap();
+        drop(full);
+        assert_eq!(
+            read_raw(&path).unwrap_err().to_string(),
+            "worker journal byte capacity"
+        );
+        let blank = "\u{0085}\u{200a}\u{3000}\r\n";
+        let mut valid = Vec::new();
+        valid.extend_from_slice(blank.repeat(20_000).as_bytes());
+        valid.extend_from_slice(b"{}\r\n".repeat(MAX_LOG_RECORDS).as_slice());
+        fs::write(&path, &valid).unwrap();
+        assert_eq!(read_raw(&path).unwrap(), valid);
+        valid.extend_from_slice(b"{}\n");
+        fs::write(&path, &valid).unwrap();
+        assert_eq!(
+            read_raw(&path).unwrap_err().to_string(),
+            "worker journal record capacity"
+        );
+        assert_eq!(fs::read(&path).unwrap(), valid);
+        // A Unicode filler is not White_Space: it consumes a record.
+        valid.truncate(valid.len() - 3);
+        valid.extend_from_slice("\u{feff}\n".as_bytes());
+        fs::write(&path, &valid).unwrap();
+        assert_eq!(
+            read_raw(&path).unwrap_err().to_string(),
+            "worker journal record capacity"
+        );
+    }
+
+    #[cfg(worker_journal_record_capacity_hia)]
+    #[test]
+    fn native_count_matches_rust_white_space_for_every_valid_unicode_scalar() {
+        // Directly exercise the exact linked native entry on all valid Unicode
+        // scalars, including control/filler code points and LF.
+        let mut buffer = [0u8; 4];
+        for scalar in 0..=0x10ffff {
+            let Some(ch) = char::from_u32(scalar) else {
+                continue;
+            };
+            let raw = ch.encode_utf8(&mut buffer);
+            let original = raw
+                .lines()
+                .filter(|line| !line.trim().is_empty())
+                .take(MAX_LOG_RECORDS + 1)
+                .count();
+            assert_eq!(
+                trnm_worker_task_state_boundary::journal_record_capacity::count(raw).unwrap(),
+                original,
+                "scalar {scalar:#x}"
+            );
+        }
+        for raw in [
+            "",
+            "\n",
+            "x",
+            "x\n",
+            "\r\nx\r\n",
+            "\u{3000}\n\u{180e}\n",
+            "x\u{2028}y\n",
+        ] {
+            let original = raw
+                .lines()
+                .filter(|line| !line.trim().is_empty())
+                .take(MAX_LOG_RECORDS + 1)
+                .count();
+            assert_eq!(
+                trnm_worker_task_state_boundary::journal_record_capacity::count(raw).unwrap(),
+                original
+            );
+        }
+        for n in [
+            MAX_LOG_RECORDS - 1,
+            MAX_LOG_RECORDS,
+            MAX_LOG_RECORDS + 1,
+            MAX_LOG_RECORDS + 10,
+        ] {
+            let raw = "x\r\n".repeat(n);
+            assert_eq!(
+                trnm_worker_task_state_boundary::journal_record_capacity::count(&raw).unwrap(),
+                n.min(MAX_LOG_RECORDS + 1)
+            );
+        }
     }
 }

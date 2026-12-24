@@ -1871,6 +1871,28 @@ pub fn serve_authenticated_protected(
     )
 }
 
+fn ordinary_listener_nonblocking(listener: &TcpListener) -> std::io::Result<()> {
+    #[cfg(not(feature = "hia-socket-nonblocking-native"))]
+    {
+        listener.set_nonblocking(true)
+    }
+    #[cfg(feature = "hia-socket-nonblocking-native")]
+    {
+        trnm_transport::socket_nonblocking::set_listener_nonblocking(listener, true)
+    }
+}
+
+fn ordinary_accepted_stream_blocking(socket: &TcpStream) -> std::io::Result<()> {
+    #[cfg(not(feature = "hia-socket-nonblocking-native"))]
+    {
+        socket.set_nonblocking(false)
+    }
+    #[cfg(feature = "hia-socket-nonblocking-native")]
+    {
+        trnm_transport::socket_nonblocking::set_stream_nonblocking(socket, false)
+    }
+}
+
 fn serve_inner(
     listener: TcpListener,
     node: Node,
@@ -1906,7 +1928,7 @@ fn serve_inner(
         lifetime > Duration::ZERO && lifetime <= Duration::from_secs(3600),
         "SERVER_BUDGET",
     )?;
-    listener.set_nonblocking(true)?;
+    ordinary_listener_nonblocking(&listener)?;
     let listeners = (0..3)
         .map(|_| listener.try_clone())
         .collect::<std::io::Result<Vec<_>>>()?;
@@ -1977,7 +1999,7 @@ fn serve_inner(
                             .lock()
                             .map_err(|_| "METRICS_POISONED")?
                             .socket_connections += 1;
-                        socket.set_nonblocking(false)?;
+                        ordinary_accepted_stream_blocking(&socket)?;
                         if admission.is_some() {
                             socket.set_nodelay(true)?;
                         }
@@ -3135,6 +3157,38 @@ mod account_scope_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    #[test]
+    fn ordinary_socket_setup_selected_and_default_preserve_borrowed_stream() {
+        for address in ["127.0.0.1:0", "[::1]:0"] {
+            let listener = TcpListener::bind(address).unwrap();
+            let local = listener.local_addr().unwrap();
+            ordinary_listener_nonblocking(&listener).unwrap();
+            assert_eq!(listener.accept().unwrap_err().raw_os_error(), Some(11));
+            let mut peer = TcpStream::connect(local).unwrap();
+            let (mut socket, remote) = listener.accept().unwrap();
+            assert_eq!(remote, peer.local_addr().unwrap());
+            socket.set_nonblocking(true).unwrap();
+            socket
+                .set_read_timeout(Some(Duration::from_millis(500)))
+                .unwrap();
+            ordinary_accepted_stream_blocking(&socket).unwrap();
+            assert_eq!(socket.peer_addr().unwrap(), remote);
+            assert_eq!(
+                socket.read_timeout().unwrap(),
+                Some(Duration::from_millis(500))
+            );
+            let sender = thread::spawn(move || {
+                thread::sleep(Duration::from_millis(25));
+                peer.write_all(b"K").unwrap();
+            });
+            let mut data = [0];
+            socket.read_exact(&mut data).unwrap();
+            assert_eq!(&data, b"K");
+            sender.join().unwrap();
+        }
+    }
 
     #[test]
     fn packet_hex_decoder_matches_retained_canonical_domain() {

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Source-only helper: scope the two x64 native profiles to exact Cargo commands
+# Source-only helper: scope the three required x64 native profiles to exact Cargo commands
 # that actually select their corresponding optional features. Never selects
 # Worker shell/auth, changes feature rosters or converts unsupported ARM to pass.
 trnm_ci_select_native_profiles() {
-  unset TRNM_NODE_INIT_IO_PROFILE TRNM_TCP_FRAME_PROFILE
+  unset TRNM_NODE_INIT_IO_PROFILE TRNM_TCP_FRAME_PROFILE TRNM_SOCKET_NONBLOCKING_PROFILE
   TRNM_CI_NATIVE_PROFILE_SELECTION=not_selected
   TRNM_CI_NATIVE_SELECT_NODE=0
   TRNM_CI_NATIVE_SELECT_TCP=0
@@ -43,7 +43,9 @@ trnm_ci_select_native_profiles() {
   if [ "$(uname -s)" = Linux ] && [ "$(uname -m)" = x86_64 ]; then
     TRNM_CI_NATIVE_PROFILE_SELECTION=requested_not_qualified
     if [ "$node" -eq 1 ]; then export TRNM_NODE_INIT_IO_PROFILE=selfhost; fi
-    if [ "$tcp" -eq 1 ]; then export TRNM_TCP_FRAME_PROFILE=selfhost; fi
+    if [ "$tcp" -eq 1 ]; then
+      export TRNM_TCP_FRAME_PROFILE=selfhost TRNM_SOCKET_NONBLOCKING_PROFILE=selfhost
+    fi
   else
     TRNM_CI_NATIVE_PROFILE_SELECTION=unsupported_not_selected
   fi
@@ -54,9 +56,10 @@ trnm_ci_native_profile_receipt() {
   (
     set -o noclobber
     {
-      printf 'selection=%s\nnode_profile=%s\ntcp_profile=%s\n' \
+      printf 'selection=%s\nnode_profile=%s\ntcp_profile=%s\nnonblock_profile=%s\n' \
         "$TRNM_CI_NATIVE_PROFILE_SELECTION" \
-        "${TRNM_NODE_INIT_IO_PROFILE:-unset}" "${TRNM_TCP_FRAME_PROFILE:-unset}"
+        "${TRNM_NODE_INIT_IO_PROFILE:-unset}" "${TRNM_TCP_FRAME_PROFILE:-unset}" \
+        "${TRNM_SOCKET_NONBLOCKING_PROFILE:-unset}"
       printf 'source='; git rev-parse HEAD
       uname -sm
       if [ "${TRNM_NODE_INIT_IO_PROFILE:-}" = selfhost ]; then
@@ -69,11 +72,15 @@ trnm_ci_native_profile_receipt() {
         sha256sum trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.manifest \
           trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.hex
       fi
+      if [ "${TRNM_SOCKET_NONBLOCKING_PROFILE:-}" = selfhost ]; then
+        sha256sum trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.manifest \
+          trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.hex
+      fi
     } > "$1"
   )
 }
 
-# A subprocess confines both profiles to the single original Cargo invocation.
+# A subprocess confines all three profiles to the single original Cargo invocation.
 trnm_ci_native_cargo() (
   trnm_ci_select_native_profiles "$@"
   "$@"

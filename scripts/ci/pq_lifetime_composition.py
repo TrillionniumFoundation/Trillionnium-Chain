@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Review the declared V1/root inventory union and conditional AND arithmetic.
 
-The current-v3 entry retains the original v2 manifest by exact identity.
+The current-v4 entry retains both the original v2 and previous current-v3 manifests by exact identity.
 This is a research accounting contract, not a theorem checker. The two source
 inventories do not instantiate one security game. No numeric declaration, source
 checksum, or successful inspection can produce an actual lifetime bound.
@@ -17,14 +17,15 @@ from pathlib import Path
 import sys
 
 import pq_lifetime_budget as legacy
-import pq_lifetime_current_v2 as current_lifetime
+import pq_lifetime_current_v3 as current_lifetime
 import pq_root_dependency_register as root_register
+import pq_root_dependency_register_current_v4 as current_root
 from pq_source_reader import SourceReadError, read_regular
 
-SCHEMA = "trnm-pq128-lifetime-composition-current-v3"
-RESULT_SCHEMA = "trnm-pq128-lifetime-composition-current-result-v3"
+SCHEMA = "trnm-pq128-lifetime-composition-current-v4"
+RESULT_SCHEMA = "trnm-pq128-lifetime-composition-current-result-v4"
 ARITHMETIC_SCHEMA = "trnm-pq128-root-composition-arithmetic-v2"
-DEFAULT_MANIFEST = "config/pon/pq128-lifetime-composition-current-v3.json"
+DEFAULT_MANIFEST = "config/pon/pq128-lifetime-composition-current-v4.json"
 REVIEW_BASE = "0f9b30549328e5be20f4d3e6e27bd132b42d90de"
 EXPERIMENT_ID = "trnm-proposed-joint-lifetime-experiment-v2"
 COMMON_GAME = "uninstantiated-common-root-game-v2"
@@ -45,7 +46,11 @@ INPUTS = {
     },
 }
 FROZEN_COMPOSITION = {'path': 'config/pon/pq128-lifetime-composition-v2.json', 'sha256': '5b527fbd56885bf7a7cba7516a45f0f911479b0d2867d03ff5361ee3e7a8b052'}
-CURRENT_CORRESPONDENCE = {'path': 'config/pon/pq128-source-correspondence-current-v2.json', 'sha256': 'f2097792c8f0b4a21c47b6db377d5e9d0fdf540182046033649955b4f590dc24', 'source_snapshot_sha256': '8f76707162d604841a3fefd79f8bd695a58af1b6f29e0bfd548efa14af837dee'}
+PREVIOUS_CURRENT_COMPOSITION = {'path': 'config/pon/pq128-lifetime-composition-current-v3.json', 'sha256': '80b098c3dcdfe036003e954ef3b6e55c963bebc34c04fd6b0ac06a025c5c117f'}
+PREVIOUS_CORRESPONDENCE = {'path': 'config/pon/pq128-source-correspondence-current-v2.json', 'sha256': 'f2097792c8f0b4a21c47b6db377d5e9d0fdf540182046033649955b4f590dc24', 'source_snapshot_sha256': '8f76707162d604841a3fefd79f8bd695a58af1b6f29e0bfd548efa14af837dee'}
+CURRENT_CORRESPONDENCE = {'path': 'config/pon/pq128-source-correspondence-current-v3.json', 'sha256': '499b21dcfb660f0d45ee8dc91683b1fac004d04bb25be8171a4292cdd3ec4f00', 'source_snapshot_sha256': '7f0a309a3f6fc109a77529fda687e79d9127ff8bd9aa0e42aebef3cc9c7f4f72'}
+CURRENT_ROOT_CORRESPONDENCE = {"path": current_root.DEFAULT_MAP, "sha256": current_root.EXPECTED_MAP_SHA256,
+                               "source_snapshot_sha256": current_root.EXPECTED_CURRENT_FILES_SHA256}
 PRIMITIVES = {
     "sha256": "FIPS180-4/SHA-256", "sha512": "FIPS180-4/SHA-512",
     "shake128": "FIPS202/SHAKE128", "shake256": "FIPS202/SHAKE256",
@@ -128,7 +133,9 @@ def default_manifest():
         "schema": SCHEMA, "purpose": "research-obligation-bridge",
         "frozen_review_base_revision": REVIEW_BASE,
         "frozen_composition": copy.deepcopy(FROZEN_COMPOSITION),
+        "previous_current_composition": copy.deepcopy(PREVIOUS_CURRENT_COMPOSITION),
         "current_lifetime_correspondence": copy.deepcopy(CURRENT_CORRESPONDENCE),
+        "current_root_correspondence": copy.deepcopy(CURRENT_ROOT_CORRESPONDENCE),
         "input_manifests": copy.deepcopy(INPUTS),
         "experiment": {
             "id": EXPERIMENT_ID, "model": legacy.MODEL,
@@ -428,7 +435,9 @@ def validate_manifest(data):
         "schema": RESULT_SCHEMA, "status": "HOLD", "inventory_contract_satisfied": True,
         "frozen_review_base_revision": REVIEW_BASE,
         "frozen_composition": copy.deepcopy(FROZEN_COMPOSITION),
+        "previous_current_composition": copy.deepcopy(PREVIOUS_CURRENT_COMPOSITION),
         "current_lifetime_correspondence": copy.deepcopy(CURRENT_CORRESPONDENCE),
+        "current_root_correspondence": copy.deepcopy(CURRENT_ROOT_CORRESPONDENCE),
         "declared_source_union_consistent": False, "source_binding_scope": "unbound",
         "source_revision_bound": False, "deployment_identity_proved": False,
         "transitive_dependency_closure_proved": False,
@@ -457,19 +466,36 @@ def inspect(root, manifest_path=DEFAULT_MANIFEST):
         frozen_raw = read_regular(root, FROZEN_COMPOSITION["path"], MAX_BYTES)
         require(hashlib.sha256(frozen_raw).hexdigest() == FROZEN_COMPOSITION["sha256"],
                 "input manifest differs from reviewed bytes: frozen composition")
+        previous_raw = read_regular(root, PREVIOUS_CURRENT_COMPOSITION["path"], MAX_BYTES)
+        require(hashlib.sha256(previous_raw).hexdigest() == PREVIOUS_CURRENT_COMPOSITION["sha256"],
+                "input manifest differs from reviewed bytes: previous current composition")
+        # The previous declaration is historical evidence, not current source acceptance.
+        previous = legacy.strict_json(previous_raw)
+        expected_previous = default_manifest()
+        expected_previous["schema"] = "trnm-pq128-lifetime-composition-current-v3"
+        expected_previous["current_lifetime_correspondence"] = copy.deepcopy(PREVIOUS_CORRESPONDENCE)
+        del expected_previous["previous_current_composition"]
+        del expected_previous["current_root_correspondence"]
+        exact(previous, expected_previous, "previous current composition")
         children = {}
+        child_bytes = {}
         for name, item in INPUTS.items():
             child_raw = read_regular(root, item["path"], MAX_BYTES)
             require(hashlib.sha256(child_raw).hexdigest() == item["sha256"],
                     "input manifest differs from reviewed bytes: " + name)
             children[name] = legacy.strict_json(child_raw)
+            child_bytes[item["path"]] = child_raw
         current_result = current_lifetime.inspect(root)
         old_result = current_result['frozen_model']
         current_sources = current_result['current_source_correspondence']
         require(current_sources['map_sha256'] == CURRENT_CORRESPONDENCE['sha256']
                 and current_sources['source_snapshot_sha256'] == CURRENT_CORRESPONDENCE['source_snapshot_sha256'],
                 'current lifetime correspondence differs from the reviewed composition input')
-        root_result = root_register.inspect(root)
+        root_result = current_root.inspect(root)
+        root_sources = root_result["current_source_correspondence"]
+        require(root_sources["map_sha256"] == CURRENT_ROOT_CORRESPONDENCE["sha256"]
+                and root_sources["source_snapshot_sha256"] == CURRENT_ROOT_CORRESPONDENCE["source_snapshot_sha256"],
+                "current root correspondence differs from reviewed composition input")
         for name, child in (("legacy", old_result), ("root", root_result)):
             require(child["manifest_sha256"] == INPUTS[name]["sha256"],
                     "child manifest changed between inspections: " + name)
@@ -511,6 +537,7 @@ def inspect(root, manifest_path=DEFAULT_MANIFEST):
             "legacy_frozen_model_identity": current_result["frozen_model_identity"],
             "legacy_current_source_correspondence": current_sources,
             "root_declared_source_snapshot_sha256": root_result["declared_source_snapshot_sha256"],
+            "root_current_source_correspondence": root_sources,
             "declared_source_union_consistent": True,
             "source_binding_scope": "declared-path-union-only",
             "source_counts": source_counts,
@@ -529,6 +556,11 @@ def inspect(root, manifest_path=DEFAULT_MANIFEST):
             "allocation_is_target_only": True,
             "domain_failure_bounds": {name: None for name in root_register.DOMAINS},
         })
+        for path, expected_bytes in (
+                (manifest_path, raw), (FROZEN_COMPOSITION["path"], frozen_raw),
+                (PREVIOUS_CURRENT_COMPOSITION["path"], previous_raw), *child_bytes.items()):
+            require(read_regular(root, path, MAX_BYTES) == expected_bytes,
+                    "composition metadata changed during inspection: " + path)
         return result
     except (legacy.BudgetError, root_register.RegisterError, SourceReadError,
             KeyError, TypeError) as error:

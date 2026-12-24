@@ -1,0 +1,103 @@
+"""Derive an explicit new journal CLI lock; historical v1 lock never modified."""
+from pathlib import Path
+import argparse
+import json
+import subprocess
+from hia.platform.worker_decisions import audit_journal_current_v2 as current
+
+BASE = "hia/platform/worker_decisions/"
+NATIVE = "trillionnium/crates/trnm-worker-task-state-boundary/native/"
+PREVIOUS = BASE+"audit_shell_current_v1_sources.json"
+PREVIOUS_BINDING = BASE+"audit_shell_current_v1_binding.json"
+PROFILES = ("ack_append","ingress_flush_update","log_append","task_lock","worker_clock","worker_decisions")
+CARRIER = NATIVE+"current_profiles_v3/"
+MANIFESTS = [CARRIER+n+"_source.json" for n in PROFILES]+[CARRIER+"shell_program_manifest.json",NATIVE+"journal_record_capacity_manifest.json"]
+JOURNAL_ARCHIVE = NATIVE+"journal_record_capacity_archive.hex"
+JOURNAL_SYMBOL = "trnm_worker_journal_record_capacity_hia_v1"
+SCHEMA = "trnm.worker-audit-journal-current-reviewed-delta.v2"
+require,identity,regular = current.require,current.identity,current.regular
+
+def derive(root, review_path, review_sha, output):
+    root=Path(root).resolve()
+    output=Path(output).absolute()
+    require(not output.is_relative_to(root) and not output.exists()
+            and not any(p.is_symlink() for p in output.parents),"Fresh external new CLI lock required")
+    previous=regular(root/PREVIOUS)
+    old=json.loads(previous)
+    old_binding=json.loads(regular(root/PREVIOUS_BINDING))
+    require(old_binding["lock"]==identity(previous),"Prior CLI lock binding differs")
+    review_raw=regular(review_path)
+    require(identity(review_raw)["sha256"]==review_sha,"Explicit review digest differs")
+    review=json.loads(review_raw)
+    parent=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()
+    require(set(review)=={"schema","predecessor","target_base_commit","modified","added"}
+            and review["schema"]==SCHEMA and review["target_base_commit"]==parent
+            and review["predecessor"]==identity(previous),"Explicit CLI predecessor/review differs")
+    modified,added=review["modified"],review["added"]
+    require(set(modified)<=set(old["sources"]) and not(set(added)&set(old["sources"]))
+            and not(set(modified)&set(old["frozen_helpers"])),"Unknown or frozen source modification")
+    sources={}
+    for name,expected in old["sources"].items():
+        actual=identity(regular(root/name))
+        require((modified[name]=={"old":expected,"new":actual} and actual!=expected)
+                if name in modified else actual==expected,"Unreviewed/incorrect CLI source: "+name)
+        sources[name]=actual
+    for name,expected in added.items():
+        require(not Path(name).is_absolute() and ".." not in Path(name).parts
+                and name not in {str(current.LOCK.relative_to(root)),str(current.BINDING.relative_to(root))}
+                and identity(regular(root/name))==expected,"Reviewed addition differs: "+name)
+        sources[name]=expected
+    require({PREVIOUS,PREVIOUS_BINDING,*MANIFESTS}<=set(sources),"CLI successor carriers absent from source closure")
+    for relative in MANIFESTS:
+        producer=json.loads(regular(root/relative))
+        require(all(sources.get(p)==row for p,row in producer["sources"].items()),
+                "Actual successor producer source omitted/differs: "+relative)
+    decision=json.loads(regular(root/(CARRIER+"worker_decisions_source.json")))
+    decision_rows=[{"member":r["object_name"],"symbol":r["symbol"],"code":r["code"]} for r in decision["objects"] if r["symbol"]!="trnm_worker_adapter_retry_policy_hia_v1"]
+    shell=json.loads(regular(root/(CARRIER+"shell_program_manifest.json")))
+    shell_rows=[{"member":"shell_program.o","symbol":shell["symbol"],"code":shell["code"]}]
+    require(decision_rows==old["import_free_objects"][0]["objects"] and shell_rows==old["import_free_objects"][1]["objects"],
+            "Retained exact native text changed")
+    journal=json.loads(regular(root/MANIFESTS[-1]))
+    require(journal["symbol"]==JOURNAL_SYMBOL and JOURNAL_ARCHIVE in sources,"New actual journal entry differs")
+    archive=bytes.fromhex(regular(root/JOURNAL_ARCHIVE).decode())
+    require(identity(archive)==journal["archive"],"New actual journal archive differs")
+    import tempfile
+    from hia.platform.worker_journal_write.contract import elf
+    with tempfile.TemporaryDirectory() as tmp:
+        path=Path(tmp)/"journal.a";path.write_bytes(archive)
+        roster=subprocess.check_output(["ar","t",str(path)],text=True).splitlines()
+        require(len(roster)==1,"Journal archive contains unexpected members")
+        member=roster[0]
+        obj=subprocess.check_output(["ar","p",str(path),member])
+        _,sections,symbols,_=elf(obj)
+        require(identity(obj)==journal["object"] and identity(sections[".text"]["data"])==journal["code"]
+                and not any(s["bytes"] for s in sections.values() if s["type"] in (4,9))
+                and [r["name"] for r in symbols(".symtab") if r["section"] and r["info"]>>4==1]==[JOURNAL_SYMBOL]
+                and not any(r["name"] and not r["section"] for r in symbols(".symtab")),
+                "New actual journal object identity or import-free roster differs")
+    build_sources={name:sources[name] for name in old["build_sources"]}
+    for name in added:
+        if name.startswith("trillionnium/crates/trnm-worker-") or name in ("trillionnium/Cargo.toml","trillionnium/Cargo.lock"):
+            build_sources[name]=sources[name]
+    result={**old,"schema":"trnm.worker-audit-journal-current-source-lock.v2","parent_commit":parent,
+            "predecessor_lock":identity(previous),"reviewed_delta":identity(review_raw),
+            "sources":sources,"build_sources":build_sources,"producer_manifests":MANIFESTS,
+            "ordinary_native_symbols":sorted(set(old["ordinary_native_symbols"])|{JOURNAL_SYMBOL}),
+            "import_free_objects":[{"archive":CARRIER+"worker_decisions_selfhost.hex","objects":decision_rows},
+                                   {"archive":CARRIER+"shell_program_archive.hex","objects":shell_rows},
+                                   {"archive":JOURNAL_ARCHIVE,"objects":[{"member":member,"symbol":JOURNAL_SYMBOL,"code":journal["code"]}]}]}
+    raw=(json.dumps(result,sort_keys=True,indent=2)+"\n").encode()
+    output.mkdir(mode=0o700)
+    (output/current.LOCK.name).write_bytes(raw)
+    (output/current.BINDING.name).write_text(json.dumps({"schema":"trnm.worker-audit-journal-current-source-binding.v2","lock":identity(raw)},sort_keys=True,indent=2)+"\n")
+    require(regular(root/PREVIOUS)==previous and regular(review_path)==review_raw,"Prior source interval changed")
+    return {"status":"DERIVED_NOT_EXECUTED","new_lock":identity(raw),"actual_cli_invocations":0,"source_count":len(sources)}
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--review",type=Path,required=True)
+    parser.add_argument("--review-sha",required=True)
+    parser.add_argument("--output",type=Path,required=True)
+    args=parser.parse_args()
+    print(json.dumps(derive(current.ROOT,args.review,args.review_sha,args.output),sort_keys=True))

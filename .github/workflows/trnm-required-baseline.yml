@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: portable-${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event_name == 'pull_request' && github.event.pull_request.number == 949 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/chain-hia-native' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.sha != '' && github.event.pull_request.base.sha != '' && github.sha != '' && format('portable-{0}-hia949-{1}-{2}-{3}', github.workflow, github.event.pull_request.head.sha, github.event.pull_request.base.sha, github.sha) || format('portable-{0}-{1}', github.workflow, github.ref) }}
   # Preserve running head/merge evidence when a successor enters the queue.
   cancel-in-progress: false
 env:

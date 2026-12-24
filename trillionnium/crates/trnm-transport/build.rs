@@ -2,6 +2,9 @@
 use std::env;
 
 const PROFILE: &str = "TRNM_TCP_FRAME_PROFILE";
+const NONBLOCK_PROFILE: &str = "TRNM_SOCKET_NONBLOCKING_PROFILE";
+#[cfg(feature = "hia-socket-nonblocking-native")]
+mod build_socket_nonblocking;
 fn main() {
     println!("cargo:rerun-if-env-changed={PROFILE}");
     println!("cargo:rustc-check-cfg=cfg(tcp_frame_hia)");
@@ -16,6 +19,23 @@ fn main() {
             "hia-tcp-frame-native requires {PROFILE}=selfhost without fallback"
         );
         selected::configure();
+    }
+    println!("cargo:rerun-if-env-changed={NONBLOCK_PROFILE}");
+    println!("cargo:rustc-check-cfg=cfg(socket_nonblocking_hia)");
+    let profile = env::var_os(NONBLOCK_PROFILE);
+    #[cfg(not(feature = "hia-socket-nonblocking-native"))]
+    assert!(
+        profile.is_none(),
+        "{NONBLOCK_PROFILE} requires hia-socket-nonblocking-native"
+    );
+    #[cfg(feature = "hia-socket-nonblocking-native")]
+    {
+        assert_eq!(
+            profile.as_deref(),
+            Some(std::ffi::OsStr::new("selfhost")),
+            "hia-socket-nonblocking-native requires {NONBLOCK_PROFILE}=selfhost without fallback"
+        );
+        build_socket_nonblocking::configure();
     }
 }
 

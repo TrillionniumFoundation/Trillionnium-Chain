@@ -416,21 +416,23 @@ jobs:
           # retain the exact command, default-feature steps and ARM refusal.
           if [ "$(uname -s)" = Linux ] && [ "$(uname -m)" = x86_64 ]; then
             export TRNM_NODE_INIT_IO_PROFILE=selfhost
-            export TRNM_TCP_FRAME_PROFILE=selfhost
+            export TRNM_TCP_FRAME_PROFILE=selfhost TRNM_SOCKET_NONBLOCKING_PROFILE=selfhost
             {
-              printf 'selection=requested_not_qualified\nprofile=%s\ntcp_profile=%s\n' "$TRNM_NODE_INIT_IO_PROFILE" "$TRNM_TCP_FRAME_PROFILE"
+              printf 'selection=requested_not_qualified\nprofile=%s\ntcp_profile=%s\nnonblock_profile=%s\n' "$TRNM_NODE_INIT_IO_PROFILE" "$TRNM_TCP_FRAME_PROFILE" "$TRNM_SOCKET_NONBLOCKING_PROFILE"
               printf 'source='; git rev-parse HEAD
               sha256sum trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json \
                 trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.hex \
                 trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json \
                 trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.hex \
                 trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.manifest \
-                trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.hex
+                trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.hex \
+                trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.manifest \
+                trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.hex
             } > "$TRNM_CI_RECEIPT_DIR/node-init-profile.txt"
           else
-            unset TRNM_NODE_INIT_IO_PROFILE TRNM_TCP_FRAME_PROFILE
+            unset TRNM_NODE_INIT_IO_PROFILE TRNM_TCP_FRAME_PROFILE TRNM_SOCKET_NONBLOCKING_PROFILE
             {
-              printf 'selection=unsupported_not_selected\nprofile=unset\ntcp_profile=unset\n'
+              printf 'selection=unsupported_not_selected\nprofile=unset\ntcp_profile=unset\nnonblock_profile=unset\n'
               printf 'source='; git rev-parse HEAD
               uname -sm
             } > "$TRNM_CI_RECEIPT_DIR/node-init-profile.txt"

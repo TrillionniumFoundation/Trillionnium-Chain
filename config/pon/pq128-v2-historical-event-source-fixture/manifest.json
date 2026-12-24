@@ -1,0 +1,33 @@
+{
+  "prior_map_sha256": "f2097792c8f0b4a21c47b6db377d5e9d0fdf540182046033649955b4f590dc24",
+  "schema": "trnm.pq128-current-v2-historical-event-source-fixture.v1",
+  "scope": "Exact old source bytes for historical V2 tests only; not a current source, production or theorem claim.",
+  "sources": {
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs": {
+      "archive": {
+        "bytes": 85294,
+        "git_blob": "27c4b51f01db4a64b32574d35cc1936469b2490e",
+        "sha256": "6716fefc7da59a9eaf719df44d4d0bebefc62c772b43cffe2810816ea456e13d"
+      },
+      "archive_path": "config/pon/pq128-v2-historical-event-source-fixture/public_v3.rs.gz",
+      "decoded_original": {
+        "bytes": 446331,
+        "git_blob": "00bcc318245ef6548054b3be352f7ee13eefe183",
+        "sha256": "9b8abe32fa33e4144b4330e146877518d410941f0c8ba333516245e46a09733a"
+      }
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "archive": {
+        "bytes": 75960,
+        "git_blob": "317fe6389c40f9059eb1ca80aa8356a65d559d9e",
+        "sha256": "172e60847579162118545bef63af0be4ec9d93c5606d12dd58aeb64aeabef57f"
+      },
+      "archive_path": "config/pon/pq128-v2-historical-event-source-fixture/store.rs.gz",
+      "decoded_original": {
+        "bytes": 394623,
+        "git_blob": "7942a89b4395834183741df95a43872fa4db002c",
+        "sha256": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820"
+      }
+    }
+  }
+}

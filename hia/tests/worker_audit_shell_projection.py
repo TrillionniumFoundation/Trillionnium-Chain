@@ -12,8 +12,10 @@ import types
 ROOT = Path(__file__).resolve().parents[2]
 CAPSULE = "hia/tests/worker_audit_fourteenth_parent_original.py"
 CAPSULE_IDENTITY = (92921, 'ecf8f70cbbeaae04ed3b54fe74c180c650fb29231e672ebfd9ac0501e5794855')
-ROWS = {'trillionnium/crates/trnm-worker-agent/src/main.rs': ((79113, '367f9330ab8e2459a712ef98f978bcb132fe12c4098d2f2768ffa4824b679ee3'), (78851, '047fa77a03660bd33310ccff706a49ded4ad7c66d30d98cd620cecd0e538f27c')), 'trillionnium/crates/trnm-worker-agent/src/command_runtime_parse.rs': ((1271, '1e71661e37996bec208bedf9c538ff657e109295cc326e0a2d19ddf5a9ab018d'), (1009, '53152cd5e0592a07eafb05bde85a2772f0c6ab3172973f865c868ed392b41306')), 'trillionnium/crates/trnm-worker-agent/src/llm_runtime_exec.rs': ((3055, 'e2987844b9f91d8fdd279dc05e5a42111f75ed7abd7adbe82e572c8bf4d9efb1'), (2793, '072f3009ae60be221e19603e2e077f4d804b18560c088acccde1d7f77dddd1d2')), 'trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs': ((5624, 'e9604ca2ba2c750fd2acf4625c8206802d81a7167304c538617663013089b522'), (5567, 'c1414e769a4c6d2be7d573d78fa4dba4c0915cad08c77ad71329a158364b63c1'))}
+ROWS = {'trillionnium/crates/trnm-worker-agent/src/main.rs': ((79113, '367f9330ab8e2459a712ef98f978bcb132fe12c4098d2f2768ffa4824b679ee3'), (78851, '047fa77a03660bd33310ccff706a49ded4ad7c66d30d98cd620cecd0e538f27c')), 'trillionnium/crates/trnm-worker-agent/src/command_runtime_parse.rs': ((1271, '1e71661e37996bec208bedf9c538ff657e109295cc326e0a2d19ddf5a9ab018d'), (1009, '53152cd5e0592a07eafb05bde85a2772f0c6ab3172973f865c868ed392b41306')), 'trillionnium/crates/trnm-worker-agent/src/llm_runtime_exec.rs': ((3055, 'e2987844b9f91d8fdd279dc05e5a42111f75ed7abd7adbe82e572c8bf4d9efb1'), (2793, '072f3009ae60be221e19603e2e077f4d804b18560c088acccde1d7f77dddd1d2')), 'trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs': ((5701, 'c1ac54de14ba28092009c92c784ea1224fed83fbdbc6d674795930d5f770992c'), (5567, 'c1414e769a4c6d2be7d573d78fa4dba4c0915cad08c77ad71329a158364b63c1'))}
 EXTRA = {'trillionnium/crates/trnm-worker-task-state-boundary/src/shell_program.rs': (1678, '60879fcf46953df8448915d2cc421342320e7002af6b99d1eb09ce0ce4c3ac6e'), 'hia/src/worker_agent/shell_program_classification.hepta': (5672, '9d4be2a21b580ff3c386f588719dfb0329c17149007cd70841fd0df88885fd3f'), 'hia/tests/test_worker_shell_program.py': (6633, '9d030a4561f27a9c85fc09623d63f8a558dafe6a61165a758f008ef8a66498ec')}
+
+EXTRA['hia/tests/worker_audit_shell_projection_before_journal.py'] = (6677, '54f7ed134256d7d2adc26dc1d422056373aa384b68aef38beaabd7b7bf1efb26')
 
 CFG = b"#[cfg(any(not(worker_shell_program_hia), test))]\n"
 DECLARATION = b"fn is_forbidden_shell_program("
@@ -23,6 +25,9 @@ NEW = (b"    #[cfg(not(worker_shell_program_hia))]\n"
        b"    #[cfg(worker_shell_program_hia)]\n"
        b"    let forbidden = trnm_worker_task_state_boundary::shell_program::is_forbidden(program.as_bytes())?;\n"
        b"    if forbidden {")
+JOURNAL_LIB_ADDITION = b'#[cfg(worker_journal_record_capacity_hia)]\npub mod journal_record_capacity;\n\n'
+JOURNAL_LIB_PARENT = (5624, 'e9604ca2ba2c750fd2acf4625c8206802d81a7167304c538617663013089b522')
+
 LIB_ADDITION = b"#[cfg(worker_shell_program_hia)]\npub mod shell_program;\n\n"
 
 def require(condition, message):
@@ -44,6 +49,9 @@ def inverse(name, raw):
     active, parent = ROWS[name]
     require(identity(raw) == active, "active Worker shell source identity differs: " + name)
     if name.endswith("/lib.rs"):
+        require(raw.count(JOURNAL_LIB_ADDITION) == 1, "journal module declaration differs")
+        raw = raw.replace(JOURNAL_LIB_ADDITION, b"", 1)
+        require(identity(raw) == JOURNAL_LIB_PARENT, "exact previous shell library differs")
         require(raw.count(LIB_ADDITION) == 1, "shell module declaration differs")
         old = raw.replace(LIB_ADDITION, b"", 1)
     else:

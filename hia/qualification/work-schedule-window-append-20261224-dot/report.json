@@ -1,0 +1,140 @@
+{
+  "actual_controls": {
+    "actual_nonmonotone_legacy_timestamp": true,
+    "actual_old_maximum_outside_recent_window": true,
+    "actual_pnh1_and_pgh2_node_make_admit_and_original_incremental_append": true,
+    "all_prior_counts_1_to_11": true,
+    "each_real_incremental_next_context_equals_full_original_checked_reconstruction": true,
+    "input_output_canary_scratch": true,
+    "original_max_ancestor_getter": true,
+    "raw_frame_count_padding_maximum_and_output_refusals": true,
+    "raw_unsigned_u64_extrema_and_duplicate_rank": true,
+    "strict_original_mtp_refusal_and_acceptance_each_synthetic_row": true
+  },
+  "actual_final_transcript_utf8": {
+    "stderr": {
+      "bytes": 302,
+      "sha256": "50fe9d42cf517591ff07e3f57e8115eb337c76acbe4c83f600764ec5eb1ad28a"
+    },
+    "stdout": {
+      "bytes": 367,
+      "sha256": "475495bc4dd5f42cf12beba894ec8c877de3618300330641c2631e2dee054ae7"
+    }
+  },
+  "actual_native_backends": {
+    "direct": {
+      "actual_build_receipt": {
+        "bytes": 5973,
+        "sha256": "eccf8620e64e72a387c663114bb79eff5890ad6c1504551ce80502b5147cb59e"
+      },
+      "actual_calls": 889,
+      "actual_original_checked_context_rows": 656,
+      "actual_pgh2_complete_incremental_packets": 13,
+      "actual_pnh1_complete_incremental_packets": 13,
+      "actual_producer_claims": {
+        "assembler_used": false,
+        "backend_refinement_proved": false,
+        "c_codegen_used": false,
+        "direct_machine_code": true,
+        "external_linker_used": true,
+        "fallback_used": false,
+        "foreign_buffer_entrypoints_exposed": true,
+        "llvm_codegen_used": false,
+        "llvm_ir_used": false,
+        "native_execution_qualified": false,
+        "rust_codegen_used": false,
+        "rust_reference_required": false,
+        "self_hosted": false,
+        "source_ast_required": false,
+        "standalone_core_reverified": true,
+        "whole_language_soundness_proved": false
+      },
+      "actual_synthetic_checked_median_boundary_rows": 630,
+      "artifact": {
+        "bytes": 26288,
+        "sha256": "1bbe18ab5dd62db6cb31a3df5551cbd778dacff943f9e81885b5d66e3f114050"
+      },
+      "compiler_sha256": null,
+      "raw_rank_abi_controls": 233,
+      "repeat_actual_artifact_sha256_matches_test": true
+    },
+    "selfhost": {
+      "actual_build_receipt": {
+        "bytes": 1765,
+        "sha256": "82f7d1d2c69c29a396ec376b7c4d5ec3add7c6f7a728e89d08f680e885e9c7ca"
+      },
+      "actual_calls": 889,
+      "actual_original_checked_context_rows": 656,
+      "actual_pgh2_complete_incremental_packets": 13,
+      "actual_pnh1_complete_incremental_packets": 13,
+      "actual_producer_claims": {
+        "direct_machine_code": true,
+        "external_linker_used": true,
+        "fallback_used": false,
+        "python_emitter_used": false,
+        "self_hosted": true,
+        "whole_native_delivery_qualified": false
+      },
+      "actual_synthetic_checked_median_boundary_rows": 630,
+      "artifact": {
+        "bytes": 25448,
+        "sha256": "6f9250d7b896d274e1a48cca924c731cf369043a9fd53dbca55649389097eca2"
+      },
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "raw_rank_abi_controls": 233,
+      "repeat_actual_artifact_sha256_matches_test": true
+    }
+  },
+  "base_commit": "231b894dd400b9af36d91995f0051f07fb228567",
+  "consensus_authority": false,
+  "node_integration_complete": false,
+  "original_locked_workspace": {
+    "bytes": 42602,
+    "sha256": "478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119"
+  },
+  "original_rust_source": {
+    "bytes": 33431,
+    "git_blob": "5dca81f8c0182b1db69c509de2a456855f36441d",
+    "path": "trillionnium/crates/trnm-pon-node/src/research_work_schedule.rs",
+    "sha256": "0f473982fe4a7252830ac869b7cb6b8a2716691cf80067d8a263bb95733bbbfd"
+  },
+  "production_activation": false,
+  "retained_failures": [
+    "initial HIA Core verifier refused duplicate SSA variable name in median rank result block; corrected unique binding; both native smoke passed",
+    "initial actual Rust adapter compile exit1 tried a nonexistent public getter on CheckedBranchSchedule; replaced with existing original checked parent identity and retained original max getter, actual median-boundary/real incremental reconstruction assertions; original Rust source unchanged",
+    "before final rerun changed mathematically unreachable exhausted-rank branch from sentinel return to explicit trap user; both actual native smoke and final full differential passed"
+  ],
+  "retirement_accepted": false,
+  "rustc": "1.95.0",
+  "schema": "trnm.consensus-work-schedule-window-append-standalone-qualification.v1",
+  "scope_limit": "Standalone projection of an already accepted timestamp onto chronological recent11, exact upper median and independent prefix maximum. Original checked history, original real full packet verification/Node admission, original final cancellation and commit remain authoritative. Synthetic checked contexts are not authenticated blocks. No Node consumer migration, production activation or retirement.",
+  "source_identities": {
+    "hia/src/consensus/WORK_SCHEDULE_WINDOW_APPEND.md": {
+      "bytes": 3592,
+      "sha256": "58da18aca7b6b8c2009a9d7a697759ba0767ac1a692176c42d80267cd9aafecd"
+    },
+    "hia/src/consensus/work_schedule_window_append.hepta": {
+      "bytes": 14435,
+      "sha256": "abc08b11b1296531cc81540005dacda95f550f513769759e5d9a09b8fd72e4c7"
+    },
+    "hia/tests/rust_consensus_work_schedule_window_append_reference.rs": {
+      "bytes": 8368,
+      "sha256": "999566410901146bfe2df083838745be7402af0ae29b5a724c77c5faefc453ce"
+    },
+    "hia/tests/test_consensus_work_schedule_window_append.py": {
+      "bytes": 5954,
+      "sha256": "0816ef530e955f6ddc868d3b7dabbfb6f5d03a83ca4202978483d726137a210c"
+    }
+  },
+  "source_materialization": {
+    "all_declared_hia_components_exact": 767,
+    "original_workspace_and_hia_tools_paths_exact": 1943,
+    "project_preflight_audit": "PASS",
+    "scope": "original locked actual Node library compiled successfully in the previously exact 231b isolated workspace; not full repository census",
+    "unexpected_physical_drift": 0,
+    "unmaterialized_unused_docs_and_test_helper_scripts": 62
+  },
+  "status": "PASS_BOTH_NATIVE_BACKENDS_ACTUAL_ORIGINAL_CHECKED_CONTEXT_PLUS_REAL_PACKETS",
+  "test_wall_seconds": 100.168,
+  "toolchain_commit": "f33d8da316de8fdf27b504371f1a5310997ff548"
+}

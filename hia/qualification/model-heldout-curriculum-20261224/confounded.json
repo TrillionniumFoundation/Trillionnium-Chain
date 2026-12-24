@@ -1,0 +1,46 @@
+{
+  "records": [
+    {
+      "expected_output": "yes",
+      "prompt": "Answer with only yes or no. Does the first character of Alpha use uppercase?"
+    },
+    {
+      "expected_output": "no",
+      "prompt": "Answer with only yes or no. Is 13 greater than 14?"
+    },
+    {
+      "expected_output": "yes",
+      "prompt": "Answer with only yes or no. Does the first character of Beta use uppercase?"
+    },
+    {
+      "expected_output": "no",
+      "prompt": "Answer with only yes or no. Is 5 greater than 6?"
+    },
+    {
+      "expected_output": "yes",
+      "prompt": "Answer with only yes or no. Does the first character of Gamma use uppercase?"
+    },
+    {
+      "expected_output": "no",
+      "prompt": "Answer with only yes or no. Is 9 greater than 10?"
+    },
+    {
+      "expected_output": "yes",
+      "prompt": "Answer with only yes or no. Does the first character of Delta use uppercase?"
+    },
+    {
+      "expected_output": "no",
+      "prompt": "Answer with only yes or no. Is 20 greater than 21?"
+    },
+    {
+      "expected_output": "yes",
+      "prompt": "Answer with only yes or no. Does the first character of Epsilon use uppercase?"
+    },
+    {
+      "expected_output": "no",
+      "prompt": "Answer with only yes or no. Is 33 greater than 34?"
+    }
+  ],
+  "schema": "hepta-smollm-training-input-v1",
+  "scope": "public-smoke-fixtures"
+}

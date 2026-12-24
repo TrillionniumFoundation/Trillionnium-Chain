@@ -21477,3 +21477,26 @@ M09 trnm-cell manifest 的显式HIA hash32 profile只用于既有只读lookup/ex
 另建固定50个wheel hash的Transformers5.25.0/原Torch CPU独立安全研究profile，保留原4.57.3及旧模型合同/生产源码。真模型10训练步、独立新进程重载同adapter和实际推理可重复；相关Transformers advisory范围与官方修复来源另列，已有Torch未解决问题和错误回答不掩盖；不把未命中advisory当作全部依赖安全或生产授权。见[候选安全runtime](../../hia/qualification/model-runtime-security-525-cpu-x64-20261224/README.md)。两个既有测试source fixture按真实launcher/source snapshot恢复后旧新测试独立通过，不变更生产worker守卫。
 
 所有原9类全局门限和26个旧包保留，退役接受仍为零。
+
+
+## 2026-12-24：工作日志、共识检查上下文、普通 socket 与模型源的下一来源合流
+
+以实际远端 a148b0c 为不可变父提交，保留 V4 两份初始化归档、既有 Worker 六配置、shell、历史 CLI、原始证据及拒绝结果。Worker 日志只在原字节长度、尾行、UTF-8 验证完成后，将非空行计数与 100001 饱和交给显式选定 HIA；保留原锁、权限、读写、JSON、错误顺序及默认 Rust。独立原 Unicode 全标量对照与实际候选测试已有分开证据；当前六组及 shell 来源将采用 v3 发布器，另加真实 journal 独立归档，新的 CLI 验收不重标原锁。见[当前合流记录](../../hia/qualification/worker-journal-wave10-combined-a148-dot/report.json)。
+
+共识方向仅迁移已检查历史上下文的原首错及阈值观察；此前实际原图选择与原默认共35项已独立执行。新增 target-route/anchor 及 accepted timestamp recent11/upper median/独立全前缀最大值 HIA 投影，对原实际 Rust 检查上下文、PNH1/PGH2 增量路径及原算术对照，原历史认证、证明、时间验证、取消和提交权威不变。见[历史检查](../../hia/qualification/research-schedule-wave10-combined-a148-dot/report.json)、[目标路线](../../hia/qualification/work-schedule-target-route-20261224-dot/report.json)、[时间窗口](../../hia/qualification/work-schedule-window-append-20261224-dot/report.json)。
+
+普通 TCP frame/public raw-write 保持原机器字节及原 I/O 所有权。新增显式普通 listener 与 accepted-stream FIONBIO 单系统调用借用描述符消费者；原 Rust 默认、原 errno 和调用顺序不变，独立真实 default/selected adapter、两套完整 Node 测试编译与严格 Clippy 均已通过。TCP_NODELAY、peer_addr 两个独立原 socket 功能的实际原 Rust 对照及双目标 QEMU 证据各自保留，尚不替换这两个普通消费者。当前组合仍需真实归档及 Cargo 执行，见[联合原生记录](../../hia/qualification/tcp-socket-wave10-combined-a148-dot/report.json)。物理 ARM hosted 不由 QEMU 代替。
+
+PQ 原完整3758物理来源检查和119原语义回归通过，whole-chain claim 原检查因 lifetime correspondence 的 store.rs 旧来源拒绝；新 V3 按准确事件源变化独立绑定当前21路径，V2 原映射、冻结算术和原测试证据保留，全部密码学、链上激活与退休权威仍为 false。Hosted PR 工作流只为受保护 PR 精确合并提交隔离 pending 队列，原 jobs、required checks、来源验证和490000字节门槛不放宽；x64 原生选择环境仅作用于明确选定的原命令。
+
+模型安全 profile 2.13 的实际训练和冷推理明确保留原错误答案、先前资源观测拒绝和旧 profile 材料拒绝，不宣称全安全。POSIX 严格路径解析修正三实际 Python 版本的原控制，未豁免未知模块；固定完整留出32题双训练和零更新基线均保留，greedy 0/16/18 与原单 token action 16/16/18 明确区分格式和语义，未证明显著语义提升。新候选不替代旧源码所绑定的历史模型收据。
+
+上述只是各明确可验证切片的合体来源与资格计划。26 原 Rust 包仍保留，零退休；system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 九项整链门槛开放。当前实际发射、测试、来源与远端记录不得互相冒充。
+
+
+上述共识选择另将三个独立来源绑定的进程镜像组成同一显式研究路径：在真实私有 chronological Point 上取 route 和 anchor，与原 Rust target 及 retarget/ASERT 算术对照后才使用选定结果；native recent-window/全历史最大值先与原 Rust 验证，包括完整 PNH1/PGH2 增量路径、保留峰值、4,096-point 边界、原最终取消和不一致拒绝。选定三镜像分开实际发射及源码/执行核验，原默认、认证、完整证明、累计工作、原取消及提交仍由原所有者控制。当前独立图已实际通过25个选定测试，最终 a148 合体以实际全图测试/报告为准。
+
+
+原 lifetime 预算和 composition 的现行读取器在真实完整源码上先后拒绝旧 public_v3 源绑定及旧 Cargo.lock 绑定，保留这些真实失败。随后版本化现行 root correspondence，按准确历史 822b9734 原 Node Cargo.toml 与原 Git 锁文件、当前真实 Cargo 源的两处变化更新46路径根登记（其余44路径原样），合成实际66路径联合观察，不改原 V2/V3 历史算术、原根登记及原测试断言；原 root56、现行root7、原budget58、composition65含原61与四项新拒绝控制在独立实际源码上通过，当前报告仍HOLD/null。
+
+W1 现行原观察独立发现旧锁42586B与现行42602B的明确差异，实际只增加 transport 的 sha2 依赖项。保留旧读者、旧映射、旧锁及既有历史原生/形式证据；另用确切新版本绑定当前20路径（19原样、1严格锁变更），原历史14与新现行7测试、原 QROM named/footer24独立执行通过。现行 CLI 和 QROM footer 必须选取实际新观察并拒绝旧报告，原历史工作流与当前所有门禁不放宽。上述版本转移不构成概率安全界、密码学接受、链上激活或旧包退休。
