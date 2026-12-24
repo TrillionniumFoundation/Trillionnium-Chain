@@ -1,0 +1,78 @@
+{
+  "alpha": "1/160",
+  "comparisons": [
+    {
+      "exact_mean_ppm_fraction": "4501188756250/235396161",
+      "hoeffding_blocks": 1634,
+      "hoeffding_groups_at_constant_mean": 27763,
+      "losses": 7,
+      "mean_ppm_fraction": "19121",
+      "minimum_gain_ppm": 0,
+      "mixture_blocks_within_individual_cap": 27,
+      "observed_groups": 17,
+      "reference": "parent",
+      "stratum": "gain",
+      "ties": 3,
+      "wins": 7
+    },
+    {
+      "exact_mean_ppm_fraction": "25601862500/4441437",
+      "hoeffding_blocks": 17975,
+      "hoeffding_groups_at_constant_mean": 305559,
+      "losses": 4,
+      "mean_ppm_fraction": "97981/17",
+      "minimum_gain_ppm": 0,
+      "mixture_blocks_within_individual_cap": 83,
+      "observed_groups": 17,
+      "reference": "reference",
+      "stratum": "gain",
+      "ties": 8,
+      "wins": 5
+    },
+    {
+      "exact_mean_ppm_fraction": "5778249892301148125/140359399895286",
+      "hoeffding_blocks": 33,
+      "hoeffding_groups_at_constant_mean": 1222,
+      "losses": 6,
+      "mean_ppm_fraction": "782166/19",
+      "minimum_gain_ppm": -50000,
+      "mixture_blocks_within_individual_cap": 3,
+      "observed_groups": 38,
+      "reference": "parent",
+      "stratum": "retain",
+      "ties": 5,
+      "wins": 27
+    },
+    {
+      "exact_mean_ppm_fraction": "2506044326483506876250/79092521840993661",
+      "hoeffding_blocks": 41,
+      "hoeffding_groups_at_constant_mean": 1522,
+      "losses": 5,
+      "mean_ppm_fraction": "31684",
+      "minimum_gain_ppm": -50000,
+      "mixture_blocks_within_individual_cap": 3,
+      "observed_groups": 38,
+      "reference": "reference",
+      "stratum": "retain",
+      "ties": 6,
+      "wins": 27
+    }
+  ],
+  "group_capacity_before_challenge": 65481,
+  "groups_reported": 55,
+  "joint_hoeffding": {
+    "same_multiplier": 17975,
+    "same_multiplier_groups": 988625,
+    "separate_stratum_groups": 307133
+  },
+  "joint_mixture": {
+    "same_multiplier": 83,
+    "same_multiplier_groups": 4565,
+    "separate_stratum_groups": 1525
+  },
+  "known_sources": 109,
+  "new_groups_observed": 0,
+  "schema": "chain.cell-panel-sensitivity.v1",
+  "scope": "descriptive arithmetic only; no independent evidence or gate decision",
+  "source_panel": "06c71ef75ca75dd7593a7263d5c3db45caa6656e292266ab6dffaed77cbe8128"
+}
