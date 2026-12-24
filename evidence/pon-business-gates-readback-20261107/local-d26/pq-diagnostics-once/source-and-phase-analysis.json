@@ -63,12 +63,12 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/native-d26/pq-diagnostics-once/records/npq6-exact-replay.log",
+        "/redacted/host-path-00008486",
         "--test",
         "store::pq_rollback_witness::combined_tests::guarded_npq6_valid_submit_exact_replay_and_independent_process_restart"
       ],
       "exit_code": 0,
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/native-d26/pq-diagnostics-once/npq6-exact-replay-required-check.json",
+      "path": "/redacted/host-path-00008480",
       "sha256": "92773ce955cfb6481a7628a12ca7a3ffa1bdaf3a9f389122a013fb3b4aaac918",
       "result": {
         "executed_tests": 1,
@@ -81,12 +81,12 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/native-d26/pq-diagnostics-once/records/cached-permission-head.log",
+        "/redacted/host-path-00008484",
         "--test",
         "store::pq_rollback_witness::tests::cached_permission_is_rechecked_after_actual_native_tcp_success"
       ],
       "exit_code": 0,
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/native-d26/pq-diagnostics-once/cached-permission-head-required-check.json",
+      "path": "/redacted/host-path-00008477",
       "sha256": "f5bda248568fc62f2f848b7959bafac1cb1ebd7876e104c087e5fff964a19e54",
       "result": {
         "executed_tests": 1,
@@ -103,7 +103,7 @@
       "original_full_result": "FAILED",
       "fresh_exact_command_status": "command_succeeded",
       "fresh_exact_exit_code": 0,
-      "raw_log": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/native-d26/pq-diagnostics-once/records/npq6-exact-replay.log",
+      "raw_log": "/redacted/host-path-00008486",
       "raw_log_sha256": "1ee48131a2a0701bffd4fa6cd9330b8ef91faf5ad7cd66d7ec02dac4b4c63f09",
       "command_receipt_sha256": "9e51ebe4fc0f384ef2253705855adb92c968e23e80ce13bfda52533e858c76ee",
       "test_summaries": [
@@ -401,7 +401,7 @@
       "original_full_result": "FAILED",
       "fresh_exact_command_status": "command_succeeded",
       "fresh_exact_exit_code": 0,
-      "raw_log": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/native-d26/pq-diagnostics-once/records/cached-permission-head.log",
+      "raw_log": "/redacted/host-path-00008484",
       "raw_log_sha256": "9f074f9bed10756b710e0eeabde05b4dc797776aa2c2cb4e7beaac405c4e9d92",
       "command_receipt_sha256": "8ee8464041ad6c512ba78029e1cfeb388f5073ee7f61e8ed30576f421a04c557",
       "test_summaries": [

@@ -5,7 +5,7 @@
   "diagnostic_failure_is_ci_or_native_test_failure": false,
   "native_download_sidecar_provenance": {
     "bytes": 690,
-    "path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/recovered-native-download-verification.json",
+    "path": "/redacted/host-path-00015174",
     "provenance": "Restored from the original complete concurrentNativeLocalVerified structured result retained in functions store using the original json.dump(sort_keys=True, indent=2) plus newline serializer. Readback matched. No independently retained original file SHA was available; this SHA is the recovered readback hash. No verification or test was rerun.",
     "sha256": "8dd693129ffad12ec740f7dc747159202f7f0a8028922cf09d3952ddf261bbad"
   },
@@ -90,21 +90,21 @@
       "origin": "original desktop file; copied without rewriting",
       "path": "ci/concurrent-ci-acc2ec24-v1.tar.gz",
       "sha256": "07e037a308804890aa4f8f6fbe2b3e04da7b8ed68600e79bfc0ade8f79f932c2",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/concurrent-ci-acc2ec24-20261107-v1.tar.gz"
+      "source_path": "/redacted/host-path-00015059"
     },
     {
       "bytes": 348,
       "origin": "original desktop file; copied without rewriting",
       "path": "ci/archive-origin.json",
       "sha256": "71b6d27184112cc3062a7650dede3f08e417b1d4777d80aedcf95093ebdab63f",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/concurrent-ci-acc2ec24-20261107-v1.archive.json"
+      "source_path": "/redacted/host-path-00015058"
     },
     {
       "bytes": 2087,
       "origin": "original desktop file; copied without rewriting",
       "path": "ci/summary.json",
       "sha256": "55f8586503e2c94148d51fa3879abd31a50eb9730fb832a2fd4d6c71f962d6ab",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/concurrent-ci-acc2ec24-20261107-v1/summary.json"
+      "source_path": "/redacted/host-path-00015060"
     },
     {
       "bytes": 2846,
@@ -117,1085 +117,1085 @@
       "origin": "original desktop file; copied without rewriting",
       "path": "native/concurrent-native-acc2-evidence.tar.gz",
       "sha256": "6fffb1e9538bd2a8fd0809488018694c1bd9b65225a8ac359dcdaa0d0888053b",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/concurrent-native-acc2-evidence.tar.gz"
+      "source_path": "/redacted/host-path-00015062"
     },
     {
       "bytes": 713,
       "origin": "original desktop file; copied without rewriting",
       "path": "native/archive-origin.json",
       "sha256": "c7151c27240a08acf07f67d759f5d0684b47e097031ad5582f99d1b40e793661",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/concurrent-native-acc2-evidence.json"
+      "source_path": "/redacted/host-path-00015061"
     },
     {
       "bytes": 44978,
       "origin": "original desktop file; copied without rewriting",
       "path": "native/retained-validation.json",
       "sha256": "b2d7bab3521f90645be5015f9fe6c291878760c884ed07feed30e1b8f5a2b941",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/concurrent-native-acc2/retained-validation.json"
+      "source_path": "/redacted/host-path-00015067"
     },
     {
       "bytes": 7607,
       "origin": "original desktop file; copied without rewriting",
       "path": "native/a4-a5-byte-continuity.json",
       "sha256": "74c46c242135c24e6207a137989ebb3a6064e791964dfab9600632351c01b826",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/concurrent-native-acc2/a4-a5-byte-continuity.json"
+      "source_path": "/redacted/host-path-00015063"
     },
     {
       "bytes": 690,
       "origin": "Restored from the original complete concurrentNativeLocalVerified structured result retained in functions store using the original json.dump(sort_keys=True, indent=2) plus newline serializer. Readback matched. No independently retained original file SHA was available; this SHA is the recovered readback hash. No verification or test was rerun.",
       "path": "native/download-verification.json",
       "sha256": "8dd693129ffad12ec740f7dc747159202f7f0a8028922cf09d3952ddf261bbad",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/recovered-native-download-verification.json"
+      "source_path": "/redacted/host-path-00015174"
     },
     {
       "bytes": 0,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/fetch-current.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/fetch-current.stderr"
+      "source_path": "/redacted/host-path-00015199"
     },
     {
       "bytes": 0,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/fetch-current.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/fetch-current.stdout"
+      "source_path": "/redacted/host-path-00015200"
     },
     {
       "bytes": 0,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/fetched-current.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/fetched-current.stderr"
+      "source_path": "/redacted/host-path-00015201"
     },
     {
       "bytes": 41,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/fetched-current.stdout",
       "sha256": "442e3da5001f510272e3183ef93497112d1fb2183a880c79bf232ef4d0043c09",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/fetched-current.stdout"
+      "source_path": "/redacted/host-path-00015202"
     },
     {
       "bytes": 0,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/github-after.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/github-after.stderr"
+      "source_path": "/redacted/host-path-00015203"
     },
     {
       "bytes": 41,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/github-after.stdout",
       "sha256": "751f39db77ac6517a8352a8fdc57bc87eb7712e5bedecacad9adf0554c3a9479",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/github-after.stdout"
+      "source_path": "/redacted/host-path-00015204"
     },
     {
       "bytes": 0,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/github-before.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/github-before.stderr"
+      "source_path": "/redacted/host-path-00015205"
     },
     {
       "bytes": 41,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/github-before.stdout",
       "sha256": "442e3da5001f510272e3183ef93497112d1fb2183a880c79bf232ef4d0043c09",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/github-before.stdout"
+      "source_path": "/redacted/host-path-00015206"
     },
     {
       "bytes": 0,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/github-commit-tree.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/github-commit-tree.stderr"
+      "source_path": "/redacted/host-path-00015207"
     },
     {
       "bytes": 41,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/github-commit-tree.stdout",
       "sha256": "30d33c3b45ca4a75b02d7b4db7d8e5eedd5a3ac6b4eafb0b6bdcf9ff1d4a2d4f",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/github-commit-tree.stdout"
+      "source_path": "/redacted/host-path-00015208"
     },
     {
       "bytes": 0,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/head.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/head.stderr"
+      "source_path": "/redacted/host-path-00015209"
     },
     {
       "bytes": 41,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/head.stdout",
       "sha256": "751f39db77ac6517a8352a8fdc57bc87eb7712e5bedecacad9adf0554c3a9479",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/head.stdout"
+      "source_path": "/redacted/host-path-00015210"
     },
     {
       "bytes": 0,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/preserve-current-ancestry.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/preserve-current-ancestry.stderr"
+      "source_path": "/redacted/host-path-00015211"
     },
     {
       "bytes": 0,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/preserve-current-ancestry.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/preserve-current-ancestry.stdout"
+      "source_path": "/redacted/host-path-00015212"
     },
     {
       "bytes": 0,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/principal.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/principal.stderr"
+      "source_path": "/redacted/host-path-00015213"
     },
     {
       "bytes": 10,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/principal.stdout",
       "sha256": "fb88b106e2b46b960c918f6e5607cb876d7978fb7bfe11eb0f401e44e8971981",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/principal.stdout"
+      "source_path": "/redacted/host-path-00015214"
     },
     {
       "bytes": 0,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/push-permission.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/push-permission.stderr"
+      "source_path": "/redacted/host-path-00015215"
     },
     {
       "bytes": 5,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/push-permission.stdout",
       "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/push-permission.stdout"
+      "source_path": "/redacted/host-path-00015216"
     },
     {
       "bytes": 283,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/push.stderr",
       "sha256": "71f274589625532fedb1ac4cc3b0c9ffa6429c4691e8a111935b4ff44b691ac1",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/push.stderr"
+      "source_path": "/redacted/host-path-00015217"
     },
     {
       "bytes": 188,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/push.stdout",
       "sha256": "cfed48ba2986043ac8bd1261337d793bc01769ae9e8de1a8729eb40521ea0e99",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/push.stdout"
+      "source_path": "/redacted/host-path-00015218"
     },
     {
       "bytes": 614,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/receipt.json",
       "sha256": "a808972b60caf49babb5cb6d92f5d8c7fcac6be92b0cc00572e19483472ff442",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/receipt.json"
+      "source_path": "/redacted/host-path-00015219"
     },
     {
       "bytes": 0,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/status.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/status.stderr"
+      "source_path": "/redacted/host-path-00015220"
     },
     {
       "bytes": 0,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/status.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/status.stdout"
+      "source_path": "/redacted/host-path-00015221"
     },
     {
       "bytes": 3027,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/steps.json",
       "sha256": "e5209a147f8875bfe95543fccca6c76d001cb41a2c413d3a11d785252770ea6b",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/steps.json"
+      "source_path": "/redacted/host-path-00015222"
     },
     {
       "bytes": 0,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/tree.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/tree.stderr"
+      "source_path": "/redacted/host-path-00015223"
     },
     {
       "bytes": 41,
       "origin": "original desktop file; copied without rewriting",
       "path": "publication/tree.stdout",
       "sha256": "30d33c3b45ca4a75b02d7b4db7d8e5eedd5a3ac6b4eafb0b6bdcf9ff1d4a2d4f",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/publication-public-acc2/tree.stdout"
+      "source_path": "/redacted/host-path-00015224"
     },
     {
       "bytes": 41,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/head-before.stdout",
       "sha256": "751f39db77ac6517a8352a8fdc57bc87eb7712e5bedecacad9adf0554c3a9479",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/head-before.stdout"
+      "source_path": "/redacted/host-path-00015087"
     },
     {
       "bytes": 0,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/head-before.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/head-before.stderr"
+      "source_path": "/redacted/host-path-00015086"
     },
     {
       "bytes": 41,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/tree-before.stdout",
       "sha256": "30d33c3b45ca4a75b02d7b4db7d8e5eedd5a3ac6b4eafb0b6bdcf9ff1d4a2d4f",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/tree-before.stdout"
+      "source_path": "/redacted/host-path-00015102"
     },
     {
       "bytes": 0,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/tree-before.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/tree-before.stderr"
+      "source_path": "/redacted/host-path-00015101"
     },
     {
       "bytes": 0,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/status-before.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/status-before.stdout"
+      "source_path": "/redacted/host-path-00015098"
     },
     {
       "bytes": 0,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/status-before.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/status-before.stderr"
+      "source_path": "/redacted/host-path-00015097"
     },
     {
       "bytes": 133,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/source-audit-preflight.stdout",
       "sha256": "a47133fd7030ccda88d70f7e8f0c9df1ffb0fc5fd3257ed034439bbe6fc6e2e0",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/source-audit-preflight.stdout"
+      "source_path": "/redacted/host-path-00015094"
     },
     {
       "bytes": 0,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/source-audit-preflight.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/source-audit-preflight.stderr"
+      "source_path": "/redacted/host-path-00015093"
     },
     {
       "bytes": 0,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/select-development-branch.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/select-development-branch.stdout"
+      "source_path": "/redacted/host-path-00015092"
     },
     {
       "bytes": 69,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/select-development-branch.stderr",
       "sha256": "79825c8aa439238549f35be21678fc4e6375b45eb092e58e18cbc42cd59e3791",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/select-development-branch.stderr"
+      "source_path": "/redacted/host-path-00015091"
     },
     {
       "bytes": 172,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/source-preflight.stdout",
       "sha256": "f33bf3e12c8c76cb7acadce527d9c7f4af3741ce54dce174fd0762043d13554b",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/source-preflight.stdout"
+      "source_path": "/redacted/host-path-00015096"
     },
     {
       "bytes": 0,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/source-preflight.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/source-preflight.stderr"
+      "source_path": "/redacted/host-path-00015095"
     },
     {
       "bytes": 1512148,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/target-tree.stdout",
       "sha256": "7e73732ed82c9bbf62b790813b64ffdc48b57cd65a8dcf10c92e4aab7a10973f",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/target-tree.stdout"
+      "source_path": "/redacted/host-path-00015100"
     },
     {
       "bytes": 0,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/target-tree.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/target-tree.stderr"
+      "source_path": "/redacted/host-path-00015099"
     },
     {
       "bytes": 423,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/fresh-acc2-source-before.stdout",
       "sha256": "5520bc48e666bce6c9693a12d10886ce19261961a47cbdb12429f2340ff618d2",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/fresh-acc2-source-before.stdout"
+      "source_path": "/redacted/host-path-00015085"
     },
     {
       "bytes": 0,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/fresh-acc2-source-before.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/fresh-acc2-source-before.stderr"
+      "source_path": "/redacted/host-path-00015084"
     },
     {
       "bytes": 307,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/fresh-acc2-repository-links.stdout",
       "sha256": "9c4820b92ca684ede6fc43a8d8f799d5c963a5481cdad6c51a878e1af61e2bb2",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/fresh-acc2-repository-links.stdout"
+      "source_path": "/redacted/host-path-00015081"
     },
     {
       "bytes": 0,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/fresh-acc2-repository-links.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/fresh-acc2-repository-links.stderr"
+      "source_path": "/redacted/host-path-00015080"
     },
     {
       "bytes": 180,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/fresh-acc2-ci-contract.stdout",
       "sha256": "1811739ab56176be2d74cfd1b12a86ba05919a96769d5479faca6db12f37dd54",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/fresh-acc2-ci-contract.stdout"
+      "source_path": "/redacted/host-path-00015079"
     },
     {
       "bytes": 0,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/fresh-acc2-ci-contract.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/fresh-acc2-ci-contract.stderr"
+      "source_path": "/redacted/host-path-00015078"
     },
     {
       "bytes": 423,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/fresh-acc2-source-after.stdout",
       "sha256": "5520bc48e666bce6c9693a12d10886ce19261961a47cbdb12429f2340ff618d2",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/fresh-acc2-source-after.stdout"
+      "source_path": "/redacted/host-path-00015083"
     },
     {
       "bytes": 0,
       "origin": "new desktop recovery observation; not an original lost root-local log",
       "path": "fresh-checks/fresh-acc2-source-after.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/fresh-acc2-source-after.stderr"
+      "source_path": "/redacted/host-path-00015082"
     },
     {
       "bytes": 3435,
       "origin": "new desktop recovery command ledger",
       "path": "fresh-checks/steps.json",
       "sha256": "d5b3f51a16e79c37ff4a0f1596f3207e4c7c537fe26d1294dd9b1ad5ee47ce01",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/prepare-steps.json"
+      "source_path": "/redacted/host-path-00015090"
     },
     {
       "bytes": 2058,
       "origin": "new complete-checkout recovery result",
       "path": "fresh-checks/result.json",
       "sha256": "00825ce3372345184bba7a0e2e52bad60f9be23a5878cd58d35b0963745bd4a7",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/prepare-result.json"
+      "source_path": "/redacted/host-path-00015089"
     },
     {
       "bytes": 3404177,
       "origin": "new complete-checkout raw SHA256 and Git blob identity verification for all 11070 entries",
       "path": "fresh-checks/materialized-raw-source.json",
       "sha256": "c28c641ee3fa50434b3574d946d2de8570e7c4a3992d10f96851ede4e0bc5ee5",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/materialized-raw-source.json"
+      "source_path": "/redacted/host-path-00015088"
     },
     {
       "bytes": 17122,
       "origin": "new cache coverage before checkout; actual raw identities verified after materialization",
       "path": "fresh-checks/cache-availability-before-checkout.json",
       "sha256": "05fda00c3666cbe6e55fc5b6da17710acea34548b0252f7e7c7ced5c566d5035",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-complete-v3/cache-availability-before-checkout.json"
+      "source_path": "/redacted/host-path-00015077"
     },
     {
       "bytes": 258566,
       "origin": "independent original read-only cache audit with actual per-blob SHA1 and SHA256 verification",
       "path": "recovery-diagnostics/cache-object-audit.json",
       "sha256": "64b0dce9a2cc370220150a7c1e14c73a9369caea925f1b8ce65f95d064e98f88",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cache-object-audit.json"
+      "source_path": "/redacted/host-path-00015075"
     },
     {
       "bytes": 1051,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/cache-v2-launch.json",
       "sha256": "99eb33a0dd81ecdfb45b9c8a857908ca14dc308985412b6ad937b0f53e7ae9d1",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/cache-v2-launch.json"
+      "source_path": "/redacted/host-path-00015175"
     },
     {
       "bytes": 2507,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/cache-v2-output.json",
       "sha256": "8a000702190ccce7d906d3188ca72ff48d5c042bf9ecbcff022946543ac906e0",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/cache-v2-output.json"
+      "source_path": "/redacted/host-path-00015176"
     },
     {
       "bytes": 731,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/cache-v2-status.json",
       "sha256": "15f440d6b0b9794b9d813ff7de14f81c563e50ed41f8eb7e5416d57fae68c74b",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/cache-v2-status.json"
+      "source_path": "/redacted/host-path-00015177"
     },
     {
       "bytes": 1051,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/cache-v3-launch.json",
       "sha256": "a3243cf2ead2138583914218eaf2cfa95906abda96f65a4e5c862a3ee2c97d76",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/cache-v3-launch.json"
+      "source_path": "/redacted/host-path-00015178"
     },
     {
       "bytes": 2534,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/cache-v3-output.json",
       "sha256": "50fab79f76436c8121fb676460f4ab05cd66d12578a4622ad7c271ae33ee7b8b",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/cache-v3-output.json"
+      "source_path": "/redacted/host-path-00015179"
     },
     {
       "bytes": 731,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/cache-v3-status.json",
       "sha256": "90bce8ccf9da02dd2d65902fcd5788dd68aa327b91f438904288bb15652b4c8c",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/cache-v3-status.json"
+      "source_path": "/redacted/host-path-00015180"
     },
     {
       "bytes": 1053,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/complete-v3-launch.json",
       "sha256": "84b0f51700f12111a7189dd6dd1a8017fe17ac69a7368388b9c921c6df34fb56",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/complete-v3-launch.json"
+      "source_path": "/redacted/host-path-00015181"
     },
     {
       "bytes": 6177,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/complete-v3-output.json",
       "sha256": "5df77502f30e37c8d7a5b41f077201b6346575bbef03df9e0cfeac2ae7a0e701",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/complete-v3-output.json"
+      "source_path": "/redacted/host-path-00015182"
     },
     {
       "bytes": 732,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/complete-v3-status.json",
       "sha256": "bf026946231deeacd3e107524bc351bbf9311f7d650f591d359ad819ed01f530",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/complete-v3-status.json"
+      "source_path": "/redacted/host-path-00015183"
     },
     {
       "bytes": 2166,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/final-pack-metadata.json",
       "sha256": "da85a0768a4c8314ee5f7d490b2016d5b0ee96f74747851fc5295f7f290f7d14",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/final-pack-metadata.json"
+      "source_path": "/redacted/host-path-00015184"
     },
     {
       "bytes": 6637,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/network-launch.json",
       "sha256": "af81cb4581e57a81bba44768c78b68d88901f43c76ff6dfc2f054fda8c728746",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/network-launch.json"
+      "source_path": "/redacted/host-path-00015185"
     },
     {
       "bytes": 2533,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/network-output.json",
       "sha256": "d8b385fb5dec4b8a4f4999e460f40bb7863a7470536d98909657917cc26c214c",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/network-output.json"
+      "source_path": "/redacted/host-path-00015186"
     },
     {
       "bytes": 4157,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/network-progress-sample-1.json",
       "sha256": "72396b2c06fca0a3334016672750378ac421e7fb66f46a8e1e652e3093222b5e",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/network-progress-sample-1.json"
+      "source_path": "/redacted/host-path-00015187"
     },
     {
       "bytes": 2228,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/network-progress-sample-2.json",
       "sha256": "cf171d33e894cca6c55ded6979b7170f772551f36e37d01bcc252791dd606ef4",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/network-progress-sample-2.json"
+      "source_path": "/redacted/host-path-00015188"
     },
     {
       "bytes": 731,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/network-status.json",
       "sha256": "5685c3740bd14e6324ff04d1f24c4ac92ae8899e02245df8c21e85f9b2ba7791",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/network-status.json"
+      "source_path": "/redacted/host-path-00015189"
     },
     {
       "bytes": 1652,
       "origin": "original recovery runtime request/status/output record",
       "path": "recovery-runtime/jobs/summary.json",
       "sha256": "a6e40ad8125fb8794bb1c0122c94a45f33aacef669a016105042073b1d8f11f9",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/runtime-observations/summary.json"
+      "source_path": "/redacted/host-path-00015190"
     },
     {
       "bytes": 2247,
       "origin": "original preparation ledger; attempt outcome is recorded separately and is not inferred from prior successful steps",
       "path": "recovery-runtime/network-attempt/steps.json",
       "sha256": "191ca87e94d76a3e0893473dab15424fc5440a10c79b099f77b189a8aca28c53",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/prepare-steps.json"
+      "source_path": "/redacted/host-path-00015173"
     },
     {
       "bytes": 171,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/network-attempt/source-preflight.stdout",
       "sha256": "4c2e049d9efb1684bd43d022763bc0a075662f6c2cda48292d84cf357a92029a",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/source-preflight.stdout"
+      "source_path": "/redacted/host-path-00015194"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/network-attempt/source-preflight.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/source-preflight.stderr"
+      "source_path": "/redacted/host-path-00015193"
     },
     {
       "bytes": 41,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/network-attempt/base-head.stdout",
       "sha256": "751f39db77ac6517a8352a8fdc57bc87eb7712e5bedecacad9adf0554c3a9479",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/base-head.stdout"
+      "source_path": "/redacted/host-path-00015070"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/network-attempt/base-head.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/base-head.stderr"
+      "source_path": "/redacted/host-path-00015069"
     },
     {
       "bytes": 41,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/network-attempt/base-tree.stdout",
       "sha256": "30d33c3b45ca4a75b02d7b4db7d8e5eedd5a3ac6b4eafb0b6bdcf9ff1d4a2d4f",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/base-tree.stdout"
+      "source_path": "/redacted/host-path-00015074"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/network-attempt/base-tree.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/base-tree.stderr"
+      "source_path": "/redacted/host-path-00015073"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/network-attempt/base-status.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/base-status.stdout"
+      "source_path": "/redacted/host-path-00015072"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/network-attempt/base-status.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/base-status.stderr"
+      "source_path": "/redacted/host-path-00015071"
     },
     {
       "bytes": 65,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/network-attempt/origin-url.stdout",
       "sha256": "4381bbe444696febc4724724342b7c204fb1ddac075199545272db3c4a3cb1c7",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/origin-url.stdout"
+      "source_path": "/redacted/host-path-00015172"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/network-attempt/origin-url.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/origin-url.stderr"
+      "source_path": "/redacted/host-path-00015171"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/network-attempt/clone-full-worktree.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/clone-full-worktree.stdout"
+      "source_path": "/redacted/host-path-00015170"
     },
     {
       "bytes": 109,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/network-attempt/clone-full-worktree.stderr",
       "sha256": "44eeddf3771d7f91bbf92223a6b7504a06fe0eda0b9ce9d3bfd5ddba7e0b0026",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/clone-full-worktree.stderr"
+      "source_path": "/redacted/host-path-00015169"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/network-attempt/select-acc2.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/select-acc2.stdout"
+      "source_path": "/redacted/host-path-00015192"
     },
     {
       "bytes": 352,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/network-attempt/select-acc2.stderr",
       "sha256": "acec9d4dc789226250176cb87ee456afd388c6cc815cde03e768a1c86194c483",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/select-acc2.stderr"
+      "source_path": "/redacted/host-path-00015191"
     },
     {
       "bytes": 4649,
       "origin": "original preparation ledger; attempt outcome is recorded separately and is not inferred from prior successful steps",
       "path": "recovery-runtime/cache-v2-attempt/steps.json",
       "sha256": "d53812388571fc9a4e4ed27ab44e34df6f407eeb62b8b90afd50bfe74940d1d7",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/prepare-steps.json"
+      "source_path": "/redacted/host-path-00015162"
     },
     {
       "bytes": 171,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/source-preflight.stdout",
       "sha256": "4c2e049d9efb1684bd43d022763bc0a075662f6c2cda48292d84cf357a92029a",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/source-preflight.stdout"
+      "source_path": "/redacted/host-path-00015166"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/source-preflight.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/source-preflight.stderr"
+      "source_path": "/redacted/host-path-00015165"
     },
     {
       "bytes": 41,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/base-head.stdout",
       "sha256": "751f39db77ac6517a8352a8fdc57bc87eb7712e5bedecacad9adf0554c3a9479",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/base-head.stdout"
+      "source_path": "/redacted/host-path-00015137"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/base-head.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/base-head.stderr"
+      "source_path": "/redacted/host-path-00015136"
     },
     {
       "bytes": 41,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/base-tree.stdout",
       "sha256": "30d33c3b45ca4a75b02d7b4db7d8e5eedd5a3ac6b4eafb0b6bdcf9ff1d4a2d4f",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/base-tree.stdout"
+      "source_path": "/redacted/host-path-00015141"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/base-tree.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/base-tree.stderr"
+      "source_path": "/redacted/host-path-00015140"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/base-status.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/base-status.stdout"
+      "source_path": "/redacted/host-path-00015139"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/base-status.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/base-status.stderr"
+      "source_path": "/redacted/host-path-00015138"
     },
     {
       "bytes": 65,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/cache-origin-0.stdout",
       "sha256": "4381bbe444696febc4724724342b7c204fb1ddac075199545272db3c4a3cb1c7",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/cache-origin-0.stdout"
+      "source_path": "/redacted/host-path-00015149"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/cache-origin-0.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/cache-origin-0.stderr"
+      "source_path": "/redacted/host-path-00015148"
     },
     {
       "bytes": 13,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/cache-object-dir-0.stdout",
       "sha256": "d47773290b580aae76650999a1e916227528f0075499b9dac795e6fe8b119532",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/cache-object-dir-0.stdout"
+      "source_path": "/redacted/host-path-00015145"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/cache-object-dir-0.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/cache-object-dir-0.stderr"
+      "source_path": "/redacted/host-path-00015144"
     },
     {
       "bytes": 65,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/cache-origin-1.stdout",
       "sha256": "4381bbe444696febc4724724342b7c204fb1ddac075199545272db3c4a3cb1c7",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/cache-origin-1.stdout"
+      "source_path": "/redacted/host-path-00015151"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/cache-origin-1.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/cache-origin-1.stderr"
+      "source_path": "/redacted/host-path-00015150"
     },
     {
       "bytes": 13,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/cache-object-dir-1.stdout",
       "sha256": "d47773290b580aae76650999a1e916227528f0075499b9dac795e6fe8b119532",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/cache-object-dir-1.stdout"
+      "source_path": "/redacted/host-path-00015147"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/cache-object-dir-1.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/cache-object-dir-1.stderr"
+      "source_path": "/redacted/host-path-00015146"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/clone-cached-worktree.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/clone-cached-worktree.stdout"
+      "source_path": "/redacted/host-path-00015161"
     },
     {
       "bytes": 115,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/clone-cached-worktree.stderr",
       "sha256": "e98f4f3158605f062be490e145c5c39deb3064e516f9c0bc9aba7110d58256b6",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/clone-cached-worktree.stderr"
+      "source_path": "/redacted/host-path-00015160"
     },
     {
       "bytes": 1512148,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/target-tree.stdout",
       "sha256": "7e73732ed82c9bbf62b790813b64ffdc48b57cd65a8dcf10c92e4aab7a10973f",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/target-tree.stdout"
+      "source_path": "/redacted/host-path-00015168"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/target-tree.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/target-tree.stderr"
+      "source_path": "/redacted/host-path-00015167"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/select-acc2.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/select-acc2.stdout"
+      "source_path": "/redacted/host-path-00015164"
     },
     {
       "bytes": 119,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/select-acc2.stderr",
       "sha256": "bed392b6a35ba8acb2cdc9b14a66aba8282f799a93758521ea817a299fc2b193",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/select-acc2.stderr"
+      "source_path": "/redacted/host-path-00015163"
     },
     {
       "bytes": 41,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/checkout-head.stdout",
       "sha256": "751f39db77ac6517a8352a8fdc57bc87eb7712e5bedecacad9adf0554c3a9479",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/checkout-head.stdout"
+      "source_path": "/redacted/host-path-00015153"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/checkout-head.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/checkout-head.stderr"
+      "source_path": "/redacted/host-path-00015152"
     },
     {
       "bytes": 41,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/checkout-tree.stdout",
       "sha256": "30d33c3b45ca4a75b02d7b4db7d8e5eedd5a3ac6b4eafb0b6bdcf9ff1d4a2d4f",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/checkout-tree.stdout"
+      "source_path": "/redacted/host-path-00015159"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/checkout-tree.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/checkout-tree.stderr"
+      "source_path": "/redacted/host-path-00015158"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/checkout-status.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/checkout-status.stdout"
+      "source_path": "/redacted/host-path-00015157"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/checkout-status.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/checkout-status.stderr"
+      "source_path": "/redacted/host-path-00015156"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/checkout-preflight.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/checkout-preflight.stdout"
+      "source_path": "/redacted/host-path-00015155"
     },
     {
       "bytes": 59,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v2-attempt/checkout-preflight.stderr",
       "sha256": "1e85d4622435cd769c79fc3bdd3ac3cef3c643c135889988e8479a1ffc4e893e",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/checkout-preflight.stderr"
+      "source_path": "/redacted/host-path-00015154"
     },
     {
       "bytes": 70710,
       "origin": "original recovery cache inspection",
       "path": "recovery-runtime/cache-v2-attempt/cache-availability-before-checkout.json",
       "sha256": "e880fd85f6266c57112f304b801336a3bf5fd1ab9c12a9f3c6fff2fa7fc10823",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/cache-availability-before-checkout.json"
+      "source_path": "/redacted/host-path-00015142"
     },
     {
       "bytes": 80,
       "origin": "original recovery cache inspection",
       "path": "recovery-runtime/cache-v2-attempt/cache-coverage.stderr",
       "sha256": "e9c1e943ba36926d8826ec0e39b9c3ed51ed7e2e7378647493a6f81ccb4c7e01",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare/cache-coverage.stderr"
+      "source_path": "/redacted/host-path-00015143"
     },
     {
       "bytes": 4669,
       "origin": "original preparation ledger; attempt outcome is recorded separately and is not inferred from prior successful steps",
       "path": "recovery-runtime/cache-v3-attempt/steps.json",
       "sha256": "8db7a36664ab19f95de0ca0e1f0d4edbd1862794829dc0c4f3bb201154478f67",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/prepare-steps.json"
+      "source_path": "/redacted/host-path-00015129"
     },
     {
       "bytes": 171,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/source-preflight.stdout",
       "sha256": "4c2e049d9efb1684bd43d022763bc0a075662f6c2cda48292d84cf357a92029a",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/source-preflight.stdout"
+      "source_path": "/redacted/host-path-00015133"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/source-preflight.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/source-preflight.stderr"
+      "source_path": "/redacted/host-path-00015132"
     },
     {
       "bytes": 41,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/base-head.stdout",
       "sha256": "751f39db77ac6517a8352a8fdc57bc87eb7712e5bedecacad9adf0554c3a9479",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/base-head.stdout"
+      "source_path": "/redacted/host-path-00015104"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/base-head.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/base-head.stderr"
+      "source_path": "/redacted/host-path-00015103"
     },
     {
       "bytes": 41,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/base-tree.stdout",
       "sha256": "30d33c3b45ca4a75b02d7b4db7d8e5eedd5a3ac6b4eafb0b6bdcf9ff1d4a2d4f",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/base-tree.stdout"
+      "source_path": "/redacted/host-path-00015108"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/base-tree.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/base-tree.stderr"
+      "source_path": "/redacted/host-path-00015107"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/base-status.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/base-status.stdout"
+      "source_path": "/redacted/host-path-00015106"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/base-status.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/base-status.stderr"
+      "source_path": "/redacted/host-path-00015105"
     },
     {
       "bytes": 65,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/cache-origin-0.stdout",
       "sha256": "4381bbe444696febc4724724342b7c204fb1ddac075199545272db3c4a3cb1c7",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/cache-origin-0.stdout"
+      "source_path": "/redacted/host-path-00015116"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/cache-origin-0.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/cache-origin-0.stderr"
+      "source_path": "/redacted/host-path-00015115"
     },
     {
       "bytes": 13,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/cache-object-dir-0.stdout",
       "sha256": "d47773290b580aae76650999a1e916227528f0075499b9dac795e6fe8b119532",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/cache-object-dir-0.stdout"
+      "source_path": "/redacted/host-path-00015112"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/cache-object-dir-0.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/cache-object-dir-0.stderr"
+      "source_path": "/redacted/host-path-00015111"
     },
     {
       "bytes": 65,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/cache-origin-1.stdout",
       "sha256": "4381bbe444696febc4724724342b7c204fb1ddac075199545272db3c4a3cb1c7",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/cache-origin-1.stdout"
+      "source_path": "/redacted/host-path-00015118"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/cache-origin-1.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/cache-origin-1.stderr"
+      "source_path": "/redacted/host-path-00015117"
     },
     {
       "bytes": 13,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/cache-object-dir-1.stdout",
       "sha256": "d47773290b580aae76650999a1e916227528f0075499b9dac795e6fe8b119532",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/cache-object-dir-1.stdout"
+      "source_path": "/redacted/host-path-00015114"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/cache-object-dir-1.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/cache-object-dir-1.stderr"
+      "source_path": "/redacted/host-path-00015113"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/clone-cached-worktree.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/clone-cached-worktree.stdout"
+      "source_path": "/redacted/host-path-00015128"
     },
     {
       "bytes": 115,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/clone-cached-worktree.stderr",
       "sha256": "9df0154621b8816c8c0c2a31927dfcfd34103002be43d9017f320e14f6febeef",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/clone-cached-worktree.stderr"
+      "source_path": "/redacted/host-path-00015127"
     },
     {
       "bytes": 1512148,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/target-tree.stdout",
       "sha256": "7e73732ed82c9bbf62b790813b64ffdc48b57cd65a8dcf10c92e4aab7a10973f",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/target-tree.stdout"
+      "source_path": "/redacted/host-path-00015135"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/target-tree.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/target-tree.stderr"
+      "source_path": "/redacted/host-path-00015134"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/select-acc2.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/select-acc2.stdout"
+      "source_path": "/redacted/host-path-00015131"
     },
     {
       "bytes": 119,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/select-acc2.stderr",
       "sha256": "bed392b6a35ba8acb2cdc9b14a66aba8282f799a93758521ea817a299fc2b193",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/select-acc2.stderr"
+      "source_path": "/redacted/host-path-00015130"
     },
     {
       "bytes": 41,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/checkout-head.stdout",
       "sha256": "751f39db77ac6517a8352a8fdc57bc87eb7712e5bedecacad9adf0554c3a9479",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/checkout-head.stdout"
+      "source_path": "/redacted/host-path-00015120"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/checkout-head.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/checkout-head.stderr"
+      "source_path": "/redacted/host-path-00015119"
     },
     {
       "bytes": 41,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/checkout-tree.stdout",
       "sha256": "30d33c3b45ca4a75b02d7b4db7d8e5eedd5a3ac6b4eafb0b6bdcf9ff1d4a2d4f",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/checkout-tree.stdout"
+      "source_path": "/redacted/host-path-00015126"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/checkout-tree.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/checkout-tree.stderr"
+      "source_path": "/redacted/host-path-00015125"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/checkout-status.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/checkout-status.stdout"
+      "source_path": "/redacted/host-path-00015124"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/checkout-status.stderr",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/checkout-status.stderr"
+      "source_path": "/redacted/host-path-00015123"
     },
     {
       "bytes": 0,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/checkout-preflight.stdout",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/checkout-preflight.stdout"
+      "source_path": "/redacted/host-path-00015122"
     },
     {
       "bytes": 59,
       "origin": "original recovery preparation stdout/stderr, including refusals and failures",
       "path": "recovery-runtime/cache-v3-attempt/checkout-preflight.stderr",
       "sha256": "1e85d4622435cd769c79fc3bdd3ac3cef3c643c135889988e8479a1ffc4e893e",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/checkout-preflight.stderr"
+      "source_path": "/redacted/host-path-00015121"
     },
     {
       "bytes": 17122,
       "origin": "original recovery cache inspection",
       "path": "recovery-runtime/cache-v3-attempt/cache-availability-before-checkout.json",
       "sha256": "05fda00c3666cbe6e55fc5b6da17710acea34548b0252f7e7c7ced5c566d5035",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/cache-availability-before-checkout.json"
+      "source_path": "/redacted/host-path-00015109"
     },
     {
       "bytes": 80,
       "origin": "original recovery cache inspection",
       "path": "recovery-runtime/cache-v3-attempt/cache-coverage.stderr",
       "sha256": "e9c1e943ba36926d8826ec0e39b9c3ed51ed7e2e7378647493a6f81ccb4c7e01",
-      "source_path": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/evidence-recovery-control-20261107-v1/cached-prepare-v3/cache-coverage.stderr"
+      "source_path": "/redacted/host-path-00015110"
     }
   ],
   "runtime_attempt_records": "recovery-runtime/",

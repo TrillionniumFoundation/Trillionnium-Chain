@@ -12,7 +12,7 @@ test_zero_full_round_has_no_adoption_or_reward (__main__.ClosedRoundTests.test_z
 FAIL: test_ordinary_native_cli_uses_successor_and_reopens_only_its_namespace (__main__.ClosedRoundTests.test_ordinary_native_cli_uses_successor_and_reopens_only_its_namespace)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/Documents/chain-pr204-continuation-20260929-w2v1wt_g/source/formal/pon-nakamoto-v1/test_evaluation_round.py", line 171, in test_ordinary_native_cli_uses_successor_and_reopens_only_its_namespace
+  File "/redacted/host-path-00002628", line 171, in test_ordinary_native_cli_uses_successor_and_reopens_only_its_namespace
     self.assertIn('CONTEXT',result.stderr.decode())
 AssertionError: 'CONTEXT' not found in 'NETWORK\n'
 
