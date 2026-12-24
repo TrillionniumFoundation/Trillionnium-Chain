@@ -2,7 +2,7 @@
   "schema": "root-original-repository-truth-continuation-diagnostics-v1",
   "head": "7d8d4c59fcd01480a12e1c64835b202079091800",
   "tree": "47b283f20c7b2afdb668316c26d098e378b4b849",
-  "source": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+  "source": "/redacted/host-path-00004473",
   "status": "diagnostics-completed",
   "qualification_granted": false,
   "hosted_ci_qualification": false,
@@ -876,17 +876,17 @@
         "scripts/project-preflight.sh",
         "--audit"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 300,
       "exit": 0,
       "elapsed_seconds": 0.064,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/preflight-audit.stdout",
+        "path": "/redacted/host-path-00004217",
         "bytes": 177,
         "sha256": "d6d4973cde8460c44eb7fe51384e8c536d35c410cee075dcd3019551d6bf369f"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/preflight-audit.stderr",
+        "path": "/redacted/host-path-00004216",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -894,7 +894,7 @@
     {
       "label": "source-before",
       "argv": [
-        "/home/qian-qi/chain-final-consolidation-20261114-root/final-python312-env/bin/python",
+        "/redacted/host-path-00004025",
         "-B",
         "scripts/ci/verify_ci_source.py",
         "--kind",
@@ -902,19 +902,19 @@
         "--expected-head",
         "7d8d4c59fcd01480a12e1c64835b202079091800",
         "--output",
-        "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/source-before.json"
+        "/redacted/host-path-00004221"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 300,
       "exit": 0,
       "elapsed_seconds": 7.862,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/source-before.stdout",
+        "path": "/redacted/host-path-00004223",
         "bytes": 423,
         "sha256": "bdad0a592def9d833fcd84a1e3e124cb86e829c7515b542fbbd5ea925e22cf9a"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/source-before.stderr",
+        "path": "/redacted/host-path-00004222",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -928,7 +928,7 @@
         "-c",
         "    python3 scripts/ci/hash_use_contract.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2699.9999993380625,
       "original_unit": {
         "ordinal": 1,
@@ -940,12 +940,12 @@
       "exit": 2,
       "elapsed_seconds": 0.064,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-001-lines-66-66.stdout",
+        "path": "/redacted/host-path-00004227",
         "bytes": 366,
         "sha256": "281aeca358efd193d1df61143bf0548ace19634b84d0569bac338e8f94528d11"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-001-lines-66-66.stderr",
+        "path": "/redacted/host-path-00004226",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -959,7 +959,7 @@
         "-c",
         "    python3 -m unittest discover -s scripts/ci -p 'test_pq_external_rollback_oracle.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2699.934898906038,
       "original_unit": {
         "ordinal": 2,
@@ -971,12 +971,12 @@
       "exit": 0,
       "elapsed_seconds": 0.064,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-002-lines-67-67.stdout",
+        "path": "/redacted/host-path-00004229",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-002-lines-67-67.stderr",
+        "path": "/redacted/host-path-00004228",
         "bytes": 2435,
         "sha256": "4e8d9f21d26690e6039c37a54133c0187f9ea1dfe87a0835e9497625aeabea88"
       }
@@ -990,7 +990,7 @@
         "-c",
         "    python3 -m unittest discover -s scripts/ci -p 'test_pq_quantum_daa_scenarios.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2699.8700811030576,
       "original_unit": {
         "ordinal": 3,
@@ -1002,12 +1002,12 @@
       "exit": 0,
       "elapsed_seconds": 0.064,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-003-lines-68-68.stdout",
+        "path": "/redacted/host-path-00004231",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-003-lines-68-68.stderr",
+        "path": "/redacted/host-path-00004230",
         "bytes": 1096,
         "sha256": "278d61800ce58bfb32e5d413dec6786c326a2009dc8dd490889b8e18e635ad54"
       }
@@ -1021,7 +1021,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_pq_seed_recovery_v1.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2699.804863260011,
       "original_unit": {
         "ordinal": 4,
@@ -1033,12 +1033,12 @@
       "exit": 0,
       "elapsed_seconds": 0.115,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-004-lines-70-70.stdout",
+        "path": "/redacted/host-path-00004233",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-004-lines-70-70.stderr",
+        "path": "/redacted/host-path-00004232",
         "bytes": 3775,
         "sha256": "55f8e29a465e13256e8234e20ecf0ef49630e7baf7fd1e48e51375d0edee49fa"
       }
@@ -1052,7 +1052,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_work_scale_contract.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2699.6883560060523,
       "original_unit": {
         "ordinal": 5,
@@ -1064,12 +1064,12 @@
       "exit": 0,
       "elapsed_seconds": 0.315,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-005-lines-73-73.stdout",
+        "path": "/redacted/host-path-00004235",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-005-lines-73-73.stderr",
+        "path": "/redacted/host-path-00004234",
         "bytes": 4065,
         "sha256": "00d87a8b9bcb161018bbc88820025389d1f0f92dd0b1afbfa9076f984cbc20c8"
       }
@@ -1083,7 +1083,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_fixed_probability_contract.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2699.3716153110145,
       "original_unit": {
         "ordinal": 6,
@@ -1095,12 +1095,12 @@
       "exit": 1,
       "elapsed_seconds": 0.115,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-006-lines-74-74.stdout",
+        "path": "/redacted/host-path-00004237",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-006-lines-74-74.stderr",
+        "path": "/redacted/host-path-00004236",
         "bytes": 8136,
         "sha256": "fa01e9864e501b6e21162eb2a616de8650806915d288b23c6709b2d01649d8b0"
       }
@@ -1114,7 +1114,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_credit_feasibility.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2699.254500178038,
       "original_unit": {
         "ordinal": 7,
@@ -1126,12 +1126,12 @@
       "exit": 0,
       "elapsed_seconds": 0.517,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-007-lines-75-75.stdout",
+        "path": "/redacted/host-path-00004239",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-007-lines-75-75.stderr",
+        "path": "/redacted/host-path-00004238",
         "bytes": 5159,
         "sha256": "fd35f042905bbb1f7dc61b43b85929b576786f91768b9a2f5799550bf6a6d065"
       }
@@ -1145,7 +1145,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_amortized_cost_potential.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2698.7362236930057,
       "original_unit": {
         "ordinal": 8,
@@ -1157,12 +1157,12 @@
       "exit": 0,
       "elapsed_seconds": 0.468,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-008-lines-76-76.stdout",
+        "path": "/redacted/host-path-00004241",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-008-lines-76-76.stderr",
+        "path": "/redacted/host-path-00004240",
         "bytes": 5505,
         "sha256": "197eec1f9958a1853f5654a3a1cb27ff40a47b19ce07ba030e3ec9454846baa0"
       }
@@ -1176,7 +1176,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_amortized_cost_potential_independent.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2698.2669013839914,
       "original_unit": {
         "ordinal": 9,
@@ -1188,12 +1188,12 @@
       "exit": 0,
       "elapsed_seconds": 1.518,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-009-lines-77-77.stdout",
+        "path": "/redacted/host-path-00004243",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-009-lines-77-77.stderr",
+        "path": "/redacted/host-path-00004242",
         "bytes": 1404,
         "sha256": "8b7b75a209d8494189b951a96e8f29e95a5e99828521d986001e078d6d98f49e"
       }
@@ -1207,7 +1207,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/fixed_probability_contract.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2696.747172045056,
       "original_unit": {
         "ordinal": 10,
@@ -1219,12 +1219,12 @@
       "exit": 1,
       "elapsed_seconds": 0.064,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-010-lines-78-78.stdout",
+        "path": "/redacted/host-path-00004245",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-010-lines-78-78.stderr",
+        "path": "/redacted/host-path-00004244",
         "bytes": 878,
         "sha256": "10e0b8e08782eb86bd60c13d1c23897f044fdbc9cd71a574f59669857fc8eb0f"
       }
@@ -1238,7 +1238,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/fixed_probability_reuse_probe.py --check\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2696.682169255102,
       "original_unit": {
         "ordinal": 11,
@@ -1250,12 +1250,12 @@
       "exit": 0,
       "elapsed_seconds": 0.665,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-011-lines-79-79.stdout",
+        "path": "/redacted/host-path-00004247",
         "bytes": 4785,
         "sha256": "2396aceeeab4ff9204e24dea61bbd798eaa083e22e39feb30bdf5f402dc3a161"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-011-lines-79-79.stderr",
+        "path": "/redacted/host-path-00004246",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -1269,7 +1269,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/stateful_tail.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2696.0153090989916,
       "original_unit": {
         "ordinal": 12,
@@ -1281,12 +1281,12 @@
       "exit": 0,
       "elapsed_seconds": 0.415,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-012-lines-80-80.stdout",
+        "path": "/redacted/host-path-00004249",
         "bytes": 3815,
         "sha256": "f0616c0e6927738b59fe8270998349e78ccfdf4fd02773b17ca0f0666193cba0"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-012-lines-80-80.stderr",
+        "path": "/redacted/host-path-00004248",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -1300,7 +1300,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/test_stateful_tail_snapshot.py -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2695.598107560072,
       "original_unit": {
         "ordinal": 13,
@@ -1312,12 +1312,12 @@
       "exit": 0,
       "elapsed_seconds": 0.065,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-013-lines-81-81.stdout",
+        "path": "/redacted/host-path-00004251",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-013-lines-81-81.stderr",
+        "path": "/redacted/host-path-00004250",
         "bytes": 874,
         "sha256": "ab97c4bc0e7f6a60eea8fe214d14aa0a558c503d5150f7423ddf39fdc3a0dda6"
       }
@@ -1331,7 +1331,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/residual_grover.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2695.53187655902,
       "original_unit": {
         "ordinal": 14,
@@ -1343,12 +1343,12 @@
       "exit": 0,
       "elapsed_seconds": 0.033,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-014-lines-82-82.stdout",
+        "path": "/redacted/host-path-00004253",
         "bytes": 2282,
         "sha256": "0ec51a14d1e112cb5e2af421bc112300df48ea6644537f7e837f3b5a4234682f"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-014-lines-82-82.stderr",
+        "path": "/redacted/host-path-00004252",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -1362,7 +1362,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_native_fork_witness.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2695.4985896321014,
       "original_unit": {
         "ordinal": 15,
@@ -1374,12 +1374,12 @@
       "exit": 0,
       "elapsed_seconds": 1.617,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-015-lines-83-83.stdout",
+        "path": "/redacted/host-path-00004255",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-015-lines-83-83.stderr",
+        "path": "/redacted/host-path-00004254",
         "bytes": 2788,
         "sha256": "a9a895ce169a60302cfac46419a8ca88dee832383c2f5334d1ba418f496e94dc"
       }
@@ -1393,7 +1393,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_native_execution_certificate.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2693.8805224270327,
       "original_unit": {
         "ordinal": 16,
@@ -1405,12 +1405,12 @@
       "exit": 0,
       "elapsed_seconds": 0.214,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-016-lines-84-84.stdout",
+        "path": "/redacted/host-path-00004257",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-016-lines-84-84.stderr",
+        "path": "/redacted/host-path-00004256",
         "bytes": 6575,
         "sha256": "4151254d9626deea741c8247c1d229a174cb98d9a427af06b77e76bea7f2cb63"
       }
@@ -1424,7 +1424,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/mandatory_units_tests.py ContextContractTests QueryCertificateTests -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2693.664823036059,
       "original_unit": {
         "ordinal": 17,
@@ -1436,12 +1436,12 @@
       "exit": 0,
       "elapsed_seconds": 0.115,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-017-lines-85-85.stdout",
+        "path": "/redacted/host-path-00004259",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-017-lines-85-85.stderr",
+        "path": "/redacted/host-path-00004258",
         "bytes": 2635,
         "sha256": "b9bfcb689891ce2e7daea208f6d6668e752581cbc6c122e68542ff01da62f42c"
       }
@@ -1455,7 +1455,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/certificate_observability_tests.py -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2693.5481187320547,
       "original_unit": {
         "ordinal": 18,
@@ -1467,12 +1467,12 @@
       "exit": 0,
       "elapsed_seconds": 0.115,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-018-lines-86-86.stdout",
+        "path": "/redacted/host-path-00004261",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-018-lines-86-86.stderr",
+        "path": "/redacted/host-path-00004260",
         "bytes": 3200,
         "sha256": "d80165e6111457ce7f01c4b2f96f402b9544b17e21f8631bb02cb54356dab8ab"
       }
@@ -1486,7 +1486,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/lifecycle_query_tests.py -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2693.4309800050687,
       "original_unit": {
         "ordinal": 19,
@@ -1498,12 +1498,12 @@
       "exit": 0,
       "elapsed_seconds": 0.114,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-019-lines-87-87.stdout",
+        "path": "/redacted/host-path-00004263",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-019-lines-87-87.stderr",
+        "path": "/redacted/host-path-00004262",
         "bytes": 3705,
         "sha256": "de21e892ddc01d70bff1c170b6f0f8554c8f4a900a066555710de1e88999694c"
       }
@@ -1517,7 +1517,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/finite_joint_state_tests.py -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2693.3150391320232,
       "original_unit": {
         "ordinal": 20,
@@ -1529,12 +1529,12 @@
       "exit": 0,
       "elapsed_seconds": 0.616,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-020-lines-88-88.stdout",
+        "path": "/redacted/host-path-00004265",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-020-lines-88-88.stderr",
+        "path": "/redacted/host-path-00004264",
         "bytes": 5536,
         "sha256": "409089832b14cdeff54dbe4533d1f78e9648ad671ab77ab8abe1e750dfe4d857"
       }
@@ -1548,7 +1548,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/test_joint_consensus_boundaries.py -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2692.6977054741,
       "original_unit": {
         "ordinal": 21,
@@ -1560,12 +1560,12 @@
       "exit": 0,
       "elapsed_seconds": 0.165,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-021-lines-89-89.stdout",
+        "path": "/redacted/host-path-00004267",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-021-lines-89-89.stderr",
+        "path": "/redacted/host-path-00004266",
         "bytes": 2049,
         "sha256": "b8ea5343d1d662a9fc980a66682f4b84fb684dcacf9cf597531b54c484b288f7"
       }
@@ -1579,7 +1579,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --check\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2692.5292152779875,
       "original_unit": {
         "ordinal": 22,
@@ -1591,12 +1591,12 @@
       "exit": 2,
       "elapsed_seconds": 0.065,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-022-lines-90-90.stdout",
+        "path": "/redacted/host-path-00004269",
         "bytes": 175,
         "sha256": "1feeea04b855e9e8f575d9a904d0971c83c7ee5239ab3eefca75357c63fcc8f2"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-022-lines-90-90.stderr",
+        "path": "/redacted/host-path-00004268",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -1610,7 +1610,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2692.4629630370764,
       "original_unit": {
         "ordinal": 23,
@@ -1622,12 +1622,12 @@
       "exit": 1,
       "elapsed_seconds": 0.215,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-023-lines-91-91.stdout",
+        "path": "/redacted/host-path-00004271",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-023-lines-91-91.stderr",
+        "path": "/redacted/host-path-00004270",
         "bytes": 68677,
         "sha256": "546e228268abc5820ef0aa44749a73d20c92c29655d12cd32300f9f7747d2430"
       }
@@ -1641,7 +1641,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/test_dynamic_participation_v1.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2692.2455234450754,
       "original_unit": {
         "ordinal": 24,
@@ -1653,12 +1653,12 @@
       "exit": 0,
       "elapsed_seconds": 0.465,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-024-lines-92-92.stdout",
+        "path": "/redacted/host-path-00004273",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-024-lines-92-92.stderr",
+        "path": "/redacted/host-path-00004272",
         "bytes": 133,
         "sha256": "6b7bc700321a2574c509a7b2aec0d8b6c9dff23ca40c0bbb915fbd6b78ce9bcd"
       }
@@ -1672,7 +1672,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/test_joint_production_tail_v1.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2691.7787677960005,
       "original_unit": {
         "ordinal": 25,
@@ -1684,12 +1684,12 @@
       "exit": 0,
       "elapsed_seconds": 0.265,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-025-lines-93-93.stdout",
+        "path": "/redacted/host-path-00004275",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-025-lines-93-93.stderr",
+        "path": "/redacted/host-path-00004274",
         "bytes": 126,
         "sha256": "5d3afe529545ae131f42c461542b7a8a7fe20edbb647526beb431311f80a54a0"
       }
@@ -1703,7 +1703,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/certificate_event_coverage_tests.py -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2691.512651789002,
       "original_unit": {
         "ordinal": 26,
@@ -1715,12 +1715,12 @@
       "exit": 0,
       "elapsed_seconds": 0.415,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-026-lines-94-94.stdout",
+        "path": "/redacted/host-path-00004277",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-026-lines-94-94.stderr",
+        "path": "/redacted/host-path-00004276",
         "bytes": 3905,
         "sha256": "01b1239cf7a78eccdfc8a5af78717300db9ab181871b9b1c8fa098ff4bd6835f"
       }
@@ -1734,7 +1734,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_oracle_resources.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2691.0963432641,
       "original_unit": {
         "ordinal": 27,
@@ -1746,12 +1746,12 @@
       "exit": 0,
       "elapsed_seconds": 0.114,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-027-lines-95-95.stdout",
+        "path": "/redacted/host-path-00004279",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-027-lines-95-95.stderr",
+        "path": "/redacted/host-path-00004278",
         "bytes": 5297,
         "sha256": "0ae0a05b7eff48b49bb9708cf74cb508da54c416c4c0c47766c82d510451e4f2"
       }
@@ -1765,7 +1765,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_network_sim.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2690.9808531460585,
       "original_unit": {
         "ordinal": 28,
@@ -1777,12 +1777,12 @@
       "exit": 0,
       "elapsed_seconds": 1.568,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-028-lines-96-96.stdout",
+        "path": "/redacted/host-path-00004281",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-028-lines-96-96.stderr",
+        "path": "/redacted/host-path-00004280",
         "bytes": 6731,
         "sha256": "050f223c0b2580e206165b97fdb9492d2279ca46076307824f4349540de4d7ef"
       }
@@ -1796,7 +1796,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_probability_sampling.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2689.4112939430634,
       "original_unit": {
         "ordinal": 29,
@@ -1808,12 +1808,12 @@
       "exit": 0,
       "elapsed_seconds": 0.114,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-029-lines-97-97.stdout",
+        "path": "/redacted/host-path-00004283",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-029-lines-97-97.stderr",
+        "path": "/redacted/host-path-00004282",
         "bytes": 1815,
         "sha256": "f2286a321dd5d8694eaa0dff60ec4a39d659910cf60938f6469d8a3efb2e3b7b"
       }
@@ -1827,7 +1827,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_joint_resource_competition_campaign.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2689.295686936006,
       "original_unit": {
         "ordinal": 30,
@@ -1839,12 +1839,12 @@
       "exit": 0,
       "elapsed_seconds": 0.415,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-030-lines-98-98.stdout",
+        "path": "/redacted/host-path-00004285",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-030-lines-98-98.stderr",
+        "path": "/redacted/host-path-00004284",
         "bytes": 5137,
         "sha256": "13c5b0264790289402ef84a868a43463e811911be0e4e0069607148ff693a063"
       }
@@ -1858,7 +1858,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_candidate_check_clock.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2688.878833219991,
       "original_unit": {
         "ordinal": 31,
@@ -1870,12 +1870,12 @@
       "exit": 0,
       "elapsed_seconds": 0.115,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-031-lines-99-99.stdout",
+        "path": "/redacted/host-path-00004287",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-031-lines-99-99.stderr",
+        "path": "/redacted/host-path-00004286",
         "bytes": 1220,
         "sha256": "64448227f5d9273d8cdae4bf02c8bb2fa681566c81c7a705985ef0d248c6b656"
       }
@@ -1889,7 +1889,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_adversarial_search.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2688.762015324086,
       "original_unit": {
         "ordinal": 32,
@@ -1901,12 +1901,12 @@
       "exit": 0,
       "elapsed_seconds": 0.515,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-032-lines-100-100.stdout",
+        "path": "/redacted/host-path-00004289",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-032-lines-100-100.stderr",
+        "path": "/redacted/host-path-00004288",
         "bytes": 3188,
         "sha256": "c6929f8eb740c1b9bceadaaaaff4775e8479fa048cd0abe1bc8a9b294ff043f6"
       }
@@ -1920,7 +1920,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_posterior_policy.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2688.2444630070822,
       "original_unit": {
         "ordinal": 33,
@@ -1932,12 +1932,12 @@
       "exit": 0,
       "elapsed_seconds": 0.415,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-033-lines-101-101.stdout",
+        "path": "/redacted/host-path-00004291",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-033-lines-101-101.stderr",
+        "path": "/redacted/host-path-00004290",
         "bytes": 4053,
         "sha256": "608fc2d5d1392750df93f5974f6908ab1ee2039445cadbd755c37acbdffab3e2"
       }
@@ -1951,7 +1951,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_resource_clock.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2687.8275185510283,
       "original_unit": {
         "ordinal": 34,
@@ -1963,12 +1963,12 @@
       "exit": 0,
       "elapsed_seconds": 1.367,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-034-lines-102-102.stdout",
+        "path": "/redacted/host-path-00004293",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-034-lines-102-102.stderr",
+        "path": "/redacted/host-path-00004292",
         "bytes": 3124,
         "sha256": "92c22315aacd21731be320eb09a7924210df8a8ac011a3a01d089fb8c2a879f8"
       }
@@ -1982,7 +1982,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_w1_quantum_oracle.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2686.4583582590567,
       "original_unit": {
         "ordinal": 35,
@@ -1994,12 +1994,12 @@
       "exit": 0,
       "elapsed_seconds": 18.55,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-035-lines-103-103.stdout",
+        "path": "/redacted/host-path-00004295",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-035-lines-103-103.stderr",
+        "path": "/redacted/host-path-00004294",
         "bytes": 3114,
         "sha256": "dc357cb2791d31bebcbedb150ba9df6469f24b64a46f32d204a63fd6e4b37947"
       }
@@ -2013,7 +2013,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_w1_marked_domain.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2667.9069773050724,
       "original_unit": {
         "ordinal": 36,
@@ -2025,12 +2025,12 @@
       "exit": 0,
       "elapsed_seconds": 1.467,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-036-lines-104-104.stdout",
+        "path": "/redacted/host-path-00004297",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-036-lines-104-104.stderr",
+        "path": "/redacted/host-path-00004296",
         "bytes": 5498,
         "sha256": "4348d6d2f0b0f19b5bbc72b75985b5904d9221e37bc7c12fa8e413921ca6cbf6"
       }
@@ -2044,7 +2044,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_w1_quantum_restricted_oracle.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2666.4384789300384,
       "original_unit": {
         "ordinal": 37,
@@ -2056,12 +2056,12 @@
       "exit": 0,
       "elapsed_seconds": 6.227,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-037-lines-105-105.stdout",
+        "path": "/redacted/host-path-00004299",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-037-lines-105-105.stderr",
+        "path": "/redacted/host-path-00004298",
         "bytes": 2383,
         "sha256": "7b0749271c482976213c9705889c7302a7d50d488147a64f5109f6c2fe064ac2"
       }
@@ -2075,7 +2075,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_fast_daa_reference_component.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2660.210342488019,
       "original_unit": {
         "ordinal": 38,
@@ -2087,12 +2087,12 @@
       "exit": 0,
       "elapsed_seconds": 0.064,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-038-lines-106-106.stdout",
+        "path": "/redacted/host-path-00004301",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-038-lines-106-106.stderr",
+        "path": "/redacted/host-path-00004300",
         "bytes": 1917,
         "sha256": "b0ddfddd3b739063a58592a9efcef414ff42e6cc0ec49bf292256ffc6ccd3c9d"
       }
@@ -2106,7 +2106,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_parallel_variable_ohie.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2660.1445542071015,
       "original_unit": {
         "ordinal": 39,
@@ -2118,12 +2118,12 @@
       "exit": 0,
       "elapsed_seconds": 16.977,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-039-lines-107-107.stdout",
+        "path": "/redacted/host-path-00004303",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-039-lines-107-107.stderr",
+        "path": "/redacted/host-path-00004302",
         "bytes": 6091,
         "sha256": "075b5a9598a68bf2235ba240b76dcfe9c403728ebb04dee8a3c330a51c41b218"
       }
@@ -2137,7 +2137,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_ghostdag_order_reference.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2643.163820664049,
       "original_unit": {
         "ordinal": 40,
@@ -2149,12 +2149,12 @@
       "exit": 0,
       "elapsed_seconds": 0.771,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-040-lines-109-109.stdout",
+        "path": "/redacted/host-path-00004305",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-040-lines-109-109.stderr",
+        "path": "/redacted/host-path-00004304",
         "bytes": 5169,
         "sha256": "c78e95a857310f9599def483c7c2b878832583f8a71e5a6e3ed4efc37b7f3348"
       }
@@ -2168,7 +2168,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1/experiments -p 'test_architecture_compare.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2642.390856809099,
       "original_unit": {
         "ordinal": 41,
@@ -2180,12 +2180,12 @@
       "exit": 0,
       "elapsed_seconds": 1.023,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-041-lines-110-110.stdout",
+        "path": "/redacted/host-path-00004307",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-041-lines-110-110.stderr",
+        "path": "/redacted/host-path-00004306",
         "bytes": 3745,
         "sha256": "e62c6292e004c9b95c4d278c18c71ca2c472e3e65e78197a47b0ed7295bd6bd3"
       }
@@ -2199,7 +2199,7 @@
         "-c",
         "    python3 scripts/ci/pq_chain_claim_guard.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2641.365626353072,
       "original_unit": {
         "ordinal": 42,
@@ -2211,12 +2211,12 @@
       "exit": 0,
       "elapsed_seconds": 0.065,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-042-lines-111-111.stdout",
+        "path": "/redacted/host-path-00004309",
         "bytes": 4835,
         "sha256": "3edc69b68b5b78883dd32cc2f2b5060c99a1b3cd958350b8c8a4115d0a79504f"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-042-lines-111-111.stderr",
+        "path": "/redacted/host-path-00004308",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -2230,7 +2230,7 @@
         "-c",
         "    python3 scripts/ci/check_repository.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2641.298893743078,
       "original_unit": {
         "ordinal": 43,
@@ -2242,12 +2242,12 @@
       "exit": 0,
       "elapsed_seconds": 12.272,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-043-lines-112-112.stdout",
+        "path": "/redacted/host-path-00004311",
         "bytes": 307,
         "sha256": "1da721471ae3145f4b4db9d271533188616e5fa6816e8c83e023a7c95655e391"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-043-lines-112-112.stderr",
+        "path": "/redacted/host-path-00004310",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -2261,7 +2261,7 @@
         "-c",
         "    python3 scripts/refresh_distributed_source_inventory.py --check\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2629.0243646970484,
       "original_unit": {
         "ordinal": 44,
@@ -2273,12 +2273,12 @@
       "exit": 0,
       "elapsed_seconds": 0.064,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-044-lines-113-113.stdout",
+        "path": "/redacted/host-path-00004313",
         "bytes": 35,
         "sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-044-lines-113-113.stderr",
+        "path": "/redacted/host-path-00004312",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -2292,7 +2292,7 @@
         "-c",
         "    python3 scripts/ci/test_repository.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2628.9588070390746,
       "original_unit": {
         "ordinal": 45,
@@ -2304,12 +2304,12 @@
       "exit": 0,
       "elapsed_seconds": 174.246,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-045-lines-114-114.stdout",
+        "path": "/redacted/host-path-00004315",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-045-lines-114-114.stderr",
+        "path": "/redacted/host-path-00004314",
         "bytes": 6521,
         "sha256": "af5e576e54df1180b9e420a2d024178058cbb2a0cf06fa2fe319148ad48182b3"
       }
@@ -2323,7 +2323,7 @@
         "-c",
         "    python3 scripts/ci/test_invariants_registry.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2454.7098269599956,
       "original_unit": {
         "ordinal": 46,
@@ -2335,12 +2335,12 @@
       "exit": 0,
       "elapsed_seconds": 17.896,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-046-lines-115-115.stdout",
+        "path": "/redacted/host-path-00004317",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-046-lines-115-115.stderr",
+        "path": "/redacted/host-path-00004316",
         "bytes": 2561,
         "sha256": "326137eb2c37ac3cc19b4b47bff43d2250a800b8bcf408db7f1db16005994415"
       }
@@ -2354,7 +2354,7 @@
         "-c",
         "    python3 scripts/ci/test_responsibility_evidence.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2436.8106509090867,
       "original_unit": {
         "ordinal": 47,
@@ -2366,12 +2366,12 @@
       "exit": 0,
       "elapsed_seconds": 16.646,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-047-lines-116-116.stdout",
+        "path": "/redacted/host-path-00004319",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-047-lines-116-116.stderr",
+        "path": "/redacted/host-path-00004318",
         "bytes": 6369,
         "sha256": "d3a052811c9e639ff03bd844f2eb88e2d8c00570b72d813400be4da7b50a69e9"
       }
@@ -2385,7 +2385,7 @@
         "-c",
         "    python3 scripts/ci/test_applicability.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2420.1556542210747,
       "original_unit": {
         "ordinal": 48,
@@ -2397,12 +2397,12 @@
       "exit": 0,
       "elapsed_seconds": 35.635,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-048-lines-117-117.stdout",
+        "path": "/redacted/host-path-00004321",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-048-lines-117-117.stderr",
+        "path": "/redacted/host-path-00004320",
         "bytes": 6568,
         "sha256": "1941c847d811506c088a9f56ecb67333257f026a8ab41af45fd5a90063bc3998"
       }
@@ -2416,7 +2416,7 @@
         "-c",
         "    python3 scripts/ci/test_ci_contract.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2384.5150059190346,
       "original_unit": {
         "ordinal": 49,
@@ -2428,12 +2428,12 @@
       "exit": 0,
       "elapsed_seconds": 59.126,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-049-lines-118-118.stdout",
+        "path": "/redacted/host-path-00004323",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-049-lines-118-118.stderr",
+        "path": "/redacted/host-path-00004322",
         "bytes": 39141,
         "sha256": "7bf7bb12830056ba56fceff0828d2703ab59e6a62508113bbedfbee0a3447f28"
       }
@@ -2447,7 +2447,7 @@
         "-c",
         "    python3 scripts/ci/test_ci_execution.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2325.387510645087,
       "original_unit": {
         "ordinal": 50,
@@ -2459,12 +2459,12 @@
       "exit": 0,
       "elapsed_seconds": 23.274,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-050-lines-119-119.stdout",
+        "path": "/redacted/host-path-00004325",
         "bytes": 1096,
         "sha256": "3915301a0a98a930022ad69869f3af18a081cdd2b86342c8949ff67d1274fecf"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-050-lines-119-119.stderr",
+        "path": "/redacted/host-path-00004324",
         "bytes": 12414,
         "sha256": "d5061e61ae5eb184c27d054c334800af3044a328dac1fc1f0077f99b3de09e60"
       }
@@ -2478,7 +2478,7 @@
         "-c",
         "    python3 scripts/ci/test_capture_chain_hepta_identity.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2302.1118406950263,
       "original_unit": {
         "ordinal": 51,
@@ -2490,12 +2490,12 @@
       "exit": 0,
       "elapsed_seconds": 1.416,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-051-lines-120-120.stdout",
+        "path": "/redacted/host-path-00004327",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-051-lines-120-120.stderr",
+        "path": "/redacted/host-path-00004326",
         "bytes": 125,
         "sha256": "8f9d2b46061f4678137ad7e5ffb638ba2d26b54ab23a489d20cf9c7d6de590fe"
       }
@@ -2509,7 +2509,7 @@
         "-c",
         "    python3 scripts/ci/test_chain_hepta_qualification.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2300.6941376139876,
       "original_unit": {
         "ordinal": 52,
@@ -2521,12 +2521,12 @@
       "exit": 0,
       "elapsed_seconds": 0.264,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-052-lines-121-121.stdout",
+        "path": "/redacted/host-path-00004329",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-052-lines-121-121.stderr",
+        "path": "/redacted/host-path-00004328",
         "bytes": 154,
         "sha256": "d794e0e32c83403a49eb2eb3677fcf68b05175c174afbdab8156469cbdf8ea35"
       }
@@ -2540,7 +2540,7 @@
         "-c",
         "    python3 scripts/ci/test_chain_system_security.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2300.4278639720287,
       "original_unit": {
         "ordinal": 53,
@@ -2552,12 +2552,12 @@
       "exit": 0,
       "elapsed_seconds": 0.215,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-053-lines-122-122.stdout",
+        "path": "/redacted/host-path-00004331",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-053-lines-122-122.stderr",
+        "path": "/redacted/host-path-00004330",
         "bytes": 127,
         "sha256": "24e7f457db71261082429552c0f3ffe85edc2850cc33c510d6038328f465d964"
       }
@@ -2571,7 +2571,7 @@
         "-c",
         "    python3 scripts/ci/test_chain_hepta_command_binding.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2300.2109715410043,
       "original_unit": {
         "ordinal": 54,
@@ -2583,12 +2583,12 @@
       "exit": 0,
       "elapsed_seconds": 0.164,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-054-lines-123-123.stdout",
+        "path": "/redacted/host-path-00004333",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-054-lines-123-123.stderr",
+        "path": "/redacted/host-path-00004332",
         "bytes": 112,
         "sha256": "a09520593916e0b128acabd3bed0e3e0aef662988fef2ac22716664bf2ecf721"
       }
@@ -2602,7 +2602,7 @@
         "-c",
         "    python3 scripts/test_cell_learning_business_economics.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2300.0440252210246,
       "original_unit": {
         "ordinal": 55,
@@ -2614,12 +2614,12 @@
       "exit": 0,
       "elapsed_seconds": 0.114,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-055-lines-124-124.stdout",
+        "path": "/redacted/host-path-00004335",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-055-lines-124-124.stderr",
+        "path": "/redacted/host-path-00004334",
         "bytes": 128,
         "sha256": "284e175fa6aad2b6e3315da92708fed428ea0503c0e95b67c2c0131913b8ec98"
       }
@@ -2633,7 +2633,7 @@
         "-c",
         "    python3 scripts/test_cell_learning_business_join.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2299.927153552999,
       "original_unit": {
         "ordinal": 56,
@@ -2645,12 +2645,12 @@
       "exit": 0,
       "elapsed_seconds": 0.265,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-056-lines-125-125.stdout",
+        "path": "/redacted/host-path-00004337",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-056-lines-125-125.stderr",
+        "path": "/redacted/host-path-00004336",
         "bytes": 123,
         "sha256": "25f4aff389ded6ae157e4e6ae8db5154158b523059596887ed958d8e7c4f07d5"
       }
@@ -2664,7 +2664,7 @@
         "-c",
         "    python3 scripts/test_cell_learning_training_no_update_join.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2299.66057539999,
       "original_unit": {
         "ordinal": 57,
@@ -2676,12 +2676,12 @@
       "exit": 0,
       "elapsed_seconds": 0.365,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-057-lines-126-126.stdout",
+        "path": "/redacted/host-path-00004339",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-057-lines-126-126.stderr",
+        "path": "/redacted/host-path-00004338",
         "bytes": 116,
         "sha256": "713cc9d18ef0c3bdd2c7e9f9d5ef529fad6f863fa2810c1eb879aa994ca6be38"
       }
@@ -2695,7 +2695,7 @@
         "-c",
         "    python3 scripts/ci/test_pon_daa_head_binding.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2299.2936429290567,
       "original_unit": {
         "ordinal": 58,
@@ -2707,12 +2707,12 @@
       "exit": 0,
       "elapsed_seconds": 5.875,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-058-lines-127-127.stdout",
+        "path": "/redacted/host-path-00004341",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-058-lines-127-127.stderr",
+        "path": "/redacted/host-path-00004340",
         "bytes": 110,
         "sha256": "40ec66a67eab4d77c83249fcd54506344d5a51e2f32adbcabbfdbfe5a1494657"
       }
@@ -2726,7 +2726,7 @@
         "-c",
         "    python3 -B scripts/ci/test_llm_hosted_once.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2293.4169300560607,
       "original_unit": {
         "ordinal": 59,
@@ -2738,12 +2738,12 @@
       "exit": 0,
       "elapsed_seconds": 5.224,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-059-lines-128-128.stdout",
+        "path": "/redacted/host-path-00004343",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-059-lines-128-128.stderr",
+        "path": "/redacted/host-path-00004342",
         "bytes": 4973,
         "sha256": "e6b2c3a9d634f84cc9cc260f8c0daeed806d2cf1db70fde6f48d531a52f23b07"
       }
@@ -2757,7 +2757,7 @@
         "-c",
         "    \"${TRNM_RUNTIME_RELEASE_PYTHON:-python3}\" scripts/test_llm_runtime_release.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2288.192061954993,
       "original_unit": {
         "ordinal": 60,
@@ -2769,12 +2769,12 @@
       "exit": 0,
       "elapsed_seconds": 1.617,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-060-lines-129-129.stdout",
+        "path": "/redacted/host-path-00004345",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-060-lines-129-129.stderr",
+        "path": "/redacted/host-path-00004344",
         "bytes": 4353,
         "sha256": "512bbbac221e1f34cafb4c70d431ffeb545d1bdce0b5303b45ba00a3cb468968"
       }
@@ -2788,7 +2788,7 @@
         "-c",
         "    python3 scripts/ci/test_replay_pinned_native.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2286.5731279440224,
       "original_unit": {
         "ordinal": 61,
@@ -2800,12 +2800,12 @@
       "exit": 0,
       "elapsed_seconds": 4.524,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-061-lines-130-130.stdout",
+        "path": "/redacted/host-path-00004347",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-061-lines-130-130.stderr",
+        "path": "/redacted/host-path-00004346",
         "bytes": 17258,
         "sha256": "b9bf480bc0bfeaac03e86a75cdddf5d16a15259703e5223a85024ca1802e9b4a"
       }
@@ -2819,7 +2819,7 @@
         "-c",
         "    python3 scripts/ci/test_cross_arch_cost.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2282.046988527989,
       "original_unit": {
         "ordinal": 62,
@@ -2831,12 +2831,12 @@
       "exit": 0,
       "elapsed_seconds": 0.716,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-062-lines-131-131.stdout",
+        "path": "/redacted/host-path-00004349",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-062-lines-131-131.stderr",
+        "path": "/redacted/host-path-00004348",
         "bytes": 7215,
         "sha256": "ca9c710e24a6ef5cf0b78100a2c56b3633983e991a3fb1de1e69be16582f4d0a"
       }
@@ -2850,7 +2850,7 @@
         "-c",
         "    python3 scripts/ci/test_zero_locality_cost.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2281.3283823210513,
       "original_unit": {
         "ordinal": 63,
@@ -2862,12 +2862,12 @@
       "exit": 0,
       "elapsed_seconds": 1.317,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-063-lines-132-132.stdout",
+        "path": "/redacted/host-path-00004351",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-063-lines-132-132.stderr",
+        "path": "/redacted/host-path-00004350",
         "bytes": 10993,
         "sha256": "ddd4de8e0d25833172cbabb2c76582fbd998df4b0b0431f450e33f89dc3fc0c5"
       }
@@ -2881,7 +2881,7 @@
         "-c",
         "    python3 scripts/ci/test_zero_paired_cost.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2280.0089499560418,
       "original_unit": {
         "ordinal": 64,
@@ -2893,12 +2893,12 @@
       "exit": 0,
       "elapsed_seconds": 0.115,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-064-lines-133-133.stdout",
+        "path": "/redacted/host-path-00004353",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-064-lines-133-133.stderr",
+        "path": "/redacted/host-path-00004352",
         "bytes": 126,
         "sha256": "3d7d2c8249c03499b0fb2cec7820720720a0704c4f674699418195fbe8f45b26"
       }
@@ -2912,7 +2912,7 @@
         "-c",
         "    python3 scripts/ci/test_one_zero_locality_cost.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2279.8923403790686,
       "original_unit": {
         "ordinal": 65,
@@ -2924,12 +2924,12 @@
       "exit": 0,
       "elapsed_seconds": 0.515,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-065-lines-134-134.stdout",
+        "path": "/redacted/host-path-00004355",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-065-lines-134-134.stderr",
+        "path": "/redacted/host-path-00004354",
         "bytes": 6102,
         "sha256": "9fee0a0081e762707f0c481c41f4450422e9f128ff4e8ba635ab0ff3e87bbd2b"
       }
@@ -2943,7 +2943,7 @@
         "-c",
         "    python3 scripts/ci/test_maintenance_cost.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2279.3741750350455,
       "original_unit": {
         "ordinal": 66,
@@ -2955,12 +2955,12 @@
       "exit": 0,
       "elapsed_seconds": 0.666,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-066-lines-135-135.stdout",
+        "path": "/redacted/host-path-00004357",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-066-lines-135-135.stderr",
+        "path": "/redacted/host-path-00004356",
         "bytes": 5332,
         "sha256": "17bd9263f6325bf7041a263550768ee4f3db1b430ed6e4cf7c0003c3ab8aa7b0"
       }
@@ -2974,7 +2974,7 @@
         "-c",
         "    python3 scripts/ci/test_work_rejection_report.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2278.705800093012,
       "original_unit": {
         "ordinal": 67,
@@ -2986,12 +2986,12 @@
       "exit": 0,
       "elapsed_seconds": 10.138,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-067-lines-136-136.stdout",
+        "path": "/redacted/host-path-00004359",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-067-lines-136-136.stderr",
+        "path": "/redacted/host-path-00004358",
         "bytes": 192,
         "sha256": "b3dfe9542de84bed506b8cf33918c1a9fa2c81d8ee5b52e5067ab67fe7c2b889"
       }
@@ -3005,7 +3005,7 @@
         "-c",
         "    python3 scripts/ci/test_six_workpackage_native_rosters.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2268.564435610082,
       "original_unit": {
         "ordinal": 68,
@@ -3017,12 +3017,12 @@
       "exit": 0,
       "elapsed_seconds": 0.666,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-068-lines-137-137.stdout",
+        "path": "/redacted/host-path-00004361",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-068-lines-137-137.stderr",
+        "path": "/redacted/host-path-00004360",
         "bytes": 107,
         "sha256": "83cf0d533bf8cf0b5a4002b3ff035571574d075e82c85e637350dcf132cf45d8"
       }
@@ -3036,7 +3036,7 @@
         "-c",
         "    python3 scripts/ci/test_w1_full_v2_disposition.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2267.896112837014,
       "original_unit": {
         "ordinal": 69,
@@ -3048,12 +3048,12 @@
       "exit": 0,
       "elapsed_seconds": 0.165,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-069-lines-138-138.stdout",
+        "path": "/redacted/host-path-00004363",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-069-lines-138-138.stderr",
+        "path": "/redacted/host-path-00004362",
         "bytes": 110,
         "sha256": "d5095b239359d2594b057c065ce365ce140413f6dccdc046d5fe5391d8a2d866"
       }
@@ -3067,7 +3067,7 @@
         "-c",
         "    python3 scripts/ci/test_pon_proof_latency.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2267.728506521089,
       "original_unit": {
         "ordinal": 70,
@@ -3079,12 +3079,12 @@
       "exit": 0,
       "elapsed_seconds": 0.215,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-070-lines-140-140.stdout",
+        "path": "/redacted/host-path-00004365",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-070-lines-140-140.stderr",
+        "path": "/redacted/host-path-00004364",
         "bytes": 126,
         "sha256": "7e585a99430440e8f6ae833f680df9c8fd78d34f6ab926ec623f832b1fe0d301"
       }
@@ -3098,7 +3098,7 @@
         "-c",
         "    python3 scripts/ci/test_w1_proof_latency_readback.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2267.5111598100048,
       "original_unit": {
         "ordinal": 71,
@@ -3110,12 +3110,12 @@
       "exit": 0,
       "elapsed_seconds": 0.515,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-071-lines-141-141.stdout",
+        "path": "/redacted/host-path-00004367",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-071-lines-141-141.stderr",
+        "path": "/redacted/host-path-00004366",
         "bytes": 110,
         "sha256": "a9dc05c3ef11074a110f41c7d490f607ea7fd24b8b9393353ee5f7b6747000bc"
       }
@@ -3129,7 +3129,7 @@
         "-c",
         "    (\n      w1_contract_out=\"${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/w1-postwin-contracts\"\n      test ! -e \"$w1_contract_out\"\n      test ! -L \"$w1_contract_out\"\n      mkdir -p \"$(dirname \"$w1_contract_out\")\"\n      mkdir \"$w1_contract_out\"\n      w1_contract_tmp=\"$(mktemp -d /dev/shm/trnm-w1-contract-XXXXXXXX)\"\n      trap 'rm -rf -- \"$w1_contract_tmp\"' EXIT\n      export TMPDIR=\"$w1_contract_tmp\"\n      export PYTHONDONTWRITEBYTECODE=1\n      python3 -m unittest discover -s scripts/ci -p test_w1_cancellation_handoff.py -v 2>&1 | tee \"$w1_contract_out/cancellation-handoff.log\"\n      python3 -m unittest discover -s scripts/ci -p test_w1_coordinator_contract.py -v 2>&1 | tee \"$w1_contract_out/coordinator-contract.log\"\n      python3 -m unittest discover -s scripts -p test_kaggle_generation_contract_v2.py -v 2>&1 | tee \"$w1_contract_out/provider-contract.log\"\n      python3 -m unittest discover -s scripts -p test_w1_generation_target_v2.py -v 2>&1 | tee \"$w1_contract_out/generation-target.log\"\n      python3 -m unittest discover -s scripts -p test_w1_owner_cancellation_v1.py -v 2>&1 | tee \"$w1_contract_out/owner-cancellation.log\"\n      python3 -m unittest discover -s scripts/ci -p test_w1_kaggle_source_builder.py -v 2>&1 | tee \"$w1_contract_out/source-builder.log\"\n      python3 -m unittest discover -s scripts -p test_w1_owned_generation_runtime_v2.py -v 2>&1 | tee \"$w1_contract_out/owned-runtime-reader.log\"\n      python3 -m unittest discover -s scripts/ci -p test_w1_kaggle_worker_contract.py -v 2>&1 | tee \"$w1_contract_out/kaggle-worker-contract.log\"\n      python3 -m unittest discover -s scripts/ci -p test_w1_postwin_identity.py -v 2>&1 | tee \"$w1_contract_out/winner-identity.log\"\n      python3 -m unittest discover -s scripts/ci -p test_w1_deployment_evidence_binding.py -v 2>&1 | tee \"$w1_contract_out/deployment-evidence-binding.log\"\n      python3 -m unittest discover -s scripts/ci -p test_w1_deployment_comparison_audit.py -v 2>&1 | tee \"$w1_contract_out/deployment-comparison-audit.log\"\n      python3 scripts/test_w1_owned_process_collector_v1.py -v 2>&1 | tee \"$w1_contract_out/owned-process-collector.log\"\n      python3 - \"$w1_contract_out\" <<'PY'\nfrom pathlib import Path\nimport re, sys\nroot = Path(sys.argv[1])\nexpected = ((\"cancellation-handoff\", 22), (\"coordinator-contract\", 20),\n            (\"provider-contract\", 11), (\"generation-target\", 13), (\"owner-cancellation\", 8),\n            (\"source-builder\", 8),\n            (\"owned-runtime-reader\", 7), (\"kaggle-worker-contract\", 12), (\"winner-identity\", 4),\n            (\"deployment-evidence-binding\", 12), (\"deployment-comparison-audit\", 20),\n            (\"owned-process-collector\", 14))\nfor name, count in expected:\n    text = (root / (name + \".log\")).read_text()\n    if (re.findall(r\"^Ran ([0-9]+) tests in \", text, re.M) != [str(count)]\n            or not re.search(r\"^OK$\", text, re.M) or \"skipped=\" in text):\n        raise SystemExit(f\"{name}: all {count} controls must execute without skips\")\nPY\n    )\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2266.993664221023,
       "original_unit": {
         "ordinal": 72,
@@ -3141,12 +3141,12 @@
       "exit": 0,
       "elapsed_seconds": 17.16,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-072-lines-143-181.stdout",
+        "path": "/redacted/host-path-00004369",
         "bytes": 29077,
         "sha256": "19c6a0be1821d7d88b22351517b499d62d85f19d9e44991c43214af2f3746344"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-072-lines-143-181.stderr",
+        "path": "/redacted/host-path-00004368",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -3160,7 +3160,7 @@
         "-c",
         "    python3 scripts/ci/test_pon_w1_preparation_strategy_reader_v4.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2249.8324951530667,
       "original_unit": {
         "ordinal": 73,
@@ -3172,12 +3172,12 @@
       "exit": 0,
       "elapsed_seconds": 1.717,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-073-lines-182-182.stdout",
+        "path": "/redacted/host-path-00004371",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-073-lines-182-182.stderr",
+        "path": "/redacted/host-path-00004370",
         "bytes": 123,
         "sha256": "f64deff8c116a54ce58ff48596b451a572389c47cc3c4ce96d426dfaa2319f49"
       }
@@ -3191,7 +3191,7 @@
         "-c",
         "    python3 scripts/ci/test_pon_w1_rank_batch_reader_v5.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2248.1130959750153,
       "original_unit": {
         "ordinal": 74,
@@ -3203,12 +3203,12 @@
       "exit": 0,
       "elapsed_seconds": 0.515,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-074-lines-183-183.stdout",
+        "path": "/redacted/host-path-00004373",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-074-lines-183-183.stderr",
+        "path": "/redacted/host-path-00004372",
         "bytes": 111,
         "sha256": "5d98f1a6209925045614237554c56c127d0c1dd060cb276e39d5a581460dc853"
       }
@@ -3222,7 +3222,7 @@
         "-c",
         "    python3 scripts/ci/test_run_w1_rank_batch_v5.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2247.596077832044,
       "original_unit": {
         "ordinal": 75,
@@ -3234,12 +3234,12 @@
       "exit": 0,
       "elapsed_seconds": 0.666,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-075-lines-184-184.stdout",
+        "path": "/redacted/host-path-00004375",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-075-lines-184-184.stderr",
+        "path": "/redacted/host-path-00004374",
         "bytes": 113,
         "sha256": "a302f34ce5adb8005d1cf72e415e9a518fad2b609cb0e87dd77271641a3c6b44"
       }
@@ -3253,7 +3253,7 @@
         "-c",
         "    python3 scripts/ci/test_pon_w1_zero_paired_lazy_v1.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2246.9276519370032,
       "original_unit": {
         "ordinal": 76,
@@ -3265,12 +3265,12 @@
       "exit": 0,
       "elapsed_seconds": 1.167,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-076-lines-185-185.stdout",
+        "path": "/redacted/host-path-00004377",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-076-lines-185-185.stderr",
+        "path": "/redacted/host-path-00004376",
         "bytes": 120,
         "sha256": "5a39178d13bf4fdfb55ee25c1385003246618b019e4a8a03bb30fa84e9bd46c4"
       }
@@ -3284,7 +3284,7 @@
         "-c",
         "    python3 scripts/ci/test_run_legacy_reorg_root_abba.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2245.7595072250115,
       "original_unit": {
         "ordinal": 77,
@@ -3296,12 +3296,12 @@
       "exit": 0,
       "elapsed_seconds": 0.114,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-077-lines-186-186.stdout",
+        "path": "/redacted/host-path-00004379",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-077-lines-186-186.stderr",
+        "path": "/redacted/host-path-00004378",
         "bytes": 101,
         "sha256": "199ba496f288116d36c62f29346d4fbf0bd75745a1c893abfcbdaa4c6d5b1033"
       }
@@ -3315,7 +3315,7 @@
         "-c",
         "    python3 -B scripts/ci/test_w1_factorial_native_gate.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2245.643793467083,
       "original_unit": {
         "ordinal": 78,
@@ -3327,12 +3327,12 @@
       "exit": 0,
       "elapsed_seconds": 4.422,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-078-lines-187-187.stdout",
+        "path": "/redacted/host-path-00004381",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-078-lines-187-187.stderr",
+        "path": "/redacted/host-path-00004380",
         "bytes": 121,
         "sha256": "35c733ee88514cbebb4bb150e5bc21e692e3d15c938e8ae43fdcfe6132ddf7b7"
       }
@@ -3346,7 +3346,7 @@
         "-c",
         "    python3 -B scripts/ci/test_prepare_artifact_upload.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2241.2198330890387,
       "original_unit": {
         "ordinal": 79,
@@ -3358,12 +3358,12 @@
       "exit": 0,
       "elapsed_seconds": 0.165,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-079-lines-188-188.stdout",
+        "path": "/redacted/host-path-00004383",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-079-lines-188-188.stderr",
+        "path": "/redacted/host-path-00004382",
         "bytes": 106,
         "sha256": "ab0f229bdc47c329bd86e147a01f3eb4b1602e7783fa08bd58cbbaff7531c67c"
       }
@@ -3377,7 +3377,7 @@
         "-c",
         "    python3 -B scripts/ci/test_cell_storage_convergence_ci.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2241.052991628065,
       "original_unit": {
         "ordinal": 80,
@@ -3389,12 +3389,12 @@
       "exit": 0,
       "elapsed_seconds": 0.866,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-080-lines-189-189.stdout",
+        "path": "/redacted/host-path-00004385",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-080-lines-189-189.stderr",
+        "path": "/redacted/host-path-00004384",
         "bytes": 126,
         "sha256": "51c0fa0e0a4e349a9a82ec3ac3bc4fb60147fa6c274cecfe8b081a02f2aa245e"
       }
@@ -3408,7 +3408,7 @@
         "-c",
         "    python3 -B scripts/ci/test_fresh_rejection_report.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2240.1847314879997,
       "original_unit": {
         "ordinal": 81,
@@ -3420,12 +3420,12 @@
       "exit": 0,
       "elapsed_seconds": 7.077,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-081-lines-190-190.stdout",
+        "path": "/redacted/host-path-00004387",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-081-lines-190-190.stderr",
+        "path": "/redacted/host-path-00004386",
         "bytes": 125,
         "sha256": "c9bc73584930d9d946fd4865992bb5df67a8cac614002f5af5286fc4b65dac81"
       }
@@ -3439,7 +3439,7 @@
         "-c",
         "    python3 scripts/ci/test_pon_w1_budget_readers.py --raw-dir evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-54\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2233.104916539043,
       "original_unit": {
         "ordinal": 82,
@@ -3451,12 +3451,12 @@
       "exit": 0,
       "elapsed_seconds": 1.517,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-082-lines-192-192.stdout",
+        "path": "/redacted/host-path-00004389",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-082-lines-192-192.stderr",
+        "path": "/redacted/host-path-00004388",
         "bytes": 121,
         "sha256": "dd48f49a0db688cffd4c2e958083514131df696e160595941af4d8aba743a79a"
       }
@@ -3470,7 +3470,7 @@
         "-c",
         "    python3 scripts/ci/test_pon_public_v3_phase_read.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2231.586026269011,
       "original_unit": {
         "ordinal": 83,
@@ -3482,12 +3482,12 @@
       "exit": 0,
       "elapsed_seconds": 0.416,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-083-lines-193-193.stdout",
+        "path": "/redacted/host-path-00004391",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-083-lines-193-193.stderr",
+        "path": "/redacted/host-path-00004390",
         "bytes": 195,
         "sha256": "1a72009d02adfb92d60c2971f57978225da68393a3cfc7d782361cf35b57d902"
       }
@@ -3501,7 +3501,7 @@
         "-c",
         "    python3 scripts/ci/test_pon_public_v3_policy_read.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2231.167872274993,
       "original_unit": {
         "ordinal": 84,
@@ -3513,12 +3513,12 @@
       "exit": 0,
       "elapsed_seconds": 0.115,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-084-lines-194-194.stdout",
+        "path": "/redacted/host-path-00004393",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-084-lines-194-194.stderr",
+        "path": "/redacted/host-path-00004392",
         "bytes": 105,
         "sha256": "3bed887726824c8bd3e2c4e0cea9f92eca3d71e8e2371cfaf8e45eabe1240dda"
       }
@@ -3532,7 +3532,7 @@
         "-c",
         "    python3 scripts/ci/test_pon_v3_cookie_cpu_study.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2231.0505483000306,
       "original_unit": {
         "ordinal": 85,
@@ -3544,12 +3544,12 @@
       "exit": 0,
       "elapsed_seconds": 0.065,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-085-lines-195-195.stdout",
+        "path": "/redacted/host-path-00004395",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-085-lines-195-195.stderr",
+        "path": "/redacted/host-path-00004394",
         "bytes": 534,
         "sha256": "5e6efb56563ecd7adb983ba7ad29ceeb935ed89bd8a48375c8cc7bb21cb7673b"
       }
@@ -3563,7 +3563,7 @@
         "-c",
         "    python3 scripts/ci/test_run_pon_w1_native_campaign.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2230.984171436052,
       "original_unit": {
         "ordinal": 86,
@@ -3575,12 +3575,12 @@
       "exit": 0,
       "elapsed_seconds": 0.064,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-086-lines-196-196.stdout",
+        "path": "/redacted/host-path-00004397",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-086-lines-196-196.stderr",
+        "path": "/redacted/host-path-00004396",
         "bytes": 103,
         "sha256": "a2e97b7515932007aa3d038fcfa41fdd107cb2467ff84d182512ff3c7e24f045"
       }
@@ -3594,7 +3594,7 @@
         "-c",
         "    python3 scripts/ci/test_read_validated_business_goodput.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2230.917487379047,
       "original_unit": {
         "ordinal": 87,
@@ -3606,12 +3606,12 @@
       "exit": 0,
       "elapsed_seconds": 0.415,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-087-lines-197-197.stdout",
+        "path": "/redacted/host-path-00004399",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-087-lines-197-197.stderr",
+        "path": "/redacted/host-path-00004398",
         "bytes": 135,
         "sha256": "31b2c40d9479ad7468b0a6c46a43f2bbd128d95bdd477601c8c95811f16246b7"
       }
@@ -3625,7 +3625,7 @@
         "-c",
         "    python3 scripts/ci/test_read_failed_native_campaign_zip.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2230.500458983006,
       "original_unit": {
         "ordinal": 88,
@@ -3637,12 +3637,12 @@
       "exit": 0,
       "elapsed_seconds": 0.265,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-088-lines-198-198.stdout",
+        "path": "/redacted/host-path-00004401",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-088-lines-198-198.stderr",
+        "path": "/redacted/host-path-00004400",
         "bytes": 315,
         "sha256": "e664a40085ed42393c3cc9ccd9a81779b13095a846162b07a9e7159cca13a4d9"
       }
@@ -3656,7 +3656,7 @@
         "-c",
         "    python3 scripts/ci/test_read_native_campaign_attempt.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2230.231675010058,
       "original_unit": {
         "ordinal": 89,
@@ -3668,12 +3668,12 @@
       "exit": 0,
       "elapsed_seconds": 0.215,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-089-lines-199-199.stdout",
+        "path": "/redacted/host-path-00004403",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-089-lines-199-199.stderr",
+        "path": "/redacted/host-path-00004402",
         "bytes": 127,
         "sha256": "eb35ffd613d0674590b63ecf07b37f58e93e76245db823af84e65f44892c8be1"
       }
@@ -3687,7 +3687,7 @@
         "-c",
         "    python3 scripts/ci/test_pon_w1_cost_matrix_reader.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2230.0143376910128,
       "original_unit": {
         "ordinal": 90,
@@ -3699,12 +3699,12 @@
       "exit": 0,
       "elapsed_seconds": 6.978,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-090-lines-200-200.stdout",
+        "path": "/redacted/host-path-00004405",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-090-lines-200-200.stderr",
+        "path": "/redacted/host-path-00004404",
         "bytes": 131,
         "sha256": "10d37f10f72bea07d7c5ca814c9f0a87f00841458e65b74b7edbad4fa99ca6d0"
       }
@@ -3718,7 +3718,7 @@
         "-c",
         "    python3 scripts/ci/test_throughput_cost_coverage.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2223.033951473073,
       "original_unit": {
         "ordinal": 91,
@@ -3730,12 +3730,12 @@
       "exit": 0,
       "elapsed_seconds": 0.265,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-091-lines-201-201.stdout",
+        "path": "/redacted/host-path-00004407",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-091-lines-201-201.stderr",
+        "path": "/redacted/host-path-00004406",
         "bytes": 126,
         "sha256": "d682d0a6714d0b8ecb33fd439a06c490d85cdfa8e735a94361c0c8052c6bd8c3"
       }
@@ -3749,7 +3749,7 @@
         "-c",
         "    python3 scripts/ci/test_rust_source_tokens.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2222.767175281071,
       "original_unit": {
         "ordinal": 92,
@@ -3761,12 +3761,12 @@
       "exit": 0,
       "elapsed_seconds": 0.033,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-092-lines-202-202.stdout",
+        "path": "/redacted/host-path-00004409",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-092-lines-202-202.stderr",
+        "path": "/redacted/host-path-00004408",
         "bytes": 929,
         "sha256": "464dc155ae43eb4937b23a477e5eea9434ed63978a796d0b70698a5c751dd308"
       }
@@ -3780,7 +3780,7 @@
         "-c",
         "    python3 scripts/ci/test_collected_unit_empty_v1.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2222.7324739029864,
       "original_unit": {
         "ordinal": 93,
@@ -3792,12 +3792,12 @@
       "exit": 0,
       "elapsed_seconds": 0.866,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-093-lines-203-203.stdout",
+        "path": "/redacted/host-path-00004411",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-093-lines-203-203.stderr",
+        "path": "/redacted/host-path-00004410",
         "bytes": 122,
         "sha256": "bc52e6fc77973bb6e66c3f1fa38340e3fcf495c4fd16b5ba583a20dd9df04616"
       }
@@ -3811,7 +3811,7 @@
         "-c",
         "    python3 scripts/ci/test_collect_pinned_codeql_metadata_v1.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2221.8643532641,
       "original_unit": {
         "ordinal": 94,
@@ -3823,12 +3823,12 @@
       "exit": 0,
       "elapsed_seconds": 0.114,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-094-lines-204-204.stdout",
+        "path": "/redacted/host-path-00004413",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-094-lines-204-204.stderr",
+        "path": "/redacted/host-path-00004412",
         "bytes": 125,
         "sha256": "5491ed2140dd7f01cbd671f22a864a005ca81341f5079ddae4bbba88bcdb1983"
       }
@@ -3842,7 +3842,7 @@
         "-c",
         "    python3 scripts/ci/test_codeql_semantic_observations_v1.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2221.748258267995,
       "original_unit": {
         "ordinal": 95,
@@ -3854,12 +3854,12 @@
       "exit": 0,
       "elapsed_seconds": 0.064,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-095-lines-205-205.stdout",
+        "path": "/redacted/host-path-00004415",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-095-lines-205-205.stderr",
+        "path": "/redacted/host-path-00004414",
         "bytes": 102,
         "sha256": "feabb4add9e2ca3374e538560634d1ec97dc4f4ce89aab12f3d726e36ea9b2f6"
       }
@@ -3873,7 +3873,7 @@
         "-c",
         "    python3 scripts/ci/test_pon_w1_reused_cost_reader_v3.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2221.682048827992,
       "original_unit": {
         "ordinal": 96,
@@ -3885,12 +3885,12 @@
       "exit": 0,
       "elapsed_seconds": 3.672,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-096-lines-206-206.stdout",
+        "path": "/redacted/host-path-00004417",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-096-lines-206-206.stderr",
+        "path": "/redacted/host-path-00004416",
         "bytes": 2697,
         "sha256": "98ad452a153db8478c7e80c65e4a6195467c90a56ea2be10c415c4cb071404ec"
       }
@@ -3904,7 +3904,7 @@
         "-c",
         "    python3 scripts/ci/test_run_w1_reused_cost_v3.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2218.0077170560835,
       "original_unit": {
         "ordinal": 97,
@@ -3916,12 +3916,12 @@
       "exit": 0,
       "elapsed_seconds": 0.165,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-097-lines-207-207.stdout",
+        "path": "/redacted/host-path-00004419",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-097-lines-207-207.stderr",
+        "path": "/redacted/host-path-00004418",
         "bytes": 4047,
         "sha256": "f3b5f88a190ba1b8645f3eb2b21f41fb339e9120bdf8637a59b4b01cb642b7a7"
       }
@@ -3935,7 +3935,7 @@
         "-c",
         "    python3 scripts/ci/test_w1_lifecycle_cost_v4.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2217.839848523028,
       "original_unit": {
         "ordinal": 98,
@@ -3947,12 +3947,12 @@
       "exit": 0,
       "elapsed_seconds": 0.565,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-098-lines-208-208.stdout",
+        "path": "/redacted/host-path-00004421",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-098-lines-208-208.stderr",
+        "path": "/redacted/host-path-00004420",
         "bytes": 114,
         "sha256": "2b310a83ae1b9833b1a2a364ba7c626750ddfa814c20e9d29eb0d1c225622e2a"
       }
@@ -3966,7 +3966,7 @@
         "-c",
         "    python3 scripts/ci/test_llm_cell_handoff_deadline.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2217.2706580200465,
       "original_unit": {
         "ordinal": 99,
@@ -3978,12 +3978,12 @@
       "exit": 0,
       "elapsed_seconds": 0.164,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-099-lines-209-209.stdout",
+        "path": "/redacted/host-path-00004423",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-099-lines-209-209.stderr",
+        "path": "/redacted/host-path-00004422",
         "bytes": 103,
         "sha256": "db44fe5aaccd2a2429774b21132c86d841ad99c7d8bc543a1044827976fc0ed0"
       }
@@ -3997,7 +3997,7 @@
         "-c",
         "    python3 scripts/test_llm_cell_release.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2217.1030654290225,
       "original_unit": {
         "ordinal": 100,
@@ -4009,12 +4009,12 @@
       "exit": 0,
       "elapsed_seconds": 0.165,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-100-lines-210-210.stdout",
+        "path": "/redacted/host-path-00004425",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-100-lines-210-210.stderr",
+        "path": "/redacted/host-path-00004424",
         "bytes": 106,
         "sha256": "bc884d6812cc1e24f5fd1a7a8b04cc06665af06ea00dc4a25bd189907de9917e"
       }
@@ -4028,7 +4028,7 @@
         "-c",
         "    python3 scripts/ci/test_read_original_native_campaign.py \\\n      --artifact-dir evidence/pon-upgrade-implementation-20261018/native-rounds/chain-pr327-original-campaign-39694587963 \\\n      --expected-manifest-sha256 12406cc156e57c130fa14af2b50b386031ec3640ce7f0234ed5bc9f0a700aac3 \\\n      --expected-head 9e705ccf75b7318dcc4bda4815956f58beb10e72 \\\n      --expected-tree 521ae87a28060d545979069b189eebbc74a71fd8 --retained-subset\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2216.935356601025,
       "original_unit": {
         "ordinal": 101,
@@ -4040,12 +4040,12 @@
       "exit": 0,
       "elapsed_seconds": 10.737,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-101-lines-211-215.stdout",
+        "path": "/redacted/host-path-00004427",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-101-lines-211-215.stderr",
+        "path": "/redacted/host-path-00004426",
         "bytes": 121,
         "sha256": "5636fb0be43f0c5d960ab61a3b82fcab21e2b772a9b4f5fbf8044a3353ba2f3a"
       }
@@ -4059,7 +4059,7 @@
         "-c",
         "    python3 scripts/ci/test_account_archive_conformance.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2206.196142652072,
       "original_unit": {
         "ordinal": 102,
@@ -4071,12 +4071,12 @@
       "exit": 0,
       "elapsed_seconds": 0.064,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-102-lines-216-216.stdout",
+        "path": "/redacted/host-path-00004429",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-102-lines-216-216.stderr",
+        "path": "/redacted/host-path-00004428",
         "bytes": 1536,
         "sha256": "efbfd961b1b992c7e566d356a6447fccd9ae8fbae4660d287aaf90be70732fd1"
       }
@@ -4090,7 +4090,7 @@
         "-c",
         "    python3 scripts/ci/test_run_account_execution_conformance.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2206.1289735779865,
       "original_unit": {
         "ordinal": 103,
@@ -4102,12 +4102,12 @@
       "exit": 0,
       "elapsed_seconds": 0.315,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-103-lines-217-217.stdout",
+        "path": "/redacted/host-path-00004431",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-103-lines-217-217.stderr",
+        "path": "/redacted/host-path-00004430",
         "bytes": 3013,
         "sha256": "eee8d66a04611a5e151879379ec45d4375d4ad0ec7f85cd509f942f7ddf32d33"
       }
@@ -4121,7 +4121,7 @@
         "-c",
         "    python3 scripts/ci/report_current_implementation.py --check\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2205.8116137760226,
       "original_unit": {
         "ordinal": 104,
@@ -4133,12 +4133,12 @@
       "exit": 0,
       "elapsed_seconds": 0.033,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-104-lines-218-218.stdout",
+        "path": "/redacted/host-path-00004433",
         "bytes": 71,
         "sha256": "431e373353829a7aa76abab6c3a606519c90290e2dc0909202c9a9f4cab92be3"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-104-lines-218-218.stderr",
+        "path": "/redacted/host-path-00004432",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -4152,7 +4152,7 @@
         "-c",
         "    python3 scripts/ci/test_work_cost_report.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2205.776816201047,
       "original_unit": {
         "ordinal": 105,
@@ -4164,12 +4164,12 @@
       "exit": 0,
       "elapsed_seconds": 0.165,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-105-lines-219-219.stdout",
+        "path": "/redacted/host-path-00004435",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-105-lines-219-219.stderr",
+        "path": "/redacted/host-path-00004434",
         "bytes": 8136,
         "sha256": "eae4e37fccff2e71b8187793348476efda6957fcca27d2cdc17ea7a54987400a"
       }
@@ -4183,7 +4183,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_w1_quantum_evidence_scope.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2205.6095600239933,
       "original_unit": {
         "ordinal": 106,
@@ -4195,12 +4195,12 @@
       "exit": 0,
       "elapsed_seconds": 0.816,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-106-lines-221-221.stdout",
+        "path": "/redacted/host-path-00004437",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-106-lines-221-221.stderr",
+        "path": "/redacted/host-path-00004436",
         "bytes": 2277,
         "sha256": "7494a637a9be5d0b115cfccd6a55de59358b3f788198c6e3bd3b02bb49f269c2"
       }
@@ -4214,7 +4214,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_w1_quantum_native_bridge.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2204.792099682032,
       "original_unit": {
         "ordinal": 107,
@@ -4226,12 +4226,12 @@
       "exit": 1,
       "elapsed_seconds": 0.515,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-107-lines-222-222.stdout",
+        "path": "/redacted/host-path-00004439",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-107-lines-222-222.stderr",
+        "path": "/redacted/host-path-00004438",
         "bytes": 7476,
         "sha256": "10c5cc6db1f5ead98fb66889990791d42e7bc172b2079eb30c38dc05484d1ec4"
       }
@@ -4245,7 +4245,7 @@
         "-c",
         "    python3 scripts/ci/test_w1_risc0_deep_event_audit.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2204.274605598068,
       "original_unit": {
         "ordinal": 108,
@@ -4257,12 +4257,12 @@
       "exit": 0,
       "elapsed_seconds": 0.515,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-108-lines-223-223.stdout",
+        "path": "/redacted/host-path-00004441",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-108-lines-223-223.stderr",
+        "path": "/redacted/host-path-00004440",
         "bytes": 989,
         "sha256": "8e67236fa928526d4d34ec0cbbe84d1ab910a9aced695bd886a7de64bc5035c7"
       }
@@ -4276,7 +4276,7 @@
         "-c",
         "    python3 scripts/w1_risc0_deep_event_audit.py --repo-root .\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2203.757729945006,
       "original_unit": {
         "ordinal": 109,
@@ -4288,12 +4288,12 @@
       "exit": 0,
       "elapsed_seconds": 0.064,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-109-lines-224-224.stdout",
+        "path": "/redacted/host-path-00004443",
         "bytes": 24093,
         "sha256": "1242b4f443c27b5aae8d8772174c615e27eecd8512a7d90b84756be945a766fd"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-109-lines-224-224.stderr",
+        "path": "/redacted/host-path-00004442",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -4307,7 +4307,7 @@
         "-c",
         "    python3 scripts/ci/test_w1_p3_sampling_audit.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2203.691194321029,
       "original_unit": {
         "ordinal": 110,
@@ -4319,12 +4319,12 @@
       "exit": 0,
       "elapsed_seconds": 0.315,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-110-lines-225-225.stdout",
+        "path": "/redacted/host-path-00004445",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-110-lines-225-225.stderr",
+        "path": "/redacted/host-path-00004444",
         "bytes": 112,
         "sha256": "d4c50bbe0183442daa58e2dc9c3d940d3fa7e6a4b11add8937e82122f5459c4f"
       }
@@ -4338,7 +4338,7 @@
         "-c",
         "    python3 scripts/w1_p3_sampling_audit.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2203.3730044700205,
       "original_unit": {
         "ordinal": 111,
@@ -4350,12 +4350,12 @@
       "exit": 0,
       "elapsed_seconds": 0.115,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-111-lines-226-226.stdout",
+        "path": "/redacted/host-path-00004447",
         "bytes": 10942,
         "sha256": "eeeb31225ee95a043fb84f80252573a14a0b36464d05960a090395a0cbb89511"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-111-lines-226-226.stderr",
+        "path": "/redacted/host-path-00004446",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -4369,7 +4369,7 @@
         "-c",
         "    python3 scripts/ci/test_pq_lifetime_composition.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2203.2565061920322,
       "original_unit": {
         "ordinal": 112,
@@ -4381,12 +4381,12 @@
       "exit": 0,
       "elapsed_seconds": 0.515,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-112-lines-227-227.stdout",
+        "path": "/redacted/host-path-00004449",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-112-lines-227-227.stderr",
+        "path": "/redacted/host-path-00004448",
         "bytes": 159,
         "sha256": "028babee8124e5deac9a657fa25cb821e9b3e93056351eb8fb15bd37b2bcb8dd"
       }
@@ -4400,7 +4400,7 @@
         "-c",
         "    python3 scripts/ci/pq_lifetime_composition.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2202.7382490250748,
       "original_unit": {
         "ordinal": 113,
@@ -4412,12 +4412,12 @@
       "exit": 0,
       "elapsed_seconds": 0.064,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-113-lines-228-228.stdout",
+        "path": "/redacted/host-path-00004451",
         "bytes": 21095,
         "sha256": "1682faeaad327337b1f145f89533e3452343418b2bf648ac7bb7ebf46a42add5"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-113-lines-228-228.stderr",
+        "path": "/redacted/host-path-00004450",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -4431,7 +4431,7 @@
         "-c",
         "    python3 scripts/ci/test_pq_content_chain_review.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2202.670967418002,
       "original_unit": {
         "ordinal": 114,
@@ -4443,12 +4443,12 @@
       "exit": 0,
       "elapsed_seconds": 0.165,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-114-lines-229-229.stdout",
+        "path": "/redacted/host-path-00004453",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-114-lines-229-229.stderr",
+        "path": "/redacted/host-path-00004452",
         "bytes": 3339,
         "sha256": "046bc35e05f5138adfb52d434a8c1a1e8b87e709de6eb0846ebdbeef0dd5ad77"
       }
@@ -4462,7 +4462,7 @@
         "-c",
         "    python3 scripts/ci/pq_content_chain_review.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2202.503205790068,
       "original_unit": {
         "ordinal": 115,
@@ -4474,12 +4474,12 @@
       "exit": 0,
       "elapsed_seconds": 0.032,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-115-lines-230-230.stdout",
+        "path": "/redacted/host-path-00004455",
         "bytes": 2250,
         "sha256": "d238b5567b4b69fd5c8a79f917e98fc1b9d5d3c8de93bf5584edfdfcf5529e80"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-115-lines-230-230.stderr",
+        "path": "/redacted/host-path-00004454",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -4493,7 +4493,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_fixed_success_query_frontier.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2202.468889840995,
       "original_unit": {
         "ordinal": 116,
@@ -4505,12 +4505,12 @@
       "exit": 0,
       "elapsed_seconds": 0.565,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-116-lines-231-231.stdout",
+        "path": "/redacted/host-path-00004457",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-116-lines-231-231.stderr",
+        "path": "/redacted/host-path-00004456",
         "bytes": 3583,
         "sha256": "24d559df20f7b00e7bb4122bb446e2cdea0e39e4503d483aa849d97fb684c478"
       }
@@ -4524,7 +4524,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/fixed_success_query_frontier.py --check\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2201.902323479997,
       "original_unit": {
         "ordinal": 117,
@@ -4536,12 +4536,12 @@
       "exit": 0,
       "elapsed_seconds": 0.064,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-117-lines-232-232.stdout",
+        "path": "/redacted/host-path-00004459",
         "bytes": 26832,
         "sha256": "96fe2a1736dae9e74df956e72796174a3fa484ae2f84c2db2dabe5e41d1902f3"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-117-lines-232-232.stderr",
+        "path": "/redacted/host-path-00004458",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -4555,7 +4555,7 @@
         "-c",
         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_cost_tail_transfer.py' -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2201.8363239240134,
       "original_unit": {
         "ordinal": 118,
@@ -4567,12 +4567,12 @@
       "exit": 0,
       "elapsed_seconds": 0.214,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-118-lines-233-233.stdout",
+        "path": "/redacted/host-path-00004461",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-118-lines-233-233.stderr",
+        "path": "/redacted/host-path-00004460",
         "bytes": 3235,
         "sha256": "e036caf35c5a726d52c068c44390ef6ee7aa2a94351d7a919eb9f5cb855bd151"
       }
@@ -4586,7 +4586,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/cost_tail_transfer.py --check\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2201.61757083307,
       "original_unit": {
         "ordinal": 119,
@@ -4598,12 +4598,12 @@
       "exit": 0,
       "elapsed_seconds": 0.064,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-119-lines-234-234.stdout",
+        "path": "/redacted/host-path-00004463",
         "bytes": 9010,
         "sha256": "135d68a0b5cd86c0f17a5000953e7640a77fc70ede20dc11b74ec94de3d8c845"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-119-lines-234-234.stderr",
+        "path": "/redacted/host-path-00004462",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -4617,7 +4617,7 @@
         "-c",
         "    python3 formal/pon-nakamoto-v1/test_quantum_bernoulli_source_audit.py -v\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2201.5512590830913,
       "original_unit": {
         "ordinal": 120,
@@ -4629,12 +4629,12 @@
       "exit": 0,
       "elapsed_seconds": 0.115,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-120-lines-235-235.stdout",
+        "path": "/redacted/host-path-00004465",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-120-lines-235-235.stderr",
+        "path": "/redacted/host-path-00004464",
         "bytes": 1878,
         "sha256": "0cf71d9e6f6a2502ea488c252740b4b07b58505aa85c3343749f3db5fac5f132"
       }
@@ -4648,7 +4648,7 @@
         "-c",
         "    python3 scripts/ci/test_retained_research_ci.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2201.4344354260247,
       "original_unit": {
         "ordinal": 121,
@@ -4660,12 +4660,12 @@
       "exit": 0,
       "elapsed_seconds": 1.767,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-121-lines-236-236.stdout",
+        "path": "/redacted/host-path-00004467",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-121-lines-236-236.stderr",
+        "path": "/redacted/host-path-00004466",
         "bytes": 101,
         "sha256": "c5a539bbeb94d0144222e8be2cd1e40d3007a153af14353262b72efdc2296c74"
       }
@@ -4679,7 +4679,7 @@
         "-c",
         "    python3 scripts/test_qualification_runtime.py\n"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 2199.663693941082,
       "original_unit": {
         "ordinal": 122,
@@ -4691,12 +4691,12 @@
       "exit": 0,
       "elapsed_seconds": 3.123,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-122-lines-237-237.stdout",
+        "path": "/redacted/host-path-00004469",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/unit-122-lines-237-237.stderr",
+        "path": "/redacted/host-path-00004468",
         "bytes": 131,
         "sha256": "5820c8e90d311fff3f9358d8e076a3aff0ccb5934fc43af027a14d66a6c4209f"
       }
@@ -4704,7 +4704,7 @@
     {
       "label": "source-after",
       "argv": [
-        "/home/qian-qi/chain-final-consolidation-20261114-root/final-python312-env/bin/python",
+        "/redacted/host-path-00004025",
         "-B",
         "scripts/ci/verify_ci_source.py",
         "--kind",
@@ -4712,19 +4712,19 @@
         "--expected-head",
         "7d8d4c59fcd01480a12e1c64835b202079091800",
         "--output",
-        "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/source-after.json"
+        "/redacted/host-path-00004218"
       ],
-      "cwd": "/home/qian-qi/chain-final-consolidation-20261114-root/source",
+      "cwd": "/redacted/host-path-00004473",
       "timeout_seconds": 300,
       "exit": 0,
       "elapsed_seconds": 5.825,
       "stdout": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/source-after.stdout",
+        "path": "/redacted/host-path-00004220",
         "bytes": 423,
         "sha256": "bdad0a592def9d833fcd84a1e3e124cb86e829c7515b542fbbd5ea925e22cf9a"
       },
       "stderr": {
-        "path": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/source-after.stderr",
+        "path": "/redacted/host-path-00004219",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -4732,15 +4732,15 @@
   ],
   "errors": [],
   "producer": {
-    "path": "/home/qian-qi/chain-final-consolidation-20261114-root/run_remaining_repository_truth_diagnostics_7d8_v1.py",
+    "path": "/redacted/host-path-00004472",
     "sha256": "dd95f15e66a7fa5994a0e6b4c6b6087c44f47f6c746e81021a109a39dc47867b"
   },
   "environment": {
-    "PATH": "/home/qian-qi/chain-final-consolidation-20261114-root/final-python312-env/bin:/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
-    "TRNM_RUNTIME_RELEASE_PYTHON": "/home/qian-qi/chain-final-consolidation-20261114-root/final-runtime-release-env/bin/python",
-    "TRNM_CI_RECEIPT_DIR": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/ci-observations",
-    "TMPDIR": "/home/qian-qi/chain-final-consolidation-20261114-root/remaining-repository-truth-diagnostics-7d8d4c-v1/tmp",
-    "CARGO_TARGET_DIR": "/home/qian-qi/chain-final-consolidation-20261114-root/target",
+    "PATH": "/redacted/host-path-00004026",
+    "TRNM_RUNTIME_RELEASE_PYTHON": "/redacted/host-path-00004146",
+    "TRNM_CI_RECEIPT_DIR": "/redacted/host-path-00004203",
+    "TMPDIR": "/redacted/host-path-00004225",
+    "CARGO_TARGET_DIR": "/redacted/host-path-00004483",
     "CARGO_BUILD_JOBS": "2",
     "CARGO_INCREMENTAL": "0",
     "RUST_TEST_THREADS": "1",

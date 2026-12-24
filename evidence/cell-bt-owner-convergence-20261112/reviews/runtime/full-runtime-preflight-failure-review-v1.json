@@ -35,7 +35,7 @@
   "commands": [
     {
       "argv": [
-        "/home/qq/work/chain-bt-4a0b-runtime02/python/bin/python3.12",
+        "/redacted/host-path-00039254",
         "-B",
         "scripts/ci/verify_ci_source.py",
         "--kind",
@@ -43,7 +43,7 @@
         "--expected-head",
         "031d442dd0acb693afcfaf42f9cc4db446ba52cb"
       ],
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.1138994109351188,
       "environment_override": null,
       "exit_code": 1,
@@ -52,12 +52,12 @@
       "status": "completed",
       "stderr": {
         "bytes": 815,
-        "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-runtime-admission/source-before.stderr",
+        "path": "/redacted/host-path-00039631",
         "sha256": "21d0eb6a0413c817414e69105551949e48a7955a8e348794538e13f01becb67e"
       },
       "stdout": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-runtime-admission/source-before.stdout",
+        "path": "/redacted/host-path-00039632",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "timed_out": false,
@@ -65,7 +65,7 @@
     },
     {
       "argv": [
-        "/home/qq/work/chain-bt-4a0b-runtime02/python/bin/python3.12",
+        "/redacted/host-path-00039254",
         "-B",
         "scripts/ci/verify_ci_source.py",
         "--kind",
@@ -73,7 +73,7 @@
         "--expected-head",
         "031d442dd0acb693afcfaf42f9cc4db446ba52cb"
       ],
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.11421777005307376,
       "environment_override": null,
       "exit_code": 1,
@@ -82,12 +82,12 @@
       "status": "completed",
       "stderr": {
         "bytes": 815,
-        "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-runtime-admission/source-after.stderr",
+        "path": "/redacted/host-path-00039629",
         "sha256": "21d0eb6a0413c817414e69105551949e48a7955a8e348794538e13f01becb67e"
       },
       "stdout": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-runtime-admission/source-after.stdout",
+        "path": "/redacted/host-path-00039630",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "timed_out": false,
