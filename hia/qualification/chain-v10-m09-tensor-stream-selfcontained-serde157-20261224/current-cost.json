@@ -1,0 +1,150 @@
+{
+  "actual_benchmark": {
+    "artifact_sha256": {
+      "direct": "16feda5ef9f549e019a7c0418e06661a416b79d53eb748aff27e2623b1d43670",
+      "selfhost": "0749c03dbf4105e15a2a332cbf82df4a8d15a5fe979fcdddd0c4072444ae337e"
+    },
+    "binary_sha256": "38ea0571ababa248bf8a08ae92df825395ba72e6fcb783f4e3217ca7bf27ccb6",
+    "composition": {
+      "composed": {
+        "bytes": 113556,
+        "sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6"
+      },
+      "composed_core_sha256": "6d9aac889b3f4c4bce0d7a5d11ed1a0613eca0a4e29c88a82d2056940f1aa10e",
+      "current_lock": {
+        "bytes": 42774,
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      },
+      "entry": {
+        "bytes": 7946,
+        "sha256": "e937bbd75e942d98ae8144693d1b9da42659f8d1b800d1ef312b0fecdee1f79d"
+      },
+      "global_manifest": {
+        "bytes": 1100655,
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      "global_registry_changed": false,
+      "original_function_order": [
+        "tr_get",
+        "tr_put",
+        "tr_read",
+        "tr_sha_compress",
+        "tr_sha_feed_limit",
+        "tr_sha_final_full",
+        "tr_sha_final_limit",
+        "tr_sha_init",
+        "tr_sha_rotr",
+        "tr_sha_update_full",
+        "tr_sha_update_limit"
+      ],
+      "original_independent_core_sha256": "b05e876201d8f3b4edb6dbbd1e0c9872ecd74a1da2526b9fc3608328a436353a",
+      "original_sha256_source": {
+        "bytes": 115632,
+        "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+      },
+      "production_activation": false,
+      "schema": "trnm.m09.tensor-stream-selfcontained-composition.v2",
+      "shared_sha_batch_activated": false
+    },
+    "dependency_lock_sha256": "ecf8d0fa7038133cdf2df9aa6c069126b9303d1e54975c495661f8ea50bab9b5",
+    "header_bytes": 118,
+    "original_lock_package_ids_match": true,
+    "payload_bytes": 4194446,
+    "payload_sha256": "217ab45e36e594f62be37b105972cc2ea0c8f29646eed637f23efafaaf022ed6",
+    "source_sha256": "849f04552d5b3df192719b5106882d937edd985a00f1d13724f762f2ba32acfe"
+  },
+  "actual_full_digest_match": true,
+  "current_observation": {
+    "direct_native": {
+      "max_ns": 2563646539,
+      "min_ns": 2006529526,
+      "p50_ns": 2098597730,
+      "p50_ratio_vs_original": 87.47654812315791,
+      "p95_ns": 2563646539,
+      "samples_ns": [
+        2008990442,
+        2108021484,
+        2062631607,
+        2058884470,
+        2017538029,
+        2080477002,
+        2098597730,
+        2057690649,
+        2006529526,
+        2107539396,
+        2132973619,
+        2563646539,
+        2202792823,
+        2177437629,
+        2176507148
+      ]
+    },
+    "rust_sha2_asm": {
+      "max_ns": 42017657,
+      "min_ns": 23039278,
+      "p50_ns": 23990404,
+      "p50_ratio_vs_original": 1.0,
+      "p95_ns": 42017657,
+      "samples_ns": [
+        23372832,
+        28420739,
+        24331805,
+        23081323,
+        24160085,
+        23901039,
+        24258775,
+        23990404,
+        23068253,
+        23057464,
+        36311701,
+        27417778,
+        23039278,
+        42017657,
+        23151739
+      ]
+    },
+    "selfhost_native": {
+      "max_ns": 2446864739,
+      "min_ns": 1944708505,
+      "p50_ns": 2032824830,
+      "p50_ratio_vs_original": 84.73491442661825,
+      "p95_ns": 2446864739,
+      "samples_ns": [
+        2097615493,
+        2052580191,
+        2023327638,
+        1970724782,
+        1964441388,
+        1989806015,
+        2001642146,
+        2446864739,
+        1945764690,
+        2057596929,
+        2032824830,
+        2311353961,
+        2142921366,
+        2143775603,
+        1944708505
+      ]
+    }
+  },
+  "exact_historical_native_machine_identity": true,
+  "historical_cost_preserved_not_relabelled": true,
+  "one_cpu_affinity_same_process": true,
+  "ordinary_caller_added": false,
+  "original_profile_source_unchanged": true,
+  "production_activation": false,
+  "raw_stderr": {
+    "bytes": 639,
+    "sha256": "42c10990c20e2f5028255224798ac9a41b98ccfaab95f9a81ed9f36287006b04"
+  },
+  "raw_stdout": {
+    "bytes": 2449,
+    "sha256": "c148482c9490293f0ca5001260b56a5242df561a2c0bb38b5f5829f86132215d"
+  },
+  "repetitions": 15,
+  "schema": "trnm.m09.tensor-stream-selfcontained-serde157.current-paired-cost.v2",
+  "shared_sha_batch_activated": false,
+  "updates": 67,
+  "wall_timing_same_original_rust_digest_and_native_abi": true
+}

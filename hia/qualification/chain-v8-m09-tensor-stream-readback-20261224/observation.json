@@ -1,0 +1,150 @@
+{
+  "all_original_guards_retained": true,
+  "distinct_native_artifacts": {
+    "direct": "16feda5ef9f549e019a7c0418e06661a416b79d53eb748aff27e2623b1d43670",
+    "selfhost": "0749c03dbf4105e15a2a332cbf82df4a8d15a5fe979fcdddd0c4072444ae337e"
+  },
+  "node_integration_complete": false,
+  "ordinary_caller_added": false,
+  "original_reference": {
+    "full_native_artifact_identity_distinct_asserted": true,
+    "full_native_artifact_ids_not_logged": true,
+    "header_bytes": 118,
+    "native_backends": 2,
+    "native_calls_per_backend": 80,
+    "native_calls_total": 160,
+    "native_update_count_per_backend": 67,
+    "original_digest_reject_cases": 1,
+    "original_good_layout_cases": 1,
+    "original_ordinary_rust_result_failure_retained": "tensor payload digest",
+    "payload_bytes": 4194446,
+    "seconds": 196.425,
+    "state": "succeeded",
+    "synthetic_payload_sha256": "217ab45e36e594f62be37b105972cc2ea0c8f29646eed637f23efafaaf022ed6",
+    "unittest_tests": 1,
+    "window_max_bytes": 65536
+  },
+  "original_rust_source": {
+    "ordinary_owner_changed": false,
+    "path": "trillionnium/crates/trnm-data-availability/src/cell/tensor.rs",
+    "sha256": "73499faf43769355947c598040ddedf9139341bb1a1745924425cd5f11f6c5e8"
+  },
+  "performance": {
+    "benchmark_binary_sha256": "38ea0571ababa248bf8a08ae92df825395ba72e6fcb783f4e3217ca7bf27ccb6",
+    "cpu_quota_percent": 100,
+    "dependency_lock_sha256": "ecf8d0fa7038133cdf2df9aa6c069126b9303d1e54975c495661f8ea50bab9b5",
+    "dependency_package_ids_match_original_lock": true,
+    "entire_digest_parity": true,
+    "excludes": [
+      "artifact loading and compiler build",
+      "subprocess launch and serialization transport",
+      "full layout validation/real cache or resident owner",
+      "full 64GiB physical input"
+    ],
+    "includes": [
+      "same Cursor reads and immutable synthetic data",
+      "initial/final length seeks",
+      "header framing prefix and padding",
+      "nonempty 64KiB bounded updates",
+      "deadline checks",
+      "EOF",
+      "native tag/frame copy, state setup and calls",
+      "native in-process C ABI overhead and per-update counter assertion"
+    ],
+    "interleaving": "rotated order within each repetition, same process, one warmup per backend",
+    "profile": "optimized Rust release; sha2 0.10.9 default + asm matches exact original trnm-data-availability package feature closure",
+    "repeats_per_backend": 15,
+    "synthetic_payload_bytes": 4194446,
+    "synthetic_payload_sha256": "217ab45e36e594f62be37b105972cc2ea0c8f29646eed637f23efafaaf022ed6",
+    "target": "x86_64 Linux",
+    "timing": {
+      "direct_native": {
+        "max_ns": 1995400316,
+        "median_ns": 1966082125,
+        "median_ratio_vs_original": 84.85291646195209,
+        "min_ns": 1950833872,
+        "samples_ns": [
+          1972113670,
+          1952711553,
+          1954097846,
+          1950833872,
+          1959392611,
+          1991878518,
+          1971717933,
+          1995400316,
+          1962778005,
+          1966439778,
+          1960951508,
+          1966082125,
+          1971601395,
+          1961652646,
+          1989985341
+        ]
+      },
+      "rust_sha2_asm": {
+        "max_ns": 23520905,
+        "median_ns": 23170472,
+        "min_ns": 22583091,
+        "samples_ns": [
+          23311266,
+          22788991,
+          23520905,
+          23232577,
+          22942823,
+          23182667,
+          22916735,
+          23178042,
+          23170472,
+          23220802,
+          23353410,
+          22871506,
+          23153556,
+          23041682,
+          22583091
+        ]
+      },
+      "selfhost_native": {
+        "max_ns": 2505276295,
+        "median_ns": 1897072764,
+        "median_ratio_vs_original": 81.87458434165691,
+        "min_ns": 1878099121,
+        "samples_ns": [
+          1899962088,
+          1887937075,
+          1878099121,
+          1899337031,
+          1907532940,
+          1886467822,
+          2505276295,
+          1903988331,
+          1893520888,
+          1897072764,
+          1898333674,
+          1895457090,
+          1891450755,
+          1904174300,
+          1890062870
+        ]
+      }
+    },
+    "updates_per_iteration": 67,
+    "window_max_bytes": 65536
+  },
+  "production_activation": false,
+  "retirement_accepted": false,
+  "schema": "trnm.hia.m09.tensor-stream-standalone-observation.v1",
+  "scope": "Standalone synthetic byte-stream digest transcript only; not complete original Read+Seek owner, layout, resident/cache, adoption, authority, or performance qualification. Original Rust remains ordinary owner and faster path. Gross regression prohibits additional ordinary observer or default route.",
+  "source_baseline_commit": "c6cc005c9bb30a6051c1392f9c910ea6c5ea10e5",
+  "source_sha256": {
+    "hia/src/data_availability/cell_tensor_stream_readback.hepta": "e937bbd75e942d98ae8144693d1b9da42659f8d1b800d1ef312b0fecdee1f79d",
+    "hia/tests/benchmark_da_cell_tensor_stream.py": "bd13ec296b1e1e85712aefcf93b3f45111a7751cd2b439eed0c234de93d89e28",
+    "hia/tests/rust_da_cell_tensor_stream_perf.rs": "849f04552d5b3df192719b5106882d937edd985a00f1d13724f762f2ba32acfe",
+    "hia/tests/test_da_cell_tensor_stream_readback.py": "07b0d8ea9829b4e0c35fa60c8137c8522d92a9be8ead9e0f9126ac57b4db22d5"
+  },
+  "toolchain": {
+    "revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "rust": "1.95.0",
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "whole_chain_native": false
+}

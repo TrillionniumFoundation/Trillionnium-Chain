@@ -1,0 +1,28 @@
+{
+  "id": "data-availability/cell-tensor-stream-readback-v1",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "Standalone synthetic current serde157 Cell tensor stream SHA-256 digest transcript only; exact original 64GiB declared-size admission and nonempty <=64KiB updates, current private original 4,194,446-byte layout and altered-payload digest rejection, actual Direct/Selfhost exact historical machine artifacts from deterministic self-contained source (global component manifest unchanged). Current in-process native digest timing ~87.5x/~84.7x slower than original Rust SHA2+asm; no ordinary caller, default/production route, full layout/read owner, cache/resident/cold loader, authority, speed or full 64GiB read qualification.",
+  "sources": [
+    "hia/src/data_availability/cell_tensor_stream_readback.hepta"
+  ],
+  "tests": [
+    "hia/tests/fixtures/cell_tensor_stream_readback_v1_entry.hepta.txt",
+    "hia/tests/tensor_stream_readback_composed_v2.py",
+    "hia/tests/test_da_cell_tensor_stream_readback.py",
+    "hia/tests/rust_da_cell_tensor_stream_perf.rs",
+    "hia/tests/benchmark_da_cell_tensor_stream.py",
+    "hia/tests/tensor_layout_original.py",
+    "hia/tests/rust_da_cell_tensor_reader_layout_fixture.rs",
+    "hia/tests/test_da_cell_tensor_reader_framing.py",
+    "hia/tests/test_da_chunk_inclusion_path.py",
+    "hia/tests/test_da_protocol_context.py",
+    "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/CONTRACT.md",
+    "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/observation.json",
+    "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/CONTRACT.md",
+    "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/observation.json",
+    "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-reference.json",
+    "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-cost.json",
+    "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/original-copy-scope-roster.json"
+  ]
+}

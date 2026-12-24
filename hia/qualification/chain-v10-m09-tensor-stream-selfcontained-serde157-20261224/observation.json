@@ -1,0 +1,245 @@
+{
+  "current_actual_paired_cost": {
+    "direct_native": {
+      "max_ns": 2563646539,
+      "min_ns": 2006529526,
+      "p50_ns": 2098597730,
+      "p50_ratio_vs_original": 87.47654812315791,
+      "p95_ns": 2563646539
+    },
+    "rust_sha2_asm": {
+      "max_ns": 42017657,
+      "min_ns": 23039278,
+      "p50_ns": 23990404,
+      "p50_ratio_vs_original": 1.0,
+      "p95_ns": 42017657
+    },
+    "selfhost_native": {
+      "max_ns": 2446864739,
+      "min_ns": 1944708505,
+      "p50_ns": 2032824830,
+      "p50_ratio_vs_original": 84.73491442661825,
+      "p95_ns": 2446864739
+    }
+  },
+  "current_lock": {
+    "bytes": 42774,
+    "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+  },
+  "current_original_private_layout": {
+    "actual_native_backends": 2,
+    "actual_native_calls": 160,
+    "actual_native_calls_per_backend": 80,
+    "actual_reference": [
+      {
+        "input": {
+          "bytes": 8389926,
+          "sha256": "7433c02a282d17dbb106131587f19d572fc8926f9b651bfc8a517ab375cc5f71"
+        },
+        "original_non_test_rlib_sha256": "ed7e0d726e8fe4f3ba162d86e4d2e78cc1abe100e28b8e0700b08da18d81d9d5",
+        "output": {
+          "bytes": 171,
+          "sha256": "ca2f3bd5627738dc9a11488eb8d86a3c2de6364642a388aad43477db08deff68"
+        }
+      }
+    ],
+    "actual_test_pass": true,
+    "altered_payload_rejection": 1,
+    "good_layout": 1,
+    "original_error": "tensor payload digest",
+    "wall_seconds": 181.174
+  },
+  "exact_original_role_sources": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/tests/native_support.py": {
+      "bytes": 11826,
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "hia/tests/rust_da_cell_tensor_reader_layout_fixture.rs": {
+      "bytes": 2975,
+      "sha256": "3033da1288e3461ebe4a8fdf18062c2cbbe92f01cef003d51226f955c7c17988"
+    },
+    "hia/tests/tensor_layout_original.py": {
+      "bytes": 5675,
+      "sha256": "cff4604275315bfcd9397de6d3368dd50b84cbcfa9544862067a0eb05fb5dccd"
+    },
+    "hia/tests/test_cell_tensor_contract.py": {
+      "bytes": 6951,
+      "sha256": "db917df7affa8ca66e617426dce143d744940e06c29249c32939e1be70c520fb"
+    },
+    "hia/tests/test_da_cell_tensor_reader_framing.py": {
+      "bytes": 10151,
+      "sha256": "aa874c19ffb9d53ec35a1accd2d6da33695954b6c4fa736570489c3b4d7a1e72"
+    },
+    "hia/tests/test_da_chunk_inclusion_path.py": {
+      "bytes": 11257,
+      "sha256": "ca14b0d8bad6edcda5a5790a7045d35b443377c41a33ae12f98be5ef4bb6940c"
+    },
+    "hia/tests/test_da_protocol_context.py": {
+      "bytes": 7605,
+      "sha256": "6d512c4c37bf72f27c0c91fadb73db2761598987049c21a6db35b771d078bb6f"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/tensor.rs": {
+      "bytes": 27789,
+      "sha256": "73499faf43769355947c598040ddedf9139341bb1a1745924425cd5f11f6c5e8"
+    }
+  },
+  "full64GiB_read_qualified": false,
+  "global_components_or_shared_sha_source_changed": false,
+  "global_manifest": {
+    "bytes": 1100655,
+    "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+  },
+  "historical_contract": {
+    "bytes": 1815,
+    "sha256": "3a736a183174a2feee13d0f95ad767a4935c7b3aedadc6cd0b21c0f6046694af"
+  },
+  "historical_cost_preserved_not_relabelled": true,
+  "historical_evidence_donor": {
+    "bytes": 9787,
+    "sha256": "8c4cc15290148b8cd2618976ef5cdda39e6c0d0c3bcc100e9f14decc59dd414c"
+  },
+  "historical_machine_and_original_sha2_perf_binary_identities_exact": true,
+  "historical_observation": {
+    "bytes": 5492,
+    "sha256": "31a198a59a81552fd25205a7088217d2910bfbbad1f1d433dfe8df7f899755c6"
+  },
+  "historical_source_donor": {
+    "bytes": 24479,
+    "sha256": "32b7f917aed3383e9f07b0a0c19d942650715324515523278c84735b56cedd73"
+  },
+  "initial_admission_refusal": "A mistaken handwritten helper function pin refused before native execution; corrected from exact extracted source bytes and independently verified original/final Core. No source or rejection guard was weakened.",
+  "node_integration_complete": false,
+  "observations": {
+    "current-cost.json": {
+      "bytes": 4468,
+      "sha256": "b32a62c63ecea302e30b558b01590561bf249c26fa59f9afbb5bd0e03da09dad"
+    },
+    "current-reference.json": {
+      "bytes": 5546,
+      "sha256": "23059aa46235eb6dc79e0a15b708a92fcede048940303ec4733e9b297dfe0938"
+    },
+    "original-copy-scope-roster.json": {
+      "bytes": 686696,
+      "sha256": "2e5d3a6c6078afd4602f044337f167501acc604429c9839df3c84174659e9362"
+    },
+    "proposed-additive-foundation-row.json": {
+      "bytes": 2114,
+      "sha256": "a06707ad719ce91c01ec0b02328a2bee428521d3ac0d62ca7af1567348464e37"
+    }
+  },
+  "ordinary_caller_added": false,
+  "production_activation": false,
+  "proposed_additive_foundation_only": {
+    "bytes": 2114,
+    "sha256": "a06707ad719ce91c01ec0b02328a2bee428521d3ac0d62ca7af1567348464e37"
+  },
+  "retirement_accepted": false,
+  "schema": "trnm.hia.m09.tensor-stream-standalone-composition-v2-current-observation.v1",
+  "selfcontained_composition": {
+    "composed": {
+      "bytes": 113556,
+      "sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6"
+    },
+    "composed_core_sha256": "6d9aac889b3f4c4bce0d7a5d11ed1a0613eca0a4e29c88a82d2056940f1aa10e",
+    "current_lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "entry": {
+      "bytes": 7946,
+      "sha256": "e937bbd75e942d98ae8144693d1b9da42659f8d1b800d1ef312b0fecdee1f79d"
+    },
+    "global_manifest": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "global_registry_changed": false,
+    "original_function_order": [
+      "tr_get",
+      "tr_put",
+      "tr_read",
+      "tr_sha_compress",
+      "tr_sha_feed_limit",
+      "tr_sha_final_full",
+      "tr_sha_final_limit",
+      "tr_sha_init",
+      "tr_sha_rotr",
+      "tr_sha_update_full",
+      "tr_sha_update_limit"
+    ],
+    "original_independent_core_sha256": "b05e876201d8f3b4edb6dbbd1e0c9872ecd74a1da2526b9fc3608328a436353a",
+    "original_sha256_source": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "production_activation": false,
+    "schema": "trnm.m09.tensor-stream-selfcontained-composition.v2",
+    "shared_sha_batch_activated": false
+  },
+  "source_base_commit": "fd0842de3cbf6b04e358a8203ba4d3976275126a",
+  "source_custody": {
+    "hydrated_unchanged_parent_blobs": 35,
+    "local_committed_copy_scope_exact": true,
+    "original_copy_scope": {
+      "bytes": 686696,
+      "sha256": "2e5d3a6c6078afd4602f044337f167501acc604429c9839df3c84174659e9362"
+    },
+    "physically_copied": 2106,
+    "tracked_original_files": 2141
+  },
+  "source_files": {
+    "hia/src/data_availability/cell_tensor_stream_readback.hepta": {
+      "bytes": 113556,
+      "sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6"
+    },
+    "hia/tests/benchmark_da_cell_tensor_stream.py": {
+      "bytes": 4385,
+      "sha256": "52a0f5f5c38b75b5715b37296edae9a69c6c3a4f5b75057182bc34bfff77babe"
+    },
+    "hia/tests/fixtures/cell_tensor_stream_readback_v1_entry.hepta.txt": {
+      "bytes": 7946,
+      "sha256": "e937bbd75e942d98ae8144693d1b9da42659f8d1b800d1ef312b0fecdee1f79d"
+    },
+    "hia/tests/rust_da_cell_tensor_stream_perf.rs": {
+      "bytes": 4216,
+      "sha256": "849f04552d5b3df192719b5106882d937edd985a00f1d13724f762f2ba32acfe"
+    },
+    "hia/tests/tensor_stream_readback_composed_v2.py": {
+      "bytes": 5388,
+      "sha256": "8582576c294ccd96c13aa81d870e887901244eec3fd750a5c03b00298bbcfce9"
+    },
+    "hia/tests/test_da_cell_tensor_stream_readback.py": {
+      "bytes": 5935,
+      "sha256": "df0c99fd4581894274ce55223b88db1accf2877725ef4f3ed196f4f81615e562"
+    }
+  },
+  "source_patch": {
+    "bytes": 145570,
+    "sha256": "715393b9bfff9c816649b826b4275e69eb469c34c0b42980ae6f20019f98abc1"
+  },
+  "whole_chain_native": false
+}

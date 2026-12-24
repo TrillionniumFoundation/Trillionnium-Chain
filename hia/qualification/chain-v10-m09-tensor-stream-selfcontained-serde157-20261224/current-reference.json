@@ -1,0 +1,148 @@
+{
+  "actual_native_roles": {
+    "direct": {
+      "artifact_sha256": "16feda5ef9f549e019a7c0418e06661a416b79d53eb748aff27e2623b1d43670",
+      "calls": 80,
+      "receipt": {
+        "artifact_sha256": "16feda5ef9f549e019a7c0418e06661a416b79d53eb748aff27e2623b1d43670",
+        "chain_migration": {
+          "backend": "direct",
+          "composed_source_sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6",
+          "core_sha256": "6d9aac889b3f4c4bce0d7a5d11ed1a0613eca0a4e29c88a82d2056940f1aa10e",
+          "hosted_build_driver": true,
+          "inputs": [
+            {
+              "path": "src/data_availability/cell_tensor_stream_readback.hepta",
+              "sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6"
+            },
+            {
+              "path": "components.json",
+              "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+            }
+          ],
+          "source_sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6",
+          "toolchain_repository": "TrillionniumFoundation/Hepta",
+          "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+          "whole_chain_native": false
+        },
+        "object_sha256": "f77d297b0131d27242e1c51851313d8dcd225b7d5a15151c3f9e3bc23bb545e2"
+      },
+      "returned": 80,
+      "statuses": {
+        "0": 70,
+        "101": 2,
+        "102": 7,
+        "103": 1
+      }
+    },
+    "selfhost": {
+      "artifact_sha256": "0749c03dbf4105e15a2a332cbf82df4a8d15a5fe979fcdddd0c4072444ae337e",
+      "calls": 80,
+      "receipt": {
+        "artifact_sha256": "0749c03dbf4105e15a2a332cbf82df4a8d15a5fe979fcdddd0c4072444ae337e",
+        "chain_migration": {
+          "backend": "selfhost",
+          "composed_source_sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6",
+          "core_sha256": "6d9aac889b3f4c4bce0d7a5d11ed1a0613eca0a4e29c88a82d2056940f1aa10e",
+          "hosted_build_driver": true,
+          "inputs": [
+            {
+              "path": "src/data_availability/cell_tensor_stream_readback.hepta",
+              "sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6"
+            },
+            {
+              "path": "components.json",
+              "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+            }
+          ],
+          "source_sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6",
+          "toolchain_repository": "TrillionniumFoundation/Hepta",
+          "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+          "whole_chain_native": false
+        },
+        "object_sha256": "ea507d1045556b77f1b37fc89ba376c78329d91ffb8c202a041e152ae10a1743"
+      },
+      "returned": 80,
+      "statuses": {
+        "0": 70,
+        "101": 2,
+        "102": 7,
+        "103": 1
+      }
+    }
+  },
+  "actual_tests": 1,
+  "errors": 0,
+  "exact_current_original_private_layout_observation": [
+    {
+      "input": {
+        "bytes": 8389926,
+        "sha256": "7433c02a282d17dbb106131587f19d572fc8926f9b651bfc8a517ab375cc5f71"
+      },
+      "original_non_test_rlib_sha256": "ed7e0d726e8fe4f3ba162d86e4d2e78cc1abe100e28b8e0700b08da18d81d9d5",
+      "output": {
+        "bytes": 171,
+        "sha256": "ca2f3bd5627738dc9a11488eb8d86a3c2de6364642a388aad43477db08deff68"
+      }
+    }
+  ],
+  "failed": 0,
+  "header_bytes": 118,
+  "machine_artifact_bytes_match_historical_benchmark": true,
+  "old_historical_machine_artifacts": {
+    "direct": "16feda5ef9f549e019a7c0418e06661a416b79d53eb748aff27e2623b1d43670",
+    "selfhost": "0749c03dbf4105e15a2a332cbf82df4a8d15a5fe979fcdddd0c4072444ae337e"
+  },
+  "ordinary_caller_added": false,
+  "original_good_layout_and_altered_payload_rejection_preserved": true,
+  "production_activation": false,
+  "schema": "trnm.m09.tensor-stream-selfcontained-serde157.current-reference.v2",
+  "shared_sha_batch_activated": false,
+  "skipped": 0,
+  "source_composition": {
+    "composed": {
+      "bytes": 113556,
+      "sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6"
+    },
+    "composed_core_sha256": "6d9aac889b3f4c4bce0d7a5d11ed1a0613eca0a4e29c88a82d2056940f1aa10e",
+    "current_lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "entry": {
+      "bytes": 7946,
+      "sha256": "e937bbd75e942d98ae8144693d1b9da42659f8d1b800d1ef312b0fecdee1f79d"
+    },
+    "global_manifest": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "global_registry_changed": false,
+    "original_function_order": [
+      "tr_get",
+      "tr_put",
+      "tr_read",
+      "tr_sha_compress",
+      "tr_sha_feed_limit",
+      "tr_sha_final_full",
+      "tr_sha_final_limit",
+      "tr_sha_init",
+      "tr_sha_rotr",
+      "tr_sha_update_full",
+      "tr_sha_update_limit"
+    ],
+    "original_independent_core_sha256": "b05e876201d8f3b4edb6dbbd1e0c9872ecd74a1da2526b9fc3608328a436353a",
+    "original_sha256_source": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "production_activation": false,
+    "schema": "trnm.m09.tensor-stream-selfcontained-composition.v2",
+    "shared_sha_batch_activated": false
+  },
+  "success": true,
+  "synthetic_payload": {
+    "bytes": 4194446,
+    "sha256": "217ab45e36e594f62be37b105972cc2ea0c8f29646eed637f23efafaaf022ed6"
+  }
+}
