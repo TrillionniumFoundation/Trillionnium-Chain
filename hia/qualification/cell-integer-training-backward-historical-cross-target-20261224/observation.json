@@ -1,0 +1,910 @@
+{
+  "actual_result": {
+    "active_current_lock_not_substituted": true,
+    "actual_lock_built": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    "actual_locked_builds": {
+      "aarch64": {
+        "actual_registry_identities": [
+          {
+            "features": [],
+            "package": "itoa",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.18"
+          },
+          {
+            "features": [
+              "alloc",
+              "std"
+            ],
+            "package": "memchr",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "2.8.0"
+          },
+          {
+            "features": [
+              "proc-macro"
+            ],
+            "package": "proc-macro2",
+            "target_kind": [
+              "custom-build"
+            ],
+            "version": "1.0.106"
+          },
+          {
+            "features": [
+              "proc-macro"
+            ],
+            "package": "proc-macro2",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.106"
+          },
+          {
+            "features": [
+              "proc-macro"
+            ],
+            "package": "quote",
+            "target_kind": [
+              "custom-build"
+            ],
+            "version": "1.0.45"
+          },
+          {
+            "features": [
+              "proc-macro"
+            ],
+            "package": "quote",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.45"
+          },
+          {
+            "features": [
+              "default",
+              "derive",
+              "serde_derive",
+              "std"
+            ],
+            "package": "serde",
+            "target_kind": [
+              "custom-build"
+            ],
+            "version": "1.0.229"
+          },
+          {
+            "features": [
+              "default",
+              "derive",
+              "serde_derive",
+              "std"
+            ],
+            "package": "serde",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.229"
+          },
+          {
+            "features": [
+              "result",
+              "std"
+            ],
+            "package": "serde_core",
+            "target_kind": [
+              "custom-build"
+            ],
+            "version": "1.0.229"
+          },
+          {
+            "features": [
+              "result",
+              "std"
+            ],
+            "package": "serde_core",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.229"
+          },
+          {
+            "features": [
+              "default"
+            ],
+            "package": "serde_derive",
+            "target_kind": [
+              "proc-macro"
+            ],
+            "version": "1.0.229"
+          },
+          {
+            "features": [
+              "default",
+              "std"
+            ],
+            "package": "serde_json",
+            "target_kind": [
+              "custom-build"
+            ],
+            "version": "1.0.149"
+          },
+          {
+            "features": [
+              "default",
+              "std"
+            ],
+            "package": "serde_json",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.149"
+          },
+          {
+            "features": [
+              "clone-impls",
+              "derive",
+              "parsing",
+              "printing",
+              "proc-macro"
+            ],
+            "package": "syn",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "3.0.9"
+          },
+          {
+            "features": [],
+            "package": "unicode-ident",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.24"
+          },
+          {
+            "features": [],
+            "package": "zmij",
+            "target_kind": [
+              "custom-build"
+            ],
+            "version": "1.0.21"
+          },
+          {
+            "features": [],
+            "package": "zmij",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.21"
+          }
+        ],
+        "actual_registry_unique_count": 11,
+        "oracle_executable": {
+          "bytes": 1018064,
+          "elf_machine": 183,
+          "retained_in_archive": false,
+          "sha256": "5d6b26d07095e310c10e75e8064a441d46c4484db9fb89aa6a0a463ad6434dc9"
+        },
+        "raw_build_stderr": {
+          "bytes": 496,
+          "sha256": "31a589567d2093eddd5fe9fdc26905d44b08d3474e9e0f6f662adad0016ab35c"
+        },
+        "raw_cargo_event_stream": {
+          "bytes": 18137,
+          "sha256": "0463f3326d3ad2f12cdcf5c9905317c2120f2d4c7dfaaeee798508935cf77cd1"
+        }
+      },
+      "x86_64": {
+        "actual_registry_identities": [
+          {
+            "features": [],
+            "package": "itoa",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.18"
+          },
+          {
+            "features": [
+              "alloc",
+              "std"
+            ],
+            "package": "memchr",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "2.8.0"
+          },
+          {
+            "features": [
+              "proc-macro"
+            ],
+            "package": "proc-macro2",
+            "target_kind": [
+              "custom-build"
+            ],
+            "version": "1.0.106"
+          },
+          {
+            "features": [
+              "proc-macro"
+            ],
+            "package": "proc-macro2",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.106"
+          },
+          {
+            "features": [
+              "proc-macro"
+            ],
+            "package": "quote",
+            "target_kind": [
+              "custom-build"
+            ],
+            "version": "1.0.45"
+          },
+          {
+            "features": [
+              "proc-macro"
+            ],
+            "package": "quote",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.45"
+          },
+          {
+            "features": [
+              "default",
+              "derive",
+              "serde_derive",
+              "std"
+            ],
+            "package": "serde",
+            "target_kind": [
+              "custom-build"
+            ],
+            "version": "1.0.229"
+          },
+          {
+            "features": [
+              "default",
+              "derive",
+              "serde_derive",
+              "std"
+            ],
+            "package": "serde",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.229"
+          },
+          {
+            "features": [
+              "result",
+              "std"
+            ],
+            "package": "serde_core",
+            "target_kind": [
+              "custom-build"
+            ],
+            "version": "1.0.229"
+          },
+          {
+            "features": [
+              "result",
+              "std"
+            ],
+            "package": "serde_core",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.229"
+          },
+          {
+            "features": [
+              "default"
+            ],
+            "package": "serde_derive",
+            "target_kind": [
+              "proc-macro"
+            ],
+            "version": "1.0.229"
+          },
+          {
+            "features": [
+              "default",
+              "std"
+            ],
+            "package": "serde_json",
+            "target_kind": [
+              "custom-build"
+            ],
+            "version": "1.0.149"
+          },
+          {
+            "features": [
+              "default",
+              "std"
+            ],
+            "package": "serde_json",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.149"
+          },
+          {
+            "features": [
+              "clone-impls",
+              "derive",
+              "parsing",
+              "printing",
+              "proc-macro"
+            ],
+            "package": "syn",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "3.0.9"
+          },
+          {
+            "features": [],
+            "package": "unicode-ident",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.24"
+          },
+          {
+            "features": [],
+            "package": "zmij",
+            "target_kind": [
+              "custom-build"
+            ],
+            "version": "1.0.21"
+          },
+          {
+            "features": [],
+            "package": "zmij",
+            "target_kind": [
+              "lib"
+            ],
+            "version": "1.0.21"
+          }
+        ],
+        "actual_registry_unique_count": 11,
+        "oracle_executable": {
+          "bytes": 967160,
+          "elf_machine": 62,
+          "retained_in_archive": false,
+          "sha256": "63445333833e66604b9d5a0502f464c37698405beefd3d50b392853f2464fc22"
+        },
+        "raw_build_stderr": {
+          "bytes": 495,
+          "sha256": "6beef238adc35b4c1c8495de388a799ecf372e40b626a82e4420f305549697f8"
+        },
+        "raw_cargo_event_stream": {
+          "bytes": 17669,
+          "sha256": "d597fe60a3547a7a8a3efd25917f0fef4eef25e3070671d4da3a5bbe8569ac7d"
+        }
+      }
+    },
+    "current_full_cell_qualified": false,
+    "malformed_controls": 14,
+    "max_active_rows": 64,
+    "native_calls_per_backend": 60,
+    "native_guards": {
+      "bytes": 5405,
+      "sha256": "529a3883dfdf5d3867d8593fb1d5ea1d8b9674fdcd5b7b27aea6fc40f08aff81"
+    },
+    "original_active_rows": 380,
+    "original_batches": 44,
+    "original_jsonl": {
+      "bytes": 742633,
+      "sha256": "d02b136a426005a82e2a9849d81fce0e048f3db2568712f5abc22a0c21739843"
+    },
+    "physical_arm64_qualified": false,
+    "production_activation": false,
+    "projection": {
+      "bytes": 1387888,
+      "sha256": "1191e9f6730f4a95cbc36c2067c66185926e45082fa2a26a1ee8946bdbe012a9"
+    },
+    "short_output_controls": 2,
+    "status": "PASS_EXACT_HISTORICAL_CELL_TRAINING_BACKWARD_NUMERICAL_PROJECTION_CROSS_TARGET",
+    "whole_chain_qualified": false
+  },
+  "archive": {
+    "bytes": 326956,
+    "member_count": 33,
+    "members": {
+      "aarch64-compile.json": {
+        "bytes": 1125,
+        "sha256": "f0870df7e4790a27b036528fe9d0e07f23c92767807eb8006c2411880d402f07"
+      },
+      "aarch64.ll": {
+        "bytes": 39325,
+        "sha256": "aad5e705556d1ee61ef12ff310fdf2864750d7d47e7034cc4cf0a3a0122265cd"
+      },
+      "aarch64.o": {
+        "bytes": 3936,
+        "sha256": "b85615ecb1730b9d98ae362f71adeaf587c7106779e272934eb95ffbc301dc05"
+      },
+      "aarch64/guards.txt": {
+        "bytes": 5405,
+        "sha256": "529a3883dfdf5d3867d8593fb1d5ea1d8b9674fdcd5b7b27aea6fc40f08aff81"
+      },
+      "aarch64/original.jsonl": {
+        "bytes": 742633,
+        "sha256": "d02b136a426005a82e2a9849d81fce0e048f3db2568712f5abc22a0c21739843"
+      },
+      "aarch64/replay.bin": {
+        "bytes": 1387888,
+        "sha256": "1191e9f6730f4a95cbc36c2067c66185926e45082fa2a26a1ee8946bdbe012a9"
+      },
+      "actual-result.json": {
+        "bytes": 9578,
+        "sha256": "1ea914a985b905d49d4dc74f687e4a78c6fa0e43ed8e9afab7f5455dd9afe7d3"
+      },
+      "composed.hepta": {
+        "bytes": 18973,
+        "sha256": "f2cde816423a3f5b8c60f8f8c2873f74175b1d913dbf70f4507a370688f4dc26"
+      },
+      "frozen-original-lock": {
+        "bytes": 42397,
+        "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+      },
+      "lock-projection.py": {
+        "bytes": 6238,
+        "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
+      },
+      "oracle-pins.json": {
+        "bytes": 4658,
+        "sha256": "20c5e8596f1cd251f7ee44ea0d9b09f2297bc1e39a36f3311f692c1f6449c98b"
+      },
+      "oracle/Cargo.lock": {
+        "bytes": 2592,
+        "sha256": "580ab076cb0019605662f61829038a1f4e053decf5236a84b0dca2d109d80981"
+      },
+      "oracle/Cargo.toml": {
+        "bytes": 174,
+        "sha256": "41d6a7712c4c2862c76464340d47eb41b99a2a011b8f01c98d9788daf841ea6b"
+      },
+      "oracle/src/main.rs": {
+        "bytes": 25266,
+        "sha256": "eed46ffa5375559a2681e4a4fff841d7f80202045f36d4896024323737632269"
+      },
+      "original-cell-reader.py": {
+        "bytes": 3950,
+        "sha256": "1b2a460ca0a49742e42892e7205de5bb9a0cf6d0015917b79493f7d85e03f33f"
+      },
+      "original-projected.bin": {
+        "bytes": 1387888,
+        "sha256": "1191e9f6730f4a95cbc36c2067c66185926e45082fa2a26a1ee8946bdbe012a9"
+      },
+      "original-stimulus.txt": {
+        "bytes": 221469,
+        "sha256": "7263783bb5d04d45f834829182f8289b9a3f0106746cf2b45324644d89ecd783"
+      },
+      "original-test.py": {
+        "bytes": 18831,
+        "sha256": "77cc3e2313a14db0de7da6b43786ed693c7d9b6512cc9b6a23836eba0246ca57"
+      },
+      "replay-stimulus.bin": {
+        "bytes": 962127,
+        "sha256": "f2f00aa23c76dd341f1489de08a5b7672b03a927b58618524d80c28db738c28a"
+      },
+      "replay.rs": {
+        "bytes": 1243,
+        "sha256": "e60a79a1fc28fbd867d7ad409feae20f979db364c5a71ea65713082fae6ccb07"
+      },
+      "rustc-version.txt": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "source-identities.json": {
+        "bytes": 2030,
+        "sha256": "a399b695a5602eea30f61b40292870dddff06280af7c439f2370b8af8cfd45e0"
+      },
+      "source.hepta": {
+        "bytes": 12803,
+        "sha256": "4f14389112b7b5d4ead08e2e5cbbe934f4d04641178e818fe83c70db5fe08e42"
+      },
+      "stock-direct-compile.json": {
+        "bytes": 1244,
+        "sha256": "b5ab9f6cc46c868054ad1995a1dc1aeda3cffe042bee7fde7b49d1d95300b11a"
+      },
+      "stock-direct.o": {
+        "bytes": 21080,
+        "sha256": "5aa7be1f2faa38862813e460e516da39be5fa798d2b9cd6f5aecd46fbf5d9a24"
+      },
+      "stock-direct/guards.txt": {
+        "bytes": 5405,
+        "sha256": "529a3883dfdf5d3867d8593fb1d5ea1d8b9674fdcd5b7b27aea6fc40f08aff81"
+      },
+      "stock-direct/replay.bin": {
+        "bytes": 1387888,
+        "sha256": "1191e9f6730f4a95cbc36c2067c66185926e45082fa2a26a1ee8946bdbe012a9"
+      },
+      "x86_64-compile.json": {
+        "bytes": 1125,
+        "sha256": "67429256b21dba17998b8c11a0f7c4943cc52df26ac9ccee77618420494ee523"
+      },
+      "x86_64.ll": {
+        "bytes": 39324,
+        "sha256": "97d2303c6938d49d9ac6cf95ca2a6378b22254838884343124c860acb91cf579"
+      },
+      "x86_64.o": {
+        "bytes": 4624,
+        "sha256": "7af503fadcfb4a07e84300dcba3821d13dd1c4f5388449d6b704462cf679ee99"
+      },
+      "x86_64/guards.txt": {
+        "bytes": 5405,
+        "sha256": "529a3883dfdf5d3867d8593fb1d5ea1d8b9674fdcd5b7b27aea6fc40f08aff81"
+      },
+      "x86_64/original.jsonl": {
+        "bytes": 742633,
+        "sha256": "d02b136a426005a82e2a9849d81fce0e048f3db2568712f5abc22a0c21739843"
+      },
+      "x86_64/replay.bin": {
+        "bytes": 1387888,
+        "sha256": "1191e9f6730f4a95cbc36c2067c66185926e45082fa2a26a1ee8946bdbe012a9"
+      }
+    },
+    "sha256": "26f6dad1f34eba97e35bdd93df1776919fd1a4bd7f50e42e4ccb587340f4d67b"
+  },
+  "current_hia_source_identities": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/src/consensus/work.hepta": {
+      "bytes": 56560,
+      "git_blob": "7e93e5df13277510345522b1cb8b73524189d09a",
+      "sha256": "07f40ed6dc1a24a2d5593e6c727b1ddbf18a6a630211ce3c0d502a849298f8aa"
+    },
+    "hia/src/state/integer_training_backward.hepta": {
+      "bytes": 12803,
+      "git_blob": "cb728cbf6ba5381369f4e593c138ef193db6268b",
+      "sha256": "4f14389112b7b5d4ead08e2e5cbbe934f4d04641178e818fe83c70db5fe08e42"
+    },
+    "hia/tests/cell_original_source_v2.py": {
+      "bytes": 3950,
+      "git_blob": "3e5d1fc2b42a24207510bb8e3ff3577e08d301f7",
+      "sha256": "1b2a460ca0a49742e42892e7205de5bb9a0cf6d0015917b79493f7d85e03f33f"
+    },
+    "hia/tests/original_locked_graph.py": {
+      "bytes": 6238,
+      "git_blob": "dee1891078edb61cd4edfdc558a681fc6563dbf8",
+      "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
+    },
+    "hia/tests/test_integer_training_backward.py": {
+      "bytes": 18831,
+      "git_blob": "cec601f3e653c7194212577e73c3feb1e83b736f",
+      "sha256": "77cc3e2313a14db0de7da6b43786ed693c7d9b6512cc9b6a23836eba0246ca57"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    }
+  },
+  "executables": {
+    "aarch64/replay": {
+      "bytes": 4438528,
+      "elf_machine": 183,
+      "retained_in_archive": false,
+      "sha256": "ded1adbd29f9536ff1b3cb09200ab36b6f90c0f2a38d8b06aaa8438c1492e0ac"
+    },
+    "oracle/target/aarch64-unknown-linux-gnu/debug/trnm-hia-training-original": {
+      "bytes": 1018064,
+      "elf_machine": 183,
+      "retained_in_archive": false,
+      "sha256": "5d6b26d07095e310c10e75e8064a441d46c4484db9fb89aa6a0a463ad6434dc9"
+    },
+    "oracle/target/debug/trnm-hia-training-original": {
+      "bytes": 967160,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "63445333833e66604b9d5a0502f464c37698405beefd3d50b392853f2464fc22"
+    },
+    "stock-direct/replay": {
+      "bytes": 4378840,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "a8b8b515ca6b6c55051db41beb7777854457dbefa881f5335caaea62c9e960e2"
+    },
+    "x86_64/replay": {
+      "bytes": 4362896,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "8fc13f1be6bb39b056169de0bb7a1f0ae8a742f1960134a98189dc148c03e629"
+    }
+  },
+  "historical_oracle_source_and_lock": {
+    "active_rows": 380,
+    "batches": 44,
+    "calls": 60,
+    "dependency_closure": [
+      {
+        "checksum": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
+        "name": "itoa",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.18"
+      },
+      {
+        "checksum": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79",
+        "name": "memchr",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "2.8.0"
+      },
+      {
+        "checksum": "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934",
+        "dependencies": [
+          "unicode-ident"
+        ],
+        "name": "proc-macro2",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.106"
+      },
+      {
+        "checksum": "41f2619966050689382d2b44f664f4bc593e129785a36d6ee376ddf37259b924",
+        "dependencies": [
+          "proc-macro2"
+        ],
+        "name": "quote",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.45"
+      },
+      {
+        "checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+        "dependencies": [
+          "serde_core",
+          "serde_derive"
+        ],
+        "name": "serde",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.229"
+      },
+      {
+        "checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+        "dependencies": [
+          "serde_derive"
+        ],
+        "name": "serde_core",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.229"
+      },
+      {
+        "checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+        "dependencies": [
+          "proc-macro2",
+          "quote",
+          "syn"
+        ],
+        "name": "serde_derive",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.229"
+      },
+      {
+        "checksum": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86",
+        "dependencies": [
+          "itoa",
+          "memchr",
+          "serde",
+          "serde_core",
+          "zmij"
+        ],
+        "name": "serde_json",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.149"
+      },
+      {
+        "checksum": "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b",
+        "dependencies": [
+          "proc-macro2",
+          "quote",
+          "unicode-ident"
+        ],
+        "name": "syn",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "3.0.9"
+      },
+      {
+        "dependencies": [
+          "serde",
+          "serde_json"
+        ],
+        "name": "trnm-hia-training-original",
+        "version": "0.0.0"
+      },
+      {
+        "checksum": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75",
+        "name": "unicode-ident",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.24"
+      },
+      {
+        "checksum": "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa",
+        "name": "zmij",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.21"
+      }
+    ],
+    "malformed": 14,
+    "max_active_rows": 64,
+    "original_binding": {
+      "active_graph_substituted": false,
+      "active_lock": {
+        "bytes": 42774,
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      },
+      "frozen_lock": {
+        "bytes": 42397,
+        "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+      },
+      "frozen_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+      "historical_source_role": true
+    },
+    "original_cargo_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    "original_registered_source_pins": {
+      "cell_native_v1.rs": "d807c924d7e9657d4126d9092d32585427fccba8144133066deb3ea7db54fe26",
+      "cell_native_v1/execution.rs": "cbe589c07dfe2fef0c900676e74300946ae00e424359d43f11002989db5eb20d",
+      "cell_native_v1/source.rs": "8c27cdadece9f1f9c26bd20869a74318bb7490aea436e6dc0140684c20cf6c3e",
+      "error.rs": "0f7952a02aca0dfc9d6da3f38e6a1883b7943ad5b9ab94cfef9b4036dd1395fc",
+      "lib.rs": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d"
+    },
+    "original_source_sha256": "eed46ffa5375559a2681e4a4fff841d7f80202045f36d4896024323737632269",
+    "original_train_body_sha256": "ec1f8081aa79cfa3a5d8147e13d52bf44521c31f62d20b53f9a72f40d2c6346f",
+    "projected_cargo_lock_sha256": "580ab076cb0019605662f61829038a1f4e053decf5236a84b0dca2d109d80981",
+    "short_outputs": 2
+  },
+  "llvm_compilation": {
+    "aarch64": {
+      "allocation_provenance_proved": false,
+      "artifact_bytes": 3936,
+      "artifact_sha256": "b85615ecb1730b9d98ae362f71adeaf587c7106779e272934eb95ffbc301dc05",
+      "binary_inventory": {
+        "defined": [
+          "f0"
+        ],
+        "undefined": [
+          "abort"
+        ]
+      },
+      "compiler_sha256": "b15e7640bf3082f36ef14321711706b265df3058721e3c2caef3a4b83895d07d",
+      "compiler_version": "Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)",
+      "core_sha256": "38ad74ed42fe498a8896f92dc17cd0036b2e0af01a81134d1bd01b51ed3519a7",
+      "cross_target_compilation": true,
+      "extent": 1048576,
+      "implementation_sha256": "3258dc44d0c0e679aea0571a1ef530c4c958c156e8cc98d7b7d9c850db089564",
+      "input_sha256": "38ad74ed42fe498a8896f92dc17cd0036b2e0af01a81134d1bd01b51ed3519a7",
+      "llvm_ir_sha256": "aad5e705556d1ee61ef12ff310fdf2864750d7d47e7034cc4cf0a3a0122265cd",
+      "native_execution_qualified": false,
+      "numeric_pointer_admission_only": true,
+      "schema": "hepta.hia.program.experimental-llvm-three-loan-f0-object.v1",
+      "status": "experimental_object_compiled_not_executed",
+      "stock_scalar_abi_changed": false,
+      "target": "aarch64-unknown-linux-gnu"
+    },
+    "x86_64": {
+      "allocation_provenance_proved": false,
+      "artifact_bytes": 4624,
+      "artifact_sha256": "7af503fadcfb4a07e84300dcba3821d13dd1c4f5388449d6b704462cf679ee99",
+      "binary_inventory": {
+        "defined": [
+          "f0"
+        ],
+        "undefined": [
+          "abort"
+        ]
+      },
+      "compiler_sha256": "b15e7640bf3082f36ef14321711706b265df3058721e3c2caef3a4b83895d07d",
+      "compiler_version": "Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)",
+      "core_sha256": "38ad74ed42fe498a8896f92dc17cd0036b2e0af01a81134d1bd01b51ed3519a7",
+      "cross_target_compilation": false,
+      "extent": 1048576,
+      "implementation_sha256": "3258dc44d0c0e679aea0571a1ef530c4c958c156e8cc98d7b7d9c850db089564",
+      "input_sha256": "38ad74ed42fe498a8896f92dc17cd0036b2e0af01a81134d1bd01b51ed3519a7",
+      "llvm_ir_sha256": "97d2303c6938d49d9ac6cf95ca2a6378b22254838884343124c860acb91cf579",
+      "native_execution_qualified": false,
+      "numeric_pointer_admission_only": true,
+      "schema": "hepta.hia.program.experimental-llvm-three-loan-f0-object.v1",
+      "status": "experimental_object_compiled_not_executed",
+      "stock_scalar_abi_changed": false,
+      "target": "x86_64-unknown-linux-gnu"
+    }
+  },
+  "qualification_scope": {
+    "activation": null,
+    "active_current_lock_substituted": false,
+    "authority": "HOLD",
+    "full_current_training_cell_qualified": false,
+    "historical_original_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+    "native_selected_consumer_qualified": false,
+    "original_public_synthetic_numerical_only": true,
+    "owner_invoked": false,
+    "physical_arm64_qualified": false,
+    "production_activation": false,
+    "stock_arm64_byte_gate_changed": false,
+    "whole_chain_qualified": false
+  },
+  "schema": "TRNM-HIA-HISTORICAL-CELL-INTEGER-TRAINING-BACKWARD-CROSS-TARGET-OBSERVATION-v1",
+  "source_commit": "a08b82b2cd78fb24d382dafec9b5a8ca51afb580",
+  "source_tree": "35ff95cba11b17287df4a299d2d9729a6aea2944",
+  "status": "PASS_EXACT_HISTORICAL_CELL_TRAINING_BACKWARD_NUMERICAL_PROJECTION_CROSS_TARGET",
+  "stock_direct_compilation": {
+    "artifact_bytes": 21080,
+    "artifact_sha256": "5aa7be1f2faa38862813e460e516da39be5fa798d2b9cd6f5aecd46fbf5d9a24",
+    "binary_inventory": {
+      "defined": [
+        "f0"
+      ],
+      "undefined": [
+        "abort"
+      ]
+    },
+    "core_sha256": "38ad74ed42fe498a8896f92dc17cd0036b2e0af01a81134d1bd01b51ed3519a7",
+    "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+    "foreign_buffer_exports": [
+      [
+        "f0",
+        1048576
+      ]
+    ],
+    "implementation_sha256": "ce622f4e903a9ec410c30d0dd49ff2c32dfc12226b6327c049afe4db60a41a80",
+    "input_sha256": "38ad74ed42fe498a8896f92dc17cd0036b2e0af01a81134d1bd01b51ed3519a7",
+    "kind": "object",
+    "machine_text_bytes": 19261,
+    "machine_text_sha256": "aafecb057c512971257cfe76a3b0ff79d06ee64cb9a1c38a6778c8dd418126fc",
+    "object_sha256": "5aa7be1f2faa38862813e460e516da39be5fa798d2b9cd6f5aecd46fbf5d9a24",
+    "original_receipt": {
+      "bytes": 4290,
+      "sha256": "e80da02206d2185271ae18caea0f8600f69992abbf0fbefd5d1fe4fe44e4d727"
+    },
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "schema": "hepta.hia.program.direct-native.v1",
+    "status": "native_emitted_not_executed",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "toolchain": {
+    "clang_sha256": "b15e7640bf3082f36ef14321711706b265df3058721e3c2caef3a4b83895d07d",
+    "hepta_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "hepta_tree": "378bc0dc613befc7006f1514bd2229357ae0d07c",
+    "qemu_aarch64_static_sha256": "e4f8d99e9ff69c3cefffab71cee358ce2af1ecba1282d04c3eeb44ef76f5a71e",
+    "reviewed_borrowed_abi_source_sha256": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39",
+    "reviewed_borrowed_llvm_source_sha256": "6263250d9d0f021e31a56761fbd3a1cacecf34ae5f03ccd13a2d7b9a400f75c8",
+    "rustc": [
+      "rustc 1.95.0 (59807616e 2026-04-14)",
+      "binary: rustc",
+      "commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860",
+      "commit-date: 2026-04-14",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.95.0",
+      "LLVM version: 22.1.2"
+    ],
+    "stock_native_source_sha256": "84f0ac31384218c0e9f3f0adb41f5551ce3aa6cf84ebec3a5eb70416a021d81a"
+  }
+}
