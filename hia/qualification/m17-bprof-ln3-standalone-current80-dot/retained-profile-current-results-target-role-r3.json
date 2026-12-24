@@ -1,0 +1,68 @@
+{
+  "direct": {
+    "counts": {
+      "actual_scheduler_profiles": 42,
+      "existing_high_water_differences": 20,
+      "format": 4529,
+      "format_atomic_refusals": 26,
+      "ln": 26,
+      "ln_atomic_refusals": 26,
+      "profile": 471,
+      "profile-actual-schedulers-original_entropy_bit_differences": 0,
+      "profile-actual-schedulers-original_field_pairs": 4284,
+      "profile-actual-schedulers-original_profiles": 84,
+      "profile-synthetic-original_entropy_bit_differences": 0,
+      "profile-synthetic-original_field_pairs": 11883,
+      "profile-synthetic-original_profiles": 233,
+      "profile_atomic_refusals": 154,
+      "schedule": 42
+    },
+    "exit": 0,
+    "report": {
+      "bytes": 4745783,
+      "sha256": "726f534cf9c22e7fe75e7c35a5ed0c357244800cc462dfb1b6309dffec182ac1"
+    },
+    "source_unchanged": true,
+    "stderr": {
+      "bytes": 651,
+      "sha256": "1c8bd4fc2c84b3a5f5399273ddb7e6539371f519f6b97b5c1d80819c6c193b10"
+    },
+    "stdout": {
+      "bytes": 710,
+      "sha256": "9113332e4508dfd4843fdbe3bb73cb6c146fa65f74873580228faf5bd61d1534"
+    }
+  },
+  "selfhost": {
+    "counts": {
+      "actual_scheduler_profiles": 42,
+      "existing_high_water_differences": 20,
+      "format": 4529,
+      "format_atomic_refusals": 26,
+      "ln": 26,
+      "ln_atomic_refusals": 26,
+      "profile": 471,
+      "profile-actual-schedulers-original_entropy_bit_differences": 0,
+      "profile-actual-schedulers-original_field_pairs": 4284,
+      "profile-actual-schedulers-original_profiles": 84,
+      "profile-synthetic-original_entropy_bit_differences": 0,
+      "profile-synthetic-original_field_pairs": 11883,
+      "profile-synthetic-original_profiles": 233,
+      "profile_atomic_refusals": 154,
+      "schedule": 42
+    },
+    "exit": 0,
+    "report": {
+      "bytes": 4738298,
+      "sha256": "183ca57de75c5f854b7598e67c99710a563f6b36d83eeafa0340b8f4c05d067d"
+    },
+    "source_unchanged": true,
+    "stderr": {
+      "bytes": 651,
+      "sha256": "681e61f66f5d6688b6b77129c81a7d8209205e968c3e11e2b207c902d365f1b6"
+    },
+    "stdout": {
+      "bytes": 712,
+      "sha256": "a019c2f7f701ba02d094140edfa4f528be872638cca3d8bed9094071a492e906"
+    }
+  }
+}

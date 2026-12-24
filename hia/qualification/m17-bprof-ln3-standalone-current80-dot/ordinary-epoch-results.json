@@ -1,0 +1,30 @@
+{
+  "epoch-clippy": {
+    "exit": 0,
+    "stderr": {
+      "bytes": 173,
+      "sha256": "c1ceb9458cf43fc33ab9f068d948d6866c887aad231e80becec4933d9965e9e0"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "test_result_lines": []
+  },
+  "epoch-test": {
+    "exit": 0,
+    "stderr": {
+      "bytes": 591,
+      "sha256": "a41d78b3282bee6118f6064db8d41255cabb7eee374a177255f145cb5a05c322"
+    },
+    "stdout": {
+      "bytes": 1875,
+      "sha256": "44761d8c29c50a81398eba64000c9448551071997e85f5a21bc20d98e8596497"
+    },
+    "test_result_lines": [
+      "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+    ]
+  }
+}

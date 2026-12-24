@@ -1,0 +1,58 @@
+{
+  "default-clippy": {
+    "exit": 0,
+    "stderr": {
+      "bytes": 1808,
+      "sha256": "da3a49e907639c1a512ad413b64492476c1df6b0698c8f528ed9b4caf48c9ba2"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "test_result_lines": []
+  },
+  "default-test": {
+    "exit": 0,
+    "stderr": {
+      "bytes": 2226,
+      "sha256": "c91b7ea846ca8e6692c6971f38f2c32a6838a28793f272b85714c48a6206d4f5"
+    },
+    "stdout": {
+      "bytes": 1578,
+      "sha256": "1d837dd846b0de280e3e6a1b85cf076ea1cf9ea432ca5660ee68aa073dd760b8"
+    },
+    "test_result_lines": [
+      "test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+    ]
+  },
+  "selected-clippy": {
+    "exit": 0,
+    "stderr": {
+      "bytes": 173,
+      "sha256": "008bcae1ddd6d9ea1bb842bc60ef0612bc40b6d571755ffa5cb693c558e591d9"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "test_result_lines": []
+  },
+  "selected-test": {
+    "exit": 0,
+    "stderr": {
+      "bytes": 591,
+      "sha256": "5f27e9eb666a580e5dee2f71d87a4aedc5846bdc9a93698341378db7bd3e1971"
+    },
+    "stdout": {
+      "bytes": 1967,
+      "sha256": "ab1e775b5cb6a06c221a3e3bd91037a7527e1f06f747adfc2065fb9c8fabeca2"
+    },
+    "test_result_lines": [
+      "test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s"
+    ]
+  }
+}
