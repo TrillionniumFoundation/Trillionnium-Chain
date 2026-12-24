@@ -78,7 +78,19 @@ jobs:
           # The whole-file pin covers the opt-in owner census, integrated
           # admission/readback refinements, retained legacy replay-prefix cache,
           # CMH2 module export, current-parent clock guard and Q4 renewal advice.
-          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store.rs)" = 7942a89b4395834183741df95a43872fa4db002c
+          # CURRENT_STORE_SOURCE_TRANSITION_20261224_V1
+          # The earlier reviewed source remains historical (not current evidence):
+          # 7942a89b4395834183741df95a43872fa4db002c, 394623 bytes, SHA256 9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820.
+          # Current exact Node initialization marker/guard/schema/I-O migration;
+          # retain original business/recent-batch controls and all other 19 pins.
+          # The source-before/after receipts bind the actual fresh run, not prior results.
+          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store.rs)" = 77726fa5bcb0b260cbe67bce42c47a8459d191a8
+          test "$(sha256sum trillionnium/crates/trnm-pon-node/src/store.rs | cut -d ' ' -f 1)" = 57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb
+          printf '%s\n' 'schema=trnm.recent-batch-current-store-source-transition.v1' \
+            'prior_git_blob=7942a89b4395834183741df95a43872fa4db002c' \
+            'current_git_blob=77726fa5bcb0b260cbe67bce42c47a8459d191a8' \
+            'current_sha256=57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb' \
+            'scope=source_admission_only_prior_results_not_requalified' > "$out/store-source-transition.txt"
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/history_page.rs)" = abb5f3193ee4d7f02633be4e3f6fdd3e1365a5e9
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs)" = c98c5333ab3609b30b11fd0a700917ce7f2a8999
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_authenticated.rs)" = babaade9c1b7d7e8fceac68655f99efc8bd78cc4

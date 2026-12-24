@@ -1,0 +1,152 @@
+{
+  "added": {
+    "hia/platform/node_initialization_successor_v2/README.md": {
+      "bytes": 2092,
+      "sha256": "28e2dbb55eb6eba9c8a9930146da821338216a05f99491f663ce2209cc1f38df"
+    },
+    "hia/platform/node_initialization_successor_v2/rebind.py": {
+      "bytes": 24951,
+      "sha256": "f5d7c5a9833b69d73628b38f398d6b238cec9bd37f95f472fba815fdf0ee81d8"
+    },
+    "hia/platform/tcp_frame_io_v1/CONTRACT.md": {
+      "bytes": 3844,
+      "sha256": "da52eb5568b723ede8a5e2f2c859e38fdd3e70df09012c5287101eb1c6d739aa"
+    },
+    "hia/platform/tcp_frame_io_v1/frame_io.rs": {
+      "bytes": 16880,
+      "sha256": "f04cae6df28a952c12b8bba993334669b6280d4556e2916ca79933fb599e5947"
+    },
+    "hia/platform/tcp_frame_io_v1/ingress-original-exact.rs": {
+      "bytes": 2395,
+      "sha256": "f8086a181a335b4c1b76ae9738d88b396367601a165150ed1378cfa3d6cc1275"
+    },
+    "hia/platform/tcp_frame_io_v1/ingress-slow-original-exact.rs": {
+      "bytes": 777,
+      "sha256": "23a6ed3b2fcd7f1f8e96f4db6fdb9b435cbe60f7c07e2f878f92648108ae1f5d"
+    },
+    "hia/platform/tcp_frame_io_v1/linux_x64.S": {
+      "bytes": 693,
+      "sha256": "fa6b60fafef17dd21b587b07906d5fae1b47b2e6deff43b4963b4336557044c0"
+    },
+    "hia/platform/tcp_frame_io_v1/qualify.py": {
+      "bytes": 5624,
+      "sha256": "cc30b3bd912e53d221ddc1142b00b2a33a7f9f41e3694bcb0ed7ac2586ce66ad"
+    },
+    "hia/platform/tcp_frame_io_v1/step.hepta": {
+      "bytes": 13463,
+      "sha256": "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a"
+    },
+    "hia/qualification/fixed-hash32-text-20261224-dot/report.json": {
+      "bytes": 3075,
+      "sha256": "894b470dd0806033ce33e7a238f94dd98f018d9566cc707780e16d362c7ae0ce"
+    },
+    "hia/qualification/fixed-hash32-text-20261224-dot/rust-original-extract.rs.txt": {
+      "bytes": 737,
+      "sha256": "3cff8d20728b4d069bd3f40c0ac10b3a97f3504fe041e69a722c3c8fa052feee"
+    },
+    "hia/qualification/tcp-frame-standalone-20261224-dot/report.json": {
+      "bytes": 3241,
+      "sha256": "dec2e186b19930de1d21338d32c408aa905ddde70ee48616bdd196e990a4aca8"
+    },
+    "hia/src/crypto/FIXED_HASH32_TEXT.md": {
+      "bytes": 2193,
+      "sha256": "32c25ef4a749db0fe3e02a051360bc29ab742cb2695eb539edbe13c779bf13ca"
+    },
+    "hia/src/crypto/fixed_hash32_text.hepta": {
+      "bytes": 3599,
+      "sha256": "2f6034435a63b59f96dd6ba979de0c9c1a8b863a97c6b018752d11a7c8e23f2d"
+    },
+    "hia/tests/test_crypto_fixed_hash32_text.py": {
+      "bytes": 3688,
+      "sha256": "f14b0556774dcd4e92cb983db957fac3722d75ee93bd79c8f58dc5e9187d0264"
+    },
+    "hia/tests/test_node_initialization_successor_v2.py": {
+      "bytes": 5102,
+      "sha256": "dde52d02b19ff8f22e095bdf47c5dd0e2982724e80c48c2a6f1fe5536e6594ea"
+    }
+  },
+  "base_commit": "7854f0dbd84a5686aee80c04cf535d1bccc64949",
+  "modified": {
+    ".github/workflows/pon-recent-batch-acceptance.yml": {
+      "after": {
+        "bytes": 39467,
+        "sha256": "4d558e1579c7f3c2437779b3a068d82015c7164c862382700af2841bfb97d865"
+      },
+      "before": {
+        "bytes": 38332,
+        "sha256": "5931c2b70af67fd7f26669366d912e67880e420c5319a442e1ec3b396a52de35"
+      }
+    },
+    ".github/workflows/pon-w1-qrom-closure.yml": {
+      "after": {
+        "bytes": 23709,
+        "sha256": "de107ebca45db3013e237e6784bbeba1120d7aae03c8e2848c023b9352f5e619"
+      },
+      "before": {
+        "bytes": 22579,
+        "sha256": "6e101deb0b31ea1d0b79fcffd3133fbcb0f30efb38edd79a623ed012bbf77921"
+      }
+    },
+    "config/hia-migration-additions-v2.json": {
+      "after": {
+        "bytes": 246597,
+        "sha256": "f12a397bc4fbb65ef9bc0e150e2acffed4e6e8c033356fd2ed6174786591711d"
+      },
+      "before": {
+        "bytes": 244458,
+        "sha256": "0d2a3cd73f04c92038a0b70cb8e83248517d84392de353accadd50f35529ab38"
+      }
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "after": {
+        "bytes": 777391,
+        "sha256": "94997da4a67d8dc1397144fa68ae0f39e8007903c10bbfc425cad512661b6b85"
+      },
+      "before": {
+        "bytes": 773037,
+        "sha256": "c600db8e0839f2f6db9177fe73fb0623f0a68c60ce3076e395d772decf95d566"
+      }
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "after": {
+        "bytes": 1867623,
+        "sha256": "5c330c43e30d572e6618eeba605637773cb0ca653a066088a67a837c18d5488a"
+      },
+      "before": {
+        "bytes": 1866280,
+        "sha256": "1e092d57c6f64d88c7f3464c2b32364001b6bab35b66f45e9ee20fc10433c792"
+      }
+    },
+    "scripts/ci/test_w1_lifetime_current_observation.py": {
+      "after": {
+        "bytes": 13149,
+        "sha256": "bcfb35d5a7a1d602cee6f377248816c7d30a3ea37f046109a6a5a4638fdfd952"
+      },
+      "before": {
+        "bytes": 11496,
+        "sha256": "2b4f4fa2bbc9cd3372042f086a5ea5b3c865e0fe7a9b47c8eb9ef23dfa1068f7"
+      }
+    },
+    "scripts/ci/test_w1_qrom_closure_current_controls.py": {
+      "after": {
+        "bytes": 34367,
+        "sha256": "6591c4003b0356f2e1ff1dd7f6516f6c39d7669cf0a9958bed7239275aceeda3"
+      },
+      "before": {
+        "bytes": 33028,
+        "sha256": "7376d303c352315a38c6133c930bd298e4e8ae2406765cedcd2a36dbb717cc30"
+      }
+    },
+    "scripts/w1_lifetime_current_observation.py": {
+      "after": {
+        "bytes": 11851,
+        "sha256": "fd88e47ca37a97b08e265d4e285f522b564b7831e989ad5aa9f44c83a6a4b57d"
+      },
+      "before": {
+        "bytes": 9776,
+        "sha256": "88329d4dcbcd5defb5d86466d4354d3170dd7b4b283572dcca48ff3eb805ba02"
+      }
+    }
+  },
+  "schema": "trnm.node-initialization.successor-review.v2"
+}

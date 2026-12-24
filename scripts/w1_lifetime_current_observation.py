@@ -42,6 +42,18 @@ CHANGED = (
     'trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs',
     'formal/pon-nakamoto-v1/quantum_oracle_resources.py',
 )
+# Keep the reviewed V2 contract bytes immutable. This exact current-source
+# transition is additive; no old report is requalified and no byte ceiling grows.
+STORE_SOURCE_TRANSITION = {'schema': 'TRNM-W1-LIFETIME-CURRENT-STORE-TRANSITION1',
+ 'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
+ 'previous_source_contract_sha256': '9631ea99f5685db8b7e2e586f6e0464c678bd41999bc10c7f6863a0bb9a6096a',
+ 'previous': {'bytes': 394623,
+              'sha256': '9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820',
+              'git_blob': '7942a89b4395834183741df95a43872fa4db002c'},
+ 'current': {'bytes': 403675,
+             'sha256': '57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb',
+             'git_blob': '77726fa5bcb0b260cbe67bce42c47a8459d191a8'},
+ 'prior_observation_is_current_acceptance': False}
 MAX_BYTES = 2 * 1024 * 1024
 QUALIFICATION = {
     'production_activation': False, 'consensus_admission': False,
@@ -126,12 +138,28 @@ def load(root):
         name = row['path']
         require(row['historical_sha256'] == legacy.SOURCE_PINS[name], 'historical pin changed')
         require(type(row['bytes']) is int and 0 < row['bytes'] <= MAX_BYTES, 'source byte bound')
-        raw = read_regular(root, name, row['bytes'])
-        require(len(raw) == row['bytes'] and sha(raw) == row['current_sha256'],
+        selected = row
+        if name == STORE_SOURCE_TRANSITION['path']:
+            previous = STORE_SOURCE_TRANSITION['previous']
+            successor = STORE_SOURCE_TRANSITION['current']
+            require(row['bytes'] == previous['bytes']
+                    and row['current_sha256'] == previous['sha256'],
+                    'unexpected previous Store source identity')
+            require(0 < successor['bytes'] <= MAX_BYTES,
+                    'reviewed Store source byte bound')
+            selected = {**row, 'bytes': successor['bytes'],
+                        'current_sha256': successor['sha256']}
+        raw = read_regular(root, name, selected['bytes'])
+        require(len(raw) == selected['bytes'] and sha(raw) == selected['current_sha256'],
                 'current source identity mismatch: ' + name)
-        if row['historical_sha256'] != row['current_sha256']:
+        if name == STORE_SOURCE_TRANSITION['path']:
+            git_header = b'blob ' + str(len(raw)).encode('ascii') + b'\0'
+            require(hashlib.sha1(git_header + raw).hexdigest()
+                    == STORE_SOURCE_TRANSITION['current']['git_blob'],
+                    'current Store Git blob differs')
+        if row['historical_sha256'] != selected['current_sha256']:
             changed.append(name)
-        sources[name], pins[name] = raw, row['current_sha256']
+        sources[name], pins[name] = raw, selected['current_sha256']
     require(tuple(changed) == CHANGED, 'unreviewed changed source set')
     return legacy, contract, sources, pins
 
@@ -150,7 +178,7 @@ def report(root=ROOT, raw=None):
     require(legacy.SOURCE_PINS == historical_pins and legacy.SOURCE_BASE == HISTORICAL,
             'historical reader context was changed')
     ledger = legacy.evaluate(legacy.template() if raw is None else raw)
-    return legacy.serializable({
+    observed = legacy.serializable({
         'schema': 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION2',
         'status': 'CURRENT_SELECTED_SOURCE_OBSERVED_SECURITY_HOLD',
         'current_source_contract': {'path': CONTRACT, 'sha256': CONTRACT_SHA256,
@@ -168,6 +196,10 @@ def report(root=ROOT, raw=None):
         'counterexamples': legacy.counterexamples(),
         'qualification': dict(QUALIFICATION),
     })
+    # Historical numeric serialization intentionally stringifies counts. Keep the
+    # separately typed source-identity transition outside that ledger serializer.
+    observed['current_source_transition'] = json.loads(json.dumps(STORE_SOURCE_TRANSITION))
+    return observed
 
 
 def main():

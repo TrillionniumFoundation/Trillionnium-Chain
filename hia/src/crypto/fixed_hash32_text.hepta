@@ -1,0 +1,110 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_fixed_hash32_text
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  n:usize = buffer.len(i)
+  one:usize = const() {"value":1}
+  low:usize = bit.and(n,one)
+  zero:usize = const() {"value":0}
+  even:bool = compare.eq(low,zero)
+  upper0:bool = const() {"value":false}
+  branch even scan(i,o,n,zero,upper0) malformed()
+block scan(si:readbuf,so:mutbuf,sn:usize,sp:usize,su:bool)
+  more:bool = compare.lt(sp,sn)
+  branch more char(si,so,sn,sp,su) width(si,so,sn,su)
+block char(ci:readbuf,co:mutbuf,cn:usize,cp:usize,cu:bool)
+  c:u8 = buffer.load(ci,cp)
+  nib:u8 = call(c) {"function":"hash32_text_nibble"}
+  no:u8 = const() {"value":16}
+  good:bool = compare.lt(nib,no)
+  branch good advance(ci,co,cn,cp,cu,c) malformed()
+block advance(ai:readbuf,ao:mutbuf,an:usize,ap:usize,au:bool,ac:u8)
+  aA:u8 = const() {"value":65}
+  aF:u8 = const() {"value":70}
+  age:bool = compare.ge(ac,aA)
+  ale:bool = compare.le(ac,aF)
+  aisupper:bool = bool.and(age,ale)
+  anewupper:bool = bool.or(au,aisupper)
+  aone:usize = const() {"value":1}
+  anext:usize = int.add.checked(ap,aone)
+  jump scan(ai,ao,an,anext,anewupper)
+block width(wi:readbuf,wo:mutbuf,wn:usize,wu:bool)
+  wx:usize = const() {"value":64}
+  wok:bool = compare.eq(wn,wx)
+  branch wok canonical(wi,wo,wu) wrong_width()
+block canonical(ki:readbuf,ko:mutbuf,ku:bool)
+  branch ku uppercase() capacity(ki,ko)
+block capacity(pi:readbuf,po:mutbuf)
+  plen:usize = buffer.len(po)
+  p32:usize = const() {"value":32}
+  pok:bool = compare.ge(plen,p32)
+  pzero:usize = const() {"value":0}
+  branch pok decode(pi,po,pzero) short_output()
+block decode(di:readbuf,do:mutbuf,dp:usize)
+  d32:usize = const() {"value":32}
+  dmore:bool = compare.lt(dp,d32)
+  branch dmore pair(di,do,dp) ok()
+block pair(bi:readbuf,bo:mutbuf,bp:usize)
+  b2:usize = const() {"value":2}
+  bm:usize = int.mul.checked(bp,b2)
+  bh:u8 = buffer.load(bi,bm)
+  bv:u8 = call(bh) {"function":"hash32_text_nibble"}
+  b1:usize = const() {"value":1}
+  bn:usize = int.add.checked(bm,b1)
+  bl:u8 = buffer.load(bi,bn)
+  bw:u8 = call(bl) {"function":"hash32_text_nibble"}
+  b4:u8 = const() {"value":4}
+  bs:u8 = int.shl.checked(bv,b4)
+  bb:u8 = bit.or(bs,bw)
+  _ = buffer.store(bo,bp,bb)
+  bx:usize = int.add.checked(bp,b1)
+  jump decode(bi,bo,bx)
+block ok()
+  z0:u32 = const() {"value":0}
+  ret(z0)
+block malformed()
+  z1:u32 = const() {"value":1}
+  ret(z1)
+block wrong_width()
+  z2:u32 = const() {"value":2}
+  ret(z2)
+block uppercase()
+  z3:u32 = const() {"value":3}
+  ret(z3)
+block short_output()
+  z4:u32 = const() {"value":4}
+  ret(z4)
+end
+fn hash32_text_nibble(c:u8) -> (u8) effects(read,trap) entry(entry)
+block entry(c:u8)
+  z:u8 = const() {"value":48}
+  nine:u8 = const() {"value":57}
+  ge:bool = compare.ge(c,z)
+  le:bool = compare.le(c,nine)
+  dec:bool = bool.and(ge,le)
+  branch dec digit(c,z) lower(c)
+block digit(dc:u8,dz:u8)
+  dv:u8 = int.sub.checked(dc,dz)
+  ret(dv)
+block lower(lc:u8)
+  la:u8 = const() {"value":97}
+  lf:u8 = const() {"value":102}
+  lge:bool = compare.ge(lc,la)
+  lle:bool = compare.le(lc,lf)
+  lok:bool = bool.and(lge,lle)
+  branch lok letter(lc,la) upper(lc)
+block upper(uc:u8)
+  ua:u8 = const() {"value":65}
+  uf:u8 = const() {"value":70}
+  uge:bool = compare.ge(uc,ua)
+  ule:bool = compare.le(uc,uf)
+  uok:bool = bool.and(uge,ule)
+  branch uok letter(uc,ua) bad()
+block letter(tc:u8,ta:u8)
+  td:u8 = int.sub.checked(tc,ta)
+  t10:u8 = const() {"value":10}
+  tv:u8 = int.add.checked(td,t10)
+  ret(tv)
+block bad()
+  bad16:u8 = const() {"value":16}
+  ret(bad16)
+end

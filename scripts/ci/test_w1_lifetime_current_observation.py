@@ -38,6 +38,20 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         self.assertEqual(result['status'], 'CURRENT_SELECTED_SOURCE_OBSERVED_SECURITY_HOLD')
         self.assertEqual(result['selected_source_survey']['base_commit'], current.CURRENT)
         self.assertFalse(result['selected_source_survey']['whole_repository_build_or_behavior_verified'])
+        transition = result['current_source_transition']
+        self.assertEqual(transition, {'schema': 'TRNM-W1-LIFETIME-CURRENT-STORE-TRANSITION1',
+         'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
+         'previous_source_contract_sha256': '9631ea99f5685db8b7e2e586f6e0464c678bd41999bc10c7f6863a0bb9a6096a',
+         'previous': {'bytes': 394623,
+                      'sha256': '9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820',
+                      'git_blob': '7942a89b4395834183741df95a43872fa4db002c'},
+         'current': {'bytes': 403675,
+                     'sha256': '57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb',
+                     'git_blob': '77726fa5bcb0b260cbe67bce42c47a8459d191a8'},
+         'prior_observation_is_current_acceptance': False})
+        self.assertIs(transition['prior_observation_is_current_acceptance'], False)
+        self.assertEqual(self.pins[transition['path']], transition['current']['sha256'])
+        self.assertEqual(len(self.sources[transition['path']]), transition['current']['bytes'])
         self.assertIsNone(result['lifetime_ledger']['conditional_union']['project_total_error_upper'])
         self.assertIsNone(result['lifetime_ledger']['sum_of_group_adversary_query_envelopes'])
         self.assertTrue(all(value is False or value is None for value in result['qualification'].values()))
@@ -133,8 +147,17 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
 
     def test_store_source_mutation_is_refused(self):
         path = self.root / 'trillionnium/crates/trnm-pon-node/src/store.rs'
-        path.write_bytes(path.read_bytes() + b'\n')
-        with self.assertRaises(ValueError):
+        actual = path.read_bytes()
+        path.write_bytes(actual + b'\n')
+        with self.assertRaisesRegex(ValueError, 'oversized source'):
+            current.report(self.root)
+        path.write_bytes(bytes([actual[0] ^ 1]) + actual[1:])
+        with self.assertRaisesRegex(ValueError, 'current source identity mismatch'):
+            current.report(self.root)
+        # Same-length legacy placeholder cannot masquerade as the old exact pin;
+        # the old full object is independently pinned and never a current input.
+        path.write_bytes(actual[:394623])
+        with self.assertRaisesRegex(ValueError, 'current source identity mismatch'):
             current.report(self.root)
 
     def test_other_selected_source_mutation_is_refused(self):

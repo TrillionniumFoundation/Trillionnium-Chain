@@ -21440,3 +21440,14 @@ Worker 当前配置入口消费该真实远端提交的 v16 审计格式基线�
 ## 2026-12-24：全量迁移清单的实际 Node 调用方路径判定
 
 在实际远端 4e6de45 的完整已注册源码物料上，原检查器拒绝先前 Node marker/path/guard/schema 已登记的五个 Rust/C 调用方见证（七个所属单元共 26 个路径引用）。本次仅明确这组既有 owner-id/path 归属，保持 HIA 原生源码必须在 hia/ 下、绝对/穿越/符号链接/缺件拒绝及旧包退役门槛不变；新增加、错属、缺件及将外部见证作为原生源码均明确拒绝。实际五项控制通过及初次候选的额外未登记项修复见[见证路径控制](../../hia/qualification/migration-node-witness-paths-20261224-dot/report.json)。该修复需要按真实变更源码重新绑定既有 Node 归档，不能凭清单通过代替普通 Node 运行验收。
+
+
+## 2026-12-24：TCP 帧 I/O 与固定哈希文本解码的独立 HIA 候选
+
+新增真实 Linux x86-64 TCP 帧推进内核，保留 1..2,097,152 字节限制、原绝对单调 deadline、EINTR 重试、EOF、原始 errno 和读写末尾观察差异；真实 localhost 的 Direct/Selfhost 各 10 项全部通过，含原有慢分段夹具及真实系统调用边界。[独立测试观察](../../hia/qualification/tcp-frame-standalone-20261224-dot/report.json) 不代表普通 Node 入口、跨平台或退役资格。
+
+固定 hash32 文本解码新增独立 HIA 入口，按原 Rust malformed、width、uppercase 顺序拒绝并返回精确 32 字节；输出尾部和 scratch 保持不变。Direct 与固定 Selfhost 各 17,431 个真实案例通过；其中 9,239 UTF-8 输入与原 Rust 对照，8,192 原生非法 UTF-8 输入另行记录。[独立证据](../../hia/qualification/fixed-hash32-text-20261224-dot/report.json) 不涉及签名、公钥、认证或生产授权。
+
+同时明确 recent-batch 和 W1 lifetime 当前 Store 源身份的版本转换，保留旧源码与历史验证、原 2 MiB 上限、原名单和安全 HOLD；旧 receipt 不能满足当前 closure。
+
+当前增量基础新增两项；26 个旧 Rust 包仍保留，9 项全局门槛保持 OPEN。归档来源需在全部实际源输入冻结后重新生成。

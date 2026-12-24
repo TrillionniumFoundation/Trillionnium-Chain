@@ -3171,6 +3171,39 @@
         "hia/tests/test_consensus_work_schedule_history_precheck.py",
         "hia/qualification/work-schedule-history-precheck-20261224-dot/report.json"
       ]
+    },
+    {
+      "id": "platform/tcp-frame-io-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Standalone native Linux x86-64 TCP frame syscall progression and absolute-deadline boundary, with direct and pinned selfhost Rust localhost differential qualification. HIA decides frame limits, timeout conversion, recv/send progression, EINTR retry, EOF, exact errno and final deadline; Rust test harness holds borrowed TcpStream and observes the same original opaque Instant. No ordinary ingress consumer, producer publication, production activation, cross-target support, Node integration or retirement is asserted.",
+      "sources": [
+        "hia/platform/tcp_frame_io_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/tcp_frame_io_v1/frame_io.rs",
+        "hia/platform/tcp_frame_io_v1/linux_x64.S",
+        "hia/platform/tcp_frame_io_v1/ingress-original-exact.rs",
+        "hia/platform/tcp_frame_io_v1/ingress-slow-original-exact.rs",
+        "hia/platform/tcp_frame_io_v1/qualify.py",
+        "hia/platform/tcp_frame_io_v1/CONTRACT.md",
+        "hia/qualification/tcp-frame-standalone-20261224-dot/report.json"
+      ]
+    },
+    {
+      "id": "crypto/fixed-hash32-text-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Standalone import-free public hash-text decoding, preserving exact original Rust malformed/width/uppercase precedence and decoded 32 bytes. Direct and pinned Selfhost each pass 17,431 actual cases including 9,239 UTF-8 Rust oracle cases and 8,192 native-only malformed UTF-8 cases. No signing, hashing, key handling, ordinary consumer selection, authentication, cryptographic gate closure, production activation or retirement asserted.",
+      "sources": [
+        "hia/src/crypto/fixed_hash32_text.hepta"
+      ],
+      "tests": [
+        "hia/src/crypto/FIXED_HASH32_TEXT.md",
+        "hia/tests/test_crypto_fixed_hash32_text.py",
+        "hia/qualification/fixed-hash32-text-20261224-dot/report.json",
+        "hia/qualification/fixed-hash32-text-20261224-dot/rust-original-extract.rs.txt"
+      ]
     }
   ],
   "production_activation": false,

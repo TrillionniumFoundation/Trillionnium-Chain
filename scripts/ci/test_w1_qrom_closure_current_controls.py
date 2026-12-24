@@ -269,6 +269,16 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
         (out / 'lifetime-current.json').write_text(json.dumps({
             'schema': 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION2',
             'status': 'CURRENT_SELECTED_SOURCE_OBSERVED_SECURITY_HOLD',
+            'current_source_transition': {'schema': 'TRNM-W1-LIFETIME-CURRENT-STORE-TRANSITION1',
+              'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
+              'previous_source_contract_sha256': '9631ea99f5685db8b7e2e586f6e0464c678bd41999bc10c7f6863a0bb9a6096a',
+              'previous': {'bytes': 394623,
+                           'sha256': '9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820',
+                           'git_blob': '7942a89b4395834183741df95a43872fa4db002c'},
+              'current': {'bytes': 403675,
+                          'sha256': '57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb',
+                          'git_blob': '77726fa5bcb0b260cbe67bce42c47a8459d191a8'},
+              'prior_observation_is_current_acceptance': False},
             'qualification': {'production_activation': False, 'consensus_admission': False,
                 'whole_chain_post_quantum_qualified': False, 'actual_lifetime_failure_bound': None,
                 'coverage_exhaustiveness_proved': False, 'composition_theorem_instantiated': False}}))
@@ -436,6 +446,16 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
         fixture = self.fixture()
         path = fixture[1] / 'lifetime-current.json'
         value = json.loads(path.read_text())
+        prior_observation = dict(value)
+        del prior_observation['current_source_transition']
+        path.write_text(json.dumps(prior_observation))
+        self.assert_failed_completion(self.complete(fixture), fixture)
+        self.clear_status(fixture)
+        bad = json.loads(json.dumps(value))
+        bad['current_source_transition']['current']['sha256'] = '0' * 64
+        path.write_text(json.dumps(bad))
+        self.assert_failed_completion(self.complete(fixture), fixture)
+        self.clear_status(fixture)
         value['qualification']['actual_lifetime_failure_bound'] = 0
         path.write_text(json.dumps(value))
         self.assert_failed_completion(self.complete(fixture), fixture)
