@@ -1,0 +1,48 @@
+{
+  "actual_configured_linux_readonly_checks": {
+    "architectures": {
+      "x86_64": 5
+    },
+    "count": 5,
+    "fixed_parent_available_count": 0
+  },
+  "actual_original_desktop_guard": {
+    "error_codes": [
+      "FIXED_PARENT_IDENTITY",
+      "KERNEL_OBSERVATION_UNAVAILABLE",
+      "ORIGINAL_FINITE_LIMITS",
+      "REVIEWED_UNIT_BYTES"
+    ],
+    "installed_reviewed_unit_present": false,
+    "observed_limits": {
+      "cpu.max": null,
+      "cpu.max.burst": null,
+      "memory.max": null,
+      "memory.swap.max": null,
+      "pids.max": null
+    },
+    "parent_present": false
+  },
+  "exact_published_revision": "37a69c71be77a5c253ab2247f7b4fa1f84b97aab",
+  "original_4_second_16_request_qualification_executed": false,
+  "original_exact_limits": {
+    "cpu.max": "25000 100000",
+    "cpu.max.burst": "0",
+    "memory.max": "2147483648",
+    "memory.swap.max": "0",
+    "pids.max": "256"
+  },
+  "original_expected_fixed_parent": "/sys/fs/cgroup/trnmponpublic.slice",
+  "original_guard_source": {
+    "bytes": 13543,
+    "sha256": "cc0facf46d14bc113d6a83d6b1215afe91c7b5cf22d65892f34921c8f1b983e3"
+  },
+  "physical_arm_qualified": false,
+  "production_activation": false,
+  "provisioning_attempted": false,
+  "schema": "trnm.hia.original-service-budget-fixed-host-readback.v1",
+  "scope": "Exact read-only original Host parent admission only. No substitute resource environment, no product failure/pass claim, no provisioning or altered threshold.",
+  "service_budget_open": true,
+  "status": "BLOCKED_ORIGINAL_FIXED_HOST_ABSENT",
+  "whole_chain_native": false
+}
