@@ -1,0 +1,63 @@
+{
+  "actual_independent_rust_fixture_cases": 8649,
+  "actual_outcomes": {
+    "OK": 7356,
+    "READ_BOUNDS": 647,
+    "WRITE_BOUNDS": 646
+  },
+  "additional_interpreter_controls": 13,
+  "all_complete_destination_and_scalar_outputs_match_rust": true,
+  "all_input_views_unchanged": true,
+  "all_ordinary_refusals_destination_unchanged": true,
+  "authority": "HOLD_EXPERIMENTAL_LANGUAGE_CAPABILITY",
+  "fixture_identity": {
+    "bytes": 745104,
+    "sha256": "8ae0bd2672633cbf5dbe287c6b144ee470119da96e3e4857d7610cd6489a4a4d"
+  },
+  "interpreter_by_category": {
+    "both-invalid": 1,
+    "byte-significance": 6144,
+    "carry-and-end-boundary": 480,
+    "random": 512,
+    "read-geometry": 378,
+    "transform-read": 378,
+    "transform-write": 378,
+    "write-geometry": 378
+  },
+  "malformed_program_and_json_refusals": 33,
+  "native_hia_direct_qualified": false,
+  "native_hia_selfhost_qualified": false,
+  "production_activation": false,
+  "rust_native_reference_binary": {
+    "bytes": 4362072,
+    "sha256": "dd7568c74a1cd202620199b8fe8c8f7d8ee29bac44eff61f6d9998fa13ddccf1"
+  },
+  "rust_result_identity": {
+    "bytes": 398035,
+    "sha256": "0685e0384aa7f966d1a98b054e97c2ff7c55a037a8520e71f5f558f3771c2ed2"
+  },
+  "rust_version": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "schema": "trnm.experimental.numeric-le64.reference-observation.v1",
+  "scope": "closed independent experimental schema and reference interpreter; fixed immutable view roles; no native addresses or general borrow graph; actual Rust standard-library numeric oracle only",
+  "source_identities": {
+    "reference.py": {
+      "bytes": 6001,
+      "sha256": "f2bf919666d680118db84c46c2e7db41c034f8f9915333f5e1f2248f34ad67f2"
+    },
+    "rust_reference.rs": {
+      "bytes": 1949,
+      "sha256": "05359c407bb22ef6b366a99a616f16a1b9b916980f1d21317496df86fb506a68"
+    },
+    "schema.json": {
+      "bytes": 1764,
+      "sha256": "99cbe799d837d161141a7e1295823026c75a642bf98b6a6223445d8a57d34cc4"
+    },
+    "test_reference.py": {
+      "bytes": 10914,
+      "sha256": "c160504b11e2f87a055d4eab6a989a58fc44ab02fcd19f53215642090791017e"
+    }
+  },
+  "status": "PASS_EXPERIMENTAL_REFERENCE_ONLY",
+  "stock_hia_core_changed": false,
+  "whole_chain_native": false
+}

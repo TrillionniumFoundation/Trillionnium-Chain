@@ -1,0 +1,72 @@
+{
+  "schema": "trnm.experimental.numeric-le64.program.v1",
+  "experimental_only": true,
+  "stock_hia_core": false,
+  "program_fields": [
+    "schema",
+    "views",
+    "parameters",
+    "effects",
+    "operations",
+    "return"
+  ],
+  "fixed_views": {
+    "source": "read",
+    "destination": "write"
+  },
+  "fixed_parameters": [
+    "read_offset",
+    "write_offset",
+    "scalar",
+    "delta"
+  ],
+  "scalar_type": "unsigned 64-bit integer",
+  "max_operations": 32,
+  "allowed_ops": {
+    "load_le64": {
+      "fields": [
+        "op",
+        "view",
+        "offset",
+        "out"
+      ],
+      "view": "source",
+      "effect": "read",
+      "result": "fresh SSA u64"
+    },
+    "store_le64": {
+      "fields": [
+        "op",
+        "view",
+        "offset",
+        "value"
+      ],
+      "view": "destination",
+      "effect": "write",
+      "result": "none"
+    },
+    "add_wrap_u64": {
+      "fields": [
+        "op",
+        "left",
+        "right",
+        "out"
+      ],
+      "effect": "none",
+      "result": "fresh SSA u64"
+    }
+  },
+  "offsets": "u64 literal or supplied read_offset/write_offset; no computed addresses",
+  "access": "distinct logical immutable source/destination views; destination copied privately and returned, no nested loans/general mutable backing alias",
+  "bounds": "offset<=length and length-offset>=8 before access; alignment independent; full call preflight in instruction order",
+  "load": "little-endian sum of 8 bytes",
+  "store": "exact 8 little-endian bytes; unchanged prefix/suffix; failed preflight unchanged entire destination",
+  "refusals": [
+    "ALIAS",
+    "CALL_PARAMETERS",
+    "READ_BOUNDS",
+    "WRITE_BOUNDS"
+  ],
+  "malformed_program": "ProgramRejected before invocation",
+  "activation": false
+}
