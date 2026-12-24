@@ -479,12 +479,12 @@ Working tree dirty: False. No tests are executed by this report.
 Subject matches are not a new execution, a dependency-closure proof, integration, or independent acceptance.
 
 Traceback (most recent call last):
-  File "/home/qian-qi/Documents/chain-pr204-continuation-20260929-w2v1wt_g/source/scripts/pon_work_cost_report.py", line 237, in <module>
+  File "/redacted/host-path-00002630", line 237, in <module>
     value = verify(args.verify, require_current=not args.historical)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/Documents/chain-pr204-continuation-20260929-w2v1wt_g/source/scripts/pon_work_cost_report.py", line 217, in verify
+  File "/redacted/host-path-00002630", line 217, in verify
     require(matches, 'source changed: retain historical costs and execute a new collection')
-  File "/home/qian-qi/Documents/chain-pr204-continuation-20260929-w2v1wt_g/source/scripts/ci/check_invariant_evidence.py", line 9, in require
+  File "/redacted/host-path-00002629", line 9, in require
     if not condition:raise ValueError(message)
                      ^^^^^^^^^^^^^^^^^^^^^^^^^
 ValueError: source changed: retain historical costs and execute a new collection

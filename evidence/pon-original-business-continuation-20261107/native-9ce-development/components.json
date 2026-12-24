@@ -17,9 +17,9 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/build-native",
+      "cwd": "/redacted/host-path-00006237",
       "started_unix": 1794058341.073554,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/native-9ce/preflight.log",
+      "log": "/redacted/host-path-00008454",
       "state": "passed",
       "exit_code": 0,
       "finished_unix": 1794058341.1642365,
@@ -34,9 +34,9 @@
         "--version",
         "--verbose"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/build-native",
+      "cwd": "/redacted/host-path-00006237",
       "started_unix": 1794058342.278484,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/native-9ce/toolchain.log",
+      "log": "/redacted/host-path-00008456",
       "state": "passed",
       "exit_code": 0,
       "finished_unix": 1794058342.3034542,
@@ -51,9 +51,9 @@
         "--version",
         "--verbose"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/build-native",
+      "cwd": "/redacted/host-path-00006237",
       "started_unix": 1794058342.3041756,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/native-9ce/cargo-version.log",
+      "log": "/redacted/host-path-00008450",
       "state": "passed",
       "exit_code": 0,
       "finished_unix": 1794058342.3441787,
@@ -63,13 +63,13 @@
     {
       "name": "provider-version",
       "argv": [
-        "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/provider-temp/trnm-pq-provider-3.5.9.XwCOxz9W/install/bin/openssl",
+        "/redacted/host-path-00008514",
         "version",
         "-a"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/build-native",
+      "cwd": "/redacted/host-path-00006237",
       "started_unix": 1794058342.3449447,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/native-9ce/provider-version.log",
+      "log": "/redacted/host-path-00008455",
       "state": "passed",
       "exit_code": 0,
       "finished_unix": 1794058342.348579,
@@ -86,9 +86,9 @@
         "trillionnium/Cargo.toml",
         "--locked"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/build-native",
+      "cwd": "/redacted/host-path-00006237",
       "started_unix": 1794058342.349199,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/native-9ce/fetch.log",
+      "log": "/redacted/host-path-00008452",
       "state": "passed",
       "exit_code": 0,
       "finished_unix": 1794058796.2033913,
@@ -122,9 +122,9 @@
         "--test-threads=1",
         "--nocapture"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/build-native",
+      "cwd": "/redacted/host-path-00006237",
       "started_unix": 1794058796.2199788,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/native-9ce/node-components.log",
+      "log": "/redacted/host-path-00008453",
       "state": "failed",
       "exit_code": 101,
       "finished_unix": 1794059307.6428113,
@@ -133,20 +133,20 @@
     }
   ],
   "build_environment": {
-    "CARGO_HOME": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/cargo",
-    "CARGO_TARGET_DIR": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/target",
+    "CARGO_HOME": "/redacted/host-path-00007327",
+    "CARGO_TARGET_DIR": "/redacted/host-path-00008521",
     "CARGO_BUILD_JOBS": "8",
     "CARGO_INCREMENTAL": "0",
     "CARGO_PROFILE_DEV_DEBUG": "0",
     "CARGO_PROFILE_TEST_DEBUG": "0",
     "RUST_TEST_THREADS": "1",
-    "OPENSSL_DIR": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/provider-temp/trnm-pq-provider-3.5.9.XwCOxz9W/install",
+    "OPENSSL_DIR": "/redacted/host-path-00008513",
     "OPENSSL_STATIC": "1",
-    "TRNM_PQ_OPENSSL": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/provider-temp/trnm-pq-provider-3.5.9.XwCOxz9W/install/bin/openssl",
+    "TRNM_PQ_OPENSSL": "/redacted/host-path-00008514",
     "TRNM_PQ_OPENSSL_SHA256": "79bd5e815ce341387d8299e66419fb8a56ba952892df8e3edc967cab60e83437",
     "TRNM_PQ_OPENSSL_VERSION": "3.5.9",
     "OPENSSL_CONF": "/dev/null",
-    "OPENSSL_MODULES": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/provider-temp/trnm-pq-provider-3.5.9.XwCOxz9W/install/lib/ossl-modules"
+    "OPENSSL_MODULES": "/redacted/host-path-00008518"
   },
   "provider_exports_sha256": "a7459f95527deeab783662483a6f203913fd05ac7fabf4608d00cf2e52479dc4",
   "source_before": {
