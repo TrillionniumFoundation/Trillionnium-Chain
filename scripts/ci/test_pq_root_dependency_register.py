@@ -593,9 +593,9 @@ class ReviewedSourceTests(ContractCase):
         self.assertEqual(report["source_files_sha256"], self.data["source_files_sha256"])
         self.assertIn(NATIVE_CRYPTO, report["source_files_sha256"])
         self.assertEqual(len(report["source_files_sha256"]), 46)
-        self.assertEqual(report["review_base_revision"], "822b973426c3c40d6aab11c74ef7ee69f60257c3")
+        self.assertEqual(report["review_base_revision"], "7debaa806b1ce0b72a4dac49355a8b22c8e23a3f")
         self.assertEqual(report["declared_source_snapshot_sha256"],
-                         "7858f121ad6fda2a4c242739fa4a1f9ecc8d86cbf21fcc1eba297f4a98cd8cad")
+                         "836a1ec5701f11596c5626e98b7bd76e4185e4315098abfc8fb0f90a7a002326")
         self.assertIn(NATIVE_OWNER, report["source_files_sha256"])
         self.assertIn("formal/pon-nakamoto-v1/pq_root_effect_readback_v2.py", report["source_files_sha256"])
         self.remains_unqualified(report)
@@ -604,6 +604,25 @@ class ReviewedSourceTests(ContractCase):
         path = self.root / NATIVE_CRYPTO
         path.write_bytes(path.read_bytes() + b"\n// adversarial changed source\n")
         self.inspect_refuses("source hash mismatch")
+
+    def test_previous_node_feature_roster_retains_its_historical_identity(self):
+        previous = deepcopy(self.data)
+        previous["review_base_revision"] = "822b973426c3c40d6aab11c74ef7ee69f60257c3"
+        previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
+            "3b9528aefbefdf75ed232cb48f495087dca0742054170ff9ec96ed2d9ec5e1a0"
+        )
+        canonical = json.dumps({
+            "review_base_revision": previous["review_base_revision"],
+            "source_files_sha256": previous["source_files_sha256"],
+        }, sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(),
+                         "7858f121ad6fda2a4c242739fa4a1f9ecc8d86cbf21fcc1eba297f4a98cd8cad")
+        self.data = previous
+        self.write()
+        self.inspect_refuses("review_base_revision")
+        self.data["review_base_revision"] = register.REVIEW_BASE
+        self.write()
+        self.inspect_refuses("frozen reviewed snapshot")
 
     def test_pre_dispatch_review_keeps_its_identity_and_remains_refused(self):
         previous = deepcopy(self.data)

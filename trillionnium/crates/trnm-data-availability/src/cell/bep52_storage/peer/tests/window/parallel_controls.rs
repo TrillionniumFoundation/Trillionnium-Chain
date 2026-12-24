@@ -330,17 +330,46 @@ fn parallel_native_peers_both_observe_requests_before_either_can_reply() {
 fn parallel_partial_body_peer_times_out_without_losing_other_verified_chunks() {
     let f = fixture(131_072, 65_536);
     let reservation = limits();
-    let (bad, bad_worker) = scripted_peer(&f, reservation, |stream, session, binding, payload| {
-        let first = request(stream, session)?;
-        let reply = piece(&first, binding, payload);
-        let deadline = session.deadline();
-        session.write_all(stream, &(reply.len() as u32).to_be_bytes(), deadline)?;
-        session.write_all(stream, &reply[..10], deadline)?;
-        thread::sleep(Duration::from_millis(250));
-        drain_closed(stream, session);
-        Ok(())
-    });
-    let (good, good_worker) = start_seed(&f.cache, &f.binding, reservation);
+    // A faster healthy seed could otherwise finish both chunks before the
+    // partial peer received any request. Require the actual partial frame,
+    // keeping the original client deadlines. Gate only the first data reply,
+    // never handshake progress or the client's request timeout.
+    let (sent, partial) = std::sync::mpsc::sync_channel(1);
+    let (bad, bad_worker) =
+        scripted_peer(&f, reservation, move |stream, session, binding, payload| {
+            let first = request(stream, session)?;
+            let reply = piece(&first, binding, payload);
+            let deadline = session.deadline();
+            session.write_all(stream, &(reply.len() as u32).to_be_bytes(), deadline)?;
+            session.write_all(stream, &reply[..10], deadline)?;
+            require(sent.send(()).is_ok(), "partial peer notification")?;
+            thread::sleep(Duration::from_millis(250));
+            drain_closed(stream, session);
+            Ok(())
+        });
+    let (good, good_worker) =
+        scripted_peer(&f, reservation, move |stream, session, binding, payload| {
+            let first = request(stream, session)?;
+            require(
+                partial
+                    .recv_timeout(
+                        reservation
+                            .deadline
+                            .saturating_duration_since(Instant::now()),
+                    )
+                    .is_ok(),
+                "missing partial body",
+            )?;
+            send(stream, session, &piece(&first, binding, payload))?;
+            // The healthy peer serves all eight leaves of both 64 KiB chunks,
+            // including the one reassigned after the other supplier times out.
+            for _ in 1..8 {
+                let next = request(stream, session)?;
+                send(stream, session, &piece(&next, binding, payload))?;
+            }
+            drain_closed(stream, session);
+            Ok(())
+        });
     let destination =
         CellStoreV1::open(&f.directory.path().join("partial-peer.sqlite"), config()).unwrap();
     let mut client_limits = reservation;
@@ -504,8 +533,12 @@ fn parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared() {
         let cancel = cancel.clone();
         let triggered = triggered.clone();
         let (peer, worker) = scripted_peer(&f, reservation, move |stream, server, _, _| {
-            if request(stream, server).is_ok() {
-                triggered.fetch_add(1, Ordering::SeqCst);
+            // Both suppliers must be in the data phase. Otherwise the first
+            // cancellation can cut the other fixture's handshake in half.
+            // The first peer drains under its original deadline, without
+            // sending data or taking an unbounded thread barrier.
+            request(stream, server)?;
+            if triggered.fetch_add(1, Ordering::SeqCst) == 1 {
                 cancel.store(true, Ordering::Release);
             }
             drain_closed(stream, server);
@@ -526,7 +559,7 @@ fn parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared() {
     for worker in workers {
         worker.join().unwrap().unwrap();
     }
-    assert!(triggered.load(Ordering::SeqCst) > 0);
+    assert_eq!(triggered.load(Ordering::SeqCst), 2);
     assert_eq!(destination.cache_usage().unwrap().chunk_rows, 0);
     assert_eq!(session.usage().completed_fetches, 0);
     let before = session.usage().clone();
@@ -535,6 +568,73 @@ fn parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared() {
         &destination,
         &f.binding,
         &[],
+        *b"-CV2001-read-peer001",
+        policy(2, 8),
+        &mut session,
+    )
+    .is_err());
+    assert_eq!(*session.usage(), before);
+}
+
+#[cfg(unix)]
+#[test]
+fn parallel_cancellation_closes_the_other_pending_handshake() {
+    use std::io::Read;
+    let f = fixture(131_072, 65_536);
+    let reservation = limits();
+    let destination =
+        CellStoreV1::open(&f.directory.path().join("cancel-setup.sqlite"), config()).unwrap();
+    let mut session = CellBep52PeerSessionV1::new([176; 32], reservation).unwrap();
+    let cancel = session.cancellation_handle();
+    let trigger = cancel.clone();
+    // This second real TCP endpoint deliberately withholds its handshake.
+    // Observe the client's complete hello before cancellation so that the
+    // pending phase is proven, independent of scheduling.
+    let waiting = TcpListener::bind("127.0.0.1:0").unwrap();
+    waiting.set_nonblocking(true).unwrap();
+    let address = waiting.local_addr().unwrap();
+    let (peer, worker) = scripted_peer(&f, reservation, move |stream, server, _, _| {
+        request(stream, server)?;
+        let mut pending = loop {
+            match waiting.accept() {
+                Ok((s, _)) => break s,
+                Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
+                    check_deadline(reservation.deadline)?;
+                    thread::sleep(Duration::from_millis(1));
+                }
+                Err(e) => return Err(e.into()),
+            }
+        };
+        pending.set_nonblocking(false)?;
+        pending.set_read_timeout(Some(reservation.request_timeout))?;
+        let mut hello = [0u8; 68];
+        pending.read_exact(&mut hello)?;
+        assert_eq!(&hello[1..20], b"BitTorrent protocol");
+        trigger.store(true, Ordering::Release);
+        assert_eq!(pending.read(&mut [0u8; 1])?, 0);
+        drain_closed(stream, server);
+        Ok(())
+    });
+    assert!(fetch_cell_bep52_storage_parallel_v1(
+        &destination,
+        &f.binding,
+        &[peer, address],
+        *b"-CV2001-read-peer001",
+        policy(2, 8),
+        &mut session,
+    )
+    .is_err());
+    worker.join().unwrap().unwrap();
+    assert!(cancel.load(Ordering::Acquire));
+    assert_eq!(session.usage().connection_attempts, 2);
+    assert_eq!(session.usage().completed_fetches, 0);
+    assert_eq!(destination.cache_usage().unwrap().chunk_rows, 0);
+    let before = session.usage().clone();
+    cancel.store(false, Ordering::Release);
+    assert!(fetch_cell_bep52_storage_parallel_v1(
+        &destination,
+        &f.binding,
+        &[peer, address],
         *b"-CV2001-read-peer001",
         policy(2, 8),
         &mut session,

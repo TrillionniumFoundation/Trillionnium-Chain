@@ -255,6 +255,17 @@ class CompilerEnvironmentGuards(unittest.TestCase):
                 setup.prepare(chain, runtime / "new", self.root, github_env)
             run.assert_not_called()
 
+    def test_node_init_io_profile_is_scoped_to_the_all_feature_lint(self):
+        for name in ("pon-throughput-evidence.yml", "pon-recent-batch-acceptance.yml"):
+            with self.subTest(workflow=name):
+                lines = (WORKFLOW.parent / name).read_text().splitlines()
+                setting = "TRNM_NODE_INIT_IO_PROFILE"
+                selected = [line.strip() for line in lines if setting in line]
+                self.assertEqual(len(selected), 1)
+                self.assertTrue(selected[0].startswith(setting + "=selfhost cargo +1.95.0 clippy --locked "))
+                self.assertIn("-p trnm-pon-node --all-targets --all-features -- -D warnings", selected[0])
+                self.assertNotIn("||", selected[0])
+
     def test_workflow_preserves_full_feature_clippy_and_separate_default_measurement(self):
         text = WORKFLOW.read_text()
         prepare = text.index("      - name: Recover the pinned HIA compiler")

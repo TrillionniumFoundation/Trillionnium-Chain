@@ -69,7 +69,7 @@ class AuthorityEffectTests(unittest.TestCase):
         self.assertEqual(result['curated_routes_checked'], 7)
         self.assertEqual(len(result['source_files_sha256']), 44)
         self.assertEqual(result['reviewed_source_lock_sha256'],
-                         '2588ab4ddaf2840869b38d90c6751c751ba9129517297c41a3785f33494ec472')
+                         '74af94f0efde401949a6d9b1943c0204163a449392010c7e269d4cee963939d4')
         self.assertEqual({row['id']: row['effect_scope'] for row in result['routes']},
                          EXPECTED_SCOPES)
         self.assertEqual(result['source_revision'],
@@ -127,6 +127,18 @@ class AuthorityEffectTests(unittest.TestCase):
         self.refused('source lock hash mismatch')
         self.data['source_files_sha256'][path] = hashlib.sha256(changed).hexdigest()
         self.refused('fixed reviewed lock')
+
+    def test_previous_store_identities_cannot_be_promoted_to_current(self):
+        path = 'trillionnium/crates/trnm-pon-node/src/store.rs'
+        for digest in (
+            '9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820',
+            '637993f5af7b625d754c207eda5000ed230d526bb09a5f13485c5329a9ca6073',
+            'e329bb588b7b95c162fa58b501d2321ec96afa56647fcc6997ed6b61ca9d86a0',
+        ):
+            with self.subTest(digest=digest):
+                self.data = deepcopy(self.original)
+                self.data['source_files_sha256'][path] = digest
+                self.refused('fixed reviewed lock')
 
     def test_scope_promotion_of_validator_comparator_cache_or_finality_refuses(self):
         cases = (

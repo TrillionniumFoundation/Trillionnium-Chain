@@ -33,10 +33,12 @@ mod unix {
         time::{Duration, Instant},
     };
     use trnm_data_availability::cell::{
-        digest_hex, parse_digest, CellBep52ReleaseLimitsV2, CellBep52ReleasePlanV2,
-        CellBep52ReleaseSessionV2, CellBep52StorageBindingV2, CellContextV1, CellErrorV1,
+        digest_hex, parse_digest, CellBep52ReleaseLimitsV2, CellBep52ReleaseParallelPeersV1,
+        CellBep52ReleasePlanV2, CellBep52ReleaseSessionV2, CellBep52StorageBindingV2,
+        CellBep52StorageParallelismV1, CellBep52StorageRequestWindowV1, CellContextV1, CellErrorV1,
         CellFileRoleV1, CellLoaderContextV1, CellStoreV1, CellVersionLoaderContextV1,
-        CellVersionManifestV1, CELL_BEP52_RELEASE_PROFILE_V2, MAX_CELL_BEP52_RELEASE_CHUNKS_V2,
+        CellVersionManifestV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1,
+        CELL_BEP52_RELEASE_PROFILE_V2, MAX_CELL_BEP52_RELEASE_CHUNKS_V2,
         MAX_CELL_BEP52_RELEASE_PAYLOAD_V2, MAX_CELL_BEP52_STORAGE_MAPPING_BYTES_V2,
         MAX_CELL_VERSION_BYTES_V1,
     };
@@ -121,6 +123,34 @@ mod unix {
         }
     }
 
+    struct Parallel {
+        policy: CellBep52StorageParallelismV1,
+        max_peers: usize,
+        window: usize,
+    }
+
+    impl Parallel {
+        fn parse(args: &mut Args) -> Result<Option<Self>> {
+            let Some(profile) = args.0.remove("--member-profile") else {
+                return Ok(None);
+            };
+            if profile != CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1 {
+                return Err(CellErrorV1::Invalid("BEP52 release member profile").into());
+            }
+            let max_peers = args.take("--max-peers")?.parse()?;
+            let window = args.take("--request-window")?.parse()?;
+            let policy = CellBep52StorageParallelismV1::new(
+                max_peers,
+                CellBep52StorageRequestWindowV1::new(window)?,
+            )?;
+            Ok(Some(Self {
+                policy,
+                max_peers,
+                window,
+            }))
+        }
+    }
+
     pub(super) fn fetch(args: &mut Args) -> Result<()> {
         let started = Instant::now();
         if args.take("--experimental-profile")? != CELL_BEP52_RELEASE_PROFILE_V2 {
@@ -156,6 +186,7 @@ mod unix {
             max_readback_chunks: args.take("--max-readback-chunks")?.parse()?,
             max_readback_attempts: 1,
         };
+        let parallel = Parallel::parse(args)?;
         args.finish()?;
         let store_path = destination(&store_path, deadline)?;
         let output = destination(&output, deadline)?;
@@ -205,6 +236,12 @@ mod unix {
                 return Err(CellErrorV1::Invalid("BEP52 release member identity/path").into());
             }
             let peers = parse_peers(&member.peers)?;
+            if parallel
+                .as_ref()
+                .is_some_and(|schedule| peers.len() > schedule.max_peers)
+            {
+                return Err(CellErrorV1::Invalid("BEP52 release member peer budget").into());
+            }
             let mapping_pin = parse_digest(&member.mapping)?;
             let mapping = read_file(
                 &member.mapping_file,
@@ -249,14 +286,40 @@ mod unix {
             stage = "fetch-member";
             for (index, peers) in endpoints.iter().enumerate() {
                 failed_member = Some(index);
-                let fetched =
-                    session.fetch_member(&store, index, plan_pin, &expected, peers, peer_id)?;
-                members.push(json!({
+                let (fetched, stats) = if let Some(schedule) = &parallel {
+                    let result = session.fetch_member_parallel(
+                        &store,
+                        index,
+                        plan_pin,
+                        &expected,
+                        CellBep52ReleaseParallelPeersV1 {
+                            endpoints: peers,
+                            local_peer_id: peer_id,
+                            policy: schedule.policy,
+                        },
+                    )?;
+                    let stats = json!({
+                        "peak_active_peers": result.peak_active_peers,
+                        "peak_staged_payload_bytes": result.peak_staged_payload_bytes,
+                        "supplying_endpoints": result.fetch.supplying_peers.len(),
+                    });
+                    (result.fetch, Some(stats))
+                } else {
+                    (
+                        session.fetch_member(&store, index, plan_pin, &expected, peers, peer_id)?,
+                        None,
+                    )
+                };
+                let mut member = json!({
                     "manifest": digest_hex(fetched.manifest_id),
                     "cached_chunks": fetched.cached_chunks,
                     "downloaded_chunks": fetched.downloaded_chunks,
                     "downloaded_bytes": fetched.downloaded_bytes,
-                }));
+                });
+                if let Some(stats) = stats {
+                    member["parallel"] = stats;
+                }
+                members.push(member);
             }
             failed_member = None;
             stage = "complete-readback";
@@ -268,7 +331,7 @@ mod unix {
         })();
         let usage = session.usage();
         let readback = session.readback_usage();
-        let report = json!({
+        let mut report = json!({
             "schema": "trnm.cell.bep52.release-fetch.v1",
             "profile": CELL_BEP52_RELEASE_PROFILE_V2,
             "experimental": true,
@@ -312,6 +375,12 @@ mod unix {
             "funding_authority": false,
             "production_activation": false,
         });
+        if let Some(schedule) = parallel {
+            report["schema"] = json!("trnm.cell.bep52.release-fetch-parallel.v1");
+            report["member_profile"] = json!(CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1);
+            report["max_peers"] = json!(schedule.max_peers);
+            report["request_window"] = json!(schedule.window);
+        }
         let mut stdout = std::io::stdout().lock();
         serde_json::to_writer(&mut stdout, &report)?;
         writeln!(stdout)?;

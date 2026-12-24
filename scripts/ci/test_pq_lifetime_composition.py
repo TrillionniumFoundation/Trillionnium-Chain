@@ -286,6 +286,8 @@ class ArithmeticContractTests(ContractCase):
 class InventoryContractTests(ContractCase):
     def test_pre_dispatch_root_identity_cannot_be_relabelled_as_current(self):
         for field, previous in (
+            ("declared_revision", "822b973426c3c40d6aab11c74ef7ee69f60257c3"),
+            ("sha256", "f7d5acafefc33571663b483c0fbd17b55d33be98fcc1df4336de5aa4c2c2ac9a"),
             ("declared_revision", "f4a34f1522368faf2e1f06c2eeb7c351ed0433ac"),
             ("sha256", "ca944200f29042e2cd6749da0b1ec9532c34963228a2257bfd75eb9919630b89"),
             ("declared_revision", "5c04c60e463462d9df8884786e0d5bb32af08a64"),

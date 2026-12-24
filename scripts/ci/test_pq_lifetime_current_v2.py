@@ -108,6 +108,18 @@ class CurrentCorrespondenceTests(unittest.TestCase):
         self.source.write_bytes(self.source.read_bytes() + b"\n// changed current fixture\n")
         self.refuses()
 
+    def test_previous_store_map_keeps_its_identity_and_is_not_current(self):
+        self.mapping["current_source_files_sha256"]["trillionnium/crates/trnm-pon-node/src/store.rs"] = (
+            "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820"
+        )
+        self.mapping["current_source_snapshot_sha256"] = (
+            "8f76707162d604841a3fefd79f8bd695a58af1b6f29e0bfd548efa14af837dee"
+        )
+        self.write_map(self.mapping)
+        self.assertEqual(hashlib.sha256((self.root / MAP).read_bytes()).hexdigest(),
+                         "f2097792c8f0b4a21c47b6db377d5e9d0fdf540182046033649955b4f590dc24")
+        self.refuses()
+
     def test_missing_current_source_is_refused(self):
         self.source.unlink()
         self.refuses()

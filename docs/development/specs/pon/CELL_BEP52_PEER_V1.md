@@ -337,8 +337,23 @@ Every listed option is required. `--seconds N` may replace `--overall-ms N`;
 exactly one of these duration options is accepted. Options are `--key value`
 pairs; duplicate keys, unknown keys and missing values are refused. There is no
 implicit unlimited budget and no option to skip the final complete readback.
-This command does not select DHT discovery, the windowed fetch API or the
-parallel-data API.
+By default the command fetches each member with the original sequential API.
+An explicit per-member parallel schedule requires all three extra arguments
+`--member-profile cell-bep52-release-parallel-data-v1 --max-peers 2 --request-window 4`.
+The example selects up to two endpoints per member and four pending leaf
+requests per peer. The accepted bounds are 1–8 and 1–64 respectively.
+All endpoint lists must fit before opening the cache or dialing, including
+the final member. An empty list still permits verified cache-only acquisition.
+Members remain ordered. Connections, failed requests, messages, bytes, deadline
+and complete readback all use the same release session. An extra connection
+can consume allowance needed by a later member. DHT discovery remains separate.
+The new report schema `trnm.cell.bep52.release-fetch-parallel.v1` adds
+`member_profile`, `max_peers` and `request_window`. Each successful member
+adds `parallel.peak_active_peers`, `parallel.peak_staged_payload_bytes` and
+`parallel.supplying_endpoints`. These are concurrent ready peers, original
+chunk staging only and the number of endpoints delivering verified chunks.
+They do not measure operator independence or total memory. The default report
+remains unchanged.
 
 ### Independent pins and owner inputs
 
@@ -472,7 +487,7 @@ journal.
 
 | JSON field/group | Meaning |
 |---|---|
-| `schema` | `trnm.cell.bep52.release-fetch.v1`. |
+| `schema` | `trnm.cell.bep52.release-fetch.v1` by default, or the explicit parallel report described above. |
 | `profile`, `experimental`, `reservation_scope` | `cell-bep52-complete-release-tcp-v2`, `true`, `single-invocation`. |
 | `operation`, `version`, `plan` | The admitted identifiers, rendered as lowercase hex. |
 | `success`, `error` | Outcome of the cache/fetch/readback/publication operation; `error` is null on success or a string on failure. Check the process exit status as well as a complete JSON object. |

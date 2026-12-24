@@ -21431,3 +21431,7 @@ Node ingress 的非法 job context 回归改用实际 job bodies 的有界解析
 固定 B (`4fc999640173c949c2bacf8e6544b8982c9047bb`) 上的独立候选 V4 已完成七项真实 CLI/loopback TCP 方法、严格 scoped Clippy 和 workspace fmt（实际 edition 2021）；另有十四项 Python 来源 fixture 控制通过。V1 准备失败、V2 私有构造器编译失败、V3 七项通过但 Clippy 失败均保留。上述结果归属于各自候选字节，整合后的固定提交仍须重新运行对应验证；实际名单、来源、原输出及新提交结果集中登记于 [CLI 审计附证](../audit/20261223-functional-0fcd/bep52-cli-v1/README.zh-CN.md)。来源 checker 独立要求完整三个 CLI 文件的 pin/required，原八项全局 false assertions、现有门禁、冻结 manifest 和旧 inventory 保留。准确 current 来源由既有双域 carrier 携带；旧 Node FILES 消费者迁移仍是独立开放事项。
 
 同一 operation id 再次启动命令会建立新的单次调用 reservation；本入口没有持久预算、跨进程取消或未知效果恢复 owner。marker 仅记录内容获取与完整回读，各项 CURRENT、adoption、typed tensor loading、FinalUse、付款和生产权限仍由原 owner 管理。可写 stdout 和可信稳定目录是宿主前提，link 后 fsync/清理错误的动态覆盖与长期独立可用性分别登记。准确 argv、JSON schema、输入与预算上限、失败及完成语义见 [BEP52 规格](specs/pon/CELL_BEP52_PEER_V1.md)。
+
+## 2026-12-23 · 完整版本的成员内并行获取
+
+在已有实验性命令上，显式提供 `--member-profile cell-bep52-release-parallel-data-v1`、`--max-peers` 与 `--request-window` 可让同一成员从多处获取。未指定时沿用顺序路径。成员顺序、版本身份、原始总预算、完整回读和各权限边界保持不变。并行会增加连接成本，是否适用应按供应端延迟与剩余预算分别评价。详见 [BEP52 命令与观测字段](specs/pon/CELL_BEP52_PEER_V1.md)。受控回环试验不能证明公网速度、持久采纳或生产资格。

@@ -122,8 +122,8 @@
   },
   "current_lifetime_correspondence": {
     "path": "config/pon/pq128-source-correspondence-current-v2.json",
-    "sha256": "f2097792c8f0b4a21c47b6db377d5e9d0fdf540182046033649955b4f590dc24",
-    "source_snapshot_sha256": "8f76707162d604841a3fefd79f8bd695a58af1b6f29e0bfd548efa14af837dee"
+    "sha256": "90691ff645421e06d505722641bb80aa0950fd069b865bd448b9fcbe985fe5a4",
+    "source_snapshot_sha256": "040bd16cc4bba23b661ee7f5be487b6fe5982e2eb363cb03722132ff5165000e"
   },
   "experiment": {
     "authority_after_retirement_included": true,
@@ -150,10 +150,10 @@
       "sha256": "0315e07ca2988b3b209a6fd2980ca6d9aa22a5bb3aa98b5444a041852b2f0afd"
     },
     "root": {
-      "declared_revision": "822b973426c3c40d6aab11c74ef7ee69f60257c3",
+      "declared_revision": "7debaa806b1ce0b72a4dac49355a8b22c8e23a3f",
       "path": "config/pon/pq-root-dependency-register-v3.json",
       "revision_semantics": "review-base-context-not-all-source-revision",
-      "sha256": "f7d5acafefc33571663b483c0fbd17b55d33be98fcc1df4336de5aa4c2c2ac9a"
+      "sha256": "6e5e378c6b0a2b03e775bdeac499a30ad8025d7a58148df00e6ba02bc196a69c"
     }
   },
   "primitive_scope_bridge": {

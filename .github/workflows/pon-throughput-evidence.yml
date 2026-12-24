@@ -150,7 +150,7 @@ jobs:
           cargo +1.95.0 metadata --locked --manifest-path trillionnium/Cargo.toml --format-version 1 > "$TRNM_COMPONENT_RECEIPTS/graph-default.json"
           cargo +1.95.0 metadata --locked --all-features --manifest-path trillionnium/Cargo.toml --format-version 1 > "$TRNM_COMPONENT_RECEIPTS/graph-all-features.json"
           cargo +1.95.0 fmt --manifest-path trillionnium/Cargo.toml --all -- --check
-          cargo +1.95.0 clippy --locked --release --manifest-path trillionnium/Cargo.toml -p trnm-mvcc-fee -p trnm-pon-node --all-targets --all-features -- -D warnings 2>&1 | tee "$TRNM_COMPONENT_RECEIPTS/clippy.txt"
+          TRNM_NODE_INIT_IO_PROFILE=selfhost cargo +1.95.0 clippy --locked --release --manifest-path trillionnium/Cargo.toml -p trnm-mvcc-fee -p trnm-pon-node --all-targets --all-features -- -D warnings 2>&1 | tee "$TRNM_COMPONENT_RECEIPTS/clippy.txt"
       - name: Build both default-feature libtest executables
         shell: bash
         run: |
