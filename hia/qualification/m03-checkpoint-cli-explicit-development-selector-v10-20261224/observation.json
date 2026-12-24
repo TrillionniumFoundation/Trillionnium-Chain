@@ -1,0 +1,57 @@
+{
+  "actual_bound_native_cli_sha256": "eb533313b1f19e3ce19599ec9c764cdb8a2f773af2b23434514695a38233a0c4",
+  "actual_bound_qualification_sha256": "fc498e6eadc5e0f8453fdd870ccbaf8e88a09673e7f112629c653ea6ecea70a0",
+  "actual_bound_source_set_sha256": "c3d98803a07edb961417ef25aa4c93d81e4a8e414bdb7effa1994aaa8c755f00",
+  "actual_original_rust_owner_cli_sha256": "76148f82ad564fe874807931b61968aed60576e7a8b53d64132e9d3a46385d6a",
+  "actual_positive": {
+    "exact_original_cli_output": true,
+    "native_selected_cli_export_bytes": 84,
+    "original_owner_retained": true,
+    "original_rust_owner_fixture_checkpoint_records": 1,
+    "owner_journal_and_head_unchanged": true,
+    "passed": 1,
+    "synthetic_export_sha256": "eee99d3a23422304611f8c231cd0eac9ed1bfe5deec3172455ed7e468799f17e"
+  },
+  "actual_refusals": {
+    "owner_command": 2,
+    "wrong_qualification_receipt": 65,
+    "wrong_source_set": 65
+  },
+  "baseline_parent": "838730c7859569cd116378aeee9060f521efb1ac",
+  "focused_unit_tests_passed": 3,
+  "invocation": [
+    "python3",
+    "-B",
+    "-m",
+    "hia.tools.run_checkpoint_cli_candidate",
+    "--development-candidate",
+    "--qualification",
+    "<absolute-current-qualification-directory>",
+    "--qualification-sha256",
+    "<exact-receipt-sha256>",
+    "--source-set-sha256",
+    "<exact-qualified-source-set-sha256>",
+    "journal-checkpoint",
+    "<live-owner-socket>",
+    "<new-export-file>"
+  ],
+  "schema": "trnm.hia.m03.checkpoint-cli-explicit-development-selector.v10",
+  "selection_boundary": {
+    "default_rust_cli_changed": false,
+    "fallback": false,
+    "full_existing_independent_qualification_readback": true,
+    "historical_evidence_changed": false,
+    "installs_or_starts_daemon": false,
+    "ordinary_command_allowlist": [
+      "journal-checkpoint"
+    ],
+    "owner_authority_relaxed": false,
+    "production_activation": false,
+    "sealed_exact_artifact_execution": true,
+    "whole_node_replacement": false
+  },
+  "source_sha256": {
+    "hia/tests/test_checkpoint_cli_candidate_selection.py": "28698a9d2944900373d16f88cf39863b5a1ae08893c2ac9758dac9d9b143dbb6",
+    "hia/tools/run_checkpoint_cli_candidate.py": "8de2c4995c605f07d5328493f51d82d785337d94ed13fb138e6c5faa91a6de4f"
+  }
+}
