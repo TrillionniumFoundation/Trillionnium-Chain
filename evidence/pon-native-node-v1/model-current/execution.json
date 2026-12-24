@@ -14,7 +14,7 @@
         "--source",
         "9fedf7ecbbe07177069c030592b4e03dcffebb81",
         "--out",
-        "/home/qian-qi/Documents/chain-pr204-finish-20260930-jKKNVx/model-portable-b34561d1a/model"
+        "/redacted/host-path-00002919"
       ],
       "returncode": 0,
       "elapsed_ns": 8788340689
@@ -25,9 +25,9 @@
         "python3",
         "formal/pon-nakamoto-v1/experiments/settle_model.py",
         "--input",
-        "/home/qian-qi/Documents/chain-pr204-finish-20260930-jKKNVx/model-portable-b34561d1a/model",
+        "/redacted/host-path-00002919",
         "--out",
-        "/home/qian-qi/Documents/chain-pr204-finish-20260930-jKKNVx/model-portable-b34561d1a/settlement",
+        "/redacted/host-path-00002920",
         "--bundle-hash",
         "485d1ddac3f10b859599297ede15c5703517952d3f507cdc3efea7f14214429e"
       ],
@@ -42,7 +42,7 @@
         "--source",
         "9fedf7ecbbe07177069c030592b4e03dcffebb81",
         "--out",
-        "/home/qian-qi/Documents/chain-pr204-finish-20260930-jKKNVx/model-portable-b34561d1a/cycles"
+        "/redacted/host-path-00002918"
       ],
       "returncode": 0,
       "elapsed_ns": 5577170094
