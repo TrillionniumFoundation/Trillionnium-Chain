@@ -1,0 +1,4450 @@
+{
+  "admission": false,
+  "allocation": {
+    "airline": {
+      "candidate": {
+        "rounds": {
+          "height": 433,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": 1640448,
+            "4": 1773568,
+            "6": 1773568
+          },
+          "open_at_pivot": 4096,
+          "ordering_cpu_ns": 513563,
+          "pivot": 368,
+          "trace": [
+            {
+              "cap": 1507328,
+              "cpu_ns": 2677470314,
+              "full_masks": 0,
+              "levels": [
+                "0"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 130047.600775,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105004209,
+              "projection_cpu_ns": 143638079,
+              "remaining": 4096,
+              "rows": 1507328,
+              "scored": 5287936,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2584192889,
+              "width_ppm": 260092.131543616,
+              "workers_cpu_ns": 1829242304
+            },
+            {
+              "cap": 1573888,
+              "cpu_ns": 2843208887,
+              "full_masks": 0,
+              "levels": [
+                "1/4"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 91597.208954,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105079103,
+              "projection_cpu_ns": 138899316,
+              "remaining": 4096,
+              "rows": 1573888,
+              "scored": 5354496,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2750087311,
+              "width_ppm": 182398.203490647,
+              "workers_cpu_ns": 1845008665
+            },
+            {
+              "cap": 1640448,
+              "cpu_ns": 2994310717,
+              "full_masks": 0,
+              "levels": [
+                "1/2"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 58636.788049,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105153997,
+              "projection_cpu_ns": 125019798,
+              "remaining": 4096,
+              "rows": 1640448,
+              "scored": 5421056,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2901252551,
+              "width_ppm": 115930.547303096,
+              "workers_cpu_ns": 1860244247
+            },
+            {
+              "cap": 1684778,
+              "cpu_ns": 3155751102,
+              "full_masks": 0,
+              "levels": [
+                "2/3"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 42931.583408,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105203883,
+              "projection_cpu_ns": 144348654,
+              "remaining": 4096,
+              "rows": 1684778,
+              "scored": 5465386,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 3062745668,
+              "width_ppm": 84868.145809492,
+              "workers_cpu_ns": 1868843227
+            },
+            {
+              "cap": 1720268,
+              "cpu_ns": 3478316627,
+              "full_masks": 0,
+              "levels": [
+                "4/5"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 24436.710712,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105243839,
+              "projection_cpu_ns": 301532522,
+              "remaining": 4096,
+              "rows": 1720268,
+              "scored": 5500876,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 3386050670,
+              "width_ppm": 45022.216620553,
+              "workers_cpu_ns": 1877163246
+            },
+            {
+              "cap": 1746918,
+              "cpu_ns": 3672840872,
+              "full_masks": 0,
+              "levels": [
+                "9/10"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 1,
+                  "undecided": 11,
+                  "within": 0
+                },
+                "1": {
+                  "above": 1,
+                  "undecided": 11,
+                  "within": 0
+                },
+                "10": {
+                  "above": 1,
+                  "undecided": 11,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 13846.211886,
+              "order": {
+                "strict": 9,
+                "tie": 0,
+                "undecided": 57
+              },
+              "pipe_bytes_if_stopped": 105273844,
+              "projection_cpu_ns": 128873005,
+              "remaining": 4096,
+              "rows": 1746918,
+              "scored": 5527526,
+              "signs": {
+                "negative": 0,
+                "positive": 1,
+                "strict": 1,
+                "tie": 0,
+                "undecided": 11
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 3580194676,
+              "width_ppm": 26875.723251243,
+              "workers_cpu_ns": 1924114193
+            },
+            {
+              "cap": 1773568,
+              "cpu_ns": 3819157447,
+              "full_masks": 4096,
+              "levels": [
+                "1"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 12,
+                  "undecided": 0,
+                  "within": 0
+                },
+                "1": {
+                  "above": 12,
+                  "undecided": 0,
+                  "within": 0
+                },
+                "10": {
+                  "above": 12,
+                  "undecided": 0,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 105311527,
+              "projection_cpu_ns": 110458258,
+              "remaining": 0,
+              "rows": 1773568,
+              "scored": 5554176,
+              "signs": {
+                "negative": 3,
+                "positive": 9,
+                "strict": 12,
+                "tie": 0,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "wall_ns": 3726678691,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1946885675
+            }
+          ],
+          "work": {
+            "analyst_ns": 1875564005,
+            "batches": 97,
+            "children_us": 1956334,
+            "coordinates": 87093248,
+            "cpu_ns": 3831898005,
+            "pipe_bytes": 105311527,
+            "scored": 5554176,
+            "stdin_bytes": 99757347,
+            "stdout_bytes": 5554180,
+            "wall_ns": 3744429332
+          }
+        },
+        "width": {
+          "height": 433,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": 1720268,
+            "4": 1773568,
+            "6": 1773568
+          },
+          "open_at_pivot": 4096,
+          "ordering_cpu_ns": 95198370,
+          "pivot": 368,
+          "trace": [
+            {
+              "cap": 1507328,
+              "cpu_ns": 2406527546,
+              "full_masks": 0,
+              "levels": [
+                "0"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 130047.600775,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105004209,
+              "projection_cpu_ns": 148418233,
+              "remaining": 4096,
+              "rows": 1507328,
+              "scored": 5287936,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2368472002,
+              "width_ppm": 260092.131543616,
+              "workers_cpu_ns": 1548678165
+            },
+            {
+              "cap": 1573888,
+              "cpu_ns": 2567514784,
+              "full_masks": 1024,
+              "levels": [
+                "1/4"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 45283.627258,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105081044,
+              "projection_cpu_ns": 129981123,
+              "remaining": 3072,
+              "rows": 1573888,
+              "scored": 5354496,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2529651053,
+              "width_ppm": 93789.902153584,
+              "workers_cpu_ns": 1567966321
+            },
+            {
+              "cap": 1640448,
+              "cpu_ns": 2706041623,
+              "full_masks": 2048,
+              "levels": [
+                "1/2"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 26443.179947,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105157879,
+              "projection_cpu_ns": 109890394,
+              "remaining": 2048,
+              "rows": 1640448,
+              "scored": 5421056,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2668347037,
+              "width_ppm": 54811.810815501,
+              "workers_cpu_ns": 1584793749
+            },
+            {
+              "cap": 1684778,
+              "cpu_ns": 2838312767,
+              "full_masks": 2730,
+              "levels": [
+                "2/3"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 1,
+                  "undecided": 11,
+                  "within": 0
+                },
+                "1": {
+                  "above": 1,
+                  "undecided": 11,
+                  "within": 0
+                },
+                "10": {
+                  "above": 1,
+                  "undecided": 11,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 16941.175986,
+              "order": {
+                "strict": 3,
+                "tie": 0,
+                "undecided": 63
+              },
+              "pipe_bytes_if_stopped": 105209064,
+              "projection_cpu_ns": 111223675,
+              "remaining": 1366,
+              "rows": 1684778,
+              "scored": 5465386,
+              "signs": {
+                "negative": 0,
+                "positive": 1,
+                "strict": 1,
+                "tie": 0,
+                "undecided": 11
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2800770039,
+              "width_ppm": 35298.606742703,
+              "workers_cpu_ns": 1595009811
+            },
+            {
+              "cap": 1720268,
+              "cpu_ns": 2957306418,
+              "full_masks": 3276,
+              "levels": [
+                "4/5"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 1,
+                  "undecided": 11,
+                  "within": 0
+                },
+                "1": {
+                  "above": 1,
+                  "undecided": 11,
+                  "within": 0
+                },
+                "10": {
+                  "above": 1,
+                  "undecided": 11,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 9616.7566,
+              "order": {
+                "strict": 11,
+                "tie": 0,
+                "undecided": 55
+              },
+              "pipe_bytes_if_stopped": 105250049,
+              "projection_cpu_ns": 101542848,
+              "remaining": 820,
+              "rows": 1720268,
+              "scored": 5500876,
+              "signs": {
+                "negative": 0,
+                "positive": 1,
+                "strict": 1,
+                "tie": 0,
+                "undecided": 11
+              },
+              "subtraction": {
+                "strict": 3,
+                "tie": 0,
+                "undecided": 63
+              },
+              "wall_ns": 2919889062,
+              "width_ppm": 20107.169080583,
+              "workers_cpu_ns": 1603216216
+            },
+            {
+              "cap": 1746918,
+              "cpu_ns": 3073631164,
+              "full_masks": 3686,
+              "levels": [
+                "9/10"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 3,
+                  "undecided": 9,
+                  "within": 0
+                },
+                "1": {
+                  "above": 3,
+                  "undecided": 9,
+                  "within": 0
+                },
+                "10": {
+                  "above": 3,
+                  "undecided": 9,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 4807.85237,
+              "order": {
+                "strict": 26,
+                "tie": 0,
+                "undecided": 40
+              },
+              "pipe_bytes_if_stopped": 105280834,
+              "projection_cpu_ns": 99417760,
+              "remaining": 410,
+              "rows": 1746918,
+              "scored": 5527526,
+              "signs": {
+                "negative": 0,
+                "positive": 3,
+                "strict": 3,
+                "tie": 0,
+                "undecided": 9
+              },
+              "subtraction": {
+                "strict": 11,
+                "tie": 0,
+                "undecided": 55
+              },
+              "wall_ns": 3036185942,
+              "width_ppm": 10052.187509765,
+              "workers_cpu_ns": 1610417939
+            },
+            {
+              "cap": 1773568,
+              "cpu_ns": 3178905338,
+              "full_masks": 4096,
+              "levels": [
+                "1"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 12,
+                  "undecided": 0,
+                  "within": 0
+                },
+                "1": {
+                  "above": 12,
+                  "undecided": 0,
+                  "within": 0
+                },
+                "10": {
+                  "above": 12,
+                  "undecided": 0,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 105311619,
+              "projection_cpu_ns": 91562246,
+              "remaining": 0,
+              "rows": 1773568,
+              "scored": 5554176,
+              "signs": {
+                "negative": 3,
+                "positive": 9,
+                "strict": 12,
+                "tie": 0,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "wall_ns": 3141784336,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1617802864
+            }
+          ],
+          "work": {
+            "analyst_ns": 1561963714,
+            "batches": 111,
+            "children_us": 1623125,
+            "coordinates": 87093248,
+            "cpu_ns": 3185088714,
+            "pipe_bytes": 105311619,
+            "scored": 5554176,
+            "stdin_bytes": 99757439,
+            "stdout_bytes": 5554180,
+            "wall_ns": 3152978868
+          }
+        }
+      },
+      "reference": {
+        "rounds": {
+          "height": 433,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": 1746918,
+            "4": 1773568,
+            "6": 1773568
+          },
+          "open_at_pivot": 4096,
+          "ordering_cpu_ns": 24080397,
+          "pivot": 368,
+          "trace": [
+            {
+              "cap": 1507328,
+              "cpu_ns": 2144632520,
+              "full_masks": 0,
+              "levels": [
+                "0"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 127908.062314,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105004209,
+              "projection_cpu_ns": 157458428,
+              "remaining": 4096,
+              "rows": 1507328,
+              "scored": 5287936,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2077580031,
+              "width_ppm": 255010.510814845,
+              "workers_cpu_ns": 1313273085
+            },
+            {
+              "cap": 1573888,
+              "cpu_ns": 2353528612,
+              "full_masks": 0,
+              "levels": [
+                "1/4"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 91347.975406,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105079103,
+              "projection_cpu_ns": 132293138,
+              "remaining": 4096,
+              "rows": 1573888,
+              "scored": 5354496,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2287087546,
+              "width_ppm": 181738.184584266,
+              "workers_cpu_ns": 1374824880
+            },
+            {
+              "cap": 1640448,
+              "cpu_ns": 2515628046,
+              "full_masks": 0,
+              "levels": [
+                "1/2"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 58608.35039,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105153997,
+              "projection_cpu_ns": 140933118,
+              "remaining": 4096,
+              "rows": 1640448,
+              "scored": 5421056,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2449416142,
+              "width_ppm": 115850.466663681,
+              "workers_cpu_ns": 1384593397
+            },
+            {
+              "cap": 1684778,
+              "cpu_ns": 2670384457,
+              "full_masks": 0,
+              "levels": [
+                "2/3"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 42926.014935,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105203883,
+              "projection_cpu_ns": 137139450,
+              "remaining": 4096,
+              "rows": 1684778,
+              "scored": 5465386,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2604342018,
+              "width_ppm": 84851.757282969,
+              "workers_cpu_ns": 1392809377
+            },
+            {
+              "cap": 1720268,
+              "cpu_ns": 2805891082,
+              "full_masks": 0,
+              "levels": [
+                "4/5"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 24434.009052,
+              "order": {
+                "strict": 2,
+                "tie": 0,
+                "undecided": 64
+              },
+              "pipe_bytes_if_stopped": 105243839,
+              "projection_cpu_ns": 115377458,
+              "remaining": 4096,
+              "rows": 1720268,
+              "scored": 5500876,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2740020067,
+              "width_ppm": 45014.747561524,
+              "workers_cpu_ns": 1401166368
+            },
+            {
+              "cap": 1746918,
+              "cpu_ns": 2955872587,
+              "full_masks": 0,
+              "levels": [
+                "9/10"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 13846.014152,
+              "order": {
+                "strict": 8,
+                "tie": 0,
+                "undecided": 58
+              },
+              "pipe_bytes_if_stopped": 105273844,
+              "projection_cpu_ns": 136848563,
+              "remaining": 4096,
+              "rows": 1746918,
+              "scored": 5527526,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2890108227,
+              "width_ppm": 26875.148921833,
+              "workers_cpu_ns": 1406237534
+            },
+            {
+              "cap": 1773568,
+              "cpu_ns": 3063260618,
+              "full_masks": 4096,
+              "levels": [
+                "1"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 12,
+                  "undecided": 0,
+                  "within": 0
+                },
+                "1": {
+                  "above": 12,
+                  "undecided": 0,
+                  "within": 0
+                },
+                "10": {
+                  "above": 12,
+                  "undecided": 0,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 105311527,
+              "projection_cpu_ns": 87729144,
+              "remaining": 0,
+              "rows": 1773568,
+              "scored": 5554176,
+              "signs": {
+                "negative": 3,
+                "positive": 9,
+                "strict": 12,
+                "tie": 0,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "wall_ns": 2997575538,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1414752238
+            }
+          ],
+          "work": {
+            "analyst_ns": 1649546393,
+            "batches": 97,
+            "children_us": 1421838,
+            "coordinates": 87093248,
+            "cpu_ns": 3071384393,
+            "pipe_bytes": 105311527,
+            "scored": 5554176,
+            "stdin_bytes": 99757347,
+            "stdout_bytes": 5554180,
+            "wall_ns": 3008992264
+          }
+        },
+        "width": {
+          "height": 433,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 1773568,
+            "2": null,
+            "3": 1573888,
+            "4": 1773568,
+            "6": 1773568
+          },
+          "open_at_pivot": 4096,
+          "ordering_cpu_ns": 245854748,
+          "pivot": 368,
+          "trace": [
+            {
+              "cap": 1507328,
+              "cpu_ns": 2810589782,
+              "full_masks": 0,
+              "levels": [
+                "0"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 127908.062314,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105004209,
+              "projection_cpu_ns": 138539331,
+              "remaining": 4096,
+              "rows": 1507328,
+              "scored": 5287936,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2705703560,
+              "width_ppm": 255010.510814845,
+              "workers_cpu_ns": 1611112932
+            },
+            {
+              "cap": 1573888,
+              "cpu_ns": 2993315261,
+              "full_masks": 1024,
+              "levels": [
+                "1/4"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 44051.901168,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105081044,
+              "projection_cpu_ns": 147988233,
+              "remaining": 3072,
+              "rows": 1573888,
+              "scored": 5354496,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2888980244,
+              "width_ppm": 90954.06284555,
+              "workers_cpu_ns": 1625941581
+            },
+            {
+              "cap": 1640448,
+              "cpu_ns": 3153662872,
+              "full_masks": 2048,
+              "levels": [
+                "1/2"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 25599.830254,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105157879,
+              "projection_cpu_ns": 133868990,
+              "remaining": 2048,
+              "rows": 1640448,
+              "scored": 5421056,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 3049572567,
+              "width_ppm": 53083.307496769,
+              "workers_cpu_ns": 1639103052
+            },
+            {
+              "cap": 1684778,
+              "cpu_ns": 3263130409,
+              "full_masks": 2730,
+              "levels": [
+                "2/3"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 16226.879964,
+              "order": {
+                "strict": 2,
+                "tie": 0,
+                "undecided": 64
+              },
+              "pipe_bytes_if_stopped": 105209064,
+              "projection_cpu_ns": 89821710,
+              "remaining": 1366,
+              "rows": 1684778,
+              "scored": 5465386,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 3159261261,
+              "width_ppm": 33755.653000745,
+              "workers_cpu_ns": 1649301939
+            },
+            {
+              "cap": 1720268,
+              "cpu_ns": 3383947990,
+              "full_masks": 3276,
+              "levels": [
+                "4/5"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 3,
+                  "undecided": 9,
+                  "within": 0
+                },
+                "1": {
+                  "above": 3,
+                  "undecided": 9,
+                  "within": 0
+                },
+                "10": {
+                  "above": 3,
+                  "undecided": 9,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 9286.72069,
+              "order": {
+                "strict": 14,
+                "tie": 0,
+                "undecided": 52
+              },
+              "pipe_bytes_if_stopped": 105250049,
+              "projection_cpu_ns": 101718479,
+              "remaining": 820,
+              "rows": 1720268,
+              "scored": 5500876,
+              "signs": {
+                "negative": 1,
+                "positive": 2,
+                "strict": 3,
+                "tie": 0,
+                "undecided": 9
+              },
+              "subtraction": {
+                "strict": 2,
+                "tie": 0,
+                "undecided": 64
+              },
+              "wall_ns": 3280270023,
+              "width_ppm": 19378.0222295,
+              "workers_cpu_ns": 1658005220
+            },
+            {
+              "cap": 1746918,
+              "cpu_ns": 3603687446,
+              "full_masks": 3686,
+              "levels": [
+                "9/10"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 4,
+                  "undecided": 8,
+                  "within": 0
+                },
+                "1": {
+                  "above": 4,
+                  "undecided": 8,
+                  "within": 0
+                },
+                "10": {
+                  "above": 4,
+                  "undecided": 8,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 4509.552457,
+              "order": {
+                "strict": 35,
+                "tie": 0,
+                "undecided": 31
+              },
+              "pipe_bytes_if_stopped": 105280834,
+              "projection_cpu_ns": 204548270,
+              "remaining": 410,
+              "rows": 1746918,
+              "scored": 5527526,
+              "signs": {
+                "negative": 1,
+                "positive": 3,
+                "strict": 4,
+                "tie": 0,
+                "undecided": 8
+              },
+              "subtraction": {
+                "strict": 18,
+                "tie": 0,
+                "undecided": 48
+              },
+              "wall_ns": 3500497956,
+              "width_ppm": 9380.63129839,
+              "workers_cpu_ns": 1663251446
+            },
+            {
+              "cap": 1773568,
+              "cpu_ns": 3762725411,
+              "full_masks": 4096,
+              "levels": [
+                "1"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 12,
+                  "undecided": 0,
+                  "within": 0
+                },
+                "1": {
+                  "above": 12,
+                  "undecided": 0,
+                  "within": 0
+                },
+                "10": {
+                  "above": 12,
+                  "undecided": 0,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 105311619,
+              "projection_cpu_ns": 93805179,
+              "remaining": 0,
+              "rows": 1773568,
+              "scored": 5554176,
+              "signs": {
+                "negative": 3,
+                "positive": 9,
+                "strict": 12,
+                "tie": 0,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "wall_ns": 3659517298,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1704182857
+            }
+          ],
+          "work": {
+            "analyst_ns": 2064900883,
+            "batches": 111,
+            "children_us": 1721494,
+            "coordinates": 87093248,
+            "cpu_ns": 3786394883,
+            "pipe_bytes": 105311619,
+            "scored": 5554176,
+            "stdin_bytes": 99757439,
+            "stdout_bytes": 5554180,
+            "wall_ns": 3688450675
+          }
+        }
+      }
+    },
+    "retail": {
+      "candidate": {
+        "rounds": {
+          "height": 923,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3038225,
+            "2": null,
+            "3": 3038225,
+            "4": 3038225,
+            "6": 3038225
+          },
+          "open_at_pivot": 99,
+          "ordering_cpu_ns": 687982,
+          "pivot": 800,
+          "trace": [
+            {
+              "cap": 3026048,
+              "cpu_ns": 2837305244,
+              "full_masks": 0,
+              "levels": [
+                "0"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.023245,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 104459948,
+              "projection_cpu_ns": 8615053,
+              "remaining": 99,
+              "rows": 3026048,
+              "scored": 4799616,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2735304687,
+              "width_ppm": 0.031782256,
+              "workers_cpu_ns": 2065589011
+            },
+            {
+              "cap": 3029000,
+              "cpu_ns": 2847434549,
+              "full_masks": 0,
+              "levels": [
+                "1/4"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 104462194,
+              "projection_cpu_ns": 5358974,
+              "remaining": 0,
+              "rows": 3028032,
+              "scored": 4801600,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 12,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "wall_ns": 2745493630,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 2066813381
+            },
+            {
+              "cap": 3032075,
+              "cpu_ns": 2857383805,
+              "full_masks": 0,
+              "levels": [
+                "1/2"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 104462194,
+              "projection_cpu_ns": 6804703,
+              "remaining": 0,
+              "rows": 3028032,
+              "scored": 4801600,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 12,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "wall_ns": 2755442593,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 2066813381
+            },
+            {
+              "cap": 3034166,
+              "cpu_ns": 2878261562,
+              "full_masks": 0,
+              "levels": [
+                "2/3"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 104462194,
+              "projection_cpu_ns": 16333945,
+              "remaining": 0,
+              "rows": 3028032,
+              "scored": 4801600,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 12,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "wall_ns": 2776323083,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 2066813381
+            },
+            {
+              "cap": 3035765,
+              "cpu_ns": 2890352702,
+              "full_masks": 0,
+              "levels": [
+                "4/5"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 104462194,
+              "projection_cpu_ns": 5187279,
+              "remaining": 0,
+              "rows": 3028032,
+              "scored": 4801600,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 12,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "wall_ns": 2788410800,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 2066813381
+            },
+            {
+              "cap": 3036995,
+              "cpu_ns": 2899044409,
+              "full_masks": 0,
+              "levels": [
+                "9/10"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 104462194,
+              "projection_cpu_ns": 5677618,
+              "remaining": 0,
+              "rows": 3028032,
+              "scored": 4801600,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 12,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "wall_ns": 2797101889,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 2066813381
+            },
+            {
+              "cap": 3038225,
+              "cpu_ns": 2906684523,
+              "full_masks": 0,
+              "levels": [
+                "1"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 104462194,
+              "projection_cpu_ns": 4719174,
+              "remaining": 0,
+              "rows": 3028032,
+              "scored": 4801600,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 12,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "wall_ns": 2804742846,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 2066813381
+            }
+          ],
+          "work": {
+            "analyst_ns": 841344062,
+            "batches": 80,
+            "children_us": 2078931,
+            "coordinates": 75052032,
+            "cpu_ns": 2920275062,
+            "pipe_bytes": 104462194,
+            "scored": 4801600,
+            "stdin_bytes": 99660590,
+            "stdout_bytes": 4801604,
+            "wall_ns": 2826628280
+          }
+        },
+        "width": {
+          "height": 923,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3038225,
+            "2": null,
+            "3": 3038225,
+            "4": 3038225,
+            "6": 3038225
+          },
+          "open_at_pivot": 99,
+          "ordering_cpu_ns": 15341114,
+          "pivot": 800,
+          "trace": [
+            {
+              "cap": 3026048,
+              "cpu_ns": 2390867483,
+              "full_masks": 0,
+              "levels": [
+                "0"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.023245,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 104459948,
+              "projection_cpu_ns": 7089867,
+              "remaining": 99,
+              "rows": 3026048,
+              "scored": 4799616,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2289872353,
+              "width_ppm": 0.031782256,
+              "workers_cpu_ns": 1602068907
+            },
+            {
+              "cap": 3029000,
+              "cpu_ns": 2402335383,
+              "full_masks": 0,
+              "levels": [
+                "1/4"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 104462250,
+              "projection_cpu_ns": 5083485,
+              "remaining": 0,
+              "rows": 3028032,
+              "scored": 4801600,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 12,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "wall_ns": 2301350237,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1602644181
+            },
+            {
+              "cap": 3032075,
+              "cpu_ns": 2410150918,
+              "full_masks": 0,
+              "levels": [
+                "1/2"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 104462250,
+              "projection_cpu_ns": 5232206,
+              "remaining": 0,
+              "rows": 3028032,
+              "scored": 4801600,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 12,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "wall_ns": 2309166325,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1602644181
+            },
+            {
+              "cap": 3034166,
+              "cpu_ns": 2418223054,
+              "full_masks": 0,
+              "levels": [
+                "2/3"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 104462250,
+              "projection_cpu_ns": 5426675,
+              "remaining": 0,
+              "rows": 3028032,
+              "scored": 4801600,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 12,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "wall_ns": 2317238778,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1602644181
+            },
+            {
+              "cap": 3035765,
+              "cpu_ns": 2425675019,
+              "full_masks": 0,
+              "levels": [
+                "4/5"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 104462250,
+              "projection_cpu_ns": 4733975,
+              "remaining": 0,
+              "rows": 3028032,
+              "scored": 4801600,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 12,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "wall_ns": 2324690140,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1602644181
+            },
+            {
+              "cap": 3036995,
+              "cpu_ns": 2433789268,
+              "full_masks": 0,
+              "levels": [
+                "9/10"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 104462250,
+              "projection_cpu_ns": 5223613,
+              "remaining": 0,
+              "rows": 3028032,
+              "scored": 4801600,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 12,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "wall_ns": 2332807400,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1602644181
+            },
+            {
+              "cap": 3038225,
+              "cpu_ns": 2441723429,
+              "full_masks": 0,
+              "levels": [
+                "1"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 104462250,
+              "projection_cpu_ns": 5224855,
+              "remaining": 0,
+              "rows": 3028032,
+              "scored": 4801600,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 12,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 66,
+                "undecided": 0
+              },
+              "wall_ns": 2340740013,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1602644181
+            }
+          ],
+          "work": {
+            "analyst_ns": 842516057,
+            "batches": 88,
+            "children_us": 1610651,
+            "coordinates": 75052032,
+            "cpu_ns": 2453167057,
+            "pipe_bytes": 104462250,
+            "scored": 4801600,
+            "stdin_bytes": 99660646,
+            "stdout_bytes": 4801604,
+            "wall_ns": 2354631883
+          }
+        }
+      },
+      "reference": {
+        "rounds": {
+          "height": 923,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3780608,
+            "2": 3276800,
+            "3": 3780608,
+            "4": 3780608,
+            "6": 3780608
+          },
+          "open_at_pivot": 4096,
+          "ordering_cpu_ns": 609156,
+          "pivot": 800,
+          "trace": [
+            {
+              "cap": 3276800,
+              "cpu_ns": 1987333612,
+              "full_masks": 0,
+              "levels": [
+                "0"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 256.66743,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 104742044,
+              "projection_cpu_ns": 108836428,
+              "remaining": 4096,
+              "rows": 3276800,
+              "scored": 5050368,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 1858462588,
+              "width_ppm": 437.44047557,
+              "workers_cpu_ns": 1318772413
+            },
+            {
+              "cap": 3402752,
+              "cpu_ns": 2133470054,
+              "full_masks": 0,
+              "levels": [
+                "1/4"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 82.32653,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 104883754,
+              "projection_cpu_ns": 90807905,
+              "remaining": 4050,
+              "rows": 3402752,
+              "scored": 5176320,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2004493233,
+              "width_ppm": 139.808322551,
+              "workers_cpu_ns": 1353380386
+            },
+            {
+              "cap": 3528704,
+              "cpu_ns": 2276401227,
+              "full_masks": 0,
+              "levels": [
+                "1/2"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 29.966811,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105025471,
+              "projection_cpu_ns": 83728959,
+              "remaining": 3494,
+              "rows": 3528704,
+              "scored": 5302272,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2147562875,
+              "width_ppm": 50.476432056,
+              "workers_cpu_ns": 1392664890
+            },
+            {
+              "cap": 3612590,
+              "cpu_ns": 2358382214,
+              "full_masks": 0,
+              "levels": [
+                "2/3"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 8.53987,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105119871,
+              "projection_cpu_ns": 48338324,
+              "remaining": 2090,
+              "rows": 3612590,
+              "scored": 5386158,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2229665991,
+              "width_ppm": 13.994936528,
+              "workers_cpu_ns": 1411970947
+            },
+            {
+              "cap": 3679748,
+              "cpu_ns": 2405835565,
+              "full_masks": 646,
+              "levels": [
+                "4/5"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 11,
+                  "undecided": 0,
+                  "within": 1
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 105179223,
+              "projection_cpu_ns": 13453164,
+              "remaining": 0,
+              "rows": 3664962,
+              "scored": 5438530,
+              "signs": {
+                "negative": 3,
+                "positive": 9,
+                "strict": 12,
+                "tie": 0,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "wall_ns": 2277436995,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1427541977
+            },
+            {
+              "cap": 3730178,
+              "cpu_ns": 2428263656,
+              "full_masks": 646,
+              "levels": [
+                "9/10"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 11,
+                  "undecided": 0,
+                  "within": 1
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 105179223,
+              "projection_cpu_ns": 14207284,
+              "remaining": 0,
+              "rows": 3664962,
+              "scored": 5438530,
+              "signs": {
+                "negative": 3,
+                "positive": 9,
+                "strict": 12,
+                "tie": 0,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "wall_ns": 2299864963,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1427541977
+            },
+            {
+              "cap": 3780608,
+              "cpu_ns": 2447457391,
+              "full_masks": 646,
+              "levels": [
+                "1"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 11,
+                  "undecided": 0,
+                  "within": 1
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 105179223,
+              "projection_cpu_ns": 15349371,
+              "remaining": 0,
+              "rows": 3664962,
+              "scored": 5438530,
+              "signs": {
+                "negative": 3,
+                "positive": 9,
+                "strict": 12,
+                "tie": 0,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "wall_ns": 2319056501,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1427541977
+            }
+          ],
+          "work": {
+            "analyst_ns": 1020772418,
+            "batches": 91,
+            "children_us": 1434700,
+            "coordinates": 85242912,
+            "cpu_ns": 2455472418,
+            "pipe_bytes": 105179223,
+            "scored": 5438530,
+            "stdin_bytes": 99740689,
+            "stdout_bytes": 5438534,
+            "wall_ns": 2330421512
+          }
+        },
+        "width": {
+          "height": 923,
+          "last_complete_cap_by_cpu_second": {
+            "1": null,
+            "10": 3780608,
+            "2": null,
+            "3": 3528704,
+            "4": 3780608,
+            "6": 3780608
+          },
+          "open_at_pivot": 4096,
+          "ordering_cpu_ns": 113789970,
+          "pivot": 800,
+          "trace": [
+            {
+              "cap": 3276800,
+              "cpu_ns": 2198115610,
+              "full_masks": 0,
+              "levels": [
+                "0"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 256.66743,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 104742044,
+              "projection_cpu_ns": 93147001,
+              "remaining": 4096,
+              "rows": 3276800,
+              "scored": 5050368,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2119385187,
+              "width_ppm": 437.44047557,
+              "workers_cpu_ns": 1372335887
+            },
+            {
+              "cap": 3402752,
+              "cpu_ns": 2337775563,
+              "full_masks": 643,
+              "levels": [
+                "1/4"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                }
+              },
+              "max_width_ppm_ceiling": 35.770737,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 104884366,
+              "projection_cpu_ns": 82797400,
+              "remaining": 3029,
+              "rows": 3402752,
+              "scored": 5176320,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2261467115,
+              "width_ppm": 71.382691089,
+              "workers_cpu_ns": 1397804234
+            },
+            {
+              "cap": 3528704,
+              "cpu_ns": 2454612648,
+              "full_masks": 646,
+              "levels": [
+                "1/2"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 11.953322,
+              "order": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "pipe_bytes_if_stopped": 105026402,
+              "projection_cpu_ns": 49822649,
+              "remaining": 1822,
+              "rows": 3528704,
+              "scored": 5302272,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2381159096,
+              "width_ppm": 24.005378707,
+              "workers_cpu_ns": 1424480271
+            },
+            {
+              "cap": 3612590,
+              "cpu_ns": 3041555781,
+              "full_masks": 646,
+              "levels": [
+                "2/3"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 12,
+                  "within": 0
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 2.983527,
+              "order": {
+                "strict": 1,
+                "tie": 0,
+                "undecided": 65
+              },
+              "pipe_bytes_if_stopped": 105121133,
+              "projection_cpu_ns": 51327445,
+              "remaining": 817,
+              "rows": 3612590,
+              "scored": 5386158,
+              "signs": {
+                "negative": 0,
+                "positive": 0,
+                "strict": 0,
+                "tie": 0,
+                "undecided": 12
+              },
+              "subtraction": {
+                "strict": 0,
+                "tie": 0,
+                "undecided": 66
+              },
+              "wall_ns": 2970500205,
+              "width_ppm": 6.060777866,
+              "workers_cpu_ns": 1636614113
+            },
+            {
+              "cap": 3679748,
+              "cpu_ns": 3109499505,
+              "full_masks": 646,
+              "levels": [
+                "4/5"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 11,
+                  "undecided": 0,
+                  "within": 1
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 105180124,
+              "projection_cpu_ns": 11864192,
+              "remaining": 0,
+              "rows": 3664958,
+              "scored": 5438526,
+              "signs": {
+                "negative": 3,
+                "positive": 9,
+                "strict": 12,
+                "tie": 0,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "wall_ns": 3035878333,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1669041713
+            },
+            {
+              "cap": 3730178,
+              "cpu_ns": 3125796425,
+              "full_masks": 646,
+              "levels": [
+                "9/10"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 11,
+                  "undecided": 0,
+                  "within": 1
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 105180124,
+              "projection_cpu_ns": 11789461,
+              "remaining": 0,
+              "rows": 3664958,
+              "scored": 5438526,
+              "signs": {
+                "negative": 3,
+                "positive": 9,
+                "strict": 12,
+                "tie": 0,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "wall_ns": 3052175534,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1669041713
+            },
+            {
+              "cap": 3780608,
+              "cpu_ns": 3142461211,
+              "full_masks": 646,
+              "levels": [
+                "1"
+              ],
+              "magnitude_ppm": {
+                "0.1": {
+                  "above": 11,
+                  "undecided": 0,
+                  "within": 1
+                },
+                "1": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                },
+                "10": {
+                  "above": 0,
+                  "undecided": 0,
+                  "within": 12
+                }
+              },
+              "max_width_ppm_ceiling": 0.0,
+              "order": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "pipe_bytes_if_stopped": 105180124,
+              "projection_cpu_ns": 12696399,
+              "remaining": 0,
+              "rows": 3664958,
+              "scored": 5438526,
+              "signs": {
+                "negative": 3,
+                "positive": 9,
+                "strict": 12,
+                "tie": 0,
+                "undecided": 0
+              },
+              "subtraction": {
+                "strict": 66,
+                "tie": 0,
+                "undecided": 0
+              },
+              "wall_ns": 3068841207,
+              "width_ppm": 0.0,
+              "workers_cpu_ns": 1669041713
+            }
+          ],
+          "work": {
+            "analyst_ns": 1478290679,
+            "batches": 220,
+            "children_us": 1682123,
+            "coordinates": 85242848,
+            "cpu_ns": 3160413679,
+            "pipe_bytes": 105180124,
+            "scored": 5438526,
+            "stdin_bytes": 99741594,
+            "stdout_bytes": 5438530,
+            "wall_ns": 3094019917
+          }
+        }
+      }
+    }
+  },
+  "audit": {
+    "all_checked_aggregates_equal": true,
+    "source": "8c21a366faf8b2f42ab8aaeab380ea0375ca8594b576883b03d59dd8a3e20dc2"
+  },
+  "base_plan": "8292338faab68c6baa7b2b487b7800831a375cc1",
+  "consensus": false,
+  "credit": false,
+  "full_limits": [
+    {
+      "airline": 16773970,
+      "gap_ppm": -12360.704006,
+      "retail": 3246,
+      "tie": 0
+    },
+    {
+      "airline": 16777216,
+      "gap_ppm": 17097.651212,
+      "retail": 0,
+      "tie": 0
+    }
+  ],
+  "historical_exclusions": 423,
+  "host": {
+    "blas": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.30"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.30"
+      }
+    ],
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "inventory": {
+    "authorized_simulation_slots": 109,
+    "duplicate_slots_added": 0,
+    "incomplete_blocked": true,
+    "reassignment_blocked": true,
+    "withdrawn_blocked": true
+  },
+  "new_independent_groups": 0,
+  "plan": "66e196d71b2adad4fbfb396541662ed3b1218c14",
+  "previous_decision": "Aborted",
+  "production": false,
+  "real_beneficiary": null,
+  "retrospective": {
+    "rounds": {
+      "height": 923,
+      "last_complete_cap_by_cpu_second": {
+        "1": null,
+        "10": 3780608,
+        "2": null,
+        "3": 3780608,
+        "4": 3780608,
+        "6": 3780608
+      },
+      "open_at_pivot": 4096,
+      "ordering_cpu_ns": 789203,
+      "pivot": 800,
+      "trace": [
+        {
+          "cap": 3276800,
+          "cpu_ns": 2054495799,
+          "full_masks": 0,
+          "levels": [
+            "0"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 256.66743,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "pipe_bytes_if_stopped": 104742044,
+          "projection_cpu_ns": 76393712,
+          "remaining": 4096,
+          "rows": 3276800,
+          "scored": 5050368,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "wall_ns": 1999276143,
+          "width_ppm": 437.44047557,
+          "workers_cpu_ns": 1350397020
+        },
+        {
+          "cap": 3402752,
+          "cpu_ns": 2167124352,
+          "full_masks": 0,
+          "levels": [
+            "1/4"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 82.32653,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "pipe_bytes_if_stopped": 104883754,
+          "projection_cpu_ns": 73929831,
+          "remaining": 4050,
+          "rows": 3402752,
+          "scored": 5176320,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "wall_ns": 2111978908,
+          "width_ppm": 139.808322551,
+          "workers_cpu_ns": 1374328996
+        },
+        {
+          "cap": 3528704,
+          "cpu_ns": 2285705343,
+          "full_masks": 0,
+          "levels": [
+            "1/2"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 29.966811,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "pipe_bytes_if_stopped": 105025471,
+          "projection_cpu_ns": 57019089,
+          "remaining": 3494,
+          "rows": 3528704,
+          "scored": 5302272,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "wall_ns": 2230691961,
+          "width_ppm": 50.476432056,
+          "workers_cpu_ns": 1419277807
+        },
+        {
+          "cap": 3590448,
+          "cpu_ns": 2364949453,
+          "full_masks": 0,
+          "levels": [
+            "q880"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 13.642766,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "pipe_bytes_if_stopped": 105094947,
+          "projection_cpu_ns": 56609210,
+          "remaining": 2452,
+          "rows": 3590448,
+          "scored": 5364016,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "wall_ns": 2310035161,
+          "width_ppm": 22.329103624,
+          "workers_cpu_ns": 1431131945
+        },
+        {
+          "cap": 3612590,
+          "cpu_ns": 2419808002,
+          "full_masks": 0,
+          "levels": [
+            "2/3"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 8.53987,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "pipe_bytes_if_stopped": 105119871,
+          "projection_cpu_ns": 42057124,
+          "remaining": 2090,
+          "rows": 3612590,
+          "scored": 5386158,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "wall_ns": 2364941520,
+          "width_ppm": 13.994936528,
+          "workers_cpu_ns": 1437002119
+        },
+        {
+          "cap": 3629680,
+          "cpu_ns": 2476799348,
+          "full_masks": 0,
+          "levels": [
+            "q896"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 7.326353,
+          "order": {
+            "strict": 1,
+            "tie": 0,
+            "undecided": 65
+          },
+          "pipe_bytes_if_stopped": 105139113,
+          "projection_cpu_ns": 43946631,
+          "remaining": 1761,
+          "rows": 3629680,
+          "scored": 5403248,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "wall_ns": 2422055066,
+          "width_ppm": 11.648796175,
+          "workers_cpu_ns": 1442970649
+        },
+        {
+          "cap": 3657856,
+          "cpu_ns": 2522832254,
+          "full_masks": 0,
+          "levels": [
+            "q912"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 1,
+              "undecided": 11,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 5,
+              "within": 7
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 1.765348,
+          "order": {
+            "strict": 19,
+            "tie": 0,
+            "undecided": 47
+          },
+          "pipe_bytes_if_stopped": 105170818,
+          "projection_cpu_ns": 23882753,
+          "remaining": 646,
+          "rows": 3657856,
+          "scored": 5431424,
+          "signs": {
+            "negative": 1,
+            "positive": 1,
+            "strict": 2,
+            "tie": 0,
+            "undecided": 10
+          },
+          "subtraction": {
+            "strict": 1,
+            "tie": 0,
+            "undecided": 65
+          },
+          "wall_ns": 2468373545,
+          "width_ppm": 2.617886775,
+          "workers_cpu_ns": 1457109457
+        },
+        {
+          "cap": 3679748,
+          "cpu_ns": 2545125916,
+          "full_masks": 646,
+          "levels": [
+            "4/5"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 11,
+              "undecided": 0,
+              "within": 1
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.0,
+          "order": {
+            "strict": 66,
+            "tie": 0,
+            "undecided": 0
+          },
+          "pipe_bytes_if_stopped": 105179223,
+          "projection_cpu_ns": 13766079,
+          "remaining": 0,
+          "rows": 3664962,
+          "scored": 5438530,
+          "signs": {
+            "negative": 3,
+            "positive": 9,
+            "strict": 12,
+            "tie": 0,
+            "undecided": 0
+          },
+          "subtraction": {
+            "strict": 66,
+            "tie": 0,
+            "undecided": 0
+          },
+          "wall_ns": 2490724351,
+          "width_ppm": 0.0,
+          "workers_cpu_ns": 1458880499
+        },
+        {
+          "cap": 3730178,
+          "cpu_ns": 2565595407,
+          "full_masks": 646,
+          "levels": [
+            "9/10"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 11,
+              "undecided": 0,
+              "within": 1
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.0,
+          "order": {
+            "strict": 66,
+            "tie": 0,
+            "undecided": 0
+          },
+          "pipe_bytes_if_stopped": 105179223,
+          "projection_cpu_ns": 15497642,
+          "remaining": 0,
+          "rows": 3664962,
+          "scored": 5438530,
+          "signs": {
+            "negative": 3,
+            "positive": 9,
+            "strict": 12,
+            "tie": 0,
+            "undecided": 0
+          },
+          "subtraction": {
+            "strict": 66,
+            "tie": 0,
+            "undecided": 0
+          },
+          "wall_ns": 2511194345,
+          "width_ppm": 0.0,
+          "workers_cpu_ns": 1458880499
+        },
+        {
+          "cap": 3780608,
+          "cpu_ns": 2581362409,
+          "full_masks": 646,
+          "levels": [
+            "1"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 11,
+              "undecided": 0,
+              "within": 1
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.0,
+          "order": {
+            "strict": 66,
+            "tie": 0,
+            "undecided": 0
+          },
+          "pipe_bytes_if_stopped": 105179223,
+          "projection_cpu_ns": 11954666,
+          "remaining": 0,
+          "rows": 3664962,
+          "scored": 5438530,
+          "signs": {
+            "negative": 3,
+            "positive": 9,
+            "strict": 12,
+            "tie": 0,
+            "undecided": 0
+          },
+          "subtraction": {
+            "strict": 66,
+            "tie": 0,
+            "undecided": 0
+          },
+          "wall_ns": 2526961713,
+          "width_ppm": 0.0,
+          "workers_cpu_ns": 1458880499
+        }
+      ],
+      "work": {
+        "analyst_ns": 1123320496,
+        "batches": 91,
+        "children_us": 1464978,
+        "coordinates": 85242912,
+        "cpu_ns": 2588298496,
+        "pipe_bytes": 105179223,
+        "scored": 5438530,
+        "stdin_bytes": 99740689,
+        "stdout_bytes": 5438534,
+        "wall_ns": 2538160547
+      }
+    },
+    "width": {
+      "height": 923,
+      "last_complete_cap_by_cpu_second": {
+        "1": null,
+        "10": 3780608,
+        "2": null,
+        "3": 3780608,
+        "4": 3780608,
+        "6": 3780608
+      },
+      "open_at_pivot": 4096,
+      "ordering_cpu_ns": 126673626,
+      "pivot": 800,
+      "trace": [
+        {
+          "cap": 3276800,
+          "cpu_ns": 2326715409,
+          "full_masks": 0,
+          "levels": [
+            "0"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 256.66743,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "pipe_bytes_if_stopped": 104742044,
+          "projection_cpu_ns": 84185192,
+          "remaining": 4096,
+          "rows": 3276800,
+          "scored": 5050368,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "wall_ns": 2178289750,
+          "width_ppm": 437.44047557,
+          "workers_cpu_ns": 1416088963
+        },
+        {
+          "cap": 3402752,
+          "cpu_ns": 2466433252,
+          "full_masks": 643,
+          "levels": [
+            "1/4"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 35.770737,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "pipe_bytes_if_stopped": 104884366,
+          "projection_cpu_ns": 80835764,
+          "remaining": 3029,
+          "rows": 3402752,
+          "scored": 5176320,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "wall_ns": 2319145016,
+          "width_ppm": 71.382691089,
+          "workers_cpu_ns": 1446400271
+        },
+        {
+          "cap": 3528704,
+          "cpu_ns": 2622355388,
+          "full_masks": 646,
+          "levels": [
+            "1/2"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 11.953322,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "pipe_bytes_if_stopped": 105026402,
+          "projection_cpu_ns": 63229750,
+          "remaining": 1822,
+          "rows": 3528704,
+          "scored": 5302272,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "wall_ns": 2480450528,
+          "width_ppm": 24.005378707,
+          "workers_cpu_ns": 1484647773
+        },
+        {
+          "cap": 3590448,
+          "cpu_ns": 2694333779,
+          "full_masks": 646,
+          "levels": [
+            "q880"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 4.912427,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "pipe_bytes_if_stopped": 105096202,
+          "projection_cpu_ns": 36362180,
+          "remaining": 1101,
+          "rows": 3590448,
+          "scored": 5364016,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "wall_ns": 2553260475,
+          "width_ppm": 9.938488081,
+          "workers_cpu_ns": 1494578831
+        },
+        {
+          "cap": 3612590,
+          "cpu_ns": 2748404994,
+          "full_masks": 646,
+          "levels": [
+            "2/3"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 2.983527,
+          "order": {
+            "strict": 1,
+            "tie": 0,
+            "undecided": 65
+          },
+          "pipe_bytes_if_stopped": 105121422,
+          "projection_cpu_ns": 29732196,
+          "remaining": 817,
+          "rows": 3612590,
+          "scored": 5386158,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "wall_ns": 2607985167,
+          "width_ppm": 6.060777866,
+          "workers_cpu_ns": 1498613180
+        },
+        {
+          "cap": 3629680,
+          "cpu_ns": 2794061053,
+          "full_masks": 646,
+          "levels": [
+            "q896"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 6,
+              "within": 6
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 1.747871,
+          "order": {
+            "strict": 2,
+            "tie": 0,
+            "undecided": 64
+          },
+          "pipe_bytes_if_stopped": 105140923,
+          "projection_cpu_ns": 23263433,
+          "remaining": 583,
+          "rows": 3629680,
+          "scored": 5403248,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "wall_ns": 2655500902,
+          "width_ppm": 3.533192792,
+          "workers_cpu_ns": 1502826027
+        },
+        {
+          "cap": 3657856,
+          "cpu_ns": 2829895549,
+          "full_masks": 646,
+          "levels": [
+            "q912"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 6,
+              "undecided": 6,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.211302,
+          "order": {
+            "strict": 52,
+            "tie": 0,
+            "undecided": 14
+          },
+          "pipe_bytes_if_stopped": 105172915,
+          "projection_cpu_ns": 13460234,
+          "remaining": 147,
+          "rows": 3657856,
+          "scored": 5431424,
+          "signs": {
+            "negative": 2,
+            "positive": 8,
+            "strict": 10,
+            "tie": 0,
+            "undecided": 2
+          },
+          "subtraction": {
+            "strict": 40,
+            "tie": 0,
+            "undecided": 26
+          },
+          "wall_ns": 2692217083,
+          "width_ppm": 0.406440369,
+          "workers_cpu_ns": 1507963112
+        },
+        {
+          "cap": 3679748,
+          "cpu_ns": 2852906638,
+          "full_masks": 646,
+          "levels": [
+            "4/5"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 11,
+              "undecided": 0,
+              "within": 1
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.0,
+          "order": {
+            "strict": 66,
+            "tie": 0,
+            "undecided": 0
+          },
+          "pipe_bytes_if_stopped": 105180938,
+          "projection_cpu_ns": 12677151,
+          "remaining": 0,
+          "rows": 3664944,
+          "scored": 5438512,
+          "signs": {
+            "negative": 3,
+            "positive": 9,
+            "strict": 12,
+            "tie": 0,
+            "undecided": 0
+          },
+          "subtraction": {
+            "strict": 66,
+            "tie": 0,
+            "undecided": 0
+          },
+          "wall_ns": 2715430123,
+          "width_ppm": 0.0,
+          "workers_cpu_ns": 1509231047
+        },
+        {
+          "cap": 3730178,
+          "cpu_ns": 2869990677,
+          "full_masks": 646,
+          "levels": [
+            "9/10"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 11,
+              "undecided": 0,
+              "within": 1
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.0,
+          "order": {
+            "strict": 66,
+            "tie": 0,
+            "undecided": 0
+          },
+          "pipe_bytes_if_stopped": 105180938,
+          "projection_cpu_ns": 12559666,
+          "remaining": 0,
+          "rows": 3664944,
+          "scored": 5438512,
+          "signs": {
+            "negative": 3,
+            "positive": 9,
+            "strict": 12,
+            "tie": 0,
+            "undecided": 0
+          },
+          "subtraction": {
+            "strict": 66,
+            "tie": 0,
+            "undecided": 0
+          },
+          "wall_ns": 2732513305,
+          "width_ppm": 0.0,
+          "workers_cpu_ns": 1509231047
+        },
+        {
+          "cap": 3780608,
+          "cpu_ns": 2886802642,
+          "full_masks": 646,
+          "levels": [
+            "1"
+          ],
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 11,
+              "undecided": 0,
+              "within": 1
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.0,
+          "order": {
+            "strict": 66,
+            "tie": 0,
+            "undecided": 0
+          },
+          "pipe_bytes_if_stopped": 105180938,
+          "projection_cpu_ns": 12544904,
+          "remaining": 0,
+          "rows": 3664944,
+          "scored": 5438512,
+          "signs": {
+            "negative": 3,
+            "positive": 9,
+            "strict": 12,
+            "tie": 0,
+            "undecided": 0
+          },
+          "subtraction": {
+            "strict": 66,
+            "tie": 0,
+            "undecided": 0
+          },
+          "wall_ns": 2749325691,
+          "width_ppm": 0.0,
+          "workers_cpu_ns": 1509231047
+        }
+      ],
+      "work": {
+        "analyst_ns": 1378163586,
+        "batches": 338,
+        "children_us": 1517022,
+        "coordinates": 85242624,
+        "cpu_ns": 2895185586,
+        "pipe_bytes": 105180938,
+        "scored": 5438512,
+        "stdin_bytes": 99742422,
+        "stdout_bytes": 5438516,
+        "wall_ns": 2764340911
+      }
+    }
+  },
+  "reward": false,
+  "schema": "public-allocate-v1",
+  "screen_result": {
+    "candidate": {
+      "exact_zeros": 12,
+      "hit_fraction": "0",
+      "maximum_positive_gap_ppm": 0.0,
+      "mean_absolute_retail_ppm": 0.0,
+      "mean_width_ppm": 0.0,
+      "negative": 0,
+      "positive": 0,
+      "rare_coalitions": 0,
+      "strict_pairs": 0,
+      "strict_signs": 0,
+      "unit_hit_probability": 0.0
+    },
+    "reference": {
+      "exact_zeros": 0,
+      "hit_fraction": "1950220410157/712412277857280",
+      "maximum_positive_gap_ppm": 12360.704006,
+      "mean_absolute_retail_ppm": 0.289612,
+      "mean_width_ppm": 0.0,
+      "negative": 3,
+      "positive": 9,
+      "rare_coalitions": 3246,
+      "strict_pairs": 66,
+      "strict_signs": 12,
+      "unit_hit_probability": 0.0027374884891409666
+    }
+  },
+  "sources": {
+    "public_allocate.py": "6dd235ef348f1fd8598695197303d5693b13157d5dda2f4a9abcfd5b264dfbe2",
+    "public_allocate_protocol.md": "e692da1b421973403db5effcfbdaa411fcdc98977ba58469c46417f189d89344",
+    "public_allocate_run.py": "d78d4580a74b701f2c15517643d2fc7fcc60f9de9fccbdbbe00b76e9eaba7228",
+    "public_budget_exact.py": "1499fddffaf2dcb8309e356579386e4fd987a2fdf1391d5734553871ed2c973d",
+    "public_budget_full.py": "e0d5382402fea46bb2f36fcfe8248c1603abbf346778d85ab9908e3b3afc6952",
+    "public_budget_native.py": "87d11856ee281ff5b77911b6893b6a6a35932eccdc300d4385c964a0d22ff2b4",
+    "public_budget_tail.py": "5514475dcd2bc50cd4eccc4ae212cbe21164ce05b4d42243b399f23cd6d2a0b0",
+    "public_conditional.py": "61df835a0a68f38488720af1e07523b3cc0abe465d7da75c56a670946da18dab",
+    "public_extreme.py": "3571863285225c2fae1ea157cbbe05b553c8e9d25d7d31956d30b3adfb0977cc",
+    "public_extreme_native.py": "9ae4f4fc6c998ebe77663d7727210bd3ea6b886d915848f0ea6503545fac6170",
+    "public_extreme_protocol.md": "803b41da31c82bfca3ecccab69296c38070a46f4b2c10ff07c28dacfd0954d20",
+    "public_extreme_run.py": "6e323121d0f9c748f4ef751fa161d9afe6253c385b6fe66761a298c8233d8cf5",
+    "public_extreme_score.rs": "2b207e3f1bb48b910200ecc201bda1abae8392cc453ee6b6a2e4e8625c680c08",
+    "public_prefix.py": "0f2c75e8561c9b0a705897aa11e468ca1d882ba3eeb30d79119611fdd4d3b455",
+    "public_prefix_protocol.md": "dc15ddd9912e9943aaa93e0ca61655d6433b9ef05c59efb9c64a945950d47fe6",
+    "public_prefix_run.py": "caeecf5dec8b1065e7fa432d8527cc71685bac660e8b6ddc5709001ea100ea79"
+  },
+  "work": {
+    "binary": {
+      "head_contract_merge": "1f5098568cffbb3c0de96063686229b9d1fd921517a3d015c1584b7f943e84fe",
+      "replay": "08938b55fdc4cd150ac7282fdc2bee10c6bd20c74a0484af0afcdd3072855b35",
+      "shadow": "2bdccd922653c519766e88045d6cdc2997d9f3a583bd86aaaa0796a50f68787a"
+    },
+    "checks": {
+      "analyst_ns": 258440257,
+      "children_us": 0,
+      "cpu_ns": 258440257,
+      "directions": 912,
+      "local_bounds": 311296,
+      "magnitudes": 2736,
+      "pair_bounds": 5016,
+      "profiles_checked": 76,
+      "wall_ns": 258450371
+    },
+    "compile": {
+      "analyst_ns": 74506209,
+      "children_us": 478723,
+      "cpu_ns": 553229209,
+      "executable": "ab150ce7d6d89cb8a063597deb799ab3ce4807aa974c0e6ac6e1dfa19bc1b681",
+      "toolchain": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "wall_ns": 564130793
+    },
+    "full": {
+      "analyst_ns": 1406603078,
+      "batches": 172,
+      "children_us": 2674788,
+      "coordinates": 174186496,
+      "coverage": {
+        "candidate": {
+          "airline": {
+            "full_masks": 4096,
+            "max_features": 433,
+            "min_features": 433,
+            "rows": 1773568,
+            "unique_inputs": 433,
+            "untouched": 0
+          },
+          "retail": {
+            "full_masks": 4096,
+            "max_features": 923,
+            "min_features": 923,
+            "rows": 3780608,
+            "unique_inputs": 923,
+            "untouched": 0
+          }
+        },
+        "reference": {
+          "airline": {
+            "full_masks": 4096,
+            "max_features": 433,
+            "min_features": 433,
+            "rows": 1773568,
+            "unique_inputs": 433,
+            "untouched": 0
+          },
+          "retail": {
+            "full_masks": 4096,
+            "max_features": 923,
+            "min_features": 923,
+            "rows": 3780608,
+            "unique_inputs": 923,
+            "untouched": 0
+          }
+        }
+      },
+      "cpu_ns": 4081391078,
+      "pipe_bytes": 111570734,
+      "scored": 11108352,
+      "stdin_bytes": 100462378,
+      "stdout_bytes": 11108356,
+      "wall_ns": 4038952840
+    },
+    "full_ordinal_check": {
+      "analyst_ns": 170617433,
+      "children_us": 0,
+      "cpu_ns": 170617433,
+      "wall_ns": 170625972
+    },
+    "histograms": {
+      "analyst_ns": 36765950,
+      "children_us": 0,
+      "conflict_bins": [
+        43,
+        121
+      ],
+      "cpu_ns": 36765950,
+      "steps": 2530,
+      "wall_ns": 36773788
+    },
+    "legacy_spots": {
+      "analyst_ns": 1309859521,
+      "checked_values": 28,
+      "children_us": 245629,
+      "cpu_ns": 1555488521,
+      "direct_heads": 42,
+      "expanded_winners": 35420,
+      "legacy_rows": 18984,
+      "pipe_bytes": 6260817,
+      "replay_calls": 42,
+      "replay_rows": 18984,
+      "stat_calls": 0,
+      "stat_rows": 0,
+      "stdin_bytes": 4076392,
+      "stdout_bytes": 2184425,
+      "wall_ns": 1528032514
+    },
+    "original_consumer_and_inventory": {
+      "analyst_ns": 419536910,
+      "calls": 6,
+      "children_us": 26206,
+      "cpu_ns": 445742910,
+      "logits": 119493,
+      "pipe_bytes": 979542,
+      "rows": 7590,
+      "wall_ns": 443466872
+    },
+    "policies": {
+      "analyst_ns": 13842724830,
+      "children_us": 16511196,
+      "coordinates": 839448352,
+      "cpu_ns": 30353920830,
+      "pipe_bytes": 1050890244,
+      "scored": 53574002,
+      "wall_ns": 29509339257
+    },
+    "prepare": {
+      "analyst_ns": 2933467774,
+      "children_us": 387116,
+      "cpu_ns": 3320583774,
+      "pipe_bytes": 10152876,
+      "replay_calls": 8,
+      "replay_rows": 10120,
+      "stat_calls": 8,
+      "stat_rows": 18733,
+      "stdin_bytes": 8526319,
+      "stdout_bytes": 1626557,
+      "wall_ns": 3335345501
+    },
+    "program": {
+      "analyst_ns": 28403821942,
+      "children_us": 20625112,
+      "cpu_ns": 49028933942,
+      "model_pipe_bytes": 1184353041,
+      "wall_ns": 48163132797
+    },
+    "screen_support_and_shares": {
+      "analyst_ns": 564755822,
+      "children_us": 0,
+      "cpu_ns": 564755822,
+      "wall_ns": 565160826
+    },
+    "shards": {
+      "analyst_ns": 469918000,
+      "children_us": 299768,
+      "cpu_ns": 769686000,
+      "pipe_bytes": 4498828,
+      "replay_calls": 0,
+      "replay_rows": 0,
+      "stat_calls": 52,
+      "stat_rows": 7725,
+      "stdin_bytes": 2733976,
+      "stdout_bytes": 1764852,
+      "wall_ns": 740936730
+    },
+    "shared_fit": {
+      "analyst_ns": 4220869931,
+      "children_us": 0,
+      "coefficient_bytes": 99041280,
+      "cpu_ns": 4220869931,
+      "heads": 24576,
+      "regional_masks": 8192,
+      "wall_ns": 4220968839
+    }
+  }
+}

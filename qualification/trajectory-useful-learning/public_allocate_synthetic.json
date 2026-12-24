@@ -1,0 +1,226 @@
+{
+  "binary": {
+    "reverse_changed_order": 0,
+    "reverse_changed_signs": 28,
+    "smaller_width_tie": 176,
+    "smaller_width_win": 544,
+    "strict_orders_tie": 600,
+    "strict_orders_win": 120,
+    "strict_signs_loss": 32,
+    "strict_signs_tie": 672,
+    "strict_signs_win": 16,
+    "total": 720
+  },
+  "varied": {
+    "late": {
+      "rounds": [
+        {
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 6
+          },
+          "rows": 904,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 4
+          },
+          "width_ppm": 61538.461538462
+        },
+        {
+          "order": {
+            "strict": 3,
+            "tie": 3,
+            "undecided": 0
+          },
+          "rows": 1040,
+          "signs": {
+            "negative": 0,
+            "positive": 1,
+            "strict": 1,
+            "tie": 3,
+            "undecided": 0
+          },
+          "width_ppm": 0.0
+        }
+      ],
+      "width": [
+        {
+          "order": {
+            "strict": 3,
+            "tie": 0,
+            "undecided": 3
+          },
+          "rows": 904,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 4
+          },
+          "width_ppm": 25641.025641026
+        },
+        {
+          "order": {
+            "strict": 3,
+            "tie": 3,
+            "undecided": 0
+          },
+          "rows": 1040,
+          "signs": {
+            "negative": 0,
+            "positive": 1,
+            "strict": 1,
+            "tie": 3,
+            "undecided": 0
+          },
+          "width_ppm": 0.0
+        }
+      ]
+    },
+    "rare": {
+      "rounds": [
+        {
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 15
+          },
+          "rows": 4640,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 6
+          },
+          "width_ppm": 470.311581423
+        },
+        {
+          "order": {
+            "strict": 8,
+            "tie": 7,
+            "undecided": 0
+          },
+          "rows": 5184,
+          "signs": {
+            "negative": 2,
+            "positive": 4,
+            "strict": 6,
+            "tie": 0,
+            "undecided": 0
+          },
+          "width_ppm": 0.0
+        }
+      ],
+      "width": [
+        {
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 15
+          },
+          "rows": 4640,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 6
+          },
+          "width_ppm": 155.879785509
+        },
+        {
+          "order": {
+            "strict": 8,
+            "tie": 7,
+            "undecided": 0
+          },
+          "rows": 5184,
+          "signs": {
+            "negative": 2,
+            "positive": 4,
+            "strict": 6,
+            "tie": 0,
+            "undecided": 0
+          },
+          "width_ppm": 0.0
+        }
+      ]
+    },
+    "saturated": {
+      "rounds": [
+        {
+          "order": {
+            "strict": 0,
+            "tie": 3,
+            "undecided": 0
+          },
+          "rows": 128,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 3,
+            "undecided": 0
+          },
+          "width_ppm": 0.0
+        },
+        {
+          "order": {
+            "strict": 0,
+            "tie": 3,
+            "undecided": 0
+          },
+          "rows": 128,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 3,
+            "undecided": 0
+          },
+          "width_ppm": 0.0
+        }
+      ],
+      "width": [
+        {
+          "order": {
+            "strict": 0,
+            "tie": 3,
+            "undecided": 0
+          },
+          "rows": 128,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 3,
+            "undecided": 0
+          },
+          "width_ppm": 0.0
+        },
+        {
+          "order": {
+            "strict": 0,
+            "tie": 3,
+            "undecided": 0
+          },
+          "rows": 128,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 3,
+            "undecided": 0
+          },
+          "width_ppm": 0.0
+        }
+      ]
+    }
+  }
+}
