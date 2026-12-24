@@ -1,0 +1,151 @@
+{
+  "actual_expected_result_extended": {
+    "bytes": 398489,
+    "sha256": "95d1453654579410ac60bb3e148e208ab54f1a6ff011dd1936f895ca0c0bc524"
+  },
+  "actual_extended_fixture": {
+    "bytes": 745966,
+    "sha256": "a2d8dc49dae29439ea6585493f2c9ab205fb2c3c449fc8f9a2a6d36123b5146d"
+  },
+  "actual_original_8649_fixture": {
+    "bytes": 745104,
+    "sha256": "8ae0bd2672633cbf5dbe287c6b144ee470119da96e3e4857d7610cd6489a4a4d"
+  },
+  "actual_original_rust_reference_result": {
+    "bytes": 398035,
+    "sha256": "0685e0384aa7f966d1a98b054e97c2ff7c55a037a8520e71f5f558f3771c2ed2"
+  },
+  "actual_status_counts": {
+    "ALIAS": 2,
+    "OK": 7362,
+    "READ_BOUNDS": 649,
+    "WRITE_BOUNDS": 648
+  },
+  "actual_targets": {
+    "aarch64": {
+      "actual_cases": 8661,
+      "actual_result": {
+        "bytes": 398489,
+        "sha256": "95d1453654579410ac60bb3e148e208ab54f1a6ff011dd1936f895ca0c0bc524"
+      },
+      "all_complete_source_and_destination_sentinels_checked": true,
+      "empty_result_on_refusal": true,
+      "executable": {
+        "bytes": 703552,
+        "sha256": "14b823d8e53fdd6ef3536386e19b010f44fc2bd6c5e82277e8b4b44ca76bba5d"
+      },
+      "ir": {
+        "bytes": 7015,
+        "sha256": "4b54ab9e724f925e2ff910b5b33e0b826db302c3862d525d262bff24deec39e0"
+      },
+      "machine": "AArch64",
+      "object": {
+        "bytes": 1400,
+        "sha256": "c3c9c7bf2b735351b9657825e563ae6d8a5dcdbaedab4a6f1a89a89d87e0583d"
+      },
+      "object_disassembly": {
+        "bytes": 5275,
+        "sha256": "c7b791c8a40675c9d5ef87354b8f4e780c06904f7e6c797873550cf011c189ca"
+      },
+      "physical_execution": false,
+      "qemu_execution": true
+    },
+    "x64": {
+      "actual_cases": 8661,
+      "actual_result": {
+        "bytes": 398489,
+        "sha256": "95d1453654579410ac60bb3e148e208ab54f1a6ff011dd1936f895ca0c0bc524"
+      },
+      "all_complete_source_and_destination_sentinels_checked": true,
+      "empty_result_on_refusal": true,
+      "executable": {
+        "bytes": 16896,
+        "sha256": "2eabd717d1697d82c305056a95c983a4e6612d4c522fac7a7bea97a70dc4c229"
+      },
+      "ir": {
+        "bytes": 7014,
+        "sha256": "f6ee34d76d06c609f91d1007c69a9751698bcd2a87d085ca20700f65bff05a1a"
+      },
+      "machine": "Advanced Micro Devices X86-64",
+      "object": {
+        "bytes": 1304,
+        "sha256": "b77add8ff1ee70b06885d008a09d219e39eff973bc3c7989cd20286487e8cd97"
+      },
+      "object_disassembly": {
+        "bytes": 6611,
+        "sha256": "6341ac7f075d36ec0b46c6cf19c554e616ba8384bba9789161361a5cd10e0963"
+      },
+      "physical_execution": true,
+      "qemu_execution": false
+    }
+  },
+  "authority": "HOLD_EXPERIMENTAL_LANGUAGE_CAPABILITY",
+  "lowering_malformed_and_target_controls": 20,
+  "new_backend_extra_controls": 12,
+  "new_source_identities": {
+    "native_fixture.c": {
+      "bytes": 3261,
+      "sha256": "18309bb9e049cd56b2979176d3997c6169d7195fd18dc2d7a5edc6c24bd88fe2"
+    },
+    "native_llvm.py": {
+      "bytes": 3682,
+      "sha256": "970b70cdc5d509a60aa4691c8132bed834e972c3c5358dfcd5355f782d508d54"
+    },
+    "test_native_llvm.py": {
+      "bytes": 8942,
+      "sha256": "6e2c737952555945cfdea25359f6dcfa4c2800f719f6e94ce6a42eb23c3f95df"
+    }
+  },
+  "physical_arm64_qualified": false,
+  "production_activation": false,
+  "retained_interpreter_additional_controls": 13,
+  "retained_interpreter_malformed_controls": 33,
+  "retained_v1_sources": {
+    "reference.py": {
+      "bytes": 6001,
+      "sha256": "f2bf919666d680118db84c46c2e7db41c034f8f9915333f5e1f2248f34ad67f2"
+    },
+    "rust_reference.rs": {
+      "bytes": 1949,
+      "sha256": "05359c407bb22ef6b366a99a616f16a1b9b916980f1d21317496df86fb506a68"
+    },
+    "schema.json": {
+      "bytes": 1764,
+      "sha256": "99cbe799d837d161141a7e1295823026c75a642bf98b6a6223445d8a57d34cc4"
+    },
+    "test_reference.py": {
+      "bytes": 10914,
+      "sha256": "c160504b11e2f87a055d4eab6a989a58fc44ab02fcd19f53215642090791017e"
+    }
+  },
+  "schema": "trnm.experimental.numeric-le64.llvm-observation.v1",
+  "scope": "separate experimental closed numeric schema and verifier; LLVM lowering for explicit little-endian x64 and AArch64 targets; raw native private fixture with distinct live spans and logical identity tokens, not a public ABI, no physical alias proof or general borrow graph",
+  "status": "PASS_EXPERIMENTAL_X64_AND_AARCH64_QEMU_ONLY",
+  "stock_hia_core_changed": false,
+  "stock_hia_direct_qualified": false,
+  "stock_hia_selfhost_qualified": false,
+  "toolchain": {
+    "aarch64_gcc": {
+      "binary": {
+        "bytes": 1723848,
+        "sha256": "a5ef4af6873c34e367622bd1a2c4ddbc089331af5bb04543c7f5b173f4386c31"
+      },
+      "version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+    },
+    "clang": {
+      "binary": {
+        "bytes": 140592,
+        "sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45"
+      },
+      "version": "Ubuntu clang version 18.1.3 (1ubuntu1)"
+    },
+    "qemu_aarch64": {
+      "binary": {
+        "bytes": 6245816,
+        "sha256": "e4f8d99e9ff69c3cefffab71cee358ce2af1ecba1282d04c3eeb44ef76f5a71e"
+      },
+      "version": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)"
+    }
+  },
+  "whole_chain_native": false
+}
