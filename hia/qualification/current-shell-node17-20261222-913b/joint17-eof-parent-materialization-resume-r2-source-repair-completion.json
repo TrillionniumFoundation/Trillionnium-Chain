@@ -1,0 +1,50 @@
+{
+  "actual_node_source_binding": {
+    "identity": {
+      "bytes": 739674,
+      "sha256": "c6c0a3891865d562fa83a204d682367ce7209acd1d80a54ec54c4e7945dc6f28"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/current-node-source-binding.json"
+  },
+  "actual_parent_source_admission": {
+    "identity": {
+      "bytes": 232006,
+      "sha256": "0ca7ae08e1a4300c36b6fdb0b8c90b50a3a5439330fadbc799807111fb54a626"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/actual-parent-binding.json"
+  },
+  "all_other_source_bytes_modes_frames_unchanged": true,
+  "changed_paths": [
+    "hia/platform/node_initialization_current_v1/install_publication.py",
+    "hia/platform/node_initialization_current_v1/merged_projection.py"
+  ],
+  "native_or_product_executed": false,
+  "original_materialization_creation_replayed": false,
+  "original_source_failure_relabelled": false,
+  "original_source_index_and_config_unchanged": true,
+  "repair_preparation": {
+    "identity": {
+      "bytes": 586586,
+      "sha256": "7cbf88425302419a52413f0ce67a0cf3383c4a35fb6ce01cf12fac53bc1e2110"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/complete-two-source-repair.json"
+  },
+  "research_targets": [],
+  "schema": "trnm.joint17.registration-stage-source-transition.v1",
+  "source_after": {
+    "identity": {
+      "bytes": 1067012,
+      "sha256": "f61a46dd19c45998c0acf58e8a1ce8f405709e124c45a455906bd80927412eb6"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/installed-source-manifest.json"
+  },
+  "source_before": {
+    "identity": {
+      "bytes": 1859752,
+      "sha256": "a37b0abf6223086aa0a02d1565c56e227e0f27ebe5abecb5e9080723e7a623f9"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/source-before-repair.json"
+  },
+  "source_files_written": 2,
+  "status": "SOURCE_REPAIR_APPLIED_NOT_QUALIFIED"
+}

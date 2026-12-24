@@ -1,0 +1,133 @@
+{
+  "actual_parent": {
+    "commit": "4e6de45cde63be5df266388683c2470d046eb5bd",
+    "qualified_capture": {
+      "identity": {
+        "bytes": 2509028,
+        "sha256": "a7d89ab9f46c01999fb2ed425b7d025144c00353a156c5c6ef1c7adf2bcc20b1"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-capture-r7-eof-r1/result.json"
+    },
+    "root_remote_ref_response": {
+      "identity": {
+        "bytes": 449,
+        "sha256": "9f3927424ea7093f41467512bdf9e283a486a54c313014c1bb496ab5e46d7950"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/github-post-publication-4e6de45cde63-ref-original.json"
+    },
+    "source_commit_binding": {
+      "identity": {
+        "bytes": 1617322,
+        "sha256": "89c12ca6bb50a469b2de350b43fb654c11f21d0cc9487bb17520ec10ce7f86de"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-publication-r7-eof-resume-r2-promisor/source-commit-binding.json"
+    },
+    "tree": "7189199e05f0c77f0eff1fbcb9e39b7b7c4b80a8"
+  },
+  "cargo_executed": false,
+  "commands": [
+    {
+      "identity": {
+        "bytes": 1377,
+        "sha256": "8b742963f47f0296c17adcf97336eefcc78efd4eb3c9c7a17f51ee81f75697fc"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1/commands/000-init-private-execution-index/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 1334,
+        "sha256": "2ff15e47c4fe2ba1f24b2dbc6f48041de15569b0baab9e70795e4cf820a8c2ca"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1/commands/001-configure-core-sparsecheckout/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 1351,
+        "sha256": "c7c183764ce19acac2fd7935f9b6b68b907806e9dbc0f041b153def80ee245e8"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1/commands/002-configure-core-sparsecheckoutcone/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 1319,
+        "sha256": "bcf6fe3cffba1474f6d68b814a0b0db2b059e5c5099125b60754582f85f24372"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1/commands/003-configure-core-hookspath/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 1283,
+        "sha256": "42bdef3605af63f04cabafddb4f415f1e4052061621f7905bbba2a282e572b0e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1/commands/004-configure-gc-auto/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 1323,
+        "sha256": "8cf89c8ff820bcc7982480072d1a686bd18fb1af3f4734aec1b1c549c82b27f6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1/commands/005-configure-maintenance-auto/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 1353,
+        "sha256": "720d21e1b4d168f3e292166fcd16ad607d6e3fb75a84de794aa0f1e51303b78e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1/commands/006-configure-origin/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 1399,
+        "sha256": "c53759cd3e22930d232140b5596b1b3e8229b63534d35508c93cc1744dd643a3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1/commands/007-set-actual-published-parent/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 1372,
+        "sha256": "dd6bdb3e2091657ea4629ef65acbe7fdf941c80e4ef33eea72aaee0c9827c7b6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1/commands/008-materialize-exact-published-parent/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 1227,
+        "sha256": "a951f062c60952b169d12916760e4bd8955c2db13d72d6c912245abd79fe19db"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1/commands/009-original-parent-preflight/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 1245,
+        "sha256": "f78b2b3aaf25c6ed5d016fe63b8cd9f032e228750303f1c2dbcbd3d400b940ed"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1/commands/010-original-overlaid-dev-preflight/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 2298,
+        "sha256": "d9da529385dce9b0e89a0450ad2bbd74412677b201243379013766133ebe1fcb"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1/commands/011-actual-current-node-source-binding/command.json"
+    }
+  ],
+  "error": {
+    "message": "Preparation command failed: actual-current-node-source-binding",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-joint17-eof-parent-controls-r1/candidate-r3/materialize_parent.py\", line 1466, in main\n    node_binding_ref,node_binding=check_current_node_sources(root,out,commands,parent)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-913b-joint17-eof-parent-controls-r1/candidate-r3/materialize_parent.py\", line 1347, in check_current_node_sources\n    commands.run(\"actual-current-node-source-binding\",[\"/usr/bin/python3.12\",\"-B\",\"-c\",code,str(path),\n  File \"/home/qian-qi/chain-hia-913b-joint17-eof-parent-controls-r1/candidate-r3/materialize_parent.py\", line 389, in run\n    require(row[\"exit_code\"]==0 and row[\"timed_out\"] is False and row[\"launch_error\"] is None,\"Preparation command failed: \"+label)\n  File \"/home/qian-qi/chain-hia-913b-joint17-eof-parent-controls-r1/candidate-r3/materialize_parent.py\", line 144, in require\n    if not value:raise ValueError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Preparation command failed: actual-current-node-source-binding\n",
+    "type": "ValueError"
+  },
+  "finished_unix_ns": 1798087032796774985,
+  "fixed_input_interval_unchanged": true,
+  "native_builders_executed": false,
+  "node_executed": false,
+  "prior_repository_or_index_written": false,
+  "product_execution_performed": false,
+  "protected_interval_unchanged": true,
+  "remote_ref_written": false,
+  "research_targets_executed": false,
+  "schema": "trnm.joint17.actual-parent-materialization.v1",
+  "started_unix_ns": 1798086958907289362,
+  "status": "FAIL",
+  "worker_executed": false,
+  "worktree": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1"
+}

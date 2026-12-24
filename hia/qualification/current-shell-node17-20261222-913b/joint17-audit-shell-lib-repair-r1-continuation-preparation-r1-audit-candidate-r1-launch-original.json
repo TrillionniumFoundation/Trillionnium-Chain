@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import ast,hashlib,importlib.util,json,os,stat,sys\nfrom pathlib import Path\nc=json.load(sys.stdin);root=Path(c[\"root\"]);out=Path(c[\"output\"]);out.mkdir(mode=0o700);os.umask(0o077)\nsys.path.insert(0,str(root))\ndef ident(raw):return {\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\ndef fixed(r):\n raw=Path(r[\"path\"]).read_bytes();assert ident(raw)==r[\"identity\"];return raw\ndef save(name,raw,mode=0o600):\n p=out/name\n with p.open(\"xb\") as f:f.write(raw);f.flush();os.fsync(f.fileno())\n p.chmod(mode);assert p.read_bytes()==raw\n return {\"path\":str(p),\"identity\":ident(raw)}\nd=json.loads(fixed(c[\"diagnosis\"]));old=fixed(d[\"audit_source\"]);new=old;edits=[]\nfor edit in c[\"edits\"]:\n before=edit[\"before\"].encode();after=edit[\"after\"].encode();assert old.count(before)==1 and new.count(before)==1\n offset=old.index(before);edits.append({\"offset\":offset,\"before_hex\":before.hex(),\"after_hex\":after.hex()});new=new.replace(before,after,1)\noldtree=ast.parse(old);newtree=ast.parse(new)\noldnodes={v.name:ast.dump(v,include_attributes=False) for v in oldtree.body if isinstance(v,(ast.FunctionDef,ast.ClassDef))}\nnewnodes={v.name:ast.dump(v,include_attributes=False) for v in newtree.body if isinstance(v,(ast.FunctionDef,ast.ClassDef))}\nassert set(oldnodes)==set(newnodes)\nassert [name for name in oldnodes if oldnodes[name]!=newnodes[name]]==[\"original_audit_binding\"]\nmode=stat.S_IMODE(Path(d[\"audit_source\"][\"path\"]).stat().st_mode)\ncandidate=save(\"worker_audit_original.py\",new,mode)\nspec=importlib.util.spec_from_file_location(\"joint17_audit_candidate\",candidate[\"path\"]);mod=importlib.util.module_from_spec(spec);exec(compile(new,candidate[\"path\"],\"exec\"),mod.__dict__)\nbinding=mod.original_audit_binding(root)\nassert binding[\"path_format_lib_file_bytes\"]==5567 and binding[\"path_format_lib_file_sha256\"]==\"c1414e769a4c6d2be7d573d78fa4dba4c0915cad08c77ad71329a158364b63c1\"\nassert binding[\"shell_program_lib_projection\"][\"input\"][\"bytes\"]==5620 and binding[\"shell_program_lib_projection\"][\"complete_source_inverse_verified\"] is True\nfrom hia.tests import worker_shell_program_original as helper\nlibraw=fixed(d[\"actual_lib\"]);parent=helper.recover_source(root,mod.JSONL_LIB,libraw)\nlegacy=mod.recover_path_format_lib_parent(parent);assert len(legacy)==mod.PATH_FORMAT_LIB_PARENT_BYTES and hashlib.sha256(legacy).hexdigest()==mod.PATH_FORMAT_LIB_PARENT_SHA256\nrefused=[]\nfor label,raw in ((\"first-byte\",bytes([libraw[0]^1])+libraw[1:]),(\"last-byte\",libraw[:-1]+bytes([libraw[-1]^1]))):\n try:helper.recover_source(root,mod.JSONL_LIB,raw)\n except ValueError as e:refused.append({\"label\":label,\"error\":str(e),\"identity\":ident(raw)})\n else:raise AssertionError(\"Nonexact shell lib was accepted\")\ntry:mod.recover_path_format_lib_parent(libraw)\nexcept ValueError as e:oldgate={\"refused_unprojected_shell\":True,\"error\":str(e)}\nelse:raise AssertionError(\"Original path-format gate broadened\")\ninv={\"source\":ident(new),\"target\":ident(old),\"edits\":[{\"offset\":0,\"remove_hex\":new.hex(),\"insert_hex\":old.hex()}],\"unchanged\":[{\"offset\":0,**ident(b\"\")},{\"offset\":len(new),**ident(b\"\")}]}\nmr=fixed(c[\"materializer\"]);spec=importlib.util.spec_from_file_location(\"joint17_retained_materializer\",c[\"materializer\"][\"path\"]);m=importlib.util.module_from_spec(spec);exec(compile(mr,c[\"materializer\"][\"path\"],\"exec\"),m.__dict__);assert m.project(new,inv)==old\nassert fixed(d[\"audit_source\"])==old and fixed(d[\"actual_lib\"])==libraw\nhistory=[n for n in d[\"audit_exact_pin_dependents\"] if n.startswith(\"hia/qualification/\")]\ngenerated=[n for n in d[\"audit_exact_pin_dependents\"] if n.startswith(\"trillionnium/crates/trnm-worker-task-state-boundary/native/\")]\nassert len(history)==8 and len(generated)==2 and set(history+generated)==set(d[\"audit_exact_pin_dependents\"])\nresult={\"schema\":\"trnm.joint17.audit-shell-lib-source-repair-plan.v1\",\"status\":\"EXACT_AUDIT_SOURCE_CANDIDATE_AND_INVERSE_VERIFIED\",\"diagnosis\":c[\"diagnosis\"],\"materializer\":c[\"materializer\"],\"source_changes\":{\"hia/tests/worker_audit_original.py\":{\"original\":d[\"audit_source\"],\"candidate\":candidate,\"physical_mode\":mode,\"before_hex\":old.hex(),\"after_hex\":new.hex(),\"edits\":edits,\"complete_inverse\":inv}},\"actual_complete_audit_binding\":binding,\"complete_parent_inverse\":oldgate,\"exact_lib_mutants_refused\":refused,\"legacy_path_format_recovery_unchanged\":True,\"all_other_function_asts_unchanged\":True,\"historical_report_pin_occurrences_retained\":history,\"generated_pin_occurrences_to_rebuild\":generated,\"non_generated_pin_dependents\":[],\"actual_source_written\":False,\"native_or_product_executed\":False,\"research_targets\":[]}\nrr=save(\"repair-plan.json\",(json.dumps(result,sort_keys=True,indent=2)+\"\\n\").encode())\nprint(json.dumps({\"result\":rr,\"candidate\":candidate,\"status\":result[\"status\"],\"mutants_refused\":len(refused)},sort_keys=True),flush=True)\n"
+    ],
+    "created_unix_ms": 1798088996503,
+    "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a674b697-d253-18624",
+    "idempotency_key": "chain-913b-joint17-audit-shell-lib-candidate-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a674b697-d253-18624",
+    "request_digest": "c2944cd3b79578beeb49b4780f42c4dffb74b03ed28a56f1ff7c90dc3489ab75",
+    "request_fingerprint": 14020916012113033406,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a674b697-d253-18624"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a674b697-d253-18624"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

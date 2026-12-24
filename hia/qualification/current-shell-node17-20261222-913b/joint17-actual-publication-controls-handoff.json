@@ -1,0 +1,158 @@
+{
+  "schema": "trnm.joint17.actual-publication-controls-handoff.v1",
+  "status": "CONTROLS_READY_AWAITING_ACTUAL_NODE_WORKER",
+  "actual_parent": "4e6de45cde63be5df266388683c2470d046eb5bd",
+  "actual_tree": "7189199e05f0c77f0eff1fbcb9e39b7b7c4b80a8",
+  "root": "/home/qian-qi/chain-hia-913b-joint17-actual-capture-controls-r1",
+  "capture": {
+    "path": "/home/qian-qi/chain-hia-913b-joint17-actual-capture-controls-r1/capture-joint17.py",
+    "identity": {
+      "bytes": 39398,
+      "sha256": "e16158dc82fd1c7f828a9f96a173baef7c8b9224ce602aeb87950a7aa3bca7a5"
+    }
+  },
+  "publisher": {
+    "path": "/home/qian-qi/chain-hia-913b-joint17-actual-capture-controls-r1/publish-joint17.py",
+    "identity": {
+      "bytes": 40147,
+      "sha256": "d57a930a726b521acd36d3bca2ec83b4dd05d88b50993e301c8a1e828e6a6a8b"
+    }
+  },
+  "original_link_verifier": {
+    "path": "/home/qian-qi/chain-hia-913b-joint17-actual-capture-controls-r1/original-check-commit-links.py",
+    "identity": {
+      "bytes": 17321,
+      "sha256": "efab714bbb49ad48b70dbc0e5ee4757d5c98ad740984fd7393caeff34183ce9b"
+    }
+  },
+  "capture_preparation": {
+    "path": "/home/qian-qi/chain-hia-913b-joint17-actual-capture-controls-r1/preparation-r1/result.json",
+    "identity": {
+      "bytes": 3070,
+      "sha256": "b5ddf5965872c4f43ce229bf2e50072d18f344b6c94a8cce669da247fc9ff47b"
+    }
+  },
+  "publisher_preparation": {
+    "path": "/home/qian-qi/chain-hia-913b-joint17-actual-capture-controls-r1/publisher-preparation-r1/result.json",
+    "identity": {
+      "bytes": 2221,
+      "sha256": "2bd76d91bf8d79440666fa21d1ddfcd00b7005730306e7770c05afcaeb184c97"
+    }
+  },
+  "complete_inverses": {
+    "capture": {
+      "identity": {
+        "bytes": 86998,
+        "sha256": "ecec055ac48c3174a69711d74a54cdb500e01f725ba2511f831f8695f8a19334"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-actual-capture-controls-r1/preparation-r1/complete-control-inverse.json"
+    },
+    "publisher": {
+      "identity": {
+        "bytes": 87020,
+        "sha256": "a5cabd74b95cb7a449943bebe7db39318c810b1ddefed816dbaabe872b6c02e0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-actual-capture-controls-r1/publisher-preparation-r1/complete-control-inverse.json"
+    }
+  },
+  "runtime_originals": {
+    "path": "/home/qian-qi/chain-hia-913b-joint17-actual-capture-controls-r1/runtime-originals-r1.json",
+    "identity": {
+      "bytes": 10811,
+      "sha256": "f6685a306d9907320a4a1b8163b7bfede7901805a8823af22708418ca1382336"
+    }
+  },
+  "phase_bindings": {
+    "PHASE_CONTROL": {
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/bound-controls/phase_contracts.py",
+      "identity": {
+        "bytes": 31884,
+        "sha256": "28bae074895a36891daa5c36f2ec476c2976e431d498d0bdcf4f7f0b210ab638"
+      }
+    },
+    "ROOT": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+    "NATIVE_WRITER": {
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/native-input-coverage-controls-r1/native_sequence.py",
+      "identity": {
+        "bytes": 40590,
+        "sha256": "af8de0e6a19ca5314d1284144c9dd8f81bc720d8f4a1b9af59f6c6048c3c2fa6"
+      }
+    },
+    "SERIAL_WRITER": {
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/bound-controls/serial_phase.py",
+      "identity": {
+        "bytes": 7509,
+        "sha256": "22a7c287f69b308605b05fbf4708d181d90b9bb59a546f8ca0e1cf5695c01402"
+      }
+    },
+    "PARENT_BASELINE_BINDING": {
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/actual-parent-binding.json",
+      "identity": {
+        "bytes": 232082,
+        "sha256": "5e08c65fd65d6c52d4d2c288f1814ed0ff34edc0807b77d6eca6a4af4ee0038b"
+      }
+    }
+  },
+  "publication_bindings": {
+    "CONTROL": "/home/qian-qi/chain-hia-913b-joint17-actual-capture-controls-r1",
+    "EXECUTION": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+    "PUBLICATION": "/home/qian-qi/chain-hia-913b-joint17-qualified-publication-worktree-r1"
+  },
+  "capture_output": "/home/qian-qi/chain-hia-913b-joint17-qualified-capture-r1",
+  "publication_output": "/home/qian-qi/chain-hia-913b-joint17-qualified-publication-r1",
+  "transfer_controls": {
+    "transfer_common.py": {
+      "path": "/home/qian-qi/chain-hia-913b-fresh-publication-partial-parent-r1/joint17-transfer-controls-r1/transfer_common.py",
+      "identity": {
+        "bytes": 19299,
+        "sha256": "06ba644b40ed61d73986d438e6a54b127715208792c99a87b29d40a6a4ef6667"
+      }
+    },
+    "mac-publisher.py": {
+      "path": "/home/qian-qi/chain-hia-913b-fresh-publication-partial-parent-r1/joint17-transfer-controls-r1/mac-publisher.py",
+      "identity": {
+        "bytes": 40491,
+        "sha256": "84d8fc832a77514a3bc9bf7858f28777397b74505486b78d25c4f71f8a08e261"
+      }
+    },
+    "prepare_transfer.py": {
+      "path": "/home/qian-qi/chain-hia-913b-fresh-publication-partial-parent-r1/joint17-transfer-controls-r1/prepare_transfer.py",
+      "identity": {
+        "bytes": 15067,
+        "sha256": "a82f5ecf68d525d09a74e169a87140903769283d231fe0805918812df94755c8"
+      }
+    }
+  },
+  "actual_parent_context": {
+    "path": "/home/qian-qi/chain-hia-913b-fresh-publication-partial-parent-r1/joint17-parent-context-ready.json",
+    "identity": {
+      "bytes": 2139,
+      "sha256": "93f40bcf7d07e7b8000788915086d898b9a20fa5c4e5e4646c6b611686d7325c"
+    }
+  },
+  "mac_stage": "/Users/qianqi/chain-hia-913b-successor-publication-stage-genuine-partial-parent-r1",
+  "verified": {
+    "capture_5_actual_bindings": true,
+    "native_runtime_python312_literal_only": true,
+    "all_other_capture_function_asts_unchanged": true,
+    "all_publisher_function_and_class_asts_unchanged": true,
+    "original_link_verifier_equal_actual_parent_git_blob": true,
+    "bootstrap_executed": true,
+    "private_publication_and_capture_paths_absent": true,
+    "product_executions": 0
+  },
+  "remaining": [
+    "Receive the original actual Node and Worker completion/launch records and complete source/artifact/history handoff from A.",
+    "Bind and execute real capture; verify sources and complete original qualification scope.",
+    "Execute the source publisher with original hooks, then transfer and push ordinary fast-forward using staged Mac controls; independently read GitHub ref."
+  ],
+  "claims": {
+    "capture_executed": false,
+    "publication_executed": false,
+    "remote_push_performed": false,
+    "whole_chain_native": false,
+    "open_global_gates": 9,
+    "retired_packages": 0,
+    "research_targets": []
+  }
+}

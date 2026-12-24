@@ -1,0 +1,60 @@
+{
+  "argv": [
+    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1/trillionnium/Cargo.toml",
+    "-p",
+    "trnm-worker-agent",
+    "--target-dir",
+    "/data/chain-hia-913b-joint17-eof-parent-worker-targets-r1/feature-unselected",
+    "--message-format=json",
+    "--bin",
+    "trnm-worker-agent",
+    "--features",
+    "worker-decisions-candidate,worker-task-lock-candidate,worker-task-state-candidate"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1/trillionnium",
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/data/chain-hia-913b-joint17-eof-parent-worker-targets-r1/feature-unselected",
+    "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TMPDIR": "/data/chain-hia-913b-joint17-eof-parent-worker-qualification-r1/tmp"
+  },
+  "exit_code": 0,
+  "launch_error": null,
+  "name": "feature-unselected-build",
+  "process_returncode": 0,
+  "selected_profiles": {},
+  "source_after": {
+    "bytes": 124686,
+    "sha256": "ba1b9d5a1d61c274259a875ad67c9068c0d9bb26a28845fb3e452656bcdc2c85"
+  },
+  "source_before": {
+    "bytes": 124686,
+    "sha256": "ba1b9d5a1d61c274259a875ad67c9068c0d9bb26a28845fb3e452656bcdc2c85"
+  },
+  "source_unchanged": true,
+  "stderr": {
+    "bytes": 2300,
+    "sha256": "1d06d38d6553c0be4a96d43913976a81e29cb597af3c9c9eca12c185aafa7084"
+  },
+  "stdout": {
+    "bytes": 82592,
+    "sha256": "ea10f2c4884559be6692414cf3233514116be2c9997b6e0c261afd54627b2873"
+  },
+  "timed_out": false,
+  "timeout_seconds": 900,
+  "wall_seconds": 32.77210661396384
+}

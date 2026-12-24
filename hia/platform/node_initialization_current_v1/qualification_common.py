@@ -27,7 +27,7 @@ PLATFORM = "hia/platform/node_initialization_current_v1"
 MARKER_PLATFORM = "hia/platform/node_init_marker_validation_v1"
 PARENT_PLATFORM = "hia/platform/node_init_cleanup_v1"
 INITIALIZATION_PLATFORM = "hia/platform/node_init_io_v1"
-SOURCE_SCHEMA = "trnm.node-initialization-current.qualification-source.v1"
+SOURCE_SCHEMA = "trnm.node-initialization-current.qualification-source.v5"
 HEX = BOUNDARY + "/native/node_init_io_selfhost.hex"
 MANIFEST = BOUNDARY + "/native/node_init_io_selfhost.manifest.json"
 BINDING = BOUNDARY + "/native/node_init_io_binding.rs"
@@ -60,7 +60,7 @@ CALLERS += (BOUNDARY + "/src/node_init_cleanup.rs", "hia/tests/rust_node_init_cl
 DIRECTORY_MANIFEST = BOUNDARY + "/native/node_directory_sync_selfhost.manifest.json"
 DIRECTORY_HEX = BOUNDARY + "/native/node_directory_sync_selfhost.hex"
 DIRECTORY_BINDING = BOUNDARY + "/native/node_directory_sync_binding.rs"
-BASE_COMMIT = "8089632b9307882fdade69e20d951bcdcf6d3d15"
+BASE_COMMIT = '4e6de45cde63be5df266388683c2470d046eb5bd'  # Bind the actual published parent before any product preparation.
 ORIGINAL_TESTS = {"bytes": 17519, "sha256": "bd964d320f797adab4cc1cf8adbbdf2be13d98053c9bc7013ce57f799c94eb2b"}
 CALLERS += (
     BOUNDARY + "/src/node_init_path_validation.rs",
@@ -112,6 +112,105 @@ RUSTFMT_PATHS += (
     "hia/tests/rust_node_init_schema_validation_boundary.rs",
     "hia/tests/rust_node_directory_sync_boundary.rs",
 )
+
+METADATA_PLATFORM = "hia/platform/node_marker_metadata_statx_v1"
+NINE_READER = "hia/platform/node_init_schema_validation_v1/node_init_elf.py"
+METADATA_CONSUMER_PINS = {
+    NODE + "/src/store.rs": (404282, "060c7bc29262dff8dd67f964f13503cc602a346ca749e5fed096a48a1b2ca8cd"),
+    BOUNDARY + "/src/lib.rs": (3837, "8677a3aadc23dc8db29a1e1146523a6aad22381d57926d138f35648f7d89cfc4"),
+    BOUNDARY + "/src/node_marker_metadata_statx.rs": (3213, "4183e831dc9001da80af23ad4f8df242d47aceda2a438e777bf0a80dd7db187f"),
+}
+METADATA_SELECTED_HELPER = "#[cfg(feature = \"hia-node-init-io-native\")]\nfn validate_initialization_marker(path: &Path, expected: &[u8]) -> Result<()> {\n    use trnm_sqlite_io_boundary::node_init_marker_validation::{self, MarkerVerdict};\n\n    // Preserve marker-open ownership and observe the same descriptor through HIA.\n    let mut file = trnm_sqlite_io_boundary::node_marker_open::open(path)?;\n    let metadata = trnm_sqlite_io_boundary::node_marker_metadata_statx::observe(&file)?;\n    let result = node_init_marker_validation::prepare(\n        &mut file,\n        metadata.mode(),\n        metadata.nlink(),\n        expected,\n    );\n    // Preserve close-before-context and the original read error conversion.\n    drop(file);\n    match result?.finish()? {\n        MarkerVerdict::Accepted => Ok(()),\n        MarkerVerdict::Namespace => Err(\"NAMESPACE\".into()),\n        MarkerVerdict::ContextMismatch => Err(\"INITIALIZATION_CONTEXT\".into()),\n    }\n}\n"
+METADATA_MODULE_DECLARATION = '#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]\npub mod node_marker_metadata_statx;\n'
+CALLERS += (NINE_READER, BOUNDARY + "/src/node_marker_metadata_statx.rs")
+CALLERS += tuple(METADATA_PLATFORM + "/" + name for name in
+                 ("step.hepta", "linux_x64.S", "CONTRACT.md", "static_build.py"))
+CALLERS += tuple("hia/tests/" + name for name in (
+    "node_marker_metadata_statx_layout.c", "rust_node_marker_metadata_statx_step.rs",
+    "rust_node_marker_metadata_statx_filesystem.rs", "rust_node_marker_metadata_statx_mock.rs"))
+RUSTFMT_PATHS += (BOUNDARY + "/src/node_marker_metadata_statx.rs",) + tuple(
+    "hia/tests/" + name for name in (
+        "rust_node_marker_metadata_statx_step.rs", "rust_node_marker_metadata_statx_filesystem.rs",
+        "rust_node_marker_metadata_statx_mock.rs"))
+
+OPEN_PLATFORM = "hia/platform/node_marker_open_v1"
+ELEVEN_READER = "hia/platform/node_marker_metadata_statx_v1/node_init_elf.py"
+OPEN_CONSUMER_PINS = {
+    NODE + "/src/store.rs": METADATA_CONSUMER_PINS[NODE + "/src/store.rs"],
+    BOUNDARY + "/src/lib.rs": METADATA_CONSUMER_PINS[BOUNDARY + "/src/lib.rs"],
+    BOUNDARY + "/src/node_marker_open.rs": (3744, "38102d55b19234bb65e1c7aded1bbe48462d1578a074eaca79fbe5f23f5c3e59"),
+    OPEN_PLATFORM + "/step.hepta": (10771, "67196ef47abbe9ac6b3934bd44ae82a37d99a957c4a480cc91f4eb0a52741352"),
+    OPEN_PLATFORM + "/linux_x64.S": (3712, "cd67c3b6c5155087093f5ae689aba09b23455d813955e5e6ddc48c39837ad1bf"),
+}
+OPEN_SELECTED_HELPER = METADATA_SELECTED_HELPER
+OPEN_MODULE_DECLARATION = "#[cfg(all(feature = \"hia-node-init-io-native\", node_init_io_hia))]\npub mod node_marker_open;\n"
+CALLERS += (ELEVEN_READER, BOUNDARY + "/src/node_marker_open.rs")
+CALLERS += tuple(OPEN_PLATFORM + "/" + name for name in
+                 ("step.hepta", "linux_x64.S", "CONTRACT.md", "static_build.py"))
+CALLERS += tuple("hia/tests/" + name for name in (
+    "node_marker_open_layout.c", "rust_node_marker_open_step.rs",
+    "rust_node_marker_open_filesystem.rs", "rust_node_marker_open_mock.rs",
+    "rust_node_marker_open_transport_faults.rs"))
+RUSTFMT_PATHS += (BOUNDARY + "/src/node_marker_open.rs",) + tuple(
+    "hia/tests/" + name for name in (
+        "rust_node_marker_open_step.rs", "rust_node_marker_open_filesystem.rs",
+        "rust_node_marker_open_mock.rs", "rust_node_marker_open_transport_faults.rs"))
+
+
+PATH_METADATA_PLATFORM = "hia/platform/node_path_metadata_statx_v1"
+THIRTEEN_READER = "hia/platform/node_marker_open_v1/node_init_elf.py"
+PATH_METADATA_HELPER = "hia/tests/node_init_path_plain_source.rs"
+PATH_METADATA_HARNESS = "hia/tests/rust_node_init_path_validation_boundary.rs"
+PATH_METADATA_CONSUMER_PINS = {
+    NODE + "/src/store.rs": METADATA_CONSUMER_PINS[NODE + "/src/store.rs"],
+    BOUNDARY + "/src/lib.rs": METADATA_CONSUMER_PINS[BOUNDARY + "/src/lib.rs"],
+    BOUNDARY + "/src/node_path_metadata_statx.rs": (5806, "2e0c19ef398d8edb36e9578912150263e8d8fa1ceb460bf6b92d7dacf2da48ac"),
+    BOUNDARY + "/src/node_init_path_validation.rs": (4260, "6ef69f98cad125f2dc82b207c8763454fbca52221f36df898f12998c936273e1"),
+    PATH_METADATA_HELPER: (1633, "4481ca912a44c6797e6b6e47c9f63f940b8914c7eb641f8f1bf4d1e1501c1262"),
+    PATH_METADATA_HARNESS: (15935, "d0ee1d4a6a302a9bd647a2379c590476e0e6b5c26c41cfdc01448fdbc87b0d1c"),
+    PATH_METADATA_PLATFORM + "/step.hepta": (19474, "121b110b68b3ca4464e5679be9e982307512dfc2fb2890bed5d3909eab187f48"),
+    PATH_METADATA_PLATFORM + "/linux_x64.S": (3436, "e283992db45b03963360f2b5f6a1d17f3828de4de56ea811d42794a126534679"),
+}
+PATH_METADATA_ORIGINAL_PLAIN = "fn plain(path: &Path) -> Result<()> {\n    match fs::symlink_metadata(path) {\n        Ok(m) => ensure(\n            m.is_file() && !m.file_type().is_symlink() && m.nlink() == 1,\n            \"NAMESPACE\",\n        ),\n        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),\n        Err(e) => Err(e.into()),\n    }\n}\n"
+PATH_METADATA_SELECTED_HELPER = "#[cfg(not(feature = \"hia-node-init-io-native\"))]\nfn initialization_plain(path: &Path, _ordinary: bool) -> Result<()> {\n    plain(path)\n}\n#[cfg(feature = \"hia-node-init-io-native\")]\nfn initialization_plain(path: &Path, ordinary: bool) -> Result<()> {\n    if !ordinary {\n        return plain(path);\n    }\n    use trnm_sqlite_io_boundary::node_init_path_validation::{\n        classify, PathObservation, PathVerdict,\n    };\n    let observed = trnm_sqlite_io_boundary::node_path_metadata_statx::observe(path);\n    let facts = match &observed {\n        Ok(metadata) => PathObservation::Metadata {\n            regular: metadata.is_file(),\n            symlink: metadata.is_symlink(),\n            links: metadata.nlink(),\n        },\n        Err(error) => PathObservation::IoError {\n            not_found: error.kind() == std::io::ErrorKind::NotFound,\n        },\n    };\n    match classify(facts)? {\n        PathVerdict::Accepted => Ok(()),\n        PathVerdict::Namespace => ensure(false, \"NAMESPACE\"),\n        PathVerdict::PropagateIo => match observed {\n            Err(error) => Err(error.into()),\n            Ok(_) => Err(std::io::Error::new(\n                std::io::ErrorKind::InvalidData,\n                \"pathname native requested a nonexistent I/O error\",\n            )\n            .into()),\n        },\n    }\n}\n"
+PATH_METADATA_MODULE_DECLARATION = '#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]\npub mod node_path_metadata_statx;\n'
+CALLERS += (THIRTEEN_READER, BOUNDARY + "/src/node_path_metadata_statx.rs",
+            PATH_METADATA_HELPER, PATH_METADATA_HARNESS)
+CALLERS += tuple(PATH_METADATA_PLATFORM + "/" + name for name in
+                 ("step.hepta", "linux_x64.S", "CONTRACT.md", "static_build.py"))
+CALLERS += tuple("hia/tests/" + name for name in (
+    "node_path_metadata_statx_layout.c", "rust_node_path_metadata_statx_step.rs",
+    "rust_node_path_metadata_statx_filesystem.rs", "rust_node_path_metadata_statx_mock.rs"))
+RUSTFMT_PATHS += (BOUNDARY + "/src/node_path_metadata_statx.rs", PATH_METADATA_HELPER) + tuple(
+    "hia/tests/" + name for name in (
+        "rust_node_path_metadata_statx_step.rs", "rust_node_path_metadata_statx_filesystem.rs",
+        "rust_node_path_metadata_statx_mock.rs"))
+
+
+OWNER_LOCK_PLATFORM = "hia/platform/node_owner_lock_v1"
+FIFTEEN_READER = "hia/platform/node_path_metadata_statx_v1/node_init_elf.py"
+OWNER_LOCK_CONSUMER_PINS = {
+    NODE + "/src/store.rs": METADATA_CONSUMER_PINS[NODE + "/src/store.rs"],
+    BOUNDARY + "/src/lib.rs": METADATA_CONSUMER_PINS[BOUNDARY + "/src/lib.rs"],
+    BOUNDARY + "/src/node_owner_lock.rs": (4875, "8dbe4c8eb3667f117de288f5dec93ffdd6ec9e6a84c88afa9a0706f8204ba162"),
+    OWNER_LOCK_PLATFORM + "/step.hepta": (14472, "6ad0fd61ea627ca84cb8de8af5f6759c93c580a95817de194de47ea6cc80a107"),
+    OWNER_LOCK_PLATFORM + "/linux_x64.S": (6288, "45b45c05f1bbe4b50f1c6accff7b7ee3cb9bad866194cc247623508ae15a37a7"),
+}
+OWNER_LOCK_SELECTED_HELPER = "fn initialization_owner(lock: &Path, existing_owner_only: bool, ordinary: bool) -> Result<File> {\n    #[cfg(feature = \"hia-node-init-io-native\")]\n    if ordinary {\n        use trnm_sqlite_io_boundary::node_owner_lock::{acquire, OwnerLockError};\n        return acquire(lock).map_err(|error| match error {\n            OwnerLockError::Io(error) => error.into(),\n            OwnerLockError::Busy => Error::from(\"WRITER_BUSY\"),\n        });\n    }\n    #[cfg(not(feature = \"hia-node-init-io-native\"))]\n    let _ = ordinary;\n    let owner = OpenOptions::new()\n        .create(!existing_owner_only)\n        .truncate(false)\n        .read(true)\n        .write(true)\n        .mode(0o600)\n        .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)\n        .open(lock)?;\n    owner\n        .try_lock_exclusive()\n        .map_err(|_| Error::from(\"WRITER_BUSY\"))?;\n    Ok(owner)\n}\n"
+OWNER_LOCK_SELECTED_CALL = "        let owner =\n            initialization_owner(&lock, existing_owner_only, ordinary_initialization_precheck)?;"
+OWNER_LOCK_ORDINARY_SELECTION = "        let ordinary_initialization_precheck = !observation_only\n            && !existing_owner_only\n            && matches!(\n                state_backend,\n                StateBackend::Legacy | StateBackend::AuthenticatedV1\n            );"
+OWNER_LOCK_MODULE_DECLARATION = "#[cfg(all(feature = \"hia-node-init-io-native\", node_init_io_hia))]\npub mod node_owner_lock;\n"
+CALLERS += (FIFTEEN_READER, BOUNDARY + "/src/node_owner_lock.rs")
+CALLERS += tuple(OWNER_LOCK_PLATFORM + "/" + name for name in
+                 ("step.hepta", "linux_x64.S", "CONTRACT.md", "static_build.py"))
+CALLERS += tuple("hia/tests/" + name for name in (
+    "node_owner_lock_layout.c", "rust_node_owner_lock_step.rs",
+    "rust_node_owner_lock_filesystem.rs", "rust_node_owner_lock_mock.rs",
+    "rust_node_owner_lock_transport_faults.rs"))
+RUSTFMT_PATHS += (BOUNDARY + "/src/node_owner_lock.rs",) + tuple(
+    "hia/tests/" + name for name in (
+        "rust_node_owner_lock_step.rs", "rust_node_owner_lock_filesystem.rs",
+        "rust_node_owner_lock_mock.rs", "rust_node_owner_lock_transport_faults.rs"))
 
 def regular(path, single_link=True):
     path = Path(path)
@@ -404,6 +503,127 @@ def source_census(root):
 def mode_snapshot(root, names):
     return {name: stat.S_IMODE(source_path(root, name).stat().st_mode) for name in sorted(names)}
 
+def metadata_consumer_binding(root):
+    before = snapshot(root, METADATA_CONSUMER_PINS)
+    for name, expected in METADATA_CONSUMER_PINS.items():
+        require(before[name] == {"bytes": expected[0], "sha256": expected[1]},
+                "metadata consumer source identity differs: " + name)
+    store = source_path(root, NODE + "/src/store.rs").read_text()
+    library = source_path(root, BOUNDARY + "/src/lib.rs").read_text()
+    require(store.count(METADATA_SELECTED_HELPER) == 1,
+            "selected metadata consumer path differs")
+    require(library.count(METADATA_MODULE_DECLARATION) == 1,
+            "metadata module selection differs")
+    require(snapshot(root, before) == before, "metadata consumer source interval changed")
+    return {
+        "schema": "trnm.node-marker-metadata-statx.consumer-binding.v1",
+        "sources": before,
+        "selected_function": "validate_initialization_marker",
+        "borrowed_file_observation": True,
+        "original_open_flags_and_prepare_drop_finish_order_preserved": True,
+        "default_and_original_test_helpers_preserved": True,
+        "availability_cache_owner": "node_marker_metadata_statx::AVAILABILITY",
+        "std_private_cache_shared": False,
+        "whole_process_std_error_history_equivalent": False,
+        "source_interval_unchanged": True,
+    }
+
+def open_consumer_binding(root):
+    before = snapshot(root, OPEN_CONSUMER_PINS)
+    for name, expected in OPEN_CONSUMER_PINS.items():
+        require(before[name] == {"bytes": expected[0], "sha256": expected[1]},
+                "open consumer source identity differs: " + name)
+    store = source_path(root, NODE + "/src/store.rs").read_text()
+    library = source_path(root, BOUNDARY + "/src/lib.rs").read_text()
+    require(store.count(OPEN_SELECTED_HELPER) == 1,
+            "selected open consumer path differs")
+    require(library.count(OPEN_MODULE_DECLARATION) == 1,
+            "open module selection differs")
+    require(snapshot(root, before) == before, "open consumer source interval changed")
+    return {
+        "schema": "trnm.node-marker-open.consumer-binding.v1",
+        "sources": before,
+        "selected_function": "validate_initialization_marker",
+        "original_open_flags_preserved": True,
+        "single_owned_file_and_error_mapping_preserved": True,
+        "metadata_prepare_drop_finish_order_preserved": True,
+        "default_and_original_test_helpers_preserved": True,
+        "libc_interposition_equivalence_claimed": False,
+        "pthread_cancellation_equivalence_claimed": False,
+        "source_interval_unchanged": True,
+    }
+
+def path_metadata_consumer_binding(root):
+    before = snapshot(root, PATH_METADATA_CONSUMER_PINS)
+    for name, expected in PATH_METADATA_CONSUMER_PINS.items():
+        require(before[name] == {"bytes": expected[0], "sha256": expected[1]},
+                "pathname-metadata consumer source identity differs: " + name)
+    store = source_path(root, NODE + "/src/store.rs").read_text()
+    library = source_path(root, BOUNDARY + "/src/lib.rs").read_text()
+    helper = source_path(root, PATH_METADATA_HELPER).read_text()
+    harness = source_path(root, PATH_METADATA_HARNESS).read_text()
+    require(store.count(PATH_METADATA_SELECTED_HELPER) == 1
+            and store.count(PATH_METADATA_ORIGINAL_PLAIN) == 1,
+            "selected pathname-metadata consumer or original plain route differs")
+    require(library.count(PATH_METADATA_MODULE_DECLARATION) == 1,
+            "pathname-metadata module selection differs")
+    require(helper == PATH_METADATA_ORIGINAL_PLAIN + "\n" + PATH_METADATA_SELECTED_HELPER,
+            "pathname-metadata test helper is not the exact current store regions")
+    require(harness.count("mod native_path_metadata_statx;") == 1
+            and harness.count("super::native_path_metadata_statx::observe(path)") == 1
+            and harness.count("super::observed_fs::pathname_metadata(path)") == 1
+            and harness.count('include!("node_init_path_plain_source.rs");') == 1,
+            "pathname-metadata test adapter does not reach the actual bridge")
+    require(snapshot(root, before) == before, "pathname-metadata consumer source interval changed")
+    return {
+        "schema": "trnm.node-path-metadata-statx.consumer-binding.v1",
+        "sources": before,
+        "selected_function": "initialization_plain",
+        "original_plain_and_nonordinary_routes_preserved": True,
+        "single_no_follow_observation": True,
+        "original_not_found_and_namespace_verdicts_preserved": True,
+        "original_error_move_after_classifier_preserved": True,
+        "standalone_error_injection_retained": True,
+        "standalone_success_uses_actual_path_bridge": True,
+        "availability_cache_owner": "node_path_metadata_statx::AVAILABILITY",
+        "std_private_cache_shared": False,
+        "whole_process_std_error_history_equivalent": False,
+        "libc_interposition_equivalence_claimed": False,
+        "pthread_cancellation_equivalence_claimed": False,
+        "source_interval_unchanged": True,
+    }
+
+def owner_lock_consumer_binding(root):
+    before = snapshot(root, OWNER_LOCK_CONSUMER_PINS)
+    for name, expected in OWNER_LOCK_CONSUMER_PINS.items():
+        require(before[name] == {"bytes": expected[0], "sha256": expected[1]},
+                "owner-lock consumer source identity differs: " + name)
+    store = source_path(root, NODE + "/src/store.rs").read_text()
+    library = source_path(root, BOUNDARY + "/src/lib.rs").read_text()
+    require(store.count(OWNER_LOCK_SELECTED_HELPER) == 1
+            and store.count(OWNER_LOCK_SELECTED_CALL) == 1
+            and store.count(OWNER_LOCK_ORDINARY_SELECTION) == 1,
+            "selected owner-lock consumer or original ordinary selection differs")
+    require(library.count(OWNER_LOCK_MODULE_DECLARATION) == 1,
+            "owner-lock module selection differs")
+    require(snapshot(root, before) == before, "owner-lock consumer source interval changed")
+    return {
+        "schema": "trnm.node-owner-lock.consumer-binding.v1",
+        "sources": before,
+        "selected_function": "initialization_owner",
+        "ordinary_initialization_only": True,
+        "original_default_and_nonordinary_open_flock_body_preserved": True,
+        "original_open_error_and_writer_busy_mapping_preserved": True,
+        "original_db_owner_declaration_order_preserved": True,
+        "one_nonblocking_exclusive_flock": True,
+        "only_interrupted_open_retries": True,
+        "unique_owned_file_transfer": True,
+        "failed_flock_closes_only_its_owned_descriptor_once": True,
+        "libc_interposition_equivalence_claimed": False,
+        "pthread_cancellation_equivalence_claimed": False,
+        "source_interval_unchanged": True,
+    }
+
 def current_binding(root):
     proof = merged_projection.current_binding(root)
     require(isinstance(proof, dict) and proof.get("source_interval_unchanged") is True,
@@ -420,8 +640,14 @@ def current_binding(root):
     require(snapshot(root, sources) == sources and mode_snapshot(root, sources) == modes,
             "merged projection source map is not the actual checkout")
     parent = proof.get("actual_parent")
+    require(isinstance(BASE_COMMIT, str) and re.fullmatch(r"[0-9a-f]{40}", BASE_COMMIT) is not None,
+            "owner-lock qualification awaits its actual formatted published parent")
     require(isinstance(parent, dict) and parent.get("commit") == BASE_COMMIT,
-            "merged source binding lacks the actual admitted remote parent")
+            "merged source binding lacks the actual admitted published parent")
+    metadata_consumer_binding(root)
+    open_consumer_binding(root)
+    path_metadata_consumer_binding(root)
+    owner_lock_consumer_binding(root)
     return proof
 
 def actual_parent_binding(root):
@@ -441,6 +667,14 @@ def validate_source_contract(root, source_contract, native_manifest, directory_m
             "source contract actual parent differs")
     require(source_contract.get("merged_source_binding") == proof,
             "source contract merged projection differs")
+    require(source_contract.get("metadata_consumer_binding") == metadata_consumer_binding(root),
+            "source contract metadata consumer binding differs")
+    require(source_contract.get("open_consumer_binding") == open_consumer_binding(root),
+            "source contract open consumer binding differs")
+    require(source_contract.get("path_metadata_consumer_binding") == path_metadata_consumer_binding(root),
+            "source contract pathname-metadata consumer binding differs")
+    require(source_contract.get("owner_lock_consumer_binding") == owner_lock_consumer_binding(root),
+            "source contract owner-lock consumer binding differs")
     pins = source_contract.get("files")
     require(isinstance(pins, dict) and set(source_census(root)) <= set(pins),
             "source closure is incomplete")

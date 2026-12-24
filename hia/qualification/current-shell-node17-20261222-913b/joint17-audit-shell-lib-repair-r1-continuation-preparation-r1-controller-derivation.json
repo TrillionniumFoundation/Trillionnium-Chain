@@ -1,0 +1,103 @@
+{
+  "candidate": {
+    "identity": {
+      "bytes": 26374,
+      "sha256": "5710a4b0a730fdc9ced807df18ab8e7bee1078219764f5fd6eee5640927e49cd"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continue-source-after-audit-lib-refusal-r1.py"
+  },
+  "changes": [
+    {
+      "after": "\"\"\"Admit the exact audit-shell lib inverse after retaining verified source and native history.\"\"\"",
+      "before": "\"\"\"Continue the natural Joint17 source-binding failure with two exact source repairs.\"\"\""
+    },
+    {
+      "after": " assert restoration[\"all_source_bytes_and_modes_equal_original_before_manifest\"] is True and restoration[\"source_repair_plan\"]==request[\"source_repair_plan\"]\n audit_plan=json.loads(fixed(request[\"audit_repair_plan\"]))\n native_failure=json.loads(fixed(request[\"failed_native\"]))\n native_restore=json.loads(fixed(request[\"native_metadata_restoration\"]))\n source_r2=json.loads(fixed(request[\"previous_completed_source\"]))\n assert audit_plan[\"status\"]==\"EXACT_AUDIT_SOURCE_CANDIDATE_AND_INVERSE_VERIFIED\" and audit_plan[\"actual_source_written\"] is False\n assert set(audit_plan[\"source_changes\"])=={\"hia/tests/worker_audit_original.py\"}\n assert audit_plan[\"legacy_path_format_recovery_unchanged\"] is True and audit_plan[\"all_other_function_asts_unchanged\"] is True\n assert len(audit_plan[\"exact_lib_mutants_refused\"])==2 and audit_plan[\"complete_parent_inverse\"][\"refused_unprojected_shell\"] is True\n audit_diagnosis=json.loads(fixed(audit_plan[\"diagnosis\"]))\n assert audit_diagnosis[\"native_failure\"]==request[\"failed_native\"]\n assert native_failure[\"status\"]==\"FAIL\" and native_failure[\"error\"][\"message\"]==\"Actual native command failed: decisions-emission\"\n assert native_failure[\"final_guard_errors\"]==[] and native_failure[\"raw_index_and_all_logical_index_entries_unchanged\"] is True\n assert native_restore[\"status\"]==\"EXACT_PRE_NATIVE_MATERIALIZED_SOURCE_RESTORED\" and native_restore[\"source_files_restored\"]==8\n assert native_restore[\"diagnosis\"]==audit_plan[\"diagnosis\"] and native_restore[\"source_admission\"]==source_r2[\"source_admission\"]\n assert native_restore[\"all_source_bytes_and_modes_equal_source_admission\"] is True and native_restore[\"all_other_source_frames_unchanged\"] is True\n assert source_r2[\"status\"]==\"SOURCE_ASSEMBLED_NOT_QUALIFIED\" and source_r2[\"source_repair_plan\"]==request[\"source_repair_plan\"]\n assert source_r2[\"actual_source_files_repaired\"]==2 and native_failure[\"source_admission\"]==source_r2[\"source_admission\"]\n for row in audit_diagnosis[\"original_runtime_api\"].values():fixed(row)\n for row in request[\"new_runtime_originals\"].values():fixed(row)\n",
+      "before": " assert restoration[\"all_source_bytes_and_modes_equal_original_before_manifest\"] is True and restoration[\"source_repair_plan\"]==request[\"source_repair_plan\"]"
+    },
+    {
+      "after": "out=Path(request[\"output\"]);native_output=Path(request[\"native_output\"])",
+      "before": "out=Path(request[\"output\"]);native_output=Path(cfg[\"native_output\"])"
+    },
+    {
+      "after": "\"prior_repository_scope\":\"Ten protected predecessor repositories; the current Joint17 worktree receives only the reviewed audit-shell reader repair\"",
+      "before": "\"prior_repository_scope\":\"The ten protected predecessor repositories; only the declared current Joint17 worktree receives two explicit source repairs\""
+    },
+    {
+      "after": " result[\"previous_failed_source_continuation\"]=request[\"previous_continuation_failure\"];result[\"partial_write_reconciliation\"]=request[\"partial_write_reconciliation\"]\n result.update(previous_completed_source=request[\"previous_completed_source\"],failed_native=request[\"failed_native\"],native_metadata_restoration=request[\"native_metadata_restoration\"],audit_repair_plan=request[\"audit_repair_plan\"],native_runtime_originals=audit_diagnosis[\"original_runtime_api\"],source_and_repair_runtime_originals=request[\"new_runtime_originals\"])",
+      "before": " result[\"previous_failed_source_continuation\"]=request[\"previous_continuation_failure\"];result[\"partial_write_reconciliation\"]=request[\"partial_write_reconciliation\"]"
+    },
+    {
+      "after": "  values,origin,binding_changes,inverses=m.regenerate_bindings(cfg,parent,prepared,origin,seen,journal_review,registration_review,eof_parent_review)\n  retained_repairs={}\n  for name,row in plan[\"source_changes\"].items():\n   prior,mode=values[name];new=fixed(row[\"candidate\"])\n   assert prior==bytes.fromhex(row[\"before_hex\"]) and new==bytes.fromhex(row[\"after_hex\"]) and m.project(new,row[\"complete_inverse\"])==prior\n   assert row[\"physical_mode\"]==mode\n   values[name]=(new,mode);retained_repairs[name]=row\n   origin[name]={\"original_overlay_origin\":copy.deepcopy(origin[name]),\"retained_exact_source_repair\":source_r2[\"source_repair_completion\"]}\n  original_publisher=bytes.fromhex(plan[\"source_changes\"][PUBLISHER][\"before_hex\"])\n  retained_publisher=values[PUBLISHER][0]\n  assert m.declarations(original_publisher.decode())==m.declarations(retained_publisher.decode())\n  expected_pins=dict(m.constant(original_publisher.decode(),\"SUPPORT_PINS\"));expected_pins[READER]=identity(values[READER][0])\n  assert m.constant(retained_publisher.decode(),\"SUPPORT_PINS\")==expected_pins and m.constant(retained_publisher.decode(),\"PROJECTION_PIN\")==identity(values[READER][0])\n",
+      "before": "  values,origin,binding_changes,inverses=m.regenerate_bindings(cfg,parent,prepared,origin,seen,journal_review,registration_review,eof_parent_review)"
+    },
+    {
+      "after": "  assert all(observed_before[name][:2]==value for name,value in all_before.items())\n  r2_manifest=json.loads(fixed(source_r2[\"installed_source_manifest\"]))\n  assert r2_manifest[\"sources\"]=={n:identity(v[0]) for n,v in all_before.items()} and r2_manifest[\"physical_modes\"]=={n:v[1] for n,v in all_before.items()}",
+      "before": "  assert all(observed_before[name][:2]==value for name,value in all_before.items())"
+    },
+    {
+      "after": "  for name,row in audit_plan[\"source_changes\"].items():\n   prior,mode=all_before[name]",
+      "before": "  for name,row in plan[\"source_changes\"].items():\n   prior,mode=all_before[name]"
+    },
+    {
+      "after": "  audit_name=\"hia/tests/worker_audit_original.py\"\n  old_nodes={v.name:ast.dump(v,include_attributes=False) for v in ast.parse(all_before[audit_name][0]).body if isinstance(v,(ast.FunctionDef,ast.ClassDef))}\n  new_nodes={v.name:ast.dump(v,include_attributes=False) for v in ast.parse(replacements[audit_name][0]).body if isinstance(v,(ast.FunctionDef,ast.ClassDef))}\n  assert set(old_nodes)==set(new_nodes) and [n for n in old_nodes if old_nodes[n]!=new_nodes[n]]==[\"original_audit_binding\"]",
+      "before": "  assert m.declarations(all_before[PUBLISHER][0].decode())==m.declarations(replacements[PUBLISHER][0].decode())\n  old_pins=m.constant(all_before[PUBLISHER][0].decode(),\"SUPPORT_PINS\")\n  new_pins=m.constant(replacements[PUBLISHER][0].decode(),\"SUPPORT_PINS\")\n  expected_pins=dict(old_pins);expected_pins[READER]=identity(replacements[READER][0])\n  assert new_pins==expected_pins and m.constant(replacements[PUBLISHER][0].decode(),\"PROJECTION_PIN\")==identity(replacements[READER][0])"
+    },
+    {
+      "after": "   assert occurrences==audit_diagnosis[\"audit_exact_pin_dependents\"]\n   assert set(occurrences)==set(audit_plan[\"historical_report_pin_occurrences_retained\"])|set(audit_plan[\"generated_pin_occurrences_to_rebuild\"])\n   assert all(n.startswith(\"hia/qualification/\") for n in audit_plan[\"historical_report_pin_occurrences_retained\"])\n   assert set(audit_plan[\"generated_pin_occurrences_to_rebuild\"])=={\"trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_source.json\",\"trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_binding.rs\"}",
+      "before": "   assert set(occurrences)<=set(replacements),\"Undeclared exact source pin dependent\""
+    },
+    {
+      "after": "repair_record=m.save(out/\"complete-audit-shell-source-repair.json\",{\"schema\":\"trnm.joint17.audit-shell-lib-source-transition.v1\",\"status\":\"EXACT_ONE_SOURCE_REPAIR_PREPARED\",\"source_repair_plan\":request[\"audit_repair_plan\"],\"source_changes\":audit_plan[\"source_changes\"],\"retained_prior_source_repair\":source_r2[\"source_repair_completion\"],\"cumulative_source_changes\":{**retained_repairs,**audit_plan[\"source_changes\"]},",
+      "before": "repair_record=m.save(out/\"complete-two-source-repair.json\",{\"schema\":\"trnm.joint17.registration-stage-source-transition.v1\",\"status\":\"EXACT_TWO_SOURCE_REPAIR_PREPARED\",\"source_repair_plan\":request[\"source_repair_plan\"],\"source_changes\":plan[\"source_changes\"],"
+    },
+    {
+      "after": "temporary=path.with_name(path.name+\".joint17-audit-shell-repair\")",
+      "before": "temporary=path.with_name(path.name+\".joint17-stage-count-repair\")"
+    },
+    {
+      "after": "origin[name]={\"original_overlay_origin\":copy.deepcopy(origin.get(name)),\"post_binding_source_repair\":request[\"audit_repair_plan\"]}",
+      "before": "origin[name]={\"original_overlay_origin\":copy.deepcopy(origin[name]),\"post_binding_source_repair\":request[\"source_repair_plan\"]}"
+    },
+    {
+      "after": "  assert result[\"actual_source_files_repaired\"]==1",
+      "before": "  assert result[\"actual_source_files_repaired\"]==2"
+    },
+    {
+      "after": "\"schema\":\"trnm.joint17.audit-shell-lib-source-transition.v1\",\"status\":\"SOURCE_REPAIR_APPLIED_NOT_QUALIFIED\"",
+      "before": "\"schema\":\"trnm.joint17.registration-stage-source-transition.v1\",\"status\":\"SOURCE_REPAIR_APPLIED_NOT_QUALIFIED\""
+    },
+    {
+      "after": "\"changed_paths\":sorted(replacements),\"source_files_written\":1,\"retained_source_repairs\":sorted(retained_repairs),\"retained_prior_source_repair\":source_r2[\"source_repair_completion\"],\"cumulative_changed_paths\":sorted(set(retained_repairs)|set(replacements)),",
+      "before": "\"changed_paths\":sorted(replacements),\"source_files_written\":2,"
+    },
+    {
+      "after": "\"binding_changes_scope\":\"Original r3 actual-parent binding followed by the exact retained two-source and current one-source repairs\",\"post_binding_source_repair\":completion,\"previous_source_binding_inverses\":source_r2[\"actual_binding_inverses\"],\"cumulative_source_changes\":{**retained_repairs,**audit_plan[\"source_changes\"]},",
+      "before": "\"binding_changes_scope\":\"Original r3 actual-parent binding, before the separately recorded exact two-source continuation\",\"post_binding_source_repair\":completion,"
+    },
+    {
+      "after": "\"source_continuation_controller\":request[\"controller\"],\"previous_completed_source\":request[\"previous_completed_source\"],\"failed_native\":request[\"failed_native\"],\"native_metadata_restoration\":request[\"native_metadata_restoration\"],\"audit_source_repair_plan\":request[\"audit_repair_plan\"]}",
+      "before": "\"source_continuation_controller\":request[\"controller\"]}"
+    },
+    {
+      "after": "  controls=list(bound_controls.values())+[request[\"controller\"],MATERIALIZER,request[\"source_repair_plan\"],request[\"audit_repair_plan\"],request[\"previous_completed_source\"],request[\"failed_native\"],request[\"native_metadata_restoration\"],{\"path\":str(args.inputs),\"identity\":identity(request_raw)}]",
+      "before": "  controls=list(bound_controls.values())+[request[\"controller\"],MATERIALIZER,request[\"source_repair_plan\"]]"
+    },
+    {
+      "after": " for row in audit_diagnosis[\"original_runtime_api\"].values():fixed(row)\n native_terminal=json.loads(fixed(audit_diagnosis[\"original_runtime_api\"][\"native-r1-terminal-original.json\"]))\n assert native_terminal[\"job_id\"]==\"1a2a66dc9e0-d253-18566\" and native_terminal[\"state\"]==\"failed\" and native_terminal[\"exit_code\"]==1\n assert native_terminal[\"cancelled\"] is False and native_terminal[\"timed_out\"] is False and native_terminal[\"output_complete\"] is True and native_terminal[\"output_durable\"] is True\n",
+      "before": " for row in audit_diagnosis[\"original_runtime_api\"].values():fixed(row)"
+    },
+    {
+      "after": "  commands.run(\"actual-current-worker-decisions-source-binding\",[\"/usr/bin/python3.12\",\"-B\",\"-c\",\"import json; from pathlib import Path; from hia.platform.worker_decisions import static_build; from hia.tests import worker_audit_original; root=Path.cwd(); assert static_build.ROOT==root; binding=worker_audit_original.original_audit_binding(root); assert binding[\\\"shell_program_lib_projection\\\"][\\\"complete_source_inverse_verified\\\"] is True; print(json.dumps({\\\"audit_binding\\\":binding,\\\"sources\\\":static_build.source_map(),\\\"native_or_product_executed\\\":False},sort_keys=True))\"],ROOT,180)\n  node_binding_ref,node_binding=m.check_current_node_sources(ROOT,out,commands,parent)",
+      "before": "  node_binding_ref,node_binding=m.check_current_node_sources(ROOT,out,commands,parent)"
+    }
+  ],
+  "complete_inverse_verified": true,
+  "original": {
+    "identity": {
+      "bytes": 20358,
+      "sha256": "335d233d7799375240063135f56065f2223f6209e40c8b653a43625c6382d3ed"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-stage-chain-repair-r1/continue-source-after-stage-refusal-r2.py"
+  }
+}

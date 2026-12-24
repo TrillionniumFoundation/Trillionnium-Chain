@@ -1,0 +1,58 @@
+{
+  "schema": "trnm.joint17.history-reference-inventory-input.v1",
+  "research_targets": [],
+  "anchors": [
+    {
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/result.json",
+      "identity": {
+        "bytes": 42138,
+        "sha256": "c5188c68e4ca321c45d372d989e44c16c49c11226c165216cce43ed84501a3c8"
+      }
+    },
+    {
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-native-r3/result.json",
+      "identity": {
+        "bytes": 61164,
+        "sha256": "cd8dd683592d5a97ba35669592fa7d1d0f8cb688a49c467c3a279a742cd6bc37"
+      }
+    },
+    {
+      "identity": {
+        "bytes": 2480,
+        "sha256": "5a8975902388bd33a1da07317b3cd2d9c4d38626a95b9a68bed794cf4c9e4a61"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/native-r3-runtime-originals-r1/result.json"
+    },
+    {
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/pipeline-runtime-r1/result.json",
+      "identity": {
+        "bytes": 4294,
+        "sha256": "84b50ce2766c48ac93a1eef20c659e3b1b5451bd72fc38b7fb1e809fae3d3600"
+      }
+    },
+    {
+      "path": "/home/qian-qi/chain-hia-913b-joint17-stage-chain-repair-r1/diagnosis.json",
+      "identity": {
+        "bytes": 20540,
+        "sha256": "a136e911008a0726a8135906c25bb2b29cdd855f282480745e91739adb2dd0a9"
+      }
+    },
+    {
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/diagnosis-r1/result.json",
+      "identity": {
+        "bytes": 1020258,
+        "sha256": "92675b09eb8ffbc353cb7ba0228cfc7092c4a9ef807bdfb2faed071ccc860739"
+      }
+    }
+  ],
+  "automatic_report_paths": [
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-native-r3/result.json",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-native-r3/source-manifest.json",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-native-r3/native-sequence.json",
+    "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/native-input-coverage-controls-r1/native-generation.ready-r3.json",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/source-admission/result.json",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/assembly-result.json",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/actual-parent-binding.json",
+    "/home/qian-qi/chain-hia-913b-remote808-cohort-phase-design-r1/r2/retained-history.json"
+  ]
+}

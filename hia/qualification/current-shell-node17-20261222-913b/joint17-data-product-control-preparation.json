@@ -1,0 +1,57 @@
+{
+  "candidate": {
+    "identity": {
+      "bytes": 9326,
+      "sha256": "4d8469d16fa1a0152c09dcba43a3056d71195edffd320a05b4108ffea25d8bfe"
+    },
+    "path": "/data/chain-hia-913b-joint17-data-product-controls-r1/prepare-actual-product-phases-r5.py"
+  },
+  "complete_inverse": {
+    "identity": {
+      "bytes": 40632,
+      "sha256": "4c5ff149c966a402c808e386f2dad89d4a2d00333032465689b4aa10c111ce6b"
+    },
+    "path": "/data/chain-hia-913b-joint17-data-product-controls-r1/control-preparation-r1/source-inverse.json"
+  },
+  "data_root": "/data",
+  "fresh_output_destinations": [
+    "/data/chain-hia-913b-joint17-eof-parent-node-qualification-r2",
+    "/data/chain-hia-913b-joint17-eof-parent-node-phase-r2",
+    "/data/chain-hia-913b-joint17-eof-parent-node-preparation-r2",
+    "/data/chain-hia-913b-joint17-eof-parent-worker-qualification-r1",
+    "/data/chain-hia-913b-joint17-eof-parent-worker-phase-r1",
+    "/data/chain-hia-913b-joint17-eof-parent-worker-preparation-r1",
+    "/data/chain-hia-913b-joint17-eof-parent-worker-targets-r1"
+  ],
+  "inputs": {
+    "identity": {
+      "bytes": 2623,
+      "sha256": "3d389716b367a7413bad6d70640f872497a2312d06c8db7cd3f9a3def736fbb3"
+    },
+    "path": "/data/chain-hia-913b-joint17-data-product-controls-r1/control-preparation-inputs-r1.json"
+  },
+  "native_result": {
+    "identity": {
+      "bytes": 61164,
+      "sha256": "cd8dd683592d5a97ba35669592fa7d1d0f8cb688a49c467c3a279a742cd6bc37"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-native-r3/result.json"
+  },
+  "only_six_destination_expressions_changed": true,
+  "original": {
+    "identity": {
+      "bytes": 9340,
+      "sha256": "57fa6ec800292802684ebc0fc88bfba61891c0391271a31aebd81cbc3c12b014"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/prepare-actual-product-phases-r3.py"
+  },
+  "output_available_bytes": 556260421632,
+  "output_device": 2067,
+  "products_executed": false,
+  "research_targets": [],
+  "schema": "trnm.joint17.data-product-control-preparation.v1",
+  "source_device": 2050,
+  "source_or_git_mutation": false,
+  "source_root": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+  "status": "READY_CONTROLS_ONLY_PRODUCTS_NOT_EXECUTED"
+}

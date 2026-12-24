@@ -45,6 +45,12 @@ class CurrentInitializationQualificationTests(unittest.TestCase):
         cls.encoded = (ROOT / cls.common.HEX).read_bytes()
         cls.directory_encoded = (ROOT / cls.common.DIRECTORY_HEX).read_bytes()
         cls.archive, cls.members = cls.elf.validate_archive(cls.encoded, cls.manifest)
+        cls.path_metadata_manifest = cls.manifest["prior_fifteen_manifest"]
+        cls.path_metadata_members = {name: cls.members[name] for name in cls.elf.FIFTEEN.MEMBERS}
+        cls.open_manifest = cls.path_metadata_manifest["prior_thirteen_manifest"]
+        cls.open_members = {name: cls.members[name] for name in cls.elf.THIRTEEN.MEMBERS}
+        cls.metadata_manifest = cls.open_manifest["prior_eleven_manifest"]
+        cls.metadata_members = {name: cls.members[name] for name in cls.elf.ELEVEN.MEMBERS}
         cls.directory_archive, cls.directory_members = cls.directory.validate_directory_archive(
             cls.directory_encoded, cls.directory_manifest)
 
@@ -87,11 +93,14 @@ class CurrentInitializationQualificationTests(unittest.TestCase):
     def test_actual_archives_keep_nine_plus_two_members(self):
         self.assertEqual(tuple(self.members), self.elf.MEMBERS)
         self.assertEqual(tuple(self.directory_members), self.directory.DIRECTORY_MEMBERS)
-        self.assertEqual((len(self.members), len(self.directory_members)), (9, 2))
+        self.assertEqual((len(self.elf.NINE.MEMBERS), len(self.directory_members)), (9, 2))
+        self.assertEqual(tuple(self.members)[:9], self.elf.NINE.MEMBERS)
+        self.assertEqual(self.metadata_manifest["prior_nine_manifest"]["archive"],
+                         {"bytes": self.elf.NINE.ARCHIVE_PIN[0], "sha256": self.elf.NINE.ARCHIVE_PIN[1]})
         self.assertEqual(self.elf.identity(self.archive), self.manifest["archive"])
         self.assertEqual(self.elf.identity(self.directory_archive), self.directory_manifest["archive"])
         self.assertEqual(self.manifest["archive_members"]["node_init_io_step.o"]["object"],
-                         self.manifest["prior_eight_manifest"]["archive_members"]["node_init_io_step.o"]["object"])
+                         self.metadata_manifest["prior_nine_manifest"]["prior_eight_manifest"]["archive_members"]["node_init_io_step.o"]["object"])
 
     def test_directory_manifest_refuses_stale_emission_or_modified_archive(self):
         for encoded in (self.directory_encoded.upper(), self.directory_encoded + b"\n"):
@@ -133,7 +142,7 @@ class CurrentInitializationQualificationTests(unittest.TestCase):
             self.assertEqual(definition(CURRENT / "qualification_common.py", name),
                              definition(SCHEMA / "qualification_common.py", name), name)
         for name in (
-            "tool_snapshot", "git_snapshot", "mutation_controls", "cargo_environment",
+            "tool_snapshot", "git_snapshot", "cargo_environment",
             "store_snapshot", "comparable_store", "cli_argv", "execute_cli", "require_interval",
         ):
             self.assertEqual(definition(CURRENT / "qualify.py", name),
@@ -141,12 +150,20 @@ class CurrentInitializationQualificationTests(unittest.TestCase):
         current_build = definition(CURRENT / "qualify.py", "initialization_build_binding")
         self.assertEqual(current_build.replace("def initialization_build_binding(", "def build_binding(", 1),
                          definition(SCHEMA / "qualify.py", "build_binding"))
-        self.assertEqual((CURRENT / "node_init_elf.py").read_bytes(),
-                         (SCHEMA / "node_init_elf.py").read_bytes())
+        retained = definition(CURRENT / "qualify.py", "nine_mutation_controls")
+        retained = retained.replace("def nine_mutation_controls(", "def mutation_controls(", 1)
+        retained = retained.replace("    Elf, inspect_elf = NINE.Elf, NINE.inspect_elf\n    MEMBERS, PUBLIC, CALLS = NINE.MEMBERS, NINE.PUBLIC, NINE.CALLS\n    STEP, CLEANUP_STEP = NINE.STEP, NINE.CLEANUP_STEP\n    MARKER_ENTRY, PATH_ENTRY = NINE.MARKER_ENTRY, NINE.PATH_ENTRY\n    GUARD_ENTRY, SCHEMA_ENTRY = NINE.GUARD_ENTRY, NINE.SCHEMA_ENTRY\n", "", 1)
+        self.assertEqual(retained, definition(SCHEMA / "qualify.py", "mutation_controls"))
+        reader = ROOT / self.elf.NINE_READER_PATH
+        self.assertEqual(reader.read_bytes(), (SCHEMA / "node_init_elf.py").read_bytes())
+        self.assertEqual(self.elf.identity(reader.read_bytes()),
+                         {"bytes": 41799, "sha256": "2daa9f63cfc0b3f075cc5d3f6ed7148837118c6dd187b57659a92f498be4fa80"})
+        self.assertIs(self.elf.Elf, self.elf.NINE.Elf)
+        self.assertIs(self.elf.manifest_state, self.elf.NINE.manifest_state)
         controller = self.modules["qualification_controller"]
         plan = controller.execution_plan(ROOT, Path("/explicit-fixture-output"), controller.DESKTOP_SETTINGS)
         self.assertEqual(plan["actual_command_count"], 44)
-        self.assertEqual(plan["archive_members"], {"initialization": 9, "directory_sync": 2})
+        self.assertEqual(plan["archive_members"], {"initialization": 17, "directory_sync": 2})
         self.assertEqual(len(plan["cli"]), 8)
         self.assertEqual(set(plan["profiles"]), {"default", "selected"})
         for profile in plan["profiles"].values():
@@ -198,7 +215,8 @@ class CurrentInitializationQualificationTests(unittest.TestCase):
 
     def test_merged_binding_names_real_remote_parent_and_original_tests(self):
         proof = self.common.current_binding(ROOT)
-        self.assertEqual(proof["actual_parent"]["commit"], "8089632b9307882fdade69e20d951bcdcf6d3d15")
+        self.assertIsInstance(self.common.BASE_COMMIT, str)
+        self.assertEqual(proof["actual_parent"]["commit"], self.common.BASE_COMMIT)
         self.assertEqual(proof["original_tests"], {
             "bytes": 17519, "sha256": "bd964d320f797adab4cc1cf8adbbdf2be13d98053c9bc7013ce57f799c94eb2b"})
         self.assertEqual(self.common.snapshot(ROOT, proof["sources"]), proof["sources"])
@@ -208,6 +226,441 @@ class CurrentInitializationQualificationTests(unittest.TestCase):
             init.update(self.manifest[group])
         self.assertEqual(init, self.common.directory_source_bindings(self.directory_manifest))
         self.assertTrue(set(proof["sources"]) <= set(init))
+
+
+    def test_metadata_step_transport_and_private_cache_contract_are_bound(self):
+        self.assertEqual((len(self.metadata_members), len(self.directory_members)), (11, 2))
+        self.assertEqual(tuple(self.metadata_members)[9:], self.elf.METADATA_MEMBERS)
+        self.assertEqual(self.elf.ELEVEN.PUBLIC, self.elf.NINE.PUBLIC + (self.elf.METADATA_ENTRY,))
+        self.assertEqual(self.elf.ELEVEN.STEPS, self.elf.NINE.STEPS + (self.elf.METADATA_STEP,))
+        for name in self.elf.METADATA_MEMBERS:
+            obj = self.elf.Elf(self.members[name])
+            expected = self.elf.METADATA_TEXT_PINS[name]
+            self.assertEqual(self.elf.identity(obj.bytes(obj.section(".text"))),
+                             {"bytes": expected[0], "sha256": expected[1]})
+            relocations = obj.relocations(obj.section(".text"))
+            self.assertEqual(relocations, [] if name == self.elf.METADATA_MEMBERS[0] else [
+                {"offset": 87, "type": 4, "symbol": self.elf.METADATA_STEP, "addend": -4}])
+        binding = self.common.metadata_consumer_binding(ROOT)
+        self.assertTrue(binding["borrowed_file_observation"])
+        self.assertTrue(binding["original_open_flags_and_prepare_drop_finish_order_preserved"])
+        self.assertTrue(binding["default_and_original_test_helpers_preserved"])
+        self.assertFalse(binding["std_private_cache_shared"])
+        self.assertFalse(binding["whole_process_std_error_history_equivalent"])
+        self.assertEqual(set(binding["sources"]), set(self.common.METADATA_CONSUMER_PINS))
+
+    def test_metadata_manifest_rejects_old_or_unbound_inputs(self):
+        changed = copy.deepcopy(self.manifest)
+        changed["schema"] = self.elf.NINE.SCHEMA
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "native manifest schema or emission status differs")
+        changed = copy.deepcopy(self.manifest)
+        changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["prior_eleven_manifest"]["prior_nine_manifest"]["archive"]["sha256"] = "0" * 64
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "nine-member predecessor archive identity differs")
+        changed = copy.deepcopy(self.manifest)
+        source = self.elf.METADATA_SOURCE_PREFIX + "step.hepta"
+        changed["source_files"][source]["sha256"] = "0" * 64
+        changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["prior_eleven_manifest"]["source_files"][source]["sha256"] = "0" * 64
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "metadata executable source identity differs: " + source)
+        changed = copy.deepcopy(self.manifest)
+        receipt = changed["build_records"]["node_marker_metadata_statx_step"]["receipt"]
+        receipt["chain_migration"]["inputs"][1]["sha256"] = "0" * 64
+        changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["prior_eleven_manifest"]["build_records"]["node_marker_metadata_statx_step"]["receipt"] = copy.deepcopy(receipt)
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "metadata emission does not bind its complete current source closure")
+        changed = copy.deepcopy(self.manifest)
+        changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["prior_eleven_manifest"]["actual_published_parent"] = "8089632b9307882fdade69e20d951bcdcf6d3d15"
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "static metadata emission makes a published-parent claim")
+
+    def test_metadata_manifest_rejects_transport_and_symbol_changes(self):
+        changed = copy.deepcopy(self.manifest)
+        changed["transport_calls"][self.elf.METADATA_MEMBERS[1]]["offset"] = 88
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "native transport call contract differs")
+        for field in ("public_symbols", "private_step_symbols"):
+            changed = copy.deepcopy(self.manifest)
+            changed[field].remove(self.elf.METADATA_ENTRY if field == "public_symbols"
+                                  else self.elf.METADATA_STEP)
+            exact_error(self, lambda value=changed: self.elf.validate_archive(self.encoded, value),
+                        "native symbol contract differs")
+        changed = copy.deepcopy(self.manifest)
+        changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["prior_eleven_manifest"]["prior_nine_manifest"]["transport_calls"].pop(self.elf.NINE.MEMBERS[4])
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "nine-member predecessor symbol/relocation differs")
+        changed = copy.deepcopy(self.manifest)
+        name = self.elf.METADATA_MEMBERS[0]
+        changed["archive_members"][name]["text"]["sha256"] = "0" * 64
+        changed["prior_fifteen_manifest"]["archive_members"][name]["text"]["sha256"] = "0" * 64
+        changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["prior_eleven_manifest"]["archive_members"][name]["text"]["sha256"] = "0" * 64
+        changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["archive_members"][name]["text"]["sha256"] = "0" * 64
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "native object manifest text differs: " + name)
+
+    def test_metadata_consumer_binding_refuses_changed_or_unselected_sources(self):
+        originals = {name: (ROOT / name).read_bytes() for name in self.common.METADATA_CONSUMER_PINS}
+        with tempfile.TemporaryDirectory(prefix="trnm-metadata-consumer-") as name:
+            root = Path(name).resolve()
+            for relative, raw in originals.items():
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+            self.assertEqual(self.common.metadata_consumer_binding(root)["sources"],
+                             self.common.metadata_consumer_binding(ROOT)["sources"])
+            for relative, raw in originals.items():
+                path = root / relative
+                changed = raw.replace(b"node_marker_metadata_statx", b"node_marker_metadata_other", 1)
+                self.assertNotEqual(raw, changed)
+                path.write_bytes(changed)
+                exact_error(self, lambda: self.common.metadata_consumer_binding(root),
+                            "metadata consumer source identity differs: " + relative)
+                path.write_bytes(raw)
+            self.assertEqual(self.common.metadata_consumer_binding(root)["sources"],
+                             self.common.metadata_consumer_binding(ROOT)["sources"])
+
+
+    def test_open_step_transport_and_owned_descriptor_contract_are_bound(self):
+        self.assertEqual((len(self.open_members), len(self.directory_members)), (13, 2))
+        self.assertEqual(tuple(self.members)[:11], self.elf.ELEVEN.MEMBERS)
+        self.assertEqual(tuple(self.open_members)[11:], self.elf.OPEN_MEMBERS)
+        self.assertEqual(self.elf.THIRTEEN.PUBLIC, self.elf.ELEVEN.PUBLIC + (self.elf.OPEN_ENTRY,))
+        self.assertEqual(self.elf.THIRTEEN.STEPS, self.elf.ELEVEN.STEPS + (self.elf.OPEN_STEP,))
+        reader = ROOT / self.elf.ELEVEN_READER_PATH
+        self.assertEqual(self.elf.identity(reader.read_bytes()), {
+            "bytes": 18475, "sha256": "5510bae0d9ffb8f24c08ed76a0ccd4168b5ae4091adbc4441da2aa3872e7eb51"})
+        self.assertIs(self.elf.Elf, self.elf.ELEVEN.Elf)
+        self.assertEqual(self.metadata_manifest["archive"], {
+            "bytes": self.elf.ELEVEN.ARCHIVE_PIN[0], "sha256": self.elf.ELEVEN.ARCHIVE_PIN[1]})
+        for name in self.elf.OPEN_MEMBERS:
+            obj = self.elf.Elf(self.members[name])
+            expected = self.elf.OPEN_TEXT_PINS[name]
+            self.assertEqual(self.elf.identity(obj.bytes(obj.section(".text"))),
+                             {"bytes": expected[0], "sha256": expected[1]})
+            self.assertEqual(obj.relocations(obj.section(".text")), [] if name == self.elf.OPEN_MEMBERS[0] else [
+                {"offset": 122, "type": 4, "symbol": self.elf.OPEN_STEP, "addend": -4}])
+        binding = self.common.open_consumer_binding(ROOT)
+        self.assertEqual(set(binding["sources"]), set(self.common.OPEN_CONSUMER_PINS))
+        self.assertTrue(binding["original_open_flags_preserved"])
+        self.assertTrue(binding["single_owned_file_and_error_mapping_preserved"])
+        self.assertTrue(binding["metadata_prepare_drop_finish_order_preserved"])
+        self.assertTrue(binding["default_and_original_test_helpers_preserved"])
+        self.assertFalse(binding["libc_interposition_equivalence_claimed"])
+        self.assertFalse(binding["pthread_cancellation_equivalence_claimed"])
+        self.assertEqual(len(self.qualifier.BINDING_TEST_NAMES[:-8]), 20)
+
+    def test_open_manifest_rejects_old_or_unbound_inputs(self):
+        changed = copy.deepcopy(self.manifest)
+        changed["schema"] = self.elf.ELEVEN.SCHEMA
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "native manifest schema or emission status differs")
+        changed = copy.deepcopy(self.manifest)
+        changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["prior_eleven_manifest"]["archive"]["sha256"] = "0" * 64
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "eleven-member predecessor archive identity differs")
+        changed = copy.deepcopy(self.manifest)
+        source = self.elf.OPEN_SOURCE_PREFIX + "step.hepta"
+        changed["source_files"][source]["sha256"] = "0" * 64
+        changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["source_files"][source]["sha256"] = "0" * 64
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "open executable source identity differs: " + source)
+        changed = copy.deepcopy(self.manifest)
+        receipt = changed["build_records"]["node_marker_open_step"]["receipt"]
+        receipt["chain_migration"]["inputs"][1]["sha256"] = "0" * 64
+        changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["build_records"]["node_marker_open_step"]["receipt"] = copy.deepcopy(receipt)
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "open emission does not bind its complete current source closure")
+        changed = copy.deepcopy(self.manifest)
+        changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["actual_published_parent"] = "8089632b9307882fdade69e20d951bcdcf6d3d15"
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "static open emission makes a published-parent claim")
+        changed = copy.deepcopy(self.manifest)
+        changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["source_files"][self.elf.OPEN_SOURCE_PREFIX + "mock.o"] = {
+            "bytes": 0, "sha256": "0" * 64}
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "eleven-member predecessor source binding was changed or reduced")
+
+    def test_open_manifest_rejects_transport_symbols_or_wrong_members(self):
+        transport = self.elf.OPEN_MEMBERS[1]
+        for key, value in (("offset", 123), ("addend", 0), ("target", self.elf.METADATA_STEP)):
+            changed = copy.deepcopy(self.manifest)
+            changed["transport_calls"][transport][key] = value
+            exact_error(self, lambda data=changed: self.elf.validate_archive(self.encoded, data),
+                        "native transport call contract differs")
+        for field in ("public_symbols", "private_step_symbols"):
+            changed = copy.deepcopy(self.manifest)
+            changed[field].remove(self.elf.OPEN_ENTRY if field == "public_symbols"
+                                  else self.elf.OPEN_STEP)
+            exact_error(self, lambda data=changed: self.elf.validate_archive(self.encoded, data),
+                        "native symbol contract differs")
+        for name, other in zip(self.elf.OPEN_MEMBERS, self.elf.METADATA_MEMBERS):
+            changed = copy.deepcopy(self.manifest)
+            changed["archive_members"][name] = copy.deepcopy(changed["archive_members"][other])
+            changed["prior_fifteen_manifest"]["archive_members"][name] = copy.deepcopy(changed["archive_members"][other])
+            changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["archive_members"][name] = copy.deepcopy(changed["archive_members"][other])
+            exact_error(self, lambda data=changed: self.elf.validate_archive(self.encoded, data),
+                        "native object manifest text differs: " + name)
+        changed = copy.deepcopy(self.manifest)
+        changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["prior_eleven_manifest"]["transport_calls"][self.elf.METADATA_MEMBERS[1]]["offset"] = 88
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "eleven-member predecessor symbol/relocation differs")
+
+    def test_open_consumer_binding_refuses_changed_or_unselected_sources(self):
+        originals = {name: (ROOT / name).read_bytes() for name in self.common.OPEN_CONSUMER_PINS}
+        with tempfile.TemporaryDirectory(prefix="trnm-open-consumer-") as name:
+            root = Path(name).resolve()
+            for relative, raw in originals.items():
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+            self.assertEqual(self.common.open_consumer_binding(root)["sources"],
+                             self.common.open_consumer_binding(ROOT)["sources"])
+            for relative, raw in originals.items():
+                path = root / relative
+                path.write_bytes(raw + b"\n")
+                exact_error(self, lambda: self.common.open_consumer_binding(root),
+                            "open consumer source identity differs: " + relative)
+                path.write_bytes(raw)
+            self.assertEqual(self.common.open_consumer_binding(root)["sources"],
+                             self.common.open_consumer_binding(ROOT)["sources"])
+
+
+    def test_path_metadata_step_transport_and_no_follow_contract_are_bound(self):
+        self.assertEqual((len(self.path_metadata_members), len(self.directory_members)), (15, 2))
+        self.assertEqual(tuple(self.path_metadata_members)[:13], self.elf.THIRTEEN.MEMBERS)
+        self.assertEqual(tuple(self.path_metadata_members)[13:], self.elf.PATH_METADATA_MEMBERS)
+        self.assertEqual(self.elf.FIFTEEN.PUBLIC, self.elf.THIRTEEN.PUBLIC + (self.elf.PATH_METADATA_ENTRY,))
+        self.assertEqual(self.elf.FIFTEEN.STEPS, self.elf.THIRTEEN.STEPS + (self.elf.PATH_METADATA_STEP,))
+        reader = ROOT / self.elf.THIRTEEN_READER_PATH
+        self.assertEqual(self.elf.identity(reader.read_bytes()), {
+            "bytes": 18927, "sha256": "54318fb01ea5870f8ae0250a90b214b431d5c84498f3f166b4e097e7875e4960"})
+        self.assertIs(self.elf.Elf, self.elf.THIRTEEN.Elf)
+        self.assertIs(self.elf.ELEVEN, self.elf.THIRTEEN.ELEVEN)
+        self.assertEqual(self.open_manifest["archive"], {
+            "bytes": self.elf.THIRTEEN.ARCHIVE_PIN[0], "sha256": self.elf.THIRTEEN.ARCHIVE_PIN[1]})
+        for name in self.elf.PATH_METADATA_MEMBERS:
+            obj = self.elf.Elf(self.members[name])
+            expected = self.elf.PATH_METADATA_TEXT_PINS[name]
+            self.assertEqual(self.elf.identity(obj.bytes(obj.section(".text"))),
+                             {"bytes": expected[0], "sha256": expected[1]})
+            self.assertEqual(obj.relocations(obj.section(".text")), [] if name == self.elf.PATH_METADATA_MEMBERS[0] else [
+                {"offset": 119, "type": 4, "symbol": self.elf.PATH_METADATA_STEP, "addend": -4}])
+        binding = self.common.path_metadata_consumer_binding(ROOT)
+        self.assertEqual(set(binding["sources"]), set(self.common.PATH_METADATA_CONSUMER_PINS))
+        for name in ("original_plain_and_nonordinary_routes_preserved", "single_no_follow_observation",
+                     "original_not_found_and_namespace_verdicts_preserved",
+                     "original_error_move_after_classifier_preserved",
+                     "standalone_error_injection_retained", "standalone_success_uses_actual_path_bridge"):
+            self.assertTrue(binding[name], name)
+        self.assertEqual(binding["availability_cache_owner"], "node_path_metadata_statx::AVAILABILITY")
+        self.assertFalse(binding["std_private_cache_shared"])
+        self.assertFalse(binding["whole_process_std_error_history_equivalent"])
+        self.assertFalse(binding["libc_interposition_equivalence_claimed"])
+        self.assertFalse(binding["pthread_cancellation_equivalence_claimed"])
+        self.assertEqual(len(self.qualifier.BINDING_TEST_NAMES[:-4]), 24)
+
+    def test_path_metadata_manifest_rejects_old_or_unbound_inputs(self):
+        changed = copy.deepcopy(self.manifest)
+        changed["schema"] = self.elf.THIRTEEN.SCHEMA
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "native manifest schema or emission status differs")
+        changed = copy.deepcopy(self.manifest)
+        changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["archive"]["sha256"] = "0" * 64
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "thirteen-member predecessor archive identity differs")
+        changed = copy.deepcopy(self.manifest)
+        source = self.elf.PATH_METADATA_SOURCE_PREFIX + "step.hepta"
+        changed["source_files"][source]["sha256"] = "0" * 64
+        changed["prior_fifteen_manifest"]["source_files"][source]["sha256"] = "0" * 64
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "pathname-metadata executable source identity differs: " + source)
+        changed = copy.deepcopy(self.manifest)
+        receipt = changed["build_records"]["node_path_metadata_statx_step"]["receipt"]
+        receipt["chain_migration"]["inputs"][1]["sha256"] = "0" * 64
+        changed["prior_fifteen_manifest"]["build_records"]["node_path_metadata_statx_step"]["receipt"] = copy.deepcopy(receipt)
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "pathname-metadata emission does not bind its complete current source closure")
+        changed = copy.deepcopy(self.manifest)
+        changed["prior_fifteen_manifest"]["actual_published_parent"] = "8089632b9307882fdade69e20d951bcdcf6d3d15"
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "static pathname-metadata emission makes a published-parent claim")
+        changed = copy.deepcopy(self.manifest)
+        changed["prior_fifteen_manifest"]["source_files"][self.elf.PATH_METADATA_SOURCE_PREFIX + "mock.o"] = {
+            "bytes": 0, "sha256": "0" * 64}
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "thirteen-member predecessor source binding was changed or reduced")
+
+    def test_path_metadata_manifest_rejects_transport_symbols_or_wrong_members(self):
+        transport = self.elf.PATH_METADATA_MEMBERS[1]
+        for key, value in (("offset", 120), ("addend", 0), ("target", self.elf.OPEN_STEP)):
+            changed = copy.deepcopy(self.manifest)
+            changed["transport_calls"][transport][key] = value
+            exact_error(self, lambda data=changed: self.elf.validate_archive(self.encoded, data),
+                        "native transport call contract differs")
+        for field in ("public_symbols", "private_step_symbols"):
+            changed = copy.deepcopy(self.manifest)
+            changed[field].remove(self.elf.PATH_METADATA_ENTRY if field == "public_symbols"
+                                  else self.elf.PATH_METADATA_STEP)
+            exact_error(self, lambda data=changed: self.elf.validate_archive(self.encoded, data),
+                        "native symbol contract differs")
+        for name, other in zip(self.elf.PATH_METADATA_MEMBERS, self.elf.OPEN_MEMBERS):
+            changed = copy.deepcopy(self.manifest)
+            changed["archive_members"][name] = copy.deepcopy(changed["archive_members"][other])
+            changed["prior_fifteen_manifest"]["archive_members"][name] = copy.deepcopy(changed["archive_members"][other])
+            exact_error(self, lambda data=changed: self.elf.validate_archive(self.encoded, data),
+                        "native object manifest text differs: " + name)
+        changed = copy.deepcopy(self.manifest)
+        changed["prior_fifteen_manifest"]["prior_thirteen_manifest"]["transport_calls"][self.elf.OPEN_MEMBERS[1]]["offset"] = 123
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "thirteen-member predecessor symbol/relocation differs")
+
+    def test_path_metadata_consumer_and_original_test_injection_are_bound(self):
+        binding = self.common.path_metadata_consumer_binding(ROOT)
+        helper = (ROOT / self.common.PATH_METADATA_HELPER).read_text()
+        self.assertEqual(helper, self.common.PATH_METADATA_ORIGINAL_PLAIN + "\n"
+                         + self.common.PATH_METADATA_SELECTED_HELPER)
+        harness = (ROOT / self.common.PATH_METADATA_HARNESS).read_text()
+        self.assertEqual(harness.count("#[test]"), 7)
+        self.assertIn("super::native_path_metadata_statx::observe(path)", harness)
+        self.assertIn("super::observed_fs::pathname_metadata(path)", harness)
+        self.assertIn("assert!(Arc::ptr_eq(&payload.token, &token));", harness)
+        self.assertIn("payload as *const Payload, original_payload,", harness)
+        self.assertIn("observed_fs::path_bridge_count() - before_path_bridge, 0", harness)
+        self.assertIn("observed_fs::path_bridge_count() - path_bridge_before, 1", harness)
+        originals = {name: (ROOT / name).read_bytes() for name in self.common.PATH_METADATA_CONSUMER_PINS}
+        with tempfile.TemporaryDirectory(prefix="trnm-pathname-metadata-consumer-") as name:
+            root = Path(name).resolve()
+            for relative, raw in originals.items():
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+            self.assertEqual(self.common.path_metadata_consumer_binding(root)["sources"], binding["sources"])
+            for relative, raw in originals.items():
+                path = root / relative
+                path.write_bytes(raw + b"\n")
+                exact_error(self, lambda: self.common.path_metadata_consumer_binding(root),
+                            "pathname-metadata consumer source identity differs: " + relative)
+                path.write_bytes(raw)
+            self.assertEqual(self.common.path_metadata_consumer_binding(root)["sources"], binding["sources"])
+
+    def test_owner_step_transport_and_owned_writer_contract_are_bound(self):
+        self.assertEqual((len(self.members), len(self.directory_members)), (17, 2))
+        self.assertEqual(tuple(self.members)[:15], self.elf.FIFTEEN.MEMBERS)
+        self.assertEqual(tuple(self.members)[15:], self.elf.OWNER_LOCK_MEMBERS)
+        self.assertEqual(self.elf.PUBLIC, self.elf.FIFTEEN.PUBLIC + (self.elf.OWNER_LOCK_ENTRY,))
+        self.assertEqual(self.elf.STEPS, self.elf.FIFTEEN.STEPS + (self.elf.OWNER_LOCK_STEP,))
+        reader = ROOT / self.elf.FIFTEEN_READER_PATH
+        self.assertEqual(self.elf.identity(reader.read_bytes()), {
+            "bytes": 20187, "sha256": "2d1a84c8b81308ebd049df13ccfa33e831888911c164b6278edf9fc1ea08219d"})
+        self.assertIs(self.elf.Elf, self.elf.FIFTEEN.Elf)
+        self.assertIs(self.elf.THIRTEEN, self.elf.FIFTEEN.THIRTEEN)
+        self.assertIs(self.elf.ELEVEN, self.elf.FIFTEEN.ELEVEN)
+        self.assertEqual(self.path_metadata_manifest["archive"], {
+            "bytes": self.elf.FIFTEEN.ARCHIVE_PIN[0], "sha256": self.elf.FIFTEEN.ARCHIVE_PIN[1]})
+        for name in self.elf.OWNER_LOCK_MEMBERS:
+            obj = self.elf.Elf(self.members[name])
+            expected = self.elf.OWNER_LOCK_TEXT_PINS[name]
+            self.assertEqual(self.elf.identity(obj.bytes(obj.section(".text"))),
+                             {"bytes": expected[0], "sha256": expected[1]})
+            self.assertEqual(obj.relocations(obj.section(".text")), [] if name == self.elf.OWNER_LOCK_MEMBERS[0] else [
+                {"offset": 131, "type": 4, "symbol": self.elf.OWNER_LOCK_STEP, "addend": -4}])
+        binding = self.common.owner_lock_consumer_binding(ROOT)
+        self.assertEqual(set(binding["sources"]), set(self.common.OWNER_LOCK_CONSUMER_PINS))
+        for name in ("ordinary_initialization_only",
+                     "original_default_and_nonordinary_open_flock_body_preserved",
+                     "original_open_error_and_writer_busy_mapping_preserved",
+                     "original_db_owner_declaration_order_preserved",
+                     "one_nonblocking_exclusive_flock", "only_interrupted_open_retries",
+                     "unique_owned_file_transfer", "failed_flock_closes_only_its_owned_descriptor_once"):
+            self.assertTrue(binding[name], name)
+        self.assertFalse(binding["libc_interposition_equivalence_claimed"])
+        self.assertFalse(binding["pthread_cancellation_equivalence_claimed"])
+        self.assertEqual(len(self.qualifier.BINDING_TEST_NAMES), 28)
+
+    def test_owner_manifest_rejects_old_or_unbound_inputs(self):
+        changed = copy.deepcopy(self.manifest)
+        changed["schema"] = self.elf.FIFTEEN.SCHEMA
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "native manifest schema or emission status differs")
+        changed = copy.deepcopy(self.manifest)
+        changed["prior_fifteen_manifest"]["archive"]["sha256"] = "0" * 64
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "fifteen-member predecessor archive identity differs")
+        changed = copy.deepcopy(self.manifest)
+        source = self.elf.OWNER_LOCK_SOURCE_PREFIX + "step.hepta"
+        changed["source_files"][source]["sha256"] = "0" * 64
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "owner-lock executable source identity differs: " + source)
+        changed = copy.deepcopy(self.manifest)
+        receipt = changed["build_records"]["node_owner_lock_step"]["receipt"]
+        receipt["chain_migration"]["inputs"][1]["sha256"] = "0" * 64
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "owner-lock emission does not bind its complete current source closure")
+        changed = copy.deepcopy(self.manifest)
+        changed["actual_published_parent"] = "8089632b9307882fdade69e20d951bcdcf6d3d15"
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "static owner-lock emission makes a published-parent claim")
+        changed = copy.deepcopy(self.manifest)
+        changed["source_files"][self.elf.OWNER_LOCK_SOURCE_PREFIX + "mock.o"] = {
+            "bytes": 0, "sha256": "0" * 64}
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "fifteen-member predecessor source binding was changed or reduced")
+
+    def test_owner_manifest_rejects_transport_symbols_or_wrong_members(self):
+        transport = self.elf.OWNER_LOCK_MEMBERS[1]
+        for key, value in (("offset", 132), ("addend", 0), ("target", self.elf.PATH_METADATA_STEP)):
+            changed = copy.deepcopy(self.manifest)
+            changed["transport_calls"][transport][key] = value
+            exact_error(self, lambda data=changed: self.elf.validate_archive(self.encoded, data),
+                        "native transport call contract differs")
+        for field in ("public_symbols", "private_step_symbols"):
+            changed = copy.deepcopy(self.manifest)
+            changed[field].remove(self.elf.OWNER_LOCK_ENTRY if field == "public_symbols"
+                                  else self.elf.OWNER_LOCK_STEP)
+            exact_error(self, lambda data=changed: self.elf.validate_archive(self.encoded, data),
+                        "native symbol contract differs")
+        for name, other in zip(self.elf.OWNER_LOCK_MEMBERS, self.elf.PATH_METADATA_MEMBERS):
+            changed = copy.deepcopy(self.manifest)
+            changed["archive_members"][name] = copy.deepcopy(changed["archive_members"][other])
+            exact_error(self, lambda data=changed: self.elf.validate_archive(self.encoded, data),
+                        "native object manifest text differs: " + name)
+        changed = copy.deepcopy(self.manifest)
+        changed["prior_fifteen_manifest"]["transport_calls"][self.elf.PATH_METADATA_MEMBERS[1]]["offset"] = 120
+        exact_error(self, lambda: self.elf.validate_archive(self.encoded, changed),
+                    "fifteen-member predecessor symbol/relocation differs")
+
+    def test_owner_consumer_preserves_original_routes_and_error_split(self):
+        binding = self.common.owner_lock_consumer_binding(ROOT)
+        self.assertIn("if ordinary {", self.common.OWNER_LOCK_SELECTED_HELPER)
+        self.assertIn("OwnerLockError::Io(error) => error.into(),", self.common.OWNER_LOCK_SELECTED_HELPER)
+        self.assertIn('OwnerLockError::Busy => Error::from("WRITER_BUSY"),', self.common.OWNER_LOCK_SELECTED_HELPER)
+        self.assertIn(".create(!existing_owner_only)", self.common.OWNER_LOCK_SELECTED_HELPER)
+        self.assertIn(".try_lock_exclusive()", self.common.OWNER_LOCK_SELECTED_HELPER)
+        self.assertIn("!existing_owner_only", self.common.OWNER_LOCK_ORDINARY_SELECTION)
+        self.assertIn("!observation_only", self.common.OWNER_LOCK_ORDINARY_SELECTION)
+        self.assertIn("StateBackend::Legacy | StateBackend::AuthenticatedV1", self.common.OWNER_LOCK_ORDINARY_SELECTION)
+        bridge = (ROOT / self.common.BOUNDARY / "src/node_owner_lock.rs").read_text()
+        self.assertEqual(bridge.count("File::from_raw_fd("), 1)
+        self.assertIn("WRITER_BUSY => Err(OwnerLockError::Busy)", bridge)
+        self.assertIn("words[1] != UNWRITTEN", bridge)
+        self.assertNotIn("OpenOptions::", bridge)
+        self.assertNotIn("try_lock_exclusive", bridge)
+        originals = {name: (ROOT / name).read_bytes() for name in self.common.OWNER_LOCK_CONSUMER_PINS}
+        with tempfile.TemporaryDirectory(prefix="trnm-owner-lock-consumer-") as name:
+            root = Path(name).resolve()
+            for relative, raw in originals.items():
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+            self.assertEqual(self.common.owner_lock_consumer_binding(root)["sources"], binding["sources"])
+            for relative, raw in originals.items():
+                path = root / relative
+                path.write_bytes(raw + b"\n")
+                exact_error(self, lambda: self.common.owner_lock_consumer_binding(root),
+                            "owner-lock consumer source identity differs: " + relative)
+                path.write_bytes(raw)
+            self.assertEqual(self.common.owner_lock_consumer_binding(root)["sources"], binding["sources"])
 
 if __name__ == "__main__":
     unittest.main()

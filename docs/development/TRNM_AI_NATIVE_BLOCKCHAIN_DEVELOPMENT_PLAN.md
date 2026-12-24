@@ -21423,3 +21423,202 @@ Worker 当前配置入口消费该真实远端提交的 v16 审计格式基线�
 实际合流按 Worker 四类发布、当前 decisions/clock 发布、Node 九加二发布的顺序生成，然后冻结完整源码和物理权限，再串行执行两组实际消费者验证。先前 Worker 的失败、取消和缺少最终报告的运行按原观察保留；先前 Node 的成功及各有限静态、纯函数和原生测试保留各自范围，后续合流结果不重标旧报告。实现入口见 [Node 当前验收](../../hia/platform/node_initialization_current_v1/QUALIFICATION.md)、[Node 双归档发布](../../hia/platform/node_initialization_current_v1/PUBLICATION.md) 和 [Worker 当前合流入口](../../hia/platform/worker_profiles_current_v1/qualify_remote_v16.py)。
 
 本批验收范围是上述普通消费者的具体迁移和来源合流。全局 system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 仍需各自的完整证据。继续开发目标是 Worker shell 程序分类，以及 Node marker 打开、元数据获取和 owner lock 生命周期。完整重写、默认生产激活和旧包退役需各自完成条件。
+
+
+## Joint ordinary shell classification and initialization file operations
+
+This registered extension joins five ordinary consumers in one source-bound
+publication cohort: shell-program classification, descriptor metadata, marker
+opening, pathname metadata, and owner-file locking. The admitted parent is the
+real published current-convergence commit. Its identity is an explicit input:
+the Worker parent contract, Node merged projection, Node qualification support,
+and dual publisher must agree on that commit and its complete source and
+publication identities. Missing parent evidence refuses preparation. Historical
+source projections are inverse proofs and never replace actual compilation
+sources. The current parent's formatted source files remain the baseline.
+
+### Worker shell-program classification and published-parent evidence
+
+The ordinary Worker command parser keeps the original Path::file_name, UTF-8
+conversion and fallback, shlex parsing, and first-error order. HIA decides exact
+ASCII-insensitive membership of the eleven original shell leaf names. The
+existing profile and feature selector remains explicit; the default predicate
+stays available. The typed boundary accepts only full-u32 zero or one and
+preserves surrounding output and scratch spans.
+
+The decision producer appends shell_program.o after all thirty preceding
+members without changing their complete bytes or order. Ordinary consumers
+require thirty decision symbols; unit consumers require thirty-one because
+adapter_retry_policy remains the sole unit-only policy. Qualification checks
+the appended entry's complete executable text in the actual Cargo ELF, the
+new missing-entry case, and explicit text-drift/default-injection refusals.
+The original command-parser tests and all nine ordinary profiles retain their
+suite scope: twenty-seven suite executions and thirty-six captured final ELF
+paths. No old success report substitutes for the new source cohort.
+
+The integrated main has a strict inverse through the validated finite source
+to the complete preceding main. Its oracle helper is compiled only when
+worker_decisions_hia is absent. The retry, clock, numeric, and truncate readers
+recover exact preceding bytes before applying their retained rules; the
+original reader remains an immutable capsule. The ordinary source-preservation
+path retains the four current build attributes and the complete main/library
+inverse. It does not strip an already published parent's current attributes.
+
+The published-parent proof must connect the actual parent commit, its captured
+source bytes and Git identities, and the original nine-configuration reports.
+It must not substitute the older incoming-808 reports for those of the new
+parent. A versioned refresh of the already published fourteen-file ordinary
+namespace validates all fourteen files and changes only the eight metadata
+files; its six native/linker files remain exact parent bytes. Legacy readers
+and installation evidence remain retained. Parent binding precedes fresh
+source-bound native generation and complete ordinary qualification.
+
+### Node descriptor metadata and marker pathname opening
+
+The selected ordinary initialization-marker helper uses HIA pathname opening
+with the original read-only openat flags O_NOFOLLOW, O_NONBLOCK, and O_CLOEXEC,
+original mode argument, EINTR-only open retry, and raw errno/NUL mapping. The
+transport owns only a descriptor returned by its actual successful open.
+Internal completion failure closes only that owned descriptor; success
+transfers exactly one File owner to Rust.
+
+The descriptor is then borrowed for the statx/probe/fstat observation. Mode and
+link count feed the existing marker plan before reading. Namespace refusal
+still precedes reading, I/O errors retain their original order, and the File
+is dropped before the complete marker-context comparison. The metadata
+transport never owns or closes that descriptor. Unselected routes and the
+original initialization test bodies remain unchanged.
+
+The eleven-member metadata stage preserves the nine preceding members. The
+thirteen-member marker-open stage preserves all eleven and appends its step
+and transport. Their nested manifests, fresh predecessor archives, full object
+texts, and unique private-call relocations remain checked at every later
+stage. Availability caches remain separate from the Rust standard library's
+private cache; identical whole-process probe/error histories are not asserted.
+
+### Node no-follow pathname metadata
+
+Only the selected ordinary initialization_plain observation moves to
+node_path_metadata_statx::observe. HIA validates the full pathname frame,
+chooses statx availability/probe/fallback and errno outcomes, extracts the
+full-width link count, and classifies the file type. The transport executes
+the requested statx or newfstatat operation. It opens and closes no descriptor.
+Rust preserves the path bytes and decodes the checked result.
+
+The existing path-validation owner retains NotFound handling and the
+regular-file, non-symlink, single-link namespace verdict. Original filesystem
+error forwarding and surrounding call order remain. A later marker open still
+checks its actual descriptor; a pathname observation does not authorize that
+descriptor. The private availability cache is distinct from both std and
+the descriptor-metadata cache.
+
+The fifteen-member stage preserves all thirteen preceding objects and appends
+node_path_metadata_statx_step.o and node_path_metadata_statx_transport.o.
+Its v9 manifest retains prior_thirteen_manifest, including the existing v8,
+v7, and v6 history. The additional transport has one declared private CALL.
+
+The original path-helper harness retains its seven exact case identifiers
+and the observed-filesystem error-injection seam. Its selected success path
+uses the actual pathname bridge and records that observation; the retained
+error object is still forwarded without replacement. This source adaptation
+is checked against the formatted parent helper/harness bytes. Historical
+finite receipts keep their original source identities.
+
+### Node ordinary owner-file locking
+
+After the retained namespace checks, the ordinary Legacy/AuthenticatedV1
+initialization branch selects the HIA owner.lock acquisition. Observation-only,
+existing-owner-only, and other routes retain the original Rust open and flock
+path. The original branch value is passed without recomputing policy.
+
+HIA owns complete pathname validation and the original read/write/create,
+no-truncate, O_NOFOLLOW/O_CLOEXEC flags and mode 0600. Only open retries EINTR.
+The exclusive nonblocking flock occurs exactly once; any flock error,
+including EINTR, produces Busy. Open errors retain their I/O mapping.
+The transport owns only its actual opened descriptor, closes that descriptor
+once on failure, never retries close, and transfers one checked File on
+success. Existing files are neither truncated nor chmodded. Creation on a
+later lock failure remains possible, as in the original operations.
+
+The Rust consumer preserves Io versus WRITER_BUSY, the database-before-owner
+field/drop order, and the lifetime of File clones. The seventeen-member stage
+preserves all fifteen preceding objects and appends node_owner_lock_step.o
+and node_owner_lock_transport.o. Its v10 manifest retains the complete v9
+manifest and all earlier nested stages. The new transport has exactly one
+declared private CALL; mock or fault-injection objects cannot be members.
+
+### Fixed Node qualification and distinct evidence
+
+Node qualification retains forty-four commands, six actual Cargo executables,
+eight CLI invocations, and the original four unit tests plus one integration
+test in each profile. The reader checks every complete initialization text,
+actual executable mapping, public/private symbol and resolved call edge in
+the selected artifacts, with default-profile exclusion. The independent
+two-member directory-sync archive remains a separate publication.
+
+The original sixteen binding cases remain. Four marker-open, four pathname,
+and four owner-lock cases extend the same regression command to twenty-eight.
+The original twenty-nine initialization memory controls remain; seven open,
+seven pathname, and seven owner controls extend that set to fifty. The seven
+independent directory controls remain unchanged. Mutation controls inspect
+data and never execute their modified artifacts. Source definitions do not
+claim these case names were run.
+
+Finite HIA/typed-boundary checks, filesystem/child checks, actual-header
+witnesses, mock/fault checks, reference composition, source definitions,
+fresh production emission, and actual Node execution are separate evidence.
+Reference archives supply expected constants, not production builder inputs.
+No historical result becomes a new cohort PASS through relabelling.
+
+### One registration, development plan, and source-pin closure
+
+The migration registry appends exactly five foundations for the five owners
+above. All foundations preceding this joint extension, caller extensions,
+component registration, global gates, and retirement decisions remain exact.
+This is the single shared development-plan appendix for the cohort.
+
+The complete final overlay is assembled before the opaque pinned_blobs map
+is updated. Only existing Git-blob entries whose actual source bytes changed
+are rebound. Unrelated values and all other bytes are preserved. The
+mechanical intersection includes the final plan, registry, projections,
+callers, and qualification sources wherever those keys already exist. It is
+not a fixed path-count exception. Final actual-parent binding and resulting
+literal-pin changes must be propagated before native emission and tests.
+
+Both Node publications bind the same actual source map and exclude exactly
+their six generated publication files. The census preserves the original
+seven parser functions, C layout witness, recursive literal Rust includes,
+and the distinction between code roots and already bound include_str or
+include_bytes data. Pathname and owner namespaces, historical reader capsules,
+and current publication support are explicit inputs. Coupled Worker support
+is bound as data without creating extra Rust compilation roots.
+
+The five projected Node source files recover directly to the genuine
+preceding current-convergence source bytes, followed by their exact historical
+inverses. Unpublished intermediate overlays are not Git parents. Three format
+repairs from the current parent remain real source inputs; old unformatted
+copies cannot replace them. Complete actual bytes and physical modes remain
+the source authority throughout generation, qualification, capture, and
+publication.
+
+These ordinary ownership cuts do not establish whole-Worker, whole-Node, or
+whole-chain native completion, physical power-loss coverage, the unselected
+SQLite I/O profile, other ABIs, libc interposition, pthread-cancellation
+equivalence, production activation, or package retirement. Remaining global
+gates stay explicit.
+
+## Joint17 migration test-roster correction
+
+The migration test roster contains HIA qualification inputs. Eleven ordinary
+Node Rust and C caller paths were incorrectly listed there by additive
+registration entries. This source layer removes only those misplaced test
+memberships across eleven records. The caller files remain present and bound
+by the complete source census; no Rust, C or HIA implementation is removed.
+
+The frozen migration-v1 inventory, its checker, every HIA source declaration
+and all HIA qualification paths remain unchanged. The original inventory
+helpers validate the corrected metadata against a composed read-only source
+view. This source preparation is not the final assembled migration check.
+The 44-command Node qualification and nine-profile, 27-suite Worker
+qualification remain required, and all nine global migration gates remain
+open until their own acceptance conditions are met.

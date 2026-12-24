@@ -1,0 +1,168 @@
+{
+  "actual_parent": null,
+  "actual_parent_authority": {
+    "current_module_pins": "Bind complete final assembled source bytes after the actual parent is published",
+    "journal_compatibility.actual_parent": {
+      "materializer_action": "Leave this informational null unchanged. Only top-level actual_parent is the committed-parent authority.",
+      "read_by_runtime_gates": false,
+      "role": "retained source-definition informational marker",
+      "value": null
+    },
+    "runtime_parent": "worker parent_contract.actual_parent plus source_commit_binding and Node actual_parent"
+  },
+  "combined_eleven_files": {
+    "identity": {
+      "bytes": 3846,
+      "sha256": "3109a2cee04e392d80ede9f30fa1090bf5574d815b2834edda3e4783f2f72468"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-journal-v3-node-metadata-design-r1/definition-r1/combined-eleven-files.json"
+  },
+  "current_module_pins": null,
+  "current_or_protected_worktree_written": false,
+  "future_actual_parent_binding_requires_recursive_metadata_pin_refresh": true,
+  "future_binding_order": [
+    "hia/platform/worker_shell_program_v1/parent_contract.json",
+    "hia/platform/node_initialization_current_v1/projection_contract.json",
+    "hia/platform/node_initialization_current_v1/merged_projection.py",
+    "hia/platform/node_initialization_current_v1/install_publication.py"
+  ],
+  "future_current_module_pin_paths": {
+    "identity": {
+      "bytes": 1947,
+      "sha256": "3a3ecdaf6a6031cd8c52ab2cbaea754c122985372cf6ba53429869d9291a1523"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-journal-v3-node-metadata-design-r1/definition-r1/future-current-module-pin-paths.json"
+  },
+  "git_commands_executed": 0,
+  "historical_inverse_bytes_changed": false,
+  "inherited_journal_case_count": 7,
+  "journal_cases_added": 0,
+  "journal_implementation_changed": false,
+  "journal_source_transition_binding_rule": "Read original transition from the actual published parent Git blob; bind its identity through capture.original_reports.journal_source_transition and source_commit.publication_identities. Do not substitute the current source-only definition or an uncommitted receipt.",
+  "journal_source_transition_committed_reference_shape": {
+    "blob": null,
+    "identity": {
+      "bytes": null,
+      "sha256": null
+    },
+    "mode": null,
+    "relative_path": null
+  },
+  "layers_in_order": [
+    {
+      "kind": "actual-published-parent",
+      "must_preserve": {
+        "identity": {
+          "bytes": 2171,
+          "sha256": "a54ac404d2245762d7a994c77c44af8766ef93849f4027810df3ddfc92f4ab56"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-joint17-journal-v3-node-metadata-design-r1/definition-r1/required-actual-parent-sources.json"
+      },
+      "order": 0,
+      "reference": null
+    },
+    {
+      "candidate_root": "/home/qian-qi/chain-hia-913b-shell-node-owner-lock-joint-integration-design-r1/candidate-r2",
+      "kind": "retained-frozen87",
+      "manifest": {
+        "identity": {
+          "bytes": 16004,
+          "sha256": "6c8a7df8acedc6adc5f2d7faaeaed45278e69813c1fe886e97fe3086805f09d9"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-shell-node-owner-lock-joint-integration-design-r1/metadata-definition-r2/candidate-files.json"
+      },
+      "order": 1
+    },
+    {
+      "kind": "B-three-Rust-format-layer",
+      "order": 2,
+      "reference": null,
+      "rule": "Use the separately approved actual B three-file overlay; no guessed paths or pins"
+    },
+    {
+      "candidate_root": "/home/qian-qi/chain-hia-913b-joint17-journal-v3-compatibility-design-r1/candidate-r1",
+      "kind": "journal-v3-Worker-compatibility-eight-files",
+      "manifest": {
+        "identity": {
+          "bytes": 1497,
+          "sha256": "9bd421dd078149aa1323f937ce792f2f0fef6ac242e4d93e943f4d6773b27ce2"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-joint17-journal-v3-compatibility-design-r1/definition-r1/candidate-files.json"
+      },
+      "order": 3
+    },
+    {
+      "kind": "Node-projection-contract",
+      "order": 4,
+      "source": {
+        "bytes": 1136146,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-joint17-journal-v3-node-metadata-design-r1/candidate-r1/hia/platform/node_initialization_current_v1/projection_contract.json",
+        "sha256": "8925f485ce76e78f23d7f7a7427c91c5ed6d28fc4fae37981dfd47e2bbfd90d9"
+      }
+    },
+    {
+      "kind": "Node-projection-reader",
+      "order": 5,
+      "source": {
+        "bytes": 17213,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-joint17-journal-v3-node-metadata-design-r1/candidate-r1/hia/platform/node_initialization_current_v1/merged_projection.py",
+        "sha256": "0173fb29f0f3106370cc0f3bfbe6bc50de218c36be8c5b0dcf5191e59fd2903e"
+      }
+    },
+    {
+      "kind": "Node-publisher-inherited-pins",
+      "order": 6,
+      "source": {
+        "bytes": 54901,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-joint17-journal-v3-node-metadata-design-r1/candidate-r1/hia/platform/node_initialization_current_v1/install_publication.py",
+        "sha256": "626fd470263cb2eeb87fef2b8703d733327167a1ba71c712884125042e64af93"
+      }
+    }
+  ],
+  "native_or_cargo_or_product_execution_performed": false,
+  "parent_materializer_required_fields": [
+    "commit",
+    "tree",
+    "previous_commit",
+    "qualification",
+    "capture",
+    "worker_source_before",
+    "worker_source_after",
+    "source_commit_binding",
+    "journal_source_transition"
+  ],
+  "parent_source_commit_binding_shape": {
+    "identity": {
+      "bytes": null,
+      "sha256": null
+    },
+    "path": null
+  },
+  "pin_rebindings": {
+    "identity": {
+      "bytes": 2018,
+      "sha256": "350426b5cb4c48a761f4a8b07547ae7b361e746cdd08a6e7bfcb08b9c401e918"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-journal-v3-node-metadata-design-r1/definition-r1/pin-rebindings.json"
+  },
+  "product_imports": false,
+  "required_actual_parent_carried_sources": {
+    "identity": {
+      "bytes": 2171,
+      "sha256": "a54ac404d2245762d7a994c77c44af8766ef93849f4027810df3ddfc92f4ab56"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-journal-v3-node-metadata-design-r1/definition-r1/required-actual-parent-sources.json"
+  },
+  "schema": "trnm.joint17.journal-v3-eleven-path-composition.v1",
+  "status": "PENDING_ACTUAL_PUBLISHED_PARENT_AND_COMPLETE_SOURCE_ASSEMBLY",
+  "worker_parent_contract": {
+    "identity": {
+      "bytes": 6009,
+      "sha256": "c8d75267b28d7ef9da0c6e39d7ed5021e8c46437f67b5d4e24af7e939172d22e"
+    },
+    "path": "hia/platform/worker_shell_program_v1/parent_contract.json"
+  }
+}

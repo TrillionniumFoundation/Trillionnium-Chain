@@ -8,6 +8,10 @@ import sys
 
 ALIASES = ("node_init_elf", "directory_archive", "source_census", "merged_projection",
            "qualification_common", "qualify", "qualification_controller")
+RETAINED_INPUTS = ("hia/platform/node_init_schema_validation_v1/node_init_elf.py",
+                   "hia/platform/node_marker_metadata_statx_v1/node_init_elf.py",
+                   "hia/platform/node_marker_open_v1/node_init_elf.py",
+                   "hia/platform/node_path_metadata_statx_v1/node_init_elf.py")
 MISSING = object()
 
 def read(path):
@@ -31,6 +35,7 @@ def loaded_modules(root):
     saved = {name: sys.modules.get(name, MISSING) for name in ALIASES}
     original_path = list(sys.path)
     captured = {name: read(directory / (name + ".py")) for name in ALIASES}
+    retained = {name: read(root / name) for name in RETAINED_INPUTS}
     modules = {}
     try:
         sys.path.insert(0, str(directory))
@@ -55,3 +60,5 @@ def loaded_modules(root):
             raise ValueError("qualification test module aliases were not restored")
         if any(read(directory / (name + ".py")) != captured[name] for name in ALIASES):
             raise ValueError("qualification source changed during finite tests")
+        if any(read(root / name) != expected for name, expected in retained.items()):
+            raise ValueError("retained initialization reader changed during finite tests")

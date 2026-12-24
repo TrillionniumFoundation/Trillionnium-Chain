@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import json,time,os\nfrom pathlib import Path\nP=Path(\"/proc\")\ndef collect():\n rows={}\n for d in P.iterdir():\n  if not d.name.isdigit():continue\n  try:\n   comm=(d/\"comm\").read_text().strip()\n   if comm not in (\"git\",\"python3\",\"python3.12\"):continue\n   io={a:int(b) for line in (d/\"io\").read_text().splitlines() for a,b in [line.split(\":\",1)]}\n   cwd=os.readlink(d/\"cwd\");scope=cwd if cwd.startswith(\"/home/qian-qi/chain-hia-913b-\") else \"[outside task workspace]\"\n   raw=(d/\"cmdline\").read_bytes().split(b\"\\0\");argv=[b.decode(errors=\"replace\") for b in raw if b]\n   verbs=[x for x in argv if x in (\"status\",\"add\",\"index-pack\",\"unpack-objects\",\"fetch\",\"cat-file\",\"ls-files\",\"checkout\",\"read-tree\",\"--no-optional-locks\",\"--porcelain=v1\",\"--untracked-files=no\")]\n   rows[int(d.name)]={\"pid\":int(d.name),\"comm\":comm,\"cwd_scope\":scope,\"git_operations\":verbs if comm==\"git\" else [],\"io\":io}\n  except (OSError,ValueError):pass\n return rows\nfirst=collect();start=time.monotonic();time.sleep(5);second=collect();elapsed=time.monotonic()-start;delta=[]\nfor pid,row in second.items():\n if pid not in first:continue\n item={k:v for k,v in row.items() if k!=\"io\"};item[\"io_delta\"]={k:row[\"io\"][k]-first[pid][\"io\"][k] for k in row[\"io\"]};delta.append(item)\nprint(json.dumps({\"observation_only\":True,\"observed_unix_ns\":time.time_ns(),\"seconds\":elapsed,\"process_io\":sorted(delta,key=lambda x:x[\"io_delta\"].get(\"read_bytes\",0)+x[\"io_delta\"].get(\"write_bytes\",0),reverse=True)[:24],\"pressure_io\":(P/\"pressure/io\").read_text(),\"loadavg\":(P/\"loadavg\").read_text()},sort_keys=True))\n"
+    ],
+    "created_unix_ms": 1798094260671,
+    "cwd": "/home/qian-qi",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a6c509bf-d253-19058",
+    "idempotency_key": "chain-913b-joint17-node-r1-final-git-io-observation-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a6c509bf-d253-19058",
+    "request_digest": "f6f74ae77b8d4ff57cc426ddc6c9863bb5c641c93097b01694e4a7cfbb4ec07d",
+    "request_fingerprint": 17795774810648563701,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a6c509bf-d253-19058"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a6c509bf-d253-19058"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

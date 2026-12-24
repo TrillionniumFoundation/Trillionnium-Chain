@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import fcntl,json,os,stat,sys,time,traceback\nfrom pathlib import Path\nc=json.load(sys.stdin);sys.path.insert(0,c[\"bound_controls\"]);import phase_contracts as q\ndelta=q.fixed_json(c[\"diagnosis\"]);failure=q.fixed_json(c[\"native_failure\"]);cfg=q.fixed_json(c[\"native_configuration\"])\nassert failure[\"status\"]==\"FAIL\" and failure[\"error\"][\"message\"]==\"Unreviewed Worker producer source addition or change\" and failure[\"final_guard_errors\"]==[]\nassert set(delta[\"unadmitted\"])=={\"trillionnium/crates/trnm-worker-agent/src/tests.rs\"}\nroot=Path(cfg[\"worktree\"]);manifest=q.fixed_json(cfg[\"source_manifest\"]);admission=q.fixed_json(c[\"source_admission\"])\nw=q.W+\"current_profiles_v1/\"\nnames=sorted(w+p+s for p in (\"task_lock\",\"ack_append\",\"log_append\",\"ingress_flush_update\") for s in (\"_source.json\",\"_binding.rs\"))\ninstalled=json.loads(q.read(c[\"four_installation\"][\"path\"])[0]);assert installed[\"status\"]==\"PASS\"\nmetadata={}\nfor name in names:\n raw,mode=q.read(root/name);parent=q.git(root,[\"cat-file\",\"blob\",q.BASE+\":\"+name])\n assert q.identity(parent)==manifest[\"files\"][name] and mode==manifest[\"physical_modes\"][name]\n assert q.identity(raw)==installed[\"files\"][Path(name).name] and raw!=parent\n metadata[name]={\"before\":q.identity(parent),\"after\":q.identity(raw),\"physical_mode\":mode,\"before_hex\":parent.hex(),\"after_hex\":raw.hex()}\nd={\"root\":str(root),\"materialized_manifest\":cfg[\"source_manifest\"],\"native_failure\":c[\"native_failure\"],\"metadata_changes\":metadata,\"repository\":q.repository_state(root),\"protected\":q.protected_state(c[\"protected_worktrees\"],root)}\nout=Path(c[\"output\"]);assert not out.exists() and out.parent.resolve(strict=True)==out.parent\nfd=os.open(q.LOCK,os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600);s=os.fstat(fd)\nassert stat.S_ISREG(s.st_mode) and stat.S_IMODE(s.st_mode)==0o600 and s.st_uid==os.getuid() and s.st_nlink==1\nfcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)\nout.mkdir(mode=0o700);result={\"schema\":\"trnm.joint17.failed-native-metadata-restoration.v1\",\"status\":\"FAIL\",\"diagnosis\":c[\"diagnosis\"],\"source_admission\":c[\"source_admission\"],\"native_failure\":d[\"native_failure\"],\"source_files_restored\":0,\"restored_paths\":[],\"started_unix_ns\":time.time_ns(),\"native_or_product_executed\":False,\"research_targets\":[]}\ntry:\n result[\"complete_metadata_inverse\"]=q.save(out/\"complete-metadata-inverse.json\",d)\n result[\"runtime_originals\"]={}\n for name,text in c[\"runtime_originals\"].items():\n  path=out/name\n  with path.open(\"xb\") as f:f.write(text.encode());f.flush();os.fsync(f.fileno())\n  assert path.read_bytes()==text.encode()\n  result[\"runtime_originals\"][name]={\"path\":str(path),\"identity\":q.identity(path.read_bytes())}\n before=q.repository_state(root);protected=q.protected_state(c[\"protected_worktrees\"],root)\n assert before==d[\"repository\"] and protected==d[\"protected\"]\n observed={}\n for name,pin in manifest[\"files\"].items():\n  raw,mode=q.read(root/name);st=(root/name).stat();observed[name]={\"identity\":q.identity(raw),\"physical_mode\":mode,\"frame\":q.frame(st)}\n  if name in d[\"metadata_changes\"]:\n   row=d[\"metadata_changes\"][name];assert q.identity(raw)==row[\"after\"] and raw==bytes.fromhex(row[\"after_hex\"]) and mode==row[\"physical_mode\"]\n   original=bytes.fromhex(row[\"before_hex\"]);assert q.identity(original)==row[\"before\"]==pin\n   assert q.git(root,[\"cat-file\",\"blob\",q.BASE+\":\"+name])==original\n  else:assert q.identity(raw)==pin and mode==manifest[\"physical_modes\"][name]\n result[\"source_before\"]=q.save(out/\"source-before.json\",observed)\n for name,row in sorted(d[\"metadata_changes\"].items()):\n  path=root/name;current,mode=q.read(path);assert current==bytes.fromhex(row[\"after_hex\"]) and mode==row[\"physical_mode\"]\n  assert q.frame(path.stat())==tuple(observed[name][\"frame\"])\n  original=bytes.fromhex(row[\"before_hex\"]);tmp=out/(Path(name).name+\".restore\")\n  f=os.open(tmp,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,mode);os.fchmod(f,mode)\n  with os.fdopen(f,\"wb\") as stream:stream.write(original);stream.flush();os.fsync(stream.fileno())\n  assert tmp.stat().st_dev==path.parent.stat().st_dev and q.read(path)==(current,mode)\n  os.replace(tmp,path);result[\"source_files_restored\"]+=1;result[\"restored_paths\"].append(name)\n  dirfd=os.open(path.parent,os.O_RDONLY|os.O_DIRECTORY)\n  try:os.fsync(dirfd)\n  finally:os.close(dirfd)\n  assert q.read(path)==(original,mode)\n final=q.source_snapshot(root,manifest[\"files\"],manifest[\"physical_modes\"])\n for name,row in observed.items():\n  if name not in d[\"metadata_changes\"]:assert q.frame((root/name).stat())==tuple(row[\"frame\"])\n after=q.repository_state(root)\n assert after==admission[\"actual_root_before_after\"],\"Restored repository differs from original source admission\"\n assert q.protected_state(c[\"protected_worktrees\"],root)==protected and result[\"source_files_restored\"]==8\n result.update(status=\"EXACT_PRE_NATIVE_MATERIALIZED_SOURCE_RESTORED\",source_after=q.save(out/\"source-after.json\",final),repository_before=before,repository_after=after,protected_before_after=protected,all_source_bytes_and_modes_equal_source_admission=True,all_other_source_frames_unchanged=True,raw_index_config_and_logical_entries_unchanged=True,failed_native_products_relabelled=False)\nexcept BaseException as e:\n result[\"error\"]={\"type\":type(e).__name__,\"message\":str(e),\"traceback\":traceback.format_exc()};raise\nfinally:\n result[\"finished_unix_ns\"]=time.time_ns();rr=q.save(out/\"result.json\",result);fcntl.flock(fd,fcntl.LOCK_UN);os.close(fd)\n print(json.dumps({\"result\":rr,\"status\":result[\"status\"],\"source_files_restored\":result[\"source_files_restored\"]},sort_keys=True),flush=True)\n"
+    ],
+    "created_unix_ms": 1798090084806,
+    "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a68551c6-d253-1882f",
+    "idempotency_key": "chain-913b-joint17-native-r2-eight-metadata-exact-restoration-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a68551c6-d253-1882f",
+    "request_digest": "3dc11daf6695c3ad7ff9bed5f413ba7c7908bb6f8f1c3f68ff7efe1a431e6f0d",
+    "request_fingerprint": 4449870545996333997,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a68551c6-d253-1882f"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a68551c6-d253-1882f"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

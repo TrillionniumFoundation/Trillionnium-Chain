@@ -1,0 +1,60 @@
+{
+  "actual_parent_objects": "/home/qian-qi/chain-hia-913b-current-convergence-publish-eof-r7/.git/objects",
+  "administration": {
+    "head": "4e6de45cde63be5df266388683c2470d046eb5bd",
+    "head_file": {
+      "identity": {
+        "bytes": 56,
+        "sha256": "a9dd489db9d5f07abd57413a0ac088a051276221ca81c5beca27580419feb2c8"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1/.git/HEAD",
+      "physical_mode": 384
+    },
+    "index_entries": {
+      "bytes": 7944212,
+      "sha256": "d35ad79497f0b37155332e5d9e091c0ee733ac7897ef16904d7df2743d5ba82f"
+    },
+    "raw_index": {
+      "identity": {
+        "bytes": 9152188,
+        "sha256": "4aa366ab99d83da1a24ac7dc066bb08c13300388b8efe8c3c630ce469452b083"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1/.git/index",
+      "physical_mode": 384
+    },
+    "shared_config": {
+      "identity": {
+        "bytes": 344,
+        "sha256": "43017fe43a22d2e76efe2eb8cfa26a544c9284509b94fc41bd3ee39c7c5bf964"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1/.git/config",
+      "physical_mode": 384
+    },
+    "sparse_checkout": {
+      "identity": {
+        "bytes": 270236,
+        "sha256": "954cdc18c630c19e211274f58c2881e9f7d32a394072f41f5ec7d6a71462e8fc"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1/.git/info/sparse-checkout",
+      "physical_mode": 384
+    },
+    "status": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tree": "7189199e05f0c77f0eff1fbcb9e39b7b7c4b80a8",
+    "worktree": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+    "worktree_config": null
+  },
+  "base": "4e6de45cde63be5df266388683c2470d046eb5bd",
+  "full_parent_index_count": 55443,
+  "materialized_parent_sources": 3924,
+  "network_object_fetch_executed": false,
+  "only_new_private_odb_cache_writes": [],
+  "original_hooks_enabled": true,
+  "parent_source_physical_modes_preserved": true,
+  "schema": "trnm.joint17.private-parent-checkout.v1",
+  "status": "EXACT_PUBLISHED_PARENT_MATERIALIZED",
+  "tree": "7189199e05f0c77f0eff1fbcb9e39b7b7c4b80a8",
+  "worktree": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1"
+}

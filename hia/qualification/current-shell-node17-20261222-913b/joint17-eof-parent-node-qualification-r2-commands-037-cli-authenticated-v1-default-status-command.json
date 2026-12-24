@@ -1,0 +1,57 @@
+{
+  "argv": [
+    "/data/chain-hia-913b-joint17-eof-parent-node-qualification-r2/default/ordinary.elf",
+    "status",
+    "--development",
+    "--store",
+    "/data/chain-hia-913b-joint17-eof-parent-node-qualification-r2/cli/authenticated-v1-default-created/store",
+    "--state-backend",
+    "authenticated-v1",
+    "--genesis-time",
+    "1",
+    "--workers",
+    "1",
+    "--logical-now",
+    "1800010000"
+  ],
+  "cleanup": [],
+  "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+  "env": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/data/chain-hia-913b-joint17-eof-parent-node-qualification-r2/targets/default",
+    "CARGO_TERM_COLOR": "never",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "HOME": "/home/qian-qi",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TMPDIR": "/data/chain-hia-913b-joint17-eof-parent-node-qualification-r2/tmp/default",
+    "TRNM_HIA_RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+  },
+  "label": "cli-authenticated-v1-default-status",
+  "launch_error": null,
+  "returncode": 0,
+  "seconds": 0.21595610911026597,
+  "stderr": {
+    "bytes": 0,
+    "path": "/data/chain-hia-913b-joint17-eof-parent-node-qualification-r2/commands/037-cli-authenticated-v1-default-status/stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 855,
+    "path": "/data/chain-hia-913b-joint17-eof-parent-node-qualification-r2/commands/037-cli-authenticated-v1-default-status/stdout.raw",
+    "sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5"
+  },
+  "timed_out": false
+}

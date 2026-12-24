@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "/data/chain-hia-913b-joint17-eof-parent-worker-targets-r1/all-current/debug/build/trnm-worker-task-state-boundary-3f37104f95ee9e64/build-script-build"
+  ],
+  "cwd": "/data/chain-hia-913b-joint17-eof-parent-worker-qualification-r1/source-refusals/source/trillionnium/crates/trnm-worker-task-state-boundary",
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TMPDIR": "/data/chain-hia-913b-joint17-eof-parent-worker-qualification-r1/tmp"
+  },
+  "exit_code": 101,
+  "launch_error": null,
+  "name": "ingress_flush_update-stale-archive",
+  "process_returncode": 101,
+  "selected_profiles": {
+    "TRNM_WORKER_INGRESS_FLUSH_UPDATE_PROFILE": "selfhost"
+  },
+  "source_after": {
+    "bytes": 124686,
+    "sha256": "ba1b9d5a1d61c274259a875ad67c9068c0d9bb26a28845fb3e452656bcdc2c85"
+  },
+  "source_before": {
+    "bytes": 124686,
+    "sha256": "ba1b9d5a1d61c274259a875ad67c9068c0d9bb26a28845fb3e452656bcdc2c85"
+  },
+  "source_unchanged": true,
+  "stderr": {
+    "bytes": 420,
+    "sha256": "36a7a24497964fc06b294240aad596b2010550bfc57671e05dd2a02d6bee3ce4"
+  },
+  "stdout": {
+    "bytes": 19744,
+    "sha256": "571f1e792db9d1c8ff3b3f2ab9c9bd6013d54cc0c2ffc4944d557a0dd1d575fa"
+  },
+  "timed_out": false,
+  "timeout_seconds": 900,
+  "wall_seconds": 2.401176756247878
+}

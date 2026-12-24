@@ -1,0 +1,38 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import hashlib,json,os,sys\nfrom pathlib import Path\ndef ident(b):return {\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()}\ndef ref(p):return {\"path\":str(p),\"identity\":ident(p.read_bytes())}\ndef fixed(r):\n p=Path(r[\"path\"]);assert p.resolve(strict=True)==p and p.is_file() and p.stat().st_nlink==1;b=p.read_bytes();assert ident(b)==r[\"identity\"];return b\ndef write(p,b):\n with p.open(\"xb\") as f:f.write(b);f.flush();os.fsync(f.fileno())\n p.chmod(0o600);assert p.read_bytes()==b;return ref(p)\np=Path(sys.argv[1]);raw=p.read_bytes();assert ident(raw)[\"sha256\"]==sys.argv[2];c=json.loads(raw);assert c[\"schema\"]==\"trnm.joint17.node-r2-launch-originals-input.v1\" and c[\"research_targets\"]==[]\nfor key in (\"preparation_result\",\"failed_node_archive\",\"data_product_control_preparation\",\"data_handoff_control_validation\"):json.loads(fixed(c[key]))\nout=p.parent/\"node-r2-launch-runtime-originals-r1\";assert not out.exists();out.mkdir(mode=0o700);rows={}\nfor name,text in c[\"originals\"].items():\n assert Path(name).name==name and name.endswith(\".json\");json.loads(text);rows[name]=write(out/name,text.encode())\nlaunch=json.loads(c[\"originals\"][\"node-r2-launch-original.json\"]);assert launch[\"job\"][\"id\"]==\"1a2a6d019ce-d253-191d9\" and launch[\"reused\"] is False\nr={\"schema\":\"trnm.joint17.node-r2-launch-originals.v1\",\"status\":\"NODE_R2_LAUNCHED_NOT_QUALIFIED\",\"input\":ref(p),\"originals\":rows,\"original_api_text_reserialized\":False,\"node_job_id\":launch[\"job\"][\"id\"],\"source_written\":False,\"research_targets\":[]}\nrr=write(out/\"result.json\",(json.dumps(r,sort_keys=True,indent=2)+\"\\n\").encode());assert p.read_bytes()==raw\nprint(json.dumps({\"result\":rr,\"originals\":rows,\"status\":r[\"status\"]},sort_keys=True))\n",
+      "/data/chain-hia-913b-joint17-data-product-controls-r1/node-r2-launch-runtime-inputs-r1.json",
+      "7493b7afd81ae88c0ff7a81533076e02ee378eba5019ec1f45c3b917917f33ac"
+    ],
+    "created_unix_ms": 1798095323693,
+    "cwd": "/home/qian-qi",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a6d5422d-d253-1929a",
+    "idempotency_key": "chain-913b-joint17-node-r2-launch-originals-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a6d5422d-d253-1929a",
+    "request_digest": "f7385f0f35f4bb890bae9295831fca53c13fbee0cec0b2b65fb12addf481b06f",
+    "request_fingerprint": 17814092844998376329,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a6d5422d-d253-1929a"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a6d5422d-d253-1929a"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "/data/chain-hia-913b-joint17-eof-parent-worker-targets-r1/all-current/debug/deps/flush_bounded_runtime-b476ceac28aa2056",
+    "--test-threads=1",
+    "--format=pretty",
+    "--show-output"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1/trillionnium/crates/trnm-worker-agent",
+  "environment": {
+    "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+    "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "PATH": "/usr/bin:/bin",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "TMPDIR": "/data/chain-hia-913b-joint17-eof-parent-worker-qualification-r1/tmp"
+  },
+  "exit_code": 0,
+  "launch_error": null,
+  "name": "all-current-flush_bounded_runtime-run",
+  "process_returncode": 0,
+  "selected_profiles": {},
+  "source_after": {
+    "bytes": 124686,
+    "sha256": "ba1b9d5a1d61c274259a875ad67c9068c0d9bb26a28845fb3e452656bcdc2c85"
+  },
+  "source_before": {
+    "bytes": 124686,
+    "sha256": "ba1b9d5a1d61c274259a875ad67c9068c0d9bb26a28845fb3e452656bcdc2c85"
+  },
+  "source_unchanged": true,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 749,
+    "sha256": "44cac52b0ceca166e3d0d9a6ac102d519fbea5a3d2b95f4da4086badf607b4a8"
+  },
+  "timed_out": false,
+  "timeout_seconds": 900,
+  "wall_seconds": 3.6598983951844275
+}

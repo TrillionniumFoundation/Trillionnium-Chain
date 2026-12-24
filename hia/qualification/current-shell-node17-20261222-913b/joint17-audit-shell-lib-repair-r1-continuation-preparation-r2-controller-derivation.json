@@ -1,0 +1,75 @@
+{
+  "candidate": {
+    "identity": {
+      "bytes": 29077,
+      "sha256": "1dc6bc359c63d0b4eca84e235759dc53fb27ed58bad8bfb89634609a084e8fea"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continue-source-after-audit-lib-refusal-r2.py"
+  },
+  "changes": [
+    {
+      "after": "\"\"\"Resume admission of the installed exact audit repair using the original pinned toolchain entry.\"\"\"",
+      "before": "\"\"\"Admit the exact audit-shell lib inverse after retaining verified source and native history.\"\"\""
+    },
+    {
+      "after": " for row in request[\"new_runtime_originals\"].values():fixed(row)\n failed_audit=json.loads(fixed(request[\"previous_failed_audit_continuation\"]))\n original_before=json.loads(fixed(request[\"previous_failed_source_before\"]))\n assert failed_audit[\"status\"]==\"FAIL\" and failed_audit[\"actual_source_files_repaired\"]==1\n assert failed_audit[\"error\"][\"message\"]==\"Preparation command failed: actual-current-worker-decisions-source-binding\"\n assert failed_audit[\"protected_interval_unchanged\"] is True and failed_audit[\"fixed_input_interval_unchanged\"] is True\n assert failed_audit[\"audit_repair_plan\"]==request[\"audit_repair_plan\"] and failed_audit[\"previous_completed_source\"]==request[\"previous_completed_source\"]\n prior_terminal=json.loads(fixed(request[\"previous_failure_runtime\"][\"terminal\"]))\n assert prior_terminal[\"job_id\"]==\"1a2a678209f-d253-1868a\" and prior_terminal[\"exit_code\"]==1 and prior_terminal[\"state\"]==\"failed\"\n assert prior_terminal[\"cancelled\"] is False and prior_terminal[\"timed_out\"] is False and prior_terminal[\"output_complete\"] is True and prior_terminal[\"output_durable\"] is True\n for ref in request[\"previous_failure_runtime\"].values():fixed(ref)\n",
+      "before": " for row in request[\"new_runtime_originals\"].values():fixed(row)"
+    },
+    {
+      "after": "  assert original_before[\"files\"]=={n:identity(v[0]) for n,v in all_before.items()}\n  assert original_before[\"physical_modes\"]=={n:v[1] for n,v in all_before.items()}\n  installed_audit_name=\"hia/tests/worker_audit_original.py\"\n  installed_audit=audit_plan[\"source_changes\"][installed_audit_name]\n  for name,value in all_before.items():\n   if name==installed_audit_name:\n    assert observed_before[name][:2]==(bytes.fromhex(installed_audit[\"after_hex\"]),installed_audit[\"physical_mode\"])\n   else:\n    assert observed_before[name][:2]==value and json.loads(json.dumps(observed_before[name][2]))==original_before[\"frames\"][name]\n  assert observed_before[installed_audit_name][:2]!=(all_before[installed_audit_name][0],all_before[installed_audit_name][1])",
+      "before": "  assert all(observed_before[name][:2]==value for name,value in all_before.items())"
+    },
+    {
+      "after": " result.update(previous_completed_source=request[\"previous_completed_source\"],failed_native=request[\"failed_native\"],native_metadata_restoration=request[\"native_metadata_restoration\"],audit_repair_plan=request[\"audit_repair_plan\"],native_runtime_originals=audit_diagnosis[\"original_runtime_api\"],source_and_repair_runtime_originals=request[\"new_runtime_originals\"])\n result.update(previous_failed_audit_continuation=request[\"previous_failed_audit_continuation\"],previous_failed_source_before=request[\"previous_failed_source_before\"],previous_failure_runtime=request[\"previous_failure_runtime\"],retained_applied_source_repairs=0)",
+      "before": " result.update(previous_completed_source=request[\"previous_completed_source\"],failed_native=request[\"failed_native\"],native_metadata_restoration=request[\"native_metadata_restoration\"],audit_repair_plan=request[\"audit_repair_plan\"],native_runtime_originals=audit_diagnosis[\"original_runtime_api\"],source_and_repair_runtime_originals=request[\"new_runtime_originals\"])"
+    },
+    {
+      "after": "  source_at_resume=m.save(out/\"source-at-resume.json\",{\"files\":{n:identity(v[0]) for n,v in observed_before.items()},\"physical_modes\":{n:v[1] for n,v in observed_before.items()},\"frames\":{n:v[2] for n,v in observed_before.items()},\"worktree\":str(ROOT)})\n  source_before_ref=request[\"previous_failed_source_before\"]",
+      "before": "  source_before_ref=m.save(out/\"source-before-repair.json\",{\"files\":{n:identity(v[0]) for n,v in observed_before.items()},\"physical_modes\":{n:v[1] for n,v in observed_before.items()},\"frames\":{n:v[2] for n,v in observed_before.items()},\"worktree\":str(ROOT)})"
+    },
+    {
+      "after": "\"status\":\"EXACT_PREVIOUSLY_APPLIED_SOURCE_REPAIR_RECONCILED\"",
+      "before": "\"status\":\"EXACT_ONE_SOURCE_REPAIR_PREPARED\""
+    },
+    {
+      "after": "\"dependency_occurrences\":dependency_occurrences,\"source_at_resume\":source_at_resume,\"retained_actual_source_write\":request[\"previous_failed_audit_continuation\"],\"original_failure\":request[\"original_failure\"]",
+      "before": "\"dependency_occurrences\":dependency_occurrences,\"original_failure\":request[\"original_failure\"]"
+    },
+    {
+      "after": "   path=ROOT/name;assert m.read(path)==observed_before[name] and observed_before[name][:2]==(new,mode)\n   result[\"retained_applied_source_repairs\"]+=1",
+      "before": "   path=ROOT/name;assert m.read(path)==observed_before[name]\n   temporary=path.with_name(path.name+\".joint17-audit-shell-repair\")\n   m.write(temporary,new,mode);assert m.read(path)==observed_before[name];os.replace(temporary,path)\n   result[\"actual_source_files_repaired\"]+=1\n   dfd=os.open(path.parent,os.O_RDONLY|os.O_DIRECTORY)\n   try:os.fsync(dfd)\n   finally:os.close(dfd)\n   assert m.read(path)[:2]==(new,mode)"
+    },
+    {
+      "after": "  assert result[\"actual_source_files_repaired\"]==0 and result[\"retained_applied_source_repairs\"]==1",
+      "before": "  assert result[\"actual_source_files_repaired\"]==1"
+    },
+    {
+      "after": "\"changed_paths\":[],\"source_files_written\":0,\"retained_actual_source_write_paths\":sorted(replacements),\"retained_actual_source_write\":request[\"previous_failed_audit_continuation\"],\"source_at_resume\":source_at_resume,",
+      "before": "\"changed_paths\":sorted(replacements),\"source_files_written\":1,"
+    },
+    {
+      "after": "\"audit_source_repair_plan\":request[\"audit_repair_plan\"],\"previous_failed_audit_continuation\":request[\"previous_failed_audit_continuation\"],\"source_at_resume\":source_at_resume,\"actual_source_writes_in_this_continuation\":0,\"retained_exact_source_writes_from_failed_attempt\":1}",
+      "before": "\"audit_source_repair_plan\":request[\"audit_repair_plan\"]}"
+    },
+    {
+      "after": "[\"/usr/bin/env\",\"HIA_TOOLCHAIN_ROOT=/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta\",\"HIA_NATIVE_COMPILER=/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf\",\"HIA_NATIVE_COMPILER_SHA256=87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54\",\"/usr/bin/python3.12\",\"-B\",\"-c\",\"import json; from pathlib import Path; from hia.platform.worker_decisions",
+      "before": "[\"/usr/bin/python3.12\",\"-B\",\"-c\",\"import json; from pathlib import Path; from hia.platform.worker_decisions"
+    },
+    {
+      "after": "assert static_build.ROOT==root; static_build.pinned_toolchain(); binding=worker_audit_original.original_audit_binding(root);",
+      "before": "assert static_build.ROOT==root; binding=worker_audit_original.original_audit_binding(root);"
+    },
+    {
+      "after": "\"prior_repository_scope\":\"Ten protected predecessor repositories; the already installed exact audit source is verified without any new source writes\"",
+      "before": "\"prior_repository_scope\":\"Ten protected predecessor repositories; the current Joint17 worktree receives only the reviewed audit-shell reader repair\""
+    }
+  ],
+  "complete_inverse_verified": true,
+  "original": {
+    "identity": {
+      "bytes": 26374,
+      "sha256": "5710a4b0a730fdc9ced807df18ab8e7bee1078219764f5fd6eee5640927e49cd"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continue-source-after-audit-lib-refusal-r1.py"
+  }
+}

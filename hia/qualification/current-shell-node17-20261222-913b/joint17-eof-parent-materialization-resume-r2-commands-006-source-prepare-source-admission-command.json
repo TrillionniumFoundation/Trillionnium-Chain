@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-B",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/bound-controls/prepare_phase.py",
+    "admit-source",
+    "--inputs",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/source-admission-inputs.json",
+    "--inputs-sha256",
+    "f4f9da8dbcd0ba4281d9e86a699eb5b99019b48a1afa07a9107c565ea3cdc2e2",
+    "--output",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/source-admission"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/home/qian-qi",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "finished_monotonic_ns": 3438562563833895,
+  "launch_error": null,
+  "name": "source-prepare-source-admission",
+  "started_monotonic_ns": 3438552853234656,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/commands/006-source-prepare-source-admission/stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 275,
+      "sha256": "ad389ad496a35b350509db4ba8e70e8e73b72016b52a6e7a95d67445fdd07222"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/commands/006-source-prepare-source-admission/stdout.raw"
+  },
+  "timed_out": false,
+  "timeout_seconds": 180
+}

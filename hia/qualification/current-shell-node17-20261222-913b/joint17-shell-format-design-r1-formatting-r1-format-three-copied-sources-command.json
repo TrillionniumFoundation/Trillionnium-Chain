@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+    "--edition",
+    "2021",
+    "--config",
+    "skip_children=true",
+    "/home/qian-qi/chain-hia-913b-joint17-shell-format-design-r1/candidate-r1/hia/tests/rust_worker_shell_program_boundary.rs",
+    "/home/qian-qi/chain-hia-913b-joint17-shell-format-design-r1/candidate-r1/hia/tests/rust_worker_shell_program_native.rs",
+    "/home/qian-qi/chain-hia-913b-joint17-shell-format-design-r1/candidate-r1/hia/tests/worker_shell_program_selected.rs"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-shell-node-owner-lock-joint-integration-design-r1/candidate-r2",
+  "environment": {
+    "HOME": "/home/qian-qi",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin"
+  },
+  "finished_monotonic_ns": 3396523817694220,
+  "launch_error": null,
+  "returncode": 0,
+  "started_monotonic_ns": 3396523796384301,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-shell-format-design-r1/formatting-r1/format-three-copied-sources.stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-shell-format-design-r1/formatting-r1/format-three-copied-sources.stdout.raw"
+  },
+  "timed_out": false,
+  "timeout_seconds": 180
+}

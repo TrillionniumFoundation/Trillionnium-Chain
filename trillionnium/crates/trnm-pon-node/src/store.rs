@@ -621,6 +621,31 @@ fn initialization_inode(previous: (u64, u64), current: (u64, u64), ordinary: boo
     ensure(previous == current, "NAMESPACE_CHANGED")
 }
 
+fn initialization_owner(lock: &Path, existing_owner_only: bool, ordinary: bool) -> Result<File> {
+    #[cfg(feature = "hia-node-init-io-native")]
+    if ordinary {
+        use trnm_sqlite_io_boundary::node_owner_lock::{acquire, OwnerLockError};
+        return acquire(lock).map_err(|error| match error {
+            OwnerLockError::Io(error) => error.into(),
+            OwnerLockError::Busy => Error::from("WRITER_BUSY"),
+        });
+    }
+    #[cfg(not(feature = "hia-node-init-io-native"))]
+    let _ = ordinary;
+    let owner = OpenOptions::new()
+        .create(!existing_owner_only)
+        .truncate(false)
+        .read(true)
+        .write(true)
+        .mode(0o600)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
+        .open(lock)?;
+    owner
+        .try_lock_exclusive()
+        .map_err(|_| Error::from("WRITER_BUSY"))?;
+    Ok(owner)
+}
+
 #[cfg(not(feature = "hia-node-init-io-native"))]
 fn initialization_plain(path: &Path, _ordinary: bool) -> Result<()> {
     plain(path)
@@ -633,11 +658,11 @@ fn initialization_plain(path: &Path, ordinary: bool) -> Result<()> {
     use trnm_sqlite_io_boundary::node_init_path_validation::{
         classify, PathObservation, PathVerdict,
     };
-    let observed = fs::symlink_metadata(path);
+    let observed = trnm_sqlite_io_boundary::node_path_metadata_statx::observe(path);
     let facts = match &observed {
         Ok(metadata) => PathObservation::Metadata {
             regular: metadata.is_file(),
-            symlink: metadata.file_type().is_symlink(),
+            symlink: metadata.is_symlink(),
             links: metadata.nlink(),
         },
         Err(error) => PathObservation::IoError {
@@ -706,12 +731,9 @@ fn bounded_initialization_marker_file_native(
 fn validate_initialization_marker(path: &Path, expected: &[u8]) -> Result<()> {
     use trnm_sqlite_io_boundary::node_init_marker_validation::{self, MarkerVerdict};
 
-    // Preserve the original open flags and descriptor metadata observation.
-    let mut file = OpenOptions::new()
-        .read(true)
-        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC)
-        .open(path)?;
-    let metadata = file.metadata()?;
+    // Preserve marker-open ownership and observe the same descriptor through HIA.
+    let mut file = trnm_sqlite_io_boundary::node_marker_open::open(path)?;
+    let metadata = trnm_sqlite_io_boundary::node_marker_metadata_statx::observe(&file)?;
     let result = node_init_marker_validation::prepare(
         &mut file,
         metadata.mode(),
@@ -2180,17 +2202,8 @@ impl Node {
         ] {
             initialization_plain(p, ordinary_initialization_precheck)?;
         }
-        let owner = OpenOptions::new()
-            .create(!existing_owner_only)
-            .truncate(false)
-            .read(true)
-            .write(true)
-            .mode(0o600)
-            .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
-            .open(&lock)?;
-        owner
-            .try_lock_exclusive()
-            .map_err(|_| Error::from("WRITER_BUSY"))?;
+        let owner =
+            initialization_owner(&lock, existing_owner_only, ordinary_initialization_precheck)?;
         if existing_owner_only {
             existing_owner_boundary(&directory, (metadata.dev(), metadata.ino()), &owner)?;
             let current = fs::symlink_metadata(&dbpath)?;

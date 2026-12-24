@@ -447,6 +447,10 @@ def entry_role_controls(output, native_directory, clock_directory):
     changed, change = corrupt_complete_text(images["ordinary"], query_offsets_symbol, baselines["ordinary"])
     refuse("ordinary-complete-query-offsets-text-drift", "ordinary", changed, change, True,
            "ordinary", "Worker consumer changed the complete native decision text")
+    shell_program_symbol = "trnm_worker_shell_program_hia_v1"
+    changed, change = corrupt_complete_text(images["ordinary"], shell_program_symbol, baselines["ordinary"])
+    refuse("ordinary-complete-shell-program-text-drift", "ordinary", changed, change, True,
+           "ordinary", "Worker consumer changed the complete native decision text")
     changed, change = corrupt_complete_text(images["unit-test"], native.TEST_ONLY_POLICY, retained)
     refuse("optional-retained-policy-text-drift", "unit-test", changed, change, True, "ordinary",
            "Worker consumer changed the complete native decision text")
@@ -473,17 +477,17 @@ def entry_role_controls(output, native_directory, clock_directory):
     refuse("ordinary-executable-mapping-drift", "ordinary", changed, change, True, "ordinary",
            "Native decision text differs from the actual executable segment mapping")
     for symbol in (native.TEST_ONLY_POLICY, llm_symbol, selection_symbol, display_symbol,
-                   *index_symbols, *jsonl_symbols, provenance_symbol, *query_symbols, validation_symbol, lookup_symbol, query_offsets_symbol):
+                   *index_symbols, *jsonl_symbols, provenance_symbol, *query_symbols, validation_symbol, lookup_symbol, query_offsets_symbol, shell_program_symbol):
         changed, change = inject_default_name(images["default"], symbol)
         refuse("default-forbids-" + symbol, "default", changed, change, False, "ordinary",
                "Default Worker contains a selected decision or clock owner")
     refuse("unknown-artifact-role", "ordinary", images["ordinary"], None, True, "unknown",
            "Unknown Worker artifact role")
-    require(len(observations) == len(native.required_symbols("ordinary")) + 40,
+    require(len(observations) == len(native.required_symbols("ordinary")) + 42,
             "Entry-role refusal roster differs")
     after = {name: file_identity(path) for name, path in paths.items()}
     require(before == after, "Actual Worker artifacts changed during entry-role controls")
-    result = {"schema": "trnm.worker-decisions-entry-roles.v11", "status": "PASS",
+    result = {"schema": "trnm.worker-decisions-entry-roles.v12", "status": "PASS",
               "baselines": baselines, "refusals": observations, "inputs_unchanged": True,
               "mutated_images_executed": False}
     save(output / "entry-role-controls.json", result)

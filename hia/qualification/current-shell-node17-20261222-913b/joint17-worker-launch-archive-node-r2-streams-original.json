@@ -1,0 +1,20 @@
+{
+  "audit_recorded": true,
+  "job_id": "1a2a6d019ce-d253-191d9",
+  "stderr": {
+    "bytes_hex": "",
+    "eof": true,
+    "next_offset": 0,
+    "offset": 0,
+    "size": 0,
+    "text": ""
+  },
+  "stdout": {
+    "bytes_hex": "7b2262617365223a202234653664653435636465363362653564663236363338383638336332343730643034366562356264222c20227068617365223a20226e6f6465222c2022737461747573223a202250415353227d0a",
+    "eof": true,
+    "next_offset": 88,
+    "offset": 0,
+    "size": 88,
+    "text": "{\"base\": \"4e6de45cde63be5df266388683c2470d046eb5bd\", \"phase\": \"node\", \"status\": \"PASS\"}\n"
+  }
+}

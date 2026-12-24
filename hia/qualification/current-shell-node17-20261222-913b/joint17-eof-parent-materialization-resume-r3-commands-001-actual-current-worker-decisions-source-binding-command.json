@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-B",
+    "-c",
+    "import json; from pathlib import Path; from hia.platform.worker_decisions import static_build; from hia.tests import worker_audit_original; root=Path.cwd(); assert static_build.ROOT==root; binding=worker_audit_original.original_audit_binding(root); assert binding[\"shell_program_lib_projection\"][\"complete_source_inverse_verified\"] is True; print(json.dumps({\"audit_binding\":binding,\"sources\":static_build.source_map(),\"native_or_product_executed\":False},sort_keys=True))"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/home/qian-qi",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 1,
+  "finished_monotonic_ns": 3439348905532533,
+  "launch_error": null,
+  "name": "actual-current-worker-decisions-source-binding",
+  "started_monotonic_ns": 3439348522255770,
+  "stderr": {
+    "identity": {
+      "bytes": 527,
+      "sha256": "350246df2f20fe95c05d0bca3103d5aa5b53ae7434d188ca1feb995892fc6c41"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r3/commands/001-actual-current-worker-decisions-source-binding/stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r3/commands/001-actual-current-worker-decisions-source-binding/stdout.raw"
+  },
+  "timed_out": false,
+  "timeout_seconds": 180
+}

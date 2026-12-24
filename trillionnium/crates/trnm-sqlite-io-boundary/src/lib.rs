@@ -29,6 +29,14 @@ pub mod node_init_marker_validation;
 pub mod node_init_path_validation;
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
 pub mod node_init_schema_validation;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_marker_metadata_statx;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_marker_open;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_owner_lock;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_path_metadata_statx;
 
 mod ledger;
 #[cfg(target_os = "linux")]

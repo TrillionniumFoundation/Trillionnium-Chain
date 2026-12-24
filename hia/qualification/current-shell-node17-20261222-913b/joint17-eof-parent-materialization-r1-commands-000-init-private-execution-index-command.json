@@ -1,0 +1,46 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "--no-optional-locks",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "maintenance.auto=false",
+    "init",
+    "--initial-branch=feature/chain-hia-joint17-20261222-913b",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1"
+  ],
+  "cwd": "/home/qian-qi",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/home/qian-qi",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "finished_monotonic_ns": 3437073270656118,
+  "launch_error": null,
+  "name": "init-private-execution-index",
+  "started_monotonic_ns": 3437072950931732,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1/commands/000-init-private-execution-index/stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 103,
+      "sha256": "9e20be525d686399a97f693c4dd8ab9ebf0dfaada3c6869c765abc2d37e563a5"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1/commands/000-init-private-execution-index/stdout.raw"
+  },
+  "timed_out": false,
+  "timeout_seconds": 180
+}

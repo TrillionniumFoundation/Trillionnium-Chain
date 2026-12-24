@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import json,os,time\nfrom pathlib import Path\nbase=Path(\"/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1\");paths={\"source\":base,\"git\":base/\".git\",\"target_default\":Path(\"/home/qian-qi/chain-hia-913b-joint17-eof-parent-node-qualification-r1/targets/default\"),\"target_selected\":Path(\"/home/qian-qi/chain-hia-913b-joint17-eof-parent-node-qualification-r1/targets/selected\"),\"shared_memory\":Path(\"/dev/shm\")};mounts=[]\nfor line in Path(\"/proc/self/mountinfo\").read_text().splitlines():\n a,b=line.split(\" - \",1);f=a.split();v=b.split();mounts.append({\"mountpoint\":f[4],\"major_minor\":f[2],\"fstype\":v[0],\"device\":v[1] if v[1].startswith(\"/dev/\") or v[1]==\"tmpfs\" else \"[other]\",\"options\":f[5]})\nrows={}\nfor key,p in paths.items():\n st=p.stat();v=os.statvfs(p);matches=[m for m in mounts if str(p)==m[\"mountpoint\"] or str(p).startswith(m[\"mountpoint\"].rstrip(\"/\")+\"/\")];m=max(matches,key=lambda m:len(m[\"mountpoint\"]));rows[key]={\"path\":str(p),\"st_dev\":st.st_dev,\"total_bytes\":v.f_blocks*v.f_frsize,\"available_bytes\":v.f_bavail*v.f_frsize,\"mount\":m}\nprocess=[]\nfor p in Path(\"/proc\").iterdir():\n if not p.name.isdigit():continue\n try:\n  s=(p/\"stat\").read_text();n=s.rfind(\")\");f=s[n+2:].split();process.append({\"pid\":int(p.name),\"ppid\":int(f[1]),\"state\":f[0],\"comm\":s[s.find(\"(\")+1:n]})\n except (OSError,ValueError,IndexError):pass\nids={1678174}\nwhile True:\n n=ids|{r[\"pid\"] for r in process if r[\"ppid\"] in ids}\n if n==ids:break\n ids=n\nchildren=[]\nfor row in process:\n if row[\"pid\"] not in ids:continue\n p=Path(\"/proc\")/str(row[\"pid\"])\n try:\n  row[\"wchan\"]=(p/\"wchan\").read_text().strip();row[\"cwd\"]=os.readlink(p/\"cwd\")\n  if row[\"comm\"]==\"git\":row[\"argv\"]=[x.decode(errors=\"replace\") for x in (p/\"cmdline\").read_bytes().split(b\"\\0\") if x]\n except OSError:pass\n children.append(row)\nprint(json.dumps({\"observation_only\":True,\"observed_unix_ns\":time.time_ns(),\"filesystems\":rows,\"node_children\":children,\"memory_available\":[x for x in Path(\"/proc/meminfo\").read_text().splitlines() if x.startswith((\"MemAvailable:\",\"Shmem:\"))],\"io_pressure\":Path(\"/proc/pressure/io\").read_text()},sort_keys=True))\n"
+    ],
+    "created_unix_ms": 1798094382910,
+    "cwd": "/home/qian-qi",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a6c6e73e-d253-1909f",
+    "idempotency_key": "chain-913b-joint17-node-r1-final-git-mount-observation-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a6c6e73e-d253-1909f",
+    "request_digest": "d21f20ef696d2321b875bd7d3a35f5a7f102d18b988a6f4319fb4f927f7219aa",
+    "request_fingerprint": 15140856684880929569,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a6c6e73e-d253-1909f"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a6c6e73e-d253-1909f"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -76,6 +76,8 @@ ENTRIES = (
      "trnm_worker_audit_query_offsets_hia_v1"),
     ("audit_path_format", "hia/src/worker_agent/audit_path_format.hepta",
      "trnm_worker_audit_path_format_hia_v1"),
+    ("shell_program", "hia/src/worker_agent/shell_program.hepta",
+     "trnm_worker_shell_program_hia_v1"),
 )
 TEST_ONLY_POLICY = "trnm_worker_adapter_retry_policy_hia_v1"
 ARTIFACT_ROLES = ("ordinary", "unit-test")
@@ -117,6 +119,18 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_lookup.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_query_offsets.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_path_format.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/shell_program.rs",
+    "trillionnium/crates/trnm-worker-agent/src/tests.rs",
+    "hia/src/worker_agent/shell_program.md",
+    "hia/platform/worker_shell_program_v1/source_inverse.json",
+    "hia/tests/worker_shell_program_original.py",
+    "hia/tests/worker_shell_program_selected.rs",
+    "hia/tests/rust_worker_shell_program_native.rs",
+    "hia/tests/rust_worker_shell_program_boundary.rs",
+    "hia/tests/worker_retry_main_original.py",
+    "hia/tests/worker_retry_main_original_before_shell_v1.py",
+    "hia/tests/worker_shell_program_integrated_original.py",
+    "hia/platform/worker_shell_program_v1/integration_source_inverse.json",
 )
 
 
@@ -143,6 +157,7 @@ def source_map():
     require(binding["input"] == {"path": journal_reference.JOURNAL_PATH, **journal_reference.CANDIDATE}
             and binding["projection_applied"] is True
             and binding["ordinary_consumer_code_modified"] is True
+            and binding["functional_equivalence_claim"] is False
             and binding["complete_new_to_previous_to_original_source_inverses"] is True,
             "Current decisions publication requires the exact task identity lock repair revision")
     paths = {ROOT / name for name in CALLERS}

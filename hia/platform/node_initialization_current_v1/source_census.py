@@ -16,6 +16,8 @@ BOUNDARY = "trillionnium/crates/trnm-sqlite-io-boundary"
 PREFIX = "hia/platform/node_initialization_current_v1/"
 PLATFORMS = (
     PREFIX.rstrip("/"), "hia/platform/node_init_schema_validation_v1",
+    "hia/platform/node_marker_metadata_statx_v1", "hia/platform/node_marker_open_v1",
+    "hia/platform/node_path_metadata_statx_v1", "hia/platform/node_owner_lock_v1",
     "hia/platform/node_directory_sync_v1", "hia/platform/node_init_guard_validation_v1",
     "hia/platform/node_init_path_validation_v1",
     "hia/platform/node_init_marker_validation_v1",

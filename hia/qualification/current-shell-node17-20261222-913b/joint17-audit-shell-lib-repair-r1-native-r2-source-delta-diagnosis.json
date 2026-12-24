@@ -1,0 +1,73 @@
+{
+  "assembly_result": {
+    "identity": {
+      "bytes": 116367,
+      "sha256": "4385035c7023c7895576b03d2af8a42f7e50127dda096dda5fb84ce25fbd9b0c"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/assembly-result.json"
+  },
+  "fresh_source": {
+    "identity": {
+      "bytes": 52986,
+      "sha256": "68ca762b7a21c44e160e4e48fa641fb6fd948874b9f2bfe284003e5761cff634"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-native-r2/decisions/worker_decisions_source.json"
+  },
+  "native_failure": {
+    "identity": {
+      "bytes": 29839,
+      "sha256": "5713b5ebf0576e4f8fb5a6120dc9cbb685cead3a3bbd0e222b22bab9d6b790ea"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-native-r2/result.json"
+  },
+  "prior_source": {
+    "bytes": 50134,
+    "sha256": "cdfc9ad525be1ffe26844a054e336ea1539934f9deeabf75ef4559d51a150a71"
+  },
+  "schema": "trnm.joint17.native-producer-source-delta-observation.v1",
+  "source_added": [
+    "hia/platform/worker_shell_program_v1/integration_source_inverse.json",
+    "hia/platform/worker_shell_program_v1/source_inverse.json",
+    "hia/src/worker_agent/shell_program.hepta",
+    "hia/src/worker_agent/shell_program.md",
+    "hia/tests/rust_worker_shell_program_boundary.rs",
+    "hia/tests/rust_worker_shell_program_native.rs",
+    "hia/tests/worker_retry_main_original.py",
+    "hia/tests/worker_retry_main_original_before_shell_v1.py",
+    "hia/tests/worker_shell_program_integrated_original.py",
+    "hia/tests/worker_shell_program_original.py",
+    "hia/tests/worker_shell_program_selected.rs",
+    "trillionnium/crates/trnm-worker-agent/src/tests.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/shell_program.rs"
+  ],
+  "source_changed": [
+    "hia/platform/worker_decisions/static_build.py",
+    "hia/tests/worker_audit_original.py",
+    "trillionnium/crates/trnm-worker-agent/src/main.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs"
+  ],
+  "source_manifest_before": {
+    "identity": {
+      "bytes": 2653276,
+      "sha256": "517c7771e18e32788f1c517bc6566e81d4f25f768afefc91f1727c854324fcdc"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/materialized-source-manifest/source-manifest.json"
+  },
+  "source_written": false,
+  "status": "READ_ONLY_EXACT_DELTA_OBSERVED",
+  "unadmitted": {
+    "trillionnium/crates/trnm-worker-agent/src/tests.rs": {
+      "after": {
+        "bytes": 215688,
+        "sha256": "aef3b81062ae91a50353b145fe9db0f7954e0f69b0332999ab67a4719940ecb8"
+      },
+      "before": null,
+      "exists_in_assembly": false,
+      "initial_admitted": {
+        "bytes": 215688,
+        "sha256": "aef3b81062ae91a50353b145fe9db0f7954e0f69b0332999ab67a4719940ecb8"
+      },
+      "physical_mode": 420
+    }
+  }
+}

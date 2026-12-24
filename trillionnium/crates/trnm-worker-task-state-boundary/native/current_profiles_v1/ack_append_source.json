@@ -401,8 +401,8 @@
       "sha256": "621e9e540e72f9b7a62abfc46af5ccc974d68579f2fc9de0959c62a8f629fba4"
     },
     "hia/platform/worker_clock/static_build.py": {
-      "bytes": 18009,
-      "sha256": "58cb1952836c8a331e5efbff551b13f133fb0a24bea1477445929fb067f186f8"
+      "bytes": 18435,
+      "sha256": "d89764711f8b3a9253474d573d378f47be271c437bdfd693ef914c73a65d5df8"
     },
     "hia/platform/worker_clock/worker_clock.h": {
       "bytes": 977,
@@ -776,6 +776,10 @@
       "bytes": 20260,
       "sha256": "dd94143e263e353ccff611d4325bea2ba3adb7df3cbd5ae49cbaba1372a038b6"
     },
+    "hia/platform/worker_profiles_current_v1/install_current_parent_v2.py": {
+      "bytes": 15177,
+      "sha256": "a80b2ac028a6c8a488e33ed9609392513e9456140bfda9e6253edbba2a4206cf"
+    },
     "hia/platform/worker_profiles_current_v1/install_publication.py": {
       "bytes": 2142,
       "sha256": "013297eec90a194e5f92709fbf1e1664727f4d8ed0297440a0298175196c29fa"
@@ -783,6 +787,10 @@
     "hia/platform/worker_profiles_current_v1/log_append.py": {
       "bytes": 23769,
       "sha256": "c6d898b306a891e5f420df7dbb0160f085ea27f83ecd4a651810467bd248dc8d"
+    },
+    "hia/platform/worker_profiles_current_v1/parent_current_v2.py": {
+      "bytes": 15511,
+      "sha256": "4712c53618b0d98a6b3c7ba6030d000683a7a7a1defae96abe71994c13a23bbe"
     },
     "hia/platform/worker_profiles_current_v1/parent_remote_v16.py": {
       "bytes": 13556,
@@ -793,12 +801,16 @@
       "sha256": "f10d8fa6c42ae6abb1ce5061b27b618e6de0ac14b48e0debe8fc8051cc8aef40"
     },
     "hia/platform/worker_profiles_current_v1/qualification_common.py": {
-      "bytes": 25355,
-      "sha256": "906096aa0416642f713d0e18d9d5a7f8772fa79cb1febe716b6282679f8be439"
+      "bytes": 24836,
+      "sha256": "fbcd236f88952627852dd247e2fcfc60790ff5793b2a3814e4b026e9dbbe8a06"
     },
     "hia/platform/worker_profiles_current_v1/qualify.py": {
       "bytes": 11739,
       "sha256": "92430086e0a04b647a7416591e2f000554c44754a6d31bb20ddc67f1584156d5"
+    },
+    "hia/platform/worker_profiles_current_v1/qualify_current_parent_v2.py": {
+      "bytes": 12843,
+      "sha256": "9e50592275d75ec6a4ab6094e91a8a68d3b64f4448226a261712913cf5cc10c0"
     },
     "hia/platform/worker_profiles_current_v1/qualify_remote_v16.py": {
       "bytes": 12759,
@@ -807,6 +819,10 @@
     "hia/platform/worker_profiles_current_v1/qualify_remote_v16_journal_v3.py": {
       "bytes": 12770,
       "sha256": "297b84435fc9fe190a375681452d9d70a8a25aaf4106d019d9e8df5661c42a32"
+    },
+    "hia/platform/worker_profiles_current_v1/qualify_shell_program.py": {
+      "bytes": 12868,
+      "sha256": "a315d4b3afbdc5f55981272bb147aa9937ef35d61f240152d3167cf12ea0b969"
     },
     "hia/platform/worker_profiles_current_v1/task_lock.py": {
       "bytes": 13047,
@@ -957,8 +973,8 @@
       "sha256": "e7aa9f635fa4d339baa44f097508dfc7c0349d81e4eff5cb7b01bf60e17850eb"
     },
     "hia/tests/worker_retry_main_original.py": {
-      "bytes": 13790,
-      "sha256": "ae78cbe709f200f4952b31b56310165ce34764f59f3e1b3419087bcbcb618e10"
+      "bytes": 15022,
+      "sha256": "bff55375f62a43982f37082f670dc1872a1809fcd32f3677c78137a1690eaf37"
     },
     "hia/toolchain.lock.json": {
       "bytes": 221,
@@ -1117,8 +1133,8 @@
       "sha256": "ca9b62f1478219a4a9c3ec0dc88a604de05f8bd8dc7f415acd19893925ff2b17"
     },
     "trillionnium/crates/trnm-worker-agent/src/main.rs": {
-      "bytes": 78851,
-      "sha256": "047fa77a03660bd33310ccff706a49ded4ad7c66d30d98cd620cecd0e538f27c"
+      "bytes": 79398,
+      "sha256": "cce2969cfe4a149b706e551f57a740dd553b442aa6dfe4b5688a746596ebe990"
     },
     "trillionnium/crates/trnm-worker-agent/src/tests_numeric_config.rs": {
       "bytes": 4989,

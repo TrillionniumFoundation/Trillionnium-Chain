@@ -1,0 +1,38 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import hashlib,json,os,stat,sys\nfrom pathlib import Path\ndef ident(b):return {\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()}\ndef read(p):\n p=Path(p);s=p.lstat();assert p.is_absolute() and p.resolve(strict=True)==p and stat.S_ISREG(s.st_mode) and s.st_nlink==1;b=p.read_bytes();t=p.stat();assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns);return b\ndef ref(p):return {\"path\":str(p),\"identity\":ident(read(p))}\ndef fixed(r):\n b=read(r[\"path\"]);assert ident(b)==r[\"identity\"];return b\ndef write(p,b):\n with p.open(\"xb\") as f:f.write(b);f.flush();os.fsync(f.fileno())\n p.chmod(0o600);assert read(p)==b;return ref(p)\np=Path(sys.argv[1]);raw=read(p);assert ident(raw)[\"sha256\"]==sys.argv[2];c=json.loads(raw)\nassert c[\"schema\"]==\"trnm.joint17.worker-launch-originals-input.v1\" and c[\"research_targets\"]==[]\nn=json.loads(fixed(c[\"node_result\"]));prep=json.loads(fixed(c[\"worker_preparation\"]));req=json.loads(fixed(c[\"worker_serial_request\"]));nl=json.loads(fixed(c[\"node_launch\"]))\nassert n[\"status\"]==\"PASS\" and n[\"phase\"]==\"node\" and n[\"exit_code\"]==0 and n[\"repository_interval_unchanged\"] is True and n[\"full_source_union_interval_unchanged\"] is True\nassert prep[\"status\"]==\"READY\" and prep[\"phase\"]==\"worker\" and prep[\"serial_request\"]==c[\"worker_serial_request\"] and prep[\"previous_execution\"]==c[\"node_result\"]==req[\"previous_execution\"]\noriginals=c[\"originals\"];nt=json.loads(originals[\"node-r2-terminal-original.json\"]);wl=json.loads(originals[\"worker-launch-original.json\"]);pt=json.loads(originals[\"worker-preparation-terminal-original.json\"])\nassert nt[\"state\"]==pt[\"state\"]==\"succeeded\" and nt[\"exit_code\"]==pt[\"exit_code\"]==0\nfor t in (nt,pt):\n assert t[\"output_complete\"] is True and t[\"output_durable\"] is True and t[\"cancelled\"] is False and t[\"timed_out\"] is False and t[\"automatic_retry\"] is False\nassert nt[\"job_id\"]==nl[\"job\"][\"id\"]==\"1a2a6d019ce-d253-191d9\" and wl[\"job\"][\"id\"]==\"1a2a705a2dc-d253-1995e\" and wl[\"reused\"] is False and wl[\"local_record_pending\"] is False\nassert wl[\"job\"][\"args\"]==prep[\"serial_phase_command\"][1:] and wl[\"job\"][\"cwd\"]==n[\"worktree\"] and wl[\"job\"][\"executable\"]==\"/usr/bin/python3.12\"\nfor name,text in originals.items():\n assert Path(name).name==name and name.endswith(\".json\") and isinstance(text,str);json.loads(text)\nout=p.parent/\"worker-launch-runtime-originals-r1\";assert not out.exists() and not out.is_symlink();out.mkdir(mode=0o700)\nrows={name:write(out/name,text.encode()) for name,text in originals.items()}\nr={\"schema\":\"trnm.joint17.worker-launch-originals.v1\",\"status\":\"NODE_PASSED_WORKER_LAUNCHED_NOT_QUALIFIED\",\"input\":ref(p),\"node_result\":c[\"node_result\"],\"worker_preparation\":c[\"worker_preparation\"],\"worker_serial_request\":c[\"worker_serial_request\"],\"originals\":rows,\"node_job_id\":nt[\"job_id\"],\"worker_job_id\":wl[\"job\"][\"id\"],\"original_api_text_reserialized\":False,\"source_written\":False,\"worker_qualified\":False,\"research_targets\":[]}\nrr=write(out/\"result.json\",(json.dumps(r,sort_keys=True,indent=2)+\"\\n\").encode());assert read(p)==raw\nprint(json.dumps({\"result\":rr,\"originals\":rows,\"status\":r[\"status\"]},sort_keys=True))\n",
+      "/data/chain-hia-913b-joint17-data-product-controls-r1/worker-launch-runtime-inputs-r1.json",
+      "93a39e8dd624448ed89dc97c33395363003b1c126da43bb92644239640e086ec"
+    ],
+    "created_unix_ms": 1798098567329,
+    "cwd": "/home/qian-qi",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a706c0a1-d253-19992",
+    "idempotency_key": "chain-913b-joint17-worker-launch-originals-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a706c0a1-d253-19992",
+    "request_digest": "e62877f8a658cc4df28a08bb6b308850ebd8bee1e1867ffb438cf0550b277bfd",
+    "request_fingerprint": 16584637537618283597,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a706c0a1-d253-19992"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a706c0a1-d253-19992"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

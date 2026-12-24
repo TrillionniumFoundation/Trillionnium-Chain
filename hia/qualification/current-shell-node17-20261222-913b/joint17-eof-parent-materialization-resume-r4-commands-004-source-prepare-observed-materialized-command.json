@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-B",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/bound-controls/prepare_phase.py",
+    "observed-domain",
+    "--inputs",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/observed-materialized-inputs.json",
+    "--inputs-sha256",
+    "6a4880a77624550cdb74d75677d16cfd30dad1b29e507e377091ad3dfce541c4",
+    "--output",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/observed-materialized"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/home/qian-qi",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "finished_monotonic_ns": 3439685221102768,
+  "launch_error": null,
+  "name": "source-prepare-observed-materialized",
+  "started_monotonic_ns": 3439675053437381,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/commands/004-source-prepare-observed-materialized/stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 289,
+      "sha256": "08fa4ee4ed17f67d03791bdba4b76f2bc6c3b47adcdc24a9fe71892f7f2ba262"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/commands/004-source-prepare-observed-materialized/stdout.raw"
+  },
+  "timed_out": false,
+  "timeout_seconds": 180
+}

@@ -1,6 +1,6 @@
 // Generated from the actual current Selfhost emission; do not edit.
 pub const PUBLICATION_NAMESPACE: &str = "trnm.worker-four-profiles-current.v1";
-pub const MANIFEST_SHA256: &str = "0496a4e259e26bb1171828119aec4f2829e23c22dc5de6f30ede03bfb66e237c";
+pub const MANIFEST_SHA256: &str = "f2fed8e3edc0980eafeee0c9280db31623a9bd782091661e98426b3312b79a86";
 pub const COMPILER_SHA256: &str = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
 pub const TOOLCHAIN_COMMIT: &str = "f33d8da316de8fdf27b504371f1a5310997ff548";
 pub const ARCHIVE_BYTES: usize = 117982;
@@ -31,14 +31,18 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("hia/platform/worker_profiles_current_v1/historical-publication.json", 4724, "29708f11d7d008035ad20ab7700558d1dd15d2c746a5ae19ff85f208221088cd"),
     ("hia/platform/worker_profiles_current_v1/ingress_flush_update.py", 15472, "bb0c117ea9a16f59a5f66f3ad1ae8368a99e673d360362ff6ef91995d2c548de"),
     ("hia/platform/worker_profiles_current_v1/install_current_journal_v3.py", 20260, "dd94143e263e353ccff611d4325bea2ba3adb7df3cbd5ae49cbaba1372a038b6"),
+    ("hia/platform/worker_profiles_current_v1/install_current_parent_v2.py", 15177, "a80b2ac028a6c8a488e33ed9609392513e9456140bfda9e6253edbba2a4206cf"),
     ("hia/platform/worker_profiles_current_v1/install_publication.py", 2142, "013297eec90a194e5f92709fbf1e1664727f4d8ed0297440a0298175196c29fa"),
     ("hia/platform/worker_profiles_current_v1/log_append.py", 23769, "c6d898b306a891e5f420df7dbb0160f085ea27f83ecd4a651810467bd248dc8d"),
+    ("hia/platform/worker_profiles_current_v1/parent_current_v2.py", 15511, "4712c53618b0d98a6b3c7ba6030d000683a7a7a1defae96abe71994c13a23bbe"),
     ("hia/platform/worker_profiles_current_v1/parent_remote_v16.py", 13556, "25191e8d40c581e9f054f9e57e6c49b50f1e638343f2b9a346042bb5e9341d50"),
     ("hia/platform/worker_profiles_current_v1/parent_remote_v16_journal_v3.py", 31797, "f10d8fa6c42ae6abb1ce5061b27b618e6de0ac14b48e0debe8fc8051cc8aef40"),
-    ("hia/platform/worker_profiles_current_v1/qualification_common.py", 25355, "906096aa0416642f713d0e18d9d5a7f8772fa79cb1febe716b6282679f8be439"),
+    ("hia/platform/worker_profiles_current_v1/qualification_common.py", 24836, "fbcd236f88952627852dd247e2fcfc60790ff5793b2a3814e4b026e9dbbe8a06"),
     ("hia/platform/worker_profiles_current_v1/qualify.py", 11739, "92430086e0a04b647a7416591e2f000554c44754a6d31bb20ddc67f1584156d5"),
+    ("hia/platform/worker_profiles_current_v1/qualify_current_parent_v2.py", 12843, "9e50592275d75ec6a4ab6094e91a8a68d3b64f4448226a261712913cf5cc10c0"),
     ("hia/platform/worker_profiles_current_v1/qualify_remote_v16.py", 12759, "b29cfad3cda291f132a3e49be49b895cf6ef45abca40e14981939bf3c4cd3025"),
     ("hia/platform/worker_profiles_current_v1/qualify_remote_v16_journal_v3.py", 12770, "297b84435fc9fe190a375681452d9d70a8a25aaf4106d019d9e8df5661c42a32"),
+    ("hia/platform/worker_profiles_current_v1/qualify_shell_program.py", 12868, "a315d4b3afbdc5f55981272bb147aa9937ef35d61f240152d3167cf12ea0b969"),
     ("hia/platform/worker_profiles_current_v1/task_lock.py", 13047, "2ced7df55a1567e02419796d09ad80029355543319436478b3d77677736fcbc5"),
     ("hia/src/codec/json_primitives.hepta", 8258, "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"),
     ("hia/src/control_plane/core.hepta", 109130, "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"),

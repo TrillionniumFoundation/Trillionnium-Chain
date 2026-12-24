@@ -1,0 +1,58 @@
+{
+  "job_id": "1a2a687ab3f-d253-18885",
+  "original_api_text_reserialized": false,
+  "originals": {
+    "control-preparation-launch-original.json": {
+      "identity": {
+        "bytes": 6979,
+        "sha256": "3ccd48ff212ada4b76b70532deeddae3285af4f602b8a0b7be8168a6dd95ed04"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/native-r3-runtime-originals-r1/control-preparation-launch-original.json"
+    },
+    "control-preparation-streams-original.json": {
+      "identity": {
+        "bytes": 4786,
+        "sha256": "4afd8375d169e57484849700f18337c2e06164bf71ecb7dc02f66941ca3bfeb0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/native-r3-runtime-originals-r1/control-preparation-streams-original.json"
+    },
+    "control-preparation-terminal-original.json": {
+      "identity": {
+        "bytes": 732,
+        "sha256": "1975887d1b8fce712b1709b2057eef259f0b13449c84f660b9f6a4c603608db6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/native-r3-runtime-originals-r1/control-preparation-terminal-original.json"
+    },
+    "launch-original.json": {
+      "identity": {
+        "bytes": 1553,
+        "sha256": "34d77c485787991acfeaf6224d95654653ceb71edddbcbaff8656a67ceab0e40"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/native-r3-runtime-originals-r1/launch-original.json"
+    },
+    "streams-original.json": {
+      "identity": {
+        "bytes": 905,
+        "sha256": "c60c1cc9f7e28c7cc08e200ea996cb23b6f3756cde5a19f539991f9d4171b158"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/native-r3-runtime-originals-r1/streams-original.json"
+    },
+    "terminal-original.json": {
+      "identity": {
+        "bytes": 730,
+        "sha256": "ad0359d2840552c0fbe55481a64f7445348022720546bfeb7392040ae4aaa9e3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/native-r3-runtime-originals-r1/terminal-original.json"
+    }
+  },
+  "qualification_reexecuted": false,
+  "request": {
+    "identity": {
+      "bytes": 803,
+      "sha256": "1682b763b7ee4cef2eb91a8433f97c3b1b6183b83ccb77bcdfb1d10fa61d8f72"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/native-r3-runtime-originals-r1/launch-request.json"
+  },
+  "schema": "trnm.joint17.native-r3-runtime-originals.v1",
+  "status": "ORIGINAL_API_BYTES_PRESERVED"
+}

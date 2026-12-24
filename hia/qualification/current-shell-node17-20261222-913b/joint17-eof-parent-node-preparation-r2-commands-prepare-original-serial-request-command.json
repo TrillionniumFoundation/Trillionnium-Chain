@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-B",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/bound-controls/prepare_phase.py",
+    "phase",
+    "--inputs",
+    "/data/chain-hia-913b-joint17-eof-parent-node-preparation-r2/phase-inputs.json",
+    "--inputs-sha256",
+    "ad5a712234fb60f6aa72bbca608b0db870a917f47a66dbf7256fe1d2217b6255",
+    "--output",
+    "/data/chain-hia-913b-joint17-eof-parent-node-preparation-r2/serial-request"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+  "environment": {
+    "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "HOME": "/home/qian-qi",
+    "LANG": "C",
+    "LANGUAGE": "C",
+    "LC_ALL": "C",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "TMPDIR": "/data/chain-hia-913b-joint17-eof-parent-node-preparation-r2/tmp",
+    "TRNM_HIA_RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+  },
+  "exit_code": 0,
+  "finished_monotonic_ns": 3445032057834344,
+  "started_monotonic_ns": 3445016914966528,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/data/chain-hia-913b-joint17-eof-parent-node-preparation-r2/commands/prepare-original-serial-request/stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 260,
+      "sha256": "06188bf90aaa12ee63d7d0586c5aeff48cf67a5d5c5b841078c6eac80871ddc1"
+    },
+    "path": "/data/chain-hia-913b-joint17-eof-parent-node-preparation-r2/commands/prepare-original-serial-request/stdout.raw"
+  },
+  "timed_out": false
+}

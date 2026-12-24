@@ -1,0 +1,45 @@
+{
+  "argv": [
+    "/usr/bin/env",
+    "HIA_TOOLCHAIN_ROOT=/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "HIA_NATIVE_COMPILER=/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "HIA_NATIVE_COMPILER_SHA256=87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "/usr/bin/python3.12",
+    "-B",
+    "-c",
+    "import json; from pathlib import Path; from hia.platform.worker_decisions import static_build; from hia.tests import worker_audit_original; root=Path.cwd(); assert static_build.ROOT==root; static_build.pinned_toolchain(); binding=worker_audit_original.original_audit_binding(root); assert binding[\"shell_program_lib_projection\"][\"complete_source_inverse_verified\"] is True; print(json.dumps({\"audit_binding\":binding,\"sources\":static_build.source_map(),\"native_or_product_executed\":False},sort_keys=True))"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/home/qian-qi",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "finished_monotonic_ns": 3439636929728415,
+  "launch_error": null,
+  "name": "actual-current-worker-decisions-source-binding",
+  "started_monotonic_ns": 3439610453221135,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/commands/001-actual-current-worker-decisions-source-binding/stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 45102,
+      "sha256": "f79b82bf5d5de79c0c4112c74fdb20647ec01864b2d2963adfe97530619cd337"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/commands/001-actual-current-worker-decisions-source-binding/stdout.raw"
+  },
+  "timed_out": false,
+  "timeout_seconds": 180
+}

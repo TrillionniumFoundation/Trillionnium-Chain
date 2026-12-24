@@ -1,0 +1,288 @@
+{
+  "actual_parent": {
+    "commit": "4e6de45cde63be5df266388683c2470d046eb5bd",
+    "qualified_capture": {
+      "identity": {
+        "bytes": 2509028,
+        "sha256": "a7d89ab9f46c01999fb2ed425b7d025144c00353a156c5c6ef1c7adf2bcc20b1"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-capture-r7-eof-r1/result.json"
+    },
+    "root_remote_ref_response": {
+      "identity": {
+        "bytes": 449,
+        "sha256": "9f3927424ea7093f41467512bdf9e283a486a54c313014c1bb496ab5e46d7950"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/github-post-publication-4e6de45cde63-ref-original.json"
+    },
+    "source_commit_binding": {
+      "identity": {
+        "bytes": 1617322,
+        "sha256": "89c12ca6bb50a469b2de350b43fb654c11f21d0cc9487bb17520ec10ce7f86de"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-publication-r7-eof-resume-r2-promisor/source-commit-binding.json"
+    },
+    "tree": "7189199e05f0c77f0eff1fbcb9e39b7b7c4b80a8"
+  },
+  "actual_source_files_repaired": 1,
+  "audit_repair_plan": {
+    "identity": {
+      "bytes": 777742,
+      "sha256": "992e9de89fd6f8fd5b286bd38a18185defefaea2a2d59940df226f358a5aa914"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/candidate-r1/repair-plan.json"
+  },
+  "cargo_executed": false,
+  "commands": [
+    {
+      "identity": {
+        "bytes": 1259,
+        "sha256": "b1680623ab1565576ba7f0069f639bc7a62d65d6366d92f1be7aaa240f74c440"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r3/commands/000-original-overlaid-dev-preflight/command.json"
+    },
+    {
+      "identity": {
+        "bytes": 1770,
+        "sha256": "9663cc1bdf3b4d6705ede6a0eacf24136385a4bf194bd7dfd7a22f3bddd33b44"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r3/commands/001-actual-current-worker-decisions-source-binding/command.json"
+    }
+  ],
+  "continuation_controller": {
+    "identity": {
+      "bytes": 26374,
+      "sha256": "5710a4b0a730fdc9ced807df18ab8e7bee1078219764f5fd6eee5640927e49cd"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continue-source-after-audit-lib-refusal-r1.py"
+  },
+  "error": {
+    "message": "Preparation command failed: actual-current-worker-decisions-source-binding",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continue-source-after-audit-lib-refusal-r1.py\", line 190, in main\n    commands.run(\"actual-current-worker-decisions-source-binding\",[\"/usr/bin/python3.12\",\"-B\",\"-c\",\"import json; from pathlib import Path; from hia.platform.worker_decisions import static_build; from hia.tests import worker_audit_original; root=Path.cwd(); assert static_build.ROOT==root; binding=worker_audit_original.original_audit_binding(root); assert binding[\\\"shell_program_lib_projection\\\"][\\\"complete_source_inverse_verified\\\"] is True; print(json.dumps({\\\"audit_binding\\\":binding,\\\"sources\\\":static_build.source_map(),\\\"native_or_product_executed\\\":False},sort_keys=True))\"],ROOT,180)\n  File \"/home/qian-qi/chain-hia-913b-joint17-eof-parent-controls-r1/candidate-r3/materialize_parent.py\", line 389, in run\n    require(row[\"exit_code\"]==0 and row[\"timed_out\"] is False and row[\"launch_error\"] is None,\"Preparation command failed: \"+label)\n  File \"/home/qian-qi/chain-hia-913b-joint17-eof-parent-controls-r1/candidate-r3/materialize_parent.py\", line 144, in require\n    if not value:raise ValueError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Preparation command failed: actual-current-worker-decisions-source-binding\n",
+    "type": "ValueError"
+  },
+  "failed_native": {
+    "identity": {
+      "bytes": 29497,
+      "sha256": "d9603b0172302b27c6d498825330a59b15501625efe122eb41a71694a6e440f7"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-native-r1/result.json"
+  },
+  "finished_unix_ns": 1798089254204794893,
+  "fixed_input_interval_unchanged": true,
+  "native_builders_executed": false,
+  "native_metadata_restoration": {
+    "identity": {
+      "bytes": 26929,
+      "sha256": "f2b5de7bb6c03ccfc59f6efffe7218f01a6b2582e6aaacdb8687647512b36f33"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/metadata-restoration-r1/result.json"
+  },
+  "native_runtime_originals": {
+    "native-r1-launch-original.json": {
+      "identity": {
+        "bytes": 1518,
+        "sha256": "2e01ec6ef76529f8f3f14bbee6bb797588372e8c790916395f3054dbee97f4d6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/diagnosis-r1/native-r1-launch-original.json"
+    },
+    "native-r1-streams-original.json": {
+      "identity": {
+        "bytes": 3548,
+        "sha256": "0ed95806d305114698550c07019f71fa76d09ea1fa8aea961416ac0c614323dc"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/diagnosis-r1/native-r1-streams-original.json"
+    },
+    "native-r1-terminal-original.json": {
+      "identity": {
+        "bytes": 729,
+        "sha256": "164c7e3dd85cbfb57239c8a9ae65f86e125aca9069fe4573cdaa7ebe403a19a3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/diagnosis-r1/native-r1-terminal-original.json"
+    }
+  },
+  "node_executed": false,
+  "original_failed_materialization": {
+    "identity": {
+      "bytes": 6445,
+      "sha256": "add8021d870397d6928592d31b7eb1c5899da7691c851de8fab49c0d8025bb5f"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1/result.json"
+  },
+  "original_failed_runtime": {
+    "materializer-launch-original.json": {
+      "identity": {
+        "bytes": 1292,
+        "sha256": "bc6adbb012297f3391f3420ad6dc18c8b654be20930b7248363224fefb098ae7"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-stage-chain-repair-r1/materializer-launch-original.json"
+    },
+    "materializer-streams-original.json": {
+      "identity": {
+        "bytes": 6614,
+        "sha256": "8a495a37de26cf9756a70e452e57f92bf662e92f0ff2cc6267346761fbab7e50"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-stage-chain-repair-r1/materializer-streams-original.json"
+    },
+    "materializer-terminal-original.json": {
+      "identity": {
+        "bytes": 733,
+        "sha256": "05f79044a104d8031c1daf41d3c8bf6471a3dab49dcd413dffcded7459309c0a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-stage-chain-repair-r1/materializer-terminal-original.json"
+    },
+    "renderer-launch-original.json": {
+      "identity": {
+        "bytes": 2189,
+        "sha256": "d3ee6575ae804025be555847ceffa0f1f20a8a1cc1f57aab02c37343de4161ed"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-stage-chain-repair-r1/renderer-launch-original.json"
+    },
+    "renderer-streams-original.json": {
+      "identity": {
+        "bytes": 2546,
+        "sha256": "a7ec65560c77d1834ab0ae157965554874cf330176f34d58b91ccd59839bfb42"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-stage-chain-repair-r1/renderer-streams-original.json"
+    },
+    "renderer-terminal-original.json": {
+      "identity": {
+        "bytes": 730,
+        "sha256": "653d98a27c46f57a02208f2f189552573b9ba09c06f7e4007558ec4a877a9099"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-stage-chain-repair-r1/renderer-terminal-original.json"
+    }
+  },
+  "partial_write_reconciliation": {
+    "identity": {
+      "bytes": 23280,
+      "sha256": "a78cdfc22e31093a4660fefd20009276270a10bbbdef725f799af47db084954b"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-stage-chain-repair-r1/partial-write-reconciliation-r1/result.json"
+  },
+  "previous_completed_source": {
+    "identity": {
+      "bytes": 32521,
+      "sha256": "52d778c8bd4ccb64d0decfee9ba1c3c713fe34f87b3bdca45bd992e945613d46"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/result.json"
+  },
+  "previous_failed_source_continuation": {
+    "identity": {
+      "bytes": 5071,
+      "sha256": "d7cec63d8b903949ae7cd175b9e03fdd6de2c9c0050e028a70c2bebf21f7748d"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r1/result.json"
+  },
+  "prior_repository_or_index_written": false,
+  "prior_repository_scope": "Ten protected predecessor repositories; the current Joint17 worktree receives only the reviewed audit-shell reader repair",
+  "product_execution_performed": false,
+  "protected_interval_unchanged": true,
+  "remote_ref_written": false,
+  "research_targets_executed": false,
+  "schema": "trnm.joint17.actual-parent-materialization.v1",
+  "source_and_repair_runtime_originals": {
+    "audit-candidate-r1-launch-original.json": {
+      "identity": {
+        "bytes": 6102,
+        "sha256": "4820183e3759889001b9eed22ce3e57bd27f58b2256e156b63e69bfab514e91e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continuation-preparation-r1/audit-candidate-r1-launch-original.json"
+    },
+    "audit-candidate-r1-streams-original.json": {
+      "identity": {
+        "bytes": 2671,
+        "sha256": "f4df9b05b71e5e58a9889f8bea55c0eeaa3455bf24722f7b5b04a8c8e358b7de"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continuation-preparation-r1/audit-candidate-r1-streams-original.json"
+    },
+    "audit-candidate-r1-terminal-original.json": {
+      "identity": {
+        "bytes": 734,
+        "sha256": "fac4788a320466e328a458c3a53b921dcaf25cf6adf268dea7d27b5092de4e60"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continuation-preparation-r1/audit-candidate-r1-terminal-original.json"
+    },
+    "audit-diagnosis-r1-launch-original.json": {
+      "identity": {
+        "bytes": 5488,
+        "sha256": "093fba3652e68aec099ece8482fd2e99fcd6eb2fd2d3d8e467873ba5dd4c9bf2"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continuation-preparation-r1/audit-diagnosis-r1-launch-original.json"
+    },
+    "audit-diagnosis-r1-streams-original.json": {
+      "identity": {
+        "bytes": 7713,
+        "sha256": "db21c58a334e37ee7a73ff8a1487d36c0a604ea0192e562bbf8da28c637fbad6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continuation-preparation-r1/audit-diagnosis-r1-streams-original.json"
+    },
+    "audit-diagnosis-r1-terminal-original.json": {
+      "identity": {
+        "bytes": 732,
+        "sha256": "8668b63be028ce73d223d42e79f9bc674d047b019b41ad2126487efe63667437"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continuation-preparation-r1/audit-diagnosis-r1-terminal-original.json"
+    },
+    "controller_derivation": {
+      "identity": {
+        "bytes": 13494,
+        "sha256": "918ec4c62c1139a9c2724e8c88ba3c3a5931c5caccc5053331d2f472fbbefb52"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continuation-preparation-r1/controller-derivation.json"
+    },
+    "native-metadata-restoration-r1-launch-original.json": {
+      "identity": {
+        "bytes": 5152,
+        "sha256": "2249236c3cb396b586b8b8acb71f8b5b296561a267ca60ce32e66fd0eadae7d5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continuation-preparation-r1/native-metadata-restoration-r1-launch-original.json"
+    },
+    "native-metadata-restoration-r1-streams-original.json": {
+      "identity": {
+        "bytes": 1297,
+        "sha256": "06e436f8575a651ceb3cdcf70dd1e3932db4df70ee0fa1e6d1f6edafb63359f5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continuation-preparation-r1/native-metadata-restoration-r1-streams-original.json"
+    },
+    "native-metadata-restoration-r1-terminal-original.json": {
+      "identity": {
+        "bytes": 730,
+        "sha256": "54ec6ccf68a6c51240617ab879e47e7146683f1053b92c5dfbc3a029865b8a8a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continuation-preparation-r1/native-metadata-restoration-r1-terminal-original.json"
+    },
+    "source-r2-launch-original.json": {
+      "identity": {
+        "bytes": 1300,
+        "sha256": "ce7f30dc3c6c5b90376596ccdabcca7dfdd08b608574a5095f26f8d58f0d1570"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continuation-preparation-r1/source-r2-launch-original.json"
+    },
+    "source-r2-streams-original.json": {
+      "identity": {
+        "bytes": 2005,
+        "sha256": "a337053b75b367499f7fabeffd7cca11cfa333100fe91eb8358512f97c1ad4f5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continuation-preparation-r1/source-r2-streams-original.json"
+    },
+    "source-r2-terminal-original.json": {
+      "identity": {
+        "bytes": 734,
+        "sha256": "b90658d55ec155a0f84f8e5f73414e880e95a54f1dc15d883d430e8acc07c7ae"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/continuation-preparation-r1/source-r2-terminal-original.json"
+    }
+  },
+  "source_repair_plan": {
+    "identity": {
+      "bytes": 586352,
+      "sha256": "e54b2af947c3355290929b672a3f1cff17b98aaec78a6fae44139a2afa91061a"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-stage-chain-repair-r1/candidate-r1/repair-plan.json"
+  },
+  "started_unix_ns": 1798089226274445852,
+  "status": "FAIL",
+  "worker_executed": false,
+  "worktree": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1"
+}

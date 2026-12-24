@@ -1,0 +1,339 @@
+{
+  "actual_failure_worktree_state": {
+    "head": {
+      "bytes": 41,
+      "sha256": "92b08735f65619d7ef90fa896cf3d58e942904924c4fd62d9174dd59b1f1b621"
+    },
+    "index": {
+      "bytes": 7684267,
+      "sha256": "43f8e93b542d5921190ce26cc94d817d73c5e084c01eb70899229cc9f746cd5f"
+    },
+    "raw_HEAD": {
+      "bytes": 74,
+      "sha256": "8f34679256d7f4f6ea240036144811673d3cf367868014811182258fd0103b88"
+    },
+    "raw_config": {
+      "bytes": 427,
+      "sha256": "5d46850a26f205b66f9f9c57d86f2307565fff07600599e94482741b93403e01"
+    },
+    "raw_index": {
+      "bytes": 8854786,
+      "sha256": "1b1810a68c794b5464552ed20ba7cbf35871530e000ea56fcadeda130275dabc"
+    },
+    "status": {
+      "bytes": 3626,
+      "sha256": "afbfe92f9503803ae65d9bd1eebe04e6e1b5a0244e5c6ae0e765fa1989507c1e"
+    }
+  },
+  "actual_protected_worktrees_after_failure": {
+    "/home/qian-qi/chain-hia-913b-current-profiles-20261222": {
+      "head": {
+        "bytes": 41,
+        "sha256": "92b08735f65619d7ef90fa896cf3d58e942904924c4fd62d9174dd59b1f1b621"
+      },
+      "index": {
+        "bytes": 7684267,
+        "sha256": "a4a52efd354e3698a158d934217c3425bff30ba99e74b02ad57ec0bad86c2201"
+      },
+      "raw_HEAD": {
+        "bytes": 74,
+        "sha256": "8f34679256d7f4f6ea240036144811673d3cf367868014811182258fd0103b88"
+      },
+      "raw_config": {
+        "bytes": 427,
+        "sha256": "5d46850a26f205b66f9f9c57d86f2307565fff07600599e94482741b93403e01"
+      },
+      "raw_index": {
+        "bytes": 8854814,
+        "sha256": "13a3c739850153d1b0a5c29ca940643440e39db6e4d6a651ad4d1aa0db5d6ee3"
+      },
+      "status": {
+        "bytes": 3578,
+        "sha256": "a56c6d117379e23aa618ec8ece176040f134e14cebb9fcb436237c9bc977e121"
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-current-profiles-publish-20261222": {
+      "head": {
+        "bytes": 41,
+        "sha256": "92b08735f65619d7ef90fa896cf3d58e942904924c4fd62d9174dd59b1f1b621"
+      },
+      "index": {
+        "bytes": 7680005,
+        "sha256": "606418b1dbb4eb1648f60fa6ca7097529e8cea20600c27a70735f9cbe1713d18"
+      },
+      "raw_HEAD": {
+        "bytes": 73,
+        "sha256": "dc10a797ff55bc53cfdf1a327fbee6768286cf1f04c4ba8703694f20d18dc123"
+      },
+      "raw_config": {
+        "bytes": 389,
+        "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+      },
+      "raw_index": {
+        "bytes": 8852227,
+        "sha256": "f13ed9ed909cf2c731cf3aeebb966c02abd94a4b4ec74b339b8b5de527e43e75"
+      },
+      "status": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-node-init-cleanup-20261222": {
+      "head": {
+        "bytes": 41,
+        "sha256": "2f7aff34699c9955a62da5a71eff3f1b8460275e33caa160f88f0f5ab378f421"
+      },
+      "index": {
+        "bytes": 7677321,
+        "sha256": "b11c8781993bb1e7ca96bb3a7aced60e4cbcfbe23db44540e86198fa738099fe"
+      },
+      "raw_HEAD": {
+        "bytes": 74,
+        "sha256": "276b1f0c996357fe1e8ae214433d6d74196d173f7ba4ec26be85f498ee8de7c4"
+      },
+      "raw_config": {
+        "bytes": 389,
+        "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+      },
+      "raw_index": {
+        "bytes": 8847161,
+        "sha256": "9371d2db354e38927503c930bfc11bd1bc912050abe7085efb96aa121d8246f0"
+      },
+      "status": {
+        "bytes": 2140,
+        "sha256": "143c57b8c56e537e82f9d6073267418dbaed8be31e050df3f2dba8e396ebdd40"
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-node-init-cleanup-publish-20261222": {
+      "head": {
+        "bytes": 41,
+        "sha256": "92b08735f65619d7ef90fa896cf3d58e942904924c4fd62d9174dd59b1f1b621"
+      },
+      "index": {
+        "bytes": 7680005,
+        "sha256": "606418b1dbb4eb1648f60fa6ca7097529e8cea20600c27a70735f9cbe1713d18"
+      },
+      "raw_HEAD": {
+        "bytes": 74,
+        "sha256": "8f34679256d7f4f6ea240036144811673d3cf367868014811182258fd0103b88"
+      },
+      "raw_config": {
+        "bytes": 389,
+        "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+      },
+      "raw_index": {
+        "bytes": 8852171,
+        "sha256": "0204faa2ed7d1f612a5583296650895381235f894f8adc307f9cd51131b216d4"
+      },
+      "status": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "/home/qian-qi/chain-hia-913b-node-init-io-20261222": {
+      "head": {
+        "bytes": 41,
+        "sha256": "2c8292e204a297d47a0c2cd5c2a58674b17cc12dbbfc41daec067c6f1051bb9f"
+      },
+      "index": {
+        "bytes": 7669740,
+        "sha256": "62b9d58ea407c179bd9d86491927fc1ae4df0d9cd7627497552f00bacb66a1e8"
+      },
+      "raw_HEAD": {
+        "bytes": 69,
+        "sha256": "fdb03b02984ccca021994b232d2688f185ad240b092a8e080faa6f7254f3ec1a"
+      },
+      "raw_config": {
+        "bytes": 389,
+        "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+      },
+      "raw_index": {
+        "bytes": 8838456,
+        "sha256": "d25e91e4ccf3bc9e5a4b7e764cc6c7ba7efa0301909ceb7d472dde5762d4d60a"
+      },
+      "status": {
+        "bytes": 2264,
+        "sha256": "2e276f569395c10a5eb61a7e454315c5ce56559cc081d0ef38424826a741deae"
+      }
+    }
+  },
+  "cohort": {
+    "bytes": 4122,
+    "sha256": "a6145405fe85d2a39811a7e318a8cae902963e367916e1a0c335c05ead901575"
+  },
+  "commands": [],
+  "configuration": {
+    "identity": {
+      "bytes": 5619,
+      "sha256": "cc47d3265f6609da23247f90646dd5a55e621f81421082c1bb78b72e82fbd5bd"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-sixteenth-repair-definition-r1/inputs-ready-r6.json"
+  },
+  "error": {
+    "message": "[Errno 2] No such file or directory: '/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/worker-targets-r1/ack/debug/deps/flush_bounded_runtime-847eb3a311f39624'",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-sixteenth-worker-isolation-controller-r2.py\", line 481, in execute_or_collect\n    guards(m,C,repo,old,P,prepared)\n  File \"/home/qian-qi/chain-hia-913b-sixteenth-worker-isolation-controller-r2.py\", line 312, in guards\n    images=reports(m,C,old,P)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-913b-sixteenth-worker-isolation-controller-r2.py\", line 185, in reports\n    need(identity(m.artifact(path))==pin,\"original failed Worker executable changed\")\n                  ^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-913b-sixteenth-repair-definition-r1/cohort-controller-r6.py\", line 56, in artifact\n    p=Path(path);need(p.is_absolute() and p.resolve(strict=True)==p,\"noncanonical actual artifact\")\n                                          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1242, in resolve\n    s = self._flavour.realpath(self, strict=strict)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen posixpath>\", line 432, in realpath\n  File \"<frozen posixpath>\", line 476, in _joinrealpath\nFileNotFoundError: [Errno 2] No such file or directory: '/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/worker-targets-r1/ack/debug/deps/flush_bounded_runtime-847eb3a311f39624'\n",
+    "type": "FileNotFoundError"
+  },
+  "failure_cause_established": false,
+  "format_source_extension": {
+    "identity": {
+      "bytes": 1053135,
+      "sha256": "cd5ed38ddba283fe263ac95d734ce7763178dffc92f9b855a2083df527572cab"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/worker-isolation-preparation-r2/source-extension.json"
+  },
+  "isolation_configuration": {
+    "identity": {
+      "bytes": 3672,
+      "sha256": "8d973eac0e8ada6ecdb52f20b2d2b024bda41f0e179562de1e2c2f63742be336"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-sixteenth-worker-isolation-inputs-r2.ready.json"
+  },
+  "native_producers_reexecuted": false,
+  "node_reexecuted_for_worker_retry": false,
+  "original_deadlines_and_full_scopes_preserved": true,
+  "package_retirement_accepted": false,
+  "parent": "cdd51efb50d261195ba36755d28acd9bb4045483",
+  "phase": "execute-worker",
+  "production_activation": false,
+  "repair_contract": {
+    "identity": {
+      "bytes": 11819,
+      "sha256": "5aacb8dd4de78dd92ff1a8be944d0bac8b2aaab7010ce14be0d388c4276c905a"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-sixteenth-repair-definition-r1/repair-contract.json"
+  },
+  "retained_additional_worker_failure": {
+    "command": {
+      "identity": {
+        "bytes": 1592,
+        "sha256": "78e4c8ab0d2060619718c4cb06d0258bf2729b711b0b1d7bc493b633747e4ad4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/worker-qualification-r1/commands/060-ingress-trnm-worker-agent-run/command.json"
+    },
+    "format_command": {
+      "identity": {
+        "bytes": 1998,
+        "sha256": "231a2455d892dbaee5bac28be5707d58658a10bae6be2becf5aab40f3dadea5c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/worker-qualification-r1/commands/131-original-workspace-rustfmt/command.json"
+    },
+    "format_stderr": {
+      "identity": {
+        "bytes": 1296,
+        "sha256": "2cba2a1c53e08ff46c56760e02b59c52a20fa7681a4261fa831ab99d2c56ea29"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/worker-qualification-r1/commands/131-original-workspace-rustfmt/stderr.raw"
+    },
+    "job": {
+      "exit_code": 1,
+      "id": "1a2a15f6ec0-d253-1021d",
+      "nonce": "e1cc759172d8f42f7d6d6f80a8c3961f"
+    },
+    "receipt": {
+      "identity": {
+        "bytes": 13043,
+        "sha256": "4a9aedde4a42b304693dc0138ea1328e4cc7dee836b720756e6ddb4cec9d296c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/execute-worker-r1/result.json"
+    },
+    "report": {
+      "identity": {
+        "bytes": 1721382,
+        "sha256": "62256cbe9afab147c847e2a042a803e84e595b15f878e149db529c368ef115ef"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/worker-qualification-r1/result.json"
+    },
+    "stdout": {
+      "identity": {
+        "bytes": 97280,
+        "sha256": "18bd75badfbe99ed11a57c15fbe85d36b3a5b6251ac043c448f5ced027af2368"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/worker-qualification-r1/commands/060-ingress-trnm-worker-agent-run/stdout.raw"
+    }
+  },
+  "retained_node_execution": {
+    "job": {
+      "exit_code": 0,
+      "id": "1a2a15f7981-d253-10221",
+      "nonce": "970fb859ea723ecde6fe511fe3897ca3"
+    },
+    "receipt": {
+      "identity": {
+        "bytes": 1024765,
+        "sha256": "76d6c4841b278a3216f3dab5e2ebde8162445909db549ee4f5d48ef0c58f2ec3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/execute-node-r1/result.json"
+    },
+    "report": {
+      "identity": {
+        "bytes": 1092867,
+        "sha256": "840f3411bed455e8d316718f016461199aab46c1aacabca0d19308cfb0d9533f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/node-qualification-r1/result.json"
+    }
+  },
+  "retained_prior_qualification_failures": {
+    "node_link_path": {
+      "exit_code": 1,
+      "host": "desktop",
+      "job_id": "1a2a1309bea-d253-fa09",
+      "output_complete": true,
+      "output_durable": true,
+      "report": {
+        "identity": {
+          "bytes": 966547,
+          "sha256": "72823540cd34f0f21de88f95938681627f15e5b7d46f0cf58022c2ad5e6d579b"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r1/node-qualification-r1/result.json"
+      },
+      "state": "failed",
+      "timed_out": false
+    },
+    "worker_clock": {
+      "exit_code": 1,
+      "host": "desktop",
+      "job_id": "1a2a13c1bc1-d253-fbfb",
+      "output_complete": true,
+      "output_durable": true,
+      "report": {
+        "identity": {
+          "bytes": 347172,
+          "sha256": "3af3da206cd5c857410376eff6f165c60bca7d37cbd8084cb71686824e84059a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r1/worker-qualification-r2/result.json"
+      },
+      "state": "failed",
+      "timed_out": false
+    },
+    "worker_readme": {
+      "exit_code": 1,
+      "host": "desktop",
+      "job_id": "1a2a1308c2f-d253-fa06",
+      "output_complete": true,
+      "output_durable": true,
+      "report": {
+        "identity": {
+          "bytes": 12146,
+          "sha256": "3e72b69632c07fed709bad98a20620bf7c4dbff271a2ec05de635a884b256a7b"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r1/worker-qualification-r1/result.json"
+      },
+      "state": "failed",
+      "timed_out": false
+    }
+  },
+  "same_source_worker_isolation": {
+    "identity": {
+      "bytes": 1109570,
+      "sha256": "3e738f716cdb13e4d470eed05155f3c74b1fe254a5cb96588a6c67de4be1d335"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/worker-isolation-preparation-r2/result.json"
+  },
+  "schema": "trnm.worker-current-profiles.cohort-phase.v1",
+  "status": "FAIL",
+  "whole_chain_native": false,
+  "whole_node_native": false,
+  "whole_worker_native": false,
+  "worktree": "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222"
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "trnm.joint17.shell-format-source-review.v1",
+  "status": "REVIEWED_FORMAT_ONLY",
+  "actual_parent": null,
+  "review_basis": [
+    {
+      "identity": {
+        "bytes": 34710,
+        "sha256": "23c76d3891466a30f41092eae00101a75f2d3238b68858a79ffd0a7965c482dd"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-shell-format-design-r1/formatting-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 4445,
+        "sha256": "14df16a67e78e9bd994b8d58e739ee007263cc1ed66489290a13669fcbdbd560"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-shell-format-design-r1/formatting-r1/source.diff"
+    }
+  ],
+  "source_scope": [
+    "hia/tests/rust_worker_shell_program_boundary.rs",
+    "hia/tests/rust_worker_shell_program_native.rs",
+    "hia/tests/worker_shell_program_selected.rs"
+  ],
+  "review_findings": [
+    "The three complete diffs only wrap lines and add optional trailing commas in arrays and a function call.",
+    "All identifiers, string and numeric literals, control flow, call order, test assertions, and iteration bounds are retained.",
+    "The original 28-path check retains its path order, formatter, edition, skip_children setting, environment, working directory and 180-second deadline; only the three corrected paths use external copies.",
+    "The two old SHA-256 strings in integration_source_inverse.json identify the earlier finite harness. They are retained as historical metadata; they are not replaced with new source identities."
+  ],
+  "historical_inverse": {
+    "path": "/home/qian-qi/chain-hia-913b-shell-node-owner-lock-joint-integration-design-r1/candidate-r2/hia/platform/worker_shell_program_v1/integration_source_inverse.json",
+    "identity": {
+      "bytes": 1803,
+      "sha256": "34faecd6b03583782fa0dcf5a4af0886996a371de445b5a8e47908bdd2ba7064"
+    }
+  },
+  "integrated_reader": {
+    "path": "/home/qian-qi/chain-hia-913b-shell-node-owner-lock-joint-integration-design-r1/candidate-r2/hia/tests/worker_shell_program_integrated_original.py",
+    "identity": {
+      "bytes": 2409,
+      "sha256": "fb21b4462a63f39f6c4b6fb3fb8585825ec263422298472d0d20b4978c036849"
+    }
+  },
+  "future_binding": "Bind the actual formatted files in the final current-module source map; retain the original finite report and inverse bytes.",
+  "historical_finite_pass_reclassified": false,
+  "old_failed_format_result_reclassified": false,
+  "new_product_or_native_tests_executed": false
+}

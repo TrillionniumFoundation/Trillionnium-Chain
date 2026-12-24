@@ -1,0 +1,52 @@
+{
+  "assembly_after_manifest": {
+    "identity": {
+      "bytes": 1067012,
+      "sha256": "f61a46dd19c45998c0acf58e8a1ce8f405709e124c45a455906bd80927412eb6"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/installed-source-manifest.json"
+  },
+  "assembly_manifest_keys": [
+    "after_manifest"
+  ],
+  "assembly_manifest_shape": "path-identity",
+  "assembly_result": {
+    "identity": {
+      "bytes": 113666,
+      "sha256": "6198307a8a221798873658fedfa236e715c538ad79a7dd8642df1706b4e32759"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/assembly-result.json"
+  },
+  "assembly_schema": "trnm.joint17.actual-parent-source-assembly.v1",
+  "base": "4e6de45cde63be5df266388683c2470d046eb5bd",
+  "protected_worktrees": [
+    "/home/qian-qi/chain-hia-913b-current-convergence-publish-20261222",
+    "/home/qian-qi/chain-hia-913b-current-convergence-publish-eof-r7",
+    "/home/qian-qi/chain-hia-913b-current-profiles-20261222",
+    "/home/qian-qi/chain-hia-913b-current-profiles-publish-20261222",
+    "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222",
+    "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+    "/home/qian-qi/chain-hia-913b-node-init-cleanup-20261222",
+    "/home/qian-qi/chain-hia-913b-node-init-cleanup-publish-20261222",
+    "/home/qian-qi/chain-hia-913b-node-init-io-20261222",
+    "/home/qian-qi/chain-hia-913b-node-init-io-publish-20261222"
+  ],
+  "retained_history": {
+    "identity": {
+      "bytes": 10209,
+      "sha256": "d7e339a226552f229fc3196024fa7381a65501bd2ea1efb098d7d9330998de49"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-remote808-cohort-phase-design-r1/r2/retained-history.json"
+  },
+  "schema": "trnm.joint17.phase-preparation-input.v1",
+  "source_manifest": {
+    "identity": {
+      "bytes": 2653276,
+      "sha256": "9e86826734c84a38742b815dbf9c2a81b3655b6578964299ee106257fb1fba24"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/materialized-source-manifest/source-manifest.json"
+  },
+  "status": "ACTUAL_REVIEWED_INPUTS",
+  "tree": "7189199e05f0c77f0eff1fbcb9e39b7b7c4b80a8",
+  "worktree": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1"
+}

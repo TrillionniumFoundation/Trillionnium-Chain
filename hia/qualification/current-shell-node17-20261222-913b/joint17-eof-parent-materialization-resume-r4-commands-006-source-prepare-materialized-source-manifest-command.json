@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-B",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/bound-controls/prepare_phase.py",
+    "source-manifest",
+    "--inputs",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/materialized-source-manifest-inputs.json",
+    "--inputs-sha256",
+    "026f9b134112cdaf31113ee08ca3061398700fa794ef088787213cf8651e1565",
+    "--output",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/materialized-source-manifest"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/home/qian-qi",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "finished_monotonic_ns": 3439706022636347,
+  "launch_error": null,
+  "name": "source-prepare-materialized-source-manifest",
+  "started_monotonic_ns": 3439696063954142,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/commands/006-source-prepare-materialized-source-manifest/stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 298,
+      "sha256": "e9e208bd9954f288b9ce5c37ccf0f3f867b6f764aca2915b1e9f48448e80d110"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/commands/006-source-prepare-materialized-source-manifest/stdout.raw"
+  },
+  "timed_out": false,
+  "timeout_seconds": 180
+}

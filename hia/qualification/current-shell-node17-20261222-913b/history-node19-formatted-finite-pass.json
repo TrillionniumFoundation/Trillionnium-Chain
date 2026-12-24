@@ -1,0 +1,363 @@
+{
+  "actual_accepted_node18_parent": null,
+  "actual_node18_publication_receipt": null,
+  "all_seven_aliases_restored": true,
+  "archive": {
+    "bytes": 76372,
+    "sha256": "d415878b1f0f5c6caaa8c37e2657e235973930c94913cdaa50bf89882fb2fcd3"
+  },
+  "archive_hex": {
+    "bytes": 152745,
+    "sha256": "ee37dcb6a92af6c7491d182927bce130c64176fcb491444bb679cb062c68387c"
+  },
+  "blocked_events": [],
+  "cargo_executed": false,
+  "complete_eight_member_text_verified": true,
+  "elf_mutants_executed": 0,
+  "errors": [],
+  "failures": [],
+  "finished_at": "2026-12-23T08:09:16.128725+00:00",
+  "fixed_input_interval_unchanged": true,
+  "fixture_interval_unchanged": true,
+  "native_entry_executed": false,
+  "node_executed": false,
+  "preparation": {
+    "bytes": 505382,
+    "sha256": "f3842b75da64ecde80c757a1a9c3f0534dc59d0e6db2279d6f655d107e02e1be"
+  },
+  "process_events": [
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "--build-id=none",
+        "-z",
+        "noexecstack",
+        "-e",
+        "trnm_node_init_guards_validate_hia_v1",
+        "--whole-archive",
+        "/home/qian-qi/chain-hia-913b-node-init-guard-integration-design-r1/archive-calibration-r1/libtrnm_node_init_io_hia.a",
+        "--no-whole-archive",
+        "-o",
+        "/home/qian-qi/chain-hia-913b-node19-format-propagation-design-r1/finite-pure-validation-r1/eight-member-static-fixture.elf"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node19-format-propagation-design-r1/finite-pure-validation-r1",
+      "event": "subprocess.Popen"
+    }
+  ],
+  "publication_cases": 15,
+  "qualification_cases": 26,
+  "roster": [
+    "node19_publication_contracts.NodeGuardPublicationTests.test_archive_refuses_truncation_extra_changed_member_and_noncanonical_hex",
+    "node19_publication_contracts.NodeGuardPublicationTests.test_available_caller_census_binds_typed_bridge_build_recursive_includes_and_c",
+    "node19_publication_contracts.NodeGuardPublicationTests.test_binding_preserves_constants_sorted_sources_and_cycle_refusal",
+    "node19_publication_contracts.NodeGuardPublicationTests.test_each_hia_generation_refuses_stale_registry_receipt",
+    "node19_publication_contracts.NodeGuardPublicationTests.test_eight_real_members_retain_all_seven_original_objects",
+    "node19_publication_contracts.NodeGuardPublicationTests.test_full_inverse_refuses_changed_current_source_or_contract",
+    "node19_publication_contracts.NodeGuardPublicationTests.test_full_store_library_chain_preserves_original_test_module",
+    "node19_publication_contracts.NodeGuardPublicationTests.test_manifest_refuses_scope_member_transport_or_source_omissions",
+    "node19_publication_contracts.NodeGuardPublicationTests.test_missing_guard_qualification_sources_refuse_before_build",
+    "node19_publication_contracts.NodeGuardPublicationTests.test_original_c_refuses_changed_bytes_or_executable_mode",
+    "node19_publication_contracts.NodeGuardPublicationTests.test_previous_receipt_requires_exact_installed_seven_member_parent",
+    "node19_publication_contracts.NodeGuardPublicationTests.test_registration_refuses_missing_duplicate_changed_or_reowned_input",
+    "node19_publication_contracts.NodeGuardPublicationTests.test_registration_restores_all_predecessor_bytes",
+    "node19_publication_contracts.NodeGuardPublicationTests.test_synthetic_manifest_binds_all_five_generation_source_groups",
+    "node19_publication_contracts.NodeGuardPublicationTests.test_unbound_actual_parent_refuses_install_before_output_or_process",
+    "node19_qualification_contracts.NodeGuardArtifactOutputIsolationTests.test_action_environments_match_plan_without_expanding_scope",
+    "node19_qualification_contracts.NodeGuardArtifactOutputIsolationTests.test_artifact_from_another_build_role_is_refused",
+    "node19_qualification_contracts.NodeGuardArtifactOutputIsolationTests.test_original_and_copied_artifacts_survive_integration_implicit_bin",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_actual_artifact_role_source_and_features_are_required",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_clean_environment_drops_ambient_profiles_and_flags",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_declared_source_closure_retains_all_groups_and_rejects_cycles",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_frozen_archive_and_manifest_cannot_silently_shrink",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_historical_source_pins_and_full_inverse_chain_remain_exact",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_launch_failure_and_changed_command_streams_never_pass",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_metadata_refuses_unreviewed_build_helper_or_generation_native",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_metadata_requires_both_package_feature_selections",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_negative_control_rejects_unrelated_exception_and_false_success",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_original_roster_rejects_omission_duplicate_and_extra",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_plan_is_exact_benign_scope_and_cross_profile_reopen",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_predecessors_and_two_transport_contracts_cannot_be_reduced",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_process_cut_witnesses_must_be_complete_and_ordered",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_real_libtest_interleaving_and_zero_test_refusal",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_real_selected_elf_full_text_and_twenty_two_exact_controls",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_selected_build_needs_actual_archive_cfg_and_profile_metadata",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_selected_inspection_requires_all_eight_members",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_shared_module_export_and_complete_library_inverse_are_required",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_source_contract_refusal_precedes_any_process_launch",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_status_full_schema_and_interval_equality_are_required",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_store_lifecycle_snapshot_refuses_remaining_marker_or_links",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_strict_inverse_restores_whole_original_and_refuses_region_mutation",
+    "node19_qualification_contracts.NodeGuardQualificationTests.test_timeout_racing_zero_exit_is_recorded_as_failure"
+  ],
+  "schema": "trnm.node-init-guards.finite-pure-result.v1",
+  "selected_static_elf": {
+    "bytes": 74880,
+    "path": "/home/qian-qi/chain-hia-913b-node19-format-propagation-design-r1/finite-pure-validation-r1/eight-member-static-fixture.elf",
+    "sha256": "fad3ec50d07a3bcad43357c99c1060b612816c6806a69eb99362573d80650860"
+  },
+  "skipped": [],
+  "source_contract": {
+    "bytes": 481480,
+    "sha256": "37ec0a42a9091108d518b26ed1cefb842f3a0552dc43b0a436ac57fda7e3b76d"
+  },
+  "source_count": 2418,
+  "source_interval_unchanged": true,
+  "started_at": "2026-12-23T08:04:47.327102+00:00",
+  "static_fixture_is_not_cargo_elf": true,
+  "static_linker_invocations": 1,
+  "status": "PASS",
+  "synthetic_manifest_is_contract_fixture_only": true,
+  "test_results": [
+    {
+      "finished": true,
+      "id": "node19_publication_contracts.NodeGuardPublicationTests.test_archive_refuses_truncation_extra_changed_member_and_noncanonical_hex",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_publication_contracts.NodeGuardPublicationTests.test_available_caller_census_binds_typed_bridge_build_recursive_includes_and_c",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_publication_contracts.NodeGuardPublicationTests.test_binding_preserves_constants_sorted_sources_and_cycle_refusal",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_publication_contracts.NodeGuardPublicationTests.test_each_hia_generation_refuses_stale_registry_receipt",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_publication_contracts.NodeGuardPublicationTests.test_eight_real_members_retain_all_seven_original_objects",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_publication_contracts.NodeGuardPublicationTests.test_full_inverse_refuses_changed_current_source_or_contract",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_publication_contracts.NodeGuardPublicationTests.test_full_store_library_chain_preserves_original_test_module",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_publication_contracts.NodeGuardPublicationTests.test_manifest_refuses_scope_member_transport_or_source_omissions",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_publication_contracts.NodeGuardPublicationTests.test_missing_guard_qualification_sources_refuse_before_build",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_publication_contracts.NodeGuardPublicationTests.test_original_c_refuses_changed_bytes_or_executable_mode",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_publication_contracts.NodeGuardPublicationTests.test_previous_receipt_requires_exact_installed_seven_member_parent",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_publication_contracts.NodeGuardPublicationTests.test_registration_refuses_missing_duplicate_changed_or_reowned_input",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_publication_contracts.NodeGuardPublicationTests.test_registration_restores_all_predecessor_bytes",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_publication_contracts.NodeGuardPublicationTests.test_synthetic_manifest_binds_all_five_generation_source_groups",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_publication_contracts.NodeGuardPublicationTests.test_unbound_actual_parent_refuses_install_before_output_or_process",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardArtifactOutputIsolationTests.test_action_environments_match_plan_without_expanding_scope",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardArtifactOutputIsolationTests.test_artifact_from_another_build_role_is_refused",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardArtifactOutputIsolationTests.test_original_and_copied_artifacts_survive_integration_implicit_bin",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_actual_artifact_role_source_and_features_are_required",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_clean_environment_drops_ambient_profiles_and_flags",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_declared_source_closure_retains_all_groups_and_rejects_cycles",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_frozen_archive_and_manifest_cannot_silently_shrink",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_historical_source_pins_and_full_inverse_chain_remain_exact",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_launch_failure_and_changed_command_streams_never_pass",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_metadata_refuses_unreviewed_build_helper_or_generation_native",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_metadata_requires_both_package_feature_selections",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_negative_control_rejects_unrelated_exception_and_false_success",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_original_roster_rejects_omission_duplicate_and_extra",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_plan_is_exact_benign_scope_and_cross_profile_reopen",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_predecessors_and_two_transport_contracts_cannot_be_reduced",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_process_cut_witnesses_must_be_complete_and_ordered",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_real_libtest_interleaving_and_zero_test_refusal",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_real_selected_elf_full_text_and_twenty_two_exact_controls",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_selected_build_needs_actual_archive_cfg_and_profile_metadata",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_selected_inspection_requires_all_eight_members",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_shared_module_export_and_complete_library_inverse_are_required",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_source_contract_refusal_precedes_any_process_launch",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_status_full_schema_and_interval_equality_are_required",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_store_lifecycle_snapshot_refuses_remaining_marker_or_links",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_strict_inverse_restores_whole_original_and_refuses_region_mutation",
+      "passed": true,
+      "started": true
+    },
+    {
+      "finished": true,
+      "id": "node19_qualification_contracts.NodeGuardQualificationTests.test_timeout_racing_zero_exit_is_recorded_as_failure",
+      "passed": true,
+      "started": true
+    }
+  ],
+  "tests_finished": 41,
+  "tests_passed": 41,
+  "tests_run": 41,
+  "tests_started": 41,
+  "whole_node_qualified": false
+}

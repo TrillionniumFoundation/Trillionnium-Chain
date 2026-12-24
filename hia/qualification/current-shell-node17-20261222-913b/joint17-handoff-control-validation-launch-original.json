@@ -1,0 +1,38 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import ast,hashlib,json,os,sys\nfrom pathlib import Path\ndef identity(b):return {\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()}\ndef fixed(r):\n p=Path(r[\"path\"]);assert p.resolve(strict=True)==p and p.is_file() and p.stat().st_nlink==1;b=p.read_bytes();assert identity(b)==r[\"identity\"];return b\ndef save(p,v):\n b=(json.dumps(v,sort_keys=True,indent=2)+\"\\n\").encode()\n with p.open(\"xb\") as f:f.write(b);f.flush();os.fsync(f.fileno())\n p.chmod(0o600);assert p.read_bytes()==b;return {\"path\":str(p),\"identity\":identity(b)}\np=Path(sys.argv[1]);raw=p.read_bytes();assert identity(raw)[\"sha256\"]==sys.argv[2];c=json.loads(raw);assert c[\"research_targets\"]==[]\na=fixed(c[\"original\"]);b=fixed(c[\"candidate\"]);work=a;edits=[]\nfor x in c[\"replacements\"]:\n old=x[\"before\"].encode();new=x[\"after\"].encode();assert a.count(old)==work.count(old)==1;edits.append({\"offset\":a.index(old),\"before_hex\":old.hex(),\"after_hex\":new.hex()});work=work.replace(old,new)\nassert work==b\nfor x in reversed(c[\"replacements\"]):\n old=x[\"before\"].encode();new=x[\"after\"].encode();assert work.count(new)==1;work=work.replace(new,old)\nassert work==a\nold_ast=ast.parse(a);new_ast=ast.parse(b)\nold_functions={x.name:ast.dump(x,include_attributes=False) for x in old_ast.body if isinstance(x,(ast.FunctionDef,ast.ClassDef))};new_functions={x.name:ast.dump(x,include_attributes=False) for x in new_ast.body if isinstance(x,(ast.FunctionDef,ast.ClassDef))};assert set(old_functions)==set(new_functions);changed=sorted(k for k in old_functions if old_functions[k]!=new_functions[k]);assert changed==[\"main\",\"report_name\"]\nout=p.parent/\"handoff-control-validation-r1\";assert not out.exists();out.mkdir(mode=0o700)\ninverse=save(out/\"source-inverse.json\",{\"schema\":\"trnm.joint17.data-handoff-controller-inverse.v1\",\"original\":c[\"original\"],\"candidate\":c[\"candidate\"],\"before_hex\":a.hex(),\"after_hex\":b.hex(),\"edits\":sorted(edits,key=lambda x:x[\"offset\"]),\"complete_byte_inverse_verified\":True,\"changed_functions\":changed})\nresult=save(out/\"result.json\",{\"schema\":\"trnm.joint17.data-handoff-controller-preparation.v1\",\"status\":\"SOURCE_ONLY_VERIFIED\",\"inputs\":{\"path\":str(p),\"identity\":identity(raw)},\"original\":c[\"original\"],\"candidate\":c[\"candidate\"],\"source_inverse\":inverse,\"changed_functions\":changed,\"only_report_namespace_and_explicit_historical_control_accumulation_changed\":True,\"all_original_native_node_worker_runtime_gates_retained\":True,\"source_or_product_written\":False,\"products_executed\":False,\"research_targets\":[]})\nassert p.read_bytes()==raw and fixed(c[\"original\"])==a and fixed(c[\"candidate\"])==b\nprint(json.dumps({\"result\":result,\"inverse\":inverse,\"status\":\"SOURCE_ONLY_VERIFIED\"},sort_keys=True))\n",
+      "/data/chain-hia-913b-joint17-data-product-controls-r1/handoff-control-inverse-inputs-r1.json",
+      "eb1fd253f605cb0f013e2383a6158c60b12d2feaf7b21f328cc4809eb81bb0f7"
+    ],
+    "created_unix_ms": 1798095202873,
+    "cwd": "/home/qian-qi",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a6d36a39-d253-1925e",
+    "idempotency_key": "chain-913b-joint17-data-handoff-controller-r2-source-inverse-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a6d36a39-d253-1925e",
+    "request_digest": "31fca05085dd37c32de28b29c70eaff2c8da1c8d97650887b0d87676566d62ff",
+    "request_fingerprint": 3601930069693249475,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a6d36a39-d253-1925e"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a6d36a39-d253-1925e"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,22 @@
+{
+  "args": [
+    "-B",
+    "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/native-input-coverage-controls-r1/native_sequence.py",
+    "--config",
+    "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/native-input-coverage-controls-r1/native-generation.ready-r3.json",
+    "--config-sha256",
+    "cecb381f82429b50062792063edbb1154098a4a79f6374dac5df6618a49f8809"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+  "env": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "executable": "/usr/bin/python3.12",
+  "host": "desktop",
+  "idempotency_key": "chain-913b-joint17-actual-native-six-r3",
+  "timeout_seconds": 43200
+}

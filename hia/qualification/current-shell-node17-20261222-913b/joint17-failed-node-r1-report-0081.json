@@ -1,0 +1,38 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import ast,hashlib,json,os,stat,sys\nfrom pathlib import Path\ndef identity(raw):return {\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\ndef read(p):\n p=Path(p);assert p.is_absolute() and p.resolve(strict=True)==p;s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_nlink==1;raw=p.read_bytes();t=p.lstat();assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns);return raw\ndef ref(p):return {\"path\":str(p),\"identity\":identity(read(p))}\ndef fixed(r):\n raw=read(r[\"path\"]);assert identity(raw)==r[\"identity\"];return raw\ndef save(p,v):\n raw=(json.dumps(v,sort_keys=True,indent=2)+\"\\n\").encode()\n with p.open(\"xb\") as f:f.write(raw);f.flush();os.fsync(f.fileno())\n p.chmod(0o600);assert read(p)==raw;return ref(p)\np=Path(sys.argv[1]);raw=read(p);assert identity(raw)[\"sha256\"]==sys.argv[2];c=json.loads(raw);assert c[\"research_targets\"]==[]\nbefore=fixed(c[\"original\"]);after=fixed(c[\"candidate\"]);result=before;edits=[]\nfor change in c[\"replacements\"]:\n b=change[\"before\"].encode();a=change[\"after\"].encode();assert before.count(b)==result.count(b)==1;edits.append({\"offset\":before.index(b),\"before_hex\":b.hex(),\"after_hex\":a.hex()});result=result.replace(b,a)\nassert result==after\nrestored=after\nfor change in reversed(c[\"replacements\"]):\n a=change[\"after\"].encode();b=change[\"before\"].encode();assert restored.count(a)==1;restored=restored.replace(a,b)\nassert restored==before\nast.parse(before);ast.parse(after);fixed(c[\"retained_unused_home_attempt\"])\nnative=json.loads(fixed(c[\"native_result\"]));assert native[\"status\"]==\"PASS\" and native[\"worktree\"]==c[\"source_root\"] and native[\"fresh_all_six_steps\"] is True\nroot=Path(c[\"source_root\"]);data=Path(c[\"data_root\"]);assert data.resolve(strict=True)==data and data.is_dir() and os.access(data,os.W_OK|os.X_OK);assert data.stat().st_dev!=root.stat().st_dev\nnames=[\"node-qualification-r2\",\"node-phase-r2\",\"node-preparation-r2\",\"worker-qualification-r1\",\"worker-phase-r1\",\"worker-preparation-r1\",\"worker-targets-r1\"]\npaths=[data/(\"chain-hia-913b-joint17-eof-parent-\"+name) for name in names]\nfor path in paths:assert not path.exists() and not path.is_symlink()\nv=os.statvfs(data);assert v.f_bavail*v.f_frsize>16*1024**3\nout=p.parent/\"control-preparation-r1\";assert not out.exists();out.mkdir(mode=0o700)\ninverse=save(out/\"source-inverse.json\",{\"schema\":\"trnm.joint17.external-product-output-binding-inverse.v1\",\"original\":c[\"original\"],\"candidate\":c[\"candidate\"],\"before_hex\":before.hex(),\"after_hex\":after.hex(),\"edits\":sorted(edits,key=lambda x:x[\"offset\"]),\"complete_byte_inverse_verified\":True,\"source_root_unchanged\":True,\"all_original_qualification_gate_source_bytes_unchanged\":True})\nr={\"schema\":\"trnm.joint17.data-product-control-preparation.v1\",\"status\":\"READY_CONTROLS_ONLY_PRODUCTS_NOT_EXECUTED\",\"inputs\":ref(p),\"original\":c[\"original\"],\"candidate\":c[\"candidate\"],\"complete_inverse\":inverse,\"native_result\":c[\"native_result\"],\"source_root\":str(root),\"data_root\":str(data),\"source_device\":root.stat().st_dev,\"output_device\":data.stat().st_dev,\"output_available_bytes\":v.f_bavail*v.f_frsize,\"fresh_output_destinations\":list(map(str,paths)),\"only_six_destination_expressions_changed\":True,\"source_or_git_mutation\":False,\"products_executed\":False,\"research_targets\":[]}\nrr=save(out/\"result.json\",r);assert read(p)==raw;assert fixed(c[\"original\"])==before and fixed(c[\"candidate\"])==after\nprint(json.dumps({\"status\":r[\"status\"],\"result\":rr,\"inverse\":inverse,\"candidate\":c[\"candidate\"],\"source_device\":r[\"source_device\"],\"output_device\":r[\"output_device\"]},sort_keys=True))\n",
+      "/data/chain-hia-913b-joint17-data-product-controls-r1/control-preparation-inputs-r1.json",
+      "3d389716b367a7413bad6d70640f872497a2312d06c8db7cd3f9a3def736fbb3"
+    ],
+    "created_unix_ms": 1798094673309,
+    "cwd": "/home/qian-qi",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a6cb559d-d253-1912d",
+    "idempotency_key": "chain-913b-joint17-data-product-controls-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a6cb559d-d253-1912d",
+    "request_digest": "16aa6687ad4e34fef56b13524e7cc98f71c672431153ccdff98d5ab7c40697b1",
+    "request_fingerprint": 1633230547789427966,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a6cb559d-d253-1912d"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a6cb559d-d253-1912d"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

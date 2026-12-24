@@ -1,0 +1,54 @@
+{
+  "base": "4e6de45cde63be5df266388683c2470d046eb5bd",
+  "executing_control": {
+    "identity": {
+      "bytes": 40590,
+      "sha256": "af8de0e6a19ca5314d1284144c9dd8f81bc720d8f4a1b9af59f6c6048c3c2fa6"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/native-input-coverage-controls-r1/native_sequence.py"
+  },
+  "exit_code": 0,
+  "finished_monotonic_ns": 3440549560046123,
+  "kind": "executed-controller-operation",
+  "operation": "decisions-clock-installation",
+  "result": {
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_binding.rs": {
+      "identity": {
+        "bytes": 13619,
+        "sha256": "1e4c4b3d9d6428a273d120a76378c4c6277b110de7664092223d2faa6ac45021"
+      },
+      "physical_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_source.json": {
+      "identity": {
+        "bytes": 18700,
+        "sha256": "c4007e8cdb9c1656aff11b7074d9448d21ffb53ebc53afcb49a67bc3292cae7f"
+      },
+      "physical_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_binding.rs": {
+      "identity": {
+        "bytes": 25813,
+        "sha256": "366c3c35cdf7b2b2f14c42282315ba23e51ec39cea562e66c494477b27e388e4"
+      },
+      "physical_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_selfhost.hex": {
+      "identity": {
+        "bytes": 2193611,
+        "sha256": "f4e863aac431f3079ce9eacb5c4be7b34e9082d94071e0eb1e81cf49ef1dfdab"
+      },
+      "physical_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_source.json": {
+      "identity": {
+        "bytes": 52986,
+        "sha256": "68ca762b7a21c44e160e4e48fa641fb6fd948874b9f2bfe284003e5761cff634"
+      },
+      "physical_mode": 420
+    }
+  },
+  "started_monotonic_ns": 3440549327072863,
+  "timed_out": false,
+  "worktree": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1"
+}

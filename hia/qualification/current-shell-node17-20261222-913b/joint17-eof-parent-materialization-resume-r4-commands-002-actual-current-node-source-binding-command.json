@@ -1,0 +1,44 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-B",
+    "-c",
+    "import json,os,sys\nfrom pathlib import Path\nfrom hia.platform.node_initialization_current_v1 import merged_projection as m\nroot=Path.cwd();value=m.current_binding(root)\nm.require(value[\"actual_parent\"][\"commit\"]==sys.argv[2] and value[\"source_interval_unchanged\"] is True,\n          \"Actual bound Node source view differs\")\nm.require(value[\"whole_node_qualified\"] is False and value[\"production_activation\"] is False,\n          \"A source-only observation promoted product scope\")\np=Path(sys.argv[1]);raw=(json.dumps(value,sort_keys=True,indent=2)+\"\\n\").encode()\nfd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\nwith os.fdopen(fd,\"wb\") as f:f.write(raw);f.flush();os.fsync(f.fileno())\nm.require(p.read_bytes()==raw,\"Source-only binding write differs\")\n",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/current-node-source-binding.json",
+    "4e6de45cde63be5df266388683c2470d046eb5bd"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/home/qian-qi",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/source-check-tmp"
+  },
+  "exit_code": 0,
+  "finished_monotonic_ns": 3439659103063528,
+  "launch_error": null,
+  "name": "actual-current-node-source-binding",
+  "started_monotonic_ns": 3439636970415980,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/commands/002-actual-current-node-source-binding/stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/commands/002-actual-current-node-source-binding/stdout.raw"
+  },
+  "timed_out": false,
+  "timeout_seconds": 180
+}

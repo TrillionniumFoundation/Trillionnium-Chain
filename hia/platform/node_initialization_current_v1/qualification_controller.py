@@ -8,7 +8,7 @@ import sys
 from node_init_elf import identity, require, validate_archive
 from directory_archive import validate_directory_archive
 from qualification_common import (DIRECTORY_HEX, DIRECTORY_MANIFEST, SOURCE_SCHEMA,
-                                  current_binding, mode_snapshot,
+                                  current_binding, metadata_consumer_binding, open_consumer_binding, path_metadata_consumer_binding, owner_lock_consumer_binding, mode_snapshot,
                                   HEX, INTEGRATION, MANIFEST, PLATFORM, RUSTFMT_PATHS,
                                   UNIT_ACTIVE, UNIT_CHILD, UNIT_PREFIX, Commands,
                                   actual_parent_binding, cargo_argv, environment, regular, save, snapshot,
@@ -24,10 +24,10 @@ DESKTOP_SETTINGS = {
 }
 
 def execution_plan(root, output, settings):
-    result = {"schema": "trnm.node-initialization-current.execution-plan.v1", "checkout": str(root),
+    result = {"schema": "trnm.node-initialization-current.execution-plan.v5", "checkout": str(root),
               "output": str(output), "whole_node_qualified": False,
-              "scope": "original initialization/cold-recovery with cleanup, marker, pathname, guard, schema validation and directory sync",
-              "actual_command_count": 44, "archive_members": {"initialization": 9, "directory_sync": 2},
+              "scope": "original initialization/cold-recovery with ordinary owner open/flock, no-follow pathname metadata, marker open, descriptor metadata and separate directory sync",
+              "actual_command_count": 44, "archive_members": {"initialization": 17, "directory_sync": 2},
               "profiles": {}, "cli": []}
     for mode in ("default", "selected"):
         unit = output / mode / "unit.elf"
@@ -83,7 +83,7 @@ def prepare(root, plan_dir, run_output, settings):
             "controller must be the bound checkout source")
     plan_dir.mkdir(mode=0o700)
     commands = Commands(root, plan_dir)
-    report = {"schema": "trnm.node-initialization-current.prepared-plan.v1", "status": "FAIL",
+    report = {"schema": "trnm.node-initialization-current.prepared-plan.v5", "status": "FAIL",
               "cargo_builds": 0, "node_processes": 0, "commands": commands.records}
     try:
         native_manifest = json.loads(source_path(root, MANIFEST).read_bytes())
@@ -95,7 +95,11 @@ def prepare(root, plan_dir, run_output, settings):
         contract = {"schema": SOURCE_SCHEMA,
                     "files": files, "source_modes": mode_snapshot(root, files),
                     "environment": settings, "tools": tool_snapshot(settings),
-                    "actual_parent": binding["actual_parent"], "merged_source_binding": binding}
+                    "actual_parent": binding["actual_parent"], "merged_source_binding": binding,
+                    "metadata_consumer_binding": metadata_consumer_binding(root),
+                    "open_consumer_binding": open_consumer_binding(root),
+                    "path_metadata_consumer_binding": path_metadata_consumer_binding(root),
+                    "owner_lock_consumer_binding": owner_lock_consumer_binding(root)}
         validate_source_contract(root, contract, native_manifest, directory_manifest)
         env = environment(settings, plan_dir, "default")
         Path(env["TMPDIR"]).mkdir(parents=True, mode=0o700)

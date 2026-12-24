@@ -1,144 +1,133 @@
-# Current ordinary Node initialization: shared source publication
+# Joint ordinary Node publication
 
-This namespace joins the prepared initialization changes with the actual incoming
-commit `8089632b9307882fdade69e20d951bcdcf6d3d15`. The checkout owns two independent
-native publications: the nine-member initialization archive and the two-member
-directory-sync archive. The complete actual source map is identical in both
-manifests. Emission and installation remain distinct from Node qualification.
+The publisher emits a seventeen-member initialization archive and an
+independent two-member directory-sync archive. Both publications bind the
+same complete map of actual source bytes and physical modes. Source
+admission, native emission, and Node product qualification are separate
+operations.
 
-## Actual and historical source identities
+## Parent and exact historical inverses
 
-`merged_projection.py` consumes a pinned `projection_contract.json`. Five current
-files have complete byte identities, ordered exact changed regions, identities
-of every unchanged region, and complete identities of both historical targets.
-The files are Node `store.rs`, the SQLite-boundary library and initialization
-builder, `hia/components.json`, and the additive migration registry.
+The admitted parent is the real published current-convergence commit. The
+publisher, merged projection, Node qualification support, and Worker parent
+contract must agree on it. Missing or inconsistent bindings refuse
+preparation before any compiler process or publication output is created.
+The contract binds the parent tree, preceding commit, five projected source
+Git blobs, and six prior publication blobs.
 
-The incoming projection reconstructs the exact five Git blobs in808. The
-prepared projection reconstructs the complete prepared twentieth versions.
-Retained store, library and registry helpers run only on those explicit
-historical byte payloads. Both store branches join the same exact cleanup
-source. The original initialization test module is also checked in the actual
-merged store. Historical bytes are never supplied to either compiler or
-represented as the actual source map.
+The historical merged projection reader and complete contract are immutable
+capsules. Each current source has a full byte inverse directly to the
+preceding current-convergence source, then the original prepared20 and
+incoming-808 inverses. Every stage checks complete identities, changed
+regions, and all unchanged ranges. Unpublished joint overlays are not Git
+parents. Historical bytes are proof data and never compilation substitutes.
 
-The incoming directory-sync call and module remain present in actual source.
-The actual initialization builder is the incoming builder, including its
-directory-sync configuration call. Four prepared Node foundations are added
-without replacing existing incoming registry fields. Callers owned by a native
-foundation extend that foundation's tests; callers owned by the frozen base
-extend its caller-extension list. Existing incoming tests and callers retain
-their exact prefixes.
+The actual preceding parent's three format repairs remain inherited source
+bytes. The adapted path-helper harness preserves its seven exact cases,
+owned error injection, and complete inverse to the formatted parent source;
+its selected success path uses the new pathname observation. Old unformatted
+files cannot replace current inputs.
 
-`current_binding(root)` returns the actual source identities and physical modes,
-both complete inverse-chain proofs, original-test identity, incoming-parent
-provenance, and an unchanged source-interval assertion. The complete current
-census retains the opaque-data include rules and original C witness binding.
-The six generated files are all excluded:
+## Ordinary consumer order
 
-- `node_init_io_selfhost.hex`
-- `node_init_io_selfhost.manifest.json`
-- `node_init_io_binding.rs`
-- `node_directory_sync_selfhost.hex`
-- `node_directory_sync_selfhost.manifest.json`
-- `node_directory_sync_binding.rs`
+The selected marker helper calls the pathname-open owner with the original
+flags and retry/error rules. Its owned File is borrowed for descriptor
+metadata, the complete mode/link count feed the original marker plan,
+bounded reading follows, and File drop precedes full context comparison.
+Metadata owns no descriptor. Default and nonordinary routes remain intact.
 
-All six are under
-`trillionnium/crates/trnm-sqlite-io-boundary/native/`.
-Requiring any generated file as a source is a cycle error. The public caller
-interface consumes the completed census without reseeding an already-bound
-`include_str!` or `include_bytes!` data file as Rust code.
+The selected initialization_plain path uses the no-follow pathname metadata
+owner for observation. The existing path validator retains the namespace
+decision, NotFound handling, and filesystem error order. Path observations
+never authorize a later opened descriptor. Metadata caches remain separate
+from std's private cache and from each other.
 
-## Builder and archive boundary
+After the original namespace checks, the ordinary initialization_owner path
+uses the owner-file open and exclusive nonblocking flock owner. It preserves
+open I/O versus WRITER_BUSY, one flock without EINTR retry, checked File
+ownership, the database-before-owner drop order, and original nonordinary
+fallback. Failure closes only a descriptor actually opened by that transport.
 
-`install_publication.py` executes the retained twentieth initialization builder
-and the incoming directory-sync builder in separate fresh external directories.
-Source root, tooling root, caller root and Python module root all refer to the
-actual merged checkout. Each builder receives the same complete current caller
-list. The compiler is the fixed 673903-byte Selfhost executable with SHA256
-`87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54`.
-The toolchain commit remains `f33d8da316de8fdf27b504371f1a5310997ff548`.
+## Complete source census and cycle prevention
 
-The initialization archive is 96904 bytes, SHA256
-`05d416499f77babc1d9c8e753cdd470f3ccf15b635a1da9eb0c572fd5db605a3`.
-Its members are, in order:
+The actual census retains the seven original parser functions, literal
+recursive Rust includes, and the unchanged C layout witness. Already bound
+include_str/include_bytes data remain distinct from Rust code roots.
+Descriptor metadata, marker-open, pathname metadata, and owner-lock
+namespaces are explicit. Coupled Worker support is bound as data.
 
-1. `node_init_io_step.o`
-2. `node_init_marker_encode.o`
-3. `node_init_io_transport.o`
-4. `node_init_cleanup_step.o`
-5. `node_init_cleanup_transport.o`
-6. `node_init_marker_validation.o`
-7. `node_init_path_validation.o`
-8. `node_init_guard_validation.o`
-9. `node_init_schema_validation.o`
+Exactly six generated files in
+trillionnium/crates/trnm-sqlite-io-boundary/native are excluded from both
+source maps:
 
-The separate directory archive is 27848 bytes, SHA256
-`e8b4436305432406932158d7934452f50ac3aad9f03df060f729420370289365`,
-with `node_directory_sync_step.o` then `node_directory_sync_transport.o`.
-No combined eleven-member archive is created.
+- node_init_io_selfhost.hex
+- node_init_io_selfhost.manifest.json
+- node_init_io_binding.rs
+- node_directory_sync_selfhost.hex
+- node_directory_sync_selfhost.manifest.json
+- node_directory_sync_binding.rs
 
-Validation reads the actual archive, canonical hex, every emitted member,
-original emitted object and actual receipt file from each builder directory.
-Retained initialization validators check the full recursive nine-member
-manifest. The unchanged ELF reader and directory adapter check complete object
-text, public and private symbol inventories and exact transport relocations.
-The directory manifest's complete `sources` map must equal the union of all
-initialization source, support, tooling and caller groups. Actual source bytes
-and modes are captured before building and reread after both builds, staging
-and installation. Compiler bytes and metadata also remain bound.
+Explicitly requesting any generated caller is refused. Neither publication
+is an input to its own generation.
 
-## Installation and failure record
+Joint migration additions and the sole development-plan appendix are
+finalized before existing opaque Git-blob source pins are rebound. Only
+changed paths already in that mapping change. Unrelated content stays
+exact. Final actual-parent binding and every resulting support pin precede
+source freezing, native emission, and product execution.
 
-The CLI is:
+## Fresh generation and full object validation
 
-```sh
-python3 -B hia/platform/node_initialization_current_v1/install_publication.py \
-  --root /absolute/actual-merged-checkout \
-  --output-dir /absolute/fresh-external-output \
-  --compiler /absolute/pinned-native-compiler \
-  --compiler-sha256 87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54 \
-  --install \
-  --expected-parent 8089632b9307882fdade69e20d951bcdcf6d3d15
-```
+The owner-lock builder freshly emits the complete fifteen-member pathname
+stage, which emits its thirteen-, eleven-, and nine-member predecessors.
+Each appended HIA step and transport is emitted from the same actual source
+root and pinned tools. Reference archives supply comparison constants
+only; they are never builder inputs.
 
-Omitting `--install` and `--expected-parent` prepares both publications without
-writing the checkout. It does not establish an installed Git cohort.
+The initialization archive has seventeen members, thirteen public entries,
+six private steps, and six declared transport call relocations. All fifteen
+complete predecessor objects remain byte-identical and in the same order.
+The manifest retains prior_fifteen_manifest, prior_thirteen_manifest,
+prior_eleven_manifest, and prior_nine_manifest at their respective levels.
 
-Installation verifies HEAD808 and the Git modes and blob IDs of all five
-incoming source files plus the six incoming native publications. Lazy fetching
-and optional Git locks are disabled for those read-only queries. Before
-building or replacing anything, all six existing publication files must equal
-the exact incoming808 bytes and have non-executable modes. This is a real
-incoming-parent gate; it does not manufacture an accepted nineteenth parent.
+The publisher reads each actual fresh archive, each complete current and
+predecessor object, original emission objects and receipts, and the nested
+manifests. The ELF readers validate all complete texts, exact symbols,
+member roles, and declared relocations. The independent directory archive
+retains both original complete objects and must bind the same actual
+source-map union.
 
-All six new files are validated and staged before the first replacement. Each
-replacement is atomic. The six replacements are not a single filesystem
-transaction. Every completed replacement gets an external journal record.
-A failure preserves the original command streams, the applied-file list and
-observed file identities; there is no automatic rollback or retry. Only the
-complete post-install readback can produce `INSTALLED_NOT_EXECUTED`.
+Actual parent head, tree, five source blobs, and six publication blobs are
+checked before generation, before installation, and after installation.
+Compiler and source bytes/modes remain fixed. The original nine
+initialization members and the complete directory archive are also compared
+directly with the installed parent publications.
 
-The source-bound installer result schema is
-`trnm.node-initialization-current.dual-source-bound-installation.v1`.
-It contains actual source identities and modes, the shared binding proof,
-two distinct archive/member records, all six publication identities, parent
-Git intervals, staged and installed file records, and original command logs.
-The incoming five initialization members and entire separate directory archive
-must remain byte-identical.
+All six generated files are validated, staged, and read back before
+replacement. Each file replacement is atomic; the six-file group is not
+one filesystem transaction. Every completed replacement has its own
+receipt. A failure records actual partial replacement state without a
+hidden rollback.
 
-## Qualification boundary
+## Qualification scope and evidence
 
-This publisher launches no Cargo build, Node binary, native entry, research
-target, or whole-chain test. A later current-namespace qualification separately
-checks the original ordinary initialization cases and CLI scope against actual
-Cargo ELFs with both archives loaded. Static archive inspection is not an
-actual Cargo ELF result.
+Installation reports INSTALLED_NOT_EXECUTED. It does not establish Node
+qualification, Worker qualification, whole-chain completion, default
+production activation, or package retirement. The ordinary Node qualifier
+retains 44 commands, six actual Cargo executables, eight CLI invocations,
+and four original unit tests plus one integration test in each profile.
 
-The original seventeenth and eighteenth pure reports, nineteenth format and
-pure reports, twentieth pre-format seven-case native report, and their failed
-preparations remain distinct evidence. Reformatting and source convergence do
-not relabel those earlier runs. The prepared nineteenth-parent field remains
-null. This current namespace binds incoming808 as the actual convergence base
-and makes no whole-Node, whole-chain, SQLite-I/O-profile, retirement, or
-production-activation claim.
+The reader checks all seventeen initialization texts and the two separate
+directory texts in actual Cargo artifacts, including the selected entries,
+full executable mappings, and default-profile exclusion. The 16 original
+binding cases plus four open, four pathname, and four owner cases make 28
+within one regression command. The 29 original initialization memory
+controls plus seven for each of the three later owners make 50; seven
+directory controls remain fixed. No mutated data is executed.
+
+Finite native, child, mock/fault, layout, reference composition, and
+source-definition receipts retain their exact sources and original
+failures. They are not relabelled as a later product result. Other ABIs,
+unselected SQLite I/O, global libc/cancellation/error-history equivalence,
+whole-Node/chain completion, and retirement gates remain outside this
+ordinary publication scope.

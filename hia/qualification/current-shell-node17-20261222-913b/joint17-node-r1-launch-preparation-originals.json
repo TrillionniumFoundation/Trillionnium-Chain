@@ -1,0 +1,74 @@
+{
+  "handoff_controller": {
+    "identity": {
+      "bytes": 14279,
+      "sha256": "e74a58cfbc653c72d3911b99b5d195e3c6464ad517053c14936db428f19c1696"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/seal-completed-products-handoff-r1.py"
+  },
+  "handoff_controller_executed": false,
+  "handoff_controller_syntax_parsed": true,
+  "job_id": "1a2a692d58d-d253-189dd",
+  "original_api_text_reserialized": false,
+  "originals": {
+    "history-inventory-launch-original.json": {
+      "identity": {
+        "bytes": 1486,
+        "sha256": "22e9cb601ca9acdb4f5047cf1aacfb81be342c17d8e92b2d4c9af71e3c91722c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/node-r1-launch-runtime-originals-r1/history-inventory-launch-original.json"
+    },
+    "history-inventory-streams-original.json": {
+      "identity": {
+        "bytes": 1449,
+        "sha256": "757c456e56f52b484f94d1afbce8bb47b039664deebf1eaa6ea88623a780f374"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/node-r1-launch-runtime-originals-r1/history-inventory-streams-original.json"
+    },
+    "history-inventory-terminal-original.json": {
+      "identity": {
+        "bytes": 730,
+        "sha256": "528bc0b9fb0248741126e33b1a3933b2c54874b0ef80629bd9b51f220a870605"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/node-r1-launch-runtime-originals-r1/history-inventory-terminal-original.json"
+    },
+    "node-phase-launch-original.json": {
+      "identity": {
+        "bytes": 1503,
+        "sha256": "09dee65363396c881a562246ccc61cc857067bb4dbdbf6f1034292f7c6175187"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/node-r1-launch-runtime-originals-r1/node-phase-launch-original.json"
+    },
+    "node-preparation-launch-original.json": {
+      "identity": {
+        "bytes": 1516,
+        "sha256": "1435c2c057aa5fb5e4e17fe3707d23302a2c4348e3e5205f4bf3e3d1bb6fdda0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/node-r1-launch-runtime-originals-r1/node-preparation-launch-original.json"
+    },
+    "node-preparation-streams-original.json": {
+      "identity": {
+        "bytes": 2191,
+        "sha256": "723b7ed1f3afbd9f6f3f6c3f53888d5dfe518066bed276a270fa76b4ced6df14"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/node-r1-launch-runtime-originals-r1/node-preparation-streams-original.json"
+    },
+    "node-preparation-terminal-original.json": {
+      "identity": {
+        "bytes": 730,
+        "sha256": "f26d25978f300e72e65d4381aea76136741d49840438b2cf4a1bebe0d9fcdecd"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/node-r1-launch-runtime-originals-r1/node-preparation-terminal-original.json"
+    }
+  },
+  "qualification_reexecuted": false,
+  "request": {
+    "identity": {
+      "bytes": 755,
+      "sha256": "8e1af3d04b074bf179b227dd9879d65f315bf9e0d1d69c13bef76b061e932ede"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/node-r1-launch-runtime-originals-r1/node-launch-request.json"
+  },
+  "schema": "trnm.joint17.node-r1-launch-runtime-originals.v1",
+  "status": "ORIGINAL_API_BYTES_PRESERVED_NODE_NOT_YET_QUALIFIED"
+}

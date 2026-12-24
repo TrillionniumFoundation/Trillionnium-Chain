@@ -1,0 +1,32 @@
+{
+  "schema": "trnm.joint17.data-handoff-control-inverse-input.v1",
+  "original": {
+    "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/seal-completed-products-handoff-r1.py",
+    "identity": {
+      "bytes": 14279,
+      "sha256": "e74a58cfbc653c72d3911b99b5d195e3c6464ad517053c14936db428f19c1696"
+    }
+  },
+  "candidate": {
+    "path": "/data/chain-hia-913b-joint17-data-product-controls-r1/seal-completed-products-handoff-r2.py",
+    "identity": {
+      "bytes": 14416,
+      "sha256": "7cffaaa6b3038ddfdd7609ec18fb67bc40519a4ad1f5ed1e010d758091872172"
+    }
+  },
+  "replacements": [
+    {
+      "before": "PREFIX=\"/home/qian-qi/chain-hia-913b-joint17-\"",
+      "after": "PREFIXES=(\"/home/qian-qi/chain-hia-913b-joint17-\",\"/data/chain-hia-913b-joint17-\")"
+    },
+    {
+      "before": " need(path.startswith(PREFIX),\"Child report outside exact namespace\")\n slug=re.sub(\"[^a-z0-9-]+\",\"-\",path[len(PREFIX):].removesuffix(\".json\").lower()).strip(\"-\")",
+      "after": " prefix=next((value for value in PREFIXES if path.startswith(value)),None)\n need(prefix is not None,\"Child report outside exact namespace\")\n slug=re.sub(\"[^a-z0-9-]+\",\"-\",path[len(prefix):].removesuffix(\".json\").lower()).strip(\"-\")"
+    },
+    {
+      "before": "for row in cfg[\"controls\"]+inventory[\"historical_control_inputs\"]:add_control(row)",
+      "after": "for row in cfg[\"controls\"]+inventory[\"historical_control_inputs\"]+c[\"historical_control_inputs\"]:add_control(row)"
+    }
+  ],
+  "research_targets": []
+}

@@ -1,0 +1,288 @@
+{
+  "cancellation_source_established": false,
+  "cancelled_job": {
+    "exit_code": -15,
+    "full_qualification_report_exists": false,
+    "id": "1a2a1bc302d-d253-10edd",
+    "nonce": "9979c8c689ecb12a7ae41c11d80182a3",
+    "state": "cancelled"
+  },
+  "cancelled_runs": 1,
+  "complete_qualification_failures": 4,
+  "current_qualification_scope_inherited_from_history": false,
+  "historical_failure_cause_established": false,
+  "old_successes_reused_as_current_qualification": false,
+  "original_documents_modified": false,
+  "prelaunch_control_refusals": 1,
+  "prelaunch_job_id": "1a2a1aabc92-d253-10cab",
+  "qualification_job_ids": [
+    "1a2a1308c2f-d253-fa06",
+    "1a2a13c1bc1-d253-fbfb",
+    "1a2a1309bea-d253-fa09",
+    "1a2a15f6ec0-d253-1021d"
+  ],
+  "references": [
+    {
+      "expected_document_state": "FAIL",
+      "name": "worker-readme-failure",
+      "reference": {
+        "identity": {
+          "bytes": 12146,
+          "sha256": "3e72b69632c07fed709bad98a20620bf7c4dbff271a2ec05de635a884b256a7b"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r1/worker-qualification-r1/result.json"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": "FAIL",
+      "name": "worker-ack-clock-failure",
+      "reference": {
+        "identity": {
+          "bytes": 347172,
+          "sha256": "3af3da206cd5c857410376eff6f165c60bca7d37cbd8084cb71686824e84059a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r1/worker-qualification-r2/result.json"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": "FAIL",
+      "name": "node-link-path-failure",
+      "reference": {
+        "identity": {
+          "bytes": 966547,
+          "sha256": "72823540cd34f0f21de88f95938681627f15e5b7d46f0cf58022c2ad5e6d579b"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r1/node-qualification-r1/result.json"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": "FAIL",
+      "name": "worker-ingress-and-fmt-failure",
+      "reference": {
+        "identity": {
+          "bytes": 1721382,
+          "sha256": "62256cbe9afab147c847e2a042a803e84e595b15f878e149db529c368ef115ef"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/worker-qualification-r1/result.json"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": "FAIL",
+      "name": "worker-ingress-and-fmt-outer",
+      "reference": {
+        "identity": {
+          "bytes": 13043,
+          "sha256": "4a9aedde4a42b304693dc0138ea1328e4cc7dee836b720756e6ddb4cec9d296c"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/execute-worker-r1/result.json"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": null,
+      "name": "worker-ingress-original-command",
+      "reference": {
+        "identity": {
+          "bytes": 1592,
+          "sha256": "78e4c8ab0d2060619718c4cb06d0258bf2729b711b0b1d7bc493b633747e4ad4"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/worker-qualification-r1/commands/060-ingress-trnm-worker-agent-run/command.json"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": null,
+      "name": "worker-ingress-original-stdout",
+      "reference": {
+        "identity": {
+          "bytes": 97280,
+          "sha256": "18bd75badfbe99ed11a57c15fbe85d36b3a5b6251ac043c448f5ced027af2368"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/worker-qualification-r1/commands/060-ingress-trnm-worker-agent-run/stdout.raw"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": null,
+      "name": "worker-format-original-command",
+      "reference": {
+        "identity": {
+          "bytes": 1998,
+          "sha256": "231a2455d892dbaee5bac28be5707d58658a10bae6be2becf5aab40f3dadea5c"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/worker-qualification-r1/commands/131-original-workspace-rustfmt/command.json"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": null,
+      "name": "worker-format-original-stderr",
+      "reference": {
+        "identity": {
+          "bytes": 1296,
+          "sha256": "2cba2a1c53e08ff46c56760e02b59c52a20fa7681a4261fa831ab99d2c56ea29"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/worker-qualification-r1/commands/131-original-workspace-rustfmt/stderr.raw"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": "FAIL",
+      "name": "worker-prelaunch-guard-failure",
+      "reference": {
+        "identity": {
+          "bytes": 13125,
+          "sha256": "385227379c4d64f5d99de2979bb1561dcda2738e1fca8d6ad431701083f71ff3"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/execute-worker-isolated-r1/result.json"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": "CANCELLED_TERMINAL_OBSERVED_WITH_ORIGINAL_GUARDS",
+      "name": "cancelled-worker-observation",
+      "reference": {
+        "identity": {
+          "bytes": 254103,
+          "sha256": "a360613134b479c2733cc5865fd0706b5b16bb3b8066d5adecf5edbfffe8958b"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-restored-worker-terminal-observation-r2/result.json"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": null,
+      "name": "cancelled-worker-exit",
+      "reference": {
+        "identity": {
+          "bytes": 496,
+          "sha256": "9f29c7b3352a98501874cdca06a158d24e2f6baa22971065bbe03f797f39b815"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-restored-worker-terminal-observation-r2/runtime/exit.json"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": null,
+      "name": "cancelled-worker-exit-witness",
+      "reference": {
+        "identity": {
+          "bytes": 208,
+          "sha256": "8641056ecc60c4a135945cd99c3a4a2f67e76a11479dc48fa8963d14ced5af63"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-restored-worker-terminal-observation-r2/runtime/exit.witness.json"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": null,
+      "name": "cancelled-worker-cancel-request",
+      "reference": {
+        "identity": {
+          "bytes": 118,
+          "sha256": "47eeccc149a148965720a19aab82dc056aec9192aa2cc0362e9a55be900ac09a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-restored-worker-terminal-observation-r2/runtime/cancel-request.json"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": "PASS",
+      "name": "retained-node-qualification-pass",
+      "reference": {
+        "identity": {
+          "bytes": 1092867,
+          "sha256": "840f3411bed455e8d316718f016461199aab46c1aacabca0d19308cfb0d9533f"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/node-qualification-r1/result.json"
+      },
+      "scope": "original16-only; 2357 inner/3430 outer; not current qualification",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": "PASS",
+      "name": "retained-node-execution-pass",
+      "reference": {
+        "identity": {
+          "bytes": 1024765,
+          "sha256": "76d6c4841b278a3216f3dab5e2ebde8162445909db549ee4f5d48ef0c58f2ec3"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/execute-node-r1/result.json"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": "PASS",
+      "name": "node19-formatted-finite-pass",
+      "reference": {
+        "identity": {
+          "bytes": 16574,
+          "sha256": "f61eac2ac133235a02cb9ce728b9a3d074166560c777b29c147da2c23d10e976"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node19-format-propagation-design-r1/finite-pure-validation-r1/result.json"
+      },
+      "scope": "41 finite checks; no Node/Cargo/HIA execution",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": "PASS",
+      "name": "node20-bounded-native-pass",
+      "reference": {
+        "identity": {
+          "bytes": 5791,
+          "sha256": "d5f9eb5f1bb04c7473a579603dbfae9c7032344267a8a58109402aa301b6ea96"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-init-schema-validation-design-r1/bounded-validation-r1/result.json"
+      },
+      "scope": "7 bounded native/typed; original pre-format source; no Node/Cargo",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": "FROZEN_CANDIDATE_NATIVE_PASS",
+      "name": "candidate-producer-history",
+      "reference": {
+        "identity": {
+          "bytes": 4830,
+          "sha256": "df63a20e1130510d985e3c2c7d5451ebab9e985565957ffd1b7c60eb7f6d827a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-final-candidate-freeze-r1/result.json"
+      },
+      "scope": "candidate-native only, not same-cohort qualification",
+      "state_field": "status"
+    },
+    {
+      "expected_document_state": null,
+      "name": "candidate-producer-closed-runtime",
+      "reference": {
+        "identity": {
+          "bytes": 33610,
+          "sha256": "293e819b4d7bd1f2ad0a3a0dcce6f001df65ab6f13899d7253b3286a9ffda05d"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-profiles-final-candidate-freeze-r1/runtime/summary.json"
+      },
+      "scope": "historical-only",
+      "state_field": "status"
+    }
+  ],
+  "schema": "trnm.remote808.retained-ordinary-history.v1",
+  "status": "VERIFIED_ORIGINAL_REFERENCES"
+}

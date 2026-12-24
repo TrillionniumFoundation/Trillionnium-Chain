@@ -1,0 +1,41 @@
+{
+  "all_original_native_node_worker_runtime_gates_retained": true,
+  "candidate": {
+    "identity": {
+      "bytes": 14416,
+      "sha256": "7cffaaa6b3038ddfdd7609ec18fb67bc40519a4ad1f5ed1e010d758091872172"
+    },
+    "path": "/data/chain-hia-913b-joint17-data-product-controls-r1/seal-completed-products-handoff-r2.py"
+  },
+  "changed_functions": [
+    "main",
+    "report_name"
+  ],
+  "inputs": {
+    "identity": {
+      "bytes": 1550,
+      "sha256": "eb1fd253f605cb0f013e2383a6158c60b12d2feaf7b21f328cc4809eb81bb0f7"
+    },
+    "path": "/data/chain-hia-913b-joint17-data-product-controls-r1/handoff-control-inverse-inputs-r1.json"
+  },
+  "only_report_namespace_and_explicit_historical_control_accumulation_changed": true,
+  "original": {
+    "identity": {
+      "bytes": 14279,
+      "sha256": "e74a58cfbc653c72d3911b99b5d195e3c6464ad517053c14936db428f19c1696"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/seal-completed-products-handoff-r1.py"
+  },
+  "products_executed": false,
+  "research_targets": [],
+  "schema": "trnm.joint17.data-handoff-controller-preparation.v1",
+  "source_inverse": {
+    "identity": {
+      "bytes": 59811,
+      "sha256": "1c66214c85d2bfc4cbb2aa1cfbb45fa09c9a867f0bee60dd79b66e39425a3e79"
+    },
+    "path": "/data/chain-hia-913b-joint17-data-product-controls-r1/handoff-control-validation-r1/source-inverse.json"
+  },
+  "source_or_product_written": false,
+  "status": "SOURCE_ONLY_VERIFIED"
+}

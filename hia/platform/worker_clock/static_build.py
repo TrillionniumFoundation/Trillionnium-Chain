@@ -48,6 +48,12 @@ CALLERS = (
     "hia/tests/test_worker_clock_main_original.py",
     "hia/tests/test_worker_clock_static.py",
     "hia/platform/worker_journal_file/contract.py",
+    "hia/tests/worker_retry_main_original.py",
+    "hia/tests/worker_retry_main_original_before_shell_v1.py",
+    "hia/tests/worker_shell_program_original.py",
+    "hia/tests/worker_shell_program_integrated_original.py",
+    "hia/platform/worker_shell_program_v1/source_inverse.json",
+    "hia/platform/worker_shell_program_v1/integration_source_inverse.json",
 )
 require, save = owner.require, owner.save
 
@@ -65,6 +71,7 @@ def source_map():
     require(binding["input"] == {"path": journal_reference.JOURNAL_PATH, **journal_reference.CANDIDATE}
             and binding["projection_applied"] is True
             and binding["ordinary_consumer_code_modified"] is True
+            and binding["functional_equivalence_claim"] is False
             and binding["complete_new_to_previous_to_original_source_inverses"] is True,
             "Current clock publication requires the exact task identity lock repair revision")
     result = owner.sources()

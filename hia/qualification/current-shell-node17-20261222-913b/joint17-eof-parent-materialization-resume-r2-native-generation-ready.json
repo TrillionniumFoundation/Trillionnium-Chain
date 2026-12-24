@@ -1,0 +1,119 @@
+{
+  "assembly_result": {
+    "identity": {
+      "bytes": 113666,
+      "sha256": "6198307a8a221798873658fedfa236e715c538ad79a7dd8642df1706b4e32759"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/assembly-result.json"
+  },
+  "base": "4e6de45cde63be5df266388683c2470d046eb5bd",
+  "baseline_report": {
+    "identity": {
+      "bytes": 1748779,
+      "sha256": "5e490a1ee8ffc99ee5767780760b1c23cd0f279922da40ea9d5df9805f574caa"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-worker-qualification-r1/result.json"
+  },
+  "controls": [
+    {
+      "identity": {
+        "bytes": 31884,
+        "sha256": "28bae074895a36891daa5c36f2ec476c2976e431d498d0bdcf4f7f0b210ab638"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/bound-controls/phase_contracts.py"
+    },
+    {
+      "identity": {
+        "bytes": 17997,
+        "sha256": "13a2311ebf27b2f84da589e1f0702456c771cda6f00bf72ee18369223a374400"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/bound-controls/prepare_phase.py"
+    },
+    {
+      "identity": {
+        "bytes": 7509,
+        "sha256": "22a7c287f69b308605b05fbf4708d181d90b9bb59a546f8ca0e1cf5695c01402"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/bound-controls/serial_phase.py"
+    },
+    {
+      "identity": {
+        "bytes": 39096,
+        "sha256": "d2f9703900c8ffb20ac968892752b3edbf1c2260257a56a0f19db57580d13f80"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/bound-controls/native_sequence.py"
+    },
+    {
+      "identity": {
+        "bytes": 20358,
+        "sha256": "335d233d7799375240063135f56065f2223f6209e40c8b653a43625c6382d3ed"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-stage-chain-repair-r1/continue-source-after-stage-refusal-r2.py"
+    },
+    {
+      "identity": {
+        "bytes": 106460,
+        "sha256": "02d05a988568b12e58370a738bb5162335e37e5cb9835af32339dd2a79266283"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-controls-r1/candidate-r3/materialize_parent.py"
+    },
+    {
+      "identity": {
+        "bytes": 586352,
+        "sha256": "e54b2af947c3355290929b672a3f1cff17b98aaec78a6fae44139a2afa91061a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-stage-chain-repair-r1/candidate-r1/repair-plan.json"
+    }
+  ],
+  "fresh_all_six_steps": true,
+  "output": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-native-r1",
+  "parent_baseline_binding": {
+    "identity": {
+      "bytes": 232006,
+      "sha256": "0ca7ae08e1a4300c36b6fdb0b8c90b50a3a5439330fadbc799807111fb54a626"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/actual-parent-binding.json"
+  },
+  "prior_native_prefix": null,
+  "product_order": [
+    "node",
+    "worker"
+  ],
+  "protected_worktrees": [
+    "/home/qian-qi/chain-hia-913b-current-convergence-publish-20261222",
+    "/home/qian-qi/chain-hia-913b-current-convergence-publish-eof-r7",
+    "/home/qian-qi/chain-hia-913b-current-profiles-20261222",
+    "/home/qian-qi/chain-hia-913b-current-profiles-publish-20261222",
+    "/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222",
+    "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+    "/home/qian-qi/chain-hia-913b-node-init-cleanup-20261222",
+    "/home/qian-qi/chain-hia-913b-node-init-cleanup-publish-20261222",
+    "/home/qian-qi/chain-hia-913b-node-init-io-20261222",
+    "/home/qian-qi/chain-hia-913b-node-init-io-publish-20261222"
+  ],
+  "retained_history": {
+    "identity": {
+      "bytes": 10209,
+      "sha256": "d7e339a226552f229fc3196024fa7381a65501bd2ea1efb098d7d9330998de49"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-remote808-cohort-phase-design-r1/r2/retained-history.json"
+  },
+  "schema": "trnm.joint17.native-generation-input.v1",
+  "source_admission": {
+    "identity": {
+      "bytes": 24474,
+      "sha256": "739b7ccea161780ca18bdc07ef8f8d66f905c01897f2d4da92f056fd5da98081"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/source-admission/result.json"
+  },
+  "source_manifest": {
+    "identity": {
+      "bytes": 2653276,
+      "sha256": "9e86826734c84a38742b815dbf9c2a81b3655b6578964299ee106257fb1fba24"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r2/materialized-source-manifest/source-manifest.json"
+  },
+  "status": "READY",
+  "tree": "7189199e05f0c77f0eff1fbcb9e39b7b7c4b80a8",
+  "worktree": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1"
+}

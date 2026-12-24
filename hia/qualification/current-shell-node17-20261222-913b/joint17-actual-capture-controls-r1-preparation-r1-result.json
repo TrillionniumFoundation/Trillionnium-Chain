@@ -1,0 +1,79 @@
+{
+  "actual_bootstrap_and_all_pinned_inputs_pass": true,
+  "actual_parent": "4e6de45cde63be5df266388683c2470d046eb5bd",
+  "actual_tree": "7189199e05f0c77f0eff1fbcb9e39b7b7c4b80a8",
+  "all_other_function_asts_unchanged": true,
+  "bindings": {
+    "NATIVE_WRITER": {
+      "identity": {
+        "bytes": 40590,
+        "sha256": "af8de0e6a19ca5314d1284144c9dd8f81bc720d8f4a1b9af59f6c6048c3c2fa6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/native-input-coverage-controls-r1/native_sequence.py"
+    },
+    "PARENT_BASELINE_BINDING": {
+      "identity": {
+        "bytes": 232082,
+        "sha256": "5e08c65fd65d6c52d4d2c288f1814ed0ff34edc0807b77d6eca6a4af4ee0038b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/actual-parent-binding.json"
+    },
+    "PHASE_CONTROL": {
+      "identity": {
+        "bytes": 31884,
+        "sha256": "28bae074895a36891daa5c36f2ec476c2976e431d498d0bdcf4f7f0b210ab638"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/bound-controls/phase_contracts.py"
+    },
+    "ROOT": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+    "SERIAL_WRITER": {
+      "identity": {
+        "bytes": 7509,
+        "sha256": "22a7c287f69b308605b05fbf4708d181d90b9bb59a546f8ca0e1cf5695c01402"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/bound-controls/serial_phase.py"
+    }
+  },
+  "capture_executed": false,
+  "changed_function_ast": [
+    "capture_runtime_dispatch"
+  ],
+  "complete_inverse": {
+    "identity": {
+      "bytes": 86998,
+      "sha256": "ecec055ac48c3174a69711d74a54cdb500e01f725ba2511f831f8695f8a19334"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-actual-capture-controls-r1/preparation-r1/complete-control-inverse.json"
+  },
+  "control": {
+    "identity": {
+      "bytes": 39398,
+      "sha256": "e16158dc82fd1c7f828a9f96a173baef7c8b9224ce602aeb87950a7aa3bca7a5"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-actual-capture-controls-r1/capture-joint17.py"
+  },
+  "native_configuration": {
+    "identity": {
+      "bytes": 7414,
+      "sha256": "cecb381f82429b50062792063edbb1154098a4a79f6374dac5df6618a49f8809"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/native-input-coverage-controls-r1/native-generation.ready-r3.json"
+  },
+  "native_python_executable": "/usr/bin/python3.12",
+  "native_result": {
+    "identity": {
+      "bytes": 61164,
+      "sha256": "cd8dd683592d5a97ba35669592fa7d1d0f8cb688a49c467c3a279a742cd6bc37"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-native-r3/result.json"
+  },
+  "node_worker_python_executable": "/usr/bin/python3.12",
+  "product_executions": 0,
+  "published": false,
+  "qualification_reports_rewritten": false,
+  "research_targets": [],
+  "runtime_api_originals_rewritten": false,
+  "schema": "trnm.joint17.actual-capture-control-preparation-result.v1",
+  "source_interval_unchanged": true,
+  "status": "PASS"
+}

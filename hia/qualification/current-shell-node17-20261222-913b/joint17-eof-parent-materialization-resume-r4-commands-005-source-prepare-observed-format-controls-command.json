@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-B",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/bound-controls/prepare_phase.py",
+    "observed-domain",
+    "--inputs",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/observed-format-controls-inputs.json",
+    "--inputs-sha256",
+    "136a19d7f6d83c838b35f5c24acdf6341c0019bae650b3ecb68f015af582a8ed",
+    "--output",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/observed-format-controls"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/home/qian-qi",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "finished_monotonic_ns": 3439695530508703,
+  "launch_error": null,
+  "name": "source-prepare-observed-format-controls",
+  "started_monotonic_ns": 3439685367877519,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/commands/005-source-prepare-observed-format-controls/stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 292,
+      "sha256": "d549bfe2c2e1a11b69eca52f6d910f9cf79292452cd27538aa081022328e923b"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/commands/005-source-prepare-observed-format-controls/stdout.raw"
+  },
+  "timed_out": false,
+  "timeout_seconds": 180
+}

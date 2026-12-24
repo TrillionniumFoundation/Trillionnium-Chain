@@ -1,0 +1,14 @@
+error: couldn't read `/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6/two_generations.rs`: No such file or directory (os error 2)
+    --> /home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs:1087:1
+     |
+1087 | mod two_generations;
+     | ^^^^^^^^^^^^^^^^^^^^
+
+Error writing files: failed to resolve mod `two_generations`: /home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6/two_generations.rs does not exist
+error: couldn't read `/home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/trillionnium/crates/trnm-pon-node/tests/../../../../tests/fuzz/fuzz_targets/support/work_certificate.rs`: No such file or directory (os error 2)
+ --> /home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/trillionnium/crates/trnm-pon-node/tests/work_fuzz_semantics.rs:3:1
+  |
+3 | mod checks;
+  | ^^^^^^^^^^^
+
+Error writing files: failed to resolve mod `checks`: /home/qian-qi/chain-hia-913b-current-profiles-repaired-20261222/trillionnium/crates/trnm-pon-node/tests/../../../../tests/fuzz/fuzz_targets/support/work_certificate.rs does not exist

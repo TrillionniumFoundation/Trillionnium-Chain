@@ -1,0 +1,49 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-B",
+    "-m",
+    "hia.platform.worker_profiles_current_v1.parent_current_v2",
+    "--parent",
+    "4e6de45cde63be5df266388683c2470d046eb5bd",
+    "--baseline-report",
+    "/home/qian-qi/chain-hia-913b-current-convergence-eof-worker-qualification-r1/result.json",
+    "--baseline-report-sha256",
+    "5e490a1ee8ffc99ee5767780760b1c23cd0f279922da40ea9d5df9805f574caa",
+    "--output",
+    "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/actual-parent-binding.json"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/home/qian-qi",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "finished_monotonic_ns": 3439668492650438,
+  "launch_error": null,
+  "name": "original-current-parent-v2-admission",
+  "started_monotonic_ns": 3439659394365289,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/commands/003-original-current-parent-v2-admission/stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 384,
+      "sha256": "e4c22696b89653ed6aa6931b506e7ee13b3c34b12007dcda4623234c8cf1d176"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-resume-r4/commands/003-original-current-parent-v2-admission/stdout.raw"
+  },
+  "timed_out": false,
+  "timeout_seconds": 180
+}

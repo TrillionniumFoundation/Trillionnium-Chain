@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import json,time,os\nfrom pathlib import Path\np=Path(\"/proc\");rows=[]\nfor d in p.iterdir():\n if not d.name.isdigit():continue\n try:\n  s=(d/\"stat\").read_text();r=s.rfind(\")\");f=s[r+2:].split();row={\"pid\":int(d.name),\"comm\":s[s.find(\"(\")+1:r],\"state\":f[0],\"ppid\":int(f[1]),\"cpu_ticks\":int(f[11])+int(f[12]),\"rss_bytes\":int(f[21])*os.sysconf(\"SC_PAGE_SIZE\"),\"wchan\":(d/\"wchan\").read_text().strip()};rows.append(row)\n except (OSError,ValueError,IndexError):pass\nids={1678174};changed=True\nwhile changed:\n n=ids|{r[\"pid\"] for r in rows if r[\"ppid\"] in ids};changed=n!=ids;ids=n\nmem={line.split(\":\")[0]:line.split(\":\",1)[1].strip() for line in (p/\"meminfo\").read_text().splitlines() if line.split(\":\")[0] in (\"MemTotal\",\"MemAvailable\",\"SwapTotal\",\"SwapFree\",\"Dirty\",\"Writeback\")}\nprint(json.dumps({\"observed_unix_ns\":time.time_ns(),\"loadavg\":(p/\"loadavg\").read_text().strip(),\"memory\":mem,\"pressure\":{n:(p/\"pressure\"/n).read_text() for n in (\"cpu\",\"memory\",\"io\")},\"node_job_process_tree\":[r for r in rows if r[\"pid\"] in ids],\"top_resident\":sorted(rows,key=lambda r:r[\"rss_bytes\"],reverse=True)[:15],\"blocked_processes\":[r for r in rows if r[\"state\"]==\"D\"],\"observation_only\":True},sort_keys=True))\n"
+    ],
+    "created_unix_ms": 1798094199709,
+    "cwd": "/home/qian-qi",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a6c41b9d-d253-19037",
+    "idempotency_key": "chain-913b-joint17-node-r1-final-git-host-observation-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a6c41b9d-d253-19037",
+    "request_digest": "192f466f08fb352abee02b3cde94cf85544522bfd69729e416fc41cf8521deea",
+    "request_fingerprint": 1814746617559594282,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a6c41b9d-d253-19037"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a6c41b9d-d253-19037"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

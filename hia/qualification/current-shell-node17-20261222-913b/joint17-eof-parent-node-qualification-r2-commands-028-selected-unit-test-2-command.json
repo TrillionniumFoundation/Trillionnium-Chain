@@ -1,0 +1,50 @@
+{
+  "argv": [
+    "/data/chain-hia-913b-joint17-eof-parent-node-qualification-r2/selected/unit.elf",
+    "--exact",
+    "store::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "cleanup": [],
+  "cwd": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1",
+  "env": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/data/chain-hia-913b-joint17-eof-parent-node-qualification-r2/targets/selected",
+    "CARGO_TERM_COLOR": "never",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "HOME": "/home/qian-qi",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TMPDIR": "/data/chain-hia-913b-joint17-eof-parent-node-qualification-r2/tmp/selected",
+    "TRNM_HIA_RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "TRNM_NODE_INIT_IO_PROFILE": "selfhost"
+  },
+  "label": "selected-unit-test-2",
+  "launch_error": null,
+  "returncode": 0,
+  "seconds": 0.5664701317436993,
+  "stderr": {
+    "bytes": 0,
+    "path": "/data/chain-hia-913b-joint17-eof-parent-node-qualification-r2/commands/028-selected-unit-test-2/stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 215,
+    "path": "/data/chain-hia-913b-joint17-eof-parent-node-qualification-r2/commands/028-selected-unit-test-2/stdout.raw",
+    "sha256": "28c83660ba6fbfd81d1300d12938ff483e9aad83f491ce682468fed735e2ebdd"
+  },
+  "timed_out": false
+}

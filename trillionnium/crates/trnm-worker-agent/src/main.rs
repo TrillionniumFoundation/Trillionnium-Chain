@@ -894,6 +894,23 @@ fn backoff_delay_ms_original(base_ms: u64, attempt: u32) -> u64 {
 }
 
 fn is_forbidden_shell_program(program: &str) -> bool {
+    #[cfg(worker_decisions_hia)]
+    {
+        let leaf = Path::new(program)
+            .file_name()
+            .and_then(|v| v.to_str())
+            .unwrap_or(program);
+        trnm_worker_task_state_boundary::shell_program::is_forbidden(leaf)
+            .expect("selected native Worker shell classifier refused its typed request")
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        is_forbidden_shell_program_original(program)
+    }
+}
+
+#[cfg(not(worker_decisions_hia))]
+fn is_forbidden_shell_program_original(program: &str) -> bool {
     let leaf = Path::new(program)
         .file_name()
         .and_then(|v| v.to_str())

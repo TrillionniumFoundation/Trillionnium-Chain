@@ -1,0 +1,48 @@
+{
+  "actual_parent": null,
+  "copied_into_overlay": false,
+  "required_sources": {
+    "hia/platform/worker_profiles_current_v1/common.py": {
+      "identity": {
+        "bytes": 5756,
+        "sha256": "f12778b3833caba73ec0063f1a62adf15e4894a5e43244742dc63a5bf9fb57d7"
+      },
+      "observed_mode": 420,
+      "observed_source_copy": "/home/qian-qi/chain-hia-913b-worker-journal-transition-design-r1/candidate-r1/hia/platform/worker_profiles_current_v1/common.py"
+    },
+    "hia/platform/worker_profiles_current_v1/install_current_journal_v3.py": {
+      "identity": {
+        "bytes": 20260,
+        "sha256": "dd94143e263e353ccff611d4325bea2ba3adb7df3cbd5ae49cbaba1372a038b6"
+      },
+      "observed_mode": 420,
+      "observed_source_copy": "/home/qian-qi/chain-hia-913b-worker-journal-transition-design-r1/candidate-r1/hia/platform/worker_profiles_current_v1/install_current_journal_v3.py"
+    },
+    "hia/tests/worker_journal_original_v2.py": {
+      "identity": {
+        "bytes": 5548,
+        "sha256": "ad1c489432e54c57377ec08892dc1952bda929bc211122512e3d01c3af84d24f"
+      },
+      "observed_mode": 420,
+      "observed_source_copy": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/tests/worker_journal_original_v2.py"
+    },
+    "hia/tests/worker_journal_original_v3.py": {
+      "identity": {
+        "bytes": 18231,
+        "sha256": "08c06b056e3ac6072818b597641ba23356535a1b250c1c9abdad0a4cd2c95719"
+      },
+      "observed_mode": 420,
+      "observed_source_copy": "/home/qian-qi/chain-hia-913b-worker-journal-transition-design-r1/candidate-r1/hia/tests/worker_journal_original_v3.py"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs": {
+      "identity": {
+        "bytes": 42158,
+        "sha256": "d21b7835b49726447edbe40295663e40a314fb52ad967ad3f90b1fdf52814c15"
+      },
+      "observed_mode": 420,
+      "observed_source_copy": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/candidate-r1/trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+    }
+  },
+  "source_inverse_is_historical_only": true,
+  "status": "REQUIRE_ACTUAL_PUBLISHED_PARENT_NOT_YET_BOUND"
+}

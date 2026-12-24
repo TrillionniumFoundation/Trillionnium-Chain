@@ -1,0 +1,41 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/build-history-reference-inventory-r1.py",
+      "--inputs",
+      "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/history-reference-inventory-inputs-r1.json",
+      "--sha256",
+      "d6d72e7ad4853d7c851c2bd614f3857dc013dd9e6e0df8173f7677bdb25e7cee",
+      "--output",
+      "/home/qian-qi/chain-hia-913b-joint17-audit-shell-lib-repair-r1/source-native-history-inventory-r1"
+    ],
+    "created_unix_ms": 1798091240926,
+    "cwd": "/home/qian-qi",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a696f5de-d253-18a66",
+    "idempotency_key": "chain-913b-joint17-source-native-history-inventory-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696f5de-d253-18a66",
+    "request_digest": "c297a1be9e528a297d873d6065b117eae11cac4e9b4158df25fae93c93de5c5e",
+    "request_fingerprint": 14021853804913396265,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a696f5de-d253-18a66"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a696f5de-d253-18a66"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import hashlib,json,os,subprocess,sys\nfrom pathlib import Path\np=json.loads(sys.stdin.read());control=p[\"renderer\"];raw=Path(control[\"path\"]).read_bytes();assert {\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}==control[\"identity\"]\nc=p[\"configuration\"];assert c[\"schema\"]==\"trnm.joint17.actual-parent-ready-render-input.v1\" and c[\"status\"]==\"ACTUAL_PARENT_PUSH_CONFIRMED\"\npath=Path(p[\"input_path\"]);assert path.is_absolute() and path.parent.resolve(strict=True)==path.parent\nraw=(json.dumps(c,sort_keys=True,indent=2)+\"\\n\").encode();fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\nwith os.fdopen(fd,\"wb\") as f:f.write(raw);f.flush();os.fsync(f.fileno())\nassert path.read_bytes()==raw\nref={\"path\":str(path),\"identity\":{\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}}\nprint(json.dumps({\"actual_parent_render_inputs\":ref},sort_keys=True),flush=True)\nargv=[\"/usr/bin/python3.12\",\"-B\",control[\"path\"],\"--inputs\",str(path),\"--inputs-sha256\",ref[\"identity\"][\"sha256\"]]\nr=subprocess.run(argv,cwd=\"/home/qian-qi\",check=False)\nassert path.read_bytes()==raw\nsys.exit(r.returncode)\n"
+    ],
+    "created_unix_ms": 1798086932587,
+    "cwd": "/home/qian-qi",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a655386b-d253-182cd",
+    "idempotency_key": "chain-913b-joint17-eof-actual-parent-ready-render-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a655386b-d253-182cd",
+    "request_digest": "51638d060f9c247becfcfd482811582ee6901fc7945f6605a14710d7ce527db3",
+    "request_fingerprint": 5864686196937729147,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a655386b-d253-182cd"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a655386b-d253-182cd"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

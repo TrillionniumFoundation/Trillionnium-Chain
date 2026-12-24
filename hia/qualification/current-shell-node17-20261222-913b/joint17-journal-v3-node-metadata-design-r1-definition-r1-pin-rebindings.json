@@ -1,0 +1,62 @@
+[
+  {
+    "after": {
+      "bytes": 6009,
+      "sha256": "c8d75267b28d7ef9da0c6e39d7ed5021e8c46437f67b5d4e24af7e939172d22e"
+    },
+    "before": {
+      "bytes": 3014,
+      "sha256": "7c633ef6154bab14422e70f5cf366394075c5d1cd1330c181dc74ecec514d9d2"
+    },
+    "field": "$.worker_parent_contract.identity",
+    "file": "hia/platform/node_initialization_current_v1/projection_contract.json"
+  },
+  {
+    "after": {
+      "bytes": 6009,
+      "sha256": "c8d75267b28d7ef9da0c6e39d7ed5021e8c46437f67b5d4e24af7e939172d22e"
+    },
+    "before": {
+      "bytes": 3014,
+      "sha256": "7c633ef6154bab14422e70f5cf366394075c5d1cd1330c181dc74ecec514d9d2"
+    },
+    "field": "SOURCE_PINS[hia/platform/worker_shell_program_v1/parent_contract.json]",
+    "file": "hia/platform/node_initialization_current_v1/merged_projection.py"
+  },
+  {
+    "after": {
+      "bytes": 1136146,
+      "sha256": "8925f485ce76e78f23d7f7a7427c91c5ed6d28fc4fae37981dfd47e2bbfd90d9"
+    },
+    "before": {
+      "bytes": 1136146,
+      "sha256": "cd9d21f917c681d3a8a0ab6ab02ad8b7e12b36e8b8ef7d73bb06f0e4944a4d84"
+    },
+    "field": "CONTRACT_PIN",
+    "file": "hia/platform/node_initialization_current_v1/merged_projection.py"
+  },
+  {
+    "after": {
+      "bytes": 17213,
+      "sha256": "0173fb29f0f3106370cc0f3bfbe6bc50de218c36be8c5b0dcf5191e59fd2903e"
+    },
+    "before": {
+      "bytes": 17213,
+      "sha256": "fcc8f7a836562b76d9400c047928c8cfda3f43ff1a88b581e08417f352f768c1"
+    },
+    "field": "PROJECTION_PIN",
+    "file": "hia/platform/node_initialization_current_v1/install_publication.py"
+  },
+  {
+    "after": {
+      "bytes": 17213,
+      "sha256": "0173fb29f0f3106370cc0f3bfbe6bc50de218c36be8c5b0dcf5191e59fd2903e"
+    },
+    "before": {
+      "bytes": 17213,
+      "sha256": "fcc8f7a836562b76d9400c047928c8cfda3f43ff1a88b581e08417f352f768c1"
+    },
+    "field": "SUPPORT_PINS[hia/platform/node_initialization_current_v1/merged_projection.py]",
+    "file": "hia/platform/node_initialization_current_v1/install_publication.py"
+  }
+]

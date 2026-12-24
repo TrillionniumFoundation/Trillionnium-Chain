@@ -1,0 +1,202 @@
+{
+  "original_observed_cases": [
+    "already_acked_after_lock-error",
+    "already_acked_after_lock-success",
+    "already_acked_skip-error",
+    "already_acked_skip-success",
+    "concurrent_replay_skip-error",
+    "concurrent_replay_skip-success",
+    "dry_run_only-error",
+    "dry_run_only-success",
+    "event-error",
+    "final-progress-error",
+    "ingress-error",
+    "processing-error",
+    "terminal-nohash",
+    "terminal-ok",
+    "terminal-reject"
+  ],
+  "profiles": {
+    "ack": {
+      "exact_original_observations": true,
+      "observed_cases": [
+        "already_acked_after_lock-error",
+        "already_acked_after_lock-success",
+        "already_acked_skip-error",
+        "already_acked_skip-success",
+        "concurrent_replay_skip-error",
+        "concurrent_replay_skip-success",
+        "dry_run_only-error",
+        "dry_run_only-success",
+        "event-error",
+        "final-progress-error",
+        "ingress-error",
+        "processing-error",
+        "terminal-nohash",
+        "terminal-ok",
+        "terminal-reject"
+      ]
+    },
+    "all-current": {
+      "exact_original_observations": true,
+      "observed_cases": [
+        "already_acked_after_lock-error",
+        "already_acked_after_lock-success",
+        "already_acked_skip-error",
+        "already_acked_skip-success",
+        "concurrent_replay_skip-error",
+        "concurrent_replay_skip-success",
+        "dry_run_only-error",
+        "dry_run_only-success",
+        "event-error",
+        "final-progress-error",
+        "ingress-error",
+        "processing-error",
+        "terminal-nohash",
+        "terminal-ok",
+        "terminal-reject"
+      ]
+    },
+    "decisions": {
+      "exact_original_observations": true,
+      "observed_cases": [
+        "already_acked_after_lock-error",
+        "already_acked_after_lock-success",
+        "already_acked_skip-error",
+        "already_acked_skip-success",
+        "concurrent_replay_skip-error",
+        "concurrent_replay_skip-success",
+        "dry_run_only-error",
+        "dry_run_only-success",
+        "event-error",
+        "final-progress-error",
+        "ingress-error",
+        "processing-error",
+        "terminal-nohash",
+        "terminal-ok",
+        "terminal-reject"
+      ]
+    },
+    "default": {
+      "exact_original_observations": true,
+      "observed_cases": [
+        "already_acked_after_lock-error",
+        "already_acked_after_lock-success",
+        "already_acked_skip-error",
+        "already_acked_skip-success",
+        "concurrent_replay_skip-error",
+        "concurrent_replay_skip-success",
+        "dry_run_only-error",
+        "dry_run_only-success",
+        "event-error",
+        "final-progress-error",
+        "ingress-error",
+        "processing-error",
+        "terminal-nohash",
+        "terminal-ok",
+        "terminal-reject"
+      ]
+    },
+    "feature-unselected": {
+      "exact_original_observations": true,
+      "observed_cases": [
+        "already_acked_after_lock-error",
+        "already_acked_after_lock-success",
+        "already_acked_skip-error",
+        "already_acked_skip-success",
+        "concurrent_replay_skip-error",
+        "concurrent_replay_skip-success",
+        "dry_run_only-error",
+        "dry_run_only-success",
+        "event-error",
+        "final-progress-error",
+        "ingress-error",
+        "processing-error",
+        "terminal-nohash",
+        "terminal-ok",
+        "terminal-reject"
+      ]
+    },
+    "four-combined": {
+      "exact_original_observations": true,
+      "observed_cases": [
+        "already_acked_after_lock-error",
+        "already_acked_after_lock-success",
+        "already_acked_skip-error",
+        "already_acked_skip-success",
+        "concurrent_replay_skip-error",
+        "concurrent_replay_skip-success",
+        "dry_run_only-error",
+        "dry_run_only-success",
+        "event-error",
+        "final-progress-error",
+        "ingress-error",
+        "processing-error",
+        "terminal-nohash",
+        "terminal-ok",
+        "terminal-reject"
+      ]
+    },
+    "ingress": {
+      "exact_original_observations": true,
+      "observed_cases": [
+        "already_acked_after_lock-error",
+        "already_acked_after_lock-success",
+        "already_acked_skip-error",
+        "already_acked_skip-success",
+        "concurrent_replay_skip-error",
+        "concurrent_replay_skip-success",
+        "dry_run_only-error",
+        "dry_run_only-success",
+        "event-error",
+        "final-progress-error",
+        "ingress-error",
+        "processing-error",
+        "terminal-nohash",
+        "terminal-ok",
+        "terminal-reject"
+      ]
+    },
+    "log-and-ack": {
+      "exact_original_observations": true,
+      "observed_cases": [
+        "already_acked_after_lock-error",
+        "already_acked_after_lock-success",
+        "already_acked_skip-error",
+        "already_acked_skip-success",
+        "concurrent_replay_skip-error",
+        "concurrent_replay_skip-success",
+        "dry_run_only-error",
+        "dry_run_only-success",
+        "event-error",
+        "final-progress-error",
+        "ingress-error",
+        "processing-error",
+        "terminal-nohash",
+        "terminal-ok",
+        "terminal-reject"
+      ]
+    },
+    "task-lock": {
+      "exact_original_observations": true,
+      "observed_cases": [
+        "already_acked_after_lock-error",
+        "already_acked_after_lock-success",
+        "already_acked_skip-error",
+        "already_acked_skip-success",
+        "concurrent_replay_skip-error",
+        "concurrent_replay_skip-success",
+        "dry_run_only-error",
+        "dry_run_only-success",
+        "event-error",
+        "final-progress-error",
+        "ingress-error",
+        "processing-error",
+        "terminal-nohash",
+        "terminal-ok",
+        "terminal-reject"
+      ]
+    }
+  },
+  "status": "PASS"
+}

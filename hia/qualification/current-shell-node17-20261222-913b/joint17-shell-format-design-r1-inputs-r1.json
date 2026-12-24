@@ -1,0 +1,53 @@
+{
+  "schema": "trnm.joint17.shell-format-inputs.v1",
+  "source_root": "/home/qian-qi/chain-hia-913b-shell-node-owner-lock-joint-integration-design-r1/candidate-r2",
+  "candidate_root": "/home/qian-qi/chain-hia-913b-joint17-shell-format-design-r1/candidate-r1",
+  "output": "/home/qian-qi/chain-hia-913b-joint17-shell-format-design-r1/formatting-r1",
+  "frozen_manifest": {
+    "path": "/home/qian-qi/chain-hia-913b-shell-node-owner-lock-joint-integration-design-r1/metadata-definition-r2/candidate-files.json",
+    "identity": {
+      "bytes": 16004,
+      "sha256": "6c8a7df8acedc6adc5f2d7faaeaed45278e69813c1fe886e97fe3086805f09d9"
+    }
+  },
+  "original_format_command": {
+    "path": "/home/qian-qi/chain-hia-913b-joint17-native-r3-rustfmt-review-a-r1/rustfmt.command.json",
+    "identity": {
+      "bytes": 2826,
+      "sha256": "df4c7041872ed2231a55d8cb49c058d24eafb3aa694744d55dcc211128166ada"
+    }
+  },
+  "formatter": {
+    "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+    "identity": {
+      "bytes": 5295560,
+      "sha256": "56b31ad3ec8fe0277a2884a189e243b8f04e9b48e5fd22e547c1516c5f8fd34c"
+    },
+    "mode": 493,
+    "link_count": 2
+  },
+  "format_paths": [
+    "hia/tests/rust_worker_shell_program_boundary.rs",
+    "hia/tests/rust_worker_shell_program_native.rs",
+    "hia/tests/worker_shell_program_selected.rs"
+  ],
+  "expected_original_sources": {
+    "hia/tests/rust_worker_shell_program_boundary.rs": {
+      "bytes": 2291,
+      "mode": 420,
+      "sha256": "8ae4a6ae2e29f00e7540b93662086cac9a6208a9d6652b3f30ada4775350c66d"
+    },
+    "hia/tests/rust_worker_shell_program_native.rs": {
+      "bytes": 5391,
+      "mode": 420,
+      "sha256": "a37cc6a4adf7b70aa1c1bada74e7babbbe3757304889ccf9fa1cde3f6c04d9ab"
+    },
+    "hia/tests/worker_shell_program_selected.rs": {
+      "bytes": 1242,
+      "mode": 420,
+      "sha256": "7135390087a5e59de402c3d61e7bf6b0bc00fad1fa19a164161c37f4b4f5d06b"
+    }
+  },
+  "actual_parent": null,
+  "scope": "Only format three external copied Rust test sources; repeat original 28-path rustfmt check with these three paths redirected."
+}

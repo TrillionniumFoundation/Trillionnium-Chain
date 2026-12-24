@@ -1,0 +1,69 @@
+{
+  "ordinary_worker_executed": false,
+  "package_retirement_accepted": false,
+  "production_activation": false,
+  "profiles": {
+    "ack_append": {
+      "directory": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-native-r3/four-native/ack_append",
+      "manifest": {
+        "bytes": 47045,
+        "sha256": "e4d119e07e3e805d07d1e37ac47b6dd7016e1c08111cf98b6692d7e1f3ea505d"
+      },
+      "native_archive": {
+        "bytes": 294282,
+        "sha256": "9697a14c13884190ad6d10b786eacfeb581d9248bc042f28db16f89ba743dc08"
+      },
+      "scope": "actual native producer and its original static gates; ordinary Worker qualification remains separate",
+      "source_count": 229,
+      "status": "PASS"
+    },
+    "ingress_flush_update": {
+      "directory": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-native-r3/four-native/ingress_flush_update",
+      "manifest": {
+        "bytes": 19230,
+        "sha256": "f2fed8e3edc0980eafeee0c9280db31623a9bd782091661e98426b3312b79a86"
+      },
+      "native_archive": {
+        "bytes": 117982,
+        "sha256": "b77dffad88636f3be907bf7f4be9dc8a082034e1771024cfdc5159707fd3975d"
+      },
+      "scope": "actual native producer and its original static gates; ordinary Worker qualification remains separate",
+      "source_count": 101,
+      "status": "PASS"
+    },
+    "log_append": {
+      "directory": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-native-r3/four-native/log_append",
+      "manifest": {
+        "bytes": 48408,
+        "sha256": "4eef237a152bd73a06dfbfcd21f9deee1c4dbf99807217573e66c6b52daa5b6d"
+      },
+      "native_archive": {
+        "bytes": 87710,
+        "sha256": "4068a69b7fc770774939f4d66da0ec311dfb0728d8c592567c8833e38ebec556"
+      },
+      "scope": "actual native producer and its original static gates; ordinary Worker qualification remains separate",
+      "source_count": 258,
+      "status": "PASS"
+    },
+    "task_lock": {
+      "directory": "/home/qian-qi/chain-hia-913b-joint17-eof-parent-native-r3/four-native/task_lock",
+      "manifest": {
+        "bytes": 28937,
+        "sha256": "67c6c9530b12224afdfc78b79b31729408be8e96b4c42699bc464bbb2acde88f"
+      },
+      "native_archive": {
+        "bytes": 51506,
+        "sha256": "8a2e8a394f8a26fe9929775785bfe1be6382434aeaa879855a54f6275fe945ce"
+      },
+      "scope": "actual native producer and its original static gates; ordinary Worker qualification remains separate",
+      "source_count": 159,
+      "status": "PASS"
+    }
+  },
+  "schema": "trnm.worker-four-profiles-current-production.v1",
+  "source_unchanged": true,
+  "standalone_and_log_shared_ack_byte_equal": true,
+  "status": "PASS",
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

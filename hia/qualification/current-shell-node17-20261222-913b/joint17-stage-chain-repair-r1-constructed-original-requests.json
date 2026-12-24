@@ -1,0 +1,30 @@
+{
+  "materializer": {
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-hia-913b-joint17-eof-parent-controls-r1/candidate-r3/materialize_parent.py",
+      "--inputs",
+      "/home/qian-qi/chain-hia-913b-joint17-eof-parent-ready-r1/materialization.ready.json",
+      "--inputs-sha256",
+      "d7f298bebd10d894194effbb7b04030bed5454aa7a79e507e782af027a569a3e"
+    ],
+    "cwd": "/home/qian-qi",
+    "executable": "/usr/bin/python3.12",
+    "host": "desktop",
+    "idempotency_key": "chain-913b-joint17-eof-parent-materializer-r1",
+    "timeout_seconds": 43200
+  },
+  "renderer": {
+    "args": [
+      "-B",
+      "-c",
+      "import hashlib,json,os,subprocess,sys\nfrom pathlib import Path\np=json.loads(sys.stdin.read());control=p[\"renderer\"];raw=Path(control[\"path\"]).read_bytes();assert {\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}==control[\"identity\"]\nc=p[\"configuration\"];assert c[\"schema\"]==\"trnm.joint17.actual-parent-ready-render-input.v1\" and c[\"status\"]==\"ACTUAL_PARENT_PUSH_CONFIRMED\"\npath=Path(p[\"input_path\"]);assert path.is_absolute() and path.parent.resolve(strict=True)==path.parent\nraw=(json.dumps(c,sort_keys=True,indent=2)+\"\\n\").encode();fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\nwith os.fdopen(fd,\"wb\") as f:f.write(raw);f.flush();os.fsync(f.fileno())\nassert path.read_bytes()==raw\nref={\"path\":str(path),\"identity\":{\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}}\nprint(json.dumps({\"actual_parent_render_inputs\":ref},sort_keys=True),flush=True)\nargv=[\"/usr/bin/python3.12\",\"-B\",control[\"path\"],\"--inputs\",str(path),\"--inputs-sha256\",ref[\"identity\"][\"sha256\"]]\nr=subprocess.run(argv,cwd=\"/home/qian-qi\",check=False)\nassert path.read_bytes()==raw\nsys.exit(r.returncode)\n"
+    ],
+    "cwd": "/home/qian-qi",
+    "executable": "/usr/bin/python3.12",
+    "host": "desktop",
+    "idempotency_key": "chain-913b-joint17-eof-actual-parent-ready-render-r1",
+    "stdin": "{\"renderer\":{\"path\":\"/home/qian-qi/chain-hia-913b-joint17-eof-parent-controls-r1/candidate-r3/render-actual-parent-ready.py\",\"identity\":{\"bytes\":7820,\"sha256\":\"afad38a569ba67c033170005b36e849cf72a4358ca75d9c9c30be5dede53e8e1\"}},\"input_path\":\"/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/joint17-eof-actual-parent-render-inputs-r1.json\",\"configuration\":{\"schema\":\"trnm.joint17.actual-parent-ready-render-input.v1\",\"status\":\"ACTUAL_PARENT_PUSH_CONFIRMED\",\"source_commit_binding\":{\"path\":\"/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-publication-r7-eof-resume-r2-promisor/source-commit-binding.json\",\"identity\":{\"bytes\":1617322,\"sha256\":\"89c12ca6bb50a469b2de350b43fb654c11f21d0cc9487bb17520ec10ce7f86de\"}},\"qualified_capture\":{\"path\":\"/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-capture-r7-eof-r1/result.json\",\"identity\":{\"bytes\":2509028,\"sha256\":\"a7d89ab9f46c01999fb2ed425b7d025144c00353a156c5c6ef1c7adf2bcc20b1\"}},\"root_remote_ref_response\":{\"path\":\"/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/github-post-publication-4e6de45cde63-ref-original.json\",\"identity\":{\"bytes\":449,\"sha256\":\"9f3927424ea7093f41467512bdf9e283a486a54c313014c1bb496ab5e46d7950\"}},\"worktree\":\"/home/qian-qi/chain-hia-913b-joint17-eof-parent-execution-r1\",\"output\":\"/home/qian-qi/chain-hia-913b-joint17-eof-parent-materialization-r1\",\"native_output\":\"/home/qian-qi/chain-hia-913b-joint17-eof-parent-native-r1\",\"render_output\":\"/home/qian-qi/chain-hia-913b-joint17-eof-parent-ready-r1\"}}",
+    "timeout_seconds": 43200
+  }
+}

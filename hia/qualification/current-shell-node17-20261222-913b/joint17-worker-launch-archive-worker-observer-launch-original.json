@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import json,time\nfrom pathlib import Path\nroot=Path(\"/data/chain-hia-913b-joint17-eof-parent-worker-qualification-r1\")\nouter=Path(\"/data/chain-hia-913b-joint17-eof-parent-worker-phase-r1/result.json\")\nmodes=(\"default\",\"feature-unselected\",\"task-lock\",\"ack\",\"log-and-ack\",\"ingress\",\"four-combined\",\"decisions\",\"all-current\")\nwhile True:\n now=time.time();commands=[];running=[];profiles=[];suites=[]\n for directory in sorted((root/\"commands\").glob(\"*\")):\n  if not directory.is_dir():continue\n  receipt=directory/\"command.json\"\n  if receipt.is_file():\n   try:\n    r=json.loads(receipt.read_bytes());commands.append({\"directory\":directory.name,\"name\":r[\"name\"],\"exit_code\":r[\"exit_code\"],\"timed_out\":r[\"timed_out\"],\"wall_seconds\":r[\"wall_seconds\"]})\n   except (OSError,ValueError,KeyError):continue\n  else:\n   streams={s:((directory/(s+\".raw\")).stat().st_size if (directory/(s+\".raw\")).is_file() else None) for s in (\"stdout\",\"stderr\")}\n   running.append({\"directory\":directory.name,\"directory_age_seconds\":round(now-directory.stat().st_ctime,2),\"stream_bytes\":streams})\n for mode in modes:\n  p=root/mode/\"result.json\"\n  if p.is_file():\n   try:\n    r=json.loads(p.read_bytes());profiles.append({\"mode\":mode,\"status\":r[\"status\"],\"actual_images\":len(r[\"actual_image_identities\"])})\n   except (OSError,ValueError,KeyError):pass\n  for p in sorted((root/mode).glob(\"*-suite.json\")):\n   try:\n    r=json.loads(p.read_bytes());suites.append({\"mode\":mode,\"suite\":p.name.removesuffix(\"-suite.json\"),\"status\":r[\"execution\"][\"status\"],\"passed\":r[\"execution\"][\"passed\"]})\n   except (OSError,ValueError,KeyError):continue\n observation={\"observed_unix_ms\":round(now*1000),\"completed_commands\":len(commands),\"last_completed\":commands[-1] if commands else None,\"current\":running,\"profiles\":profiles,\"complete_profiles\":sum(p[\"status\"]==\"PASS\" for p in profiles),\"expected_profiles\":9,\"complete_suites\":sum(s[\"status\"]==\"PASS\" for s in suites),\"expected_suites\":27,\"actual_rust_tests_so_far\":sum(s[\"passed\"] for s in suites if s[\"status\"]==\"PASS\"),\"completed_profile_images\":sum(p[\"actual_images\"] for p in profiles),\"nonzero_commands\":[r for r in commands if r[\"exit_code\"]!=0 or r[\"timed_out\"]],\"outer_report_available\":outer.is_file(),\"observation_only\":True}\n print(json.dumps(observation,sort_keys=True),flush=True)\n if outer.is_file():break\n time.sleep(60)\n"
+    ],
+    "created_unix_ms": 1798098501793,
+    "cwd": "/home/qian-qi",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a705c0a1-d253-19962",
+    "idempotency_key": "chain-913b-joint17-worker-r1-data-observation-only-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a705c0a1-d253-19962",
+    "request_digest": "9331143a4e6dddb5214b7c610d4fedc2a0c70e31dde6ff78d0c3bdb333a62111",
+    "request_fingerprint": 10606280838090710453,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a705c0a1-d253-19962"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a705c0a1-d253-19962"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

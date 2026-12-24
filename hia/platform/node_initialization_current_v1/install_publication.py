@@ -1,7 +1,7 @@
 """Publish both ordinary Node initialization archives against one actual source map.
 
 Historical source bytes are inverse proofs only. Both builders use the actual
-merged checkout, and installation requires its verified incoming808 Git parent.
+joint checkout, and installation requires its explicitly admitted published parent.
 Emission and installation do not execute Node, Cargo, or a native entry.
 """
 from __future__ import annotations
@@ -24,8 +24,12 @@ PREFIX = "hia/platform/node_initialization_current_v1/"
 HISTORY = "hia/platform/node_init_schema_validation_v1/"
 DIRECTORY = "hia/platform/node_directory_sync_v1/"
 NATIVE = "trillionnium/crates/trnm-sqlite-io-boundary/native/"
-SCHEMA = "trnm.node-initialization-current.dual-source-bound-installation.v1"
-BASE_COMMIT = "8089632b9307882fdade69e20d951bcdcf6d3d15"
+SCHEMA = "trnm.node-initialization-current.dual-source-bound-installation.v5"
+BASE_COMMIT = '4e6de45cde63be5df266388683c2470d046eb5bd'  # Bind only the actual published current-convergence parent.
+METADATA = "hia/platform/node_marker_metadata_statx_v1/"
+MARKER_OPEN = "hia/platform/node_marker_open_v1/"
+PATH_METADATA = "hia/platform/node_path_metadata_statx_v1/"
+OWNER_LOCK = "hia/platform/node_owner_lock_v1/"
 COMPILER = {"bytes": 673903, "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"}
 TOOLCHAIN_COMMIT = "f33d8da316de8fdf27b504371f1a5310997ff548"
 INIT_NAMES = ("node_init_io_selfhost.hex", "node_init_io_selfhost.manifest.json", "node_init_io_binding.rs")
@@ -34,24 +38,9 @@ DIRECTORY_NAMES = ("node_directory_sync_selfhost.hex", "node_directory_sync_self
 PUBLICATION_NAMES = INIT_NAMES + DIRECTORY_NAMES
 GENERATED = tuple(NATIVE + name for name in PUBLICATION_NAMES)
 PROJECTION_PATH = PREFIX + "merged_projection.py"
-PROJECTION_PIN = {"bytes": 11133, "sha256": "bcf42fcce13355cbcb49a6dd2e231888a0cb290049abd23a8848ade9667e2193"}
-SUPPORT_PINS = {
-    HISTORY + "install_publication.py": {"bytes": 32627, "sha256": "a50792f4c3ae74866d877422e591da1d7aaafc03f206b1e6be718b30487487fc"},
-    HISTORY + "static_build.py": {"bytes": 12266, "sha256": "517dd61e20a30189b4f980b90697ed06bc597ab3e053ed38afca6477bcbe3d37"},
-    DIRECTORY + "static_build.py": {"bytes": 8797, "sha256": "22abafe9b00e7b89728a54fa44c66b30be9c87b4c86f5b150beb170d1368b3fb"},
-    PREFIX + "node_init_elf.py": {"bytes": 41799, "sha256": "2daa9f63cfc0b3f075cc5d3f6ed7148837118c6dd187b57659a92f498be4fa80"},
-    PREFIX + "directory_archive.py": {"bytes": 16395, "sha256": "04e3c576b550343d2c3b28c9d384393650508e6c23cf134b3b985db06101f2b6"},
-    PROJECTION_PATH: PROJECTION_PIN,
-}
-# These are the actual six Git publications in808, not a manufactured Node19 receipt.
-BASE_PUBLICATION = {
-    INIT_NAMES[0]: {"bytes": 94853, "sha256": "2c25852b9f2c6115f80a984b3e646a0b77c9766e59584fa87fee78aedb6d6237", "blob": "ffa9f6a6c77aef66c0e81513f5f5e8935608bef1"},
-    INIT_NAMES[1]: {"bytes": 214002, "sha256": "c07dfd06c88a75c079a284e7d65c71b60aa3905726d9852126c593b52d8d523b", "blob": "5595a094c914395a7e5b68ad033fe9e8d4dc5657"},
-    INIT_NAMES[2]: {"bytes": 91799, "sha256": "8ad4292ab5093e6ea9b64812449f7c5d588be613e18fbc15a375c9cb062fc07a", "blob": "75731a77e4b7a361fdd14fd0b8ff659ec4eac827"},
-    DIRECTORY_NAMES[0]: {"bytes": 55697, "sha256": "1b1b65eaf5433eb12bc1065d7e64c72137fa47f72c73867ee78d12c87ff1acfa", "blob": "4c2e0f401070b84751364cc191b9ee62a96f16f0"},
-    DIRECTORY_NAMES[1]: {"bytes": 8911, "sha256": "fc80f83a2db93807ffe246fcdb2b4d2ae4a639516041c9659de454fd88bd77f4", "blob": "f099149794887b584fb71937da0563df7213b175"},
-    DIRECTORY_NAMES[2]: {"bytes": 5076, "sha256": "74f2f8f3a7208fd07e9e270f644938846aa950468ac2a0ea586b9d1f4e0b2e5c", "blob": "09205f27c150c944aa322552db18dbb3bb1cac31"},
-}
+PROJECTION_PIN = {'bytes': 17956, 'sha256': '4c2807921ea54f43afa84cfb134d5d7adbb7f1c0f4ca704d61abd048817b9892'}
+SUPPORT_PINS = {'hia/platform/node_init_schema_validation_v1/install_publication.py': {'bytes': 32627, 'sha256': 'a50792f4c3ae74866d877422e591da1d7aaafc03f206b1e6be718b30487487fc'}, 'hia/platform/node_init_schema_validation_v1/static_build.py': {'bytes': 12266, 'sha256': '517dd61e20a30189b4f980b90697ed06bc597ab3e053ed38afca6477bcbe3d37'}, 'hia/platform/node_directory_sync_v1/static_build.py': {'bytes': 8797, 'sha256': '22abafe9b00e7b89728a54fa44c66b30be9c87b4c86f5b150beb170d1368b3fb'}, 'hia/platform/node_initialization_current_v1/node_init_elf.py': {'bytes': 20717, 'sha256': 'b58db2144ae0506596ade78406f7c8c8c841b7a39163dc1c86811f5f44110bdd'}, 'hia/platform/node_initialization_current_v1/directory_archive.py': {'bytes': 16395, 'sha256': '04e3c576b550343d2c3b28c9d384393650508e6c23cf134b3b985db06101f2b6'}, 'hia/platform/node_initialization_current_v1/merged_projection.py': {'bytes': 17956, 'sha256': '4c2807921ea54f43afa84cfb134d5d7adbb7f1c0f4ca704d61abd048817b9892'}, 'hia/platform/node_marker_metadata_statx_v1/static_build.py': {'bytes': 15126, 'sha256': 'cc7f9a54c881ebc960e7505eff4d85527a872af6af54d7e5d1190f50f7c0cb7e'}, 'hia/platform/node_marker_metadata_statx_v1/node_init_elf.py': {'bytes': 18475, 'sha256': '5510bae0d9ffb8f24c08ed76a0ccd4168b5ae4091adbc4441da2aa3872e7eb51'}, 'hia/platform/node_marker_open_v1/static_build.py': {'bytes': 15250, 'sha256': '06a9318d2853353408df2a646dc13aa83f434604576d814992348128e352dae5'}, 'hia/platform/node_marker_open_v1/node_init_elf.py': {'bytes': 18927, 'sha256': '54318fb01ea5870f8ae0250a90b214b431d5c84498f3f166b4e097e7875e4960'}, 'hia/platform/node_path_metadata_statx_v1/static_build.py': {'bytes': 15821, 'sha256': 'd52829d9c415e3f33d088443fea4aefe09c43aade92ad1217e4bfe42e7703817'}, 'hia/platform/node_path_metadata_statx_v1/node_init_elf.py': {'bytes': 20187, 'sha256': '2d1a84c8b81308ebd049df13ccfa33e831888911c164b6278edf9fc1ea08219d'}, 'hia/platform/node_owner_lock_v1/static_build.py': {'bytes': 15834, 'sha256': '1ea742b8131ad995a984cab099d68b407d7a1efd8839dc5caa49f0efeee97fd3'}}
+
 _MODULE_LOCK = threading.RLock()
 
 def require(value, message):
@@ -146,6 +135,8 @@ def _source_map(value):
     return value
 
 def current_binding(root=ROOT):
+    require(isinstance(BASE_COMMIT, str) and re.fullmatch(r"[0-9a-f]{40}", BASE_COMMIT) is not None,
+            "joint publication awaits its actual published parent")
     executed = Path(__file__).absolute()
     require(read_regular(executed.parent, executed.name)
             == read_regular(root, PREFIX + "install_publication.py"),
@@ -153,7 +144,7 @@ def current_binding(root=ROOT):
     projection, _, _, _ = _modules(root)
     binding = projection.current_binding(root_path(root))
     _source_map(binding["sources"])
-    require(binding.get("schema") == "trnm.node-initialization-current.merged-source-binding.v1"
+    require(binding.get("schema") == "trnm.node-initialization-current.merged-source-binding.v2"
             and binding.get("actual_parent", {}).get("commit") == BASE_COMMIT
             and binding.get("source_interval_unchanged") is True
             and set(binding.get("source_modes", {})) == set(binding["sources"]),
@@ -210,6 +201,182 @@ def render_directory_binding(manifest_raw, source_map, directory):
         lambda match: match[1] + "\n    " + match[2] if len(match[0]) > 100 else match[0],
         "\n".join(lines)).encode("utf-8")
 
+def render_initialization_binding(manifest_raw, source_map, elf):
+    _source_map(source_map)
+    manifest = _json(manifest_raw, "initialization manifest")
+    require(manifest["archive"] == {"bytes": elf.ARCHIVE_PIN[0], "sha256": elf.ARCHIVE_PIN[1]}
+            and manifest["archive_hex"] == {"bytes": elf.HEX_PIN[0], "sha256": elf.HEX_PIN[1]},
+            "seventeen-member initialization binding archive differs")
+    mid, archive, archive_hex = identity(manifest_raw), manifest["archive"], manifest["archive_hex"]
+    lines = [
+        "// Generated by hia/platform/node_initialization_current_v1/install_publication.py.",
+        "// Source/archive binding only; emission is not Node qualification.",
+        "pub const MANIFEST_BYTES: usize = " + str(mid["bytes"]) + ";",
+        'pub const MANIFEST_SHA256: &str = "' + mid["sha256"] + '";',
+        "pub const ARCHIVE_BYTES: usize = " + str(archive["bytes"]) + ";",
+        'pub const ARCHIVE_SHA256: &str = "' + archive["sha256"] + '";',
+        "pub const ARCHIVE_HEX_BYTES: usize = " + str(archive_hex["bytes"]) + ";",
+        'pub const ARCHIVE_HEX_SHA256: &str = "' + archive_hex["sha256"] + '";',
+        'pub const COMPILER_SHA256: &str = "' + COMPILER["sha256"] + '";',
+        'pub const TOOLCHAIN_COMMIT: &str = "' + TOOLCHAIN_COMMIT + '";',
+        "pub const SOURCES: &[(&str, usize, &str)] = &[",
+    ]
+    for name, value in sorted(source_map.items()):
+        lines.extend(("    (", "        " + json.dumps(name, ensure_ascii=False) + ",",
+                      "        " + str(value["bytes"]) + ",",
+                      '        "' + value["sha256"] + '",', "    ),"))
+    lines.extend(("];", ""))
+    return re.sub(
+        r'(?m)^(pub const [A-Z0-9_]+: &str =) ("[0-9a-f]{64}";)$',
+        lambda match: match[1] + "\n    " + match[2] if len(match[0]) > 100 else match[0],
+        "\n".join(lines)).encode("utf-8")
+
+def validate_metadata_manifest(manifest, actual_map, historical, elf):
+    fields = {
+        "schema", "status", "profile", "target", "source_files", "support_files", "tooling_files",
+        "compiler", "archive", "archive_hex", "archive_members", "member_order", "public_symbols",
+        "private_step_symbols", "transport_calls", "build_records", "caller_sources",
+        "minimum_caller_binding_present", "source_interval_unchanged", "native_io_executed_by_this_build",
+        "whole_node_qualified", "production_activation", "actual_published_parent",
+        "prior_nine_manifest", "prior_nine_archive_unchanged",
+    }
+    require(isinstance(manifest, dict) and set(manifest) == fields,
+            "complete eleven-member manifest fields differ")
+    require(manifest["schema"] == elf.SCHEMA and manifest["status"] == "EMITTED_NOT_EXECUTED"
+            and manifest["profile"] == "selfhost" and manifest["target"] == "x86_64-unknown-linux-gnu"
+            and manifest["compiler"] == COMPILER and manifest["actual_published_parent"] is None,
+            "eleven-member manifest backend or scope differs")
+    for key, expected in (
+        ("minimum_caller_binding_present", True), ("source_interval_unchanged", True),
+        ("prior_nine_archive_unchanged", True), ("native_io_executed_by_this_build", False),
+        ("whole_node_qualified", False), ("production_activation", False),
+    ):
+        require(manifest[key] is expected, "eleven-member manifest claim differs: " + key)
+    callers = tuple(sorted(actual_map))
+    historical.validate_static_manifest(manifest["prior_nine_manifest"], actual_map, callers)
+    require(manifest["caller_sources"] == actual_map,
+            "initialization caller map does not bind the complete actual source map")
+    merged = {}
+    for group in ("source_files", "support_files", "tooling_files", "caller_sources"):
+        rows = _source_map(manifest[group])
+        for name, pin in rows.items():
+            require(name in actual_map and pin == actual_map[name]
+                    and (name not in merged or merged[name] == pin),
+                    "eleven-member actual source groups disagree")
+            merged[name] = pin
+    require(merged == actual_map, "eleven-member source union differs")
+    elf.validate_nine_predecessor(manifest)
+
+
+def validate_marker_open_manifest(manifest, actual_map, historical, elf):
+    fields = {
+        "schema", "status", "profile", "target", "source_files", "support_files", "tooling_files",
+        "compiler", "archive", "archive_hex", "archive_members", "member_order", "public_symbols",
+        "private_step_symbols", "transport_calls", "build_records", "caller_sources",
+        "minimum_caller_binding_present", "source_interval_unchanged", "native_io_executed_by_this_build",
+        "whole_node_qualified", "production_activation", "actual_published_parent",
+        "prior_eleven_manifest", "prior_eleven_archive_unchanged",
+    }
+    require(isinstance(manifest, dict) and set(manifest) == fields,
+            "complete thirteen-member manifest fields differ")
+    require(manifest["schema"] == elf.SCHEMA and manifest["status"] == "EMITTED_NOT_EXECUTED"
+            and manifest["profile"] == "selfhost" and manifest["target"] == "x86_64-unknown-linux-gnu"
+            and manifest["compiler"] == COMPILER and manifest["actual_published_parent"] is None,
+            "thirteen-member manifest backend or scope differs")
+    for key, expected in (
+        ("minimum_caller_binding_present", True), ("source_interval_unchanged", True),
+        ("prior_eleven_archive_unchanged", True), ("native_io_executed_by_this_build", False),
+        ("whole_node_qualified", False), ("production_activation", False),
+    ):
+        require(manifest[key] is expected, "thirteen-member manifest claim differs: " + key)
+    validate_metadata_manifest(manifest["prior_eleven_manifest"], actual_map, historical, elf.ELEVEN)
+    require(manifest["caller_sources"] == actual_map,
+            "marker-open caller map does not bind the complete actual source map")
+    merged = {}
+    for group in ("source_files", "support_files", "tooling_files", "caller_sources"):
+        rows = _source_map(manifest[group])
+        for name, pin in rows.items():
+            require(name in actual_map and pin == actual_map[name]
+                    and (name not in merged or merged[name] == pin),
+                    "thirteen-member actual source groups disagree")
+            merged[name] = pin
+    require(merged == actual_map, "thirteen-member source union differs")
+    elf.validate_eleven_predecessor(manifest)
+
+
+def validate_path_metadata_manifest(manifest, actual_map, historical, elf):
+    fields = {
+        "schema", "status", "profile", "target", "source_files", "support_files", "tooling_files",
+        "compiler", "archive", "archive_hex", "archive_members", "member_order", "public_symbols",
+        "private_step_symbols", "transport_calls", "build_records", "caller_sources",
+        "minimum_caller_binding_present", "source_interval_unchanged", "native_io_executed_by_this_build",
+        "whole_node_qualified", "production_activation", "actual_published_parent",
+        "prior_thirteen_manifest", "prior_thirteen_archive_unchanged",
+    }
+    require(isinstance(manifest, dict) and set(manifest) == fields,
+            "complete fifteen-member manifest fields differ")
+    require(manifest["schema"] == elf.SCHEMA and manifest["status"] == "EMITTED_NOT_EXECUTED"
+            and manifest["profile"] == "selfhost" and manifest["target"] == "x86_64-unknown-linux-gnu"
+            and manifest["compiler"] == COMPILER and manifest["actual_published_parent"] is None,
+            "fifteen-member manifest backend or scope differs")
+    for key, expected in (
+        ("minimum_caller_binding_present", True), ("source_interval_unchanged", True),
+        ("prior_thirteen_archive_unchanged", True), ("native_io_executed_by_this_build", False),
+        ("whole_node_qualified", False), ("production_activation", False),
+    ):
+        require(manifest[key] is expected, "fifteen-member manifest claim differs: " + key)
+    validate_marker_open_manifest(manifest["prior_thirteen_manifest"], actual_map, historical, elf.THIRTEEN)
+    require(manifest["caller_sources"] == actual_map,
+            "pathname-metadata caller map does not bind the complete actual source map")
+    merged = {}
+    for group in ("source_files", "support_files", "tooling_files", "caller_sources"):
+        rows = _source_map(manifest[group])
+        for name, pin in rows.items():
+            require(name in actual_map and pin == actual_map[name]
+                    and (name not in merged or merged[name] == pin),
+                    "fifteen-member actual source groups disagree")
+            merged[name] = pin
+    require(merged == actual_map, "fifteen-member source union differs")
+    elf.validate_thirteen_predecessor(manifest)
+
+
+
+def validate_initialization_manifest(manifest, actual_map, historical, elf):
+    fields = {
+        "schema", "status", "profile", "target", "source_files", "support_files", "tooling_files",
+        "compiler", "archive", "archive_hex", "archive_members", "member_order", "public_symbols",
+        "private_step_symbols", "transport_calls", "build_records", "caller_sources",
+        "minimum_caller_binding_present", "source_interval_unchanged", "native_io_executed_by_this_build",
+        "whole_node_qualified", "production_activation", "actual_published_parent",
+        "prior_fifteen_manifest", "prior_fifteen_archive_unchanged",
+    }
+    require(isinstance(manifest, dict) and set(manifest) == fields,
+            "complete seventeen-member manifest fields differ")
+    require(manifest["schema"] == elf.SCHEMA and manifest["status"] == "EMITTED_NOT_EXECUTED"
+            and manifest["profile"] == "selfhost" and manifest["target"] == "x86_64-unknown-linux-gnu"
+            and manifest["compiler"] == COMPILER and manifest["actual_published_parent"] is None,
+            "seventeen-member manifest backend or scope differs")
+    for key, expected in (
+        ("minimum_caller_binding_present", True), ("source_interval_unchanged", True),
+        ("prior_fifteen_archive_unchanged", True), ("native_io_executed_by_this_build", False),
+        ("whole_node_qualified", False), ("production_activation", False),
+    ):
+        require(manifest[key] is expected, "seventeen-member manifest claim differs: " + key)
+    validate_path_metadata_manifest(manifest["prior_fifteen_manifest"], actual_map, historical, elf.FIFTEEN)
+    require(manifest["caller_sources"] == actual_map,
+            "owner-lock caller map does not bind the complete actual source map")
+    merged = {}
+    for group in ("source_files", "support_files", "tooling_files", "caller_sources"):
+        rows = _source_map(manifest[group])
+        for name, pin in rows.items():
+            require(name in actual_map and pin == actual_map[name]
+                    and (name not in merged or merged[name] == pin),
+                    "seventeen-member actual source groups disagree")
+            merged[name] = pin
+    require(merged == actual_map, "seventeen-member source union differs")
+    elf.validate_fifteen_predecessor(manifest)
+
+
 def validate_publications(root, init_build, directory_build, actual_map):
     """Validate actual builder files and receipts; never substitute historical sources."""
     root, init_build, directory_build = map(root_path, (root, init_build, directory_build))
@@ -231,13 +398,63 @@ def validate_publications(root, init_build, directory_build, actual_map):
         return before[0]
     init_manifest_raw = take(init_build, INIT_NAMES[1])
     init_manifest = _json(init_manifest_raw, "initialization manifest")
-    historical.validate_static_manifest(init_manifest, actual_map, callers)
+    validate_initialization_manifest(init_manifest, actual_map, historical, elf)
     init_hex = take(init_build, INIT_NAMES[0])
     init_archive = take(init_build, "libtrnm_node_init_io_hia.a")
-    init_members = historical.validate_archive(init_archive, init_hex)
-    decoded_init, parsed_init = elf.validate_archive(init_hex, init_manifest)
-    require(decoded_init == init_archive and parsed_init == init_members
-            and len(init_members) == 9, "full initialization archive validation differs")
+    decoded_init, init_members = elf.validate_archive(init_hex, init_manifest)
+    require(decoded_init == init_archive and len(init_members) == 17,
+            "full initialization archive validation differs")
+    path_manifest_raw = take(init_build, "prior-fifteen/" + INIT_NAMES[1])
+    path_manifest = _json(path_manifest_raw, "fresh fifteen-member manifest")
+    require(path_manifest == init_manifest["prior_fifteen_manifest"],
+            "actual freshly emitted fifteen-member manifest differs")
+    path_hex = take(init_build, "prior-fifteen/" + INIT_NAMES[0])
+    path_archive = take(init_build, "prior-fifteen/libtrnm_node_init_io_hia.a")
+    decoded_path, path_members = elf.FIFTEEN.validate_archive(path_hex, path_manifest)
+    require(decoded_path == path_archive and len(path_members) == 15
+            and tuple(init_members)[:15] == tuple(path_members)
+            and all(init_members[name] == raw for name, raw in path_members.items()),
+            "fresh fifteen-member predecessor complete bytes changed")
+    for name, raw in path_members.items():
+        require(take(init_build, "prior-fifteen/" + name) == raw,
+                "fresh fifteen-member object differs from its archive")
+    open_manifest_raw = take(init_build, "prior-fifteen/prior-thirteen/" + INIT_NAMES[1])
+    open_manifest = _json(open_manifest_raw, "fresh thirteen-member manifest")
+    require(open_manifest == path_manifest["prior_thirteen_manifest"],
+            "actual freshly emitted thirteen-member manifest differs")
+    open_hex = take(init_build, "prior-fifteen/prior-thirteen/" + INIT_NAMES[0])
+    open_archive = take(init_build, "prior-fifteen/prior-thirteen/libtrnm_node_init_io_hia.a")
+    decoded_open, open_members = elf.FIFTEEN.THIRTEEN.validate_archive(open_hex, open_manifest)
+    require(decoded_open == open_archive and len(open_members) == 13
+            and tuple(init_members)[:13] == tuple(open_members)
+            and all(init_members[name] == raw for name, raw in open_members.items()),
+            "fresh thirteen-member predecessor complete bytes changed")
+    for name, raw in open_members.items():
+        require(take(init_build, "prior-fifteen/prior-thirteen/" + name) == raw,
+                "fresh thirteen-member object differs from its archive")
+    metadata_manifest_raw = take(init_build, "prior-fifteen/prior-thirteen/prior-eleven/" + INIT_NAMES[1])
+    metadata_manifest = _json(metadata_manifest_raw, "fresh eleven-member manifest")
+    require(metadata_manifest == open_manifest["prior_eleven_manifest"],
+            "actual freshly emitted eleven-member manifest differs")
+    metadata_hex = take(init_build, "prior-fifteen/prior-thirteen/prior-eleven/" + INIT_NAMES[0])
+    metadata_archive = take(init_build, "prior-fifteen/prior-thirteen/prior-eleven/libtrnm_node_init_io_hia.a")
+    decoded_metadata, metadata_members = elf.FIFTEEN.THIRTEEN.ELEVEN.validate_archive(metadata_hex, metadata_manifest)
+    require(decoded_metadata == metadata_archive and len(metadata_members) == 11
+            and tuple(init_members)[:11] == tuple(metadata_members)
+            and all(init_members[name] == raw for name, raw in metadata_members.items()),
+            "fresh eleven-member predecessor complete bytes changed")
+    for name, raw in metadata_members.items():
+        require(take(init_build, "prior-fifteen/prior-thirteen/prior-eleven/" + name) == raw,
+                "fresh eleven-member object differs from its archive")
+    prior_manifest_raw = take(init_build, "prior-fifteen/prior-thirteen/prior-eleven/prior-nine/" + INIT_NAMES[1])
+    require(_json(prior_manifest_raw, "fresh nine-member manifest") == metadata_manifest["prior_nine_manifest"],
+            "actual freshly emitted nine-member manifest differs")
+    prior_hex = take(init_build, "prior-fifteen/prior-thirteen/prior-eleven/prior-nine/" + INIT_NAMES[0])
+    prior_archive = take(init_build, "prior-fifteen/prior-thirteen/prior-eleven/prior-nine/libtrnm_node_init_io_hia.a")
+    prior_members = historical.validate_archive(prior_archive, prior_hex)
+    require(tuple(init_members)[:9] == tuple(prior_members)
+            and all(init_members[name] == raw for name, raw in prior_members.items()),
+            "fresh predecessor complete member bytes changed")
     emitted = {}
     for stem, expected in historical.ORIGINALS.items():
         original_name, receipt_name = stem + ".original.o", stem + ".receipt.json"
@@ -249,6 +466,38 @@ def validate_publications(root, init_build, directory_build, actual_map):
                 "actual initialization receipt differs from manifest")
         emitted[original_name] = identity(original)
         emitted[receipt_name] = identity(receipt_raw)
+    metadata_original = take(init_build, "node_marker_metadata_statx_step.original.o")
+    metadata_receipt = take(init_build, "node_marker_metadata_statx_step.receipt.json")
+    metadata_owner = init_manifest["build_records"]["node_marker_metadata_statx_step"]
+    require(identity(metadata_original) == metadata_owner["original"]
+            and _json(metadata_receipt, "metadata emission receipt") == metadata_owner["receipt"],
+            "actual metadata emission original or receipt differs")
+    emitted["node_marker_metadata_statx_step.original.o"] = identity(metadata_original)
+    emitted["node_marker_metadata_statx_step.receipt.json"] = identity(metadata_receipt)
+    open_original = take(init_build, "node_marker_open_step.original.o")
+    open_receipt = take(init_build, "node_marker_open_step.receipt.json")
+    open_owner = init_manifest["build_records"]["node_marker_open_step"]
+    require(identity(open_original) == open_owner["original"]
+            and _json(open_receipt, "marker-open emission receipt") == open_owner["receipt"],
+            "actual marker-open emission original or receipt differs")
+    emitted["node_marker_open_step.original.o"] = identity(open_original)
+    emitted["node_marker_open_step.receipt.json"] = identity(open_receipt)
+    path_original = take(init_build, "node_path_metadata_statx_step.original.o")
+    path_receipt = take(init_build, "node_path_metadata_statx_step.receipt.json")
+    path_owner = init_manifest["build_records"]["node_path_metadata_statx_step"]
+    require(identity(path_original) == path_owner["original"]
+            and _json(path_receipt, "pathname-metadata emission receipt") == path_owner["receipt"],
+            "actual pathname-metadata emission original or receipt differs")
+    emitted["node_path_metadata_statx_step.original.o"] = identity(path_original)
+    emitted["node_path_metadata_statx_step.receipt.json"] = identity(path_receipt)
+    owner_original = take(init_build, "node_owner_lock_step.original.o")
+    owner_receipt = take(init_build, "node_owner_lock_step.receipt.json")
+    owner_record = init_manifest["build_records"]["node_owner_lock_step"]
+    require(identity(owner_original) == owner_record["original"]
+            and _json(owner_receipt, "owner-lock emission receipt") == owner_record["receipt"],
+            "actual owner-lock emission original or receipt differs")
+    emitted["node_owner_lock_step.original.o"] = identity(owner_original)
+    emitted["node_owner_lock_step.receipt.json"] = identity(owner_receipt)
     for name, raw in init_members.items():
         require(take(init_build, name) == raw, "actual initialization member differs from archive")
     directory_manifest_raw = take(directory_build, DIRECTORY_NAMES[1])
@@ -274,11 +523,7 @@ def validate_publications(root, init_build, directory_build, actual_map):
     require(identity(directory_original) == directory.DIRECTORY_ORIGINAL
             and _json(directory_receipt_raw, "directory build receipt") == directory_manifest["step_receipt"],
             "actual directory emission object or receipt differs")
-    init_binding = historical.render_binding(init_manifest_raw, actual_map)
-    old_header = b"// Generated by hia/platform/node_init_schema_validation_v1/install_publication.py."
-    require(init_binding.count(old_header) == 1, "retained initialization renderer header differs")
-    init_binding = init_binding.replace(
-        old_header, b"// Generated by hia/platform/node_initialization_current_v1/install_publication.py.", 1)
+    init_binding = render_initialization_binding(init_manifest_raw, actual_map, elf)
     files = dict(zip(INIT_NAMES, (init_hex, init_manifest_raw, init_binding)))
     files.update(zip(DIRECTORY_NAMES, (directory_hex, directory_manifest_raw,
                  render_directory_binding(directory_manifest_raw, actual_map, directory))))
@@ -289,13 +534,24 @@ def validate_publications(root, init_build, directory_build, actual_map):
                 "actual builder files changed during validation")
     require(projection.current_binding(root) == binding, "actual source interval changed during validation")
     evidence = {
-        "schema": "trnm.node-initialization-current.dual-static-validation.v1",
+        "schema": "trnm.node-initialization-current.dual-static-validation.v5",
         "status": "VALIDATED_NOT_EXECUTED",
         "initialization": {
             "archive": identity(init_archive), "archive_hex": identity(init_hex),
             "member_order": list(init_members), "archive_members": init_manifest["archive_members"],
             "emitted_originals_and_receipts": emitted,
-            "prior_eight_members_unchanged": True,
+            "prior_nine_members_unchanged": True,
+            "prior_eleven_members_unchanged": True,
+            "prior_thirteen_members_unchanged": True,
+            "prior_fifteen_members_unchanged": True,
+            "fresh_fifteen_archive": identity(path_archive),
+            "fresh_fifteen_manifest": identity(path_manifest_raw),
+            "fresh_thirteen_archive": identity(open_archive),
+            "fresh_thirteen_manifest": identity(open_manifest_raw),
+            "fresh_eleven_archive": identity(metadata_archive),
+            "fresh_eleven_manifest": identity(metadata_manifest_raw),
+            "fresh_nine_archive": identity(prior_archive),
+            "fresh_nine_manifest": identity(prior_manifest_raw),
         },
         "directory": {
             "archive": identity(directory_raw), "archive_hex": identity(directory_hex),
@@ -349,22 +605,41 @@ def build_commands(root, output, compiler, callers):
     require(projection.current_binding(root)["sources"].keys() == set(callers),
             "build command source roster differs")
     return {
-        "initialization": historical.build_command(root, output / "initialization-static", compiler, callers),
+        "initialization": [sys.executable, str(root / (OWNER_LOCK + "static_build.py")),
+                           "--source-root", str(root), "--tooling-root", str(root),
+                           "--output-dir", str(output / "initialization-static"),
+                           "--compiler", str(compiler), "--compiler-sha256", COMPILER["sha256"],
+                           "--caller-root", str(root),
+                           *[word for name in callers for word in ("--caller-source", name)]],
         "directory": [sys.executable, str(root / (DIRECTORY + "static_build.py")),
                       "--source-root", str(root), "--output-dir", str(output / "directory-static"),
                       "--compiler", str(compiler),
                       *[word for name in callers for word in ("--caller-source", name)]],
     }
 
-def _base_publication(root):
+def _parent_publications(binding):
+    parent = binding["actual_parent"]
+    require(parent.get("commit") == BASE_COMMIT, "explicit published parent differs")
+    rows = parent.get("publications")
+    require(isinstance(rows, dict) and set(rows) == set(PUBLICATION_NAMES),
+            "actual parent six-publication Git roster is not bound")
+    for name, row in rows.items():
+        require(isinstance(row, dict) and set(row) == {"bytes", "sha256", "blob", "git_mode"}
+                and type(row["bytes"]) is int and row["bytes"] > 0
+                and isinstance(row["sha256"], str) and re.fullmatch("[0-9a-f]{64}", row["sha256"]) is not None
+                and isinstance(row["blob"], str) and re.fullmatch("[0-9a-f]{40}", row["blob"]) is not None
+                and row["git_mode"] == "100644", "actual parent publication identity differs: " + name)
+    return rows
+
+def _base_publication(root, binding):
     captured = _capture(root, GENERATED)
-    for name, row in BASE_PUBLICATION.items():
+    for name, row in _parent_publications(binding).items():
         value = captured[NATIVE + name]
         require(identity(value[0]) == {key: row[key] for key in ("bytes", "sha256")}
                 and not stat.S_IMODE(value[1][2]) & 0o111,
-                "incoming808 publication bytes or executable mode differ: " + name)
+                "published parent archive bytes or executable mode differ: " + name)
         blob = hashlib.sha1(b"blob " + str(len(value[0])).encode() + b"\0" + value[0]).hexdigest()
-        require(blob == row["blob"], "incoming808 publication Git blob differs")
+        require(blob == row["blob"], "published parent archive Git blob differs")
     return captured
 
 def _git_parent(root, output, label, binding):
@@ -372,13 +647,21 @@ def _git_parent(root, output, label, binding):
     environment = dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_OPTIONAL_LOCKS="0")
     head, first = _run(root, output, label + "-head",
                        ["git", "-c", "gc.auto=0", "rev-parse", "--verify", "HEAD"], 30, environment)
-    require(head == (BASE_COMMIT + "\n").encode(), "actual checkout HEAD is not incoming808")
+    require(head == (BASE_COMMIT + "\n").encode(), "actual checkout HEAD is not the admitted published parent")
+    commit_raw, commit_record = _run(root, output, label + "-commit",
+        ["git", "-c", "gc.auto=0", "cat-file", "commit", BASE_COMMIT], 30, environment)
+    headers = commit_raw.split(b"\n\n", 1)[0].splitlines()
+    require([line[5:].decode() for line in headers if line.startswith(b"tree ")]
+                == [binding["actual_parent"]["tree"]]
+            and [line[7:].decode() for line in headers if line.startswith(b"parent ")]
+                == [binding["actual_parent"]["previous_commit"]],
+            "admitted published parent tree or sole predecessor differs")
     expected = {
         name: {"blob": row["blob"], "git_mode": row["git_mode"]}
         for name, row in binding["actual_parent"]["source_git_blobs"].items()
     }
     expected.update({NATIVE + name: {"blob": row["blob"], "git_mode": "100644"}
-                     for name, row in BASE_PUBLICATION.items()})
+                     for name, row in _parent_publications(binding).items()})
     raw, second = _run(root, output, label + "-tree",
                        ["git", "-c", "gc.auto=0", "ls-tree", "-z", BASE_COMMIT, "--", *sorted(expected)],
                        30, environment)
@@ -391,10 +674,10 @@ def _git_parent(root, output, label, binding):
         name = path.decode("utf-8")
         require(kind == "blob" and name not in entries, "actual parent tree entry differs")
         entries[name] = {"blob": oid, "git_mode": mode}
-    require(entries == expected, "actual parent five sources or six publication blobs differ")
+    require(entries == expected, "actual published parent five sources or six publication blobs differ")
     return {"commit": BASE_COMMIT, "tree": binding["actual_parent"]["tree"],
             "actual_parent_bound": True, "git_entries": entries,
-            "commands": [first, second]}
+            "commands": [first, commit_record, second]}
 
 def _install_group(root, files, baseline, output):
     require(set(files) == set(PUBLICATION_NAMES) and set(baseline) == set(GENERATED),
@@ -463,9 +746,11 @@ def prepare(root, output, compiler, additional=(), install=False, expected_paren
             and root != output and root not in output.parents and output not in root.parents,
             "publication output must be new and disjoint from the source root")
     root_path(output.parent)
+    require(isinstance(BASE_COMMIT, str) and re.fullmatch("[0-9a-f]{40}", BASE_COMMIT) is not None,
+            "joint publication awaits its actual published parent")
     require((install and expected_parent == BASE_COMMIT)
             or (not install and expected_parent is None),
-            "installation requires the explicit incoming808 parent")
+            "installation requires the explicit admitted published parent")
     compiler = Path(compiler).absolute()
     compiler_before = _capture(compiler.parent, (compiler.name,))[compiler.name]
     require(identity(compiler_before[0]) == COMPILER, "pinned native compiler differs")
@@ -478,11 +763,11 @@ def prepare(root, output, compiler, additional=(), install=False, expected_paren
     require({name: identity(row[0]) for name, row in source_before.items()} == source_map
             and {name: stat.S_IMODE(row[1][2]) for name, row in source_before.items()}
                 == binding["source_modes"], "actual source map or mode capture differs")
-    baseline = _base_publication(root)
+    baseline = _base_publication(root, binding)
     output.mkdir(mode=0o700)
     result = {"schema": SCHEMA, "status": "FAIL", "source_root": str(root),
               "actual_parent": binding["actual_parent"],
-              "accepted_node19_parent": None, "source_map": source_map,
+              "unpublished_historical_stage_parent_accepted": False, "source_map": source_map,
               "source_modes": binding["source_modes"], "source_count": len(source_map),
               "node_executed": False, "cargo_executed": False, "native_entry_executed": False,
               "whole_node_qualified": False, "whole_chain_native": False,
@@ -505,11 +790,13 @@ def prepare(root, output, compiler, additional=(), install=False, expected_paren
         files, validation = validate_publications(
             root, output / "initialization-static", output / "directory-static", source_map)
         _, historical, _, _ = _modules(root)
-        old_five = historical.archive_members(bytes.fromhex(baseline[NATIVE + INIT_NAMES[0]][0][:-1].decode("ascii")))
-        new_nine = historical.archive_members(bytes.fromhex(files[INIT_NAMES[0]][:-1].decode("ascii")))
-        require(tuple(old_five) == tuple(new_nine)[:5]
-                and all(new_nine[name] == raw for name, raw in old_five.items()),
-                "incoming initialization five members changed")
+        old_nine = historical.archive_members(bytes.fromhex(baseline[NATIVE + INIT_NAMES[0]][0][:-1].decode("ascii")))
+        _, _, elf, _ = _modules(root)
+        new_seventeen = elf.ar_members(bytes.fromhex(files[INIT_NAMES[0]][:-1].decode("ascii")))
+        require(len(old_nine) == 9 and len(new_seventeen) == 17
+                and tuple(old_nine) == tuple(new_seventeen)[:9]
+                and all(new_seventeen[name] == raw for name, raw in old_nine.items()),
+                "published parent nine initialization members changed")
         require(files[DIRECTORY_NAMES[0]] == baseline[NATIVE + DIRECTORY_NAMES[0]][0],
                 "incoming separate directory archive changed")
         prepared = output / "prepared" / NATIVE
@@ -538,15 +825,14 @@ def prepare(root, output, compiler, additional=(), install=False, expected_paren
             status="INSTALLED_NOT_EXECUTED" if install else "PREPARED_NOT_EXECUTED",
             source_binding=binding, caller_sources=list(callers), commands=records,
             parent_git_intervals={"before": parent_before, "preinstall": parent_preinstall, "after": parent_after},
-            incoming_publication={name: {key: row[key] for key in ("bytes", "sha256", "blob")}
-                                  for name, row in BASE_PUBLICATION.items()},
+            parent_publication={name: dict(row) for name, row in _parent_publications(binding).items()},
             publication={name: identity(raw) for name, raw in files.items()},
             publication_paths={NATIVE + name: identity(raw) for name, raw in files.items()},
             prepared_files=prepared_refs, initialization=validation["initialization"],
             directory=validation["directory"], validation=validation, installation=installation,
-            initialization_member_count=9, directory_member_count=2, total_native_members=11,
-            archives_combined=False, incoming_five_initialization_members_unchanged=True,
-            incoming_directory_archive_unchanged=True, same_actual_source_map=True,
+            initialization_member_count=17, directory_member_count=2, total_native_members=19,
+            archives_combined=False, parent_nine_initialization_members_unchanged=True,
+            parent_directory_archive_unchanged=True, same_actual_source_map=True,
             six_generated_inputs_excluded=True, source_interval_unchanged=True,
             compiler_interval_unchanged=True, actual_parent_bound=install)
     except BaseException as error:
@@ -567,6 +853,8 @@ def main():
     parser.add_argument("--install", action="store_true")
     parser.add_argument("--expected-parent")
     args = parser.parse_args()
+    if BASE_COMMIT is None:
+        parser.error("joint publication awaits its actual published parent")
     if args.compiler is None or args.compiler_sha256 != COMPILER["sha256"]:
         parser.error("the fixed native compiler path and complete SHA256 are required")
     if args.install and args.expected_parent != BASE_COMMIT:
@@ -577,7 +865,7 @@ def main():
                      args.install, args.expected_parent)
     print(json.dumps({"schema": result["schema"], "status": result["status"],
                       "source_count": result["source_count"], "publication": result["publication"],
-                      "initialization_member_count": 9, "directory_member_count": 2}, sort_keys=True))
+                      "initialization_member_count": result["initialization_member_count"], "directory_member_count": result["directory_member_count"]}, sort_keys=True))
 
 if __name__ == "__main__":
     main()
