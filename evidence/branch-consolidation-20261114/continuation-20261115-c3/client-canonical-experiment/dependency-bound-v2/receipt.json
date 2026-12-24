@@ -1,7 +1,7 @@
 {
   "scope": "Reuses completed dependency artifacts from the failed c3 plus frozen delta original release/default node lib-test build. This is not an f34 node build, node test execution, full suite, or confirmation qualification.",
   "compile_argv": [
-    "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "/redacted/local-path-1",
     "--edition=2021",
     "--crate-name",
     "client_canonical_dependency_bound",
