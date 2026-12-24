@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.chain.root-publication-preflight.v1",
+  "host": "main",
+  "source_root": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+  "command": [
+    "/bin/bash",
+    "scripts/project-preflight.sh"
+  ],
+  "job_id": "1a29e30fe47-d253-b05b",
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"scripts/project-preflight.sh\"\n    ],\n    \"created_unix_ms\": 1797950340679,\n    \"cwd\": \"/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source\",\n    \"env_keys\": [\n      \"GIT_NO_LAZY_FETCH\",\n      \"GIT_TERMINAL_PROMPT\",\n      \"PATH\"\n    ],\n    \"executable\": \"/bin/bash\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29e30fe47-d253-b05b\",\n    \"idempotency_key\": \"root-chain-g4-completion-publication-preflight-d01ae8c518bc-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29e30fe47-d253-b05b\",\n    \"request_digest\": \"fd93c89bace095f36df27ba83fe070779ef32e5f70a6caceaa01c4728549331f\",\n    \"request_fingerprint\": 18272168684118119923,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29e30fe47-d253-b05b\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 54844,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29e30fe47-d253-b05b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1797950341055,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29e30fe47-d253-b05b\",\n  \"launch_nonce\": \"5da5cea5b73daa8939c72415080074ef\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 176,\n      \"stored\": 176\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-terminal-admission-d01ae8c518bc\", \"remote_policy_mutated\": false}\n",
+  "stderr": "",
+  "scope": "Original project --dev preflight in the prepared source closure; not a complete repository Rust build."
+}

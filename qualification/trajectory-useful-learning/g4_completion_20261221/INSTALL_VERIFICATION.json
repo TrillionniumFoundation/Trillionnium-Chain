@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.chain.exact-path-installation-check.v1",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "qualification/trajectory-useful-learning/checkpoint_owner.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--check",
+        "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/delivery-v1/INSTALL.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/delivery-v1/INSTALL.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "--intent-to-add",
+        "--",
+        "qualification/trajectory-useful-learning/hepta_g4_trial_record.py",
+        "qualification/trajectory-useful-learning/hepta_g4_trial_bridge.py",
+        "qualification/trajectory-useful-learning/test_hepta_g4_trial_bridge.py",
+        "qualification/trajectory-useful-learning/test_hepta_g4_trial_native_owner.py",
+        "qualification/trajectory-useful-learning/check_hepta_g4_trial_native_wire.py",
+        "qualification/trajectory-useful-learning/checkpoint_owner.py",
+        "qualification/trajectory-useful-learning/test_checkpoint_completion.py",
+        "qualification/trajectory-useful-learning/CHECKPOINT_COMPLETION.md"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "matched_paths": 8,
+  "scope": "eight-path application against exact original owner bytes; not a full native workspace compilation",
+  "base_commit": "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f"
+}

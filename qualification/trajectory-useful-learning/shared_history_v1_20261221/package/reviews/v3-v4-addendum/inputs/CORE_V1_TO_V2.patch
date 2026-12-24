@@ -1,0 +1,18 @@
+--- a/qualification/trajectory-useful-learning/checkpoint_history_objects.py
++++ b/qualification/trajectory-useful-learning/checkpoint_history_objects.py
+@@ -221,6 +221,15 @@
+                      and state["last_event"] == event_key
+                      and state["generation"] == event["generation"], "transition materialization binding")
+         operation = event["request"]["operation"]
++        # An existing recipe is a promised immutable closure. Check every
++        # pre-existing leaf before creating any absent event or terminal record,
++        # so an exact retry cannot silently heal that recipe's missing input.
++        for raw in planned.object_bytes:
++            value = decode(raw)
++            key = identity(value)
++            if self.objects._locate(key) is not None:
++                gate.require(canonical(self.objects.get(key)) == raw,
++                             "existing planned logical object differs")
+         if len(planned.object_bytes) == 3:
+             gate.require(operation == "close_study" and event["before_state"] is not None,
+                          "terminal view transition")

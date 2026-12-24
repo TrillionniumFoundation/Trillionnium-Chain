@@ -1,0 +1,79 @@
+{
+  "changed_paths": [
+    {
+      "bytes": 22125,
+      "git_blob": "68c752a1ecfc815875585abfe6c9024f74ad6cb2",
+      "path": "qualification/trajectory-useful-learning/checkpoint_history_codec.py",
+      "sha256": "658027632ac0df987072fc3d39b1c906fdbd1c8327be117b62ad2e56b0d46c67"
+    },
+    {
+      "bytes": 12167,
+      "git_blob": "44c05783384b3127ce2ec7afd7aac00d34198444",
+      "path": "qualification/trajectory-useful-learning/checkpoint_history_objects.py",
+      "sha256": "7dd4f4c72089b680ca6eed3b6fd62b9527313d88172246fe6686aa4307ca07e9"
+    },
+    {
+      "bytes": 25675,
+      "git_blob": "fecbe5044ac49899a3914b2292e5879739e99bba",
+      "path": "qualification/trajectory-useful-learning/checkpoint_owner.py",
+      "sha256": "367639321c1737f96368574128c794b184faf0bc4828758e9682406affb77667"
+    },
+    {
+      "bytes": 41848,
+      "git_blob": "4161fe81caea7bac32bdbe353959b490de287965",
+      "path": "qualification/trajectory-useful-learning/test_checkpoint_shared_history.py",
+      "sha256": "3d37f70179b6262b122286c95132ef80d677d506ea119597fe5489b9c05db2f4"
+    }
+  ],
+  "fixed_commit": "961a67c380841b82f90af3824a0f7a157fae578f",
+  "fixed_tree": "3512ffe81ccd9a72623295750efcae177e7e8cb5",
+  "full_checkout": false,
+  "functional_tests_executed": 0,
+  "no_cargo_or_native_execution": true,
+  "pins": [
+    {
+      "bytes": 80570,
+      "path": "INSTALL.patch",
+      "sha256": "246079541732aa99fd4edd65ecaf506990c72dbea687e72683279697342795e0"
+    },
+    {
+      "bytes": 14510,
+      "path": "IMPLEMENTATION_PROTOCOL_V1.md",
+      "sha256": "89323ff9a328ededd7f49bb490d44813fce9aff889a2c4900cb4f7955ef6b2d1"
+    },
+    {
+      "bytes": 14724,
+      "path": "EXECUTION_SOURCE_MANIFEST.json",
+      "sha256": "cd6f689cfe81d17cdf835bfb626f27798108d81472b45867a4084991f40f2de7"
+    },
+    {
+      "bytes": 8828,
+      "path": "AST_TEST_ROSTER_V1.json",
+      "sha256": "539dc7135a30f57aabbdcb558fd646d6de18b00b670ae4b56e584600e5067c5e"
+    },
+    {
+      "bytes": 3660,
+      "path": "CORE_V4_MANIFEST.json",
+      "sha256": "49d72f29d4a6f17fe41a8222dc2c9f97e55e4f059ef1e55aa62a76da2a0f6ece"
+    },
+    {
+      "bytes": 17211,
+      "path": "BASELINE_EXECUTION_CLOSURE_V3.json",
+      "sha256": "775aa8391f7312086076b9010e952dfb98e3a23b6484c67767dc3f2a54c45e75"
+    },
+    {
+      "bytes": 625,
+      "path": "READINESS_ORIGINAL_NATIVE_ARTIFACT_V1.json",
+      "sha256": "508d9e45d7c8493475710bd6cf200cc112cbc1b5b37640de113400e952eac7f1"
+    }
+  ],
+  "schema": "chain-history-source-candidate-v1",
+  "source_files": 53,
+  "source_preflight_jobs": [
+    "1a29f210654-d253-c327",
+    "1a29f2ad531-d253-c3f0",
+    "1a29f33c0d6-d253-c4cb",
+    "1a29f349bcc-d253-c4e5"
+  ],
+  "test_count_defined": 90
+}

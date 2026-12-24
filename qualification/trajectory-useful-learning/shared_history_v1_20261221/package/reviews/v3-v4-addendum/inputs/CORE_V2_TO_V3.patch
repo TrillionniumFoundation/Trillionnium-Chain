@@ -1,0 +1,115 @@
+--- a/qualification/trajectory-useful-learning/checkpoint_history_objects.py
++++ b/qualification/trajectory-useful-learning/checkpoint_history_objects.py
+@@ -162,7 +162,9 @@
+                 return key
+             record = make_record(key)
+             raw = canonical(record)
+-            self._check_capacity(len(raw))
++            # Quota sums directory-entry st_size, not allocated blocks. A
++            # link-before-unlink exit can retain temporary and final names.
++            self._check_capacity(2 * len(raw))
+             if suffix == ".json":
+                 gate.require(raw == expected, "raw representation mismatch")
+                 self._write_new(key, raw)
+--- a/qualification/trajectory-useful-learning/test_checkpoint_shared_history.py
++++ b/qualification/trajectory-useful-learning/test_checkpoint_shared_history.py
+@@ -291,6 +291,49 @@
+         self.assertEqual(self.objects.put(self.history.state), key)
+         self.assertEqual((path.stat().st_dev, path.stat().st_ino), inode)
+         self.assertEqual(directory_bytes(self.path), before)
++
++
++    def test_new_raw_delta_and_view_reserve_two_directory_entries(self):
++        base = self.history.state
++        base_key = identity(base)
++        request = {
++            "request_id": identity("two-entry-admission"),
++            "expected_checkpoint": self.history.checkpoint.head,
++            "operation": "reserve",
++            "payload": {
++                "plan_digest": gate.digest(self.history.plan),
++                "proposal": baseline.wire(gate.Proposal(identity("quota-candidate"),
++                                                       identity("quota-update"),
++                                                       identity("quota-work"))),
++                "training_roots": [], "calibration_roots": [],
++            },
++        }
++        planned = self.history.owner._plan(self.history.checkpoint, base, request)
++        event, after = decode(planned.object_bytes[-2]), decode(planned.state_bytes)
++        event_key = identity(event)
++        delta = codec.build_delta(base_key, base, event_key, event, after)
++        terminal = deepcopy(base["current"])
++        view = codec.build_view(terminal, base_key, base)
++        cases = [
++            ("raw", event, event, lambda: self.objects.put(event)),
++            ("delta", after, delta, lambda: self.objects.put_state_delta(after, base_key, event_key)),
++            ("view", terminal, view, lambda: self.objects.put_terminal_view(terminal, base_key)),
++        ]
++        for kind, logical, record, persist in cases:
++            with self.subTest(kind=kind):
++                before = directory_bytes(self.path)
++                used = sum(len(raw) for raw in before.values())
++                length = len(canonical(record))
++                self.objects.maximum_bytes = used + length
++                with self.assertRaisesRegex(ValueError, "byte capacity exhausted"):
++                    persist()
++                self.assertEqual(directory_bytes(self.path), before)
++                self.objects.maximum_bytes = used + 2 * length
++                self.assertEqual(persist(), identity(logical))
++                self.assertLessEqual(sum(p.stat().st_size for p in self.path.iterdir()),
++                                     self.objects.maximum_bytes)
++                self.assertEqual(canonical(self.objects.get(identity(logical))), canonical(logical))
++        self.objects.maximum_bytes = 512 * 1024 * 1024
+ 
+ 
+ class NativeSharedHistoryTests(unittest.TestCase):
+@@ -621,7 +664,7 @@
+  original_link(*args,**kwargs)
+  if str(args[1]).endswith(DELTA_SUFFIX):os._exit(73)
+ os.link=exit_after_link
+-objects=SharedHistoryObjectsV1(v["objects"])
++objects=SharedHistoryObjectsV1(v["objects"],maximum_bytes=v["maximum_bytes"])
+ TrialOwner(OwnerPolicy(**v["policy"]),NativeCheckpointClient(v["socket"]),objects,
+            materializer=SharedHistoryMaterializerV1(objects)).apply(*v["request"])
+ """
+@@ -631,9 +674,30 @@
+             "training_roots": [], "calibration_roots": [],
+         })
+         before = self.owner.status()
++        checkpoint, state = self.owner._load()
++        wire_request = dict(zip(("request_id", "expected_checkpoint", "operation", "payload"), request))
++        planned = self.owner._plan(checkpoint, state, wire_request)
++        event = decode(planned.object_bytes[-2])
++        after = decode(planned.state_bytes)
++        event_length = len(canonical(event))
++        delta_length = len(canonical(codec.build_delta(identity(state), state, identity(event), event, after)))
++        files_before = directory_bytes(self.fixture.object_path)
++        used_before = sum(len(raw) for raw in files_before.values())
++        old_cap = self.fixture.objects.maximum_bytes
++        self.fixture.objects.maximum_bytes = used_before + event_length
++        try:
++            with self.assertRaisesRegex(ValueError, "byte capacity exhausted"):
++                self.owner.apply(*request)
++            self.assertEqual(directory_bytes(self.fixture.object_path), files_before)
++            self.assertEqual(self.owner.status(), before)
++        finally:
++            self.fixture.objects.maximum_bytes = old_cap
++        # Enough at every write stage, including two names for the delta when
++        # the child exits immediately after link and before unlink.
++        child_cap = used_before + max(2 * event_length, event_length + 2 * delta_length)
+         process = subprocess.run([sys.executable, "-B", "-c", child], input=json.dumps({
+             "socket": str(self.fixture.socket), "objects": str(self.fixture.object_path),
+-            "policy": asdict(self.policy), "request": request,
++            "policy": asdict(self.policy), "request": request, "maximum_bytes": child_cap,
+         }), text=True, cwd=baseline.HERE, capture_output=True, timeout=20)
+         self.assertEqual(process.returncode, 73, process.stderr)
+         self.assertEqual(self.owner.status(), before)
+@@ -642,7 +706,7 @@
+         self.assertEqual(leftovers[0].stat().st_nlink, 2)
+         raw = leftovers[0].read_bytes()
+         used = sum(p.stat().st_size for p in self.fixture.object_path.iterdir())
+-        old_cap = self.fixture.objects.maximum_bytes
++        self.assertLessEqual(used, child_cap)
+         self.fixture.objects.maximum_bytes = used
+         with self.assertRaisesRegex(ValueError, "byte capacity exhausted"):
+             self.fixture.objects.put({"would-ignore-crash-orphan": True})

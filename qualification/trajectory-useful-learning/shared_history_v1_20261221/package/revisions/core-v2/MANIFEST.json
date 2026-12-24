@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "bytes": 22125,
+      "git_blob": "68c752a1ecfc815875585abfe6c9024f74ad6cb2",
+      "path": "qualification/trajectory-useful-learning/checkpoint_history_codec.py",
+      "sha256": "658027632ac0df987072fc3d39b1c906fdbd1c8327be117b62ad2e56b0d46c67"
+    },
+    {
+      "bytes": 11639,
+      "git_blob": "7cbbdfc1a27c7cded9dd150c95295e64b93a2d45",
+      "path": "qualification/trajectory-useful-learning/checkpoint_history_objects.py",
+      "sha256": "00ee50811098d8278343bfc1404dca1d76610f640e485f4f917030d2e6cadae0"
+    },
+    {
+      "bytes": 25391,
+      "git_blob": "61a0c973c00b8316e8b2733ac01a9760b3880e61",
+      "path": "qualification/trajectory-useful-learning/checkpoint_owner.py",
+      "sha256": "23b3f1521fa20b1eafe6e5037e2fe331ecf1f2d21d586ad6e320daf74f4af2b1"
+    },
+    {
+      "bytes": 34992,
+      "git_blob": "8209e68ae7fd92595612b09e7a6cbe383824be65",
+      "path": "qualification/trajectory-useful-learning/test_checkpoint_shared_history.py",
+      "sha256": "ce9bd5e231dd79c0d7cb6a67057a19703d219846eedd06a9564aff003c3202b0"
+    }
+  ],
+  "preflight_exit": 0,
+  "revision": {
+    "diff_sha256": "2e0c565a38f713e204176d1fc93c6580d859507718649dbd5d5506d2ffb1faaa",
+    "reason": "precheck all existing planned closures before writes"
+  },
+  "schema": "chain-history-core-v2-with-unexecuted-tests",
+  "tests": {
+    "ast_roster": [
+      "SharedHistoryObjectTests.test_original_logical_bytes_and_independent_returned_containers",
+      "SharedHistoryObjectTests.test_closed_recipe_bindings_and_self_reference_refuse_without_repair",
+      "SharedHistoryObjectTests.test_missing_ancestor_is_not_absent_leaf_and_put_does_not_heal_it",
+      "SharedHistoryObjectTests.test_terminal_projection_requires_verified_close_ready_base",
+      "SharedHistoryObjectTests.test_real_legacy_writer_dual_form_fails_closed",
+      "SharedHistoryObjectTests.test_raw_orphans_and_interrupted_temporaries_are_all_charged",
+      "SharedHistoryObjectTests.test_recipe_permissions_and_symlink_are_rejected",
+      "SharedHistoryObjectTests.test_materializer_actual_objects_binding_and_original_plan_type",
+      "SharedHistoryObjectTests.test_local_recipe_size_and_exact_reuse_at_capacity",
+      "NativeSharedHistoryTests.test_actual_raw_and_shared_owners_match_events_states_and_672_bytes",
+      "NativeSharedHistoryTests.test_reserved_cancel_close_at_full_quota_adds_no_object_bytes",
+      "NativeSharedHistoryTests.test_existing_raw_nonempty_owner_upgrades_without_rewriting_old_objects",
+      "NativeSharedHistoryTests.test_native_cold_reopen_retains_exposure_and_rejects_old_external_pin",
+      "NativeSharedHistoryTests.test_future_materialization_failure_keeps_old_head_and_exact_retry",
+      "NativeSharedHistoryTests.test_lost_ack_and_failed_readback_replay_only_original_commit",
+      "NativeSharedHistoryTests.test_two_actual_cas_writers_keep_one_winner_and_orphan_loser",
+      "NativeSharedHistoryTests.test_process_exit_before_and_after_cas_preserves_exact_retry",
+      "NativeSharedHistoryTests.test_process_exit_after_link_keeps_charged_temporary_and_native_head",
+      "NativeSharedHistoryTests.test_missing_reserved_dependency_cannot_reset_or_repair_admitted_owner"
+    ],
+    "count": 19,
+    "executed": 0,
+    "native_executed": false
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "schema": "chain-history-v4-independent-static-text-check-v1",
+  "v2_to_v3_hunks": [
+    {
+      "path": "qualification/trajectory-useful-learning/checkpoint_history_objects.py",
+      "hunks": 1
+    },
+    {
+      "path": "qualification/trajectory-useful-learning/test_checkpoint_shared_history.py",
+      "hunks": 4
+    }
+  ],
+  "v3_to_v4_hunks": [
+    {
+      "path": "qualification/trajectory-useful-learning/checkpoint_history_objects.py",
+      "hunks": 2
+    },
+    {
+      "path": "qualification/trajectory-useful-learning/checkpoint_owner.py",
+      "hunks": 1
+    },
+    {
+      "path": "qualification/trajectory-useful-learning/test_checkpoint_shared_history.py",
+      "hunks": 1
+    }
+  ],
+  "all_final_text_matches": true,
+  "codec_unchanged": true,
+  "original_owner_changes_only_optional_materializer_and_batch_preflight": true,
+  "selected_candidate_dependencies_match_fixed_originals": true,
+  "test_definitions": [
+    {
+      "name": "SharedHistoryObjectTests.test_original_logical_bytes_and_independent_returned_containers",
+      "line": 110,
+      "executed": false
+    },
+    {
+      "name": "SharedHistoryObjectTests.test_closed_recipe_bindings_and_self_reference_refuse_without_repair",
+      "line": 129,
+      "executed": false
+    },
+    {
+      "name": "SharedHistoryObjectTests.test_missing_ancestor_is_not_absent_leaf_and_put_does_not_heal_it",
+      "line": 155,
+      "executed": false
+    },
+    {
+      "name": "SharedHistoryObjectTests.test_terminal_projection_requires_verified_close_ready_base",
+      "line": 176,
+      "executed": false
+    },
+    {
+      "name": "SharedHistoryObjectTests.test_real_legacy_writer_dual_form_fails_closed",
+      "line": 199,
+      "executed": false
+    },
+    {
+      "name": "SharedHistoryObjectTests.test_raw_orphans_and_interrupted_temporaries_are_all_charged",
+      "line": 215,
+      "executed": false
+    },
+    {
+      "name": "SharedHistoryObjectTests.test_recipe_permissions_and_symlink_are_rejected",
+      "line": 232,
+      "executed": false
+    },
+    {
+      "name": "SharedHistoryObjectTests.test_materializer_actual_objects_binding_and_original_plan_type",
+      "line": 253,
+      "executed": false
+    },
+    {
+      "name": "SharedHistoryObjectTests.test_local_recipe_size_and_exact_reuse_at_capacity",
+      "line": 265,
+      "executed": false
+    },
+    {
+      "name": "SharedHistoryObjectTests.test_new_raw_delta_and_view_reserve_two_directory_entries",
+      "line": 296,
+      "executed": false
+    },
+    {
+      "name": "NativeSharedHistoryTests.test_actual_raw_and_shared_owners_match_events_states_and_672_bytes",
+      "line": 371,
+      "executed": false
+    },
+    {
+      "name": "NativeSharedHistoryTests.test_reserved_cancel_close_at_full_quota_adds_no_object_bytes",
+      "line": 415,
+      "executed": false
+    },
+    {
+      "name": "NativeSharedHistoryTests.test_existing_raw_nonempty_owner_upgrades_without_rewriting_old_objects",
+      "line": 436,
+      "executed": false
+    },
+    {
+      "name": "NativeSharedHistoryTests.test_native_cold_reopen_retains_exposure_and_rejects_old_external_pin",
+      "line": 464,
+      "executed": false
+    },
+    {
+      "name": "NativeSharedHistoryTests.test_future_materialization_failure_keeps_old_head_and_exact_retry",
+      "line": 500,
+      "executed": false
+    },
+    {
+      "name": "NativeSharedHistoryTests.test_lost_ack_and_failed_readback_replay_only_original_commit",
+      "line": 535,
+      "executed": false
+    },
+    {
+      "name": "NativeSharedHistoryTests.test_two_actual_cas_writers_keep_one_winner_and_orphan_loser",
+      "line": 569,
+      "executed": false
+    },
+    {
+      "name": "NativeSharedHistoryTests.test_process_exit_before_and_after_cas_preserves_exact_retry",
+      "line": 608,
+      "executed": false
+    },
+    {
+      "name": "NativeSharedHistoryTests.test_process_exit_after_link_keeps_charged_temporary_and_native_head",
+      "line": 653,
+      "executed": false
+    },
+    {
+      "name": "NativeSharedHistoryTests.test_missing_reserved_dependency_cannot_reset_or_repair_admitted_owner",
+      "line": 717,
+      "executed": false
+    },
+    {
+      "name": "NativeSharedHistoryTests.test_missing_primary_base_of_future_close_rejects_before_any_plan_write",
+      "line": 738,
+      "executed": false
+    }
+  ],
+  "defined_local": 10,
+  "defined_native": 11,
+  "executed": 0,
+  "app_modules_imported": 0,
+  "application_or_native_execution": 0,
+  "simulations": 0
+}

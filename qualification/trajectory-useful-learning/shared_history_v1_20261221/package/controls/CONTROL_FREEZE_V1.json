@@ -1,0 +1,26 @@
+{
+  "executed": false,
+  "files": [
+    {
+      "bytes": 15298,
+      "path": "run_native_gate_v1.py",
+      "sha256": "592b74ac15c43cee127a0228011b1cfb88f0a144567b18e6d089729fee632ee4"
+    },
+    {
+      "bytes": 2109,
+      "path": "EXECUTION_PLAN_V1.json",
+      "sha256": "134bdf46e41e2f616f7368f65a3558a4a8347e6b30d8e019f2d3dc82e3568fde"
+    },
+    {
+      "bytes": 14724,
+      "path": "EXECUTION_SOURCE_MANIFEST.json",
+      "sha256": "cd6f689cfe81d17cdf835bfb626f27798108d81472b45867a4084991f40f2de7"
+    },
+    {
+      "bytes": 8828,
+      "path": "AST_TEST_ROSTER_V1.json",
+      "sha256": "539dc7135a30f57aabbdcb558fd646d6de18b00b670ae4b56e584600e5067c5e"
+    }
+  ],
+  "schema": "chain-history-once-gate-control-v1"
+}

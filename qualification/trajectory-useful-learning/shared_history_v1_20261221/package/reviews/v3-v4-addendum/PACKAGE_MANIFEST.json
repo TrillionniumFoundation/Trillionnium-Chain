@@ -1,0 +1,88 @@
+{
+  "file_count_including_manifest": 11,
+  "files": [
+    {
+      "bytes": 5977,
+      "git_blob": "2ef44f28a8626adfa836ca1946331bc6fd6cfbfc",
+      "git_mode": "100644",
+      "mode": "0o600",
+      "path": "CHAIN_HISTORY_CORE_V3_V4_INDEPENDENT_ADDENDUM_20261221_ZH.md",
+      "sha256": "7e030eda7573c27f9a29d5a6c53fef8256212f6a52a452149893aa0befd1d3a3"
+    },
+    {
+      "bytes": 4004,
+      "git_blob": "c170551af90738ab6046dd8998503f0c897c2e87",
+      "git_mode": "100644",
+      "mode": "0o600",
+      "path": "SOURCE_PINS.json",
+      "sha256": "c8560e9c4267e617d25e8a058e616fa7eb33a043557e61a3df45a8438593c21c"
+    },
+    {
+      "bytes": 1128,
+      "git_blob": "0858c75115aaf417eb1902d49d55a485d656d356",
+      "git_mode": "100644",
+      "mode": "0o600",
+      "path": "inputs/CORE_V1_TO_V2.patch",
+      "sha256": "2e0c565a38f713e204176d1fc93c6580d859507718649dbd5d5506d2ffb1faaa"
+    },
+    {
+      "bytes": 6467,
+      "git_blob": "c8266869711eb73d499a62ab8eb4d5db0893b59d",
+      "git_mode": "100644",
+      "mode": "0o600",
+      "path": "inputs/CORE_V2_TO_V3.patch",
+      "sha256": "c18420b1770e40328b616e874a3a7317261f49a5091f0af4a03d256f77b43bc8"
+    },
+    {
+      "bytes": 6900,
+      "git_blob": "61340be2105951c1c4d9e03968d56a02ecc5cfea",
+      "git_mode": "100644",
+      "mode": "0o600",
+      "path": "inputs/CORE_V3_TO_V4.patch",
+      "sha256": "9ea83dc7f00091c2e982e484d7bddabf4a3e55f14508afca64ae63adba5a2854"
+    },
+    {
+      "bytes": 3660,
+      "git_blob": "4b573bb08b9145e4ba2fbe486857d0b4085d3799",
+      "git_mode": "100644",
+      "mode": "0o600",
+      "path": "inputs/CORE_V4_MANIFEST.json",
+      "sha256": "49d72f29d4a6f17fe41a8222dc2c9f97e55e4f059ef1e55aa62a76da2a0f6ece"
+    },
+    {
+      "bytes": 4591,
+      "git_blob": "7c52d01fce4c3b9b7fa9302c92805ca58630452f",
+      "git_mode": "100644",
+      "mode": "0o600",
+      "path": "inputs/PRIOR_V1_INDEPENDENT_REVIEW.md",
+      "sha256": "62e3f59ef7d51be54041fdc359cda8967cc3550807e442151499145d2798784b"
+    },
+    {
+      "bytes": 12167,
+      "git_blob": "44c05783384b3127ce2ec7afd7aac00d34198444",
+      "git_mode": "100644",
+      "mode": "0o600",
+      "path": "inputs/checkpoint_history_objects.py",
+      "sha256": "7dd4f4c72089b680ca6eed3b6fd62b9527313d88172246fe6686aa4307ca07e9"
+    },
+    {
+      "bytes": 25675,
+      "git_blob": "fecbe5044ac49899a3914b2292e5879739e99bba",
+      "git_mode": "100644",
+      "mode": "0o600",
+      "path": "inputs/checkpoint_owner.py",
+      "sha256": "367639321c1737f96368574128c794b184faf0bc4828758e9682406affb77667"
+    },
+    {
+      "bytes": 41848,
+      "git_blob": "4161fe81caea7bac32bdbe353959b490de287965",
+      "git_mode": "100644",
+      "mode": "0o600",
+      "path": "inputs/test_checkpoint_shared_history.py",
+      "sha256": "3d37f70179b6262b122286c95132ef80d677d506ea119597fe5489b9c05db2f4"
+    }
+  ],
+  "schema": "chain-history-v3-v4-static-review-package-v1",
+  "self_excluded": true,
+  "status": "STATIC_REVIEW_ONLY_NO_FUNCTIONAL_EXECUTION"
+}

@@ -1,0 +1,495 @@
+{
+  "schema": "trnm.hia.rust-head-qrr1-bridge.v1",
+  "status": "PASS",
+  "harness_sha256": "000d1d9a6a5fccbd6d52677bc4f57b0cc8fdaec4822b303e8e4a970409c5ce27",
+  "python": "3.12.16",
+  "system": "Linux",
+  "machine": "x86_64",
+  "provenance": {
+    "candidate_revision": "f11f84e83efb62e46dd8e1b23fc58fb041af00ec",
+    "source_path": "hia/src/verification/q24_ridge_residual.hepta",
+    "source_sha256": "119ad27b202b264a6ff0cc2c236219e77bed7246e11b3db910f7c3d080837fba",
+    "source_git_blob": "24b06341ac255eba900059876580e3827e7fa537",
+    "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "toolchain_tracked_clean": true,
+    "toolchain_lock_sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+    "compiler_binding_sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "compiler_binding_scope": "original candidate binding; not rerun full compiler qualification",
+    "rust_head_fitter_sha256": "30fbed017c3c83873294988a7373eeb8f33b3cc2060c6adf6d3923d8b3a7e8d5",
+    "rust_source_manifest_sha256": "cbb8af127d59dd7055457ef27634b1b887e4de1124e4232564672d44c526f1d7",
+    "rust_source_manifest": {
+      "codex-rs/hepta-neuron/src/head_ridge.rs": "9699e903f716eb63686ac0f1c2f12bb6911cb2649dc9b8f402bcf922dc015f60",
+      "codex-rs/hepta-neuron/src/head_ridge_tests.rs": "22192ab31b1a8f516590b89dec3a79a572d184b402c91ec521194e5ecec78fc6",
+      "codex-rs/hepta-neuron/src/lib.rs": "02abeb6e342fa86f73fccf75a74ba0b38ce068e5f43b6abf13f59d2e54a1e9f8",
+      "codex-rs/hepta-neuron/examples/head_ridge_fit.rs": "0337351ccd0feb045a472646197b8e66e3a19c564e3eccaa8d2ef216aa413e98",
+      "codex-rs/Cargo.lock": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+      "codex-rs/Cargo.toml": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d"
+    },
+    "rust_source_manifest_scope": "supplied build record; source map alone is not a compiler proof"
+  },
+  "hia_build": {
+    "backend": "pinned-native-selfhost",
+    "compiler_wire_sha256": "07b1ed2e9edc24fdd6d0d6ecf0ce74a0bf1d41611485fb9cc1f1897659b690ee",
+    "core_sha256": "d4555d279bf8d19701d0565616d7fa384fa2e85e0712dce77cfedecc9973a77a",
+    "object_sha256": "99ff51398dad3d48c3c697b0097c50b7b2d291c363e3b4e97d5fc80d181041a7",
+    "artifact_sha256": "a5e9815120abff630c894bd7b543906ab5d86860c48f9b0f8fb4218c5e87d5eb",
+    "artifact_bytes": 21352,
+    "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+    "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+    "python_emitter_used": false,
+    "fallback_used": false
+  },
+  "input_sha256": "5277f21907f4d1bfde8e1ed2370cab7c73e21ab6f622f4774630d4b82aa1bf54",
+  "rust_input": {
+    "cell_id": "synthetic.qrr1.bridge",
+    "generation": 1,
+    "encoder_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+    "feature_schema_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+    "normalization_digest": "3333333333333333333333333333333333333333333333333333333333333333",
+    "target_units_digest": "4444444444444444444444444444444444444444444444444444444444444444",
+    "action_ids": [
+      "action.first",
+      "action.second"
+    ],
+    "feature_width": 3,
+    "prior_weights_q24": [
+      1048576,
+      -1048576,
+      0,
+      0,
+      1048576,
+      -1048576,
+      167772,
+      167772,
+      167772,
+      0,
+      0,
+      0
+    ],
+    "prior_bias_q24": [
+      2097152,
+      -2097152,
+      2097152,
+      2097152
+    ],
+    "abstain_threshold_q24": 8388608,
+    "regularization_q24": 16777216,
+    "shards": [
+      [
+        {
+          "sample_id": "979a40504c73184763fb74f4be9de34e125ac1076cf60c3d336ef1fe3a1c8130",
+          "features_q24": [
+            16777216,
+            0,
+            0
+          ],
+          "targets_q24": [
+            14680064,
+            -8388608
+          ]
+        },
+        {
+          "sample_id": "302185f0caf996cf2fd850e47c45f20c77d4e3d3fcadb16e36f320c82e2c834e",
+          "features_q24": [
+            0,
+            16777216,
+            0
+          ],
+          "targets_q24": [
+            -6291456,
+            0
+          ]
+        },
+        {
+          "sample_id": "0f895aee91950028db455d291f87bfe824d88fbdb95278b985d18087174258d1",
+          "features_q24": [
+            0,
+            0,
+            16777216
+          ],
+          "targets_q24": [
+            6291456,
+            4194304
+          ]
+        },
+        {
+          "sample_id": "3deb0e02578254818615e47eb194ade22f101304d879942a94fa555de29aca8f",
+          "features_q24": [
+            16777216,
+            16777216,
+            16777216
+          ],
+          "targets_q24": [
+            10485760,
+            4194304
+          ]
+        },
+        {
+          "sample_id": "6f73e6bf441ac683f749c9317617237ce29c33f093b7d2a6153a8638c03e5117",
+          "features_q24": [
+            -16777216,
+            16777216,
+            0
+          ],
+          "targets_q24": [
+            -18874368,
+            4194304
+          ]
+        }
+      ],
+      [
+        {
+          "sample_id": "b0da22da1272e5f58d5b438af60cce793cf25022d57ed05cfb3185d5def4b6e0",
+          "features_q24": [
+            8388608,
+            -8388608,
+            16777216
+          ],
+          "targets_q24": [
+            16777216,
+            0
+          ]
+        },
+        {
+          "sample_id": "184fef8e208d187f79a9f3ddc0d81b42b384bdc58dc980e71c1fce3a65a40a4c",
+          "features_q24": [
+            -16777216,
+            -16777216,
+            16777216
+          ],
+          "targets_q24": [
+            2097152,
+            4194304
+          ]
+        },
+        {
+          "sample_id": "3f5275484417d16c563172173b4c51a741d2c0b04c81edfd066994e5948113b8",
+          "features_q24": [
+            4194304,
+            12582912,
+            -8388608
+          ],
+          "targets_q24": [
+            -3145728,
+            -6291456
+          ]
+        },
+        {
+          "sample_id": "27dfcdff21fcba454ed2649b0162c07d59a28d395d604f91e3e3840e826786c7",
+          "features_q24": [
+            12582912,
+            -4194304,
+            4194304
+          ],
+          "targets_q24": [
+            14680064,
+            -6291456
+          ]
+        },
+        {
+          "sample_id": "2e64b9d4c8fbe35e924eb4644428e081dc6e8ade1380a7912e77734926a50118",
+          "features_q24": [
+            -8388608,
+            4194304,
+            -12582912
+          ],
+          "targets_q24": [
+            -9437184,
+            -7340032
+          ]
+        },
+        {
+          "sample_id": "d3333ab60ab48a4592ab7f7e66a01671271ae53ef57c50dea4f9f1fc68690416",
+          "features_q24": [
+            8388608,
+            8388608,
+            0
+          ],
+          "targets_q24": [
+            4194304,
+            -4194304
+          ]
+        },
+        {
+          "sample_id": "601e75d312cb46bf1f928b9d2ee4cf1501d9efb857c43e844b45fc8d408ae2a7",
+          "features_q24": [
+            0,
+            -16777216,
+            -16777216
+          ],
+          "targets_q24": [
+            6291456,
+            -16777216
+          ]
+        }
+      ]
+    ]
+  },
+  "rust_output": {
+    "bias_q24": [
+      2212172,
+      -3796174,
+      2097152,
+      2097152
+    ],
+    "contract_digest": "1ae2cc5cacb077a6a30ffbacd6737908cd4daaed69f609c18748372bc579da44",
+    "exact_normal_residual_q72": [
+      "87960930222080",
+      "457396837154816",
+      "140737488355328",
+      "1125899906842624",
+      "369435906932736",
+      "-527765581332480",
+      "-228698418577408",
+      "844424930131968"
+    ],
+    "head_digest": "cdf0631a54c39b8a4ac562d2a73dbd74ce15de4b1632d9485904a7fea880f2ac",
+    "objective_gap_upper_bound": 1.203898092327906e-13,
+    "profile": "hepta.head-ridge.offline-research.v1",
+    "quantization_output_bound_q24": 14,
+    "quantized_normal_residual": 3.291025933399541e-08,
+    "sample_count": 12,
+    "training_or_publication_permission": false,
+    "weights_q24": [
+      10630658,
+      -7163900,
+      3839247,
+      -3299201,
+      3522510,
+      6765833,
+      167772,
+      167772,
+      167772,
+      0,
+      0,
+      0
+    ]
+  },
+  "arithmetic": {
+    "gram_q48": [
+      [
+        "1512927999819776",
+        "246290604621824",
+        "263882790666240",
+        "422212465065984"
+      ],
+      [
+        "246290604621824",
+        "1741626418397184",
+        "-35184372088832",
+        "492581209243648"
+      ],
+      [
+        "263882790666240",
+        "-35184372088832",
+        "1653665488175104",
+        "562949953421312"
+      ],
+      [
+        "422212465065984",
+        "492581209243648",
+        "562949953421312",
+        "3377699720527872"
+      ]
+    ],
+    "rhs_q48": [
+      [
+        "1130297953353728",
+        "-633318697598976",
+        "699289395265536",
+        "633318697598976"
+      ],
+      [
+        "-290271069732864",
+        "233096465088512",
+        "611328465043456",
+        "-545357767376896"
+      ]
+    ],
+    "normal_residual_q72": [
+      "87960930222080",
+      "457396837154816",
+      "140737488355328",
+      "1125899906842624",
+      "369435906932736",
+      "-527765581332480",
+      "-228698418577408",
+      "844424930131968"
+    ],
+    "maximum_coefficient_error_q24_units": {
+      "numerator": "380118",
+      "denominator": "1047331",
+      "approximate": 0.3629397010114281
+    },
+    "exact_regularized_objective_gap": {
+      "numerator": "101202995",
+      "denominator": "8254329127333745655808",
+      "approximate": 1.2260596038613482e-14
+    },
+    "exact_objective_gap_upper_bound": {
+      "numerator": "8675",
+      "denominator": "72057594037927936",
+      "approximate": 1.203898092327904e-13
+    },
+    "nonzero_kernel_acceptance_does_not_certify_optimality": true,
+    "full_nondiagonal_gram_exercised": true
+  },
+  "case_count": 14,
+  "successful_residual_checks": 13,
+  "incorrect_claim_refusals": 1,
+  "cases": [
+    {
+      "name": "rust-action-0-coordinate-0",
+      "wire_hex": "51525231000000000236a20004b092ff0f953a004cc1210000000000006005000000000000e000000000000000f00000000000000080010000000001000000000000100000000000000000000004040000000000005000000000000000000000",
+      "expected_status": 0,
+      "residual_q72": "87960930222080",
+      "abi_status": 0,
+      "status": 0,
+      "output_hex": "00000000005000000000000000000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "input_scratch_and_guards_unchanged": true
+    },
+    {
+      "name": "rust-action-0-coordinate-1",
+      "wire_hex": "51525231010000000236a20004b092ff0f953a004cc121000000000000e0000000000000003006000000000000e0ffff0000000000c0010000000001000000000000f0ff000000000000000000c0fdff0000000000a001000000000000000000",
+      "expected_status": 0,
+      "residual_q72": "457396837154816",
+      "abi_status": 0,
+      "status": 0,
+      "output_hex": "0000000000a001000000000000000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "input_scratch_and_guards_unchanged": true
+    },
+    {
+      "name": "rust-action-0-coordinate-2",
+      "wire_hex": "51525231020000000236a20004b092ff0f953a004cc121000000000000f000000000000000e0ffff0000000000e0050000000000000002000000000100000000000000000000000000000000007c020000000000008000000000000000000000",
+      "expected_status": 0,
+      "residual_q72": "140737488355328",
+      "abi_status": 0,
+      "status": 0,
+      "output_hex": "00000000008000000000000000000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "input_scratch_and_guards_unchanged": true
+    },
+    {
+      "name": "rust-action-0-coordinate-3",
+      "wire_hex": "51525231030000000236a20004b092ff0f953a004cc1210000000000008001000000000000c0010000000000000002000000000000000c0000000001000000000000200000000000000000000040020000000000000004000000000000000000",
+      "expected_status": 0,
+      "residual_q72": "1125899906842624",
+      "abi_status": 0,
+      "status": 0,
+      "output_hex": "00000000000004000000000000000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "input_scratch_and_guards_unchanged": true
+    },
+    {
+      "name": "rust-action-1-coordinate-0",
+      "wire_hex": "51525231000000007fa8cdffcebf3500093d67003213c6ff00000000006005000000000000e000000000000000f000000000000000800100000000010000000000000000000000000000000000f8feff00000000005001000000000000000000",
+      "expected_status": 0,
+      "residual_q72": "369435906932736",
+      "abi_status": 0,
+      "status": 0,
+      "output_hex": "00000000005001000000000000000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "input_scratch_and_guards_unchanged": true
+    },
+    {
+      "name": "rust-action-1-coordinate-1",
+      "wire_hex": "51525231010000007fa8cdffcebf3500093d67003213c6ff0000000000e0000000000000003006000000000000e0ffff0000000000c00100000000010000000000001000000000000000000000d40000000000000020feffffffffffffffffff",
+      "expected_status": 0,
+      "residual_q72": "-527765581332480",
+      "abi_status": 0,
+      "status": 0,
+      "output_hex": "000000000020feffffffffffffffffffa5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "input_scratch_and_guards_unchanged": true
+    },
+    {
+      "name": "rust-action-1-coordinate-2",
+      "wire_hex": "51525231020000007fa8cdffcebf3500093d67003213c6ff0000000000f000000000000000e0ffff0000000000e00500000000000000020000000001000000000000f0ff0000000000000000002c0200000000000030ffffffffffffffffffff",
+      "expected_status": 0,
+      "residual_q72": "-228698418577408",
+      "abi_status": 0,
+      "status": 0,
+      "output_hex": "000000000030ffffffffffffffffffffa5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "input_scratch_and_guards_unchanged": true
+    },
+    {
+      "name": "rust-action-1-coordinate-3",
+      "wire_hex": "51525231030000007fa8cdffcebf3500093d67003213c6ff00000000008001000000000000c0010000000000000002000000000000000c0000000001000000000000e0ff00000000000000000010feff00000000000003000000000000000000",
+      "expected_status": 0,
+      "residual_q72": "844424930131968",
+      "abi_status": 0,
+      "status": 0,
+      "output_hex": "00000000000003000000000000000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "input_scratch_and_guards_unchanged": true
+    },
+    {
+      "name": "exact-solution-0",
+      "wire_hex": "515252310000000000004000000080ff0000000100000000000000000000010000000000000000000000000000000000000000000000000000000001000000000000400000000000000000000040000000000000000000000000000000000000",
+      "expected_status": 0,
+      "residual_q72": "0",
+      "abi_status": 0,
+      "status": 0,
+      "output_hex": "00000000000000000000000000000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "input_scratch_and_guards_unchanged": true
+    },
+    {
+      "name": "exact-solution-1",
+      "wire_hex": "515252310100000000004000000080ff000000010000000000000000000000000000000000000100000000000000000000000000000000000000000100000000000080ff00000000000000000080ffff00000000000000000000000000000000",
+      "expected_status": 0,
+      "residual_q72": "0",
+      "abi_status": 0,
+      "status": 0,
+      "output_hex": "00000000000000000000000000000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "input_scratch_and_guards_unchanged": true
+    },
+    {
+      "name": "exact-solution-2",
+      "wire_hex": "515252310200000000004000000080ff0000000100000000000000000000000000000000000000000000000000000100000000000000000000000001000000000000000100000000000000000000010000000000000000000000000000000000",
+      "expected_status": 0,
+      "residual_q72": "0",
+      "abi_status": 0,
+      "status": 0,
+      "output_hex": "00000000000000000000000000000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "input_scratch_and_guards_unchanged": true
+    },
+    {
+      "name": "exact-solution-3",
+      "wire_hex": "515252310300000000004000000080ff0000000100000000000000000000000000000000000000000000000000000000000000000000010000000001000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected_status": 0,
+      "residual_q72": "0",
+      "abi_status": 0,
+      "status": 0,
+      "output_hex": "00000000000000000000000000000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "input_scratch_and_guards_unchanged": true
+    },
+    {
+      "name": "truthful-large-nonzero-residual",
+      "wire_hex": "515252310000000000000001000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000002000000000000",
+      "expected_status": 0,
+      "residual_q72": "9444732965739290427392",
+      "abi_status": 0,
+      "status": 0,
+      "output_hex": "00000000000000000002000000000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "input_scratch_and_guards_unchanged": true
+    },
+    {
+      "name": "incorrect-zero-residual-declaration",
+      "wire_hex": "515252310000000000000001000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected_status": 103,
+      "residual_q72": "9444732965739290427392",
+      "abi_status": 0,
+      "status": 103,
+      "output_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "input_scratch_and_guards_unchanged": true
+    }
+  ],
+  "claims": {
+    "synthetic_inputs_only": true,
+    "actual_rust_fitter_executed": true,
+    "actual_hia_native_code_executed": true,
+    "q48_moments_preserved_exactly": true,
+    "q72_outputs_match_rust_and_python": true,
+    "only_three_features_plus_bias": true,
+    "full_head_dimension_coverage": false,
+    "training_speed_advantage_established": false,
+    "model_quality_established": false,
+    "production_or_consensus_admission": false
+  }
+}

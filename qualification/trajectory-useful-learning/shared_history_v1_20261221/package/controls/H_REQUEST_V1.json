@@ -1,0 +1,18 @@
+{
+  "args": [
+    "-B",
+    "/tmp/hepta-chain-shared-history-native-d01ae8c518bc-v1/control/run_native_gate_v1.py"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/tmp/hepta-chain-shared-history-native-d01ae8c518bc-v1/source/qualification/trajectory-useful-learning",
+  "env": {
+    "HEPTA_CHAIN_CONTROL_FREEZE_SHA": "a0bebfd27e2f9374eb8cfb1fb7e3ececd45ac5f0f79c01bab86248a242c986f7",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "executable": "/usr/bin/python3",
+  "host": "desktop",
+  "idempotency_key": "chain-history-native-90-gate-d01ae8c518bc-v1",
+  "memory_max_bytes": 536870912,
+  "nice": 15,
+  "timeout_seconds": 390
+}

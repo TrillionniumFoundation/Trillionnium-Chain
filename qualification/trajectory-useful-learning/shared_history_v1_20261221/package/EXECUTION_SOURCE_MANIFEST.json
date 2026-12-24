@@ -1,0 +1,381 @@
+{
+  "actual_preparation_head": "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f",
+  "bytes": 1520827,
+  "comparison_commit": "961a67c380841b82f90af3824a0f7a157fae578f",
+  "file_count": 53,
+  "files": [
+    {
+      "bytes": 1416,
+      "git_blob": "daadb4de994624fd8ee740547a81c07034698955",
+      "mode": "0o644",
+      "path": "AGENTS.md",
+      "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
+    },
+    {
+      "bytes": 2002,
+      "git_blob": "bc783d4a37cfce22527c6e4f6c6ac9e3df461235",
+      "mode": "0o644",
+      "path": "PROJECT_BOUNDARY.json",
+      "sha256": "3ba7894e49ab212718bcf4876affc0db931fa33a0d38d8ba0529c6b164a26ae9"
+    },
+    {
+      "bytes": 19,
+      "git_blob": "ab1dfb68b8bd3859f43feb9a1899c23e8d7985f4",
+      "mode": "0o644",
+      "path": "PROJECT_ID",
+      "sha256": "67555b51a147a066d333e4290feac768b851affb9ba970973f1555061b8fc9c9"
+    },
+    {
+      "bytes": 30218,
+      "git_blob": "94b92f2a4877036ea3929a83f90ba3bbe8ca2ae3",
+      "mode": "0o644",
+      "path": "config/portability-inventory-v1.json",
+      "sha256": "e766e17c0b85a79066f09ba609beca4439e91bc66b3039fa7b10f3b00fa0b390"
+    },
+    {
+      "bytes": 1181091,
+      "git_blob": "e9d0c6c1012a2ace598ab3276babb3720b3a11ab",
+      "mode": "0o644",
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "sha256": "b379f2fddb86f45a40ec6fba1eadac46c5f108480d5d455a470b8c62797cc88d"
+    },
+    {
+      "bytes": 6315,
+      "git_blob": "0aad5268b9e0036b4bbd8dec47548c5785a8fa13",
+      "mode": "0o600",
+      "path": "qualification/trajectory-useful-learning/CHECKPOINT_COMPLETION.md",
+      "sha256": "c1a543e16b5dfe0673ab4dbce840c67e73f7677b9cf6cd896cbdaaf36a8657ba"
+    },
+    {
+      "bytes": 17397,
+      "git_blob": "16fb2b23fefc4940001407150b49f453cb00a979",
+      "mode": "0o600",
+      "path": "qualification/trajectory-useful-learning/DURABLE_OWNER.md",
+      "sha256": "8ae2c0984db495b09be68101bed581d4a6c9bbc77dc40a868db9fcdbd4cb2697"
+    },
+    {
+      "bytes": 6826,
+      "git_blob": "da8eab72e2cec6eb7b8b67664fa1ef0951b5b87f",
+      "mode": "0o600",
+      "path": "qualification/trajectory-useful-learning/EXPOSURE_HISTORY_V2.md",
+      "sha256": "cae7a6e52684b715a8d43271a8d15ab0f751a4d11fc71b1d88fb0d9cf3d4daac"
+    },
+    {
+      "bytes": 2648,
+      "git_blob": "5a6547cc4c0356e85a46d1b2689bc98b1f03e323",
+      "mode": "0o600",
+      "path": "qualification/trajectory-useful-learning/check_hepta_g4_trial_native_wire.py",
+      "sha256": "739869e51a6bf549f9b2c90dd1dc76b308b61dc4cde938c0e3b89f08373312b7"
+    },
+    {
+      "bytes": 22125,
+      "git_blob": "68c752a1ecfc815875585abfe6c9024f74ad6cb2",
+      "mode": "0o600",
+      "path": "qualification/trajectory-useful-learning/checkpoint_history_codec.py",
+      "sha256": "658027632ac0df987072fc3d39b1c906fdbd1c8327be117b62ad2e56b0d46c67"
+    },
+    {
+      "bytes": 12167,
+      "git_blob": "44c05783384b3127ce2ec7afd7aac00d34198444",
+      "mode": "0o600",
+      "path": "qualification/trajectory-useful-learning/checkpoint_history_objects.py",
+      "sha256": "7dd4f4c72089b680ca6eed3b6fd62b9527313d88172246fe6686aa4307ca07e9"
+    },
+    {
+      "bytes": 25675,
+      "git_blob": "fecbe5044ac49899a3914b2292e5879739e99bba",
+      "mode": "0o644",
+      "path": "qualification/trajectory-useful-learning/checkpoint_owner.py",
+      "sha256": "367639321c1737f96368574128c794b184faf0bc4828758e9682406affb77667"
+    },
+    {
+      "bytes": 13471,
+      "git_blob": "3a57510fff22a09b2a0b2af02e2155ad529255a6",
+      "mode": "0o644",
+      "path": "qualification/trajectory-useful-learning/checkpoint_transport.py",
+      "sha256": "2466f8da4590e61b32ea077f023f9bc443e06cec3f161776fcd667e31664f743"
+    },
+    {
+      "bytes": 13471,
+      "git_blob": "d5ebfb90bfab70ac8a34a4003d585f0f1f0b1337",
+      "mode": "0o600",
+      "path": "qualification/trajectory-useful-learning/durable_owner_evidence/run_002/checkpoint_transport.py.source",
+      "sha256": "54f79e2cf54d424b914dacc81fc08dcd02dc0235930a3fb24ee1d14701bdeb02"
+    },
+    {
+      "bytes": 10633,
+      "git_blob": "fe86c9f91d6e444c69b3707b55787c7be0a745a9",
+      "mode": "0o600",
+      "path": "qualification/trajectory-useful-learning/hepta_g4_trial_bridge.py",
+      "sha256": "339261a6b922a51edce7848a2abfebe6be36bd9fb3a4d3393605c9c6c767ca8b"
+    },
+    {
+      "bytes": 7487,
+      "git_blob": "1b7f3ec9389537053573391cef184cbdf596ca9b",
+      "mode": "0o600",
+      "path": "qualification/trajectory-useful-learning/hepta_g4_trial_record.py",
+      "sha256": "70d7eb3d713b201c750be171c59ec470b0dc496b739c6acef2cc02824727289b"
+    },
+    {
+      "bytes": 18979,
+      "git_blob": "42fd68f29f370147027d48d85910528ab5f2505b",
+      "mode": "0o600",
+      "path": "qualification/trajectory-useful-learning/test_checkpoint_completion.py",
+      "sha256": "2e63129792783a9e76cfe05bb7ce9095c490577261a910ce4e0b4792bf56083d"
+    },
+    {
+      "bytes": 25223,
+      "git_blob": "6c751480b0a61a2806da9a196f4b36cc093c66a0",
+      "mode": "0o644",
+      "path": "qualification/trajectory-useful-learning/test_checkpoint_owner.py",
+      "sha256": "12e2b915520c0f557e5f616521e615a85f84af2873b52fae15064c5b68e496d5"
+    },
+    {
+      "bytes": 41848,
+      "git_blob": "4161fe81caea7bac32bdbe353959b490de287965",
+      "mode": "0o600",
+      "path": "qualification/trajectory-useful-learning/test_checkpoint_shared_history.py",
+      "sha256": "3d37f70179b6262b122286c95132ef80d677d506ea119597fe5489b9c05db2f4"
+    },
+    {
+      "bytes": 5787,
+      "git_blob": "cb1e824ddd46f52ce59da44b2483458a6a5b6a9c",
+      "mode": "0o644",
+      "path": "qualification/trajectory-useful-learning/test_checkpoint_transport.py",
+      "sha256": "940608a9e2f076c3f333586031c2381c0c92edcbfc9784655f43c3549c119f78"
+    },
+    {
+      "bytes": 15546,
+      "git_blob": "1903899580775dc1ecdb083c54d2eedb64494dc9",
+      "mode": "0o600",
+      "path": "qualification/trajectory-useful-learning/test_hepta_g4_trial_bridge.py",
+      "sha256": "c0cf18766ae4eb742dbc2e9ee33e19430963938f2f8988d21bd63c92304fea38"
+    },
+    {
+      "bytes": 4848,
+      "git_blob": "bbac6401f4e56032c874dc6f3eb9df424ba23517",
+      "mode": "0o600",
+      "path": "qualification/trajectory-useful-learning/test_hepta_g4_trial_native_owner.py",
+      "sha256": "4dab659774ea360703b6a81ea8e503bd83092ef12964637ec82a16ce113e07f1"
+    },
+    {
+      "bytes": 17000,
+      "git_blob": "a2b4ca5f985bead53fcdc92d8ad817275043d9b2",
+      "mode": "0o644",
+      "path": "qualification/trajectory-useful-learning/test_useful_learning_gate.py",
+      "sha256": "97d1af3f65aadd198a1a43f155e5d14b3cb5f5205c9fe54798c464e5fb81219b"
+    },
+    {
+      "bytes": 14861,
+      "git_blob": "874493d788e764ee424b13b06ae39f28b0d3598a",
+      "mode": "0o644",
+      "path": "qualification/trajectory-useful-learning/useful_learning_gate.py",
+      "sha256": "a5392ac05ab1fc64670fa8b9b017953b6bd7a5979af8c3ea14a567720851430f"
+    },
+    {
+      "bytes": 4485,
+      "git_blob": "3dbc60fd89e2e6417e04648fb433fbbcfaabf878",
+      "mode": "0o644",
+      "path": "scripts/ci/project_boundary.py",
+      "sha256": "5845b10022c1ce625e864c38a9c69ba1982a1d1efad1dc934cc06f3d8dafda47"
+    },
+    {
+      "bytes": 242,
+      "git_blob": "cfd4f58405ca7620ad267f6aa42b240be038797c",
+      "mode": "0o755",
+      "path": "scripts/project-preflight.sh",
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+    },
+    {
+      "bytes": 2204,
+      "git_blob": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+      "mode": "0o644",
+      "path": "trillionnium/Cargo.toml",
+      "sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b"
+    },
+    {
+      "bytes": 273,
+      "git_blob": "0252a6a570ac9ac64745697706d994a255602a5a",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-audit-events/Cargo.toml",
+      "sha256": "3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81"
+    },
+    {
+      "bytes": 341,
+      "git_blob": "70d56f08c4892ec14c7e16b10e534b53224689fd",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-bench/Cargo.toml",
+      "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3"
+    },
+    {
+      "bytes": 1076,
+      "git_blob": "55f5d41a3c6dcb329f7136b1e665ffe5d8f6d9b3",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-checkpoint-store/Cargo.toml",
+      "sha256": "be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c"
+    },
+    {
+      "bytes": 331,
+      "git_blob": "957d104fd3bab32bfdd69c9dd54a67d025eea8bd",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-checkpoint-types/Cargo.toml",
+      "sha256": "fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15"
+    },
+    {
+      "bytes": 333,
+      "git_blob": "4b41ec5aa5901ba9fb330e0e6990af5e5fbafa47",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-control-plane/Cargo.toml",
+      "sha256": "680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf"
+    },
+    {
+      "bytes": 1016,
+      "git_blob": "433712fbe135626c520b88e55c58e62198d50d07",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+      "sha256": "5ab0c24b08430a326f58c9ce3aa4a85eef538c4b11b2cb08287e5201b41892de"
+    },
+    {
+      "bytes": 1261,
+      "git_blob": "c8587cf09dc20b7b5b463bbbcade44957d707415",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-data-availability/Cargo.toml",
+      "sha256": "885c85345ad8cd5454c3f801945661f10a8e5ca861fa37a0280fdb1729bd6cf9"
+    },
+    {
+      "bytes": 347,
+      "git_blob": "6ff7598967a829c71b634264947e3871cd99c1bd",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-escrow-vault/Cargo.toml",
+      "sha256": "d7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e"
+    },
+    {
+      "bytes": 184,
+      "git_blob": "6ed0a58b6557204f2384bba131305d3634ef347e",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-executor/Cargo.toml",
+      "sha256": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3"
+    },
+    {
+      "bytes": 351,
+      "git_blob": "c2196efdc03ccc339c50c98017e3925d2ef3bf98",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-governance-guard/Cargo.toml",
+      "sha256": "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf"
+    },
+    {
+      "bytes": 157,
+      "git_blob": "eabcba52f3bb0f8ea8797ca096ba4dc419f175e8",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-mempool/Cargo.toml",
+      "sha256": "a10979af23378c55c2709057f28e1e52c72f76b5092a4d037e33b37444e0d624"
+    },
+    {
+      "bytes": 998,
+      "git_blob": "303c9cf5670099d7b544a4aa1a9507f9545f87ca",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-mvcc-fee/Cargo.toml",
+      "sha256": "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b"
+    },
+    {
+      "bytes": 251,
+      "git_blob": "7c04204d59971846729f5dd6133e1fee708cb251",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-oracle/Cargo.toml",
+      "sha256": "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004"
+    },
+    {
+      "bytes": 2011,
+      "git_blob": "73687c9dbc823eb90062efb8b21d5c878bb97f7c",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-peer-lease/Cargo.toml",
+      "sha256": "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f"
+    },
+    {
+      "bytes": 2357,
+      "git_blob": "140b9af87ebf85d3e05e525c638dc9c65b965a5e",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "sha256": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012"
+    },
+    {
+      "bytes": 684,
+      "git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-protocol/Cargo.toml",
+      "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+    },
+    {
+      "bytes": 673,
+      "git_blob": "3bb6a071982b4c21be5a8a4481d0e46276f42a57",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-release-bundle/Cargo.toml",
+      "sha256": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e"
+    },
+    {
+      "bytes": 442,
+      "git_blob": "0cc1c71d4fee1bb88f5db32cf09ae9599109b2a9",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-research-protocol/Cargo.toml",
+      "sha256": "141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b"
+    },
+    {
+      "bytes": 630,
+      "git_blob": "3f86a1e1217381b6fd849c422c078eb5fe36476d",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-service-settlement/Cargo.toml",
+      "sha256": "d03746a3a0e9f5449b3f5641276221bde996b0f93d3160ad72f975879900649e"
+    },
+    {
+      "bytes": 594,
+      "git_blob": "8f61cb972d60e67d8b83db6e9111998f372b5c95",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml",
+      "sha256": "30a55f3a808da3eef0a0f3d73083955edf39fedcb06ebe8ccbc3d483d73cc986"
+    },
+    {
+      "bytes": 408,
+      "git_blob": "4a30501a73aa419fd16e130f8b0c69e990fd631c",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-state-import/Cargo.toml",
+      "sha256": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04"
+    },
+    {
+      "bytes": 563,
+      "git_blob": "27b44911eaefd67ab18a8185b4237a6dd6e9325f",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-task-kernel/Cargo.toml",
+      "sha256": "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738"
+    },
+    {
+      "bytes": 395,
+      "git_blob": "d87b9de3738ddfce79506a82fc0bba42e960be8c",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-transport/Cargo.toml",
+      "sha256": "720d1ac4ca279d52da65eb63ecbbea94d9b880f2befc1d873ab2a9b654a71ed7"
+    },
+    {
+      "bytes": 254,
+      "git_blob": "8372bda8d58e768b97503047a6412bc989872784",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-types/Cargo.toml",
+      "sha256": "a1575bd0372e63bdc5f733a8754ec2ec03caf288d43a74f7383e7953c9657538"
+    },
+    {
+      "bytes": 336,
+      "git_blob": "40c52b49b2bb599e5e4d3fc77281b98b8f0ea24b",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-verification-profiles/Cargo.toml",
+      "sha256": "a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155"
+    },
+    {
+      "bytes": 577,
+      "git_blob": "c76b97daaafc824a4c1339e1ebf771bf2123656a",
+      "mode": "0o644",
+      "path": "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+      "sha256": "e1b14fd7b321e47f46e61ce1ac229a62720370b1b022d8017a1f16d88629105f"
+    }
+  ],
+  "full961a_checkout": false,
+  "schema": "chain-history-selected-execution-source-v1"
+}

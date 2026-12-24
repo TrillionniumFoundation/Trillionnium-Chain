@@ -1,0 +1,143 @@
+{
+  "schema": "chain-history-v4-independent-review-observations-v1",
+  "scope": "Read-only code review, text patch reconstruction, byte identity and document packaging only.",
+  "application_modules_imported": 0,
+  "application_tests_executed": 0,
+  "native_executions": 0,
+  "mathematical_or_model_experiments": 0,
+  "events": [
+    {
+      "kind": "metadata_locator_failure",
+      "host": "main",
+      "executable": "/usr/bin/env",
+      "args": [
+        "rg",
+        "--files",
+        "/private/tmp/hepta-chain-history-design-d01ae8c518bc-v1/source"
+      ],
+      "authority": {
+        "at_unix_ms": 1797966474719,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 127,
+        "job_id": "1a29f272b6b-d253-c39c",
+        "launch_nonce": "910cca02eaaba7df16109771aa6d960f",
+        "log_bytes": {
+          "stderr": {
+            "seen": 35,
+            "stored": 35
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "streams": {
+        "audit_recorded": true,
+        "job_id": "1a29f272b6b-d253-c39c",
+        "stderr": {
+          "bytes_hex": "656e763a2072673a204e6f20737563682066696c65206f72206469726563746f72790a",
+          "eof": true,
+          "next_offset": 35,
+          "offset": 0,
+          "size": 35,
+          "text": "env: rg: No such file or directory\n"
+        },
+        "stdout": {
+          "bytes_hex": "",
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        }
+      },
+      "recovery": "Read explicit dependency paths provided by the source author; no application fallback run."
+    },
+    {
+      "kind": "static_text_and_byte_check",
+      "host": "main",
+      "authority": {
+        "at_unix_ms": 1797967894010,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a29f3cd4cd-d253-c5a7",
+        "launch_nonce": "f3421be27ab373d02d0c4d48f62f1f62",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 631,
+            "stored": 631
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "streams": {
+        "audit_recorded": true,
+        "job_id": "1a29f3cd4cd-d253-c5a7",
+        "stderr": {
+          "bytes_hex": "",
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        },
+        "stdout": {
+          "bytes_hex": "7b0a202022726f6f74223a20222f707269766174652f746d702f68657074612d636861696e2d7368617265642d686973746f72792d696e646570656e64656e742d7265766965772d6430316165386335313862632d7631222c0a202022636865636b73223a202250415353222c0a20202266696c6573223a205b0a202020207b0a2020202020202270617468223a20222f707269766174652f746d702f68657074612d636861696e2d7368617265642d686973746f72792d696e646570656e64656e742d7265766965772d6430316165386335313862632d76312f5354415449435f544558545f434845434b2e6a736f6e222c0a202020202020226279746573223a20343437382c0a20202020202022736861323536223a202239386431633337363836333735656362313562626534346239616130386539646234383366383734663432313365663564373564336236656236656166623831220a202020207d2c0a202020207b0a2020202020202270617468223a20222f707269766174652f746d702f68657074612d636861696e2d7368617265642d686973746f72792d696e646570656e64656e742d7265766965772d6430316165386335313862632d76312f534f555243455f4d41502e6a736f6e222c0a202020202020226279746573223a20353338352c0a20202020202022736861323536223a202236346166366139653265336531356236373361653639626238306532323232356166356137366135323664383761313261366133666464366561663864626663220a202020207d0a20205d2c0a2020226e6f5f6170706c69636174696f6e5f6f725f6e61746976655f657865637574696f6e223a20747275650a7d0a",
+          "eof": true,
+          "next_offset": 631,
+          "offset": 0,
+          "size": 631,
+          "text": "{\n  \"root\": \"/private/tmp/hepta-chain-shared-history-independent-review-d01ae8c518bc-v1\",\n  \"checks\": \"PASS\",\n  \"files\": [\n    {\n      \"path\": \"/private/tmp/hepta-chain-shared-history-independent-review-d01ae8c518bc-v1/STATIC_TEXT_CHECK.json\",\n      \"bytes\": 4478,\n      \"sha256\": \"98d1c37686375ecb15bbe44b9aa08e9db483f874f4213ef5d75d3b6eb6eafb81\"\n    },\n    {\n      \"path\": \"/private/tmp/hepta-chain-shared-history-independent-review-d01ae8c518bc-v1/SOURCE_MAP.json\",\n      \"bytes\": 5385,\n      \"sha256\": \"64af6a9e2e3e15b673ae69bb80e22225af5a76a526d87a12a6a3fdd6eaf8dbfc\"\n    }\n  ],\n  \"no_application_or_native_execution\": true\n}\n"
+        }
+      },
+      "application_modules_imported": 0
+    }
+  ],
+  "functional_gate_status": "Not executed by this review. 21 new definitions and 69 original definitions form a planned roster, not a PASS result.",
+  "candidate_mutated": false,
+  "publisher_or_git_refs_mutated": false
+}

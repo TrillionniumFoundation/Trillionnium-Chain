@@ -1,0 +1,96 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "branch",
+        "--show-current"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "feature/chain-terminal-admission-d01ae8c518bc\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "cwd": "/private/tmp/hepta-chain-shared-history-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/private/tmp/hepta-chain-shared-history-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "branch",
+        "--show-current"
+      ],
+      "cwd": "/private/tmp/hepta-chain-shared-history-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "feature/chain-terminal-admission-d01ae8c518bc\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:PROJECT_BOUNDARY.json"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "bc783d4a37cfce22527c6e4f6c6ac9e3df461235\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:PROJECT_ID"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "ab1dfb68b8bd3859f43feb9a1899c23e8d7985f4\n"
+    }
+  ],
+  "error": "FileNotFoundError(2, 'No such file or directory')",
+  "wall_seconds": 0.07377279101638123
+}

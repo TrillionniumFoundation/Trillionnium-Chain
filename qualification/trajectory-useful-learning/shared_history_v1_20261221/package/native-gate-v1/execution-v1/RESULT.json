@@ -1,0 +1,69 @@
+{
+  "admission": {
+    "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a29f45d56a-d253-c683.service",
+    "cpu": 1,
+    "cpu_max": [
+      "100000",
+      "100000"
+    ],
+    "disk_free": 270386757632,
+    "mem_available": 53652799488,
+    "memory_events_start": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "memory_max": 536870912,
+    "nice": 15
+  },
+  "binary_unchanged": true,
+  "cgroup_cpu_seconds_since_admission": 31.657369,
+  "cgroup_memory_peak_bytes": 53653504,
+  "child_exit_code": 0,
+  "child_pid": 1040144,
+  "child_usage": {
+    "maxrss_kib": 31560,
+    "system_seconds": 1.5889229999999999,
+    "user_seconds": 29.796119
+  },
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_useful_learning_gate",
+    "test_checkpoint_transport",
+    "test_checkpoint_owner",
+    "test_hepta_g4_trial_bridge",
+    "test_hepta_g4_trial_native_owner",
+    "test_checkpoint_completion",
+    "test_checkpoint_shared_history"
+  ],
+  "cost_sampling_phase": "after child/source/case checks, before final RESULT/manifest fsync; H authority includes finalization",
+  "errors": [],
+  "external_acceptance": "Also requires authoritative H exit 0, not cancelled/timed_out, and exact output manifest.",
+  "functional_started": true,
+  "logs": [
+    {
+      "bytes": 0,
+      "path": "stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 17066,
+      "path": "stderr.log",
+      "sha256": "2c13e63020cf64a61a85286735ed49dedf7aef15c261d65b3c1efbffe4ac47c7"
+    }
+  ],
+  "memory_events_end": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+  "qualification_pass": true,
+  "received_signal": null,
+  "runner_finished": true,
+  "schema": "chain-history-native-gate-result-v1",
+  "source_unchanged": true,
+  "stop_reason": null,
+  "test_counts": {
+    "expected": 90,
+    "observed": 90,
+    "passed": 90,
+    "skipped": 0
+  },
+  "wall_seconds": 46.205691528040916
+}

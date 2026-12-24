@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "bytes": 4591,
+      "path": "CHAIN_HISTORY_CORE_INDEPENDENT_REVIEW_20261221_ZH.md",
+      "sha256": "62e3f59ef7d51be54041fdc359cda8967cc3550807e442151499145d2798784b"
+    },
+    {
+      "bytes": 22125,
+      "path": "sources/checkpoint_history_codec.py",
+      "sha256": "658027632ac0df987072fc3d39b1c906fdbd1c8327be117b62ad2e56b0d46c67"
+    },
+    {
+      "bytes": 11103,
+      "path": "sources/checkpoint_history_objects.py",
+      "sha256": "ba26099e04118aff4eb4a823ed9d4fce716f7f7620ee2b520604e8151e81cec6"
+    },
+    {
+      "bytes": 25391,
+      "path": "sources/checkpoint_owner.py",
+      "sha256": "23b3f1521fa20b1eafe6e5037e2fe331ecf1f2d21d586ad6e320daf74f4af2b1"
+    }
+  ],
+  "functional_test_run": false,
+  "schema": "chain-history-core-independent-static-review-v1"
+}

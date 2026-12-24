@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_useful_learning_gate",
+    "test_checkpoint_transport",
+    "test_checkpoint_owner",
+    "test_hepta_g4_trial_bridge",
+    "test_hepta_g4_trial_native_owner",
+    "test_checkpoint_completion"
+  ],
+  "elapsed_seconds": 21.023335687816143,
+  "exit_code": 0,
+  "log_sha256": {
+    "stderr.log": "4bd329bbb651f043df3a1d2e9d60455a55d501d5132d499ecdc3a55f9e724ce4",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native_binary_unchanged": true,
+  "native_unittest_count": 69,
+  "production_activation": false,
+  "source_unchanged": true
+}
