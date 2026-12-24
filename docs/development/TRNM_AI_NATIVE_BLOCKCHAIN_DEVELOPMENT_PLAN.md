@@ -21435,3 +21435,9 @@ Node ingress 的非法 job context 回归改用实际 job bodies 的有界解析
 ## 2026-12-23 · 完整版本的成员内并行获取
 
 在已有实验性命令上，显式提供 `--member-profile cell-bep52-release-parallel-data-v1`、`--max-peers` 与 `--request-window` 可让同一成员从多处获取。未指定时沿用顺序路径。成员顺序、版本身份、原始总预算、完整回读和各权限边界保持不变。并行会增加连接成本，是否适用应按供应端延迟与剩余预算分别评价。详见 [BEP52 命令与观测字段](specs/pon/CELL_BEP52_PEER_V1.md)。受控回环试验不能证明公网速度、持久采纳或生产资格。
+
+## 2026-12-23 · Cell host V2 的独立恢复输入
+
+[交接命令](../../scripts/run_llm_cell_native_handoff.py)与[启动检查](../../scripts/llm_cell_host_handoff.py)采用本仓库 `685d9d765fd1afa3a7a53f59cbc09c79ab9667ec` 的四个交接及测试文件。显式选择 `--consumer-mode cell-host-v2` 执行时，操作者须分别提供 `--evidence-recovery-frontier-file` 和 `--evidence-recovery-frontier-trust-file` 两个绝对路径。旧调用需要迁移。缺失、重复或相对路径须拒绝，原始模式不接收这两个参数。只读元数据检查不授予进程执行权。
+
+恢复边界与签名者信任由独立操作者提供，禁止从 Cell 清单推导信任。接收端负责验真、权限、恢复、加载与实际使用。传递启动参数不代表 Hepta 主干可接收，也不签发 FinalUse、资金或生产授权。

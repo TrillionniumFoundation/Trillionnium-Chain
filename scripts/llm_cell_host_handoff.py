@@ -15,6 +15,7 @@ import stat
 import subprocess
 import sys
 import time
+from typing import NamedTuple
 
 _formal = Path(__file__).resolve().parents[1] / "formal/pon-nakamoto-v1/cell_dependency_closure.py"
 _spec = importlib.util.spec_from_file_location("owner_cell_dependency_closure", _formal)
@@ -54,6 +55,33 @@ EXECUTABLE_SEALS = 0x0001 | 0x0002 | 0x0004 | 0x0008  # SEAL, SHRINK, GROW, WRIT
 
 class NotConfigured(ValueError):
     pass
+
+
+class OperatorStartup(NamedTuple):
+    """Independent process selectors; the original receiver verifies authority."""
+
+    recovery_frontier: str
+    recovery_trust: str
+
+    @classmethod
+    def from_paths(cls, frontier, trust):
+        if frontier is None or trust is None:
+            raise NotConfigured("cell-host-v2 requires independent --evidence-recovery-frontier-file "
+                                "and --evidence-recovery-frontier-trust-file")
+        paths = []
+        for name, value in (("recovery frontier", frontier), ("recovery signer trust", trust)):
+            try:
+                path = os.fspath(value)
+            except TypeError as error:
+                raise ValueError(name + " must be a nonempty absolute path") from error
+            if type(path) is not str or not path or "\0" in path or not Path(path).is_absolute():
+                raise ValueError(name + " must be a nonempty absolute path")
+            paths.append(path)
+        return cls(*paths)
+
+    def arguments(self):
+        return ("--evidence-recovery-frontier-file", self.recovery_frontier,
+                "--evidence-recovery-frontier-trust-file", self.recovery_trust)
 
 
 def exact(value, fields, label):
@@ -206,9 +234,10 @@ def authentication(value):
 
 
 class Plan:
-    def __init__(self, value, host, executable, execution_profile):
+    def __init__(self, value, host, executable, execution_profile, operator_startup=None):
         self.value, self.host, self.executable = value, host, executable
         self.execution_profile = execution_profile
+        self._operator_startup = operator_startup
         self._auth_arguments, self._auth_snapshots = authentication(value["authentication"])
         self._prepared_auth = None
         self.sidecar = None
@@ -241,6 +270,13 @@ class Plan:
         # Keep the independently measured image FD through the selected profile's exec. The unchanged
         # protected host is re-read against its original pin by the real daemon.
         environment = checked_environment(os.environ)
+        # Metadata preparation is not execution permission. Even direct Plan
+        # callers must supply this independent process-owned pair before exec.
+        if self._operator_startup is None:
+            raise NotConfigured("native execution requires independent operator recovery startup inputs")
+        if type(self._operator_startup) is not OperatorStartup:
+            raise ValueError("operator recovery startup inputs must be separate from the Cell handoff")
+        operator_startup = OperatorStartup.from_paths(*self._operator_startup)
         if self.execution_profile == "protected-installed-elf-v1":
             import llm_cell_installed_executable as installed
             installed.require_subject()
@@ -248,16 +284,23 @@ class Plan:
         os.chdir(self.value["workspace"])
         os.execve(self.executable.fileno(), [self.value["executable"]["path"],
             "--host-format", "cell-v2", "--host-config", self.value["host"]["path"],
-            "--host-config-sha256", self.value["host"]["sha256"]], environment)
+            "--host-config-sha256", self.value["host"]["sha256"],
+            *operator_startup.arguments()], environment)
 
 
-def load(path, digest, output, environment):
+def load(path, digest, output, environment, *, operator_startup=None):
     if path is None or digest is None:
         raise NotConfigured("cell-host-v2 requires --handoff-config and its independent --handoff-config-sha256")
     environment = checked_environment(environment)
     missing = [name for name in REQUIRED_ENV if not environment.get(name)]
     if missing:
         raise NotConfigured("original Fleet/Agentd process environment missing: " + ",".join(missing))
+    # Reading an existing handoff remains available without executing it.
+    # An explicit startup argument is checked here; exec always requires it.
+    if operator_startup is not None:
+        if type(operator_startup) is not OperatorStartup:
+            raise ValueError("operator recovery startup inputs must be separate from the Cell handoff")
+        operator_startup = OperatorStartup.from_paths(*operator_startup)
     if os.execve not in os.supports_fd:
         raise NotConfigured("native executable FD handoff is unavailable on this platform")
     try:
@@ -318,7 +361,7 @@ def load(path, digest, output, environment):
             except installed.ProfileUnavailable as error:
                 raise NotConfigured(str(error)) from error
         try:
-            return Plan(value, host, executable, execution_profile)
+            return Plan(value, host, executable, execution_profile, operator_startup)
         except BaseException:
             executable.close()
             raise
