@@ -6,11 +6,11 @@
     "CARGO_TARGET_DIR": "/data/chain-abg-70ae-20261108/target-green",
     "CARGO_BUILD_JOBS": "2",
     "TMPDIR": "/data/chain-abg-70ae-20261108/tmp",
-    "OPENSSL_DIR": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install",
+    "OPENSSL_DIR": "/redacted/host-path-00031572",
     "OPENSSL_STATIC": "1",
     "OPENSSL_CONF": "/dev/null",
-    "OPENSSL_MODULES": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install/lib/ossl-modules",
-    "TRNM_PQ_OPENSSL": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install/bin/openssl"
+    "OPENSSL_MODULES": "/redacted/host-path-00031728",
+    "TRNM_PQ_OPENSSL": "/redacted/host-path-00031575"
   },
   "fixed_host_contract": false,
   "production_qualification": "HOLD_NO_GO"

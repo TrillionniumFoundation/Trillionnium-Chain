@@ -21,7 +21,7 @@
   "final_gates": {
     "a4-cell-tests": {
       "args": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--locked",
@@ -33,13 +33,13 @@
         "--",
         "--nocapture"
       ],
-      "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final/trillionnium",
+      "cwd": "/redacted/host-path-00015051",
       "elapsed_seconds": 258.27548217610456,
       "exit_code": 0
     },
     "a4-clippy": {
       "args": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "clippy",
         "--locked",
@@ -56,41 +56,41 @@
         "-D",
         "warnings"
       ],
-      "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final/trillionnium",
+      "cwd": "/redacted/host-path-00015051",
       "elapsed_seconds": 28.61891318182461,
       "exit_code": 0
     },
     "a4-cold-replay": {
       "args": [
         "/usr/bin/python3",
-        "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/native-validation/cold_replay.py",
+        "/redacted/host-path-00015198",
         "--binary",
-        "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/native-cell-target/debug/trnm-pon-node",
+        "/redacted/host-path-00015195",
         "--cases",
-        "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/native-validation/a4-cli/native-cases",
+        "/redacted/host-path-00015196",
         "--output",
-        "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/native-validation/a4-cold-replay"
+        "/redacted/host-path-00015197"
       ],
-      "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final",
+      "cwd": "/redacted/host-path-00015049",
       "elapsed_seconds": 2.259349182015285,
       "exit_code": 0
     },
     "a4-fmt-restored-source": {
       "args": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "fmt",
         "--all",
         "--",
         "--check"
       ],
-      "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final/trillionnium",
+      "cwd": "/redacted/host-path-00015051",
       "elapsed_seconds": 19.565835542045534,
       "exit_code": 0
     },
     "a4-metadata": {
       "args": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "metadata",
         "--offline",
@@ -100,7 +100,7 @@
         "--format-version",
         "1"
       ],
-      "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final",
+      "cwd": "/redacted/host-path-00015049",
       "elapsed_seconds": 0.4213531739078462,
       "exit_code": 0
     }

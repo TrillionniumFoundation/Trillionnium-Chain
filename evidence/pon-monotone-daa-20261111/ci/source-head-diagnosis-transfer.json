@@ -3,7 +3,7 @@
   "started_utc": "2026-11-12T01:18:23.491Z",
   "authorization_scope": "New parent-authorized transfer; separate from preceding read-only CI diagnosis. Source, PR and all other archives unchanged.",
   "host": "desktop",
-  "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/source-head-diagnosis.tar.gz",
+  "path": "/redacted/host-path-00003983",
   "upload_id": "daa-source-ci-diagnosis-upload-v1-7f73",
   "chunk_bytes": 262144,
   "expected_version_at_commit": "absent",
@@ -54,7 +54,7 @@
       "request": {
         "action": "chunk",
         "host": "desktop",
-        "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/source-head-diagnosis.tar.gz",
+        "path": "/redacted/host-path-00003983",
         "upload_id": "daa-source-ci-diagnosis-upload-v1-7f73",
         "offset": 0,
         "data_base64_omitted": true,
@@ -86,7 +86,7 @@
       "request": {
         "action": "chunk",
         "host": "desktop",
-        "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/source-head-diagnosis.tar.gz",
+        "path": "/redacted/host-path-00003983",
         "upload_id": "daa-source-ci-diagnosis-upload-v1-7f73",
         "offset": 0,
         "expected_version": "absent",
@@ -116,7 +116,7 @@
       "request": {
         "action": "chunk",
         "host": "desktop",
-        "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/source-head-diagnosis.tar.gz",
+        "path": "/redacted/host-path-00003983",
         "upload_id": "daa-source-ci-diagnosis-upload-v1-7f73",
         "offset": 0,
         "expected_version": "absent",
@@ -146,7 +146,7 @@
       "request": {
         "action": "chunk",
         "host": "desktop",
-        "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/source-head-diagnosis.tar.gz",
+        "path": "/redacted/host-path-00003983",
         "upload_id": "daa-source-ci-diagnosis-upload-v1-7f73",
         "offset": 262144,
         "expected_version": "absent",
@@ -176,7 +176,7 @@
       "request": {
         "action": "chunk",
         "host": "desktop",
-        "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/source-head-diagnosis.tar.gz",
+        "path": "/redacted/host-path-00003983",
         "upload_id": "daa-source-ci-diagnosis-upload-v1-7f73",
         "offset": 524288,
         "expected_version": "absent",
@@ -206,7 +206,7 @@
       "request": {
         "action": "chunk",
         "host": "desktop",
-        "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/source-head-diagnosis.tar.gz",
+        "path": "/redacted/host-path-00003983",
         "upload_id": "daa-source-ci-diagnosis-upload-v1-7f73",
         "offset": 786432,
         "expected_version": "absent",
@@ -233,7 +233,7 @@
       "request": {
         "action": "commit",
         "host": "desktop",
-        "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/source-head-diagnosis.tar.gz",
+        "path": "/redacted/host-path-00003983",
         "upload_id": "daa-source-ci-diagnosis-upload-v1-7f73",
         "size": 1027003,
         "sha256": "32d47db9ae014badf460c086d993a678f3eb5492f276ac356ae14884095594e7",
@@ -259,7 +259,7 @@
       "request": {
         "action": "commit",
         "host": "desktop",
-        "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/source-head-diagnosis.tar.gz",
+        "path": "/redacted/host-path-00003983",
         "upload_id": "daa-source-ci-diagnosis-upload-v1-7f73",
         "size": 1027003,
         "sha256": "32d47db9ae014badf460c086d993a678f3eb5492f276ac356ae14884095594e7",
@@ -284,7 +284,7 @@
       "attempt": 1,
       "request": {
         "host": "desktop",
-        "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/source-head-diagnosis.tar.gz"
+        "path": "/redacted/host-path-00003983"
       },
       "started_utc": "2026-11-12T01:29:42.319Z",
       "observed_status": "VERIFIED_MATCH",
@@ -292,7 +292,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/chain-daa-monotone-20261111-7f73/source-head-diagnosis.tar.gz\",\"sha256\":\"32d47db9ae014badf460c086d993a678f3eb5492f276ac356ae14884095594e7\",\"size\":1027003,\"version\":\"2050:55904023:1027003:1794446716019614405:1794446917300223671\"}"
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/redacted/host-path-00003983\",\"sha256\":\"32d47db9ae014badf460c086d993a678f3eb5492f276ac356ae14884095594e7\",\"size\":1027003,\"version\":\"2050:55904023:1027003:1794446716019614405:1794446917300223671\"}"
           }
         ],
         "structuredContent": null,
@@ -356,7 +356,7 @@
       "xattr_sha256": {}
     },
     "mode": 384,
-    "path": "/home/qian-qi/chain-daa-monotone-20261111-7f73/source-head-diagnosis.tar.gz",
+    "path": "/redacted/host-path-00003983",
     "sha256": "32d47db9ae014badf460c086d993a678f3eb5492f276ac356ae14884095594e7",
     "size": 1027003,
     "version": "2050:55904023:1027003:1794446716019614405:1794446917300223671"
