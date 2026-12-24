@@ -1,0 +1,40 @@
+{
+  "active_source_changed": false,
+  "actual_matched_cost_report_sha256": "762bf672e6dbd4b951d600df3c4534c3b6de1c6ba75f472a6a19cac555302064",
+  "actual_parity_report_sha256": "6ff0b2ee4d9c4830ab3278327a829b395803cd5c86c1553e6c72027604a191ad",
+  "archive": {
+    "bytes": 32132,
+    "members": {
+      "matched-cost-input.raw": {
+        "bytes": 4454,
+        "sha256": "38fe8efcdf5f0fcaea4dd81f1d9b8cbd81c0c191c18f6aeae67cc6b3969d83f6"
+      },
+      "matched-cost-selfhost.csv": {
+        "bytes": 35308,
+        "sha256": "9aeeebbfa6c543deed1a93d6c0b45617c485b522f2e8b0d360fc7cef4c1646dc"
+      },
+      "original-input.raw": {
+        "bytes": 124963,
+        "sha256": "1a514ab2b10f7aa8d67ec7fdf98a91d1c8e7313b0f08037cfda3349c7791b51f"
+      },
+      "original-output.raw": {
+        "bytes": 192902,
+        "sha256": "1e80e0eb868059b5edfca876b820fe9a79dbe363ef4636669a9073415c0367e1"
+      },
+      "rust_log_reference.rs": {
+        "bytes": 903,
+        "sha256": "8a218af5ed26dca49d0a3d4e1395f11382a2994bdc43844fd4a78a5926ea85fe"
+      }
+    },
+    "sha256": "e935e40c2ac9fcacbbd11fa2217e831be7d3faa4e494372210b42ea63efc4a02"
+  },
+  "authority": "HOLD_M17_FULL_REPORT_COST",
+  "candidate_source_sha256": "6a41a0de88fc82d69592eac6808aa83c8e3674a0f32ddf34f055471e014b1171",
+  "ordinary_default_changed": false,
+  "parent_source_commit": "18022d5d3eb738f5e34dbc870664b41a75691207",
+  "physical_arm_qualified": false,
+  "production_activation": null,
+  "schema": "trnm.bench-ln2-exact-recurrence-inert-evidence.v1",
+  "stock_source_sha256": "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c",
+  "whole_chain_native": false
+}
