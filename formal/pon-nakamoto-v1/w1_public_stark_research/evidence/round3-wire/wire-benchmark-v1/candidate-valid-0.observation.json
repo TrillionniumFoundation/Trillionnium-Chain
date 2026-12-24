@@ -1,12 +1,12 @@
 {
   "label": "candidate-valid-0",
   "command": [
-    "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+    "/redacted/host-path-00023887",
     "verify",
-    "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/statement.bin",
-    "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-    "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-    "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02"
+    "/redacted/host-path-00028376",
+    "/redacted/host-path-00028372",
+    "/redacted/host-path-00028371",
+    "/redacted/host-path-00028373"
   ],
   "exit_code": 0,
   "outer_wall_seconds": 1.01499695610255,
@@ -95,6 +95,6 @@
       "phase": "arith_stark_verify"
     }
   ],
-  "resource_text": "\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/statement.bin /home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02\"\n\tUser time (seconds): 4.74\n\tSystem time (seconds): 0.12\n\tPercent of CPU this job got: 481%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:01.01\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 132304\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35073\n\tVoluntary context switches: 380\n\tInvoluntary context switches: 11\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+  "resource_text": "\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00028376 /redacted/host-path-00028372 /redacted/host-path-00028371 /redacted/host-path-00028373\"\n\tUser time (seconds): 4.74\n\tSystem time (seconds): 0.12\n\tPercent of CPU this job got: 481%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:01.01\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 132304\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35073\n\tVoluntary context switches: 380\n\tInvoluntary context switches: 11\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
   "combined_log_sha256": "32721a8aaa91ee2191ffdccbeb11c5afe0a63306c7cd1f418df236c6d86d9f02"
 }

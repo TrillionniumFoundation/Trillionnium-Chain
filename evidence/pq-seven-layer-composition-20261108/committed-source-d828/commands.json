@@ -16,7 +16,7 @@
       "--expected-head",
       "d8280daa8651ca387813b25e2a712f3fd1c82a1d",
       "--output",
-      "/home/qian-qi/work/chain-pq-seven-layer-composition-20261108-21690/validation-source-d828-v1/source-before.json"
+      "/redacted/host-path-00022528"
     ],
     "label": "source-before"
   },
@@ -183,14 +183,14 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "--version"
     ],
     "label": "cargo-version"
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "metadata",
       "--locked",
       "--offline",
@@ -203,7 +203,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "metadata",
       "--locked",
       "--offline",
@@ -217,7 +217,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "metadata",
       "--locked",
       "--offline",
@@ -230,7 +230,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "fmt",
       "--manifest-path",
       "trillionnium/Cargo.toml",
@@ -242,7 +242,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "clippy",
       "--locked",
       "--offline",
@@ -259,7 +259,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "test",
       "--locked",
       "--offline",
@@ -275,7 +275,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "test",
       "--locked",
       "--offline",
@@ -300,7 +300,7 @@
       "--expected-head",
       "d8280daa8651ca387813b25e2a712f3fd1c82a1d",
       "--output",
-      "/home/qian-qi/work/chain-pq-seven-layer-composition-20261108-21690/validation-source-d828-v1/source-after.json"
+      "/redacted/host-path-00022527"
     ],
     "label": "source-after"
   }

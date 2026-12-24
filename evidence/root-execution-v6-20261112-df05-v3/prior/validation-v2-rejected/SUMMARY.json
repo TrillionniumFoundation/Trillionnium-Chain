@@ -9,7 +9,7 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 20056014095,
       "executed": true,
       "exit_code": 0,
@@ -27,10 +27,10 @@
     {
       "bytes": 196,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "/redacted/host-path-00002242",
         "-Vv"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 12529327234,
       "executed": true,
       "exit_code": 0,
@@ -48,10 +48,10 @@
     {
       "bytes": 36,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "-V"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 12953916734,
       "executed": true,
       "exit_code": 0,
@@ -69,11 +69,11 @@
     {
       "bytes": 795,
       "command": [
-        "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/bin/openssl",
+        "/redacted/host-path-00009914",
         "version",
         "-a"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 12720658830,
       "executed": true,
       "exit_code": 0,
@@ -91,7 +91,7 @@
     {
       "bytes": 861999,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "metadata",
         "--locked",
         "--offline",
@@ -100,7 +100,7 @@
         "--manifest-path",
         "trillionnium/Cargo.toml"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 12690329296,
       "executed": true,
       "exit_code": 0,
@@ -118,7 +118,7 @@
     {
       "bytes": 877035,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "metadata",
         "--locked",
         "--offline",
@@ -128,7 +128,7 @@
         "--manifest-path",
         "trillionnium/Cargo.toml"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 12322176937,
       "executed": true,
       "exit_code": 0,
@@ -146,7 +146,7 @@
     {
       "bytes": 746451,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "metadata",
         "--locked",
         "--offline",
@@ -155,7 +155,7 @@
         "--manifest-path",
         "tests/fuzz/Cargo.toml"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 12537076615,
       "executed": true,
       "exit_code": 0,
@@ -173,7 +173,7 @@
     {
       "bytes": 0,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "fmt",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -181,7 +181,7 @@
         "--",
         "--check"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 32892735763,
       "executed": true,
       "exit_code": 0,
@@ -210,7 +210,7 @@
         "test_ci_source_integrity.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 20650759184,
       "executed": true,
       "exit_code": 0,
@@ -239,7 +239,7 @@
         "test_pq_root_dependency_register.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 14269420225,
       "executed": true,
       "exit_code": 0,
@@ -268,7 +268,7 @@
         "test_run_pq_root_witness_v5.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 14074088896,
       "executed": true,
       "exit_code": 0,
@@ -290,7 +290,7 @@
         "-B",
         "scripts/ci/check_repository.py"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 41477850834,
       "executed": true,
       "exit_code": 0,
@@ -312,7 +312,7 @@
         "-B",
         "scripts/ci/check_pq_research_integration.py"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 13983517723,
       "executed": true,
       "exit_code": 0,
@@ -334,7 +334,7 @@
         "-B",
         "scripts/ci/pq_root_dependency_register.py"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 12767207816,
       "executed": true,
       "exit_code": 0,
@@ -357,7 +357,7 @@
         "scripts/refresh_distributed_source_inventory.py",
         "--check"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 13325357296,
       "executed": true,
       "exit_code": 0,
@@ -379,9 +379,9 @@
         "-B",
         "scripts/ci/run_pq_root_witness_v5.py",
         "--out",
-        "/home/qian-qi/work/chain-root-validation-20261112-df05-v2/root-v5-v6"
+        "/redacted/host-path-00023321"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 3151537676567,
       "executed": true,
       "exit_code": 1,
@@ -403,9 +403,9 @@
         "-B",
         "scripts/ci/run_pq_root_continuation_v4.py",
         "--out",
-        "/home/qian-qi/work/chain-root-validation-20261112-df05-v2/root-v4"
+        "/redacted/host-path-00023320"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 1689372275509,
       "executed": true,
       "exit_code": 1,
@@ -427,9 +427,9 @@
         "-B",
         "scripts/ci/run_pq_root_native_v3.py",
         "--out",
-        "/home/qian-qi/work/chain-root-validation-20261112-df05-v2/root-v3"
+        "/redacted/host-path-00023319"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 1141733447490,
       "executed": true,
       "exit_code": 0,
@@ -447,7 +447,7 @@
     {
       "bytes": 6925,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "clippy",
         "--locked",
         "--offline",
@@ -460,7 +460,7 @@
         "-D",
         "warnings"
       ],
-      "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+      "cwd": "/redacted/host-path-00022789",
       "elapsed_ns": 178709375755,
       "executed": true,
       "exit_code": 0,
@@ -841,7 +841,7 @@
               "--nocapture",
               "--test-threads=1"
             ],
-            "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+            "cwd": "/redacted/host-path-00022789",
             "elapsed_ns": 1200011307509,
             "executed": true,
             "exit_code": 124,
@@ -893,7 +893,7 @@
               "--nocapture",
               "--test-threads=1"
             ],
-            "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+            "cwd": "/redacted/host-path-00022789",
             "elapsed_ns": 485317649391,
             "executed": true,
             "exit_code": 0,
@@ -962,7 +962,7 @@
               "--nocapture",
               "--test-threads=1"
             ],
-            "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+            "cwd": "/redacted/host-path-00022789",
             "elapsed_ns": 1200011718939,
             "executed": true,
             "exit_code": 124,
@@ -1014,7 +1014,7 @@
               "--nocapture",
               "--test-threads=1"
             ],
-            "cwd": "/home/qian-qi/work/chain-root-operation-recovered-20261112-df05",
+            "cwd": "/redacted/host-path-00022789",
             "elapsed_ns": 221853934681,
             "executed": true,
             "exit_code": 0,
