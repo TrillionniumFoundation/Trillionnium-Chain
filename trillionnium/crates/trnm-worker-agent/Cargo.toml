@@ -7,6 +7,11 @@ license.workspace = true
 authors.workspace = true
 
 [features]
+worker-pipe-drain-candidate = []
+worker-waitid-candidate = []
+worker-pidfd-candidate = []
+worker-group-signal-candidate = []
+worker-native-owner-candidate = []
 worker-journal-read-framing-candidate = [
     "dep:trnm-worker-task-state-boundary",
     "trnm-worker-task-state-boundary/journal-read-framing-candidate",
@@ -60,3 +65,6 @@ rustix = { version = "1.1.6", features = ["fs", "process"] }
 
 [dev-dependencies]
 tempfile = "3"
+
+[build-dependencies]
+sha2 = "0.10"

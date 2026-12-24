@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r5",
+    "update-ref",
+    "refs/heads/feature/chain-hia-worker-native-owner-7704-913b",
+    "770436a96a22f1d5313f6061f8565fe90d42ec84"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "name": "private-git-bind-exact-parent",
+  "stderr": {
+    "bytes": 0,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/preparation-r5/command-03.stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/preparation-r5/command-03.stdout.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "argv": [
+    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "build",
+    "--offline",
+    "--locked",
+    "-p",
+    "trnm-worker-agent",
+    "--bin",
+    "trnm-worker-agent",
+    "--no-default-features",
+    "--message-format=json",
+    "--features",
+    "worker-pipe-drain-candidate,worker-waitid-candidate,worker-pidfd-candidate,worker-group-signal-candidate,worker-native-owner-candidate,worker-decisions-candidate,worker-shell-program-candidate"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r5/trillionnium",
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qian-qi/.cargo",
+    "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/dual-target",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TMPDIR": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/tmp",
+    "TRNM_WORKER_DECISIONS_PROFILE": "selfhost",
+    "TRNM_WORKER_GROUP_SIGNAL_PROFILE": "selfhost",
+    "TRNM_WORKER_NATIVE_OWNER_PROFILE": "selfhost",
+    "TRNM_WORKER_PIDFD_PROFILE": "selfhost",
+    "TRNM_WORKER_PIPE_DRAIN_PROFILE": "selfhost",
+    "TRNM_WORKER_SHELL_PROFILE": "selfhost",
+    "TRNM_WORKER_WAITID_PROFILE": "selfhost"
+  },
+  "exit_code": 0,
+  "name": "dual-ordinary-worker-binary",
+  "stderr": {
+    "bytes": 672,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/command-207.stderr.raw",
+    "sha256": "dc2662365211db8bff38dff402fbeb5e9403fd4e6ca02ab2d5cf1458254c01f2"
+  },
+  "stdout": {
+    "bytes": 84587,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/command-207.stdout.raw",
+    "sha256": "a321283ed8f31ff68f6b437e9a55d019f46c471f4f4a26fe53c2b3187f5c3694"
+  }
+}

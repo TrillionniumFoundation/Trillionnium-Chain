@@ -1,0 +1,87 @@
+{
+  "actual_capture_executed": false,
+  "actual_parent": "770436a96a22f1d5313f6061f8565fe90d42ec84",
+  "actual_parent_tree": "f0b46f6126f7b5fd475237d42f51778c3d422429",
+  "actual_tests": 176,
+  "capture": {
+    "bytes": 58854,
+    "mode": 432,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-capture-controls-r1/capture-worker-native-owner-7704.py",
+    "sha256": "ad2f2829495d99b325e40b345e3eb7f89cda33572d6c032a47eb14e7df0120f9"
+  },
+  "changed_sources": 112,
+  "live_wx": 3,
+  "modified_or_removed_functions": [
+    "administrative_state",
+    "artifact_signature",
+    "complete_source_evidence",
+    "current_compile_evidence",
+    "migration_evidence_current",
+    "native_binding_evidence",
+    "observe",
+    "parent_tree",
+    "retained_behavior_evidence"
+  ],
+  "new_functions": [
+    "actual_behavior_evidence"
+  ],
+  "ordinary_cli": 20,
+  "original": {
+    "bytes": 57984,
+    "mode": 432,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-capture-controls-r1/capture-worker-native-owner.py",
+    "sha256": "1cb219c8e3b6fbcd4eb540c20c2181819215b493b8414e025fa80d2b6559e813"
+  },
+  "products_executed": false,
+  "research_targets": [],
+  "schema": "trnm.worker-native-owner.fixed7704.capture-source-definition.v1",
+  "source_count": 7787,
+  "source_diff": {
+    "bytes": 66615,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-capture-controls-r1/definition-r1/source.diff",
+    "sha256": "3bbf904d68ef31087ca43ec7d1ad3c7bdad846469be5dd8f7d84fc6d87fcda7d"
+  },
+  "source_inverse": {
+    "bytes": 440936,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-capture-controls-r1/definition-r1/source-inverse.json",
+    "sha256": "4d477c783d97cbf39c5da3ea8c98eec5bebf5ed38a2b30b32323aaf5af5329ed"
+  },
+  "status": "PASS_SOURCE_ONLY",
+  "unchanged_functions": [
+    "_validate_capture_for_publication",
+    "add_report",
+    "api_documents",
+    "ar_members",
+    "command_evidence",
+    "document",
+    "elf",
+    "exact_image",
+    "exact_rx",
+    "fixed",
+    "fresh_module",
+    "git_blob",
+    "has_reference",
+    "identity",
+    "main",
+    "namespace",
+    "native_text",
+    "normalized_sources",
+    "pin",
+    "profile_machine_evidence",
+    "read",
+    "recheck",
+    "reference",
+    "relative",
+    "report_json",
+    "require",
+    "runtime_completion",
+    "snapshot",
+    "source_row",
+    "strict_json",
+    "validate_capture_for_publication",
+    "verify_captured_files",
+    "write_new"
+  ]
+}

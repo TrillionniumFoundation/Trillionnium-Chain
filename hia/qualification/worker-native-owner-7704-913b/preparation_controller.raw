@@ -1,0 +1,378 @@
+#!/usr/bin/env python3
+"""Prepare the fixed-7704 owner/IO source merge in a new private directory."""
+import ast,copy,difflib,hashlib,json,os,stat,subprocess,tomllib,traceback
+from pathlib import Path
+R=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1")
+OUT=R/"preparation-r5";WORK=R/"worktree-r5";CANDIDATE=R/"candidate-r5"
+T=Path("/home/qian-qi/chain-hia-913b-canonical-7704-source-transfer-r1/verified-r1")
+B=Path("/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1")
+O=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1")
+M=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-b4d-source-r1")
+F=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-b4d-integration-r1/foundation-merge-r1")
+PARENT="770436a96a22f1d5313f6061f8565fe90d42ec84";TREE="f0b46f6126f7b5fd475237d42f51778c3d422429"
+AGENT="trillionnium/crates/trnm-worker-agent/";BOUNDARY="trillionnium/crates/trnm-worker-task-state-boundary/"
+LIB=BOUNDARY+"src/lib.rs";MAIN=AGENT+"src/main.rs"
+READER="hia/tests/worker_shell_canonical_merge_original.py"
+PROOF="hia/platform/worker_shell_program/canonical_merge_source_inverse.json"
+CURRENT="hia/platform/worker_profiles_successor_v6/"
+PREFIX="hia/platform/worker_native_owner_composition_v1/"
+REGISTRY="config/hia-migration-additions-v2.json";CORPUS="config/pon/pq-cross-branch-corpus-v1.json"
+READER_TEMPLATE="\"\"\"Exact canonical library inverse before the retained owner shell readers.\n\nThe current library remains the physical source of every production manifest.\nOnly the retained reader receives the complete pinned owner predecessor.\n\"\"\"\nimport hashlib,json,stat\nfrom pathlib import Path\nROOT=Path(__file__).resolve().parents[2]\nLIB=\"trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs\"\nMAIN=\"trillionnium/crates/trnm-worker-agent/src/main.rs\"\nRETAINED=\"hia/tests/worker_shell_path_merge_original.py\"\nRETAINED_PIN=(5434,\"5b61470fe2481e9dfc3df74a72acb100c21150665cd064cb6501f44190049c10\",420)\nPROOF=\"hia/platform/worker_shell_program/canonical_merge_source_inverse.json\"\nPROOF_PIN=__PROOF_PIN__\ndef require(ok,message):\n if not ok:raise ValueError(message)\ndef identity(raw,mode):\n return {\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"mode\":mode}\ndef _read(path):\n path=Path(path)\n require(path.is_absolute() and path.resolve(strict=True)==path\n         and not any(p.is_symlink() for p in (path,*path.parents)),\n         \"canonical shell source alias\")\n before=path.lstat()\n require(stat.S_ISREG(before.st_mode) and before.st_nlink==1,\"canonical shell source type\")\n raw=path.read_bytes();after=path.lstat()\n fields=(\"st_dev\",\"st_ino\",\"st_mode\",\"st_nlink\",\"st_size\",\"st_mtime_ns\",\"st_ctime_ns\")\n require(all(getattr(before,k)==getattr(after,k) for k in fields),\n         \"canonical shell source changed while read\")\n return raw,stat.S_IMODE(before.st_mode)\ndef _context(root):\n root=Path(root)\n require(root.is_absolute() and root.resolve(strict=True)==root and root==ROOT,\n         \"canonical shell reader belongs to another source root\")\n observed={}\n def read(path):\n  path=Path(path)\n  require(path.is_relative_to(root),\"canonical shell read escaped source root\")\n  row=_read(path)\n  require(path not in observed or observed[path]==row,\"canonical shell repeated source differs\")\n  observed[path]=row\n  return row\n proofraw,proofmode=read(root/PROOF)\n require((len(proofraw),hashlib.sha256(proofraw).hexdigest(),proofmode)==PROOF_PIN,\n         \"canonical shell whole inverse identity\")\n document=json.loads(proofraw)\n require(document[\"schema\"]==\"trnm.worker-shell-path-canonical-merge.source-inverse.v1\"\n         and set(document[\"sources\"])=={LIB}\n         and document[\"retained_reader\"]=={\"path\":RETAINED,\"bytes\":RETAINED_PIN[0],\n             \"sha256\":RETAINED_PIN[1],\"mode\":RETAINED_PIN[2]},\n         \"canonical shell inverse source roster\")\n proof=document[\"sources\"][LIB]\n previous=bytes.fromhex(proof[\"before_hex\"]);current=bytes.fromhex(proof[\"after_hex\"])\n raw,mode=read(root/LIB)\n require(identity(previous,mode)==proof[\"before\"] and identity(current,mode)==proof[\"after\"]\n         and raw==current,\"canonical shell complete source identity\")\n edits=proof[\"edits\"]\n prior_end=current_end=0\n for row in edits:\n  before=bytes.fromhex(row[\"before_hex\"]);after=bytes.fromhex(row[\"after_hex\"])\n  p=row[\"prior_offset\"];c=row[\"current_offset\"]\n  require(type(p) is int and type(c) is int and p>=prior_end and c>=current_end\n          and previous[p:p+len(before)]==before and current[c:c+len(after)]==after,\n          \"canonical shell source edit interval\")\n  prior_end=p+len(before);current_end=c+len(after)\n forward=previous;backward=current\n for row in reversed(edits):\n  x=bytes.fromhex(row[\"before_hex\"]);y=bytes.fromhex(row[\"after_hex\"])\n  p=row[\"prior_offset\"];c=row[\"current_offset\"]\n  require(forward[p:p+len(x)]==x and backward[c:c+len(y)]==y,\n          \"canonical shell source edit bytes\")\n  forward=forward[:p]+y+forward[p+len(x):]\n  backward=backward[:c]+x+backward[c+len(y):]\n require(forward==current and backward==previous,\"canonical shell whole source roundtrip\")\n retained_raw,retained_mode=read(root/RETAINED)\n require((len(retained_raw),hashlib.sha256(retained_raw).hexdigest(),retained_mode)==RETAINED_PIN,\n         \"canonical shell retained helper differs\")\n def module(suffix):\n  namespace={\"__name__\":\"hia.tests.worker_shell_path_merge_original_\"+suffix,\n             \"__package__\":\"hia.tests\",\"__file__\":str(root/RETAINED)}\n  exec(compile(retained_raw,str(root/RETAINED),\"exec\"),namespace)\n  return namespace\n legacy=module(\"canonical_predecessor\")\n def predecessor_read(path):\n  value=read(path)\n  if Path(path)==root/LIB:\n   require(value==(current,mode),\"canonical shell physical predecessor interval\")\n   return previous,mode\n  return value\n legacy[\"_read\"]=predecessor_read\n view=module(\"canonical_current\")\n view[\"_read\"]=read\n def recover(the_root,relative,actual=None):\n  require(Path(the_root)==root and relative in (MAIN,LIB),\n          \"canonical shell undeclared retained projection\")\n  if relative==LIB:\n   require(read(root/LIB)==(current,mode) and (actual is None or actual==current),\n           \"canonical shell retained callback current bytes\")\n   return legacy[\"recover_source\"](root,relative,previous)\n  return legacy[\"recover_source\"](root,relative,actual)\n view[\"recover_source\"]=recover\n def finish():\n  require(all(_read(path)==row for path,row in observed.items()),\n          \"canonical shell complete source read interval\")\n  return {\"path\":PROOF,\"bytes\":PROOF_PIN[0],\"sha256\":PROOF_PIN[1],\"mode\":PROOF_PIN[2],\n          \"current\":proof[\"after\"],\"retained_owner\":proof[\"before\"],\n          \"retained_reader\":RETAINED,\"retained_reader_pin\":list(RETAINED_PIN),\n          \"complete_roundtrip\":True,\"physical_current_source_preserved\":True,\n          \"retained_helper_functions_unchanged\":True}\n return view,finish\ndef original_main_binding(root=ROOT):\n view,finish=_context(root)\n result=view[\"original_main_binding\"](Path(root))\n return {**result,\"canonical_library_source_inverse\":finish()}\ndef original_audit_binding(root=ROOT):\n view,finish=_context(root)\n result=view[\"original_audit_binding\"](Path(root))\n return {**result,\"canonical_library_source_inverse\":finish()}\n"
+FRAMES={};commands=[]
+def need(ok,msg):
+ if not ok:raise ValueError(msg)
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def blob(raw):return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+def ident(raw,mode):return {"bytes":len(raw),"sha256":sha(raw),"mode":mode}
+def read(path):
+ path=Path(path)
+ need(path.is_absolute() and path.resolve(strict=True)==path and not any(p.is_symlink() for p in (path,*path.parents)),"source alias "+str(path))
+ a=path.lstat();need(stat.S_ISREG(a.st_mode) and a.st_nlink==1,"source regular single link "+str(path))
+ raw=path.read_bytes();b=path.lstat()
+ fields=("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")
+ need(all(getattr(a,k)==getattr(b,k) for k in fields),"source interval "+str(path))
+ record={**ident(raw,stat.S_IMODE(a.st_mode)),"path":str(path)}
+ need(str(path) not in FRAMES or FRAMES[str(path)]==record,"repeated source differs "+str(path))
+ FRAMES[str(path)]=record
+ return raw,record
+def ref(path):return read(path)[1]
+def pin(path,count,digest,mode=None):
+ raw,row=read(path);need((len(raw),sha(raw))==(count,digest),"pinned input "+str(path))
+ if mode is not None:need(row["mode"]==mode,"pinned mode "+str(path))
+ return raw,row
+def get(row):
+ info=row.get("identity",row);raw,actual=pin(row["path"],info["bytes"],info["sha256"])
+ mode=row.get("posix_mode",row.get("mode"))
+ if isinstance(mode,int):need(actual["mode"]==mode,"source mode "+row["path"])
+ return raw,actual
+def jb(doc):return (json.dumps(doc,sort_keys=True,indent=2)+"\n").encode()
+def put(path,raw,mode=0o600):
+ path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
+ with path.open("xb") as stream:stream.write(raw)
+ path.chmod(mode);actual=ref(path);need(actual=={"path":str(path),**ident(raw,mode)},"output bytes")
+ return actual
+def save(path,doc):return put(path,jb(doc))
+def edits(a,b):
+ if a==b:return []
+ start=0;limit=min(len(a),len(b))
+ while start<limit and a[start]==b[start]:start+=1
+ tail=0
+ while tail<limit-start and a[len(a)-1-tail]==b[len(b)-1-tail]:tail+=1
+ end_a=len(a)-tail;end_b=len(b)-tail
+ rows=[{"prior_offset":start,"current_offset":start,"before_hex":a[start:end_a].hex(),"after_hex":b[start:end_b].hex()}]
+ need(a[:start]+b[start:end_b]+a[end_a:]==b and b[:start]+a[start:end_a]+b[end_b:]==a,"whole inverse")
+ return rows
+def once(text,old,new):
+ need(text.count(old)==1,"source seam "+repr(old))
+ return text.replace(old,new,1)
+def assignment(text,name):
+ tree=ast.parse(text)
+ nodes=[n for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==name for t in n.targets)]
+ need(len(nodes)==1,"source assignment "+name)
+ n=nodes[0];return n,ast.literal_eval(n.value)
+def replace_assignment(text,name,value):
+ n,_=assignment(text,name);lines=text.splitlines(True)
+ before="".join(lines[n.lineno-1:n.end_lineno])
+ return once(text,before,name+" = "+repr(value)+"\n")
+def run(name,argv,cwd=None,stdin=None):
+ record={"name":name,"argv":list(map(str,argv)),"cwd":str(cwd or R),"environment":{"PATH":"/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","GIT_OPTIONAL_LOCKS":"0","GIT_NO_LAZY_FETCH":"1","PYTHONDONTWRITEBYTECODE":"1"}}
+ commands.append(record)
+ p=subprocess.run(record["argv"],cwd=record["cwd"],env=record["environment"],input=stdin,capture_output=True,timeout=120)
+ record["exit_code"]=p.returncode
+ for k in ("stdout","stderr"):record[k]=put(OUT/("command-%02d.%s.raw"%(len(commands)-1,k)),getattr(p,k))
+ record["record"]=save(OUT/("command-%02d.json"%(len(commands)-1)),record)
+ need(p.returncode==0,(name,p.returncode,p.stderr[-4096:]))
+ return p.stdout
+report={"schema":"trnm.worker-native-owner.fixed7704.source-preparation.v1","status":"FAIL",
+ "actual_parent":PARENT,"actual_parent_tree":TREE,"worktree":str(WORK),
+ "whole_worker_qualified":False,"product_tests_executed":0,"native_execution":False,
+ "open_global_gates":9,"retired_packages":0,"research_targets":[],"commands":commands}
+os.umask(0o077)
+need(not OUT.exists() and not WORK.exists() and not CANDIDATE.exists(),"fresh merge output")
+OUT.mkdir(parents=True)
+try:
+ transfer=json.loads(pin(T/"result.json",33661,"859adfd5b039191cbadb6d1d85d2e1bc1f4f20240ecefae992a2be341fd40c7b")[0])
+ catalog=json.loads(pin(T/"source-catalog.json",204065,"ccea8981863ad7a148bc92545c2125166cd885d6e1d6c67fa357a3da2c7a2894")[0])
+ baseline=json.loads(pin(B/"preparation-r2/canonical-baseline-source-map.json",2558965,"094633f2bf1ca62b0b16eef6779b6d9d49e43e92c014ebcf504bd80b39429651")[0])
+ fourio=json.loads(pin(B/"component-validation-r1/source-before.json",2619124,"2870ad44c4bb122f5f54744d3d545346a30ed5c9a274887c4421a9e5178d86a0")[0])
+ merge=json.loads(pin(M/"source-definition-r1/result.json",43342,"ea26d0e05e79b40e1d2cc2388cb7a3428b4873b7eebb78a002ccd7477fbcb620")[0])
+ foundation=json.loads(pin(F/"result.json",7835,"12cf6310228d320210d9c8ec11dabd45835726566d986b7b124628d5752ad5fc")[0])
+ need(len(baseline)==7421 and len(fourio)==7465 and len(catalog)==366,"complete source input counts")
+ need(transfer["deleted_paths"]==[".github/workflows/hia-current-cargo-graph-v49.yml"],"exact canonical deletion")
+ need(merge["source_count"]==54 and merge["status"]=="SOURCE_MERGED_NOT_QUALIFIED","retained source-only layer")
+ old_git_tree=run("retained-b4d-complete-git-tree",["/usr/bin/git","--git-dir",T/"objects.git","ls-tree","-r","-z","b4d12adcfa597690113671e8f98801c07704645f"])
+ old_trees={}
+ for record in old_git_tree.split(b"\0"):
+  if not record:continue
+  head,name=record.split(b"\t",1);mode,kind,oid=head.decode().split()
+  old_trees[name.decode()]={"mode":mode,"kind":kind,"oid":oid}
+ need(len(old_trees)==56260,"complete retained b4d tree leaf count")
+ parent=dict(baseline);canonical_delta=[];newly_visible_prior_paths=[]
+ for name,row in sorted(catalog.items()):
+  need(row["status"] in ("A","M"),"canonical source delta type")
+  raw,record=get(row["source"]);need(blob(raw)==row["git_blob"] and record["mode"]==(0o755 if row["git_mode"]=="100755" else 0o644),"canonical Git source "+name)
+  if row["before"] is not None:
+   need(old_trees.get(name)==row["before"],"complete retained Git before entry "+name)
+   if name in baseline:
+    old,oldref=get(baseline[name])
+    need(blob(old)==row["before"]["oid"] and row["before"]["mode"]==("100755" if oldref["mode"]==0o755 else "100644"),"canonical before Git identity "+name)
+   else:newly_visible_prior_paths.append({"path":name,"prior_git_entry":row["before"],"current_source":record})
+  else:need(name not in baseline and name not in old_trees,"canonical addition already existed "+name)
+  parent[name]=record;canonical_delta.append(name)
+ for name in transfer["deleted_paths"]:
+  need(name in parent,"canonical deletion missing");del parent[name]
+ git_tree=run("actual-7704-complete-git-tree",["/usr/bin/git","--git-dir",T/"objects.git","ls-tree","-r","-z",PARENT])
+ trees={}
+ for record in git_tree.split(b"\0"):
+  if not record:continue
+  head,name=record.split(b"\t",1);mode,kind,oid=head.decode().split()
+  trees[name.decode()]={"mode":mode,"kind":kind,"blob":oid}
+ need(len(trees)==56520,"complete 7704 tree leaf count")
+ for name,row in sorted(parent.items()):
+  raw,actual=get(row);tree=trees.get(name)
+  need(tree is not None and tree["kind"]=="blob" and tree["blob"]==blob(raw) and tree["mode"]==("100755" if actual["mode"]==0o755 else "100644"),"actual parent source tree equality "+name)
+ owner_definition_raw,owner_definition_ref=pin(O/"source-definition-r1/result.json",39675,"241ff2d67cb937ef2612c3d50e67e714120cc25d94ea9fd102092a51713a69ef")
+ owner_definition=json.loads(owner_definition_raw)
+ observed_owner_parent=owner_definition["newly_observed_unchanged_parent_files"]
+ need(len(observed_owner_parent)==12,"exact twelve declared owner originals")
+ added_parent={}
+ for name,row in sorted(observed_owner_parent.items()):
+  raw,actual=get(row["source"]);tree=trees.get(name)
+  expected={"mode":row["actual_parent_git"]["mode"],"kind":"blob","blob":row["actual_parent_git"]["blob"]}
+  need(tree==expected and blob(raw)==tree["blob"] and actual["mode"]==(0o755 if tree["mode"]=="100755" else 0o644),"actual 7704 unchanged owner original "+name)
+  if name in parent:
+   need(get(parent[name])[0]==raw and get(parent[name])[1]["mode"]==actual["mode"],"already visible owner original differs")
+  else:
+   parent[name]=actual;added_parent[name]={"source":actual,"actual_7704_git":tree,"published_owner_source":row}
+ need(len(added_parent)==12,"exact missing original source roster")
+ report["declared_owner_originals_completion"]={"retained_owner_definition":owner_definition_ref,"added_parent_originals":added_parent,"all_actual_parent_blobs_and_modes_equal":True,"production_bytes_modified":False}
+ parent_ref=save(OUT/"actual-parent-source-map.json",dict(sorted(parent.items())))
+ four_changes={n for n,row in fourio.items() if n not in baseline or any(row[k]!=baseline[n][k] for k in ("bytes","sha256","mode"))}
+ need(len(four_changes)==50 and set(baseline)<=set(fourio),"actual published four-IO delta")
+ final=dict(parent);origin={n:{"kind":"actual-canonical-parent","source":r} for n,r in parent.items()}
+ merged_raw={};producer_derivations={}
+ def git_admin(name):
+  p=WORK/".git"/name
+  need(name in ("HEAD","index","config") and p.resolve()==p,"exact private Git admin path")
+  a=p.lstat();need(stat.S_ISREG(a.st_mode) and a.st_nlink==1,"private Git admin regular")
+  raw=p.read_bytes();z=p.lstat()
+  need(all(getattr(a,k)==getattr(z,k) for k in ("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")),"private Git admin interval")
+  return raw,{"path":str(p),**ident(raw,stat.S_IMODE(a.st_mode))}
+ def add(name,raw,mode,why):
+  need(name and not name.startswith("/") and ".." not in Path(name).parts,"relative merged path")
+  merged_raw[name]=(raw,mode);origin[name]=why
+ def body(name):
+  if name in merged_raw:return merged_raw[name]
+  raw,row=get(final[name]);return raw,row["mode"]
+ for name in sorted(four_changes):
+  if name in (REGISTRY,CORPUS,AGENT+"Cargo.toml",AGENT+"build.rs"):continue
+  raw,row=get(fourio[name]);add(name,raw,row["mode"],{"kind":"published-four-IO-source","source":row})
+ for name,row in sorted(merge["sources"].items()):
+  if name in (AGENT+"Cargo.toml",AGENT+"build.rs",LIB,READER,PROOF):continue
+  raw,actual=get(row);add(name,raw,actual["mode"],{"kind":"retained-owner-canonical-source-merge","source":actual})
+ canonical_cargo=get(parent[AGENT+"Cargo.toml"])[0].decode()
+ feature_lines="".join(name+" = []\n" for name in ("worker-pipe-drain-candidate","worker-waitid-candidate","worker-pidfd-candidate","worker-group-signal-candidate","worker-native-owner-candidate"))
+ cargo=once(canonical_cargo,"[features]\n","[features]\n"+feature_lines)
+ old_cargo_raw,old_cargo_ref=pin(O/"worktree-r2"/(AGENT+"Cargo.toml"),1387,"f4f01f728c281a6bcbfdb9cdedf0d4974f0e28dc8433721125af4d6bfa38de36",0o644)
+ old_build_dependencies=tomllib.loads(old_cargo_raw.decode())["build-dependencies"]
+ need(old_build_dependencies=={"sha2":"0.10"} and "build-dependencies" not in tomllib.loads(cargo),"exact published Worker build dependency")
+ cargo_before=cargo
+ cargo += '\n[build-dependencies]\nsha2 = "0.10"\n'
+ before_doc=tomllib.loads(cargo_before);after_doc=tomllib.loads(cargo)
+ need(after_doc["build-dependencies"]==old_build_dependencies and {k:v for k,v in after_doc.items() if k!="build-dependencies"}==before_doc,"only explicit build dependency appended")
+ report["worker_build_dependency_completion"]={"source":old_cargo_ref,"build_dependencies":old_build_dependencies,"only_added_section":True,"canonical_other_fields_unchanged":True}
+
+ add(AGENT+"Cargo.toml",cargo.encode(),0o644,{"kind":"canonical-features-plus-five-explicit-local-features","canonical":parent[AGENT+"Cargo.toml"]})
+ fbuild=next(x["candidate"] for x in foundation["files"] if x["path"]==AGENT+"build.rs")
+ ftext=get(fbuild)[0].decode();seam='    const SHELL_PROFILE: &str = "TRNM_WORKER_SHELL_PROFILE";'
+ prefix=ftext[:ftext.index(seam)];need(prefix.count("fn main() {")==1,"reviewed five configure prefix")
+ current_build=get(parent[AGENT+"build.rs"])[0].decode()
+ need(current_build.startswith("fn main() {\n"+seam),"canonical configure seam")
+ current_build=prefix+current_build[len("fn main() {\n"):]
+ need(current_build[len(prefix):]==get(parent[AGENT+"build.rs"])[0].decode()[len("fn main() {\n"):],"complete canonical build tail preserved")
+ add(AGENT+"build.rs",current_build.encode(),0o644,{"kind":"reviewed-five-local-configures-before-complete-canonical-body","canonical":parent[AGENT+"build.rs"],"prefix_source":fbuild})
+ lib=get(parent[LIB])[0].decode()
+ lib=once(lib,"#[cfg(worker_shell_program_hia)]\npub mod shell_program;\n","#[cfg(worker_decisions_hia)]\npub mod shell_program;\n\n#[cfg(worker_shell_program_hia)]\npub mod shell_program_path;\n")
+ add(LIB,lib.encode(),0o644,{"kind":"two-existing-provider-exports-plus-all-canonical-journal-exports","canonical":parent[LIB]})
+ ownerlib,ownerlibref=read(O/"worktree-r2"/LIB)
+ need((len(ownerlib),sha(ownerlib),ownerlibref["mode"])==(5682,"88c7dc9db92f88ac9df5b0ef9726cc1e9f54c60b58ac464787e164c7cd787aa0",0o644),"frozen owner library")
+ currentlib,mode=body(LIB)
+ proof={"schema":"trnm.worker-shell-path-canonical-merge.source-inverse.v1",
+  "canonical_source_base":{"commit":PARENT,"tree":TREE},"retained_owner_commit":"31872646121bd1ce7d629d6497189b9d407b27f4",
+  "retained_reader":{"path":"hia/tests/worker_shell_path_merge_original.py","bytes":5434,"sha256":"5b61470fe2481e9dfc3df74a72acb100c21150665cd064cb6501f44190049c10","mode":0o644},
+  "sources":{LIB:{"before":ident(ownerlib,mode),"after":ident(currentlib,mode),"before_hex":ownerlib.hex(),"after_hex":currentlib.hex(),"edits":edits(ownerlib,currentlib)}},
+  "source_only":True,"products_executed":False,"research_targets":[]}
+ proofraw=jb(proof);add(PROOF,proofraw,0o644,{"kind":"complete-physical-current-to-retained-owner-library-inverse","retained":ownerlibref})
+ reader=READER_TEMPLATE.replace("__PROOF_PIN__",repr((len(proofraw),sha(proofraw),0o644))).encode()
+ need(b"__PROOF_PIN__" not in reader,"reader pin resolved")
+ add(READER,reader,0o644,{"kind":"fresh-instance-strict-current-library-reader","proof":PROOF})
+ extras=[READER,PROOF,"hia/tests/worker_shell_path_merge_original.py","hia/platform/worker_shell_program/source_inverse.json","hia/platform/worker_shell_program/runtime_activation_parent_inverse.json"]
+ derived={}
+ for group in ("clock","decisions"):
+  oldname=CURRENT+group+"_producer.py";newname=PREFIX+"current_"+group+".py"
+  old,oldref=get(parent[oldname]);text=old.decode()
+  text=once(text,"from .closure import additional_sources","from hia.platform.worker_profiles_successor_v6.closure import additional_sources")
+  _,calls=assignment(text,"CALLERS")
+  previous=read(O/"worktree-r2"/("hia/platform/worker_"+group+"/static_build.py"))[0].decode()
+  _,oldcalls=assignment(previous,"CALLERS")
+  calls=tuple(sorted(set(calls)|set(oldcalls)|set(extras)|{newname}))
+  text=replace_assignment(text,"CALLERS",calls)
+  if group=="clock":
+   text=once(text,"from hia.tests import worker_retry_main_original as original","from hia.tests import worker_shell_canonical_merge_original as original")
+   text=once(text,'    from hia.tests import worker_audit_original as shell_reference\n    require(shell_reference.original_audit_binding(ROOT).get("shell_program_projection_applied") is True,\n            "Current successor shell consumer projection required")',
+    '    from hia.tests import worker_shell_canonical_merge_original as shell_reference\n    shell_binding = shell_reference.original_audit_binding(ROOT)\n    require(shell_binding.get("raw_path_merge_source_inverse", {}).get("complete_roundtrip") is True\n            and shell_binding.get("canonical_library_source_inverse", {}).get("complete_roundtrip") is True,\n            "Current successor complete shell provider inverses required")')
+  else:
+   text=once(text,'    from hia.tests import worker_audit_original as audit_reference\n    require(audit_reference.original_audit_binding(ROOT).get("shell_program_projection_applied") is True,\n            "Current successor shell consumer projection required")',
+    '    from hia.tests import worker_shell_canonical_merge_original as audit_reference\n    shell_binding = audit_reference.original_audit_binding(ROOT)\n    require(shell_binding.get("raw_path_merge_source_inverse", {}).get("complete_roundtrip") is True\n            and shell_binding.get("canonical_library_source_inverse", {}).get("complete_roundtrip") is True,\n            "Current successor complete shell provider inverses required")')
+   _,entries=assignment(text,"ENTRIES");_,oldentries=assignment(previous,"ENTRIES")
+   extra=[x for x in oldentries if x not in entries]
+   need(len(entries)==30 and len(extra)==1 and extra[0][2]=="trnm_worker_shell_program_hia_v1","thirty canonical plus one retained leaf")
+   text=replace_assignment(text,"ENTRIES",entries+tuple(extra))
+  text=once(text,'BOUNDARY / "native" / name','BOUNDARY / "native/current_profiles_v6" / name')
+  new=text.encode();add(newname,new,0o644,{"kind":"exact-current-v6-producer-plus-retained-owner-callers","canonical":oldref})
+  producer_derivations[newname]={"canonical":oldref,"before_hex":old.hex(),"after_hex":new.hex(),"edits":edits(old,new),"mode":0o644}
+  derived[group]=newname
+ oldname=CURRENT+"shell_producer.py";newname=PREFIX+"current_shell.py"
+ old,oldref=get(parent[oldname]);text=old.decode()
+ text=once(text,'SYMBOL = "trnm_worker_shell_program_hia_v1"','SYMBOL = "trnm_worker_shell_program_path_hia_v1"')
+ text=once(text,'    SOURCE, "hia/toolchain.lock.json", "hia/tools/toolchain.py",',
+  '    SOURCE, "hia/toolchain.lock.json", "hia/tools/toolchain.py",\n'+
+  "".join("    "+repr(x)+",\n" for x in sorted(set(extras)|{newname,BOUNDARY+"src/shell_program_path.rs","hia/platform/worker_decisions/audit_shell_current_v1.py","hia/tests/rust_worker_shell_path_composition.rs",AGENT+"src/command_runtime.rs","hia/tests/rust_worker_runtime_activation.rs","hia/platform/worker_runtime_activation/CONTRACT.md"})))
+ new=text.encode();add(newname,new,0o644,{"kind":"current-v6-raw-path-producer-with-distinct-public-symbol-and-complete-callers","canonical":oldref})
+ producer_derivations[newname]={"canonical":oldref,"before_hex":old.hex(),"after_hex":new.hex(),"edits":edits(old,new),"mode":0o644};derived["shell"]=newname
+ registry=json.loads(get(parent[REGISTRY])[0]);oldregistry=json.loads(read(O/"worktree-r2"/REGISTRY)[0])
+ oldrows={x["id"]:x for x in oldregistry["native_foundations"]};wanted=("platform/worker-pipe-borrowed-v1","platform/worker-waitid-v1","platform/worker-pidfd-v1","platform/worker-group-signal-v1","worker-agent/shell-program","platform/worker-native-owner-composition-v1")
+ need(len(registry["native_foundations"])==92 and len({x["id"] for x in registry["native_foundations"]})==92,"canonical ninety-two unique registry entries")
+ before_registry=copy.deepcopy(registry)
+ need(not set(wanted)&{x["id"] for x in registry["native_foundations"]},"six additions already registered")
+ registry["native_foundations"].extend(copy.deepcopy(oldrows[n]) for n in wanted)
+ need(registry["native_foundations"][:92]==before_registry["native_foundations"] and len(registry["native_foundations"])==98,"canonical rows preserved plus six")
+ need(all(registry[k]==before_registry[k] for k in registry if k!="native_foundations"),"all original registry fields preserved")
+ missing_native="hia/src/data_availability/cell_tensor_stream_readback.hepta"
+ missing_test="hia/tests/test_da_cell_tensor_stream_readback.py"
+ missing_raw,missing_ref=get(parent[missing_native]);test_raw,test_ref=get(parent[missing_test])
+ need((len(missing_raw),sha(missing_raw),blob(missing_raw))==(113556,"1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6","951ddb067f708b76c9bfcb7b42573d79e02287aa"),"exact unregistered canonical HIA")
+ need((len(test_raw),sha(test_raw),blob(test_raw))==(5935,"df0c99fd4581894274ce55223b88db1accf2877725ef4f3ed196f4f81615e562","c9fec5b95eaa237098489b0550d29b8b61616cdb"),"exact canonical test caller")
+ base_raw,base_ref=get(parent["config/hia-migration-v1.json"])
+ need((len(base_raw),sha(base_raw))==(613313,"143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34"),"frozen v1 registry")
+ base_inventory=json.loads(base_raw)
+ extra_id="data-availability/cell-tensor-stream-readback"
+ existing_ids={x["id"] for x in base_inventory["components"]+base_inventory["native_foundations"]+registry["native_foundations"]}
+ need(extra_id not in existing_ids,"new ownership identifier is unique")
+ extra_registration={"id":extra_id,"node_integration_complete":False,"retirement_accepted":False,
+  "scope":"Source-only ownership registration for the exact pre-existing canonical 770436a bounded Cell tensor byte-stream digest transcript and its original offline test caller. This record does not execute or qualify that caller, grant tensor layout or held-file owner authority, replace original Rust validation, activate a production profile, or accept retirement.",
+  "sources":[missing_native],"tests":[missing_test]}
+ registry["native_foundations"].append(extra_registration)
+ need(registry["native_foundations"][:92]==before_registry["native_foundations"] and len(registry["native_foundations"])==99,"all canonical rows plus six actual local rows plus one missing canonical source")
+ report["canonical_source_registration_completion"]={"registration":extra_registration,"actual_parent_source":missing_ref,"actual_parent_test":test_ref,"original_source_blob":blob(missing_raw),"original_test_blob":blob(test_raw),"current_source_bytes_changed":False,"tests_reexecuted":False}
+
+ add(REGISTRY,jb(registry),0o644,{"kind":"canonical-ninety-two-exact-plus-six-frozen-foundations","canonical":parent[REGISTRY],"added_ids":list(wanted)})
+ corpus=json.loads(get(parent[CORPUS])[0]);oldcorpus=copy.deepcopy(corpus);pin_changes={}
+ for name,(raw,mode) in merged_raw.items():
+  if name in corpus["pinned_blobs"] and corpus["pinned_blobs"][name]!=blob(raw):
+   pin_changes[name]={"before":corpus["pinned_blobs"][name],"after":blob(raw),"source":ident(raw,mode)}
+   corpus["pinned_blobs"][name]=blob(raw)
+ need(set(corpus)==set(oldcorpus) and all(corpus[k]==oldcorpus[k] for k in corpus if k!="pinned_blobs"),"only current corpus source pins updated")
+ add(CORPUS,jb(corpus),0o644,{"kind":"current-source-identity-only","canonical":parent[CORPUS],"changed_current_pins":pin_changes,"historical_records_unchanged":True,"crypto_algorithms_changed":False})
+ # Preserve every canonical current producer and all historical metadata bytes.
+ for name,row in parent.items():
+  if name.startswith(CURRENT):need(name not in merged_raw,"original current v6 producer overwritten")
+ for name,(raw,mode) in merged_raw.items():
+  if name.endswith(".py"):ast.parse(raw,filename=name)
+  if name.endswith((".py",".rs",".toml",".md",".hepta",".S")):
+   need(raw.endswith(b"\n") and not raw.endswith(b"\n\n"),"new source EOF "+name)
+   need(all(line.rstrip(b" \t")==line for line in raw.splitlines()),"new source trailing whitespace "+name)
+ source_overlay={};inverse={};differences=[]
+ for name,(raw,mode) in sorted(merged_raw.items()):
+  previous=get(parent[name]) if name in parent else None
+  if previous is not None and raw==previous[0] and mode==previous[1]["mode"]:
+   final[name]=parent[name];continue
+  before=previous[0] if previous else b""
+  source_overlay[name]=put(CANDIDATE/name,raw,mode);final[name]=source_overlay[name]
+  inverse[name]={"before":previous[1] if previous else None,"after":source_overlay[name],"before_hex":before.hex(),"after_hex":raw.hex(),"edits":edits(before,raw),"origin":origin[name]}
+  differences.extend(difflib.unified_diff(before.decode().splitlines(True),raw.decode().splitlines(True),fromfile="canonical7704/"+name if previous else "/dev/null",tofile="candidate/"+name))
+ need(derived.keys()=={"clock","decisions","shell"},"three current producer bindings")
+ WORK.mkdir(parents=True)
+ current={}
+ for name,row in sorted(final.items()):
+  raw,actual=get(row);current[name]=put(WORK/name,raw,actual["mode"])
+ # Real fixed commit context; shared object storage is read-only and explicit.
+ run("private-git-initialize",["/usr/bin/git","init","--initial-branch=feature/chain-hia-worker-native-owner-7704-913b",WORK])
+ put(WORK/".git/objects/info/alternates",(str(T/"objects.git/objects")+"\n").encode())
+ run("private-git-bind-exact-parent",["/usr/bin/git","-C",WORK,"update-ref","refs/heads/feature/chain-hia-worker-native-owner-7704-913b",PARENT])
+ observed=run("private-git-parent-tree",["/usr/bin/git","-C",WORK,"rev-parse","HEAD","HEAD^{tree}"]).decode().splitlines()
+ need(observed==[PARENT,TREE],"private actual parent context")
+ run("private-parent-index",["/usr/bin/git","-C",WORK,"read-tree",PARENT])
+ # Worktree is a bounded visible source checkout; omitted parent leaves keep explicit skip-worktree bits.
+ omitted=sorted(set(trees)-set(current))
+ run("private-parent-visibility",["/usr/bin/git","-C",WORK,"update-index","--skip-worktree","-z","--stdin"],stdin=b"".join(x.encode()+b"\0" for x in omitted))
+ admin_before={n:git_admin(n)[1] for n in ("HEAD","index","config")}
+ admin_before_copies={n:put(OUT/"admin-before"/n,git_admin(n)[0],admin_before[n]["mode"]) for n in admin_before}
+ run("private-canonical-origin",[ "/usr/bin/git","-C",WORK,"remote","add","origin","https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"])
+ run("private-original-hooks-path",[ "/usr/bin/git","-C",WORK,"config","core.hooksPath",".githooks"])
+ remote=run("private-canonical-origin-readback",[ "/usr/bin/git","-C",WORK,"remote","get-url","origin"]).decode().strip()
+ need(remote=="https://github.com/TrillionniumFoundation/Trillionnium-Chain.git","private canonical origin")
+ admin_after={n:git_admin(n)[1] for n in admin_before}
+ need(all(all(admin_before[n][k]==admin_after[n][k] for k in ("bytes","sha256","mode")) for n in ("HEAD","index")),"private Git parent and index preserved")
+ admin_after_copies={n:put(OUT/"admin-after"/n,git_admin(n)[0],admin_after[n]["mode"]) for n in admin_after}
+ report["private_git_context_completion"]={"before":admin_before,"after":admin_after,"before_copies":admin_before_copies,"after_copies":admin_after_copies,"origin":remote,"core_hooks_path":".githooks","parent_and_index_unchanged":True}
+ for path,row in list(FRAMES.items()):
+  if Path(path).is_relative_to(WORK) or Path(path).is_relative_to(OUT) or Path(path).is_relative_to(CANDIDATE):continue
+  need(ref(path)==row,"frozen source changed after preparation "+path)
+ prior_prepared_raw,prior_prepared_ref=pin(R/"preparation-r2/result.json",19717,"5577dc4295b8cb63ac26ecdc3fd7dfed78e34b81f02fc7829828fe7b764142c5")
+ prior_prepared=json.loads(prior_prepared_raw);prior_source=json.loads(get(prior_prepared["source_before"])[0])
+ need(len(prior_source)==7772 and set(current)==set(prior_source)|set(added_parent),"complete prior source namespace plus exact twelve")
+ previous_source_differences={}
+ for name,row in prior_source.items():
+  oldraw,oldactual=get(row);newraw,newactual=get(current[name])
+  if oldraw!=newraw or oldactual["mode"]!=newactual["mode"]:
+   need(name in (AGENT+"Cargo.toml",REGISTRY,CORPUS) and oldactual["mode"]==newactual["mode"],"only build dependency, exact missing canonical registration and current source pins may differ "+name)
+   previous_source_differences[name]={"before":oldactual,"after":newactual,"before_hex":oldraw.hex(),"after_hex":newraw.hex(),"edits":edits(oldraw,newraw)}
+ need(AGENT+"Cargo.toml" in previous_source_differences,"actual missing build dependency repaired")
+ report["previous_source_differences"]=save(OUT/"build-dependency-source-inverse.json",previous_source_differences)
+ report["prior_source_unchanged_count"]=len(prior_source)-len(previous_source_differences)
+
+ need(len(source_overlay)==101 and len(current)==7784 and len(parent)==7703,"completed actual source counts")
+ failed_raw,failed_ref=pin(R/"production-native-r3/result.json",25980,"e9bc3709a6b591043fe09dea805f032d856b7680a6b8b1d89f8679a14087a91e")
+ failed=json.loads(failed_raw)
+ need(failed["status"]=="FAIL" and len(failed["commands"])==7 and [x["exit_code"] for x in failed["commands"]]==[0,0,0,0,0,0,1],"retained original first four native passes and owner read failure")
+ report["retained_incomplete_source_definition"]=prior_prepared_ref
+ report["retained_native_missing_input_failure"]=failed_ref
+ report["all_prior_7772_source_bytes_and_modes_unchanged"]=False
+ report["prior_source_changes_only_declared_build_dependency_registration_and_source_pins"]=True
+ prior_native_raw,prior_native_ref=pin(R/"production-native-r4/result.json",85321,"04ea015c672a8b281401fb50265217f5a3eae2e62e2f5ac8ef02c49c6cda2ab1")
+ prior_native=json.loads(prior_native_raw);need(prior_native["status"]=="PASS_ACTUAL_NATIVE_BUILD_ONLY" and prior_native["fresh_producer_count"]==8,"retained actual native success")
+ failure_raw,failure_ref=pin(R/"production-four-profile-r2/result.json",9097,"b9999a94b03750333266ed30fa4954c27af348a5e56713e802b66fcdc55a87cf")
+ failure=json.loads(failure_raw);need(failure["status"]=="FAIL" and len(failure["commands"])==1 and failure["commands"][0]["exit_code"]==101 and failure["scope"]["unit_crate_builds"]==0 and failure["profiles"]=={},"retained actual Cargo build failure")
+ report["retained_successful_prior_native_build"]=prior_native_ref;report["retained_actual_cargo_build_failure"]=failure_ref
+
+ import importlib.util
+ gate_path=WORK/"hia/tools/check_migration.py";gate_raw,gate_ref=read(gate_path)
+ need((len(gate_raw),sha(gate_raw))==(17658,"dcbfb4599eb207557e8881f896603f1b1bace35cec28167f79c62167d5dae225"),"unchanged original migration gate")
+ spec=importlib.util.spec_from_file_location("owner7704_original_inventory",gate_path)
+ gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate)
+ inventory=gate.migration_inventory(WORK)
+ kernels,foundations,all_hia=gate.source_inventory(inventory,WORK)
+ need(all_hia==1146,"exact complete HIA source inventory")
+ report["original_complete_source_inventory"]={"original_checker":gate_ref,"kernels":kernels,"foundations":foundations,"all_hia_source_files":all_hia,"exact_original_function_passed":True,"product_tests_executed":0}
+ source_before=save(OUT/"source-before.json",current)
+ overlayref=save(OUT/"source-overlay.json",source_overlay)
+ inverseref=save(OUT/"complete-source-inverse.json",{"schema":"trnm.worker-native-owner.fixed7704.complete-source-inverse.v1","actual_parent":PARENT,"files":inverse,"complete_forward_inverse":True,"research_targets":[]})
+ deriveref=save(OUT/"current-producer-derivations.json",producer_derivations)
+ diffref=put(OUT/"source.diff","".join(differences).encode())
+ corpusref=save(OUT/"current-corpus-identity-only.json",{"schema":"trnm.worker-native-owner.fixed7704.current-corpus-pins.v1","actual_parent":PARENT,"source":CORPUS,"current_pin_changes":pin_changes,"historical_fields_unchanged":True,"crypto_algorithms_changed":False,"research_targets":[]})
+ report.update({"status":"SOURCE_PREPARED_NOT_QUALIFIED","actual_parent_sources":parent_ref,"actual_parent_source_count":len(parent),
+  "source_count":len(current),"changed_source_count":len(source_overlay),"source_before":source_before,"source_overlay":overlayref,
+  "complete_source_inverse":inverseref,"source_diff":diffref,"current_producer_derivations":deriveref,
+  "current_producer_modules":derived,"current_corpus_identity_only":corpusref,
+  "source_layers":{"canonical_delta":ref(T/"result.json"),"published_four_io":ref(B/"handoff-r1/handoff.json"),"owner_source_merge":ref(M/"source-definition-r1/result.json")},
+  "all_56520_actual_git_tree_entries_observed":True,"source_maps_actual_git_blob_and_mode_equal":True,
+  "retained_original_successor_v6_sources_unchanged":True,"canonical_five_journal_features_and_bodies_preserved":True,
+  "registry_counts":[92,99],"all_six_added_registry_rows_exact":True,"private_git_object_alternate":str(T/"objects.git/objects"),
+  "private_git_index_parent":PARENT,"private_parent_omitted_paths":len(omitted),
+  "prior_paths_newly_visible_in_bounded_source_map":newly_visible_prior_paths,
+  "fresh_selected_metadata_pending":True,"retained_results_not_relabelled":True})
+except BaseException as exc:
+ report.update({"error":repr(exc),"traceback":traceback.format_exc()});raise
+finally:
+ print(json.dumps({"result":save(OUT/"result.json",report),"status":report["status"],"source_count":report.get("source_count"),"changed_source_count":report.get("changed_source_count")},sort_keys=True))

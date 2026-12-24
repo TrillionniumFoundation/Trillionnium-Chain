@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+import hashlib,json,os,re,shlex,stat,struct,subprocess,sys,time,traceback
+from pathlib import Path
+R=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1");WORK=R/"worktree-r5";OUT=R/"production-four-profile-r3"
+RUST=Path("/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin")
+def need(v,m):
+ if not v:raise ValueError(m)
+def read(p,links=False):
+ p=Path(p);a=p.lstat();need(stat.S_ISREG(a.st_mode) and (links or a.st_nlink==1) and p.resolve()==p,"file alias "+str(p))
+ raw=p.read_bytes();b=p.lstat();need(all(getattr(a,k)==getattr(b,k) for k in ("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")),"read interval")
+ return raw,{"path":str(p),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"mode":stat.S_IMODE(a.st_mode)}
+def put(p,b,mode=0o600):
+ p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open("xb") as f:f.write(b)
+ p.chmod(mode);return read(p)[1]
+def save(p,d):return put(p,(json.dumps(d,sort_keys=True,indent=2)+"\n").encode())
+OUT.mkdir(parents=True,exist_ok=False);(OUT/"tmp").mkdir()
+env={"PATH":str(RUST)+":/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1","GIT_OPTIONAL_LOCKS":"0","GIT_NO_LAZY_FETCH":"1","TMPDIR":str(OUT/"tmp"),"HIA_TOOLCHAIN_ROOT":"/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta","CARGO_HOME":"/home/qian-qi/.cargo","CARGO_BUILD_JOBS":"2","RUSTC":str(RUST/"rustc"),"RUSTDOC":str(RUST/"rustdoc"),"LD_LIBRARY_PATH":str(RUST.parent/"lib")}
+commands=[]
+def run(name,argv,extra=None,cwd=WORK/"trillionnium",timeout=1200,expected=0):
+ ee=dict(env);ee.update(extra or {});row={"name":name,"argv":list(map(str,argv)),"cwd":str(cwd),"environment":ee};commands.append(row);p=None
+ try:p=subprocess.run(row["argv"],cwd=cwd,env=ee,capture_output=True,timeout=timeout);row["exit_code"]=p.returncode
+ finally:
+  if p is not None:
+   for k in ("stdout","stderr"):row[k]=put(OUT/f"command-{len(commands)-1:02d}.{k}.raw",getattr(p,k))
+  row["record"]=save(OUT/f"command-{len(commands)-1:02d}.json",row)
+ need(p.returncode==expected,(name,p.returncode,p.stderr[-8192:]));return p,row
+def elf(raw):
+ assert raw[:6]==b"\x7fELF\x02\x01"
+ h=struct.unpack_from("<16sHHIQQQIHHHHHH",raw,0);assert h[2]==62
+ rows=[struct.unpack_from("<IIQQQQIIQQ",raw,h[6]+i*h[11]) for i in range(h[12])]
+ names=rows[h[13]];strings=raw[names[4]:names[4]+names[5]]
+ def name(table,at):return table[at:table.index(b"\0",at)].decode()
+ sections={name(strings,r[0]):r for r in rows};symbols={}
+ for r in rows:
+  if r[1]!=2:continue
+  t=rows[r[6]];tab=raw[t[4]:t[4]+t[5]]
+  for at in range(r[4],r[4]+r[5],r[9]):
+   n,info,other,ndx,value,size=struct.unpack_from("<IBBHQQ",raw,at)
+   if ndx and n:symbols.setdefault(name(tab,n),[]).append({"value":value,"size":size,"info":info,"visibility":other,"section":ndx})
+ loads=[struct.unpack_from("<IIQQQQQQ",raw,h[5]+i*h[9]) for i in range(h[10])]
+ return sections,symbols,loads
+def native_text(executable,obj,symbol):
+ eraw=read(executable)[0];oraw=read(obj)[0]
+ es,ey,loads=elf(eraw);ss,sy,_=elf(oraw)
+ assert len(ey.get(symbol,[]))==len(sy.get(symbol,[]))==1,symbol
+ section=ss[".text"];original=oraw[section[4]:section[4]+section[5]]
+ first=ey[symbol][0]["value"]-(sy[symbol][0]["value"]-section[3]);last=first+len(original)
+ matching=[p for p in loads if p[0]==1 and p[1]&5==5 and not p[1]&2 and p[3]<=first and last<=p[3]+p[5]]
+ assert len(matching)==1
+ p=matching[0];at=p[2]+first-p[3];actual=eraw[at:at+len(original)]
+ assert actual==original,(symbol,len(original))
+ return {"symbol":symbol,"object":read(obj)[1],"loaded_text_bytes":len(original),"loaded_text_sha256":hashlib.sha256(original).hexdigest(),"virtual_address":first,"visibility":ey[symbol][0]["visibility"],"binding":ey[symbol][0]["info"]>>4,"complete_rx_text_equal":True}
+
+
+def native_image_data(executable,record):
+ raw=read(executable)[0];_,symbols,loads=elf(raw);symbol=record["symbol"]
+ need(len(symbols.get(symbol,[]))==1,"single immutable native image object")
+ row=symbols[symbol][0];image=read(record["image"]["path"])[0]
+ need(row["size"]==len(image),"immutable image symbol size")
+ first=row["value"];last=first+len(image)
+ mapping=[p for p in loads if p[0]==1 and p[1]&4 and not p[1]&3 and p[3]<=first and last<=p[3]+p[5]]
+ need(len(mapping)==1,"immutable owner image must be read-only non-executable data")
+ p=mapping[0];offset=p[2]+first-p[3]
+ need(raw[offset:offset+len(image)]==image,"complete static owner image differs")
+ return {"symbol":symbol,"object":record["object"],"image":record["image"],"virtual_address":first,
+         "whole_image_read_only_equal":True,"runtime_execution_proof_is_separate":True}
+
+def live_owner_images(binary,profile,selected,owner):
+ folder=OUT/profile/"native-owner-live";folder.mkdir(parents=True)
+ script,tokens,marker,calls=owned_script(folder,"time.sleep(1);print('invalid-payload')")
+ ingress=folder/"ingress.jsonl";submit=folder/"submissions.jsonl"
+ request={"request_id":"live-native-owner","task_id":994,"channel":"local","user_id":"fixture","session_id":"local","text":"actual prompt","idempotency_key":"native-owner","status":"assigned","created_at_unix_ms":0,"assigned_worker":"activation-worker"}
+ put(ingress,(json.dumps(request)+"\n").encode())
+ args=[binary,"run-assigned","--worker","activation-worker","--ingress-file",ingress,"--limit","1","--submit-log",submit,
+       "--llm-adapter-cmd","/usr/bin/python3.12 "+shlex.quote(str(script)),"--llm-adapter-max-retries","0",
+       "--llm-adapter-backoff-ms","0","--llm-adapter-timeout-ms","4000"]
+ ee=dict(env);ee.update(selected);row={"name":profile+"-ordinary-live-native-owner","argv":list(map(str,args)),"cwd":str(folder),"environment":ee};commands.append(row)
+ process=subprocess.Popen(row["argv"],cwd=folder,env=ee,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+ row["self_created_worker_pid"]=process.pid
+ captured={};maps_raw=b"";error=None;stdout=stderr=b""
+ try:
+  deadline=time.monotonic()+4
+  while process.poll() is None and time.monotonic()<deadline and len(captured)<2:
+   try:
+    maps_raw=Path(f"/proc/{process.pid}/maps").read_bytes()
+    mappings=[]
+    for line in maps_raw.decode().splitlines():
+     fields=line.split(None,5);start,end=(int(x,16) for x in fields[0].split("-"))
+     mappings.append((start,end,fields[1],fields[5] if len(fields)==6 else "",line))
+    with open(f"/proc/{process.pid}/mem","rb",buffering=0) as memory:
+     for start,end,perms,name,line in mappings:
+      if not perms.startswith("r-x") or name or end-start>2*1024*1024:continue
+      memory.seek(start);loaded=memory.read(end-start)
+      for kind,record in owner["images"].items():
+       if kind in captured:continue
+       original=read(record["image"]["path"])[0];wanted=original[:36864] if kind=="shared" else original
+       at=loaded.find(wanted)
+       if at<0:continue
+       need(loaded.find(wanted,at+1)<0,"duplicate native image in one mapping")
+       address=start+at
+       if kind=="shared":
+        state=[x for x in mappings if x[0]<=address+36864 and address+40960<=x[1]]
+        need(len(state)==1 and state[0][2].startswith("rw-"),"native Once page must be RW, not executable")
+       captured[kind]={"image":record["image"],"executed_code_bytes":len(wanted),"executed_code_sha256":hashlib.sha256(wanted).hexdigest(),
+                       "mapping_line":line,"virtual_address":address,"loaded_bytes":put(folder/(kind+".loaded-code.bin"),loaded[at:at+len(wanted)]),
+                       "complete_actual_code_equal":True,"shared_once_page_rw":kind=="shared"}
+   except (FileNotFoundError,ProcessLookupError):pass
+   if len(captured)<2:time.sleep(.005)
+  stdout,stderr=process.communicate(timeout=12);row["exit_code"]=process.returncode
+  need(process.returncode==0,"live ordinary Worker return")
+  need(len(captured)==2,"two actual source-bound owner images not observed")
+  after=[json.loads(line) for line in read(ingress)[0].splitlines()]
+  need(len(after)==1 and after[0]["status"]=="FAILED_ADAPTER" and "invalid payload" in after[0]["adapter_error"],"actual owner adapter route")
+  need(json.loads(read(calls)[0])==[["actual prompt"]],"actual owner ordinary invocation")
+  family=family_gone(tokens,marker,1)
+ except BaseException as e:
+  error=e
+  if process.poll() is None:
+   try:stdout,stderr=process.communicate(timeout=12)
+   except subprocess.TimeoutExpired:
+    # Only this observer's Worker is terminated after its own bounded deadline.
+    process.kill();stdout,stderr=process.communicate(timeout=5)
+  row["exit_code"]=process.returncode
+  raise
+ finally:
+  for key,value in (("stdout",stdout),("stderr",stderr)):row[key]=put(folder/(key+".raw"),value)
+  if error:row["error"]={"type":type(error).__name__,"message":str(error)}
+  row["record"]=save(folder/"command.json",row)
+ return {"command":row["record"],"worker_pid":process.pid,"images":captured,
+         "maps":put(folder/"loaded-maps.raw",maps_raw),"self_created_family_tokens":family,
+         "all_owned_pids_reaped_or_changed_identity":True,"actual_adapter_calls":1}
+
+def checked_source_map(path):
+ source=json.loads(read(path)[0])
+ for n,row in source.items():
+  got=read(WORK/n)[1];need(all(got[k]==row[k] for k in ("bytes","sha256","mode")),"source interval "+n)
+ return source
+def owned_script(folder,tail):
+ tokens=folder/"child-tokens.json";marker=folder/"child-delayed-marker";calls=folder/"calls.json"
+ code="import os,json,pathlib,sys,time\n"
+ code+="tokens=pathlib.Path("+repr(str(tokens))+");marker=pathlib.Path("+repr(str(marker))+");calls=pathlib.Path("+repr(str(calls))+")\n"
+ code+="previous=json.loads(calls.read_text()) if calls.exists() else []\nprevious.append(sys.argv[1:]);calls.write_text(json.dumps(previous))\n"
+ code+="r,w=os.pipe();child=os.fork()\nif child==0:\n os.close(r);os.close(1);os.close(2);os.write(w,b'x');os.close(w);time.sleep(2);marker.write_text('escaped');os._exit(0)\n"
+ code+="os.close(w);os.read(r,1);os.close(r)\ndef token(p):return [p,int(open('/proc/%d/stat'%p).read().rsplit(')',1)[1].split()[19])]\n"
+ code+="previous=json.loads(tokens.read_text()) if tokens.exists() else []\nprevious.extend([token(os.getpid()),token(child)]);tokens.write_text(json.dumps(previous))\n"
+ code+=tail+"\n"
+ script=folder/"adapter.py";put(script,code.encode());return script,tokens,marker,calls
+def family_gone(tokens,marker,expected_calls):
+ rows=json.loads(read(tokens)[0]);need(len(rows)==expected_calls*2,"ordinary family count")
+ for pid,started in rows:
+  path=Path("/proc")/str(pid)/"stat"
+  try:current=int(path.read_text().rsplit(")",1)[1].split()[19])
+  except FileNotFoundError:continue
+  need(current!=started,"ordinary entry leaked owned process or zombie")
+ need(not marker.exists(),"ordinary descendant escaped cleanup")
+ return rows
+def ordinary_entry_checks(binary,profile,selected):
+ results=[]
+ for case in ("transaction-success","transaction-timeout","llm-invalid","llm-timeout","llm-limit"):
+  folder=OUT/profile/"ordinary-cases"/case;folder.mkdir(parents=True)
+  if case=="transaction-success":tail="print('tx_hash=' + ('0123abcd' if sys.argv[1]=='commit' else 'abcd0123'))"
+  elif case.endswith("timeout"):tail="time.sleep(5)"
+  elif case=="llm-limit":tail="remaining=8388609\nwhile remaining:\n n=os.write(1,b'x'*min(8192,remaining));remaining-=n"
+  else:tail="print('invalid-payload')"
+  script,tokens,marker,calls=owned_script(folder,tail)
+  adapter="/usr/bin/python3.12 "+shlex.quote(str(script))
+  ingress=folder/"ingress.jsonl";submit=folder/"submissions.jsonl"
+  extra=dict(selected);extra["TRNM_TX_ADAPTER_TIMEOUT_MS"]="400"
+  if case.startswith("transaction"):
+   record={"ts_unix_ms":0,"task_id":991,"worker":"activation-worker","nonce":992,"commit_hash":"c"*64,"result_hash":"d"*64,"salt_hex":"e"*64,"commit_cmd":"","reveal_cmd":""}
+   put(submit,(json.dumps(record)+"\n").encode());put(ingress,b"")
+   args=[binary,"flush-submissions","--submit-log",submit,"--ingress-file",ingress,"--execute","--adapter-cmd",adapter,"--max-retries","0","--backoff-ms","0","--ack-log",folder/"acks.jsonl","--event-log",folder/"events.jsonl","--progress-log",folder/"progress.jsonl"]
+   p,row=run(profile+"-ordinary-"+case,args,extra,cwd=folder,timeout=30,expected=0 if case.endswith("success") else 1)
+   if case.endswith("success"):
+    ack=[json.loads(line) for line in read(folder/"acks.jsonl")[0].splitlines()]
+    need(len(ack)==1 and ack[0]["status"]=="accepted" and ack[0]["commit_tx_hash"]=="0123abcd" and ack[0]["reveal_tx_hash"]=="abcd0123","ordinary transaction receipt")
+    want=[["commit","991","activation-worker","c"*64,"992"],["reveal","991","d"*64,"e"*64]]
+    need(json.loads(read(calls)[0])==want,"ordinary transaction argv/order")
+    expected_calls=2
+   else:
+    need(b"timeout" in p.stderr.lower(),"ordinary transaction deadline error")
+    need(len(json.loads(read(calls)[0]))==1,"ordinary transaction timeout retried")
+    need(not (folder/"acks.jsonl").exists(),"ordinary timeout wrote ack")
+    expected_calls=1
+  else:
+   record={"request_id":"runtime-"+case,"task_id":993,"channel":"local","user_id":"fixture","session_id":"local","text":"actual prompt","idempotency_key":case,"status":"assigned","created_at_unix_ms":0,"assigned_worker":"activation-worker"}
+   put(ingress,(json.dumps(record)+"\n").encode())
+   args=[binary,"run-assigned","--worker","activation-worker","--ingress-file",ingress,"--limit","1","--submit-log",submit,"--llm-adapter-cmd",adapter,"--llm-adapter-max-retries","0","--llm-adapter-backoff-ms","0","--llm-adapter-timeout-ms","400"]
+   p,row=run(profile+"-ordinary-"+case,args,extra,cwd=folder,timeout=30)
+   after=[json.loads(line) for line in read(ingress)[0].splitlines()]
+   need(len(after)==1 and after[0]["status"]=="FAILED_ADAPTER","ordinary LLM typed failure state")
+   needle={"llm-invalid":"invalid payload","llm-timeout":"timeout","llm-limit":"worker adapter output limit exceeded (8388608 bytes)"}[case]
+   need(needle in after[0]["adapter_error"],"ordinary LLM exact error class")
+   need(json.loads(read(calls)[0])==[["actual prompt"]],"ordinary LLM actual argv/attempt count")
+   need(not submit.exists(),"failed LLM wrote submission")
+   expected_calls=1
+  rows=family_gone(tokens,marker,expected_calls)
+  files={}
+  for pth in sorted(folder.rglob("*")):
+   if pth.is_file() and not pth.is_symlink():files[str(pth.relative_to(folder))]=read(pth)[1]
+  results.append({"case":case,"command":row["record"],"self_created_family_tokens":rows,"all_owned_pids_reaped_or_changed_identity":True,"calls":expected_calls,"files":files})
+ return results
+
+report={"schema":"trnm.worker-native-owner.fixed7704.actual-four-profile.v1","status":"FAIL","research_targets":[],"actual_parent":"770436a96a22f1d5313f6061f8565fe90d42ec84","actual_parent_tree":"f0b46f6126f7b5fd475237d42f51778c3d422429","whole_worker_qualified":False,"production_root_written":False,"commands":commands,"profiles":{},"scope":{"unit_crate_builds":0,"ordinary_binary_builds":0,"original_worker9_27_36_run":False,"all_four_io_features_selected_in_nondefault_modes":True}}
+before=None
+try:
+ native=json.loads(read(R/"production-native-r5/result.json")[0]);need(native["status"]=="PASS_ACTUAL_NATIVE_BUILD_ONLY" and native["actual_parent"]==report["actual_parent"] and native["actual_parent_tree"]==report["actual_parent_tree"],"native not ready or another actual parent")
+ report["native_build"]=read(R/"production-native-r5/result.json")[1];before=checked_source_map(R/"production-native-r5/source-after.json")
+ need(len(before)==7787 and native["source_count"]==7787 and native["fresh_producer_count"]==8 and native["new_metadata"]==24,"actual final source and native scope")
+ source_raw,source_ref=read(R/"preparation-r5/result.json")
+ need((source_ref["bytes"],source_ref["sha256"])==(45359,"45cdd6df067828eaf30f15255f93bcf7bf7afe65392480410f66284f66ad3692") and native["source_definition"]==source_ref,"same completed actual source definition")
+ report["source_definition"]=source_ref
+ report["source_before"]=save(OUT/"source-before.json",before)
+ oldpath=Path("/home/qian-qi/chain-hia-913b-worker-shell-path-merge-r1/four-profile-validation-r5/result.json")
+ oldraw,oldpin=read(oldpath);need(oldpin["bytes"]==409877 and oldpin["sha256"]=="fd4a2c9dee02f5cd5c5ed058659421fcad100160d2fbc473bca9fa5737352cc6","frozen shell source reference")
+ oldreport=json.loads(oldraw);need(oldreport["status"]=="PASS_ACTUAL_FOUR_PROFILE_SHELL_COMPOSITION","old reference status")
+ shelltests=set(oldreport["profiles"]["default"]["original_shell_tests"])|set(oldreport["profiles"]["default"]["new_tests"])
+ collector={n for n in oldreport["profiles"]["default"]["unit_full_roster"] if n.startswith("command_runtime_exec::") and "::native_" not in n}
+ retry={n for n in oldreport["profiles"]["default"]["unit_full_roster"] if n.startswith("tests_adapter_retry::")}
+ need(len(shelltests)==14 and len(collector)==15 and len(retry)==4,"retained original test groups")
+ newtests={"runtime_activation::"+n for n in ("shared_parser_preserves_policy_arguments_and_error_order","transaction_entry_keeps_retry_receipts_arguments_and_terminal_order","aggregate_budget_and_deadline_replace_unbounded_output","both_entry_points_cleanup_owned_families_before_return","llm_error_classes_retry_counts_and_deadlines_remain_exact")}
+ directtest="command_runtime_exec::native_group_signal::tests::actual_runtime_frontends_share_this_native_collector"
+ oldsymbol="trnm_worker_shell_program_hia_v1";newsymbol="trnm_worker_shell_program_path_hia_v1"
+ oldobject=Path(native["retained_leaf_object"]["path"]);newobject=Path(native["raw_path_object"]["path"])
+ io=[]
+ steps={"pipe_drain":("worker-pipe-step.o","worker-pipe-transport.o","trnm_worker_pipe_step_hia_v1","trnm_worker_pipe_read_once_v1"),"waitid":("worker-waitid-step.o","worker-waitid-transport.o","trnm_worker_waitid_step_hia_v1","trnm_worker_waitid_once_v1"),"pidfd":("worker-pidfd-step.o","worker-pidfd-transport.o","trnm_worker_pidfd_step_hia_v1","trnm_worker_pidfd_open_once_v1"),"group_signal":("worker-group-signal-step.o","worker-group-signal-transport.o","trnm_worker_group_signal_step_hia_v1","trnm_worker_group_kill_once_v1")}
+ allsymbols=[]
+ groupdoc=json.loads(read(native["group_signal_static_result"]["path"])[0])
+ for group,(step,transport,ssym,tsym) in steps.items():
+  if group=="group_signal":
+   objects=groupdoc["objects"];symbols=["trnm_worker_group_signal_step_hia_v1","trnm_worker_group_kill_once_v1"]
+  else:objects=native["fresh_io"][group]["objects"];symbols=native["fresh_io"][group]["public_symbols"]
+  io.extend([(objects[step],ssym),(objects[transport],tsym)]);allsymbols.extend(symbols)
+ need(len(io)==8 and len(set(allsymbols))==9,"complete IO object/symbol roster")
+ iofeatures=["worker-pipe-drain-candidate","worker-waitid-candidate","worker-pidfd-candidate","worker-group-signal-candidate","worker-native-owner-candidate"]
+ owner=native["native_owner"]
+ owner_symbols={value["symbol"] for value in owner["images"].values()}
+ need(len(owner_symbols)==2,"two immutable native image symbols")
+ pidfd_symbols={"trnm_worker_pidfd_step_hia_v1","trnm_worker_pidfd_open_once_v1"}
+ owner_tests={"command_runtime_exec::native_owner::tests::"+name for name in ("native_owner_isolated_child","native_owner_actual_errors_keep_once_and_public_types","native_owner_concurrent_single_once_and_live_mapping_permissions","native_owner_exact_error_transport_uses_original_public_types","native_owner_real_expired_deadline_leaves_owned_leader_unreaped","native_owner_actual_collector_calls_shared_owner_and_retains_output")}
+ pidfd_route="command_runtime_exec::native_pidfd::tests::native_pidfd_is_selected_in_actual_collector_installation"
+ for profile,decision,shell in (("default",False,False),("decisions-only",True,False),("shell-only",False,True),("dual",True,True)):
+  features=[];selected={"CARGO_TARGET_DIR":str(OUT/(profile+"-target"))};ionative=profile!="default"
+  if ionative:
+   features.extend(iofeatures)
+   selected.update({n:"selfhost" for n in ("TRNM_WORKER_PIPE_DRAIN_PROFILE","TRNM_WORKER_WAITID_PROFILE","TRNM_WORKER_PIDFD_PROFILE","TRNM_WORKER_GROUP_SIGNAL_PROFILE","TRNM_WORKER_NATIVE_OWNER_PROFILE")})
+  if decision:features.append("worker-decisions-candidate");selected["TRNM_WORKER_DECISIONS_PROFILE"]="selfhost"
+  if shell:features.append("worker-shell-program-candidate");selected["TRNM_WORKER_SHELL_PROFILE"]="selfhost"
+  args=[str(RUST/"cargo"),"test","--offline","--locked","-p","trnm-worker-agent","--bin","trnm-worker-agent","--no-default-features","--no-run","--message-format=json"]
+  if features:args+=["--features",",".join(features)]
+  p,row=run(profile+"-complete-unit-crate",args,selected)
+  artifacts=[json.loads(x) for x in p.stdout.splitlines() if x.startswith(b"{")]
+  got=[x for x in artifacts if x.get("reason")=="compiler-artifact" and x.get("target",{}).get("name")=="trnm-worker-agent" and x.get("profile",{}).get("test") and x.get("executable")]
+  need(len(got)==1,"unit executable roster");unit=OUT/profile/"unit.elf";unitref=put(unit,read(got[0]["executable"],links=True)[0],0o700)
+  report["scope"]["unit_crate_builds"]+=1
+  listing,_=run(profile+"-unit-list",[unit,"--list","--format","terse"],selected,timeout=60)
+  names={line.removesuffix(": test") for line in listing.stdout.decode().splitlines() if line.endswith(": test")}
+  wanted=shelltests|collector|retry|newtests
+  if ionative:wanted.update(owner_tests|{directtest,pidfd_route})
+  need((owner_tests<=names)==ionative,"owner test selection")
+  need(wanted<=names,(profile,"required actual tests missing",sorted(wanted-names)))
+  need((directtest in names)==ionative,"direct actual IO test cfg")
+  tests=[]
+  for name in sorted(wanted):
+   p,rec=run(profile+"-"+name,[unit,"--exact",name,"--nocapture","--test-threads=1"],selected,timeout=120)
+   need(b"1 passed; 0 failed;" in p.stdout,"actual selected test count");tests.append({"name":name,"command":rec["record"]})
+  args=[str(RUST/"cargo"),"build","--offline","--locked","-p","trnm-worker-agent","--bin","trnm-worker-agent","--no-default-features","--message-format=json"]
+  if features:args+=["--features",",".join(features)]
+  p,_=run(profile+"-ordinary-worker-binary",args,selected)
+  artifacts=[json.loads(x) for x in p.stdout.splitlines() if x.startswith(b"{")]
+  got=[x for x in artifacts if x.get("reason")=="compiler-artifact" and x.get("target",{}).get("name")=="trnm-worker-agent" and not x.get("profile",{}).get("test") and x.get("executable")]
+  need(len(got)==1,"ordinary executable roster");binary=OUT/profile/"ordinary.elf";binref=put(binary,read(got[0]["executable"],links=True)[0],0o700)
+  report["scope"]["ordinary_binary_builds"]+=1
+  proof={}
+  for kind,path in (("unit",unit),("ordinary",binary)):
+   sy=elf(read(path)[0])[1];expected_raw=shell;expected_leaf=decision and (kind=="unit" or not shell)
+   need((newsymbol in sy)==expected_raw,(profile,kind,"raw symbol"));need((oldsymbol in sy)==expected_leaf,(profile,kind,"leaf symbol"))
+   active_io=[(obj,symbol) for obj,symbol in io if not (kind=="ordinary" and symbol in pidfd_symbols)]
+   expected_symbols=set(allsymbols)-(pidfd_symbols if kind=="ordinary" else set())
+   present=sorted(set(allsymbols)&set(sy));need(present==(sorted(expected_symbols) if ionative else []),(profile,kind,"exact IO selection"))
+   need((owner_symbols&set(sy))==(owner_symbols if ionative else set()),"owner static image selection")
+   proof[kind]={"raw_path_present":expected_raw,"retained_leaf_present":expected_leaf,"raw_path":native_text(path,newobject,newsymbol) if expected_raw else None,"retained_leaf":native_text(path,oldobject,oldsymbol) if expected_leaf else None,"io_symbols_present":present,"io_complete_objects":[native_text(path,Path(obj["path"]),symbol) for obj,symbol in active_io] if ionative else [],"native_owner_read_only_images":[native_image_data(path,row) for row in owner["images"].values()] if ionative else [],"unused_standalone_pidfd_absent":ionative and kind=="ordinary","default_nine_symbols_absent":not ionative}
+  ordinary=ordinary_entry_checks(binary,profile,selected)
+  live=live_owner_images(binary,profile,selected,owner) if ionative else None
+  args=[str(RUST/"cargo"),"clippy","--offline","--locked","-p","trnm-worker-agent","--all-targets","--no-default-features"]
+  if features:args+=["--features",",".join(features)]
+  args+=["--","-D","warnings"];run(profile+"-all-target-clippy",args,selected)
+  report["profiles"][profile]={"features":features,"selected_environment":selected,"unit":unitref,"ordinary":binref,"unit_full_roster":sorted(names),"retained_collector_tests":sorted(collector),"retained_shell_tests":sorted(shelltests),"retained_retry_tests":sorted(retry),"new_runtime_tests":sorted(newtests),"shared_selected_collector_test":directtest if ionative else None,"actual_tests":tests,"native_rx_proofs":proof,"ordinary_actual_calls":ordinary,"native_owner_actual_live_execution":live,"native_owner_tests":sorted(owner_tests) if ionative else [],"retained_pidfd_collector_selection":pidfd_route if ionative else None,"owned_fault_subprocess_cases":6 if ionative else 0}
+  save(OUT/(profile+"-completed.json"),report["profiles"][profile])
+ after={n:read(WORK/n)[1] for n in before}
+ need(all(all(after[n][k]==before[n][k] for k in ("bytes","sha256","mode")) for n in before),"complete measured source changed")
+ report["source_after"]=save(OUT/"source-after.json",after);report["source_count"]=len(after);report["complete_source_unchanged"]=True
+ report["status"]="PASS_ACTUAL_FOUR_PROFILE_NATIVE_OWNER_COMPONENT"
+except BaseException as e:report.update({"error":repr(e),"traceback":traceback.format_exc()});raise
+finally:print(json.dumps({"result":save(OUT/"result.json",report),"status":report["status"]}))

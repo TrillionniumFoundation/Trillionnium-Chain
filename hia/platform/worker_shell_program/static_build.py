@@ -16,7 +16,7 @@ from hia.platform.worker_journal_write.contract import elf
 COMPILER = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 TOOLCHAIN = "f33d8da316de8fdf27b504371f1a5310997ff548"
 SOURCE = "hia/src/worker_agent/shell_program_classification.hepta"
-SYMBOL = "trnm_worker_shell_program_hia_v1"
+SYMBOL = "trnm_worker_shell_program_path_hia_v1"
 WORKER = "trillionnium/crates/trnm-worker-agent/"
 BOUNDARY = "trillionnium/crates/trnm-worker-task-state-boundary/"
 ROSTER = sorted([
@@ -24,10 +24,20 @@ ROSTER = sorted([
     "hia/platform/worker_shell_program/static_build.py",
     "hia/src/worker_agent/shell_program_classification.md",
     "hia/tests/test_worker_shell_program.py",
+    "hia/platform/worker_decisions/audit_shell_current_v1.py",
+    "hia/tests/rust_worker_shell_path_composition.rs",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime.rs",
+    "hia/tests/rust_worker_runtime_activation.rs",
+    "hia/platform/worker_runtime_activation/CONTRACT.md",
+    "hia/platform/worker_shell_program/runtime_activation_parent_inverse.json",
+    "hia/tests/worker_shell_path_merge_original.py",
+    "hia/tests/worker_shell_canonical_merge_original.py",
+    "hia/platform/worker_shell_program/canonical_merge_source_inverse.json",
+    "hia/platform/worker_shell_program/source_inverse.json",
     *[WORKER + path for path in ["Cargo.toml", "build.rs", "src/main.rs",
         "src/command_runtime_parse.rs", "src/llm_runtime_exec.rs", "src/tests.rs"]],
     *[BOUNDARY + path for path in ["Cargo.toml", "build.rs",
-        "src/lib.rs", "src/shell_program.rs", "shell_program_build.rs"]],
+        "src/lib.rs", "src/shell_program.rs", "src/shell_program_path.rs", "shell_program_build.rs"]],
 ])
 
 def digest(raw):

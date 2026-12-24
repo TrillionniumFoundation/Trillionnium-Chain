@@ -1,0 +1,14 @@
+{
+  "actual_parent": "770436a96a22f1d5313f6061f8565fe90d42ec84",
+  "actual_parent_tree": "f0b46f6126f7b5fd475237d42f51778c3d422429",
+  "error": "ValueError('repository source mode')",
+  "open_global_gates": 9,
+  "product_tests_executed": 0,
+  "research_targets": [],
+  "retired_packages": 0,
+  "schema": "trnm.worker-native-owner.fixed7704.final-source-definition.v1",
+  "status": "FAIL",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/freeze-final-source-r1.py\", line 52, in <module>\n    need(actual[\"mode\"] in (0o644,0o755),\"repository source mode\")\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/freeze-final-source-r1.py\", line 10, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: repository source mode\n",
+  "whole_worker_qualified": false,
+  "worktree": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r3"
+}

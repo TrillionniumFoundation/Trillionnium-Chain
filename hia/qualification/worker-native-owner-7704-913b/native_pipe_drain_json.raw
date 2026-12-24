@@ -1,0 +1,423 @@
+{
+  "actual_parent": null,
+  "archive": {
+    "bytes": 19392,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/libtrnm_worker_pipe_borrowed.a",
+    "sha256": "679521c6b48c28f5d5273f1344c8fb23409c90ac09432117964697005a9376b1"
+  },
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r5",
+      "record": {
+        "bytes": 778,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-00.json",
+        "sha256": "8ca425c328b58f77945ac418c69c7b1dfe7396284f41366c94ea5d361be7772d"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-00.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-00.stdout.raw",
+        "sha256": "5fb4f3497f0e7c05a15064dda1f4d8c90369da070cb70bab040b7b9099c6780b"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=no"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r5",
+      "record": {
+        "bytes": 812,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-01.json",
+        "sha256": "bff5ef474d7ab3f530fa9b0842f7cc77331925fafccc20b6bdd97bd5fab28978"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-01.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-01.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r5",
+      "record": {
+        "bytes": 953,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-02.json",
+        "sha256": "2c5b3ee44fda0f816afef99bd8e10618c5a9679216d72b053fdbd438c3521e5f"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-02.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 19691,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-02.stdin.raw",
+        "sha256": "55b621ff2fc05535e35aa4bd8f7290af8b144b4124c1b362317218a5f3362753"
+      },
+      "stdout": {
+        "bytes": 18168,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-02.stdout.raw",
+        "sha256": "cc888f50493286367eefc7cc857a515c059fe18a092ca53243f839b590aa6e45"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_worker_pipe_step_hia_v1",
+        "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/worker-pipe-step-original.o",
+        "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/worker-pipe-step.o"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r5",
+      "record": {
+        "bytes": 1013,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-03.json",
+        "sha256": "4d67a654eccd3a06dc40eb93dc7b3d7e679454ad58b07a4f1f6a7301e4b2675b"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-03.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-03.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-as",
+        "--64",
+        "-o",
+        "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/worker-pipe-transport.o",
+        "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r5/hia/platform/worker_pipe_borrowed_v1/linux_x64.S"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r5",
+      "record": {
+        "bytes": 975,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-04.json",
+        "sha256": "1af82447ce8f8f3b670e515543ee396115f142dcaa0e3e9702e906ad9dd0f0c0"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-04.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-04.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-readelf",
+        "-rW",
+        "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/worker-pipe-step.o"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r5",
+      "record": {
+        "bytes": 833,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-05.json",
+        "sha256": "34ea9bfee963d7eae3f6af5603881a0f460cd8afb0bd164465b1f669edc86d36"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-05.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 40,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-05.stdout.raw",
+        "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-readelf",
+        "-rW",
+        "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/worker-pipe-transport.o"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r5",
+      "record": {
+        "bytes": 838,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-06.json",
+        "sha256": "27959b3cd16cafa3adbe8431b0dc9df472f112fdaa7176b8cf084b1451f2391f"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-06.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 40,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-06.stdout.raw",
+        "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-ar",
+        "crsD",
+        "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/libtrnm_worker_pipe_borrowed.a",
+        "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/worker-pipe-step.o",
+        "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/worker-pipe-transport.o"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r5",
+      "record": {
+        "bytes": 1089,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-07.json",
+        "sha256": "754421d663ec4c630352a294f0a9d51bdd003e69376e1abdfe25a33fd160f194"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-07.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-07.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-ar",
+        "t",
+        "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/libtrnm_worker_pipe_borrowed.a"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r5",
+      "record": {
+        "bytes": 838,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-08.json",
+        "sha256": "348fb25335aeec85f28cc68a142dd4c8ed02870cd4f70f026805fadaeed34835"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-08.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 43,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/command-08.stdout.raw",
+        "sha256": "dd65cbade3eb96cfc8505a30f0cb8ce6412970486a96d173b8e709614d0429a3"
+      }
+    }
+  ],
+  "compiler": {
+    "bytes": 673903,
+    "mode": 320,
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "emission": {
+    "artifact_bytes": 18168,
+    "artifact_sha256": "cc888f50493286367eefc7cc857a515c059fe18a092ca53243f839b590aa6e45",
+    "borrowed_entry_profile": "legacy-f0-private-buffers",
+    "chain_migration": {
+      "backend": "selfhost",
+      "composed_source_sha256": "56f31ec990a0f70fd0324d74b02e28871da2a97ac64c3f9408f83fd3065853d8",
+      "core_sha256": "e3f9146dd121e2cc1c08dacae3ddbc944ab2b49fce97fcd6e329c603ca21698f",
+      "hosted_build_driver": true,
+      "inputs": [
+        {
+          "path": "platform/worker_pipe_borrowed_v1/step.hepta",
+          "sha256": "56f31ec990a0f70fd0324d74b02e28871da2a97ac64c3f9408f83fd3065853d8"
+        },
+        {
+          "path": "components.json",
+          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+        }
+      ],
+      "source_sha256": "56f31ec990a0f70fd0324d74b02e28871da2a97ac64c3f9408f83fd3065853d8",
+      "toolchain_repository": "TrillionniumFoundation/Hepta",
+      "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+      "whole_chain_native": false
+    },
+    "claims": {
+      "direct_machine_code": true,
+      "external_linker_used": false,
+      "fallback_used": false,
+      "python_emitter_used": false,
+      "self_hosted": true,
+      "whole_native_delivery_qualified": false
+    },
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "compiler_wire_sha256": "55b621ff2fc05535e35aa4bd8f7290af8b144b4124c1b362317218a5f3362753",
+    "exports": [
+      "f0"
+    ],
+    "kind": "object",
+    "object_sha256": "cc888f50493286367eefc7cc857a515c059fe18a092ca53243f839b590aa6e45",
+    "ok": true,
+    "output": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/worker-pipe-step-original.o",
+    "output_profile_selection": "selfhost_elf",
+    "schema": "trnm.hia.selfhost-build.v1",
+    "status": "native_emitted_not_executed"
+  },
+  "metadata": {
+    "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_archive.hex": {
+      "bytes": 38785,
+      "mode": 420,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/worker_pipe_drain_archive.hex",
+      "sha256": "cb05fad9b3e9cd2afc1c4afd917f8ff34bd8f92a208800952f6ee6d73e11c1ee"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_binding.rs": {
+      "bytes": 2820,
+      "mode": 420,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/worker_pipe_drain_binding.rs",
+      "sha256": "90179cde0b902b60e33a8f6637aa023223ddc6deb33787639b80c9bd859977c8"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_manifest.json": {
+      "bytes": 16950,
+      "mode": 420,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/worker_pipe_drain_manifest.json",
+      "sha256": "bf65f9003784f4f0f4d69d48d60725e2b28348fb0bd6bf4952ff6c9d3345d65c"
+    }
+  },
+  "objects": {
+    "worker-pipe-step.o": {
+      "bytes": 18192,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/worker-pipe-step.o",
+      "sha256": "e0ce139ee1d72ca5ec7477afbd1a2f707849a0dc05ec11eb582d5e535c02dbad"
+    },
+    "worker-pipe-transport.o": {
+      "bytes": 800,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r5/pipe_drain/worker-pipe-transport.o",
+      "sha256": "aea2eded1c1ed3216ed03b80bb08a2ccc1ffcf680026e965d4bf0ed76ab20dc5"
+    }
+  },
+  "schema": "trnm.worker-pipe-borrowed.static-artifacts.v1",
+  "source_map": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "mode": 420,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/worker_pipe_borrowed_v1/CONTRACT.md": {
+      "bytes": 2569,
+      "mode": 420,
+      "sha256": "afc55b155adcb6e37a8871f737adfc5344321f35db6e41dc8ca7ef7cf1c23a5c"
+    },
+    "hia/platform/worker_pipe_borrowed_v1/linux_x64.S": {
+      "bytes": 611,
+      "mode": 420,
+      "sha256": "507974c3dc54faefe3bf4ce856385297d6c52651f00914154d1b2fc2fe7e77f6"
+    },
+    "hia/platform/worker_pipe_borrowed_v1/static_build.py": {
+      "bytes": 8108,
+      "mode": 420,
+      "sha256": "b32e42695d072a8e1de701bfd51379b6763dba9a2d02c6c7098854060737387a"
+    },
+    "hia/platform/worker_pipe_borrowed_v1/step.hepta": {
+      "bytes": 19708,
+      "mode": 420,
+      "sha256": "56f31ec990a0f70fd0324d74b02e28871da2a97ac64c3f9408f83fd3065853d8"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "mode": 420,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "mode": 420,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 2186,
+      "mode": 420,
+      "sha256": "f8158af121aac9224c6c585d1938680b34e81bb57644e7dbfa8bf9d40640230f"
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "bytes": 20152,
+      "mode": 420,
+      "sha256": "5fec73789e661ba4336c227ca4e708cb3352ba5ab32b79ef64637c17ef9804d7"
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_pipe.rs": {
+      "bytes": 4743,
+      "mode": 420,
+      "sha256": "85ca29325fb6d2667d634f6f9d30ea4343b62cb1e28f4a315f4103682ae3be35"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "bytes": 37423,
+      "mode": 420,
+      "sha256": "1d2262f535607068d934328b61d86bec914ce7fb40ac633d86268c3da478d8da"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_pipe_hia.rs": {
+      "bytes": 5176,
+      "mode": 420,
+      "sha256": "f77d84447bb9dffbe8c71c2567813a2ff1b5efbac212a1875724b91b1a62ddb8"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_pipe_hia_tests.rs": {
+      "bytes": 7703,
+      "mode": 420,
+      "sha256": "07f0df60dfde1fe5a8797d4f13fd16a4eeb18601e08d56468f7d57758b1ed793"
+    }
+  },
+  "status": "PASS",
+  "whole_worker_qualified": false
+}

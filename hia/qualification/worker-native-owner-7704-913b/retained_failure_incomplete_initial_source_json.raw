@@ -1,0 +1,16 @@
+{
+  "actual_parent": "770436a96a22f1d5313f6061f8565fe90d42ec84",
+  "actual_parent_tree": "f0b46f6126f7b5fd475237d42f51778c3d422429",
+  "commands": [],
+  "error": "ValueError('missing canonical before source hia/platform/transport_request/rust_oracle.py')",
+  "native_execution": false,
+  "open_global_gates": 9,
+  "product_tests_executed": 0,
+  "research_targets": [],
+  "retired_packages": 0,
+  "schema": "trnm.worker-native-owner.fixed7704.source-preparation.v1",
+  "status": "FAIL",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/prepare-source-r1.py\", line 108, in <module>\n    need(name in baseline,\"missing canonical before source \"+name)\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/prepare-source-r1.py\", line 23, in need\n    if not ok:raise ValueError(msg)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: missing canonical before source hia/platform/transport_request/rust_oracle.py\n",
+  "whole_worker_qualified": false,
+  "worktree": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r1"
+}

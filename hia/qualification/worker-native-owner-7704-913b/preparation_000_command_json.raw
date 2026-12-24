@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "--git-dir",
+    "/home/qian-qi/chain-hia-913b-canonical-7704-source-transfer-r1/verified-r1/objects.git",
+    "ls-tree",
+    "-r",
+    "-z",
+    "b4d12adcfa597690113671e8f98801c07704645f"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "name": "retained-b4d-complete-git-tree",
+  "stderr": {
+    "bytes": 0,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/preparation-r5/command-00.stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 8209751,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/preparation-r5/command-00.stdout.raw",
+    "sha256": "b3a83035f478282dc5ad0f96f751d1903f3305c3cfbba20732643f3517151ce1"
+  }
+}

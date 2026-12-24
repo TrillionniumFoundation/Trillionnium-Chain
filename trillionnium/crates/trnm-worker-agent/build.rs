@@ -1,4 +1,79 @@
+#[cfg(unix)]
+#[path = "build_worker_native_owner.rs"]
+mod worker_native_owner;
+
+#[cfg(unix)]
+#[path = "build_worker_group_signal.rs"]
+mod worker_group_signal;
+
+#[cfg(unix)]
+#[path = "build_worker_pidfd.rs"]
+mod worker_pidfd;
+
+#[cfg(unix)]
+#[path = "build_worker_waitid.rs"]
+mod worker_waitid;
+
+#[cfg(unix)]
+#[path = "build_worker_pipe.rs"]
+mod worker_pipe;
+
 fn main() {
+    #[cfg(not(unix))]
+    {
+        println!("cargo::rustc-check-cfg=cfg(worker_native_owner_hia)");
+        println!("cargo::rerun-if-env-changed=TRNM_WORKER_NATIVE_OWNER_PROFILE");
+        assert!(
+            std::env::var_os("TRNM_WORKER_NATIVE_OWNER_PROFILE").is_none(),
+            "native Worker owner requires Linux x86-64"
+        );
+    }
+    #[cfg(unix)]
+    worker_native_owner::configure();
+    #[cfg(not(unix))]
+    {
+        println!("cargo::rustc-check-cfg=cfg(worker_group_signal_hia)");
+        println!("cargo::rerun-if-env-changed=TRNM_WORKER_GROUP_SIGNAL_PROFILE");
+        assert!(
+            std::env::var_os("TRNM_WORKER_GROUP_SIGNAL_PROFILE").is_none(),
+            "native Worker group signal profile requires Linux x86-64"
+        );
+    }
+    #[cfg(unix)]
+    worker_group_signal::configure();
+    #[cfg(not(unix))]
+    {
+        println!("cargo::rustc-check-cfg=cfg(worker_pidfd_hia)");
+        println!("cargo::rerun-if-env-changed=TRNM_WORKER_PIDFD_PROFILE");
+        assert!(
+            std::env::var_os("TRNM_WORKER_PIDFD_PROFILE").is_none(),
+            "native Worker pidfd profile requires Linux x86-64"
+        );
+    }
+    #[cfg(unix)]
+    worker_pidfd::configure();
+    #[cfg(not(unix))]
+    {
+        println!("cargo::rustc-check-cfg=cfg(worker_waitid_hia)");
+        println!("cargo::rerun-if-env-changed=TRNM_WORKER_WAITID_PROFILE");
+        assert!(
+            std::env::var_os("TRNM_WORKER_WAITID_PROFILE").is_none(),
+            "native Worker waitid profile requires Linux x86-64"
+        );
+    }
+    #[cfg(unix)]
+    worker_waitid::configure();
+    #[cfg(not(unix))]
+    {
+        println!("cargo::rustc-check-cfg=cfg(worker_pipe_drain_hia)");
+        println!("cargo::rerun-if-env-changed=TRNM_WORKER_PIPE_DRAIN_PROFILE");
+        assert!(
+            std::env::var_os("TRNM_WORKER_PIPE_DRAIN_PROFILE").is_none(),
+            "native Worker pipe profile requires Linux x86-64"
+        );
+    }
+    #[cfg(unix)]
+    worker_pipe::configure();
     const SHELL_PROFILE: &str = "TRNM_WORKER_SHELL_PROFILE";
     println!("cargo::rustc-check-cfg=cfg(worker_shell_program_hia)");
     println!("cargo::rerun-if-env-changed={SHELL_PROFILE}");

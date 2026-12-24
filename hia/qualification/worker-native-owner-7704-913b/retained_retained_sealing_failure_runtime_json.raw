@@ -1,0 +1,53 @@
+{
+  "schema": "trnm.worker-native-owner.fixed7704.handoff-observer-failure-runtime.v1",
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/seal-final-handoff-r1.py"
+    ],
+    "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "chain-hia-913b-owner-7704-final-actual-component-handoff-r1",
+    "timeout_seconds": 600,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 10
+  },
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/seal-final-handoff-r1.py\"\n    ],\n    \"created_unix_ms\": 1798143427775,\n    \"cwd\": \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a9b344bf-d253-1fdd4\",\n    \"idempotency_key\": \"chain-hia-913b-owner-7704-final-actual-component-handoff-r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a9b344bf-d253-1fdd4\",\n    \"request_digest\": \"077d893074dbe3c30f52930ae37c0fae5206f801be84886e6438a241343aa76b\",\n    \"request_fingerprint\": 539738371566330819,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a9b344bf-d253-1fdd4\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a9b344bf-d253-1fdd4\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798143428972,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a2a9b344bf-d253-1fdd4\",\n  \"launch_nonce\": \"0ee829d602b57ddb26021cd10a1cb7f2\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 504,\n      \"stored\": 504\n    },\n    \"stdout\": {\n      \"seen\": 251,\n      \"stored\": 251\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "streams": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a9b344bf-d253-1fdd4\",\n  \"stderr\": {\n    \"bytes_hex\": \"54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d776f726b65722d6e61746976652d6f776e65722d373730342d736f757263652d72312f7365616c2d66696e616c2d68616e646f66662d72312e7079222c206c696e652036322c20696e203c6d6f64756c653e0a202020206e65656428726571756573745b22686f7374225d3d3d6a6f625b22686f7374225d3d3d226465736b746f702220616e6420726571756573745b2265786563757461626c65225d3d3d6a6f625b2265786563757461626c65225d3d3d222f7573722f62696e2f707974686f6e332e3132220a202046696c6520222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d776f726b65722d6e61746976652d6f776e65722d373730342d736f757263652d72312f7365616c2d66696e616c2d68616e646f66662d72312e7079222c206c696e6520392c20696e206e6565640a202020206966206e6f7420763a72616973652056616c75654572726f72286d290a202020202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a56616c75654572726f723a2061637475616c2072756e74696d6520646973706174636820736f757263655f62696e64696e670a\",\n    \"eof\": true,\n    \"next_offset\": 504,\n    \"offset\": 0,\n    \"size\": 504,\n    \"text\": \"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/seal-final-handoff-r1.py\\\", line 62, in <module>\\n    need(request[\\\"host\\\"]==job[\\\"host\\\"]==\\\"desktop\\\" and request[\\\"executable\\\"]==job[\\\"executable\\\"]==\\\"/usr/bin/python3.12\\\"\\n  File \\\"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/seal-final-handoff-r1.py\\\", line 9, in need\\n    if not v:raise ValueError(m)\\n             ^^^^^^^^^^^^^^^^^^^\\nValueError: actual runtime dispatch source_binding\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2268616e646f6666223a206e756c6c2c2022726573756c74223a207b226279746573223a203733312c20226d6f6465223a203338342c202270617468223a20222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d776f726b65722d6e61746976652d6f776e65722d373730342d736f757263652d72312f68616e646f66662d72312f726573756c742e6a736f6e222c2022736861323536223a202237303637666464306463313533336334313839633139323563613162306535396637306465316361656433326533316362666461303733313562613033303833227d2c2022737461747573223a20224641494c227d0a\",\n    \"eof\": true,\n    \"next_offset\": 251,\n    \"offset\": 0,\n    \"size\": 251,\n    \"text\": \"{\\\"handoff\\\": null, \\\"result\\\": {\\\"bytes\\\": 731, \\\"mode\\\": 384, \\\"path\\\": \\\"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/handoff-r1/result.json\\\", \\\"sha256\\\": \\\"7067fdd0dc1533c4189c1925ca1b0e59f70de1caed32e31cbfda07315ba03083\\\"}, \\\"status\\\": \\\"FAIL\\\"}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "actual_product_results_modified": false,
+  "source_files_written": false,
+  "research_targets": []
+}

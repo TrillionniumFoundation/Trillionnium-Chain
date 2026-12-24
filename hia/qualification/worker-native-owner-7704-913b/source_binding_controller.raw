@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Check the real merged current producer/readers before native emission."""
+import ast,hashlib,importlib,json,os,stat,sys,traceback
+from pathlib import Path
+R=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1")
+W=R/"worktree-r5";OUT=R/"source-binding-validation-r6"
+def need(v,m):
+ if not v:raise ValueError(m)
+def read(p):
+ p=Path(p);a=p.lstat();need(p.resolve()==p and stat.S_ISREG(a.st_mode) and a.st_nlink==1,"read alias "+str(p))
+ raw=p.read_bytes();b=p.lstat();need(all(getattr(a,k)==getattr(b,k) for k in ("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")),"source interval")
+ return raw,{"path":str(p),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"mode":stat.S_IMODE(a.st_mode)}
+def save(p,d):
+ p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open("xb") as f:f.write((json.dumps(d,sort_keys=True,indent=2)+"\n").encode())
+ p.chmod(0o600);return read(p)[1]
+def check_map(m):return {n:read(W/n)[1] for n in m}
+OUT.mkdir(parents=True,exist_ok=False)
+report={"schema":"trnm.worker-native-owner.fixed7704.current-producer-source-validation.v1","status":"FAIL","worktree":str(W),"products_executed":False,"native_compiler_executed":False,"whole_worker_qualified":False,"research_targets":[]}
+try:
+ raw,source=read(R/"preparation-r5/result.json")
+ need((len(raw),source["sha256"])==(45359,"45cdd6df067828eaf30f15255f93bcf7bf7afe65392480410f66284f66ad3692"),"fixed prepared source")
+ doc=json.loads(raw);need(doc["status"]=="SOURCE_PREPARED_NOT_QUALIFIED" and doc["actual_parent"]=="770436a96a22f1d5313f6061f8565fe90d42ec84","actual source parent")
+ before=json.loads(read(doc["source_before"]["path"])[0])
+ need(len(before)==7784 and all(read(W/n)[1]==row for n,row in before.items()),"whole actual source map")
+ report["source_definition"]=source;report["source_before"]=doc["source_before"]
+ sys.path.insert(0,str(W));os.chdir(W)
+ from hia.platform.worker_native_owner_composition_v1 import static_build as owner_static
+ need(len(owner_static.REQUIRED)==len(set(owner_static.REQUIRED)) and set(owner_static.REQUIRED)<=set(before),"complete declared owner native source roster")
+ report["declared_owner_native_inputs"]={"count":len(owner_static.REQUIRED),"all_in_source_before":True,"original_roster_unchanged":True}
+ from hia.platform.worker_profiles_successor_v6 import derive
+ derive.verify();report["original_successor_v6_complete_derivation_unchanged"]=True
+ from hia.tests import worker_shell_canonical_merge_original as original
+ main=original.original_main_binding(W);audit=original.original_audit_binding(W)
+ need(main.get("complete_roundtrip") is True and main["canonical_library_source_inverse"]["complete_roundtrip"] is True,"complete current main inverse")
+ need(audit["canonical_library_source_inverse"]["complete_roundtrip"] is True and audit["raw_path_merge_source_inverse"]["complete_roundtrip"] is True,"complete current audit inverse")
+ report["actual_original_main_binding"]=save(OUT/"original-main-binding.json",main)
+ report["actual_original_audit_binding"]=save(OUT/"original-audit-binding.json",audit)
+ from hia.tests import worker_journal_original_v7 as journal
+ j=journal.original_journal_binding(W);need(j["complete_new_to_previous_to_original_source_inverses"] is True,"journal full retained inverse")
+ report["actual_journal_v7_binding"]=save(OUT/"journal-v7-binding.json",j)
+ from hia.tools.toolchain import pinned_toolchain
+ toolchain_root,toolchain_pin=pinned_toolchain()
+ report["actual_pinned_toolchain"]={"root":str(toolchain_root),"pin":toolchain_pin,"native_compiler_executed":False}
+ maps={};union={}
+ for group in ("clock","decisions","shell"):
+  module=importlib.import_module("hia.platform.worker_native_owner_composition_v1.current_"+group)
+  need(Path(module.__file__).resolve()==W/doc["current_producer_modules"][group],"physical current producer")
+  current=module.source_map()
+  need(current and all({"bytes":read(W/n)[1]["bytes"],"sha256":read(W/n)[1]["sha256"]}==row for n,row in current.items()),"actual source map "+group)
+  need(doc["current_producer_modules"][group] in current,"producer self source binding")
+  need({"hia/tests/worker_shell_canonical_merge_original.py","hia/platform/worker_shell_program/canonical_merge_source_inverse.json"}<=set(current),"complete reader proof bound "+group)
+  need(module.source_map()==current,"repeated current source map "+group)
+  for n,row in current.items():
+   need(n not in union or union[n]==row,"cross producer source disagreement "+n);union[n]=row
+  maps[group]={"source_count":len(current),"source_map":save(OUT/(group+"-sources.json"),current),"source":read(module.__file__)[1]}
+  if group=="decisions":
+   from hia.platform.worker_profiles_successor_v6 import decisions_producer as parent
+   need(len(module.ENTRIES)==31 and module.ENTRIES[:30]==parent.ENTRIES and module.ENTRIES[-1][2]=="trnm_worker_shell_program_hia_v1","canonical thirty retained and leaf appended")
+  if group=="shell":need(module.SYMBOL=="trnm_worker_shell_program_path_hia_v1","independent raw path symbol")
+ report["current_producers"]=maps;report["actual_source_union"]=save(OUT/"current-source-union.json",union)
+ after=check_map(before);need(after==before,"whole source before after")
+ report["source_after"]=save(OUT/"source-after.json",after)
+ report["status"]="PASS_SOURCE_BINDING_ONLY";report["source_count"]=len(after)
+except BaseException as e:report.update({"error":repr(e),"traceback":traceback.format_exc()});raise
+finally:print(json.dumps({"result":save(OUT/"result.json",report),"status":report["status"]},sort_keys=True))

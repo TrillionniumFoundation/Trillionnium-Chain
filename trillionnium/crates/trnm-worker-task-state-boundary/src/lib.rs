@@ -2,8 +2,11 @@
 //! values; the separately selected task_lock module owns a real native lock.
 #![deny(unsafe_op_in_unsafe_fn)]
 
-#[cfg(worker_shell_program_hia)]
+#[cfg(worker_decisions_hia)]
 pub mod shell_program;
+
+#[cfg(worker_shell_program_hia)]
+pub mod shell_program_path;
 
 #[cfg(worker_journal_record_capacity_hia)]
 pub mod journal_record_capacity;

@@ -1,0 +1,106 @@
+// Generated from the source-bound owned Worker pidfd build.
+pub const ARCHIVE_BYTES: u64 = 9090;
+pub const ARCHIVE_SHA256: &str = "6a97c92ae154050f5fb71cf4519f7150830da09d2a93f4f805459b8d814558b3";
+pub const MANIFEST_BYTES: u64 = 18560;
+pub const MANIFEST_SHA256: &str =
+    "07ceb210a4517a41c910fc05595c60d7078bb123a01839a3415957996dcea949";
+pub const HEX_BYTES: u64 = 18181;
+pub const HEX_SHA256: &str = "b7279f6f8625b9d7105dda8ef800053df09f99b299ca3c991a4e6c1791f798b7";
+pub const SOURCES: &[(&str, u64, u32, &str)] = &[
+    (
+        "hia/components.json",
+        1100655,
+        420,
+        "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b",
+    ),
+    (
+        "hia/platform/worker_pidfd_v1/CONTRACT.md",
+        3333,
+        420,
+        "9911b8e4753be8979dcc1c88d9ee8b93fff12b501095c19220df08716216b670",
+    ),
+    (
+        "hia/platform/worker_pidfd_v1/abi_check.c",
+        509,
+        420,
+        "310b13d71a02e0c5403d79ddb6d30b4030f45981c4f76b193037c9f1f2e612e3",
+    ),
+    (
+        "hia/platform/worker_pidfd_v1/linux_x64.S",
+        322,
+        420,
+        "d1ee37437ea400053438a2feacbdd1816a5cd94083d080c9f5709e7807576565",
+    ),
+    (
+        "hia/platform/worker_pidfd_v1/static_build.py",
+        8229,
+        420,
+        "6dfd983254ead3d265f1878816bfde1dcaab4e027977899b5ad3b11de8b05a59",
+    ),
+    (
+        "hia/platform/worker_pidfd_v1/step.hepta",
+        7718,
+        420,
+        "ec54ee713fbe6ca555f6537890ab1979940227b28181895cffa13897fdbf3ce8",
+    ),
+    (
+        "hia/toolchain.lock.json",
+        221,
+        420,
+        "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+    ),
+    (
+        "hia/tools/toolchain.py",
+        14370,
+        420,
+        "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63",
+    ),
+    (
+        "trillionnium/Cargo.lock",
+        42774,
+        420,
+        "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+    ),
+    (
+        "trillionnium/Cargo.toml",
+        2366,
+        420,
+        "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d",
+    ),
+    (
+        "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+        2186,
+        420,
+        "f8158af121aac9224c6c585d1938680b34e81bb57644e7dbfa8bf9d40640230f",
+    ),
+    (
+        "trillionnium/crates/trnm-worker-agent/build.rs",
+        20152,
+        420,
+        "5fec73789e661ba4336c227ca4e708cb3352ba5ab32b79ef64637c17ef9804d7",
+    ),
+    (
+        "trillionnium/crates/trnm-worker-agent/build_worker_pidfd.rs",
+        4669,
+        420,
+        "2a87c5ebc1cbed82c167732706a54a8919a6b11598a263af62146898a8615e5a",
+    ),
+    (
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+        37423,
+        420,
+        "1d2262f535607068d934328b61d86bec914ce7fb40ac633d86268c3da478d8da",
+    ),
+    (
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia.rs",
+        3051,
+        420,
+        "1e90fb8fb6aef87cbaf59cb2561844081c15b5c0c2cee41f3cd2b7f9f29cab79",
+    ),
+    (
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia_tests.rs",
+        10432,
+        420,
+        "82be03166760c87b2fb150a552f33a777ee4cbebf2e6dcf568a13660086bf846",
+    ),
+];

@@ -1,0 +1,55 @@
+{
+  "argv": [
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/default/ordinary.elf",
+    "flush-submissions",
+    "--submit-log",
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/default/ordinary-cases/transaction-success/submissions.jsonl",
+    "--ingress-file",
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/default/ordinary-cases/transaction-success/ingress.jsonl",
+    "--execute",
+    "--adapter-cmd",
+    "/usr/bin/python3.12 /home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/default/ordinary-cases/transaction-success/adapter.py",
+    "--max-retries",
+    "0",
+    "--backoff-ms",
+    "0",
+    "--ack-log",
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/default/ordinary-cases/transaction-success/acks.jsonl",
+    "--event-log",
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/default/ordinary-cases/transaction-success/events.jsonl",
+    "--progress-log",
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/default/ordinary-cases/transaction-success/progress.jsonl"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/default/ordinary-cases/transaction-success",
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qian-qi/.cargo",
+    "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/default-target",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TMPDIR": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/tmp",
+    "TRNM_TX_ADAPTER_TIMEOUT_MS": "400"
+  },
+  "exit_code": 0,
+  "name": "default-ordinary-transaction-success",
+  "stderr": {
+    "bytes": 0,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/command-41.stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1037,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/command-41.stdout.raw",
+    "sha256": "9e99f1ffd6a9e0869e5f3d882b0d13c35b73381bc3b1271fec9975b101a75e15"
+  }
+}

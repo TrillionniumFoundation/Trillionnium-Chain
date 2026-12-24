@@ -1,0 +1,7 @@
+{
+  "error": "ValueError('actual runtime dispatch source_binding')",
+  "research_targets": [],
+  "schema": "trnm.worker-native-owner.fixed7704.handoff-sealing.v1",
+  "status": "FAIL",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/seal-final-handoff-r1.py\", line 62, in <module>\n    need(request[\"host\"]==job[\"host\"]==\"desktop\" and request[\"executable\"]==job[\"executable\"]==\"/usr/bin/python3.12\"\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/seal-final-handoff-r1.py\", line 9, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: actual runtime dispatch source_binding\n"
+}

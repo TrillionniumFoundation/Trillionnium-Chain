@@ -1194,7 +1194,31 @@ def original_audit_binding(root=ROOT):
             and not any(part.is_symlink() for part in (lib_path, *lib_path.parents)),
             "Selected audit query offsets lib source is missing or aliased")
     active_lib = lib_path.read_bytes()
-    query_offsets_active_lib = recover_path_format_lib_parent(active_lib)
+    path_format_active_lib = active_lib
+    shell_lib_projection = None
+    if not exact(active_lib, PATH_FORMAT_LIB_ACTIVE_BYTES, PATH_FORMAT_LIB_ACTIVE_SHA256):
+        from hia.tests import worker_shell_program_original as shell_reference
+        reader_name = "hia/tests/worker_shell_program_original.py"
+        require(Path(shell_reference.__file__).resolve() == Path(root) / reader_name,
+                "Shell classifier lib reader belongs to another checkout")
+        reader_raw = shell_reference.regular(Path(root) / reader_name)
+        reader_pin = {"bytes": 2272, "sha256": "40165ffa7ba1237ee35a041031e52704f973683a9f4f2f787cffa1be09d93afd"}
+        require(shell_reference.identity(reader_raw) == reader_pin,
+                "Shell classifier lib reader identity differs")
+        require(shell_reference.regular(lib_path) == active_lib,
+                "Shell classifier lib source changed during recovery")
+        path_format_active_lib = shell_reference.recover_source(root, JSONL_LIB, active_lib)
+        require(exact(path_format_active_lib, PATH_FORMAT_LIB_ACTIVE_BYTES, PATH_FORMAT_LIB_ACTIVE_SHA256),
+                "Shell classifier lib did not recover the exact path-format parent")
+        shell_lib_projection = {
+            "input": {"path": JSONL_LIB, **shell_reference.identity(active_lib)},
+            "recovered_path_format_parent": shell_reference.identity(path_format_active_lib),
+            "reader": {"path": reader_name, **reader_pin},
+            "inverse": {"path": shell_reference.INVERSE_PATH, **shell_reference.INVERSE_IDENTITY},
+            "projection_applied": True,
+            "complete_source_inverse_verified": True,
+        }
+    query_offsets_active_lib = recover_path_format_lib_parent(path_format_active_lib)
     lookup_active_lib = recover_query_offsets_lib_parent(query_offsets_active_lib)
     index_validation_active_lib = recover_lookup_lib_parent(lookup_active_lib)
     query_active_lib = recover_index_validation_lib_parent(index_validation_active_lib)
@@ -1462,8 +1486,9 @@ def original_audit_binding(root=ROOT):
         "path_format_selected_tests_bytes": PATH_FORMAT_TESTS_BYTES,
         "path_format_selected_tests_sha256": PATH_FORMAT_TESTS_SHA256,
         "path_format_selected_source": "active_file",
-        "path_format_lib_file_bytes": len(active_lib),
-        "path_format_lib_file_sha256": sha256(active_lib).hexdigest(),
+        "path_format_lib_file_bytes": len(path_format_active_lib),
+        "path_format_lib_file_sha256": sha256(path_format_active_lib).hexdigest(),
+        "shell_program_lib_projection": shell_lib_projection,
         "path_format_parent_lib_bytes": len(query_offsets_active_lib),
         "path_format_parent_lib_sha256": sha256(query_offsets_active_lib).hexdigest(),
         "path_format_boundary_file": PATH_FORMAT_BOUNDARY,
@@ -1568,9 +1593,3 @@ def read_path_format_source(root, relative, length, identity, label):
     require(exact(raw, length, identity),
             "Selected audit path format " + label + " source identity differs")
     return raw
-
-
-# Active fifteen: shell-program selection changes only verified caller/lib sources.
-def original_audit_binding(root=ROOT):
-    from hia.tests.worker_audit_shell_projection import binding
-    return binding(root)

@@ -1,0 +1,75 @@
+{
+  "actual_parent": "770436a96a22f1d5313f6061f8565fe90d42ec84",
+  "actual_parent_tree": "f0b46f6126f7b5fd475237d42f51778c3d422429",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r2",
+      "environment": {
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+        "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r1/tmp"
+      },
+      "exit_code": 2,
+      "name": "original-development-preflight",
+      "record": {
+        "bytes": 1745,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r1/command-00.json",
+        "sha256": "42ab8100e5de97056ca39306c751108206fb095e9a8c3b464cb133b000899f4f"
+      },
+      "stderr": {
+        "bytes": 138,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r1/command-00.stderr.raw",
+        "sha256": "3210ec6e44ef4c0b1dc994134a060cec6cf08af171c893b8ebe2b4eb7f1e00b6"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r1/command-00.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "error": "ValueError(('original-development-preflight', 2, b\"error: No such remote 'origin'\\nproject boundary failed: Command '['git', 'remote', 'get-url', 'origin']' returned non-zero exit status 2.\\n\"))",
+  "product_tests_executed": 0,
+  "research_targets": [],
+  "retained_published_owner_native_build": {
+    "bytes": 105605,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/native-binding-r1/result.json",
+    "sha256": "42da10bd9c527d6bd4b8b071586549ddb08e1264efc2a3c4fdc6dcbde8f485dc"
+  },
+  "schema": "trnm.worker-native-owner.fixed7704.native-build.v1",
+  "source_binding_validation": {
+    "bytes": 4800,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/source-binding-validation-r2/result.json",
+    "sha256": "8c9472cd2c35aa5f16194bb1a7c1f899e87b9144ef7b86ab93f4bb88a099006c"
+  },
+  "source_definition": {
+    "bytes": 19717,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/preparation-r2/result.json",
+    "sha256": "5577dc4295b8cb63ac26ecdc3fd7dfed78e34b81f02fc7829828fe7b764142c5"
+  },
+  "status": "FAIL",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/validate-production-native-r1.py\", line 54, in <module>\n    run(\"original-development-preflight\",[\"/usr/bin/bash\",\"scripts/project-preflight.sh\",\"--dev\"])\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/validate-production-native-r1.py\", line 30, in run\n    need(p.returncode==0,(name,p.returncode,p.stderr[-4096:]));return p\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/validate-production-native-r1.py\", line 8, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: ('original-development-preflight', 2, b\"error: No such remote 'origin'\\nproject boundary failed: Command '['git', 'remote', 'get-url', 'origin']' returned non-zero exit status 2.\\n\")\n",
+  "whole_worker_qualified": false
+}

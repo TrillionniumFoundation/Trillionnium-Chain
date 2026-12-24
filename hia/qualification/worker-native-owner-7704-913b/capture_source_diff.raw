@@ -1,0 +1,544 @@
+--- original-owner-capture
++++ fixed7704-capture
+@@ -1,17 +1,17 @@
+-"""Capture the genuine3abe Worker-owner source projection and distinct actual component evidence."""
++"""Capture the exact fixed7704 Worker owner sources and fresh four-profile component evidence."""
+ from __future__ import annotations
+ import argparse,copy,hashlib,importlib.util,json,os,re,stat,struct,subprocess,sys,types
+ from pathlib import Path
+ from concurrent.futures import ThreadPoolExecutor
+ from threading import Lock
+ sys.dont_write_bytecode=True
+-INPUT_SCHEMA="trnm.worker-native-owner.component-capture-inputs.v1"
+-CAPTURE_SCHEMA="trnm.worker-native-owner.component-source-capture.v1"
++INPUT_SCHEMA="trnm.worker-native-owner.fixed7704.component-capture-inputs.v1"
++CAPTURE_SCHEMA="trnm.worker-native-owner.fixed7704.component-source-capture.v1"
+ CAPTURE_STATUS="COMPONENT_VALIDATED_NOT_WHOLE_WORKER"
+-BASE="3abe0e31bfd8ec4e59f4533bcf03c056447bea00"
+-TREE="b91a614c4c097ed955c9a9a982632d6183899fbf"
+-PARENT_REPOSITORY=Path("/home/qian-qi/chain-hia-913b-worker-process-io-qualified-publication-r6/.git")
+-CAPTURE_PREFIX="chain-hia-913b-worker-native-owner-component-capture-"
++BASE="770436a96a22f1d5313f6061f8565fe90d42ec84"
++TREE="f0b46f6126f7b5fd475237d42f51778c3d422429"
++PARENT_REPOSITORY=Path("/home/qian-qi/chain-hia-913b-canonical-7704-source-transfer-r1/verified-r1/objects.git")
++CAPTURE_PREFIX="chain-hia-913b-worker-native-owner-7704-component-capture-"
+ NATIVE_SYMBOLS=("trnm_worker_group_signal_step_hia_v1","trnm_worker_group_kill_once_v1",
+  "trnm_worker_pidfd_step_hia_v1","trnm_worker_pidfd_open_once_v1","trnm_worker_waitid_step_hia_v1",
+  "trnm_worker_waitid_once_v1","trnm_worker_pipe_step_hia_v1","trnm_worker_pipe_read_once_v1","trnm_worker_pipe_fcntl_once_v1")
+@@ -127,7 +127,7 @@
+   header,name=entry.split(b"\t",1);mode,kind,blob=header.decode().split()
+   relative(name.decode());require(name.decode() not in rows,"Duplicate actual Git tree source")
+   rows[name.decode()]={"mode":mode,"kind":kind,"blob":blob}
+- require(len(rows)==55816,"Original complete actual Git tree differs")
++ require(len(rows)==56520,"Original complete actual Git tree differs")
+  return rows
+ 
+ def elf(raw):
+@@ -217,8 +217,8 @@
+  if isinstance(value,list):return any(has_reference(v,row) for v in value)
+  return False
+ 
+-def administrative_state(root):
+- git=root/".git";require(git.is_dir() and git.resolve(strict=True)==git,"Private component Git directory differs")
++def administrative_state(root,*,bare=False):
++ git=root if bare else root/".git";require(git.is_dir() and git.resolve(strict=True)==git,"Private component Git directory differs")
+  rows={}
+  for directory,dirs,files in os.walk(git,followlinks=False):
+   for name in dirs:require(not (Path(directory)/name).is_symlink(),"Git admin directory symlink")
+@@ -279,123 +279,143 @@
+  return {"job_id":job,"launch_nonce":nonce,"original_apis":reference(item["original_apis"]),"result":reference(result_ref),"controller":reference(controller),"natural_exit_code":0,"complete":True,"durable":True,"stdout":identity(streams["stdout"]),"stderr":identity(streams["stderr"])}
+ 
+ def complete_source_evidence(c,s,r,tree):
+- require(s["schema"]=="trnm.worker-native-owner.actual3abe-source-definition.v1" and s["status"]=="SOURCE_PROJECTED_AND_NATIVE_CODE_EQUIVALENT","Exact source projection")
+- require(s["base"]==BASE and s["tree"]==TREE and s["research_targets"]==[],"True parent and source scope")
+- require(s["actual_product_execution_relabelled"] is False and s["whole_worker_qualified"] is False and s["whole_chain_qualified"] is False and s["products_executed_by_this_control"] is False,"Source-only projection must not claim qualification")
+- root=Path(c["worktree"]);require(str(root)==s["worktree"] and root.is_absolute() and root.resolve(strict=True)==root,"Literal projected source root")
+- current=report_json("component_source_before_json",s["source_map"]);sources=snapshot(root,current)
+- require(len(sources)==s["source_count"]==6703 and all(Path(row["path"])==root/name for name,row in current.items()),"Exact6703 current source frame")
+- for name,row in current.items():
+-  require(pin(row)=={k:sources[name][k] for k in ("bytes","sha256")} and row["mode"]==sources[name]["posix_mode"],"Current publication source identity")
+- require(report_json("current_git_sources_json",s["normalized_source_map"])==sources,"Normalized publication source rows")
+- parent_flat=report_json("actual_parent_sources_json",s["actual_parent_observed_sources"]);parent=normalized_sources(parent_flat)
+- require(len(parent)==6649 and set(parent)<=set(sources),"Exact published parent source frame")
+- for name,row in parent.items():require(tree.get(name)=={"kind":"blob","mode":row["mode"],"blob":row["blob"]},"Actual3abe observed parent source")
+- before=report_json("complete_parent_namespace_json",s["actual_parent_sources_for_current_namespace"])
+- require(set(before)==set(sources)&set(tree),"Every existing true parent source accounted for")
+- for name,item in before.items():
+-  raw=fixed(item["source"]);mode=TRACKED[item["source"]["path"]]["posix_mode"];old=source_row(raw,mode)
+-  require(old==item["identity"] and item["actual_parent_git"]==tree[name] and tree[name]=={"kind":"blob","mode":old["mode"],"blob":old["blob"]},"Whole exact Git parent original")
++ require(s["schema"]=="trnm.worker-native-owner.fixed7704.final-source-definition.v1" and s["status"]=="SOURCE_BOUND_NATIVE_REBUILT_NOT_PRODUCT_QUALIFIED","Frozen source-only definition must remain source-only")
++ require(s["actual_parent"]==BASE and s["actual_parent_tree"]==TREE and s["research_targets"]==[] and s["whole_worker_qualified"] is False and s["product_tests_executed"]==0,"True fixed parent/source scope")
++ root=Path(c["worktree"]);require(str(root)==s["worktree"] and root.is_absolute() and root.resolve(strict=True)==root,"Literal actual source root")
++ current=report_json("complete_source_map_json",s["source_map"]);sources=snapshot(root,current)
++ require(len(sources)==s["source_count"]==7787 and all(Path(row["path"])==root/name for name,row in current.items()),"Exact7787 current source frame")
++ for name,row in current.items():require(pin(row)=={k:sources[name][k] for k in ("bytes","sha256")} and row["mode"]==sources[name]["posix_mode"],"Current actual source identity")
++ require(report_json("current_git_sources_json",s["normalized_source_map"])==sources,"Normalized current source rows")
++ parent_flat=report_json("actual_parent_sources_json",s["actual_parent_source_map"]);parent=normalized_sources(parent_flat)
++ require(len(parent)==s["actual_parent_source_count"]==7703 and set(parent)<=set(sources),"Complete visible actual-parent source frame")
++ require(report_json("actual_parent_git_sources_json",s["actual_parent_normalized_sources"])==parent,"Normalized true-parent source rows")
++ for name,row in parent.items():require(tree.get(name)=={"kind":"blob","mode":row["mode"],"blob":row["blob"]},"Actual7704 parent source blob/mode")
++ require(set(sources)&set(tree)==set(parent),"Every current path already present in the true parent is covered")
+  changed=sorted(n for n,row in sources.items() if tree.get(n)!={"kind":"blob","mode":row["mode"],"blob":row["blob"]})
+- require(changed==s["changed_source_paths"] and len(changed)==77,"Exact77 source changes")
+- modified=sorted(set(changed)&set(tree));added=sorted(set(changed)-set(tree))
+- require(modified==s["modified_parent_files"] and len(modified)==35 and added==s["new_source_files"] and len(added)==42,"Exact genuine-parent source delta")
+- overlay=report_json("source_overlay_json",s["source_overlay"]);inverse=report_json("complete_source_inverse_json",s["source_inverse"])
+- require(set(overlay)==set(inverse)==set(changed),"Complete77 overlay/inverse")
++ require(changed==s["changed_sources"] and len(changed)==s["changed_source_count"]==112,"Exact112 actual source changes")
++ require(sorted(set(changed)&set(tree))==s["modified_parent_files"] and len(s["modified_parent_files"])==28 and sorted(set(changed)-set(tree))==s["new_source_files"] and len(s["new_source_files"])==84,"Exact28 modified/84 new actual paths")
++ overlay=report_json("source_overlay_json",s["source_overlay"]);inverse_doc=report_json("complete_source_inverse_json",s["complete_source_inverse"])
++ require(inverse_doc["schema"]=="trnm.worker-native-owner.fixed7704.final-source-inverse.v1" and inverse_doc["actual_parent"]==BASE and inverse_doc["research_targets"]==[],"Actual-parent inverse definition")
++ inverse=inverse_doc["files"];require(set(overlay)==set(inverse)==set(changed),"Complete actual source overlay/inverse")
+  for name,item in inverse.items():
+-  raw=fixed(overlay[name]);require(raw==fixed(current[name]) and bytes.fromhex(item["after_hex"])==raw and reference(item["after"])==reference(current[name]),"Whole forward source bytes")
+-  require(item["complete_forward_and_inverse_equal"] is True and item["path"]==name,"Whole source inverse declaration")
+-  if name not in tree:
+-   require(item["before"] is None and item["prior_exists"] is False and item["actual_parent_git"] is None and item["before_hex"]=="","New source must have no fabricated parent")
+-  else:
+-   oldraw=fixed(item["before"]);mode=TRACKED[item["before"]["path"]]["posix_mode"]
+-   require(bytes.fromhex(item["before_hex"])==oldraw and item["prior_exists"] is True and item["actual_parent_git"]==tree[name] and source_row(oldraw,mode)==before[name]["identity"],"Whole inverse restores actual3abe")
+- add_report("source_diff",s["source_diff"]);layers=report_json("source_layers_json",s["source_layers"])
+- require(len(layers)==4 and layers[0]["commit"]==BASE and layers[0]["tree"]==TREE and layers[1]["kind"]=="retained_actual_component_execution" and layers[1]["declared_as_current_publication_qualification"] is False and layers[1]["actual_unit_invocations"]==176 and layers[1]["ordinary_cli_scenarios"]==23,"Distinct actual/source-only layers")
+- prep=report_json("pre_native_definition_json",s["source_preparation"]);pre=report_json("pre_native_sources_json",prep["source_after"])
+- require(prep["status"]=="ACTUAL3ABE_SOURCE_PROJECTION_PREPARED_NATIVE_BINDING_PENDING" and prep["actual_parent"]=={"commit":BASE,"tree":TREE} and len(pre)==6697,"Exact pre-native source")
+- require(set(pre)<=set(sources) and set(sources)-set(pre)==set(prep["new_metadata_initially_absent"]) and len(set(sources)-set(pre))==6,"Only six initially absent native metadata")
+- metadata=set(s["native_metadata_paths"]);require(len(metadata)==24 and metadata==set(prep["active_metadata_paths"]),"24 actual generated metadata")
++  new=fixed(overlay[name]);require(new==fixed(current[name]) and bytes.fromhex(item["after_hex"])==new and reference(item["after"])==reference(current[name]) and item["after"]["mode"]==current[name]["mode"],"Whole current source bytes/mode")
++  old=bytes.fromhex(item["before_hex"])
++  if name not in parent:require(item["before"] is None and old==b"" and name not in tree,"New source has no fabricated parent")
++  else:require(reference(item["before"])==reference(parent_flat[name]) and item["before"]["mode"]==parent_flat[name]["mode"] and old==fixed(parent_flat[name]),"Whole inverse restores actual7704 source")
++  prior_end=current_end=0;forward=bytearray();reverse=bytearray()
++  for edit in item["edits"]:
++   a,b=edit["prior_offset"],edit["current_offset"];x,y=bytes.fromhex(edit["before_hex"]),bytes.fromhex(edit["after_hex"])
++   require(type(a) is int and type(b) is int and prior_end<=a<=len(old) and current_end<=b<=len(new),"Ordered complete inverse offsets")
++   require(old[a:a+len(x)]==x and new[b:b+len(y)]==y and old[prior_end:a]==new[current_end:b],"Whole unchanged gaps and exact changed spans")
++   forward.extend(old[prior_end:a]);forward.extend(y);reverse.extend(new[current_end:b]);reverse.extend(x)
++   prior_end=a+len(x);current_end=b+len(y)
++  forward.extend(old[prior_end:]);reverse.extend(new[current_end:])
++  require(bytes(forward)==new and bytes(reverse)==old,"Whole forward and inverse reconstruction")
++ add_report("source_diff",s["source_diff"])
++ require(s["source_layers"]=={"prepared":s["source_preparation"],"original_source_inverse":c["preparation_source_inverse"],"native_metadata":c["native_build"]},"Actual source/preparation/native layer identities")
++ report_json("prepared_source_inverse_json",c["preparation_source_inverse"])
++ prep=report_json("pre_native_definition_json",c["source_preparation"]);pre=report_json("pre_native_sources_json",prep["source_before"])
++ require(reference(s["source_preparation"])==reference(c["source_preparation"]) and prep["schema"]=="trnm.worker-native-owner.fixed7704.source-preparation.v1" and prep["status"]=="SOURCE_PREPARED_NOT_QUALIFIED","Exact actual pre-native preparation")
++ require(prep["actual_parent"]==BASE and prep["actual_parent_tree"]==TREE and len(pre)==prep["source_count"]==7784 and prep["research_targets"]==[],"Actual7784 pre-native scope")
++ metadata=set(s["actual_native_metadata_paths"]);require(len(metadata)==24 and set(pre)<=set(sources) and len(set(sources)-set(pre))==3 and set(sources)-set(pre)<=metadata,"Only3 initially absent metadata")
+  for name,row in pre.items():
+-  if name not in metadata:require(source_row(fixed(row),row["mode"])==sources[name],"Non-generated preparation source changed")
+- runtime=report_json("qualified_runtime_source_equality_json",s["runtime_source_equality"])
+- require(set(runtime)==set(prep["actual_package_source_paths"]),"Full actual local package runtime source closure")
+- for name,item in runtime.items():
+-  require(item["complete_bytes_and_modes_equal"] is True and reference(item["publication"])==reference(current[name]) and fixed(item["publication"])==fixed(item["qualified"]),"Qualified/runtime bytes differ")
+-  require(TRACKED[item["publication"]["path"]]["posix_mode"]==TRACKED[item["qualified"]["path"]]["posix_mode"],"Qualified/runtime physical mode differs")
+- for name,item in s["retained_unselected_inputs"].items():
+-  require(name in parent and source_row(fixed(item["current"]),TRACKED[item["current"]["path"]]["posix_mode"])==parent[name] and fixed(item["current"])==fixed(item["parent"]),"Unselected parent Node/profile input changed")
++  require(Path(row["path"])==root/name,"Pre-native source path identity")
++  if name not in metadata:require(pin(row)=={k:sources[name][k] for k in ("bytes","sha256")} and row["mode"]==sources[name]["posix_mode"],"Non-generated actual source changed")
++ binding=report_json("source_binding_validation_json",c["source_binding"])
++ require(binding["schema"]=="trnm.worker-native-owner.fixed7704.current-producer-source-validation.v1" and binding["status"]=="PASS_SOURCE_BINDING_ONLY" and reference(binding["source_definition"])==reference(c["source_preparation"]),"Actual producer source admission")
++ require(report_json("source_binding_before_json",binding["source_before"])==pre==report_json("source_binding_after_json",binding["source_after"]),"Actual initial source-binding interval")
++ for label,row in binding["current_producers"].items():
++  mapping=report_json("admitted_"+label+"_source_map_json",row["source_map"]);require(len(mapping)==row["source_count"],"Admitted producer source count")
++  for name,wanted in mapping.items():require(name in sources and pin(wanted)=={k:sources[name][k] for k in ("bytes","sha256")} and ("mode" not in wanted or wanted["mode"]==sources[name]["posix_mode"]),"Admitted exact current producer source")
++ for key in ("actual_original_main_binding","actual_original_audit_binding","actual_journal_v7_binding","actual_source_union"):report_json(key+"_json",binding[key])
+  registry="config/hia-migration-additions-v2.json";oldreg=strict_json(fixed(parent_flat[registry]));newreg=strict_json(read(root/registry)[0])
+- require(len(oldreg["native_foundations"])==81 and len(newreg["native_foundations"])==83 and newreg["native_foundations"][:81]==oldreg["native_foundations"],"All81 prior registrations retained")
+- require({k:v for k,v in oldreg.items() if k!="native_foundations"}=={k:v for k,v in newreg.items() if k!="native_foundations"} and [x["id"] for x in newreg["native_foundations"][81:]]==["worker-agent/shell-program","platform/worker-native-owner-composition-v1"],"Exact necessary native registration increment")
++ require(len(oldreg["native_foundations"])==92 and len(newreg["native_foundations"])==99 and newreg["native_foundations"][:92]==oldreg["native_foundations"],"Every original92 registration remains intact")
++ require({k:v for k,v in oldreg.items() if k!="native_foundations"}=={k:v for k,v in newreg.items() if k!="native_foundations"} and len({row["id"] for row in newreg["native_foundations"]})==99,"Only7 unique actual ownership registrations")
++ declared=prep["canonical_source_registration_completion"]
++ require(newreg["native_foundations"][-1]==declared["registration"] and declared["current_source_bytes_changed"] is False and declared["tests_reexecuted"] is False,"Canonical pre-existing source-only registration scope")
++ for name in declared["registration"]["sources"]+declared["registration"]["tests"]:require(name in parent and sources[name]==parent[name],"Pre-existing registered source/test remains exact")
+  corpus="config/pon/pq-cross-branch-corpus-v1.json";oldcorpus=strict_json(fixed(parent_flat[corpus]));newcorpus=strict_json(read(root/corpus)[0])
+- record=newcorpus.pop("worker_native_owner_source_projection_v1")
+- require(record==s["source_identity_record"] and record["research_targets"]==[] and record["cryptographic_acceptance"] is False and record["production_activation"] is False,"Source identity record only")
+- require(newcorpus["pinned_blobs"][registry]==sources[registry]["blob"],"Current registry exact source pin")
+- newcorpus["pinned_blobs"][registry]=oldcorpus["pinned_blobs"][registry];require(newcorpus==oldcorpus,"Original corpus semantics/history unchanged")
+- expected_missing={n for n in sources if n not in parent and n in tree}
+- require(expected_missing==set(s["newly_observed_unchanged_parent_files"]) and len(expected_missing)==12 and not expected_missing&set(changed),"Twelve newly observed genuine parent inputs are not commit changes")
+- for label,ref in (("binding_before",r["source_before"]),("binding_after",r["source_after"])):
+-  data=report_json(label+"_sources_json",ref);require(normalized_sources(data)==sources and all(Path(row["path"])==root/name for name,row in data.items()),"Actual binding source interval")
+- return root,sources,changed,parent,metadata,runtime
+-
++ require(set(oldcorpus)==set(newcorpus) and all(oldcorpus[k]==newcorpus[k] for k in oldcorpus if k!="pinned_blobs") and set(oldcorpus["pinned_blobs"])==set(newcorpus["pinned_blobs"]),"Original corpus fields/history/path roster unchanged")
++ delta={name:{"before":oldcorpus["pinned_blobs"][name],"after":value} for name,value in newcorpus["pinned_blobs"].items() if oldcorpus["pinned_blobs"][name]!=value}
++ require(delta==s["current_corpus_delta"] and set(delta)=={registry},"Only the actual registry source blob identity changes")
++ for name,row in delta.items():require(sources[name]["blob"]==row["after"],"Exact current source blob identity")
++ require(report_json("component_source_before_json",r["source_before"])==current==report_json("component_source_after_json",r["source_after"]),"Actual full component execution source interval")
++ return root,sources,changed,parent,metadata,prep
+ 
+ def native_binding_evidence(c,n,s,sources):
+- require(n["schema"]=="trnm.worker-native-owner.publication-native-rebinding.v1" and n["status"]=="PASS_FRESH_NATIVE_SOURCE_BINDING_CODE_EQUIVALENT" and n["actual_parent"]=={"commit":BASE,"tree":TREE},"Actual projected native binding")
+- require(n["research_targets"]==[] and n["whole_worker_qualified"] is False and n["original176_reexecuted"] is False and n["qualified_machine_objects_all_bytes_and_modes_equal"] is True,"Native source projection scope")
+- require(n["fresh_producer_count"]==8 and n["new_metadata"]==24 and len(n["metadata_installations"])==24,"Exact8 producers/24 native metadata")
+- require(reference(n["source_definition"])==reference(s["source_preparation"]),"Native source preparation binding")
+- commands=command_evidence(n["commands"],"native_binding")
+- require(len(commands)==10 and all(row["cwd"]==c["worktree"] for row in commands.values()),"Original preflight/inverse plus8 actual builds")
++ require(n["schema"]=="trnm.worker-native-owner.fixed7704.native-build.v1" and n["status"]=="PASS_ACTUAL_NATIVE_BUILD_ONLY" and n["actual_parent"]==BASE and n["actual_parent_tree"]==TREE,"Actual fixed7704 native generation")
++ require(n["research_targets"]==[] and n["whole_worker_qualified"] is False and n["product_tests_executed"]==0 and n["canonical_all_eleven_profiles_qualified"] is False and n["retained_original176_relabelled"] is False,"Native/component/historical scope remains distinct")
++ require(n["fresh_producer_count"]==8 and n["new_metadata"]==24 and len(n["metadata_installations"])==24 and n["canonical_base_and_v1_to_v5_metadata_unchanged"] is True,"Exact8 producers/24 generated inputs")
++ require(reference(n["source_definition"])==reference(c["source_preparation"]) and reference(n["source_binding_validation"])==reference(c["source_binding"]) and reference(s["native_build"])==reference(c["native_build"]),"Actual native source definition bindings")
++ commands=command_evidence(n["commands"],"native")
++ expected=["original-development-preflight","complete-current-main-audit-journal-source-inverses","pipe_drain-fresh-source-bound-build","waitid-fresh-source-bound-build","pidfd-fresh-source-bound-build","group_signal-fresh-source-bound-build","shared-native-owner-fresh-source-bound-build","raw-path-current-v6-real-selfhost","decisions31-current-v6-real-selfhost","clock2-current-v6-real-selfhost","actual-parent-after-native"]
++ require(list(commands)==expected and all(row["cwd"]==c["worktree"] for row in commands.values()),"Original preflight/inverse,8 fresh producers and parent readback")
++ require(commands[expected[0]]["argv"]==["/usr/bin/bash","scripts/project-preflight.sh","--dev"] and commands[expected[-1]]["argv"]==["/usr/bin/git","-C",c["worktree"],"rev-parse","HEAD","HEAD^{tree}"],"Original preflight and actual-parent commands")
++ require(fixed(commands[expected[-1]]["stdout"]).decode().splitlines()==[BASE,TREE],"Actual native final Git parent")
+  before=report_json("native_source_before_json",n["source_before"]);after=report_json("native_source_after_json",n["source_after"])
+- require(len(before)==6697 and normalized_sources(after)==sources,"Native final source map")
++ require(len(before)==7784 and normalized_sources(after)==sources and all(Path(row["path"])==Path(c["worktree"])/name for name,row in after.items()),"Native complete final source map")
+  installed={row["path"]:row for row in n["metadata_installations"]}
+- require(len(installed)==24 and set(installed)==set(s["native_metadata_paths"]),"Actual24 distinct metadata installations")
++ require(len(installed)==24 and set(installed)==set(s["actual_native_metadata_paths"]),"Actual24 distinct metadata installations")
+  for index,(name,row) in enumerate(sorted(installed.items())):
+   require(source_row(fixed(row["after"]),TRACKED[row["after"]["path"]]["posix_mode"])==sources[name] and sources[name]["posix_mode"]==0o644,"Installed complete metadata")
+-  raw=add_report("native_installed_"+str(index).zfill(2),row["producer"])
+-  require(raw==fixed(row["after"]),"Installed artifact source differs")
+-  if row["before"] is None:require(name not in before,"Initial metadata absence")
+-  else:require(reference(row["before"])==reference(before[name]),"Metadata prior source identity")
+- eq=report_json("native_source_projection_equivalence_json",n["source_projection_equivalence"])
+- require(set(eq)=={"pipe_drain","waitid","pidfd","group_signal","owner","raw-path","decisions31","clock2"},"All8 source comparisons")
+- allowed={"config/hia-migration-additions-v2.json","trillionnium/crates/trnm-pon-node/Cargo.toml","trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml"};observed=set()
+- for name,item in eq.items():
+-  require(item["input_count"]==item["equal_inputs"]+len(item["changes"]),"Source equivalence count")
+-  for relative_name,row in item["changes"].items():
+-   require(relative_name in allowed and bytes.fromhex(row["before_hex"])==fixed(row["qualified"]) and bytes.fromhex(row["after_hex"])==fixed(row["current"]),"Complete precise source identity projection")
+-   require(source_row(fixed(row["current"]),TRACKED[row["current"]["path"]]["posix_mode"])==sources[relative_name],"Native projected actual source")
+-   observed.add(relative_name)
+- require(observed==allowed,"Exactly3 source-identity changes")
+- equalities=n["native_artifact_equalities"];require(len(equalities)==52,"Complete native object/archive equality roster")
+- for index,row in enumerate(equalities):
+-  require(row["all_bytes_and_mode_equal"] is True and fixed(row["current"])==fixed(row["qualified"]),"Qualified native artifact differs")
+-  require(TRACKED[row["current"]["path"]]["posix_mode"]==TRACKED[row["qualified"]["path"]]["posix_mode"],"Qualified native artifact mode differs")
+-  add_report("native_equal_"+str(index).zfill(2)+"_current",row["current"]);add_report("native_equal_"+str(index).zfill(2)+"_qualified",row["qualified"])
+- artifacts={};source_sets={}
++  raw=add_report("native_installed_"+str(index).zfill(2),row["producer"]);require(raw==fixed(row["after"]),"Generated artifact differs from installed bytes")
++  if row["before"] is None:require(name not in before and row["retained_original"] is None,"Initial generated absence")
++  else:
++   old=add_report("native_prior_metadata_"+str(index).zfill(2),row["retained_original"])
++   require(reference(row["before"])==reference(before[name]) and identity(old)==pin(before[name]) and TRACKED[row["retained_original"]["path"]]["posix_mode"]==before[name]["mode"],"Exact preserved pre-native metadata bytes/mode")
++ require(n["current_corpus_identity_binding"] is None,"This actual native run did not mutate corpus bytes")
++ old=report_json("retained_published_native_build_json",n["retained_published_owner_native_build"]);source_sets={};artifact_equalities=0
+  for role in ("pipe_drain","waitid","pidfd","group_signal"):
+   item=n["fresh_io"][role];data=report_json("native_"+role+"_json",item["static_result"])
+-  require(data["status"]=="PASS" and data["whole_worker_qualified"] is False and data["emission"]["claims"]["self_hosted"] is True and data["emission"]["claims"]["fallback_used"] is False,"Fresh real IO compiler outcome")
+-  require(data["objects"]==item["objects"] and len(data["objects"])==2,"IO object complete roster")
+-  source_sets[role]=data["source_map"];artifacts[role]=item
++  require(data["status"]=="PASS" and data["whole_worker_qualified"] is False and data["emission"]["claims"]["self_hosted"] is True and data["emission"]["claims"]["fallback_used"] is False,"Actual fresh HIA compiler outcome")
++  manifest=report_json("native_"+role+"_manifest_json",item["manifest"]);prior=report_json("retained_"+role+"_manifest_json",item["retained_manifest"])
++  require(data["objects"]==item["objects"] and len(data["objects"])==2 and manifest["members"]==prior["members"] and manifest["public_symbols"]==prior["public_symbols"]==item["public_symbols"],"Exact IO archive object/symbol roster")
++  require(reference(item["retained_manifest"])==reference(old["fresh_io"][role]["manifest"]),"Original published machine artifact binding")
++  old_data=report_json("retained_"+role+"_static_json",old["fresh_io"][role]["static_result"])
++  require(set(old_data["objects"])==set(prior["objects"]),"Original complete IO object roster")
++  for index,(name,row) in enumerate(sorted(data["objects"].items())):
++   require(pin(row)==pin(manifest["objects"][name]) and pin(old_data["objects"][name])==pin(prior["objects"][name]),"Manifest/full original object identity")
++   now=add_report("native_"+role+"_object_"+str(index),row);previous=add_report("retained_"+role+"_object_"+str(index),old_data["objects"][name])
++   require(now==previous and TRACKED[row["path"]]["posix_mode"]==TRACKED[old_data["objects"][name]["path"]]["posix_mode"],"Whole fresh/retained IO object bytes and modes");artifact_equalities+=1
++  current_archive=add_report("native_"+role+"_archive",data["archive"]);old_archive=add_report("retained_"+role+"_archive",old_data["archive"])
++  require(current_archive==old_archive and identity(current_archive)==pin(manifest["archive"])==pin(prior["archive"]) and TRACKED[data["archive"]["path"]]["posix_mode"]==TRACKED[old_data["archive"]["path"]]["posix_mode"],"Whole IO archive bytes and mode");artifact_equalities+=1
++  require(set(item["metadata"])<=set(installed),"IO metadata actual install")
++  for name,row in item["metadata"].items():require(reference(row)==reference(installed[name]["producer"]),"IO producer/install identity")
++  source_sets[role]=data["source_map"]
+  owner=report_json("native_owner_static_json",n["native_owner"]["static_result"])
+- require(owner["schema"]=="trnm.worker-native-owner.static-artifacts.v1" and owner["status"]=="PASS" and owner["research_targets"]==[] and owner["whole_worker_qualified"] is False,"Fresh original owner artifact scope")
+- require(owner["images"]==n["native_owner"]["images"] and owner["objects"]==n["native_owner"]["objects"] and len(owner["objects"])==2,"Complete two immutable native images")
+- require(owner["images"]["shared"]["image_sha256"]=="7ef4070718aa007b761d2fab5297c69fa7ff63b84513f5fe43a670f32b890b73" and owner["images"]["reap"]["image_sha256"]=="fb38165163008fb98a7e7fb600a14d7503474ff783ed2ae77ad39d47fe905e57","Exact previously executed PIC image bytes")
++ require(owner["schema"]=="trnm.worker-native-owner.static-artifacts.v1" and owner["status"]=="PASS" and owner["research_targets"]==[] and owner["whole_worker_qualified"] is False,"Actual original owner native artifact scope")
++ require(owner["images"]==n["native_owner"]["images"] and owner["objects"]==n["native_owner"]["objects"] and set(owner["objects"])=={"worker-owner-shared-image.o","worker-owner-reap-image.o"},"Complete immutable native images")
++ require(owner["images"]["shared"]["image_sha256"]=="7ef4070718aa007b761d2fab5297c69fa7ff63b84513f5fe43a670f32b890b73" and owner["images"]["reap"]["image_sha256"]=="fb38165163008fb98a7e7fb600a14d7503474ff783ed2ae77ad39d47fe905e57","Exact executed PIC image identities")
++ for index,(name,row) in enumerate(sorted(owner["objects"].items())):
++  now=add_report("native_owner_object_"+str(index),row);prior=old["native_owner"]["objects"][name];previous=add_report("retained_owner_object_"+str(index),prior)
++  require(now==previous and TRACKED[row["path"]]["posix_mode"]==TRACKED[prior["path"]]["posix_mode"],"Whole owner native object bytes/mode");artifact_equalities+=1
++ for role,row in owner["images"].items():add_report("native_owner_"+role+"_image",row["image"])
+  source_sets["owner"]=owner["source_map"]
++ for name,row in owner["metadata"].items():require(name in installed and reference(row)==reference(installed[name]["producer"]),"Owner metadata producer/install identity")
+  for role,key in (("raw-path","raw_manifest"),("decisions31","decisions_manifest"),("clock2","clock_manifest")):
+-  data=report_json("native_"+role.replace("-","_")+"_manifest_json",n[key])
+-  require(data["self_hosted"] is True and data["fallback_used"] is False and data["target"]=="x86_64-unknown-linux-gnu","Genuine fixed-target HIA build")
+-  if role=="decisions31":require(len(data["objects"])==31,"Complete retained31 decisions")
++  data=report_json("native_"+role.replace("-","_")+"_manifest_json",n[key]);prior=report_json("retained_"+role.replace("-","_")+"_manifest_json",old[key])
++  require(data["self_hosted"] is True and data["fallback_used"] is False and data["target"]=="x86_64-unknown-linux-gnu","Genuine fixed-target native build")
++  require(data["archive"]==prior["archive"],"Whole retained source-bound archive identity")
++  hexname={"raw-path":"shell_program_archive.hex","decisions31":"worker_decisions_selfhost.hex","clock2":"worker_clock_selfhost.hex"}[role]
++  current_path="trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/"+hexname
++  current_hex=add_report("native_"+role.replace("-","_")+"_archive_hex",installed[current_path]["producer"])
++  previous_path=Path(old[key]["path"]).parent/hexname;previous_ref=read(previous_path)[1]
++  previous_hex=add_report("retained_"+role.replace("-","_")+"_archive_hex",previous_ref)
++  arc=bytes.fromhex(current_hex.decode("ascii"));oldarc=bytes.fromhex(previous_hex.decode("ascii"))
++  require(arc==oldarc and identity(arc)==pin(data["archive"]),"Full actual and retained source-bound archive bytes")
++  require(len(ar_members(arc))=={"raw-path":1,"decisions31":31,"clock2":2}[role],"Actual complete native member roster");artifact_equalities+=1
++  if role=="decisions31":require(len(data["objects"])==31,"Complete31 decisions")
+   if role=="clock2":require(len(data["objects"])==2,"Complete original clock pair")
+   source_sets[role]=data["sources"]
+  for role,items in source_sets.items():
+-  require(len(items)==eq[role]["input_count"],"Whole source comparison count")
+   for name,row in items.items():
+-   require(name in sources and pin(row)=={k:sources[name][k] for k in ("bytes","sha256")},"Actual producer source identity "+name)
++   require(name in sources and pin(row)=={k:sources[name][k] for k in ("bytes","sha256")},"Actual producer complete source identity "+name)
+    if "mode" in row:require(row["mode"]==sources[name]["posix_mode"],"Actual producer source mode")
+- for row in source_sets.values():require(not set(row)&set(s["native_metadata_paths"]),"Native source map cannot self-bind generated metadata")
+- return {"fresh_producers":8,"actual_generated_metadata":24,"complete_native_artifact_equalities":52,"allowed_source_identity_changes":sorted(observed),"native_source_counts":{k:len(v) for k,v in source_sets.items()}}
++  require(not set(items)&set(installed),"Native input maps cannot self-bind generated metadata")
++ require(set(source_sets)=={"pipe_drain","waitid","pidfd","group_signal","owner","raw-path","decisions31","clock2"},"All8 actual producer source sets")
++ require(n["retained31_archive_bytes_unchanged"] is True and n["retained_clock_archive_bytes_unchanged"] is True and n["retained_raw_archive_bytes_unchanged"] is True,"Original native byte-preservation facts")
++ add_report("native_raw_path_object",n["raw_path_object"]);add_report("native_retained_leaf_object",n["retained_leaf_object"])
++ return {"fresh_producers":8,"actual_generated_metadata":24,"rechecked_full_object_and_archive_equalities":artifact_equalities,"complete_source_counts":{k:len(v) for k,v in source_sets.items()},"current_v6_native_rebuilt":True,"canonical_base_and_v1_to_v5_metadata_unchanged":True}
+ 
+ def exact_rx(eraw,parsed,obj,symbol):
+  oraw=fixed(obj);_,ey,loads=parsed;ss,sy,_=elf(oraw)
+@@ -446,33 +466,17 @@
+   output[profile]=actual
+  return output
+ 
+-def artifact_signature(raw,root):
+- result=[]
+- def normalize(value):
+-  if isinstance(value,str):return value.replace(str(root),"SOURCE_ROOT")
+-  if isinstance(value,list):return [normalize(v) for v in value]
+-  if isinstance(value,dict):return {k:normalize(v) for k,v in value.items()}
+-  return value
+- for line in raw.splitlines():
+-  if not line.startswith(b"{"):continue
+-  row=strict_json(line)
+-  if row.get("reason")=="compiler-artifact":result.append(normalize({k:row[k] for k in ("package_id","target","profile","features")}))
+- return sorted(result,key=lambda x:json.dumps(x,sort_keys=True))
+-
+-
+-def retained_behavior_evidence(c,h,q):
+- require(h["status"]=="COMPONENT_VALIDATED_NOT_WHOLE_WORKER" and h["actual_unit_tests"]==176 and h["ordinary_binary_builds"]==4,"Actual qualified component handoff")
+- require(h["research_targets"]==[] and h["whole_worker_qualified"] is False and h["whole_chain_qualified"] is False and h["production_root_written"] is False,"Retained component scope")
+- require(reference(h["final_actual_validation"])==reference(c["qualified_component_result"]) and reference(h["actual_native_build"])==reference(c["qualified_native_result"]),"Original qualified report bindings")
+- require(q["schema"]=="trnm.worker-native-owner.actual-four-profile.v1" and q["status"]=="PASS_ACTUAL_FOUR_PROFILE_NATIVE_OWNER_COMPONENT" and q["research_targets"]==[] and q["whole_worker_qualified"] is False,"Actual four-profile qualified result")
+- require(q["source_count"]==6995 and q["complete_source_unchanged"] is True and q["scope"]["unit_crate_builds"]==q["scope"]["ordinary_binary_builds"]==4 and q["scope"]["original_worker9_27_36_run"] is False,"Original actual scope")
+- qbefore=report_json("retained_qualified_before_sources_json",q["source_before"]);qafter=report_json("retained_qualified_after_sources_json",q["source_after"])
+- require(qbefore==qafter and len(qbefore)==6995,"Original actual whole source interval")
+- qualified_root=Path(h["worktree"]);require(all(Path(row["path"])==qualified_root/name for name,row in qbefore.items()),"Original source worktree reference")
+- original_sources=snapshot(qualified_root,qbefore)
+- for name,row in qbefore.items():require(pin(row)=={k:original_sources[name][k] for k in ("bytes","sha256")} and row["mode"]==original_sources[name]["posix_mode"],"Original qualified source is no longer exact")
++
++def actual_behavior_evidence(c,h,q,sources):
++ require(h["schema"]=="trnm.worker-native-owner.fixed7704.component-handoff.v1" and h["status"]=="COMPONENT_VALIDATED_NOT_WHOLE_WORKER" and h["research_targets"]==[],"Actual final component handoff")
++ require(h["actual_parent"]==BASE and h["actual_parent_tree"]==TREE and h["source_count"]==7787 and h["changed_source_count"]==112,"Exact actual source scope")
++ require(reference(h["component_qualification"])==reference(c["component_result"]) and reference(h["native_build"])==reference(c["native_build"]),"Actual result binding")
++ require(q["schema"]=="trnm.worker-native-owner.fixed7704.actual-four-profile.v1" and q["status"]=="PASS_ACTUAL_FOUR_PROFILE_NATIVE_OWNER_COMPONENT" and q["research_targets"]==[] and q["whole_worker_qualified"] is False,"Actual four-profile component result")
++ require(q["actual_parent"]==BASE and q["actual_parent_tree"]==TREE and reference(q["native_build"])==reference(c["native_build"]) and reference(q["source_definition"])==reference(c["source_preparation"]),"Actual product/native/source parent references")
++ require(q["source_count"]==7787 and q["complete_source_unchanged"] is True and q["production_root_written"] is False and q["scope"]["unit_crate_builds"]==q["scope"]["ordinary_binary_builds"]==4 and q["scope"]["original_worker9_27_36_run"] is False,"Actual full crate/component scope")
++ require(set(q["profiles"])==set(PROFILE_NAMES),"Exact four actual product configurations")
+  failures={p+"-ordinary-transaction-timeout" for p in PROFILE_NAMES}
+- commands=command_evidence(q["commands"],"retained_component",failures);require(len(commands)==215,"Original actual215 command roster")
++ commands=command_evidence(q["commands"],"component",failures);require(len(commands)==215,"Actual215 command roster")
+  total=0;scenarios=0;calls=0;tokens=0;live_count=0
+  for p in PROFILE_NAMES:
+   item=q["profiles"][p];selected=p!="default";expected=46 if selected else 38
+@@ -488,142 +492,101 @@
+    require(case["all_owned_pids_reaped_or_changed_identity"] is True and len(case["self_created_family_tokens"])==case["calls"]*2,"Self-created ordinary process ownership evidence")
+    calls+=case["calls"];tokens+=len(case["self_created_family_tokens"]);scenarios+=1
+    for number,(name,row) in enumerate(sorted(case["files"].items())):
+-    relative(name);add_report("retained_"+p.replace("-","_")+"_case_"+str(index)+"_file_"+str(number),row)
++    relative(name);add_report("component_"+p.replace("-","_")+"_case_"+str(index)+"_file_"+str(number),row)
+   live=item["native_owner_actual_live_execution"]
+   require((live is not None)==selected,"Actual native owner selected execution")
+   if selected:
+    command=commands[p+"-ordinary-live-native-owner"];require(reference(command["record"])==reference(live["command"]),"Actual live-owner command")
+    require(live["all_owned_pids_reaped_or_changed_identity"] is True and live["actual_adapter_calls"]==1 and len(live["self_created_family_tokens"])==2 and set(live["images"])=={"shared","reap"},"Actual live-owner execution scope")
+-   maps=add_report("retained_"+p.replace("-","_")+"_live_maps",live["maps"])
++   maps=add_report("component_"+p.replace("-","_")+"_live_maps",live["maps"])
+    for kind,row in live["images"].items():
+-    loaded=add_report("retained_"+p.replace("-","_")+"_live_"+kind+"_code",row["loaded_bytes"]);image=fixed(row["image"])
++    loaded=add_report("component_"+p.replace("-","_")+"_live_"+kind+"_code",row["loaded_bytes"]);image=fixed(row["image"])
+     require(row["complete_actual_code_equal"] is True and loaded==(image[:36864] if kind=="shared" else image),"Complete observed live native code")
+     require(row["mapping_line"] in maps.decode().splitlines() and "r-xp" in row["mapping_line"],"Actual RX mapping record")
+     if kind=="shared":require(row["shared_once_page_rw"] is True,"Separate non-executable shared Once page")
+    calls+=1;tokens+=2;scenarios+=1;live_count+=1
+   require(p+"-all-target-clippy" in commands and commands[p+"-all-target-clippy"]["argv"][-3:]==["--","-D","warnings"],"Actual strict per-profile Clippy")
+  require((total,scenarios,calls,tokens,live_count)==(176,23,27,54,3),"Exact actual retained behavioral scope")
+- for index,row in enumerate(h["runtime_originals"]):add_report("retained_prior_runtime_"+str(index).zfill(2)+"_json",row)
+- for index,(name,row) in enumerate(sorted(h["controls"].items())):add_report("retained_qualified_controller_"+str(index).zfill(2),row)
+- return commands,{"actual_test_invocations":total,"ordinary_cli_scenarios":scenarios,"actual_adapter_calls":calls,"self_created_pid_starttime_tokens":tokens,"live_owner_processes":live_count,"source_count":6995,"whole_worker9_27_36_executed":False,"evidence_relabelled":False}
+-
+-def current_compile_evidence(c,r,q,oldcommands):
+- require(r["schema"]=="trnm.worker-native-owner.projected-binding-four-profile.v1" and r["status"]=="PASS_FOUR_PROFILE_BINDING_COMPILE_AND_ELF_ONLY","Fresh binding compiler result")
+- require(r["research_targets"]==[] and r["whole_worker_qualified"] is False and r["original176_reexecuted"] is False and r["actual_product_test_invocations"]==0,"Binding/behavior evidence scope is separate")
+- require(r["actual_parent"]=={"commit":BASE,"tree":TREE} and reference(r["native_binding"])==reference(c["native_binding"]) and reference(r["qualified_component_report"])==reference(c["qualified_component_result"]),"Binding original evidence references")
+- require(r["scope"]["unit_crate_builds"]==r["scope"]["ordinary_binary_builds"]==4 and r["scope"]["whole_worker9_27_36_executed"] is False and r["scope"]["native_leaf_tests_reexecuted"] is False,"Actual four unit/ordinary compile scope")
+- require(set(r["profiles"])==set(PROFILE_NAMES),"Four current configuration roster")
+- commands=command_evidence(r["commands"],"current_binding");require(len(commands)==12,"Eight actual builds and four roster observations")
+- require(Path(c["qualified_worktree"]).is_absolute(),"Literal original source root")
+- for p in PROFILE_NAMES:
+-  item=r["profiles"][p];prior=q["profiles"][p]
+-  require(item["features"]==prior["features"] and item["unit_full_roster"]==prior["unit_full_roster"] and item["unit_roster_equal_to_qualified"] is True and item["actual_tests"]==[],"Actual current source/test selection unchanged")
+-  for kind,suffix in (("unit","complete-unit-crate"),("ordinary","ordinary-worker-binary")):
+-   current=commands[p+"-"+suffix];previous=oldcommands[p+"-"+suffix];proof=item["artifact_binding"][kind]
+-   require(current["argv"]==previous["argv"] and current["cwd"]==str(Path(c["worktree"])/"trillionnium"),"Exact original Cargo invocation")
+-   def environment(row):return {k:v for k,v in row["environment"].items() if k not in ("CARGO_TARGET_DIR","TMPDIR")}
+-   require(environment(current)==environment(previous),"Actual compile environment/feature selector differs")
+-   require(reference(proof["current_compile_command"])==reference(current["record"]) and reference(proof["original_compile_command"])==reference(previous["record"]),"Current/original artifact command identity")
+-   now=artifact_signature(fixed(current["stdout"]),Path(c["worktree"]));old=artifact_signature(fixed(previous["stdout"]),Path(c["qualified_worktree"]))
+-   declared=report_json("current_"+p.replace("-","_")+"_"+kind+"_cargo_signature_json",proof["complete_artifact_signature"])
+-   require(now==old==declared and proof["actual_dependency_feature_and_profile_roster_equal"] is True,"Complete real compiled dependency graph/profile equality")
+-   local={x["package_id"] for x in now if x["package_id"].startswith("path+file://")}
+-   require({x.split("#",1)[0].rsplit("/",1)[-1] for x in local}<={"trnm-worker-agent","trnm-worker-task-state-boundary","trnm-types"},"Only actual measured local package dependencies")
+-  listing=commands[p+"-unit-list"];require(reference(listing["record"])==reference(item["unit_list_command"]),"Actual current unit list")
+-  names=sorted(line.removesuffix(": test") for line in fixed(listing["stdout"]).decode().splitlines() if line.endswith(": test"))
+-  require(names==item["unit_full_roster"],"Whole current unit roster actual output")
+- return {"unit_crate_builds":4,"ordinary_binary_builds":4,"full_compiled_artifact_graphs_equal_to_qualified":8,"complete_unit_rosters_equal_to_qualified":4,"actual_test_invocations":0,"original176_reexecuted":False,"commands":12}
++ require(h["actual_scope"]["actual_tests_passed"]==176 and h["actual_scope"]["ordinary_cli_scenarios"]==20 and h["actual_scope"]["live_owner_scenarios"]==3 and h["actual_scope"]["actual_adapter_calls"]==27 and h["actual_scope"]["self_created_pid_identity_records_cleaned"]==54,"Actual handoff behavior counters")
++ return commands,{"actual_test_invocations":total,"ordinary_cli_scenarios":20,"live_owner_scenarios":live_count,"actual_adapter_calls":calls,"self_created_pid_starttime_tokens":tokens,"source_count":7787,"whole_worker9_27_36_executed":False,"canonical_all_eleven_profiles_qualified":False,"historical_evidence_relabelled":False}
++
+ 
+ def migration_evidence_current(c,m,sources,tree):
+- require(m["schema"]=="trnm.worker-native-owner.projected-full-migration-gate.v1" and m["status"]=="PASS_COMPLETE_ORIGINAL_MIGRATION_GATE" and m["actual_parent"]=={"commit":BASE,"tree":TREE},"Actual current full migration gate")
+- require(m["research_targets"]==[] and m["products_reexecuted"] is False and m["component_worktree_written"] is False and m["whole_worker_qualified"] is False and m["whole_chain_qualified"] is False and m["complete_source_interval_unchanged"] is True,"Migration gate scope")
+- require(reference(m["source_native_binding"])==reference(c["native_binding"]) and m["component_source_count"]==6703 and m["complete_fixture_input_count"]==6706,"Exact complete gate input scope")
+- before=report_json("migration_fixture_before_json",m["fixture_source_before"]);after=report_json("migration_fixture_after_json",m["fixture_source_after"])
+- require(before==after and len(before)==6706,"Complete actual migration input interval")
+- extras=m["additional_unchanged_parent_inputs"];require(len(extras)==3 and set(before)==set(sources)|set(extras),"Exact three original history inputs")
+- for name,row in before.items():
+-  raw=fixed(row);got=source_row(raw,TRACKED[row["path"]]["posix_mode"])
+-  if name in sources:require(got==sources[name],"Complete gate source differs from publication")
+-  else:
+-   item=extras[name];require(item["actual_parent_git"]==tree[name] and tree[name]=={"kind":"blob","mode":got["mode"],"blob":got["blob"]} and raw==fixed(item["original"]),"Original required gate file differs from actual parent")
+-   add_report("migration_parent_history_"+str(sorted(extras).index(name)),item["original"])
+- command=report_json("migration_actual_command_json",m["command"])
+- require(command["exit_code"]==0 and command["timed_out"] is False and command["launch_error"] is None and command["argv"]==["/usr/bin/python3.12","-B",str(Path(command["cwd"])/"hia/tools/check_migration.py")],"Unchanged full original gate invocation")
+- out=add_report("migration_stdout",command["stdout"]);add_report("migration_stderr",command["stderr"])
+- observed=strict_json(out);require(observed==m["result"] and observed["result"]=="PASS" and len(observed["open_gates"])==9 and observed["retired_packages"]==0 and observed["whole_chain_native"] is False and observed["old_stack_can_be_removed"] is False,"Original complete migration result")
+- require(source_row(fixed(m["original_source_checker"]),TRACKED[m["original_source_checker"]["path"]]["posix_mode"])==sources["hia/tools/check_migration.py"],"Original checker exact identity")
+- return {"natural_exit_code":0,"current_source_count":6703,"complete_gate_input_count":6706,"actual_parent_history_inputs":3,"open_global_gates":9,"retired_packages":0,"whole_chain_native":False}
+-
++ require(m["schema"]=="trnm.worker-native-owner.fixed7704.original-migration-gate.v1" and m["status"]=="PASS_ORIGINAL_MIGRATION_GATE" and m["actual_parent"]==BASE and m["actual_parent_tree"]==TREE,"Actual original complete migration gate")
++ require(m["research_targets"]==[] and m["whole_worker_qualified"] is False and m["product_tests_executed"]==0 and m["complete_source_unchanged"] is True,"Original gate/component scope")
++ require(reference(m["native_build"])==reference(c["native_build"]) and m["source_count"]==7787,"Original gate/native identity")
++ before=report_json("migration_source_before_json",m["source_before"]);after=report_json("migration_source_after_json",m["source_after"])
++ require(before==after and normalized_sources(after)==sources and all(Path(row["path"])==Path(c["worktree"])/name for name,row in after.items()),"Full actual migration source interval")
++ require(m["administrative_before"]==m["administrative_after"],"Original source Git administrative interval")
++ for name,row in m["administrative_after"].items():require(Path(row["path"])==Path(c["worktree"])/".git"/name and read(row["path"])[1]==row,"Actual frozen Git metadata")
++ command=m["command"];command_evidence([command],"migration")
++ require(command["argv"]==["/usr/bin/python3.12","-B",str(Path(c["worktree"])/"hia/tools/check_migration.py")] and command["cwd"]==c["worktree"],"Unchanged original complete migration invocation")
++ observed=strict_json(fixed(command["stdout"]))
++ require(observed==m["original_result"] and observed["result"]=="PASS" and len(observed["open_gates"])==9 and observed["retired_packages"]==0 and observed["whole_chain_native"] is False and observed["old_stack_can_be_removed"] is False,"Original migration result/full open gates")
++ require(source_row(fixed(m["unchanged_gate_source"]),TRACKED[m["unchanged_gate_source"]["path"]]["posix_mode"])==sources["hia/tools/check_migration.py"],"Actual source checker identity")
++ return {"natural_exit_code":0,"current_source_count":7787,"complete_gate_input_count":7787,"open_global_gates":9,"retired_packages":0,"whole_chain_native":False,"retained_compiler_qualification_is_historical":True}
+ 
+ def observe(inputs_ref):
+  require(sys.flags.optimize==0,"Assertion-preserving validation")
+  c=report_json("capture_inputs_json",inputs_ref)
+- require(c["schema"]==INPUT_SCHEMA and c["status"]=="READY_AFTER_ACTUAL_BINDING_VALIDATION" and c["base"]==BASE and c["tree"]==TREE and c["research_targets"]==[],"Actual current capture inputs")
+- require(set(c["controls"])=={"capture-worker-native-owner.py"},"One exact current capture control")
+- own=c["controls"]["capture-worker-native-owner.py"];require(Path(own["path"])==Path(__file__).resolve(),"Actual capture file binding")
++ require(c["schema"]==INPUT_SCHEMA and c["status"]=="READY_AFTER_ACTUAL_COMPONENT_VALIDATION" and c["base"]==BASE and c["tree"]==TREE and c["research_targets"]==[],"Exact actual component capture inputs")
++ require(set(c["controls"])=={"capture-worker-native-owner-7704.py"},"One actual current capture controller")
++ own=c["controls"]["capture-worker-native-owner-7704.py"];require(Path(own["path"])==Path(__file__).resolve(),"Actual capture source identity")
+  add_report("capture_controller",own)
+- for role,key in (("component_controller","component_controller"),("native_controller","native_controller"),("migration_controller","migration_controller"),("retained_component_controller","retained_component_controller")):add_report(role,c[key])
+- out=Path(c["capture_root"]);root=Path(c["worktree"]);qualified_root=Path(c["qualified_worktree"])
+- require(out.is_absolute() and out.parent.resolve(strict=True)==out.parent and out.name.startswith(CAPTURE_PREFIX),"Exact fresh capture root")
+- require(all(not out.is_relative_to(x) and not x.is_relative_to(out) for x in (root,qualified_root)),"Capture is separate from current and qualified source")
+- admin_before=administrative_state(root);parent_admin_before=administrative_state(PARENT_REPOSITORY.parent)
+- s=report_json("source_definition_json",c["source_definition"]);r=report_json("actual_component_result_json",c["component_result"])
+- h=report_json("retained_qualified_handoff_json",c["qualified_handoff"]);q=report_json("retained_actual_component_result_json",c["qualified_component_result"])
+- require(str(qualified_root)==h["worktree"] and reference(s["qualified_handoff"])==reference(c["qualified_handoff"]) and reference(s["qualified_component_report"])==reference(c["qualified_component_result"]),"Original actual source context remains distinct")
+- require(reference(h["controls"]["validate-production-four-profiles-r2.py"])==reference(c["retained_component_controller"]),"Original actual controller")
+- n=report_json("native_binding_json",c["native_binding"]);oldnative=report_json("retained_native_build_json",c["qualified_native_result"])
+- require(reference(s["native_binding"])==reference(c["native_binding"]) and reference(n["original_qualified_native_build"])==reference(c["qualified_native_result"]),"Actual native/equivalent original bindings")
+- require(reference(oldnative["source_definition"])==reference(h["final_source_definition"]),"Original native source definition")
+- tree=parent_tree()
+- root,sources,changed,parent,metadata,runtime_sources=complete_source_evidence(c,s,r,tree)
++ roles={"preparation","source_binding","native","source_definition","migration","component"}
++ require(set(c["controllers"])==roles and set(c["runtime"])==roles,"Exact six original controller/runtime roles")
++ for role,row in sorted(c["controllers"].items()):add_report(role+"_controller",row)
++ out=Path(c["capture_root"]);root=Path(c["worktree"])
++ require(out.is_absolute() and out.parent.resolve(strict=True)==out.parent and out.name.startswith(CAPTURE_PREFIX) and not out.is_relative_to(root) and not root.is_relative_to(out),"Separate fresh capture directory")
++ admin_before=administrative_state(root);parent_admin_before=administrative_state(PARENT_REPOSITORY,bare=True)
++ h=report_json("actual_component_handoff_json",c["handoff"])
++ require(h["worktree"]==str(root) and h["actual_executing_controllers"]==c["controllers"],"Actual worktree/controller bindings")
++ for key,target in (("source_definition","source_definition"),("source_preparation","source_preparation"),("source_binding_validation","source_binding"),("native_build","native_build"),("component_qualification","component_result"),("original_migration_gate","migration_gate")):
++  require(reference(h[key])==reference(c[target]),"Actual handoff/report binding "+key)
++ s=report_json("source_definition_json",c["source_definition"]);r=report_json("actual_component_result_json",c["component_result"]);n=report_json("native_build_json",c["native_build"])
++ tree=parent_tree();root,sources,changed,parent,metadata,prep=complete_source_evidence(c,s,r,tree)
++ require(h["complete_git_source_map"]==s["normalized_source_map"] and h["source_overlay"]==s["source_overlay"] and h["complete_source_inverse"]==s["complete_source_inverse"],"Exact final source handoff")
++ command_evidence(prep["commands"],"preparation")
++ for index,row in enumerate(prep["commands"]):
++  if isinstance(row.get("stdin"),dict):add_report("preparation_"+str(index).zfill(3)+"_stdin",row["stdin"])
+  native=native_binding_evidence(c,n,s,sources)
+- oldcommands,retained=retained_behavior_evidence(c,h,q)
+- current=current_compile_evidence(c,r,q,oldcommands)
+- retained_machine=profile_machine_evidence(q,oldnative,"retained")
+- current_machine=profile_machine_evidence(r,n,"current")
+- require(current_machine==retained_machine,"Current final native selection/code scope differs from actual qualified execution")
++ commands,behavior=actual_behavior_evidence(c,h,r,sources)
++ machine=profile_machine_evidence(r,n,"current")
+  migration=report_json("migration_gate_json",c["migration_gate"]);migration_proof=migration_evidence_current(c,migration,sources,tree)
+- require(set(c["runtime"])=={"retained_component","native_binding","current_binding","migration"},"Exact actual runtime roles")
++ runtime_index=report_json("actual_runtime_index_json",h["runtime_originals"])
++ require(runtime_index["schema"]=="trnm.worker-native-owner.fixed7704.complete-runtime-originals.v1" and runtime_index["status"]=="EXACT_COMPLETED_RUNTIME_ORIGINALS_RETAINED" and runtime_index["research_targets"]==[] and set(runtime_index["current_runtime_roles"])==roles,"Exact complete original runtime index")
+  runtimes={}
+- for role,result_key,controller_key in (("retained_component","qualified_component_result","retained_component_controller"),("native_binding","native_binding","native_controller"),("current_binding","component_result","component_controller"),("migration","migration_gate","migration_controller")):
+-  runtimes[role]=runtime_completion(role,c["runtime"][role],c[result_key],c[controller_key])
+- for index,attempt in enumerate(h["retained_attempts"]):
+-  def walk_refs(value,suffix):
+-   if isinstance(value,dict):
+-    if isinstance(value.get("path"),str):
+-     try:pin(value)
+-     except (ValueError,TypeError,KeyError):pass
+-     else:
+-      add_report("retained_attempt_"+str(index)+"_"+suffix,value);return
+-    for child_key,child in value.items():walk_refs(child,suffix+"_"+re.sub("[^a-z0-9_]","_",str(child_key).lower()))
+-   elif isinstance(value,list):
+-    for number,child in enumerate(value):walk_refs(child,suffix+"_"+str(number))
+-  walk_refs(attempt,"original")
+- for role,row in sorted(c.get("additional_original_reports",{}).items()):add_report("retained_"+role,row)
+- require(snapshot(root,sources)==sources and administrative_state(root)==admin_before,"Current source and Git/index capture interval")
+- require(administrative_state(PARENT_REPOSITORY.parent)==parent_admin_before,"Published actual parent Git admin changed")
++ mapping={"preparation":"source_preparation","source_binding":"source_binding","native":"native_build","source_definition":"source_definition","migration":"migration_gate","component":"component_result"}
++ for role,key in mapping.items():
++  item=c["runtime"][role];original=runtime_index["current_runtime_roles"][role];summary=h["actual_runtime_completion"][role]
++  require(reference(item["original_apis"])==reference(h["runtime_originals"]) and item["job_id"]==original["job_id"]==summary["job_id"] and item["launch_nonce"]==original["launch_nonce"]==summary["launch_nonce"],"Exact original runtime role")
++  request=original["original_request"];request_cwd=c["worktree"] if role=="source_binding" else str(Path(c["worktree"]).parent)
++  require(request["cwd"]==request_cwd and request["host"]=="desktop" and request["executable"]=="/usr/bin/python3.12" and request["args"]==["-B",c["controllers"][role]["path"]],"Exact dispatched controller and original cwd")
++  require(summary["natural_exit_code"]==0 and summary["complete"] is True and summary["durable"] is True and reference(summary["result"])==reference(c[key]),"Original natural terminal/result")
++  runtimes[role]=runtime_completion(role,item,c[key],c["controllers"][role])
++ for index,row in enumerate(runtime_index["retained_prior_runtime_indices"]):add_report("retained_runtime_"+str(index).zfill(2)+"_json",row)
++ for role,row in sorted(h["retained_failures"].items()):
++  failure=report_json("retained_failure_"+role+"_json",row);require(failure["status"]=="FAIL","Historical failure cannot be relabelled")
++ for key in ("earlier_176_context_not_relabelled","earlier_native_pass_not_relabelled","retained_sealing_failure","retained_sealing_failure_runtime","external_locked_dependency_cache_restoration"):
++  report_json("retained_"+key+"_json",h[key])
++ for role,row in sorted(c.get("additional_original_reports",{}).items()):add_report(role,row)
++ require(snapshot(root,sources)==sources and administrative_state(root)==admin_before,"Complete current source and Git/index interval")
++ require(administrative_state(PARENT_REPOSITORY,bare=True)==parent_admin_before,"Actual parent native Git repository changed")
+  recheck()
+- scope={"actual_git_parent":BASE,"actual_parent_observed_sources":6649,"publication_source_count":6703,"actual_changed_paths":77,"modified_parent_files":35,"new_source_files":42,
+- "newly_observed_unchanged_parent_inputs":12,"actual_local_packages":["trnm-worker-agent","trnm-worker-task-state-boundary","trnm-types"],
+- "native_producers":8,"fresh_metadata_files":24,"source_only_registry_before":81,"source_only_registry_after":83,
+- "retained_actual_behavioral_qualification":retained,"current_binding_validation":current,
+- "current_unit_selected_complete_rx_io_objects":8,"current_ordinary_selected_complete_rx_io_objects":6,
+- "current_selected_readonly_owner_images":2,"default_nine_io_symbols_absent_in_both_binary_kinds":True,
+- "shared_owner_runtime_wx_proof_is_retained_actual_execution":True,"ordinary_pidfd_probe_owned_by_complete_native_owner":True,
+- "full_original_migration_gate_passed":True,"whole_node_qualified":False,"whole_worker_qualified":False,
+- "whole_worker_9_27_36_executed":False,"whole_chain_qualified":False,"production_activation":False,"retired_packages":0}
++ scope={"actual_git_parent":BASE,"actual_parent_observed_sources":7703,"complete_parent_git_tree_paths":56520,"publication_source_count":7787,"actual_changed_paths":112,"modified_parent_files":28,"new_source_files":84,
++ "actual_local_packages":["trnm-worker-agent","trnm-worker-task-state-boundary","trnm-types"],"native_producers":8,"fresh_metadata_files":24,"source_only_registry_before":92,"source_only_registry_after":99,
++ "actual_behavioral_qualification":behavior,"unit_crate_builds":4,"ordinary_binary_builds":4,"all_target_clippy_runs":4,"actual_test_invocations":176,"ordinary_cli_scenarios":20,"live_owner_scenarios":3,
++ "selected_unit_complete_rx_io_objects":8,"selected_ordinary_complete_rx_io_objects":6,"selected_readonly_owner_images":2,"default_nine_io_symbols_absent_in_both_binary_kinds":True,
++ "shared_owner_runtime_wx_proof_is_current_actual_execution":True,"ordinary_pidfd_probe_owned_by_complete_native_owner":True,"full_original_migration_gate_passed":True,
++ "whole_node_qualified":False,"whole_worker_qualified":False,"whole_worker_9_27_36_executed":False,"canonical_all_eleven_profiles_qualified":False,"whole_chain_qualified":False,"retired_packages":0}
+  reports={role:{"filename":item["filename"],"original":item["original"],"captured":{"path":str(out/"reports"/item["filename"]),"identity":item["original"]["identity"]}} for role,item in sorted(REPORTS.items())}
+  names=[row["filename"] for row in reports.values()]
+- require(len(names)==len(set(names)) and all(re.fullmatch("[a-z][a-z0-9_]*\\.raw",name) for name in names),"Unique role/name before any capture write")
+- doc={"schema":CAPTURE_SCHEMA,"status":CAPTURE_STATUS,"base":BASE,"tree":TREE,"worktree":str(root),
+- "inputs":reference(inputs_ref),"captured_source_root":str(out/"source"),"sources":sources,"changed_sources":changed,"source_count":len(sources),
+- "original_reports":reports,"scope":scope,"component_result":reference(c["component_result"]),"source_definition":reference(c["source_definition"]),
+- "migration_gate":reference(c["migration_gate"]),"qualified_component_result":reference(c["qualified_component_result"]),"qualified_source_worktree":str(qualified_root),
+- "runtime_completion":runtimes,"native_and_product_evidence":{"native_binding":native,"current_machine_code":current_machine,"retained_machine_code":retained_machine,"retained_actual_behavior":retained,"current_compile_and_binding":current},
+- "original_migration_evidence":migration_proof,"publication_metadata_evidence":{"fresh_metadata_files":24,"source_only_registry_before":81,"source_only_registry_after":83,"original_all81_rows_retained":True,"source_only_corpus_record":True},
+- "source_administrative_state":admin_before,"actual_parent_administrative_state":parent_admin_before,
+- "source_index_modified":False,"source_bytes_and_modes_captured":True,"historical_reports_relabelled":False,"tests_reexecuted":False,
+- "open_global_gates":9,"retired_packages":0,"research_targets":[]}
++ require(len(names)==len(set(names)) and all(re.fullmatch("[a-z][a-z0-9_]*\.raw",name) for name in names),"Complete role/name uniqueness before capture write")
++ doc={"schema":CAPTURE_SCHEMA,"status":CAPTURE_STATUS,"base":BASE,"tree":TREE,"worktree":str(root),"inputs":reference(inputs_ref),"captured_source_root":str(out/"source"),"sources":sources,"changed_sources":changed,"source_count":len(sources),
++ "original_reports":reports,"scope":scope,"component_result":reference(c["component_result"]),"source_definition":reference(c["source_definition"]),"migration_gate":reference(c["migration_gate"]),
++ "runtime_completion":runtimes,"native_and_product_evidence":{"native_build":native,"current_machine_code":machine,"current_actual_behavior":behavior},
++ "original_migration_evidence":migration_proof,"publication_metadata_evidence":{"fresh_metadata_files":24,"source_only_registry_before":92,"source_only_registry_after":99,"original_all92_rows_retained":True,"source_only_corpus_identity_change":True},
++ "source_administrative_state":admin_before,"actual_parent_administrative_state":parent_admin_before,"source_index_modified":False,"source_bytes_and_modes_captured":True,"historical_reports_relabelled":False,"tests_reexecuted":False,"open_global_gates":9,"retired_packages":0,"research_targets":[]}
+  return c,doc
+ 
+ def verify_captured_files(doc):

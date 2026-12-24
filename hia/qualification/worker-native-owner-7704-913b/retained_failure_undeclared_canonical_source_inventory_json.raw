@@ -1,0 +1,91 @@
+{
+  "actual_parent": "770436a96a22f1d5313f6061f8565fe90d42ec84",
+  "actual_parent_tree": "f0b46f6126f7b5fd475237d42f51778c3d422429",
+  "administrative_before": {
+    "HEAD": {
+      "bytes": 64,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r3/.git/HEAD",
+      "sha256": "f8dcd94a611720202c81613af05fa4bddd260745669dd55c0c132cd870bb6df5"
+    },
+    "config": {
+      "bytes": 250,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r3/.git/config",
+      "sha256": "f9805628822667e37721b58832c94a3ff29cc81e7d1c8dabec4402bd94d71d36"
+    },
+    "index": {
+      "bytes": 9204498,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r3/.git/index",
+      "sha256": "0180e0e16ff7d363a0e197958910b493740afa6a5905f5c1d76aeae3c7a50161"
+    }
+  },
+  "command": {
+    "argv": [
+      "/usr/bin/python3.12",
+      "-B",
+      "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r3/hia/tools/check_migration.py"
+    ],
+    "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r3",
+    "environment": {
+      "CARGO_HOME": "/home/qian-qi/.cargo",
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+      "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+      "TMPDIR": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/original-migration-validation-r1/tmp"
+    },
+    "exit_code": 2,
+    "name": "complete-current-original-migration-gate",
+    "record": {
+      "bytes": 1655,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/original-migration-validation-r1/command.json",
+      "sha256": "354ff54c47ec2583c8e0f66244d00bc5ae4bc9e384fa735b014c02b0711266c9"
+    },
+    "stderr": {
+      "bytes": 56,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/original-migration-validation-r1/command.stderr.raw",
+      "sha256": "7218333b81f61317449c3053260e09b7f548887d24e3919133e3a5ea5e15f2be"
+    },
+    "stdout": {
+      "bytes": 0,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/original-migration-validation-r1/command.stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "error": "ValueError(('original migration', 2, b'HIA source inventory differs from the complete HIA tree\\n'))",
+  "native_build": {
+    "bytes": 85321,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r4/result.json",
+    "sha256": "04ea015c672a8b281401fb50265217f5a3eae2e62e2f5ac8ef02c49c6cda2ab1"
+  },
+  "product_tests_executed": 0,
+  "research_targets": [],
+  "schema": "trnm.worker-native-owner.fixed7704.original-migration-gate.v1",
+  "source_before": {
+    "bytes": 2689213,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r4/source-after.json",
+    "sha256": "b100ca21b6bf28be38d062f77da404dd43cd9bdbc410145a6058cd2bc2031b00"
+  },
+  "status": "FAIL",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/validate-original-migration-r1.py\", line 37, in <module>\n    need(p.returncode==0,(\"original migration\",p.returncode,p.stderr[-4096:]))\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/validate-original-migration-r1.py\", line 9, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: ('original migration', 2, b'HIA source inventory differs from the complete HIA tree\\n')\n",
+  "unchanged_gate_source": {
+    "bytes": 17658,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r3/hia/tools/check_migration.py",
+    "sha256": "dcbfb4599eb207557e8881f896603f1b1bace35cec28167f79c62167d5dae225"
+  },
+  "whole_worker_qualified": false
+}

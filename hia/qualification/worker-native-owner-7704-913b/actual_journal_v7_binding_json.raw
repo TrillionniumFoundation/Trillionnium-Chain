@@ -1,0 +1,34 @@
+{
+  "complete_new_to_previous_to_original_source_inverses": true,
+  "functional_change": "optional-native-journal-read-framing",
+  "functional_equivalence_claim": false,
+  "input": {
+    "bytes": 58857,
+    "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+    "sha256": "2295c6cc277365b04a67c67642097c532dd547b579a615fbe75f96c5c9bf7621"
+  },
+  "native_entries_executed_by_source_reader": false,
+  "ordinary_consumer_code_modified": true,
+  "original": {
+    "bytes": 11258,
+    "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+    "sha256": "7a9cb50d12fdfbffcf990cb8cbd896e4c1888d60226a64f9c0681bca47193d08"
+  },
+  "previous": {
+    "bytes": 55846,
+    "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+    "sha256": "70d4d00f92f3fed579a5a98a0d1ca9042eae0649088a98415c07c75f77366cc1"
+  },
+  "projection_applied": true,
+  "reader": {
+    "bytes": 3847,
+    "path": "hia/tests/worker_journal_original_v7.py",
+    "sha256": "868b0f187f0342e8ae7477196207cb372480e92a65015f11f200caa415827e3d"
+  },
+  "retained_reader": {
+    "bytes": 5604,
+    "path": "hia/tests/worker_journal_original_v6.py",
+    "sha256": "4fe416395e84a66b86f405bcb24fbcbcbc652a11de18d5957f0a66cd7148c815"
+  },
+  "schema": "trnm.worker-journal-original-v7.v1"
+}

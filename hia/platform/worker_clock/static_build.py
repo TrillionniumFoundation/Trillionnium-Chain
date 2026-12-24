@@ -16,7 +16,7 @@ import subprocess
 from . import build as owner
 from .preflight import read_source
 from hia.platform.worker_journal_write.contract import elf
-from hia.tests import worker_retry_main_original as original
+from hia.tests import worker_shell_canonical_merge_original as original
 
 ROOT, HERE = owner.ROOT, owner.HERE
 BOUNDARY = ROOT / "trillionnium/crates/trnm-worker-task-state-boundary"
@@ -35,6 +35,12 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-agent/Cargo.toml",
     "trillionnium/crates/trnm-worker-agent/build.rs",
     "trillionnium/crates/trnm-worker-agent/src/main.rs",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime.rs",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_parse.rs",
+    "trillionnium/crates/trnm-worker-agent/src/llm_runtime_exec.rs",
+    "hia/tests/rust_worker_runtime_activation.rs",
+    "hia/platform/worker_runtime_activation/CONTRACT.md",
+    "hia/platform/worker_shell_program/runtime_activation_parent_inverse.json",
     "trillionnium/crates/trnm-worker-agent/src/tests_clock.rs",
     "trillionnium/crates/trnm-worker-agent/src/flush.rs",
     "trillionnium/crates/trnm-worker-agent/src/commit_salt.rs",
@@ -48,6 +54,16 @@ CALLERS = (
     "hia/tests/test_worker_clock_main_original.py",
     "hia/tests/test_worker_clock_static.py",
     "hia/platform/worker_journal_file/contract.py",
+    "hia/tests/worker_retry_main_original.py",
+    "hia/tests/worker_shell_path_merge_original.py",
+    "hia/tests/worker_shell_canonical_merge_original.py",
+    "hia/platform/worker_shell_program/canonical_merge_source_inverse.json",
+    "hia/platform/worker_shell_program/source_inverse.json",
+    "hia/tests/worker_retry_main_original_before_shell_v1.py",
+    "hia/tests/worker_shell_program_original.py",
+    "hia/tests/worker_shell_program_integrated_original.py",
+    "hia/platform/worker_shell_program_v1/source_inverse.json",
+    "hia/platform/worker_shell_program_v1/integration_source_inverse.json",
 )
 require, save = owner.require, owner.save
 
@@ -65,6 +81,7 @@ def source_map():
     require(binding["input"] == {"path": journal_reference.JOURNAL_PATH, **journal_reference.CANDIDATE}
             and binding["projection_applied"] is True
             and binding["ordinary_consumer_code_modified"] is True
+            and binding["functional_equivalence_claim"] is False
             and binding["complete_new_to_previous_to_original_source_inverses"] is True,
             "Current clock publication requires the exact task identity lock repair revision")
     result = owner.sources()

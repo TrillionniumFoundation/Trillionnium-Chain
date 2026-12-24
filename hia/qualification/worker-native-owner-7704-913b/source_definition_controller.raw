@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Freeze the actual source delta after fresh native generation; no product replay."""
+import difflib,hashlib,json,os,stat,subprocess,traceback
+from pathlib import Path
+R=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1")
+W=R/"worktree-r5";OUT=R/"final-source-definition-r2"
+PARENT="770436a96a22f1d5313f6061f8565fe90d42ec84";TREE="f0b46f6126f7b5fd475237d42f51778c3d422429"
+FRAMES={}
+def need(v,m):
+ if not v:raise ValueError(m)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def git_blob(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+def read(p):
+ p=Path(p);a=p.lstat()
+ need(p.is_absolute() and p.resolve()==p and stat.S_ISREG(a.st_mode) and a.st_nlink==1,"source alias "+str(p))
+ b=p.read_bytes();z=p.lstat();need(all(getattr(a,k)==getattr(z,k) for k in ("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")),"source interval "+str(p))
+ ref={"path":str(p),"bytes":len(b),"sha256":sha(b),"mode":stat.S_IMODE(a.st_mode)}
+ need(str(p) not in FRAMES or FRAMES[str(p)]==ref,"repeated source changed")
+ FRAMES[str(p)]=ref;return b,ref
+def get(ref):
+ raw,got=read(ref["path"]);need(all(got[k]==ref[k] for k in ("bytes","sha256","mode")),"exact reference "+ref["path"]);return raw,got
+def pin(p,length,digest):
+ raw,ref=read(p);need((len(raw),sha(raw))==(length,digest),"pinned record "+str(p));return raw,ref
+def put(p,raw,mode=0o600):
+ p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open("xb") as f:f.write(raw)
+ p.chmod(mode);return read(p)[1]
+def save(p,x):return put(p,(json.dumps(x,sort_keys=True,indent=2)+"\n").encode())
+def edit(a,b):
+ start=0;end=min(len(a),len(b))
+ while start<end and a[start]==b[start]:start+=1
+ tail=0
+ while tail<end-start and a[len(a)-1-tail]==b[len(b)-1-tail]:tail+=1
+ x=len(a)-tail;y=len(b)-tail
+ need(a[:start]+b[start:y]+a[x:]==b and b[:start]+a[start:x]+b[y:]==a,"whole source roundtrip")
+ return [{"prior_offset":start,"current_offset":start,"before_hex":a[start:x].hex(),"after_hex":b[start:y].hex()}]
+os.umask(0o077);OUT.mkdir(parents=True,exist_ok=False)
+result={"schema":"trnm.worker-native-owner.fixed7704.final-source-definition.v1","status":"FAIL","actual_parent":PARENT,"actual_parent_tree":TREE,"worktree":str(W),"product_tests_executed":0,"whole_worker_qualified":False,"open_global_gates":9,"retired_packages":0,"research_targets":[]}
+try:
+ source_raw,source_ref=pin(R/"preparation-r5/result.json",45359,"45cdd6df067828eaf30f15255f93bcf7bf7afe65392480410f66284f66ad3692")
+ source=json.loads(source_raw)
+ native_raw,native_ref=pin(R/"production-native-r5/result.json",85321,"73c1b89d1584770dfadee102ba237d1ce241374e664f17c7fac0c2651cf16061")
+ native=json.loads(native_raw)
+ need(native["status"]=="PASS_ACTUAL_NATIVE_BUILD_ONLY" and native["source_definition"]==source_ref and source["status"]=="SOURCE_PREPARED_NOT_QUALIFIED","fresh real native and source")
+ need(source["actual_parent"]==native["actual_parent"]==PARENT and source["actual_parent_tree"]==native["actual_parent_tree"]==TREE,"single actual parent")
+ current=json.loads(get(native["source_after"])[0]);parent=json.loads(get(source["actual_parent_sources"])[0])
+ need(len(current)==7787 and len(parent)==7703 and set(parent)<=set(current),"complete source namespaces")
+ overlay={};inverse={};normalized={};parent_normalized={};diff=[]
+ for name,row in sorted(current.items()):
+  raw,actual=get(row);need(actual==read(W/name)[1],"actual worktree source "+name)
+  mode="100755" if actual["mode"]&0o111 else "100644"
+  need(type(actual["mode"]) is int and 0<=actual["mode"]<=0o777,"exact admitted POSIX permission mode")
+  normalized[name]={"bytes":len(raw),"sha256":sha(raw),"mode":mode,"blob":git_blob(raw),"posix_mode":actual["mode"]}
+  prior=get(parent[name]) if name in parent else None
+  if prior:
+   old,oldref=prior
+   parent_normalized[name]={"bytes":len(old),"sha256":sha(old),"mode":"100755" if oldref["mode"]&0o111 else "100644","blob":git_blob(old),"posix_mode":oldref["mode"]}
+   if raw==old and actual["mode"]==oldref["mode"]:continue
+  else:old=b"";oldref=None
+  overlay[name]=actual
+  inverse[name]={"before":oldref,"after":actual,"before_hex":old.hex(),"after_hex":raw.hex(),"edits":edit(old,raw)}
+  diff.extend(difflib.unified_diff(old.decode("utf-8").splitlines(True),raw.decode("utf-8").splitlines(True),fromfile="actual7704/"+name if prior else "/dev/null",tofile="current/"+name))
+ prior_overlay=json.loads(get(source["source_overlay"])[0])
+ metadata={x["path"] for x in native["metadata_installations"]}
+ need(len(prior_overlay)==101 and len(metadata)==24 and set(overlay)<=set(prior_overlay)|metadata|{"config/pon/pq-cross-branch-corpus-v1.json"},"exact authorized source/native union")
+ need(set(prior_overlay)<=set(overlay),"all declared source changes retained")
+ registry_name="config/hia-migration-additions-v2.json"
+ reg=json.loads(get(current[registry_name])[0]);oldreg=json.loads(get(parent[registry_name])[0])
+ need(len(oldreg["native_foundations"])==92 and len(reg["native_foundations"])==99 and reg["native_foundations"][:92]==oldreg["native_foundations"],"canonical registry preserved")
+ need(all(reg[k]==oldreg[k] for k in oldreg if k!="native_foundations"),"only registry append")
+ corpus_name="config/pon/pq-cross-branch-corpus-v1.json"
+ corpus=json.loads(get(current[corpus_name])[0]);oldcorpus=json.loads(get(parent[corpus_name])[0])
+ need(set(corpus)==set(oldcorpus) and all(corpus[k]==oldcorpus[k] for k in corpus if k!="pinned_blobs"),"current corpus identity-only")
+ corpus_delta={n:{"before":oldcorpus["pinned_blobs"].get(n),"after":v} for n,v in corpus["pinned_blobs"].items() if oldcorpus["pinned_blobs"].get(n)!=v}
+ need(set(corpus["pinned_blobs"])==set(oldcorpus["pinned_blobs"]),"no corpus path-policy mutation")
+ for n,row in corpus_delta.items():need(n in current and normalized[n]["blob"]==row["after"],"actual corpus source pin")
+ command={"argv":["/usr/bin/git","-C",str(W),"rev-parse","HEAD","HEAD^{tree}"],"cwd":str(W),"environment":{"PATH":"/usr/bin:/bin","GIT_NO_LAZY_FETCH":"1","GIT_OPTIONAL_LOCKS":"0"}}
+ p=subprocess.run(command["argv"],cwd=W,env=command["environment"],capture_output=True,timeout=60)
+ command["exit_code"]=p.returncode
+ for k in ("stdout","stderr"):command[k]=put(OUT/("actual-parent."+k+".raw"),getattr(p,k))
+ need(p.returncode==0 and p.stdout.decode().splitlines()==[PARENT,TREE],"actual Git parent after native")
+ admin={n:read(W/".git"/n)[1] for n in ("HEAD","index","config")}
+ for path,row in list(FRAMES.items()):need(read(path)[1]==row,"whole final source interval")
+ result.update({"status":"SOURCE_BOUND_NATIVE_REBUILT_NOT_PRODUCT_QUALIFIED","source_preparation":source_ref,"native_build":native_ref,
+ "source_count":len(current),"actual_parent_source_count":len(parent),"changed_source_count":len(overlay),
+ "modified_parent_files":sorted(set(overlay)&set(parent)),"new_source_files":sorted(set(overlay)-set(parent)),
+ "source_map":save(OUT/"complete-source-map.json",current),"normalized_source_map":save(OUT/"complete-git-source-map.json",normalized),
+ "actual_parent_source_map":source["actual_parent_sources"],"actual_parent_normalized_sources":save(OUT/"actual-parent-git-source-map.json",parent_normalized),
+ "source_overlay":save(OUT/"source-overlay.json",overlay),"changed_sources":sorted(overlay),
+ "complete_source_inverse":save(OUT/"complete-source-inverse.json",{"schema":"trnm.worker-native-owner.fixed7704.final-source-inverse.v1","actual_parent":PARENT,"files":inverse,"research_targets":[]}),
+ "source_diff":put(OUT/"source.diff","".join(diff).encode()),"source_layers":{"prepared":source_ref,"original_source_inverse":source["complete_source_inverse"],"native_metadata":native_ref},
+ "actual_native_metadata_paths":sorted(metadata),"canonical_current_registry_counts":[92,99],"canonical_existing_registry_rows_unchanged":True,
+ "current_corpus_delta":corpus_delta,"corpus_historical_fields_unchanged":True,"original_crypto_algorithms_unchanged":True,
+ "private_git_administrative_state":admin,"actual_parent_command":command,"retained_original176_relabelled":False,
+ "old_source_completion_and_failures":source["retained_native_missing_input_failure"],"actual_four_profile_qualification_pending":True})
+except BaseException as e:result.update({"error":repr(e),"traceback":traceback.format_exc()});raise
+finally:print(json.dumps({"result":save(OUT/"result.json",result),"status":result["status"],"changed_source_count":result.get("changed_source_count")},sort_keys=True))

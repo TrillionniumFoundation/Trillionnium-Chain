@@ -1,0 +1,12 @@
+import os,json,pathlib,sys,time
+tokens=pathlib.Path('/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/default/ordinary-cases/transaction-success/child-tokens.json');marker=pathlib.Path('/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/default/ordinary-cases/transaction-success/child-delayed-marker');calls=pathlib.Path('/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r3/default/ordinary-cases/transaction-success/calls.json')
+previous=json.loads(calls.read_text()) if calls.exists() else []
+previous.append(sys.argv[1:]);calls.write_text(json.dumps(previous))
+r,w=os.pipe();child=os.fork()
+if child==0:
+ os.close(r);os.close(1);os.close(2);os.write(w,b'x');os.close(w);time.sleep(2);marker.write_text('escaped');os._exit(0)
+os.close(w);os.read(r,1);os.close(r)
+def token(p):return [p,int(open('/proc/%d/stat'%p).read().rsplit(')',1)[1].split()[19])]
+previous=json.loads(tokens.read_text()) if tokens.exists() else []
+previous.extend([token(os.getpid()),token(child)]);tokens.write_text(json.dumps(previous))
+print('tx_hash=' + ('0123abcd' if sys.argv[1]=='commit' else 'abcd0123'))

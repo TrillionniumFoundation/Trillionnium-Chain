@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Run the unchanged complete migration gate on the actual fixed-7704 source."""
+import hashlib,json,os,stat,subprocess,traceback
+from pathlib import Path
+R=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1")
+W=R/"worktree-r5";OUT=R/"original-migration-validation-r2"
+RUST=Path("/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin")
+def need(v,m):
+ if not v:raise ValueError(m)
+def read(p):
+ p=Path(p);a=p.lstat();need(p.resolve()==p and stat.S_ISREG(a.st_mode) and a.st_nlink==1,"unalias regular input")
+ raw=p.read_bytes();b=p.lstat()
+ need(all(getattr(a,k)==getattr(b,k) for k in ("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")),"input interval")
+ return raw,{"path":str(p),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"mode":stat.S_IMODE(a.st_mode)}
+def put(p,b,mode=0o600):
+ p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open("xb") as f:f.write(b)
+ p.chmod(mode);return read(p)[1]
+def save(p,d):return put(p,(json.dumps(d,sort_keys=True,indent=2)+"\n").encode())
+os.umask(0o077);OUT.mkdir(parents=True,exist_ok=False);(OUT/"tmp").mkdir()
+report={"schema":"trnm.worker-native-owner.fixed7704.original-migration-gate.v1","status":"FAIL","actual_parent":"770436a96a22f1d5313f6061f8565fe90d42ec84","actual_parent_tree":"f0b46f6126f7b5fd475237d42f51778c3d422429","whole_worker_qualified":False,"product_tests_executed":0,"research_targets":[]}
+try:
+ raw,native_ref=read(R/"production-native-r5/result.json")
+ need((native_ref["bytes"],native_ref["sha256"])==(85321,"73c1b89d1584770dfadee102ba237d1ce241374e664f17c7fac0c2651cf16061"),"exact completed native build")
+ native=json.loads(raw);need(native["status"]=="PASS_ACTUAL_NATIVE_BUILD_ONLY" and native["fresh_producer_count"]==8 and native["new_metadata"]==24,"fresh eight native builds")
+ before=json.loads(read(native["source_after"]["path"])[0])
+ need(len(before)==7787,"complete actual source count")
+ for n,row in before.items():need(read(W/n)[1]==row,"current source "+n)
+ admin={n:read(W/".git"/n)[1] for n in ("HEAD","index","config")}
+ env={"PATH":str(RUST)+":/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1","GIT_OPTIONAL_LOCKS":"0","GIT_NO_LAZY_FETCH":"1","HIA_TOOLCHAIN_ROOT":"/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta","CARGO_HOME":"/home/qian-qi/.cargo","RUSTC":str(RUST/"rustc"),"RUSTDOC":str(RUST/"rustdoc"),"LD_LIBRARY_PATH":str(RUST.parent/"lib"),"TMPDIR":str(OUT/"tmp")}
+ command={"name":"complete-current-original-migration-gate","argv":["/usr/bin/python3.12","-B",str(W/"hia/tools/check_migration.py")],"cwd":str(W),"environment":env}
+ report.update({"native_build":native_ref,"source_before":native["source_after"],"command":command,"unchanged_gate_source":read(W/"hia/tools/check_migration.py")[1],"administrative_before":admin})
+ p=subprocess.run(command["argv"],cwd=W,env=env,capture_output=True,timeout=1200)
+ command["exit_code"]=p.returncode
+ for k in ("stdout","stderr"):command[k]=put(OUT/("command."+k+".raw"),getattr(p,k))
+ command["record"]=save(OUT/"command.json",command)
+ need(p.returncode==0,("original migration",p.returncode,p.stderr[-4096:]))
+ value=json.loads(p.stdout)
+ need(value["result"]=="PASS" and len(value["open_gates"])==9 and value["retired_packages"]==0 and value["whole_chain_native"] is False,"original migration result and scope")
+ after={n:read(W/n)[1] for n in before};need(after==before,"complete actual source interval")
+ admin_after={n:read(W/".git"/n)[1] for n in admin};need(admin_after==admin,"actual private Git interval")
+ report.update({"status":"PASS_ORIGINAL_MIGRATION_GATE","original_result":value,"source_after":save(OUT/"source-after.json",after),"source_count":len(after),"complete_source_unchanged":True,"administrative_after":admin_after,"open_global_gates":9,"retired_packages":0})
+except BaseException as e:report.update({"error":repr(e),"traceback":traceback.format_exc()});raise
+finally:print(json.dumps({"result":save(OUT/"result.json",report),"status":report["status"]},sort_keys=True))

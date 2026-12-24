@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+import hashlib,json,os,stat,subprocess,sys,traceback
+from pathlib import Path
+R=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1");WORK=R/"worktree-r5";OUT=R/"production-native-r5"
+RUST=Path("/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin")
+COMPILER=Path("/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf")
+def need(v,m):
+ if not v:raise ValueError(m)
+def read(p):
+ p=Path(p);a=p.lstat();need(stat.S_ISREG(a.st_mode) and a.st_nlink==1 and p.resolve()==p,"source aliases")
+ b=p.read_bytes();z=p.lstat();need(all(getattr(a,k)==getattr(z,k) for k in ("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")),"source interval")
+ return b,{"path":str(p),"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"mode":stat.S_IMODE(a.st_mode)}
+def put(p,b,mode=0o600):
+ p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open("xb") as f:f.write(b)
+ p.chmod(mode);return read(p)[1]
+def save(p,d):return put(p,(json.dumps(d,sort_keys=True,indent=2)+"\n").encode())
+os.umask(0o077)
+OUT.mkdir(parents=True,exist_ok=False);(OUT/"tmp").mkdir()
+env={"PATH":str(RUST)+":/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1","GIT_OPTIONAL_LOCKS":"0","GIT_NO_LAZY_FETCH":"1","TMPDIR":str(OUT/"tmp"),"HIA_TOOLCHAIN_ROOT":"/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta","HIA_NATIVE_COMPILER":str(COMPILER),"HIA_NATIVE_COMPILER_SHA256":"87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54","CARGO_HOME":"/home/qian-qi/.cargo","RUSTC":str(RUST/"rustc"),"RUSTDOC":str(RUST/"rustdoc"),"LD_LIBRARY_PATH":str(RUST.parent/"lib")}
+commands=[]
+def run(name,argv,timeout=300):
+ row={"name":name,"argv":list(map(str,argv)),"cwd":str(WORK),"environment":env};commands.append(row);p=None
+ try:
+  p=subprocess.run(row["argv"],cwd=WORK,env=env,capture_output=True,timeout=timeout);row["exit_code"]=p.returncode
+ finally:
+  if p is not None:
+   for k in ("stdout","stderr"):row[k]=put(OUT/f"command-{len(commands)-1:02d}.{k}.raw",getattr(p,k))
+  row["record"]=save(OUT/f"command-{len(commands)-1:02d}.json",row)
+ need(p.returncode==0,(name,p.returncode,p.stderr[-4096:]));return p
+
+def pinned_ref(row):
+ raw,pin=read(row["path"]);need(all(pin[k]==row[k] for k in ("bytes","sha256","mode")),"pinned retained artifact "+row["path"]);return raw,pin
+def blob(raw):return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+def source_map_matches(rows):
+ for name,wanted in rows.items():
+  actual=read(WORK/name)[1];need(all(actual[k]==wanted[k] for k in ("bytes","sha256")) and ("mode" not in wanted or actual["mode"]==wanted["mode"]),"actual source binding "+name)
+report={"schema":"trnm.worker-native-owner.fixed7704.native-build.v1","status":"FAIL","research_targets":[],"actual_parent":"770436a96a22f1d5313f6061f8565fe90d42ec84","actual_parent_tree":"f0b46f6126f7b5fd475237d42f51778c3d422429","whole_worker_qualified":False,"commands":commands,"product_tests_executed":0}
+try:
+ source_raw,source_ref=read(R/"preparation-r5/result.json")
+ need((source_ref["bytes"],source_ref["sha256"])==(45359,"45cdd6df067828eaf30f15255f93bcf7bf7afe65392480410f66284f66ad3692"),"exact merged source definition")
+ source=json.loads(source_raw);need(source["status"]=="SOURCE_PREPARED_NOT_QUALIFIED","prepared source")
+ validation_raw,validation_ref=read(R/"source-binding-validation-r6/result.json")
+ need((validation_ref["bytes"],validation_ref["sha256"])==(4930,"09415a1a196c7c71d626b0b8264eba493c12df63b2465d640a2d23272a814b1e"),"exact successful current source binding result")
+ validation=json.loads(validation_raw)
+ need(validation["status"]=="PASS_SOURCE_BINDING_ONLY" and validation["source_definition"]==source_ref,"actual current source bindings")
+ report["source_definition"]=source_ref;report["source_binding_validation"]=validation_ref
+ before=json.loads(read(source["source_before"]["path"])[0]);source_map_matches(before)
+ need(len(before)==7784 and source["actual_parent"]==report["actual_parent"],"whole merged source context")
+ old_path=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/native-binding-r1/result.json")
+ oldraw,oldref=read(old_path)
+ need((oldref["bytes"],oldref["sha256"])==(105605,"42da10bd9c527d6bd4b8b071586549ddb08e1264efc2a3c4fdc6dcbde8f485dc"),"actual retained published native artifacts")
+ old=json.loads(oldraw);report["retained_published_owner_native_build"]=oldref
+ attempt_raw,attempt_ref=read(R/"production-native-r3/result.json")
+ need((attempt_ref["bytes"],attempt_ref["sha256"])==(25980,"e9bc3709a6b591043fe09dea805f032d856b7680a6b8b1d89f8679a14087a91e"),"retained incomplete-source native attempt")
+ attempt=json.loads(attempt_raw);need(attempt["status"]=="FAIL" and [x["exit_code"] for x in attempt["commands"]]==[0,0,0,0,0,0,1],"original native attempt retained")
+ context=source["private_git_context_completion"]
+ for name,expected in context["after"].items():
+  actual=read(WORK/".git"/name)[1];need(all(actual[k]==expected[k] for k in ("bytes","sha256","mode")),"completed private Git context unchanged")
+ need(context["origin"]=="https://github.com/TrillionniumFoundation/Trillionnium-Chain.git" and context["core_hooks_path"]==".githooks" and context["parent_and_index_unchanged"] is True,"original Git configuration gate")
+ report["retained_incomplete_source_attempt"]=attempt_ref
+ report["private_git_context_completion"]={"source_definition":source_ref,"original":context,"actual_parent_and_index_unchanged":True,"current_context_rechecked":True}
+ run("original-development-preflight",["/usr/bin/bash","scripts/project-preflight.sh","--dev"])
+ run("complete-current-main-audit-journal-source-inverses",["/usr/bin/python3.12","-B","-c","from hia.tests.worker_shell_canonical_merge_original import original_main_binding,original_audit_binding;from hia.tests.worker_journal_original_v7 import original_journal_binding;import json;print(json.dumps({'main':original_main_binding(),'audit':original_audit_binding(),'journal':original_journal_binding(__import__('pathlib').Path.cwd())},sort_keys=True))"])
+ io={};all_producer_maps=[]
+ prefix="trillionnium/crates/trnm-worker-agent/native/"
+ for group,platform in (("pipe_drain","worker_pipe_borrowed_v1"),("waitid","worker_waitid_v1"),("pidfd","worker_pidfd_v1"),("group_signal","worker_group_signal_v1")):
+  name="worker_"+group
+  previous_raw,previous_ref=pinned_ref(old["fresh_io"][group]["manifest"]);previous=json.loads(previous_raw)
+  need(previous["status"]=="PASS_STATIC_BUILD" and previous["whole_worker_qualified"] is False,"retained component scope")
+  output=OUT/group
+  run(group+"-fresh-source-bound-build",["/usr/bin/python3.12","-B",WORK/("hia/platform/"+platform+"/static_build.py"),"--source-root",WORK,"--output",output,"--compiler",COMPILER],900)
+  result=json.loads(read(output/"result.json")[0]);manifest=json.loads(read(output/(name+"_manifest.json"))[0])
+  need(result["status"]=="PASS" and manifest["status"]=="PASS_STATIC_BUILD" and result["whole_worker_qualified"] is False,"fresh IO static result")
+  need(result["emission"]["claims"]["self_hosted"] is True and result["emission"]["claims"]["fallback_used"] is False,"genuine fresh IO compiler")
+  need(set(result["objects"])==set(previous["objects"]) and manifest["members"]==previous["members"] and manifest["public_symbols"]==previous["public_symbols"],"fresh IO exact roster")
+  for member,row in result["objects"].items():
+   need(all(row[k]==previous["objects"][member][k] for k in ("bytes","sha256","mode")),"fresh IO retained complete object "+member)
+   pinned_ref(row)
+  need(all(result["archive"][k]==previous["archive"][k] for k in ("bytes","sha256","mode")),"complete IO archive equality")
+  source_map_matches(result["source_map"]);all_producer_maps.append(result["source_map"])
+  io[group]={"static_result":read(output/"result.json")[1],"retained_manifest":previous_ref,"manifest":read(output/(name+"_manifest.json"))[1],"objects":result["objects"],"public_symbols":manifest["public_symbols"],"metadata":result["metadata"],"whole_source_map_equal":True,"fresh_compiler_execution":True,"all_object_bytes_and_modes_unchanged":True}
+ owner_output=OUT/"native-owner"
+ run("shared-native-owner-fresh-source-bound-build",["/usr/bin/python3.12","-B",WORK/"hia/platform/worker_native_owner_composition_v1/static_build.py","--source-root",WORK,"--output",owner_output,"--compiler",COMPILER],1500)
+ owner=json.loads(read(owner_output/"result.json")[0])
+ need(owner["schema"]=="trnm.worker-native-owner.static-artifacts.v1" and owner["status"]=="PASS" and owner["whole_worker_qualified"] is False,"owner actual static scope")
+ need(set(owner["objects"])=={"worker-owner-shared-image.o","worker-owner-reap-image.o"},"two owner image objects")
+ source_map_matches(owner["source_map"]);all_producer_maps.append(owner["source_map"])
+ need(owner["images"]["shared"]["image_sha256"]=="7ef4070718aa007b761d2fab5297c69fa7ff63b84513f5fe43a670f32b890b73" and owner["images"]["reap"]["image_sha256"]=="fb38165163008fb98a7e7fb600a14d7503474ff783ed2ae77ad39d47fe905e57","actual complete owner image identities")
+ for name,row in owner["objects"].items():
+  need(all(row[k]==old["native_owner"]["objects"][name][k] for k in ("bytes","sha256","mode")),"owner object bytes and modes")
+ report["native_owner"]={"static_result":read(owner_output/"result.json")[1],"images":owner["images"],"objects":owner["objects"],"metadata":owner["metadata"]}
+ report["fresh_io"]=io;report["group_signal_static_result"]=io["group_signal"]["static_result"]
+ for group,module in (("raw-path","shell"),("decisions31","decisions"),("clock2","clock")):
+  run(group+"-current-v6-real-selfhost",["/usr/bin/python3.12","-B","-m","hia.platform.worker_native_owner_composition_v1.current_"+module,"--output",OUT/group],1800)
+ groups=[("raw-path",("shell_program_archive.hex","shell_program_manifest.json","shell_program_binding.rs"),"raw_manifest"),("decisions31",("worker_decisions_selfhost.hex","worker_decisions_source.json","worker_decisions_binding.rs"),"decisions_manifest"),("clock2",("worker_clock_source.json","worker_clock_binding.rs","worker_clock_selfhost.hex"),"clock_manifest")]
+ installs=[];expected_paths=set();candidate_metadata=[]
+ for group,names,key in groups:
+  current_manifest=next(x for x in names if x.endswith(".json"))
+  manifest=json.loads(read(OUT/group/current_manifest)[0]);source_map_matches(manifest["sources"]);all_producer_maps.append(manifest["sources"])
+  oldmanifest=json.loads(pinned_ref(old[key])[0])
+  need(manifest["archive"]==oldmanifest["archive"],"current complete archive equals retained tested machine artifact "+group)
+  for name in names:
+   relative="trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/"+name
+   candidate_metadata.append((relative,read(OUT/group/name)[1]))
+ for information in io.values():candidate_metadata.extend(information["metadata"].items())
+ candidate_metadata.extend(owner["metadata"].items())
+ need(len(candidate_metadata)==24 and len({n for n,_ in candidate_metadata})==24,"exact twenty-four fresh metadata")
+ for relative,producer in candidate_metadata:
+  p=WORK/relative;raw,actual=pinned_ref(producer)
+  prior=read(p) if p.exists() else None
+  if prior:
+   need(relative in before and all(prior[1][k]==before[relative][k] for k in ("bytes","sha256","mode")),"exact initial generated input")
+   archived=put(OUT/"retained-metadata"/relative,prior[0],prior[1]["mode"])
+   p.unlink()
+  else:archived=None
+  put(p,raw,0o644)
+  installs.append({"path":relative,"before":prior[1] if prior else None,"retained_original":archived,"producer":actual,"after":read(p)[1]})
+  expected_paths.add(relative)
+ # Metadata/source byte binding may change only the current identity table.
+ corpus_name="config/pon/pq-cross-branch-corpus-v1.json"
+ need(all(corpus_name not in m for m in all_producer_maps),"current corpus is not a native input cycle")
+ corpus_before,corpus_before_ref=read(WORK/corpus_name);corpus=json.loads(corpus_before);current_pin_changes={}
+ for relative,_ in candidate_metadata:
+  if relative in corpus["pinned_blobs"]:
+   raw,pin=read(WORK/relative);new=blob(raw)
+   if new!=corpus["pinned_blobs"][relative]:
+    current_pin_changes[relative]={"before":corpus["pinned_blobs"][relative],"after":new,"source":pin};corpus["pinned_blobs"][relative]=new
+ if current_pin_changes:
+  corpus_after=(json.dumps(corpus,sort_keys=True,indent=2)+"\n").encode()
+  original=json.loads(corpus_before)
+  need(set(corpus)==set(original) and all(corpus[k]==original[k] for k in corpus if k!="pinned_blobs"),"only current source identity corpus mutation")
+  archive=put(OUT/"retained-corpus.raw",corpus_before,corpus_before_ref["mode"])
+  (WORK/corpus_name).unlink();put(WORK/corpus_name,corpus_after,corpus_before_ref["mode"]);expected_paths.add(corpus_name)
+  report["current_corpus_identity_binding"]=save(OUT/"current-corpus-identity-only.json",{"schema":"trnm.worker-native-owner.fixed7704.generated-corpus-binding.v1","before":corpus_before_ref,"retained_original":archive,"after":read(WORK/corpus_name)[1],"before_hex":corpus_before.hex(),"after_hex":corpus_after.hex(),"current_pin_changes":current_pin_changes,"historical_records_unchanged":True,"crypto_algorithms_changed":False,"research_targets":[]})
+ else:report["current_corpus_identity_binding"]=None
+ for source_map in all_producer_maps:source_map_matches(source_map)
+ manifest=json.loads(read(OUT/"decisions31/worker_decisions_source.json")[0]);need(len(manifest["objects"])==31,"actual thirty-one objects")
+ leaf=[x for x in manifest["objects"] if x["symbol"]=="trnm_worker_shell_program_hia_v1"];need(len(leaf)==1,"single retained leaf")
+ rawmanifest=json.loads(read(OUT/"raw-path/shell_program_manifest.json")[0]);need(rawmanifest["symbol"]=="trnm_worker_shell_program_path_hia_v1","distinct raw path")
+ current={n:read(WORK/n)[1] for n in sorted(set(before)|{x["path"] for x in installs})}
+ for n,row in before.items():
+  if n not in expected_paths:need(all(current[n][k]==row[k] for k in ("bytes","sha256","mode")),"non-generated source changed "+n)
+ need(len(installs)==24 and len(current)==len(before)+3,"fresh owner metadata adds exactly three source files")
+ parent=run("actual-parent-after-native",["/usr/bin/git","-C",WORK,"rev-parse","HEAD","HEAD^{tree}"]).stdout.decode().splitlines()
+ need(parent==[report["actual_parent"],report["actual_parent_tree"]],"actual parent remains fixed")
+ report.update({"status":"PASS_ACTUAL_NATIVE_BUILD_ONLY","metadata_installations":installs,
+ "source_before":save(OUT/"source-before.json",before),"source_after":save(OUT/"source-after.json",current),
+ "source_count":len(current),"decisions_manifest":read(OUT/"decisions31/worker_decisions_source.json")[1],
+ "raw_manifest":read(OUT/"raw-path/shell_program_manifest.json")[1],"clock_manifest":read(OUT/"clock2/worker_clock_source.json")[1],
+ "retained31_archive_bytes_unchanged":True,"retained_clock_archive_bytes_unchanged":True,
+ "retained_raw_archive_bytes_unchanged":True,"retained_leaf_object":read(OUT/"decisions31"/leaf[0]["object_name"])[1],
+ "raw_path_object":read(OUT/"raw-path/shell_program.o")[1],"new_metadata":24,"fresh_producer_count":8,
+ "fresh_io_archive_count":4,"complete_native_owner_image_count":2,"canonical_base_and_v1_to_v5_metadata_unchanged":True,
+ "canonical_all_eleven_profiles_qualified":False,"retained_original176_relabelled":False})
+except BaseException as e:report.update({"error":repr(e),"traceback":traceback.format_exc()});raise
+finally:print(json.dumps({"result":save(OUT/"result.json",report),"status":report["status"]},sort_keys=True))

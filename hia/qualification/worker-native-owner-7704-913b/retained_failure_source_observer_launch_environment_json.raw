@@ -1,0 +1,47 @@
+{
+  "actual_journal_v7_binding": {
+    "bytes": 1292,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/source-binding-validation-r5/journal-v7-binding.json",
+    "sha256": "c4583a193cdd0b8dbbede2c16ead88d52a97bca849864b9bfe6c599fc03c7df2"
+  },
+  "actual_original_audit_binding": {
+    "bytes": 19393,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/source-binding-validation-r5/original-audit-binding.json",
+    "sha256": "757710bceb1198b7609758967774651b4bf757f140653d37896a3d0b533940db"
+  },
+  "actual_original_main_binding": {
+    "bytes": 1371,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/source-binding-validation-r5/original-main-binding.json",
+    "sha256": "7c0b6305c2d0d9947c47212173d3b92b3d90345ec46f285c7f04d19dec209fca"
+  },
+  "declared_owner_native_inputs": {
+    "all_in_source_before": true,
+    "count": 67,
+    "original_roster_unchanged": true
+  },
+  "error": "RuntimeError('Set HIA_TOOLCHAIN_ROOT to the checkout in hia/toolchain.lock.json')",
+  "native_compiler_executed": false,
+  "original_successor_v6_complete_derivation_unchanged": true,
+  "products_executed": false,
+  "research_targets": [],
+  "schema": "trnm.worker-native-owner.fixed7704.current-producer-source-validation.v1",
+  "source_before": {
+    "bytes": 2688084,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/preparation-r5/source-before.json",
+    "sha256": "b93d9d53bf36cd8b4197c3d8a40ac898c3331b950a8efbb6d47e09d79f888cfe"
+  },
+  "source_definition": {
+    "bytes": 45359,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/preparation-r5/result.json",
+    "sha256": "45cdd6df067828eaf30f15255f93bcf7bf7afe65392480410f66284f66ad3692"
+  },
+  "status": "FAIL",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/validate-source-bindings-r5.py\", line 43, in <module>\n    toolchain_root,toolchain_pin=pinned_toolchain()\n                                 ^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r5/hia/tools/toolchain.py\", line 33, in pinned_toolchain\n    raise RuntimeError(\"Set HIA_TOOLCHAIN_ROOT to the checkout in hia/toolchain.lock.json\")\nRuntimeError: Set HIA_TOOLCHAIN_ROOT to the checkout in hia/toolchain.lock.json\n",
+  "whole_worker_qualified": false,
+  "worktree": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r5"
+}

@@ -1,0 +1,90 @@
+{
+  "actual_parent": "770436a96a22f1d5313f6061f8565fe90d42ec84",
+  "actual_parent_tree": "f0b46f6126f7b5fd475237d42f51778c3d422429",
+  "commands": [
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "trnm-worker-agent",
+        "--bin",
+        "trnm-worker-agent",
+        "--no-default-features",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r3/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r2/default-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r2/tmp"
+      },
+      "exit_code": 101,
+      "name": "default-complete-unit-crate",
+      "record": {
+        "bytes": 1938,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r2/command-00.json",
+        "sha256": "464f0b05b80d7a3e38760667c15e7b91024d3553b8b4b55fe8afcf768a8ea7bb"
+      },
+      "stderr": {
+        "bytes": 2103,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r2/command-00.stderr.raw",
+        "sha256": "15a585805bd70976ab33dde6b80d59201582062eb67163cd535154e924a5c6a6"
+      },
+      "stdout": {
+        "bytes": 80516,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r2/command-00.stdout.raw",
+        "sha256": "6b1d009782e8c2ec21f4e30166df6d3170f2f4cbe14f5c75f806117846699466"
+      }
+    }
+  ],
+  "error": "ValueError(('default-complete-unit-crate', 101, b'   Compiling typenum v1.20.1\\n   Compiling proc-macro2 v1.0.106\\n   Compiling unicode-ident v1.0.24\\n   Compiling quote v1.0.45\\n   Compiling version_check v0.9.5\\n   Compiling generic-array v0.14.7\\n   Compiling hybrid-array v0.4.15\\n   Compiling cfg-if v1.0.4\\n   Compiling semver v1.0.27\\n   Compiling rustc_version v0.4.1\\n   Compiling block-buffer v0.12.1\\n   Compiling crypto-common v0.2.2\\n   Compiling syn v3.0.9\\n   Compiling serde_core v1.0.229\\n   Compiling libc v0.2.184\\n   Compiling digest v0.11.3\\n   Compiling curve25519-dalek v5.1.0\\n   Compiling syn v2.0.117\\n   Compiling cpufeatures v0.3.1\\n   Compiling utf8parse v0.2.2\\n   Compiling anstyle-parse v1.0.0\\n   Compiling curve25519-dalek-derive v0.1.1\\n   Compiling crypto-common v0.1.7\\n   Compiling block-buffer v0.10.4\\n   Compiling subtle v2.6.1\\n   Compiling signature v3.0.0\\n   Compiling serde v1.0.229\\n   Compiling rustix v1.1.6\\n   Compiling getrandom v0.4.2\\n   Compiling zeroize v1.9.1\\n   Compiling colorchoice v1.0.5\\n   Compiling zmij v1.0.21\\n   Compiling anstyle-query v1.1.5\\n   Compiling is_terminal_polyfill v1.70.2\\n   Compiling anstyle v1.0.14\\n   Compiling anstream v1.0.0\\n   Compiling ed25519 v3.0.0\\n   Compiling digest v0.10.7\\n   Compiling sha2 v0.11.1\\n   Compiling serde_derive v1.0.229\\n   Compiling strsim v0.11.1\\n   Compiling bitflags v2.11.0\\n   Compiling trnm-types v0.1.0 (/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r3/trillionnium/crates/trnm-types)\\n   Compiling serde_json v1.0.157\\n   Compiling clap_lex v1.1.0\\n   Compiling cpufeatures v0.2.17\\n   Compiling linux-raw-sys v0.12.1\\n   Compiling anyhow v1.0.103\\n   Compiling heck v0.5.0\\n   Compiling clap_derive v4.6.7\\n   Compiling sha2 v0.10.9\\n   Compiling clap_builder v4.6.7\\n   Compiling ed25519-dalek v3.0.0\\n   Compiling hex v0.4.3\\n   Compiling memchr v2.8.0\\n   Compiling trnm-worker-agent v0.1.0 (/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r3/trillionnium/crates/trnm-worker-agent)\\nerror: could not compile `trnm-worker-agent` (build script) due to 5 previous errors\\nwarning: build failed, waiting for other jobs to finish...\\n'))",
+  "native_build": {
+    "bytes": 85321,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-native-r4/result.json",
+    "sha256": "04ea015c672a8b281401fb50265217f5a3eae2e62e2f5ac8ef02c49c6cda2ab1"
+  },
+  "production_root_written": false,
+  "profiles": {},
+  "research_targets": [],
+  "schema": "trnm.worker-native-owner.fixed7704.actual-four-profile.v1",
+  "scope": {
+    "all_four_io_features_selected_in_nondefault_modes": true,
+    "ordinary_binary_builds": 0,
+    "original_worker9_27_36_run": false,
+    "unit_crate_builds": 0
+  },
+  "source_before": {
+    "bytes": 2689213,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/production-four-profile-r2/source-before.json",
+    "sha256": "b100ca21b6bf28be38d062f77da404dd43cd9bdbc410145a6058cd2bc2031b00"
+  },
+  "source_definition": {
+    "bytes": 41793,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/preparation-r3/result.json",
+    "sha256": "8ee7d77a349da8fbe9c913a45316f9a1a65d9b2781ef7d9c58658ba151fadc5a"
+  },
+  "status": "FAIL",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/validate-production-four-profiles-r2.py\", line 252, in <module>\n    p,row=run(profile+\"-complete-unit-crate\",args,selected)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/validate-production-four-profiles-r2.py\", line 27, in run\n    need(p.returncode==expected,(name,p.returncode,p.stderr[-8192:]));return p,row\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/validate-production-four-profiles-r2.py\", line 7, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: ('default-complete-unit-crate', 101, b'   Compiling typenum v1.20.1\\n   Compiling proc-macro2 v1.0.106\\n   Compiling unicode-ident v1.0.24\\n   Compiling quote v1.0.45\\n   Compiling version_check v0.9.5\\n   Compiling generic-array v0.14.7\\n   Compiling hybrid-array v0.4.15\\n   Compiling cfg-if v1.0.4\\n   Compiling semver v1.0.27\\n   Compiling rustc_version v0.4.1\\n   Compiling block-buffer v0.12.1\\n   Compiling crypto-common v0.2.2\\n   Compiling syn v3.0.9\\n   Compiling serde_core v1.0.229\\n   Compiling libc v0.2.184\\n   Compiling digest v0.11.3\\n   Compiling curve25519-dalek v5.1.0\\n   Compiling syn v2.0.117\\n   Compiling cpufeatures v0.3.1\\n   Compiling utf8parse v0.2.2\\n   Compiling anstyle-parse v1.0.0\\n   Compiling curve25519-dalek-derive v0.1.1\\n   Compiling crypto-common v0.1.7\\n   Compiling block-buffer v0.10.4\\n   Compiling subtle v2.6.1\\n   Compiling signature v3.0.0\\n   Compiling serde v1.0.229\\n   Compiling rustix v1.1.6\\n   Compiling getrandom v0.4.2\\n   Compiling zeroize v1.9.1\\n   Compiling colorchoice v1.0.5\\n   Compiling zmij v1.0.21\\n   Compiling anstyle-query v1.1.5\\n   Compiling is_terminal_polyfill v1.70.2\\n   Compiling anstyle v1.0.14\\n   Compiling anstream v1.0.0\\n   Compiling ed25519 v3.0.0\\n   Compiling digest v0.10.7\\n   Compiling sha2 v0.11.1\\n   Compiling serde_derive v1.0.229\\n   Compiling strsim v0.11.1\\n   Compiling bitflags v2.11.0\\n   Compiling trnm-types v0.1.0 (/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r3/trillionnium/crates/trnm-types)\\n   Compiling serde_json v1.0.157\\n   Compiling clap_lex v1.1.0\\n   Compiling cpufeatures v0.2.17\\n   Compiling linux-raw-sys v0.12.1\\n   Compiling anyhow v1.0.103\\n   Compiling heck v0.5.0\\n   Compiling clap_derive v4.6.7\\n   Compiling sha2 v0.10.9\\n   Compiling clap_builder v4.6.7\\n   Compiling ed25519-dalek v3.0.0\\n   Compiling hex v0.4.3\\n   Compiling memchr v2.8.0\\n   Compiling trnm-worker-agent v0.1.0 (/home/qian-qi/chain-hia-913b-worker-native-owner-7704-source-r1/worktree-r3/trillionnium/crates/trnm-worker-agent)\\nerror: could not compile `trnm-worker-agent` (build script) due to 5 previous errors\\nwarning: build failed, waiting for other jobs to finish...\\n')\n",
+  "whole_worker_qualified": false
+}

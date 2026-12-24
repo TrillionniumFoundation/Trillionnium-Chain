@@ -26,6 +26,11 @@ SHELLS = ("sh", "bash", "zsh", "dash", "ksh", "csh", "tcsh", "fish", "cmd",
 
 def original_function(path, declaration):
     raw = path.read_bytes()
+    if path == WORKER / "main.rs":
+        from hia.tests.worker_shell_path_merge_original import recover_source
+        from hia.tests.worker_retry_main_original import recover_original_worker_main
+        previous, _ = recover_source(ROOT, "trillionnium/crates/trnm-worker-agent/src/main.rs", raw)
+        raw = recover_original_worker_main(previous)
     start = raw.index(declaration.encode())
     end = raw.index(b"\n}\n", start) + 2
     return raw[start:end]

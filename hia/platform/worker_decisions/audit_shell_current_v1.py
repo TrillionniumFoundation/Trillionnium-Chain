@@ -79,18 +79,18 @@ def current_lock(root=ROOT):
 
 def strict_binding(root=ROOT):
     source = current_lock(root)
-    from hia.tests import worker_audit_original, worker_retry_main_original
-    require(Path(worker_audit_original.__file__).resolve().is_relative_to(Path(root))
-            and Path(worker_retry_main_original.__file__).resolve().is_relative_to(Path(root)),
+    from hia.tests import worker_shell_canonical_merge_original as merge_reference
+    require(Path(merge_reference.__file__).resolve()
+            == Path(root) / "hia/tests/worker_shell_canonical_merge_original.py",
             "Current CLI reader imported from another checkout")
     for module in FAMILIES:
         require(Path(module.__file__).resolve() == Path(root) / (
             "hia/platform/worker_decisions/" + module.__name__.rsplit(".",1)[-1] + ".py"),
             "Current CLI fixture helper imported from another checkout")
-    audit = worker_audit_original.original_audit_binding(root)
-    retry = worker_retry_main_original.original_main_binding(root)
-    require(audit.get("shell_program_projection_applied") is True
-            and retry.get("shell_program_projection_applied") is True
+    audit = merge_reference.original_audit_binding(root)
+    retry = merge_reference.original_main_binding(root)
+    require(audit.get("raw_path_merge_source_inverse", {}).get("complete_roundtrip") is True
+            and retry.get("complete_roundtrip") is True
             and all(audit.get(name + "_projection_applied") is True for name in
                     ("query_offsets","lookup","index_validation","query","provenance")),
             "Current CLI full active consumer inverse absent")
@@ -103,7 +103,7 @@ def inspect_binary(path, mode, manifest):
     head, sections, symbols, _ = elf(raw)
     require(head[1] in (2,3), "Worker binary is not an executable ELF")
     table = symbols(".symtab")
-    shell_symbol = "trnm_worker_shell_program_hia_v1"
+    shell_symbol = "trnm_worker_shell_program_path_hia_v1"
     entries = [row for row in table if row["name"]==shell_symbol and row["section"]]
     require(len(entries)==(1 if mode=="selfhost" else 0),
             "Current Worker shell static symbol selection differs")
