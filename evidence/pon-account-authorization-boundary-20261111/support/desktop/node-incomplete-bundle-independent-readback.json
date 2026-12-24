@@ -6,7 +6,7 @@
     "observation": {
       "execution_not_proven": true,
       "exists": false,
-      "path": "/home/qian-qi/chain-pq-a418-final-records/validation/cdd984808a088e6c2e13b1e1ae6630a94d500c89/node-retained-source-after",
+      "path": "/redacted/host-path-00004645",
       "result_available": false
     }
   },
@@ -23,8 +23,8 @@
   "incomplete": {
     "argv": [
       "env",
-      "CARGO_HOME=/home/qian-qi/chain-pq-a418-final-cargo-home",
-      "TRNM_CI_TOOL_ROOT=/home/qian-qi/chain-pq-a418-final-ci-tools",
+      "CARGO_HOME=/redacted/host-path-00004545",
+      "TRNM_CI_TOOL_ROOT=/redacted/host-path-00004547",
       "cargo",
       "test",
       "--locked",
@@ -81,7 +81,7 @@
     "disappearance_cause": "unknown",
     "exists": false,
     "no_cause_attributed_to_cache_cleanup": true,
-    "path": "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final-target"
+    "path": "/redacted/host-path-00004744"
   },
   "preflight": {
     "classification": "PASS",

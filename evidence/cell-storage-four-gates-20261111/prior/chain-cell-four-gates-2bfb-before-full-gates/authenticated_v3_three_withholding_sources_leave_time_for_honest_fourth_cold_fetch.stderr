@@ -66,7 +66,7 @@
    Compiling once_cell v1.21.4
    Compiling hex v0.4.3
    Compiling linux-raw-sys v0.12.1
-   Compiling trnm-protocol v0.1.0 (/home/qq/work/chain-cell-four-gates-20261111-2bfb-before/trillionnium/crates/trnm-protocol)
+   Compiling trnm-protocol v0.1.0 (/redacted/host-path-00040494)
    Compiling borsh-derive v1.8.0
    Compiling ml-dsa v0.1.1
    Compiling hashlink v0.11.1
@@ -76,13 +76,13 @@
    Compiling fastrand v2.3.0
    Compiling smallvec v1.15.1
    Compiling tempfile v3.27.0
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qq/work/chain-cell-four-gates-20261111-2bfb-before/trillionnium/crates/trnm-crypto-primitives)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00040492)
    Compiling getrandom v0.2.17
    Compiling fs2 v0.4.3
    Compiling rusqlite v0.39.0
-   Compiling trnm-data-availability v0.1.0 (/home/qq/work/chain-cell-four-gates-20261111-2bfb-before/trillionnium/crates/trnm-data-availability)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00040493)
     Finished `release` profile [optimized] target(s) in 1m 22s
-     Running unittests src/lib.rs (/home/qq/work/chain-cell-four-gates-2bfb-target-before/release/deps/trnm_data_availability-005cca701b2d81ac)
+     Running unittests src/lib.rs (/redacted/host-path-00041407)
 authenticated-v3 withholding: elapsed=4.0642586s, withheld_queries=[1, 1, 0], honest_queries=0, result=Err(CellDiscoveryFailureV3 { cause: Invalid("discovery absolute deadline"), discovery: CellDiscoveryObservationV3 { connection_attempts: 2, received_response_bytes: 0, record_validation_attempts: 0, bootstrap_validation_attempts: 2, announcement_signature_attempts: 0, rejected_records: 0, capacity_rejections: 0, rejected_bootstraps: 2, ineligible_bootstraps: 0 }, total_connection_attempts: 2, total_received_response_bytes: Some(0) })
 
 thread 'cell::discovery::pq::auth::tests::time_fairness::authenticated_v3_three_withholding_sources_leave_time_for_honest_fourth_cold_fetch' (1257340) panicked at crates/trnm-data-availability/src/cell/discovery/pq/auth_time_fairness_tests.rs:148:37:

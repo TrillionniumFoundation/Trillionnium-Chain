@@ -11,7 +11,7 @@
   "minimum_next_diagnostic": {
     "approach": "同 Z、同已产生 ELF、同原 loader/provider/TMPDIR，精确单测试串行运行一次，不改 10s、容量、断言或 ignored 状态；用于区分同环境可重复性，不授予完整 baseline PASS。",
     "argv": [
-      "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final-target/debug/deps/trnm_data_availability-206231ff342af726",
+      "/redacted/host-path-00004759",
       "--exact",
       "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs",
       "--nocapture",
@@ -38,7 +38,7 @@
   "qualification_granted": false,
   "raw_observation": {
     "binary_hash_measured_by_this_review": false,
-    "binary_path": "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final-target/debug/deps/trnm_data_availability-206231ff342af726",
+    "binary_path": "/redacted/host-path-00004759",
     "bytes": 134555,
     "failure_lines": [
       1480,

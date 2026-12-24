@@ -11,10 +11,10 @@ import subprocess
 import sys
 import time
 
-REPO = Path('/home/qq/work/chain-bt-owner-convergence-20261112-4a0b')
+REPO = Path('/redacted/host-path-00039330')
 BASE = Path(str(REPO) + '-validation')
-TOOLCHAIN = Path('/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu')
-PROVIDER = Path('/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install')
+TOOLCHAIN = Path('/redacted/host-path-00034953')
+PROVIDER = Path('/redacted/host-path-00040477')
 PROVIDER_SHA = 'ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62'
 os.umask(0o077)
 
@@ -120,7 +120,7 @@ def main():
     env = os.environ.copy()
     env.update({'PATH': str(TOOLCHAIN / 'bin') + os.pathsep + env.get('PATH', ''),
                 'RUSTC': str(TOOLCHAIN / 'bin/rustc'), 'RUSTDOC': str(TOOLCHAIN / 'bin/rustdoc'),
-                'CARGO_HOME': '/home/qq/.cargo', 'CARGO_TARGET_DIR': str(REPO) + '-target',
+                'CARGO_HOME': '/redacted/host-path-00034065', 'CARGO_TARGET_DIR': str(REPO) + '-target',
                 'CARGO_BUILD_JOBS': '2', 'CARGO_INCREMENTAL': '0', 'RUST_TEST_THREADS': '1',
                 'LD_LIBRARY_PATH': str(TOOLCHAIN / 'lib'), 'PYTHONDONTWRITEBYTECODE': '1',
                 'TMPDIR': str(BASE / 'tmp'), 'OPENSSL_DIR': str(PROVIDER), 'OPENSSL_STATIC': '1',

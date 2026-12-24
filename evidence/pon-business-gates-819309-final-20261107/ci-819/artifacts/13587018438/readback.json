@@ -184,7 +184,7 @@
   ],
   "named_controls": [
     {
-      "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T192707Z-819309fd3122-ee0ee036/state-artifact-read-v1/13587018438/large-state-admitted_custom_genesis_over_eight_mib_keeps_original_held_schedule_and_cpu_owner.log",
+      "path": "/redacted/host-path-00012699",
       "selector": "store::detached_admission::tests::admitted_custom_genesis_over_eight_mib_keeps_original_held_schedule_and_cpu_owner",
       "pass": true,
       "bytes": 77312,
@@ -197,7 +197,7 @@
       }
     },
     {
-      "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T192707Z-819309fd3122-ee0ee036/state-artifact-read-v1/13587018438/large-state-authenticated_large_parent_original_schedule_supplementary_denominator.log",
+      "path": "/redacted/host-path-00012700",
       "selector": "store::detached_admission::tests::authenticated_large_parent_original_schedule_supplementary_denominator",
       "pass": true,
       "bytes": 36505,
@@ -210,7 +210,7 @@
       }
     },
     {
-      "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T192707Z-819309fd3122-ee0ee036/state-artifact-read-v1/13587018438/capacity.log",
+      "path": "/redacted/host-path-00012696",
       "selector": "account_archive_prototype::native_store::batch_tests::native_authenticated_full_capacity_refund_entry_and_pending_reorganization_recover",
       "pass": true,
       "bytes": 25235,
@@ -223,7 +223,7 @@
       }
     },
     {
-      "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T192707Z-819309fd3122-ee0ee036/state-artifact-read-v1/13587018438/state-monetary_ranges_preserve_nonmonetary_cleanup_and_refuse_raw_m06_projection_omission.log",
+      "path": "/redacted/host-path-00012705",
       "selector": "monetary_ranges_preserve_nonmonetary_cleanup_and_refuse_raw_m06_projection_omission",
       "pass": true,
       "bytes": 655,
@@ -236,7 +236,7 @@
       }
     },
     {
-      "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T192707Z-819309fd3122-ee0ee036/state-artifact-read-v1/13587018438/state-test_every_reorg_process_cut_and_admission_gap_recovers_once.log",
+      "path": "/redacted/host-path-00012706",
       "selector": "test_every_reorg_process_cut_and_admission_gap_recovers_once",
       "pass": true,
       "bytes": 954,
@@ -249,7 +249,7 @@
       }
     },
     {
-      "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T192707Z-819309fd3122-ee0ee036/state-artifact-read-v1/13587018438/state-test_packet_status_non_tip_height_and_512_bit_work_match_one_active_ancestry.log",
+      "path": "/redacted/host-path-00012707",
       "selector": "test_packet_status_non_tip_height_and_512_bit_work_match_one_active_ancestry",
       "pass": true,
       "bytes": 487,
@@ -263,7 +263,7 @@
     }
   ],
   "migration": {
-    "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T192707Z-819309fd3122-ee0ee036/state-artifact-read-v1/13587018438/migration.log",
+    "path": "/redacted/host-path-00012701",
     "bytes": 6773,
     "sha256": "adaee9dba10da762d00dfeeebcdf17a5c05f63511873d11fad07b924a676b780",
     "running_lines": [

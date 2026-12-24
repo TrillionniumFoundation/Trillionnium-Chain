@@ -1,6 +1,6 @@
-   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish/trillionnium/crates/trnm-pon-node)
+   Compiling trnm-pon-node v0.1.0 (/redacted/host-path-00018408)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 42.85s
-     Running tests/native_owner_journal.rs (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/risk-target/debug/deps/native_owner_journal-11ae6f188e60cef8)
+     Running tests/native_owner_journal.rs (/redacted/host-path-00018603)
 
 running 11 tests
 test actual_legacy_and_authenticated_restart_preserve_unadmitted_output_identity ... ok
@@ -17,7 +17,7 @@ test wrong_prior_checkpoint_refuses_without_appending_an_open_intent ... ok
 
 test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 100.20s
 
-     Running tests/native_risk_ledger.rs (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/risk-target/debug/deps/native_risk_ledger-66b309f1fcce5d0a)
+     Running tests/native_risk_ledger.rs (/redacted/host-path-00018605)
 
 running 12 tests
 test a_new_bank_cannot_reset_a_native_journal_with_previous_confirmation_intents ... ok

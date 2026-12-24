@@ -5,11 +5,11 @@
 === format 2026-11-09T14:55:03.959271+00:00 ===
 
 === cargo-test 2026-11-09T14:55:10.924366+00:00 ===
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qq/work/chain-cell-capacity-dc0357-20261109/trillionnium/crates/trnm-sqlite-io-boundary)
-   Compiling trnm-data-availability v0.1.0 (/home/qq/work/chain-cell-capacity-dc0357-20261109/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-pon-node v0.1.0 (/home/qq/work/chain-cell-capacity-dc0357-20261109/trillionnium/crates/trnm-pon-node)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00040420)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00040033)
+   Compiling trnm-pon-node v0.1.0 (/redacted/host-path-00040278)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 4m 08s
-     Running unittests src/lib.rs (/home/qq/work/chain-cell-capacity-dc0357-20261109-target/debug/deps/trnm_pon_node-003b0518496ba044)
+     Running unittests src/lib.rs (/redacted/host-path-00039861)
 
 running 44 tests
 test store::storage_service::tests::cache_quota::cache_deletion_and_cache_quota_failure_cannot_release_actual_paid_retention ... ok

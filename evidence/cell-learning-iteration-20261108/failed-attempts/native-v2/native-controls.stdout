@@ -34,28 +34,28 @@ help: use `'_` for type paths
     |                                                            ++++
 
 warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-config` to apply 2 suggestions)
-   Compiling codex-app-server v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/app-server)
-   Compiling codex-hepta-fleet v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-fleet)
-   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-infer-core)
-   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-neuron)
-   Compiling codex-hepta-agent-protocol v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-agent-protocol)
-   Compiling codex-hepta-control-plane v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-control-plane)
-   Compiling codex-hepta-context-compiler v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-context-compiler)
-   Compiling codex-hepta-prompt-optimizer v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-prompt-optimizer)
-   Compiling codex-hepta-objective v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-objective)
-   Compiling codex-hepta-learning-artifacts v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-learning-artifacts)
-   Compiling codex-hepta-plasticity v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-plasticity)
-   Compiling codex-hepta-matrix-protocol v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-matrix-protocol)
-   Compiling codex-hepta-supervisor v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-supervisor)
-   Compiling codex-app-server-client v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/app-server-client)
-   Compiling codex-hepta-codex-adapter v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-codex-adapter)
-   Compiling codex-hepta-intelligence v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-intelligence)
-   Compiling codex-hepta-bellman-operator v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-bellman-operator)
-   Compiling codex-hepta-cognitive-store v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-cognitive-store)
-   Compiling codex-hepta-agentd v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-agentd)
-   Compiling core_test_support v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/core/tests/common)
-   Compiling app_test_support v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/app-server/tests/common)
-   Compiling codex-hepta-infer-worker-host v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-infer-worker-host)
+   Compiling codex-app-server v0.0.0 (/redacted/host-path-00028572)
+   Compiling codex-hepta-fleet v0.0.0 (/redacted/host-path-00028642)
+   Compiling codex-hepta-infer-core v0.0.0 (/redacted/host-path-00028643)
+   Compiling codex-hepta-neuron v0.0.0 (/redacted/host-path-00028656)
+   Compiling codex-hepta-agent-protocol v0.0.0 (/redacted/host-path-00028629)
+   Compiling codex-hepta-control-plane v0.0.0 (/redacted/host-path-00028640)
+   Compiling codex-hepta-context-compiler v0.0.0 (/redacted/host-path-00028638)
+   Compiling codex-hepta-prompt-optimizer v0.0.0 (/redacted/host-path-00028661)
+   Compiling codex-hepta-objective v0.0.0 (/redacted/host-path-00028657)
+   Compiling codex-hepta-learning-artifacts v0.0.0 (/redacted/host-path-00028649)
+   Compiling codex-hepta-plasticity v0.0.0 (/redacted/host-path-00028660)
+   Compiling codex-hepta-matrix-protocol v0.0.0 (/redacted/host-path-00028651)
+   Compiling codex-hepta-supervisor v0.0.0 (/redacted/host-path-00028663)
+   Compiling codex-app-server-client v0.0.0 (/redacted/host-path-00028573)
+   Compiling codex-hepta-codex-adapter v0.0.0 (/redacted/host-path-00028634)
+   Compiling codex-hepta-intelligence v0.0.0 (/redacted/host-path-00028645)
+   Compiling codex-hepta-bellman-operator v0.0.0 (/redacted/host-path-00028633)
+   Compiling codex-hepta-cognitive-store v0.0.0 (/redacted/host-path-00028636)
+   Compiling codex-hepta-agentd v0.0.0 (/redacted/host-path-00028630)
+   Compiling core_test_support v0.0.0 (/redacted/host-path-00028599)
+   Compiling app_test_support v0.0.0 (/redacted/host-path-00028577)
+   Compiling codex-hepta-infer-worker-host v0.0.0 (/redacted/host-path-00028644)
 error: couldn't read `hepta-agentd/src/../../../qualification/neuron-v13-generation/proposal_worker.py`: No such file or directory (os error 2)
   --> hepta-agentd/src/neuron_v13_generation_bootstrap_test_support.rs:69:13
    |
@@ -77,7 +77,7 @@ note: `assert_eq` could refer to the macro imported here
     = help: consider adding an explicit import of `assert_eq` to disambiguate
     = help: or use `self::assert_eq` to refer to this macro unambiguously
 note: `assert_eq` could also refer to the macro defined here
-   --> /home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+   --> /redacted/host-path-00002251
     |
 162 |     pub use super::v1::*;
     |             ^^^^^^^^^
@@ -97,7 +97,7 @@ note: `assert_eq` could refer to the macro imported here
     = help: consider adding an explicit import of `assert_eq` to disambiguate
     = help: or use `self::assert_eq` to refer to this macro unambiguously
 note: `assert_eq` could also refer to the macro defined here
-   --> /home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+   --> /redacted/host-path-00002251
     |
 162 |     pub use super::v1::*;
     |             ^^^^^^^^^
@@ -117,7 +117,7 @@ note: `assert_eq` could refer to the macro imported here
     = help: consider adding an explicit import of `assert_eq` to disambiguate
     = help: or use `self::assert_eq` to refer to this macro unambiguously
 note: `assert_eq` could also refer to the macro defined here
-   --> /home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+   --> /redacted/host-path-00002251
     |
 162 |     pub use super::v1::*;
     |             ^^^^^^^^^
@@ -137,7 +137,7 @@ note: `assert_eq` could refer to the macro imported here
     = help: consider adding an explicit import of `assert_eq` to disambiguate
     = help: or use `self::assert_eq` to refer to this macro unambiguously
 note: `assert_eq` could also refer to the macro defined here
-   --> /home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+   --> /redacted/host-path-00002251
     |
 162 |     pub use super::v1::*;
     |             ^^^^^^^^^
@@ -157,7 +157,7 @@ note: `assert_eq` could refer to the macro imported here
     = help: consider adding an explicit import of `assert_eq` to disambiguate
     = help: or use `self::assert_eq` to refer to this macro unambiguously
 note: `assert_eq` could also refer to the macro defined here
-   --> /home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+   --> /redacted/host-path-00002251
     |
 162 |     pub use super::v1::*;
     |             ^^^^^^^^^
@@ -177,7 +177,7 @@ note: `assert_eq` could refer to the macro imported here
     = help: consider adding an explicit import of `assert_eq` to disambiguate
     = help: or use `self::assert_eq` to refer to this macro unambiguously
 note: `assert_eq` could also refer to the macro defined here
-   --> /home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+   --> /redacted/host-path-00002251
     |
 162 |     pub use super::v1::*;
     |             ^^^^^^^^^
@@ -197,7 +197,7 @@ note: `assert_eq` could refer to the macro imported here
     = help: consider adding an explicit import of `assert_eq` to disambiguate
     = help: or use `self::assert_eq` to refer to this macro unambiguously
 note: `assert_eq` could also refer to the macro defined here
-   --> /home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+   --> /redacted/host-path-00002251
     |
 162 |     pub use super::v1::*;
     |             ^^^^^^^^^
@@ -217,7 +217,7 @@ note: `assert_eq` could refer to the macro imported here
     = help: consider adding an explicit import of `assert_eq` to disambiguate
     = help: or use `self::assert_eq` to refer to this macro unambiguously
 note: `assert_eq` could also refer to the macro defined here
-   --> /home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+   --> /redacted/host-path-00002251
     |
 162 |     pub use super::v1::*;
     |             ^^^^^^^^^
@@ -237,12 +237,12 @@ note: `assert_eq` could refer to the macro imported here
     = help: consider adding an explicit import of `assert_eq` to disambiguate
     = help: or use `self::assert_eq` to refer to this macro unambiguously
 note: `assert_eq` could also refer to the macro defined here
-   --> /home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+   --> /redacted/host-path-00002251
     |
 162 |     pub use super::v1::*;
     |             ^^^^^^^^^
 
 For more information about this error, try `rustc --explain E0659`.
 error: could not compile `codex-hepta-agentd` (lib test) due to 10 previous errors
-error: command `/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --message-format json-render-diagnostics --package codex-hepta-learning-artifacts --package codex-hepta-agentd --lib --locked` exited with code 101
+error: command `/redacted/host-path-00002250 test --no-run --message-format json-render-diagnostics --package codex-hepta-learning-artifacts --package codex-hepta-agentd --lib --locked` exited with code 101
 error: recipe `test` failed on line 89 with exit code 101

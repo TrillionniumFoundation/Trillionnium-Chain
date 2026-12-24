@@ -61,7 +61,7 @@
     },
     "format_process": {
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "fmt",
         "--manifest-path",
@@ -85,7 +85,7 @@
     },
     "provider_version_process": {
       "command": [
-        "/home/qian-qi/chain-stark-route-validation-7e8b/provider-clippy-eeeaafbc742d-retry01/trnm-pq-provider-3.5.9.wUXuiklK/install/bin/openssl",
+        "/redacted/host-path-00004913",
         "version",
         "-a"
       ],
@@ -104,7 +104,7 @@
     },
     "clippy_process": {
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "clippy",
         "--locked",

@@ -51,7 +51,7 @@
         "git",
         "bundle",
         "verify",
-        "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish-setup/interim-c3-import/candidate.bundle"
+        "/redacted/host-path-00015618"
       ],
       "elapsed_seconds": 0.0033114280086010695,
       "exit_code": 0,
@@ -63,7 +63,7 @@
         "git",
         "bundle",
         "list-heads",
-        "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish-setup/interim-c3-import/candidate.bundle"
+        "/redacted/host-path-00015618"
       ],
       "elapsed_seconds": 0.0022858208976686,
       "exit_code": 0,
@@ -76,7 +76,7 @@
         "fetch",
         "--no-tags",
         "--no-recurse-submodules",
-        "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish-setup/interim-c3-import/candidate.bundle",
+        "/redacted/host-path-00015618",
         "HEAD"
       ],
       "elapsed_seconds": 0.16023712395690382,
@@ -169,10 +169,10 @@
   ],
   "passed": true,
   "paths": {
-    "body": "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish-setup/interim-c3-import/pr-body.md",
-    "bundle": "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish-setup/interim-c3-import/candidate.bundle"
+    "body": "/redacted/host-path-00015623",
+    "bundle": "/redacted/host-path-00015618"
   },
-  "root": "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
+  "root": "/redacted/host-path-00015559",
   "scope": "authorized interim C3 import; no push in this phase",
   "source": "030de92be05bfd4f73e199098c12dfeaedf29b17"
 }

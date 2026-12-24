@@ -2093,7 +2093,7 @@
   },
   "reports": {
     "service": {
-      "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T190954Z-819309fd3122-2881e25e/service-artifact-read-remaining-v1/13586249872/from-zero-native/native/report.json",
+      "path": "/redacted/host-path-00012458",
       "sha256": "1719f040460e4440e3f258680a9d9d31bd819f85c1981ca6b07ef6d01f9f8296",
       "schema": "public-v3-local-from-zero-service-v2",
       "finite_target_met": true,
@@ -2149,7 +2149,7 @@
       ]
     },
     "sustained": {
-      "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T190954Z-819309fd3122-2881e25e/service-artifact-read-remaining-v1/13586249872/from-zero-native/native/sustained/report.json",
+      "path": "/redacted/host-path-00012459",
       "sha256": "689c780f7b0de14b15e9edb7aac7d85a7476e1854db4092e086a08331641faeb",
       "schema": "public-v3-sustained-local-from-zero-v1",
       "finite_target_met": null,
@@ -2226,7 +2226,7 @@
       ]
     },
     "confirmation": {
-      "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T190954Z-819309fd3122-2881e25e/service-artifact-read-remaining-v1/13586249872/from-zero-native/confirmation/report.json",
+      "path": "/redacted/host-path-00012456",
       "sha256": "78e453f7a8f7bb28d0db3d80cd282d870cf9683416dd41536ee016d3c6ac5bae",
       "schema": "public-v3-signed-confirmation-pressure-v1",
       "finite_target_met": false,
@@ -9032,7 +9032,7 @@
         }
       ],
       "independent_observation": {
-        "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T190954Z-819309fd3122-2881e25e/service-artifact-read-remaining-v1/13586249872/confirmation-observation-independent-v2.json",
+        "path": "/redacted/host-path-00012439",
         "original_gate_validated": false,
         "original_gate_validation_error": "CONFIRMATION_TARGET"
       }

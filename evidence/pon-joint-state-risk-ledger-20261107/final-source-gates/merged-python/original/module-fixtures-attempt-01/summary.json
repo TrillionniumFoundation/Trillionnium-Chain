@@ -3,7 +3,7 @@
   "commands": [
     {
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "scripts/ci/check_detailed_contracts.py"
       ],
       "elapsed_seconds": 50.56938342680223,
@@ -24,7 +24,7 @@
     },
     {
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "scripts/ci/check_applicability.py"
       ],
       "elapsed_seconds": 60.16850908403285,
@@ -45,7 +45,7 @@
     },
     {
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "scripts/ci/report_current_implementation.py",
         "--check"
       ],

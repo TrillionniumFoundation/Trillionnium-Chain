@@ -1,6 +1,6 @@
     Checking typenum v1.20.1
     Checking cfg-if v1.0.4
-    Checking trnm-mempool v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-mempool)
+    Checking trnm-mempool v0.1.0 (/redacted/host-path-00043320)
     Checking cpufeatures v0.2.17
     Checking sha2-asm v0.6.4
     Checking libc v0.2.184
@@ -43,7 +43,7 @@
     Checking spki v0.8.1
     Checking signature v3.0.0
     Checking pkcs8 v0.11.0
-    Checking trnm-protocol v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-protocol)
+    Checking trnm-protocol v0.1.0 (/redacted/host-path-00043325)
     Checking ml-dsa v0.1.1
     Checking anyhow v1.0.103
    Compiling openssl-sys v0.9.117
@@ -63,20 +63,20 @@
     Checking fallible-streaming-iterator v0.1.9
     Checking rusqlite v0.39.0
     Checking borsh v1.8.0
-    Checking trnm-crypto-primitives v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-crypto-primitives)
+    Checking trnm-crypto-primitives v0.1.0 (/redacted/host-path-00043315)
     Checking fs2 v0.4.3
-    Checking trnm-verification-profiles v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-verification-profiles)
+    Checking trnm-verification-profiles v0.1.0 (/redacted/host-path-00043334)
     Checking getrandom v0.2.17
-    Checking trnm-mvcc-fee v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-mvcc-fee)
-    Checking trnm-data-availability v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-sqlite-io-boundary)
-    Checking trnm-task-kernel v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-task-kernel)
+    Checking trnm-mvcc-fee v0.1.0 (/redacted/host-path-00043321)
+    Checking trnm-data-availability v0.1.0 (/redacted/host-path-00043316)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00043329)
+    Checking trnm-task-kernel v0.1.0 (/redacted/host-path-00043331)
 warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: RUSTC must be absolute
-    Checking trnm-transport v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-transport)
-    Checking trnm-types v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-types)
-    Checking trnm-service-settlement v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-service-settlement)
-    Checking trnm-peer-lease v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-peer-lease)
-    Checking trnm-pon-node v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-pon-node)
+    Checking trnm-transport v0.1.0 (/redacted/host-path-00043332)
+    Checking trnm-types v0.1.0 (/redacted/host-path-00043333)
+    Checking trnm-service-settlement v0.1.0 (/redacted/host-path-00043328)
+    Checking trnm-peer-lease v0.1.0 (/redacted/host-path-00043323)
+    Checking trnm-pon-node v0.1.0 (/redacted/host-path-00043324)
     Checking utf8parse v0.2.2
     Checking anstyle-parse v1.0.0
     Checking is_terminal_polyfill v1.70.2
@@ -90,19 +90,19 @@ warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: RU
     Checking clap_builder v4.6.0
    Compiling clap_derive v4.6.0
     Checking clap v4.6.0
-    Checking trnm-checkpoint-types v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-checkpoint-types)
-    Checking trnm-checkpoint-store v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-checkpoint-store)
+    Checking trnm-checkpoint-types v0.1.0 (/redacted/host-path-00043313)
+    Checking trnm-checkpoint-store v0.1.0 (/redacted/host-path-00043312)
     Checking wait-timeout v0.2.1
     Checking shlex v1.3.0
-    Checking trnm-audit-events v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-audit-events)
+    Checking trnm-audit-events v0.1.0 (/redacted/host-path-00043310)
     Checking shell-escape v0.1.5
-    Checking trnm-executor v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-executor)
-    Checking trnm-research-protocol v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-research-protocol)
-    Checking trnm-bench v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-bench)
-    Checking trnm-worker-agent v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-worker-agent)
-    Checking trnm-governance-guard v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-governance-guard)
-    Checking trnm-escrow-vault v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-escrow-vault)
-    Checking trnm-release-bundle v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-release-bundle)
+    Checking trnm-executor v0.1.0 (/redacted/host-path-00043318)
+    Checking trnm-research-protocol v0.1.0 (/redacted/host-path-00043327)
+    Checking trnm-bench v0.1.0 (/redacted/host-path-00043311)
+    Checking trnm-worker-agent v0.1.0 (/redacted/host-path-00043335)
+    Checking trnm-governance-guard v0.1.0 (/redacted/host-path-00043319)
+    Checking trnm-escrow-vault v0.1.0 (/redacted/host-path-00043317)
+    Checking trnm-release-bundle v0.1.0 (/redacted/host-path-00043326)
 error: unneeded unit expression
     --> crates/trnm-data-availability/src/cell/discovery/pq/epoch_directory_tests.rs:1011:17
      |

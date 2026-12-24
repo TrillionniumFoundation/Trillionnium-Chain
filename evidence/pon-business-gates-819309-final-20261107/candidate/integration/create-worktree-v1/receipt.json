@@ -46,7 +46,7 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+      "cwd": "/redacted/host-path-00009358",
       "state": "completed",
       "exit": 0,
       "stdout": {
@@ -65,7 +65,7 @@
         "rev-parse",
         "HEAD^{tree}"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+      "cwd": "/redacted/host-path-00009358",
       "state": "completed",
       "exit": 0,
       "stdout": {
@@ -84,7 +84,7 @@
         "status",
         "--porcelain=v1"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+      "cwd": "/redacted/host-path-00009358",
       "state": "completed",
       "exit": 0,
       "stdout": {
@@ -105,7 +105,7 @@
         "--jq",
         "{login:.login,id:.id}"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+      "cwd": "/redacted/host-path-00009358",
       "state": "completed",
       "exit": 0,
       "stdout": {
@@ -126,7 +126,7 @@
         "--jq",
         "{id:.id,full_name:.full_name,permissions:.permissions}"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+      "cwd": "/redacted/host-path-00009358",
       "state": "completed",
       "exit": 0,
       "stdout": {
@@ -147,7 +147,7 @@
         "--jq",
         "{name:.name,sha:.commit.sha}"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+      "cwd": "/redacted/host-path-00009358",
       "state": "completed",
       "exit": 0,
       "stdout": {
@@ -168,7 +168,7 @@
         "--jq",
         "{name:.name,sha:.commit.sha}"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+      "cwd": "/redacted/host-path-00009358",
       "state": "completed",
       "exit": 0,
       "stdout": {
@@ -186,7 +186,7 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+      "cwd": "/redacted/host-path-00009358",
       "state": "completed",
       "exit": 0,
       "stdout": {
@@ -202,15 +202,15 @@
       "label": "create-worktree",
       "argv": [
         "git",
-        "--git-dir=/home/qian-qi/chain-throughput-local-admin-20261107/repo.git",
+        "--git-dir=/redacted/host-path-00008557",
         "worktree",
         "add",
         "-b",
         "fix/chain-admission-fence-final-20261107",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+        "/redacted/host-path-00008886",
         "819309fd312298e099642e1253b1d4ba07113e98"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107",
+      "cwd": "/redacted/host-path-00005815",
       "state": "completed",
       "exit": 0,
       "stdout": {
@@ -229,7 +229,7 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "state": "completed",
       "exit": 0,
       "stdout": {
@@ -248,7 +248,7 @@
         "rev-parse",
         "HEAD^{tree}"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "state": "completed",
       "exit": 0,
       "stdout": {
@@ -267,7 +267,7 @@
         "status",
         "--porcelain=v1"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "state": "completed",
       "exit": 0,
       "stdout": {
@@ -288,7 +288,7 @@
         "--get",
         "user.name"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "state": "completed",
       "exit": 0,
       "stdout": {
@@ -309,7 +309,7 @@
         "--get",
         "user.email"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "state": "completed",
       "exit": 0,
       "stdout": {
@@ -345,7 +345,7 @@
     "name": "main",
     "sha": "dd6e1c3cbeacbdc532b0679297835b3a0aac78f0"
   },
-  "worktree": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+  "worktree": "/redacted/host-path-00008886",
   "source_changes": false,
   "native_commands": false
 }

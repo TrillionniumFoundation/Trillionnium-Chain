@@ -1,11 +1,11 @@
 {
-  "binary": "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/examples/cell_bep52_cost_v1",
+  "binary": "/redacted/host-path-00017385",
   "binary_sha256_after": "eba37c1018f27321679cd8774e29e201f8c8d11bb39497d0484331a3c549c0b0",
   "binary_sha256_before": "eba37c1018f27321679cd8774e29e201f8c8d11bb39497d0484331a3c549c0b0",
   "command": [
     "/usr/bin/time",
     "-o",
-    "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/cell-cost-observation/cell_bep52_cost_v1.gnu-time.txt",
+    "/redacted/host-path-00017396",
     "-f",
     "wall_seconds=%e\nuser_cpu_seconds=%U\nsystem_cpu_seconds=%S\npeak_rss_kib=%M\nexit_code=%x",
     "--",
@@ -13,7 +13,7 @@
     "--signal=TERM",
     "--kill-after=5s",
     "600",
-    "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/examples/cell_bep52_cost_v1"
+    "/redacted/host-path-00017385"
   ],
   "command_invocations_planned": 1,
   "command_invocations_started": 1,

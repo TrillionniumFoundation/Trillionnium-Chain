@@ -7,7 +7,7 @@
         "-m",
         "feat(chain): add HEPLCP04 local-decision structural readback"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.03216442698612809,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -21,7 +21,7 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.031788310036063194,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -36,7 +36,7 @@
         "scripts/project-preflight.sh",
         "--staged"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.16385714104399085,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -77,7 +77,7 @@
         "scripts/cell_learning_local_decision_join.py",
         "scripts/test_cell_learning_local_decision_join.py"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.03165579494088888,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -93,7 +93,7 @@
         "--cached",
         "--check"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.007580040022730827,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"

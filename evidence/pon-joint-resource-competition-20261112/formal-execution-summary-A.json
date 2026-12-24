@@ -6,7 +6,7 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qian-qi/work/chain-daa-resource-competition-20261112-600e",
+      "cwd": "/redacted/host-path-00015746",
       "ended_utc": "2026-11-12T07:52:07.501894+00:00",
       "label": "00-preflight",
       "passed": true,
@@ -33,9 +33,9 @@
         "--expected-head",
         "43e5c9d6b668276d03e1c7a76f467ec211e1d7dc",
         "--output",
-        "/home/qian-qi/work/chain-daa-resource-formal-20261112-600e-43e5c9d6b668/source-before.json"
+        "/redacted/host-path-00015753"
       ],
-      "cwd": "/home/qian-qi/work/chain-daa-resource-competition-20261112-600e",
+      "cwd": "/redacted/host-path-00015746",
       "ended_utc": "2026-11-12T07:52:15.217743+00:00",
       "label": "01-source-before",
       "passed": true,
@@ -71,7 +71,7 @@
         "test_branch_time_daa_v1",
         "test_joint_consensus_qualification"
       ],
-      "cwd": "/home/qian-qi/work/chain-daa-resource-competition-20261112-600e/formal/pon-nakamoto-v1",
+      "cwd": "/redacted/host-path-00015747",
       "ended_utc": "2026-11-12T07:52:49.308127+00:00",
       "label": "02-formal-tests",
       "passed": true,
@@ -94,9 +94,9 @@
         "/usr/bin/python3",
         "experiments/joint_resource_competition_campaign.py",
         "--out",
-        "/home/qian-qi/work/chain-daa-resource-formal-20261112-600e-43e5c9d6b668/campaign"
+        "/redacted/host-path-00015751"
       ],
-      "cwd": "/home/qian-qi/work/chain-daa-resource-competition-20261112-600e/formal/pon-nakamoto-v1",
+      "cwd": "/redacted/host-path-00015747",
       "ended_utc": "2026-11-12T07:53:53.025320+00:00",
       "label": "03-campaign",
       "passed": true,
@@ -119,9 +119,9 @@
         "/usr/bin/python3",
         "experiments/joint_resource_competition_campaign.py",
         "--verify",
-        "/home/qian-qi/work/chain-daa-resource-formal-20261112-600e-43e5c9d6b668/campaign"
+        "/redacted/host-path-00015751"
       ],
-      "cwd": "/home/qian-qi/work/chain-daa-resource-competition-20261112-600e/formal/pon-nakamoto-v1",
+      "cwd": "/redacted/host-path-00015747",
       "ended_utc": "2026-11-12T07:54:59.377843+00:00",
       "label": "04-replay",
       "passed": true,
@@ -148,9 +148,9 @@
         "--expected-head",
         "43e5c9d6b668276d03e1c7a76f467ec211e1d7dc",
         "--output",
-        "/home/qian-qi/work/chain-daa-resource-formal-20261112-600e-43e5c9d6b668/source-after.json"
+        "/redacted/host-path-00015752"
       ],
-      "cwd": "/home/qian-qi/work/chain-daa-resource-competition-20261112-600e",
+      "cwd": "/redacted/host-path-00015746",
       "ended_utc": "2026-11-12T07:55:15.852678+00:00",
       "label": "05-source-after",
       "passed": true,

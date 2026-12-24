@@ -3,7 +3,7 @@
   "all_complete_denominators_and_payload_checks_passed": true,
   "analysis_kind": "read-only parsing of already-completed CI observations; no examples or cargo executed",
   "architecture": "x86_64",
-  "artifact_directory": "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/ci-x86-head",
+  "artifact_directory": "/redacted/host-path-00017400",
   "artifact_input_sha256": {
     "cell_bep52_cost_v1.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
     "cell_bep52_cost_v1.json": "c040dc69b932a1205d59f907a4fd73973955eae3d8db15ffc9088daf2f29683f",
@@ -38,7 +38,7 @@
       },
       "peak_rss_kib": null,
       "raw_bytes": 169103,
-      "raw_file": "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/ci-x86-head/cell_bep52_cost_v1.json",
+      "raw_file": "/redacted/host-path-00017401",
       "raw_sha256": "c040dc69b932a1205d59f907a4fd73973955eae3d8db15ffc9088daf2f29683f",
       "source_paths_at_commit": {
         "binding_source_sha256": "trillionnium/crates/trnm-data-availability/src/cell/bep52.rs",
@@ -695,7 +695,7 @@
       },
       "peak_rss_kib": null,
       "raw_bytes": 126285,
-      "raw_file": "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/ci-x86-head/cell_rs46_cost_v1.json",
+      "raw_file": "/redacted/host-path-00017402",
       "raw_sha256": "73ea9068d8f226834a97a537c53b2be37159289766742ac995fbb94d4b92fae2",
       "source_paths_at_commit": {
         "example_source_sha256": "trillionnium/crates/trnm-data-availability/examples/cell_rs46_cost_v1.rs",
@@ -1192,7 +1192,7 @@
   },
   "system_cpu_seconds": null,
   "user_cpu_seconds": null,
-  "validator_path": "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-delivery/measure_next_cells.py",
+  "validator_path": "/redacted/host-path-00017364",
   "validator_sha256": "c901b20f750e7decb65c254349b23960f158ba6e500307b6e4f722406b8bc9fe",
   "whole_process_wall_ns": null
 }

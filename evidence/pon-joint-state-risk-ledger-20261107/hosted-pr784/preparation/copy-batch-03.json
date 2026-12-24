@@ -53,7 +53,7 @@
   "copied": [
     {
       "label": "retained-historical",
-      "source_directory": "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/hosted-pr784-retained-failure-review",
+      "source_directory": "/redacted/host-path-00015787",
       "archive_relative_directory": "reviews/retained-historical",
       "file_count": 45,
       "payload_bytes": 131481,
@@ -67,7 +67,7 @@
     },
     {
       "label": "w1-fresh-service",
-      "source_directory": "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/hosted-pr784-w1-fresh-service-review",
+      "source_directory": "/redacted/host-path-00015788",
       "archive_relative_directory": "reviews/w1-fresh-service",
       "file_count": 140,
       "payload_bytes": 12794932,
@@ -81,7 +81,7 @@
     },
     {
       "label": "protocol-contract",
-      "source_directory": "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/hosted-pr784-protocol-contract-review",
+      "source_directory": "/redacted/host-path-00015781",
       "archive_relative_directory": "reviews/protocol-contract",
       "file_count": 80,
       "payload_bytes": 19373496,
@@ -94,7 +94,7 @@
       "selection_receipt": "preparation/protocol-contract-copy-receipt.json"
     }
   ],
-  "protocol_freeze_source": "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/hosted-pr784-protocol-contract-review-freeze.json",
+  "protocol_freeze_source": "/redacted/host-path-00015782",
   "protocol_freeze_sha256": "c9d345ee8bb9cb9fc9d273d0129b76df28352fdd1cdbaa3a3892f17e0806988e",
   "committed": false,
   "pushed": false

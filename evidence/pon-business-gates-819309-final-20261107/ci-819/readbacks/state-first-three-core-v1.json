@@ -68,7 +68,7 @@
         }
       ],
       "migration": {
-        "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T192707Z-819309fd3122-ee0ee036/state-artifact-read-v1/13587018438/migration.log",
+        "path": "/redacted/host-path-00012701",
         "sha256": "adaee9dba10da762d00dfeeebcdf17a5c05f63511873d11fad07b924a676b780",
         "main_executed_tests": 40,
         "all_summary_lines": [
@@ -79,7 +79,7 @@
         "main_40_summary_passed": true,
         "fifo_subprocesses_are_not_additional_main_tests": true
       },
-      "raw_readback": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T192707Z-819309fd3122-ee0ee036/state-artifact-read-v1/13587018438/readback.json"
+      "raw_readback": "/redacted/host-path-00012703"
     },
     {
       "artifact_id": 13586987572,
@@ -145,7 +145,7 @@
         }
       ],
       "migration": {
-        "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T192707Z-819309fd3122-ee0ee036/state-artifact-read-v1/13586987572/migration.log",
+        "path": "/redacted/host-path-00012687",
         "sha256": "f328870d4f6bdc039f4468fef30ddd2b6c529091eeb63deef45aa188120c3276",
         "main_executed_tests": 40,
         "all_summary_lines": [
@@ -156,7 +156,7 @@
         "main_40_summary_passed": true,
         "fifo_subprocesses_are_not_additional_main_tests": true
       },
-      "raw_readback": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T192707Z-819309fd3122-ee0ee036/state-artifact-read-v1/13586987572/readback.json"
+      "raw_readback": "/redacted/host-path-00012689"
     },
     {
       "artifact_id": 13586734512,
@@ -222,7 +222,7 @@
         }
       ],
       "migration": {
-        "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T192707Z-819309fd3122-ee0ee036/state-artifact-read-v1/13586734512/migration.log",
+        "path": "/redacted/host-path-00012673",
         "sha256": "e567c04807c1e8ae7299c67db8bef96cc545ebcd72999b1f8b69c4e733ebebb2",
         "main_executed_tests": 40,
         "all_summary_lines": [
@@ -233,7 +233,7 @@
         "main_40_summary_passed": true,
         "fifo_subprocesses_are_not_additional_main_tests": true
       },
-      "raw_readback": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T192707Z-819309fd3122-ee0ee036/state-artifact-read-v1/13586734512/readback.json"
+      "raw_readback": "/redacted/host-path-00012675"
     }
   ],
   "scope": "three State original controls; fourth State and all History outcome not asserted here"

@@ -7,16 +7,16 @@
       "device": 66306,
       "inode": 35670669,
       "mtime_ns": 1794140417623267031,
-      "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-evidence/native-v1/result.json",
+      "path": "/redacted/host-path-00028554",
       "sha256": "11f8955045ca11d3027630032cff9edf0e5fceb3177ceeb17be7bc4d8fd355b4"
     },
     "correction": "restore exact pinned docs tree required by include_str",
-    "private_target": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-target"
+    "private_target": "/redacted/host-path-00028565"
   },
   "engineering_controls_only": true,
   "error": {
     "message": "native controls failed",
-    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-evidence/run_frozen_profile_retry.py\", line 180, in main\n    raise RuntimeError(\"native controls failed\")\nRuntimeError: native controls failed\n",
+    "traceback": "Traceback (most recent call last):\n  File \"/redacted/host-path-00028563\", line 180, in main\n    raise RuntimeError(\"native controls failed\")\nRuntimeError: native controls failed\n",
     "type": "RuntimeError"
   },
   "exit_code": 101,
@@ -89,7 +89,7 @@
           "device": 66306,
           "inode": 35673586,
           "mtime_ns": 1794130222213556964,
-          "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-target/debug/deps/codex_hepta_agentd-d5f7e3c8e45facf6",
+          "path": "/redacted/host-path-00028566",
           "sha256": "610ac6b3507bc9e072534ee12a567f8c48d5d8bbcef2988f3d94402b1e379a05"
         },
         {
@@ -97,7 +97,7 @@
           "device": 66306,
           "inode": 35673641,
           "mtime_ns": 1794131638181408742,
-          "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-target/debug/deps/codex_hepta_agentd-d6345fda85a765d4",
+          "path": "/redacted/host-path-00028567",
           "sha256": "63e43b26e05fad45010fb385f7ffba8caeb0c5340bf385a01d354e102eaaceb2"
         },
         {
@@ -105,7 +105,7 @@
           "device": 66306,
           "inode": 35677000,
           "mtime_ns": 1794140610498644306,
-          "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-target/debug/deps/codex_hepta_learning_artifacts-b73fa1b9b3099753",
+          "path": "/redacted/host-path-00028568",
           "sha256": "e471d4890c07ebe56fe5712af575db9e7083c9cb44fcc250876133bb0ec0a878"
         }
       ],
@@ -131,7 +131,7 @@
         "device": 66306,
         "inode": 35790115,
         "mtime_ns": 1794140635654451711,
-        "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-evidence/native-v2/native-controls.log",
+        "path": "/redacted/host-path-00028555",
         "sha256": "bc5314441729d26f4d0f3345ff03b582a052e41e2877b2e6d2e8ec7c3d4705d2"
       },
       "resources_after": {

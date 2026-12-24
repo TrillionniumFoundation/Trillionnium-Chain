@@ -47,17 +47,17 @@ test_valid_raw_files_modes_and_symlink (__main__.TrackedSourceTests.test_valid_r
 Ran 43 tests in 1.781s
 
 OK
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-68j23d8_/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-orrgs8b4/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-ypqyk0ro/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-c0zwa8_f/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-6cjncjhe/.git/receipt-PASS", "result": "PASS"}
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-6cjncjhe/.git/receipt-FAIL", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00043528", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00043554", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00043560", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00043536", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00043530", "result": "PASS"}
+{"receipt": "/redacted/host-path-00043529", "result": "FAIL"}
 COMMAND_RESULT {"argv": ["python3", "scripts/ci/test_ci_source_integrity.py", "-v"], "exit_code": 0}
 EXECUTING ["python3", "scripts/ci/check_repository.py"]
 {"activation": false, "head": "49e7aa8a1c4021e073090b13278bf2fc38fed523", "local_links": 6125, "normal_dependency_edges": 27, "result": "PASS", "runtime_implemented": false, "rust_files": 1390, "source_state": "committed-clean", "tree": "5254a29d1245f5fbb7d62f8fe75f2039a3f8b437", "workspace_packages": 26}
 COMMAND_RESULT {"argv": ["python3", "scripts/ci/check_repository.py"], "exit_code": 0}
-EXECUTING ["python3", "scripts/ci/w1_qrom_current_ci.py", "named", "--repo-root", "/home/qq/work/chain-four-qrom-composed-20261110", "--out", "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-implementation"]
+EXECUTING ["python3", "scripts/ci/w1_qrom_current_ci.py", "named", "--repo-root", "/redacted/host-path-00043481", "--out", "/redacted/host-path-00043484"]
 test_aligned_sponge_matches_upstream_interpreter_golden (test_w1_control_tree_audit.ControlTreeAuditTests.test_aligned_sponge_matches_upstream_interpreter_golden) ... ok
 test_altered_final_join_is_refused_even_in_matching_catalogs (test_w1_control_tree_audit.ControlTreeAuditTests.test_altered_final_join_is_refused_even_in_matching_catalogs) ... ok
 test_bundle_duplicate_source_record_is_refused (test_w1_control_tree_audit.ControlTreeAuditTests.test_bundle_duplicate_source_record_is_refused) ... ok
@@ -159,11 +159,11 @@ Ran 13 tests in 0.338s
 
 OK
 Source-specific observation completed; cryptographic and production qualification remain false.
-COMMAND_RESULT {"argv": ["python3", "scripts/ci/w1_qrom_current_ci.py", "named", "--repo-root", "/home/qq/work/chain-four-qrom-composed-20261110", "--out", "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-implementation"], "exit_code": 0}
-EXECUTING ["python3", "scripts/ci/w1_qrom_current_ci.py", "drift", "--repo-root", "/home/qq/work/chain-four-qrom-composed-20261110", "--out", "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-implementation"]
+COMMAND_RESULT {"argv": ["python3", "scripts/ci/w1_qrom_current_ci.py", "named", "--repo-root", "/redacted/host-path-00043481", "--out", "/redacted/host-path-00043484"], "exit_code": 0}
+EXECUTING ["python3", "scripts/ci/w1_qrom_current_ci.py", "drift", "--repo-root", "/redacted/host-path-00043481", "--out", "/redacted/host-path-00043484"]
 Source-specific observation completed; cryptographic and production qualification remain false.
-COMMAND_RESULT {"argv": ["python3", "scripts/ci/w1_qrom_current_ci.py", "drift", "--repo-root", "/home/qq/work/chain-four-qrom-composed-20261110", "--out", "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-implementation"], "exit_code": 0}
-EXECUTING ["python3", "scripts/ci/w1_qrom_closure_current_controls.py", "run", "--roster-sha256", "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed", "--output", "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-closure"]
+COMMAND_RESULT {"argv": ["python3", "scripts/ci/w1_qrom_current_ci.py", "drift", "--repo-root", "/redacted/host-path-00043481", "--out", "/redacted/host-path-00043484"], "exit_code": 0}
+EXECUTING ["python3", "scripts/ci/w1_qrom_closure_current_controls.py", "run", "--roster-sha256", "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed", "--output", "/redacted/host-path-00043483"]
 test_cli_rejects_changed_source_without_success_report (test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_cli_rejects_changed_source_without_success_report) ... ok
 test_cli_reports_new_schema_without_historical_comparison (test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_cli_reports_new_schema_without_historical_comparison) ... ok
 test_current_selected_source_observation_preserves_unknown_security (test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_current_selected_source_observation_preserves_unknown_security) ... ok
@@ -310,8 +310,8 @@ Ran 31 tests in 8.566s
 
 OK
 {"named_completion_validated": true, "qualification": {"complete_w1_soundness_qualified": false, "consensus_admission": false, "post_quantum_soundness_qualified": false, "pq_signature_qualification_inferred": false, "production_qualified": false, "quantum_work_qualified": false, "unconditional_project_security_bits": null}, "required_tests": 110}
-COMMAND_RESULT {"argv": ["python3", "scripts/ci/w1_qrom_closure_current_controls.py", "run", "--roster-sha256", "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed", "--output", "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-closure"], "exit_code": 0}
-EXECUTING ["python3", "scripts/ci/w1_qrom_closure_current_controls.py", "check", "--roster-sha256", "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed", "--output", "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-closure"]
+COMMAND_RESULT {"argv": ["python3", "scripts/ci/w1_qrom_closure_current_controls.py", "run", "--roster-sha256", "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed", "--output", "/redacted/host-path-00043483"], "exit_code": 0}
+EXECUTING ["python3", "scripts/ci/w1_qrom_closure_current_controls.py", "check", "--roster-sha256", "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed", "--output", "/redacted/host-path-00043483"]
 {"named_completion_validated": true, "qualification": {"complete_w1_soundness_qualified": false, "consensus_admission": false, "post_quantum_soundness_qualified": false, "pq_signature_qualification_inferred": false, "production_qualified": false, "quantum_work_qualified": false, "unconditional_project_security_bits": null}, "required_tests": 110}
-COMMAND_RESULT {"argv": ["python3", "scripts/ci/w1_qrom_closure_current_controls.py", "check", "--roster-sha256", "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed", "--output", "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-closure"], "exit_code": 0}
-EXACT_SOURCE_COMMAND_RESULTS [{"argv": ["python3", "scripts/ci/test_ci_source_integrity.py", "-v"], "exit_code": 0}, {"argv": ["python3", "scripts/ci/check_repository.py"], "exit_code": 0}, {"argv": ["python3", "scripts/ci/w1_qrom_current_ci.py", "named", "--repo-root", "/home/qq/work/chain-four-qrom-composed-20261110", "--out", "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-implementation"], "exit_code": 0}, {"argv": ["python3", "scripts/ci/w1_qrom_current_ci.py", "drift", "--repo-root", "/home/qq/work/chain-four-qrom-composed-20261110", "--out", "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-implementation"], "exit_code": 0}, {"argv": ["python3", "scripts/ci/w1_qrom_closure_current_controls.py", "run", "--roster-sha256", "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed", "--output", "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-closure"], "exit_code": 0}, {"argv": ["python3", "scripts/ci/w1_qrom_closure_current_controls.py", "check", "--roster-sha256", "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed", "--output", "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-closure"], "exit_code": 0}]
+COMMAND_RESULT {"argv": ["python3", "scripts/ci/w1_qrom_closure_current_controls.py", "check", "--roster-sha256", "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed", "--output", "/redacted/host-path-00043483"], "exit_code": 0}
+EXACT_SOURCE_COMMAND_RESULTS [{"argv": ["python3", "scripts/ci/test_ci_source_integrity.py", "-v"], "exit_code": 0}, {"argv": ["python3", "scripts/ci/check_repository.py"], "exit_code": 0}, {"argv": ["python3", "scripts/ci/w1_qrom_current_ci.py", "named", "--repo-root", "/redacted/host-path-00043481", "--out", "/redacted/host-path-00043484"], "exit_code": 0}, {"argv": ["python3", "scripts/ci/w1_qrom_current_ci.py", "drift", "--repo-root", "/redacted/host-path-00043481", "--out", "/redacted/host-path-00043484"], "exit_code": 0}, {"argv": ["python3", "scripts/ci/w1_qrom_closure_current_controls.py", "run", "--roster-sha256", "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed", "--output", "/redacted/host-path-00043483"], "exit_code": 0}, {"argv": ["python3", "scripts/ci/w1_qrom_closure_current_controls.py", "check", "--roster-sha256", "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed", "--output", "/redacted/host-path-00043483"], "exit_code": 0}]

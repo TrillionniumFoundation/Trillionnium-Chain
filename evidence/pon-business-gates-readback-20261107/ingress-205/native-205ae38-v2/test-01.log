@@ -1,16 +1,16 @@
    Compiling openssl-sys v0.9.117
-   Compiling trnm-protocol v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/work-ingress-canonical-d26/trillionnium/crates/trnm-protocol)
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/work-ingress-canonical-d26/trillionnium/crates/trnm-sqlite-io-boundary)
-   Compiling trnm-task-kernel v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/work-ingress-canonical-d26/trillionnium/crates/trnm-task-kernel)
-   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/work-ingress-canonical-d26/trillionnium/crates/trnm-verification-profiles)
-   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/work-ingress-canonical-d26/trillionnium/crates/trnm-transport)
-   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/work-ingress-canonical-d26/trillionnium/crates/trnm-mempool)
+   Compiling trnm-protocol v0.1.0 (/redacted/host-path-00009864)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00009868)
+   Compiling trnm-task-kernel v0.1.0 (/redacted/host-path-00009869)
+   Compiling trnm-verification-profiles v0.1.0 (/redacted/host-path-00009871)
+   Compiling trnm-transport v0.1.0 (/redacted/host-path-00009870)
+   Compiling trnm-mempool v0.1.0 (/redacted/host-path-00009861)
    Compiling openssl v0.10.81
-   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/work-ingress-canonical-d26/trillionnium/crates/trnm-service-settlement)
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/work-ingress-canonical-d26/trillionnium/crates/trnm-crypto-primitives)
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/work-ingress-canonical-d26/trillionnium/crates/trnm-mvcc-fee)
-   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/work-ingress-canonical-d26/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/work-ingress-canonical-d26/trillionnium/crates/trnm-pon-node)
+   Compiling trnm-service-settlement v0.1.0 (/redacted/host-path-00009867)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00009859)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/host-path-00009862)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00009860)
+   Compiling trnm-pon-node v0.1.0 (/redacted/host-path-00009863)
 error[E0599]: no function or associated item named `private_key_from_seed` found for struct `PKey<_>` in the current scope
    --> crates/trnm-pon-node/src/ingress/pq_network/tests.rs:11:21
     |
@@ -23,7 +23,7 @@ note: if you're trying to build a new `PKey<_>` consider using one of the follow
       PKey::<T>::from_dh
       PKey::<T>::from_dhx
       and 23 others
-   --> /home/qian-qi/chain-throughput-local-admin-20261107/local-build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openssl-0.10.81/src/pkey.rs:514:5
+   --> /redacted/host-path-00007722
     |
 514 |     pub fn from_rsa(rsa: Rsa<T>) -> Result<PKey<T>, ErrorStack> {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -37,12 +37,12 @@ note: if you're trying to build a new `PKey<_>` consider using one of the follow
 550 |     pub fn from_dhx(dh: Dh<T>) -> Result<PKey<T>, ErrorStack> {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: there is an associated function `private_key_from_der` with a similar name
-   --> /home/qian-qi/chain-throughput-local-admin-20261107/local-build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openssl-0.10.81/src/macros.rs:108:9
+   --> /redacted/host-path-00007721
     |
 108 |           pub fn $n(der: &[u8]) -> Result<$t, crate::error::ErrorStack> {
     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     |
-   ::: /home/qian-qi/chain-throughput-local-admin-20261107/local-build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openssl-0.10.81/src/pkey.rs:766:5
+   ::: /redacted/host-path-00007723
     |
 766 | /     from_der! {
 767 | |         /// Decodes a DER-encoded private key.
@@ -66,7 +66,7 @@ note: if you're trying to build a new `PKey<_>` consider using one of the follow
       PKey::<T>::from_dh
       PKey::<T>::from_dhx
       and 23 others
-    --> /home/qian-qi/chain-throughput-local-admin-20261107/local-build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openssl-0.10.81/src/pkey.rs:514:5
+    --> /redacted/host-path-00007722
      |
  514 |     pub fn from_rsa(rsa: Rsa<T>) -> Result<PKey<T>, ErrorStack> {
      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -80,12 +80,12 @@ note: if you're trying to build a new `PKey<_>` consider using one of the follow
  550 |     pub fn from_dhx(dh: Dh<T>) -> Result<PKey<T>, ErrorStack> {
      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: there is an associated function `private_key_from_der` with a similar name
-    --> /home/qian-qi/chain-throughput-local-admin-20261107/local-build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openssl-0.10.81/src/macros.rs:108:9
+    --> /redacted/host-path-00007721
      |
  108 |           pub fn $n(der: &[u8]) -> Result<$t, crate::error::ErrorStack> {
      |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
      |
-    ::: /home/qian-qi/chain-throughput-local-admin-20261107/local-build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openssl-0.10.81/src/pkey.rs:766:5
+    ::: /redacted/host-path-00007723
      |
  766 | /     from_der! {
  767 | |         /// Decodes a DER-encoded private key.

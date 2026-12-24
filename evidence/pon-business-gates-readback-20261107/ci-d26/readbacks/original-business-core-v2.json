@@ -9,7 +9,7 @@
   "pressure_workers": 16,
   "original_budgets_changed": false,
   "full_report": {
-    "path": "/home/qian-qi/throughput-ci-observation-20261107/original-business-readback-v1.json",
+    "path": "/redacted/host-path-00012111",
     "bytes": 39272,
     "sha256": "540ea335e37500cf3808739e0e79f5007c1c7a0e2740326efbebc2f2c4354041"
   },
@@ -285,7 +285,7 @@
   ],
   "native_gate_validated": false,
   "correction": {
-    "supersedes": "/home/qian-qi/throughput-ci-observation-20261107/original-business-core-v1.json",
+    "supersedes": "/redacted/host-path-00012109",
     "superseded_sha256": "0560e6a7a4a3786c12e74f62b0cbfd504d28ce257574e83f2345a124820d2b30",
     "reason": "Distinguish not-applicable fresh-only path subcheck from failure; preserve all original report bytes and business results.",
     "changes": [

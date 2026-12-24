@@ -10,14 +10,14 @@
       "started_unix_ns": 1794068705561025320,
       "ended_unix_ns": 1794068705652905478,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/preflight.log",
+      "log": "/redacted/host-path-00008610",
       "log_bytes": 173,
       "log_sha256": "5b7f93acd60822d8dd80aefe71ae927306835ec4fa601e7e0072e7dc5ef29327"
     },
     {
       "name": "rustc-version",
       "argv": [
-        "/home/qian-qi/.cargo/bin/rustc",
+        "/redacted/host-path-00000877",
         "+1.95.0",
         "--version",
         "--verbose"
@@ -25,28 +25,28 @@
       "started_unix_ns": 1794068716349509961,
       "ended_unix_ns": 1794068716373744226,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/rustc-version.log",
+      "log": "/redacted/host-path-00008615",
       "log_bytes": 196,
       "log_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
     },
     {
       "name": "provider-version",
       "argv": [
-        "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/provider-temp/trnm-pq-provider-3.5.9.XwCOxz9W/install/bin/openssl",
+        "/redacted/host-path-00008514",
         "version",
         "-a"
       ],
       "started_unix_ns": 1794068716468036592,
       "ended_unix_ns": 1794068716471667609,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/provider-version.log",
+      "log": "/redacted/host-path-00008612",
       "log_bytes": 870,
       "log_sha256": "3931f03911aa6957b4265e8fd148beffaf5858e10a5b2c8910f43990f4c21583"
     },
     {
       "name": "test-01",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -66,7 +66,7 @@
       "started_unix_ns": 1794068716472187921,
       "ended_unix_ns": 1794068925416822140,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-01.log",
+      "log": "/redacted/host-path-00008624",
       "log_bytes": 1159,
       "log_sha256": "ef50d5f74fc33c074c7b1ab52e56e2ea0b83b6ed5dab67eba8cf0b2c315a3176"
     },
@@ -75,21 +75,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-01.log",
+        "/redacted/host-path-00008624",
         "--test",
         "ingress::public_v3::canonical_packet::tests::borrowed_complete_packet_codec_matches_owned_for_valid_and_malformed_boundaries"
       ],
       "started_unix_ns": 1794068925417254912,
       "ended_unix_ns": 1794068925472336191,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-01-denominator.log",
+      "log": "/redacted/host-path-00008622",
       "log_bytes": 217,
       "log_sha256": "51a2f60e8e18f858b5078c2c473846673fd33ba9e50134df888ac4bcd69160a1"
     },
     {
       "name": "test-02",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -109,7 +109,7 @@
       "started_unix_ns": 1794068925472886334,
       "ended_unix_ns": 1794068925656891424,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-02.log",
+      "log": "/redacted/host-path-00008628",
       "log_bytes": 453,
       "log_sha256": "ea0fc449478d0f4f1a521d75c4718f8c216508b51ff0a478653ef4c6c600bd22"
     },
@@ -118,21 +118,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-02.log",
+        "/redacted/host-path-00008628",
         "--test",
         "ingress::public_v3::canonical_packet::tests::borrowed_body_keeps_original_error_order_and_same_task_permit_lifetime"
       ],
       "started_unix_ns": 1794068925657529852,
       "ended_unix_ns": 1794068925711777954,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-02-denominator.log",
+      "log": "/redacted/host-path-00008626",
       "log_bytes": 208,
       "log_sha256": "456bf5425cc859e2500c9bacc7de80625cca9c6cc37fd367c087a517a37f9a4c"
     },
     {
       "name": "test-03",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -152,7 +152,7 @@
       "started_unix_ns": 1794068925712365560,
       "ended_unix_ns": 1794068928195446901,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-03.log",
+      "log": "/redacted/host-path-00008632",
       "log_bytes": 464,
       "log_sha256": "71404195f6053ded63ead47522be441b3835d48702a4752205337d75ae221798"
     },
@@ -161,21 +161,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-03.log",
+        "/redacted/host-path-00008632",
         "--test",
         "ingress::public_v3::canonical_packet::tests::borrowed_submit_matches_owned_native_work_context_cancellation_and_phase_outcomes"
       ],
       "started_unix_ns": 1794068928196349541,
       "ended_unix_ns": 1794068928249951446,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-03-denominator.log",
+      "log": "/redacted/host-path-00008630",
       "log_bytes": 219,
       "log_sha256": "843a706aa10c4f1f8b20e6093e4f42b7e036d5c1c4e0acbcbf213b0c89038c16"
     },
     {
       "name": "test-04",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -195,7 +195,7 @@
       "started_unix_ns": 1794068928250355198,
       "ended_unix_ns": 1794068928528935331,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-04.log",
+      "log": "/redacted/host-path-00008636",
       "log_bytes": 452,
       "log_sha256": "f287b205aaf912833ba029ad92e9a7b31b0bda0fdfc71e193ba3cf30f80e962a"
     },
@@ -204,21 +204,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-04.log",
+        "/redacted/host-path-00008636",
         "--test",
         "ingress::public_v3::input_decode_tests::packet_envelopes_match_serde_for_every_single_byte_mutation_and_truncation"
       ],
       "started_unix_ns": 1794068928529640421,
       "ended_unix_ns": 1794068928584554764,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-04-denominator.log",
+      "log": "/redacted/host-path-00008634",
       "log_bytes": 207,
       "log_sha256": "03928dc83189ae83a39ab3c7ac9bc8e001519121e5bf1e0a58b5288f6c7f479f"
     },
     {
       "name": "test-05",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -238,7 +238,7 @@
       "started_unix_ns": 1794068928585184589,
       "ended_unix_ns": 1794068928983028529,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-05.log",
+      "log": "/redacted/host-path-00008640",
       "log_bytes": 443,
       "log_sha256": "9a84d95bc7f00feb2f55710f5603e4e00a043ae3dec14b7a247187ed793ba681"
     },
@@ -247,21 +247,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-05.log",
+        "/redacted/host-path-00008640",
         "--test",
         "ingress::public_v3::input_decode_tests::packet_envelopes_keep_empty_exact_maximum_and_over_limit_behavior"
       ],
       "started_unix_ns": 1794068928983670625,
       "ended_unix_ns": 1794068929037179207,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-05-denominator.log",
+      "log": "/redacted/host-path-00008638",
       "log_bytes": 198,
       "log_sha256": "252c0cca416be0f7a26192b0bc9cc745bd1ed24358241739d49772d7fdb0b8f8"
     },
     {
       "name": "test-06",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -281,7 +281,7 @@
       "started_unix_ns": 1794068929037783468,
       "ended_unix_ns": 1794068929225338347,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-06.log",
+      "log": "/redacted/host-path-00008644",
       "log_bytes": 455,
       "log_sha256": "2b168c828cc03529c20ddff4ddf7b719a92cbd6e7283774ea5e30f57286b5e76"
     },
@@ -290,21 +290,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-06.log",
+        "/redacted/host-path-00008644",
         "--test",
         "ingress::public_v3::input_decode_tests::initialized_socket_reads_preserve_partial_bytes_and_ignore_unreceived_padding"
       ],
       "started_unix_ns": 1794068929225993265,
       "ended_unix_ns": 1794068929279725785,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-06-denominator.log",
+      "log": "/redacted/host-path-00008642",
       "log_bytes": 210,
       "log_sha256": "a5fed7ad1cb647ae3dbcbe1b882210491f395f6fb585fcea7a8711d88a2086f3"
     },
     {
       "name": "test-07",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -324,7 +324,7 @@
       "started_unix_ns": 1794068929280307695,
       "ended_unix_ns": 1794068929462079560,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-07.log",
+      "log": "/redacted/host-path-00008648",
       "log_bytes": 460,
       "log_sha256": "c9f73a054f21c5f00a39e967c5daf8c4349344533f53becd26788cf34fa5a46b"
     },
@@ -333,21 +333,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-07.log",
+        "/redacted/host-path-00008648",
         "--test",
         "ingress::public_v3::input_decode_tests::initialized_socket_reads_retain_original_quantum_and_do_not_swallow_trailing_bytes"
       ],
       "started_unix_ns": 1794068929462733724,
       "ended_unix_ns": 1794068929511560645,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-07-denominator.log",
+      "log": "/redacted/host-path-00008646",
       "log_bytes": 215,
       "log_sha256": "4cbbe9510a746cbc23331efc145c6af6c8bcee2da03f3e6d64469464ea5e9037"
     },
     {
       "name": "test-08",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -367,7 +367,7 @@
       "started_unix_ns": 1794068929512166649,
       "ended_unix_ns": 1794068929758020787,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-08.log",
+      "log": "/redacted/host-path-00008652",
       "log_bytes": 454,
       "log_sha256": "ad2f51a028ea76998d5b820c65b5a5e2c04414bab762d7749d87c458690180c9"
     },
@@ -376,21 +376,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-08.log",
+        "/redacted/host-path-00008652",
         "--test",
         "ingress::public_v3::work_rejection::tests::ordinary_default_preserves_cpu_owner_explicit_settings_and_other_profiles"
       ],
       "started_unix_ns": 1794068929758651618,
       "ended_unix_ns": 1794068929812980145,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-08-denominator.log",
+      "log": "/redacted/host-path-00008650",
       "log_bytes": 209,
       "log_sha256": "b3c9d84f8b59a41735be13887ee384836ea17e4e31b66afabad86a48e9e9876f"
     },
     {
       "name": "test-09",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -410,7 +410,7 @@
       "started_unix_ns": 1794068929813590783,
       "ended_unix_ns": 1794068930629351425,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-09.log",
+      "log": "/redacted/host-path-00008656",
       "log_bytes": 456,
       "log_sha256": "6efd9a5d3867f0b46f84d3feb09bb05f961a301c02cac035e1c8d600ffdf0402"
     },
@@ -419,21 +419,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-09.log",
+        "/redacted/host-path-00008656",
         "--test",
         "ingress::public_v3::work_rejection::tests::default_paid_tcp_repeated_refusal_is_charged_and_valid_packet_still_replays"
       ],
       "started_unix_ns": 1794068930630004844,
       "ended_unix_ns": 1794068930683854155,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-09-denominator.log",
+      "log": "/redacted/host-path-00008654",
       "log_bytes": 211,
       "log_sha256": "a10baeb009f711187f3caf2b5c45731a81c6dd6aac8e337a602cd545d34208b6"
     },
     {
       "name": "test-10",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -453,7 +453,7 @@
       "started_unix_ns": 1794068930684499669,
       "ended_unix_ns": 1794068931151929261,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-10.log",
+      "log": "/redacted/host-path-00008660",
       "log_bytes": 451,
       "log_sha256": "e087bc4617947dbc9a001352c4ce8399cab3ccf38cc63e0aacfdb0beca2d3856"
     },
@@ -462,21 +462,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-10.log",
+        "/redacted/host-path-00008660",
         "--test",
         "ingress::public_v3::work_rejection::tests::warmed_refusal_keeps_original_cancellation_context_and_cpu_reservation"
       ],
       "started_unix_ns": 1794068931152563516,
       "ended_unix_ns": 1794068931206947586,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-10-denominator.log",
+      "log": "/redacted/host-path-00008658",
       "log_bytes": 206,
       "log_sha256": "3a3a4dd310013f2e77c94898cd983ddfbf19d2ad0003d1c0b77dc721fafc8018"
     },
     {
       "name": "test-11",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -496,7 +496,7 @@
       "started_unix_ns": 1794068931207776184,
       "ended_unix_ns": 1794068931391755911,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-11.log",
+      "log": "/redacted/host-path-00008664",
       "log_bytes": 448,
       "log_sha256": "79f41b6460cd9e51a7db8a185571a70dceb521cc429ec9f4e62509c0f1a608ff"
     },
@@ -505,21 +505,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-11.log",
+        "/redacted/host-path-00008664",
         "--test",
         "ingress::public_v3::work_rejection::tests::absent_or_unfinished_rejection_observation_never_claims_a_cache_hit"
       ],
       "started_unix_ns": 1794068931392385967,
       "ended_unix_ns": 1794068931446172578,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-11-denominator.log",
+      "log": "/redacted/host-path-00008662",
       "log_bytes": 203,
       "log_sha256": "086bc4f7d2ccc379319124525e62dc118d335aa11724f31d6a231f8ef0051393"
     },
     {
       "name": "test-12",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -539,7 +539,7 @@
       "started_unix_ns": 1794068931446808634,
       "ended_unix_ns": 1794068931640380432,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-12.log",
+      "log": "/redacted/host-path-00008668",
       "log_bytes": 462,
       "log_sha256": "a0cae088077326a1a462557cc265bbc628d19047eb6327c06d7c346edbffd697"
     },
@@ -548,21 +548,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-12.log",
+        "/redacted/host-path-00008668",
         "--test",
         "ingress::public_v3::work_arithmetic::tests::arithmetic_profile_has_exact_separate_bytes_and_rejects_cross_profile_challenges"
       ],
       "started_unix_ns": 1794068931641047492,
       "ended_unix_ns": 1794068931697065257,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-12-denominator.log",
+      "log": "/redacted/host-path-00008666",
       "log_bytes": 217,
       "log_sha256": "488523e781100a6d38c0a063156ee82c4fd5e25a6a68a96536749875d5037e69"
     },
     {
       "name": "test-13",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -582,7 +582,7 @@
       "started_unix_ns": 1794068931697783216,
       "ended_unix_ns": 1794068931885081091,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-13.log",
+      "log": "/redacted/host-path-00008672",
       "log_bytes": 459,
       "log_sha256": "dc5bde5a647009f17f7c20efa29030e72a09acaac0729998925387405395742c"
     },
@@ -591,21 +591,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-13.log",
+        "/redacted/host-path-00008672",
         "--test",
         "ingress::public_v3::work_arithmetic::tests::explicit_arithmetic_setup_preserves_the_exact_cpu_owner_and_cold_start_credit"
       ],
       "started_unix_ns": 1794068931885759387,
       "ended_unix_ns": 1794068931942138091,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-13-denominator.log",
+      "log": "/redacted/host-path-00008670",
       "log_bytes": 214,
       "log_sha256": "911bdf6396c8866ff8c6b2df92c302444fb4a214405af821d1df42daa60cd802"
     },
     {
       "name": "test-14",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -625,7 +625,7 @@
       "started_unix_ns": 1794068931942830696,
       "ended_unix_ns": 1794068933092109105,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-14.log",
+      "log": "/redacted/host-path-00008676",
       "log_bytes": 471,
       "log_sha256": "de6566a50e82b573ccae8b0e40be2502670b33e84d379de836f1a9fd9f856a5c"
     },
@@ -634,21 +634,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-14.log",
+        "/redacted/host-path-00008676",
         "--test",
         "ingress::public_v3::work_arithmetic::tests::actual_paid_arithmetic_tcp_rejects_current_bad_products_then_activates_exact_valid_packet"
       ],
       "started_unix_ns": 1794068933092754596,
       "ended_unix_ns": 1794068933152649809,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-14-denominator.log",
+      "log": "/redacted/host-path-00008674",
       "log_bytes": 226,
       "log_sha256": "c52a53889467384e460adbd17aa6bb702ee5e9cc5e8d29b67a1aeafc0d119004"
     },
     {
       "name": "test-15",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -668,7 +668,7 @@
       "started_unix_ns": 1794068933153278739,
       "ended_unix_ns": 1794068933596678309,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-15.log",
+      "log": "/redacted/host-path-00008680",
       "log_bytes": 460,
       "log_sha256": "e70b6126558210c9648f5c4698656935bff66312eb8b614d6f58c604ca8d7178"
     },
@@ -677,21 +677,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-15.log",
+        "/redacted/host-path-00008680",
         "--test",
         "ingress::public_v3::work_arithmetic::tests::warm_arithmetic_dispatch_cannot_bypass_original_abandonment_or_current_context"
       ],
       "started_unix_ns": 1794068933597352545,
       "ended_unix_ns": 1794068933650805730,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-15-denominator.log",
+      "log": "/redacted/host-path-00008678",
       "log_bytes": 215,
       "log_sha256": "c960add85c6e61b2971ccea3eed912bf1db703be3d45c7966aa1e1c2299721b1"
     },
     {
       "name": "test-16",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -711,7 +711,7 @@
       "started_unix_ns": 1794068933651398270,
       "ended_unix_ns": 1794068933831353607,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-16.log",
+      "log": "/redacted/host-path-00008684",
       "log_bytes": 461,
       "log_sha256": "ee36b9ed5b4a51a243fb9e224e7613ead9bcc333c7c1b3aceffc820751e8f91a"
     },
@@ -720,21 +720,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-16.log",
+        "/redacted/host-path-00008684",
         "--test",
         "ingress::public_v3::work_arithmetic::tests::original_observer_json_has_no_arithmetic_claim_and_opt_in_unfinished_is_unknown"
       ],
       "started_unix_ns": 1794068933831996005,
       "ended_unix_ns": 1794068933886248660,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-16-denominator.log",
+      "log": "/redacted/host-path-00008682",
       "log_bytes": 216,
       "log_sha256": "809c91f75f22c5bb6ee01b7e4f66b3a86f8ca3da76b9d8086c4b14097aa82609"
     },
     {
       "name": "test-17",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -754,7 +754,7 @@
       "started_unix_ns": 1794068933886869702,
       "ended_unix_ns": 1794068934536755208,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-17.log",
+      "log": "/redacted/host-path-00008688",
       "log_bytes": 445,
       "log_sha256": "87dacbe2bd62a190d8827cc27f2df8e949cef3d2b8063c606377d58dd0267b48"
     },
@@ -763,21 +763,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-17.log",
+        "/redacted/host-path-00008688",
         "--test",
         "ingress::public_v3::tests::paid_wrong_product_is_fully_rejected_and_the_preserved_valid_packet_is_activated"
       ],
       "started_unix_ns": 1794068934537321626,
       "ended_unix_ns": 1794068934595492432,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-17-denominator.log",
+      "log": "/redacted/host-path-00008686",
       "log_bytes": 200,
       "log_sha256": "942375a549f2f4761eb3317516a5433113505a2dfe0064595cdb2ea6f453d950"
     },
     {
       "name": "test-18",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -797,7 +797,7 @@
       "started_unix_ns": 1794068934596069917,
       "ended_unix_ns": 1794068935191887852,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-18.log",
+      "log": "/redacted/host-path-00008692",
       "log_bytes": 428,
       "log_sha256": "6bcb61892b9c2ef512f0c9c62f125a77391ecf35a788ad6dd016e3e1140a1e3d"
     },
@@ -806,21 +806,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-18.log",
+        "/redacted/host-path-00008692",
         "--test",
         "ingress::public_v3::tests::paid_envelope_malformed_body_is_accounted_before_signed_refusal"
       ],
       "started_unix_ns": 1794068935192504350,
       "ended_unix_ns": 1794068935246397910,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-18-denominator.log",
+      "log": "/redacted/host-path-00008690",
       "log_bytes": 183,
       "log_sha256": "961079670814a324eb477f275ec8825000103e54054bf26036538309758b0d95"
     },
     {
       "name": "test-19",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -841,7 +841,7 @@
       "started_unix_ns": 1794068935247014127,
       "ended_unix_ns": 1794069007159934072,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-19.log",
+      "log": "/redacted/host-path-00008696",
       "log_bytes": 547,
       "log_sha256": "4553733203ace322c2900767694edd630eb62fd273f1cbaaec0d74fd0a85eacb"
     },
@@ -850,21 +850,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-19.log",
+        "/redacted/host-path-00008696",
         "--test",
         "rejection_cache_then_arithmetic_profile_is_refused"
       ],
       "started_unix_ns": 1794069007160516227,
       "ended_unix_ns": 1794069007213169729,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-19-denominator.log",
+      "log": "/redacted/host-path-00008694",
       "log_bytes": 143,
       "log_sha256": "98e7eafb1412ddc29dbf0173c96d81483f7f388e9de37fe6e25e4fac8dcaa484"
     },
     {
       "name": "test-20",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -885,7 +885,7 @@
       "started_unix_ns": 1794069007213731442,
       "ended_unix_ns": 1794069007362956185,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-20.log",
+      "log": "/redacted/host-path-00008700",
       "log_bytes": 397,
       "log_sha256": "e19f9489ab605c6ca6c72cb08efdf4c878c5e6f1e442e29a60c5c0e3663848a6"
     },
@@ -894,21 +894,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-20.log",
+        "/redacted/host-path-00008700",
         "--test",
         "arithmetic_profile_then_rejection_cache_is_refused"
       ],
       "started_unix_ns": 1794069007363590652,
       "ended_unix_ns": 1794069007437678929,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-20-denominator.log",
+      "log": "/redacted/host-path-00008698",
       "log_bytes": 143,
       "log_sha256": "0456beb96bf46cea2ffb6f9c7183f1c6a802f4877aabfdf9f0190b4cae8fa7d9"
     },
     {
       "name": "test-21",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -929,7 +929,7 @@
       "started_unix_ns": 1794069007438311506,
       "ended_unix_ns": 1794069007604539016,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-21.log",
+      "log": "/redacted/host-path-00008704",
       "log_bytes": 405,
       "log_sha256": "572cbd47b173892101331ae8ef15ea3299d211e24d0f0a2169a2c98917d921c9"
     },
@@ -938,21 +938,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-21.log",
+        "/redacted/host-path-00008704",
         "--test",
         "rejection_cache_owner_cannot_be_replaced_by_repeated_setup"
       ],
       "started_unix_ns": 1794069007605236064,
       "ended_unix_ns": 1794069007656757597,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-21-denominator.log",
+      "log": "/redacted/host-path-00008702",
       "log_bytes": 151,
       "log_sha256": "44bc1930f7bcf6da2ae34cad0d5973fb0fa4f30ae2dc6a6f0a55718e03865f3b"
     },
     {
       "name": "test-22",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -973,7 +973,7 @@
       "started_unix_ns": 1794069007657313293,
       "ended_unix_ns": 1794069007818360524,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-22.log",
+      "log": "/redacted/host-path-00008708",
       "log_bytes": 412,
       "log_sha256": "a1bd37ce4f2f1f4b082f7b25195123b4337a10df3c85ab0f521877d7c488d80e"
     },
@@ -982,21 +982,21 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-22.log",
+        "/redacted/host-path-00008708",
         "--test",
         "either_cache_alone_preserves_original_cold_cpu_budget_and_profile"
       ],
       "started_unix_ns": 1794069007819017791,
       "ended_unix_ns": 1794069007868338340,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-22-denominator.log",
+      "log": "/redacted/host-path-00008706",
       "log_bytes": 158,
       "log_sha256": "2cf0d480f0cbc9bcc32f81ca051dbe63b0aac4b04ebb7bf1d8e86200b2fa9943"
     },
     {
       "name": "strict-workspace-clippy",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "clippy",
         "--manifest-path",
@@ -1013,7 +1013,7 @@
       "started_unix_ns": 1794069007868909782,
       "ended_unix_ns": 1794069065502989934,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/strict-workspace-clippy.log",
+      "log": "/redacted/host-path-00008619",
       "log_bytes": 1236,
       "log_sha256": "93b448e7e3e7f30453daf584986e00c5547c708d74d8d40e22f6415f1fd34f54"
     }

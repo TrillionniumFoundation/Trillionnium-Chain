@@ -10,9 +10,9 @@
         "--expected-head",
         "ffcb687b43843ec92b3170f8841f92a3dd0a4d3d",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/final-source-validation-20261107/admission-fence/ffcb687b43843ec92b3170f8841f92a3dd0a4d3d/source-before.json"
+        "/redacted/host-path-00006946"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:02:02.044765+00:00",
       "exit_code": 0,
       "log": "logs/source-before.log",
@@ -32,7 +32,7 @@
         "-c",
         "import sys,platform,json,numpy,cryptography;print(json.dumps({'executable':sys.executable,'version':sys.version,'implementation':platform.python_implementation(),'python':platform.python_version(),'numpy':numpy.__version__,'numpy_file':numpy.__file__,'cryptography':cryptography.__version__,'cryptography_file':cryptography.__file__},sort_keys=True))"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:02:02.486013+00:00",
       "exit_code": 0,
       "log": "logs/python-runtime.log",
@@ -51,7 +51,7 @@
         "scripts/project-preflight.sh",
         "--audit"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:02:02.645986+00:00",
       "exit_code": 0,
       "log": "logs/preflight-audit.log",
@@ -69,7 +69,7 @@
         "/usr/bin/python3",
         "scripts/ci/check_ci_contract.py"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:02:02.813336+00:00",
       "exit_code": 0,
       "log": "logs/ci-contract.log",
@@ -87,7 +87,7 @@
         "/usr/bin/python3",
         "scripts/ci/check_pq_research_integration.py"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:02:03.225086+00:00",
       "exit_code": 0,
       "log": "logs/pq-research-integration.log",
@@ -106,7 +106,7 @@
         "scripts/refresh_distributed_source_inventory.py",
         "--check"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:02:03.386363+00:00",
       "exit_code": 0,
       "log": "logs/distributed-source-inventory.log",
@@ -124,7 +124,7 @@
         "/usr/bin/python3",
         "scripts/ci/check_repository.py"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:03:42.740993+00:00",
       "exit_code": 0,
       "log": "logs/repository-links-and-contracts.log",
@@ -144,7 +144,7 @@
         "diff",
         "--check"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:03:42.783450+00:00",
       "exit_code": 0,
       "log": "logs/git-diff-check.log",
@@ -159,11 +159,11 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "--version"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:03:42.875756+00:00",
       "exit_code": 0,
       "log": "logs/cargo-version.log",
@@ -178,12 +178,12 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.cargo/bin/rustc",
+        "/redacted/host-path-00000877",
         "+1.95.0",
         "--version",
         "--verbose"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:03:42.915130+00:00",
       "exit_code": 0,
       "log": "logs/rustc-version.log",
@@ -198,7 +198,7 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "fmt",
         "--manifest-path",
@@ -207,7 +207,7 @@
         "--",
         "--check"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:04:02.732248+00:00",
       "exit_code": 0,
       "log": "logs/fmt-all-check.log",
@@ -222,7 +222,7 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "metadata",
         "--manifest-path",
@@ -233,7 +233,7 @@
         "--locked",
         "--offline"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:04:03.160814+00:00",
       "exit_code": 0,
       "log": "logs/cargo-locked-offline-metadata.log",
@@ -252,7 +252,7 @@
         "scripts/ci/test_pq_research_integration.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:05:08.467127+00:00",
       "exit_code": 0,
       "log": "logs/01-test_pq_research_integration.log",
@@ -271,7 +271,7 @@
         "scripts/ci/test_ci_source_integrity.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:05:13.212435+00:00",
       "exit_code": 0,
       "log": "logs/02-test_ci_source_integrity.log",
@@ -290,7 +290,7 @@
         "scripts/ci/test_integration_push_source.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:05:16.903296+00:00",
       "exit_code": 0,
       "log": "logs/03-test_integration_push_source.log",
@@ -309,7 +309,7 @@
         "scripts/ci/test_run_from_zero_native.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:05:54.168377+00:00",
       "exit_code": 0,
       "log": "logs/04-test_run_from_zero_native.log",
@@ -328,7 +328,7 @@
         "scripts/ci/test_run_w1_fresh_service_v1.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:06:01.410080+00:00",
       "exit_code": 0,
       "log": "logs/05-test_run_w1_fresh_service_v1.log",
@@ -347,7 +347,7 @@
         "scripts/ci/test_from_zero_host_ci.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:06:03.796730+00:00",
       "exit_code": 0,
       "log": "logs/06-test_from_zero_host_ci.log",
@@ -366,7 +366,7 @@
         "scripts/ci/test_ci_observation_process.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:06:10.076493+00:00",
       "exit_code": 0,
       "log": "logs/07-test_ci_observation_process.log",
@@ -385,7 +385,7 @@
         "scripts/ci/test_record_pq_native_command.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:06:10.748429+00:00",
       "exit_code": 0,
       "log": "logs/08-test_record_pq_native_command.log",
@@ -404,7 +404,7 @@
         "scripts/ci/test_ci_contract.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:06:27.877667+00:00",
       "exit_code": 0,
       "log": "logs/09-test_ci_contract.log",
@@ -423,7 +423,7 @@
         "formal/pon-nakamoto-v1/test_useful_cell_numeric_v1.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:06:28.314163+00:00",
       "exit_code": 0,
       "log": "logs/10-test_useful_cell_numeric_v1.log",
@@ -442,7 +442,7 @@
         "formal/pon-nakamoto-v1/test_useful_cell_relation_v1.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:06:55.112768+00:00",
       "exit_code": 0,
       "log": "logs/11-test_useful_cell_relation_v1.log",
@@ -461,7 +461,7 @@
         "formal/pon-nakamoto-v1/test_useful_cell_execution_v2.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:06:57.504110+00:00",
       "exit_code": 0,
       "log": "logs/12-test_useful_cell_execution_v2.log",
@@ -480,7 +480,7 @@
         "formal/pon-nakamoto-v1/test_useful_cell_relation_v2.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:07:25.204491+00:00",
       "exit_code": 0,
       "log": "logs/13-test_useful_cell_relation_v2.log",
@@ -499,7 +499,7 @@
         "formal/pon-nakamoto-v1/test_useful_cell_relation_v2_adversarial.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:08:04.011226+00:00",
       "exit_code": 0,
       "log": "logs/14-test_useful_cell_relation_v2_adversarial.log",
@@ -518,7 +518,7 @@
         "formal/pon-nakamoto-v1/test_useful_cell_source_guard_v2.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:08:20.750764+00:00",
       "exit_code": 0,
       "log": "logs/15-test_useful_cell_source_guard_v2.log",
@@ -537,7 +537,7 @@
         "formal/pon-nakamoto-v1/test_useful_cell_multimodal_execution_v3.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:08:21.481136+00:00",
       "exit_code": 0,
       "log": "logs/16-test_useful_cell_multimodal_execution_v3.log",
@@ -556,7 +556,7 @@
         "formal/pon-nakamoto-v1/test_useful_cell_multimodal_relation_v3.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:09:12.970491+00:00",
       "exit_code": 0,
       "log": "logs/17-test_useful_cell_multimodal_relation_v3.log",
@@ -578,9 +578,9 @@
         "--expected-head",
         "ffcb687b43843ec92b3170f8841f92a3dd0a4d3d",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/final-source-validation-20261107/admission-fence/ffcb687b43843ec92b3170f8841f92a3dd0a4d3d/source-after.json"
+        "/redacted/host-path-00006945"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T22:09:16.769444+00:00",
       "exit_code": 0,
       "log": "logs/source-after.log",
@@ -613,7 +613,7 @@
   "source_after_verified": true,
   "source_before_after_equal": true,
   "source_before_verified": true,
-  "source_root": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+  "source_root": "/redacted/host-path-00008886",
   "started_utc": "2026-11-07T22:01:58.254207+00:00",
   "test_suites": [
     {

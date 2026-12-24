@@ -7,15 +7,15 @@
     "sha256": "5684ab1391adc8355988fd4c66a651575a52f07e1b28131a77fb729b212f12bf"
   },
   "configuration_findings": {
-    "active_prefix_after": "/home/qq/work/chain-bt-4a0b-runtime02/env",
-    "base_prefix_after": "/home/qq/work/chain-bt-4a0b-runtime02/python",
+    "active_prefix_after": "/redacted/host-path-00039245",
+    "base_prefix_after": "/redacted/host-path-00039252",
     "interpretation": "Active sys.prefix/get_paths and actually observed module/ELF origins use the new private roots or the original system pins. Low-level sysconfig prefix/exec_prefix/LIBDIR retain old installation text because original bytes were preserved. This is not proof of arbitrary relocation, every configuration string rewritten, or full namespace isolation.",
-    "purelib_after": "/home/qq/work/chain-bt-4a0b-runtime02/env/lib/python3.12/site-packages",
-    "stdlib_after": "/home/qq/work/chain-bt-4a0b-runtime02/python/lib/python3.12",
+    "purelib_after": "/redacted/host-path-00039251",
+    "stdlib_after": "/redacted/host-path-00039256",
     "unchanged_low_level_old_installation_values": {
-      "LIBDIR": "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/lib",
-      "exec_prefix": "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu",
-      "prefix": "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu"
+      "LIBDIR": "/redacted/host-path-00039065",
+      "exec_prefix": "/redacted/host-path-00039063",
+      "prefix": "/redacted/host-path-00039063"
     }
   },
   "native_process": {
@@ -41,7 +41,7 @@
     "module_origins": 73,
     "new_snapshot": {
       "bytes": 7097177,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/runtime-snapshot.projected.v2.json",
+      "path": "/redacted/host-path-00039626",
       "sha256": "1085538a9d5901bf8e724347c97166669d8dd1ac5815c3e8825cfaa1ba3dd11a"
     },
     "old_runtime_origins_in_probe": false,
@@ -60,7 +60,7 @@
         "archive_member": "validation/private-runtime02-projection/runtime-snapshot.projected.v2.json",
         "bytes": 7097177,
         "included": false,
-        "original_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/runtime-snapshot.projected.v2.json",
+        "original_path": "/redacted/host-path-00039626",
         "retained_on_original_host": true,
         "sha256": "1085538a9d5901bf8e724347c97166669d8dd1ac5815c3e8825cfaa1ba3dd11a"
       },
@@ -68,7 +68,7 @@
         "archive_member": "validation/private-runtime02-projection/expected-projection.json",
         "bytes": 7097177,
         "included": false,
-        "original_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/expected-projection.json",
+        "original_path": "/redacted/host-path-00039617",
         "retained_on_original_host": true,
         "sha256": "1085538a9d5901bf8e724347c97166669d8dd1ac5815c3e8825cfaa1ba3dd11a"
       },
@@ -76,7 +76,7 @@
         "archive_member": "validation/private-runtime02-projection/expected-byte-map.json",
         "bytes": 9222443,
         "included": false,
-        "original_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/expected-byte-map.json",
+        "original_path": "/redacted/host-path-00039616",
         "retained_on_original_host": true,
         "sha256": "d95d018f2a65b30a44b30f3120757dc8c1865efc6169a02bd571e7009252bba0"
       },
@@ -84,7 +84,7 @@
         "archive_member": "validation/private-runtime02-projection/original-members-before.json",
         "bytes": 5724871,
         "included": false,
-        "original_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/original-members-before.json",
+        "original_path": "/redacted/host-path-00039619",
         "retained_on_original_host": true,
         "sha256": "5be81639ab3308928e4846572350b6575416be6d235e18a9bce21328c6460c8c"
       },
@@ -92,7 +92,7 @@
         "archive_member": "validation/private-runtime02-projection/original-members-after.json",
         "bytes": 5724871,
         "included": false,
-        "original_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/original-members-after.json",
+        "original_path": "/redacted/host-path-00039618",
         "retained_on_original_host": true,
         "sha256": "5be81639ab3308928e4846572350b6575416be6d235e18a9bce21328c6460c8c"
       },
@@ -100,7 +100,7 @@
         "archive_member": "validation/private-runtime02-projection/projected-members-before-probe.json",
         "bytes": 5403955,
         "included": false,
-        "original_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/projected-members-before-probe.json",
+        "original_path": "/redacted/host-path-00039625",
         "retained_on_original_host": true,
         "sha256": "842f0653dda8d4f98578cc2f4eab1d92b915825b00ff452e1659d81fff86711c"
       },
@@ -108,7 +108,7 @@
         "archive_member": "validation/private-runtime02-projection/projected-members-after-probe.json",
         "bytes": 5403955,
         "included": false,
-        "original_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/projected-members-after-probe.json",
+        "original_path": "/redacted/host-path-00039624",
         "retained_on_original_host": true,
         "sha256": "842f0653dda8d4f98578cc2f4eab1d92b915825b00ff452e1659d81fff86711c"
       }
@@ -124,7 +124,7 @@
       "archive_member": "validation/private-runtime02-projection/summary.json",
       "bytes": 8338,
       "included": true,
-      "original_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/summary.json",
+      "original_path": "/redacted/host-path-00039627",
       "retained_on_original_host": true,
       "sha256": "678b1bd68e857c4811bbf951330c7f6a00b1a5e337b8791eec04edb3780fed53"
     },
@@ -132,7 +132,7 @@
       "archive_member": "validation/private-runtime02-projection/private-python-probe.json",
       "bytes": 28197,
       "included": true,
-      "original_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/private-python-probe.json",
+      "original_path": "/redacted/host-path-00039620",
       "retained_on_original_host": true,
       "sha256": "2f39466078a44753c590cf58958dfba55a78eda92add55b9e27736524ed7479a"
     },
@@ -140,7 +140,7 @@
       "archive_member": "validation/private-runtime02-projection/private-python-probe.maps",
       "bytes": 6031,
       "included": true,
-      "original_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/private-python-probe.maps",
+      "original_path": "/redacted/host-path-00039621",
       "retained_on_original_host": true,
       "sha256": "6ee5d27fcfdf9ec0ebe61445e0655cdb9b59d2ee6221ba18c26e66e9fc0f5ac2"
     },
@@ -148,7 +148,7 @@
       "archive_member": "validation/private-runtime02-projection/private-python-probe.stdout",
       "bytes": 242,
       "included": true,
-      "original_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/private-python-probe.stdout",
+      "original_path": "/redacted/host-path-00039623",
       "retained_on_original_host": true,
       "sha256": "2687f5be4c2b26f29bf7dffab4f6b16ba74b664416ce91a76d754113b06b806f"
     },
@@ -156,7 +156,7 @@
       "archive_member": "validation/private-runtime02-projection/private-python-probe.stderr",
       "bytes": 0,
       "included": true,
-      "original_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/private-python-probe.stderr",
+      "original_path": "/redacted/host-path-00039622",
       "retained_on_original_host": true,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
@@ -164,7 +164,7 @@
       "archive_member": "validation/private-runtime02-projection/unchanged-payload-members.json",
       "bytes": 8300,
       "included": true,
-      "original_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/unchanged-payload-members.json",
+      "original_path": "/redacted/host-path-00039628",
       "retained_on_original_host": true,
       "sha256": "020f1d5f62988896e179c3ab50f83a5ed942110e235ac8280c6bb7a0d258101a"
     }
