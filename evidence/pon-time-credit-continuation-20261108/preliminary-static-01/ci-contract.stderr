@@ -114,15 +114,15 @@ test_v3_lane_is_additive_and_keeps_all_four_exact_source_cells (__main__.W1Reuse
 ERROR: test_current_execution_contract (__main__.CiContractTests.test_current_execution_contract)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/work/chain-time-credit-20261108-qf01/scripts/ci/test_ci_contract.py", line 701, in test_current_execution_contract
+  File "/redacted/host-path-00023369", line 701, in test_current_execution_contract
     self.assertEqual(validate(self.root)['merge_lanes'], 5)
                      ^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/work/chain-time-credit-20261108-qf01/scripts/ci/check_ci_contract.py", line 719, in validate
+  File "/redacted/host-path-00023368", line 719, in validate
     inline_source_pins = check_inline_source_pins(root)
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/work/chain-time-credit-20261108-qf01/scripts/ci/check_ci_contract.py", line 702, in check_inline_source_pins
+  File "/redacted/host-path-00023368", line 702, in check_inline_source_pins
     require(actual == expected, f'inline source pin differs: {context}: {path}: '
-  File "/home/qian-qi/work/chain-time-credit-20261108-qf01/scripts/ci/check_ci_contract.py", line 534, in require
+  File "/redacted/host-path-00023368", line 534, in require
     raise ValueError('CI contract: ' + message)
 ValueError: CI contract: inline source pin differs: .github/workflows/pon-recent-batch-acceptance.yml:78: trillionnium/crates/trnm-pon-node/src/store.rs: expected f41b5d8d39fa5a4bcc8e89c6066365ecee227d51, observed 29822797bf5e6d7cde68a6dcf4904bbbc7982e15
 
@@ -130,12 +130,12 @@ ValueError: CI contract: inline source pin differs: .github/workflows/pon-recent
 ERROR: test_actual_workflow_guards_bind_current_bytes (__main__.InlineSourcePinTests.test_actual_workflow_guards_bind_current_bytes)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/work/chain-time-credit-20261108-qf01/scripts/ci/test_ci_contract.py", line 65, in test_actual_workflow_guards_bind_current_bytes
+  File "/redacted/host-path-00023369", line 65, in test_actual_workflow_guards_bind_current_bytes
     self.assertGreater(check_inline_source_pins(ROOT), 0)
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/work/chain-time-credit-20261108-qf01/scripts/ci/check_ci_contract.py", line 702, in check_inline_source_pins
+  File "/redacted/host-path-00023368", line 702, in check_inline_source_pins
     require(actual == expected, f'inline source pin differs: {context}: {path}: '
-  File "/home/qian-qi/work/chain-time-credit-20261108-qf01/scripts/ci/check_ci_contract.py", line 534, in require
+  File "/redacted/host-path-00023368", line 534, in require
     raise ValueError('CI contract: ' + message)
 ValueError: CI contract: inline source pin differs: .github/workflows/pon-recent-batch-acceptance.yml:78: trillionnium/crates/trnm-pon-node/src/store.rs: expected f41b5d8d39fa5a4bcc8e89c6066365ecee227d51, observed 29822797bf5e6d7cde68a6dcf4904bbbc7982e15
 
@@ -143,15 +143,15 @@ ValueError: CI contract: inline source pin differs: .github/workflows/pon-recent
 ERROR: test_v3_lane_is_additive_and_keeps_all_four_exact_source_cells (__main__.W1ReuseV3LaneTests.test_v3_lane_is_additive_and_keeps_all_four_exact_source_cells)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/work/chain-time-credit-20261108-qf01/scripts/ci/test_ci_contract.py", line 579, in test_v3_lane_is_additive_and_keeps_all_four_exact_source_cells
+  File "/redacted/host-path-00023369", line 579, in test_v3_lane_is_additive_and_keeps_all_four_exact_source_cells
     report = validate(ROOT)
              ^^^^^^^^^^^^^^
-  File "/home/qian-qi/work/chain-time-credit-20261108-qf01/scripts/ci/check_ci_contract.py", line 719, in validate
+  File "/redacted/host-path-00023368", line 719, in validate
     inline_source_pins = check_inline_source_pins(root)
                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/work/chain-time-credit-20261108-qf01/scripts/ci/check_ci_contract.py", line 702, in check_inline_source_pins
+  File "/redacted/host-path-00023368", line 702, in check_inline_source_pins
     require(actual == expected, f'inline source pin differs: {context}: {path}: '
-  File "/home/qian-qi/work/chain-time-credit-20261108-qf01/scripts/ci/check_ci_contract.py", line 534, in require
+  File "/redacted/host-path-00023368", line 534, in require
     raise ValueError('CI contract: ' + message)
 ValueError: CI contract: inline source pin differs: .github/workflows/pon-recent-batch-acceptance.yml:78: trillionnium/crates/trnm-pon-node/src/store.rs: expected f41b5d8d39fa5a4bcc8e89c6066365ecee227d51, observed 29822797bf5e6d7cde68a6dcf4904bbbc7982e15
 
