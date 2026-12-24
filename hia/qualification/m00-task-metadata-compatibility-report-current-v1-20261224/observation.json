@@ -1,0 +1,75 @@
+{
+  "actual": {
+    "capture_sha256": "903c011491ed1ae52666342cbee59cde2d766c3f2f41fa11715e30674b6c5c67",
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "coverage": "243 cartesian note/task/metering/inline/fallback typed states, 48 model/provenance/input states, 27 settlement root/span placement combinations, 8 original Unicode/empty/whitespace boundary observations; original report/profile/findings/headline checked; no raw historical evidence",
+    "direct": {
+      "artifact_sha256": "02f0f482a85d0f3f67756b88d2b7129e0de3247480482c7afcacf96349a7af8e",
+      "capacity_refusals": 327,
+      "exact_positive": 652,
+      "malformed_refusals": 48
+    },
+    "distinct_typed_frames": 311,
+    "native_observations": 2054,
+    "original_binary_sha256": "867fe9ae26eeeeb414513867159eb5b3f52d3ee90435f9746be72f6ccfb5d59c",
+    "original_reference_test_passed": 1,
+    "reference_rows": 326,
+    "result": "PASS",
+    "retained_original_tests_passed": 6,
+    "rust_toolchain": "1.95.0",
+    "selfhost": {
+      "artifact_sha256": "dc2c0b71a02731df3268ea98e9f4e16b5e2f9a47856112531e1f4b7f62847115",
+      "capacity_refusals": 327,
+      "exact_positive": 652,
+      "malformed_refusals": 48
+    },
+    "serde_json": "1.0.157",
+    "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548"
+  },
+  "candidate_source_pins": {
+    "hia/src/types/task_metadata_compatibility_report_v1.hepta": "4f5510cb0d0f34db8319b573d9c1c48f62ee6f0f2e054f3ca2ca39a4a5e01e10",
+    "hia/tests/rust_task_metadata_compatibility_report_v1_reference.rs": "c455e1b4e12a8a34112e73e0b8728b7f6185ffa62ebb84c0c1797b21bc72af3f",
+    "hia/tests/test_task_metadata_compatibility_report_v1.py": "055f5771c6cbf1c949fe39e9410a8fb56bbce1e6fcc79286a767a8452f2bc60a"
+  },
+  "contract": {
+    "input": "37-byte TMCRPT01 per-atom state and group presence frame; state 0 absent,1 canonical,2 noncanonical; group markers 0/1 with required/optional consistency; original typed Rust atom predicate handles Unicode trim and empty/noncanonical string, not native string parser",
+    "output": "12 bytes: legacy shape, core canonicality, metering completeness, settlement completeness, runtime compatibility, governance-upgrade diagnostic, settlement source 0 absent/1 legacy fallback/2 inline, finding count then stable sequence of codes 1 legacy note only/2 noncanonical core/3 incomplete metering/4 incomplete settlement; zero-filled unused finding positions",
+    "refusals": "100 malformed frame/state/presence/required shape, 102 insufficient output; read-only input, scratch and output unchanged on refusal; exact output tail untouched",
+    "relation": "native computes legacy note-only payload independent of fallback, nine core optional atom checks independent of metering, required metering atoms, inline-over-fallback settlement precedence with optional root/span exact alternative, runtime/upgrade and ordered findings",
+    "scope": "original public typed diagnostic report only; no governance authority, validation of raw strings, mutation or runtime admission"
+  },
+  "public_data": "synthetic typed values, aggregate statuses and identities only",
+  "reference_commit": "1b25848bf5db26fa990039872fc076c0617745c1",
+  "reference_source_files_verified": 2263,
+  "reference_source_pins": {
+    "hia/components.json": {
+      "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/toolchain.lock.json": {
+      "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "trillionnium/Cargo.lock": {
+      "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/crates/trnm-types/src/lib.rs": {
+      "git_blob": "4cab95896e3851222a81f02afab2c8bfbbfe0ddd",
+      "sha256": "02a267a189cec97bf421c2841368281d0491a246fccfb4df2c083c4edb7e7cc6"
+    }
+  },
+  "reference_tree": "cc15fbbbc9b38b5fe6868cbe42338299b97f486b",
+  "remaining": {
+    "default_selected": false,
+    "global_components_changed": false,
+    "governance_authority": false,
+    "native_selected": false,
+    "node_integration_complete": false,
+    "ordinary_public_method": "TaskMetadata::compatibility_report_with_settlement_snapshot and internal public profile/findings/upgrade accessors in trnm-types; no external ordinary workspace Rust caller found in exact snapshot",
+    "production_activation": false,
+    "retirement_accepted": false
+  },
+  "schema": "trnm.hia.task-metadata-compatibility-report-current-v1",
+  "source_patch_sha256": "a905484208110beb8edeb4f4c396b80ce855503b5a7e60f964154ba61616d403"
+}
