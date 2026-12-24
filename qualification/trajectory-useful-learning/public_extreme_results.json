@@ -1,0 +1,294 @@
+{
+  "admission": false,
+  "audit": {
+    "all_checked_aggregates_equal": true,
+    "source": "8c21a366faf8b2f42ab8aaeab380ea0375ca8594b576883b03d59dd8a3e20dc2"
+  },
+  "consensus": false,
+  "credit": false,
+  "full_limits": [
+    {
+      "airline": 16773970,
+      "gap_ppm": -12360.704006,
+      "retail": 3246,
+      "tie": 0
+    },
+    {
+      "airline": 16777216,
+      "gap_ppm": 17097.651212,
+      "retail": 0,
+      "tie": 0
+    }
+  ],
+  "historical_exclusions": 423,
+  "host": {
+    "blas": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.30"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.30"
+      }
+    ],
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "inventory": {
+    "authorized_simulation_slots": 109,
+    "duplicate_slots_added": 0,
+    "incomplete_blocked": true,
+    "reassignment_blocked": true,
+    "withdrawn_blocked": true
+  },
+  "new_independent_groups": 0,
+  "plan": "8292338faab68c6baa7b2b487b7800831a375cc1",
+  "previous_decision": "Aborted",
+  "production": false,
+  "real_beneficiary": null,
+  "reward": false,
+  "schema": "public-extreme-v1",
+  "screen_result": {
+    "candidate": {
+      "exact_zeros": 12,
+      "hit_fraction": "0",
+      "maximum_positive_gap_ppm": 0.0,
+      "mean_absolute_retail_ppm": 0.0,
+      "mean_width_ppm": 0.0,
+      "negative": 0,
+      "positive": 0,
+      "rare_coalitions": 0,
+      "strict_pairs": 0,
+      "strict_signs": 0,
+      "unit_hit_probability": 0.0
+    },
+    "reference": {
+      "exact_zeros": 0,
+      "hit_fraction": "1950220410157/712412277857280",
+      "maximum_positive_gap_ppm": 12360.704006,
+      "mean_absolute_retail_ppm": 0.289612,
+      "mean_width_ppm": 0.0,
+      "negative": 3,
+      "positive": 9,
+      "rare_coalitions": 3246,
+      "strict_pairs": 66,
+      "strict_signs": 12,
+      "unit_hit_probability": 0.0027374884891409666
+    }
+  },
+  "sources": {
+    "public_budget_exact.py": "1499fddffaf2dcb8309e356579386e4fd987a2fdf1391d5734553871ed2c973d",
+    "public_budget_full.py": "e0d5382402fea46bb2f36fcfe8248c1603abbf346778d85ab9908e3b3afc6952",
+    "public_budget_native.py": "87d11856ee281ff5b77911b6893b6a6a35932eccdc300d4385c964a0d22ff2b4",
+    "public_budget_tail.py": "5514475dcd2bc50cd4eccc4ae212cbe21164ce05b4d42243b399f23cd6d2a0b0",
+    "public_conditional.py": "61df835a0a68f38488720af1e07523b3cc0abe465d7da75c56a670946da18dab",
+    "public_extreme.py": "3571863285225c2fae1ea157cbbe05b553c8e9d25d7d31956d30b3adfb0977cc",
+    "public_extreme_native.py": "9ae4f4fc6c998ebe77663d7727210bd3ea6b886d915848f0ea6503545fac6170",
+    "public_extreme_protocol.md": "803b41da31c82bfca3ecccab69296c38070a46f4b2c10ff07c28dacfd0954d20",
+    "public_extreme_run.py": "6e323121d0f9c748f4ef751fa161d9afe6253c385b6fe66761a298c8233d8cf5",
+    "public_extreme_score.rs": "2b207e3f1bb48b910200ecc201bda1abae8392cc453ee6b6a2e4e8625c680c08"
+  },
+  "work": {
+    "binary": {
+      "head_contract_merge": "1f5098568cffbb3c0de96063686229b9d1fd921517a3d015c1584b7f943e84fe",
+      "replay": "08938b55fdc4cd150ac7282fdc2bee10c6bd20c74a0484af0afcdd3072855b35",
+      "shadow": "2bdccd922653c519766e88045d6cdc2997d9f3a583bd86aaaa0796a50f68787a"
+    },
+    "compile": {
+      "analyst_ns": 6768558,
+      "children_us": 511120,
+      "cpu_ns": 517888558,
+      "executable": "ab150ce7d6d89cb8a063597deb799ab3ce4807aa974c0e6ac6e1dfa19bc1b681",
+      "toolchain": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "wall_ns": 558174317
+    },
+    "full": {
+      "analyst_ns": 2175662569,
+      "batches": 172,
+      "children_us": 5554005,
+      "coordinates": 174186496,
+      "coverage": {
+        "candidate": {
+          "airline": {
+            "full_masks": 4096,
+            "max_features": 433,
+            "min_features": 433,
+            "rows": 1773568,
+            "unique_inputs": 433,
+            "untouched": 0
+          },
+          "retail": {
+            "full_masks": 4096,
+            "max_features": 923,
+            "min_features": 923,
+            "rows": 3780608,
+            "unique_inputs": 923,
+            "untouched": 0
+          }
+        },
+        "reference": {
+          "airline": {
+            "full_masks": 4096,
+            "max_features": 433,
+            "min_features": 433,
+            "rows": 1773568,
+            "unique_inputs": 433,
+            "untouched": 0
+          },
+          "retail": {
+            "full_masks": 4096,
+            "max_features": 923,
+            "min_features": 923,
+            "rows": 3780608,
+            "unique_inputs": 923,
+            "untouched": 0
+          }
+        }
+      },
+      "cpu_ns": 7729667569,
+      "pipe_bytes": 111570734,
+      "scored": 11108352,
+      "stdin_bytes": 100462378,
+      "stdout_bytes": 11108356,
+      "wall_ns": 7463381053
+    },
+    "full_ordinal_check": {
+      "analyst_ns": 204302926,
+      "children_us": 0,
+      "cpu_ns": 204302926,
+      "wall_ns": 204537838
+    },
+    "histograms": {
+      "analyst_ns": 27558787,
+      "children_us": 0,
+      "conflict_bins": [
+        43,
+        121
+      ],
+      "cpu_ns": 27558787,
+      "steps": 2530,
+      "wall_ns": 27565916
+    },
+    "legacy_spots": {
+      "analyst_ns": 2651204186,
+      "checked_values": 28,
+      "children_us": 573782,
+      "cpu_ns": 3224986186,
+      "direct_heads": 42,
+      "expanded_winners": 35420,
+      "legacy_rows": 18984,
+      "pipe_bytes": 6260817,
+      "replay_calls": 42,
+      "replay_rows": 18984,
+      "stat_calls": 0,
+      "stat_rows": 0,
+      "stdin_bytes": 4076392,
+      "stdout_bytes": 2184425,
+      "wall_ns": 3165169492
+    },
+    "original_consumer_and_inventory": {
+      "analyst_ns": 491454871,
+      "calls": 6,
+      "children_us": 32511,
+      "cpu_ns": 523965871,
+      "logits": 119493,
+      "pipe_bytes": 979542,
+      "rows": 7590,
+      "wall_ns": 521569630
+    },
+    "prepare": {
+      "analyst_ns": 3203664392,
+      "children_us": 773636,
+      "cpu_ns": 3977300392,
+      "pipe_bytes": 10152876,
+      "replay_calls": 8,
+      "replay_rows": 10120,
+      "stat_calls": 8,
+      "stat_rows": 18733,
+      "stdin_bytes": 8526319,
+      "stdout_bytes": 1626557,
+      "wall_ns": 3933539382
+    },
+    "screen": {
+      "analyst_ns": 1567944217,
+      "batches": 166,
+      "children_us": 3636557,
+      "coordinates": 160294944,
+      "coverage": {
+        "candidate": {
+          "airline": {
+            "full_masks": 4096,
+            "max_features": 433,
+            "min_features": 433,
+            "rows": 1773568,
+            "unique_inputs": 433,
+            "untouched": 0
+          },
+          "retail": {
+            "full_masks": 0,
+            "max_features": 832,
+            "min_features": 672,
+            "rows": 3028032,
+            "unique_inputs": 923,
+            "untouched": 0
+          }
+        },
+        "reference": {
+          "airline": {
+            "full_masks": 4096,
+            "max_features": 433,
+            "min_features": 433,
+            "rows": 1773568,
+            "unique_inputs": 433,
+            "untouched": 0
+          },
+          "retail": {
+            "full_masks": 646,
+            "max_features": 923,
+            "min_features": 832,
+            "rows": 3664962,
+            "unique_inputs": 923,
+            "untouched": 0
+          }
+        }
+      },
+      "cpu_ns": 5204501217,
+      "pipe_bytes": 110589226,
+      "scored": 10240130,
+      "stdin_bytes": 100349092,
+      "stdout_bytes": 10240134,
+      "wall_ns": 5130537145
+    },
+    "screen_support_and_shares": {
+      "analyst_ns": 683485138,
+      "children_us": 0,
+      "cpu_ns": 683485138,
+      "wall_ns": 683957662
+    },
+    "shards": {
+      "analyst_ns": 1576484557,
+      "children_us": 676172,
+      "cpu_ns": 2252656557,
+      "pipe_bytes": 4498828,
+      "replay_calls": 0,
+      "replay_rows": 0,
+      "stat_calls": 52,
+      "stat_rows": 7725,
+      "stdin_bytes": 2733976,
+      "stdout_bytes": 1764852,
+      "wall_ns": 2143445410
+    },
+    "shared_fit": {
+      "analyst_ns": 5105015142,
+      "children_us": 0,
+      "coefficient_bytes": 99041280,
+      "cpu_ns": 5105015142,
+      "heads": 24576,
+      "regional_masks": 8192,
+      "wall_ns": 5137370541
+    }
+  }
+}

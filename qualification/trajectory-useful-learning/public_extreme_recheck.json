@@ -1,0 +1,72 @@
+{
+  "equal_except_times": true,
+  "recheck_work": {
+    "compile": {
+      "analyst_ns": 7351906,
+      "children_us": 557808,
+      "cpu_ns": 565159906,
+      "wall_ns": 534360073
+    },
+    "full": {
+      "analyst_ns": 1274385799,
+      "children_us": 3402661,
+      "cpu_ns": 4677046799,
+      "wall_ns": 4561364542
+    },
+    "full_ordinal_check": {
+      "analyst_ns": 169731197,
+      "children_us": 0,
+      "cpu_ns": 169731197,
+      "wall_ns": 169738521
+    },
+    "histograms": {
+      "analyst_ns": 20182324,
+      "children_us": 0,
+      "cpu_ns": 20182324,
+      "wall_ns": 20188456
+    },
+    "legacy_spots": {
+      "analyst_ns": 1148344220,
+      "children_us": 280135,
+      "cpu_ns": 1428479220,
+      "wall_ns": 1408240145
+    },
+    "original_consumer_and_inventory": {
+      "analyst_ns": 385286400,
+      "children_us": 19722,
+      "cpu_ns": 405008400,
+      "wall_ns": 402495975
+    },
+    "prepare": {
+      "analyst_ns": 3162102532,
+      "children_us": 606653,
+      "cpu_ns": 3768755532,
+      "wall_ns": 3707741589
+    },
+    "screen": {
+      "analyst_ns": 1399753779,
+      "children_us": 2776279,
+      "cpu_ns": 4176032779,
+      "wall_ns": 4037331531
+    },
+    "screen_support_and_shares": {
+      "analyst_ns": 332946520,
+      "children_us": 0,
+      "cpu_ns": 332946520,
+      "wall_ns": 332982930
+    },
+    "shards": {
+      "analyst_ns": 552006950,
+      "children_us": 363899,
+      "cpu_ns": 915905950,
+      "wall_ns": 879537018
+    },
+    "shared_fit": {
+      "analyst_ns": 4665433810,
+      "children_us": 0,
+      "cpu_ns": 4665433810,
+      "wall_ns": 4665791059
+    }
+  },
+  "source": "469123be3dc73dd2085faebd4f462c9bb9b90551f2df1aac8387ca159fda98c4"
+}
