@@ -1,0 +1,96 @@
+{
+  "authority": {
+    "explicit_development_diagnostic_only": true,
+    "new_state_actions": false,
+    "original_guarded_read_and_mandatory_owner_set_preserved": true,
+    "original_state_actions_unchanged": true,
+    "owner_or_admission_authority_changed": false,
+    "payment_or_settlement_authority_changed": false,
+    "production_activation": false,
+    "production_cli_default_changed": false,
+    "source_database_opened_by_new_callback": false,
+    "whole_chain_native": false
+  },
+  "execution": {
+    "architecture": "x86_64",
+    "candidate_backend_in_this_fixture": "typed test callback returning exact original report projection bytes; separate prior native Direct/Selfhost qualification retained",
+    "cargo_locked": true,
+    "cargo_offline": true,
+    "compile_seconds": 203,
+    "complete_original_status_byte_comparisons": 2,
+    "exit_code": 0,
+    "explicit_refusal_controls": 10,
+    "failed": 0,
+    "filtered": 6,
+    "fixture_tests_passed": 1,
+    "ignored": 0,
+    "native_artifact_executed_in_this_fixture": false,
+    "native_input_frame": "GMCRPT01",
+    "original_cli_elf": {
+      "bytes": 284547416,
+      "sha256": "2fbe1a2c820a5ab213eb76a1199c5da7390ab03346754faaee7d77cd0068d27f"
+    },
+    "original_existing_fixture": "native_growth_v2_cli_signed_packet_remote_admission_and_cold_current_snapshot",
+    "original_fixture_report_categories": [
+      "reward-only",
+      "mixed-escrow-and-reward"
+    ],
+    "refusal_classes": [
+      "candidate numeric difference",
+      "candidate flag difference",
+      "explicit callback refusal",
+      "absent original report",
+      "different original snapshot"
+    ],
+    "rust_toolchain": "1.95.0-x86_64-unknown-linux-gnu",
+    "test_elf": {
+      "bytes": 269574392,
+      "sha256": "d4698a7506e028070513c53a07d304620d441c34c2b60acd9bffdcc8d73bdd1e"
+    },
+    "test_seconds": 2.03,
+    "test_target": "native_growth_cli",
+    "typed_candidate_output_bytes": 93
+  },
+  "schema": "trnm.growth-mandatory-capacity-development-status-current-v1",
+  "source_binding": {
+    "exact_source_checked_before_and_after": true,
+    "exact_source_roster_sha256": "43ed1b4e70d901f82608143aab9b3338505aecebd7cca996d00c88a75367822d",
+    "original_cli_source_unchanged": true,
+    "parent": "1586a820728ddeacc5af3e741130c4a64e7a9593",
+    "physical_build_source_path_count": 2302,
+    "prior_qualified_native_leaf": {
+      "hia/src/consensus/growth_mandatory_capacity_report_v1.hepta": "58b0d47d859e3f463698519f31aad2b101a0e237",
+      "hia/tests/rust_growth_mandatory_capacity_report_v1_reference.rs": "8aace6e88e7ae40eeda65f6f854ed535de498261",
+      "hia/tests/test_growth_mandatory_capacity_report_v1.py": "522014470fc84b89a8cdecd0c1a9b4f643a50ec6"
+    },
+    "source_patch_sha256": "967cbde6204df985138801b1845b95aee73add1b041c659a3c0b9889303a96aa",
+    "source_paths": {
+      "trillionnium/Cargo.lock": {
+        "bytes": 42774,
+        "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      },
+      "trillionnium/crates/trnm-pon-node/src/growth_cli.rs": {
+        "bytes": 21977,
+        "git_blob": "540e1fce02b2b88eb862a6ae2f0e14d947c94221",
+        "sha256": "d443217428ab6fc0d07c2f170a41f912eedd3ddff1cc1320eea01fb4872a1023"
+      },
+      "trillionnium/crates/trnm-pon-node/src/store/growth.rs": {
+        "bytes": 35000,
+        "git_blob": "b92c4cbe00a3a6e753ed79fcd798ab420169544b",
+        "sha256": "17558d1c26846d0b5b37f6a5b7222f76fb87a006e573c67828933f2df99299c7"
+      },
+      "trillionnium/crates/trnm-pon-node/src/store/growth/capacity_report.rs": {
+        "bytes": 6714,
+        "git_blob": "e3f204b6a139c4c6a6c181a0a0284d53036b7a40",
+        "sha256": "ec84bbb8e6c2944d5339503f073d6b770f67e57ae4014e36a44641eb7aa83bbb"
+      },
+      "trillionnium/crates/trnm-pon-node/tests/native_growth_cli.rs": {
+        "bytes": 31776,
+        "git_blob": "89e5aba7b1a4f155915871a658e5ecdd71619c37",
+        "sha256": "3cbfc0db611f7dfd257c67731559b4133bf333801814c5fb9bd7687e91e36731"
+      }
+    }
+  },
+  "status": "CURRENT_NARROW_ORIGINAL_GROWTH_STATUS_CALLBACK_PARITY_PASS_NO_NATIVE_ACTIVATION"
+}
