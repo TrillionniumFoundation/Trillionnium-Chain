@@ -1,0 +1,111 @@
+{
+  "authority": {
+    "default_cli_changed": false,
+    "explicit_immutable_read_only_diagnostic": true,
+    "native_selected_in_node": false,
+    "ordinary_node_guard_unchanged": true,
+    "owner_or_payment_or_admission_authority_changed": false,
+    "production_activation": false,
+    "whole_chain_native": false
+  },
+  "original_libtest_compile_only_hold": {
+    "broad_missing_paths_hydrated": false,
+    "exit_code": 101,
+    "missing_literal_include_paths": 457,
+    "missing_roster_sha256": "e04104a89b48b02ceb71ff03ff05c10eebd8f1e6328a552bd598f72b0edb6205",
+    "source_reverted": true,
+    "stdout_bytes": 0,
+    "tests_executed": 0,
+    "total_literal_include_paths": 2220
+  },
+  "schema": "trnm.capacity-observation-development-serialization-scoped-equivalent-fixture.v1",
+  "scoped_equivalent_actual_fixture": {
+    "additional_state_operations": 0,
+    "architecture": "x86_64",
+    "candidate_backend": "typed test callback using original Value serialization, comparison only",
+    "cargo_locked": true,
+    "cargo_offline": true,
+    "compile_seconds": 100,
+    "complete_original_report_byte_comparisons": 1,
+    "elf_bytes": 267629304,
+    "elf_sha256": "ec1c86a869c1020f75e31ce4228b3068d661099e717e3c221188eb3c594e891e",
+    "exit_code": 0,
+    "explicit_refusal_controls": 3,
+    "failed": 0,
+    "filtered": 2,
+    "fresh_synthetic_development_initializations": 1,
+    "ignored": 0,
+    "original_capacity_observation_calls": 1,
+    "original_fixture_exact_initial_equivalent_stage_only": true,
+    "original_libtest_executed": false,
+    "original_report_bytes": 736,
+    "original_report_field_count": 18,
+    "original_report_sha256": "e7098bc13378538d90a2e25990c4e344f23db2f9c5c0e43040f950747d2bb818",
+    "passed": 1,
+    "refusal_classes": [
+      "different value bytes",
+      "noncanonical trailing whitespace",
+      "explicit callback error"
+    ],
+    "rust_toolchain": "1.95.0-x86_64-unknown-linux-gnu",
+    "selected_test": "capacity_observation_development_serialization_initial_equivalent_fixture",
+    "target": "continuity_cli",
+    "test_seconds": 0.12
+  },
+  "separate_native_same_report_hold": {
+    "current_actual_composition_sha256": "9e014f3df2ed513b6906b1665d82804f62db802cca9efa1d0a3e22a25d6b3b19",
+    "historical_evidence_not_rewritten": true,
+    "initial_sparse_adapter_refusal": true,
+    "native_same_report_comparisons": 0,
+    "pin_mismatch_refused_before_native_compile_or_execution": true,
+    "prior_exact_qualified_value_composition_sha256": "ad74cc3bf68bbbed127c696712040875eed9fe9b752504d829d7fc2fce1bb7ca",
+    "source_identity_changes": {
+      "hia/components.json": {
+        "current": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b",
+        "historical": "26c9988c5a26183fa5e363f7d638a0553a54438e81345c026ec43063113cbadd"
+      },
+      "hia/src/crypto/sha256_stream.hepta": {
+        "current": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+        "historical": "2fc24eecc10f7772f20bf8010b4dd9b79db3689b1b23cc9251bd0708fb15dff3"
+      }
+    },
+    "two_exact_public_adapters_hydrated_in_isolation": true
+  },
+  "source_binding": {
+    "ordinary_cli_source_unchanged": true,
+    "original_continuity_tests_restored": true,
+    "parent": "267a99d5958fe50fafc3c4c56b89c50ad65c06bd",
+    "paths": {
+      "trillionnium/Cargo.lock": {
+        "bytes": 42774,
+        "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      },
+      "trillionnium/crates/trnm-pon-node/src/continuity_tests.rs": {
+        "bytes": 54039,
+        "git_blob": "65d4756f93448dd0375d50d08cc387561fb3a032",
+        "sha256": "62950ef95f84397feb3772b826fc54dadc9f49f5365b33aadd1461e98607383e"
+      },
+      "trillionnium/crates/trnm-pon-node/src/main.rs": {
+        "bytes": 130563,
+        "git_blob": "d6bdf9157cb6b4da408d6e6e2166d05dd2b912f2",
+        "sha256": "7d0d131c9487f2e4eb6fe6edf9b0afa8cf69c2faad9e922bdc739aa4c51e37d3"
+      },
+      "trillionnium/crates/trnm-pon-node/src/store/capacity_observation.rs": {
+        "bytes": 11159,
+        "git_blob": "ffb43621de0590ff0f270d5bb1d98c665eff5cc1",
+        "sha256": "12eb08de94cd9884d94200a61319a3bcd0c033acd1f8e68f00ee21a9b45835e6"
+      },
+      "trillionnium/crates/trnm-pon-node/tests/continuity_cli.rs": {
+        "bytes": 7971,
+        "git_blob": "4b5fee6ff304c632837c319a0d74eaeac883057f",
+        "sha256": "f8b28a952b6d296426ff03e1a1ab0d1cbc4a950b37fc7e1bca78e541ccf47e41"
+      }
+    },
+    "physical_source_paths": 2302,
+    "physical_source_roster_sha256": "50536be1eadecbafdee1b4f476a7399405c628bfcfba2b44520732b3cd1c5e5e",
+    "source_checked_before_after": true,
+    "source_patch_sha256": "d0b1fc58c28af346d99ca76776b27ec50ee1b5d938eec81ac3191b909a930b55"
+  },
+  "status": "SCOPED_ORIGINAL_EQUIVALENT_RUST_CALLBACK_PASS_NATIVE_SAME_REPORT_HOLD"
+}
