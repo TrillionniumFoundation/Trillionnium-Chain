@@ -1,0 +1,20 @@
+{
+  "schema": "trnm.hia.direct-target-lock.v1",
+  "targets": {
+    "aarch64-unknown-linux-gnu": {
+      "repository": "https://github.com/TrillionniumFoundation/Hepta",
+      "revision": "62649f3b05e84ef1309837de52958ca6df8fb923",
+      "tree": "189b18b3532ac745743e4deed2d560ec10250f27",
+      "language_schema": "hepta.hia.program.v8",
+      "backend": "aarch64-direct",
+      "object_format": "ELF64",
+      "elf_machine": 183,
+      "profile": "hepta.hia.program.direct-linux-aarch64-borrowed-bytes-main-reference.v1",
+      "foreign_buffer_exports": [
+        "f0"
+      ],
+      "composition_helper_bytes": 14370,
+      "composition_helper_sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    }
+  }
+}

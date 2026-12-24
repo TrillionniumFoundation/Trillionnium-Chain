@@ -1,0 +1,14 @@
+test_actual_six_component_objects_match_native_inputs (__main__.DirectTargetTests.test_actual_six_component_objects_match_native_inputs) ... ok
+test_ambiguous_target_lock_is_rejected (__main__.DirectTargetTests.test_ambiguous_target_lock_is_rejected) ... ok
+test_borrowed_export_contract_is_explicit (__main__.DirectTargetTests.test_borrowed_export_contract_is_explicit) ... ok
+test_cli_preserves_the_actual_object_and_receipt (__main__.DirectTargetTests.test_cli_preserves_the_actual_object_and_receipt) ... ok
+test_emission_guard_blocks_real_process_launch_and_releases_context (__main__.DirectTargetTests.test_emission_guard_blocks_real_process_launch_and_releases_context) ... ok
+test_existing_or_symlinked_output_is_preserved (__main__.DirectTargetTests.test_existing_or_symlinked_output_is_preserved) ... ok
+test_source_outside_the_component_root_is_rejected (__main__.DirectTargetTests.test_source_outside_the_component_root_is_rejected) ... ok
+test_unlocked_targets_are_rejected_before_output (__main__.DirectTargetTests.test_unlocked_targets_are_rejected_before_output) ... ok
+test_wrong_real_git_revision_is_rejected (__main__.DirectTargetTests.test_wrong_real_git_revision_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.977s
+
+OK
