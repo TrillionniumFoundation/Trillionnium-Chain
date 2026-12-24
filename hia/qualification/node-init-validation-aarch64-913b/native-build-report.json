@@ -1,0 +1,3320 @@
+{
+  "archive": {
+    "identity": {
+      "bytes": 68692,
+      "sha256": "376bf5ffdc1971627fc9b29d6fb03cf57dda615d6d3b4d0198a18580eadb03c5"
+    },
+    "mode": 420,
+    "path": "/out/static/libtrnm_node_init_validation_aarch64_borrowed.a"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/objcopy",
+        "--globalize-symbol=__hia_aarch64_fn_0",
+        "/out/static/original/path/program.o",
+        "/out/static/path-promoted.o"
+      ],
+      "cwd": "/out/static",
+      "finished_monotonic_ns": 1045769098352,
+      "index": 0,
+      "returncode": 0,
+      "started_monotonic_ns": 1045767907393,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/000.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/000.stdout.raw"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/objcopy",
+        "--redefine-sym=__hia_aarch64_fn_0=trnm_node_init_path_core_aarch64_v1",
+        "--localize-symbol=f0",
+        "/out/static/path-promoted.o",
+        "/out/static/np_core.o"
+      ],
+      "cwd": "/out/static",
+      "finished_monotonic_ns": 1045771597102,
+      "index": 1,
+      "returncode": 0,
+      "started_monotonic_ns": 1045770692060,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/001.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/001.stdout.raw"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "-c",
+        "-Wa,--noexecstack",
+        "/Users/qianqi/chain-hia-913b-node-init-pure-aarch64-product-c-r1/candidate-r1/hia/platform/node_init_path_validation_v1/borrowed_aarch64.S",
+        "-o",
+        "/out/static/np_abi.o"
+      ],
+      "cwd": "/out/static",
+      "finished_monotonic_ns": 1045779108977,
+      "index": 2,
+      "returncode": 0,
+      "started_monotonic_ns": 1045775023810,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/002.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/002.stdout.raw"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/objcopy",
+        "--globalize-symbol=__hia_aarch64_fn_0",
+        "/out/static/original/guard/program.o",
+        "/out/static/guard-promoted.o"
+      ],
+      "cwd": "/out/static",
+      "finished_monotonic_ns": 1045786418310,
+      "index": 3,
+      "returncode": 0,
+      "started_monotonic_ns": 1045785486185,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/003.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/003.stdout.raw"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/objcopy",
+        "--redefine-sym=__hia_aarch64_fn_0=trnm_node_init_guard_core_aarch64_v1",
+        "--localize-symbol=f0",
+        "/out/static/guard-promoted.o",
+        "/out/static/ng_core.o"
+      ],
+      "cwd": "/out/static",
+      "finished_monotonic_ns": 1045789148643,
+      "index": 4,
+      "returncode": 0,
+      "started_monotonic_ns": 1045788290935,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/004.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/004.stdout.raw"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "-c",
+        "-Wa,--noexecstack",
+        "/Users/qianqi/chain-hia-913b-node-init-pure-aarch64-product-c-r1/candidate-r1/hia/platform/node_init_guard_validation_v1/borrowed_aarch64.S",
+        "-o",
+        "/out/static/ng_abi.o"
+      ],
+      "cwd": "/out/static",
+      "finished_monotonic_ns": 1045796806143,
+      "index": 5,
+      "returncode": 0,
+      "started_monotonic_ns": 1045792835518,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/005.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/005.stdout.raw"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/objcopy",
+        "--globalize-symbol=__hia_aarch64_fn_0",
+        "/out/static/original/marker/program.o",
+        "/out/static/marker-promoted.o"
+      ],
+      "cwd": "/out/static",
+      "finished_monotonic_ns": 1045804802102,
+      "index": 6,
+      "returncode": 0,
+      "started_monotonic_ns": 1045803697477,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/006.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/006.stdout.raw"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/objcopy",
+        "--redefine-sym=__hia_aarch64_fn_0=trnm_node_init_marker_core_aarch64_v1",
+        "--localize-symbol=f0",
+        "/out/static/marker-promoted.o",
+        "/out/static/nm_core.o"
+      ],
+      "cwd": "/out/static",
+      "finished_monotonic_ns": 1045807014852,
+      "index": 7,
+      "returncode": 0,
+      "started_monotonic_ns": 1045806201102,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/007.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/007.stdout.raw"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "-c",
+        "-Wa,--noexecstack",
+        "/Users/qianqi/chain-hia-913b-node-init-pure-aarch64-product-c-r1/candidate-r1/hia/platform/node_init_marker_validation_v1/borrowed_aarch64.S",
+        "-o",
+        "/out/static/nm_abi.o"
+      ],
+      "cwd": "/out/static",
+      "finished_monotonic_ns": 1045814625810,
+      "index": 8,
+      "returncode": 0,
+      "started_monotonic_ns": 1045810526143,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/008.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/008.stdout.raw"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/objcopy",
+        "--globalize-symbol=__hia_aarch64_fn_0",
+        "/out/static/original/schema/program.o",
+        "/out/static/schema-promoted.o"
+      ],
+      "cwd": "/out/static",
+      "finished_monotonic_ns": 1045822672227,
+      "index": 9,
+      "returncode": 0,
+      "started_monotonic_ns": 1045821588977,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/009.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/009.stdout.raw"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/objcopy",
+        "--redefine-sym=__hia_aarch64_fn_0=trnm_node_init_schema_core_aarch64_v1",
+        "--localize-symbol=f0",
+        "--localize-symbol=ns_min",
+        "--localize-symbol=ns_next",
+        "--localize-symbol=ns_offsets",
+        "/out/static/schema-promoted.o",
+        "/out/static/ns_core.o"
+      ],
+      "cwd": "/out/static",
+      "finished_monotonic_ns": 1045825157602,
+      "index": 10,
+      "returncode": 0,
+      "started_monotonic_ns": 1045824250227,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/010.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/010.stdout.raw"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "-c",
+        "-Wa,--noexecstack",
+        "/Users/qianqi/chain-hia-913b-node-init-pure-aarch64-product-c-r1/candidate-r1/hia/platform/node_init_schema_validation_v1/borrowed_aarch64.S",
+        "-o",
+        "/out/static/ns_abi.o"
+      ],
+      "cwd": "/out/static",
+      "finished_monotonic_ns": 1045832822560,
+      "index": 11,
+      "returncode": 0,
+      "started_monotonic_ns": 1045828887602,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/011.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/011.stdout.raw"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/ar",
+        "crsD",
+        "/out/static/libtrnm_node_init_validation_aarch64_borrowed.a",
+        "/out/static/np_core.o",
+        "/out/static/np_abi.o",
+        "/out/static/ng_core.o",
+        "/out/static/ng_abi.o",
+        "/out/static/nm_core.o",
+        "/out/static/nm_abi.o",
+        "/out/static/ns_core.o",
+        "/out/static/ns_abi.o"
+      ],
+      "cwd": "/out/static",
+      "finished_monotonic_ns": 1045838736810,
+      "index": 12,
+      "returncode": 0,
+      "started_monotonic_ns": 1045835685935,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/012.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/out/static/commands/012.stdout.raw"
+      },
+      "timed_out": false
+    }
+  ],
+  "complete_object_inverses": {
+    "guard": {
+      "identity": {
+        "bytes": 53976,
+        "sha256": "4df7639ab5ba5962441ee27f29528601c0309c1defe8f518f48b133b6df1d423"
+      },
+      "mode": 420,
+      "path": "/out/static/object-inverses/guard.json"
+    },
+    "marker": {
+      "identity": {
+        "bytes": 55322,
+        "sha256": "bd611841f52245a6ab14752b257e187e4d222cd642e392fecf2e99bddee8cbe9"
+      },
+      "mode": 420,
+      "path": "/out/static/object-inverses/marker.json"
+    },
+    "path": {
+      "identity": {
+        "bytes": 36788,
+        "sha256": "3c2d731dc45ce09a6af6e06b4112f1e00a6f2a9f9cdc690227840514122a9e00"
+      },
+      "mode": 420,
+      "path": "/out/static/object-inverses/path.json"
+    },
+    "schema": {
+      "identity": {
+        "bytes": 106810,
+        "sha256": "00f07a1cd58dd1cecc557986d7e23edfc94d1616ba937faf008ebf31f1409165"
+      },
+      "mode": 420,
+      "path": "/out/static/object-inverses/schema.json"
+    }
+  },
+  "component_tests_executed": false,
+  "core_adaptations": {
+    "guard": {
+      "identity": {
+        "bytes": 26968,
+        "sha256": "2c16e4f6f88112e5fcf7be8ae0b8be456ec7df9491c71fe5f38bdb93dfed042a"
+      },
+      "mode": 420,
+      "path": "/out/static/core-adaptations/guard.json"
+    },
+    "marker": {
+      "identity": {
+        "bytes": 18887,
+        "sha256": "801a5234efbb2dc6b65672d75f07445d16e21b55c6f310498ea48a9931f897b1"
+      },
+      "mode": 420,
+      "path": "/out/static/core-adaptations/marker.json"
+    },
+    "path": {
+      "identity": {
+        "bytes": 14888,
+        "sha256": "3bda8e6be26981aa8c29b8b3ad42e8038f317a30677f809e1f8baeee3d5f9112"
+      },
+      "mode": 420,
+      "path": "/out/static/core-adaptations/path.json"
+    },
+    "schema": {
+      "identity": {
+        "bytes": 69480,
+        "sha256": "879632931bced3ab945eb9ebe3bdfe7492a3bb9287aedd75168b37bfcd654e0b"
+      },
+      "mode": 420,
+      "path": "/out/static/core-adaptations/schema.json"
+    }
+  },
+  "emission": {
+    "identity": {
+      "bytes": 18325,
+      "sha256": "7f9058ccda88707937cc3a1faa83914d4c8e0dac5462b79d7885fda8168850a6"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-node-init-pure-aarch64-product-c-r1/source-emission-r2/result.json",
+    "physical_mode": 384
+  },
+  "metadata": {
+    "node_init_validation_aarch64_archive.hex": {
+      "identity": {
+        "bytes": 137385,
+        "sha256": "c10b29622621dee5fef820228049bbee55422d0d16729d4c5794d83ec0a47d03"
+      },
+      "mode": 420,
+      "path": "/out/static/node_init_validation_aarch64_archive.hex"
+    },
+    "node_init_validation_aarch64_binding.rs": {
+      "identity": {
+        "bytes": 6630,
+        "sha256": "79eb46e7a18bb9aefd697c0beb53a083427b694b9fb5dcfe74a865e43d0f17a2"
+      },
+      "mode": 420,
+      "path": "/out/static/node_init_validation_aarch64_binding.rs"
+    },
+    "node_init_validation_aarch64_manifest.json": {
+      "identity": {
+        "bytes": 271561,
+        "sha256": "d5abb8bd9dd91bdf93392fb6cec75c1b995db2954e6547824c38c55c76850cda"
+      },
+      "mode": 420,
+      "path": "/out/static/node_init_validation_aarch64_manifest.json"
+    }
+  },
+  "native_host": {
+    "machine": "aarch64",
+    "system": "Linux"
+  },
+  "objects": [
+    {
+      "anchor": "trnm_node_init_path_core_aarch64_v1",
+      "component": "path",
+      "defined": [
+        "trnm_node_init_path_core_aarch64_v1"
+      ],
+      "identity": {
+        "bytes": 9048,
+        "sha256": "4b4137eae8697bae66e952a56b117f0a60a05d7c698d8e17b3477ccb4c7b17c1"
+      },
+      "member": "np_core.o",
+      "relocations": [
+        {
+          "addend": 0,
+          "offset": 444,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_1",
+            "other": 2,
+            "size": 3468,
+            "type": 2,
+            "value": 1156
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 992,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_1",
+            "other": 2,
+            "size": 3468,
+            "type": 2,
+            "value": 1156
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1144,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1412,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_3",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 5012
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1740,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_3",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 5012
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 4212,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_2",
+            "other": 2,
+            "size": 388,
+            "type": 2,
+            "value": 4624
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 4360,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_2",
+            "other": 2,
+            "size": 388,
+            "type": 2,
+            "value": 4624
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 4508,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_2",
+            "other": 2,
+            "size": 388,
+            "type": 2,
+            "value": 4624
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 4612,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 4928,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_4",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 6112
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 5000,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 6100,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 7028,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 7660,
+          "symbol": {
+            "bind": 1,
+            "index": 1,
+            "name": "trnm_node_init_path_core_aarch64_v1",
+            "other": 2,
+            "size": 1156,
+            "type": 2,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        }
+      ],
+      "role": "core",
+      "text": {
+        "bytes": 7776,
+        "sha256": "d576f17617322c09a39dbceee4f59b9751bf98ec3fbd6a58606eac93bf68c012"
+      },
+      "undefined": [
+        "abort"
+      ]
+    },
+    {
+      "anchor": "trnm_node_init_path_validate_hia_v1",
+      "component": "path",
+      "defined": [
+        "trnm_node_init_path_validate_hia_v1"
+      ],
+      "identity": {
+        "bytes": 1296,
+        "sha256": "cfc82bf8734c943511da5c8a26b48a679d62f7626c5354af2304fda721d8c9b8"
+      },
+      "member": "np_abi.o",
+      "relocations": [
+        {
+          "addend": 0,
+          "offset": 236,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "trnm_node_init_path_core_aarch64_v1",
+            "other": 2,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        }
+      ],
+      "role": "borrowed",
+      "text": {
+        "bytes": 284,
+        "sha256": "5d8122eff00c7ce7bd42e887a6200f0b9e1575b26b56922fea9fa75a655b679d"
+      },
+      "undefined": [
+        "trnm_node_init_path_core_aarch64_v1"
+      ]
+    },
+    {
+      "anchor": "trnm_node_init_guard_core_aarch64_v1",
+      "component": "guard",
+      "defined": [
+        "trnm_node_init_guard_core_aarch64_v1"
+      ],
+      "identity": {
+        "bytes": 13344,
+        "sha256": "92574213045ce223a0c3a81ccdfce6479b67fe43419ab36da9f31f02e97e78fe"
+      },
+      "member": "ng_core.o",
+      "relocations": [
+        {
+          "addend": 0,
+          "offset": 384,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_1",
+            "other": 2,
+            "size": 2364,
+            "type": 2,
+            "value": 1108
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 828,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_3",
+            "other": 2,
+            "size": 2512,
+            "type": 2,
+            "value": 4396
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 944,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_6",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 9912
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1096,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1440,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1752,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1856,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1960,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 2064,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 2632,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_2",
+            "other": 2,
+            "size": 924,
+            "type": 2,
+            "value": 3472
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 2720,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_2",
+            "other": 2,
+            "size": 924,
+            "type": 2,
+            "value": 3472
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 3460,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 4384,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 5272,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 6040,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_4",
+            "other": 2,
+            "size": 1904,
+            "type": 2,
+            "value": 6908
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 6220,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 6324,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 6428,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 6532,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 6896,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 7072,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 7488,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 7592,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 8092,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 8196,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 8300,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 8404,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 8812
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 8800,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 9900,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 10828,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 11460,
+          "symbol": {
+            "bind": 1,
+            "index": 1,
+            "name": "trnm_node_init_guard_core_aarch64_v1",
+            "other": 2,
+            "size": 1108,
+            "type": 2,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        }
+      ],
+      "role": "core",
+      "text": {
+        "bytes": 11576,
+        "sha256": "51926724fcf4d36be5d18b190ba1a0dce14e04bb9dbc06e30614b332e4385ddf"
+      },
+      "undefined": [
+        "abort"
+      ]
+    },
+    {
+      "anchor": "trnm_node_init_guards_validate_hia_v1",
+      "component": "guard",
+      "defined": [
+        "trnm_node_init_guards_validate_hia_v1"
+      ],
+      "identity": {
+        "bytes": 1296,
+        "sha256": "96ca738b29d8b170c728355f8e01471ccee03da4a7b6c5cb0aa8450d7650151a"
+      },
+      "member": "ng_abi.o",
+      "relocations": [
+        {
+          "addend": 0,
+          "offset": 236,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "trnm_node_init_guard_core_aarch64_v1",
+            "other": 2,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        }
+      ],
+      "role": "borrowed",
+      "text": {
+        "bytes": 284,
+        "sha256": "5d8122eff00c7ce7bd42e887a6200f0b9e1575b26b56922fea9fa75a655b679d"
+      },
+      "undefined": [
+        "trnm_node_init_guard_core_aarch64_v1"
+      ]
+    },
+    {
+      "anchor": "trnm_node_init_marker_core_aarch64_v1",
+      "component": "marker",
+      "defined": [
+        "trnm_node_init_marker_core_aarch64_v1"
+      ],
+      "identity": {
+        "bytes": 13680,
+        "sha256": "22ce22b6eacf94b6f2a8f4e6933554f6b6e1ef4e0acb032816247b2a8e818262"
+      },
+      "member": "nm_core.o",
+      "relocations": [
+        {
+          "addend": 0,
+          "offset": 444,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_1",
+            "other": 2,
+            "size": 7792,
+            "type": 2,
+            "value": 1156
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 992,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_1",
+            "other": 2,
+            "size": 7792,
+            "type": 2,
+            "value": 1156
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1144,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1436,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_3",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 9500
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1684,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_3",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 9500
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1832,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_3",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 9500
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1936,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_3",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 9500
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 2040,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_3",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 9500
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 2144,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_3",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 9500
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 6604,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_2",
+            "other": 2,
+            "size": 552,
+            "type": 2,
+            "value": 8948
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 8492,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_2",
+            "other": 2,
+            "size": 552,
+            "type": 2,
+            "value": 8948
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 8668,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_2",
+            "other": 2,
+            "size": 552,
+            "type": 2,
+            "value": 8948
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 8832,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_2",
+            "other": 2,
+            "size": 552,
+            "type": 2,
+            "value": 8948
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 8936,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 9312,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_4",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 10600
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 9416,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_4",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 10600
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 9488,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 10588,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 11516,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 12148,
+          "symbol": {
+            "bind": 1,
+            "index": 1,
+            "name": "trnm_node_init_marker_core_aarch64_v1",
+            "other": 2,
+            "size": 1156,
+            "type": 2,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        }
+      ],
+      "role": "core",
+      "text": {
+        "bytes": 12264,
+        "sha256": "250328d1235e3a76ac279884f41c5ea61131b141c03d50f15585cf8faf0046bb"
+      },
+      "undefined": [
+        "abort"
+      ]
+    },
+    {
+      "anchor": "trnm_node_init_marker_validate_hia_v1",
+      "component": "marker",
+      "defined": [
+        "trnm_node_init_marker_validate_hia_v1"
+      ],
+      "identity": {
+        "bytes": 1296,
+        "sha256": "9c50708d7761351c370491bc115e7e4695de7e405f547720adb682e28d0dc9e2"
+      },
+      "member": "nm_abi.o",
+      "relocations": [
+        {
+          "addend": 0,
+          "offset": 236,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "trnm_node_init_marker_core_aarch64_v1",
+            "other": 2,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        }
+      ],
+      "role": "borrowed",
+      "text": {
+        "bytes": 284,
+        "sha256": "5d8122eff00c7ce7bd42e887a6200f0b9e1575b26b56922fea9fa75a655b679d"
+      },
+      "undefined": [
+        "trnm_node_init_marker_core_aarch64_v1"
+      ]
+    },
+    {
+      "anchor": "trnm_node_init_schema_core_aarch64_v1",
+      "component": "schema",
+      "defined": [
+        "trnm_node_init_schema_core_aarch64_v1"
+      ],
+      "identity": {
+        "bytes": 26552,
+        "sha256": "8384f552268b534433e589810965e6f5353c195b10d86deb99a2f6e33142149d"
+      },
+      "member": "ns_core.o",
+      "relocations": [
+        {
+          "addend": 0,
+          "offset": 384,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_1",
+            "other": 2,
+            "size": 5840,
+            "type": 2,
+            "value": 1024
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 860,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_8",
+            "other": 2,
+            "size": 5320,
+            "type": 2,
+            "value": 11208
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1012,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1208,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1312,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 1780,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 2280,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_2",
+            "other": 2,
+            "size": 856,
+            "type": 2,
+            "value": 6864
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 3104,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_6",
+            "other": 2,
+            "size": 1252,
+            "type": 2,
+            "value": 9716
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 3208,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_2",
+            "other": 2,
+            "size": 856,
+            "type": 2,
+            "value": 6864
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 3312,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_2",
+            "other": 2,
+            "size": 856,
+            "type": 2,
+            "value": 6864
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 3792,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_6",
+            "other": 2,
+            "size": 1252,
+            "type": 2,
+            "value": 9716
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 3912,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_6",
+            "other": 2,
+            "size": 1252,
+            "type": 2,
+            "value": 9716
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 4032,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_6",
+            "other": 2,
+            "size": 1252,
+            "type": 2,
+            "value": 9716
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 4164,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 4268,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 4768,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 4872,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 4976,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 5080,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 5184,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 5288,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 5392,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 6224,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_3",
+            "other": 2,
+            "size": 564,
+            "type": 2,
+            "value": 7720
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 6328,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_3",
+            "other": 2,
+            "size": 564,
+            "type": 2,
+            "value": 7720
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 6432,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_3",
+            "other": 2,
+            "size": 564,
+            "type": 2,
+            "value": 7720
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 6536,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_3",
+            "other": 2,
+            "size": 564,
+            "type": 2,
+            "value": 7720
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 6640,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1176,
+            "type": 2,
+            "value": 8540
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 6852,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 7708,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 8172,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_2",
+            "other": 2,
+            "size": 856,
+            "type": 2,
+            "value": 6864
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 8272,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 8528,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 9196,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_4",
+            "other": 2,
+            "size": 256,
+            "type": 2,
+            "value": 8284
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 9268,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_4",
+            "other": 2,
+            "size": 256,
+            "type": 2,
+            "value": 8284
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 9704,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 10956,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 11112,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_4",
+            "other": 2,
+            "size": 256,
+            "type": 2,
+            "value": 8284
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 11196,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 11792,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 11896,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 12808,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_10",
+            "other": 2,
+            "size": 488,
+            "type": 2,
+            "value": 17152
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 12940,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_10",
+            "other": 2,
+            "size": 488,
+            "type": 2,
+            "value": 17152
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 13160,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 13264,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 13368,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 13472,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 13576,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 13680,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 13784,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 14436,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_6",
+            "other": 2,
+            "size": 1252,
+            "type": 2,
+            "value": 9716
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 14556,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_6",
+            "other": 2,
+            "size": 1252,
+            "type": 2,
+            "value": 9716
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 15036,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_7",
+            "other": 2,
+            "size": 240,
+            "type": 2,
+            "value": 10968
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 15108,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_7",
+            "other": 2,
+            "size": 240,
+            "type": 2,
+            "value": 10968
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 16012,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_11",
+            "other": 2,
+            "size": 616,
+            "type": 2,
+            "value": 17640
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 16196,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_12",
+            "other": 2,
+            "size": 1664,
+            "type": 2,
+            "value": 18256
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 16328,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_10",
+            "other": 2,
+            "size": 488,
+            "type": 2,
+            "value": 17152
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 16460,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_10",
+            "other": 2,
+            "size": 488,
+            "type": 2,
+            "value": 17152
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 16516,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 17140,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 17364,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_14",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 21020
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 17468,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_14",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 21020
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 17572,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_9",
+            "other": 2,
+            "size": 624,
+            "type": 2,
+            "value": 16528
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 17628,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 17876,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_14",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 21020
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 17980,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_14",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 21020
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 18084,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_14",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 21020
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 18188,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_9",
+            "other": 2,
+            "size": 624,
+            "type": 2,
+            "value": 16528
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 18244,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 18580,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 18684,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 18788,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 18892,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_13",
+            "other": 2,
+            "size": 1100,
+            "type": 2,
+            "value": 19920
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 19020,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_14",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 21020
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 19124,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_14",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 21020
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 19228,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_14",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 21020
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 19332,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_14",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 21020
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 19436,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_14",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 21020
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 19540,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_14",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 21020
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 19644,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_14",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 21020
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 19748,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_14",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 21020
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 19852,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_14",
+            "other": 2,
+            "size": 928,
+            "type": 2,
+            "value": 21020
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 19908,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 21008,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 21936,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "abort",
+            "other": 0,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 22568,
+          "symbol": {
+            "bind": 1,
+            "index": 1,
+            "name": "trnm_node_init_schema_core_aarch64_v1",
+            "other": 2,
+            "size": 1024,
+            "type": 2,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 22740,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_4",
+            "other": 2,
+            "size": 256,
+            "type": 2,
+            "value": 8284
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 22848,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_5",
+            "other": 2,
+            "size": 1176,
+            "type": 2,
+            "value": 8540
+          },
+          "target_section": 1,
+          "type": 283
+        },
+        {
+          "addend": 0,
+          "offset": 22940,
+          "symbol": {
+            "bind": 0,
+            "index": 1,
+            "name": "__hia_aarch64_fn_7",
+            "other": 2,
+            "size": 240,
+            "type": 2,
+            "value": 10968
+          },
+          "target_section": 1,
+          "type": 283
+        }
+      ],
+      "role": "core",
+      "text": {
+        "bytes": 22968,
+        "sha256": "3345ed62464fa63ba6f939285e3d1328b019d77fb4a427d4adc57de9fbe497b7"
+      },
+      "undefined": [
+        "abort"
+      ]
+    },
+    {
+      "anchor": "trnm_node_init_schema_validate_hia_v1",
+      "component": "schema",
+      "defined": [
+        "trnm_node_init_schema_validate_hia_v1"
+      ],
+      "identity": {
+        "bytes": 1296,
+        "sha256": "4ab19ad6a4ffcf02e1219d9bf3e9d77aed15085666931cbd50f7fd760ac679cb"
+      },
+      "member": "ns_abi.o",
+      "relocations": [
+        {
+          "addend": 0,
+          "offset": 236,
+          "symbol": {
+            "bind": 1,
+            "index": 0,
+            "name": "trnm_node_init_schema_core_aarch64_v1",
+            "other": 2,
+            "size": 0,
+            "type": 0,
+            "value": 0
+          },
+          "target_section": 1,
+          "type": 283
+        }
+      ],
+      "role": "borrowed",
+      "text": {
+        "bytes": 284,
+        "sha256": "5d8122eff00c7ce7bd42e887a6200f0b9e1575b26b56922fea9fa75a655b679d"
+      },
+      "undefined": [
+        "trnm_node_init_schema_core_aarch64_v1"
+      ]
+    }
+  ],
+  "profile": "trnm.node-init-validation.direct-aarch64-borrowed-rust-slices.v1",
+  "receipt_output_inverses": {
+    "guard": {
+      "identity": {
+        "bytes": 44732,
+        "sha256": "f2cf6903b706031dd72c0a7cbdb5c4aee6fc62710b061be531421c75c207bb98"
+      },
+      "mode": 420,
+      "path": "/out/static/receipt-inverses/guard.json"
+    },
+    "marker": {
+      "identity": {
+        "bytes": 44579,
+        "sha256": "c9421cf34342321533e6515a7faf03eaa08afb6e2bddb8795bcebf2b35993a02"
+      },
+      "mode": 420,
+      "path": "/out/static/receipt-inverses/marker.json"
+    },
+    "path": {
+      "identity": {
+        "bytes": 44545,
+        "sha256": "a95b55964626051b7fb6aa29bb395cff1b4ea8e57f5464efff2c991be8665453"
+      },
+      "mode": 420,
+      "path": "/out/static/receipt-inverses/path.json"
+    },
+    "schema": {
+      "identity": {
+        "bytes": 46039,
+        "sha256": "7e96e76d146830a845e7e9ac4aea5f009cb6a9c4ef45a874a1af882f6eef98eb"
+      },
+      "mode": 420,
+      "path": "/out/static/receipt-inverses/schema.json"
+    }
+  },
+  "research_targets": [],
+  "schema": "trnm.node-init-validation.aarch64-borrowed-static-execution.v1",
+  "self_hosted_compiler": false,
+  "source_bytes_and_modes_unchanged": true,
+  "source_definition": {
+    "identity": {
+      "bytes": 6864,
+      "sha256": "cdda6d36668a7f772e917d8062e406cc53ee885b677b9f6ff104ec77907cb69d"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-node-init-pure-aarch64-product-c-r1/source-definition-r1/result.json"
+  },
+  "source_map": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "mode": 420,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/node_init_guard_validation_v1/CONTRACT.md": {
+      "bytes": 4424,
+      "mode": 420,
+      "sha256": "be8c14824e41aa19a70faedc3d327e5d676a28e3126213056ce8a4b79ca8b8de"
+    },
+    "hia/platform/node_init_guard_validation_v1/borrowed_aarch64.S": {
+      "bytes": 2928,
+      "mode": 420,
+      "sha256": "b500eb67bca9d819bd70c3fc9e4f2f09660f05ed54fbbcbea979b49d9e592ca5"
+    },
+    "hia/platform/node_init_guard_validation_v1/rust_aarch64.rs": {
+      "bytes": 4955,
+      "mode": 420,
+      "sha256": "45fadb73e9b530f51e9914a4d58082900d385e72645d186c4dba325c27900f83"
+    },
+    "hia/platform/node_init_guard_validation_v1/static_build.py": {
+      "bytes": 12101,
+      "mode": 420,
+      "sha256": "7633227ea311dadcb6d196216d013f440bacd4e9a225c877de5fd6cfdca80aeb"
+    },
+    "hia/platform/node_init_guard_validation_v1/validate.hepta": {
+      "bytes": 11662,
+      "mode": 420,
+      "sha256": "a91e53855978a6aa45919ff65e7274a40718e963eabdd33ca39bd40abe3375e6"
+    },
+    "hia/platform/node_init_marker_validation_v1/CONTRACT.md": {
+      "bytes": 8982,
+      "mode": 420,
+      "sha256": "f756770267280414adfe1bbf1671bc9b0f33cfe945740432558112862f57c948"
+    },
+    "hia/platform/node_init_marker_validation_v1/borrowed_aarch64.S": {
+      "bytes": 2931,
+      "mode": 420,
+      "sha256": "4c42c701acf179449a018c8d87de851ea612ca2761a63f4596c512cf8fb7eed1"
+    },
+    "hia/platform/node_init_marker_validation_v1/rust_aarch64.rs": {
+      "bytes": 10403,
+      "mode": 420,
+      "sha256": "10d622722b88b7cf0a1e5f5277a9be1f29fcd7b56a9a5c4f6c07158ade80d4f1"
+    },
+    "hia/platform/node_init_marker_validation_v1/static_build.py": {
+      "bytes": 11621,
+      "mode": 420,
+      "sha256": "37635db97c95cd2588cb6298e0d9620d047ec31784701eb7f8de5cd17581abdf"
+    },
+    "hia/platform/node_init_marker_validation_v1/validate.hepta": {
+      "bytes": 8576,
+      "mode": 420,
+      "sha256": "0be835e1bb09fe38a017813238634c29284ec95f34991fbee2a3449ebff2c8ed"
+    },
+    "hia/platform/node_init_path_validation_v1/CONTRACT.md": {
+      "bytes": 8584,
+      "mode": 420,
+      "sha256": "ff478f3efa94eb92d6c06b966e27026f15d715a621ce1a5cd89eb2bfef7bcccf"
+    },
+    "hia/platform/node_init_path_validation_v1/borrowed_aarch64.S": {
+      "bytes": 2913,
+      "mode": 420,
+      "sha256": "0d20cda7ee586b748c9ea77b3c6b797ced99f8d055a9eefe7bc7d3098f5542e5"
+    },
+    "hia/platform/node_init_path_validation_v1/rust_aarch64.rs": {
+      "bytes": 4262,
+      "mode": 420,
+      "sha256": "ef8532e3294d165723304ea1cb5f1b308156644bdc7864daacea7a232ddbc003"
+    },
+    "hia/platform/node_init_path_validation_v1/static_build.py": {
+      "bytes": 11866,
+      "mode": 420,
+      "sha256": "c5059a7c2de6eb6d1bcf0a820e47d0d75dbd3a259c6c85138b48e5a5263d2cd5"
+    },
+    "hia/platform/node_init_path_validation_v1/validate.hepta": {
+      "bytes": 6150,
+      "mode": 420,
+      "sha256": "9baf097213c01986e7ed29377f9355c15c71d682fd72505a0f7a4cbf36064fdc"
+    },
+    "hia/platform/node_init_schema_validation_v1/CONTRACT.md": {
+      "bytes": 7499,
+      "mode": 420,
+      "sha256": "14947d8508e48992d7efcf0f531d6227b35869e7bea681b11a8fe3b4005cffee"
+    },
+    "hia/platform/node_init_schema_validation_v1/borrowed_aarch64.S": {
+      "bytes": 2931,
+      "mode": 420,
+      "sha256": "0b16eabe432d9fc3546b5e2b8f74f98330c917f3ea5b533d004b4cfe897c18dc"
+    },
+    "hia/platform/node_init_schema_validation_v1/rust_aarch64.rs": {
+      "bytes": 10904,
+      "mode": 420,
+      "sha256": "9c5f681a0cde462b1d89f73fb313929d90233e9f9bcf5fa17e435856644d1640"
+    },
+    "hia/platform/node_init_schema_validation_v1/static_build.py": {
+      "bytes": 12266,
+      "mode": 420,
+      "sha256": "517dd61e20a30189b4f980b90697ed06bc597ab3e053ed38afca6477bcbe3d37"
+    },
+    "hia/platform/node_init_schema_validation_v1/validate.hepta": {
+      "bytes": 19439,
+      "mode": 420,
+      "sha256": "8438a5ea02a725371b0a91ae40ee69b7a5a3156492d4e046c4daf9665fecd529"
+    },
+    "hia/platform/node_init_validation_aarch64_v1/AARCH64_PROFILE.md": {
+      "bytes": 4266,
+      "mode": 420,
+      "sha256": "cd7173c3de5f179f6b06229d94f79f96f4111848e81ae004d39b4b1478252b29"
+    },
+    "hia/platform/node_init_validation_aarch64_v1/aarch64_elf.py": {
+      "bytes": 19468,
+      "mode": 420,
+      "sha256": "3abb88b94aa41c57ff2c4531e0f2909f617f8eba647918368de8bf6027804a05"
+    },
+    "hia/platform/node_init_validation_aarch64_v1/static_build.py": {
+      "bytes": 20779,
+      "mode": 420,
+      "sha256": "f03e62d97d817c1fd8ee21290aef908ae671242a019f384835e60b9227dc9b5b"
+    },
+    "hia/tests/node_init_guard_source.rs": {
+      "bytes": 2694,
+      "mode": 420,
+      "sha256": "8845b33b0dceefac4301f0acd53db86113f58b008cde082e722faeac1770386a"
+    },
+    "hia/tests/node_init_path_plain_source.rs": {
+      "bytes": 1607,
+      "mode": 420,
+      "sha256": "c149efb67c638013f7f09f30b8b210b26b91da14e801fbb9982320da91619146"
+    },
+    "hia/tests/node_init_schema_source.rs": {
+      "bytes": 1119,
+      "mode": 420,
+      "sha256": "e35f4410eb9322fa1b9385c3b92e84ecbad1611678dfd8fb6c2f83c45e4ba565"
+    },
+    "hia/tests/rust_node_init_guard_validation_boundary.rs": {
+      "bytes": 14955,
+      "mode": 420,
+      "sha256": "8815294a6416ba9648984e4aff7b2e3ea03cd992e1adf40c612ec88700749aaf"
+    },
+    "hia/tests/rust_node_init_marker_validation_boundary.rs": {
+      "bytes": 18602,
+      "mode": 420,
+      "sha256": "a0a30dfdd9c8ba4c216f496ed3f408d2f31e7e529fc0b01ad5329e500bc6864b"
+    },
+    "hia/tests/rust_node_init_path_validation_boundary.rs": {
+      "bytes": 14328,
+      "mode": 420,
+      "sha256": "32076d085cc7cfc0a77a94efc4ebe17499c0decd39da40a1b9b71bc3aef1b06b"
+    },
+    "hia/tests/rust_node_init_schema_validation_boundary.rs": {
+      "bytes": 18951,
+      "mode": 420,
+      "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
+    },
+    "hia/toolchain-targets.lock.json": {
+      "bytes": 734,
+      "mode": 420,
+      "sha256": "91b00bb6616220fcdc8697f3e46a937c678d7d22f4122e627645fa3a34e12951"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "mode": 420,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/direct_target.py": {
+      "bytes": 12500,
+      "mode": 420,
+      "sha256": "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "mode": 420,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs": {
+      "bytes": 4953,
+      "mode": 420,
+      "sha256": "8abf6271fd54e2f1238ef3c3a1cfeed0f8eaf6322f9a565952a57130dfeb9b70"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_io.rs": {
+      "bytes": 9630,
+      "mode": 420,
+      "sha256": "1fbfa6eb3aa8d0f65b554b2f575a07ed237cd5bee099671c83404c65a378c0fa"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_marker_validation.rs": {
+      "bytes": 10401,
+      "mode": 420,
+      "sha256": "e0efce8bdd9eb9bb33a3c26762e0f9c5e14a10f01545f052c9f5249bb57b04ba"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs": {
+      "bytes": 4260,
+      "mode": 420,
+      "sha256": "6ef69f98cad125f2dc82b207c8763454fbca52221f36df898f12998c936273e1"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs": {
+      "bytes": 10902,
+      "mode": 420,
+      "sha256": "9633f5769a37bdb3f57077fe7eedf3937bad02db841c1d3a3db1b13d77ddfd5c"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c": {
+      "bytes": 3256,
+      "mode": 420,
+      "sha256": "c2951d602d504cb319be5367a8245b6e44a91f0a4f2ebf57f86599b289d1a2e1"
+    }
+  },
+  "status": "EIGHT_NATIVE_OBJECTS_BUILT_NOT_COMPONENT_QUALIFIED",
+  "target": "aarch64-unknown-linux-gnu",
+  "whole_node_qualified": false
+}

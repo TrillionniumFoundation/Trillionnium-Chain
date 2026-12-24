@@ -21562,3 +21562,13 @@ The explicit direct target interface is now implemented in `hia/tools/direct_tar
 An actual nine-method functional run generated six component objects through the API and a seventh M04 object through the CLI. NDS1, M04, waitid, pidfd, process-group signal and borrowed-pipe objects all match the raw objects used by their separate native component observations. The new run checked 10,741 materialized source files and modes and both Git indexes before and after execution. Evidence is retained under `hia/qualification/direct-target-toolchain-913b`.
 
 The new target is explicitly locked to Hepta `62649f3b05e84ef1309837de52958ca6df8fb923`, Core v8 and the `aarch64-direct` Linux AArch64 borrowed-buffer profile. The API requires the existing clean compiler checkout and explicit `f0` export; it verifies compiler/source/artifact identity and rejects external execution during object emission. This API qualification does not execute target programs, qualify the full Worker/Node, or establish compiler self hosting. All nine global migration gates remain open; no legacy package is retired by this increment.
+
+### Four Node validation components on Linux AArch64
+
+The independently qualified path, guard, marker and schema platforms use the unchanged fixed HIA Core with the explicit `trnm.node-init-validation.direct-aarch64-borrowed-rust-slices.v1` ABI. Eleven new sources and three actual native metadata files provide eight objects without changing existing Cargo selection or x86-64 producers.
+
+The native run passed all 41 original Rust tests, including the original full 17 MiB marker context, and all 84 ABI rejection, 48 empty-range and eight adjacent-range cases. All 45 commands completed naturally. Complete loaded code and all 157 product CALL26 relocations are bound to the five executable images. Separately qualified real I/O was used for the marker suite, with its actual loaded members recorded.
+
+The fixed publication parent is `2c5bb70f5b6f5eeacf8902cd44a0b8482e5689b6`. Original HIA and Rust business/test bodies, the stock helper, direct API, both locks and aggregate Cargo selection remain unchanged. The old bounded-wrapper qualification remains separate. Original failed observations are retained; this is standalone component qualification, with nine global gates open and zero retired packages.
+
+Evidence: [Four Node validation components on AArch64](../../hia/qualification/node-init-validation-aarch64-913b/README.md).

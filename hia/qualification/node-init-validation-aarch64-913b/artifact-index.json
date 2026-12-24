@@ -1,0 +1,4061 @@
+{
+  "file_count": 579,
+  "files": {
+    "native/candidate-r1/hia/platform/node_init_guard_validation_v1/borrowed_aarch64.S": {
+      "identity": {
+        "bytes": 2928,
+        "sha256": "b500eb67bca9d819bd70c3fc9e4f2f09660f05ed54fbbcbea979b49d9e592ca5"
+      },
+      "physical_mode": "0644"
+    },
+    "native/candidate-r1/hia/platform/node_init_guard_validation_v1/rust_aarch64.rs": {
+      "identity": {
+        "bytes": 4955,
+        "sha256": "45fadb73e9b530f51e9914a4d58082900d385e72645d186c4dba325c27900f83"
+      },
+      "physical_mode": "0644"
+    },
+    "native/candidate-r1/hia/platform/node_init_marker_validation_v1/borrowed_aarch64.S": {
+      "identity": {
+        "bytes": 2931,
+        "sha256": "4c42c701acf179449a018c8d87de851ea612ca2761a63f4596c512cf8fb7eed1"
+      },
+      "physical_mode": "0644"
+    },
+    "native/candidate-r1/hia/platform/node_init_marker_validation_v1/rust_aarch64.rs": {
+      "identity": {
+        "bytes": 10403,
+        "sha256": "10d622722b88b7cf0a1e5f5277a9be1f29fcd7b56a9a5c4f6c07158ade80d4f1"
+      },
+      "physical_mode": "0644"
+    },
+    "native/candidate-r1/hia/platform/node_init_path_validation_v1/borrowed_aarch64.S": {
+      "identity": {
+        "bytes": 2913,
+        "sha256": "0d20cda7ee586b748c9ea77b3c6b797ced99f8d055a9eefe7bc7d3098f5542e5"
+      },
+      "physical_mode": "0644"
+    },
+    "native/candidate-r1/hia/platform/node_init_path_validation_v1/rust_aarch64.rs": {
+      "identity": {
+        "bytes": 4262,
+        "sha256": "ef8532e3294d165723304ea1cb5f1b308156644bdc7864daacea7a232ddbc003"
+      },
+      "physical_mode": "0644"
+    },
+    "native/candidate-r1/hia/platform/node_init_schema_validation_v1/borrowed_aarch64.S": {
+      "identity": {
+        "bytes": 2931,
+        "sha256": "0b16eabe432d9fc3546b5e2b8f74f98330c917f3ea5b533d004b4cfe897c18dc"
+      },
+      "physical_mode": "0644"
+    },
+    "native/candidate-r1/hia/platform/node_init_schema_validation_v1/rust_aarch64.rs": {
+      "identity": {
+        "bytes": 10904,
+        "sha256": "9c5f681a0cde462b1d89f73fb313929d90233e9f9bcf5fa17e435856644d1640"
+      },
+      "physical_mode": "0644"
+    },
+    "native/candidate-r1/hia/platform/node_init_validation_aarch64_v1/AARCH64_PROFILE.md": {
+      "identity": {
+        "bytes": 4266,
+        "sha256": "cd7173c3de5f179f6b06229d94f79f96f4111848e81ae004d39b4b1478252b29"
+      },
+      "physical_mode": "0644"
+    },
+    "native/candidate-r1/hia/platform/node_init_validation_aarch64_v1/aarch64_elf.py": {
+      "identity": {
+        "bytes": 19468,
+        "sha256": "3abb88b94aa41c57ff2c4531e0f2909f617f8eba647918368de8bf6027804a05"
+      },
+      "physical_mode": "0644"
+    },
+    "native/candidate-r1/hia/platform/node_init_validation_aarch64_v1/static_build.py": {
+      "identity": {
+        "bytes": 20779,
+        "sha256": "f03e62d97d817c1fd8ee21290aef908ae671242a019f384835e60b9227dc9b5b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/four-borrowed-geometry-boundaries.command.json": {
+      "identity": {
+        "bytes": 809,
+        "sha256": "00839aa8e47e13e0da583b261aa60b68d751e3845c9d98cff6f68475912bfbe4"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r1/products/qualification/commands/four-borrowed-geometry-boundaries.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/four-borrowed-geometry-boundaries.stdout": {
+      "identity": {
+        "bytes": 704,
+        "sha256": "16a09ae7b4d834bc914cd6e2831a8c0cebfbbddc61fe8562c3c868474fa172ff"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/geometry-build.command.json": {
+      "identity": {
+        "bytes": 1141,
+        "sha256": "5d23a8c700bf6fd2e11be423d4ad5548dbc12addade538ac1c72e285f5e30c72"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r1/products/qualification/commands/geometry-build.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/geometry-build.stdout": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-gcc-version.command.json": {
+      "identity": {
+        "bytes": 717,
+        "sha256": "dad7ef86fa0b4459239822ee1ff603898183da67717137069b372a76df15848d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-gcc-version.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-gcc-version.stdout": {
+      "identity": {
+        "bytes": 253,
+        "sha256": "5cff681ee6fa3598c2114fe54268535ad5e1a1f92f82647fc89022c8f18c3183"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-ld-version.command.json": {
+      "identity": {
+        "bytes": 692,
+        "sha256": "4b7f775b2febd8bca5717b3acf80353852e31b444ff5d1d1a3fa4c4fe47f9d1f"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-ld-version.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-ld-version.stdout": {
+      "identity": {
+        "bytes": 281,
+        "sha256": "cfff299abc32f737f1cb856667d31ff328f3755d06d98bc093a3ed8e98d4339e"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-rust-sysroot.command.json": {
+      "identity": {
+        "bytes": 770,
+        "sha256": "98d9f264a031dbe9adda0ba672677fda2ef054217077e6a7e8c912a69cc947e3"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-rust-sysroot.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-rust-sysroot.stdout": {
+      "identity": {
+        "bytes": 62,
+        "sha256": "7646cf159c07aa8bcc33ddf2129697809d28a385f76cf804b2190e23e79c5a9a"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-rustc-path.command.json": {
+      "identity": {
+        "bytes": 728,
+        "sha256": "914b3cfc09b32524c3046bdd4488a69f3eadbbb957ecec5329d466a327c76da2"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-rustc-path.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-rustc-path.stdout": {
+      "identity": {
+        "bytes": 72,
+        "sha256": "b5a02a3eee5dc02b9b0ecef05a334b619f19d12dfc95215dd8333dd55804bbf7"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-rustc-verbose.command.json": {
+      "identity": {
+        "bytes": 755,
+        "sha256": "d78b43a55f232b6d8cdad5dbc2d6f5ebc856d48e65e9b6f1a609b9ee45ac0e3f"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-rustc-verbose.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-rustc-verbose.stdout": {
+      "identity": {
+        "bytes": 197,
+        "sha256": "9e52f76a6e81c8cce82c76c2ee87a3c9999e56d92106b19142416460b9d2c727"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-rustc-version.command.json": {
+      "identity": {
+        "bytes": 760,
+        "sha256": "23f0328ee02d6148cf970ee4912e22b6880937bdb68769ae396d67cb0eb4994d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-rustc-version.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/native-rustc-version.stdout": {
+      "identity": {
+        "bytes": 36,
+        "sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/path-original-rust-build.command.json": {
+      "identity": {
+        "bytes": 1671,
+        "sha256": "6cc503477b9062ad28838df22f284781d510103069f997c7fed5e6412fe6906e"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r1/products/qualification/commands/path-original-rust-build.stderr": {
+      "identity": {
+        "bytes": 498,
+        "sha256": "075ade11db581db657fe56181b4dd6de2a9584383d9bdd16e2057281867f2535"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/commands/path-original-rust-build.stdout": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/failure.json": {
+      "identity": {
+        "bytes": 10478,
+        "sha256": "00152c4d5c1a434577c0cda11a04ab8ae5055a8b9c36e059cbc5ccd990c0f86f"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r1/products/qualification/test-fixture-target-alias-inverses.json": {
+      "identity": {
+        "bytes": 165146,
+        "sha256": "04dfd8c7b5edf629d98aad9748a02c2a6be8c744553466adc127789f5660fcf9"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r1/products/qualification/work/actual-geometry.bin": {
+      "identity": {
+        "bytes": 128,
+        "sha256": "5110dcc30fd6cdd915ffabe754e5963234094ac9001bcd3e88db96930a8aef64"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/borrowed-geometry": {
+      "identity": {
+        "bytes": 73208,
+        "sha256": "6a8da4b5de7814f1c390bb9be23098108f9831b7678808cc16418e4390de0112"
+      },
+      "physical_mode": "0755"
+    },
+    "native/component-validation-r1/products/qualification/work/geometry.c": {
+      "identity": {
+        "bytes": 4926,
+        "sha256": "e8c15fd33d3c2ba79908e5ea080ca0847ea8a8704e48184efc5bf0fb8f33622c"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r1/products/qualification/work/geometry.d": {
+      "identity": {
+        "bytes": 3307,
+        "sha256": "452c16969260b174eeaae5c835f0bed5b675930a75516cab50937025714d6853"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/geometry.map": {
+      "identity": {
+        "bytes": 27876,
+        "sha256": "852a85306c9fa4ee044d2c341f8d0094992e2473783354b156fa6df226a09174"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/path/original-path-tests.d": {
+      "identity": {
+        "bytes": 947,
+        "sha256": "142feb9eb9588c824320d8d5ca28a370210c183829521465779212ea5efab50a"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/components.json": {
+      "identity": {
+        "bytes": 1100655,
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/platform/node_init_guard_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 4424,
+        "sha256": "be8c14824e41aa19a70faedc3d327e5d676a28e3126213056ce8a4b79ca8b8de"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/platform/node_init_guard_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 12101,
+        "sha256": "7633227ea311dadcb6d196216d013f440bacd4e9a225c877de5fd6cfdca80aeb"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/platform/node_init_guard_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 11662,
+        "sha256": "a91e53855978a6aa45919ff65e7274a40718e963eabdd33ca39bd40abe3375e6"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/platform/node_init_marker_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 8982,
+        "sha256": "f756770267280414adfe1bbf1671bc9b0f33cfe945740432558112862f57c948"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/platform/node_init_marker_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 11621,
+        "sha256": "37635db97c95cd2588cb6298e0d9620d047ec31784701eb7f8de5cd17581abdf"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/platform/node_init_marker_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 8576,
+        "sha256": "0be835e1bb09fe38a017813238634c29284ec95f34991fbee2a3449ebff2c8ed"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/platform/node_init_path_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 8584,
+        "sha256": "ff478f3efa94eb92d6c06b966e27026f15d715a621ce1a5cd89eb2bfef7bcccf"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/platform/node_init_path_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 11866,
+        "sha256": "c5059a7c2de6eb6d1bcf0a820e47d0d75dbd3a259c6c85138b48e5a5263d2cd5"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/platform/node_init_path_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 6150,
+        "sha256": "9baf097213c01986e7ed29377f9355c15c71d682fd72505a0f7a4cbf36064fdc"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/platform/node_init_schema_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 7499,
+        "sha256": "14947d8508e48992d7efcf0f531d6227b35869e7bea681b11a8fe3b4005cffee"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/platform/node_init_schema_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 12266,
+        "sha256": "517dd61e20a30189b4f980b90697ed06bc597ab3e053ed38afca6477bcbe3d37"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/platform/node_init_schema_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 19439,
+        "sha256": "8438a5ea02a725371b0a91ae40ee69b7a5a3156492d4e046c4daf9665fecd529"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/tests/node_init_guard_source.rs": {
+      "identity": {
+        "bytes": 2694,
+        "sha256": "8845b33b0dceefac4301f0acd53db86113f58b008cde082e722faeac1770386a"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/tests/node_init_path_plain_source.rs": {
+      "identity": {
+        "bytes": 1607,
+        "sha256": "c149efb67c638013f7f09f30b8b210b26b91da14e801fbb9982320da91619146"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/tests/node_init_schema_source.rs": {
+      "identity": {
+        "bytes": 1119,
+        "sha256": "e35f4410eb9322fa1b9385c3b92e84ecbad1611678dfd8fb6c2f83c45e4ba565"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/tests/rust_node_init_guard_validation_boundary.rs": {
+      "identity": {
+        "bytes": 14955,
+        "sha256": "8815294a6416ba9648984e4aff7b2e3ea03cd992e1adf40c612ec88700749aaf"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/tests/rust_node_init_marker_validation_boundary.rs": {
+      "identity": {
+        "bytes": 18602,
+        "sha256": "a0a30dfdd9c8ba4c216f496ed3f408d2f31e7e529fc0b01ad5329e500bc6864b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/tests/rust_node_init_path_validation_boundary.rs": {
+      "identity": {
+        "bytes": 14328,
+        "sha256": "32076d085cc7cfc0a77a94efc4ebe17499c0decd39da40a1b9b71bc3aef1b06b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/tests/rust_node_init_schema_validation_boundary.rs": {
+      "identity": {
+        "bytes": 18951,
+        "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/toolchain-targets.lock.json": {
+      "identity": {
+        "bytes": 734,
+        "sha256": "91b00bb6616220fcdc8697f3e46a937c678d7d22f4122e627645fa3a34e12951"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/toolchain.lock.json": {
+      "identity": {
+        "bytes": 221,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/tools/direct_target.py": {
+      "identity": {
+        "bytes": 12500,
+        "sha256": "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/hia/tools/toolchain.py": {
+      "identity": {
+        "bytes": 14370,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs": {
+      "identity": {
+        "bytes": 4955,
+        "sha256": "45fadb73e9b530f51e9914a4d58082900d385e72645d186c4dba325c27900f83"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_io.rs": {
+      "identity": {
+        "bytes": 9632,
+        "sha256": "17a3ab3f8ca93bcca35e6b53061a34f9b70a053cb969651aa2877e03b893a22d"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_marker_validation.rs": {
+      "identity": {
+        "bytes": 10403,
+        "sha256": "10d622722b88b7cf0a1e5f5277a9be1f29fcd7b56a9a5c4f6c07158ade80d4f1"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs": {
+      "identity": {
+        "bytes": 4262,
+        "sha256": "ef8532e3294d165723304ea1cb5f1b308156644bdc7864daacea7a232ddbc003"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs": {
+      "identity": {
+        "bytes": 10904,
+        "sha256": "9c5f681a0cde462b1d89f73fb313929d90233e9f9bcf5fa17e435856644d1640"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r1/products/qualification/work/source/trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c": {
+      "identity": {
+        "bytes": 3256,
+        "sha256": "c2951d602d504cb319be5367a8245b6e44a91f0a4f2ebf57f86599b289d1a2e1"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/complete-output-index.json": {
+      "identity": {
+        "bytes": 74071,
+        "sha256": "6f50a0ed3078e42d10a2a90e9c6da703fe0a81761a2b54ae84dcc5e40beceef3"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/container-observation.json": {
+      "identity": {
+        "bytes": 31311,
+        "sha256": "34fc807fdabc52471a1add5c868a5029e4e93f4d8d3874ab659b8b55e4bfbbb9"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/original-command-index.json": {
+      "identity": {
+        "bytes": 50463,
+        "sha256": "b28e987834e87fe9566187717a004507f3c3c09d2d185d89974d8a3771040bed"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/product-source-overlay.json": {
+      "identity": {
+        "bytes": 5437,
+        "sha256": "0ebdcb7edf020fcd74bd15b94b7235c3a3e227befff1c32cfb4c37562b0fc611"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-Scrt1-o.command.json": {
+      "identity": {
+        "bytes": 749,
+        "sha256": "a98c8e3c4043564c1f76273dfecf41a06cb9acac2b711f726b9363613a5b0be7"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-Scrt1-o.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-Scrt1-o.stdout": {
+      "identity": {
+        "bytes": 69,
+        "sha256": "8f910ac7cceab95aba3981780852ec8c280bdde992b6f0a2da886e5f6bfab3ff"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-crtbeginS-o.command.json": {
+      "identity": {
+        "bytes": 765,
+        "sha256": "44d51f80113d5e96d2bf1d3b2e0ca4c4ced389cedf1e52119d308a1bcd4e0c29"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-crtbeginS-o.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-crtbeginS-o.stdout": {
+      "identity": {
+        "bytes": 46,
+        "sha256": "e1dc4403c426872ab6318fa98b2b54ed6c67ae1ca6bce2dc1dc46f8e85ac37ec"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-crtendS-o.command.json": {
+      "identity": {
+        "bytes": 757,
+        "sha256": "75c6adac61e5ab9c3dba308a1e74519a3a122668a1967874623e5f306cb28502"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-crtendS-o.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-crtendS-o.stdout": {
+      "identity": {
+        "bytes": 44,
+        "sha256": "181747a676ba577433ed343cc579dec283581b0a0311d8db08b8cf8af39b3f41"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-crti-o.command.json": {
+      "identity": {
+        "bytes": 745,
+        "sha256": "4d7caabdfce373ab321df5ca1470f5203558658b5605810ca12a3562ffb384ac"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-crti-o.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-crti-o.stdout": {
+      "identity": {
+        "bytes": 68,
+        "sha256": "d51189896b40c57b3f01c26900f34cfc36dba9b4d9e1ecce033c9e8ac20d5598"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-crtn-o.command.json": {
+      "identity": {
+        "bytes": 745,
+        "sha256": "6e974114de0b585a0158f8dad1ac40ca6d0facda742eca6248b636b507847760"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-crtn-o.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-crtn-o.stdout": {
+      "identity": {
+        "bytes": 68,
+        "sha256": "691caa9b20e728a0c59c938a40bc7ad12bdbd3fbac25a027ddf223973444337c"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-libc-so.command.json": {
+      "identity": {
+        "bytes": 749,
+        "sha256": "af3049c0f86b3c57759a88cd0e6985f14741c8462bed6e58f542bca82197c368"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-libc-so.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-libc-so.stdout": {
+      "identity": {
+        "bytes": 69,
+        "sha256": "1733cd2877f8f4be5533904aa44d959a102d21c60d4b7d02ffc115bcfd888d5f"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-libgcc-a.command.json": {
+      "identity": {
+        "bytes": 753,
+        "sha256": "0133ba53d502bc5df5c5e376b7598513aa759153460031db8843b1e845a5129d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-libgcc-a.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-libgcc-a.stdout": {
+      "identity": {
+        "bytes": 43,
+        "sha256": "81e61cf695a3d3cc114d197be50974f84befc3dcd42334c93cb295c6caf3a363"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-libgcc_s-so-1.command.json": {
+      "identity": {
+        "bytes": 773,
+        "sha256": "1602b8f1df02132817936e05e8e59397a3b1db267ba47f45943b255e22b810bc"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-libgcc_s-so-1.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-libgcc_s-so-1.stdout": {
+      "identity": {
+        "bytes": 75,
+        "sha256": "48f8d93f255cecf8f87c38930f0fd80ac1f05eb4e435bc9e5c418515fc17dc03"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-libm-so.command.json": {
+      "identity": {
+        "bytes": 749,
+        "sha256": "e721c3a62ae1421130d36cba1be26283630c6c578ba3657b1c0d4feed6dfb7de"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-libm-so.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-library-libm-so.stdout": {
+      "identity": {
+        "bytes": 69,
+        "sha256": "c7da89016e6bb8a7763491b5f244ddab5e22f48ad9c55a996446217f26cd63ec"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-location-as.command.json": {
+      "identity": {
+        "bytes": 731,
+        "sha256": "e51a73f15611cad20d5d396d06c8a588df18570cb4370377091e37bb785dfa5a"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-location-as.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-location-as.stdout": {
+      "identity": {
+        "bytes": 3,
+        "sha256": "8b97bca79750847558d488e2ea4de79903c9c71c9af27ecf1b3dff5dba2abdd9"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-location-cc1.command.json": {
+      "identity": {
+        "bytes": 736,
+        "sha256": "080886f4c0027b311a9f81fd50d18cded7c406c642f884d93a83b267b1f52913"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-location-cc1.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-location-cc1.stdout": {
+      "identity": {
+        "bytes": 42,
+        "sha256": "d5c654a1875f19ac386022bc2bd70fd5abfbd4763c05dd26b6d46dba33f81559"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-location-collect2.command.json": {
+      "identity": {
+        "bytes": 756,
+        "sha256": "603485929d7846c94d1494ef6a6d6f5f9b3b552713f3d129b6b63afb32895807"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-location-collect2.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-location-collect2.stdout": {
+      "identity": {
+        "bytes": 47,
+        "sha256": "dde85d8b62afd12cbf5d29f705464488dc175713b8f380a8f36a62b51cf70c2a"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-location-ld.command.json": {
+      "identity": {
+        "bytes": 731,
+        "sha256": "08cee898de1725667bab2687c51cf641896aa2ecb49dbb804ae7175440292ace"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-location-ld.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/compiler-location-ld.stdout": {
+      "identity": {
+        "bytes": 3,
+        "sha256": "3b6cb8ae51045d062a7c7de7cc488ad8785144cfbc0a7fc9546ed52429e0d97f"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-140aab9bc5fe.command.json": {
+      "identity": {
+        "bytes": 747,
+        "sha256": "91c99bbeb06c9858c72fb081b96ca3869863b49bab24e4b541ebf77d2c24617c"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-140aab9bc5fe.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-140aab9bc5fe.stdout": {
+      "identity": {
+        "bytes": 155,
+        "sha256": "5051705770d3708ae432d263481dd0d055ce5e8c3294e0d0d08bf20d3d0e32af"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-2297b72c9bac.command.json": {
+      "identity": {
+        "bytes": 785,
+        "sha256": "f40bff1fc5361c98225f7217c12d81c62db37af2a3f52794379d378752d4c6a3"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-2297b72c9bac.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-2297b72c9bac.stdout": {
+      "identity": {
+        "bytes": 932,
+        "sha256": "4554bd0dba54c17dd1c00ee5e197b2534b34e8cd113cd5258166385899af11c9"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-3830897892a6.command.json": {
+      "identity": {
+        "bytes": 760,
+        "sha256": "af0ea17a27088da7c65359b314405569f9568b5df0796f030e0ac77065451488"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-3830897892a6.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-3830897892a6.stdout": {
+      "identity": {
+        "bytes": 155,
+        "sha256": "7437446fa8675bd764f20e1dc784f2fc09060bab11f474cb9e8688de7279227b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-48d6bbd208ed.command.json": {
+      "identity": {
+        "bytes": 755,
+        "sha256": "416bd1fd3a2846259e75abaa072a406a621e68c746c3f03b79df5e1dc0462284"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-48d6bbd208ed.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-48d6bbd208ed.stdout": {
+      "identity": {
+        "bytes": 659,
+        "sha256": "5007c40f1f29cc5923569651110b0c33734daac47e778841902dc6385c4e78ab"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-595695f1775a.command.json": {
+      "identity": {
+        "bytes": 743,
+        "sha256": "70509bed398b4488069782b106d436b9b1a810ed8515245d85aea0e54c8454e4"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-595695f1775a.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-595695f1775a.stdout": {
+      "identity": {
+        "bytes": 567,
+        "sha256": "107230e844072ef08fe4cffff65e88318ee79db18d2223e51275d43951187584"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-6b6136f5b78c.command.json": {
+      "identity": {
+        "bytes": 747,
+        "sha256": "f7a8353cf0d0fb784946af6078e779ea1f854653ecf5da0e9cc44107ce2e389a"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-6b6136f5b78c.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-6b6136f5b78c.stdout": {
+      "identity": {
+        "bytes": 619,
+        "sha256": "fa24ce3c70fe3fde1a7a7632f7ec2b39e6e746f7a9ecccd10f7fc98e92f03a52"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-8544b3b66ceb.command.json": {
+      "identity": {
+        "bytes": 733,
+        "sha256": "f792c53f4a368336f27cbe72393c5d777b13033f3adebecc6635c811fc8a6a60"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-8544b3b66ceb.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/dependency-ldd-8544b3b66ceb.stdout": {
+      "identity": {
+        "bytes": 367,
+        "sha256": "051621a7e240275b7090ba801c8bd8a363a02a56b995bfff3eece6ba90e9ba55"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/four-borrowed-geometry-boundaries.command.json": {
+      "identity": {
+        "bytes": 809,
+        "sha256": "5c6299848511c2bd036c914e8178c9cd4d7c7b582a5735c6966d1ca74861a892"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/four-borrowed-geometry-boundaries.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/four-borrowed-geometry-boundaries.stdout": {
+      "identity": {
+        "bytes": 704,
+        "sha256": "16a09ae7b4d834bc914cd6e2831a8c0cebfbbddc61fe8562c3c868474fa172ff"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/geometry-build.command.json": {
+      "identity": {
+        "bytes": 1141,
+        "sha256": "8134815a471ea4ed5f6ff71fcf4722c5a9d662297e62ca55bbbf572e9aa4452a"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/geometry-build.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/geometry-build.stdout": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/guard-original-rust-build.command.json": {
+      "identity": {
+        "bytes": 1682,
+        "sha256": "08bfe96ff6de74d8c615ccb99bf0bc7a59ac2f5e4e3ca29f995baecac95c6910"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/guard-original-rust-build.stderr": {
+      "identity": {
+        "bytes": 157,
+        "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/guard-original-rust-build.stdout": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/guard-original-rust-list.command.json": {
+      "identity": {
+        "bytes": 760,
+        "sha256": "ced3eebee350aa5106a89c875a20468f874d1b48c82ed3d2d148a8d4e2772ecd"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/guard-original-rust-list.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/guard-original-rust-list.stdout": {
+      "identity": {
+        "bytes": 537,
+        "sha256": "7e382cd60e87e68de3cd2bb7fec61ad5e812350c70b8c238b5969b8af037a00a"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/guard-original-rust-tests.command.json": {
+      "identity": {
+        "bytes": 792,
+        "sha256": "921ee6bdf9261eb612b7bb953ff045b15e052d3e18197c4260d5f9d7428318f5"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/guard-original-rust-tests.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/guard-original-rust-tests.stdout": {
+      "identity": {
+        "bytes": 675,
+        "sha256": "8cbc02d8fbca3270d48520eb4c2d09c7c8170df0d4709386cbb2b4794557288e"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/marker-original-rust-build.command.json": {
+      "identity": {
+        "bytes": 2082,
+        "sha256": "06df69096defb51f6398e83c346887d9ac06bca9d181a495abb13f437edb1282"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/marker-original-rust-build.stderr": {
+      "identity": {
+        "bytes": 2833,
+        "sha256": "000656fb9d61062b8db163416aea1f8362f7cfe3f22e26e494f0e5dfb1b3048b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/marker-original-rust-build.stdout": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/marker-original-rust-list.command.json": {
+      "identity": {
+        "bytes": 767,
+        "sha256": "3cdedefb52b10c8d6fbbdfb7649f2fdf042a00fa941cee2e006618da2bbf5e58"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/marker-original-rust-list.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/marker-original-rust-list.stdout": {
+      "identity": {
+        "bytes": 1536,
+        "sha256": "7481f7a28a01c514a9e47c643e6323e75827bf986afadfb2c6b6adcb669a90e6"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/marker-original-rust-tests.command.json": {
+      "identity": {
+        "bytes": 799,
+        "sha256": "9d8729918bce7b1c65d1e75dd50a8d087e0790fb75a59a1dbae1849a7ac5cd31"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/marker-original-rust-tests.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/marker-original-rust-tests.stdout": {
+      "identity": {
+        "bytes": 1741,
+        "sha256": "7979de354a5c6ebf6849837c05b168a6adc88445baa06babe6fb1fb2585690ca"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-gcc-version.command.json": {
+      "identity": {
+        "bytes": 717,
+        "sha256": "707757256f3f3ca3522a236defd6b06db25fe9c9168f20eff0a54e05e0f1f9ba"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-gcc-version.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-gcc-version.stdout": {
+      "identity": {
+        "bytes": 253,
+        "sha256": "5cff681ee6fa3598c2114fe54268535ad5e1a1f92f82647fc89022c8f18c3183"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-ld-version.command.json": {
+      "identity": {
+        "bytes": 692,
+        "sha256": "c492a3b0aada6d156da0a66a26588fb3bf00d26103ea75c72f70a754085c23bb"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-ld-version.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-ld-version.stdout": {
+      "identity": {
+        "bytes": 281,
+        "sha256": "cfff299abc32f737f1cb856667d31ff328f3755d06d98bc093a3ed8e98d4339e"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-rust-sysroot.command.json": {
+      "identity": {
+        "bytes": 770,
+        "sha256": "9ff7b7247e68dcd6a16d450f21d067bf51d69b2fc3c4602aabb7c8d7478cfbe8"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-rust-sysroot.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-rust-sysroot.stdout": {
+      "identity": {
+        "bytes": 62,
+        "sha256": "7646cf159c07aa8bcc33ddf2129697809d28a385f76cf804b2190e23e79c5a9a"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-rustc-path.command.json": {
+      "identity": {
+        "bytes": 728,
+        "sha256": "c19fab945c2843c26d7c3aa4f116389fa506413d82fe80e0ee4ec68c878d7a47"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-rustc-path.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-rustc-path.stdout": {
+      "identity": {
+        "bytes": 72,
+        "sha256": "b5a02a3eee5dc02b9b0ecef05a334b619f19d12dfc95215dd8333dd55804bbf7"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-rustc-verbose.command.json": {
+      "identity": {
+        "bytes": 755,
+        "sha256": "de38e08963a713164dd837cc39cf1d3142a90f23b17875e5d62d128d260f8439"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-rustc-verbose.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-rustc-verbose.stdout": {
+      "identity": {
+        "bytes": 197,
+        "sha256": "9e52f76a6e81c8cce82c76c2ee87a3c9999e56d92106b19142416460b9d2c727"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-rustc-version.command.json": {
+      "identity": {
+        "bytes": 760,
+        "sha256": "2c8a678b9ead3fc6824ddd1f188cf82ae9a9c4377d26be56910ec6aa9999eda8"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-rustc-version.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/native-rustc-version.stdout": {
+      "identity": {
+        "bytes": 36,
+        "sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/path-original-rust-build.command.json": {
+      "identity": {
+        "bytes": 1671,
+        "sha256": "6134c5002a347b9669777cdab8bbb92d3ad294482307a8305cf5962bbb5aad22"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/path-original-rust-build.stderr": {
+      "identity": {
+        "bytes": 157,
+        "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/path-original-rust-build.stdout": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/path-original-rust-list.command.json": {
+      "identity": {
+        "bytes": 754,
+        "sha256": "0a1862261e02f8b554bc91b0c3aaab2de6d3b3ab5baede37a75859bbd4e4a25d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/path-original-rust-list.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/path-original-rust-list.stdout": {
+      "identity": {
+        "bytes": 498,
+        "sha256": "080961c0d03e6c159127d5fabd622a2556281da62f15b84e1e270226315ae582"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/path-original-rust-tests.command.json": {
+      "identity": {
+        "bytes": 786,
+        "sha256": "6995fc105a7e9ce265234de3bad897de91088e5e68dbcd6784a5ed7cca84bd21"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/path-original-rust-tests.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/path-original-rust-tests.stdout": {
+      "identity": {
+        "bytes": 630,
+        "sha256": "773ffee9f1ed4841e535e2ba1c6cb5945885dcbb1727d8f8351afafaa934b241"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/runtime-borrowed-geometry.command.json": {
+      "identity": {
+        "bytes": 749,
+        "sha256": "01a4a90017cc0bf2ecd2744c8509f8a57750beee5e12cd40c3ca87d6cd5f616f"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/runtime-borrowed-geometry.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/runtime-borrowed-geometry.stdout": {
+      "identity": {
+        "bytes": 155,
+        "sha256": "8b30f2b5f4880367d22d3f40575eb9c5f6accffbb9ea1ffa27c5f9122e2e0614"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/runtime-original-guard-tests.command.json": {
+      "identity": {
+        "bytes": 767,
+        "sha256": "e0d2663f6ab96d8dff16a69ec828b2c7d360f4d4041d18a6d271c58c83dda6cd"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/runtime-original-guard-tests.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/runtime-original-guard-tests.stdout": {
+      "identity": {
+        "bytes": 231,
+        "sha256": "ed3438f0a8459d7096bfebce1524856c57e3fcc290b6efc57330b4defc1f5baf"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/runtime-original-marker-tests.command.json": {
+      "identity": {
+        "bytes": 772,
+        "sha256": "9ff907fbd0cfcfebedd4c5cad369da59b1a77cda1ad8429b036acb12c69acfa4"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/runtime-original-marker-tests.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/runtime-original-marker-tests.stdout": {
+      "identity": {
+        "bytes": 231,
+        "sha256": "c13720edcb6399c6ef2b23234937be4387aa1d39c8e69544cce257bf7c49b29b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/runtime-original-path-tests.command.json": {
+      "identity": {
+        "bytes": 762,
+        "sha256": "144d542bed5fd7eeb9372a7bce4e512dd2c1c0e52cf68dfa0ad65bfdf80c633c"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/runtime-original-path-tests.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/runtime-original-path-tests.stdout": {
+      "identity": {
+        "bytes": 231,
+        "sha256": "68ee38b8b38790f1736410e4ab1eea64ddd61668374f92f8b856e86f1c80141d"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/runtime-original-schema-tests.command.json": {
+      "identity": {
+        "bytes": 772,
+        "sha256": "87ed941bc797711b0fbadf79b6e85eb0c738584a397f6a6c2d4ccb1433d5a468"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/runtime-original-schema-tests.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/runtime-original-schema-tests.stdout": {
+      "identity": {
+        "bytes": 231,
+        "sha256": "7d736fdda730337173ee1142bb78e4c6aca7422d35aa538acce02535b09c737c"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/schema-original-rust-build.command.json": {
+      "identity": {
+        "bytes": 1616,
+        "sha256": "0604aa06e5f00070c5cc72c7309dcd9c9b9d4e40ea7003fff5d11a0aba48a716"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/schema-original-rust-build.stderr": {
+      "identity": {
+        "bytes": 157,
+        "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/schema-original-rust-build.stdout": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/schema-original-rust-list.command.json": {
+      "identity": {
+        "bytes": 766,
+        "sha256": "9969a0c322a0ccd0bc2f9d5b87eb95df49b6640c70b814c4435de2a48ce416aa"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/schema-original-rust-list.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/schema-original-rust-list.stdout": {
+      "identity": {
+        "bytes": 448,
+        "sha256": "1f630d01f1cfb8da9683cbed57c1e2667766e73479b7280de493da2168c2c8be"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/schema-original-rust-tests.command.json": {
+      "identity": {
+        "bytes": 798,
+        "sha256": "9a2cb207a41650af37cc6ba6fa9b5bf454212540382fbcea25b33d2ee552c3f6"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/commands/schema-original-rust-tests.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/commands/schema-original-rust-tests.stdout": {
+      "identity": {
+        "bytes": 580,
+        "sha256": "80073b827889d510acc8c80001dde428a31d30ab33b674ee6582bf370b259fee"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/compiler-dependencies.json": {
+      "identity": {
+        "bytes": 51628,
+        "sha256": "b0f619083c926faf14a0bc09cb7c96db23ccfcece217aa9ad71c20619c880196"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/executable-policy.json": {
+      "identity": {
+        "bytes": 2662,
+        "sha256": "22112ee17cfe70c9df1fd227a114ae0ecc3fffae6932a349a117427a8654f202"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/loaded-object-bindings.json": {
+      "identity": {
+        "bytes": 99016,
+        "sha256": "e7ec0ee95979a1f0c9f1c108d80690cbff2da08e6498e126daac0ed5f5832df6"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/report.json": {
+      "identity": {
+        "bytes": 70271,
+        "sha256": "24b3933ed4419cef60d1f73aec8ea9336a524596e4a52ef497e53748f6600156"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/test-fixture-target-alias-inverses.json": {
+      "identity": {
+        "bytes": 165146,
+        "sha256": "04dfd8c7b5edf629d98aad9748a02c2a6be8c744553466adc127789f5660fcf9"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/work/actual-geometry.bin": {
+      "identity": {
+        "bytes": 128,
+        "sha256": "5110dcc30fd6cdd915ffabe754e5963234094ac9001bcd3e88db96930a8aef64"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/borrowed-geometry": {
+      "identity": {
+        "bytes": 73208,
+        "sha256": "6a8da4b5de7814f1c390bb9be23098108f9831b7678808cc16418e4390de0112"
+      },
+      "physical_mode": "0755"
+    },
+    "native/component-validation-r3/products/qualification/work/geometry.c": {
+      "identity": {
+        "bytes": 4926,
+        "sha256": "e8c15fd33d3c2ba79908e5ea080ca0847ea8a8704e48184efc5bf0fb8f33622c"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/products/qualification/work/geometry.d": {
+      "identity": {
+        "bytes": 3307,
+        "sha256": "452c16969260b174eeaae5c835f0bed5b675930a75516cab50937025714d6853"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/geometry.map": {
+      "identity": {
+        "bytes": 27876,
+        "sha256": "6f740ab7824c3237bcf16e57c49428b2e898b6df8255f2ae009b9eb298b602d8"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/guard/original-guard-tests": {
+      "identity": {
+        "bytes": 7628536,
+        "sha256": "ef08d9342cca6b5d6ff132c24f41996016ec83dff911e5fb59c73495662df1e4"
+      },
+      "physical_mode": "0755"
+    },
+    "native/component-validation-r3/products/qualification/work/guard/original-guard-tests.d": {
+      "identity": {
+        "bytes": 942,
+        "sha256": "f6a68cc2a1757e3e6cd62b3e5d6fca1fd5e572f7ff32a276308b62012b78d2a4"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/guard/original-tests.map": {
+      "identity": {
+        "bytes": 2997928,
+        "sha256": "4be1d41b99683f8bda9887c9c0b1733d76cc597508a40fa646eef48e430d8c30"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/marker/original-marker-tests": {
+      "identity": {
+        "bytes": 7957280,
+        "sha256": "5681dceb78ad9e5988c66e25ae83a354394bf80e1f57be1bc9595e3c333869da"
+      },
+      "physical_mode": "0755"
+    },
+    "native/component-validation-r3/products/qualification/work/marker/original-marker-tests.d": {
+      "identity": {
+        "bytes": 1084,
+        "sha256": "51d7186834b463d513aed497f3b2f3549c5920958730f475f33f64c355d6d875"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/marker/original-tests.map": {
+      "identity": {
+        "bytes": 3198537,
+        "sha256": "1c22c3a99ee7d15450fa7b7a4a5110ff50870258066d06d0ab363da3b54120cb"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/path/original-path-tests": {
+      "identity": {
+        "bytes": 7622640,
+        "sha256": "5bcaff0420efd4425ecdefd7a88d98ad9cd4cba959af3b937b6dab1c7c0364cf"
+      },
+      "physical_mode": "0755"
+    },
+    "native/component-validation-r3/products/qualification/work/path/original-path-tests.d": {
+      "identity": {
+        "bytes": 947,
+        "sha256": "142feb9eb9588c824320d8d5ca28a370210c183829521465779212ea5efab50a"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/path/original-tests.map": {
+      "identity": {
+        "bytes": 3021279,
+        "sha256": "217a95d95fb55cb81ca5d527eff0bb5ae883cc335f31ce1bbfc86638540b28fe"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/schema/original-schema-tests": {
+      "identity": {
+        "bytes": 8499176,
+        "sha256": "82129b9fa3905623ffb50e0060d315fba260a42baeb0b48deb1262c54c678a72"
+      },
+      "physical_mode": "0755"
+    },
+    "native/component-validation-r3/products/qualification/work/schema/original-schema-tests.d": {
+      "identity": {
+        "bytes": 955,
+        "sha256": "4dc290ee0cb38674b8ffb2491d9c20e5f34b57f3e7d73c97c324cb007dd5c221"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/schema/original-tests.map": {
+      "identity": {
+        "bytes": 3232691,
+        "sha256": "bf8ab6eb994d68ab73ef38ee8ff67d454beb28bd9798f7e92e3a258e690c1e40"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/components.json": {
+      "identity": {
+        "bytes": 1100655,
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/platform/node_init_guard_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 4424,
+        "sha256": "be8c14824e41aa19a70faedc3d327e5d676a28e3126213056ce8a4b79ca8b8de"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/platform/node_init_guard_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 12101,
+        "sha256": "7633227ea311dadcb6d196216d013f440bacd4e9a225c877de5fd6cfdca80aeb"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/platform/node_init_guard_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 11662,
+        "sha256": "a91e53855978a6aa45919ff65e7274a40718e963eabdd33ca39bd40abe3375e6"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/platform/node_init_marker_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 8982,
+        "sha256": "f756770267280414adfe1bbf1671bc9b0f33cfe945740432558112862f57c948"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/platform/node_init_marker_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 11621,
+        "sha256": "37635db97c95cd2588cb6298e0d9620d047ec31784701eb7f8de5cd17581abdf"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/platform/node_init_marker_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 8576,
+        "sha256": "0be835e1bb09fe38a017813238634c29284ec95f34991fbee2a3449ebff2c8ed"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/platform/node_init_path_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 8584,
+        "sha256": "ff478f3efa94eb92d6c06b966e27026f15d715a621ce1a5cd89eb2bfef7bcccf"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/platform/node_init_path_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 11866,
+        "sha256": "c5059a7c2de6eb6d1bcf0a820e47d0d75dbd3a259c6c85138b48e5a5263d2cd5"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/platform/node_init_path_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 6150,
+        "sha256": "9baf097213c01986e7ed29377f9355c15c71d682fd72505a0f7a4cbf36064fdc"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/platform/node_init_schema_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 7499,
+        "sha256": "14947d8508e48992d7efcf0f531d6227b35869e7bea681b11a8fe3b4005cffee"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/platform/node_init_schema_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 12266,
+        "sha256": "517dd61e20a30189b4f980b90697ed06bc597ab3e053ed38afca6477bcbe3d37"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/platform/node_init_schema_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 19439,
+        "sha256": "8438a5ea02a725371b0a91ae40ee69b7a5a3156492d4e046c4daf9665fecd529"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/tests/node_init_guard_source.rs": {
+      "identity": {
+        "bytes": 2694,
+        "sha256": "8845b33b0dceefac4301f0acd53db86113f58b008cde082e722faeac1770386a"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/tests/node_init_path_plain_source.rs": {
+      "identity": {
+        "bytes": 1607,
+        "sha256": "c149efb67c638013f7f09f30b8b210b26b91da14e801fbb9982320da91619146"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/tests/node_init_schema_source.rs": {
+      "identity": {
+        "bytes": 1119,
+        "sha256": "e35f4410eb9322fa1b9385c3b92e84ecbad1611678dfd8fb6c2f83c45e4ba565"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/tests/rust_node_init_guard_validation_boundary.rs": {
+      "identity": {
+        "bytes": 14955,
+        "sha256": "8815294a6416ba9648984e4aff7b2e3ea03cd992e1adf40c612ec88700749aaf"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/tests/rust_node_init_marker_validation_boundary.rs": {
+      "identity": {
+        "bytes": 18602,
+        "sha256": "a0a30dfdd9c8ba4c216f496ed3f408d2f31e7e529fc0b01ad5329e500bc6864b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/tests/rust_node_init_path_validation_boundary.rs": {
+      "identity": {
+        "bytes": 14328,
+        "sha256": "32076d085cc7cfc0a77a94efc4ebe17499c0decd39da40a1b9b71bc3aef1b06b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/tests/rust_node_init_schema_validation_boundary.rs": {
+      "identity": {
+        "bytes": 18951,
+        "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/toolchain-targets.lock.json": {
+      "identity": {
+        "bytes": 734,
+        "sha256": "91b00bb6616220fcdc8697f3e46a937c678d7d22f4122e627645fa3a34e12951"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/toolchain.lock.json": {
+      "identity": {
+        "bytes": 221,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/tools/direct_target.py": {
+      "identity": {
+        "bytes": 12500,
+        "sha256": "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/hia/tools/toolchain.py": {
+      "identity": {
+        "bytes": 14370,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs": {
+      "identity": {
+        "bytes": 4955,
+        "sha256": "45fadb73e9b530f51e9914a4d58082900d385e72645d186c4dba325c27900f83"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_io.rs": {
+      "identity": {
+        "bytes": 9632,
+        "sha256": "17a3ab3f8ca93bcca35e6b53061a34f9b70a053cb969651aa2877e03b893a22d"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_marker_validation.rs": {
+      "identity": {
+        "bytes": 10403,
+        "sha256": "10d622722b88b7cf0a1e5f5277a9be1f29fcd7b56a9a5c4f6c07158ade80d4f1"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs": {
+      "identity": {
+        "bytes": 4262,
+        "sha256": "ef8532e3294d165723304ea1cb5f1b308156644bdc7864daacea7a232ddbc003"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs": {
+      "identity": {
+        "bytes": 10904,
+        "sha256": "9c5f681a0cde462b1d89f73fb313929d90233e9f9bcf5fa17e435856644d1640"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/products/qualification/work/source/trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c": {
+      "identity": {
+        "bytes": 3256,
+        "sha256": "c2951d602d504cb319be5367a8245b6e44a91f0a4f2ebf57f86599b289d1a2e1"
+      },
+      "physical_mode": "0644"
+    },
+    "native/component-validation-r3/result.json": {
+      "identity": {
+        "bytes": 4746,
+        "sha256": "a76d41e9136b2e3646fb947f3393cde38abeabb001a3ecdf08c21dd31de1e051"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/retained-r2-launch-failure.json": {
+      "identity": {
+        "bytes": 10646,
+        "sha256": "c151ecac137961170b91bb7d0c6db5326e76bb06160a11235bcc063d782ecd54"
+      },
+      "physical_mode": "0600"
+    },
+    "native/component-validation-r3/runtime-originals.json": {
+      "identity": {
+        "bytes": 10514,
+        "sha256": "4f67a9f9c9063ce5f41903b726d72cb5f123853f3b30471c7395a52e39ff0e3c"
+      },
+      "physical_mode": "0600"
+    },
+    "native/controls-r1/definition.json": {
+      "identity": {
+        "bytes": 2629,
+        "sha256": "3c7a8d6f094b44f80dbaf8293f95cdbe8aafe25eb2ad352b7a7d5f35452cf87d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/controls-r1/prepare-and-emit.py": {
+      "identity": {
+        "bytes": 8699,
+        "sha256": "dc9b114d90e7c5f0db25129a03577c13e30f33387fcfef018cdeed90980193b3"
+      },
+      "physical_mode": "0600"
+    },
+    "native/controls-r1/source-emission-inputs.json": {
+      "identity": {
+        "bytes": 7844,
+        "sha256": "9950569c6435697b82f2ecb427db08ad2734a75692f0c1f5d84f6b35e471519d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/controls-r2/complete-control-inverse.json": {
+      "identity": {
+        "bytes": 36700,
+        "sha256": "8f6d759157e60f0107b57480132b8310af65c5cfa287e5aaad9af8b674c60e78"
+      },
+      "physical_mode": "0600"
+    },
+    "native/controls-r2/definition.json": {
+      "identity": {
+        "bytes": 2074,
+        "sha256": "7588e3011dbde43a2ccda9436dd27538e23612130f3f08c139fc07b7bf676629"
+      },
+      "physical_mode": "0600"
+    },
+    "native/controls-r2/prepare-and-emit.py": {
+      "identity": {
+        "bytes": 9311,
+        "sha256": "546842b74b0e6c15bac895ce1f1428d18816e15eeb6a4a581fb0d86606847e9e"
+      },
+      "physical_mode": "0600"
+    },
+    "native/controls-r2/retained-emission-r1-runtime-originals.json": {
+      "identity": {
+        "bytes": 8537,
+        "sha256": "f838879d23b89f019f3127d966e30ad1e31dcfa97504c7a47d59794114263725"
+      },
+      "physical_mode": "0600"
+    },
+    "native/controls-r2/source-emission-inputs.json": {
+      "identity": {
+        "bytes": 9248,
+        "sha256": "28dbdb62d99305d78b58eeb71b227aa4dbdfe927ee036cfeab3dc6375bcff3a7"
+      },
+      "physical_mode": "0600"
+    },
+    "native/controls-r2/source.diff": {
+      "identity": {
+        "bytes": 7612,
+        "sha256": "0ed4520bb4b6be35a6475e21fa494c1f11646e6847a2fb32ec282fed6f30d372"
+      },
+      "physical_mode": "0600"
+    },
+    "native/emission-object-diagnosis-r1/result.json": {
+      "identity": {
+        "bytes": 6572,
+        "sha256": "a7218a09e593afc06603cff99886d4669ed8b0fb9d3338b198007ac058c9508d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/emission-object-diagnosis-r2/result.json": {
+      "identity": {
+        "bytes": 30155,
+        "sha256": "2c0755263b64c0aebd73e39b0c4472f7ff96d3ae1d279cbc3a72b5df69935500"
+      },
+      "physical_mode": "0600"
+    },
+    "native/handoff-r1/artifact-index.json": {
+      "identity": {
+        "bytes": 211737,
+        "sha256": "bfb22763c9e2a30f252505a85b8ec4517d8ffb3e829c0e4dcbd3862f180ffd7c"
+      },
+      "physical_mode": "0600"
+    },
+    "native/handoff-r1/handoff.json": {
+      "identity": {
+        "bytes": 9230,
+        "sha256": "ffc05ad2da6b7598deff8475f652e1ecb242266cb9be996fae23a44817ec6e7a"
+      },
+      "physical_mode": "0600"
+    },
+    "native/handoff-r1/runtime-originals.json": {
+      "identity": {
+        "bytes": 572186,
+        "sha256": "57f33ae1201ee23be1dd2e0140cf636e8a78cb22ef07a6c9a1bd5bff35a2215d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/container-observation.json": {
+      "identity": {
+        "bytes": 29371,
+        "sha256": "1fb9b44c29091a7417c818b7b84f6ed55b0f661aa81a2b6a76bb3b1f042d7514"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/image-inspect.stderr.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/image-inspect.stdout.raw": {
+      "identity": {
+        "bytes": 1919,
+        "sha256": "8dcb13ece19e951abf7c86f5929d051fed3ec94d4aefc34f642eb13286b60f42"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/inner.py": {
+      "identity": {
+        "bytes": 1644,
+        "sha256": "acddfa2ea4aecd80a8065279785cd8771481ef69d4d50dd33cfe4d9cda8777ff"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/inputs.json": {
+      "identity": {
+        "bytes": 3005,
+        "sha256": "8e6184fa42c97393485c3cae49436b205ad8e74d6936144e8fc99404434e7a54"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/preparation-result.json": {
+      "identity": {
+        "bytes": 10495,
+        "sha256": "2ffe1238c9011dc17865019ce54ca62e759676772203a2cdd4671b4d3f17c0e6"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/native-environment.json": {
+      "identity": {
+        "bytes": 3755,
+        "sha256": "02bc9dcf400ba7a2c12047a3c40de4e8c33569603ca8f8ccd5c8cc03f2644f0d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/000.command.json": {
+      "identity": {
+        "bytes": 752,
+        "sha256": "4c3ad5dc6b4b55e193c3df2e009f6510a5abe2503efd0977edf24a0c5cf8753d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/000.stderr.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/000.stdout.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/001.command.json": {
+      "identity": {
+        "bytes": 798,
+        "sha256": "93a9aec6f08dbade5e9d81969336430a10b70fdd55c27b0f2459d000a708b4f9"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/001.stderr.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/001.stdout.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/002.command.json": {
+      "identity": {
+        "bytes": 844,
+        "sha256": "2c1af581367b2dd7ddd557b525b11068760df7e65c3707eca470043620a4a4df"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/002.stderr.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/002.stdout.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/003.command.json": {
+      "identity": {
+        "bytes": 754,
+        "sha256": "e863a5c886c39abdc3100c34a3d72412c504b4a9eae364816b14f9ba1d03e2ed"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/003.stderr.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/003.stdout.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/004.command.json": {
+      "identity": {
+        "bytes": 800,
+        "sha256": "29a06ac6e0043b224c476a1e4527d116eb047086b11308b40159f7ecf5e97714"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/004.stderr.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/004.stdout.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/005.command.json": {
+      "identity": {
+        "bytes": 845,
+        "sha256": "fde35e2713a2f1ef47900b4a1079338c1fc9f2677a150b688b6207ebae1c2e37"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/005.stderr.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/005.stdout.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/006.command.json": {
+      "identity": {
+        "bytes": 756,
+        "sha256": "c42d64ddf4cdc99a3c33d3ba0e44636143fa093f00d1d408ed96b82de96c55c6"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/006.stderr.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/006.stdout.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/007.command.json": {
+      "identity": {
+        "bytes": 802,
+        "sha256": "56dd9b789c37f8eeb2223179318dae3da396df769dc23f2f78264f53a9f721b3"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/007.stderr.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/007.stdout.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/008.command.json": {
+      "identity": {
+        "bytes": 846,
+        "sha256": "7f8738318547c0223702ab898784e83b5b0e57b957132f297008c885eee9edc3"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/008.stderr.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/008.stdout.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/009.command.json": {
+      "identity": {
+        "bytes": 756,
+        "sha256": "b3af7bd6deaeddee7d055e884c32cc35704b69e87df369c6cded8c886869371a"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/009.stderr.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/009.stdout.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/010.command.json": {
+      "identity": {
+        "bytes": 904,
+        "sha256": "920f721406e67b01a6ad6703f7b708f587c049547950e3365d89d12107f44c27"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/010.stderr.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/010.stdout.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/011.command.json": {
+      "identity": {
+        "bytes": 847,
+        "sha256": "9eea45954d57258a20d430a43e7476d82979cf0a516cb16d1aef28e30d5afd51"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/011.stderr.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/011.stdout.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/012.command.json": {
+      "identity": {
+        "bytes": 932,
+        "sha256": "72c807f6bfb03c412bed542494e25ba483df90cbe92b6b72277e20a3467baf61"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/012.stderr.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/commands/012.stdout.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/core-adaptations/guard.json": {
+      "identity": {
+        "bytes": 26968,
+        "sha256": "2c16e4f6f88112e5fcf7be8ae0b8be456ec7df9491c71fe5f38bdb93dfed042a"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/core-adaptations/marker.json": {
+      "identity": {
+        "bytes": 18887,
+        "sha256": "801a5234efbb2dc6b65672d75f07445d16e21b55c6f310498ea48a9931f897b1"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/core-adaptations/path.json": {
+      "identity": {
+        "bytes": 14888,
+        "sha256": "3bda8e6be26981aa8c29b8b3ad42e8038f317a30677f809e1f8baeee3d5f9112"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/core-adaptations/schema.json": {
+      "identity": {
+        "bytes": 69480,
+        "sha256": "879632931bced3ab945eb9ebe3bdfe7492a3bb9287aedd75168b37bfcd654e0b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/guard-promoted.o": {
+      "identity": {
+        "bytes": 13328,
+        "sha256": "a0afae8aa46029ef97e7810d43608c797d0d091ceaad93e1772e21a5af641b93"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/libtrnm_node_init_validation_aarch64_borrowed.a": {
+      "identity": {
+        "bytes": 68692,
+        "sha256": "376bf5ffdc1971627fc9b29d6fb03cf57dda615d6d3b4d0198a18580eadb03c5"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/marker-promoted.o": {
+      "identity": {
+        "bytes": 13664,
+        "sha256": "a138666ad233e41e84cba6f828259ac83b4734ef8a954abc09b448304a673a94"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/ng_abi.o": {
+      "identity": {
+        "bytes": 1296,
+        "sha256": "96ca738b29d8b170c728355f8e01471ccee03da4a7b6c5cb0aa8450d7650151a"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/ng_core.o": {
+      "identity": {
+        "bytes": 13344,
+        "sha256": "92574213045ce223a0c3a81ccdfce6479b67fe43419ab36da9f31f02e97e78fe"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/nm_abi.o": {
+      "identity": {
+        "bytes": 1296,
+        "sha256": "9c50708d7761351c370491bc115e7e4695de7e405f547720adb682e28d0dc9e2"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/nm_core.o": {
+      "identity": {
+        "bytes": 13680,
+        "sha256": "22ce22b6eacf94b6f2a8f4e6933554f6b6e1ef4e0acb032816247b2a8e818262"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/node_init_validation_aarch64_archive.hex": {
+      "identity": {
+        "bytes": 137385,
+        "sha256": "c10b29622621dee5fef820228049bbee55422d0d16729d4c5794d83ec0a47d03"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/node_init_validation_aarch64_binding.rs": {
+      "identity": {
+        "bytes": 6630,
+        "sha256": "79eb46e7a18bb9aefd697c0beb53a083427b694b9fb5dcfe74a865e43d0f17a2"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/node_init_validation_aarch64_manifest.json": {
+      "identity": {
+        "bytes": 271561,
+        "sha256": "d5abb8bd9dd91bdf93392fb6cec75c1b995db2954e6547824c38c55c76850cda"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/np_abi.o": {
+      "identity": {
+        "bytes": 1296,
+        "sha256": "cfc82bf8734c943511da5c8a26b48a679d62f7626c5354af2304fda721d8c9b8"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/np_core.o": {
+      "identity": {
+        "bytes": 9048,
+        "sha256": "4b4137eae8697bae66e952a56b117f0a60a05d7c698d8e17b3477ccb4c7b17c1"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/ns_abi.o": {
+      "identity": {
+        "bytes": 1296,
+        "sha256": "4ab19ad6a4ffcf02e1219d9bf3e9d77aed15085666931cbd50f7fd760ac679cb"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/ns_core.o": {
+      "identity": {
+        "bytes": 26552,
+        "sha256": "8384f552268b534433e589810965e6f5353c195b10d86deb99a2f6e33142149d"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/object-inverses/guard.json": {
+      "identity": {
+        "bytes": 53976,
+        "sha256": "4df7639ab5ba5962441ee27f29528601c0309c1defe8f518f48b133b6df1d423"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/object-inverses/marker.json": {
+      "identity": {
+        "bytes": 55322,
+        "sha256": "bd611841f52245a6ab14752b257e187e4d222cd642e392fecf2e99bddee8cbe9"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/object-inverses/path.json": {
+      "identity": {
+        "bytes": 36788,
+        "sha256": "3c2d731dc45ce09a6af6e06b4112f1e00a6f2a9f9cdc690227840514122a9e00"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/object-inverses/schema.json": {
+      "identity": {
+        "bytes": 106810,
+        "sha256": "00f07a1cd58dd1cecc557986d7e23edfc94d1616ba937faf008ebf31f1409165"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/guard/core-original.json": {
+      "identity": {
+        "bytes": 87422,
+        "sha256": "73a76cf6c3ce12c74d39c6dcf46f1cdd5ff89d9dd0c56fd58ac91aa433f10f82"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/guard/object-geometry.json": {
+      "identity": {
+        "bytes": 11654,
+        "sha256": "10f65d1c44f68c4dfecabeaa4f6a751162129401d1f8a9640f7f0590d1e83a0d"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/guard/program.o": {
+      "identity": {
+        "bytes": 13328,
+        "sha256": "ba19502a5b40b99d3aaf68a4797e81122bb38b250b187afb095ecd6fae549950"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/guard/receipt-original.json": {
+      "identity": {
+        "bytes": 11076,
+        "sha256": "5e634737f3bacdb6046c64402939f6e408d72205b6204d2fa4dac5e6a2a1f0b7"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/marker/core-original.json": {
+      "identity": {
+        "bytes": 69164,
+        "sha256": "cf5a25bf1d04ba83dee58233d145b4d4d8e2dadfbe7b79853d2d4469d835c760"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/marker/object-geometry.json": {
+      "identity": {
+        "bytes": 8230,
+        "sha256": "6965a18441e726e52ab002d9007e31a854f73bc4f93c6d0efcd1f1706c8f1367"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/marker/program.o": {
+      "identity": {
+        "bytes": 13664,
+        "sha256": "67b5ae96159a5391745f9ccc7bb9c2088e3803b43b67e38f040c51a2074fe9a6"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/marker/receipt-original.json": {
+      "identity": {
+        "bytes": 11037,
+        "sha256": "1163e3ee026920f6d8888e0c52f5d43c5addbe152bd43893dfc9f418b30aa1fc"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/path/core-original.json": {
+      "identity": {
+        "bytes": 47957,
+        "sha256": "03c0ced280d06a383f98ed8aee7c5509060169998f67052e73b82f7eaaeb2f1e"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/path/object-geometry.json": {
+      "identity": {
+        "bytes": 6505,
+        "sha256": "47305f725de1a671f9162d3f2b83dac2a670dd9a2030d25bc4aa3beab5cb3f9d"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/path/program.o": {
+      "identity": {
+        "bytes": 9032,
+        "sha256": "9b6de07c08df1999be01f17ef30c7127274d851270540df658a6968ecc3fadbc"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/path/receipt-original.json": {
+      "identity": {
+        "bytes": 11030,
+        "sha256": "6c393daf26d9728b5ecb16c18362b5a0b506ddd70531d1494d8c17598847023f"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/schema/core-original.json": {
+      "identity": {
+        "bytes": 146008,
+        "sha256": "e37333a6cad78c91b46951d09265918442dc06f1d64e764b8b5d7d99c3ee97e3"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/schema/object-geometry.json": {
+      "identity": {
+        "bytes": 29689,
+        "sha256": "93247bb6fd4746611b18ae6eeed8e67da9279966c76bb8ea35481343ba982871"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/schema/program.o": {
+      "identity": {
+        "bytes": 26536,
+        "sha256": "44d67ce750d9aafd3775576d72acb5bf2b1d28754a1b6e297885c3e944331679"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/original/schema/receipt-original.json": {
+      "identity": {
+        "bytes": 11402,
+        "sha256": "a3e42cff9fb6a608d7992e618501b18c940afa8d6324f61d95e346e46c82a5c5"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/path-promoted.o": {
+      "identity": {
+        "bytes": 9032,
+        "sha256": "4acd0a5849a59fee3c22b4cfc92e7ca2f31a55b21574d1b72a9d96f5e46df2ed"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/receipt-inverses/guard.json": {
+      "identity": {
+        "bytes": 44732,
+        "sha256": "f2cf6903b706031dd72c0a7cbdb5c4aee6fc62710b061be531421c75c207bb98"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/receipt-inverses/marker.json": {
+      "identity": {
+        "bytes": 44579,
+        "sha256": "c9421cf34342321533e6515a7faf03eaa08afb6e2bddb8795bcebf2b35993a02"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/receipt-inverses/path.json": {
+      "identity": {
+        "bytes": 44545,
+        "sha256": "a95b55964626051b7fb6aa29bb395cff1b4ea8e57f5464efff2c991be8665453"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/receipt-inverses/schema.json": {
+      "identity": {
+        "bytes": 46039,
+        "sha256": "7e96e76d146830a845e7e9ac4aea5f009cb6a9c4ef45a874a1af882f6eef98eb"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/products/static/result.json": {
+      "identity": {
+        "bytes": 84062,
+        "sha256": "d257a8154b6a87ebb3af6dc14f900d091b7c006b45e8bdf3d7972940874eac95"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/products/static/schema-promoted.o": {
+      "identity": {
+        "bytes": 26536,
+        "sha256": "c225ce761515a091d014638a8517b54c36c67a8b80c2cdf391782a1376360dd8"
+      },
+      "physical_mode": "0644"
+    },
+    "native/native-build-r1/result.json": {
+      "identity": {
+        "bytes": 6231,
+        "sha256": "e21c7456939cb89218168ba5cc91bb3f80bc1d1e95056f7e4bf04a35f19390ad"
+      },
+      "physical_mode": "0600"
+    },
+    "native/native-build-r1/runtime-originals.json": {
+      "identity": {
+        "bytes": 11085,
+        "sha256": "c1e35d2459a24ba5a0c7faa463371c15f25ca13c4f8d7cc8d0ac598099f4fdfb"
+      },
+      "physical_mode": "0600"
+    },
+    "native/qualification-controls-r1/complete-control-inverse.json": {
+      "identity": {
+        "bytes": 117851,
+        "sha256": "d290cf8328d0fa4b42e0158efac2cfab8c4beb011518fbc0428d0c12a186342a"
+      },
+      "physical_mode": "0600"
+    },
+    "native/qualification-controls-r1/control.diff": {
+      "identity": {
+        "bytes": 46192,
+        "sha256": "ed35974b3baa11eed834ef1038c13a22ad3a5222099297db8b3ab793ae6f0d5d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/qualification-controls-r1/definition.json": {
+      "identity": {
+        "bytes": 5446,
+        "sha256": "6af3fa3317374515551383ffd0f8292afef3ef1efd519883d4243fbc3af25fb2"
+      },
+      "physical_mode": "0600"
+    },
+    "native/qualification-controls-r1/geometry.c": {
+      "identity": {
+        "bytes": 4926,
+        "sha256": "e8c15fd33d3c2ba79908e5ea080ca0847ea8a8704e48184efc5bf0fb8f33622c"
+      },
+      "physical_mode": "0644"
+    },
+    "native/qualification-controls-r1/inputs.json": {
+      "identity": {
+        "bytes": 4847,
+        "sha256": "6521e30a5603c6ed4ed47877f10d0e234625c65b187de9dd790d1b510b6b68df"
+      },
+      "physical_mode": "0600"
+    },
+    "native/qualification-controls-r1/run-qualification.py": {
+      "identity": {
+        "bytes": 22893,
+        "sha256": "b3f0d4483d24ac364e24f6bb689e718c6774631381d75fde1bd926d206d9c24a"
+      },
+      "physical_mode": "0644"
+    },
+    "native/qualification-controls-r2/complete-control-inverse.json": {
+      "identity": {
+        "bytes": 113386,
+        "sha256": "299292f49ecdd0902bf314d4f972b4ef03a6d836429fa57ebd54d10c39c8f57c"
+      },
+      "physical_mode": "0600"
+    },
+    "native/qualification-controls-r2/control.diff": {
+      "identity": {
+        "bytes": 969,
+        "sha256": "bb0e21ff0fe7e70d6f63ad1b14714d2092f84f6d5f72e303b4bb3e0f83530253"
+      },
+      "physical_mode": "0600"
+    },
+    "native/qualification-controls-r2/definition.json": {
+      "identity": {
+        "bytes": 6395,
+        "sha256": "cabdd413571710a9223d1222d09bc36b530597ede3b9ac6c310510ad831daaa0"
+      },
+      "physical_mode": "0600"
+    },
+    "native/qualification-controls-r2/geometry.c": {
+      "identity": {
+        "bytes": 4926,
+        "sha256": "e8c15fd33d3c2ba79908e5ea080ca0847ea8a8704e48184efc5bf0fb8f33622c"
+      },
+      "physical_mode": "0644"
+    },
+    "native/qualification-controls-r2/inputs.json": {
+      "identity": {
+        "bytes": 4847,
+        "sha256": "7dae7767a9c09b3b5028470e09167384fb6a45f13ffb2dce47e46bcfff05e1c6"
+      },
+      "physical_mode": "0600"
+    },
+    "native/qualification-controls-r2/retained-r1-runtime-originals.json": {
+      "identity": {
+        "bytes": 12901,
+        "sha256": "2694b4b23d395ce69844d2db1abdb0715e57346ca17511cc332f5bf22e72115a"
+      },
+      "physical_mode": "0600"
+    },
+    "native/qualification-controls-r2/run-qualification.py": {
+      "identity": {
+        "bytes": 22893,
+        "sha256": "fa892e42529a6d881d168c672eb20032607bdb989ee2ec2bd1de398e240f68d1"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-definition-r1/complete-source-inverse.json": {
+      "identity": {
+        "bytes": 345416,
+        "sha256": "c4eca502508bc652792d7cb7dff30f724ae55dc79760221defc4f1380d82b52b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-definition-r1/new-source-tree.stderr.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-definition-r1/new-source-tree.stdout.raw": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-definition-r1/result.json": {
+      "identity": {
+        "bytes": 6864,
+        "sha256": "cdda6d36668a7f772e917d8062e406cc53ee885b677b9f6ff104ec77907cb69d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-definition-r1/source-overlay.json": {
+      "identity": {
+        "bytes": 4198,
+        "sha256": "41e39a9fdd8d6d989b3e05e03d69225f0247b541da265e637ce091924e839e9a"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-definition-r1/source.diff": {
+      "identity": {
+        "bytes": 73922,
+        "sha256": "60fe135d0c7a73bf3a63bbbc2f6b9ec901506900336c56ccea54019e1bb4b524"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/commands/fixed-parent-head.json": {
+      "identity": {
+        "bytes": 803,
+        "sha256": "627bea8f374c82b5b1602ff0272f08d8cea0eada777cc810685fd4584ec56467"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/commands/fixed-parent-head.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/commands/fixed-parent-head.stdout": {
+      "identity": {
+        "bytes": 41,
+        "sha256": "cfca7769a5b4b60c9dea87330250a73b08eb1fddfd57889eb070847c5c3df817"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/commands/fixed-parent-tree.json": {
+      "identity": {
+        "bytes": 810,
+        "sha256": "9899699e5a697eb875483d1a3872a44ec604a3d533294c4000f2d6522aa7d78e"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/commands/fixed-parent-tree.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/commands/fixed-parent-tree.stdout": {
+      "identity": {
+        "bytes": 41,
+        "sha256": "968c18e732fdb008fe07b1b213195763d329d9d4c71e80a379b435f0089114c3"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/commands/original-source-tree-entries.json": {
+      "identity": {
+        "bytes": 2722,
+        "sha256": "8d8b4f235e0a77b8fce79db1109c437d516e216f7f8efbfa73aba212c41b658d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/commands/original-source-tree-entries.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/commands/original-source-tree-entries.stdout": {
+      "identity": {
+        "bytes": 3181,
+        "sha256": "deb4811ed2184d7977c975110a5dd47058a738d03300d0a18f0656aa9a26f57c"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/failure.json": {
+      "identity": {
+        "bytes": 12289,
+        "sha256": "58b872d2e15c72ab37efda2b12ecedb2f624feb7f8d8a45e48606732ca46e90e"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/inputs-original.json": {
+      "identity": {
+        "bytes": 7844,
+        "sha256": "9950569c6435697b82f2ecb427db08ad2734a75692f0c1f5d84f6b35e471519d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/objects/guard/core-original.json": {
+      "identity": {
+        "bytes": 87422,
+        "sha256": "73a76cf6c3ce12c74d39c6dcf46f1cdd5ff89d9dd0c56fd58ac91aa433f10f82"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/objects/guard/object-geometry.json": {
+      "identity": {
+        "bytes": 11654,
+        "sha256": "10f65d1c44f68c4dfecabeaa4f6a751162129401d1f8a9640f7f0590d1e83a0d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/objects/guard/program.o": {
+      "identity": {
+        "bytes": 13328,
+        "sha256": "ba19502a5b40b99d3aaf68a4797e81122bb38b250b187afb095ecd6fae549950"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/objects/guard/receipt-original.json": {
+      "identity": {
+        "bytes": 11076,
+        "sha256": "5ae84b15c1ff4d71ca96a14e7f46b921fe3126d42111ad4747eb2697bfeb33b8"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/objects/marker/core-original.json": {
+      "identity": {
+        "bytes": 69164,
+        "sha256": "cf5a25bf1d04ba83dee58233d145b4d4d8e2dadfbe7b79853d2d4469d835c760"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/objects/marker/object-geometry.json": {
+      "identity": {
+        "bytes": 8230,
+        "sha256": "6965a18441e726e52ab002d9007e31a854f73bc4f93c6d0efcd1f1706c8f1367"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/objects/marker/program.o": {
+      "identity": {
+        "bytes": 13664,
+        "sha256": "67b5ae96159a5391745f9ccc7bb9c2088e3803b43b67e38f040c51a2074fe9a6"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/objects/marker/receipt-original.json": {
+      "identity": {
+        "bytes": 11037,
+        "sha256": "e552a55c5f489ef67713cdf392d31b791683fe5b226ddbf9c64ce516f4b410a2"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/objects/path/core-original.json": {
+      "identity": {
+        "bytes": 47957,
+        "sha256": "03c0ced280d06a383f98ed8aee7c5509060169998f67052e73b82f7eaaeb2f1e"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/objects/path/object-geometry.json": {
+      "identity": {
+        "bytes": 6505,
+        "sha256": "47305f725de1a671f9162d3f2b83dac2a670dd9a2030d25bc4aa3beab5cb3f9d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/objects/path/program.o": {
+      "identity": {
+        "bytes": 9032,
+        "sha256": "9b6de07c08df1999be01f17ef30c7127274d851270540df658a6968ecc3fadbc"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/objects/path/receipt-original.json": {
+      "identity": {
+        "bytes": 11030,
+        "sha256": "632eed863a742c05ae761cbc2f19627f8e3dfc0b8bf15c9e10d65f9ca6abedbf"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/objects/schema/program.o": {
+      "identity": {
+        "bytes": 26536,
+        "sha256": "44d67ce750d9aafd3775576d72acb5bf2b1d28754a1b6e297885c3e944331679"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/original-source-map.json": {
+      "identity": {
+        "bytes": 26196,
+        "sha256": "621efb9f0d82cd74541ba0c3d8ed9e6d120956739b805342169b62cbea825590"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r1/original-source/hia/components.json": {
+      "identity": {
+        "bytes": 1100655,
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/platform/node_init_guard_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 4424,
+        "sha256": "be8c14824e41aa19a70faedc3d327e5d676a28e3126213056ce8a4b79ca8b8de"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/platform/node_init_guard_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 12101,
+        "sha256": "7633227ea311dadcb6d196216d013f440bacd4e9a225c877de5fd6cfdca80aeb"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/platform/node_init_guard_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 11662,
+        "sha256": "a91e53855978a6aa45919ff65e7274a40718e963eabdd33ca39bd40abe3375e6"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/platform/node_init_marker_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 8982,
+        "sha256": "f756770267280414adfe1bbf1671bc9b0f33cfe945740432558112862f57c948"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/platform/node_init_marker_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 11621,
+        "sha256": "37635db97c95cd2588cb6298e0d9620d047ec31784701eb7f8de5cd17581abdf"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/platform/node_init_marker_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 8576,
+        "sha256": "0be835e1bb09fe38a017813238634c29284ec95f34991fbee2a3449ebff2c8ed"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/platform/node_init_path_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 8584,
+        "sha256": "ff478f3efa94eb92d6c06b966e27026f15d715a621ce1a5cd89eb2bfef7bcccf"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/platform/node_init_path_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 11866,
+        "sha256": "c5059a7c2de6eb6d1bcf0a820e47d0d75dbd3a259c6c85138b48e5a5263d2cd5"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/platform/node_init_path_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 6150,
+        "sha256": "9baf097213c01986e7ed29377f9355c15c71d682fd72505a0f7a4cbf36064fdc"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/platform/node_init_schema_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 7499,
+        "sha256": "14947d8508e48992d7efcf0f531d6227b35869e7bea681b11a8fe3b4005cffee"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/platform/node_init_schema_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 12266,
+        "sha256": "517dd61e20a30189b4f980b90697ed06bc597ab3e053ed38afca6477bcbe3d37"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/platform/node_init_schema_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 19439,
+        "sha256": "8438a5ea02a725371b0a91ae40ee69b7a5a3156492d4e046c4daf9665fecd529"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/tests/node_init_guard_source.rs": {
+      "identity": {
+        "bytes": 2694,
+        "sha256": "8845b33b0dceefac4301f0acd53db86113f58b008cde082e722faeac1770386a"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/tests/node_init_path_plain_source.rs": {
+      "identity": {
+        "bytes": 1607,
+        "sha256": "c149efb67c638013f7f09f30b8b210b26b91da14e801fbb9982320da91619146"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/tests/node_init_schema_source.rs": {
+      "identity": {
+        "bytes": 1119,
+        "sha256": "e35f4410eb9322fa1b9385c3b92e84ecbad1611678dfd8fb6c2f83c45e4ba565"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/tests/rust_node_init_guard_validation_boundary.rs": {
+      "identity": {
+        "bytes": 14955,
+        "sha256": "8815294a6416ba9648984e4aff7b2e3ea03cd992e1adf40c612ec88700749aaf"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/tests/rust_node_init_marker_validation_boundary.rs": {
+      "identity": {
+        "bytes": 18602,
+        "sha256": "a0a30dfdd9c8ba4c216f496ed3f408d2f31e7e529fc0b01ad5329e500bc6864b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/tests/rust_node_init_path_validation_boundary.rs": {
+      "identity": {
+        "bytes": 14328,
+        "sha256": "32076d085cc7cfc0a77a94efc4ebe17499c0decd39da40a1b9b71bc3aef1b06b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/tests/rust_node_init_schema_validation_boundary.rs": {
+      "identity": {
+        "bytes": 18951,
+        "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/toolchain-targets.lock.json": {
+      "identity": {
+        "bytes": 734,
+        "sha256": "91b00bb6616220fcdc8697f3e46a937c678d7d22f4122e627645fa3a34e12951"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/toolchain.lock.json": {
+      "identity": {
+        "bytes": 221,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/tools/direct_target.py": {
+      "identity": {
+        "bytes": 12500,
+        "sha256": "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/hia/tools/toolchain.py": {
+      "identity": {
+        "bytes": 14370,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs": {
+      "identity": {
+        "bytes": 4953,
+        "sha256": "8abf6271fd54e2f1238ef3c3a1cfeed0f8eaf6322f9a565952a57130dfeb9b70"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_io.rs": {
+      "identity": {
+        "bytes": 9630,
+        "sha256": "1fbfa6eb3aa8d0f65b554b2f575a07ed237cd5bee099671c83404c65a378c0fa"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_marker_validation.rs": {
+      "identity": {
+        "bytes": 10401,
+        "sha256": "e0efce8bdd9eb9bb33a3c26762e0f9c5e14a10f01545f052c9f5249bb57b04ba"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs": {
+      "identity": {
+        "bytes": 4260,
+        "sha256": "6ef69f98cad125f2dc82b207c8763454fbca52221f36df898f12998c936273e1"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs": {
+      "identity": {
+        "bytes": 10902,
+        "sha256": "9633f5769a37bdb3f57077fe7eedf3937bad02db841c1d3a3db1b13d77ddfd5c"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r1/original-source/trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c": {
+      "identity": {
+        "bytes": 3256,
+        "sha256": "c2951d602d504cb319be5367a8245b6e44a91f0a4f2ebf57f86599b289d1a2e1"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/commands/fixed-parent-head-after.json": {
+      "identity": {
+        "bytes": 821,
+        "sha256": "4aacc2b6bbba1a09a6175017c32c75523aeb7f81729664809945a78e20263af1"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/commands/fixed-parent-head-after.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/commands/fixed-parent-head-after.stdout": {
+      "identity": {
+        "bytes": 41,
+        "sha256": "cfca7769a5b4b60c9dea87330250a73b08eb1fddfd57889eb070847c5c3df817"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/commands/fixed-parent-head.json": {
+      "identity": {
+        "bytes": 803,
+        "sha256": "2ce10940632ab5c4917fea34e106dd1d3da995d810866a2b72028adcfe993f00"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/commands/fixed-parent-head.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/commands/fixed-parent-head.stdout": {
+      "identity": {
+        "bytes": 41,
+        "sha256": "cfca7769a5b4b60c9dea87330250a73b08eb1fddfd57889eb070847c5c3df817"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/commands/fixed-parent-tree.json": {
+      "identity": {
+        "bytes": 810,
+        "sha256": "a61c468417fba1c9fbbb1a645dbde92b42fc4cd164c52dc04727f1725009ea55"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/commands/fixed-parent-tree.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/commands/fixed-parent-tree.stdout": {
+      "identity": {
+        "bytes": 41,
+        "sha256": "968c18e732fdb008fe07b1b213195763d329d9d4c71e80a379b435f0089114c3"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/commands/original-source-tree-entries.json": {
+      "identity": {
+        "bytes": 2722,
+        "sha256": "0b0367d341ed074debb6082af09843a82571398c29be4d315c8bffc1ec29a1b1"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/commands/original-source-tree-entries.stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/commands/original-source-tree-entries.stdout": {
+      "identity": {
+        "bytes": 3181,
+        "sha256": "deb4811ed2184d7977c975110a5dd47058a738d03300d0a18f0656aa9a26f57c"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/inputs-original.json": {
+      "identity": {
+        "bytes": 9248,
+        "sha256": "28dbdb62d99305d78b58eeb71b227aa4dbdfe927ee036cfeab3dc6375bcff3a7"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/objects/guard/core-original.json": {
+      "identity": {
+        "bytes": 87422,
+        "sha256": "73a76cf6c3ce12c74d39c6dcf46f1cdd5ff89d9dd0c56fd58ac91aa433f10f82"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/objects/guard/object-geometry.json": {
+      "identity": {
+        "bytes": 11654,
+        "sha256": "10f65d1c44f68c4dfecabeaa4f6a751162129401d1f8a9640f7f0590d1e83a0d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/objects/guard/program.o": {
+      "identity": {
+        "bytes": 13328,
+        "sha256": "ba19502a5b40b99d3aaf68a4797e81122bb38b250b187afb095ecd6fae549950"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/objects/guard/receipt-original.json": {
+      "identity": {
+        "bytes": 11076,
+        "sha256": "5e634737f3bacdb6046c64402939f6e408d72205b6204d2fa4dac5e6a2a1f0b7"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/objects/marker/core-original.json": {
+      "identity": {
+        "bytes": 69164,
+        "sha256": "cf5a25bf1d04ba83dee58233d145b4d4d8e2dadfbe7b79853d2d4469d835c760"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/objects/marker/object-geometry.json": {
+      "identity": {
+        "bytes": 8230,
+        "sha256": "6965a18441e726e52ab002d9007e31a854f73bc4f93c6d0efcd1f1706c8f1367"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/objects/marker/program.o": {
+      "identity": {
+        "bytes": 13664,
+        "sha256": "67b5ae96159a5391745f9ccc7bb9c2088e3803b43b67e38f040c51a2074fe9a6"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/objects/marker/receipt-original.json": {
+      "identity": {
+        "bytes": 11037,
+        "sha256": "1163e3ee026920f6d8888e0c52f5d43c5addbe152bd43893dfc9f418b30aa1fc"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/objects/path/core-original.json": {
+      "identity": {
+        "bytes": 47957,
+        "sha256": "03c0ced280d06a383f98ed8aee7c5509060169998f67052e73b82f7eaaeb2f1e"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/objects/path/object-geometry.json": {
+      "identity": {
+        "bytes": 6505,
+        "sha256": "47305f725de1a671f9162d3f2b83dac2a670dd9a2030d25bc4aa3beab5cb3f9d"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/objects/path/program.o": {
+      "identity": {
+        "bytes": 9032,
+        "sha256": "9b6de07c08df1999be01f17ef30c7127274d851270540df658a6968ecc3fadbc"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/objects/path/receipt-original.json": {
+      "identity": {
+        "bytes": 11030,
+        "sha256": "6c393daf26d9728b5ecb16c18362b5a0b506ddd70531d1494d8c17598847023f"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/objects/schema/core-original.json": {
+      "identity": {
+        "bytes": 146008,
+        "sha256": "e37333a6cad78c91b46951d09265918442dc06f1d64e764b8b5d7d99c3ee97e3"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/objects/schema/object-geometry.json": {
+      "identity": {
+        "bytes": 29689,
+        "sha256": "93247bb6fd4746611b18ae6eeed8e67da9279966c76bb8ea35481343ba982871"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/objects/schema/program.o": {
+      "identity": {
+        "bytes": 26536,
+        "sha256": "44d67ce750d9aafd3775576d72acb5bf2b1d28754a1b6e297885c3e944331679"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/objects/schema/receipt-original.json": {
+      "identity": {
+        "bytes": 11402,
+        "sha256": "a3e42cff9fb6a608d7992e618501b18c940afa8d6324f61d95e346e46c82a5c5"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source-map.json": {
+      "identity": {
+        "bytes": 26196,
+        "sha256": "3d63d4b08b719298c0b41628e868777ea54c1910385b585c56c0f016c0b72a83"
+      },
+      "physical_mode": "0600"
+    },
+    "native/source-emission-r2/original-source/hia/components.json": {
+      "identity": {
+        "bytes": 1100655,
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/platform/node_init_guard_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 4424,
+        "sha256": "be8c14824e41aa19a70faedc3d327e5d676a28e3126213056ce8a4b79ca8b8de"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/platform/node_init_guard_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 12101,
+        "sha256": "7633227ea311dadcb6d196216d013f440bacd4e9a225c877de5fd6cfdca80aeb"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/platform/node_init_guard_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 11662,
+        "sha256": "a91e53855978a6aa45919ff65e7274a40718e963eabdd33ca39bd40abe3375e6"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/platform/node_init_marker_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 8982,
+        "sha256": "f756770267280414adfe1bbf1671bc9b0f33cfe945740432558112862f57c948"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/platform/node_init_marker_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 11621,
+        "sha256": "37635db97c95cd2588cb6298e0d9620d047ec31784701eb7f8de5cd17581abdf"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/platform/node_init_marker_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 8576,
+        "sha256": "0be835e1bb09fe38a017813238634c29284ec95f34991fbee2a3449ebff2c8ed"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/platform/node_init_path_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 8584,
+        "sha256": "ff478f3efa94eb92d6c06b966e27026f15d715a621ce1a5cd89eb2bfef7bcccf"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/platform/node_init_path_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 11866,
+        "sha256": "c5059a7c2de6eb6d1bcf0a820e47d0d75dbd3a259c6c85138b48e5a5263d2cd5"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/platform/node_init_path_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 6150,
+        "sha256": "9baf097213c01986e7ed29377f9355c15c71d682fd72505a0f7a4cbf36064fdc"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/platform/node_init_schema_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 7499,
+        "sha256": "14947d8508e48992d7efcf0f531d6227b35869e7bea681b11a8fe3b4005cffee"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/platform/node_init_schema_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 12266,
+        "sha256": "517dd61e20a30189b4f980b90697ed06bc597ab3e053ed38afca6477bcbe3d37"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/platform/node_init_schema_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 19439,
+        "sha256": "8438a5ea02a725371b0a91ae40ee69b7a5a3156492d4e046c4daf9665fecd529"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/tests/node_init_guard_source.rs": {
+      "identity": {
+        "bytes": 2694,
+        "sha256": "8845b33b0dceefac4301f0acd53db86113f58b008cde082e722faeac1770386a"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/tests/node_init_path_plain_source.rs": {
+      "identity": {
+        "bytes": 1607,
+        "sha256": "c149efb67c638013f7f09f30b8b210b26b91da14e801fbb9982320da91619146"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/tests/node_init_schema_source.rs": {
+      "identity": {
+        "bytes": 1119,
+        "sha256": "e35f4410eb9322fa1b9385c3b92e84ecbad1611678dfd8fb6c2f83c45e4ba565"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/tests/rust_node_init_guard_validation_boundary.rs": {
+      "identity": {
+        "bytes": 14955,
+        "sha256": "8815294a6416ba9648984e4aff7b2e3ea03cd992e1adf40c612ec88700749aaf"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/tests/rust_node_init_marker_validation_boundary.rs": {
+      "identity": {
+        "bytes": 18602,
+        "sha256": "a0a30dfdd9c8ba4c216f496ed3f408d2f31e7e529fc0b01ad5329e500bc6864b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/tests/rust_node_init_path_validation_boundary.rs": {
+      "identity": {
+        "bytes": 14328,
+        "sha256": "32076d085cc7cfc0a77a94efc4ebe17499c0decd39da40a1b9b71bc3aef1b06b"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/tests/rust_node_init_schema_validation_boundary.rs": {
+      "identity": {
+        "bytes": 18951,
+        "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/toolchain-targets.lock.json": {
+      "identity": {
+        "bytes": 734,
+        "sha256": "91b00bb6616220fcdc8697f3e46a937c678d7d22f4122e627645fa3a34e12951"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/toolchain.lock.json": {
+      "identity": {
+        "bytes": 221,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/tools/direct_target.py": {
+      "identity": {
+        "bytes": 12500,
+        "sha256": "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/hia/tools/toolchain.py": {
+      "identity": {
+        "bytes": 14370,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs": {
+      "identity": {
+        "bytes": 4953,
+        "sha256": "8abf6271fd54e2f1238ef3c3a1cfeed0f8eaf6322f9a565952a57130dfeb9b70"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_io.rs": {
+      "identity": {
+        "bytes": 9630,
+        "sha256": "1fbfa6eb3aa8d0f65b554b2f575a07ed237cd5bee099671c83404c65a378c0fa"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_marker_validation.rs": {
+      "identity": {
+        "bytes": 10401,
+        "sha256": "e0efce8bdd9eb9bb33a3c26762e0f9c5e14a10f01545f052c9f5249bb57b04ba"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs": {
+      "identity": {
+        "bytes": 4260,
+        "sha256": "6ef69f98cad125f2dc82b207c8763454fbca52221f36df898f12998c936273e1"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs": {
+      "identity": {
+        "bytes": 10902,
+        "sha256": "9633f5769a37bdb3f57077fe7eedf3937bad02db841c1d3a3db1b13d77ddfd5c"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/original-source/trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c": {
+      "identity": {
+        "bytes": 3256,
+        "sha256": "c2951d602d504cb319be5367a8245b6e44a91f0a4f2ebf57f86599b289d1a2e1"
+      },
+      "physical_mode": "0644"
+    },
+    "native/source-emission-r2/result.json": {
+      "identity": {
+        "bytes": 18325,
+        "sha256": "7f9058ccda88707937cc3a1faa83914d4c8e0dac5462b79d7885fda8168850a6"
+      },
+      "physical_mode": "0600"
+    },
+    "originals/artifact_index.json": {
+      "identity": {
+        "bytes": 211737,
+        "sha256": "bfb22763c9e2a30f252505a85b8ec4517d8ffb3e829c0e4dcbd3862f180ffd7c"
+      },
+      "physical_mode": "0600"
+    },
+    "originals/emission.json": {
+      "identity": {
+        "bytes": 18325,
+        "sha256": "7f9058ccda88707937cc3a1faa83914d4c8e0dac5462b79d7885fda8168850a6"
+      },
+      "physical_mode": "0600"
+    },
+    "originals/handoff.json": {
+      "identity": {
+        "bytes": 9230,
+        "sha256": "ffc05ad2da6b7598deff8475f652e1ecb242266cb9be996fae23a44817ec6e7a"
+      },
+      "physical_mode": "0600"
+    },
+    "originals/native.json": {
+      "identity": {
+        "bytes": 84062,
+        "sha256": "d257a8154b6a87ebb3af6dc14f900d091b7c006b45e8bdf3d7972940874eac95"
+      },
+      "physical_mode": "0600"
+    },
+    "originals/native_outer.json": {
+      "identity": {
+        "bytes": 6231,
+        "sha256": "e21c7456939cb89218168ba5cc91bb3f80bc1d1e95056f7e4bf04a35f19390ad"
+      },
+      "physical_mode": "0600"
+    },
+    "originals/preparation.json": {
+      "identity": {
+        "bytes": 16848,
+        "sha256": "0aa314f0fdbb741e474af1af79c799cf6900702c87a9de613d8af9593a30623f"
+      },
+      "physical_mode": "0600"
+    },
+    "originals/product_overlay.json": {
+      "identity": {
+        "bytes": 5437,
+        "sha256": "0ebdcb7edf020fcd74bd15b94b7235c3a3e227befff1c32cfb4c37562b0fc611"
+      },
+      "physical_mode": "0600"
+    },
+    "originals/qualification.json": {
+      "identity": {
+        "bytes": 70271,
+        "sha256": "24b3933ed4419cef60d1f73aec8ea9336a524596e4a52ef497e53748f6600156"
+      },
+      "physical_mode": "0600"
+    },
+    "originals/qualification_outer.json": {
+      "identity": {
+        "bytes": 4746,
+        "sha256": "a76d41e9136b2e3646fb947f3393cde38abeabb001a3ecdf08c21dd31de1e051"
+      },
+      "physical_mode": "0600"
+    },
+    "originals/runtime.json": {
+      "identity": {
+        "bytes": 572186,
+        "sha256": "57f33ae1201ee23be1dd2e0140cf636e8a78cb22ef07a6c9a1bd5bff35a2215d"
+      },
+      "physical_mode": "0600"
+    },
+    "originals/source_definition.json": {
+      "identity": {
+        "bytes": 6864,
+        "sha256": "cdda6d36668a7f772e917d8062e406cc53ee885b677b9f6ff104ec77907cb69d"
+      },
+      "physical_mode": "0600"
+    },
+    "qualification-inputs/archive/libtrnm_node_init_validation_aarch64_borrowed.a": {
+      "identity": {
+        "bytes": 68692,
+        "sha256": "376bf5ffdc1971627fc9b29d6fb03cf57dda615d6d3b4d0198a18580eadb03c5"
+      },
+      "physical_mode": "0644"
+    },
+    "qualification-inputs/geometry_driver/geometry.c": {
+      "identity": {
+        "bytes": 4926,
+        "sha256": "e8c15fd33d3c2ba79908e5ea080ca0847ea8a8704e48184efc5bf0fb8f33622c"
+      },
+      "physical_mode": "0644"
+    },
+    "qualification-inputs/io_archive/libtrnm_node_init_io_aarch64.a": {
+      "identity": {
+        "bytes": 59960,
+        "sha256": "ab4efeabb0f15c2b1a50a12a81e28302759b4e5494dfc4acada91a9a0b2eed62"
+      },
+      "physical_mode": "0644"
+    },
+    "qualification-inputs/io_elf_helper/elf_binding.py": {
+      "identity": {
+        "bytes": 18364,
+        "sha256": "246b72e7e815468d41c248db1dcdf1613f8553e873e41d3a63cd11fd58679207"
+      },
+      "physical_mode": "0644"
+    },
+    "qualification-inputs/io_object_io-step.o/io-step.o": {
+      "identity": {
+        "bytes": 16744,
+        "sha256": "0c1696797c532c1cdddb9b67f7f3d17ec8441ab5e6a198f8ef388f86b75f1430"
+      },
+      "physical_mode": "0644"
+    },
+    "qualification-inputs/io_object_io-sys.o/io-sys.o": {
+      "identity": {
+        "bytes": 1456,
+        "sha256": "8d45a4cfb1cee0dbe9df5ce25c20f41ca8aa727f927a90cae2b424a70a51ff47"
+      },
+      "physical_mode": "0644"
+    },
+    "qualification-inputs/io_object_marker-step.o/marker-step.o": {
+      "identity": {
+        "bytes": 7904,
+        "sha256": "a9aa473ee03632e85a4f80d40bb6ea6ba0feeadd8739fd77ed27502ba8c72901"
+      },
+      "physical_mode": "0644"
+    },
+    "qualification-inputs/io_original_qualification/result.json": {
+      "identity": {
+        "bytes": 139093,
+        "sha256": "20968e67565b16134ce6e39ca5678ea729215138282126a57c975c0ade652ec3"
+      },
+      "physical_mode": "0600"
+    },
+    "qualification-inputs/io_rust/rust_aarch64.rs": {
+      "identity": {
+        "bytes": 9632,
+        "sha256": "17a3ab3f8ca93bcca35e6b53061a34f9b70a053cb969651aa2877e03b893a22d"
+      },
+      "physical_mode": "0644"
+    },
+    "qualification-inputs/io_static_result/result.json": {
+      "identity": {
+        "bytes": 178215,
+        "sha256": "d4678ce17ff6ff5c0c41b79af65594eed31edeaa745439964109a314a5b2871f"
+      },
+      "physical_mode": "0600"
+    },
+    "qualification-inputs/runner/run-qualification.py": {
+      "identity": {
+        "bytes": 22893,
+        "sha256": "fa892e42529a6d881d168c672eb20032607bdb989ee2ec2bd1de398e240f68d1"
+      },
+      "physical_mode": "0644"
+    },
+    "qualification-inputs/source_definition/result.json": {
+      "identity": {
+        "bytes": 6864,
+        "sha256": "cdda6d36668a7f772e917d8062e406cc53ee885b677b9f6ff104ec77907cb69d"
+      },
+      "physical_mode": "0600"
+    },
+    "qualification-inputs/static_handoff/result.json": {
+      "identity": {
+        "bytes": 6231,
+        "sha256": "e21c7456939cb89218168ba5cc91bb3f80bc1d1e95056f7e4bf04a35f19390ad"
+      },
+      "physical_mode": "0600"
+    },
+    "qualification-inputs/static_result/result.json": {
+      "identity": {
+        "bytes": 84062,
+        "sha256": "d257a8154b6a87ebb3af6dc14f900d091b7c006b45e8bdf3d7972940874eac95"
+      },
+      "physical_mode": "0600"
+    },
+    "source/chain/hia/components.json": {
+      "identity": {
+        "bytes": 1100655,
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_guard_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 4424,
+        "sha256": "be8c14824e41aa19a70faedc3d327e5d676a28e3126213056ce8a4b79ca8b8de"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_guard_validation_v1/borrowed_aarch64.S": {
+      "identity": {
+        "bytes": 2928,
+        "sha256": "b500eb67bca9d819bd70c3fc9e4f2f09660f05ed54fbbcbea979b49d9e592ca5"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_guard_validation_v1/rust_aarch64.rs": {
+      "identity": {
+        "bytes": 4955,
+        "sha256": "45fadb73e9b530f51e9914a4d58082900d385e72645d186c4dba325c27900f83"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_guard_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 12101,
+        "sha256": "7633227ea311dadcb6d196216d013f440bacd4e9a225c877de5fd6cfdca80aeb"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_guard_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 11662,
+        "sha256": "a91e53855978a6aa45919ff65e7274a40718e963eabdd33ca39bd40abe3375e6"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_marker_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 8982,
+        "sha256": "f756770267280414adfe1bbf1671bc9b0f33cfe945740432558112862f57c948"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_marker_validation_v1/borrowed_aarch64.S": {
+      "identity": {
+        "bytes": 2931,
+        "sha256": "4c42c701acf179449a018c8d87de851ea612ca2761a63f4596c512cf8fb7eed1"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_marker_validation_v1/rust_aarch64.rs": {
+      "identity": {
+        "bytes": 10403,
+        "sha256": "10d622722b88b7cf0a1e5f5277a9be1f29fcd7b56a9a5c4f6c07158ade80d4f1"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_marker_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 11621,
+        "sha256": "37635db97c95cd2588cb6298e0d9620d047ec31784701eb7f8de5cd17581abdf"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_marker_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 8576,
+        "sha256": "0be835e1bb09fe38a017813238634c29284ec95f34991fbee2a3449ebff2c8ed"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_path_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 8584,
+        "sha256": "ff478f3efa94eb92d6c06b966e27026f15d715a621ce1a5cd89eb2bfef7bcccf"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_path_validation_v1/borrowed_aarch64.S": {
+      "identity": {
+        "bytes": 2913,
+        "sha256": "0d20cda7ee586b748c9ea77b3c6b797ced99f8d055a9eefe7bc7d3098f5542e5"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_path_validation_v1/rust_aarch64.rs": {
+      "identity": {
+        "bytes": 4262,
+        "sha256": "ef8532e3294d165723304ea1cb5f1b308156644bdc7864daacea7a232ddbc003"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_path_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 11866,
+        "sha256": "c5059a7c2de6eb6d1bcf0a820e47d0d75dbd3a259c6c85138b48e5a5263d2cd5"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_path_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 6150,
+        "sha256": "9baf097213c01986e7ed29377f9355c15c71d682fd72505a0f7a4cbf36064fdc"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_schema_validation_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 7499,
+        "sha256": "14947d8508e48992d7efcf0f531d6227b35869e7bea681b11a8fe3b4005cffee"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_schema_validation_v1/borrowed_aarch64.S": {
+      "identity": {
+        "bytes": 2931,
+        "sha256": "0b16eabe432d9fc3546b5e2b8f74f98330c917f3ea5b533d004b4cfe897c18dc"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_schema_validation_v1/rust_aarch64.rs": {
+      "identity": {
+        "bytes": 10904,
+        "sha256": "9c5f681a0cde462b1d89f73fb313929d90233e9f9bcf5fa17e435856644d1640"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_schema_validation_v1/static_build.py": {
+      "identity": {
+        "bytes": 12266,
+        "sha256": "517dd61e20a30189b4f980b90697ed06bc597ab3e053ed38afca6477bcbe3d37"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_schema_validation_v1/validate.hepta": {
+      "identity": {
+        "bytes": 19439,
+        "sha256": "8438a5ea02a725371b0a91ae40ee69b7a5a3156492d4e046c4daf9665fecd529"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_validation_aarch64_v1/AARCH64_PROFILE.md": {
+      "identity": {
+        "bytes": 4266,
+        "sha256": "cd7173c3de5f179f6b06229d94f79f96f4111848e81ae004d39b4b1478252b29"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_validation_aarch64_v1/aarch64_elf.py": {
+      "identity": {
+        "bytes": 19468,
+        "sha256": "3abb88b94aa41c57ff2c4531e0f2909f617f8eba647918368de8bf6027804a05"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/platform/node_init_validation_aarch64_v1/static_build.py": {
+      "identity": {
+        "bytes": 20779,
+        "sha256": "f03e62d97d817c1fd8ee21290aef908ae671242a019f384835e60b9227dc9b5b"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/tests/node_init_guard_source.rs": {
+      "identity": {
+        "bytes": 2694,
+        "sha256": "8845b33b0dceefac4301f0acd53db86113f58b008cde082e722faeac1770386a"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/tests/node_init_path_plain_source.rs": {
+      "identity": {
+        "bytes": 1607,
+        "sha256": "c149efb67c638013f7f09f30b8b210b26b91da14e801fbb9982320da91619146"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/tests/node_init_schema_source.rs": {
+      "identity": {
+        "bytes": 1119,
+        "sha256": "e35f4410eb9322fa1b9385c3b92e84ecbad1611678dfd8fb6c2f83c45e4ba565"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/tests/rust_node_init_guard_validation_boundary.rs": {
+      "identity": {
+        "bytes": 14955,
+        "sha256": "8815294a6416ba9648984e4aff7b2e3ea03cd992e1adf40c612ec88700749aaf"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/tests/rust_node_init_marker_validation_boundary.rs": {
+      "identity": {
+        "bytes": 18602,
+        "sha256": "a0a30dfdd9c8ba4c216f496ed3f408d2f31e7e529fc0b01ad5329e500bc6864b"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/tests/rust_node_init_path_validation_boundary.rs": {
+      "identity": {
+        "bytes": 14328,
+        "sha256": "32076d085cc7cfc0a77a94efc4ebe17499c0decd39da40a1b9b71bc3aef1b06b"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/tests/rust_node_init_schema_validation_boundary.rs": {
+      "identity": {
+        "bytes": 18951,
+        "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/toolchain-targets.lock.json": {
+      "identity": {
+        "bytes": 734,
+        "sha256": "91b00bb6616220fcdc8697f3e46a937c678d7d22f4122e627645fa3a34e12951"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/toolchain.lock.json": {
+      "identity": {
+        "bytes": 221,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/tools/direct_target.py": {
+      "identity": {
+        "bytes": 12500,
+        "sha256": "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/hia/tools/toolchain.py": {
+      "identity": {
+        "bytes": 14370,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs": {
+      "identity": {
+        "bytes": 4953,
+        "sha256": "8abf6271fd54e2f1238ef3c3a1cfeed0f8eaf6322f9a565952a57130dfeb9b70"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_io.rs": {
+      "identity": {
+        "bytes": 9630,
+        "sha256": "1fbfa6eb3aa8d0f65b554b2f575a07ed237cd5bee099671c83404c65a378c0fa"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_marker_validation.rs": {
+      "identity": {
+        "bytes": 10401,
+        "sha256": "e0efce8bdd9eb9bb33a3c26762e0f9c5e14a10f01545f052c9f5249bb57b04ba"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs": {
+      "identity": {
+        "bytes": 4260,
+        "sha256": "6ef69f98cad125f2dc82b207c8763454fbca52221f36df898f12998c936273e1"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs": {
+      "identity": {
+        "bytes": 10902,
+        "sha256": "9633f5769a37bdb3f57077fe7eedf3937bad02db841c1d3a3db1b13d77ddfd5c"
+      },
+      "physical_mode": "0644"
+    },
+    "source/chain/trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c": {
+      "identity": {
+        "bytes": 3256,
+        "sha256": "c2951d602d504cb319be5367a8245b6e44a91f0a4f2ebf57f86599b289d1a2e1"
+      },
+      "physical_mode": "0644"
+    },
+    "source/complete-source-inverse.json": {
+      "identity": {
+        "bytes": 12112838,
+        "sha256": "7bb70e77bda2e0e2314b69f0fce1642a5ced9514f42600c75cf15b5fce72e69c"
+      },
+      "physical_mode": "0644"
+    }
+  },
+  "original_bytes_rewritten": false,
+  "schema": "trnm.node-init-validation.aarch64-borrowed-original-artifact-index.v1",
+  "total_bytes": 70484091
+}

@@ -1,0 +1,722 @@
+{
+  "actual_native_jobs": [
+    "1a2aa55e0b3-d253-2120c",
+    "1a2aa5e9a79-d253-21323",
+    "1a2aa684758-d253-2145a"
+  ],
+  "actual_tested_source": {
+    "all_tested_sources_equal_publication_context": true,
+    "commit": "2c5bb70f5b6f5eeacf8902cd44a0b8482e5689b6",
+    "inputs": {
+      "hia/components.json": {
+        "bytes": 1100655,
+        "mode": 420,
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      "hia/platform/node_init_guard_validation_v1/CONTRACT.md": {
+        "bytes": 4424,
+        "mode": 420,
+        "sha256": "be8c14824e41aa19a70faedc3d327e5d676a28e3126213056ce8a4b79ca8b8de"
+      },
+      "hia/platform/node_init_guard_validation_v1/borrowed_aarch64.S": {
+        "bytes": 2928,
+        "mode": 420,
+        "sha256": "b500eb67bca9d819bd70c3fc9e4f2f09660f05ed54fbbcbea979b49d9e592ca5"
+      },
+      "hia/platform/node_init_guard_validation_v1/rust_aarch64.rs": {
+        "bytes": 4955,
+        "mode": 420,
+        "sha256": "45fadb73e9b530f51e9914a4d58082900d385e72645d186c4dba325c27900f83"
+      },
+      "hia/platform/node_init_guard_validation_v1/static_build.py": {
+        "bytes": 12101,
+        "mode": 420,
+        "sha256": "7633227ea311dadcb6d196216d013f440bacd4e9a225c877de5fd6cfdca80aeb"
+      },
+      "hia/platform/node_init_guard_validation_v1/validate.hepta": {
+        "bytes": 11662,
+        "mode": 420,
+        "sha256": "a91e53855978a6aa45919ff65e7274a40718e963eabdd33ca39bd40abe3375e6"
+      },
+      "hia/platform/node_init_marker_validation_v1/CONTRACT.md": {
+        "bytes": 8982,
+        "mode": 420,
+        "sha256": "f756770267280414adfe1bbf1671bc9b0f33cfe945740432558112862f57c948"
+      },
+      "hia/platform/node_init_marker_validation_v1/borrowed_aarch64.S": {
+        "bytes": 2931,
+        "mode": 420,
+        "sha256": "4c42c701acf179449a018c8d87de851ea612ca2761a63f4596c512cf8fb7eed1"
+      },
+      "hia/platform/node_init_marker_validation_v1/rust_aarch64.rs": {
+        "bytes": 10403,
+        "mode": 420,
+        "sha256": "10d622722b88b7cf0a1e5f5277a9be1f29fcd7b56a9a5c4f6c07158ade80d4f1"
+      },
+      "hia/platform/node_init_marker_validation_v1/static_build.py": {
+        "bytes": 11621,
+        "mode": 420,
+        "sha256": "37635db97c95cd2588cb6298e0d9620d047ec31784701eb7f8de5cd17581abdf"
+      },
+      "hia/platform/node_init_marker_validation_v1/validate.hepta": {
+        "bytes": 8576,
+        "mode": 420,
+        "sha256": "0be835e1bb09fe38a017813238634c29284ec95f34991fbee2a3449ebff2c8ed"
+      },
+      "hia/platform/node_init_path_validation_v1/CONTRACT.md": {
+        "bytes": 8584,
+        "mode": 420,
+        "sha256": "ff478f3efa94eb92d6c06b966e27026f15d715a621ce1a5cd89eb2bfef7bcccf"
+      },
+      "hia/platform/node_init_path_validation_v1/borrowed_aarch64.S": {
+        "bytes": 2913,
+        "mode": 420,
+        "sha256": "0d20cda7ee586b748c9ea77b3c6b797ced99f8d055a9eefe7bc7d3098f5542e5"
+      },
+      "hia/platform/node_init_path_validation_v1/rust_aarch64.rs": {
+        "bytes": 4262,
+        "mode": 420,
+        "sha256": "ef8532e3294d165723304ea1cb5f1b308156644bdc7864daacea7a232ddbc003"
+      },
+      "hia/platform/node_init_path_validation_v1/static_build.py": {
+        "bytes": 11866,
+        "mode": 420,
+        "sha256": "c5059a7c2de6eb6d1bcf0a820e47d0d75dbd3a259c6c85138b48e5a5263d2cd5"
+      },
+      "hia/platform/node_init_path_validation_v1/validate.hepta": {
+        "bytes": 6150,
+        "mode": 420,
+        "sha256": "9baf097213c01986e7ed29377f9355c15c71d682fd72505a0f7a4cbf36064fdc"
+      },
+      "hia/platform/node_init_schema_validation_v1/CONTRACT.md": {
+        "bytes": 7499,
+        "mode": 420,
+        "sha256": "14947d8508e48992d7efcf0f531d6227b35869e7bea681b11a8fe3b4005cffee"
+      },
+      "hia/platform/node_init_schema_validation_v1/borrowed_aarch64.S": {
+        "bytes": 2931,
+        "mode": 420,
+        "sha256": "0b16eabe432d9fc3546b5e2b8f74f98330c917f3ea5b533d004b4cfe897c18dc"
+      },
+      "hia/platform/node_init_schema_validation_v1/rust_aarch64.rs": {
+        "bytes": 10904,
+        "mode": 420,
+        "sha256": "9c5f681a0cde462b1d89f73fb313929d90233e9f9bcf5fa17e435856644d1640"
+      },
+      "hia/platform/node_init_schema_validation_v1/static_build.py": {
+        "bytes": 12266,
+        "mode": 420,
+        "sha256": "517dd61e20a30189b4f980b90697ed06bc597ab3e053ed38afca6477bcbe3d37"
+      },
+      "hia/platform/node_init_schema_validation_v1/validate.hepta": {
+        "bytes": 19439,
+        "mode": 420,
+        "sha256": "8438a5ea02a725371b0a91ae40ee69b7a5a3156492d4e046c4daf9665fecd529"
+      },
+      "hia/platform/node_init_validation_aarch64_v1/AARCH64_PROFILE.md": {
+        "bytes": 4266,
+        "mode": 420,
+        "sha256": "cd7173c3de5f179f6b06229d94f79f96f4111848e81ae004d39b4b1478252b29"
+      },
+      "hia/platform/node_init_validation_aarch64_v1/aarch64_elf.py": {
+        "bytes": 19468,
+        "mode": 420,
+        "sha256": "3abb88b94aa41c57ff2c4531e0f2909f617f8eba647918368de8bf6027804a05"
+      },
+      "hia/platform/node_init_validation_aarch64_v1/static_build.py": {
+        "bytes": 20779,
+        "mode": 420,
+        "sha256": "f03e62d97d817c1fd8ee21290aef908ae671242a019f384835e60b9227dc9b5b"
+      },
+      "hia/tests/node_init_guard_source.rs": {
+        "bytes": 2694,
+        "mode": 420,
+        "sha256": "8845b33b0dceefac4301f0acd53db86113f58b008cde082e722faeac1770386a"
+      },
+      "hia/tests/node_init_path_plain_source.rs": {
+        "bytes": 1607,
+        "mode": 420,
+        "sha256": "c149efb67c638013f7f09f30b8b210b26b91da14e801fbb9982320da91619146"
+      },
+      "hia/tests/node_init_schema_source.rs": {
+        "bytes": 1119,
+        "mode": 420,
+        "sha256": "e35f4410eb9322fa1b9385c3b92e84ecbad1611678dfd8fb6c2f83c45e4ba565"
+      },
+      "hia/tests/rust_node_init_guard_validation_boundary.rs": {
+        "bytes": 14955,
+        "mode": 420,
+        "sha256": "8815294a6416ba9648984e4aff7b2e3ea03cd992e1adf40c612ec88700749aaf"
+      },
+      "hia/tests/rust_node_init_marker_validation_boundary.rs": {
+        "bytes": 18602,
+        "mode": 420,
+        "sha256": "a0a30dfdd9c8ba4c216f496ed3f408d2f31e7e529fc0b01ad5329e500bc6864b"
+      },
+      "hia/tests/rust_node_init_path_validation_boundary.rs": {
+        "bytes": 14328,
+        "mode": 420,
+        "sha256": "32076d085cc7cfc0a77a94efc4ebe17499c0decd39da40a1b9b71bc3aef1b06b"
+      },
+      "hia/tests/rust_node_init_schema_validation_boundary.rs": {
+        "bytes": 18951,
+        "mode": 420,
+        "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
+      },
+      "hia/toolchain-targets.lock.json": {
+        "bytes": 734,
+        "mode": 420,
+        "sha256": "91b00bb6616220fcdc8697f3e46a937c678d7d22f4122e627645fa3a34e12951"
+      },
+      "hia/toolchain.lock.json": {
+        "bytes": 221,
+        "mode": 420,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "hia/tools/direct_target.py": {
+        "bytes": 12500,
+        "mode": 420,
+        "sha256": "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8"
+      },
+      "hia/tools/toolchain.py": {
+        "bytes": 14370,
+        "mode": 420,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs": {
+        "bytes": 4953,
+        "mode": 420,
+        "sha256": "8abf6271fd54e2f1238ef3c3a1cfeed0f8eaf6322f9a565952a57130dfeb9b70"
+      },
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_io.rs": {
+        "bytes": 9630,
+        "mode": 420,
+        "sha256": "1fbfa6eb3aa8d0f65b554b2f575a07ed237cd5bee099671c83404c65a378c0fa"
+      },
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_marker_validation.rs": {
+        "bytes": 10401,
+        "mode": 420,
+        "sha256": "e0efce8bdd9eb9bb33a3c26762e0f9c5e14a10f01545f052c9f5249bb57b04ba"
+      },
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs": {
+        "bytes": 4260,
+        "mode": 420,
+        "sha256": "6ef69f98cad125f2dc82b207c8763454fbca52221f36df898f12998c936273e1"
+      },
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs": {
+        "bytes": 10902,
+        "mode": 420,
+        "sha256": "9633f5769a37bdb3f57077fe7eedf3937bad02db841c1d3a3db1b13d77ddfd5c"
+      },
+      "trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c": {
+        "bytes": 3256,
+        "mode": 420,
+        "sha256": "c2951d602d504cb319be5367a8245b6e44a91f0a4f2ebf57f86599b289d1a2e1"
+      }
+    },
+    "new_source_count": 11,
+    "retained_parent_source_count": 30,
+    "tree": "903962523a1a2e4b8484cde01ecb4731ae4269c8"
+  },
+  "archive": {
+    "identity": {
+      "bytes": 6856660,
+      "sha256": "e8771586062d7fc70276479290866cf377f9e7359896769d88136578ecd1deff"
+    },
+    "members": 579,
+    "path": "artifacts.tar.xz"
+  },
+  "historical_bounded_wrapper": {
+    "new_borrowed_profile_inherits_prior_1mib_qualification": false,
+    "prior_qualification_reexecuted_in_this_run": false,
+    "raw_f0_and_scalar_wrapper_machine_code_preserved": true
+  },
+  "native_build": {
+    "archive": {
+      "bytes": 68692,
+      "sha256": "376bf5ffdc1971627fc9b29d6fb03cf57dda615d6d3b4d0198a18580eadb03c5"
+    },
+    "call26": 157,
+    "complete_object_inverses": {
+      "guard": {
+        "bytes": 53976,
+        "sha256": "4df7639ab5ba5962441ee27f29528601c0309c1defe8f518f48b133b6df1d423"
+      },
+      "marker": {
+        "bytes": 55322,
+        "sha256": "bd611841f52245a6ab14752b257e187e4d222cd642e392fecf2e99bddee8cbe9"
+      },
+      "path": {
+        "bytes": 36788,
+        "sha256": "3c2d731dc45ce09a6af6e06b4112f1e00a6f2a9f9cdc690227840514122a9e00"
+      },
+      "schema": {
+        "bytes": 106810,
+        "sha256": "00f07a1cd58dd1cecc557986d7e23edfc94d1616ba937faf008ebf31f1409165"
+      }
+    },
+    "core_adaptations": {
+      "guard": {
+        "bytes": 26968,
+        "sha256": "2c16e4f6f88112e5fcf7be8ae0b8be456ec7df9491c71fe5f38bdb93dfed042a"
+      },
+      "marker": {
+        "bytes": 18887,
+        "sha256": "801a5234efbb2dc6b65672d75f07445d16e21b55c6f310498ea48a9931f897b1"
+      },
+      "path": {
+        "bytes": 14888,
+        "sha256": "3bda8e6be26981aa8c29b8b3ad42e8038f317a30677f809e1f8baeee3d5f9112"
+      },
+      "schema": {
+        "bytes": 69480,
+        "sha256": "879632931bced3ab945eb9ebe3bdfe7492a3bb9287aedd75168b37bfcd654e0b"
+      }
+    },
+    "objects": 8,
+    "original_report": {
+      "bytes": 84062,
+      "sha256": "d257a8154b6a87ebb3af6dc14f900d091b7c006b45e8bdf3d7972940874eac95"
+    },
+    "raw_original_objects": {
+      "guard": {
+        "bytes": 13328,
+        "sha256": "ba19502a5b40b99d3aaf68a4797e81122bb38b250b187afb095ecd6fae549950"
+      },
+      "marker": {
+        "bytes": 13664,
+        "sha256": "67b5ae96159a5391745f9ccc7bb9c2088e3803b43b67e38f040c51a2074fe9a6"
+      },
+      "path": {
+        "bytes": 9032,
+        "sha256": "9b6de07c08df1999be01f17ef30c7127274d851270540df658a6968ecc3fadbc"
+      },
+      "schema": {
+        "bytes": 26536,
+        "sha256": "44d67ce750d9aafd3775576d72acb5bf2b1d28754a1b6e297885c3e944331679"
+      }
+    },
+    "text_bytes": 55720
+  },
+  "native_environment": {
+    "cpus": 2,
+    "gid": 20,
+    "image_id": "sha256:8cac439f94b48a43483ffcfb5cb724dddf762f7e22e1a8638d60d43a0357fdee",
+    "kernel": "6.12.76-linuxkit",
+    "machine": "aarch64",
+    "memory_bytes": 2147483648,
+    "network": "none",
+    "physical_bare_metal_asserted": false,
+    "pids_limit": 256,
+    "qemu_used": false,
+    "read_only_input": true,
+    "system": "Linux",
+    "uid": 501
+  },
+  "product_sources": {
+    "hia/platform/node_init_guard_validation_v1/borrowed_aarch64.S": {
+      "blob": "cd58581344afb70f8c37e84aef9bb0b7700fe4de",
+      "identity": {
+        "bytes": 2928,
+        "sha256": "b500eb67bca9d819bd70c3fc9e4f2f09660f05ed54fbbcbea979b49d9e592ca5"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_guard_validation_v1/rust_aarch64.rs": {
+      "blob": "1098b060c56e19e9622cafc9b01d20dbe0e05324",
+      "identity": {
+        "bytes": 4955,
+        "sha256": "45fadb73e9b530f51e9914a4d58082900d385e72645d186c4dba325c27900f83"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_marker_validation_v1/borrowed_aarch64.S": {
+      "blob": "ad75f1f8710d64f10b3b085eebf22942fda37a21",
+      "identity": {
+        "bytes": 2931,
+        "sha256": "4c42c701acf179449a018c8d87de851ea612ca2761a63f4596c512cf8fb7eed1"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_marker_validation_v1/rust_aarch64.rs": {
+      "blob": "aaf8903c04a59f259f76c70d22d6c6cec4cbb167",
+      "identity": {
+        "bytes": 10403,
+        "sha256": "10d622722b88b7cf0a1e5f5277a9be1f29fcd7b56a9a5c4f6c07158ade80d4f1"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_path_validation_v1/borrowed_aarch64.S": {
+      "blob": "45dc60215bebd296d5230fe113aa743c85cace75",
+      "identity": {
+        "bytes": 2913,
+        "sha256": "0d20cda7ee586b748c9ea77b3c6b797ced99f8d055a9eefe7bc7d3098f5542e5"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_path_validation_v1/rust_aarch64.rs": {
+      "blob": "7f4f83437aa3db3a6e8a6a3572c7a45a61743805",
+      "identity": {
+        "bytes": 4262,
+        "sha256": "ef8532e3294d165723304ea1cb5f1b308156644bdc7864daacea7a232ddbc003"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_schema_validation_v1/borrowed_aarch64.S": {
+      "blob": "905e1f3cd8ddecad227bd93497f6e5f9e3d1100e",
+      "identity": {
+        "bytes": 2931,
+        "sha256": "0b16eabe432d9fc3546b5e2b8f74f98330c917f3ea5b533d004b4cfe897c18dc"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_schema_validation_v1/rust_aarch64.rs": {
+      "blob": "46016d93ca7f2db401a06f5a9cd5284e33a0fbe1",
+      "identity": {
+        "bytes": 10904,
+        "sha256": "9c5f681a0cde462b1d89f73fb313929d90233e9f9bcf5fa17e435856644d1640"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_validation_aarch64_v1/AARCH64_PROFILE.md": {
+      "blob": "d6240992578299cbefa4f789f5abd603c71778e2",
+      "identity": {
+        "bytes": 4266,
+        "sha256": "cd7173c3de5f179f6b06229d94f79f96f4111848e81ae004d39b4b1478252b29"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_validation_aarch64_v1/aarch64_elf.py": {
+      "blob": "46cb3a269e038caf2cdbe62df0add22ff937ae11",
+      "identity": {
+        "bytes": 19468,
+        "sha256": "3abb88b94aa41c57ff2c4531e0f2909f617f8eba647918368de8bf6027804a05"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_validation_aarch64_v1/static_build.py": {
+      "blob": "310ae638d5d8df6336f80ec618d38a4517cb409d",
+      "identity": {
+        "bytes": 20779,
+        "sha256": "f03e62d97d817c1fd8ee21290aef908ae671242a019f384835e60b9227dc9b5b"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_validation_aarch64_archive.hex": {
+      "blob": "698cf84223f64b057876e401442f7aa7a9763bd1",
+      "identity": {
+        "bytes": 137385,
+        "sha256": "c10b29622621dee5fef820228049bbee55422d0d16729d4c5794d83ec0a47d03"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_validation_aarch64_binding.rs": {
+      "blob": "47122c1f790e73aaad9d1ca9b53bd48fa4a3a990",
+      "identity": {
+        "bytes": 6630,
+        "sha256": "79eb46e7a18bb9aefd697c0beb53a083427b694b9fb5dcfe74a865e43d0f17a2"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_validation_aarch64_manifest.json": {
+      "blob": "90ead0c410acd8cd4133f1c15f5068dea01c31b5",
+      "identity": {
+        "bytes": 271561,
+        "sha256": "d5abb8bd9dd91bdf93392fb6cec75c1b995db2954e6547824c38c55c76850cda"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    }
+  },
+  "profile": "trnm.node-init-validation.direct-aarch64-borrowed-rust-slices.v1",
+  "publication_parent": {
+    "commit": "2c5bb70f5b6f5eeacf8902cd44a0b8482e5689b6",
+    "tree": "903962523a1a2e4b8484cde01ecb4731ae4269c8"
+  },
+  "qualification": {
+    "geometry": {
+      "guard": {
+        "abi_rejections": 21,
+        "adjacent_nonoverlap_cases": 2,
+        "allocation_validity_is_caller_contract": true,
+        "empty_range_original_business_results": 12,
+        "negative_canaries_unchanged": true
+      },
+      "marker": {
+        "abi_rejections": 21,
+        "adjacent_nonoverlap_cases": 2,
+        "allocation_validity_is_caller_contract": true,
+        "empty_range_original_business_results": 12,
+        "negative_canaries_unchanged": true
+      },
+      "path": {
+        "abi_rejections": 21,
+        "adjacent_nonoverlap_cases": 2,
+        "allocation_validity_is_caller_contract": true,
+        "empty_range_original_business_results": 12,
+        "negative_canaries_unchanged": true
+      },
+      "schema": {
+        "abi_rejections": 21,
+        "adjacent_nonoverlap_cases": 2,
+        "allocation_validity_is_caller_contract": true,
+        "empty_range_original_business_results": 12,
+        "negative_canaries_unchanged": true
+      }
+    },
+    "inner_commands": 45,
+    "marker_actual_io_members": [
+      "io-step.o",
+      "io-sys.o"
+    ],
+    "original_marker_seventeen_mib_test_included": true,
+    "original_nested_test_count": 6,
+    "original_outer": {
+      "bytes": 4746,
+      "sha256": "a76d41e9136b2e3646fb947f3393cde38abeabb001a3ecdf08c21dd31de1e051"
+    },
+    "original_report": {
+      "bytes": 70271,
+      "sha256": "24b3933ed4419cef60d1f73aec8ea9336a524596e4a52ef497e53748f6600156"
+    },
+    "original_runtime": {
+      "bytes": 572186,
+      "sha256": "57f33ae1201ee23be1dd2e0140cf636e8a78cb22ef07a6c9a1bd5bff35a2215d"
+    },
+    "original_test_count": 41,
+    "original_tests": {
+      "guard": [
+        "exact_node_guard_helpers_preserve_errors_and_real_metadata_routing",
+        "native_directory_matches_all_original_metadata_facts",
+        "native_entry_preserves_exact_unix_bytes_and_full_name_length",
+        "native_inode_compares_both_full_width_device_and_inode",
+        "native_malformed_frames_precede_capacity_and_preserve_all_spans",
+        "native_short_output_is_atomic_for_each_guard_verdict",
+        "native_workers_preserve_allowed_values_and_full_width",
+        "typed_boundary_transports_facts_and_calls_real_native_once"
+      ],
+      "marker": [
+        "native_every_short_output_preserves_all_spans_for_valid_states",
+        "native_exact_context_matches_original_raw_byte_comparison",
+        "native_malformed_header_refuses_before_short_output_atomically",
+        "native_metadata_full_mode_link_domain_and_wide_plan_arithmetic",
+        "native_metadata_refusal_precedes_context_verdict_in_final_state",
+        "native_retained_extent_reserved_and_bounded_read_shape_refusals",
+        "node_init_io::status_tests::contract_failure_is_never_narrowed_to_errno_or_returned_as_success",
+        "node_init_io::status_tests::status_decoder_preserves_full_errno_and_rejects_unassigned_u64_values",
+        "node_init_io::status_tests::write_zero_preserves_standard_kind_display_and_no_raw_errno",
+        "node_init_marker_validation::framing_tests::decoder_rejects_cross_phase_actions_limits_and_unknown_values",
+        "node_init_marker_validation::framing_tests::frame_geometry_checks_extents_without_business_caps",
+        "node_init_marker_validation::framing_tests::metadata_frame_keeps_full_mode_links_and_lengths",
+        "typed_borrowed_file_retains_original_shared_offset_and_ownership",
+        "typed_canonical_and_malformed_bytes_follow_original_exact_oracle",
+        "typed_close_precedes_actual_hia_context_phase_and_error_conversion",
+        "typed_full_seventeen_mib_binary_context_is_not_length_capped",
+        "typed_namespace_verdict_does_not_read_or_close_the_borrowed_file",
+        "typed_oversized_prefix_keeps_original_excess_byte_read_bound",
+        "typed_read_error_precedes_context_and_preserves_original_error"
+      ],
+      "path": [
+        "exact_node_helper_matches_original_for_real_path_metadata",
+        "exact_node_helper_retains_error_payload_and_one_filesystem_observation",
+        "native_every_short_output_is_atomic_for_all_verdict_classes",
+        "native_malformed_frame_precedes_output_capacity_without_writes",
+        "native_metadata_matches_original_predicate_at_full_width_link_values",
+        "native_not_found_and_other_errors_have_distinct_verdicts",
+        "typed_boundary_matches_the_same_factual_domain_samples"
+      ],
+      "schema": [
+        "actual_node_adapter_preserves_default_and_ordinary_errors",
+        "begin_counts_and_empty_intent_keep_all_u64_bits",
+        "complete_bytes_and_chunk_boundaries_are_not_prefix_matches",
+        "continuations_refuse_stale_reordered_or_rebound_requests",
+        "malformed_precedes_capacity_and_all_unused_spans_remain_unchanged",
+        "raw_chunk_offsets_and_lengths_retain_full_u64_values",
+        "schema_decision_matches_frozen_map_oracle"
+      ]
+    },
+    "original_top_level_test_count": 35,
+    "separate_io_inputs": {
+      "io_archive": {
+        "bytes": 59960,
+        "sha256": "ab4efeabb0f15c2b1a50a12a81e28302759b4e5494dfc4acada91a9a0b2eed62"
+      },
+      "io_elf_helper": {
+        "bytes": 18364,
+        "sha256": "246b72e7e815468d41c248db1dcdf1613f8553e873e41d3a63cd11fd58679207"
+      },
+      "io_object_io-step.o": {
+        "bytes": 16744,
+        "sha256": "0c1696797c532c1cdddb9b67f7f3d17ec8441ab5e6a198f8ef388f86b75f1430"
+      },
+      "io_object_io-sys.o": {
+        "bytes": 1456,
+        "sha256": "8d45a4cfb1cee0dbe9df5ce25c20f41ca8aa727f927a90cae2b424a70a51ff47"
+      },
+      "io_object_marker-step.o": {
+        "bytes": 7904,
+        "sha256": "a9aa473ee03632e85a4f80d40bb6ea6ba0feeadd8739fd77ed27502ba8c72901"
+      },
+      "io_original_qualification": {
+        "bytes": 139093,
+        "sha256": "20968e67565b16134ce6e39ca5678ea729215138282126a57c975c0ade652ec3"
+      },
+      "io_rust": {
+        "bytes": 9632,
+        "sha256": "17a3ab3f8ca93bcca35e6b53061a34f9b70a053cb969651aa2877e03b893a22d"
+      },
+      "io_static_result": {
+        "bytes": 178215,
+        "sha256": "d4678ce17ff6ff5c0c41b79af65594eed31edeaa745439964109a314a5b2871f"
+      }
+    },
+    "source_count": 41
+  },
+  "research_targets": [],
+  "retained_failures": [
+    {
+      "archive_member": "native/source-emission-r1/failure.json",
+      "identity": {
+        "bytes": 12289,
+        "sha256": "58b872d2e15c72ab37efda2b12ecedb2f624feb7f8d8a45e48606732ca46e90e"
+      },
+      "relabelled": false
+    },
+    {
+      "archive_member": "native/component-validation-r1/products/qualification/failure.json",
+      "identity": {
+        "bytes": 10478,
+        "sha256": "00152c4d5c1a434577c0cda11a04ab8ae5055a8b9c36e059cbc5ccd990c0f86f"
+      },
+      "relabelled": false
+    },
+    {
+      "archive_member": "native/component-validation-r3/retained-r2-launch-failure.json",
+      "identity": {
+        "bytes": 10646,
+        "sha256": "c151ecac137961170b91bb7d0c6db5326e76bb06160a11235bcc063d782ecd54"
+      },
+      "relabelled": false
+    }
+  ],
+  "schema": "trnm.node-init-validation.aarch64-borrowed-native-publication-evidence.v1",
+  "scope": {
+    "adjacent_nonoverlap_cases": 8,
+    "all_actual_commands": 45,
+    "allocation_validity_is_rust_caller_contract": true,
+    "cargo_profile_activation_claimed": false,
+    "components": [
+      "path",
+      "guard",
+      "marker",
+      "schema"
+    ],
+    "empty_range_cases": 48,
+    "executed_elf_images": 5,
+    "geometry_rejections": 84,
+    "marker_actual_io_members": [
+      "io-step.o",
+      "io-sys.o"
+    ],
+    "marker_input_io_members": [
+      "io-step.o",
+      "marker-step.o",
+      "io-sys.o"
+    ],
+    "metadata_artifacts": 3,
+    "native_architecture": "aarch64",
+    "native_objects": 8,
+    "native_os": "Linux",
+    "new_source_count": 11,
+    "old_bounded_1mib_profile_qualification_inherited": false,
+    "old_f0_machine_code_unchanged": true,
+    "open_global_gates": 9,
+    "original_marker_seventeen_mib_test_included": true,
+    "original_nested_tests": 6,
+    "original_rust_rosters": {
+      "guard": [
+        "exact_node_guard_helpers_preserve_errors_and_real_metadata_routing",
+        "native_directory_matches_all_original_metadata_facts",
+        "native_entry_preserves_exact_unix_bytes_and_full_name_length",
+        "native_inode_compares_both_full_width_device_and_inode",
+        "native_malformed_frames_precede_capacity_and_preserve_all_spans",
+        "native_short_output_is_atomic_for_each_guard_verdict",
+        "native_workers_preserve_allowed_values_and_full_width",
+        "typed_boundary_transports_facts_and_calls_real_native_once"
+      ],
+      "marker": [
+        "native_every_short_output_preserves_all_spans_for_valid_states",
+        "native_exact_context_matches_original_raw_byte_comparison",
+        "native_malformed_header_refuses_before_short_output_atomically",
+        "native_metadata_full_mode_link_domain_and_wide_plan_arithmetic",
+        "native_metadata_refusal_precedes_context_verdict_in_final_state",
+        "native_retained_extent_reserved_and_bounded_read_shape_refusals",
+        "node_init_io::status_tests::contract_failure_is_never_narrowed_to_errno_or_returned_as_success",
+        "node_init_io::status_tests::status_decoder_preserves_full_errno_and_rejects_unassigned_u64_values",
+        "node_init_io::status_tests::write_zero_preserves_standard_kind_display_and_no_raw_errno",
+        "node_init_marker_validation::framing_tests::decoder_rejects_cross_phase_actions_limits_and_unknown_values",
+        "node_init_marker_validation::framing_tests::frame_geometry_checks_extents_without_business_caps",
+        "node_init_marker_validation::framing_tests::metadata_frame_keeps_full_mode_links_and_lengths",
+        "typed_borrowed_file_retains_original_shared_offset_and_ownership",
+        "typed_canonical_and_malformed_bytes_follow_original_exact_oracle",
+        "typed_close_precedes_actual_hia_context_phase_and_error_conversion",
+        "typed_full_seventeen_mib_binary_context_is_not_length_capped",
+        "typed_namespace_verdict_does_not_read_or_close_the_borrowed_file",
+        "typed_oversized_prefix_keeps_original_excess_byte_read_bound",
+        "typed_read_error_precedes_context_and_preserves_original_error"
+      ],
+      "path": [
+        "exact_node_helper_matches_original_for_real_path_metadata",
+        "exact_node_helper_retains_error_payload_and_one_filesystem_observation",
+        "native_every_short_output_is_atomic_for_all_verdict_classes",
+        "native_malformed_frame_precedes_output_capacity_without_writes",
+        "native_metadata_matches_original_predicate_at_full_width_link_values",
+        "native_not_found_and_other_errors_have_distinct_verdicts",
+        "typed_boundary_matches_the_same_factual_domain_samples"
+      ],
+      "schema": [
+        "actual_node_adapter_preserves_default_and_ordinary_errors",
+        "begin_counts_and_empty_intent_keep_all_u64_bits",
+        "complete_bytes_and_chunk_boundaries_are_not_prefix_matches",
+        "continuations_refuse_stale_reordered_or_rebound_requests",
+        "malformed_precedes_capacity_and_all_unused_spans_remain_unchanged",
+        "raw_chunk_offsets_and_lengths_retain_full_u64_values",
+        "schema_decision_matches_frozen_map_oracle"
+      ]
+    },
+    "original_rust_tests": 41,
+    "original_test_body_bytes_unchanged": true,
+    "original_top_level_tests": 35,
+    "physical_bare_metal_asserted": false,
+    "product_call26_count": 157,
+    "product_tests_reexecuted_by_publication": false,
+    "product_text_bytes": 55720,
+    "profile": "trnm.node-init-validation.direct-aarch64-borrowed-rust-slices.v1",
+    "qemu_used": false,
+    "research_targets": [],
+    "retained_parent_source_count": 30,
+    "retired_packages": 0,
+    "self_hosted_compiler": false,
+    "source_count": 41,
+    "whole_chain_native": false,
+    "whole_node_qualified": false
+  },
+  "source_inverse": {
+    "bytes": 12112838,
+    "sha256": "7bb70e77bda2e0e2314b69f0fce1642a5ced9514f42600c75cf15b5fce72e69c"
+  },
+  "status": "ACTUAL_FOUR_BORROWED_VALIDATION_COMPONENTS_QUALIFIED"
+}

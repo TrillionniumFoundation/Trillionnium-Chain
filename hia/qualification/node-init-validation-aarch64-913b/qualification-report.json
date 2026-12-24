@@ -1,0 +1,2001 @@
+{
+  "actual_parent": {
+    "commit": "2c5bb70f5b6f5eeacf8902cd44a0b8482e5689b6",
+    "tree": "903962523a1a2e4b8484cde01ecb4731ae4269c8"
+  },
+  "adjacent_nonoverlap_cases": 8,
+  "aggregate_cargo_dispatch_changed": false,
+  "allocation_validity_is_rust_caller_contract": true,
+  "commands": [
+    {
+      "argv": [
+        "rustup",
+        "which",
+        "--toolchain",
+        "1.95.0",
+        "rustc"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1679927465183,
+      "returncode": 0,
+      "started_monotonic_ns": 1679920562433,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/native-rustc-path.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 72,
+          "sha256": "b5a02a3eee5dc02b9b0ecef05a334b619f19d12dfc95215dd8333dd55804bbf7"
+        },
+        "path": "/out/qualification/commands/native-rustc-path.stdout"
+      },
+      "tag": "native-rustc-path",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--version"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1679933984725,
+      "returncode": 0,
+      "started_monotonic_ns": 1679928186808,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/native-rustc-version.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 36,
+          "sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148"
+        },
+        "path": "/out/qualification/commands/native-rustc-version.stdout"
+      },
+      "tag": "native-rustc-version",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "-vV"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1679939771433,
+      "returncode": 0,
+      "started_monotonic_ns": 1679934758558,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/native-rustc-verbose.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 197,
+          "sha256": "9e52f76a6e81c8cce82c76c2ee87a3c9999e56d92106b19142416460b9d2c727"
+        },
+        "path": "/out/qualification/commands/native-rustc-verbose.stdout"
+      },
+      "tag": "native-rustc-verbose",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "--version"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1679943318975,
+      "returncode": 0,
+      "started_monotonic_ns": 1679940973725,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/native-gcc-version.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 253,
+          "sha256": "5cff681ee6fa3598c2114fe54268535ad5e1a1f92f82647fc89022c8f18c3183"
+        },
+        "path": "/out/qualification/commands/native-gcc-version.stdout"
+      },
+      "tag": "native-gcc-version",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ld",
+        "--version"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1679946462808,
+      "returncode": 0,
+      "started_monotonic_ns": 1679944064767,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/native-ld-version.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 281,
+          "sha256": "cfff299abc32f737f1cb856667d31ff328f3755d06d98bc093a3ed8e98d4339e"
+        },
+        "path": "/out/qualification/commands/native-ld-version.stdout"
+      },
+      "tag": "native-ld-version",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--print",
+        "sysroot"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1679952399892,
+      "returncode": 0,
+      "started_monotonic_ns": 1679947208600,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/native-rust-sysroot.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 62,
+          "sha256": "7646cf159c07aa8bcc33ddf2129697809d28a385f76cf804b2190e23e79c5a9a"
+        },
+        "path": "/out/qualification/commands/native-rust-sysroot.stdout"
+      },
+      "tag": "native-rust-sysroot",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-MD",
+        "-MF",
+        "/out/qualification/work/geometry.d",
+        "/out/qualification/work/geometry.c",
+        "/Users/qianqi/chain-hia-913b-node-init-pure-aarch64-product-c-r1/native-build-r1/products/static/libtrnm_node_init_validation_aarch64_borrowed.a",
+        "-Wl,-z,noexecstack",
+        "-Wl,-Map=/out/qualification/work/geometry.map",
+        "-o",
+        "/out/qualification/work/borrowed-geometry"
+      ],
+      "cwd": "/out/qualification/work",
+      "finished_monotonic_ns": 1680025843100,
+      "returncode": 0,
+      "started_monotonic_ns": 1679953272850,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/geometry-build.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/geometry-build.stdout"
+      },
+      "tag": "geometry-build",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/out/qualification/work/borrowed-geometry",
+        "/out/qualification/work/actual-geometry.bin"
+      ],
+      "cwd": "/out/qualification/work",
+      "finished_monotonic_ns": 1680041361767,
+      "returncode": 0,
+      "started_monotonic_ns": 1680039375725,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/four-borrowed-geometry-boundaries.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 704,
+          "sha256": "16a09ae7b4d834bc914cd6e2831a8c0cebfbbddc61fe8562c3c868474fa172ff"
+        },
+        "path": "/out/qualification/commands/four-borrowed-geometry-boundaries.stdout"
+      },
+      "tag": "four-borrowed-geometry-boundaries",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--edition",
+        "2021",
+        "--test",
+        "--crate-name",
+        "node_init_path_original_boundary",
+        "--emit=link,dep-info",
+        "--cfg",
+        "feature=\"hia-node-init-io-native\"",
+        "-C",
+        "opt-level=0",
+        "-C",
+        "debuginfo=2",
+        "-C",
+        "debug-assertions=on",
+        "-C",
+        "overflow-checks=on",
+        "-C",
+        "linker=/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-C",
+        "link-arg=/Users/qianqi/chain-hia-913b-node-init-pure-aarch64-product-c-r1/native-build-r1/products/static/libtrnm_node_init_validation_aarch64_borrowed.a",
+        "-C",
+        "link-arg=-Wl,--wrap=trnm_node_init_path_validate_hia_v1",
+        "-C",
+        "link-arg=-Wl,-z,noexecstack",
+        "-C",
+        "link-arg=-Wl,-Map=/out/qualification/work/path/original-tests.map",
+        "/out/qualification/work/source/hia/tests/rust_node_init_path_validation_boundary.rs",
+        "-o",
+        "/out/qualification/work/path/original-path-tests"
+      ],
+      "cwd": "/out/qualification/work/path",
+      "finished_monotonic_ns": 1680324030100,
+      "returncode": 0,
+      "started_monotonic_ns": 1680042430725,
+      "stderr": {
+        "identity": {
+          "bytes": 157,
+          "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+        },
+        "path": "/out/qualification/commands/path-original-rust-build.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/path-original-rust-build.stdout"
+      },
+      "tag": "path-original-rust-build",
+      "timed_out": false,
+      "timeout_seconds": 600
+    },
+    {
+      "argv": [
+        "/out/qualification/work/path/original-path-tests",
+        "--list"
+      ],
+      "cwd": "/out/qualification/work/path",
+      "finished_monotonic_ns": 1680348965142,
+      "returncode": 0,
+      "started_monotonic_ns": 1680345471225,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/path-original-rust-list.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 498,
+          "sha256": "080961c0d03e6c159127d5fabd622a2556281da62f15b84e1e270226315ae582"
+        },
+        "path": "/out/qualification/commands/path-original-rust-list.stdout"
+      },
+      "tag": "path-original-rust-list",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/out/qualification/work/path/original-path-tests",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "cwd": "/out/qualification/work/path",
+      "finished_monotonic_ns": 1680352461392,
+      "returncode": 0,
+      "started_monotonic_ns": 1680349943975,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/path-original-rust-tests.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 630,
+          "sha256": "773ffee9f1ed4841e535e2ba1c6cb5945885dcbb1727d8f8351afafaa934b241"
+        },
+        "path": "/out/qualification/commands/path-original-rust-tests.stdout"
+      },
+      "tag": "path-original-rust-tests",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--edition",
+        "2021",
+        "--test",
+        "--crate-name",
+        "node_init_guard_original_boundary",
+        "--emit=link,dep-info",
+        "--cfg",
+        "feature=\"hia-node-init-io-native\"",
+        "-C",
+        "opt-level=0",
+        "-C",
+        "debuginfo=2",
+        "-C",
+        "debug-assertions=on",
+        "-C",
+        "overflow-checks=on",
+        "-C",
+        "linker=/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-C",
+        "link-arg=/Users/qianqi/chain-hia-913b-node-init-pure-aarch64-product-c-r1/native-build-r1/products/static/libtrnm_node_init_validation_aarch64_borrowed.a",
+        "-C",
+        "link-arg=-Wl,--wrap=trnm_node_init_guards_validate_hia_v1",
+        "-C",
+        "link-arg=-Wl,-z,noexecstack",
+        "-C",
+        "link-arg=-Wl,-Map=/out/qualification/work/guard/original-tests.map",
+        "/out/qualification/work/source/hia/tests/rust_node_init_guard_validation_boundary.rs",
+        "-o",
+        "/out/qualification/work/guard/original-guard-tests"
+      ],
+      "cwd": "/out/qualification/work/guard",
+      "finished_monotonic_ns": 1680583296059,
+      "returncode": 0,
+      "started_monotonic_ns": 1680353518850,
+      "stderr": {
+        "identity": {
+          "bytes": 157,
+          "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+        },
+        "path": "/out/qualification/commands/guard-original-rust-build.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/guard-original-rust-build.stdout"
+      },
+      "tag": "guard-original-rust-build",
+      "timed_out": false,
+      "timeout_seconds": 600
+    },
+    {
+      "argv": [
+        "/out/qualification/work/guard/original-guard-tests",
+        "--list"
+      ],
+      "cwd": "/out/qualification/work/guard",
+      "finished_monotonic_ns": 1680622120684,
+      "returncode": 0,
+      "started_monotonic_ns": 1680604016517,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/guard-original-rust-list.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 537,
+          "sha256": "7e382cd60e87e68de3cd2bb7fec61ad5e812350c70b8c238b5969b8af037a00a"
+        },
+        "path": "/out/qualification/commands/guard-original-rust-list.stdout"
+      },
+      "tag": "guard-original-rust-list",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/out/qualification/work/guard/original-guard-tests",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "cwd": "/out/qualification/work/guard",
+      "finished_monotonic_ns": 1680664729600,
+      "returncode": 0,
+      "started_monotonic_ns": 1680623113059,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/guard-original-rust-tests.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 675,
+          "sha256": "8cbc02d8fbca3270d48520eb4c2d09c7c8170df0d4709386cbb2b4794557288e"
+        },
+        "path": "/out/qualification/commands/guard-original-rust-tests.stdout"
+      },
+      "tag": "guard-original-rust-tests",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--edition",
+        "2021",
+        "--test",
+        "--crate-name",
+        "node_init_marker_original_boundary",
+        "--emit=link,dep-info",
+        "--cfg",
+        "feature=\"hia-node-init-io-native\"",
+        "-C",
+        "opt-level=0",
+        "-C",
+        "debuginfo=2",
+        "-C",
+        "debug-assertions=on",
+        "-C",
+        "overflow-checks=on",
+        "-C",
+        "linker=/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-C",
+        "link-arg=/Users/qianqi/chain-hia-913b-node-init-pure-aarch64-product-c-r1/native-build-r1/products/static/libtrnm_node_init_validation_aarch64_borrowed.a",
+        "-C",
+        "link-arg=-Wl,--wrap=trnm_node_init_marker_validate_hia_v1",
+        "-C",
+        "link-arg=-Wl,-z,noexecstack",
+        "-C",
+        "link-arg=-Wl,-Map=/out/qualification/work/marker/original-tests.map",
+        "/out/qualification/work/source/hia/tests/rust_node_init_marker_validation_boundary.rs",
+        "-C",
+        "link-arg=/Users/qianqi/chain-hia-913b-node-init-io-aarch64-product-r1/native-build-r1/products/static/io-step.o",
+        "-C",
+        "link-arg=/Users/qianqi/chain-hia-913b-node-init-io-aarch64-product-r1/native-build-r1/products/static/marker-step.o",
+        "-C",
+        "link-arg=/Users/qianqi/chain-hia-913b-node-init-io-aarch64-product-r1/native-build-r1/products/static/io-sys.o",
+        "-o",
+        "/out/qualification/work/marker/original-marker-tests"
+      ],
+      "cwd": "/out/qualification/work/marker",
+      "finished_monotonic_ns": 1680952612516,
+      "returncode": 0,
+      "started_monotonic_ns": 1680665866892,
+      "stderr": {
+        "identity": {
+          "bytes": 2833,
+          "sha256": "000656fb9d61062b8db163416aea1f8362f7cfe3f22e26e494f0e5dfb1b3048b"
+        },
+        "path": "/out/qualification/commands/marker-original-rust-build.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/marker-original-rust-build.stdout"
+      },
+      "tag": "marker-original-rust-build",
+      "timed_out": false,
+      "timeout_seconds": 600
+    },
+    {
+      "argv": [
+        "/out/qualification/work/marker/original-marker-tests",
+        "--list"
+      ],
+      "cwd": "/out/qualification/work/marker",
+      "finished_monotonic_ns": 1680992677808,
+      "returncode": 0,
+      "started_monotonic_ns": 1680989673433,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/marker-original-rust-list.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 1536,
+          "sha256": "7481f7a28a01c514a9e47c643e6323e75827bf986afadfb2c6b6adcb669a90e6"
+        },
+        "path": "/out/qualification/commands/marker-original-rust-list.stdout"
+      },
+      "tag": "marker-original-rust-list",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/out/qualification/work/marker/original-marker-tests",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "cwd": "/out/qualification/work/marker",
+      "finished_monotonic_ns": 1682172403517,
+      "returncode": 0,
+      "started_monotonic_ns": 1681004740516,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/marker-original-rust-tests.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 1741,
+          "sha256": "7979de354a5c6ebf6849837c05b168a6adc88445baa06babe6fb1fb2585690ca"
+        },
+        "path": "/out/qualification/commands/marker-original-rust-tests.stdout"
+      },
+      "tag": "marker-original-rust-tests",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--edition",
+        "2021",
+        "--test",
+        "--crate-name",
+        "node_init_schema_original_boundary",
+        "--emit=link,dep-info",
+        "--cfg",
+        "feature=\"hia-node-init-io-native\"",
+        "-C",
+        "opt-level=0",
+        "-C",
+        "debuginfo=2",
+        "-C",
+        "debug-assertions=on",
+        "-C",
+        "overflow-checks=on",
+        "-C",
+        "linker=/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-C",
+        "link-arg=/Users/qianqi/chain-hia-913b-node-init-pure-aarch64-product-c-r1/native-build-r1/products/static/libtrnm_node_init_validation_aarch64_borrowed.a",
+        "-C",
+        "link-arg=-Wl,-z,noexecstack",
+        "-C",
+        "link-arg=-Wl,-Map=/out/qualification/work/schema/original-tests.map",
+        "/out/qualification/work/source/hia/tests/rust_node_init_schema_validation_boundary.rs",
+        "-o",
+        "/out/qualification/work/schema/original-schema-tests"
+      ],
+      "cwd": "/out/qualification/work/schema",
+      "finished_monotonic_ns": 1682585234309,
+      "returncode": 0,
+      "started_monotonic_ns": 1682174058809,
+      "stderr": {
+        "identity": {
+          "bytes": 157,
+          "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+        },
+        "path": "/out/qualification/commands/schema-original-rust-build.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/schema-original-rust-build.stdout"
+      },
+      "tag": "schema-original-rust-build",
+      "timed_out": false,
+      "timeout_seconds": 600
+    },
+    {
+      "argv": [
+        "/out/qualification/work/schema/original-schema-tests",
+        "--list"
+      ],
+      "cwd": "/out/qualification/work/schema",
+      "finished_monotonic_ns": 1682612928142,
+      "returncode": 0,
+      "started_monotonic_ns": 1682609575309,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/schema-original-rust-list.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 448,
+          "sha256": "1f630d01f1cfb8da9683cbed57c1e2667766e73479b7280de493da2168c2c8be"
+        },
+        "path": "/out/qualification/commands/schema-original-rust-list.stdout"
+      },
+      "tag": "schema-original-rust-list",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/out/qualification/work/schema/original-schema-tests",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "cwd": "/out/qualification/work/schema",
+      "finished_monotonic_ns": 1682656488184,
+      "returncode": 0,
+      "started_monotonic_ns": 1682613755809,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/schema-original-rust-tests.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 580,
+          "sha256": "80073b827889d510acc8c80001dde428a31d30ab33b674ee6582bf370b259fee"
+        },
+        "path": "/out/qualification/commands/schema-original-rust-tests.stdout"
+      },
+      "tag": "schema-original-rust-tests",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/out/qualification/work/borrowed-geometry"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682669077767,
+      "returncode": 0,
+      "started_monotonic_ns": 1682658446350,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/runtime-borrowed-geometry.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 155,
+          "sha256": "8b30f2b5f4880367d22d3f40575eb9c5f6accffbb9ea1ffa27c5f9122e2e0614"
+        },
+        "path": "/out/qualification/commands/runtime-borrowed-geometry.stdout"
+      },
+      "tag": "runtime-borrowed-geometry",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/out/qualification/work/path/original-path-tests"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682676536975,
+      "returncode": 0,
+      "started_monotonic_ns": 1682670947059,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/runtime-original-path-tests.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 231,
+          "sha256": "68ee38b8b38790f1736410e4ab1eea64ddd61668374f92f8b856e86f1c80141d"
+        },
+        "path": "/out/qualification/commands/runtime-original-path-tests.stdout"
+      },
+      "tag": "runtime-original-path-tests",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/out/qualification/work/guard/original-guard-tests"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682684068267,
+      "returncode": 0,
+      "started_monotonic_ns": 1682678179059,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/runtime-original-guard-tests.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 231,
+          "sha256": "ed3438f0a8459d7096bfebce1524856c57e3fcc290b6efc57330b4defc1f5baf"
+        },
+        "path": "/out/qualification/commands/runtime-original-guard-tests.stdout"
+      },
+      "tag": "runtime-original-guard-tests",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/out/qualification/work/marker/original-marker-tests"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682691886725,
+      "returncode": 0,
+      "started_monotonic_ns": 1682685809642,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/runtime-original-marker-tests.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 231,
+          "sha256": "c13720edcb6399c6ef2b23234937be4387aa1d39c8e69544cce257bf7c49b29b"
+        },
+        "path": "/out/qualification/commands/runtime-original-marker-tests.stdout"
+      },
+      "tag": "runtime-original-marker-tests",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/out/qualification/work/schema/original-schema-tests"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682699521517,
+      "returncode": 0,
+      "started_monotonic_ns": 1682693575975,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/runtime-original-schema-tests.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 231,
+          "sha256": "7d736fdda730337173ee1142bb78e4c6aca7422d35aa538acce02535b09c737c"
+        },
+        "path": "/out/qualification/commands/runtime-original-schema-tests.stdout"
+      },
+      "tag": "runtime-original-schema-tests",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-prog-name=cc1"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682703358809,
+      "returncode": 0,
+      "started_monotonic_ns": 1682701171309,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/compiler-location-cc1.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 42,
+          "sha256": "d5c654a1875f19ac386022bc2bd70fd5abfbd4763c05dd26b6d46dba33f81559"
+        },
+        "path": "/out/qualification/commands/compiler-location-cc1.stdout"
+      },
+      "tag": "compiler-location-cc1",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-prog-name=as"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682706456809,
+      "returncode": 0,
+      "started_monotonic_ns": 1682704176350,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/compiler-location-as.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 3,
+          "sha256": "8b97bca79750847558d488e2ea4de79903c9c71c9af27ecf1b3dff5dba2abdd9"
+        },
+        "path": "/out/qualification/commands/compiler-location-as.stdout"
+      },
+      "tag": "compiler-location-as",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-prog-name=collect2"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682709510725,
+      "returncode": 0,
+      "started_monotonic_ns": 1682707244100,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/compiler-location-collect2.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 47,
+          "sha256": "dde85d8b62afd12cbf5d29f705464488dc175713b8f380a8f36a62b51cf70c2a"
+        },
+        "path": "/out/qualification/commands/compiler-location-collect2.stdout"
+      },
+      "tag": "compiler-location-collect2",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-prog-name=ld"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682712087475,
+      "returncode": 0,
+      "started_monotonic_ns": 1682710299559,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/compiler-location-ld.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 3,
+          "sha256": "3b6cb8ae51045d062a7c7de7cc488ad8785144cfbc0a7fc9546ed52429e0d97f"
+        },
+        "path": "/out/qualification/commands/compiler-location-ld.stdout"
+      },
+      "tag": "compiler-location-ld",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=libgcc.a"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682715393809,
+      "returncode": 0,
+      "started_monotonic_ns": 1682712932475,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/compiler-library-libgcc-a.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 43,
+          "sha256": "81e61cf695a3d3cc114d197be50974f84befc3dcd42334c93cb295c6caf3a363"
+        },
+        "path": "/out/qualification/commands/compiler-library-libgcc-a.stdout"
+      },
+      "tag": "compiler-library-libgcc-a",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=libgcc_s.so.1"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682718497350,
+      "returncode": 0,
+      "started_monotonic_ns": 1682716145267,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/compiler-library-libgcc_s-so-1.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 75,
+          "sha256": "48f8d93f255cecf8f87c38930f0fd80ac1f05eb4e435bc9e5c418515fc17dc03"
+        },
+        "path": "/out/qualification/commands/compiler-library-libgcc_s-so-1.stdout"
+      },
+      "tag": "compiler-library-libgcc_s-so-1",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=crtbeginS.o"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682721518100,
+      "returncode": 0,
+      "started_monotonic_ns": 1682719272725,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/compiler-library-crtbeginS-o.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 46,
+          "sha256": "e1dc4403c426872ab6318fa98b2b54ed6c67ae1ca6bce2dc1dc46f8e85ac37ec"
+        },
+        "path": "/out/qualification/commands/compiler-library-crtbeginS-o.stdout"
+      },
+      "tag": "compiler-library-crtbeginS-o",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=crtendS.o"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682724201017,
+      "returncode": 0,
+      "started_monotonic_ns": 1682722257059,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/compiler-library-crtendS-o.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 44,
+          "sha256": "181747a676ba577433ed343cc579dec283581b0a0311d8db08b8cf8af39b3f41"
+        },
+        "path": "/out/qualification/commands/compiler-library-crtendS-o.stdout"
+      },
+      "tag": "compiler-library-crtendS-o",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=Scrt1.o"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682731391684,
+      "returncode": 0,
+      "started_monotonic_ns": 1682725934100,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/compiler-library-Scrt1-o.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 69,
+          "sha256": "8f910ac7cceab95aba3981780852ec8c280bdde992b6f0a2da886e5f6bfab3ff"
+        },
+        "path": "/out/qualification/commands/compiler-library-Scrt1-o.stdout"
+      },
+      "tag": "compiler-library-Scrt1-o",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=crti.o"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682738496225,
+      "returncode": 0,
+      "started_monotonic_ns": 1682732431809,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/compiler-library-crti-o.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 68,
+          "sha256": "d51189896b40c57b3f01c26900f34cfc36dba9b4d9e1ecce033c9e8ac20d5598"
+        },
+        "path": "/out/qualification/commands/compiler-library-crti-o.stdout"
+      },
+      "tag": "compiler-library-crti-o",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=crtn.o"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682750428934,
+      "returncode": 0,
+      "started_monotonic_ns": 1682744281517,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/compiler-library-crtn-o.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 68,
+          "sha256": "691caa9b20e728a0c59c938a40bc7ad12bdbd3fbac25a027ddf223973444337c"
+        },
+        "path": "/out/qualification/commands/compiler-library-crtn-o.stdout"
+      },
+      "tag": "compiler-library-crtn-o",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=libc.so"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682753445184,
+      "returncode": 0,
+      "started_monotonic_ns": 1682751170684,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/compiler-library-libc-so.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 69,
+          "sha256": "1733cd2877f8f4be5533904aa44d959a102d21c60d4b7d02ffc115bcfd888d5f"
+        },
+        "path": "/out/qualification/commands/compiler-library-libc-so.stdout"
+      },
+      "tag": "compiler-library-libc-so",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=libm.so"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682756508142,
+      "returncode": 0,
+      "started_monotonic_ns": 1682754170392,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/compiler-library-libm-so.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 69,
+          "sha256": "c7da89016e6bb8a7763491b5f244ddab5e22f48ad9c55a996446217f26cd63ec"
+        },
+        "path": "/out/qualification/commands/compiler-library-libm-so.stdout"
+      },
+      "tag": "compiler-library-libm-so",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/bin/aarch64-linux-gnu-as"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682775396725,
+      "returncode": 0,
+      "started_monotonic_ns": 1682767309142,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/dependency-ldd-595695f1775a.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 567,
+          "sha256": "107230e844072ef08fe4cffff65e88318ee79db18d2223e51275d43951187584"
+        },
+        "path": "/out/qualification/commands/dependency-ldd-595695f1775a.stdout"
+      },
+      "tag": "dependency-ldd-595695f1775a",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/bin/aarch64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682793340809,
+      "returncode": 0,
+      "started_monotonic_ns": 1682780961934,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/dependency-ldd-140aab9bc5fe.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 155,
+          "sha256": "5051705770d3708ae432d263481dd0d055ce5e8c3294e0d0d08bf20d3d0e32af"
+        },
+        "path": "/out/qualification/commands/dependency-ldd-140aab9bc5fe.stdout"
+      },
+      "tag": "dependency-ldd-140aab9bc5fe",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/bin/aarch64-linux-gnu-ld.bfd"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682805901684,
+      "returncode": 0,
+      "started_monotonic_ns": 1682795029975,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/dependency-ldd-6b6136f5b78c.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 619,
+          "sha256": "fa24ce3c70fe3fde1a7a7632f7ec2b39e6e746f7a9ecccd10f7fc98e92f03a52"
+        },
+        "path": "/out/qualification/commands/dependency-ldd-6b6136f5b78c.stdout"
+      },
+      "tag": "dependency-ldd-6b6136f5b78c",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/bin/python3.13"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682817140434,
+      "returncode": 0,
+      "started_monotonic_ns": 1682811127142,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/dependency-ldd-8544b3b66ceb.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 367,
+          "sha256": "051621a7e240275b7090ba801c8bd8a363a02a56b995bfff3eece6ba90e9ba55"
+        },
+        "path": "/out/qualification/commands/dependency-ldd-8544b3b66ceb.stdout"
+      },
+      "tag": "dependency-ldd-8544b3b66ceb",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/libexec/gcc/aarch64-linux-gnu/14/cc1"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682823121642,
+      "returncode": 0,
+      "started_monotonic_ns": 1682818039809,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/dependency-ldd-48d6bbd208ed.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 659,
+          "sha256": "5007c40f1f29cc5923569651110b0c33734daac47e778841902dc6385c4e78ab"
+        },
+        "path": "/out/qualification/commands/dependency-ldd-48d6bbd208ed.stdout"
+      },
+      "tag": "dependency-ldd-48d6bbd208ed",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/libexec/gcc/aarch64-linux-gnu/14/collect2"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682829976184,
+      "returncode": 0,
+      "started_monotonic_ns": 1682824135059,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/dependency-ldd-3830897892a6.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 155,
+          "sha256": "7437446fa8675bd764f20e1dc784f2fc09060bab11f474cb9e8688de7279227b"
+        },
+        "path": "/out/qualification/commands/dependency-ldd-3830897892a6.stdout"
+      },
+      "tag": "dependency-ldd-3830897892a6",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc"
+      ],
+      "cwd": "/out/qualification",
+      "finished_monotonic_ns": 1682836421517,
+      "returncode": 0,
+      "started_monotonic_ns": 1682830838142,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/out/qualification/commands/dependency-ldd-2297b72c9bac.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 932,
+          "sha256": "4554bd0dba54c17dd1c00ee5e197b2534b34e8cd113cd5258166385899af11c9"
+        },
+        "path": "/out/qualification/commands/dependency-ldd-2297b72c9bac.stdout"
+      },
+      "tag": "dependency-ldd-2297b72c9bac",
+      "timed_out": false,
+      "timeout_seconds": 180
+    }
+  ],
+  "compiler_dependencies": {
+    "identity": {
+      "bytes": 51628,
+      "sha256": "b0f619083c926faf14a0bc09cb7c96db23ccfcece217aa9ad71c20619c880196"
+    },
+    "path": "/out/qualification/compiler-dependencies.json",
+    "physical_mode": 384
+  },
+  "empty_range_original_business_results": 48,
+  "executable_policy": {
+    "identity": {
+      "bytes": 2662,
+      "sha256": "22112ee17cfe70c9df1fd227a114ae0ecc3fffae6932a349a117427a8654f202"
+    },
+    "path": "/out/qualification/executable-policy.json",
+    "physical_mode": 384
+  },
+  "fixture_roots": {
+    "guard": {
+      "native_linux_tmpfs": true,
+      "root": "/tmp/trnm-node-init-pure-1/guard"
+    },
+    "marker": {
+      "native_linux_tmpfs": true,
+      "root": "/tmp/trnm-node-init-pure-1/marker"
+    },
+    "path": {
+      "native_linux_tmpfs": true,
+      "root": "/tmp/trnm-node-init-pure-1/path"
+    }
+  },
+  "full_product_text_bytes": 55720,
+  "geometry": {
+    "guard": {
+      "abi_rejections": 21,
+      "adjacent_nonoverlap_cases": 2,
+      "allocation_validity_is_caller_contract": true,
+      "empty_range_original_business_results": 12,
+      "negative_canaries_unchanged": true
+    },
+    "marker": {
+      "abi_rejections": 21,
+      "adjacent_nonoverlap_cases": 2,
+      "allocation_validity_is_caller_contract": true,
+      "empty_range_original_business_results": 12,
+      "negative_canaries_unchanged": true
+    },
+    "path": {
+      "abi_rejections": 21,
+      "adjacent_nonoverlap_cases": 2,
+      "allocation_validity_is_caller_contract": true,
+      "empty_range_original_business_results": 12,
+      "negative_canaries_unchanged": true
+    },
+    "schema": {
+      "abi_rejections": 21,
+      "adjacent_nonoverlap_cases": 2,
+      "allocation_validity_is_caller_contract": true,
+      "empty_range_original_business_results": 12,
+      "negative_canaries_unchanged": true
+    }
+  },
+  "geometry_negative_total": 84,
+  "loaded_object_bindings": {
+    "identity": {
+      "bytes": 99016,
+      "sha256": "e7ec0ee95979a1f0c9f1c108d80690cbff2da08e6498e126daac0ed5f5832df6"
+    },
+    "path": "/out/qualification/loaded-object-bindings.json",
+    "physical_mode": 384
+  },
+  "marker_loaded_io_members": [
+    "io-step.o",
+    "io-sys.o"
+  ],
+  "native_compilation_scope": "Original Rust tests and target-only module aliases; test-only C geometry driver. All HIA machine code was emitted beforehand by the unchanged locked direct API.",
+  "native_host": {
+    "gid": 20,
+    "kernel": "6.12.76-linuxkit",
+    "machine": "aarch64",
+    "system": "Linux",
+    "uid": 501
+  },
+  "object_count": 8,
+  "old_bounded_1mib_profile_qualification_inherited": false,
+  "open_global_gates": 9,
+  "original_marker_seventeen_mib_test_included": true,
+  "original_test_body_bytes_unchanged": true,
+  "physical_bare_metal_asserted": false,
+  "product_call26_count": 157,
+  "profile": "trnm.node-init-validation.direct-aarch64-borrowed-rust-slices.v1",
+  "qemu_used": false,
+  "research_targets": [],
+  "retired_packages": 0,
+  "runtime": {
+    "geometry": {
+      "files": {
+        "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1": {
+          "identity": {
+            "bytes": 201344,
+            "sha256": "1d8b77f28b7cec0329dca107a28fb0a850193b1dcce59be68fa0b06b514548cc"
+          },
+          "path": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+          "physical_mode": 493
+        },
+        "/usr/lib/aarch64-linux-gnu/libc.so.6": {
+          "identity": {
+            "bytes": 1716616,
+            "sha256": "9a325944115b36e74077786b29531963d96cd55cd6c82f11750a352cdb58fab0"
+          },
+          "path": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "physical_mode": 493
+        }
+      },
+      "glibc": "glibc 2.41"
+    },
+    "guard": {
+      "files": {
+        "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1": {
+          "identity": {
+            "bytes": 201344,
+            "sha256": "1d8b77f28b7cec0329dca107a28fb0a850193b1dcce59be68fa0b06b514548cc"
+          },
+          "path": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+          "physical_mode": 493
+        },
+        "/usr/lib/aarch64-linux-gnu/libc.so.6": {
+          "identity": {
+            "bytes": 1716616,
+            "sha256": "9a325944115b36e74077786b29531963d96cd55cd6c82f11750a352cdb58fab0"
+          },
+          "path": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "physical_mode": 493
+        },
+        "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1": {
+          "identity": {
+            "bytes": 133768,
+            "sha256": "9a146967dc38c3820c5dc21c3209812655f66b6551264072b187bd0e787947e0"
+          },
+          "path": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+          "physical_mode": 420
+        }
+      },
+      "glibc": "glibc 2.41"
+    },
+    "marker": {
+      "files": {
+        "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1": {
+          "identity": {
+            "bytes": 201344,
+            "sha256": "1d8b77f28b7cec0329dca107a28fb0a850193b1dcce59be68fa0b06b514548cc"
+          },
+          "path": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+          "physical_mode": 493
+        },
+        "/usr/lib/aarch64-linux-gnu/libc.so.6": {
+          "identity": {
+            "bytes": 1716616,
+            "sha256": "9a325944115b36e74077786b29531963d96cd55cd6c82f11750a352cdb58fab0"
+          },
+          "path": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "physical_mode": 493
+        },
+        "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1": {
+          "identity": {
+            "bytes": 133768,
+            "sha256": "9a146967dc38c3820c5dc21c3209812655f66b6551264072b187bd0e787947e0"
+          },
+          "path": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+          "physical_mode": 420
+        }
+      },
+      "glibc": "glibc 2.41"
+    },
+    "path": {
+      "files": {
+        "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1": {
+          "identity": {
+            "bytes": 201344,
+            "sha256": "1d8b77f28b7cec0329dca107a28fb0a850193b1dcce59be68fa0b06b514548cc"
+          },
+          "path": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+          "physical_mode": 493
+        },
+        "/usr/lib/aarch64-linux-gnu/libc.so.6": {
+          "identity": {
+            "bytes": 1716616,
+            "sha256": "9a325944115b36e74077786b29531963d96cd55cd6c82f11750a352cdb58fab0"
+          },
+          "path": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "physical_mode": 493
+        },
+        "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1": {
+          "identity": {
+            "bytes": 133768,
+            "sha256": "9a146967dc38c3820c5dc21c3209812655f66b6551264072b187bd0e787947e0"
+          },
+          "path": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+          "physical_mode": 420
+        }
+      },
+      "glibc": "glibc 2.41"
+    },
+    "schema": {
+      "files": {
+        "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1": {
+          "identity": {
+            "bytes": 201344,
+            "sha256": "1d8b77f28b7cec0329dca107a28fb0a850193b1dcce59be68fa0b06b514548cc"
+          },
+          "path": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+          "physical_mode": 493
+        },
+        "/usr/lib/aarch64-linux-gnu/libc.so.6": {
+          "identity": {
+            "bytes": 1716616,
+            "sha256": "9a325944115b36e74077786b29531963d96cd55cd6c82f11750a352cdb58fab0"
+          },
+          "path": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+          "physical_mode": 493
+        },
+        "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1": {
+          "identity": {
+            "bytes": 133768,
+            "sha256": "9a146967dc38c3820c5dc21c3209812655f66b6551264072b187bd0e787947e0"
+          },
+          "path": "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+          "physical_mode": 420
+        }
+      },
+      "glibc": "glibc 2.41"
+    }
+  },
+  "rust_collected_rosters": {
+    "guard": [
+      "exact_node_guard_helpers_preserve_errors_and_real_metadata_routing",
+      "native_directory_matches_all_original_metadata_facts",
+      "native_entry_preserves_exact_unix_bytes_and_full_name_length",
+      "native_inode_compares_both_full_width_device_and_inode",
+      "native_malformed_frames_precede_capacity_and_preserve_all_spans",
+      "native_short_output_is_atomic_for_each_guard_verdict",
+      "native_workers_preserve_allowed_values_and_full_width",
+      "typed_boundary_transports_facts_and_calls_real_native_once"
+    ],
+    "marker": [
+      "native_every_short_output_preserves_all_spans_for_valid_states",
+      "native_exact_context_matches_original_raw_byte_comparison",
+      "native_malformed_header_refuses_before_short_output_atomically",
+      "native_metadata_full_mode_link_domain_and_wide_plan_arithmetic",
+      "native_metadata_refusal_precedes_context_verdict_in_final_state",
+      "native_retained_extent_reserved_and_bounded_read_shape_refusals",
+      "node_init_io::status_tests::contract_failure_is_never_narrowed_to_errno_or_returned_as_success",
+      "node_init_io::status_tests::status_decoder_preserves_full_errno_and_rejects_unassigned_u64_values",
+      "node_init_io::status_tests::write_zero_preserves_standard_kind_display_and_no_raw_errno",
+      "node_init_marker_validation::framing_tests::decoder_rejects_cross_phase_actions_limits_and_unknown_values",
+      "node_init_marker_validation::framing_tests::frame_geometry_checks_extents_without_business_caps",
+      "node_init_marker_validation::framing_tests::metadata_frame_keeps_full_mode_links_and_lengths",
+      "typed_borrowed_file_retains_original_shared_offset_and_ownership",
+      "typed_canonical_and_malformed_bytes_follow_original_exact_oracle",
+      "typed_close_precedes_actual_hia_context_phase_and_error_conversion",
+      "typed_full_seventeen_mib_binary_context_is_not_length_capped",
+      "typed_namespace_verdict_does_not_read_or_close_the_borrowed_file",
+      "typed_oversized_prefix_keeps_original_excess_byte_read_bound",
+      "typed_read_error_precedes_context_and_preserves_original_error"
+    ],
+    "path": [
+      "exact_node_helper_matches_original_for_real_path_metadata",
+      "exact_node_helper_retains_error_payload_and_one_filesystem_observation",
+      "native_every_short_output_is_atomic_for_all_verdict_classes",
+      "native_malformed_frame_precedes_output_capacity_without_writes",
+      "native_metadata_matches_original_predicate_at_full_width_link_values",
+      "native_not_found_and_other_errors_have_distinct_verdicts",
+      "typed_boundary_matches_the_same_factual_domain_samples"
+    ],
+    "schema": [
+      "actual_node_adapter_preserves_default_and_ordinary_errors",
+      "begin_counts_and_empty_intent_keep_all_u64_bits",
+      "complete_bytes_and_chunk_boundaries_are_not_prefix_matches",
+      "continuations_refuse_stale_reordered_or_rebound_requests",
+      "malformed_precedes_capacity_and_all_unused_spans_remain_unchanged",
+      "raw_chunk_offsets_and_lengths_retain_full_u64_values",
+      "schema_decision_matches_frozen_map_oracle"
+    ]
+  },
+  "rust_original_nested_test_count": 6,
+  "rust_original_rosters": {
+    "guard": [
+      "exact_node_guard_helpers_preserve_errors_and_real_metadata_routing",
+      "native_directory_matches_all_original_metadata_facts",
+      "native_entry_preserves_exact_unix_bytes_and_full_name_length",
+      "native_inode_compares_both_full_width_device_and_inode",
+      "native_malformed_frames_precede_capacity_and_preserve_all_spans",
+      "native_short_output_is_atomic_for_each_guard_verdict",
+      "native_workers_preserve_allowed_values_and_full_width",
+      "typed_boundary_transports_facts_and_calls_real_native_once"
+    ],
+    "marker": [
+      "native_every_short_output_preserves_all_spans_for_valid_states",
+      "native_exact_context_matches_original_raw_byte_comparison",
+      "native_malformed_header_refuses_before_short_output_atomically",
+      "native_metadata_full_mode_link_domain_and_wide_plan_arithmetic",
+      "native_metadata_refusal_precedes_context_verdict_in_final_state",
+      "native_retained_extent_reserved_and_bounded_read_shape_refusals",
+      "node_init_io::status_tests::contract_failure_is_never_narrowed_to_errno_or_returned_as_success",
+      "node_init_io::status_tests::status_decoder_preserves_full_errno_and_rejects_unassigned_u64_values",
+      "node_init_io::status_tests::write_zero_preserves_standard_kind_display_and_no_raw_errno",
+      "node_init_marker_validation::framing_tests::decoder_rejects_cross_phase_actions_limits_and_unknown_values",
+      "node_init_marker_validation::framing_tests::frame_geometry_checks_extents_without_business_caps",
+      "node_init_marker_validation::framing_tests::metadata_frame_keeps_full_mode_links_and_lengths",
+      "typed_borrowed_file_retains_original_shared_offset_and_ownership",
+      "typed_canonical_and_malformed_bytes_follow_original_exact_oracle",
+      "typed_close_precedes_actual_hia_context_phase_and_error_conversion",
+      "typed_full_seventeen_mib_binary_context_is_not_length_capped",
+      "typed_namespace_verdict_does_not_read_or_close_the_borrowed_file",
+      "typed_oversized_prefix_keeps_original_excess_byte_read_bound",
+      "typed_read_error_precedes_context_and_preserves_original_error"
+    ],
+    "path": [
+      "exact_node_helper_matches_original_for_real_path_metadata",
+      "exact_node_helper_retains_error_payload_and_one_filesystem_observation",
+      "native_every_short_output_is_atomic_for_all_verdict_classes",
+      "native_malformed_frame_precedes_output_capacity_without_writes",
+      "native_metadata_matches_original_predicate_at_full_width_link_values",
+      "native_not_found_and_other_errors_have_distinct_verdicts",
+      "typed_boundary_matches_the_same_factual_domain_samples"
+    ],
+    "schema": [
+      "actual_node_adapter_preserves_default_and_ordinary_errors",
+      "begin_counts_and_empty_intent_keep_all_u64_bits",
+      "complete_bytes_and_chunk_boundaries_are_not_prefix_matches",
+      "continuations_refuse_stale_reordered_or_rebound_requests",
+      "malformed_precedes_capacity_and_all_unused_spans_remain_unchanged",
+      "raw_chunk_offsets_and_lengths_retain_full_u64_values",
+      "schema_decision_matches_frozen_map_oracle"
+    ]
+  },
+  "rust_original_test_count": 41,
+  "rust_original_top_level_test_count": 35,
+  "rust_target_alias_inverse": {
+    "identity": {
+      "bytes": 165146,
+      "sha256": "04dfd8c7b5edf629d98aad9748a02c2a6be8c744553466adc127789f5660fcf9"
+    },
+    "path": "/out/qualification/test-fixture-target-alias-inverses.json",
+    "physical_mode": 384
+  },
+  "rust_version": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "schema": "trnm.node-init-validation.aarch64-borrowed-component-qualification.v1",
+  "self_hosted_compiler": false,
+  "separate_real_io": {
+    "io_archive": {
+      "identity": {
+        "bytes": 59960,
+        "sha256": "ab4efeabb0f15c2b1a50a12a81e28302759b4e5494dfc4acada91a9a0b2eed62"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-node-init-io-aarch64-product-r1/native-build-r1/products/static/libtrnm_node_init_io_aarch64.a"
+    },
+    "io_elf_helper": {
+      "identity": {
+        "bytes": 18364,
+        "sha256": "246b72e7e815468d41c248db1dcdf1613f8553e873e41d3a63cd11fd58679207"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-node-init-io-aarch64-product-r1/repository/hia/platform/node_init_aarch64_v1/elf_binding.py"
+    },
+    "io_object_io-step.o": {
+      "identity": {
+        "bytes": 16744,
+        "sha256": "0c1696797c532c1cdddb9b67f7f3d17ec8441ab5e6a198f8ef388f86b75f1430"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-node-init-io-aarch64-product-r1/native-build-r1/products/static/io-step.o",
+      "physical_mode": 420
+    },
+    "io_object_io-sys.o": {
+      "identity": {
+        "bytes": 1456,
+        "sha256": "8d45a4cfb1cee0dbe9df5ce25c20f41ca8aa727f927a90cae2b424a70a51ff47"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-node-init-io-aarch64-product-r1/native-build-r1/products/static/io-sys.o",
+      "physical_mode": 420
+    },
+    "io_object_marker-step.o": {
+      "identity": {
+        "bytes": 7904,
+        "sha256": "a9aa473ee03632e85a4f80d40bb6ea6ba0feeadd8739fd77ed27502ba8c72901"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-node-init-io-aarch64-product-r1/native-build-r1/products/static/marker-step.o",
+      "physical_mode": 420
+    },
+    "io_original_qualification": {
+      "identity": {
+        "bytes": 139093,
+        "sha256": "20968e67565b16134ce6e39ca5678ea729215138282126a57c975c0ade652ec3"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-node-init-io-aarch64-product-r1/component-validation-r1/products/qualification/result.json"
+    },
+    "io_rust": {
+      "identity": {
+        "bytes": 9632,
+        "sha256": "17a3ab3f8ca93bcca35e6b53061a34f9b70a053cb969651aa2877e03b893a22d"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-node-init-io-aarch64-product-r1/repository/hia/platform/node_init_io_v1/rust_aarch64.rs",
+      "physical_mode": 420
+    },
+    "io_static_result": {
+      "identity": {
+        "bytes": 178215,
+        "sha256": "d4678ce17ff6ff5c0c41b79af65594eed31edeaa745439964109a314a5b2871f"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-node-init-io-aarch64-product-r1/native-build-r1/products/static/result.json"
+    }
+  },
+  "source_bytes_and_modes_unchanged": true,
+  "source_count": 41,
+  "source_definition": {
+    "identity": {
+      "bytes": 6864,
+      "sha256": "cdda6d36668a7f772e917d8062e406cc53ee885b677b9f6ff104ec77907cb69d"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-node-init-pure-aarch64-product-c-r1/source-definition-r1/result.json",
+    "physical_mode": 384
+  },
+  "sources": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "mode": 420,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/node_init_guard_validation_v1/CONTRACT.md": {
+      "bytes": 4424,
+      "mode": 420,
+      "sha256": "be8c14824e41aa19a70faedc3d327e5d676a28e3126213056ce8a4b79ca8b8de"
+    },
+    "hia/platform/node_init_guard_validation_v1/borrowed_aarch64.S": {
+      "bytes": 2928,
+      "mode": 420,
+      "sha256": "b500eb67bca9d819bd70c3fc9e4f2f09660f05ed54fbbcbea979b49d9e592ca5"
+    },
+    "hia/platform/node_init_guard_validation_v1/rust_aarch64.rs": {
+      "bytes": 4955,
+      "mode": 420,
+      "sha256": "45fadb73e9b530f51e9914a4d58082900d385e72645d186c4dba325c27900f83"
+    },
+    "hia/platform/node_init_guard_validation_v1/static_build.py": {
+      "bytes": 12101,
+      "mode": 420,
+      "sha256": "7633227ea311dadcb6d196216d013f440bacd4e9a225c877de5fd6cfdca80aeb"
+    },
+    "hia/platform/node_init_guard_validation_v1/validate.hepta": {
+      "bytes": 11662,
+      "mode": 420,
+      "sha256": "a91e53855978a6aa45919ff65e7274a40718e963eabdd33ca39bd40abe3375e6"
+    },
+    "hia/platform/node_init_marker_validation_v1/CONTRACT.md": {
+      "bytes": 8982,
+      "mode": 420,
+      "sha256": "f756770267280414adfe1bbf1671bc9b0f33cfe945740432558112862f57c948"
+    },
+    "hia/platform/node_init_marker_validation_v1/borrowed_aarch64.S": {
+      "bytes": 2931,
+      "mode": 420,
+      "sha256": "4c42c701acf179449a018c8d87de851ea612ca2761a63f4596c512cf8fb7eed1"
+    },
+    "hia/platform/node_init_marker_validation_v1/rust_aarch64.rs": {
+      "bytes": 10403,
+      "mode": 420,
+      "sha256": "10d622722b88b7cf0a1e5f5277a9be1f29fcd7b56a9a5c4f6c07158ade80d4f1"
+    },
+    "hia/platform/node_init_marker_validation_v1/static_build.py": {
+      "bytes": 11621,
+      "mode": 420,
+      "sha256": "37635db97c95cd2588cb6298e0d9620d047ec31784701eb7f8de5cd17581abdf"
+    },
+    "hia/platform/node_init_marker_validation_v1/validate.hepta": {
+      "bytes": 8576,
+      "mode": 420,
+      "sha256": "0be835e1bb09fe38a017813238634c29284ec95f34991fbee2a3449ebff2c8ed"
+    },
+    "hia/platform/node_init_path_validation_v1/CONTRACT.md": {
+      "bytes": 8584,
+      "mode": 420,
+      "sha256": "ff478f3efa94eb92d6c06b966e27026f15d715a621ce1a5cd89eb2bfef7bcccf"
+    },
+    "hia/platform/node_init_path_validation_v1/borrowed_aarch64.S": {
+      "bytes": 2913,
+      "mode": 420,
+      "sha256": "0d20cda7ee586b748c9ea77b3c6b797ced99f8d055a9eefe7bc7d3098f5542e5"
+    },
+    "hia/platform/node_init_path_validation_v1/rust_aarch64.rs": {
+      "bytes": 4262,
+      "mode": 420,
+      "sha256": "ef8532e3294d165723304ea1cb5f1b308156644bdc7864daacea7a232ddbc003"
+    },
+    "hia/platform/node_init_path_validation_v1/static_build.py": {
+      "bytes": 11866,
+      "mode": 420,
+      "sha256": "c5059a7c2de6eb6d1bcf0a820e47d0d75dbd3a259c6c85138b48e5a5263d2cd5"
+    },
+    "hia/platform/node_init_path_validation_v1/validate.hepta": {
+      "bytes": 6150,
+      "mode": 420,
+      "sha256": "9baf097213c01986e7ed29377f9355c15c71d682fd72505a0f7a4cbf36064fdc"
+    },
+    "hia/platform/node_init_schema_validation_v1/CONTRACT.md": {
+      "bytes": 7499,
+      "mode": 420,
+      "sha256": "14947d8508e48992d7efcf0f531d6227b35869e7bea681b11a8fe3b4005cffee"
+    },
+    "hia/platform/node_init_schema_validation_v1/borrowed_aarch64.S": {
+      "bytes": 2931,
+      "mode": 420,
+      "sha256": "0b16eabe432d9fc3546b5e2b8f74f98330c917f3ea5b533d004b4cfe897c18dc"
+    },
+    "hia/platform/node_init_schema_validation_v1/rust_aarch64.rs": {
+      "bytes": 10904,
+      "mode": 420,
+      "sha256": "9c5f681a0cde462b1d89f73fb313929d90233e9f9bcf5fa17e435856644d1640"
+    },
+    "hia/platform/node_init_schema_validation_v1/static_build.py": {
+      "bytes": 12266,
+      "mode": 420,
+      "sha256": "517dd61e20a30189b4f980b90697ed06bc597ab3e053ed38afca6477bcbe3d37"
+    },
+    "hia/platform/node_init_schema_validation_v1/validate.hepta": {
+      "bytes": 19439,
+      "mode": 420,
+      "sha256": "8438a5ea02a725371b0a91ae40ee69b7a5a3156492d4e046c4daf9665fecd529"
+    },
+    "hia/platform/node_init_validation_aarch64_v1/AARCH64_PROFILE.md": {
+      "bytes": 4266,
+      "mode": 420,
+      "sha256": "cd7173c3de5f179f6b06229d94f79f96f4111848e81ae004d39b4b1478252b29"
+    },
+    "hia/platform/node_init_validation_aarch64_v1/aarch64_elf.py": {
+      "bytes": 19468,
+      "mode": 420,
+      "sha256": "3abb88b94aa41c57ff2c4531e0f2909f617f8eba647918368de8bf6027804a05"
+    },
+    "hia/platform/node_init_validation_aarch64_v1/static_build.py": {
+      "bytes": 20779,
+      "mode": 420,
+      "sha256": "f03e62d97d817c1fd8ee21290aef908ae671242a019f384835e60b9227dc9b5b"
+    },
+    "hia/tests/node_init_guard_source.rs": {
+      "bytes": 2694,
+      "mode": 420,
+      "sha256": "8845b33b0dceefac4301f0acd53db86113f58b008cde082e722faeac1770386a"
+    },
+    "hia/tests/node_init_path_plain_source.rs": {
+      "bytes": 1607,
+      "mode": 420,
+      "sha256": "c149efb67c638013f7f09f30b8b210b26b91da14e801fbb9982320da91619146"
+    },
+    "hia/tests/node_init_schema_source.rs": {
+      "bytes": 1119,
+      "mode": 420,
+      "sha256": "e35f4410eb9322fa1b9385c3b92e84ecbad1611678dfd8fb6c2f83c45e4ba565"
+    },
+    "hia/tests/rust_node_init_guard_validation_boundary.rs": {
+      "bytes": 14955,
+      "mode": 420,
+      "sha256": "8815294a6416ba9648984e4aff7b2e3ea03cd992e1adf40c612ec88700749aaf"
+    },
+    "hia/tests/rust_node_init_marker_validation_boundary.rs": {
+      "bytes": 18602,
+      "mode": 420,
+      "sha256": "a0a30dfdd9c8ba4c216f496ed3f408d2f31e7e529fc0b01ad5329e500bc6864b"
+    },
+    "hia/tests/rust_node_init_path_validation_boundary.rs": {
+      "bytes": 14328,
+      "mode": 420,
+      "sha256": "32076d085cc7cfc0a77a94efc4ebe17499c0decd39da40a1b9b71bc3aef1b06b"
+    },
+    "hia/tests/rust_node_init_schema_validation_boundary.rs": {
+      "bytes": 18951,
+      "mode": 420,
+      "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
+    },
+    "hia/toolchain-targets.lock.json": {
+      "bytes": 734,
+      "mode": 420,
+      "sha256": "91b00bb6616220fcdc8697f3e46a937c678d7d22f4122e627645fa3a34e12951"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "mode": 420,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/direct_target.py": {
+      "bytes": 12500,
+      "mode": 420,
+      "sha256": "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "mode": 420,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs": {
+      "bytes": 4953,
+      "mode": 420,
+      "sha256": "8abf6271fd54e2f1238ef3c3a1cfeed0f8eaf6322f9a565952a57130dfeb9b70"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_io.rs": {
+      "bytes": 9630,
+      "mode": 420,
+      "sha256": "1fbfa6eb3aa8d0f65b554b2f575a07ed237cd5bee099671c83404c65a378c0fa"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_marker_validation.rs": {
+      "bytes": 10401,
+      "mode": 420,
+      "sha256": "e0efce8bdd9eb9bb33a3c26762e0f9c5e14a10f01545f052c9f5249bb57b04ba"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs": {
+      "bytes": 4260,
+      "mode": 420,
+      "sha256": "6ef69f98cad125f2dc82b207c8763454fbca52221f36df898f12998c936273e1"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs": {
+      "bytes": 10902,
+      "mode": 420,
+      "sha256": "9633f5769a37bdb3f57077fe7eedf3937bad02db841c1d3a3db1b13d77ddfd5c"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c": {
+      "bytes": 3256,
+      "mode": 420,
+      "sha256": "c2951d602d504cb319be5367a8245b6e44a91f0a4f2ebf57f86599b289d1a2e1"
+    }
+  },
+  "static_result": {
+    "identity": {
+      "bytes": 84062,
+      "sha256": "d257a8154b6a87ebb3af6dc14f900d091b7c006b45e8bdf3d7972940874eac95"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-node-init-pure-aarch64-product-c-r1/native-build-r1/products/static/result.json",
+    "physical_mode": 384
+  },
+  "status": "PASS_ACTUAL_FOUR_BORROWED_VALIDATION_COMPONENTS",
+  "whole_chain_qualified": false,
+  "whole_node_qualified": false
+}
