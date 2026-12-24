@@ -1,0 +1,68 @@
+{
+  "actual_receipt": {
+    "base_components_unchanged": true,
+    "copied_public_sources": 818,
+    "donor_unchanged": true,
+    "existing_lane_quota": {
+      "bytes": 19850,
+      "sha256": "8f53ea9a7799568382372fa70fd0b4ad89485204866ff7668e42be923919de6a"
+    },
+    "existing_test": {
+      "bytes": 23267,
+      "sha256": "02c70693e5d770f77e985284ed0388fd0f03bcea5826838c4e3d30100c57ed82"
+    },
+    "new_paths": {
+      "hia/src/mempool/lane_configuration_projection.hepta": {
+        "bytes": 7335,
+        "sha256": "47998463e7a7b696b310cf82910e89749829c4755b01cfd5d931a706cba6be63"
+      },
+      "hia/src/mempool/lane_configuration_projection.md": {
+        "bytes": 909,
+        "sha256": "acad78c5dd176b411e7e41ff351b70b90ef0927fe3710bcc26f27b1f6149de89"
+      },
+      "hia/tests/test_mempool_lane_configuration_projection.py": {
+        "bytes": 8037,
+        "sha256": "1efd46b4915a27e1db9e40185a526d2485d4e2d3da589efff4cbd9366b423dab"
+      }
+    },
+    "new_source_unchanged": true,
+    "original_source": {
+      "bytes": 190508,
+      "sha256": "5f345690dbb4d4bd0c3cb62e4aa87ba6433b5f92e0a834fe5c03b589b049bd55"
+    },
+    "published_parent": "1b25848bf5db26fa990039872fc076c0617745c1",
+    "scope": "pure config projection only; no selected or default consumer, no owner mutation/admission authority",
+    "source_copy_unchanged": true,
+    "stderr": {
+      "bytes": 538,
+      "sha256": "149b599ebf11c718b29fe90290ba2278c9552264d865e08656bbd5670d34fac6"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "test_exit_code": 0
+  },
+  "actual_receipt_identity": {
+    "bytes": 1528,
+    "sha256": "625b4e67b93ffe740f4e44c010f395b8e4707e591fd413c379973128d2a2d79d"
+  },
+  "actual_tests": {
+    "backends": [
+      "Direct",
+      "Selfhost"
+    ],
+    "duration_seconds": 5.633,
+    "failed": 0,
+    "format_or_short_output_refusals": 14,
+    "native_positive_observations": 5146,
+    "original_bounded_constructor_pairs_per_backend": 1353,
+    "original_full_width_scalar_pairs_per_backend": 1220,
+    "passed": 2
+  },
+  "current_original_source_exact_readback": true,
+  "node_integration_complete": false,
+  "production_activation": false,
+  "retirement_accepted": false,
+  "schema": "trnm.m05.lane-configuration-projection.current-observation.v1"
+}
