@@ -1,0 +1,88 @@
+{
+  "actual_cargo_rlib": {
+    "bytes": 2823224,
+    "sha256": "426254a4ba3f6b7e4fd3d4ebe9cf03e1e2288a9d29440d89eae21c2e6a779880"
+  },
+  "actual_native_interrupted_send_comparisons": [
+    {
+      "eintr_signal_return_rows": 1,
+      "interrupted_send_rows": 1,
+      "test": "signal_retry_v2",
+      "trace": {
+        "bytes": 1198,
+        "sha256": "86c7136e139b284460e808af56baa30d82226040e8f8a07703da10389a4427f8"
+      }
+    },
+    {
+      "eintr_signal_return_rows": 1,
+      "interrupted_send_rows": 1,
+      "test": "signal_retry_v3",
+      "trace": {
+        "bytes": 1198,
+        "sha256": "ac35e295e05041cdd8eddd05db612253ae9660a4b4b380c94f8f5ec22f62498b"
+      }
+    },
+    {
+      "eintr_signal_return_rows": 1,
+      "interrupted_send_rows": 1,
+      "test": "signal_retry_selected",
+      "trace": {
+        "bytes": 1198,
+        "sha256": "8a5bd3cd3d0079a1a0ba363b5c86e65a3bcf406c116b800522c7ef9b822d5a69"
+      }
+    }
+  ],
+  "actual_raw_receipt": {
+    "bytes": 2218,
+    "sha256": "3c6ebe7d59b6309f8be3ceb7faa37dbd72d1d581546beaba3794a98ecd73c923"
+  },
+  "actual_runtime_tests": 9,
+  "actual_selected_adapter": {
+    "bytes": 760,
+    "sha256": "b1c8df48bc4a622bce70d1fdc92428179219a03962d97562cddb28732817580b"
+  },
+  "actual_selected_archive_sha256": "b16f1edf019c8d53f203ceb0ba26bc57c62a64db973241ac5fe856eed641f676",
+  "actual_test_elf": {
+    "bytes": 8086240,
+    "sha256": "13c792112dde3c10af45dd35c6d5f5ef163cfa50fbb000048d9f35b58b218e33"
+  },
+  "actual_test_stdout": {
+    "bytes": 618,
+    "sha256": "4c130e6cc6da5f928deb2cd4cc0676eef0adfb5887a10329579b8a6b7fcb0d3a"
+  },
+  "linked_native_symbols": [
+    "trnm_tcp_frame_step_hia_v1",
+    "trnm_tcp_frame_timeout_raw_v1",
+    "trnm_tcp_frame_recv_raw_v1",
+    "trnm_tcp_frame_send_raw_v1"
+  ],
+  "ordinary_node_runtime_claimed": false,
+  "original_file_sha256": {
+    "public_v2": "925473c9eef8a32eee6fa29bc5b58a52168f83995578c2ef3ca4384a354295b9",
+    "public_v3": "9b8abe32fa33e4144b4330e146877518d410941f0c8ba333516245e46a09733a"
+  },
+  "original_function_sha256": "07c6af8e35f76c9580d469efbfb249d0de5262e93443fb830b5a0692c0d2e518",
+  "predecessor_trace_refusal": {
+    "harness": {
+      "bytes": 9447,
+      "sha256": "864f7f7f1431f2ec34743bb35a2bf7decc678e17e42d465e785586898057bb02"
+    },
+    "reason": "Signal interrupted after positive kernel send progress; no raw EINTR proof. Retained as refused qualification.",
+    "trace": {
+      "bytes": 691,
+      "sha256": "8f0a3d4310a88a6ef39f22a8b5d07a893c68c644171f541a2e9c9702a1455dd9"
+    }
+  },
+  "production_activation": false,
+  "raw_logs_retained_externally": true,
+  "raw_zero_send_transition_tested_separately": true,
+  "retirement_accepted": false,
+  "source_reference": "30b7b5c5ef52f0721d93d7d4fc81be537d00e1c9",
+  "status": "PASS_ACTUAL_SELECTED_M04_PUBLIC_WRITE",
+  "test_harness": {
+    "bytes": 10392,
+    "sha256": "bb140cc3864dbd2196af0e61a5811cc842b91361102180228bb89739f792f37d"
+  },
+  "whole_chain_native": false,
+  "whole_node_qualified": false
+}

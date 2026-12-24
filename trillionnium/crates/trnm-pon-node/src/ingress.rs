@@ -1021,6 +1021,57 @@ fn write_frame_deadline(stream: &mut TcpStream, bytes: &[u8], deadline: Instant)
     trnm_transport::tcp_frame::write_frame_deadline(stream, bytes, deadline)
         .map_err(map_native_frame_error)
 }
+#[cfg(feature = "hia-tcp-frame-native")]
+fn map_public_client_write_error(error: trnm_transport::tcp_frame::FrameError) -> Error {
+    use trnm_transport::tcp_frame::FrameError;
+    match error {
+        FrameError::Deadline => "PUBLIC_CLIENT_DEADLINE".into(),
+        FrameError::Eof => "PUBLIC_EOF".into(),
+        FrameError::Io(source) => source.into(),
+        FrameError::Limit | FrameError::Contract => std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "PUBLIC_CLIENT_NATIVE_CONTRACT",
+        )
+        .into(),
+    }
+}
+#[cfg(feature = "hia-tcp-frame-native")]
+fn public_client_write_native(
+    stream: &mut TcpStream,
+    bytes: &[u8],
+    deadline: Instant,
+) -> Result<()> {
+    trnm_transport::tcp_frame::write_exact_deadline(stream, bytes, deadline)
+        .map_err(map_public_client_write_error)
+}
+#[cfg(test)]
+fn test_public_client_write_route(write: fn(&mut TcpStream, &[u8], Instant) -> Result<()>) {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let mut peer = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+    let (mut socket, _) = listener.accept().unwrap();
+    let length = MAX_FRAME + 4096;
+    let reader = thread::spawn(move || {
+        let mut bytes = vec![0; length];
+        peer.read_exact(&mut bytes).unwrap();
+        bytes
+    });
+    let bytes = vec![0x6A; length];
+    write(&mut socket, &bytes, Instant::now() + Duration::from_secs(5)).unwrap();
+    assert_eq!(reader.join().unwrap(), bytes);
+    assert!(write(&mut socket, &[], Instant::now() + Duration::from_secs(1)).is_ok());
+    assert_eq!(
+        write(&mut socket, &[], Instant::now())
+            .unwrap_err()
+            .to_string(),
+        "PUBLIC_CLIENT_DEADLINE"
+    );
+    assert_eq!(
+        write(&mut socket, b"x", Instant::now())
+            .unwrap_err()
+            .to_string(),
+        "PUBLIC_CLIENT_DEADLINE"
+    );
+}
 fn write_untrusted_error(
     stream: &mut TcpStream,
     error: &dyn std::fmt::Display,

@@ -3181,7 +3181,7 @@
       "id": "platform/tcp-frame-io-v1",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Standalone native Linux x86-64 TCP frame syscall progression and absolute-deadline boundary, with direct and pinned selfhost Rust localhost differential qualification. HIA decides frame limits, timeout conversion, recv/send progression, EINTR retry, EOF, exact errno and final deadline; Rust test harness holds borrowed TcpStream and observes the same original opaque Instant. No ordinary ingress consumer, producer publication, production activation, cross-target support, Node integration or retirement is asserted. Subsequent explicit Linux x86-64 TCP frame consumer selects the guarded M04 native archive through ordinary Node ingress without changing the default Rust path, the original absolute deadline, framing cap or original I/O error identity. Actual combined M04 crate tests and strict Clippy are recorded separately from the earlier independent selected Node ingress runtime; whole Node, system I/O, cross-target, retirement and production acceptance remain false.",
+      "scope": "Standalone native Linux x86-64 TCP frame syscall progression and absolute-deadline boundary, with direct and pinned selfhost Rust localhost differential qualification. HIA decides frame limits, timeout conversion, recv/send progression, EINTR retry, EOF, exact errno and final deadline; Rust test harness holds borrowed TcpStream and observes the same original opaque Instant. No ordinary ingress consumer, producer publication, production activation, cross-target support, Node integration or retirement is asserted. Subsequent explicit Linux x86-64 TCP frame consumer selects the guarded M04 native archive through ordinary Node ingress without changing the default Rust path, the original absolute deadline, framing cap or original I/O error identity. Actual combined M04 crate tests and strict Clippy are recorded separately from the earlier independent selected Node ingress runtime; whole Node, system I/O, cross-target, retirement and production acceptance remain false. A later opt-in ordinary public V2/V3 client raw-write route uses the same guarded M04 transfer without frame prefix or frame-size cap, preserving the exact PUBLIC_CLIENT_DEADLINE and PUBLIC_EOF errors and original boxed I/O errors; default original Rust remains intact. Actual direct readback and selected/default Node route evidence retain their exact execution scope. No TLS, nonblocking server-lifecycle, complete Node, service-budget, production or retirement acceptance.",
       "sources": [
         "hia/platform/tcp_frame_io_v1/step.hepta"
       ],
@@ -3194,7 +3194,15 @@
         "hia/platform/tcp_frame_io_v1/CONTRACT.md",
         "hia/qualification/tcp-frame-standalone-20261224-dot/report.json",
         "hia/platform/tcp_frame_io_v1/consumer_publish.py",
-        "hia/qualification/tcp-frame-combined-consumer-20261224-dot/report.json"
+        "hia/qualification/tcp-frame-combined-consumer-20261224-dot/report.json",
+        "hia/platform/tcp_frame_io_v1/PUBLIC_CLIENT_WRITE.md",
+        "hia/platform/tcp_frame_io_v1/public-client-write-actual.rs",
+        "hia/platform/tcp_frame_io_v1/public_v2-client-write-original.rs",
+        "hia/platform/tcp_frame_io_v1/public_v3-client-write-original.rs",
+        "hia/platform/tcp_frame_io_v1/qualify_public_client_write.py",
+        "hia/qualification/public-client-write-native-20261224-dot/observation.json",
+        "hia/qualification/public-client-write-node-route-20261224-dot/observation.json",
+        "hia/qualification/tcp-frame-public-write-combined-231b-20261224-dot/report.json"
       ]
     },
     {
@@ -3214,6 +3222,26 @@
         "hia/platform/fixed_hash32_text_caller_v1/build_static.py",
         "hia/platform/fixed_hash32_text_caller_v1/observation.json",
         "hia/qualification/fixed-hash32-text-combined-consumer-20261224-dot/report.json"
+      ]
+    },
+    {
+      "id": "platform/socket-nonblocking-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Standalone native Linux x86-64 borrowed socket FIONBIO setup. HIA selects one ioctl with exact Boolean request and owns raw errno completion without retry; actual IPv4/IPv6 listener/stream differential and direct/selfhost trace. No ordinary consumer, bind/connect/listen/accept owner migration, TCP/TLS production or whole Node qualification asserted.",
+      "sources": [
+        "hia/platform/socket_nonblocking_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/socket_nonblocking_v1/CONTRACT.md",
+        "hia/platform/socket_nonblocking_v1/abi_check.c",
+        "hia/platform/socket_nonblocking_v1/ingress-callers-original.txt",
+        "hia/platform/socket_nonblocking_v1/linux_x64.S",
+        "hia/platform/socket_nonblocking_v1/qualify.py",
+        "hia/platform/socket_nonblocking_v1/rust-std-set-nonblocking-exact.rs",
+        "hia/platform/socket_nonblocking_v1/socket_nonblocking.rs",
+        "hia/qualification/socket-nonblocking-native-20261224-dot/observation.json",
+        "hia/qualification/socket-nonblocking-combined-231b-20261224-dot/report.json"
       ]
     }
   ],

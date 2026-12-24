@@ -21464,3 +21464,16 @@ M09 trnm-cell manifest 的显式HIA hash32 profile只用于既有只读lookup/ex
 工作流修复保留原严格执行、原失败、原HIA V48.1历史来源，并在V48.2明确绑定当前Cargo.lock和Node声明；x64仅在选定all-features命令内提供真实 profile，默认选择不变，不伪造ARM资格。旧预算三组对照使用精确同图历史driver 83c8c076；当前fixed为独立新图观察，同图historical-fixed单独执行，原预算、测试、失败分母、前置来源检查均不变。
 
 全局9项门槛及26个旧包退役均仍未接受；本轮只证明已真实执行的上述有限消费者、源/归档及运行边界，不激活默认生产。
+
+
+## 2026-12-24：公开客户端写入、非阻塞socket与模型运行时源资格
+
+普通 public V2/V3 的原始客户端写入函数继续作为默认Rust路径；显式M04选择使用原HIA TCP transfer 的裸数据推进，不施加完整frame的2MiB上限或前缀，也不移动原始绝对deadline。原PUBLIC_CLIENT_DEADLINE/PUBLIC_EOF及原I/O对象语义保留，TLS和服务端非阻塞生命周期不进入此切片。独立真实普通Node双配置各2项route及双方原Rust函数/HIA实际M04三方的9项原验收、真实无进展EINTR轨迹单列，当前合体重新生成相同M04机器归档并绑定新源码，见[组合原生记录](../../hia/qualification/tcp-frame-public-write-combined-231b-20261224-dot/report.json)及[原始真实Node路线记录](../../hia/qualification/public-client-write-node-route-20261224-dot/observation.json)。
+
+新增独立Linux x86-64借用socket FIONBIO HIA内核，原Rust 1.95 c_int/ioctl Bool合约、完整errno和一次调用无重试保持不变；真实IPv4/IPv6 listener/stream和原调用对照、Direct/Selfhost各5项与真实ioctl trace分别记录，[独立源证据](../../hia/qualification/socket-nonblocking-combined-231b-20261224-dot/report.json)。尚未替代普通bind/connect/listen/accept或TLS生命周期。
+
+模型闭环当前原始7854研究源执行的公开135M固定模型实际两代训练各10步，第二代加载第一代真实adapter，原父合同不匹配拒绝保留。修正原Runtime virtual namespace路径识别严格源身份，原失败重放后冻结B样本64真实forward、两个模型均16/32，研究保留第一模型；C新问题错误答案和冷重开同logits实际观测保留。此仅同运营者研究观察，不构成独立评估运营者、合法Adopt/NoUpdate、普通Hepta stage owner、CURRENT/FinalUse或整链model-loop资格，见[源和实际观察](../../evidence/model-loop-current-7854-20261224/observation.json)。
+
+另建固定50个wheel hash的Transformers5.25.0/原Torch CPU独立安全研究profile，保留原4.57.3及旧模型合同/生产源码。真模型10训练步、独立新进程重载同adapter和实际推理可重复；相关Transformers advisory范围与官方修复来源另列，已有Torch未解决问题和错误回答不掩盖；不把未命中advisory当作全部依赖安全或生产授权。见[候选安全runtime](../../hia/qualification/model-runtime-security-525-cpu-x64-20261224/README.md)。两个既有测试source fixture按真实launcher/source snapshot恢复后旧新测试独立通过，不变更生产worker守卫。
+
+所有原9类全局门限和26个旧包保留，退役接受仍为零。

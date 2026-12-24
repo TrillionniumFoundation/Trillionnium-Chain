@@ -188,3 +188,9 @@ pub fn read_exact_deadline(
 ) -> Result<()> {
     transfer(stream, Borrowed::Read(bytes), deadline, true)
 }
+
+/// Absolute-deadline raw write for caller-owned public wire data.
+/// Deliberately no ordinary frame limit or prefix is applied.
+pub fn write_exact_deadline(stream: &mut TcpStream, bytes: &[u8], deadline: Instant) -> Result<()> {
+    transfer(stream, Borrowed::Write(bytes), deadline, true)
+}
