@@ -1,0 +1,31 @@
+{
+  "actual_current_public_report_sha256": "c545981749188901d0c6d2972e16d2252654b2d6d38158c7daafb044bece2b14",
+  "authority": "HOLD",
+  "historical_body_fetched": false,
+  "historical_fixture_git_blob": "f590ab9e27080cfb0fb7eb58ccc0f83fff5f08c5",
+  "independently_regenerated_existing_historical_fixture_sha256": "66e017dfb3d58206c6372e6ba059ea7991ed7606dcd91e52dd63c73007d0f221",
+  "original_full_suite": {
+    "archive_fixture_missing": 1,
+    "missing_path": "evidence/pon-w1-qrom-semantics-current-20261114/report.json",
+    "passed": 30,
+    "prior_body_fetched": false,
+    "run": 31
+  },
+  "positive_current_original_gate_passed": true,
+  "reviewed_mutated_current_lock_refusals": [
+    {
+      "error_type": "ValueError",
+      "index": 0,
+      "path": "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.lock",
+      "refused": true
+    },
+    {
+      "error_type": "ValueError",
+      "index": 2,
+      "path": "formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock",
+      "refused": true
+    }
+  ],
+  "schema": "trnm.w1-current-public-correspondence-supplemental.v9-dot",
+  "scope": "Current public semantics correspondence and exact changed-lock refusal controls; previous archived report-specific rejection remains unexecuted. No whole PQ or production qualification."
+}

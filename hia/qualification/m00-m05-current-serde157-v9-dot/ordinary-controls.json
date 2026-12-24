@@ -1,0 +1,120 @@
+{
+  "actual_selected_unit_controls": [
+    "qos_native_tests::actual_selected_qos_preserves_overfull_restored_queue_seen_and_fairness_skew",
+    "qos_native_tests::actual_selected_qos_matches_original_after_reachable_admission_and_pop_histories",
+    "request_status::selected::tests::bad_native_records_fail_closed_without_lexical_fallback",
+    "market_reputation_selected::tests::exact_full_u16_tier_and_reputation_value_parity",
+    "request_status::selected::tests::exact_bounded_domain_and_no_new_unbounded_limit",
+    "request_status::selected::tests::ordinary_bounded_parse_matches_exact_original_lexical_values"
+  ],
+  "actual_tests": {
+    "default": {
+      "stderr": {
+        "bytes": 1756,
+        "sha256": "0301c848432132b24315c8620af43d5130272d53ba671198b0e132b4a4ea8656"
+      },
+      "stdout": {
+        "bytes": 34431,
+        "sha256": "5720d0739674ee5ef1262539a722e4137eacf2cb801cc75fa7f43ce16e0c955f"
+      },
+      "trnm_mempool": {
+        "binary_basename": "trnm_mempool-5314a313311c010a",
+        "failed": 0,
+        "ignored": 0,
+        "passed": 153
+      },
+      "trnm_types": {
+        "binary_basename": "trnm_types-e18f6e7d78cc2193",
+        "failed": 0,
+        "ignored": 0,
+        "passed": 214
+      }
+    },
+    "selected": {
+      "stderr": {
+        "bytes": 805,
+        "sha256": "2075db584cb5975126f51eea4bdf12eaad96af4ec80e964545fada029fd1dda8"
+      },
+      "stdout": {
+        "bytes": 35222,
+        "sha256": "d9d70cbe5d8c2908d1ae4fbac31f082c0a29795f9a8d4b974b5b58ce42dc878d"
+      },
+      "trnm_mempool": {
+        "binary_basename": "trnm_mempool-c1675fea6f3d3d65",
+        "failed": 0,
+        "ignored": 0,
+        "passed": 157
+      },
+      "trnm_types": {
+        "binary_basename": "trnm_types-861a086d9e7c5043",
+        "failed": 0,
+        "ignored": 0,
+        "passed": 218
+      }
+    }
+  },
+  "current_lock_sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+  "current_source_bound_role_report": {
+    "bytes": 23282,
+    "sha256": "d42973e990e91e55eb4ac4da18174244e3b30e2cda939644584b796a2a423809"
+  },
+  "explicit_profile_refusal_controls": {
+    "m05-missing-selector": {
+      "actual_refusal": "hia-mempool-qos-native requires TRNM_MEMPOOL_QOS_PROFILE=selfhost without fallback",
+      "exit_status": 101,
+      "stderr": {
+        "bytes": 1088,
+        "sha256": "2851ed57d48852a5eb91b69fda8471d9d619fbe4efc6897998d48fb518b3200f"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "market-missing-feature": {
+      "actual_refusal": "market reputation selfhost profile requires feature",
+      "exit_status": 101,
+      "stderr": {
+        "bytes": 824,
+        "sha256": "65290aab07f78d50986f4551673516460e452a3214f5bdecfd355897c56e2f7d"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "request-missing-feature": {
+      "actual_refusal": "request status selfhost profile requires feature",
+      "exit_status": 101,
+      "stderr": {
+        "bytes": 927,
+        "sha256": "c7b1b9360ecbce81cab1fec4beaf52056ff922d174e0953b3c4d76b46654b7fb"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "preserved_joint_selected_raw": {
+    "bytes": 48896,
+    "sha256": "14266466db2eea67655a581b51651d9b5a2a9cb5c308240112e50ec997eb7704"
+  },
+  "production_activation": false,
+  "schema": "trnm.m00-m05.current-serde157-v9-ordinary-controls.v1",
+  "separate_ordinary_control_target": true,
+  "strict_selected_clippy": {
+    "all_targets": true,
+    "deny_warnings": true,
+    "pass_result": true,
+    "stderr": {
+      "bytes": 1138,
+      "sha256": "9df3857e8114d3669c45d1833f875f6fc88a5e798d5a58cf301a542228a41f68"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "whole_chain_native": false
+}

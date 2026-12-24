@@ -1,0 +1,32 @@
+{
+  "actual": {
+    "current_source_map_sha256": "130c3d26f947d55573b60491ab3dd8ea7cd67d64155ba2c351221f6fc6a1510e",
+    "current_source_root_parent": "838730c7859569cd116378aeee9060f521efb1ac",
+    "current_workspace_lock_sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+    "exit": 0,
+    "stderr": {
+      "bytes": 330,
+      "sha256": "cbcea7310d401cd13663af2f47684ac4022ec0687f35ee4f0a93910db1c55260"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "actual_final_current_source_count": 3720,
+  "actual_tests": {
+    "duration_seconds": 219.819,
+    "failed": 0,
+    "passed": 228
+  },
+  "authority": "HOLD",
+  "production_activation": false,
+  "published_core_commit": "fd0842de3cbf6b04e358a8203ba4d3976275126a",
+  "raw_result": {
+    "bytes": 528,
+    "sha256": "a651b838ef3238f13a7fffa40389cf8e2ddbe500006088be30fe2551df04ac33"
+  },
+  "schema": "trnm.v9.original-current-ci-contract-observation.v1",
+  "scope": "Exact original current CI contract tests only; no full physical PQ corpus, selected Worker CLI/owner or whole Node runtime qualification.",
+  "source_and_mode_readback_after_run": true
+}

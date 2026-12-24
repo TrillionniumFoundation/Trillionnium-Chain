@@ -1,0 +1,554 @@
+{
+  "actual_runtime": {
+    "exclusive_export_guard_preserved": true,
+    "group_counts": {
+      "api": 208,
+      "cli": 23,
+      "crash": 131,
+      "files": 111,
+      "recovery": 151,
+      "unix": 168
+    },
+    "mixed_cli_export_cases_passed": [
+      "live-export-native",
+      "exclusive-live-export-native",
+      "live-export-original",
+      "exclusive-live-export-original"
+    ],
+    "native_cli_against_unchanged_original_rust_daemon": true,
+    "passed": 792
+  },
+  "baseline_parent": "838730c7859569cd116378aeee9060f521efb1ac",
+  "candidate_selection": {
+    "default_rust_cli_changed": false,
+    "historical_evidence_changed": false,
+    "ordinary_development_explicit_artifact_selection_possible": true,
+    "owner_authority_relaxed": false,
+    "power_failure_claimed": false,
+    "production_activation": false,
+    "same_named_native_cli_executable_qualified": true,
+    "whole_node_replacement": false
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "complete_qualification_stage_count": 10,
+  "current_v9_source_identity_crosscheck": {
+    "git_index_blob": 16,
+    "mismatch_paths": [],
+    "physical": 94
+  },
+  "elapsed_ns": 294154392603,
+  "hia_upstream_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "independent_readback_passed": true,
+  "integrity_expected_refusals": 31,
+  "native_build": {
+    "artifacts": {
+      "checkpoint-store-api": {
+        "bytes": 4246558,
+        "sha256": "9177bef739c26d23d4c792505d66d45518f43e7598087eac8fb041d5688af7e7"
+      },
+      "trnm-external-node-checkpoint-v2": {
+        "bytes": 4246558,
+        "sha256": "eb533313b1f19e3ce19599ec9c764cdb8a2f773af2b23434514695a38233a0c4"
+      }
+    },
+    "original_pinned_images_retained": true,
+    "stages": 29,
+    "units": 27
+  },
+  "original": {
+    "api": {
+      "bytes": 6951928,
+      "sha256": "4973e738408b9ddfe79f0782e1d7a8728c019382d38e083d3f93e3d99506fb4a"
+    },
+    "cli": {
+      "bytes": 7239520,
+      "sha256": "76148f82ad564fe874807931b61968aed60576e7a8b53d64132e9d3a46385d6a"
+    },
+    "rustfmt": true,
+    "strict_clippy": true,
+    "test_count": 77,
+    "test_targets": {
+      "checkpoint_fault_domain_probe": 0,
+      "cold_recovery": 15,
+      "cross_process": 6,
+      "socket_ownership": 5,
+      "trnm-external-node-checkpoint-v2": 16,
+      "trnm_checkpoint_store": 35
+    },
+    "unchanged_rust_implementation": true
+  },
+  "original_m03_selected_dependency_graph": {
+    "serde_json_library_artifacts": 0,
+    "unique_packages": 21
+  },
+  "qualification_reports": {
+    "integrity.json": {
+      "bytes": 5111,
+      "sha256": "85f277a6ba02fc27dabb6bb814b8bcc8a2f0822824a31635f6cb6589f8dde257"
+    },
+    "native/build.json": {
+      "bytes": 64540,
+      "sha256": "089d779e55306dd795a461adc4caf395e745dbf3f6bcdfed54456a502a458eef"
+    },
+    "original/original.json": {
+      "bytes": 75293,
+      "sha256": "696460d76f48827345f1fe5faede09b140791558681f1ea56c0c4641fc82ce89"
+    },
+    "qualification.json": {
+      "bytes": 1143,
+      "sha256": "fc498e6eadc5e0f8453fdd870ccbaf8e88a09673e7f112629c653ea6ecea70a0"
+    },
+    "runtime/runtime.json": {
+      "bytes": 143054,
+      "sha256": "f0598e5bd984687e629db1682f31619f94524d560ada8e3253bb8e103770bc8d"
+    }
+  },
+  "rust_release": "1.95.0",
+  "schema": "trnm.hia.m03.checkpoint-store-current-owner-candidate.v10",
+  "source_input_count": 110,
+  "source_inputs": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/README.md": {
+      "bytes": 11641,
+      "sha256": "eed25261624501964916eebeb45ddda462f7e0421eac93404fce521b8187bd16"
+    },
+    "hia/platform/abi.json": {
+      "bytes": 6864,
+      "sha256": "3e4a614ee276ede7dc35ee85a3b07cf444201be433619bf88bb6073347283b47"
+    },
+    "hia/platform/build.py": {
+      "bytes": 11808,
+      "sha256": "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129"
+    },
+    "hia/platform/checkpoint_store/README.md": {
+      "bytes": 13247,
+      "sha256": "75b0a67ac7fd07a7be4977e0b383459a7460e2d2d799be582a30af6d923d9536"
+    },
+    "hia/platform/checkpoint_store/abi.json": {
+      "bytes": 2680,
+      "sha256": "71c5d51268b06be9bb849b17b68f985e06bd9a4bc982ed1109ae2771ca50a4be"
+    },
+    "hia/platform/checkpoint_store/api_driver.hepta": {
+      "bytes": 28886,
+      "sha256": "66ab179def837b5ba0ffd65232ad5217e6d33a1b79b34f3e848ccc339f19df1b"
+    },
+    "hia/platform/checkpoint_store/api_methods.hepta": {
+      "bytes": 66861,
+      "sha256": "ff162884785de1e42c63c10e7afd0554269eb07db1ae88ee52b8c59bb381047e"
+    },
+    "hia/platform/checkpoint_store/api_objects.hepta": {
+      "bytes": 116457,
+      "sha256": "bc2ff409712ae6057734577fb3c6ec85618ec0ab814bee2a76bcbc4e18fc641b"
+    },
+    "hia/platform/checkpoint_store/authority_fence.hepta": {
+      "bytes": 40924,
+      "sha256": "28b75abd0dceb57aba81f8d2ced36b2b9b2df0a8251b0644fb03241feb80750a"
+    },
+    "hia/platform/checkpoint_store/authority_head.hepta": {
+      "bytes": 71468,
+      "sha256": "590ddf92ca4e1557a2f56dfc8997b5cb55f447e9da9135b27fe5350ff5c96163"
+    },
+    "hia/platform/checkpoint_store/authority_open.hepta": {
+      "bytes": 80517,
+      "sha256": "d7641f398d44e407b00953e1e6a2bfe496e40d78aa12fcfa7d0c9b1324df6b6b"
+    },
+    "hia/platform/checkpoint_store/authority_operations.hepta": {
+      "bytes": 58029,
+      "sha256": "ecb795072d2d989223accad95c0a8c3032037a983c575c1b816458a81ce4e4ac"
+    },
+    "hia/platform/checkpoint_store/build.py": {
+      "bytes": 18379,
+      "sha256": "4dd17401d35180b4535901d618dc81a9753015a5a799adbe794abea2d1c237c0"
+    },
+    "hia/platform/checkpoint_store/cases_api.py": {
+      "bytes": 2037,
+      "sha256": "2ea6b49870ff5f2fdefa88e7563ece0df74977ee36d2e97cca783ae910775e03"
+    },
+    "hia/platform/checkpoint_store/cases_cli.py": {
+      "bytes": 1932,
+      "sha256": "fe319c0236653970172f39f75bcbe3650c67dff047a07eb1bc81a30c786d0356"
+    },
+    "hia/platform/checkpoint_store/cases_crash.py": {
+      "bytes": 7111,
+      "sha256": "bb2b51b353e07074d3d1444bd3678ae71c5e6e4059d4a270149907364e38085d"
+    },
+    "hia/platform/checkpoint_store/cases_files.py": {
+      "bytes": 6280,
+      "sha256": "c538b734817e8350849465f29f6e4243a87d29986e15eeefafc7a50713579c91"
+    },
+    "hia/platform/checkpoint_store/cases_recovery.py": {
+      "bytes": 9795,
+      "sha256": "e4e4fe44861c2447381081b639a4e6c2fba9ab93e3bf750d5e4c09491fb6c355"
+    },
+    "hia/platform/checkpoint_store/cases_unix.py": {
+      "bytes": 19977,
+      "sha256": "d1d8dcc192e856b1b321f8db53b0b7b0852804b0cf96d3504ede05978c145dd9"
+    },
+    "hia/platform/checkpoint_store/checkpoint_files.hepta": {
+      "bytes": 68337,
+      "sha256": "7c6ec3b9fe750f413bbcaadc66a67e1bcd9c4ad2e7cb99db85b5abb32e50b15f"
+    },
+    "hia/platform/checkpoint_store/errno_text.hepta": {
+      "bytes": 221424,
+      "sha256": "70cb2fc6d2ae11e587ef702e652bff98e8497d5f575dc153240606194c198ebe"
+    },
+    "hia/platform/checkpoint_store/error_formatter.hepta": {
+      "bytes": 20653,
+      "sha256": "85fb7c7e3164f7ecbe8170126d1992f8df51fef8ddfee7b3725e767282fd8cbe"
+    },
+    "hia/platform/checkpoint_store/error_text_a.hepta": {
+      "bytes": 263447,
+      "sha256": "f966290cca274dbf3208b6182027abbcf975c601954449ac6a28fb23f20d5ec8"
+    },
+    "hia/platform/checkpoint_store/error_text_b.hepta": {
+      "bytes": 272795,
+      "sha256": "7e17cdfd2af564a14ac103cbf4b558a5f28aa089fa8687095d05ca6a32186b84"
+    },
+    "hia/platform/checkpoint_store/filesystem.hepta": {
+      "bytes": 108508,
+      "sha256": "9c807ec9aa8e32fef2e565880dce29aa281edc64472b158c161985af83d5bd83"
+    },
+    "hia/platform/checkpoint_store/fixtures.py": {
+      "bytes": 3119,
+      "sha256": "2aaa51773a0303dcf829bd19431219cd61ec8f2d06a5c8bcfbe686c46fd17d57"
+    },
+    "hia/platform/checkpoint_store/io.hepta": {
+      "bytes": 36427,
+      "sha256": "a614ec8fdac3da0f1c4a946a366c032a4e3cffbff9388d97145bebc84b77d05c"
+    },
+    "hia/platform/checkpoint_store/ledger_files.hepta": {
+      "bytes": 119415,
+      "sha256": "20547a3fdd3c950b191fc7c9ebddb87d89299b839686cbe37075ef60a2afb040"
+    },
+    "hia/platform/checkpoint_store/ledger_inventory.hepta": {
+      "bytes": 87433,
+      "sha256": "187cef14b89f3effb415f3b2eedcae98e151271825811ff23b42b9e9ba563235"
+    },
+    "hia/platform/checkpoint_store/ledger_open.hepta": {
+      "bytes": 97181,
+      "sha256": "ddc859212dc772e0e3a2b5aa3403ae7fdf33d9323fb33cecc207f4b2ecbb9590"
+    },
+    "hia/platform/checkpoint_store/ledger_operations.hepta": {
+      "bytes": 34396,
+      "sha256": "7ef74bab2a9bda09090531a11c7d3a4e4aa01508c40f5cb49f3ba02cab786b12"
+    },
+    "hia/platform/checkpoint_store/ledger_recovery.hepta": {
+      "bytes": 58666,
+      "sha256": "b1d9612dfdd9ef285eff9ac933e59a7c042a8fbf55f3f208e78f5a9f8a969239"
+    },
+    "hia/platform/checkpoint_store/linux_emitter.hepta": {
+      "bytes": 143640,
+      "sha256": "8130b691d94dd2bd30245b6f2ef15eaa4d139d23f20b2848a94fd8d17af5bbaf"
+    },
+    "hia/platform/checkpoint_store/main.hepta": {
+      "bytes": 101623,
+      "sha256": "326ee999c13b3d279611ca8c2f29c10cfa98362578d0e1e0c378e7a1df0c76c9"
+    },
+    "hia/platform/checkpoint_store/native_images.json": {
+      "bytes": 17712,
+      "sha256": "861bcd7d93d3f81a1cd20f31dcfb8e17b8c031744a86b8385f0a570fc703474c"
+    },
+    "hia/platform/checkpoint_store/original.py": {
+      "bytes": 17067,
+      "sha256": "5b284fba276f1d45de8bff96a149857c134a9ba74d1daa59feddf3a422755627"
+    },
+    "hia/platform/checkpoint_store/original_tests.json": {
+      "bytes": 6442,
+      "sha256": "3b917aeb967a9df83a65ce5bcb65854902c38ebfa1681af0ff3941d8acba8a3e"
+    },
+    "hia/platform/checkpoint_store/owned_process_trace.py": {
+      "bytes": 11915,
+      "sha256": "69591c35a283cda108a86f7c9561cb455d67e3b6e66665f4d4771181f5b41013"
+    },
+    "hia/platform/checkpoint_store/qualification_support.py": {
+      "bytes": 10698,
+      "sha256": "ad32735bd190bd14a3ffb80559dba9950dcf028239a43b07e0de0b8fb963a8f7"
+    },
+    "hia/platform/checkpoint_store/qualify.py": {
+      "bytes": 7721,
+      "sha256": "8b4dd769259e4a4a87cf5d16f4be75368d0222e34a0da0a3057fa000f444909e"
+    },
+    "hia/platform/checkpoint_store/readback.py": {
+      "bytes": 21261,
+      "sha256": "65302dad88f8711bcb820e08dc2a351e7015b69ac6a4ec7b1ed4dec6b80c6bf9"
+    },
+    "hia/platform/checkpoint_store/runtime.hepta": {
+      "bytes": 60137,
+      "sha256": "f05d44484a57491641f38549fcd111b8c5a572a98935eba1ee781b5c2a6297ab"
+    },
+    "hia/platform/checkpoint_store/socket_owner.hepta": {
+      "bytes": 110852,
+      "sha256": "1592eab31fda1032758d82d995797843afec6b42683895da67498aced7256252"
+    },
+    "hia/platform/checkpoint_store/socket_path.hepta": {
+      "bytes": 37146,
+      "sha256": "7dbb682a3afe8756b4840d6312a1e8886dc7118156270970b91cfa29c0b3dd5b"
+    },
+    "hia/platform/checkpoint_store/test_integrity.py": {
+      "bytes": 15277,
+      "sha256": "a50ff557103b48899b4a2600c422c0afb0d91b8de7f8750df619ff71ac1c41b1"
+    },
+    "hia/platform/checkpoint_store/transport_frame.hepta": {
+      "bytes": 34831,
+      "sha256": "fbc81105704c2d4670e5c3f2a5378dfe76fe1dd08025de94e80a9233a347c417"
+    },
+    "hia/platform/checkpoint_store/unix_client.hepta": {
+      "bytes": 48262,
+      "sha256": "afc56c3c326ea49284a758596036a1ec9a94fee61c788475a12afc1347329200"
+    },
+    "hia/platform/checkpoint_store/unix_daemon.hepta": {
+      "bytes": 50076,
+      "sha256": "df78ab7dc01c491ba95203bad03eaa6f438c985184bc431e49d096710882c6a0"
+    },
+    "hia/platform/checkpoint_store/value_bridge.hepta": {
+      "bytes": 52653,
+      "sha256": "2ad4f012c78510c8c142782189d67f87fb7bba5edc99b47a45ef2090732d7f80"
+    },
+    "hia/platform/checkpoint_store/values.hepta": {
+      "bytes": 113492,
+      "sha256": "9bc55d66d89e2e8ab39394ca4d456a575492b6275a2f7b336d2e49f31d84bc96"
+    },
+    "hia/platform/linux_adapter_emitter.hepta": {
+      "bytes": 45152,
+      "sha256": "0bac9b42bd7dfcab47e3dcd89c2875ea5f17b2d86ad08903320c551d7a796b1f"
+    },
+    "hia/platform/probe_policy.hepta": {
+      "bytes": 38621,
+      "sha256": "0a0cc69d2a6a981dbc886a27c1680f0ec69d3966e48dbe542ef169675d9f7f27"
+    },
+    "hia/qualification/compiler-binding.json": {
+      "bytes": 878,
+      "sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636"
+    },
+    "hia/qualification/compiler-cold-full.json.xz": {
+      "bytes": 838544,
+      "sha256": "da5be887e256d72f0c75f3cb4621392fb66239e8d647ea91f6abab50778ca5c9"
+    },
+    "hia/qualification/compiler-cold.json": {
+      "bytes": 108675,
+      "sha256": "1d5d1a0be1aa6773d67b5b125de3fdd34a111bbbf2fff604d013d5cf0924dbab"
+    },
+    "hia/src/checkpoint/value_v2.hepta": {
+      "bytes": 37010,
+      "sha256": "b9da5875c99f8388886aca7cf1f6f8b3ae337da065e6210211ca096d0e79701e"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/crypto/sha256_arena.hepta": {
+      "bytes": 28919,
+      "sha256": "201072727d86f6f55c1c45f0012b4d850fa4ebcd078ba5bad30c682a90be8694"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/tests/rust_checkpoint_api_reference.rs": {
+      "bytes": 19143,
+      "sha256": "97ceb008839bf7c02f7f78a604f49203d83bf37d09e344cd3d60ce72fb519d41"
+    },
+    "hia/tests/test_platform_cleanup.py": {
+      "bytes": 9301,
+      "sha256": "5e7e73748dd58a7aac1baeb2f55dad47481b1b1f4a22f80c04cd4bb739478cbe"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/qualify_platform.py": {
+      "bytes": 30419,
+      "sha256": "e2c30b3f1d6576b36a66288cd8803f89415960a5c6983c4365ce5dcbf0cec27e"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2366,
+      "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+    },
+    "trillionnium/crates/trnm-audit-events/Cargo.toml": {
+      "bytes": 273,
+      "sha256": "3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81"
+    },
+    "trillionnium/crates/trnm-bench/Cargo.toml": {
+      "bytes": 341,
+      "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/Cargo.toml": {
+      "bytes": 1076,
+      "sha256": "be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/examples/checkpoint_fault_domain_probe.rs": {
+      "bytes": 5386,
+      "sha256": "8a69d831ff19393a873b33e37d4b49a1e12d704ef86bdba2b4700f0ecea94fcc"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/src/frame_read_v2.rs": {
+      "bytes": 10843,
+      "sha256": "7a16018cd8aad8857791eb34233316a6da663e9030506bf8f9ba1c3af34ac6aa"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/src/journal_checkpoint_v1.rs": {
+      "bytes": 7117,
+      "sha256": "459d5b0d193af13908b5890526f5dd8d13d9147027d3c863f3a08b55b9e8c87a"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/src/lib.rs": {
+      "bytes": 80330,
+      "sha256": "7a6fdd2f6d24c94a28b5425d0f77ebd78b6a967071b664fae9c624d0e5acae16"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/src/live_journal_v2.rs": {
+      "bytes": 4373,
+      "sha256": "798f958fee01354721909425a31b9df9575a615c42ed442e4546fef58165cf06"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/src/main.rs": {
+      "bytes": 7914,
+      "sha256": "ca8bfddb3ca1c511f44cb924ecc2bb7d14f57889d6a0af719d11089fad192b34"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/src/node_commit_ledger_v1.rs": {
+      "bytes": 60190,
+      "sha256": "db5c49aaad5df6719bda8538aa0e5f4e8aac53393fca0347c6d89d359efec638"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/src/socket_owner_v1.rs": {
+      "bytes": 24071,
+      "sha256": "f413d1edc550c6b7dd8d6ee81820fb330cd67a6d31607df3ce933d191c8ce5cd"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/tests/cold_recovery.rs": {
+      "bytes": 20594,
+      "sha256": "28ba249a335cf1bd0f81b76739a3286c98d18421739ecc633f063841831c4eb4"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/tests/cross_process.rs": {
+      "bytes": 12764,
+      "sha256": "5ba928366b521a9ef2d66983a6da12fc74131ff24206769da955610142530b6e"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/tests/socket_ownership.rs": {
+      "bytes": 16746,
+      "sha256": "a1a1f0c73a0fbc0aa198b7676d90bbaaad3fcd88f6454d21e3bdfbba645bed80"
+    },
+    "trillionnium/crates/trnm-checkpoint-types/Cargo.toml": {
+      "bytes": 331,
+      "sha256": "fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15"
+    },
+    "trillionnium/crates/trnm-checkpoint-types/src/lib.rs": {
+      "bytes": 1948,
+      "sha256": "68fb5b973d4a10ce436aea58171c9ac779affef9dca56157a4fbb32db2dbdd3d"
+    },
+    "trillionnium/crates/trnm-checkpoint-types/src/record.rs": {
+      "bytes": 16010,
+      "sha256": "591a253e098517a43bcd0215f1507e0ba1be1047b59948bdada371cb0458804c"
+    },
+    "trillionnium/crates/trnm-control-plane/Cargo.toml": {
+      "bytes": 333,
+      "sha256": "680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
+      "bytes": 1475,
+      "sha256": "4fca192b152328f744bb7292ec53d5e6f37b9298d291e0d56b3c9d5c96fa5c8b"
+    },
+    "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+      "bytes": 1623,
+      "sha256": "3827a0f22f91d12c7c1b4143a1a4258e5a09c69f504c17108095685f65968c96"
+    },
+    "trillionnium/crates/trnm-escrow-vault/Cargo.toml": {
+      "bytes": 347,
+      "sha256": "d7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e"
+    },
+    "trillionnium/crates/trnm-executor/Cargo.toml": {
+      "bytes": 184,
+      "sha256": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml": {
+      "bytes": 827,
+      "sha256": "980f113631642951d7ab0dfa0028ea7e8fbedd75de33179db382f881bc843e3b"
+    },
+    "trillionnium/crates/trnm-governance-guard/Cargo.toml": {
+      "bytes": 351,
+      "sha256": "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf"
+    },
+    "trillionnium/crates/trnm-mempool/Cargo.toml": {
+      "bytes": 290,
+      "sha256": "bb428dc88e25ec394b366b7adc2d9decd5238ab85890358d4ec31315111655d0"
+    },
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
+      "bytes": 998,
+      "sha256": "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b"
+    },
+    "trillionnium/crates/trnm-oracle/Cargo.toml": {
+      "bytes": 251,
+      "sha256": "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004"
+    },
+    "trillionnium/crates/trnm-peer-lease/Cargo.toml": {
+      "bytes": 2011,
+      "sha256": "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 5038,
+      "sha256": "33a3241bc927e096a1437a5ef56e9d5d3ceadb24706861e10e53292f7fa49328"
+    },
+    "trillionnium/crates/trnm-pq-public-verify-bridge/Cargo.toml": {
+      "bytes": 376,
+      "sha256": "3f84b7394847cc0d92b62371575b7602d921f43893413a0972c4e11f2f60babd"
+    },
+    "trillionnium/crates/trnm-protocol/Cargo.toml": {
+      "bytes": 684,
+      "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+    },
+    "trillionnium/crates/trnm-release-bundle/Cargo.toml": {
+      "bytes": 673,
+      "sha256": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e"
+    },
+    "trillionnium/crates/trnm-research-protocol/Cargo.toml": {
+      "bytes": 442,
+      "sha256": "141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b"
+    },
+    "trillionnium/crates/trnm-service-settlement/Cargo.toml": {
+      "bytes": 1692,
+      "sha256": "d64fb69c78524143aef819b770755027c41b3bf0d63e4eefb80f7a15e46b6589"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": {
+      "bytes": 686,
+      "sha256": "04db258a376c4aaafc80e06489ec767f42a1535126ce0245922e1be7b64a67b8"
+    },
+    "trillionnium/crates/trnm-state-import/Cargo.toml": {
+      "bytes": 408,
+      "sha256": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04"
+    },
+    "trillionnium/crates/trnm-task-kernel/Cargo.toml": {
+      "bytes": 563,
+      "sha256": "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738"
+    },
+    "trillionnium/crates/trnm-transport/Cargo.toml": {
+      "bytes": 696,
+      "sha256": "405c72add7e079e07ee09f563d6176bf76bde6407e609459858534d043d24b00"
+    },
+    "trillionnium/crates/trnm-types/Cargo.toml": {
+      "bytes": 434,
+      "sha256": "6d50da1b6f871cdcbab96ff60e07f80aad7cba09a307c176717097bc72b640e0"
+    },
+    "trillionnium/crates/trnm-verification-profiles/Cargo.toml": {
+      "bytes": 336,
+      "sha256": "a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155"
+    },
+    "trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml": {
+      "bytes": 298,
+      "sha256": "a3942387f7cb4271a23fb96861cde1502c653143026c43221c7bdc64b8ab85e2"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 1990,
+      "sha256": "a88551aa23d5cc11ee0f66c1c63940beae4e9f46a5e74406afc4bbdc53f6e154"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml": {
+      "bytes": 528,
+      "sha256": "46e53b468c336b09e63c73dc29a41f676b6d953311d7b3c72b06447af31467f7"
+    }
+  },
+  "source_role": "isolated-current-working-candidate-not-published-main",
+  "source_set_sha256": "c3d98803a07edb961417ef25aa4c93d81e4a8e414bdb7effa1994aaa8c755f00",
+  "workspace_lock_sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+}

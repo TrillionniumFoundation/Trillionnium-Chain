@@ -1,0 +1,106 @@
+{
+  "actual_commands": [
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--all-features",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "label": "strict-clippy",
+      "returncode": 101,
+      "seconds": 67.7530547408387,
+      "stderr": {
+        "bytes": 3865,
+        "sha256": "0579899421f0c8e6ecbcc9008b84c8b19bbf739360b2ef215f3a7b88a6b22475"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--all-features",
+        "--no-run",
+        "--message-format=json-render-diagnostics"
+      ],
+      "label": "complete-test-artifact-build",
+      "returncode": 101,
+      "seconds": 53.86302281264216,
+      "stderr": {
+        "bytes": 2887,
+        "sha256": "ee5199400037f8b041b1edd43b11213eb7dbacfd10438b59ed6e8d8ef5a4d2d0"
+      },
+      "stdout": {
+        "bytes": 110432,
+        "sha256": "a539e172d841d5f4defcea96e59f7b562abb139bb73974bc73950fc78e6ac10c"
+      },
+      "timed_out": false
+    }
+  ],
+  "actual_failure": {
+    "error": "Set TRNM_HIA_PREPARE_BACKEND to the explicitly qualified direct or selfhost compiler: NotPresent",
+    "original_selected_v47_selfhost_prerequisite": [
+      "TRNM_HIA_PREPARE_BACKEND=selfhost",
+      "TRNM_HIA_PREPARE_COMPILER=actual pinned native compiler",
+      "TRNM_HIA_PREPARE_COMPILER_SHA256=actual pinned compiler SHA256"
+    ],
+    "package": "trnm-generation-prepare-boundary",
+    "scope": "Original V8 selected strict and full artifact build refused; no selected executable, no selected tests. Existing source fail-closed guard preserved. A subsequent correctly scoped current selected attempt must actually compile the native generation role and all existing features; not a retroactive pass.",
+    "source": "trillionnium/crates/trnm-generation-prepare-boundary/build.rs:40",
+    "source_identities": {
+      "scripts/ci/run_generation_current_consumers_v47.py": {
+        "bytes": 68204,
+        "sha256": "8ffc272bafe2385676016ff031f92c016e7fba59aa4bef7c18416ba09c6e0059"
+      },
+      "trillionnium/crates/trnm-generation-prepare-boundary/build.rs": {
+        "bytes": 3913,
+        "sha256": "55537e886c48fdc1faec05d75c5dbc8a204a214276a64f43778f2842a6d44b1b"
+      }
+    }
+  },
+  "actual_installed_receipt": {
+    "bytes": 1801095,
+    "sha256": "a6fb07c84328ae86866e93c5cbd541171c2578f7aba8eb227b130fc64fd87f7c"
+  },
+  "actual_provider_receipt": {
+    "bytes": 2996,
+    "sha256": "019b5c539bf7b0a1d3036c9bedd0377b04d4b363fad6d3a23c03aa7b52503295"
+  },
+  "actual_source_qualified_receipt": {
+    "bytes": 2608,
+    "sha256": "f3ad7d328c5e1e16796a8b5efc5cbfd7cc41be75db8c1b8812e8c8c8a4b6ddea"
+  },
+  "exact_source_interval_unchanged": true,
+  "physical_source": {
+    "bytes": 280929376,
+    "canonical_map_sha256": "9cbd65ebbcf0dd28bf8ee271906c072226677e0b50cdde1d7e1bb0e3da01cc67",
+    "files": 11194,
+    "mode_counts": {
+      "0600": 7536,
+      "0644": 3647,
+      "0700": 3,
+      "0755": 8
+    }
+  },
+  "production_activation": false,
+  "schema": "trnm.node.v8.current-selected-original-compile-refusal.v1",
+  "source_map_sha256": "44b3bc32af5988b17691b8af24a2613f9154760addc9fb2d235237485ea1e678",
+  "status": "FAIL_CURRENT_SELECTED_COMPILE_REQUIRED_GENERATION_PROFILE_ENV_MISSING",
+  "whole_node_qualified": false
+}
