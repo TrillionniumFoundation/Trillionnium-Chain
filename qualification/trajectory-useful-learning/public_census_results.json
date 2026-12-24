@@ -1,0 +1,387 @@
+{
+  "biased_stop": {
+    "final": {
+      "adoption_authorized": false,
+      "allocated_alpha_ppm": 50000,
+      "candidate": "e51f3bbb57eb7bd69599692af77add8a304750ad0d039adf2835e14b8b6ab548",
+      "catalogue": "5899b8ff4708d53deddb91174bba9a903f2723b42a6fa9d6be8331e200d240b1",
+      "checkpoint": "f8069ac59ef534025ae189165dafc8c3fcb229c7828b52453315c9ec510e3ccf",
+      "consensus_work_admitted": false,
+      "costs_measured": false,
+      "credit_authorized": false,
+      "decision": "unresolved",
+      "disclosure_authorized": false,
+      "event_count": 6,
+      "execution_authenticated": false,
+      "exposed_identities": 423,
+      "first_forced_group": null,
+      "first_forced_record": null,
+      "freeze_order_authenticated": false,
+      "independence_authenticated": false,
+      "margin_sum_bounds_ppm": [
+        -2000000,
+        16000000
+      ],
+      "observed_groups": 14,
+      "owner_authenticated": false,
+      "population_per_stratum": 16,
+      "production_activation": false,
+      "recorded_first_joint_group": 14,
+      "recorded_mode": "uniform-without-replacement",
+      "recorded_signal": "statistical_only",
+      "replay_only": true,
+      "reward_authorized": false,
+      "schema": "trajectory-useful-learning/public-census-v1",
+      "source_truth_authenticated": false,
+      "spent_attempts": 1,
+      "status": "stopped",
+      "study": 1,
+      "trial": 1,
+      "uniformity_authenticated": false
+    },
+    "matches_prior_native_endpoint": null,
+    "prefixes": [
+      {
+        "checkpoint": "a765592b15d8bd6014a14f95a6f7eb5ea2da6cea8cc7641250ba1220fd223e40",
+        "decision": "unresolved",
+        "event_count": 4,
+        "first_forced_group": null,
+        "first_forced_record": null,
+        "margin_sum_bounds_ppm": [
+          -2000000,
+          16000000
+        ],
+        "observed_groups": 14,
+        "recorded_first_joint_group": 14,
+        "recorded_signal": "statistical_only"
+      }
+    ],
+    "refused": [
+      "no current observed attempt",
+      "wrong current head",
+      "unexpected candidate",
+      "different issuer catalogue"
+    ]
+  },
+  "enumeration": {
+    "complete_orders": 2401,
+    "completions_compared": 12005,
+    "counts": [
+      {
+        "unresolved": 1
+      },
+      {
+        "ruled_out": 3,
+        "unresolved": 4
+      },
+      {
+        "ruled_out": 21,
+        "unresolved": 28
+      },
+      {
+        "certified": 9,
+        "ruled_out": 280,
+        "unresolved": 54
+      },
+      {
+        "certified": 234,
+        "ruled_out": 2167
+      }
+    ],
+    "pairs": 7,
+    "prefixes": 2801
+  },
+  "favorable_stop": {
+    "final": {
+      "adoption_authorized": false,
+      "allocated_alpha_ppm": 50000,
+      "candidate": "e51f3bbb57eb7bd69599692af77add8a304750ad0d039adf2835e14b8b6ab548",
+      "catalogue": "5899b8ff4708d53deddb91174bba9a903f2723b42a6fa9d6be8331e200d240b1",
+      "checkpoint": "bd129a71c933221770c31c571420cc6434751c430d84a55b4a0555cf0322bebc",
+      "consensus_work_admitted": false,
+      "costs_measured": false,
+      "credit_authorized": false,
+      "decision": "certified",
+      "disclosure_authorized": false,
+      "event_count": 7,
+      "execution_authenticated": false,
+      "exposed_identities": 423,
+      "first_forced_group": 17,
+      "first_forced_record": {
+        "event_count": 5,
+        "observed_groups": 17
+      },
+      "freeze_order_authenticated": false,
+      "independence_authenticated": false,
+      "margin_sum_bounds_ppm": [
+        800000,
+        16000000
+      ],
+      "observed_groups": 17,
+      "owner_authenticated": false,
+      "population_per_stratum": 16,
+      "production_activation": false,
+      "recorded_first_joint_group": 17,
+      "recorded_mode": "fixed-order",
+      "recorded_signal": "certified",
+      "replay_only": true,
+      "reward_authorized": false,
+      "schema": "trajectory-useful-learning/public-census-v1",
+      "source_truth_authenticated": false,
+      "spent_attempts": 1,
+      "status": "stopped",
+      "study": 1,
+      "trial": 1,
+      "uniformity_authenticated": false
+    },
+    "matches_prior_native_endpoint": null,
+    "prefixes": [
+      {
+        "checkpoint": "f46dedcb6d12adf7b5a9705002bac96bb306efa4051895539127a03752ee41d4",
+        "decision": "unresolved",
+        "event_count": 4,
+        "first_forced_group": null,
+        "first_forced_record": null,
+        "margin_sum_bounds_ppm": [
+          0,
+          16000000
+        ],
+        "observed_groups": 16,
+        "recorded_first_joint_group": null,
+        "recorded_signal": "unresolved"
+      },
+      {
+        "checkpoint": "e522ce92b58156215b893b3a33b132a61103b6ee6afe5b08340df076776ffd02",
+        "decision": "certified",
+        "event_count": 5,
+        "first_forced_group": 17,
+        "first_forced_record": {
+          "event_count": 5,
+          "observed_groups": 17
+        },
+        "margin_sum_bounds_ppm": [
+          800000,
+          16000000
+        ],
+        "observed_groups": 17,
+        "recorded_first_joint_group": 17,
+        "recorded_signal": "certified"
+      }
+    ],
+    "refused": [
+      "no current observed attempt",
+      "wrong current head",
+      "wrong current head",
+      "unexpected candidate",
+      "different issuer catalogue"
+    ]
+  },
+  "native": [
+    {
+      "final": {
+        "adoption_authorized": false,
+        "allocated_alpha_ppm": 50000,
+        "candidate": "e51f3bbb57eb7bd69599692af77add8a304750ad0d039adf2835e14b8b6ab548",
+        "catalogue": "5899b8ff4708d53deddb91174bba9a903f2723b42a6fa9d6be8331e200d240b1",
+        "checkpoint": "116347c814d22e129db52d624dd14de92a3f1c90b368cbddbc0c5728b6995a46",
+        "consensus_work_admitted": false,
+        "costs_measured": false,
+        "credit_authorized": false,
+        "decision": "ruled_out",
+        "disclosure_authorized": false,
+        "event_count": 7,
+        "execution_authenticated": false,
+        "exposed_identities": 423,
+        "first_forced_group": 31,
+        "first_forced_record": {
+          "event_count": 5,
+          "observed_groups": 32
+        },
+        "freeze_order_authenticated": false,
+        "independence_authenticated": false,
+        "margin_sum_bounds_ppm": [
+          0,
+          0
+        ],
+        "observed_groups": 32,
+        "owner_authenticated": false,
+        "population_per_stratum": 16,
+        "production_activation": false,
+        "recorded_first_joint_group": null,
+        "recorded_mode": "fixed-order",
+        "recorded_signal": "ruled_out",
+        "replay_only": true,
+        "reward_authorized": false,
+        "schema": "trajectory-useful-learning/public-census-v1",
+        "source_truth_authenticated": false,
+        "spent_attempts": 1,
+        "status": "stopped",
+        "study": 1,
+        "trial": 1,
+        "uniformity_authenticated": false
+      },
+      "matches_prior_native_endpoint": true,
+      "prefixes": [
+        {
+          "checkpoint": "1936003db16613ba729d1e9ba82cc77c03f296efa15dc49041f768e1f638129c",
+          "decision": "unresolved",
+          "event_count": 4,
+          "first_forced_group": null,
+          "first_forced_record": null,
+          "margin_sum_bounds_ppm": [
+            0,
+            16000000
+          ],
+          "observed_groups": 16,
+          "recorded_first_joint_group": null,
+          "recorded_signal": "unresolved"
+        },
+        {
+          "checkpoint": "4382c221a371e975d67e5fdb220634016af0a6c7744058b40b685a82d4d3efba",
+          "decision": "ruled_out",
+          "event_count": 5,
+          "first_forced_group": 31,
+          "first_forced_record": {
+            "event_count": 5,
+            "observed_groups": 32
+          },
+          "margin_sum_bounds_ppm": [
+            0,
+            0
+          ],
+          "observed_groups": 32,
+          "recorded_first_joint_group": null,
+          "recorded_signal": "ruled_out"
+        }
+      ],
+      "refused": [
+        "no current observed attempt",
+        "unconfirmed history",
+        "wrong current head",
+        "wrong current head",
+        "unexpected candidate",
+        "different issuer catalogue",
+        "missing immutable state"
+      ]
+    },
+    {
+      "final": {
+        "adoption_authorized": false,
+        "allocated_alpha_ppm": 50000,
+        "candidate": "e51f3bbb57eb7bd69599692af77add8a304750ad0d039adf2835e14b8b6ab548",
+        "catalogue": "5899b8ff4708d53deddb91174bba9a903f2723b42a6fa9d6be8331e200d240b1",
+        "checkpoint": "93d3f32f0d7f8f7f41854d11a24ced66f19674284b12188d2c055885faeb0f44",
+        "consensus_work_admitted": false,
+        "costs_measured": false,
+        "credit_authorized": false,
+        "decision": "ruled_out",
+        "disclosure_authorized": false,
+        "event_count": 7,
+        "execution_authenticated": false,
+        "exposed_identities": 423,
+        "first_forced_group": 31,
+        "first_forced_record": {
+          "event_count": 5,
+          "observed_groups": 32
+        },
+        "freeze_order_authenticated": false,
+        "independence_authenticated": false,
+        "margin_sum_bounds_ppm": [
+          0,
+          0
+        ],
+        "observed_groups": 32,
+        "owner_authenticated": false,
+        "population_per_stratum": 16,
+        "production_activation": false,
+        "recorded_first_joint_group": 14,
+        "recorded_mode": "uniform-without-replacement",
+        "recorded_signal": "ruled_out",
+        "replay_only": true,
+        "reward_authorized": false,
+        "schema": "trajectory-useful-learning/public-census-v1",
+        "source_truth_authenticated": false,
+        "spent_attempts": 1,
+        "status": "stopped",
+        "study": 1,
+        "trial": 1,
+        "uniformity_authenticated": false
+      },
+      "matches_prior_native_endpoint": true,
+      "prefixes": [
+        {
+          "checkpoint": "80da7117420373b88f3fa7767232477dbb34dac65b4583080d3c0bcd27da5203",
+          "decision": "unresolved",
+          "event_count": 4,
+          "first_forced_group": null,
+          "first_forced_record": null,
+          "margin_sum_bounds_ppm": [
+            0,
+            16000000
+          ],
+          "observed_groups": 16,
+          "recorded_first_joint_group": 14,
+          "recorded_signal": "statistical_only"
+        },
+        {
+          "checkpoint": "f5bba1ca0b95a8c5a048a24d51da082e067d85eb42bb79b90b52ccfa8b7acb4a",
+          "decision": "ruled_out",
+          "event_count": 5,
+          "first_forced_group": 31,
+          "first_forced_record": {
+            "event_count": 5,
+            "observed_groups": 32
+          },
+          "margin_sum_bounds_ppm": [
+            0,
+            0
+          ],
+          "observed_groups": 32,
+          "recorded_first_joint_group": 14,
+          "recorded_signal": "ruled_out"
+        }
+      ],
+      "refused": [
+        "no current observed attempt",
+        "unconfirmed history",
+        "wrong current head",
+        "wrong current head",
+        "unexpected candidate",
+        "different issuer catalogue",
+        "missing immutable state"
+      ]
+    }
+  ],
+  "schema": "trajectory-useful-learning/public-census-v1",
+  "withdrawn": {
+    "after_withdrawal": "refused",
+    "exposed": 423,
+    "prefixes": [
+      {
+        "checkpoint": "906a302bb8d6f0958507f24013d7f91531b466046575f4c3d9118e77ff1c6dfc",
+        "decision": "certified",
+        "event_count": 4,
+        "first_forced_group": 17,
+        "first_forced_record": {
+          "event_count": 4,
+          "observed_groups": 17
+        },
+        "margin_sum_bounds_ppm": [
+          800000,
+          16000000
+        ],
+        "observed_groups": 17,
+        "recorded_first_joint_group": 17,
+        "recorded_signal": "certified"
+      }
+    ],
+    "refused": [
+      "no current observed attempt",
+      "wrong current head",
+      "unexpected candidate",
+      "different issuer catalogue",
+      "no current observed attempt"
+    ],
+    "spent": 1
+  }
+}
