@@ -1,0 +1,66 @@
+{
+  "actual": {
+    "backend_exported": true,
+    "cli_sha256": "d5b9d49b427af239bbbc1d7188ce439867fad4a7fe778bb6b74b5d74175ca68f",
+    "cli_version_output": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+    "elapsed_wall_seconds": 527,
+    "independent_cryptographic_implementation_claim": false,
+    "ml_dsa_65_sign_verify_and_wrong_message_rejection": true,
+    "native_rust_pq_tests_run_by_preparation": false,
+    "production_activation": false,
+    "result": "PREPARED_AND_SMOKE_VERIFIED",
+    "source_archive_sha256_expected": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+    "source_digest_verified": true,
+    "source_transport": "download",
+    "static_build": true,
+    "upstream_full_tests_run": false,
+    "version": "3.5.9",
+    "whole_chain_quantum_security_qualified": false
+  },
+  "actual_backend_inputs": [
+    {
+      "bytes": 8933408,
+      "role": "openssl",
+      "sha256": "d5b9d49b427af239bbbc1d7188ce439867fad4a7fe778bb6b74b5d74175ca68f"
+    },
+    {
+      "bytes": 3449,
+      "role": "opensslv.h",
+      "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
+    },
+    {
+      "bytes": 4729,
+      "role": "configuration.h",
+      "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
+    },
+    {
+      "bytes": 12381440,
+      "role": "libcrypto.a",
+      "sha256": "24b4325b9d61fe32ad8d84e306cf054ccae8c17d713ae4fcd71ca09e73c7f6b6"
+    },
+    {
+      "bytes": 2123138,
+      "role": "libssl.a",
+      "sha256": "b4ce61a5413ea1e1970f8da3f949c9a5ca1dae8074e462ad3f40565c7215b9c1"
+    }
+  ],
+  "original_preparation_script": {
+    "bytes": 8110,
+    "path": "scripts/ci/prepare_pq_provider.sh",
+    "sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa"
+  },
+  "raw_build_and_smoke_log": {
+    "bytes": 1316562,
+    "sha256": "774c2956561a8e492b6042629b7473d2cb0fbc6780c963f20ad9b1dcb53775cc"
+  },
+  "raw_provider_env_record": {
+    "bytes": 584,
+    "sha256": "916f328169fab4ec14b76060e3f6001f8fbf70d278ae02f0d24cd95d684cd52b"
+  },
+  "raw_provider_receipt": {
+    "bytes": 2996,
+    "sha256": "019b5c539bf7b0a1d3036c9bedd0377b04d4b363fad6d3a23c03aa7b52503295"
+  },
+  "schema": "trnm.chain.v8.pq-provider-preparation-actual-observation.v1",
+  "scope": "Independent exact original CI optional selected provider preparation; no current Node execution, no upstream full tests, no production activation. Actual source digest, static build, fresh ML-DSA-65 signing/verification and wrong-message rejection observed."
+}

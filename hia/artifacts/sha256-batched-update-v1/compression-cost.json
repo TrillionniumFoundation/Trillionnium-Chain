@@ -1,0 +1,174 @@
+{
+  "blocks": 68608,
+  "input_bytes": 4390912,
+  "no_finalization_or_digest_authority": true,
+  "production_activation": false,
+  "records": [
+    {
+      "backend": "direct",
+      "cpu_ns": 372620277,
+      "rep": 0,
+      "role": "batched_update",
+      "wall_ns": 400327185
+    },
+    {
+      "backend": "direct",
+      "cpu_ns": 375866589,
+      "rep": 0,
+      "role": "compression_only",
+      "wall_ns": 375946807
+    },
+    {
+      "backend": "selfhost",
+      "cpu_ns": 382313332,
+      "rep": 0,
+      "role": "batched_update",
+      "wall_ns": 388401466
+    },
+    {
+      "backend": "selfhost",
+      "cpu_ns": 337593585,
+      "rep": 0,
+      "role": "compression_only",
+      "wall_ns": 347553038
+    },
+    {
+      "backend": "direct",
+      "cpu_ns": 342182670,
+      "rep": 1,
+      "role": "compression_only",
+      "wall_ns": 348187625
+    },
+    {
+      "backend": "direct",
+      "cpu_ns": 393475512,
+      "rep": 1,
+      "role": "batched_update",
+      "wall_ns": 393628454
+    },
+    {
+      "backend": "selfhost",
+      "cpu_ns": 303666247,
+      "rep": 1,
+      "role": "compression_only",
+      "wall_ns": 303698353
+    },
+    {
+      "backend": "selfhost",
+      "cpu_ns": 321123815,
+      "rep": 1,
+      "role": "batched_update",
+      "wall_ns": 328492589
+    },
+    {
+      "backend": "direct",
+      "cpu_ns": 384427654,
+      "rep": 2,
+      "role": "batched_update",
+      "wall_ns": 385508867
+    },
+    {
+      "backend": "direct",
+      "cpu_ns": 362652270,
+      "rep": 2,
+      "role": "compression_only",
+      "wall_ns": 376199090
+    },
+    {
+      "backend": "selfhost",
+      "cpu_ns": 399726694,
+      "rep": 2,
+      "role": "batched_update",
+      "wall_ns": 399782867
+    },
+    {
+      "backend": "selfhost",
+      "cpu_ns": 388024672,
+      "rep": 2,
+      "role": "compression_only",
+      "wall_ns": 394058417
+    },
+    {
+      "backend": "direct",
+      "cpu_ns": 410797666,
+      "rep": 3,
+      "role": "compression_only",
+      "wall_ns": 410833451
+    },
+    {
+      "backend": "direct",
+      "cpu_ns": 417703384,
+      "rep": 3,
+      "role": "batched_update",
+      "wall_ns": 431723652
+    },
+    {
+      "backend": "selfhost",
+      "cpu_ns": 341329524,
+      "rep": 3,
+      "role": "compression_only",
+      "wall_ns": 356319474
+    },
+    {
+      "backend": "selfhost",
+      "cpu_ns": 358080387,
+      "rep": 3,
+      "role": "batched_update",
+      "wall_ns": 364016307
+    },
+    {
+      "backend": "direct",
+      "cpu_ns": 425094390,
+      "rep": 4,
+      "role": "batched_update",
+      "wall_ns": 425099838
+    },
+    {
+      "backend": "direct",
+      "cpu_ns": 369342557,
+      "rep": 4,
+      "role": "compression_only",
+      "wall_ns": 390569359
+    },
+    {
+      "backend": "selfhost",
+      "cpu_ns": 353694825,
+      "rep": 4,
+      "role": "batched_update",
+      "wall_ns": 356786800
+    },
+    {
+      "backend": "selfhost",
+      "cpu_ns": 331808523,
+      "rep": 4,
+      "role": "compression_only",
+      "wall_ns": 331818622
+    }
+  ],
+  "same_chaining_schedule_block_bytes": true,
+  "same_public_data_sha256": "94a692b30a6f8f29db780dba8a8136059d5616ea92d28d248f4815e2c0d2a15f",
+  "schema": "trnm.sha256.original-compression-cost-decomposition.v1",
+  "summary": {
+    "direct/batched_update": {
+      "cpu_max_ns": 425094390,
+      "cpu_min_ns": 372620277,
+      "cpu_p50_ns": 393475512
+    },
+    "direct/compression_only": {
+      "cpu_max_ns": 410797666,
+      "cpu_min_ns": 342182670,
+      "cpu_p50_ns": 369342557
+    },
+    "selfhost/batched_update": {
+      "cpu_max_ns": 399726694,
+      "cpu_min_ns": 321123815,
+      "cpu_p50_ns": 358080387
+    },
+    "selfhost/compression_only": {
+      "cpu_max_ns": 388024672,
+      "cpu_min_ns": 303666247,
+      "cpu_p50_ns": 337593585
+    }
+  },
+  "updates": 67
+}

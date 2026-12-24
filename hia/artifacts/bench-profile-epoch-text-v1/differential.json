@@ -1,0 +1,29 @@
+{
+  "backends": {
+    "direct": {
+      "abi_refusals": 8,
+      "alignment_residues": 8,
+      "artifact_sha256": "879ea6f5524126fc4bf58fd90cb6fcf45e31f2d52ef85969852af4332d27d637",
+      "input_output_scratch_guarded": true,
+      "matched": 18732,
+      "oversize_raw_status": 0
+    },
+    "selfhost": {
+      "abi_refusals": 8,
+      "alignment_residues": 8,
+      "artifact_sha256": "793a9c6be067cfe5314c44d620c9e1e438ffb8256bbd837c454041d0cc27287d",
+      "input_output_scratch_guarded": true,
+      "matched": 18732,
+      "oversize_raw_status": 1
+    }
+  },
+  "cases": 18732,
+  "distinct_values": 18648,
+  "filesystem_authority": false,
+  "original_executable_sha256": "44ea06ce3809cc832568503c247ca4f01c66d6f3cecc287a0b91bdc11d85cd96",
+  "original_input_sha256": "074bdbdf7e65d02915f29b0ba2472c1e1955bde7218a8a2d448ca7e081e7dd88",
+  "original_output_bytes": 766571,
+  "original_output_sha256": "53cabb4333aa59a826ea5fb77f0125c830f88946f9aede0a79de7956c89e0a4b",
+  "production_activation": false,
+  "schema": "trnm.bench.profile-epoch-basename.differential.v1"
+}

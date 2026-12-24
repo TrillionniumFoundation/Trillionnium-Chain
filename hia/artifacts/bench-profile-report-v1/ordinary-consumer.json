@@ -1,0 +1,302 @@
+{
+  "actual_build_outputs": [
+    {
+      "configuration": "default",
+      "link_directives": [],
+      "raw_output_identity": {
+        "bytes": 138,
+        "sha256": "ae20bd3758ea2136d4f1a72078b718a9e7ffd30ea753012840f35fecde30af48"
+      },
+      "source_paths": []
+    },
+    {
+      "configuration": "epoch_only",
+      "link_directives": [
+        "cargo:rustc-link-arg-bin=trnm-bench=OUT_DIR/libtrnm_bench_profile_epoch_text_hia.a"
+      ],
+      "raw_output_identity": {
+        "bytes": 1583,
+        "sha256": "aa3605f6c2b31acd9de96c9cd6eba5cd3694b95713df80a67de9e2bc44f1b08f"
+      },
+      "source_paths": [
+        "hia/platform/bench_profile_epoch_text_v1/build_static.py",
+        "hia/components.json",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "hia/src/bench/text.hepta",
+        "hia/src/bench/workload.hepta",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-bench/Cargo.toml",
+        "trillionnium/crates/trnm-bench/src/main.rs",
+        "trillionnium/crates/trnm-bench/src/profile_epoch_text_native/mod.rs",
+        "trillionnium/crates/trnm-bench/native/profile_epoch_text_selfhost.hex"
+      ]
+    },
+    {
+      "configuration": "full_report",
+      "link_directives": [
+        "cargo:rustc-link-arg-bin=trnm-bench=OUT_DIR/libtrnm_bench_profile_epoch_text_hia.a",
+        "cargo:rustc-link-arg-bin=trnm-bench=OUT_DIR/libtrnm_bench_profile_report_hia.a"
+      ],
+      "raw_output_identity": {
+        "bytes": 3993,
+        "sha256": "0651db0838a7b832e6a5da77b8113bd7db875ccafda53ec4a36a56afde94df1d"
+      },
+      "source_paths": [
+        "hia/platform/bench_profile_epoch_text_v1/build_static.py",
+        "hia/components.json",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "hia/src/bench/text.hepta",
+        "hia/src/bench/workload.hepta",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-bench/Cargo.toml",
+        "trillionnium/crates/trnm-bench/src/main.rs",
+        "trillionnium/crates/trnm-bench/src/profile_epoch_text_native/mod.rs",
+        "trillionnium/crates/trnm-bench/native/profile_epoch_text_selfhost.hex",
+        "hia/platform/bench_profile_report_v1/build_static.py",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-bench/Cargo.toml",
+        "trillionnium/crates/trnm-bench/src/main.rs",
+        "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs",
+        "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex",
+        "trillionnium/crates/trnm-executor/src/lib.rs",
+        "hia/components.json",
+        "hia/src/bench/decimal.hepta",
+        "hia/src/bench/format_fixed.hepta",
+        "hia/src/bench/format_value.hepta",
+        "hia/src/bench/logarithm.hepta",
+        "hia/src/bench/profile.hepta",
+        "hia/src/bench/report.hepta",
+        "hia/src/bench/text.hepta",
+        "hia/src/bench/workload.hepta",
+        "hia/src/codec/json_primitives.hepta",
+        "hia/src/math/binary64.hepta"
+      ]
+    }
+  ],
+  "actual_fresh_fixed_point": {
+    "actual_backend_count": 2,
+    "actual_original_candidate_files": 28,
+    "historical_arithmetic_unchanged": true,
+    "pass_result": true,
+    "stateless_cases": 32
+  },
+  "actual_ordinary_matrix": {
+    "actual_each_clock_verified_against_same_run": true,
+    "all_actual_persisted_bytes_match": true,
+    "determinism_repeats": [
+      0,
+      1
+    ],
+    "original_cli_runs_per_build": 42,
+    "selected_cli_runs_per_build": 42,
+    "stable_fields_match": true,
+    "strategies": 7,
+    "transaction_counts": [
+      65,
+      513
+    ],
+    "workloads": 3
+  },
+  "actual_tests": {
+    "debug": {
+      "default": {
+        "failed": 0,
+        "integration": 2,
+        "unit": 13
+      },
+      "epoch_only": {
+        "failed": 0,
+        "integration": 2,
+        "unit": 16
+      },
+      "full_report": {
+        "failed": 0,
+        "integration": 2,
+        "unit": 17
+      }
+    },
+    "release": {
+      "default": {
+        "failed": 0,
+        "integration": 2,
+        "unit": 13
+      },
+      "epoch_only": {
+        "failed": 0,
+        "integration": 2,
+        "unit": 16
+      },
+      "full_report": {
+        "failed": 0,
+        "integration": 2,
+        "unit": 17
+      }
+    }
+  },
+  "artifacts": {
+    "cost.json": {
+      "bytes": 54790,
+      "sha256": "e3d43efd9600fd23795f4b29b936d31918d6bc53425c032d7acc09257c361c86"
+    },
+    "current-fixed-point.json": {
+      "bytes": 5344,
+      "sha256": "c323a796a69780626e882949f83fe4846572aae3b462fbe57e925a6d6e26b180"
+    },
+    "static-emission.json": {
+      "bytes": 4852,
+      "sha256": "faa0867bece9d0fc882d25a88149ea4fbe3c8ddf21cedb783cae2878f17fd057"
+    }
+  },
+  "cargo_lock": {
+    "bytes": 42774,
+    "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
+  },
+  "exact_archive_reemitted": true,
+  "existing_broad_original_suite_fresh_pass": false,
+  "feature": "trnm-bench/hia-profile-report-native",
+  "first_attempts": [
+    {
+      "result": "failed cross-run volatile elapsed field; selected native readback had passed before the comparator refusal",
+      "stage": "CLI test comparator"
+    },
+    {
+      "result": "failed exact readback while release integration tests shared the same original epoch filepath; cause not conclusively isolated, subsequent serialized attempt passed all 126 pairs",
+      "stage": "cost harness"
+    },
+    {
+      "result": "setup failed before tests due missing unrelated workflow in sparse source",
+      "stage": "broad existing original report suite"
+    },
+    {
+      "result": "5330 tracked paths missing, cancelled owned fetch after prolonged wait; zero tests executed in that attempt",
+      "stage": "entire original source roster hydration"
+    }
+  ],
+  "implies_epoch_feature": true,
+  "native_fallback": false,
+  "native_filesystem_authority": false,
+  "native_positive_exact_file_prefix_counters_validated": true,
+  "native_report_output_selected_after_exact_original_stdout_parity": true,
+  "no_production_activation": true,
+  "no_service_budget_qualification": true,
+  "node_forwarding": false,
+  "original_code_base": "c6cc005c9bb30a6051c1392f9c910ea6c5ea10e5",
+  "parent_epoch_source_patch_sha256": "2563ff6fdd79d6c119f8adcef7f68e030ea2283534768c757f824626161a3acf",
+  "report_original_io_owner": "Rust",
+  "resource_observation": {
+    "pairs": 126,
+    "summary": {
+      "original": {
+        "cpu_ns": {
+          "max": 4585000,
+          "min": 1264000,
+          "p50": 2387500.0,
+          "p95": 3600000
+        },
+        "max_rss_kib": {
+          "max": 22208,
+          "min": 22208,
+          "p50": 22208.0,
+          "p95": 22208
+        },
+        "wall_ns": {
+          "max": 10616376,
+          "min": 1423280,
+          "p50": 2839728.5,
+          "p95": 9277352
+        }
+      },
+      "selected": {
+        "cpu_ns": {
+          "max": 22066000,
+          "min": 9722000,
+          "p50": 14221000.0,
+          "p95": 18537000
+        },
+        "max_rss_kib": {
+          "max": 22208,
+          "min": 22208,
+          "p50": 22208.0,
+          "p95": 22208
+        },
+        "wall_ns": {
+          "max": 25928415,
+          "min": 9911679,
+          "p50": 14646398.0,
+          "p95": 19815513
+        }
+      }
+    },
+    "warning": "The same-process launch/environment ceiling can dominate observed maximum RSS; paired CPU is whole diagnostic CLI, including process launch and actual write. Selected diagnostic is slower and not recommended for production."
+  },
+  "rustc_cargo_pin": "1.95.0",
+  "schema": "trnm.bench.profile-report.ordinary-consumer-observation.v1",
+  "selector": {
+    "default": "original_rust",
+    "earlier_epoch_selector_unchanged": true,
+    "name": "TRNM_BENCH_PROFILE_EPOCH_TEXT_PROFILE",
+    "selected": "selfhost-linux-x64-report-v1"
+  },
+  "source_files": {
+    "hia/platform/bench_profile_report_v1/README.md": {
+      "bytes": 2417,
+      "sha256": "891e8a6bffe4552687582c125d3b6fce6ef4c843ff6f3432ce8fe70a319b3850"
+    },
+    "hia/platform/bench_profile_report_v1/build_static.py": {
+      "bytes": 3623,
+      "sha256": "393aabcb26332899544748d1498a1e8c9a26b8cbb5c7f78abd386ef8c4084d7b"
+    },
+    "hia/tests/fixtures/bench_report_fixed_point_successor_full_report_v1.json": {
+      "bytes": 1012,
+      "sha256": "d5a339efabf403707573c8a6461f3f28871f15951eb1feaf142bcdf80b88117e"
+    },
+    "hia/tests/measure_bench_profile_report_cli.py": {
+      "bytes": 4757,
+      "sha256": "27f69e6c24389c8cf787e88671bae143fcb083a583d11268ccb90b02e3ba85f7"
+    },
+    "hia/tests/test_bench_report_fixed_point.py": {
+      "bytes": 13426,
+      "sha256": "36582fa4b522019a84d76ccc66af1c9a4538f0b0b77d9c0a608a840f166f67f6"
+    },
+    "trillionnium/crates/trnm-bench/Cargo.toml": {
+      "bytes": 568,
+      "sha256": "b3f083cc9dc160f20422a730947c3b0cf50862593389493293b4953e68cc1827"
+    },
+    "trillionnium/crates/trnm-bench/build.rs": {
+      "bytes": 12542,
+      "sha256": "776f014da03c9b2a945a138a6209f27775a1ebd317c5686c59990610081c3e2b"
+    },
+    "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex": {
+      "bytes": 733269,
+      "sha256": "1d270ff1712a623a1685e70fa374533ecd868bcfe8e9777b3a24444a28aa8637"
+    },
+    "trillionnium/crates/trnm-bench/src/main.rs": {
+      "bytes": 54918,
+      "sha256": "1e9673b90d90c06b4ec72860961f63a65b07000847017946dfd205fa68ec4cf7"
+    },
+    "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs": {
+      "bytes": 11235,
+      "sha256": "75c3fd69701adea7957a7bfc1ed3793eafa6e25a3db096095b096874bfe919f6"
+    },
+    "trillionnium/crates/trnm-bench/tests/profile_report_cli.rs": {
+      "bytes": 5067,
+      "sha256": "2c47d50ef6e10e70a4c9550476adeba03d91bc4ac2e88446f7d902c41051636a"
+    }
+  },
+  "source_patch": {
+    "bytes": 782506,
+    "sha256": "01d31a01ccc555b31fdd4e66beffb4aa7e54190704bf4445f0f3470f0d0cdd53"
+  },
+  "strict_clippy": {
+    "all_targets": true,
+    "default": "PASS",
+    "deny_warnings": true,
+    "epoch_only": "PASS",
+    "full_report": "PASS"
+  },
+  "target": "x86_64-unknown-linux-gnu"
+}

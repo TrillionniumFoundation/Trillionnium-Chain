@@ -1,0 +1,142 @@
+{
+  "actual_machine_qualification": false,
+  "existing_buffer_opcodes": [
+    "OpcodeSpec(\"buffer.new\", (\"usize\",), (\"buffer\",), effects=(\"alloc\", \"trap\"), traps=(\"allocation\",), resource_transition=\"allocate\", semantic_rule=\"zeroed_byte_allocation\"),",
+    "OpcodeSpec(\"buffer.try_new\", (\"usize\",), (\"buffer\", \"bool\"), effects=(\"alloc\",), resource_transition=\"allocate\", semantic_rule=\"zeroed_byte_allocation_or_empty_owner_false\"),",
+    "OpcodeSpec(\"buffer.len\", (\"bytes\",), (\"usize\",), semantic_rule=\"byte_extent\"),",
+    "OpcodeSpec(\"buffer.load\", (\"view\", \"usize\"), (\"u8\",), effects=(\"read\", \"trap\"), traps=(\"bounds\",), guards=(\"read:0\",), semantic_rule=\"checked_byte_load\"),",
+    "OpcodeSpec(\"buffer.store\", (\"mutbuf\", \"usize\", \"u8\"), (), effects=(\"write\", \"trap\"), traps=(\"bounds\",), guards=(\"write:0\",), semantic_rule=\"checked_byte_store\"),",
+    "OpcodeSpec(\"buffer.fill\", (\"mutbuf\", \"u8\"), (), effects=(\"write\",), since=2, guards=(\"write:0\",), semantic_rule=\"fill_entire_view\"),",
+    "OpcodeSpec(\"buffer.copy\", (\"mutbuf\", \"readbuf\", \"usize\"), (), effects=(\"read\", \"write\", \"trap\"), traps=(\"bounds\",), since=2, guards=(\"write:0\", \"read:1\", \"distinct:0:1\"), semantic_rule=\"checked_disjoint_copy\"),",
+    "OpcodeSpec(\"buffer.move_within\", (\"mutbuf\", \"usize\", \"usize\", \"usize\"), (), effects=(\"read\", \"write\", \"trap\"), traps=(\"bounds\",), since=3, guards=(\"write:0\",), semantic_rule=\"checked_overlap_memmove\"),",
+    "OpcodeSpec(\"buffer.swap\", (\"mutbuf\", \"usize\", \"usize\"), (), effects=(\"read\", \"write\", \"trap\"), traps=(\"bounds\",), since=4, guards=(\"write:0\",), semantic_rule=\"check_both_indices_before_swap\"),",
+    "OpcodeSpec(\"buffer.copy_range\", (\"mutbuf\", \"readbuf\", \"usize\", \"usize\", \"usize\"), (), effects=(\"read\", \"write\", \"trap\"), traps=(\"bounds\",), since=5, guards=(\"write:0\", \"read:1\", \"distinct:0:1\"), semantic_rule=\"checked_disjoint_offset_copy\"),",
+    "OpcodeSpec(\"buffer.fill_range\", (\"mutbuf\", \"usize\", \"usize\", \"u8\"), (), effects=(\"write\", \"trap\"), traps=(\"bounds\",), since=6, guards=(\"write:0\",), semantic_rule=\"check_complete_range_before_fill\"),"
+  ],
+  "implemented": false,
+  "no_production_activation": true,
+  "normative_candidate_operations": [
+    {
+      "bounds": "offset <= len && 4 <= len-offset",
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "endianness": "little",
+      "inputs": [
+        "view",
+        "usize"
+      ],
+      "op": "buffer.load_le_u32",
+      "outputs": [
+        "u32"
+      ],
+      "read_only": true,
+      "unaligned": true
+    },
+    {
+      "bounds": "offset <= len && 4 <= len-offset",
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "endianness": "big",
+      "inputs": [
+        "view",
+        "usize"
+      ],
+      "op": "buffer.load_be_u32",
+      "outputs": [
+        "u32"
+      ],
+      "read_only": true,
+      "unaligned": true
+    },
+    {
+      "bounds": "offset <= len && 8 <= len-offset",
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "endianness": "little",
+      "inputs": [
+        "view",
+        "usize"
+      ],
+      "op": "buffer.load_le_u64",
+      "outputs": [
+        "u64"
+      ],
+      "read_only": true,
+      "unaligned": true
+    },
+    {
+      "bounds": "offset <= len && 4 <= len-offset",
+      "effects": [
+        "write",
+        "trap"
+      ],
+      "endianness": "little",
+      "inputs": [
+        "mutbuf",
+        "usize",
+        "u32"
+      ],
+      "invalid_range_mutation": false,
+      "op": "buffer.store_le_u32",
+      "outputs": [],
+      "unaligned": true
+    },
+    {
+      "bounds": "offset <= len && 8 <= len-offset",
+      "effects": [
+        "write",
+        "trap"
+      ],
+      "endianness": "little",
+      "inputs": [
+        "mutbuf",
+        "usize",
+        "u64"
+      ],
+      "invalid_range_mutation": false,
+      "op": "buffer.store_le_u64",
+      "outputs": [],
+      "unaligned": true
+    },
+    {
+      "bounds": "shift < 32; zero is identity",
+      "effects": [
+        "trap"
+      ],
+      "inputs": [
+        "u32",
+        "u32"
+      ],
+      "numerical_semantics": "rotate exactly 32 bits, no widening",
+      "op": "int.rotr_u32_checked",
+      "outputs": [
+        "u32"
+      ]
+    }
+  ],
+  "opcode_spec_identity": {
+    "bytes": 20723,
+    "sha256": "05d09dad1057b9a929389ac80de1fddf533652e63160434ace41818c22f0289b"
+  },
+  "required_tests": [
+    "Exact Core opcode semantics and static provenance/capability checks on both backends.",
+    "Word bounds offsets 0..8 and every alignment residue with short/exact/oversized extents, u32/u64 min/max and byte patterns, immutable input and complete output/guard tails.",
+    "Atomic bounds refusal for new store operations; select only behind existing full-context branch, not in original failing-context fallback.",
+    "Exact original public SHA256 compressor full scratch comparison (including arbitrary K words and malformed contexts), all NIST standard vectors, split/length limits and large raw owner stream parity.",
+    "Actual Direct and Selfhost machine emission, disassembly evidence for word lowering/rotate, paired same CPU performance, full dependent static archive/graph requalification."
+  ],
+  "schema": "trnm.hia.sha256-word-primitives.proposal.v1",
+  "source_invariants": [
+    "Use only complete-context fast compression branch with exact preexisting guard; retain original short/wider-state fallback and its partial-write/trap order.",
+    "Preserve all 64 W slots as eight little-endian bytes, including zero upper halves; preserve arbitrary K low words and high-word irrelevance modulo 2**32.",
+    "Use one bounds check before each whole word, no unaligned or cross-boundary read/write, no unchecked host cast, no hidden endian dependence.",
+    "Do not change length, padding, chunk API, timing budget, signature, TLS or owner logic."
+  ],
+  "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548"
+}

@@ -1,0 +1,142 @@
+{
+  "active_source_changed": false,
+  "actual_raw_release_wrapper": {
+    "bytes": 7614,
+    "sha256": "d8a8e2552d8adf153c7b7b7e7df35e9fddd0b477e56a27843ad89c01780b93aa"
+  },
+  "actual_source_patch": {
+    "bytes": 7451,
+    "sha256": "2e22ef8c84cf9a5f83841ada2678b67aed3b643576f1e774a6993d33e9c17974"
+  },
+  "all_dependent_static_archives_requalified": false,
+  "artifacts": {
+    "boundary-entry.hepta.txt": {
+      "bytes": 2112,
+      "sha256": "e1f8a41089ede37e40f6a5871f613d1202e61aec4d939f893c6c526ce27bd8a3"
+    },
+    "compression-cost.json": {
+      "bytes": 3805,
+      "sha256": "355b55b00e99c1ff1a4730100fd8b7f965d082f82576db0f052eb8961f41f732"
+    },
+    "compression-only-entry.hepta.txt": {
+      "bytes": 1471,
+      "sha256": "d390077bfe6312f8e616a3b039c904ee0a8f1461cc2ba6efbae2deb1657b783c"
+    },
+    "differential-result.json": {
+      "bytes": 6567,
+      "sha256": "b1cd01788ef78a20d081643bd4d7607e4072cf901774f13115aad4a81d42d420"
+    },
+    "emissions.json": {
+      "bytes": 18905,
+      "sha256": "27ffafc1dfd575892f38ae08eb1cdfd359e8470932299470fb0d0fb9be84a936"
+    },
+    "measure_sha256_compression.py": {
+      "bytes": 2878,
+      "sha256": "8e8ce29690a110bd72e8f49b59692aff728be1aa38d97c0f1cd34a8a7559f16a"
+    },
+    "rust-reference-identity.json": {
+      "bytes": 1028,
+      "sha256": "618d5fb809af7d55bb53eb468ff937112cc1808a4639e4fe30c60faa5424add4"
+    },
+    "rust_sha2_reference.rs": {
+      "bytes": 1392,
+      "sha256": "c4e3edcaf9c9642cdb95ebc23352b5592858dca0f98fece11ed7a6f83f08d3c4"
+    },
+    "sha256_batched_differential.py": {
+      "bytes": 13077,
+      "sha256": "1a919c5618c1d2f17bd7c26a65454bed0cc44fa646916d7565fe1ba00619b8ba"
+    },
+    "source-candidate.patch": {
+      "bytes": 7451,
+      "sha256": "2e22ef8c84cf9a5f83841ada2678b67aed3b643576f1e774a6993d33e9c17974"
+    },
+    "word-primitive-proposal.json": {
+      "bytes": 6089,
+      "sha256": "a9f6898487d5ebbf797d19844029b9871844a17dbe2e05b890ee67048a8f7346"
+    }
+  },
+  "candidate_source": {
+    "bytes": 119162,
+    "sha256": "ed4c16058d6d9a22f6485437b1d9dc53bf12ea1e19de14650026b199e803fd73"
+  },
+  "changed_functions": [
+    "tr_sha_update_limit",
+    "tr_sha_update_work_limit"
+  ],
+  "cryptographic_authority_changed": false,
+  "exact_buffer_capabilities": "Admitted distinct borrowed readbuf/mutbuf; same-buffer work source already requires offset>=1208 and destination 1104..1167; no claim for violating the borrowed ABI with overlapping external pointers.",
+  "first_attempt_failures": [
+    {
+      "reason": "Core compose validates all declared manifest paths; a deliberately minimal source copy refused missing dependencies; exact 811-path manifest materialized before actual emission",
+      "stage": "source setup"
+    },
+    {
+      "reason": "actual cargo emitted host build dependency opt-level 0 and target SHA2 opt-level 3; initial ambiguous selection refused; exact target release chosen",
+      "stage": "Rust target artifact choice"
+    },
+    {
+      "reason": "four artifact results matched original status100 for offset beyond extent, but harness expected101; corrected the expected original code and reran full observed grid",
+      "stage": "boundary harness"
+    }
+  ],
+  "original_source": {
+    "bytes": 115632,
+    "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+  },
+  "pinned_component_manifest": {
+    "bytes": 1100655,
+    "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+  },
+  "production_activation": false,
+  "proof_invariants": [
+    "Length validation and refusal order exact unchanged precheck blocks; limit <= 2**61-1, prior total <= limit and length <= limit-total, pending <64 and finalized==0.",
+    "At loop entry pos<=length, used in [0,63], available=64-used, take=min(length-pos,available)>0 when data remains. Source bounds follow original offset<=extent,length<=extent-offset. Destination [1104+used,1104+used+take) lies in [1104,1168).",
+    "No compression between the copied bytes of a batch. Copy produces the same full message block bytes as successive old feeds. Publish exact total; before full-block compression publish used=63 as the final old feed observes. Same untouched compression receives the same full scratch bytes, then used=0. Tail writes final total and used; empty update performs no writes.",
+    "Counter additions cannot overflow after original precheck. Existing total/used inconsistency is not newly excluded; batching follows used independently exactly like the old feed. Work source>=1208 is never modified by the original compression/counter/message block operations."
+  ],
+  "schema": "trnm.sha256.batched-update.source-bound-observation.v1",
+  "static_counts_not_cpu_instruction_count": true,
+  "static_fast_path_per_64_byte_block": {
+    "byte_loads": 768,
+    "byte_stores": 320,
+    "checked_shifts": 2224,
+    "derivation": {
+      "finish": "8 tr_get and 8 tr_put",
+      "helpers": "each get=8 loads+7 shifts, each put=8 stores+7 shifts",
+      "input": "8 paired input blocks, 8 loads+8 stores+2 fills and 13 shifts each",
+      "rounds": "64 rounds, 8 loads and 18 checked shifts each",
+      "scan": "8 tr_get",
+      "schedule": "24 paired expansion blocks, 8 stores+2 fills+31 shifts each",
+      "state": "8 tr_get"
+    },
+    "four_byte_range_fills": 64
+  },
+  "unchanged_functions": {
+    "f0": "0e61f946b0213fb0f554decfc539c756ed3f28ec0d18565c9bfe5ee8e8df61f7",
+    "tr_get": "0dde4363f5a2c9c18a75021823b29475b087d31391be04929b0a0d2dc3fe137d",
+    "tr_put": "6159c558f2598af72a55d51dcdef5ad4d541c4ed35176dbe0adabea7e72d6dc6",
+    "tr_read": "60304e6933ce07e85f6bba361db21f148d52d0597518f07c33a34c8f406d3382",
+    "tr_sha_compress": "38cbf4f5ea3b4e32515c7164b9a4046a4bc90737bb4ae5369564891f184c20dd",
+    "tr_sha_feed": "a59dd60ce5b8c3e7673d4377f4ca0cf0a9fffb6ef106e998d9030f7c62f35e95",
+    "tr_sha_feed_limit": "916499d0d88737b1ca75f1b924a58e47512a40ca4d853d935fb86ad6d9372e58",
+    "tr_sha_final": "7db54c63c1c89444ac9383483f95398b7cb6fc5135036da3d617cc2de11942d7",
+    "tr_sha_final_full": "047d0ba58afdd449f12fa2d2e5c4f2777d0be604b52992cc1286cc2dd9218c7a",
+    "tr_sha_final_limit": "625d702065d54cc83a107e15af5694a7bc9a87089270cf2acd0ff9f66fb0f300",
+    "tr_sha_init": "3dfabd58488fabdb36caf42d0102783578a268f69df5e005cb806e08852ee266",
+    "tr_sha_rotr": "71ab8597ce27c8b2ab9ca1cbb2a546f68bae06cb59547ba5305a4b122cc8b5c8",
+    "tr_sha_update": "05a4ec115801ebf3ab5fd28d7dfca9761667d8b40c60aca90b43727f2a952dcf",
+    "tr_sha_update_full": "c115d7271067cb61ba4a6e54cf40ea3cf67924071e35acb543d5bd82a04bdb62",
+    "tr_sha_update_work": "bf554e55e6b886b232176d4265bc5b1730d47a86484e3dce1708f5c68115ea71",
+    "tr_sha_update_work_full": "c4d31f8c6bca4cbd673872c4dcdf75fe4a42101cf2d17e5cd43fce81f527b723"
+  },
+  "unchanged_precheck_prefixes": {
+    "tr_sha_update_limit": {
+      "bytes": 3307,
+      "sha256": "0fd8dccf1df78c8072272b5d498e18cb475755ba0f135f4923e5729ac0162eed"
+    },
+    "tr_sha_update_work_limit": {
+      "bytes": 3283,
+      "sha256": "572078834afeb8d0d9fff4c44e07295eced066cc5cdeb238f1cd5331fead6b24"
+    }
+  }
+}

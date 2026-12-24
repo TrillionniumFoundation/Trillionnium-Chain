@@ -1,0 +1,438 @@
+{
+  "batched/boundary-direct.so": {
+    "artifact": {
+      "bytes": 96520,
+      "sha256": "c9a8f6bce0a00f6f80efce573f68661c36bbdfd864c5e388a058b88e9c91f2d2"
+    },
+    "receipt": {
+      "artifact_sha256": "c9a8f6bce0a00f6f80efce573f68661c36bbdfd864c5e388a058b88e9c91f2d2",
+      "chain_migration": {
+        "backend": "direct",
+        "composed_source_sha256": "2bc4c542d23aa60a023b88900465d33d40f0db12f22bd800cc77bcb5f77f99fc",
+        "core_sha256": "29af24d0d0f0fc6f6df0d156240041f0f9b7ebb95434149d7e66414154771667",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/crypto/sha256_update_boundary_research.hepta",
+            "sha256": "2bc4c542d23aa60a023b88900465d33d40f0db12f22bd800cc77bcb5f77f99fc"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          }
+        ],
+        "source_sha256": "2bc4c542d23aa60a023b88900465d33d40f0db12f22bd800cc77bcb5f77f99fc",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "fe2723abf3520e40fe2b07c02dd9e6bf896a6ce5250892c61183e6db1e3e2809"
+    }
+  },
+  "batched/boundary-selfhost.so": {
+    "artifact": {
+      "bytes": 90984,
+      "sha256": "271e8b74e18fe988fe4b35affd3728cd315aa7e346d168ff4d4e65496e304b93"
+    },
+    "receipt": {
+      "artifact_sha256": "271e8b74e18fe988fe4b35affd3728cd315aa7e346d168ff4d4e65496e304b93",
+      "chain_migration": {
+        "backend": "selfhost",
+        "composed_source_sha256": "2bc4c542d23aa60a023b88900465d33d40f0db12f22bd800cc77bcb5f77f99fc",
+        "core_sha256": "29af24d0d0f0fc6f6df0d156240041f0f9b7ebb95434149d7e66414154771667",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/crypto/sha256_update_boundary_research.hepta",
+            "sha256": "2bc4c542d23aa60a023b88900465d33d40f0db12f22bd800cc77bcb5f77f99fc"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          }
+        ],
+        "source_sha256": "2bc4c542d23aa60a023b88900465d33d40f0db12f22bd800cc77bcb5f77f99fc",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "a4b5f8628b76286ecbcd5fddeb5d0a88d1eb619f5bf2a113323ee46bb6e73470"
+    }
+  },
+  "batched/raw-direct.so": {
+    "artifact": {
+      "bytes": 92200,
+      "sha256": "48d6b6dbcf8d7817b5fd2636200d8cc337856d4441467667de985f0a9d81032c"
+    },
+    "receipt": {
+      "artifact_sha256": "48d6b6dbcf8d7817b5fd2636200d8cc337856d4441467667de985f0a9d81032c",
+      "chain_migration": {
+        "backend": "direct",
+        "composed_source_sha256": "a3bb7e7b39e3459cf3ea2af7074e6abf53bebf88c4f8e2f449062ef991ed320f",
+        "core_sha256": "d3161d6552ce93a8c535b9cd10a3743aedc3890d3fb9cd914c4cad65dd21f46a",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/release_bundle/raw_artifact_sha256.hepta",
+            "sha256": "d8a8e2552d8adf153c7b7b7e7df35e9fddd0b477e56a27843ad89c01780b93aa"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          },
+          {
+            "path": "src/crypto/sha256_stream.hepta",
+            "sha256": "ed4c16058d6d9a22f6485437b1d9dc53bf12ea1e19de14650026b199e803fd73"
+          }
+        ],
+        "source_sha256": "d8a8e2552d8adf153c7b7b7e7df35e9fddd0b477e56a27843ad89c01780b93aa",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "5294d6fb92c05f80fd24818275f1c1447cfdc175529fa7313f2435e211c56005"
+    }
+  },
+  "batched/raw-selfhost.so": {
+    "artifact": {
+      "bytes": 86888,
+      "sha256": "c8b92c6382505afd782d830a4819381196ab1ee84ae6ee36895d4275e08ba522"
+    },
+    "receipt": {
+      "artifact_sha256": "c8b92c6382505afd782d830a4819381196ab1ee84ae6ee36895d4275e08ba522",
+      "chain_migration": {
+        "backend": "selfhost",
+        "composed_source_sha256": "a3bb7e7b39e3459cf3ea2af7074e6abf53bebf88c4f8e2f449062ef991ed320f",
+        "core_sha256": "d3161d6552ce93a8c535b9cd10a3743aedc3890d3fb9cd914c4cad65dd21f46a",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/release_bundle/raw_artifact_sha256.hepta",
+            "sha256": "d8a8e2552d8adf153c7b7b7e7df35e9fddd0b477e56a27843ad89c01780b93aa"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          },
+          {
+            "path": "src/crypto/sha256_stream.hepta",
+            "sha256": "ed4c16058d6d9a22f6485437b1d9dc53bf12ea1e19de14650026b199e803fd73"
+          }
+        ],
+        "source_sha256": "d8a8e2552d8adf153c7b7b7e7df35e9fddd0b477e56a27843ad89c01780b93aa",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "d3497c0f032c13cae16105e23b9a26bd9442279e2b8d7e0eab538ebee7a3f381"
+    }
+  },
+  "batched/standalone-direct.so": {
+    "artifact": {
+      "bytes": 104712,
+      "sha256": "64003be3aefb057a8522ba89edd0b3cf03040cbc6e414f107d4a4eaddf8b9007"
+    },
+    "receipt": {
+      "artifact_sha256": "64003be3aefb057a8522ba89edd0b3cf03040cbc6e414f107d4a4eaddf8b9007",
+      "chain_migration": {
+        "backend": "direct",
+        "composed_source_sha256": "ed4c16058d6d9a22f6485437b1d9dc53bf12ea1e19de14650026b199e803fd73",
+        "core_sha256": "a039c384b6138d43960570649933315f7dbc921fa2964bdc6c0fab17af667525",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/crypto/sha256_stream.hepta",
+            "sha256": "ed4c16058d6d9a22f6485437b1d9dc53bf12ea1e19de14650026b199e803fd73"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          }
+        ],
+        "source_sha256": "ed4c16058d6d9a22f6485437b1d9dc53bf12ea1e19de14650026b199e803fd73",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "ced16c4e81ce7329205e6e9fabe940eb69f4a883e1a100407d7c514761d278d6"
+    }
+  },
+  "batched/standalone-selfhost.so": {
+    "artifact": {
+      "bytes": 95080,
+      "sha256": "3f0376ec443f90b68281f49416514471ccec62b96c5f6e0301a1e8727710c6cf"
+    },
+    "receipt": {
+      "artifact_sha256": "3f0376ec443f90b68281f49416514471ccec62b96c5f6e0301a1e8727710c6cf",
+      "chain_migration": {
+        "backend": "selfhost",
+        "composed_source_sha256": "ed4c16058d6d9a22f6485437b1d9dc53bf12ea1e19de14650026b199e803fd73",
+        "core_sha256": "a039c384b6138d43960570649933315f7dbc921fa2964bdc6c0fab17af667525",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/crypto/sha256_stream.hepta",
+            "sha256": "ed4c16058d6d9a22f6485437b1d9dc53bf12ea1e19de14650026b199e803fd73"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          }
+        ],
+        "source_sha256": "ed4c16058d6d9a22f6485437b1d9dc53bf12ea1e19de14650026b199e803fd73",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "6ea8be3e750e07f24b95f09b1c3fc1e9c2ad20f1e7f6b66ffa6ea2af16ac63ff"
+    }
+  },
+  "original/boundary-direct.so": {
+    "artifact": {
+      "bytes": 96432,
+      "sha256": "3dd1f122f1993e464198193491d34615de3ff5a058e4668a75533526da2ff26b"
+    },
+    "receipt": {
+      "artifact_sha256": "3dd1f122f1993e464198193491d34615de3ff5a058e4668a75533526da2ff26b",
+      "chain_migration": {
+        "backend": "direct",
+        "composed_source_sha256": "efe4b90b745dbc10e0e6cbe922098df5399065cc8acb91c3e616e97313bdd6fe",
+        "core_sha256": "30ec06f35ef1722572bdb1bc61c692ba9ed54cb8e4f86bf155f28820f486fc70",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/crypto/sha256_update_boundary_research.hepta",
+            "sha256": "efe4b90b745dbc10e0e6cbe922098df5399065cc8acb91c3e616e97313bdd6fe"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          }
+        ],
+        "source_sha256": "efe4b90b745dbc10e0e6cbe922098df5399065cc8acb91c3e616e97313bdd6fe",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "cb417b37bf0863311fbf794721c361031002c5997695beb56abf804befba137e"
+    }
+  },
+  "original/boundary-selfhost.so": {
+    "artifact": {
+      "bytes": 86888,
+      "sha256": "49173fe8665d0cde63ed6477d94770f7853738192f8635d30e68be1133b45696"
+    },
+    "receipt": {
+      "artifact_sha256": "49173fe8665d0cde63ed6477d94770f7853738192f8635d30e68be1133b45696",
+      "chain_migration": {
+        "backend": "selfhost",
+        "composed_source_sha256": "efe4b90b745dbc10e0e6cbe922098df5399065cc8acb91c3e616e97313bdd6fe",
+        "core_sha256": "30ec06f35ef1722572bdb1bc61c692ba9ed54cb8e4f86bf155f28820f486fc70",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/crypto/sha256_update_boundary_research.hepta",
+            "sha256": "efe4b90b745dbc10e0e6cbe922098df5399065cc8acb91c3e616e97313bdd6fe"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          }
+        ],
+        "source_sha256": "efe4b90b745dbc10e0e6cbe922098df5399065cc8acb91c3e616e97313bdd6fe",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "fedc09c29b67db0a65d640ced60b76a465ab3981190c339506846ae8b94585c5"
+    }
+  },
+  "original/compression-direct.so": {
+    "artifact": {
+      "bytes": 96472,
+      "sha256": "e42d66d659b4584f83076013712da06f97846cf63bb405dba3196542dd65eead"
+    },
+    "receipt": {
+      "artifact_sha256": "e42d66d659b4584f83076013712da06f97846cf63bb405dba3196542dd65eead",
+      "chain_migration": {
+        "backend": "direct",
+        "composed_source_sha256": "811822e3254198c7c016a28a1d57c9292f1807e1615314b48f80c597276ba117",
+        "core_sha256": "f4180374f797469f05bfd62f5323bb7089992bfd3483a44e92aabc3ff242292b",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/crypto/sha256_compression_cost_research.hepta",
+            "sha256": "811822e3254198c7c016a28a1d57c9292f1807e1615314b48f80c597276ba117"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          }
+        ],
+        "source_sha256": "811822e3254198c7c016a28a1d57c9292f1807e1615314b48f80c597276ba117",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "d7e17177e66224cefc32984d8a86d9bd5aeb509572bfc7307c83714db5e7f807"
+    }
+  },
+  "original/compression-selfhost.so": {
+    "artifact": {
+      "bytes": 86888,
+      "sha256": "c296abee89ff3e81a75a59c317c855c9036961afd0248bd1ebbe5e04f06f7cd7"
+    },
+    "receipt": {
+      "artifact_sha256": "c296abee89ff3e81a75a59c317c855c9036961afd0248bd1ebbe5e04f06f7cd7",
+      "chain_migration": {
+        "backend": "selfhost",
+        "composed_source_sha256": "811822e3254198c7c016a28a1d57c9292f1807e1615314b48f80c597276ba117",
+        "core_sha256": "f4180374f797469f05bfd62f5323bb7089992bfd3483a44e92aabc3ff242292b",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/crypto/sha256_compression_cost_research.hepta",
+            "sha256": "811822e3254198c7c016a28a1d57c9292f1807e1615314b48f80c597276ba117"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          }
+        ],
+        "source_sha256": "811822e3254198c7c016a28a1d57c9292f1807e1615314b48f80c597276ba117",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "48e71e38f7fc82c409c983bb96e897f0bf09c0a9fa9e614e4f27cafb10491369"
+    }
+  },
+  "original/raw-direct.so": {
+    "artifact": {
+      "bytes": 92160,
+      "sha256": "a8c8a00999b344d14db58faa8a82c47c27620dc0e6fe4285147a01ffa38a7e1d"
+    },
+    "receipt": {
+      "artifact_sha256": "a8c8a00999b344d14db58faa8a82c47c27620dc0e6fe4285147a01ffa38a7e1d",
+      "chain_migration": {
+        "backend": "direct",
+        "composed_source_sha256": "ba426daec274c57f44908f19f6b131ea239316571b1b8aba3b6fcb03b835224e",
+        "core_sha256": "12c3de5b23d0e4352db3f502c00f824be513e7e9ddca504e1de2f5cd4b1ee782",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/release_bundle/raw_artifact_sha256.hepta",
+            "sha256": "d8a8e2552d8adf153c7b7b7e7df35e9fddd0b477e56a27843ad89c01780b93aa"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          },
+          {
+            "path": "src/crypto/sha256_stream.hepta",
+            "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+          }
+        ],
+        "source_sha256": "d8a8e2552d8adf153c7b7b7e7df35e9fddd0b477e56a27843ad89c01780b93aa",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "0d69cc5cb585d3ed96e77b219a70bf10cbc959fb5b820e156669142128ebb3d9"
+    }
+  },
+  "original/raw-selfhost.so": {
+    "artifact": {
+      "bytes": 86888,
+      "sha256": "e829c72443c654ababd0de7d7d5956eb941720c595f0e88283ee7f617f6c8baa"
+    },
+    "receipt": {
+      "artifact_sha256": "e829c72443c654ababd0de7d7d5956eb941720c595f0e88283ee7f617f6c8baa",
+      "chain_migration": {
+        "backend": "selfhost",
+        "composed_source_sha256": "ba426daec274c57f44908f19f6b131ea239316571b1b8aba3b6fcb03b835224e",
+        "core_sha256": "12c3de5b23d0e4352db3f502c00f824be513e7e9ddca504e1de2f5cd4b1ee782",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/release_bundle/raw_artifact_sha256.hepta",
+            "sha256": "d8a8e2552d8adf153c7b7b7e7df35e9fddd0b477e56a27843ad89c01780b93aa"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          },
+          {
+            "path": "src/crypto/sha256_stream.hepta",
+            "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+          }
+        ],
+        "source_sha256": "d8a8e2552d8adf153c7b7b7e7df35e9fddd0b477e56a27843ad89c01780b93aa",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "ae23506c860b6b738a99561ab90e708d03346e6facb705ebd5d09283b50532c0"
+    }
+  },
+  "original/standalone-direct.so": {
+    "artifact": {
+      "bytes": 100528,
+      "sha256": "e5e05524f8a8aaf42068d2175d203f538dae5da2533bae6b8ee6c92db07ee232"
+    },
+    "receipt": {
+      "artifact_sha256": "e5e05524f8a8aaf42068d2175d203f538dae5da2533bae6b8ee6c92db07ee232",
+      "chain_migration": {
+        "backend": "direct",
+        "composed_source_sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+        "core_sha256": "b05e876201d8f3b4edb6dbbd1e0c9872ecd74a1da2526b9fc3608328a436353a",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/crypto/sha256_stream.hepta",
+            "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          }
+        ],
+        "source_sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "9f0cd606fd04b4900cf9cba3589866f4c92c9044315b898ae63c9edae26b2020"
+    }
+  },
+  "original/standalone-selfhost.so": {
+    "artifact": {
+      "bytes": 95080,
+      "sha256": "0bb6c94fd5ccb5ea4025b4bf90d01495ab957702bd3198eb2458e3155895a247"
+    },
+    "receipt": {
+      "artifact_sha256": "0bb6c94fd5ccb5ea4025b4bf90d01495ab957702bd3198eb2458e3155895a247",
+      "chain_migration": {
+        "backend": "selfhost",
+        "composed_source_sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+        "core_sha256": "b05e876201d8f3b4edb6dbbd1e0c9872ecd74a1da2526b9fc3608328a436353a",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/crypto/sha256_stream.hepta",
+            "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          }
+        ],
+        "source_sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "bbee441c25040132b4ff199eb8a0f2c3e1be0e461f8d6bef507565ce810144e3"
+    }
+  }
+}

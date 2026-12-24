@@ -1,0 +1,119 @@
+{
+  "artifacts": {
+    "libtrnm_bench_profile_report_hia.a": [
+      366634,
+      "f7eb7219f00ce89f0d5e787c8e5f91c447da5a99c3ef688d61fc28fb67e4e7af"
+    ],
+    "profile.original.o": [
+      93576,
+      "758eeb1666f824fa4e444b6a080bc11f3693541d2545e0e0f5699b712c3b5748"
+    ],
+    "profile_profile_native.o": [
+      93608,
+      "1df29340e1f9b87687e4b3cdaf917e9888f082b6d22bc439c638ba2cae5ffe8d"
+    ],
+    "profile_report_native.o": [
+      272640,
+      "2346ec50335f9ab8b367178d106968800c7aa6512f5f3dd43152b5248d040df8"
+    ],
+    "report.original.o": [
+      272608,
+      "114a5b6f67fdeedbbcef9c33add5b59089628bb9a99d0b390ffbe47d95751719"
+    ]
+  },
+  "production_activation": false,
+  "receipts": {
+    "profile": {
+      "chain_migration": {
+        "backend": "selfhost",
+        "composed_source_sha256": "c3ef0718ad2aa6d66b033825761b388c126576ae952130a22a6fe511c6e55cdf",
+        "core_sha256": "286ccfab2bd7646413d15bdacaa72dcfe2fcc79493c92241d134f123eeee8646",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/bench/profile.hepta",
+            "sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          },
+          {
+            "path": "src/bench/workload.hepta",
+            "sha256": "8f5a2b5c819521a4e4a53336e547f6648f278d95a561cef68470b387083f76a3"
+          },
+          {
+            "path": "src/bench/logarithm.hepta",
+            "sha256": "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c"
+          },
+          {
+            "path": "src/math/binary64.hepta",
+            "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
+          }
+        ],
+        "source_sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "compiler_wire_sha256": "81d54325f65ad697a64ce65d5d6f0fc0ceb4c47d8696315515a99f3919f8767a",
+      "object_sha256": "758eeb1666f824fa4e444b6a080bc11f3693541d2545e0e0f5699b712c3b5748"
+    },
+    "report": {
+      "chain_migration": {
+        "backend": "selfhost",
+        "composed_source_sha256": "f37700810f5c70f520e3a8c119c53da8ccb4dcc089dfdf9decd137357f17baae",
+        "core_sha256": "f9412dd49a5dd6c603297525737ab2e1275f3821bc540688170485f9c6ffc3f1",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/bench/report.hepta",
+            "sha256": "eab580538b0d731e1067a5d8fdead1804a7bc8c5d7c6406c1f4a6faeae34b965"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          },
+          {
+            "path": "src/bench/decimal.hepta",
+            "sha256": "61b35f2fa696d7910577a9e16f4849eca4c6d32327a07069c9cb2dcca6ce9c23"
+          },
+          {
+            "path": "src/bench/workload.hepta",
+            "sha256": "8f5a2b5c819521a4e4a53336e547f6648f278d95a561cef68470b387083f76a3"
+          },
+          {
+            "path": "src/bench/format_fixed.hepta",
+            "sha256": "603e463c6058b65225263f05ff914032b09283fc4481ee4002447233ef2f6b98"
+          },
+          {
+            "path": "src/bench/format_value.hepta",
+            "sha256": "e5465ba1869d2e80c258af7b14d665fe34d69eaaba30d0c6b7ea82ac5ac64b07"
+          },
+          {
+            "path": "src/bench/text.hepta",
+            "sha256": "70ece596e813feb515afe8c3abd08122fe6c44ef85bc80f47d17bc071ec5350d"
+          },
+          {
+            "path": "src/codec/json_primitives.hepta",
+            "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+          },
+          {
+            "path": "src/math/binary64.hepta",
+            "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
+          }
+        ],
+        "source_sha256": "eab580538b0d731e1067a5d8fdead1804a7bc8c5d7c6406c1f4a6faeae34b965",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "compiler_wire_sha256": "17b6cd0b3ea3dcd2b11dc19576719566403bf0ff6a747c6540edf30153cc28a4",
+      "object_sha256": "114a5b6f67fdeedbbcef9c33add5b59089628bb9a99d0b390ffbe47d95751719"
+    }
+  },
+  "schema": "trnm.bench.profile-report.static.v1",
+  "status": "emitted_not_executed"
+}

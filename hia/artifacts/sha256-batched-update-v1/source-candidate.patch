@@ -1,0 +1,139 @@
+diff --git a/hia/src/crypto/sha256_stream.hepta b/hia/src/crypto/sha256_stream.hepta
+--- a/hia/src/crypto/sha256_stream.hepta
++++ b/hia/src/crypto/sha256_stream.hepta
+@@ -425,23 +425,50 @@
+   v116:u64 = const() {"value":102}
+   ret(v116)
+ block b16(v111:readbuf,v112:u64,v113:u64,v114:mutbuf,b16_limit:u64)
+-  v117:u64 = const() {"value":0}
+-  jump b17(v111,v112,v113,v114,v117,b16_limit)
+-block b17(v118:readbuf,v119:u64,v120:u64,v121:mutbuf,v123:u64,b17_limit:u64)
+-  v124:bool = compare.lt(v123,v120)
+-  branch v124 b18(v118,v119,v120,v121,v123,b17_limit) b19(v118,v121,b17_limit)
+-block b18(v125:readbuf,v126:u64,v127:u64,v128:mutbuf,v130:u64,b18_limit:u64)
+-  v137:u64 = int.add.wrap(v126,v130)
+-  v138:usize = int.cast(v137) {"mode":"wrap"}
+-  v139:u8 = buffer.load(v125,v138)
+-  v140:u64 = int.cast(v139) {"mode":"wrap"}
+-  v141:u64 = call(v128,v140,b18_limit) {"function":"tr_sha_feed_limit"}
+-  v142:u64 = const() {"value":1}
+-  v143:u64 = int.add.wrap(v130,v142)
+-  jump b17(v125,v126,v127,v128,v143,b18_limit)
+-block b19(v131:readbuf,v134:mutbuf,b19_limit:u64)
+-  v144:u64 = const() {"value":0}
+-  ret(v144)
++  batch_total_at:u64 = const() {"value":1088}
++  batch_used_at:u64 = const() {"value":1096}
++  batch_total:u64 = call(v114,batch_total_at) {"function":"tr_get"}
++  batch_used:u64 = call(v114,batch_used_at) {"function":"tr_get"}
++  batch_zero:u64 = const() {"value":0}
++  jump batch_loop(v111,v112,v113,v114,batch_total,batch_used,batch_zero)
++block batch_loop(input:readbuf,offset:u64,length:u64,work:mutbuf,total:u64,used:u64,pos:u64)
++  more:bool = compare.lt(pos,length)
++  branch more batch_copy(input,offset,length,work,total,used,pos) batch_done()
++block batch_copy(copy_input:readbuf,copy_offset:u64,copy_length:u64,copy_work:mutbuf,copy_total:u64,copy_used:u64,copy_pos:u64)
++  block_size:u64 = const() {"value":64}
++  remaining:u64 = int.sub.wrap(copy_length,copy_pos)
++  available:u64 = int.sub.wrap(block_size,copy_used)
++  take_remaining:bool = compare.le(remaining,available)
++  take:u64 = select(take_remaining,remaining,available)
++  src64:u64 = int.add.wrap(copy_offset,copy_pos)
++  message_at:u64 = const() {"value":1104}
++  dst64:u64 = int.add.wrap(message_at,copy_used)
++  src:usize = int.cast(src64) {"mode":"wrap"}
++  dst:usize = int.cast(dst64) {"mode":"wrap"}
++  count:usize = int.cast(take) {"mode":"wrap"}
++  _ = buffer.copy_range(copy_work,copy_input,dst,src,count)
++  new_total:u64 = int.add.wrap(copy_total,take)
++  new_used:u64 = int.add.wrap(copy_used,take)
++  next_pos:u64 = int.add.wrap(copy_pos,take)
++  total_at:u64 = const() {"value":1088}
++  stored_total:u64 = call(copy_work,total_at,new_total) {"function":"tr_put"}
++  block_full:bool = compare.eq(new_used,block_size)
++  branch block_full batch_compress(copy_input,copy_offset,copy_length,copy_work,new_total,next_pos) batch_tail(copy_work,new_used)
++block batch_compress(compress_input:readbuf,compress_offset:u64,compress_length:u64,compress_work:mutbuf,compress_total:u64,compress_pos:u64)
++  used_at:u64 = const() {"value":1096}
++  prior_used:u64 = const() {"value":63}
++  stored_prior:u64 = call(compress_work,used_at,prior_used) {"function":"tr_put"}
++  compressed:u64 = call(compress_work) {"function":"tr_sha_compress"}
++  zero_used:u64 = const() {"value":0}
++  stored_zero:u64 = call(compress_work,used_at,zero_used) {"function":"tr_put"}
++  jump batch_loop(compress_input,compress_offset,compress_length,compress_work,compress_total,zero_used,compress_pos)
++block batch_tail(tail_work:mutbuf,tail_used:u64)
++  tail_at:u64 = const() {"value":1096}
++  stored_tail:u64 = call(tail_work,tail_at,tail_used) {"function":"tr_put"}
++  jump batch_done()
++block batch_done()
++  return_zero:u64 = const() {"value":0}
++  ret(return_zero)
+ end
+ fn tr_sha_update_full(v0:readbuf,v1:u64,v2:u64,v3:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+ block entry(v0:readbuf,v1:u64,v2:u64,v3:mutbuf)
+@@ -530,23 +557,50 @@
+   v109:u64 = const() {"value":102}
+   ret(v109)
+ block b18(v105:mutbuf,v106:u64,v107:u64,b18_limit:u64)
+-  v110:u64 = const() {"value":0}
+-  jump b19(v105,v106,v107,v110,b18_limit)
+-block b19(v111:mutbuf,v112:u64,v113:u64,v115:u64,b19_limit:u64)
+-  v116:bool = compare.lt(v115,v113)
+-  branch v116 b20(v111,v112,v113,v115,b19_limit) b21(v111,b19_limit)
+-block b20(v117:mutbuf,v118:u64,v119:u64,v121:u64,b20_limit:u64)
+-  v127:u64 = int.add.wrap(v118,v121)
+-  v128:usize = int.cast(v127) {"mode":"wrap"}
+-  v129:u8 = buffer.load(v117,v128)
+-  v130:u64 = int.cast(v129) {"mode":"wrap"}
+-  v131:u64 = call(v117,v130,b20_limit) {"function":"tr_sha_feed_limit"}
+-  v132:u64 = const() {"value":1}
+-  v133:u64 = int.add.wrap(v121,v132)
+-  jump b19(v117,v118,v119,v133,b20_limit)
+-block b21(v122:mutbuf,b21_limit:u64)
+-  v134:u64 = const() {"value":0}
+-  ret(v134)
++  batch_total_at:u64 = const() {"value":1088}
++  batch_used_at:u64 = const() {"value":1096}
++  batch_total:u64 = call(v105,batch_total_at) {"function":"tr_get"}
++  batch_used:u64 = call(v105,batch_used_at) {"function":"tr_get"}
++  batch_zero:u64 = const() {"value":0}
++  jump batch_loop(v105,v106,v107,batch_total,batch_used,batch_zero)
++block batch_loop(work:mutbuf,offset:u64,length:u64,total:u64,used:u64,pos:u64)
++  more:bool = compare.lt(pos,length)
++  branch more batch_copy(work,offset,length,total,used,pos) batch_done()
++block batch_copy(copy_work:mutbuf,copy_offset:u64,copy_length:u64,copy_total:u64,copy_used:u64,copy_pos:u64)
++  block_size:u64 = const() {"value":64}
++  remaining:u64 = int.sub.wrap(copy_length,copy_pos)
++  available:u64 = int.sub.wrap(block_size,copy_used)
++  take_remaining:bool = compare.le(remaining,available)
++  take:u64 = select(take_remaining,remaining,available)
++  src64:u64 = int.add.wrap(copy_offset,copy_pos)
++  message_at:u64 = const() {"value":1104}
++  dst64:u64 = int.add.wrap(message_at,copy_used)
++  src:usize = int.cast(src64) {"mode":"wrap"}
++  dst:usize = int.cast(dst64) {"mode":"wrap"}
++  count:usize = int.cast(take) {"mode":"wrap"}
++  _ = buffer.move_within(copy_work,dst,src,count)
++  new_total:u64 = int.add.wrap(copy_total,take)
++  new_used:u64 = int.add.wrap(copy_used,take)
++  next_pos:u64 = int.add.wrap(copy_pos,take)
++  total_at:u64 = const() {"value":1088}
++  stored_total:u64 = call(copy_work,total_at,new_total) {"function":"tr_put"}
++  block_full:bool = compare.eq(new_used,block_size)
++  branch block_full batch_compress(copy_work,copy_offset,copy_length,new_total,next_pos) batch_tail(copy_work,new_used)
++block batch_compress(compress_work:mutbuf,compress_offset:u64,compress_length:u64,compress_total:u64,compress_pos:u64)
++  used_at:u64 = const() {"value":1096}
++  prior_used:u64 = const() {"value":63}
++  stored_prior:u64 = call(compress_work,used_at,prior_used) {"function":"tr_put"}
++  compressed:u64 = call(compress_work) {"function":"tr_sha_compress"}
++  zero_used:u64 = const() {"value":0}
++  stored_zero:u64 = call(compress_work,used_at,zero_used) {"function":"tr_put"}
++  jump batch_loop(compress_work,compress_offset,compress_length,compress_total,zero_used,compress_pos)
++block batch_tail(tail_work:mutbuf,tail_used:u64)
++  tail_at:u64 = const() {"value":1096}
++  stored_tail:u64 = call(tail_work,tail_at,tail_used) {"function":"tr_put"}
++  jump batch_done()
++block batch_done()
++  return_zero:u64 = const() {"value":0}
++  ret(return_zero)
+ end
+ fn tr_sha_update_work_full(v0:mutbuf,v1:u64,v2:u64) -> (u64) effects(read,write,trap) entry(entry)
+ block entry(v0:mutbuf,v1:u64,v2:u64)

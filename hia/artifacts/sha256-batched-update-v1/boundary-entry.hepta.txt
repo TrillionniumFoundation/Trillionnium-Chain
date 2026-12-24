@@ -1,0 +1,47 @@
+hia-asm.v1 hepta.hia.program.v8 sha256_update_boundary_research
+fn f0(input:readbuf,out:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,out:mutbuf,work:mutbuf)
+  size:usize = buffer.len(input)
+  header_size:usize = const() {"value":25}
+  valid_size:bool = compare.ge(size,header_size)
+  branch valid_size decode(input,work) bad()
+block bad()
+  bad_code:u32 = const() {"value":199}
+  ret(bad_code)
+block decode(in:readbuf,w:mutbuf)
+  zer:usize = const() {"value":0}
+  mode:u8 = buffer.load(in,zer)
+  off_at:u64 = const() {"value":1}
+  len_at:u64 = const() {"value":9}
+  lim_at:u64 = const() {"value":17}
+  off:u64 = call(in,off_at) {"function":"tr_read"}
+  length:u64 = call(in,len_at) {"function":"tr_read"}
+  limit:u64 = call(in,lim_at) {"function":"tr_read"}
+  mode_zero:u8 = const() {"value":0}
+  init:bool = compare.eq(mode,mode_zero)
+  branch init initialize(w) update_check(in,w,mode,off,length,limit)
+block initialize(iw:mutbuf)
+  initialized:u64 = call(iw) {"function":"tr_sha_init"}
+  result:u32 = int.cast(initialized) {"mode":"wrap"}
+  ret(result)
+block update_check(rin:readbuf,rw:mutbuf,rm:u8,ro:u64,rl:u64,rc:u64)
+  mode_one:u8 = const() {"value":1}
+  read_mode:bool = compare.eq(rm,mode_one)
+  branch read_mode read_update(rin,rw,ro,rl,rc) work_check(rw,rm,ro,rl,rc)
+block read_update(ui:readbuf,uw:mutbuf,uo:u64,ul:u64,uc:u64)
+  read_result:u64 = call(ui,uo,ul,uw,uc) {"function":"tr_sha_update_limit"}
+  read_code:u32 = int.cast(read_result) {"mode":"wrap"}
+  ret(read_code)
+block work_check(ww:mutbuf,wm:u8,wo:u64,wl:u64,wc:u64)
+  mode_two:u8 = const() {"value":2}
+  work_mode:bool = compare.eq(wm,mode_two)
+  branch work_mode work_update(ww,wo,wl,wc) finalize(ww,wc)
+block work_update(wu:mutbuf,of:u64,le:u64,ca:u64)
+  work_result:u64 = call(wu,of,le,ca) {"function":"tr_sha_update_work_limit"}
+  work_code:u32 = int.cast(work_result) {"mode":"wrap"}
+  ret(work_code)
+block finalize(fw:mutbuf,fc:u64)
+  final_result:u64 = call(fw,fc) {"function":"tr_sha_final_limit"}
+  final_code:u32 = int.cast(final_result) {"mode":"wrap"}
+  ret(final_code)
+end

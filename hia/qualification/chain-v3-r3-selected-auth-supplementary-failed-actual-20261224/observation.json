@@ -1,0 +1,299 @@
+{
+  "actual_R3_production_source_delta": {
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "bytes": 405003,
+      "sha256": "294552f743601cb2f449e2f0a906c8afc3b451e63140f358599bded8864a360f"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/detached_admission/tests.rs": {
+      "bytes": 59614,
+      "sha256": "81c75a187a135f38ed0f04fa03a8be79866baff0f6ded45f364cd8434857dbcb"
+    }
+  },
+  "actual_R3_selected_caller_source_map_sha256": "e37a0165e4d4d35b8db7c2f470d658a4ed45acc207fa683e292d3cc37b036524",
+  "actual_commands": [
+    {
+      "elapsed_seconds": 22.514023517724127,
+      "label": "actual-selected-reemit-0",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 582,
+        "sha256": "777374be234337e096eccc2900e67ba0e903579932a6d6bbab1bbc50edb50bfa"
+      },
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 3.3806813079863787,
+      "label": "actual-selected-reemit-1",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 265,
+        "sha256": "642f70f941f6bfca08ca9b8af348d7c5f00709c4e444b59821336d336028be9f"
+      },
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 1497.0259429481812,
+      "label": "actual-selected-focused-unit-build",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 4524,
+        "sha256": "220f9de6c54f74161db95345deae51a748c0d88c2a994809b7bb9bea7b782e05"
+      },
+      "stdout": {
+        "bytes": 126161,
+        "sha256": "d856d3fecafba1384f7c9e4313b7f5c7b451f33906e6e72fca79ef57af6b0b43"
+      },
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 46.18077290803194,
+      "label": "actual-selected-auth-supplementary-original-case",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 754,
+        "sha256": "27104aa04e67c3810465e3351278e2253c505edb64ef9aebab205f5da047f95d"
+      },
+      "stdout": {
+        "bytes": 36709,
+        "sha256": "d82ef78f0bcd558f40daf08057d70aa78875ae7d4da9a2f989c39f624ab52083"
+      },
+      "timed_out": false
+    }
+  ],
+  "actual_dispatch": {
+    "active_state_unchanged_on_refusal": true,
+    "actual_cpu_flow_after": {
+      "balance_identity_verified": true,
+      "booked_reservation_ns": 0,
+      "credited_refill_ns": 661893000,
+      "discarded_refill_ns": 21271883,
+      "initial_credit_ns": 2000000000,
+      "live_debited_cpu_ns": 2729245219,
+      "live_owners": 0,
+      "paid_cpu_debit_ns": 2729275677,
+      "remaining_paid_credit_ns": -67382677,
+      "schema": "public-v3-local-actual-cpu-flow-v1",
+      "settled_full_cpu_ns": 2729275677,
+      "settlement_discard_ns": 0,
+      "settlement_residual_cpu_ns": 30458,
+      "stored_credit_ns": -67382677,
+      "unsettled_known_live_cpu_ns": 0
+    },
+    "authenticated_backend": true,
+    "cpu_budget_after": {
+      "accounting_unavailable": false,
+      "burst_ns": 2000000000,
+      "in_flight": 0,
+      "refill_ns_per_second": 250000000,
+      "schema": "public-v3-local-stored-cpu-budget-v1",
+      "start_reserve_ns": 100000000,
+      "stored_credit_ns": -67382677,
+      "worker_limit": 2
+    },
+    "cpu_budget_before": {
+      "accounting_unavailable": false,
+      "burst_ns": 2000000000,
+      "in_flight": 0,
+      "refill_ns_per_second": 250000000,
+      "schema": "public-v3-local-stored-cpu-budget-v1",
+      "start_reserve_ns": 100000000,
+      "stored_credit_ns": 2000000000,
+      "worker_limit": 2
+    },
+    "dispatch_elapsed_ns": "2731801927",
+    "original_dispatch_result": {
+      "Ok": "ok"
+    },
+    "original_native_result": {
+      "Err": "PUBLIC_MUTATION_CPU_BUDGET"
+    },
+    "refusal_readback_error": null
+  },
+  "actual_exact_test": "store::detached_admission::tests::authenticated_large_parent_original_schedule_supplementary_denominator",
+  "actual_original_caller_source_count": 2815,
+  "actual_raw_result": {
+    "bytes": 611371,
+    "sha256": "f7042dbd295b77187d3368ab02e9e19ea96bf2cb0bbe28dafb22d73061a102a4"
+  },
+  "actual_result": "FAIL_PUBLIC_MUTATION_CPU_BUDGET",
+  "actual_selected_dependency_cfgs": {
+    "trnm-sqlite-io-boundary": [
+      "node_init_io_hia",
+      "trnm_sqlite_layout_witness"
+    ],
+    "trnm-transport": [
+      "tcp_frame_hia"
+    ]
+  },
+  "actual_selected_unit_elf": {
+    "bytes": 669561328,
+    "sha256": "61f1ff650e1c8754d3c5fa0924dc160fff671ac96bea37ca98595192827e5244"
+  },
+  "actual_sql_commit_delta_calls": 0,
+  "actual_test_summary": "0 passed; 1 failed; 0 ignored; 1579 filtered out; finished in 44.97s",
+  "arithmetic_stage_cpu_deltas_nonadditive": [
+    {
+      "calls": 15,
+      "cpu_ns": 1334274,
+      "stage": "record"
+    },
+    {
+      "calls": 9,
+      "cpu_ns": 43336429,
+      "stage": "packet"
+    },
+    {
+      "calls": 8,
+      "cpu_ns": 4275617,
+      "stage": "delta"
+    },
+    {
+      "calls": 6,
+      "cpu_ns": 309136458,
+      "stage": "verify_state"
+    },
+    {
+      "calls": 1,
+      "cpu_ns": 318279958,
+      "stage": "verify_history"
+    },
+    {
+      "calls": 1,
+      "cpu_ns": 520693901,
+      "stage": "publish"
+    },
+    {
+      "calls": 2,
+      "cpu_ns": 603687585,
+      "stage": "read_active"
+    },
+    {
+      "calls": 3,
+      "cpu_ns": 1053265350,
+      "stage": "state_at"
+    },
+    {
+      "calls": 1,
+      "cpu_ns": 1032093911,
+      "stage": "execute"
+    },
+    {
+      "calls": 2,
+      "cpu_ns": 2720220858,
+      "stage": "admission"
+    },
+    {
+      "calls": 6,
+      "cpu_ns": 330100644,
+      "stage": "complete_commitment"
+    },
+    {
+      "calls": 6,
+      "cpu_ns": 136780340,
+      "stage": "complete_state_root"
+    },
+    {
+      "calls": 5,
+      "cpu_ns": 2673747,
+      "stage": "account_graph"
+    },
+    {
+      "calls": 2,
+      "cpu_ns": 40942734,
+      "stage": "persisted_state_root"
+    },
+    {
+      "calls": 1,
+      "cpu_ns": 424954116,
+      "stage": "execution_parent_binding"
+    }
+  ],
+  "complete_root_arithmetic_counter_delta": {
+    "calculations": 14,
+    "complete_computations": 6,
+    "material_uses": 14,
+    "offers": 4,
+    "offers_absent_or_refused": 4,
+    "offers_preserved_partitions": 4,
+    "partition_exact_string_hits": 29414,
+    "partition_inputs_hashed": 87,
+    "partition_inputs_observed": 29501,
+    "partition_roots_computed": 50,
+    "partition_roots_reused": 22833,
+    "partition_string_encodings_reused": 29414
+  },
+  "earlier_attempts": [
+    {
+      "attempt": 2,
+      "raw_receipt": {
+        "bytes": 400,
+        "sha256": "250e4962510980bb527fed9d81415b72f6d04bb6677ac31c2a55f780052a743c"
+      },
+      "reason": "independent Git alternate nesting warning, source admission refused before actual builder",
+      "status": "FAIL"
+    },
+    {
+      "attempt": 3,
+      "raw_receipt": {
+        "bytes": 302738,
+        "sha256": "b169a0b2b43e238b8692214db81bad131ec440de048e1d8f5b2c5fd22e7efe23"
+      },
+      "reason": "original project preflight refused missing origin, no native machine result",
+      "status": "FAIL"
+    },
+    {
+      "attempt": 4,
+      "raw_receipt": {
+        "bytes": 302738,
+        "sha256": "2b25dcbdd93823016378e2a1d835b4cc1693bdb36ba64fa0201ac9873b11c7ed"
+      },
+      "reason": "original project preflight refused local nondevelopment branch, no native machine result",
+      "status": "FAIL"
+    }
+  ],
+  "held_missing_include_count_not_retrieved_or_materialized": 2,
+  "prior_v3_installed_receipt": {
+    "bytes": 1438811,
+    "sha256": "bd43588e8f498f3cfb39ca2342b899954bab7ada8642ad4a9b14f7b7f5840d52"
+  },
+  "production_activation": false,
+  "schema": "trnm.node.v3.r3-selected-auth-supplementary-failed-actual-observation.v1",
+  "scope": "Independent historical exact R3 production-only two-path source, original V3 selected TCP+M15 profiles, genuine reemitted original native archives and original exact supplementary test. Separate earlier successful default R3 large/reorg/History, failed original V3 selected full and pending current V8 runtime; not current V8 qualification. Same physical home temporary volume, unchanged CPU/deadline/owner/authority guards. No optional OpenSSL feature or provider in historical profile.",
+  "six_actual_publication_identities": {
+    "node_directory_sync_binding.rs": {
+      "bytes": 514881,
+      "sha256": "6e4aba8a308dbf79eb6c049c743e20064fb4361b254196fb2f09c2a272bd4914"
+    },
+    "node_directory_sync_selfhost.hex": {
+      "bytes": 55697,
+      "sha256": "1b1b65eaf5433eb12bc1065d7e64c72137fa47f72c73867ee78d12c87ff1acfa"
+    },
+    "node_directory_sync_selfhost.manifest.json": {
+      "bytes": 535410,
+      "sha256": "9139a93c3eb0b8b3b43da92586098f4dba021bad48f88794f3080a84278a44a1"
+    },
+    "node_init_io_binding.rs": {
+      "bytes": 514962,
+      "sha256": "515fc9b3ceb0c3636a014d8c3c209ce6520a124ec4dcfb4b660aedf0911f8f8f"
+    },
+    "node_init_io_selfhost.hex": {
+      "bytes": 193809,
+      "sha256": "bd244df5ac7223c0012bec556a50fcab43e8744465b70657ef125ac0debe2e5b"
+    },
+    "node_init_io_selfhost.manifest.json": {
+      "bytes": 3651887,
+      "sha256": "dd63f23b8dc35d5eef6c1deb895bfb757fc80b6fcc30b4d626bd6d4c5f652174"
+    }
+  },
+  "source_and_ELF_interval_unchanged": true,
+  "two_machine_archives_byte_identical_to_original_v3": true,
+  "whole_node_qualified": false
+}

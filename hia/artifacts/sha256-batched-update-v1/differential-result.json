@@ -1,0 +1,277 @@
+{
+  "case_counts": {
+    "boundary": 1630,
+    "raw": 28001,
+    "standalone": 209
+  },
+  "crypto_authority_changed": false,
+  "data": {
+    "public_data_cases": 44,
+    "raw_cases": 204,
+    "rows": 209,
+    "standard_vectors": 4
+  },
+  "internal_boundary_cases": 1565,
+  "original_and_candidate_full_return_state_match": true,
+  "performance": {
+    "bytes": 4390912,
+    "data_sha256": "94a692b30a6f8f29db780dba8a8136059d5616ea92d28d248f4815e2c0d2a15f",
+    "native_time_includes_only_69_actual_ffi_calls_and_python_loop_checks": true,
+    "records": [
+      {
+        "backend": "direct",
+        "cpu_ns": 927228897,
+        "implementation": "original",
+        "rep": 0,
+        "wall_ns": 958516886
+      },
+      {
+        "backend": "selfhost",
+        "cpu_ns": 847980731,
+        "implementation": "original",
+        "rep": 0,
+        "wall_ns": 870322480
+      },
+      {
+        "backend": "direct",
+        "cpu_ns": 344216984,
+        "implementation": "batched",
+        "rep": 0,
+        "wall_ns": 349390313
+      },
+      {
+        "backend": "selfhost",
+        "cpu_ns": 321593184,
+        "implementation": "batched",
+        "rep": 0,
+        "wall_ns": 335540551
+      },
+      {
+        "backend": "release",
+        "cpu_ns": 2875009,
+        "implementation": "rust_sha2_0.10.9",
+        "rep": 0,
+        "wall_ns": 2874945
+      },
+      {
+        "backend": "selfhost",
+        "cpu_ns": 333163236,
+        "implementation": "batched",
+        "rep": 1,
+        "wall_ns": 338462213
+      },
+      {
+        "backend": "direct",
+        "cpu_ns": 390960115,
+        "implementation": "batched",
+        "rep": 1,
+        "wall_ns": 390950158
+      },
+      {
+        "backend": "selfhost",
+        "cpu_ns": 872208652,
+        "implementation": "original",
+        "rep": 1,
+        "wall_ns": 872285187
+      },
+      {
+        "backend": "direct",
+        "cpu_ns": 970582191,
+        "implementation": "original",
+        "rep": 1,
+        "wall_ns": 972851188
+      },
+      {
+        "backend": "release",
+        "cpu_ns": 2107092,
+        "implementation": "rust_sha2_0.10.9",
+        "rep": 1,
+        "wall_ns": 2095936
+      },
+      {
+        "backend": "direct",
+        "cpu_ns": 941637899,
+        "implementation": "original",
+        "rep": 2,
+        "wall_ns": 941700510
+      },
+      {
+        "backend": "selfhost",
+        "cpu_ns": 886735286,
+        "implementation": "original",
+        "rep": 2,
+        "wall_ns": 886768558
+      },
+      {
+        "backend": "direct",
+        "cpu_ns": 438619040,
+        "implementation": "batched",
+        "rep": 2,
+        "wall_ns": 438658002
+      },
+      {
+        "backend": "selfhost",
+        "cpu_ns": 358514721,
+        "implementation": "batched",
+        "rep": 2,
+        "wall_ns": 358534091
+      },
+      {
+        "backend": "release",
+        "cpu_ns": 2379722,
+        "implementation": "rust_sha2_0.10.9",
+        "rep": 2,
+        "wall_ns": 2368727
+      },
+      {
+        "backend": "selfhost",
+        "cpu_ns": 353443616,
+        "implementation": "batched",
+        "rep": 3,
+        "wall_ns": 353467802
+      },
+      {
+        "backend": "direct",
+        "cpu_ns": 440031771,
+        "implementation": "batched",
+        "rep": 3,
+        "wall_ns": 440057072
+      },
+      {
+        "backend": "selfhost",
+        "cpu_ns": 880268180,
+        "implementation": "original",
+        "rep": 3,
+        "wall_ns": 880360086
+      },
+      {
+        "backend": "direct",
+        "cpu_ns": 942176888,
+        "implementation": "original",
+        "rep": 3,
+        "wall_ns": 942201466
+      },
+      {
+        "backend": "release",
+        "cpu_ns": 2229741,
+        "implementation": "rust_sha2_0.10.9",
+        "rep": 3,
+        "wall_ns": 2218704
+      },
+      {
+        "backend": "direct",
+        "cpu_ns": 957702762,
+        "implementation": "original",
+        "rep": 4,
+        "wall_ns": 957737786
+      },
+      {
+        "backend": "selfhost",
+        "cpu_ns": 902588150,
+        "implementation": "original",
+        "rep": 4,
+        "wall_ns": 902607698
+      },
+      {
+        "backend": "direct",
+        "cpu_ns": 436409084,
+        "implementation": "batched",
+        "rep": 4,
+        "wall_ns": 436433505
+      },
+      {
+        "backend": "selfhost",
+        "cpu_ns": 352465194,
+        "implementation": "batched",
+        "rep": 4,
+        "wall_ns": 352451450
+      },
+      {
+        "backend": "release",
+        "cpu_ns": 2175851,
+        "implementation": "rust_sha2_0.10.9",
+        "rep": 4,
+        "wall_ns": 2164403
+      }
+    ],
+    "rust_release_time_actual_update_finalize": true,
+    "same_complete_final_scratch_sha256": "afd7b6fee057be8fd8cfe515d975708792eb8bef4f1921858232b82d4cd9dc62",
+    "single_same_cpu_affinity": true,
+    "summary": {
+      "batched/direct": {
+        "cpu_ns": {
+          "max": 440031771,
+          "min": 344216984,
+          "p50": 436409084,
+          "p95": 440031771
+        },
+        "wall_ns": {
+          "max": 440057072,
+          "min": 349390313,
+          "p50": 436433505,
+          "p95": 440057072
+        }
+      },
+      "batched/selfhost": {
+        "cpu_ns": {
+          "max": 358514721,
+          "min": 321593184,
+          "p50": 352465194,
+          "p95": 358514721
+        },
+        "wall_ns": {
+          "max": 358534091,
+          "min": 335540551,
+          "p50": 352451450,
+          "p95": 358534091
+        }
+      },
+      "original/direct": {
+        "cpu_ns": {
+          "max": 970582191,
+          "min": 927228897,
+          "p50": 942176888,
+          "p95": 970582191
+        },
+        "wall_ns": {
+          "max": 972851188,
+          "min": 941700510,
+          "p50": 957737786,
+          "p95": 972851188
+        }
+      },
+      "original/selfhost": {
+        "cpu_ns": {
+          "max": 902588150,
+          "min": 847980731,
+          "p50": 880268180,
+          "p95": 902588150
+        },
+        "wall_ns": {
+          "max": 902607698,
+          "min": 870322480,
+          "p50": 880360086,
+          "p95": 902607698
+        }
+      },
+      "rust_sha2_0.10.9/release": {
+        "cpu_ns": {
+          "max": 2875009,
+          "min": 2107092,
+          "p50": 2229741,
+          "p95": 2875009
+        },
+        "wall_ns": {
+          "max": 2874945,
+          "min": 2095936,
+          "p50": 2218704,
+          "p95": 2874945
+        }
+      }
+    },
+    "update_bytes": 65536,
+    "updates": 67
+  },
+  "production_activation": false,
+  "schema": "trnm.sha256.batched-update.public-differential.v1"
+}

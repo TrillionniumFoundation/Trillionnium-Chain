@@ -1,0 +1,34 @@
+{
+  "actual_cargo_release_opt_level": 3,
+  "executable": {
+    "bytes": 4371992,
+    "sha256": "60c9af9dadfd76d9aa9bde2c00e9250464c81e71f8d670e754cd95a48aa6861a"
+  },
+  "host_build_dependency_opt_level": 0,
+  "locked_cargo": {
+    "bytes": 42774,
+    "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
+  },
+  "reference_source": {
+    "bytes": 1392,
+    "sha256": "c4e3edcaf9c9642cdb95ebc23352b5592858dca0f98fece11ed7a6f83f08d3c4"
+  },
+  "rlib": {
+    "bytes": 706956,
+    "sha256": "e5772ccb37637797d12cc9278c8cfac16534dad7d3e8dc65b2a8fa9cc5a3d4fe"
+  },
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "selection": "actual locked Cargo target release SHA2 artifact",
+  "sha2": {
+    "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+    "dependencies": [
+      "cfg-if",
+      "cpufeatures 0.2.17",
+      "digest 0.10.7",
+      "sha2-asm"
+    ],
+    "name": "sha2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "version": "0.10.9"
+  }
+}

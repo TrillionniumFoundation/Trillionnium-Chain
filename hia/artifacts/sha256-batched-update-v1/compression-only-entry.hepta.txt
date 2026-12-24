@@ -1,0 +1,37 @@
+hia-asm.v1 hepta.hia.program.v8 sha256_compression_cost_only
+fn f0(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,work:mutbuf)
+  n:usize = buffer.len(input)
+  wn:usize = buffer.len(work)
+  required:usize = const() {"value":1208}
+  good_work:bool = compare.ge(wn,required)
+  mask:usize = const() {"value":63}
+  residue:usize = bit.and(n,mask)
+  zero:usize = const() {"value":0}
+  whole_blocks:bool = compare.eq(residue,zero)
+  valid:bool = bool.and(good_work,whole_blocks)
+  branch valid dispatch(input,work,n,zero) bad()
+block bad()
+  bad_code:u32 = const() {"value":100}
+  ret(bad_code)
+block dispatch(di:readbuf,dw:mutbuf,dn:usize,dzero:usize)
+  init_only:bool = compare.eq(dn,dzero)
+  branch init_only init(dw) loop(di,dw,dn,dzero)
+block init(iw:mutbuf)
+  initialized:u64 = call(iw) {"function":"tr_sha_init"}
+  init_result:u32 = int.cast(initialized) {"mode":"wrap"}
+  ret(init_result)
+block loop(li:readbuf,lw:mutbuf,ln:usize,pos:usize)
+  more:bool = compare.lt(pos,ln)
+  branch more compress(li,lw,ln,pos) done()
+block compress(ci:readbuf,cw:mutbuf,cn:usize,cp:usize)
+  start:usize = const() {"value":1104}
+  block_len:usize = const() {"value":64}
+  _ = buffer.copy_range(cw,ci,start,cp,block_len)
+  compressed:u64 = call(cw) {"function":"tr_sha_compress"}
+  next:usize = int.add.wrap(cp,block_len)
+  jump loop(ci,cw,cn,next)
+block done()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
