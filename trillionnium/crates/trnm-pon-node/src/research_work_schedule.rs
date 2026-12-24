@@ -213,6 +213,13 @@ struct Point {
     target: Hash,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct AcceptedAppendProjection {
+    anchor: Option<Anchor>,
+    point: Point,
+    work: Work,
+}
+
 /// Private construction prevents skipping this component's schedule checks.
 /// It does not turn caller-provided arithmetic history into authenticated data.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -888,15 +895,34 @@ impl IncrementalWorkSchedule {
                     })
             }
         };
-        // Keep original final cancellation authority even if the optional
+        let original_projection = AcceptedAppendProjection {
+            anchor: next_anchor,
+            point,
+            work: next_work,
+        };
+        let next_projection: Result<AcceptedAppendProjection> = match precheck {
+            HistoryPrecheckProfile::Rust => Ok(original_projection),
+            #[cfg(feature = "hia-research-schedule-precheck-native")]
+            HistoryPrecheckProfile::HiaSelfhostChecked => native_anchor_append_projection(
+                &self.profile,
+                self.anchor,
+                parent,
+                header,
+                &checked,
+                original_projection,
+            ),
+        };
+        // Keep original final cancellation authority even if either optional
         // process failed. No original or selected field has changed yet.
+        // Preserve the existing selected-window error before the new projection.
         progress()?;
         let next_maximum = next_maximum?;
+        let publication = next_projection?;
 
-        self.points.push(point);
+        self.points.push(publication.point);
         self.seen.insert(checked.block);
-        self.cumulative_work = next_work;
-        self.anchor = next_anchor;
+        self.cumulative_work = publication.work;
+        self.anchor = publication.anchor;
         self.max_ancestor_time = next_maximum;
         Ok(checked)
     }
@@ -1097,6 +1123,107 @@ fn native_target_and_anchor(
     )?;
     Ok((target, anchor))
 }
+
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+fn native_append_anchor_fields(raw: &mut [u8], offset: usize, anchor: Option<Anchor>) {
+    if let Some(anchor) = anchor {
+        put_native_hash(raw, offset, anchor.key.profile);
+        put_native_hash(raw, offset + 32, anchor.key.block);
+        put_native_word(raw, offset + 64, anchor.height);
+        put_native_hash(raw, offset + 72, anchor.target);
+        put_native_word(raw, offset + 104, anchor.parent_time);
+    }
+}
+
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+fn native_anchor_append_projection(
+    profile: &Profile,
+    old_anchor: Option<Anchor>,
+    parent: &Point,
+    header: &Header,
+    checked: &FullWorkCheck,
+    original: AcceptedAppendProjection,
+) -> Result<AcceptedAppendProjection> {
+    let (policy, activation) = match profile.inputs.policy {
+        Policy::FixedTarget => (0, 0),
+        Policy::AnchoredAsert {
+            activation_height, ..
+        } => (1, activation_height),
+    };
+    let wire = match checked.wire {
+        NativeWire::Pnh1 => 1,
+        NativeWire::Pgh2 => 2,
+    };
+    let receipt = &checked.historical;
+    let mut frame = [0; 496];
+    frame[..8].copy_from_slice(b"NWSA0001");
+    put_native_word(&mut frame, 8, policy);
+    put_native_word(&mut frame, 16, activation);
+    put_native_word(&mut frame, 24, u64::from(old_anchor.is_some()));
+    put_native_word(&mut frame, 32, wire);
+    put_native_hash(&mut frame, 40, profile.id);
+    put_native_hash(&mut frame, 72, receipt.profile);
+    put_native_hash(&mut frame, 104, checked.block);
+    put_native_word(&mut frame, 136, header.height);
+    put_native_word(&mut frame, 144, header.timestamp);
+    put_native_hash(&mut frame, 152, header.target);
+    put_native_hash(&mut frame, 184, receipt.required_target);
+    put_native_word(&mut frame, 216, parent.timestamp);
+    native_append_anchor_fields(&mut frame, 224, old_anchor);
+    frame[336..400].copy_from_slice(&receipt.cumulative_work.bytes());
+    frame[400..464].copy_from_slice(&receipt.block_work.bytes());
+    put_native_hash(&mut frame, 464, receipt.statement);
+    let observed = schedule_composed_native::anchor_append(&frame)?;
+    let mut expected = [0; schedule_composed_native::ANCHOR_BYTES];
+    put_native_word(&mut expected, 0, u64::from(original.anchor.is_some()));
+    native_append_anchor_fields(&mut expected, 8, original.anchor);
+    put_native_hash(&mut expected, 120, original.point.block);
+    put_native_word(&mut expected, 152, original.point.height);
+    put_native_word(&mut expected, 160, original.point.timestamp);
+    put_native_hash(&mut expected, 168, original.point.target);
+    expected[200..264].copy_from_slice(&original.work.bytes());
+    put_native_word(&mut expected, 264, wire);
+    put_native_hash(&mut expected, 272, receipt.profile);
+    expected[304..368].copy_from_slice(&receipt.block_work.bytes());
+    put_native_hash(&mut expected, 368, receipt.statement);
+    ensure(
+        observed == expected,
+        "SCHEDULE_HIA_COMPOSED_APPEND_MISMATCH",
+    )?;
+    let anchor = match native_word(&observed, 0) {
+        0 => None,
+        1 => Some(Anchor {
+            key: AnchorKey {
+                profile: native_hash(&observed, 8),
+                block: native_hash(&observed, 40),
+            },
+            height: native_word(&observed, 72),
+            target: native_hash(&observed, 80),
+            parent_time: native_word(&observed, 112),
+        }),
+        _ => return Err(Error::from("SCHEDULE_HIA_COMPOSED_APPEND_MISMATCH")),
+    };
+    let publication = AcceptedAppendProjection {
+        anchor,
+        point: Point {
+            block: native_hash(&observed, 120),
+            height: native_word(&observed, 152),
+            timestamp: native_word(&observed, 160),
+            target: native_hash(&observed, 168),
+        },
+        work: Work::from_bytes(
+            observed[200..264]
+                .try_into()
+                .expect("bounded private checked work"),
+        ),
+    };
+    ensure(
+        publication == original,
+        "SCHEDULE_HIA_COMPOSED_APPEND_MISMATCH",
+    )?;
+    Ok(publication)
+}
+
 #[cfg(feature = "hia-research-schedule-precheck-native")]
 fn native_window_projection(
     prior: &[Point],

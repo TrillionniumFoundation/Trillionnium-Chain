@@ -1,0 +1,380 @@
+{
+  "actual_original_default_unit_elf": {
+    "bytes": 668777192,
+    "sha256": "6a0901224868ab81594c1e032dac5b589149e2ccc3b1e8f19edc6fa07a41ad4e"
+  },
+  "actual_v3_installed_receipt": {
+    "bytes": 1438811,
+    "sha256": "bd43588e8f498f3cfb39ca2342b899954bab7ada8642ad4a9b14f7b7f5840d52"
+  },
+  "expanded_source_admission": {
+    "bytes": 3322,
+    "sha256": "80ebe107d4821cd3a5ad979f25fd8eeb7b8fc0b0c15ece74567c4405721b0fd6"
+  },
+  "expanded_source_map": {
+    "bytes": 642602,
+    "sha256": "225004a3002c3b75314775b8946d148e247b2cd35bbec10332b46eeec87d6b38"
+  },
+  "failure_outcomes": [
+    {
+      "diagnosis_scope": "same reproducible unchanged CPU budget refusal, exact active state unchanged; unauthenticated arithmetic stage counters zero, no precise stage attribution",
+      "focused_cpu_settlement": {
+        "active_state_unchanged_on_refusal": true,
+        "authenticated_backend": false,
+        "balance_identity_verified": true,
+        "credited_refill_ns": 681222695,
+        "dispatch_elapsed_ns": 2802607985,
+        "live_owners_at_settlement": 0,
+        "original_burst_ns": 2000000000,
+        "original_dispatch_result": {
+          "Ok": "ok"
+        },
+        "original_native_result": {
+          "Err": "PUBLIC_MUTATION_CPU_BUDGET"
+        },
+        "original_refill_ns_per_second": 250000000,
+        "paid_cpu_debit_ns": 2796568552,
+        "refusal_readback_error": null,
+        "remaining_stored_credit_ns": -115345857,
+        "settled_full_cpu_ns": 2796568552
+      },
+      "isolated_exact_original_elf_reproduction": {
+        "actual_error": "PUBLIC_MUTATION_CPU_BUDGET",
+        "actual_summary": "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1578 filtered out; finished in 16.13s",
+        "returncode": 101,
+        "stderr": {
+          "bytes": 485,
+          "sha256": "be51b8c6cccbc6b1fc64b509943ff079995c17b0e54daaa46aaa0e43bce0e321"
+        },
+        "stdout": {
+          "bytes": 34404,
+          "sha256": "208d92cc1e1cdc96207b1fca458022fe6e5771b72417f031637c20e5e0e570b4"
+        }
+      },
+      "original_actual_error": "PUBLIC_MUTATION_CPU_BUDGET",
+      "original_cpu_settlement": {
+        "active_state_unchanged_on_refusal": true,
+        "authenticated_backend": false,
+        "balance_identity_verified": true,
+        "credited_refill_ns": 670969297,
+        "dispatch_elapsed_ns": 2962742294,
+        "live_owners_at_settlement": 0,
+        "original_burst_ns": 2000000000,
+        "original_dispatch_result": {
+          "Ok": "ok"
+        },
+        "original_native_result": {
+          "Err": "PUBLIC_MUTATION_CPU_BUDGET"
+        },
+        "original_refill_ns_per_second": 250000000,
+        "paid_cpu_debit_ns": 2724617041,
+        "refusal_readback_error": null,
+        "remaining_stored_credit_ns": -53647744,
+        "settled_full_cpu_ns": 2724617041
+      },
+      "original_failure_retained": true,
+      "original_raw_failure_extract": {
+        "bytes": 34544,
+        "sha256": "d74a42c32022d0b116dc776428f07bb5497d94672395f4ae6b6d3762661a12ec"
+      },
+      "test": "store::detached_admission::tests::admitted_custom_genesis_over_eight_mib_keeps_original_held_schedule_and_cpu_owner"
+    },
+    {
+      "diagnosis_scope": "isolated passes all seven pages; original fails diagnostic epoch getter before sixth page result printed, no native result inferred",
+      "focused_completed_pages": [
+        {
+          "cpu_flow_balance_verified": true,
+          "elapsed_ns": 758461886,
+          "request_index": 0,
+          "result_success": true
+        },
+        {
+          "cpu_flow_balance_verified": true,
+          "elapsed_ns": 362660103,
+          "request_index": 1,
+          "result_success": true
+        },
+        {
+          "cpu_flow_balance_verified": true,
+          "elapsed_ns": 460881001,
+          "request_index": 2,
+          "result_success": true
+        },
+        {
+          "cpu_flow_balance_verified": true,
+          "elapsed_ns": 516820226,
+          "request_index": 3,
+          "result_success": true
+        },
+        {
+          "cpu_flow_balance_verified": true,
+          "elapsed_ns": 491064147,
+          "request_index": 4,
+          "result_success": true
+        },
+        {
+          "cpu_flow_balance_verified": true,
+          "elapsed_ns": 401894109,
+          "request_index": 5,
+          "result_success": true
+        },
+        {
+          "cpu_flow_balance_verified": true,
+          "elapsed_ns": 2919109828,
+          "request_index": 6,
+          "result_success": true
+        }
+      ],
+      "isolated_exact_original_elf_reproduction": {
+        "actual_error": null,
+        "actual_summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1578 filtered out; finished in 9.08s",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 5704,
+          "sha256": "6d971e1ab394cdb20bc06947ff4766278250da64e1ba6f2a1f5ae195292d6624"
+        }
+      },
+      "original_actual_error": "OWNER_PUBLIC_SERVICE_UNCLEAN_EPOCH",
+      "original_completed_page_observations": [
+        {
+          "cpu_flow_balance_verified": true,
+          "elapsed_ns": 875337394,
+          "request_index": 0,
+          "result_success": true
+        },
+        {
+          "cpu_flow_balance_verified": true,
+          "elapsed_ns": 491718633,
+          "request_index": 1,
+          "result_success": true
+        },
+        {
+          "cpu_flow_balance_verified": true,
+          "elapsed_ns": 433078470,
+          "request_index": 2,
+          "result_success": true
+        },
+        {
+          "cpu_flow_balance_verified": true,
+          "elapsed_ns": 494109723,
+          "request_index": 3,
+          "result_success": true
+        },
+        {
+          "cpu_flow_balance_verified": true,
+          "elapsed_ns": 528619286,
+          "request_index": 4,
+          "result_success": true
+        }
+      ],
+      "original_failure_retained": true,
+      "original_raw_failure_extract": {
+        "bytes": 4455,
+        "sha256": "09b31f516bebf76764f8ab08e0a192bf3c0ae8c3dee08dfea317b4ad3d753520"
+      },
+      "test": "store::native_authenticated_tests::native_inactive_page_parents_use_checked_material_without_early_activation"
+    },
+    {
+      "diagnosis_scope": "same reproducible connection reset, actual nested witness exchange original 250ms cap exhausted before CAS/local commit; no cap changed",
+      "focused_actual_witness_phase_refusals": [
+        {
+          "cas_committed": false,
+          "effective_remaining_ns": 9999977994,
+          "error_code": "PQ_WITNESS_DEADLINE",
+          "id": 3,
+          "kind": "tcp_request",
+          "last_phase": "tcp_read_request",
+          "local_committed": false,
+          "original_remaining_ns": 9999977994,
+          "thread_cpu_ns": 58055745,
+          "transport_entered": false,
+          "wall_ns": 357733220
+        },
+        {
+          "cas_committed": false,
+          "effective_remaining_ns": 9893364529,
+          "error_code": "PQ_WITNESS_DEADLINE",
+          "id": 6,
+          "kind": "mutation_commit",
+          "last_phase": "advance_cas",
+          "local_committed": false,
+          "original_remaining_ns": 9893364529,
+          "thread_cpu_ns": 24830050,
+          "transport_entered": false,
+          "wall_ns": 251027190
+        },
+        {
+          "cas_committed": false,
+          "effective_remaining_ns": null,
+          "error_code": "PQ_WITNESS_DEADLINE",
+          "id": 7,
+          "kind": "client_advance",
+          "last_phase": "client_entry",
+          "local_committed": false,
+          "original_remaining_ns": null,
+          "thread_cpu_ns": 23990396,
+          "transport_entered": false,
+          "wall_ns": 250186813
+        },
+        {
+          "cas_committed": false,
+          "effective_remaining_ns": 249999523,
+          "error_code": "PQ_WITNESS_DEADLINE",
+          "id": 8,
+          "kind": "client_cas",
+          "last_phase": "transport",
+          "local_committed": false,
+          "original_remaining_ns": 9892514050,
+          "thread_cpu_ns": 23972495,
+          "transport_entered": true,
+          "wall_ns": 250168876
+        }
+      ],
+      "isolated_exact_original_elf_reproduction": {
+        "actual_error": "IO Connection reset by peer (os error 104)",
+        "actual_summary": "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1578 filtered out; finished in 3.08s",
+        "returncode": 101,
+        "stderr": {
+          "bytes": 27826,
+          "sha256": "5d3e503299d79ff078606991768123d84de79bd4931d491cab9ef89297439ff8"
+        },
+        "stdout": {
+          "bytes": 391,
+          "sha256": "ee70c154ec90dc7567bf1f3af755ccfac45a8cb153545adeca99f525bd5c6b6b"
+        }
+      },
+      "original_actual_error": "IO Connection reset by peer (os error 104)",
+      "original_failure_retained": true,
+      "original_raw_failure_extract": {
+        "bytes": 834,
+        "sha256": "a240fac6d6d112ca4b66624cf9d54b0abae0a1071dee21decaee98dd80d5e08a"
+      },
+      "test": "store::pq_rollback_witness::combined_tests::guarded_npq6_valid_submit_exact_replay_and_independent_process_restart"
+    },
+    {
+      "diagnosis_scope": "original failed healthy follow-up deadline; focused reached later LateCas typed code mismatch before its diagnostic print; original remains failed and cause of changed final result unknown",
+      "isolated_exact_original_elf_reproduction": {
+        "actual_error": "typed error code None versus expected Some(PqNetworkDeadline) at LateCas",
+        "actual_summary": "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1578 filtered out; finished in 23.94s",
+        "returncode": 101,
+        "stderr": {
+          "bytes": 144525,
+          "sha256": "d3a7a44e6019d1a4793840c37a26090e93a4870ee354e45e3e6bb6465ca014d3"
+        },
+        "stdout": {
+          "bytes": 462,
+          "sha256": "575a01ea8fb58564e304e6bd1c1b42cc7fb28fbd7e4efd3a326cd6bb566e7f06"
+        }
+      },
+      "original_actual_error": "PQ_WITNESS_DEADLINE",
+      "original_failure_retained": true,
+      "original_raw_failure_extract": {
+        "bytes": 12079,
+        "sha256": "c0eb540983a835a464f4575bdf4cf2d88a8b49f1b33acb8fb14e725f88738fb2"
+      },
+      "test": "store::pq_rollback_witness::combined_tests::mutation_stage_regression::real_current_resource_cas_stages_preserve_order_deadlines_and_failure_latching"
+    }
+  ],
+  "focused_actual_unit_elf_identity_unchanged": true,
+  "focused_exact_original_elf_reproduction_receipt": {
+    "bytes": 3871,
+    "sha256": "b90b6fc7b8fa983b608ef22247d4c1a4e45008d6c812d9d58e853d2fce78fa0e"
+  },
+  "original_default_artifact_count": 136,
+  "original_default_integration_elf_count": 105,
+  "original_default_prior_actual_gates": [
+    {
+      "label": "strict-clippy",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 209,
+        "sha256": "b7c9d59ea13f536f9de6a7de1724ab6b2b01a8c80fb25eb92915981bd13bb5cd"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "complete-test-artifact-build",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 1872,
+        "sha256": "542d1b97b73270c03b50c4539d93ab625e5ebf9b3a456554ca0993648b808ee1"
+      },
+      "stdout": {
+        "bytes": 256327,
+        "sha256": "9091a5092b214ae89097db9ade52c390d6300fe492f5b3bd798b93f601e4b6b1"
+      }
+    },
+    {
+      "label": "original-ingress-roster",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 218,
+        "sha256": "00adc95294e4ac478fc33c12b119cfb31f603bf57ca23b6681cb9c6c809dc8fd"
+      },
+      "stdout": {
+        "bytes": 6046,
+        "sha256": "208f9435731b8d8d8c11a84f02affc1c11aaebdf2e321fc992d5750f0142b3ab"
+      }
+    },
+    {
+      "label": "original-init-unit-roster",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 218,
+        "sha256": "b36e6d154bac278ba598d8859f3364f4e9bec0f8783db6bfa312bc3dc0d7a28e"
+      },
+      "stdout": {
+        "bytes": 652,
+        "sha256": "d93ab4361589c70288a78d5ca9e13a90b8229d69c3517c94d6092bf77683a060"
+      }
+    },
+    {
+      "label": "original-init-process-cuts",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 216,
+        "sha256": "901e10a06344c82711f0d2316980eaf628da7687aea55b65b0aef720b2c6ade8"
+      },
+      "stdout": {
+        "bytes": 189,
+        "sha256": "eb49a34217ba3863cac3ea2a1cc036aabe8fc83566b91f96a95d65112525d789"
+      }
+    }
+  ],
+  "original_default_unit_names_sha256": "d42f66b3bc703efd41cc45a19e932ff136c042804f500c4f52bbdd70b8de4e0a",
+  "original_default_unit_stderr_prefix": {
+    "bytes": 423,
+    "sha256": "523f8b7c2429ee0bf110119f5c2b4e2e8bce7fb3d23414db1d258bf25ece5145"
+  },
+  "original_default_unit_terminal_stdout_prefix": {
+    "bytes": 246267,
+    "sha256": "2144e58c7fbc511088f5281a9c52b647de2783e134d12c7a874627c101a20cb9"
+  },
+  "original_unit_actual_result": {
+    "failed": 4,
+    "ignored": 43,
+    "passed": 1532,
+    "seconds": 5775.51
+  },
+  "original_unit_count": 1579,
+  "original_unit_ignored_count": 43,
+  "production_activation": false,
+  "schema": "trnm.node.v3.original-default-runtime-actual-failures-and-focused-reproduction.v1",
+  "scope_limits": [
+    "original default unit result terminal only; full no-fail-fast integration and selected full profile remained active at this observation",
+    "no original deadline/budget/acceptance/guard modified; no alternate execution emitted",
+    "one isolated pass does not erase original failure; three focused failures retained, one different final assertion",
+    "source-bound V3 historical evidence, not later V5/V6/current root qualification",
+    "no production or whole Node qualification"
+  ],
+  "source_parent": "0d688de9eac96a1a43cc4fa487612199d4ce5d45",
+  "source_parent_tree": "2166c0caddd901d579d204031c1d0f50818bf45d",
+  "whole_node_qualified": false
+}

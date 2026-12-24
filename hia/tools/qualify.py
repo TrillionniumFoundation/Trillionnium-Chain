@@ -172,6 +172,8 @@ def sources():
     paths += [ROOT / "scripts/ci/fetch_original_rust_component_inputs.sh",
               ROOT / "scripts/ci/test_hia_workflow_bootstrap.py",
               ROOT / "scripts/ci/test_node_authenticated_ingress_ci.py",
+              ROOT / "scripts/ci/test_node_authenticated_ingress_ready_ci.py",
+              ROOT / "scripts/ci/native_all_features_profiles.sh",
               ROOT / "scripts/ci/prepare_node_authenticated_ingress.sh",
               ROOT / "scripts/ci/prepare_pq_provider.sh",
               ROOT / "hia/platform/node_authenticated_ingress/INTEGRATION.md",

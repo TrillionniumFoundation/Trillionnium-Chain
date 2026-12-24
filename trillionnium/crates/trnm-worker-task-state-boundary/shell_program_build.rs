@@ -4,7 +4,7 @@ use std::{
     path::{Path, PathBuf},
 };
 mod binding {
-    include!("native/current_profiles_v3/shell_program_binding.rs");
+    include!("native/current_profiles_v4/shell_program_binding.rs");
 }
 
 pub(super) fn configure() {
@@ -33,7 +33,7 @@ pub(super) fn configure() {
         println!("cargo::rerun-if-changed={}", path.display());
         super::bind_bytes(&super::acquire(&path, *length), *length, digest, name);
     }
-    let manifest = Path::new("native/current_profiles_v3/shell_program_manifest.json");
+    let manifest = Path::new("native/current_profiles_v4/shell_program_manifest.json");
     println!("cargo::rerun-if-changed={}", manifest.display());
     super::bind_bytes(
         &super::acquire(manifest, binding::MANIFEST_BYTES),
@@ -41,7 +41,7 @@ pub(super) fn configure() {
         binding::MANIFEST_SHA256,
         "shell program manifest",
     );
-    let image = Path::new("native/current_profiles_v3/shell_program_archive.hex");
+    let image = Path::new("native/current_profiles_v4/shell_program_archive.hex");
     println!("cargo::rerun-if-changed={}", image.display());
     let raw = super::acquire(image, binding::ARCHIVE_HEX_BYTES);
     let compact: String = std::str::from_utf8(&raw)

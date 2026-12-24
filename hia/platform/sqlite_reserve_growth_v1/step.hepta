@@ -1,0 +1,175 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_sqlite_reserve_growth_plan
+fn f0(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,work:mutbuf)
+  n:usize = buffer.len(input)
+  required:usize = const() {"value":64}
+  exact:bool = compare.eq(n,required)
+  branch exact capacity(input,output) malformed()
+block capacity(i:readbuf,o:mutbuf)
+  cap:usize = buffer.len(o)
+  required_out:usize = const() {"value":56}
+  fits:bool = compare.ge(cap,required_out)
+  branch fits fields(i,o) short()
+block fields(raw:readbuf,out:mutbuf)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p24:usize = const() {"value":24}
+  p32:usize = const() {"value":32}
+  p40:usize = const() {"value":40}
+  p48:usize = const() {"value":48}
+  p56:usize = const() {"value":56}
+  policy:u64 = call(raw,p0) {"function":"rg_read"}
+  failed:u64 = call(raw,p8) {"function":"rg_read"}
+  events:u64 = call(raw,p16) {"function":"rg_read"}
+  operations:u64 = call(raw,p24) {"function":"rg_read"}
+  denied:u64 = call(raw,p32) {"function":"rg_read"}
+  endpoint:u64 = call(raw,p40) {"function":"rg_read"}
+  slot:u64 = call(raw,p48) {"function":"rg_read"}
+  water:u64 = call(raw,p56) {"function":"rg_read"}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  zero:u64 = const() {"value":0}
+  p_ok:bool = compare.le(policy,one)
+  f_ok:bool = compare.le(failed,one)
+  s_ok:bool = compare.le(slot,two)
+  some:bool = compare.eq(slot,one)
+  empty_water:bool = compare.eq(water,zero)
+  w_ok:bool = bool.or(some,empty_water)
+  a:bool = bool.and(p_ok,f_ok)
+  b:bool = bool.and(s_ok,w_ok)
+  valid:bool = bool.and(a,b)
+  branch valid admission(out,policy,failed,events,operations,denied,endpoint,slot,water) malformed()
+block admission(ao:mutbuf,ap:u64,af:u64,ae:u64,aa:u64,ad:u64,ax:u64,aslot:u64,aw:u64)
+  incremented:u64 = call(aa) {"function":"rg_inc_sat"}
+  zero_a:u64 = const() {"value":0}
+  old:bool = compare.ne(af,zero_a)
+  ioerr:u64 = const() {"value":10}
+  branch old emit(ao,incremented,ad,zero_a,aw,zero_a,zero_a,ioerr) margin(ao,ap,ae,incremented,ad,ax,aslot,aw)
+block margin(mo:mutbuf,mp:u64,me:u64,ma:u64,md:u64,mx:u64,ms:u64,mw:u64)
+  ceiling:u64 = const() {"value":1016}
+  bad:bool = compare.gt(me,ceiling)
+  reason:u64 = const() {"value":1}
+  branch bad failure(mo,ma,md,reason,mw) extent(mo,mp,ma,md,mx,ms,mw)
+block extent(eo:mutbuf,ep:u64,ea:u64,ed:u64,ex:u64,es:u64,ew:u64)
+  limit:u64 = const() {"value":16777216}
+  legal:bool = compare.le(ex,limit)
+  reason_e:u64 = const() {"value":2}
+  branch legal slot_check(eo,ep,ea,ed,ex,es,ew) failure(eo,ea,ed,reason_e,ew)
+block failure(fo:mutbuf,fa:u64,fd:u64,fr:u64,fw:u64)
+  denied_new:u64 = call(fd) {"function":"rg_inc_sat"}
+  zero_f:u64 = const() {"value":0}
+  full:u64 = const() {"value":13}
+  jump emit(fo,fa,denied_new,fr,fw,zero_f,zero_f,full)
+block slot_check(so:mutbuf,sp:u64,sa:u64,sd:u64,sx:u64,ss:u64,sw:u64)
+  zero_s:u64 = const() {"value":0}
+  missing:bool = compare.eq(ss,zero_s)
+  action_missing:u64 = const() {"value":3}
+  status_missing:u64 = const() {"value":10}
+  branch missing emit(so,sa,sd,action_missing,sw,zero_s,zero_s,status_missing) index_check(so,sp,sa,sd,sx,ss,sw)
+block index_check(io:mutbuf,ip:u64,ia:u64,id:u64,ix:u64,is:u64,iw:u64)
+  invalid_tag:u64 = const() {"value":2}
+  invalid:bool = compare.eq(is,invalid_tag)
+  action_panic:u64 = const() {"value":4}
+  zero_i:u64 = const() {"value":0}
+  branch invalid emit(io,ia,id,action_panic,iw,zero_i,zero_i,zero_i) growth(io,ip,ia,id,ix,iw)
+block growth(go:mutbuf,gp:u64,ga:u64,gd:u64,gx:u64,gw:u64)
+  mask:u64 = const() {"value":18446744073709486080}
+  before_q:u64 = const() {"value":65535}
+  q_sum:u64 = int.add.wrap(gx,before_q)
+  q_round:u64 = bit.and(q_sum,mask)
+  zero_g:u64 = const() {"value":0}
+  v2:bool = compare.ne(gp,zero_g)
+  reserve:u64 = select(v2,q_round,gx)
+  more:bool = compare.gt(reserve,gw)
+  high:u64 = select(more,reserve,gw)
+  event:bool = compare.gt(gx,gw)
+  event_v1:u64 = const() {"value":1}
+  event_v2:u64 = const() {"value":3}
+  tagged:u64 = select(v2,event_v2,event_v1)
+  flags:u64 = select(event,tagged,zero_g)
+  request_needed:bool = bool.and(event,v2)
+  request:u64 = select(request_needed,gx,zero_g)
+  action_g:u64 = const() {"value":5}
+  jump emit(go,ga,gd,action_g,high,flags,request,zero_g)
+block emit(out_e:mutbuf,ops:u64,den:u64,action:u64,water_e:u64,event_e:u64,req:u64,status:u64)
+  o0:usize = const() {"value":0}
+  o8:usize = const() {"value":8}
+  o16:usize = const() {"value":16}
+  o24:usize = const() {"value":24}
+  o32:usize = const() {"value":32}
+  o40:usize = const() {"value":40}
+  o48:usize = const() {"value":48}
+  _a:u32 = call(out_e,o0,ops) {"function":"rg_write"}
+  _b:u32 = call(out_e,o8,den) {"function":"rg_write"}
+  _c:u32 = call(out_e,o16,action) {"function":"rg_write"}
+  _d:u32 = call(out_e,o24,water_e) {"function":"rg_write"}
+  _e:u32 = call(out_e,o32,event_e) {"function":"rg_write"}
+  _f:u32 = call(out_e,o40,req) {"function":"rg_write"}
+  _g:u32 = call(out_e,o48,status) {"function":"rg_write"}
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block malformed()
+  form:u32 = const() {"value":100}
+  ret(form)
+block short()
+  short_status:u32 = const() {"value":102}
+  ret(short_status)
+end
+
+fn rg_inc_sat(old:u64) -> (u64) effects() entry(entry)
+block entry(old:u64)
+  one:u64 = const() {"value":1}
+  max:u64 = const() {"value":18446744073709551615}
+  saturated:bool = compare.eq(old,max)
+  next:u64 = int.add.wrap(old,one)
+  result:u64 = select(saturated,max,next)
+  ret(result)
+end
+
+fn rg_read(i:readbuf,at:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  width:usize = const() {"value":8}
+  jump byte(i,at,width,zero,one)
+block byte(bi:readbuf,ba:usize,bw:usize,bv:u64,bm:u64)
+  octet:u8 = buffer.load(bi,ba)
+  value:u64 = int.cast(octet) {"mode":"wrap"}
+  part:u64 = int.mul.wrap(value,bm)
+  next:u64 = int.add.wrap(bv,part)
+  single:usize = const() {"value":1}
+  remaining:usize = int.sub.wrap(bw,single)
+  done:bool = compare.eq(bw,single)
+  branch done finish(next) again(bi,ba,remaining,next,bm)
+block again(ai:readbuf,aa:usize,aw:usize,av:u64,am:u64)
+  step:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,step)
+  multiplier:u64 = int.mul.wrap(am,base)
+  jump byte(ai,after,aw,av,multiplier)
+block finish(result:u64)
+  ret(result)
+end
+
+fn rg_write(o:mutbuf,at:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,value:u64)
+  width:usize = const() {"value":8}
+  jump byte(o,at,value,width)
+block byte(bo:mutbuf,ba:usize,bv:u64,bw:usize)
+  octet:u8 = int.cast(bv) {"mode":"wrap"}
+  _ = buffer.store(bo,ba,octet)
+  single:usize = const() {"value":1}
+  finished:bool = compare.eq(bw,single)
+  branch finished finish() again(bo,ba,bv,bw)
+block again(ao:mutbuf,aa:usize,av:u64,aw:usize)
+  one:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,one)
+  rest:u64 = int.div.checked(av,base)
+  remaining:usize = int.sub.wrap(aw,one)
+  jump byte(ao,after,rest,remaining)
+block finish()
+  success:u32 = const() {"value":0}
+  ret(success)
+end

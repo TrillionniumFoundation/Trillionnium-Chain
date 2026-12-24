@@ -903,7 +903,8 @@ class EvaluationQuorumLaneTests(unittest.TestCase):
     def test_native_v3_and_dependency_commands_cannot_disappear_or_skip(self):
         for file in ('run_pq_root_native_v3.py', 'test_run_pq_root_native_v3.py',
                      'test_pq_root_dependency_register.py', 'test_pq_root_dependency_register_current_v4.py',
-                     'pq_root_dependency_register_current_v4.py',
+                     'test_pq_root_dependency_register_current_v5.py',
+                     'pq_root_dependency_register_current_v5.py',
                      'run_pq_root_continuation_v4.py', 'test_run_pq_root_continuation_v4.py',
                      'run_pq_root_witness_v5.py', 'test_run_pq_root_witness_v5.py',
                      'test_ci_observation_process.py',
@@ -2327,7 +2328,8 @@ class CiContractTests(unittest.TestCase):
         for command in ('    python3 scripts/ci/test_pq_lifetime_budget.py\n',
                         '    python3 scripts/ci/test_pq_lifetime_current_v2.py\n',
                         '    python3 scripts/ci/test_pq_lifetime_current_v3.py\n',
-                        '    python3 scripts/ci/pq_lifetime_current_v3.py\n',
+                        '    python3 scripts/ci/test_pq_lifetime_current_v4.py\n',
+                        '    python3 scripts/ci/pq_lifetime_current_v4.py\n',
                         '    python3 scripts/ci/test_pq_authority_effect_register.py\n',
                         '    python3 scripts/ci/pq_authority_effect_register.py\n',
                         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_pq_root_recovery_policy_v1.py' -v\n"):
@@ -3419,7 +3421,7 @@ class MergedQualificationLaneTests(unittest.TestCase):
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_credit_envelope_contract.py' -v\n",
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_normalized_search_cost.py' -v\n",
         ), '    python3 scripts/ci/test_project_boundary.py\n'),
-        'pq_effect_root': ('repository-truth', '    python3 scripts/ci/pq_lifetime_current_v3.py\n', (
+        'pq_effect_root': ('repository-truth', '    python3 scripts/ci/pq_lifetime_current_v4.py\n', (
             '    python3 scripts/ci/test_pq_authority_effect_register.py\n',
             '    python3 scripts/ci/pq_authority_effect_register.py\n',
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_pq_root_recovery_policy_v1.py' -v\n",
@@ -3428,7 +3430,8 @@ class MergedQualificationLaneTests(unittest.TestCase):
             '    python3 formal/pon-nakamoto-v1/test_pq_root_journal_cleanup.py -v\n',
             '    python3 scripts/ci/test_pq_root_dependency_register.py\n',
             '    python3 scripts/ci/test_pq_root_dependency_register_current_v4.py\n',
-            '    python3 scripts/ci/pq_root_dependency_register_current_v4.py\n',
+            '    python3 scripts/ci/test_pq_root_dependency_register_current_v5.py\n',
+            '    python3 scripts/ci/pq_root_dependency_register_current_v5.py\n',
             '    python3 scripts/ci/test_run_pq_root_native_v3.py\n',
             '    python3 scripts/ci/test_pq_root_custody_review_v1.py\n',
             '    python3 scripts/ci/pq_root_custody_review_v1.py\n',

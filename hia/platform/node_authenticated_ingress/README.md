@@ -319,3 +319,19 @@ The existing original native-transport gate, full retained Rust tests,
 formatting, strict Clippy, workspace all-features gates and source-integrity
 checks remain required. This component's gate adds the real owner call path;
 it does not replace those gates.
+
+### Selected native process entry readiness v1
+
+The fixed, source-bound entry emits exactly one `R` byte to the separately
+captured stderr descriptor before reading request input or running the HIA
+core. The parent validates this entry marker while serializing native exec
+readiness and the original single nonblocking owner-lock acquisition. It
+then releases the process-local fence before proof execution, readback and
+ordinary child wait. The original stdout request/result frame, deadline and
+refusal checks are retained; any additional stderr byte is rejected. The
+verdict grants no production activation.
+
+The current ingress caller's cancellation and absolute deadline callback
+remains a non-I/O stop/clock check during local mutex and entry readiness
+waiting. Same-thread reentrant fence entry is explicitly refused; uncertain
+pre-readiness cleanup prevents subsequent in-process owner acquisitions.

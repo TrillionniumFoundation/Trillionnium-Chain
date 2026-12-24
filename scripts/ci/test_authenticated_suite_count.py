@@ -336,8 +336,9 @@ WORKSPACE_EXPECTED_FEATURES = {
                       'hia-generation-payment-native',
                       'hia-generation-prepare-native', 'hia-generation-settlement-native',
                       'hia-generation-verify-native', 'hia-node-init-io-native',
-                      'hia-research-schedule-precheck-native', 'hia-socket-nonblocking-native',
-                      'hia-tcp-frame-native', 'pq-native-openssl', 'pq-root-v3'],
+                      'hia-research-schedule-precheck-native', 'hia-socket-nodelay-native',
+                      'hia-socket-nonblocking-native', 'hia-socket-peer-addr-native', 'hia-socket-timeout-native',
+                      'hia-sqlite-reserve-growth-native', 'hia-tcp-frame-native', 'pq-native-openssl', 'pq-root-v3'],
     'trnm-mvcc-fee': ['default', 'pq-native-openssl'],
 }
 

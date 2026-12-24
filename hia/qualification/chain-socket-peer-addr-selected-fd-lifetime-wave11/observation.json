@@ -1,0 +1,137 @@
+{
+  "actual_fixed_checks": {
+    "peer-strict": {
+      "exit": 0,
+      "stderr": {
+        "bytes": 1570,
+        "sha256": "6885f9a909e5a2d4362b71b9abd0dd4fc211bc0724f4cc3190a7680eb1576942"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "peer-test": {
+      "exit": 0,
+      "passed": 19,
+      "stderr": {
+        "bytes": 2164,
+        "sha256": "b25b88ff1cdff3992e593d3e223bfb8ab0b3e373f5e7608fe6d2ee000c0c2bfb"
+      },
+      "stdout": {
+        "bytes": 1718,
+        "sha256": "7f932034b1023ad61680c612358108ef30322f50de854b9903ee835760ce337c"
+      }
+    },
+    "quad-strict": {
+      "exit": 0,
+      "stderr": {
+        "bytes": 187,
+        "sha256": "9add0fe817cf5d3cc2b5da8cef1f5e250f9e217c77c28650f3e216d047c6cee5"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "quad-test": {
+      "exit": 0,
+      "passed": 25,
+      "stderr": {
+        "bytes": 310,
+        "sha256": "7d159c606244e23d277935b1e426117bd894fbb52016175c4c6ce6a40e22a5f9"
+      },
+      "stdout": {
+        "bytes": 2336,
+        "sha256": "149539336011f1b2d248502238d7b12536d95c1f699fa8218d1ffeb4c4ea510e"
+      }
+    }
+  },
+  "actual_original_root_parallel_failure": {
+    "actual_named_test": "socket_peer_addr::tests::cloned_fd_lifetime_half_close_then_real_ebadf",
+    "failed": 1,
+    "passed": 18,
+    "stdout": {
+      "bytes": 2134,
+      "sha256": "2416e7996739647863cfb2744b4b360dc9bdf0a8821fd1fbff7040a75b7556e3"
+    }
+  },
+  "baseline_replay": {
+    "actual_elf": {
+      "bytes": 8835488,
+      "sha256": "15cd6e59c30f59158549ac69ba0e611fa1e0f5e9a9b8df4aeed96e6811579e0c"
+    },
+    "actual_lifetime_failures": 5,
+    "actual_processes": 20,
+    "failure_shapes": {
+      "actual_closed_integer_fcntl_or_fault_mismatch": 1,
+      "actual_closed_integer_query_became_socket_ok": 4
+    },
+    "raw_run_receipts": {
+      "bytes": 5335,
+      "sha256": "9efa30d70668b89ca662f56dbaa22d6177ada6c41d72e41fa01a359a6ca4eca1"
+    },
+    "threads": 8
+  },
+  "current_combined_node_qualified": false,
+  "exact_source": {
+    "all_bytes_outside_named_test_equal": true,
+    "new": {
+      "bytes": 17539,
+      "sha256": "b9b27ca05a28fe565b7ba403d3c2d9671b985001d283e34d24b3e8a56cc04d04"
+    },
+    "old": {
+      "bytes": 15804,
+      "sha256": "c3e62b7505d00600fb533a7d352e2abfd53a20385876a71a3e488f4f56c4a074"
+    },
+    "patch": {
+      "bytes": 2533,
+      "sha256": "95eab732bff6984a0d082ced6c37a3690e2751f40a5e81368c3305779ded821d"
+    },
+    "path": "trillionnium/crates/trnm-transport/src/socket_peer_addr.rs"
+  },
+  "fixed_parallel_replay": {
+    "actual_failures": 0,
+    "peer": {
+      "actual_elf": {
+        "bytes": 9225008,
+        "sha256": "b36c7641ac06bf49f0b38dbe301d8af4f064b5e895dcbc0f14ee7f831cf5c485"
+      },
+      "processes": 20,
+      "tests_per_process": 19
+    },
+    "quad": {
+      "actual_elf": {
+        "bytes": 9600440,
+        "sha256": "aecf95bc5b24eb083a589137c7b86099edf221f89be05872ea0320c55bcaf851"
+      },
+      "processes": 20,
+      "tests_per_process": 25
+    },
+    "raw_run_receipts": {
+      "bytes": 11295,
+      "sha256": "b6c5450685eeccaf32101daf69c7c41fc2c9d089e2990cc1e908cf7939ffc495"
+    },
+    "threads": 8
+  },
+  "physical_arm_qualified": false,
+  "production_logic_changed": false,
+  "retirement_authorized": false,
+  "schema": "trnm.hia.experimental.selected-peer-fd-lifetime-isolation.v1",
+  "selected_machine_archive": {
+    "bytes": 10800,
+    "sha256": "efe5dd29debb87f19237fb17de45b67304213ac5471a2d9d6990e8a70cce0a59"
+  },
+  "source_bound_manifest_reemitted": true,
+  "standalone_archived_sources_changed": false,
+  "status": "actual_parallel_regression_repaired",
+  "test_isolation": {
+    "no_fixed_descriptor_number_assumption": true,
+    "original_ipv4_ipv6_clone_half_close_data_preserved": true,
+    "parent_requires_single_actual_child_test_pass": true,
+    "real_original_raw_and_selected_raw_ebadf_assertions_preserved": true,
+    "requires_exact_child_argv_and_marker": true,
+    "same_exact_test_reexec": true,
+    "survivor_fcntl_errno_strengthened": true
+  }
+}

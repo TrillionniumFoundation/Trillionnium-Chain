@@ -1,0 +1,513 @@
+{
+  "actual_train_questions": 9427,
+  "actual_validation_rows": 3270,
+  "all_api_question_matches": true,
+  "official_api_completed_pages": 55,
+  "pages": [
+    {
+      "bytes": 63900,
+      "count": 100,
+      "offset": 0,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "afe3cfa22f2271796a0ac4e837623f01ed7a3af2794382f0a183499fd561c674",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=0&length=100"
+    },
+    {
+      "bytes": 64951,
+      "count": 100,
+      "offset": 100,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "49d12ec119dfe5678196e6f778f74007c07d1ec6001d68316f4f17d7d9f36a20",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=100&length=100"
+    },
+    {
+      "bytes": 73636,
+      "count": 100,
+      "offset": 200,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "691798495cd63a123e53b1b5bd432f1658143609f90f5e62af6bb3d3038a3aa7",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=200&length=100"
+    },
+    {
+      "bytes": 74328,
+      "count": 100,
+      "offset": 300,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "44567da94d866b7b3c084538b1f0f9dee9b361ca8935bc2ca99ae1d599c2de54",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=300&length=100"
+    },
+    {
+      "bytes": 69144,
+      "count": 100,
+      "offset": 400,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "68e708fe21f5dd76c2b5619d6167c8062266f8272d8318381f5d2309b1e08f15",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=400&length=100"
+    },
+    {
+      "bytes": 70846,
+      "count": 100,
+      "offset": 500,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "09ee96e94b6cecc4e5ef411c4e3e0a56f3e95d7e00c54f5f6a233081e9119dc5",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=500&length=100"
+    },
+    {
+      "bytes": 69662,
+      "count": 100,
+      "offset": 600,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "f5328b58e3cb5e1a70ba65094b7f6f6236af48a6dcc069a6127588c56e07f40f",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=600&length=100"
+    },
+    {
+      "bytes": 71940,
+      "count": 100,
+      "offset": 700,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "43a3ff5d5d74040d74a64b68dc7a727274865d2d81c3bd7c44969f79408fcd9e",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=700&length=100"
+    },
+    {
+      "bytes": 68474,
+      "count": 100,
+      "offset": 800,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "388e14b636436471ecd3a6cba98337d1166887ddbbf8474cdd2c6e42d72c37fe",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=800&length=100"
+    },
+    {
+      "bytes": 72974,
+      "count": 100,
+      "offset": 900,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "d1c4242544a0932106cf7fe35bee5a4a3eba1d3ae66e315fd3b461b3d4ed5063",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=900&length=100"
+    },
+    {
+      "bytes": 67457,
+      "count": 100,
+      "offset": 1000,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "a62a8f75dbc2fdc02497125ea795b766f35c7f8d4cfc55649263b1f96d3bc7b7",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=1000&length=100"
+    },
+    {
+      "bytes": 67773,
+      "count": 100,
+      "offset": 1100,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "5c7731206a5accc043927b89f1ff9f82100236ef735f01ef203113e1e7addf59",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=1100&length=100"
+    },
+    {
+      "bytes": 70459,
+      "count": 100,
+      "offset": 1200,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "0563ec9f8dadfc6f877e854042127ed75d9df5325bc9580acfbf5f7ab09336e9",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=1200&length=100"
+    },
+    {
+      "bytes": 64529,
+      "count": 100,
+      "offset": 1300,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "6080a42bf8ac99def5c46cad33c5bab83ae1c17b731e0ae001333fc7c0df7dc7",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=1300&length=100"
+    },
+    {
+      "bytes": 70403,
+      "count": 100,
+      "offset": 1400,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "261cadfb7f86e3b0e9b2ceb959cf4bb9f46942a5a3afbf3d85dda4486d341c64",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=1400&length=100"
+    },
+    {
+      "bytes": 68969,
+      "count": 100,
+      "offset": 1500,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "279a79fba35de5e6baf3d61adee7738712736775e7d1bfbf2f7ca6e13eae0b4d",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=1500&length=100"
+    },
+    {
+      "bytes": 67073,
+      "count": 100,
+      "offset": 1600,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "5afcc3e680e63935c7c93ea3df12539737ca1b2f07429a8d37f969e720e1521e",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=1600&length=100"
+    },
+    {
+      "bytes": 69296,
+      "count": 100,
+      "offset": 1700,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "d65f1106f5e0bbbd13bae794ecada6646ac2bdbf1fe8d572cc6fd33afe393d0e",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=1700&length=100"
+    },
+    {
+      "bytes": 66341,
+      "count": 100,
+      "offset": 1800,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "50241d105bff894e18503ba0b52e02325b729924ba200c0b85bb2ff72a1b5b0d",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=1800&length=100"
+    },
+    {
+      "bytes": 67674,
+      "count": 100,
+      "offset": 1900,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "f861b81bd62fec75f308f6cd2ac0d8f45b6f855483f9b005a4cdadb6a9edd304",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=1900&length=100"
+    },
+    {
+      "bytes": 76852,
+      "count": 100,
+      "offset": 2000,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "add8e2b1df263961c906c14c0d79c9d57f57a74211d9223c9d21e63a25b7fce4",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=2000&length=100"
+    },
+    {
+      "bytes": 76648,
+      "count": 100,
+      "offset": 2100,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "7d52a3b509cd844478d599f2275d7a15696f81d596a58c276eb9279f2151949b",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=2100&length=100"
+    },
+    {
+      "bytes": 70395,
+      "count": 100,
+      "offset": 2200,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "72e2121de009aac576f8f167d697f7129eb01f8f07958e99acb1f5b8cd425591",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=2200&length=100"
+    },
+    {
+      "bytes": 78055,
+      "count": 100,
+      "offset": 2300,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "c3cea439fb68b869cef054322d6d0e9300e2dce3eba0a870d36f99a13263694f",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=2300&length=100"
+    },
+    {
+      "bytes": 69694,
+      "count": 100,
+      "offset": 2400,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "59460a7f598d311ce7a2b669caf39a7654ce34f324e6462da56b7c0d03038a89",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=2400&length=100"
+    },
+    {
+      "bytes": 68876,
+      "count": 100,
+      "offset": 2500,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "d6efd2d4d203d40a521906f372c151e588d452a9c2bfe0ce960022803009581b",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=2500&length=100"
+    },
+    {
+      "bytes": 69206,
+      "count": 100,
+      "offset": 2600,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "4d359cf118a985f68438729ca790c9829924aa5aef2fa495fa92021a2fec660d",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=2600&length=100"
+    },
+    {
+      "bytes": 66956,
+      "count": 100,
+      "offset": 2700,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "a5c6bcb15ca50525d2194b83fb6c4e6751f91a20ba20d47dc6d772c2932ad7e6",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=2700&length=100"
+    },
+    {
+      "bytes": 68957,
+      "count": 100,
+      "offset": 2800,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "edeadbab6de3c2a3f291b80ae1f3f206072ef95e8f2b08c8cb598eb7a4da2cb4",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=2800&length=100"
+    },
+    {
+      "bytes": 70088,
+      "count": 100,
+      "offset": 2900,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "00b21f6c92a9fade0d95537b2696872fa87b3219dd9657fc0490f31bb726042c",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=2900&length=100"
+    },
+    {
+      "bytes": 70665,
+      "count": 100,
+      "offset": 3000,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "dbdd4a87c75ac43d8358e41a95105dc36eb33d82cefdeb259f364ab3bec49fd3",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=3000&length=100"
+    },
+    {
+      "bytes": 71963,
+      "count": 100,
+      "offset": 3100,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "7475f544f4d6e4d632c86c07319461208fcdd6b5a937dc3eccd7d996f2bcfb34",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=3100&length=100"
+    },
+    {
+      "bytes": 66343,
+      "count": 100,
+      "offset": 3200,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "4c0d6564e24edc8e0b734c70f713eaca4c255334ace44c62183aff864267711e",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=3200&length=100"
+    },
+    {
+      "bytes": 73970,
+      "count": 100,
+      "offset": 3300,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "8eee9fafccf73c358e61eeabd779fb0d53e8208faf62d65cced815fd4f4a75e7",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=3300&length=100"
+    },
+    {
+      "bytes": 69595,
+      "count": 100,
+      "offset": 3400,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "91a92c0bb30edfa61300fc0b4d1cddbf8125f390be10e3ea11af8e64344d0f9c",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=3400&length=100"
+    },
+    {
+      "bytes": 71306,
+      "count": 100,
+      "offset": 3500,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "c34224d2dfe9762faf21aa913ffd0c22dc83c7f4a9b26fb8606ae742fc875190",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=3500&length=100"
+    },
+    {
+      "bytes": 69870,
+      "count": 100,
+      "offset": 3600,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "7edc87b3961ea1f3c070551b6c91962ac73782132faaad44e3bf81271beb4aba",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=3600&length=100"
+    },
+    {
+      "bytes": 67923,
+      "count": 100,
+      "offset": 3700,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "b6ab96d708b476f235718eda993fa82cb7cb246721b460cb3f84e3c5270759b6",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=3700&length=100"
+    },
+    {
+      "bytes": 70470,
+      "count": 100,
+      "offset": 3800,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "514d7a661800a51418c388998145c6cc732ff11149443b4f250dd6017e7680e6",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=3800&length=100"
+    },
+    {
+      "bytes": 66021,
+      "count": 100,
+      "offset": 3900,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "315d21b68fe6b3c40609c982afd93d0a60c3e879438adce2fbeb461f536157d4",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=3900&length=100"
+    },
+    {
+      "bytes": 69562,
+      "count": 100,
+      "offset": 4000,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "98f2fe6f896c9222c183bd717045aa65a6dbbc9fad4e99ade0a2e54d56d35b59",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=4000&length=100"
+    },
+    {
+      "bytes": 73607,
+      "count": 100,
+      "offset": 4100,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "1b4d12c512c3c62ad6f77bc28a2251cc09f402a8ccd8f6537d6103ed69b8d266",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=4100&length=100"
+    },
+    {
+      "bytes": 69889,
+      "count": 100,
+      "offset": 4200,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "afa89ea203648c39b76e56af2b31a1bef77289c2998fc703fa3250601e5d7843",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=4200&length=100"
+    },
+    {
+      "bytes": 70054,
+      "count": 100,
+      "offset": 4300,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "7363d725b553ba53515d611b5c0b5eeed9fb903f6c5637db1ff3e5f14a19e3ae",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=4300&length=100"
+    },
+    {
+      "bytes": 66657,
+      "count": 100,
+      "offset": 4400,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "02d5e93c56c8adfd53e1e4f170ce273418e64a9a830c273cfb649e7d40f96de7",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=4400&length=100"
+    },
+    {
+      "bytes": 71662,
+      "count": 100,
+      "offset": 4500,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "f40ddcc129ea33f1ced5f3dff58cca930c3b5c3ef744c9753c6da7b609d13d99",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=4500&length=100"
+    },
+    {
+      "bytes": 69033,
+      "count": 100,
+      "offset": 4600,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "f6fc8001f30a3c408bbde8e186b49729f4da4921615515e43c1d52e2e909f143",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=4600&length=100"
+    },
+    {
+      "bytes": 71796,
+      "count": 100,
+      "offset": 4700,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "abc37656bddc2b8004fff673f958184ad120533ca4a2e47e7b905268aa1599ce",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=4700&length=100"
+    },
+    {
+      "bytes": 73764,
+      "count": 100,
+      "offset": 4800,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "131a046a7fda59df2e2b0efdd0ec51b4e3e6a9069beb1e37141d31d7bf1852ef",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=4800&length=100"
+    },
+    {
+      "bytes": 68300,
+      "count": 100,
+      "offset": 4900,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "aec6a0852fc9de6d917072db1410e6e36447bf2ae0321ca5eeedfdacf8c694ea",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=4900&length=100"
+    },
+    {
+      "bytes": 71647,
+      "count": 100,
+      "offset": 5000,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "87a55631e2a12065ce0fb1bcb2815353489631396d60183c57978107235b0110",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=5000&length=100"
+    },
+    {
+      "bytes": 67014,
+      "count": 100,
+      "offset": 5100,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "49039cbbcce7a19693e243eeaa83bf1bf6ea73a0ab68bb8543f26b19467d7e8c",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=5100&length=100"
+    },
+    {
+      "bytes": 77049,
+      "count": 100,
+      "offset": 5200,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "1cc97a7699d58600f8e0ec0be75c081bed6f6e15d8a4834e6076de5249c4ef7d",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=5200&length=100"
+    },
+    {
+      "bytes": 76303,
+      "count": 100,
+      "offset": 5300,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "15ed6e39df350f35a89d1058a33930e2933f237f32444bd05c9b3b008efc810a",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=5300&length=100"
+    },
+    {
+      "bytes": 74362,
+      "count": 100,
+      "offset": 5400,
+      "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "sha256": "c6ccf3cde6974c9134edd1b7ea9f34aa3bd2cab48a8fa69a0d46f5c0f3aa753b",
+      "split": "train",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Fboolq&config=default&split=train&offset=5400&length=100"
+    }
+  ],
+  "parser_version": "duckdb 1.4.3 CP314 official x86_64 wheel",
+  "parser_wheel_sha256": "1b35491db98ccd11d151165497c084a9d29d3dc42fc80abea2715a6c861ca43d",
+  "publisher_revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+  "row_api_stopped": "429 Too Many Requests, not retried on another network",
+  "same_train_questions_checked": 5500,
+  "schema": "trnm-public-boolq-parquet-api-crosscheck-v1",
+  "source_bundle_sha256": "504eb8514cdd1126db5cc0436c76aba12dfa3aab62d99852d0bca45d22d8e0d9",
+  "train_projection_full_sha256": "4748ef62c44d6ecf53b08a7c9ddae4744eb9962e4b56c53594d4d34a0f36dcc1",
+  "train_question_projection_sha256": "00cd43da1619b26f6c4bc5d3d5e058c45c26d0bc9329742e216bf0dece1059ac",
+  "validation_projection_sha256": "9d3c2548c601a3b0a0aa85ea430c4734ee7c6d8fb085b4d8f596f6bf2a015419"
+}

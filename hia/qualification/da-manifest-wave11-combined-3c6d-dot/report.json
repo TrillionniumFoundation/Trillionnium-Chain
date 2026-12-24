@@ -1,0 +1,167 @@
+{
+  "commands": [
+    {
+      "name": "actual-static",
+      "returncode": 0,
+      "seconds": 0.667,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ca648f6d98486fcf1a2efa87e4af546237f65dd901ed46aa6e93d60bbcc0fe8a"
+    },
+    {
+      "name": "default-manifest-test",
+      "returncode": 0,
+      "seconds": 89.137,
+      "stderr_sha256": "7636e009b20caf165486b1848ffa2fe6d83d0ad6182733f9e50745d3782bf8b9",
+      "stdout_sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+    },
+    {
+      "name": "default-strict",
+      "returncode": 0,
+      "seconds": 28.138,
+      "stderr_sha256": "c9836f313d8516007256ab6c36c96c5466f50ca04bb7a95eea87fffddee50b00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "selected-manifest-test",
+      "returncode": 0,
+      "seconds": 28.037,
+      "stderr_sha256": "eded4053012a5f3b8949e1d469fba194b0db617d1b0a7a267226f3977138ae38",
+      "stdout_sha256": "cd785ce0c6c19198df361babcdeeb64b84552d38af062d79b8b2bcf5e64c7052"
+    },
+    {
+      "name": "selected-strict",
+      "returncode": 0,
+      "seconds": 12.949,
+      "stderr_sha256": "d42b6cfd3bfe82f966b6c768b73fe1d57f0800d07b71cead5d39d68fe92cc9db",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "selected-raw",
+      "returncode": 0,
+      "seconds": 13.096,
+      "stderr_sha256": "9024e52eaaf2347a199fa0f20eab6930e36ab4b74c0dbaf778cf0bd690b6194e",
+      "stdout_sha256": "91a0c118e9d5a9625d4fd719fc2a4a3574af1b78f78d47363f27a028fa1d252c"
+    },
+    {
+      "name": "default",
+      "returncode": 0,
+      "seconds": 18.865,
+      "stderr_sha256": "5a00208a2e76f3b31953838326fb715534504a97697a370c21b2bbdf4b1c1d4d",
+      "stdout_sha256": "429ecad9e4b09859bbccdabf29201ebdbe9e2dd832795f286a06c892850eaacf"
+    },
+    {
+      "name": "selected",
+      "returncode": 0,
+      "seconds": 5.88,
+      "stderr_sha256": "32e449fc796e56ff684f934248e120eb83ba1a8f5effeab11bcb4c313a3f23f2",
+      "stdout_sha256": "41220d70e11243e7797123ddbbc0eab0e917ac21ea5c6103dc6e84def2d5160d"
+    }
+  ],
+  "ordinary_default_bin_manifest_unit_tests": 0,
+  "ordinary_default_cli_tests": 1,
+  "ordinary_default_strict_clippy": true,
+  "ordinary_selected_cli_tests": 1,
+  "ordinary_selected_strict_clippy": true,
+  "ordinary_selected_unit_tests": 1,
+  "parent_commit": "3c6d6da586a1bad0d72612fc9495b2b8ea934548",
+  "parent_tree": "9aa96d5d7575ac029ba9f8744b9bf9090a01b99c",
+  "production_activation": false,
+  "raw_build": {
+    "build_output": {
+      "bytes": 1521,
+      "sha256": "73e7b59df7739b7b78272129516c3040b38402b0b9e13b877472749284240960"
+    },
+    "cfgs": [],
+    "linked_libs": [],
+    "native_archive": {
+      "bytes": 5070,
+      "sha256": "c5d615ed06aec35174818f37e4894facb71009f07f1ced7f1a4b03736e5a4cf5"
+    },
+    "native_link_bin": "trnm-cell",
+    "raw": {
+      "bytes": 89315,
+      "sha256": "91a0c118e9d5a9625d4fd719fc2a4a3574af1b78f78d47363f27a028fa1d252c"
+    },
+    "record_types": {
+      "build-finished": 1,
+      "build-script-executed": 17,
+      "compiler-artifact": 110
+    },
+    "records": 128,
+    "rerun_rows": [
+      {
+        "bytes": 3592,
+        "path": "hia/platform/fixed_hash32_text_caller_v1/build_static.py",
+        "sha256": "c05a17b4ce64268def43df4a99c0a10c4873a792a575e0eb6ef951192b68c56a"
+      },
+      {
+        "bytes": 3599,
+        "path": "hia/src/crypto/fixed_hash32_text.hepta",
+        "sha256": "2f6034435a63b59f96dd6ba979de0c9c1a8b863a97c6b018752d11a7c8e23f2d"
+      },
+      {
+        "bytes": 1100655,
+        "path": "hia/components.json",
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      {
+        "bytes": 221,
+        "path": "hia/toolchain.lock.json",
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      {
+        "bytes": 14370,
+        "path": "hia/tools/toolchain.py",
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      {
+        "bytes": 16077,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell.rs",
+        "sha256": "19b52fd2ef2e08cdfb461276965e3a22d8b1282780625a2cd147898644d2e3e1"
+      },
+      {
+        "bytes": 1329,
+        "path": "trillionnium/crates/trnm-data-availability/Cargo.toml",
+        "sha256": "a411e308043ec01d1d3b3901d2ab630ee31442eab7ebd24a395573cb3649f997"
+      },
+      {
+        "bytes": 39350,
+        "path": "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs",
+        "sha256": "9770c79b07a70d875cc0fa40ff4edc439cd805662c6b0a98c9ff510c679b4cc7"
+      },
+      {
+        "bytes": 2984,
+        "path": "trillionnium/crates/trnm-data-availability/src/bin/cell_manifest_hash32_native/mod.rs",
+        "sha256": "dc09e72c17139c6fa826c2b67eaaee8a8af744360212d0b63a9c3db833046739"
+      },
+      {
+        "bytes": 10141,
+        "path": "trillionnium/crates/trnm-data-availability/native/manifest_hash32_selfhost.hex",
+        "sha256": "1e430dbf4fcbb1dd6a3078a6e2ddb8e33bc5206e7726d3be52a1b84f13269805"
+      }
+    ]
+  },
+  "retirement_accepted": false,
+  "schema": "trnm.da-manifest-wave11-combined-3c6d-qualification.v1",
+  "scope": "Actual exact existing manifest hash32 native emitter and ordinary trnm-cell CLI default/selected current package; no new DA authority or whole Node claim.",
+  "static_artifacts": {
+    "fixed_hash32_text.o": [
+      4824,
+      "dc8c75d94c6e31162f1328ede5427e72d94e70d01049b938f9a61c4bd98a5a38"
+    ],
+    "fixed_hash32_text.original.o": [
+      4800,
+      "f5c99fa072cd4d1e37fcb920b5d5e08278aa094b6dc6302e31aaa6e431afa779"
+    ],
+    "libtrnm_manifest_hash32_hia.a": [
+      5070,
+      "c5d615ed06aec35174818f37e4894facb71009f07f1ced7f1a4b03736e5a4cf5"
+    ]
+  },
+  "static_receipt": {
+    "bytes": 1631,
+    "sha256": "69222f21baf03981952074651f86e89db9167545fac3f14aeda5d78d1adb6a49"
+  },
+  "status": "PASS_CURRENT_MANIFEST_SCOPE",
+  "whole_node_qualified": false
+}

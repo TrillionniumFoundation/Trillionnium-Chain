@@ -1,10 +1,10 @@
 //! Fault injection is confined to this test module. The release call accepts
-//! no image/descriptor/configuration override and only executes IMAGE_SHA256.
+//! no image/descriptor/configuration override and only executes the exact versioned READY_IMAGE_SHA256.
 use super::*;
 use std::os::unix::fs::FileExt;
 
-const HANG_IMAGE: &[u8] = include_bytes!("native/test_only_hang.elf");
-const IO_IMAGE: &[u8] = include_bytes!("native/test_only_io.elf");
+const HANG_IMAGE: &[u8] = include_bytes!("native/test_only_hang_ready_v1.elf");
+const IO_IMAGE: &[u8] = include_bytes!("native/test_only_io_ready_v1.elf");
 
 fn owners() -> (Settings, AuthenticatedServer, AuthenticatedClient, Vec<u8>) {
     let settings = Settings::development(Some(1)).unwrap();
@@ -46,7 +46,7 @@ fn pinned_image_seals_and_public_owner_input() {
         .windows(32)
         .any(|bytes| bytes == [71; 32] || bytes == [72; 32]));
     let image = executable().unwrap();
-    assert_eq!(image.metadata().unwrap().len(), IMAGE_BYTES as u64);
+    assert_eq!(image.metadata().unwrap().len(), READY_IMAGE_BYTES as u64);
     assert!(image.write_at(b"x", 0).is_err());
     let public = sealed(&input, false).unwrap();
     assert!(public.write_at(b"x", 0).is_err());

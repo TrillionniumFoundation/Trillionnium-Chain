@@ -450,9 +450,16 @@ impl Node {
             .mode(0o600)
             .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
             .open(directory.join("owner.lock"))?;
-        owner
-            .try_lock_exclusive()
-            .map_err(|_| Error::from("WRITER_BUSY"))?;
+        {
+            #[cfg(any(
+                feature = "hia-research-schedule-precheck-native",
+                feature = "hia-classical-auth-native"
+            ))]
+            let _spawn_fence = crate::native_process_owner_fence::acquire()?;
+            owner
+                .try_lock_exclusive()
+                .map_err(|_| Error::from("WRITER_BUSY"))?;
+        }
         progress(AuthenticatedMigrationProgress::TargetCreated)?;
         let path = directory.join("native.sqlite");
         let file = OpenOptions::new()

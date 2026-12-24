@@ -487,6 +487,13 @@ class BootstrapGuards(unittest.TestCase):
             self.assertTrue(raw.startswith(b"set -euo pipefail\n"))
             self.assertNotIn(b"trnm-research-protocol", raw)
         self.assertNotEqual((ROOT / CORE_RUST_PREP).read_bytes(), (ROOT / STATE_RUST_PREP).read_bytes())
+        # Bind the new current staged admission tests and exact profile shell
+        # helper as real source bytes; keep all historical policy pins above.
+        for helper in ("scripts/ci/test_node_authenticated_ingress_ready_ci.py",
+                       "scripts/ci/native_all_features_profiles.sh"):
+            self.assertEqual(source_inputs.get(helper),
+                             hashlib.sha256((ROOT / helper).read_bytes()).hexdigest(),
+                             "Current auth qualification input must be explicitly source-bound")
 
     def test_extracted_policy_helpers_stop_on_compiler_and_piped_cargo_failure(self):
         # These executables test shell control flow only, never native execution.

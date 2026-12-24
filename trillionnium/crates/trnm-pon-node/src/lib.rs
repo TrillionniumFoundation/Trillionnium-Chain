@@ -48,6 +48,11 @@ pub mod research_work_schedule;
 pub mod resource_owner_v1;
 #[cfg(all(target_os = "linux", feature = "pq-root-v3"))]
 pub mod root_recovery_v3;
+#[cfg(any(
+    feature = "hia-research-schedule-precheck-native",
+    feature = "hia-classical-auth-native"
+))]
+mod native_process_owner_fence;
 mod store;
 pub use error::{Error, ErrorCode, ErrorKind};
 use serde_json::{json, Value};

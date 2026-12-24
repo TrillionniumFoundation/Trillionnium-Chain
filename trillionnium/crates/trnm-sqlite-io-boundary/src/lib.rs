@@ -30,6 +30,21 @@ pub mod node_init_path_validation;
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
 pub mod node_init_schema_validation;
 
+#[cfg(all(
+    feature = "hia-sqlite-reserve-growth-native",
+    not(sqlite_reserve_growth_hia)
+))]
+compile_error!("SQLite reserve-growth HIA requires the source-qualified selfhost build profile");
+#[cfg(all(
+    feature = "hia-sqlite-reserve-growth-native",
+    sqlite_reserve_growth_hia
+))]
+#[path = "ledger_selected.rs"]
+mod ledger;
+#[cfg(not(all(
+    feature = "hia-sqlite-reserve-growth-native",
+    sqlite_reserve_growth_hia
+)))]
 mod ledger;
 #[cfg(target_os = "linux")]
 mod owner;
@@ -48,7 +63,7 @@ pub use owner::{NativeIoLease, NativeIoOwner};
 pub use sql::OwnedConnection;
 pub use transaction_scope::TransactionScope;
 #[cfg(not(target_os = "linux"))]
-pub use unsupported::{registered_receipt, NativeIoLease, NativeIoOwner};
+pub use unsupported::{NativeIoLease, NativeIoOwner, registered_receipt};
 #[cfg(target_os = "linux")]
 pub use vfs::registered_receipt;
 

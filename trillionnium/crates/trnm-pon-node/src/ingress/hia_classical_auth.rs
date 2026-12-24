@@ -15,7 +15,7 @@ use rustix::fs::{
 };
 use sha2::{Digest, Sha256};
 use std::fs::File;
-use std::io::{Seek, SeekFrom};
+use std::io::{Seek, SeekFrom, Write};
 use std::os::fd::AsRawFd;
 use std::os::unix::process::CommandExt;
 use std::process::{Child, Command, Stdio};
@@ -24,6 +24,9 @@ use std::sync::OnceLock;
 const IMAGE: &[u8] = include_bytes!("native/authenticated_request.elf");
 const IMAGE_BYTES: usize = 450_102;
 const IMAGE_SHA256: &str = "e6fe02777eb822389bbba499c90fc8bef3fe2a6978e119ba1499b758a9457dd7";
+const READY_IMAGE: &[u8] = include_bytes!("native/authenticated_request_ready_v1.elf");
+const READY_IMAGE_BYTES: usize = 450181;
+const READY_IMAGE_SHA256: &str = "9c46d663559506b15438ca406dcc148315c2c01253f91aaeb75d39641aea765d";
 const CAPTURE_BYTES: usize = 520;
 const METADATA_BYTES: usize = 384;
 const WORKER_LIMIT: Duration = Duration::from_secs(30);
@@ -82,7 +85,12 @@ fn executable() -> Result<&'static File> {
         if IMAGE.len() != IMAGE_BYTES || hex::encode(Sha256::digest(IMAGE)) != IMAGE_SHA256 {
             return Err("AUTH_NATIVE_IMAGE_IDENTITY".into());
         }
-        sealed(IMAGE, true).map_err(|error| format!("AUTH_NATIVE_IMAGE:{error}"))
+        if READY_IMAGE.len() != READY_IMAGE_BYTES
+            || hex::encode(Sha256::digest(READY_IMAGE)) != READY_IMAGE_SHA256
+        {
+            return Err("AUTH_NATIVE_READY_IMAGE_IDENTITY".into());
+        }
+        sealed(READY_IMAGE, true).map_err(|error| format!("AUTH_NATIVE_IMAGE:{error}"))
     }) {
         Ok(file) => Ok(file),
         Err(error) => Err(Error::from(error.clone())),
@@ -154,6 +162,7 @@ fn run_owned_worker(
         .stdin(Stdio::from(input))
         .stdout(Stdio::from(output.try_clone()?))
         .stderr(Stdio::from(error.try_clone()?));
+    let fence = crate::native_process_owner_fence::acquire_with_progress(&mut || progress(0))?;
     let mut running = Running(Some(command.spawn()?));
     #[cfg(test)]
     {
@@ -166,6 +175,25 @@ fn run_owned_worker(
         );
     }
     let started = Instant::now();
+    if let Err(error) = crate::native_process_owner_fence::await_entry(
+        &mut running.0,
+        &error,
+        started,
+        WORKER_LIMIT,
+        crate::native_process_owner_fence::EntryErrors {
+            deadline: "AUTH_NATIVE_WORKER_DEADLINE",
+            stderr: "AUTH_NATIVE_STDERR",
+            process_exit: "AUTH_NATIVE_PROCESS_EXIT",
+        },
+        &mut || progress(0),
+    ) {
+        if let Err(cleanup) = running.terminate() {
+            crate::native_process_owner_fence::cleanup_uncertain();
+            return Err(cleanup);
+        }
+        return Err(error);
+    }
+    drop(fence);
     let result = (|| -> Result<Vec<u8>> {
         loop {
             progress(0)?;
@@ -177,7 +205,10 @@ fn run_owned_worker(
                 output.metadata()?.len() <= CAPTURE_BYTES as u64,
                 "AUTH_NATIVE_OUTPUT_LENGTH",
             )?;
-            ensure(error.metadata()?.len() == 0, "AUTH_NATIVE_STDERR")?;
+            ensure(
+                crate::native_process_owner_fence::marker(&error, "AUTH_NATIVE_STDERR")?,
+                "AUTH_NATIVE_STDERR",
+            )?;
             let child = running.0.as_mut().ok_or("AUTH_NATIVE_CHILD_OWNER")?;
             if let Some(status) = child.try_wait()? {
                 // try_wait has reaped this child. Drop must not signal a reused PID.
@@ -192,7 +223,10 @@ fn run_owned_worker(
             output.metadata()?.len() == CAPTURE_BYTES as u64,
             "AUTH_NATIVE_OUTPUT_LENGTH",
         )?;
-        ensure(error.metadata()?.len() == 0, "AUTH_NATIVE_STDERR")?;
+        ensure(
+            crate::native_process_owner_fence::marker(&error, "AUTH_NATIVE_STDERR")?,
+            "AUTH_NATIVE_STDERR",
+        )?;
         let mut result = vec![0; CAPTURE_BYTES];
         output.seek(SeekFrom::Start(0))?;
         output.read_exact(&mut result)?;

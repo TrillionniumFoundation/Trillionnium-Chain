@@ -1152,7 +1152,7 @@ fn write_protected_request_bound(
     wire: &[u8],
 ) -> Result<Option<Hash>> {
     // Multi-frame challenge negotiation must not inherit delayed small-packet writes.
-    stream.set_nodelay(true)?;
+    ordinary_set_nodelay(stream)?;
     let profile = if matches!(request, Request::Submit { .. }) {
         let hello = AdmissionHello {
             schema: ADMISSION_HELLO_SCHEMA.into(),
@@ -1175,8 +1175,9 @@ fn write_protected_request_bound(
                     .checked_duration_since(Instant::now())
                     .filter(|remaining| !remaining.is_zero())
                     .ok_or("FRAME_DEADLINE")?;
-                *stream = TcpStream::connect_timeout(&stream.peer_addr()?, remaining)?;
-                stream.set_nodelay(true)?;
+                *stream =
+                    TcpStream::connect_timeout(&ordinary_reconnect_peer_addr(stream)?, remaining)?;
+                ordinary_set_nodelay(stream)?;
                 continue;
             }
             let ready: AdmissionReady =
@@ -1893,6 +1894,50 @@ fn ordinary_accepted_stream_blocking(socket: &TcpStream) -> std::io::Result<()> 
     }
 }
 
+fn ordinary_set_nodelay(socket: &TcpStream) -> std::io::Result<()> {
+    #[cfg(not(feature = "hia-socket-nodelay-native"))]
+    {
+        socket.set_nodelay(true)
+    }
+    #[cfg(feature = "hia-socket-nodelay-native")]
+    {
+        trnm_transport::socket_nodelay::set_stream_nodelay(socket, true)
+    }
+}
+
+fn ordinary_reconnect_peer_addr(socket: &TcpStream) -> std::io::Result<SocketAddr> {
+    #[cfg(not(feature = "hia-socket-peer-addr-native"))]
+    {
+        socket.peer_addr()
+    }
+    #[cfg(feature = "hia-socket-peer-addr-native")]
+    {
+        trnm_transport::socket_peer_addr::tcp_peer_addr(socket)
+    }
+}
+
+fn ordinary_set_read_timeout(socket: &TcpStream, duration: Option<Duration>) -> std::io::Result<()> {
+    #[cfg(not(feature = "hia-socket-timeout-native"))]
+    {
+        socket.set_read_timeout(duration)
+    }
+    #[cfg(feature = "hia-socket-timeout-native")]
+    {
+        trnm_transport::socket_timeout::set_stream_read_timeout(socket, duration)
+    }
+}
+
+fn ordinary_set_write_timeout(socket: &TcpStream, duration: Option<Duration>) -> std::io::Result<()> {
+    #[cfg(not(feature = "hia-socket-timeout-native"))]
+    {
+        socket.set_write_timeout(duration)
+    }
+    #[cfg(feature = "hia-socket-timeout-native")]
+    {
+        trnm_transport::socket_timeout::set_stream_write_timeout(socket, duration)
+    }
+}
+
 fn serve_inner(
     listener: TcpListener,
     node: Node,
@@ -2001,10 +2046,10 @@ fn serve_inner(
                             .socket_connections += 1;
                         ordinary_accepted_stream_blocking(&socket)?;
                         if admission.is_some() {
-                            socket.set_nodelay(true)?;
+                            ordinary_set_nodelay(&socket)?;
                         }
-                        socket.set_read_timeout(Some(Duration::from_secs(5)))?;
-                        socket.set_write_timeout(Some(Duration::from_secs(5)))?;
+                        ordinary_set_read_timeout(&socket, Some(Duration::from_secs(5)))?;
+                        ordinary_set_write_timeout(&socket, Some(Duration::from_secs(5)))?;
                         let preface_deadline = request_deadline.min(
                             Instant::now()
                                 + if admission.is_some() {
@@ -2394,9 +2439,9 @@ fn serve_inner(
 
 pub fn call(address: SocketAddr, request: &Request) -> Result<Value> {
     let mut stream = TcpStream::connect_timeout(&address, Duration::from_secs(5))?;
-    stream.set_nodelay(true)?;
-    stream.set_read_timeout(Some(Duration::from_secs(5)))?;
-    stream.set_write_timeout(Some(Duration::from_secs(5)))?;
+    ordinary_set_nodelay(&stream)?;
+    ordinary_set_read_timeout(&stream, Some(Duration::from_secs(5)))?;
+    ordinary_set_write_timeout(&stream, Some(Duration::from_secs(5)))?;
     write_frame(&mut stream, &serde_json::to_vec(request)?)?;
     let bytes = read_frame(&mut stream)?;
     let value: Value = serde_json::from_slice(&bytes)?;
@@ -2444,8 +2489,8 @@ pub fn call_protected(
 ) -> Result<Value> {
     require_classical_network_settings(settings)?;
     let mut stream = TcpStream::connect_timeout(&address, Duration::from_secs(5))?;
-    stream.set_read_timeout(Some(Duration::from_secs(5)))?;
-    stream.set_write_timeout(Some(Duration::from_secs(5)))?;
+    ordinary_set_read_timeout(&stream, Some(Duration::from_secs(5)))?;
+    ordinary_set_write_timeout(&stream, Some(Duration::from_secs(5)))?;
     let wire = serde_json::to_vec(request)?;
     let profile = write_protected_request_bound(&mut stream, request, &wire)?;
     let value: Value = serde_json::from_slice(&protected_response(
@@ -2519,8 +2564,8 @@ fn call_authenticated_inner(
         .filter(|duration| !duration.is_zero())
         .ok_or("PUBLIC_CLIENT_DEADLINE")?;
     let mut stream = TcpStream::connect_timeout(&address, remaining)?;
-    stream.set_read_timeout(Some(Duration::from_secs(5)))?;
-    stream.set_write_timeout(Some(Duration::from_secs(5)))?;
+    ordinary_set_read_timeout(&stream, Some(Duration::from_secs(5)))?;
+    ordinary_set_write_timeout(&stream, Some(Duration::from_secs(5)))?;
     let profile = if protected {
         write_protected_request_bound(&mut stream, request, &bytes)?
     } else {
@@ -2682,8 +2727,8 @@ fn call_authenticated_durable_inner(
         .filter(|duration| !duration.is_zero())
         .ok_or("PUBLIC_CLIENT_DEADLINE")?;
     let mut stream = TcpStream::connect_timeout(&address, remaining)?;
-    stream.set_read_timeout(Some(Duration::from_secs(5)))?;
-    stream.set_write_timeout(Some(Duration::from_secs(5)))?;
+    ordinary_set_read_timeout(&stream, Some(Duration::from_secs(5)))?;
+    ordinary_set_write_timeout(&stream, Some(Duration::from_secs(5)))?;
     let profile = if protected {
         write_protected_request_bound(&mut stream, request, &verified.wire)?
     } else {
@@ -3187,6 +3232,119 @@ mod tests {
             socket.read_exact(&mut data).unwrap();
             assert_eq!(&data, b"K");
             sender.join().unwrap();
+        }
+    }
+
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    #[test]
+    fn ordinary_tcp_nodelay_adapter_preserves_borrowed_socket() {
+        for address in ["127.0.0.1:0", "[::1]:0"] {
+            let listener = TcpListener::bind(address).unwrap();
+            let mut peer = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+            let (mut socket, remote) = listener.accept().unwrap();
+            let clone = socket.try_clone().unwrap();
+            let local = socket.local_addr().unwrap();
+            socket
+                .set_read_timeout(Some(Duration::from_millis(500)))
+                .unwrap();
+            assert!(!socket.nodelay().unwrap());
+            ordinary_set_nodelay(&socket).unwrap();
+            assert!(clone.nodelay().unwrap());
+            assert_eq!(socket.local_addr().unwrap(), local);
+            assert_eq!(socket.peer_addr().unwrap(), remote);
+            assert_eq!(
+                socket.read_timeout().unwrap(),
+                Some(Duration::from_millis(500))
+            );
+            drop(clone);
+            peer.write_all(b"N").unwrap();
+            let mut value = [0];
+            socket.read_exact(&mut value).unwrap();
+            assert_eq!(&value, b"N");
+        }
+    }
+
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    #[test]
+    fn ordinary_reconnect_peer_adapter_retains_borrow_deadline_and_nodelay_order() {
+        for address in ["127.0.0.1:0", "[::1]:0"] {
+            let listener = TcpListener::bind(address).unwrap();
+            let peer_addr = listener.local_addr().unwrap();
+            let mut current = TcpStream::connect(peer_addr).unwrap();
+            let (mut first, _) = listener.accept().unwrap();
+            let mut clone = current.try_clone().unwrap();
+            current
+                .set_read_timeout(Some(Duration::from_millis(500)))
+                .unwrap();
+            assert_eq!(ordinary_reconnect_peer_addr(&current).unwrap(), peer_addr);
+            assert_eq!(
+                ordinary_reconnect_peer_addr(&current).unwrap(),
+                current.peer_addr().unwrap()
+            );
+            assert_eq!(
+                current.read_timeout().unwrap(),
+                Some(Duration::from_millis(500))
+            );
+            let deadline = Instant::now() + Duration::from_secs(1);
+            let remaining = deadline
+                .checked_duration_since(Instant::now())
+                .filter(|remaining| !remaining.is_zero())
+                .unwrap();
+            current = TcpStream::connect_timeout(
+                &ordinary_reconnect_peer_addr(&current).unwrap(),
+                remaining,
+            )
+            .unwrap();
+            ordinary_set_nodelay(&current).unwrap();
+            let (mut second, _) = listener.accept().unwrap();
+            assert!(current.nodelay().unwrap());
+            assert_eq!(ordinary_reconnect_peer_addr(&current).unwrap(), peer_addr);
+            assert_eq!(ordinary_reconnect_peer_addr(&clone).unwrap(), peer_addr);
+            clone.write_all(b"o").unwrap();
+            current.write_all(b"n").unwrap();
+            let mut old = [0];
+            let mut new = [0];
+            first.read_exact(&mut old).unwrap();
+            second.read_exact(&mut new).unwrap();
+            assert_eq!(&old, b"o");
+            assert_eq!(&new, b"n");
+        }
+    }
+
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    #[test]
+    fn ordinary_fixed_timeout_adapters_preserve_borrowed_socket_and_zero_error() {
+        for address in ["127.0.0.1:0", "[::1]:0"] {
+            let listener = TcpListener::bind(address).unwrap();
+            let mut peer = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+            let (mut socket, remote) = listener.accept().unwrap();
+            let clone = socket.try_clone().unwrap();
+            let local = socket.local_addr().unwrap();
+            ordinary_set_read_timeout(&socket, Some(Duration::from_secs(5))).unwrap();
+            ordinary_set_write_timeout(&socket, Some(Duration::from_secs(5))).unwrap();
+            assert_eq!(clone.read_timeout().unwrap(), Some(Duration::from_secs(5)));
+            assert_eq!(clone.write_timeout().unwrap(), Some(Duration::from_secs(5)));
+            let read_error = ordinary_set_read_timeout(&socket, Some(Duration::ZERO)).unwrap_err();
+            let write_error = ordinary_set_write_timeout(&socket, Some(Duration::ZERO)).unwrap_err();
+            let original = socket.set_read_timeout(Some(Duration::ZERO)).unwrap_err();
+            for error in [read_error, write_error] {
+                assert_eq!(error.kind(), original.kind());
+                assert_eq!(error.raw_os_error(), original.raw_os_error());
+                assert_eq!(error.to_string(), original.to_string());
+                assert_eq!(format!("{error:?}"), format!("{original:?}"));
+                assert!(error.get_ref().is_none() && error.into_inner().is_none());
+            }
+            ordinary_set_read_timeout(&socket, None).unwrap();
+            ordinary_set_write_timeout(&socket, None).unwrap();
+            assert_eq!(clone.read_timeout().unwrap(), None);
+            assert_eq!(clone.write_timeout().unwrap(), None);
+            assert_eq!(socket.local_addr().unwrap(), local);
+            assert_eq!(socket.peer_addr().unwrap(), remote);
+            drop(clone);
+            peer.write_all(b"T").unwrap();
+            let mut value = [0];
+            socket.read_exact(&mut value).unwrap();
+            assert_eq!(&value, b"T");
         }
     }
 

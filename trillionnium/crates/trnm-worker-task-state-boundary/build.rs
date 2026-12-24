@@ -14,6 +14,7 @@ mod clock_build;
 mod decisions_build;
 #[path = "ingress_flush_update_current_build.rs"]
 mod ingress_flush_update_build;
+mod journal_byte_extent_build;
 mod journal_record_capacity_build;
 #[path = "log_append_current_build.rs"]
 mod log_append_build;
@@ -57,6 +58,7 @@ fn main() {
     decisions_build::configure();
     shell_program_build::configure();
     journal_record_capacity_build::configure();
+    journal_byte_extent_build::configure();
     clock_build::configure(clock);
 }
 

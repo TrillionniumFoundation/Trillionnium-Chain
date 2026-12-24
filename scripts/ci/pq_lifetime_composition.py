@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Review the declared V1/root inventory union and conditional AND arithmetic.
 
-The current-v4 entry retains both the original v2 and previous current-v3 manifests by exact identity.
+The current-v5 entry retains the original v2 and previous current-v3/v4 manifests by exact identity.
 This is a research accounting contract, not a theorem checker. The two source
 inventories do not instantiate one security game. No numeric declaration, source
 checksum, or successful inspection can produce an actual lifetime bound.
@@ -17,15 +17,15 @@ from pathlib import Path
 import sys
 
 import pq_lifetime_budget as legacy
-import pq_lifetime_current_v3 as current_lifetime
+import pq_lifetime_current_v4 as current_lifetime
 import pq_root_dependency_register as root_register
-import pq_root_dependency_register_current_v4 as current_root
+import pq_root_dependency_register_current_v5 as current_root
 from pq_source_reader import SourceReadError, read_regular
 
-SCHEMA = "trnm-pq128-lifetime-composition-current-v4"
-RESULT_SCHEMA = "trnm-pq128-lifetime-composition-current-result-v4"
+SCHEMA = "trnm-pq128-lifetime-composition-current-v5"
+RESULT_SCHEMA = "trnm-pq128-lifetime-composition-current-result-v5"
 ARITHMETIC_SCHEMA = "trnm-pq128-root-composition-arithmetic-v2"
-DEFAULT_MANIFEST = "config/pon/pq128-lifetime-composition-current-v4.json"
+DEFAULT_MANIFEST = "config/pon/pq128-lifetime-composition-current-v5.json"
 REVIEW_BASE = "0f9b30549328e5be20f4d3e6e27bd132b42d90de"
 EXPERIMENT_ID = "trnm-proposed-joint-lifetime-experiment-v2"
 COMMON_GAME = "uninstantiated-common-root-game-v2"
@@ -46,9 +46,12 @@ INPUTS = {
     },
 }
 FROZEN_COMPOSITION = {'path': 'config/pon/pq128-lifetime-composition-v2.json', 'sha256': '5b527fbd56885bf7a7cba7516a45f0f911479b0d2867d03ff5361ee3e7a8b052'}
-PREVIOUS_CURRENT_COMPOSITION = {'path': 'config/pon/pq128-lifetime-composition-current-v3.json', 'sha256': '80b098c3dcdfe036003e954ef3b6e55c963bebc34c04fd6b0ac06a025c5c117f'}
-PREVIOUS_CORRESPONDENCE = {'path': 'config/pon/pq128-source-correspondence-current-v2.json', 'sha256': 'f2097792c8f0b4a21c47b6db377d5e9d0fdf540182046033649955b4f590dc24', 'source_snapshot_sha256': '8f76707162d604841a3fefd79f8bd695a58af1b6f29e0bfd548efa14af837dee'}
-CURRENT_CORRESPONDENCE = {'path': 'config/pon/pq128-source-correspondence-current-v3.json', 'sha256': '499b21dcfb660f0d45ee8dc91683b1fac004d04bb25be8171a4292cdd3ec4f00', 'source_snapshot_sha256': '7f0a309a3f6fc109a77529fda687e79d9127ff8bd9aa0e42aebef3cc9c7f4f72'}
+OLDER_CURRENT_COMPOSITION = {'path': 'config/pon/pq128-lifetime-composition-current-v3.json', 'sha256': '80b098c3dcdfe036003e954ef3b6e55c963bebc34c04fd6b0ac06a025c5c117f'}
+PREVIOUS_CURRENT_COMPOSITION = {'path': 'config/pon/pq128-lifetime-composition-current-v4.json', 'sha256': 'c47dbd0b46a72b915da2ddce8574928d00fce9bc7e3d5a3d5a71efd0c4d142d3'}
+OLDER_CORRESPONDENCE = {'path': 'config/pon/pq128-source-correspondence-current-v2.json', 'sha256': 'f2097792c8f0b4a21c47b6db377d5e9d0fdf540182046033649955b4f590dc24', 'source_snapshot_sha256': '8f76707162d604841a3fefd79f8bd695a58af1b6f29e0bfd548efa14af837dee'}
+PREVIOUS_CORRESPONDENCE = {'path': 'config/pon/pq128-source-correspondence-current-v3.json', 'sha256': '499b21dcfb660f0d45ee8dc91683b1fac004d04bb25be8171a4292cdd3ec4f00', 'source_snapshot_sha256': '7f0a309a3f6fc109a77529fda687e79d9127ff8bd9aa0e42aebef3cc9c7f4f72'}
+CURRENT_CORRESPONDENCE = {'path': 'config/pon/pq128-source-correspondence-current-v4.json', 'sha256': 'deb9b109076845b30cadea19ed06a7dfe02317fc3543b96de9b76649409c63e5', 'source_snapshot_sha256': 'ad425f998d74d1b8632753b86d4294340d7f3cfe922ccdf965b20d803a60be7a'}
+PREVIOUS_ROOT_CORRESPONDENCE = {'path': 'config/pon/pq-root-source-correspondence-current-v4.json', 'sha256': '8b3acd837cf991b373c55be25a5f7f33981f8fce878cf4fd3db5f724d0385b50', 'source_snapshot_sha256': '1f584875a93b00004d528fe9b23604376e2b89ae36b5dcb5b4b9ae87736aff7c'}
 CURRENT_ROOT_CORRESPONDENCE = {"path": current_root.DEFAULT_MAP, "sha256": current_root.EXPECTED_MAP_SHA256,
                                "source_snapshot_sha256": current_root.EXPECTED_CURRENT_FILES_SHA256}
 PRIMITIVES = {
@@ -134,6 +137,7 @@ def default_manifest():
         "frozen_review_base_revision": REVIEW_BASE,
         "frozen_composition": copy.deepcopy(FROZEN_COMPOSITION),
         "previous_current_composition": copy.deepcopy(PREVIOUS_CURRENT_COMPOSITION),
+        "older_current_composition": copy.deepcopy(OLDER_CURRENT_COMPOSITION),
         "current_lifetime_correspondence": copy.deepcopy(CURRENT_CORRESPONDENCE),
         "current_root_correspondence": copy.deepcopy(CURRENT_ROOT_CORRESPONDENCE),
         "input_manifests": copy.deepcopy(INPUTS),
@@ -436,6 +440,7 @@ def validate_manifest(data):
         "frozen_review_base_revision": REVIEW_BASE,
         "frozen_composition": copy.deepcopy(FROZEN_COMPOSITION),
         "previous_current_composition": copy.deepcopy(PREVIOUS_CURRENT_COMPOSITION),
+        "older_current_composition": copy.deepcopy(OLDER_CURRENT_COMPOSITION),
         "current_lifetime_correspondence": copy.deepcopy(CURRENT_CORRESPONDENCE),
         "current_root_correspondence": copy.deepcopy(CURRENT_ROOT_CORRESPONDENCE),
         "declared_source_union_consistent": False, "source_binding_scope": "unbound",
@@ -472,11 +477,22 @@ def inspect(root, manifest_path=DEFAULT_MANIFEST):
         # The previous declaration is historical evidence, not current source acceptance.
         previous = legacy.strict_json(previous_raw)
         expected_previous = default_manifest()
-        expected_previous["schema"] = "trnm-pq128-lifetime-composition-current-v3"
+        expected_previous["schema"] = "trnm-pq128-lifetime-composition-current-v4"
         expected_previous["current_lifetime_correspondence"] = copy.deepcopy(PREVIOUS_CORRESPONDENCE)
-        del expected_previous["previous_current_composition"]
-        del expected_previous["current_root_correspondence"]
+        expected_previous["current_root_correspondence"] = copy.deepcopy(PREVIOUS_ROOT_CORRESPONDENCE)
+        expected_previous["previous_current_composition"] = copy.deepcopy(OLDER_CURRENT_COMPOSITION)
+        del expected_previous["older_current_composition"]
         exact(previous, expected_previous, "previous current composition")
+        older_raw = read_regular(root, OLDER_CURRENT_COMPOSITION["path"], MAX_BYTES)
+        require(hashlib.sha256(older_raw).hexdigest() == OLDER_CURRENT_COMPOSITION["sha256"],
+                "input manifest differs from reviewed bytes: older current composition")
+        older = legacy.strict_json(older_raw)
+        expected_older = copy.deepcopy(expected_previous)
+        expected_older["schema"] = "trnm-pq128-lifetime-composition-current-v3"
+        expected_older["current_lifetime_correspondence"] = copy.deepcopy(OLDER_CORRESPONDENCE)
+        del expected_older["previous_current_composition"]
+        del expected_older["current_root_correspondence"]
+        exact(older, expected_older, "older current composition")
         children = {}
         child_bytes = {}
         for name, item in INPUTS.items():
@@ -558,7 +574,7 @@ def inspect(root, manifest_path=DEFAULT_MANIFEST):
         })
         for path, expected_bytes in (
                 (manifest_path, raw), (FROZEN_COMPOSITION["path"], frozen_raw),
-                (PREVIOUS_CURRENT_COMPOSITION["path"], previous_raw), *child_bytes.items()):
+                (PREVIOUS_CURRENT_COMPOSITION["path"], previous_raw), (OLDER_CURRENT_COMPOSITION["path"], older_raw), *child_bytes.items()):
             require(read_regular(root, path, MAX_BYTES) == expected_bytes,
                     "composition metadata changed during inspection: " + path)
         return result

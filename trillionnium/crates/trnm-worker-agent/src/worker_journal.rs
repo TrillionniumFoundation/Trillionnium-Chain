@@ -177,6 +177,12 @@ pub(crate) fn read<T: DeserializeOwned>(path: &Path) -> Result<Vec<T>> {
     decode(&read_raw(path)?)
 }
 
+#[cfg(worker_journal_byte_extent_hia)]
+fn enforce_journal_byte_extent(left: usize, right: usize) -> Result<()> {
+    trnm_worker_task_state_boundary::journal_byte_extent::check(left, right)
+        .map_err(anyhow::Error::from)
+}
+
 pub(crate) fn append(path: &Path, line: &str) -> Result<()> {
     ensure!(
         !line.contains(['\n', '\r']),
@@ -193,15 +199,19 @@ pub(crate) fn append(path: &Path, line: &str) -> Result<()> {
         records.len() < MAX_LOG_RECORDS,
         "worker journal record capacity"
     );
+    #[cfg(not(worker_journal_byte_extent_hia))]
     let total = bytes
         .len()
         .checked_add(line.len())
         .and_then(|n| n.checked_add(1))
         .ok_or_else(|| anyhow!("worker journal length overflow"))?;
+    #[cfg(not(worker_journal_byte_extent_hia))]
     ensure!(
         total as u64 <= MAX_LOG_BYTES,
         "worker journal byte capacity"
     );
+    #[cfg(worker_journal_byte_extent_hia)]
+    enforce_journal_byte_extent(bytes.len(), line.len())?;
     file.seek(SeekFrom::End(0))?;
     file.write_all(line.as_bytes())?;
     file.write_all(b"\n")?;
@@ -219,15 +229,19 @@ fn encode<T: Serialize>(records: &[T]) -> Result<Vec<u8>> {
     let mut bytes = Vec::new();
     for record in records {
         let encoded = serde_json::to_vec(record)?;
+        #[cfg(not(worker_journal_byte_extent_hia))]
         let total = bytes
             .len()
             .checked_add(encoded.len())
             .and_then(|n| n.checked_add(1))
             .ok_or_else(|| anyhow!("worker journal length overflow"))?;
+        #[cfg(not(worker_journal_byte_extent_hia))]
         ensure!(
             total as u64 <= MAX_LOG_BYTES,
             "worker journal byte capacity"
         );
+        #[cfg(worker_journal_byte_extent_hia)]
+        enforce_journal_byte_extent(bytes.len(), encoded.len())?;
         bytes.extend_from_slice(&encoded);
         bytes.push(b'\n');
     }
@@ -1252,6 +1266,62 @@ mod journal_record_capacity_candidate_tests {
                 trnm_worker_task_state_boundary::journal_record_capacity::count(&raw).unwrap(),
                 n.min(MAX_LOG_RECORDS + 1)
             );
+        }
+    }
+}
+
+#[cfg(test)]
+mod journal_byte_extent_candidate_tests {
+    use super::*;
+
+    #[test]
+    fn actual_append_and_encode_preserve_exact_byte_limit_and_refuse_without_mutation() {
+        let limit = MAX_LOG_BYTES as usize;
+        let mut payload = "x".repeat(limit - 3);
+        let encoded = encode(&[&payload]).unwrap();
+        assert_eq!(encoded.len(), limit);
+        assert_eq!(encoded.first(), Some(&b'"'));
+        assert!(encoded.ends_with(b"\"\n"));
+        payload.push('x');
+        assert_eq!(
+            encode(&[&payload]).unwrap_err().to_string(),
+            "worker journal byte capacity"
+        );
+        drop(payload);
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path().join("byte-extent");
+        let record = std::str::from_utf8(&encoded[..limit - 1]).unwrap();
+        append(&path, record).unwrap();
+        assert_eq!(fs::metadata(&path).unwrap().len(), MAX_LOG_BYTES);
+        assert_eq!(
+            append(&path, "null").unwrap_err().to_string(),
+            "worker journal byte capacity"
+        );
+        assert_eq!(fs::read(&path).unwrap(), encoded);
+        assert_eq!(
+            append(&path, "null\n").unwrap_err().to_string(),
+            "one complete JSON record is required"
+        );
+        assert_eq!(fs::metadata(&path).unwrap().len(), MAX_LOG_BYTES);
+    }
+
+    #[cfg(worker_journal_byte_extent_hia)]
+    #[test]
+    fn native_extent_retains_overflow_before_capacity_for_full_usize_domain() {
+        let cap = MAX_LOG_BYTES as usize;
+        let values = [0, 1, cap - 1, cap, cap + 1, usize::MAX - 1, usize::MAX];
+        for left in values {
+            for right in values {
+                let expected = match left.checked_add(right).and_then(|n| n.checked_add(1)) {
+                    None => Some("worker journal length overflow"),
+                    Some(n) if n as u64 > MAX_LOG_BYTES => Some("worker journal byte capacity"),
+                    Some(_) => None,
+                };
+                let observed = enforce_journal_byte_extent(left, right)
+                    .err()
+                    .map(|e| e.to_string());
+                assert_eq!(observed.as_deref(), expected);
+            }
         }
     }
 }

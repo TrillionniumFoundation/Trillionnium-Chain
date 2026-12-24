@@ -25,3 +25,14 @@ Reproduce on the pinned Linux x86-64 toolchain using
 with explicit HIA compiler path and SHA256; generated image/binding/manifest
 destination must not exist. The current producer and transport are bound
 inputs. Transport smoke cases are not Node or production qualification.
+
+### Selected native process entry readiness v1
+
+The fixed, source-bound entry emits exactly one `R` byte to the separately
+captured stderr descriptor before reading request input or running the HIA
+core. The parent validates this entry marker while serializing native exec
+readiness and the original single nonblocking owner-lock acquisition. It
+then releases the process-local fence before proof execution, readback and
+ordinary child wait. The original stdout request/result frame, deadline and
+refusal checks are retained; any additional stderr byte is rejected. The
+verdict grants no production activation.

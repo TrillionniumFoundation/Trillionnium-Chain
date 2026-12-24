@@ -568,6 +568,7 @@ class ReviewedSourceTests(ContractCase):
             historical = {
                 "trillionnium/Cargo.lock": "tests/fixtures/w1-lifetime-current-v2-lock-4e6de45/Cargo.lock",
                 "trillionnium/crates/trnm-pon-node/Cargo.toml": "tests/fixtures/pq-root-register-v3-822b9734/Cargo.toml",
+                "trillionnium/crates/trnm-pon-node/src/lib.rs": "tests/fixtures/pq-root-register-current-v4-37a69c7/lib.rs",
             }
             source = ROOT / historical.get(relative, relative)
             if relative in historical:

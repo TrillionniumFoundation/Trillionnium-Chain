@@ -18,8 +18,15 @@ default = []
 hia-tcp-frame-native = ["trnm-transport/hia-tcp-frame-native"]
 # Separately selected Linux x86-64 borrowed ordinary socket setup only.
 hia-socket-nonblocking-native = ["trnm-transport/hia-socket-nonblocking-native"]
+# Explicit borrowed ordinary TCP_NODELAY setup; no owner/authority transfer.
+hia-socket-nodelay-native = ["trnm-transport/hia-socket-nodelay-native"]
+hia-socket-peer-addr-native = ["trnm-transport/hia-socket-peer-addr-native"]
+# Explicit borrowed fixed Duration/None socket timeout, distinct absolute framing.
+hia-socket-timeout-native = ["trnm-transport/hia-socket-timeout-native"]
 # Explicit native ordinary initialization marker and file-I/O owner.
 hia-node-init-io-native = ["trnm-sqlite-io-boundary/hia-node-init-io-native"]
+# Explicit selected reservation decision; original SQLite receipt owner retained.
+hia-sqlite-reserve-growth-native = ["trnm-sqlite-io-boundary/hia-sqlite-reserve-growth-native"]
 # Compile-time ordinary M12 prepare consumer; preserves the existing V3 owner.
 hia-generation-prepare-native = ["trnm-service-settlement/hia-generation-prepare-native"]
 # Separately selected ordinary bind_job/fail/cancel consumers; V3 ownership stays in place.

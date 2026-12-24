@@ -16,6 +16,9 @@ consensus_authority = false
 default = []
 hia-tcp-frame-native = ["dep:sha2"]
 hia-socket-nonblocking-native = ["dep:sha2"]
+hia-socket-nodelay-native = ["dep:sha2"]
+hia-socket-peer-addr-native = ["dep:sha2"]
+hia-socket-timeout-native = ["dep:sha2"]
 
 [dependencies]
 

@@ -17,8 +17,10 @@ NODE="trillionnium/crates/trnm-pon-node/"
 DEST=ROOT/(NODE+"src/research_work_schedule_native_composed")
 ROUTE="hia/src/consensus/work_schedule_target_route.hepta"
 WINDOW="hia/src/consensus/work_schedule_window_append.hepta"
+ANCHOR="hia/src/consensus/work_schedule_anchor_append.hepta"
 RUNTIME_SOURCES={
-    "ROUTE_SOURCE":ROUTE,"WINDOW_SOURCE":WINDOW,
+    "FENCE_SOURCE":NODE+"src/native_process_owner_fence.rs",
+    "ROUTE_SOURCE":ROUTE,"WINDOW_SOURCE":WINDOW,"ANCHOR_SOURCE":ANCHOR,
     "TRANSPORT_SOURCE":PREFIX+"transport.S","BUILD_SOURCE":PREFIX+"build.py",
     "COMPONENTS_SOURCE":"hia/components.json","TOOLCHAIN_SOURCE":"hia/toolchain.lock.json",
     "OWNER_SOURCE":NODE+"src/research_work_schedule_native_composed.rs",
@@ -33,9 +35,12 @@ EXTRA_SOURCES=(NODE+"Cargo.toml","trillionnium/Cargo.lock",PREFIX+"README.md",
     "hia/src/consensus/WORK_SCHEDULE_TARGET_ROUTE.md","hia/src/consensus/WORK_SCHEDULE_WINDOW_APPEND.md",
     "hia/tests/rust_consensus_work_schedule_target_route_reference.rs",
     "hia/tests/rust_consensus_work_schedule_window_append_reference.rs",
-    "hia/tests/test_consensus_work_schedule_target_route.py","hia/tests/test_consensus_work_schedule_window_append.py")
-KERNELS={"route":(ROUTE,327840,208),"window":(WINDOW,120,128)}
-FILES=("route.elf","window.elf","binding.rs","manifest.json")
+    "hia/tests/test_consensus_work_schedule_target_route.py","hia/tests/test_consensus_work_schedule_window_append.py",
+    "hia/src/consensus/WORK_SCHEDULE_ANCHOR_APPEND.md",
+    "hia/tests/rust_consensus_work_schedule_anchor_append_reference.rs",
+    "hia/tests/test_consensus_work_schedule_anchor_append.py")
+KERNELS={"route":(ROUTE,327840,208),"window":(WINDOW,120,128),"anchor":(ANCHOR,496,416)}
+FILES=("route.elf","window.elf","anchor.elf","binding.rs","manifest.json")
 
 def sources():
     names=set(RUNTIME_SOURCES.values())|set(EXTRA_SOURCES)
@@ -61,22 +66,30 @@ def smoke(name,path,out,input_limit,extent):
     if name=="route":
         frame=b"NWTG0001"+struct.pack("<7Q",1,0,0,16,1,10,0)+bytes([1])*32+bytes([16])*32+bytes([255])*32+bytes([3])*32+struct.pack("<2Q",0,1000)+bytes([16])*32
         payload=struct.pack("<Q",2)+bytes([16])*32+bytes(152)
-    else:
+    elif name=="window":
         frame=b"NWSW0001"+struct.pack("<14Q",1,1000,1001,1000,*([0]*10))
         payload=struct.pack("<14Q",2,1001,1001,1000,1001,*([0]*9))
+    else:
+        word=lambda n:struct.pack("<Q",n)
+        h=lambda n:bytes([n])*32
+        frame=(b"NWSA0001"+b"".join(map(word,[1,3,0,1]))+h(1)+h(1)+h(2)+
+               word(3)+word(2000)+h(16)+h(16)+word(1900)+bytes(112)+
+               bytes([3])*64+bytes([4])*64+h(5))
+        anchor=frame[40:72]+frame[104:144]+frame[152:184]+frame[216:224]
+        payload=word(1)+anchor+frame[104:184]+frame[336:400]+frame[32:40]+frame[72:104]+frame[400:496]
     scratch=b"\x19\x7e\x00\xff\x31\x55\xa6\xcc"
     expected=bytes(8)+payload+bytes([0xa5])*16+scratch+frame
     r=subprocess.run([str(path)],input=frame,capture_output=True,timeout=10)
-    require(r.returncode==0 and not r.stderr and r.stdout==expected,"actual "+name+" transport golden differs")
+    require(r.returncode==0 and r.stderr==b"R" and r.stdout==expected,"actual "+name+" transport golden differs")
     save(out/(name+"-smoke.raw"),r.stdout)
     short=frame[:7]
     r=subprocess.run([str(path)],input=short,capture_output=True,timeout=10)
     expected_bad=struct.pack("<Q",1)+bytes([0xa5])*extent+scratch+short
-    require(r.returncode==0 and not r.stderr and r.stdout==expected_bad,"actual short frame boundary differs")
+    require(r.returncode==0 and r.stderr==b"R" and r.stdout==expected_bad,"actual short frame boundary differs")
     save(out/(name+"-short.raw"),r.stdout)
     r=subprocess.run([str(path)],input=bytes(input_limit+1),capture_output=True,timeout=10)
-    require(r.returncode==1 and not r.stdout and not r.stderr,"actual transport admitted over-cap frame")
-    return {"golden":identity(expected),"short_refusal":identity(expected_bad),"over_cap_exit":1}
+    require(r.returncode==1 and not r.stdout and r.stderr==b"R","actual transport admitted over-cap frame")
+    return {"golden":identity(expected),"short_refusal":identity(expected_bad),"over_cap_exit":1,"entry_readiness":identity(b"R")}
 
 def build(out,install):
     out=Path(out).absolute()

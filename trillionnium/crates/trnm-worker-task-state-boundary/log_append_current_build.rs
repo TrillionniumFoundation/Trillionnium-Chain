@@ -10,13 +10,13 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 
 const PROFILE: &str = "TRNM_WORKER_LOG_APPEND_PROFILE";
-const MANIFEST: &str = "native/current_profiles_v3/log_append_source.json";
-const BINDING: &str = "native/current_profiles_v3/log_append_binding.rs";
-const ARCHIVE: &str = "native/current_profiles_v3/log_append_selfhost.hex";
+const MANIFEST: &str = "native/current_profiles_v4/log_append_source.json";
+const BINDING: &str = "native/current_profiles_v4/log_append_binding.rs";
+const ARCHIVE: &str = "native/current_profiles_v4/log_append_selfhost.hex";
 const ACK_PROFILE: &str = "TRNM_WORKER_ACK_APPEND_PROFILE";
-const ACK_MANIFEST: &str = "native/current_profiles_v3/ack_append_source.json";
-const ACK_ARCHIVE: &str = "native/current_profiles_v3/ack_append_selfhost.hex";
-const SCRIPT: &str = "native/current_profiles_v3/ack_append_sections.ld";
+const ACK_MANIFEST: &str = "native/current_profiles_v4/ack_append_source.json";
+const ACK_ARCHIVE: &str = "native/current_profiles_v4/ack_append_selfhost.hex";
+const SCRIPT: &str = "native/current_profiles_v4/ack_append_sections.ld";
 const COMPILER: &str = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
 const TOOLCHAIN: &str = "f33d8da316de8fdf27b504371f1a5310997ff548";
 const TARGET: &str = "x86_64-unknown-linux-gnu";
@@ -27,7 +27,7 @@ const MAX_INPUT_BYTES: usize = 64 * 1024 * 1024;
 // Cargo dependency graph merely to parse build metadata. Qualification checks
 // the complete table against the exact raw JSON whose digest is pinned below.
 mod binding {
-    include!("native/current_profiles_v3/log_append_binding.rs");
+    include!("native/current_profiles_v4/log_append_binding.rs");
 }
 
 #[cfg(target_os = "linux")]
@@ -181,7 +181,7 @@ pub fn configure() {
     };
     assert_eq!(
         binding::PUBLICATION_NAMESPACE,
-        "trnm.worker-six-profiles-current.v3"
+        "trnm.worker-six-profiles-current.v4"
     );
     assert_eq!(
         profile,
@@ -279,7 +279,7 @@ pub fn configure() {
     let script = acquire(&closed_path(&directory, SCRIPT), 16 * 1024);
     assert_eq!(
         binding::SHARED_SCRIPT_PATH,
-        "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v3/ack_append_sections.ld"
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v4/ack_append_sections.ld"
     );
     bind(
         &script,

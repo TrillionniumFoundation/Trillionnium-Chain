@@ -26,6 +26,8 @@ LEGACY = composition.legacy.DEFAULT_MANIFEST
 SOURCE_LOCK = composition.legacy.DEFAULT_SOURCE_LOCK
 CURRENT_MAP = composition.current_lifetime.DEFAULT_MAP
 PREVIOUS_MAP = composition.current_lifetime.predecessor.DEFAULT_MAP
+OLDER_MAP = composition.current_lifetime.predecessor.predecessor.DEFAULT_MAP
+OLDER_COMPOSITION = composition.OLDER_CURRENT_COMPOSITION["path"]
 PREVIOUS_COMPOSITION = composition.PREVIOUS_CURRENT_COMPOSITION["path"]
 FROZEN_COMPOSITION = "config/pon/pq128-lifetime-composition-v2.json"
 ROOT_REGISTER = composition.root_register.DEFAULT_MANIFEST
@@ -303,7 +305,7 @@ class InventoryContractTests(ContractCase):
         data = load(MANIFEST)
         self.assertEqual(data, composition.default_manifest())
         self.remains_unqualified(composition.validate_manifest(data))
-        self.assertEqual(data["schema"], "trnm-pq128-lifetime-composition-current-v4")
+        self.assertEqual(data["schema"], "trnm-pq128-lifetime-composition-current-v5")
         self.assertEqual(data["frozen_composition"]["sha256"],
                          hashlib.sha256((ROOT / FROZEN_COMPOSITION).read_bytes()).hexdigest())
         with self.assertRaises(composition.CompositionError):
@@ -455,7 +457,8 @@ class SourceInspectionTests(ContractCase):
         paths = set(self.legacy_files) | set(self.root_files)
         paths.update((MANIFEST, LEGACY, SOURCE_LOCK, ROOT_REGISTER, CURRENT_MAP,
                       FROZEN_COMPOSITION, PREVIOUS_COMPOSITION, PREVIOUS_MAP,
-                      composition.current_root.DEFAULT_MAP))
+                      composition.current_root.DEFAULT_MAP, composition.current_root.predecessor.DEFAULT_MAP,
+                      OLDER_MAP, OLDER_COMPOSITION))
         for path in paths:
             destination = self.root / path
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -513,7 +516,7 @@ class SourceInspectionTests(ContractCase):
 
     def test_missing_each_child_manifest_or_legacy_lock_is_refused(self):
         for path in (LEGACY, ROOT_REGISTER, SOURCE_LOCK, FROZEN_COMPOSITION,
-                     PREVIOUS_COMPOSITION, PREVIOUS_MAP):
+                     PREVIOUS_COMPOSITION, PREVIOUS_MAP, OLDER_COMPOSITION, OLDER_MAP):
             with self.subTest(path=path):
                 data = (self.root / path).read_bytes()
                 (self.root / path).unlink()
@@ -524,7 +527,7 @@ class SourceInspectionTests(ContractCase):
                     (self.root / path).write_bytes(data)
 
     def test_changed_child_manifest_bytes_are_refused_even_when_json_semantics_match(self):
-        for path in (LEGACY, ROOT_REGISTER, FROZEN_COMPOSITION, PREVIOUS_COMPOSITION):
+        for path in (LEGACY, ROOT_REGISTER, FROZEN_COMPOSITION, PREVIOUS_COMPOSITION, OLDER_COMPOSITION):
             with self.subTest(path=path):
                 data = (self.root / path).read_bytes()
                 (self.root / path).write_bytes(data + b"\n")
@@ -554,7 +557,7 @@ class SourceInspectionTests(ContractCase):
             composition.inspect(self.root)
 
     def test_actual_current_transition_paths_cannot_use_historical_sources(self):
-        for path in composition.current_lifetime.EXPECTED_TRANSITION_PATHS:
+        for path in composition.current_lifetime.EXPECTED_TRANSITION_PATHS | composition.current_lifetime.predecessor.EXPECTED_TRANSITION_PATHS:
             with self.subTest(path=path):
                 source = self.root / path
                 raw = source.read_bytes()

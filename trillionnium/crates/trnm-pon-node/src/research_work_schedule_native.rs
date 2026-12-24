@@ -62,6 +62,11 @@ const SOURCES: &[(&[u8], usize, &str)] = &[
         OWNER_SOURCE_SHA256,
     ),
     (
+        include_bytes!("native_process_owner_fence.rs"),
+        FENCE_SOURCE_BYTES,
+        FENCE_SOURCE_SHA256,
+    ),
+    (
         include_bytes!("research_work_schedule.rs"),
         CALLER_SOURCE_BYTES,
         CALLER_SOURCE_SHA256,
@@ -196,10 +201,30 @@ pub(super) fn capture_bytes(image: &File, frame: &[u8], expected_bytes: usize) -
         .stdin(Stdio::from(input))
         .stdout(Stdio::from(output.try_clone()?))
         .stderr(Stdio::from(error.try_clone()?));
+    let fence = crate::native_process_owner_fence::acquire()?;
     let mut running = Running(Some(command.spawn()?));
     #[cfg(test)]
     NATIVE_CALLS.set(NATIVE_CALLS.get() + 1);
     let started = Instant::now();
+    if let Err(error) = crate::native_process_owner_fence::await_entry(
+        &mut running.0,
+        &error,
+        started,
+        WORKER_LIMIT,
+        crate::native_process_owner_fence::EntryErrors {
+            deadline: "SCHEDULE_HIA_PRECHECK_DEADLINE",
+            stderr: "SCHEDULE_HIA_PRECHECK_STDERR",
+            process_exit: "SCHEDULE_HIA_PRECHECK_PROCESS_EXIT",
+        },
+        &mut || Ok(()),
+    ) {
+        if let Err(cleanup) = running.terminate() {
+            crate::native_process_owner_fence::cleanup_uncertain();
+            return Err(cleanup);
+        }
+        return Err(error);
+    }
+    drop(fence);
     let result = (|| -> Result<Vec<u8>> {
         loop {
             ensure(
@@ -210,7 +235,10 @@ pub(super) fn capture_bytes(image: &File, frame: &[u8], expected_bytes: usize) -
                 output.metadata()?.len() <= expected_bytes as u64,
                 "SCHEDULE_HIA_PRECHECK_OUTPUT_LENGTH",
             )?;
-            ensure(error.metadata()?.len() == 0, "SCHEDULE_HIA_PRECHECK_STDERR")?;
+            ensure(
+                crate::native_process_owner_fence::marker(&error, "SCHEDULE_HIA_PRECHECK_STDERR")?,
+                "SCHEDULE_HIA_PRECHECK_STDERR",
+            )?;
             let child = running.0.as_mut().ok_or("SCHEDULE_HIA_PRECHECK_CHILD")?;
             if let Some(status) = child.try_wait()? {
                 running.0.take();
@@ -223,7 +251,10 @@ pub(super) fn capture_bytes(image: &File, frame: &[u8], expected_bytes: usize) -
             output.metadata()?.len() == expected_bytes as u64,
             "SCHEDULE_HIA_PRECHECK_OUTPUT_LENGTH",
         )?;
-        ensure(error.metadata()?.len() == 0, "SCHEDULE_HIA_PRECHECK_STDERR")?;
+        ensure(
+            crate::native_process_owner_fence::marker(&error, "SCHEDULE_HIA_PRECHECK_STDERR")?,
+            "SCHEDULE_HIA_PRECHECK_STDERR",
+        )?;
         let mut result = vec![0; expected_bytes];
         output.seek(SeekFrom::Start(0))?;
         output.read_exact(&mut result)?;

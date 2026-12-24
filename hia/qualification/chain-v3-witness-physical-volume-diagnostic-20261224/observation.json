@@ -1,0 +1,374 @@
+{
+  "actual_original_default_unit_elf": {
+    "bytes": 668777192,
+    "sha256": "6a0901224868ab81594c1e032dac5b589149e2ccc3b1e8f19edc6fa07a41ad4e"
+  },
+  "actual_physical_volume_comparison": {
+    "diagnostic": {
+      "device_major_minor": "8:19",
+      "filesystem": "ext4",
+      "receipt": {
+        "bytes": 2420,
+        "sha256": "ad04610cb1711c4c6e1e7b857e6b9ea53ad1803723fba25029103b83af08c8fe"
+      },
+      "runs": [
+        {
+          "actual_summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1578 filtered out; finished in 5.88s",
+          "phase_observations": [
+            {
+              "accepted": true,
+              "cas_commit_attempted": true,
+              "cas_committed": true,
+              "effective_remaining_ns": 9974256019,
+              "fixture_delay_entered": false,
+              "kind": "service_cas",
+              "phases": {
+                "service_commit": {
+                  "completed": 1,
+                  "failed": 0,
+                  "started": 1,
+                  "thread_cpu_ns": 616485,
+                  "wall_ns": 26404437
+                }
+              },
+              "thread_cpu_ns": 41327827,
+              "wall_ns": 67116981
+            },
+            {
+              "accepted": true,
+              "cas_commit_attempted": false,
+              "cas_committed": false,
+              "effective_remaining_ns": 249999565,
+              "fixture_delay_entered": false,
+              "kind": "client_cas",
+              "phases": {
+                "request_sign_including_self_verify": {
+                  "completed": 1,
+                  "failed": 0,
+                  "started": 1,
+                  "thread_cpu_ns": 16158274,
+                  "wall_ns": 16155114
+                },
+                "transport": {
+                  "completed": 1,
+                  "failed": 0,
+                  "started": 1,
+                  "thread_cpu_ns": 2071776,
+                  "wall_ns": 67312961
+                }
+              },
+              "thread_cpu_ns": 23870366,
+              "wall_ns": 89113121
+            }
+          ],
+          "returncode": 0,
+          "stderr": {
+            "bytes": 36040,
+            "sha256": "af07736899c406022f82dd34635215e7d1ccab1eee9c6e9b4d95d5c708a58984"
+          },
+          "stdout": {
+            "bytes": 242,
+            "sha256": "eb55a03cbd9a7dcc720866c91ba19dae878a2a0355ae5eee5c3f31603573bb39"
+          },
+          "test": "store::pq_rollback_witness::combined_tests::guarded_npq6_valid_submit_exact_replay_and_independent_process_restart"
+        },
+        {
+          "actual_summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1578 filtered out; finished in 24.07s",
+          "phase_observations": [
+            {
+              "accepted": true,
+              "cas_commit_attempted": true,
+              "cas_committed": true,
+              "effective_remaining_ns": 9960291221,
+              "fixture_delay_entered": false,
+              "kind": "service_cas",
+              "phases": {
+                "service_commit": {
+                  "completed": 1,
+                  "failed": 0,
+                  "started": 1,
+                  "thread_cpu_ns": 719397,
+                  "wall_ns": 15760980
+                }
+              },
+              "thread_cpu_ns": 52072528,
+              "wall_ns": 67113502
+            },
+            {
+              "accepted": true,
+              "cas_commit_attempted": true,
+              "cas_committed": true,
+              "effective_remaining_ns": 9929087244,
+              "fixture_delay_entered": false,
+              "kind": "service_cas",
+              "phases": {
+                "service_commit": {
+                  "completed": 1,
+                  "failed": 0,
+                  "started": 1,
+                  "thread_cpu_ns": 659723,
+                  "wall_ns": 26097700
+                }
+              },
+              "thread_cpu_ns": 22403104,
+              "wall_ns": 47842643
+            },
+            {
+              "accepted": true,
+              "cas_commit_attempted": true,
+              "cas_committed": true,
+              "effective_remaining_ns": 9957611319,
+              "fixture_delay_entered": false,
+              "kind": "service_cas",
+              "phases": {
+                "service_commit": {
+                  "completed": 1,
+                  "failed": 0,
+                  "started": 1,
+                  "thread_cpu_ns": 617982,
+                  "wall_ns": 26206605
+                }
+              },
+              "thread_cpu_ns": 52776373,
+              "wall_ns": 78670195
+            },
+            {
+              "accepted": true,
+              "cas_commit_attempted": true,
+              "cas_committed": true,
+              "effective_remaining_ns": 9985681551,
+              "fixture_delay_entered": false,
+              "kind": "service_cas",
+              "phases": {
+                "service_commit": {
+                  "completed": 1,
+                  "failed": 0,
+                  "started": 1,
+                  "thread_cpu_ns": 529658,
+                  "wall_ns": 24560356
+                }
+              },
+              "thread_cpu_ns": 20775273,
+              "wall_ns": 44828424
+            },
+            {
+              "accepted": true,
+              "cas_commit_attempted": true,
+              "cas_committed": true,
+              "effective_remaining_ns": 9972298969,
+              "fixture_delay_entered": false,
+              "kind": "service_cas",
+              "phases": {
+                "service_commit": {
+                  "completed": 1,
+                  "failed": 0,
+                  "started": 1,
+                  "thread_cpu_ns": 566208,
+                  "wall_ns": 14500334
+                }
+              },
+              "thread_cpu_ns": 42975352,
+              "wall_ns": 56910086
+            },
+            {
+              "accepted": true,
+              "cas_commit_attempted": true,
+              "cas_committed": true,
+              "effective_remaining_ns": 9957605117,
+              "fixture_delay_entered": false,
+              "kind": "service_cas",
+              "phases": {
+                "service_commit": {
+                  "completed": 1,
+                  "failed": 0,
+                  "started": 1,
+                  "thread_cpu_ns": 692430,
+                  "wall_ns": 27212319
+                }
+              },
+              "thread_cpu_ns": 37166548,
+              "wall_ns": 63686664
+            },
+            {
+              "accepted": true,
+              "cas_commit_attempted": true,
+              "cas_committed": true,
+              "effective_remaining_ns": 9955816916,
+              "fixture_delay_entered": false,
+              "kind": "service_cas",
+              "phases": {
+                "service_commit": {
+                  "completed": 1,
+                  "failed": 0,
+                  "started": 1,
+                  "thread_cpu_ns": 696330,
+                  "wall_ns": 14496059
+                }
+              },
+              "thread_cpu_ns": 52236660,
+              "wall_ns": 66036740
+            },
+            {
+              "accepted": true,
+              "cas_commit_attempted": true,
+              "cas_committed": true,
+              "effective_remaining_ns": 9968682607,
+              "fixture_delay_entered": false,
+              "kind": "service_cas",
+              "phases": {
+                "service_commit": {
+                  "completed": 1,
+                  "failed": 0,
+                  "started": 1,
+                  "thread_cpu_ns": 721965,
+                  "wall_ns": 20010375
+                }
+              },
+              "thread_cpu_ns": 38484644,
+              "wall_ns": 57774840
+            },
+            {
+              "accepted": true,
+              "cas_commit_attempted": true,
+              "cas_committed": true,
+              "effective_remaining_ns": 9981538740,
+              "fixture_delay_entered": false,
+              "kind": "service_cas",
+              "phases": {
+                "service_commit": {
+                  "completed": 1,
+                  "failed": 0,
+                  "started": 1,
+                  "thread_cpu_ns": 729485,
+                  "wall_ns": 27420586
+                }
+              },
+              "thread_cpu_ns": 43655452,
+              "wall_ns": 70348466
+            },
+            {
+              "accepted": true,
+              "cas_commit_attempted": true,
+              "cas_committed": true,
+              "effective_remaining_ns": 9964934098,
+              "fixture_delay_entered": false,
+              "kind": "service_cas",
+              "phases": {
+                "service_commit": {
+                  "completed": 1,
+                  "failed": 0,
+                  "started": 1,
+                  "thread_cpu_ns": 653289,
+                  "wall_ns": 14945290
+                }
+              },
+              "thread_cpu_ns": 26656217,
+              "wall_ns": 40949297
+            }
+          ],
+          "returncode": 0,
+          "stderr": {
+            "bytes": 181033,
+            "sha256": "ab9a6dd0eec361b38aaa4e4f9305eda4fc67267ce40618325f44e404e252c401"
+          },
+          "stdout": {
+            "bytes": 278,
+            "sha256": "8acadaecda6a2d448b077f89a8c4de0712924b314ce4ff88d58631ced054a5c9"
+          },
+          "test": "store::pq_rollback_witness::combined_tests::mutation_stage_regression::real_current_resource_cas_stages_preserve_order_deadlines_and_failure_latching"
+        }
+      ]
+    },
+    "original": {
+      "device_major_minor": "8:2",
+      "filesystem": "ext4",
+      "receipt": {
+        "bytes": 3871,
+        "sha256": "b90b6fc7b8fa983b608ef22247d4c1a4e45008d6c812d9d58e853d2fce78fa0e"
+      },
+      "runs": [
+        {
+          "actual_summary": "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1578 filtered out; finished in 3.08s",
+          "phase_observations": [
+            {
+              "accepted": true,
+              "cas_commit_attempted": true,
+              "cas_committed": true,
+              "effective_remaining_ns": 9974740055,
+              "fixture_delay_entered": false,
+              "kind": "service_cas",
+              "phases": {
+                "service_commit": {
+                  "completed": 1,
+                  "failed": 0,
+                  "started": 1,
+                  "thread_cpu_ns": 1318696,
+                  "wall_ns": 338740889
+                }
+              },
+              "thread_cpu_ns": 25785476,
+              "wall_ns": 397847346
+            },
+            {
+              "accepted": false,
+              "cas_commit_attempted": false,
+              "cas_committed": false,
+              "effective_remaining_ns": 249999523,
+              "fixture_delay_entered": false,
+              "kind": "client_cas",
+              "phases": {
+                "request_sign_including_self_verify": {
+                  "completed": 1,
+                  "failed": 0,
+                  "started": 1,
+                  "thread_cpu_ns": 17309971,
+                  "wall_ns": 17306305
+                },
+                "transport": {
+                  "completed": 1,
+                  "failed": 1,
+                  "started": 1,
+                  "thread_cpu_ns": 6592440,
+                  "wall_ns": 232786595
+                }
+              },
+              "thread_cpu_ns": 23972495,
+              "wall_ns": 250168876
+            }
+          ],
+          "returncode": 101,
+          "stderr": {
+            "bytes": 27826,
+            "sha256": "5d3e503299d79ff078606991768123d84de79bd4931d491cab9ef89297439ff8"
+          },
+          "stdout": {
+            "bytes": 391,
+            "sha256": "ee70c154ec90dc7567bf1f3af755ccfac45a8cb153545adeca99f525bd5c6b6b"
+          },
+          "test": "store::pq_rollback_witness::combined_tests::guarded_npq6_valid_submit_exact_replay_and_independent_process_restart"
+        },
+        {
+          "actual_summary": "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1578 filtered out; finished in 23.94s",
+          "phase_observations": [],
+          "returncode": 101,
+          "stderr": {
+            "bytes": 144525,
+            "sha256": "d3a7a44e6019d1a4793840c37a26090e93a4870ee354e45e3e6bb6465ca014d3"
+          },
+          "stdout": {
+            "bytes": 462,
+            "sha256": "575a01ea8fb58564e304e6bd1c1b42cc7fb28fbd7e4efd3a326cd6bb566e7f06"
+          },
+          "test": "store::pq_rollback_witness::combined_tests::mutation_stage_regression::real_current_resource_cas_stages_preserve_order_deadlines_and_failure_latching"
+        }
+      ]
+    }
+  },
+  "durability_setting_changes": false,
+  "guard_changes": false,
+  "interpretation": "Exact original ELF and unchanged assertions/limits; diagnostic temporary-directory placement on a second physical ext4 volume changes I/O execution context. Failed NPQ6 original service commit observed wall338.740889ms with low thread CPU; alternate successful service commit observed wall26.404437ms and same strict 250ms exchange cap. This supports storage/context latency variance, not sole causal attribution or complete production qualification. Actual original unit/full failure remains. No deadline/guard/durability relaxation, no retry of uncertain CAS.",
+  "nested_intervals_not_additive": true,
+  "original_full_qualification_relabelled": false,
+  "schema": "trnm.node.v3.witness-exact-two-physical-volume-diagnostic.v1",
+  "source_parent": "0d688de9eac96a1a43cc4fa487612199d4ce5d45"
+}

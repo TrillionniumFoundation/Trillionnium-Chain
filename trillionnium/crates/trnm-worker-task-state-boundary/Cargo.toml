@@ -8,6 +8,7 @@ authors.workspace = true
 links = "trnm_worker_task_state_boundary"
 
 [features]
+journal-byte-extent-candidate = []
 journal-record-capacity-candidate = []
 shell-program-candidate = []
 decisions-candidate = []

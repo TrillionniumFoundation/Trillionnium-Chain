@@ -289,7 +289,14 @@ fn lock_archive_owner(directory: &Path) -> Result<File> {
         .read(true)
         .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC)
         .open(directory.join("owner.lock"))?;
-    FileExt::try_lock_shared(&owner).map_err(|_| Error::from("WRITER_BUSY"))?;
+    {
+        #[cfg(any(
+            feature = "hia-research-schedule-precheck-native",
+            feature = "hia-classical-auth-native"
+        ))]
+        let _spawn_fence = crate::native_process_owner_fence::acquire()?;
+        FileExt::try_lock_shared(&owner).map_err(|_| Error::from("WRITER_BUSY"))?;
+    }
     check_archive_owner(directory, &owner)?;
     Ok(owner)
 }

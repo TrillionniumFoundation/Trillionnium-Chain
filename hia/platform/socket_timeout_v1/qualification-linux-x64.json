@@ -1,0 +1,352 @@
+{
+  "actual_backends": {
+    "direct": {
+      "actual_timeout_calls": 8,
+      "actual_timeout_requests": [
+        [
+          "SO_RCVTIMEO",
+          0,
+          1
+        ],
+        [
+          "SO_RCVTIMEO",
+          0,
+          0
+        ],
+        [
+          "SO_SNDTIMEO",
+          5,
+          0
+        ],
+        [
+          "SO_SNDTIMEO",
+          0,
+          0
+        ],
+        [
+          "SO_RCVTIMEO",
+          0,
+          1
+        ],
+        [
+          "SO_RCVTIMEO",
+          0,
+          0
+        ],
+        [
+          "SO_SNDTIMEO",
+          5,
+          0
+        ],
+        [
+          "SO_SNDTIMEO",
+          0,
+          0
+        ]
+      ],
+      "actual_zero_duration_no_call": true,
+      "object": {
+        "bytes": 12816,
+        "sha256": "32d538d7cb765fd736d9a14ca9e1f9ed01a802aa546c1681561241174cce44e0"
+      },
+      "runtime_tests": 6,
+      "test_elf": {
+        "bytes": 7066272,
+        "sha256": "f06895110e05d64450fb7f9b8bbe8e08895942655d24d98ecc1c8ad8791336b4"
+      },
+      "test_stdout": {
+        "bytes": 551,
+        "sha256": "76a710d2bfb0a41dab6381372ae75dbce1f6ffa3ca7f23f6725236768fc60a97"
+      },
+      "trace": {
+        "bytes": 1136,
+        "sha256": "e34d7dfc3ac4d1c634be911324becbc3d8dd90e59ddda7dc13afe3123cb0f7d9"
+      }
+    },
+    "selfhost": {
+      "actual_timeout_calls": 8,
+      "actual_timeout_requests": [
+        [
+          "SO_RCVTIMEO",
+          0,
+          1
+        ],
+        [
+          "SO_RCVTIMEO",
+          0,
+          0
+        ],
+        [
+          "SO_SNDTIMEO",
+          5,
+          0
+        ],
+        [
+          "SO_SNDTIMEO",
+          0,
+          0
+        ],
+        [
+          "SO_RCVTIMEO",
+          0,
+          1
+        ],
+        [
+          "SO_RCVTIMEO",
+          0,
+          0
+        ],
+        [
+          "SO_SNDTIMEO",
+          5,
+          0
+        ],
+        [
+          "SO_SNDTIMEO",
+          0,
+          0
+        ]
+      ],
+      "actual_zero_duration_no_call": true,
+      "object": {
+        "bytes": 11176,
+        "sha256": "60bd74179be9ed4f82652370bdc9e8120a3fe3b55aece2cf48893efb5d5def80"
+      },
+      "runtime_tests": 6,
+      "test_elf": {
+        "bytes": 7065280,
+        "sha256": "e212b1ac538e1fa5c1e81729cb222976bea8a1beb3c215f92bcfaf2866677cae"
+      },
+      "test_stdout": {
+        "bytes": 551,
+        "sha256": "8a3a7803266fc33e5cca5d017bd3d855729186498bf54399f66aecaec12abb8c"
+      },
+      "trace": {
+        "bytes": 1136,
+        "sha256": "45f6a71bd9af95af199e07ddebaab97f0fd74e0789833594d6009b0d8df9c5cb"
+      }
+    }
+  },
+  "actual_native_receipts": {
+    "direct": {
+      "artifact_bytes": 12816,
+      "artifact_sha256": "32d538d7cb765fd736d9a14ca9e1f9ed01a802aa546c1681561241174cce44e0",
+      "chain_migration": {
+        "backend": "direct",
+        "composed_source_sha256": "04299bb0af02203056cd36a5465a285a015de0a2d328daabc4164bbe275107d2",
+        "core_sha256": "efbb36ea94f442a25c553eebb1a6ba631ad411409f2fc45a3e9d449983fe483a",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "platform/socket_timeout_v1/step.hepta",
+            "sha256": "04299bb0af02203056cd36a5465a285a015de0a2d328daabc4164bbe275107d2"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          }
+        ],
+        "source_sha256": "04299bb0af02203056cd36a5465a285a015de0a2d328daabc4164bbe275107d2",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "compiler_sha256": null,
+      "core_sha256": "efbb36ea94f442a25c553eebb1a6ba631ad411409f2fc45a3e9d449983fe483a",
+      "object_sha256": "32d538d7cb765fd736d9a14ca9e1f9ed01a802aa546c1681561241174cce44e0",
+      "provenance": {
+        "bytes": 71518,
+        "sha256": "d69931fb640df5f0243e73b2aa0625d000013188fc95ff4835d6aa9ac357ba00"
+      },
+      "receipt": {
+        "bytes": 5056,
+        "sha256": "597915c3e113481741560b538d778d0b81feaa891dff3826e1e9d7f70e1e3db9"
+      },
+      "status": "native_emitted_not_executed"
+    },
+    "selfhost": {
+      "artifact_bytes": 11176,
+      "artifact_sha256": "60bd74179be9ed4f82652370bdc9e8120a3fe3b55aece2cf48893efb5d5def80",
+      "chain_migration": {
+        "backend": "selfhost",
+        "composed_source_sha256": "04299bb0af02203056cd36a5465a285a015de0a2d328daabc4164bbe275107d2",
+        "core_sha256": "efbb36ea94f442a25c553eebb1a6ba631ad411409f2fc45a3e9d449983fe483a",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "platform/socket_timeout_v1/step.hepta",
+            "sha256": "04299bb0af02203056cd36a5465a285a015de0a2d328daabc4164bbe275107d2"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          }
+        ],
+        "source_sha256": "04299bb0af02203056cd36a5465a285a015de0a2d328daabc4164bbe275107d2",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "compiler_wire_sha256": "1748e6fd20f6f1124b13e709383bc1b9200c43451c4890773fef4d5bdb0cafe2",
+      "object_sha256": "60bd74179be9ed4f82652370bdc9e8120a3fe3b55aece2cf48893efb5d5def80",
+      "provenance": {
+        "bytes": 71518,
+        "sha256": "d69931fb640df5f0243e73b2aa0625d000013188fc95ff4835d6aa9ac357ba00"
+      },
+      "receipt": {
+        "bytes": 1793,
+        "sha256": "4207b082943eb7c71bbea9ca25551b0a908542c67a089cec3cdaae457f472ce1"
+      },
+      "status": "native_emitted_not_executed"
+    }
+  },
+  "actual_qualification_receipt": {
+    "bytes": 5714,
+    "sha256": "1cd8f20dd5c44997ff4dc385abed770498f05d7776fe6f9067c08e750832a910"
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "guarded_errno_transitions_per_backend": 16380,
+  "linux_abi_static_assertions_passed": true,
+  "ordinary_consumer_activated": false,
+  "original_ingress_sha256": "5c3fa400b4b7e9dc2d3331b0a37848e2d421c18d886abaaf6bb288e405f24f64",
+  "prior_complete_qualification_with_terminal_excerpt_separator": {
+    "reason": "normalized only trailing excerpt separator for clean patch; both actual lanes rerun, no result relabel",
+    "receipt": {
+      "bytes": 5714,
+      "sha256": "ddac480c9851c8beb4749b9453012e6b592fc764ee78b7b5367e87a3e6ae1db1"
+    }
+  },
+  "prior_narrow_observable_error_shape": {
+    "actual_diagnostic": {
+      "bytes": 335,
+      "sha256": "0fabb8aef91599af48c8884fbd34ae0cff2a0df9fbd470322cee47d75a477651"
+    },
+    "diagnostic_custom_error_has_ref": true,
+    "diagnostic_original_static_has_ref": false,
+    "prior_not_relabelled": true,
+    "reason": "original static error differs from constructed custom error in get_ref/into_inner/Debug; not a kernel mismatch; typed route corrected to original zero no-syscall error materialization after HIA no-call decision",
+    "receipt": {
+      "bytes": 5714,
+      "sha256": "fda3875e06b44fd6eb33ab982e93032ef607beb384f3844bda1ba5797036f66c"
+    },
+    "same_kind_raw_display": true
+  },
+  "prior_observer_failure": {
+    "direct_tests_already_actual_pass": {
+      "bytes": 551,
+      "sha256": "2260081d548b8758fac22b5c5564307b791733efff8ac93c1411be4a2548101d"
+    },
+    "prior_not_relabelled": true,
+    "raw_opaque_trace": {
+      "bytes": 648,
+      "sha256": "b6ee05cdc1d865511aa4537b8fcb0091f55b220adb44efbb146b46a9868d7a10"
+    },
+    "reason": "older strace rendered SO_*TIMEO_OLD value as opaque with zero string length; corrected to decode complete 16-byte raw timeval, no HIA step change",
+    "receipt": {
+      "bytes": 3190,
+      "sha256": "b02642fc9a7ed4ab1a37011a8dac3fecd18e17f4b8b530eec25e03af5b4b111e"
+    }
+  },
+  "production_activation": false,
+  "real_test_cases": [
+    "exact Duration conversion None/zero/truncation/minimum/saturation",
+    "real IPv4/IPv6 original Rust getter and borrowed descriptor parity including exact typed static zero error",
+    "raw faults preserve errno and zero-before-kernel",
+    "bounded real read expiry/reset",
+    "actual single setsockopt and zero no-call",
+    "full errno domain and atomic malformed geometry"
+  ],
+  "rust_std_source_identities": {
+    "library/std/src/io/error.rs": {
+      "bytes": 39640,
+      "sha256": "2b819a8de1ded4b90133bb8d72e3187b849513fad324ed800e32d1eb831b3c82"
+    },
+    "library/std/src/sys/net/connection/socket/mod.rs": {
+      "bytes": 27823,
+      "sha256": "09c99b4e2060d825de761a5cd839e6dae61242afa7e698e8e4562ed015b0cd1b"
+    },
+    "library/std/src/sys/net/connection/socket/unix.rs": {
+      "bytes": 25222,
+      "sha256": "0a196515a392a124277b9d5f13e7585e8d3a79beb223f10192d901440c118fd0"
+    },
+    "library/std/src/sys/pal/unix/mod.rs": {
+      "bytes": 13793,
+      "sha256": "4a0fe2ece40299f70a5c4a028154c36d318153d2da3d72b88e0e578454ba6c83"
+    }
+  },
+  "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "scope": "standalone Linux x86-64 borrowed fixed Duration/None timeout; original Rust std exact, no ordinary consumer, no activation; distinct absolute M04 deadline",
+  "source_identities": {
+    "CONTRACT.md": {
+      "bytes": 3211,
+      "sha256": "d269fff9b16ee950cc9a996660ff3c7e002615195e5dfe4db50879c86c5fe0cd"
+    },
+    "abi_check.c": {
+      "bytes": 605,
+      "sha256": "4f9108fdf7dcc37b89ad4a66c65b6fe2aa63d4bb11ed83debc9f17aa4ab2ac87"
+    },
+    "ingress-callers-original.txt": {
+      "bytes": 4216,
+      "sha256": "7474c76a8970fa37e3e5da777fb41dd664a6fcbebbcb78e627635481ba85978b"
+    },
+    "linux_x64.S": {
+      "bytes": 669,
+      "sha256": "a5922ea6dc2126195614e1149e3be8f4c74a012741a131128697c34b9d3e2bb3"
+    },
+    "qualify.py": {
+      "bytes": 8231,
+      "sha256": "c2b6edfd26f44fdaf669957d1ee8ce0e6036ff711569c8e16fb844b16fd4f2ef"
+    },
+    "rust-std-cvt-exact.rs": {
+      "bytes": 128,
+      "sha256": "507c913ceed240d3cdaa85fcc188577fcda0045a880cb248924956379b3ba66f"
+    },
+    "rust-std-timeout-exact.rs": {
+      "bytes": 980,
+      "sha256": "ff0df5964231ea032a7b4fc82c7ba978d1b04d5af744e6fd4a18552ed180937d"
+    },
+    "rust-std-timeout-forwarding-and-setsockopt-exact.rs": {
+      "bytes": 979,
+      "sha256": "2b5f4bf4d0dd6f08b12ee71eb90af09f30ca5601da2a455078aa6a9e1581c661"
+    },
+    "rust-std-zero-timeout-exact.rs": {
+      "bytes": 120,
+      "sha256": "1d469fb04633aff8c7ed2235e0afbcfbf7f0ab3e1158473cb2ee3a905c6d7669"
+    },
+    "socket_timeout.rs": {
+      "bytes": 15156,
+      "sha256": "a71ee2fa35da42af8326613ae6abf95c6191c5965ae48c961d2eb48649d1cfc1"
+    },
+    "std-source-identities.json": {
+      "bytes": 618,
+      "sha256": "803be944db656da461edaff4d7430154b7a3e38b65d45a133653aafc8ff30462"
+    },
+    "step.hepta": {
+      "bytes": 9498,
+      "sha256": "04299bb0af02203056cd36a5465a285a015de0a2d328daabc4164bbe275107d2"
+    }
+  },
+  "source_interval_unchanged": true,
+  "source_parent": "a148b0c21cc5433bcb06a5e684516be0747b0261",
+  "status": "PASS_STANDALONE_SOCKET_FIXED_TIMEOUT",
+  "transport": {
+    "bytes": 792,
+    "sha256": "064d790324cbf811d1b8ead5794494e2ff0456d4ef27d7600553a5054250c57b"
+  },
+  "typed_zero_error_representation": {
+    "actual_original_vs_selected_comparison": [
+      "kind",
+      "raw_os_error",
+      "Display",
+      "Debug",
+      "get_ref",
+      "into_inner"
+    ],
+    "retained_std_static_error_materialization_only": true,
+    "valid_duration_fallback": false,
+    "zero_duration_no_native_or_original_kernel_setsockopt": true
+  },
+  "whole_chain_native": false,
+  "whole_node_qualified": false
+}

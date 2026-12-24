@@ -2188,9 +2188,16 @@ impl Node {
             .mode(0o600)
             .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
             .open(&lock)?;
-        owner
-            .try_lock_exclusive()
-            .map_err(|_| Error::from("WRITER_BUSY"))?;
+        {
+            #[cfg(any(
+                feature = "hia-research-schedule-precheck-native",
+                feature = "hia-classical-auth-native"
+            ))]
+            let _spawn_fence = crate::native_process_owner_fence::acquire()?;
+            owner
+                .try_lock_exclusive()
+                .map_err(|_| Error::from("WRITER_BUSY"))?;
+        }
         if existing_owner_only {
             existing_owner_boundary(&directory, (metadata.dev(), metadata.ino()), &owner)?;
             let current = fs::symlink_metadata(&dbpath)?;

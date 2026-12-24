@@ -22,7 +22,8 @@ case "${1:?required job}" in
     python3 scripts/ci/test_pq_lifetime_budget.py
     python3 scripts/ci/test_pq_lifetime_current_v2.py
     python3 scripts/ci/test_pq_lifetime_current_v3.py
-    python3 scripts/ci/pq_lifetime_current_v3.py
+    python3 scripts/ci/test_pq_lifetime_current_v4.py
+    python3 scripts/ci/pq_lifetime_current_v4.py
     python3 scripts/ci/test_pq_authority_effect_register.py
     python3 scripts/ci/pq_authority_effect_register.py
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_pq_root_recovery_policy_v1.py' -v
@@ -31,7 +32,8 @@ case "${1:?required job}" in
     python3 formal/pon-nakamoto-v1/test_pq_root_journal_cleanup.py -v
     python3 scripts/ci/test_pq_root_dependency_register.py
     python3 scripts/ci/test_pq_root_dependency_register_current_v4.py
-    python3 scripts/ci/pq_root_dependency_register_current_v4.py
+    python3 scripts/ci/test_pq_root_dependency_register_current_v5.py
+    python3 scripts/ci/pq_root_dependency_register_current_v5.py
     python3 scripts/ci/test_run_pq_root_native_v3.py
     python3 scripts/ci/test_pq_root_custody_review_v1.py
     python3 scripts/ci/pq_root_custody_review_v1.py

@@ -1,8 +1,9 @@
 //! Fail-closed build fence for the exact private Unix layout witness.
 mod build_loader_paths;
 mod build_node_init_io;
+mod build_reserve_growth;
 
-use build_loader_paths::{canonical_directory, LoaderPaths};
+use build_loader_paths::{LoaderPaths, canonical_directory};
 use sha2::{Digest, Sha256};
 use std::collections::BTreeSet;
 use std::env;
@@ -268,7 +269,9 @@ fn validate_cargo_loader_paths() -> Result<LoaderPaths, String> {
             }
         };
         if !allowed.contains(&path) || !seen.insert(path.clone()) {
-            return Err(format!("unknown or duplicate Cargo loader directory: observed={path:?}; derived_normal={allowed:?}"));
+            return Err(format!(
+                "unknown or duplicate Cargo loader directory: observed={path:?}; derived_normal={allowed:?}"
+            ));
         }
     }
     if !required.is_subset(&seen) {
@@ -357,6 +360,7 @@ fn reject_external_overrides() -> Result<LoaderPaths, String> {
 
 fn main() {
     build_node_init_io::configure();
+    build_reserve_growth::configure();
     println!("cargo:rustc-check-cfg=cfg(trnm_sqlite_layout_witness)");
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=build_loader_paths.rs");
@@ -491,9 +495,9 @@ fn qualify_build() -> Result<(), String> {
         return Err("only the normal GNU/Clang native C ABI is admitted".into());
     }
     loader_paths.validate()?;
-    cfg.try_compile("trnm_sqlite_layout_witness").map_err(|_| {
-        "the exact C layout witness did not compile; bounded API remains unsupported"
-    })?;
+    cfg.try_compile("trnm_sqlite_layout_witness").map_err(
+        |_| "the exact C layout witness did not compile; bounded API remains unsupported",
+    )?;
     loader_paths.validate()?;
     pin_text(&amalgamation, 9_582_521, AMALGAMATION_SHA256)?;
     pin_text(&dependency.join("build.rs"), 35_413, UPSTREAM_BUILD_SHA256)?;

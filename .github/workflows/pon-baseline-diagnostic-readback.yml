@@ -415,24 +415,32 @@ jobs:
           # GNU Selfhost profile. Limit selection to this all-features command;
           # retain the exact command, default-feature steps and ARM refusal.
           if [ "$(uname -s)" = Linux ] && [ "$(uname -m)" = x86_64 ]; then
-            export TRNM_NODE_INIT_IO_PROFILE=selfhost
-            export TRNM_TCP_FRAME_PROFILE=selfhost TRNM_SOCKET_NONBLOCKING_PROFILE=selfhost
+            export TRNM_NODE_INIT_IO_PROFILE=selfhost TRNM_SQLITE_RESERVE_GROWTH_PROFILE=selfhost
+            export TRNM_TCP_FRAME_PROFILE=selfhost TRNM_SOCKET_NONBLOCKING_PROFILE=selfhost TRNM_SOCKET_NODELAY_PROFILE=selfhost TRNM_SOCKET_PEER_ADDR_PROFILE=selfhost TRNM_SOCKET_TIMEOUT_PROFILE=selfhost
             {
-              printf 'selection=requested_not_qualified\nprofile=%s\ntcp_profile=%s\nnonblock_profile=%s\n' "$TRNM_NODE_INIT_IO_PROFILE" "$TRNM_TCP_FRAME_PROFILE" "$TRNM_SOCKET_NONBLOCKING_PROFILE"
+              printf 'selection=requested_not_qualified\nprofile=%s\ntcp_profile=%s\nnonblock_profile=%s\nnodelay_profile=%s\npeer_addr_profile=%s\ntimeout_profile=%s\nreserve_growth_profile=%s\n' "$TRNM_NODE_INIT_IO_PROFILE" "$TRNM_TCP_FRAME_PROFILE" "$TRNM_SOCKET_NONBLOCKING_PROFILE" "$TRNM_SOCKET_NODELAY_PROFILE" "$TRNM_SOCKET_PEER_ADDR_PROFILE" "$TRNM_SOCKET_TIMEOUT_PROFILE" "$TRNM_SQLITE_RESERVE_GROWTH_PROFILE"
               printf 'source='; git rev-parse HEAD
               sha256sum trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json \
                 trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.hex \
                 trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json \
                 trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.hex \
+                trillionnium/crates/trnm-sqlite-io-boundary/native/reserve_growth_selfhost.manifest \
+                trillionnium/crates/trnm-sqlite-io-boundary/native/reserve_growth_selfhost.hex \
                 trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.manifest \
                 trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.hex \
                 trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.manifest \
-                trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.hex
+                trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.hex \
+                trillionnium/crates/trnm-transport/native/socket_nodelay_selfhost.manifest \
+                trillionnium/crates/trnm-transport/native/socket_nodelay_selfhost.hex \
+                trillionnium/crates/trnm-transport/native/socket_peer_addr_selfhost.manifest \
+                trillionnium/crates/trnm-transport/native/socket_peer_addr_selfhost.hex \
+                trillionnium/crates/trnm-transport/native/socket_timeout_selfhost.manifest \
+                trillionnium/crates/trnm-transport/native/socket_timeout_selfhost.hex
             } > "$TRNM_CI_RECEIPT_DIR/node-init-profile.txt"
           else
-            unset TRNM_NODE_INIT_IO_PROFILE TRNM_TCP_FRAME_PROFILE TRNM_SOCKET_NONBLOCKING_PROFILE
+            unset TRNM_NODE_INIT_IO_PROFILE TRNM_TCP_FRAME_PROFILE TRNM_SOCKET_NONBLOCKING_PROFILE TRNM_SOCKET_NODELAY_PROFILE TRNM_SOCKET_PEER_ADDR_PROFILE TRNM_SOCKET_TIMEOUT_PROFILE TRNM_SQLITE_RESERVE_GROWTH_PROFILE
             {
-              printf 'selection=unsupported_not_selected\nprofile=unset\ntcp_profile=unset\nnonblock_profile=unset\n'
+              printf 'selection=unsupported_not_selected\nprofile=unset\ntcp_profile=unset\nnonblock_profile=unset\nnodelay_profile=unset\npeer_addr_profile=unset\ntimeout_profile=unset\nreserve_growth_profile=unset\n'
               printf 'source='; git rev-parse HEAD
               uname -sm
             } > "$TRNM_CI_RECEIPT_DIR/node-init-profile.txt"

@@ -1,5 +1,5 @@
-//! Source-bound selected research target-route and accepted-window observation.
-//! Both actual Selfhost executables share the original sealed process boundary.
+//! Source-bound selected research target-route, accepted-window and anchor/receipt observation.
+//! All actual Selfhost executables share the original sealed process boundary.
 use super::history_precheck_native::{capture_bytes, exact, sealed};
 use crate::{ensure, Error, Result};
 use std::fs::File;
@@ -12,12 +12,15 @@ use binding::*;
 
 pub(super) const ROUTE_BYTES: usize = 192;
 pub(super) const WINDOW_BYTES: usize = 112;
+pub(super) const ANCHOR_BYTES: usize = 400;
+const ANCHOR_INPUT_BYTES: usize = 496;
 const ROUTE_INPUT_MAX: usize = 327_840;
 const WINDOW_INPUT_BYTES: usize = 120;
 const SUFFIX: usize = 16;
 const SCRATCH: [u8; 8] = [0x19, 0x7e, 0, 0xff, 0x31, 0x55, 0xa6, 0xcc];
 const ROUTE_IMAGE: &[u8] = include_bytes!("research_work_schedule_native_composed/route.elf");
 const WINDOW_IMAGE: &[u8] = include_bytes!("research_work_schedule_native_composed/window.elf");
+const ANCHOR_IMAGE: &[u8] = include_bytes!("research_work_schedule_native_composed/anchor.elf");
 const SOURCES: &[(&[u8], usize, &str)] = &[
     (
         include_bytes!("../../../../hia/src/consensus/work_schedule_target_route.hepta"),
@@ -28,6 +31,11 @@ const SOURCES: &[(&[u8], usize, &str)] = &[
         include_bytes!("../../../../hia/src/consensus/work_schedule_window_append.hepta"),
         WINDOW_SOURCE_BYTES,
         WINDOW_SOURCE_SHA256,
+    ),
+    (
+        include_bytes!("../../../../hia/src/consensus/work_schedule_anchor_append.hepta"),
+        ANCHOR_SOURCE_BYTES,
+        ANCHOR_SOURCE_SHA256,
     ),
     (
         include_bytes!("../../../../hia/platform/research_work_schedule_composed/transport.S"),
@@ -60,6 +68,11 @@ const SOURCES: &[(&[u8], usize, &str)] = &[
         SHARED_SOURCE_SHA256,
     ),
     (
+        include_bytes!("native_process_owner_fence.rs"),
+        FENCE_SOURCE_BYTES,
+        FENCE_SOURCE_SHA256,
+    ),
+    (
         include_bytes!("research_work_schedule.rs"),
         CALLER_SOURCE_BYTES,
         CALLER_SOURCE_SHA256,
@@ -73,6 +86,7 @@ const SOURCES: &[(&[u8], usize, &str)] = &[
 
 static ROUTE_EXEC: OnceLock<std::result::Result<File, String>> = OnceLock::new();
 static WINDOW_EXEC: OnceLock<std::result::Result<File, String>> = OnceLock::new();
+static ANCHOR_EXEC: OnceLock<std::result::Result<File, String>> = OnceLock::new();
 
 #[cfg(test)]
 thread_local! {
@@ -167,6 +181,21 @@ pub(super) fn window(frame: &[u8; WINDOW_INPUT_BYTES]) -> Result<[u8; WINDOW_BYT
     #[cfg(test)]
     WINDOW_CALLS.set(WINDOW_CALLS.get() + 1);
     Ok(result)
+}
+
+pub(super) fn anchor_append(frame: &[u8; ANCHOR_INPUT_BYTES]) -> Result<[u8; ANCHOR_BYTES]> {
+    let image = executable(
+        &ANCHOR_EXEC,
+        ANCHOR_IMAGE,
+        ANCHOR_IMAGE_BYTES,
+        ANCHOR_IMAGE_SHA256,
+    )?;
+    let raw = capture_bytes(
+        image,
+        frame,
+        8 + ANCHOR_BYTES + SUFFIX + SCRATCH.len() + frame.len(),
+    )?;
+    decode(frame, &raw)
 }
 
 #[cfg(test)]

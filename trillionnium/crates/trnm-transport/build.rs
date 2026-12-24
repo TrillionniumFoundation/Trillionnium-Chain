@@ -3,8 +3,17 @@ use std::env;
 
 const PROFILE: &str = "TRNM_TCP_FRAME_PROFILE";
 const NONBLOCK_PROFILE: &str = "TRNM_SOCKET_NONBLOCKING_PROFILE";
+const NODELAY_PROFILE: &str = "TRNM_SOCKET_NODELAY_PROFILE";
+const PEER_ADDR_PROFILE: &str = "TRNM_SOCKET_PEER_ADDR_PROFILE";
+const TIMEOUT_PROFILE: &str = "TRNM_SOCKET_TIMEOUT_PROFILE";
+#[cfg(feature = "hia-socket-nodelay-native")]
+mod build_socket_nodelay;
 #[cfg(feature = "hia-socket-nonblocking-native")]
 mod build_socket_nonblocking;
+#[cfg(feature = "hia-socket-peer-addr-native")]
+mod build_socket_peer_addr;
+#[cfg(feature = "hia-socket-timeout-native")]
+mod build_socket_timeout;
 fn main() {
     println!("cargo:rerun-if-env-changed={PROFILE}");
     println!("cargo:rustc-check-cfg=cfg(tcp_frame_hia)");
@@ -36,6 +45,57 @@ fn main() {
             "hia-socket-nonblocking-native requires {NONBLOCK_PROFILE}=selfhost without fallback"
         );
         build_socket_nonblocking::configure();
+    }
+    println!("cargo:rerun-if-env-changed={NODELAY_PROFILE}");
+    println!("cargo:rustc-check-cfg=cfg(socket_nodelay_hia)");
+    let profile = env::var_os(NODELAY_PROFILE);
+    #[cfg(not(feature = "hia-socket-nodelay-native"))]
+    assert!(
+        profile.is_none(),
+        "{NODELAY_PROFILE} requires hia-socket-nodelay-native"
+    );
+    #[cfg(feature = "hia-socket-nodelay-native")]
+    {
+        assert_eq!(
+            profile.as_deref(),
+            Some(std::ffi::OsStr::new("selfhost")),
+            "hia-socket-nodelay-native requires {NODELAY_PROFILE}=selfhost without fallback"
+        );
+        build_socket_nodelay::configure();
+    }
+    println!("cargo:rerun-if-env-changed={PEER_ADDR_PROFILE}");
+    println!("cargo:rustc-check-cfg=cfg(socket_peer_addr_hia)");
+    let profile = env::var_os(PEER_ADDR_PROFILE);
+    #[cfg(not(feature = "hia-socket-peer-addr-native"))]
+    assert!(
+        profile.is_none(),
+        "{PEER_ADDR_PROFILE} requires hia-socket-peer-addr-native"
+    );
+    #[cfg(feature = "hia-socket-peer-addr-native")]
+    {
+        assert_eq!(
+            profile.as_deref(),
+            Some(std::ffi::OsStr::new("selfhost")),
+            "hia-socket-peer-addr-native requires {PEER_ADDR_PROFILE}=selfhost without fallback"
+        );
+        build_socket_peer_addr::configure();
+    }
+    println!("cargo:rerun-if-env-changed={TIMEOUT_PROFILE}");
+    println!("cargo:rustc-check-cfg=cfg(socket_timeout_hia)");
+    let profile = env::var_os(TIMEOUT_PROFILE);
+    #[cfg(not(feature = "hia-socket-timeout-native"))]
+    assert!(
+        profile.is_none(),
+        "{TIMEOUT_PROFILE} requires hia-socket-timeout-native"
+    );
+    #[cfg(feature = "hia-socket-timeout-native")]
+    {
+        assert_eq!(
+            profile.as_deref(),
+            Some(std::ffi::OsStr::new("selfhost")),
+            "hia-socket-timeout-native requires {TIMEOUT_PROFILE}=selfhost without fallback"
+        );
+        build_socket_timeout::configure();
     }
 }
 

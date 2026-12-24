@@ -21500,3 +21500,20 @@ PQ 原完整3758物理来源检查和119原语义回归通过，whole-chain clai
 原 lifetime 预算和 composition 的现行读取器在真实完整源码上先后拒绝旧 public_v3 源绑定及旧 Cargo.lock 绑定，保留这些真实失败。随后版本化现行 root correspondence，按准确历史 822b9734 原 Node Cargo.toml 与原 Git 锁文件、当前真实 Cargo 源的两处变化更新46路径根登记（其余44路径原样），合成实际66路径联合观察，不改原 V2/V3 历史算术、原根登记及原测试断言；原 root56、现行root7、原budget58、composition65含原61与四项新拒绝控制在独立实际源码上通过，当前报告仍HOLD/null。
 
 W1 现行原观察独立发现旧锁42586B与现行42602B的明确差异，实际只增加 transport 的 sha2 依赖项。保留旧读者、旧映射、旧锁及既有历史原生/形式证据；另用确切新版本绑定当前20路径（19原样、1严格锁变更），原历史14与新现行7测试、原 QROM named/footer24独立执行通过。现行 CLI 和 QROM footer 必须选取实际新观察并拒绝旧报告，原历史工作流与当前所有门禁不放宽。上述版本转移不构成概率安全界、密码学接受、链上激活或旧包退休。
+
+
+## 2026-12-24：下一轮普通 socket、持久增长、日志字节容量与已验历史 anchor
+
+沿真实远端 3c6d6da（V5 37a69c 的两个仅证据 child）继续。在保持 M04 原绝对 TCP deadline 和现有 FIONBIO 单系统调用的基础上，选定普通 TCP_NODELAY 四个调用、peer_addr reconnect 一处、固定 Duration/None read/write timeout 的原固定五秒调用；默认原 Rust、原 fd借用、错误、调用时间次序与 TLS权威保留。timeout 零值的原静态 io::Error 仅由已判定无系统调用的原 Rust 分支构造，合法 duration 不回退；真实 Direct/E3/LLVM x64/QEMU ARM 16,550 guarded rows 同字节，物理 ARM 及普通 ARM仍非资格。选定五配置独立原测试与实际普通 Node 编译/strict均有独立记录；当前合体须五套原生归档真实发射和实际入口。见[当前 socket 来源](../../hia/qualification/socket-platform-wave11-combined-3c6d-dot/report.json)。
+
+Worker 原 append/encode 的 checked_add payload+separator 和64MiB上限选择新独立 HIA，原锁、权限、JSON、UTF-8、记录数、写入和错误顺序仍实际保留。独立两后端共12,614次与两段精确原函数对照、普通默认427/选定428真实测试已通过。V4 发布逐字保留既有 V1/V2/V3及原 record-capacity 历史载体，通过当前26 new files 及单独 byte extent、9 manifests、原历史 CLI V2 与当前 V3 source-lock 区分，见[当前 Worker 记录](../../hia/qualification/worker-journal-wave11-combined-3c6d-dot/report.json)。
+
+M15 原 reserve_growth 的 xWrite/xTruncate/xShmMap 决策新增显式 Linux x86-64 HIA 路径，原 ledger.rs、实际收据序列化、peak 和后更新失败所有权保留。独立真实原函数两后端各2480及8 malformed、默认23/选定26/strict及原有限真实VFS控制通过，当前合体需实际发射来源与联合初始化/增长边界，见[原及当期记录](../../hia/qualification/sqlite-reserve-growth-wave11-combined-3c6d-dot/report.json)。
+
+共识 anchor 在真实已有完整验证的 PNH1/PGH2 receipt上投影原 point、cumulative/activation anchor，原 proof/arithmetic/cancellation/commit 仍归原所有者。已保存实际原冷重开 WRITER_BUSY、具体同inode owner.lock 原本FD在并发 native child 中跨实际 exec 入点仍存在、原 flock EAGAIN 的实际 trace/counters。首轮仅 spawn-return fence 在控制试验通过后真实重复仍失败，不标记关闭；进一步的严格入口/生命周期证明须经实际受控和非受控原测试，以及真实外部/reader持锁拒绝。原单次非阻塞锁、CLOEXEC、错误、外部权威、默认路径不得放宽或以重试掩盖。当前来源见[原因果证据](../../hia/qualification/node-owner-spawn-fence-wave11-dot/prior-causal-diagnosis.json)与[当前共识记录](../../hia/qualification/research-schedule-wave11-combined-3c6d-dot/report.json)。
+
+公开官方固定版本BoolQ的完整、无截断长度合格子集按预注册规则选择64项，固定三既有模型实际192次前向：原初始化45/64，混杂训练42/64，均衡训练43/64，改善仅为输出格式的证据，未证明自然问题语义效用增益。完整逐项、配对不确定度、来源许可与不可变Git/LFS身份保留，不发布原数据passage。现行PQ源门与原119语义回归已在V5远端追加实测，原service Host实际五个可用Linux均缺固定root-owned parent，未用其他cgroup或组件PASS替代原4秒/16请求接受。所有九项整链门槛、原26 Rust包及生产权威仍保留；直到真实等价与原验收才讨论任何退休。
+
+实际合体 M04 五套机器归档已重新生成，原 ABI机器字节一致。原 peer-only 并行一次真实18/19失败；同一旧ELF独立20次有5次失败（整数FD跨并行测试重新分配），原始失败保留。原关闭FD两次真实EBADF断言由同一原测试的隔离子进程保留；当前九种普通 profile 实际13/13/16/16/19/19/25/17/29，六个真实 Cargo raw roles 和 default/all-five strict，20次当前并行测试共480真实通过，独立40次并行控制通过。M15 当前原默认23、reserve-only选定26及两 strict真实通过，17来源实际归档和30 rerun rows 保留；选定 init+reserve 联合验收单列。原服务 Host 实际存在于历史 hosted W1 原路径，A405 原/fresh 两例在原业务读回均失败，历史005 ARM通过不代表当前；当前 original W1 PR job 继续使用不变的Host流程，独立 native campaign不作为替代。
+
+当前共识与 classical authenticated ingress 的选定进程入点新增可验证的单字节 readiness，原机器核心完整保留，真实根源码七镜像重新发射通过（4 schedule + 3 原 auth ELF的可逆79字节载体），实际原 auth 停止/绝对deadline 回调及原 post-spawn 时间点保持；历史旧驱动不能把新字节长度伪作旧值。当前源绑定测试与版本化驱动需独立执行。

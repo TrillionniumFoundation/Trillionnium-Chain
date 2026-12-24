@@ -1,0 +1,2731 @@
+{
+  "actual_parser_projection_sha256": "a701436815b6ab6e71546ecb345e70acdf3c67e1966a926b1daf2a55332ab079",
+  "actual_selection_sha256": "4438706efb7d5db32af888c5cb4beccb4e3ebf77024de3022f2458b349aab04b",
+  "actual_total_forward_count": 192,
+  "analysis_source_sha256": "8e82b702b4100b2d977f6ed25f5fdf1f040272c2e4e4f91a8be3766cd0aa83cb",
+  "decoder_exact_replay_byte_identical": true,
+  "decoder_source_sha256": "02bd769404d21d946ec7aaad698ff1d124e5a8068a799aa8aefd8287b088a0b9",
+  "exact_original_profile_source_pins": {
+    "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+    "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+    "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+    "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+    "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+    "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+    "scripts/ci/model-runtime-cpu-security-525-torch213-x64.lock.txt": "55baf0e87d80078bdb43fec212afc07f5a571e5a6625caa34a79fc549de83c52",
+    "scripts/llm_answer_eos_research_v3.py": "e46d01776cfbdb77f8b5bd51422dc45dfa3360483b9050ae1fb3ae9482d680d0",
+    "scripts/llm_answer_eos_task_research_v4.py": "029a95bcf86864bed51765f22745a463c13c37115d58039e6befbc2489f953a9",
+    "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+    "scripts/llm_binary_answer_observed_v2.py": "6e588493c7c956b5fb55f6b5875dab3fb951b964783c1dc8366caa9178e827fc",
+    "scripts/llm_binary_diverse60_observed_v3.py": "3527247303c4929e568523354c1536b2b7f64f9510873bfef7998b9999663b65",
+    "scripts/llm_cell_host_handoff.py": "c025aa16593f67e6949cbfaf61d4bfb999e8e9460bf011445a37ea1e82ca942e",
+    "scripts/llm_cell_installed_executable.py": "e65dbd0c7998b25ceaf362581c42714d483ba8b29a6a9e15b5da968ae4f66231",
+    "scripts/llm_cell_release.py": "3846fc7e03e1edee09b53d3ab0a09bfcff45a9190d793b09a73ad43e2d911bfb",
+    "scripts/llm_cell_sealed_worker_v1.py": "e93bfc47f8055786f2088fc65f61c1f0d2482a0b8b4e5b8b9e30e8707fbb8c1b",
+    "scripts/llm_exit_repro.py": "9432bac3a65b011c1836d748e8eef2bcb23ecc47f36800029381014d0de116a1",
+    "scripts/llm_inherited_runtime.py": "069ad93e4adde21761a3e5343a181128b36fe7697e881d2d41c5a6fbc06f155b",
+    "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+    "scripts/llm_loaded_decoder_research_v3.py": "c2d08e5a94dbe2ab75e0ce98d05014e0be90d043335f10eab3c244dae4a3c1a0",
+    "scripts/llm_loaded_decoder_research_v4.py": "fffc4a22353c3e59d6706f110db666936be497e7db41d779c8a8d48c3084603c",
+    "scripts/llm_neural_read_worker.py": "bd332677a78cf63d217f06b7f8acf38d69e7ba753dbcc3585006cbbb376f8f72",
+    "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+    "scripts/llm_python_runtime_contract.py": "c47e872ec32756ffea1080e224c501c0353fa4a43754776d60c524bbe5ccd65d",
+    "scripts/llm_python_runtime_torch213_profile.py": "24186e7309d0e961fc31c88b7f817e8b8d55fc45c5fd031ed81af1a4f13583e7",
+    "scripts/llm_runtime_assessment.py": "10045ea089335c96d351dcdc710f47f3f7b31fbe49c0ca91675b92ae3526149c",
+    "scripts/llm_runtime_candidate_observation_v1.py": "89c5036a885bda61ff1c11f2e721225325849c0faa4cba9c95ae9ea2f599d07b",
+    "scripts/llm_runtime_evidence_frames.py": "8f291b3e413275d32f175c0a2a7d98210d279b83f5f3a65e24bcca9c57cb9449",
+    "scripts/llm_runtime_evidence_pipe.py": "f91c14223f7128dc307e82c580ff0d09b57ef7521badb5796f37ec4827a3bed5",
+    "scripts/llm_runtime_exit_observation.py": "c1aa0ab8889e2cbe2efd8cc80ae4f9bbb52b464aebc756a51cc5bd872c3dd086",
+    "scripts/llm_runtime_exit_subset_observation.py": "c24af5385011acdf898a9b899f73f64c660c30dae0fadcda6e6957f80f501aff",
+    "scripts/llm_runtime_exit_worker_observation.py": "1ef1155708871370a3ec9e11d67ff0a1bee2c7ee205af9c47e61ad5747bf8c7b",
+    "scripts/llm_runtime_host_aggregate.py": "ad2bee0012128b7afebcf45cbb1788918782a7f1f5f1ff8212b301a54f5e9ada",
+    "scripts/llm_runtime_host_controller.py": "c98f89da49f8e0316e9e0bad600a6dfc4b263c157a86c184e9b8ac2d2e0b2ffa",
+    "scripts/llm_runtime_host_scope.py": "0f7c55a53e9e5f7956849afc09ba9bf1cf1abeb28506ecadcf62a5b7c618e60d",
+    "scripts/llm_runtime_host_scope_io.py": "b7d34c569f674ac67158ce25c96fa9a4a3145abd35cbff5496b4b3721eeb356f",
+    "scripts/llm_runtime_kernel_aggregate.py": "6fb401bd45a76702c94ae0e3c1efa85e19bbf3ff97b4ff784b6ddeb64c4a6c30",
+    "scripts/llm_runtime_kernel_owned.py": "5c046187dc1c28c25fbf475e1961bc7e09dcf0ab196b454a830fd95ed2bf8387",
+    "scripts/llm_runtime_observed_execution_v1.py": "c8df782befe0cfda7197d9c8c999188e616a73c103c9b24603d706bbd07f0856",
+    "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+    "scripts/llm_runtime_parent_step_task_v2.py": "cd0d1a2c65fd3d95c78ea9db2522e7a30dbf2b30d8c1e241faa93a932bd41f76",
+    "scripts/llm_runtime_parent_step_v2.py": "78bfeb03de547088fa74de0d85c6138f759653534a34715d1bd8f98410edcef9",
+    "scripts/llm_runtime_pilot.py": "13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7",
+    "scripts/llm_runtime_release.py": "0fed4045d6a5d9f27a411a416653e337b42ebaa5e6078511f3632a1a06285d07",
+    "scripts/llm_runtime_rss_diagnostics.py": "d15f4ddc914475ecc8ab473a16f8916b7dd805d8b39d741e49a9d2f63d8fe320",
+    "scripts/llm_runtime_security_candidate_v1.py": "d4db9dc1b97e4a1ba6e31d639d01d204c9f6ad9d84faa893a89cad5a4850d4ee",
+    "scripts/llm_runtime_security_torch213_candidate_v1.py": "c66ba77ab5903858b275250955f2ba2f3737fc276c9590d83770823a687927d4",
+    "scripts/llm_runtime_security_torch213_heldout_eval.py": "8916bfcccd0bde9d966ee227e1cf5e6f55890eae2718b04da2b785f0b7f42269",
+    "scripts/llm_runtime_trial_ledger.py": "56d04adad59a365ba832e4297e25b39d667dbd54b6bb9e356e62e077c6507d83",
+    "scripts/llm_runtime_v5_contract_candidate.py": "309a474af40723a471ac413f1386561876bac596d060bb167ca6e701b81ea753",
+    "scripts/llm_tokenizer_checked_snapshot_v1.py": "2e1d1ab2fa382e056fa71a7f01f585de331b179e50f5523f425244a05ecb5759",
+    "scripts/llm_tokenizer_contract_v2.py": "810abcd1f8a94bf41e59f1946a7a2c996c6f94d4d9cf4ebfc4040d150e8b964d",
+    "scripts/llm_tokenizer_contract_v3.py": "0cb653be76d4a582c7b3809220b162623ed64a96f51c19d92d37a0907215e155"
+  },
+  "execution": {
+    "balanced": {
+      "process_log_commitment": {
+        "bytes": 423,
+        "sha256": "6d07dbd779c1b1d40bf748b932174b27ebd30c85167ca7923649e24ba1a2cc13"
+      },
+      "receipt": {
+        "action_tokens": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ],
+        "actions": [
+          {
+            "action_id": "no",
+            "completion": "no"
+          },
+          {
+            "action_id": "yes",
+            "completion": "yes"
+          }
+        ],
+        "alternate_tokenization_not_scored": {
+          " NO": [
+            10921
+          ],
+          " YES": [
+            718,
+            2097
+          ],
+          " no": [
+            787
+          ],
+          " yes": [
+            9805
+          ],
+          "No": [
+            5230
+          ],
+          "Yes": [
+            10539
+          ]
+        },
+        "analysis_source_sha256": "8e82b702b4100b2d977f6ed25f5fdf1f040272c2e4e4f91a8be3766cd0aa83cb",
+        "artifact": "66c51167b137de14cbde2060bd30057dd00a0e0658326d6b7243d6e7f914d556",
+        "authority": {
+          "hepta_final_use": false,
+          "independent_accepted": false,
+          "installation_authorized": false,
+          "prospective_accepted": false,
+          "public_reward_eligible": false,
+          "selection_authorized": false
+        },
+        "backbone": "c320c094769446c21d7e4a33795d7f9310b5e4c8ca5a6fecca40207b1f735b7c",
+        "complete_result_count": 64,
+        "contract": "a0e755ebb07d27983aeeebea5db3c9fd0856371f6743b76ae4b01aab65a085aa",
+        "cost_events": [
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 244223641,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 327172096,
+            "outcome": "success",
+            "stage": "material-verification",
+            "wall_ns": 244237743
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 6062667087,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 363188224,
+            "outcome": "success",
+            "stage": "runtime-import",
+            "wall_ns": 5817697857
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 4096,
+            "cpu_ns": 2780943618,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "model-load",
+            "wall_ns": 1749238615
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 495016771,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "complete-backbone-tokenizer-verification",
+            "wall_ns": 495030866
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 40162281,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "parent-material-verification",
+            "wall_ns": 40196782
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 473907373,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "adapter-insertion",
+            "wall_ns": 1647013015
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 42471870,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "actual-parent-reload",
+            "wall_ns": 42534796
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 615528859,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 164728346
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 609851568,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 158143388
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 598433789,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 155357448
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 597357587,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 154798204
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 420403691,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 110047289
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 537653678,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 139431905
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 506241702,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 132399314
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 617840144,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 162285285
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 610124278,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 158311167
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 625648118,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 162715224
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 661713353,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 172027447
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 556528208,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 144682616
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 500882843,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 129997837
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 588999050,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 153225612
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 570449974,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 148657174
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 614722090,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 160564209
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 561044607,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 146069627
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 555341827,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 144972939
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 474293597,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 123871111
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 524442968,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 136792196
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 559298110,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 144830992
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 463905100,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 119817332
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 614766191,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 160622215
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 580674449,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 151639067
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 470075184,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 121893883
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 624161437,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 162872401
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 671409553,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 174969353
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 602524772,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 157539674
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 623544727,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 163702896
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 511563514,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 133875837
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 611917653,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 159196802
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 590393740,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 153932905
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 671509451,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 173974585
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 665464012,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 173899433
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 595138164,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 154777937
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 626470758,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 163422283
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 500241724,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 130411265
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 562684851,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 146539432
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 553790116,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 143961454
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 550762030,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 143157049
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 678986229,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 176771041
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 497942935,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 129151501
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 735928609,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 191339618
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 574961469,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 148556809
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 587391385,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 152267490
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 651933817,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 168815277
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 666700645,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 172434537
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 727970476,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 189302346
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 660989702,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 171714027
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 571763206,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 147786665
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 638943911,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 166130546
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 522938678,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 136648310
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 659552455,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 171510632
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 623177806,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 162332290
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 699316368,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 181386989
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 560547139,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 146613892
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 487380233,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 126874524
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 603337943,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 156818608
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 552422818,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 143878700
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 572600104,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 148202606
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 599302479,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 156272720
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 590451026,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 153563955
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 615871351,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 160701210
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 471785191,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1487527936,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 122324409
+          }
+        ],
+        "initialized_control": false,
+        "input_sha256": "18eed59c4beb8bdd9320c0639354cc5561b94612a83d0fcc7430c76e88c4d7cb",
+        "install": {
+          "bootstrap_pip_version": "26.3.1",
+          "locked_packages": 50
+        },
+        "original_math_block_sha256": "41570993383f573f4c013260344e49e76e521a5fd39178ffcc8c123f4984f84b",
+        "original_worker_sha256": "bd332677a78cf63d217f06b7f8acf38d69e7ba753dbcc3585006cbbb376f8f72",
+        "outcome": "success",
+        "profile": "0a9970333edb4e539a93318b3989d751dd1e9479d4457bc24742b36215865554",
+        "schema": "trnm-public-boolq-source-exact-action-score-v1",
+        "tokenizer": "a1883207efeacecee399f4dc699d2b547eb2d6ddb7500522933ed76c1521fb93"
+      },
+      "receipt_commitment": {
+        "bytes": 48523,
+        "sha256": "75872f57c4bbd4a8d25a1646129f1c101bd13a908d0061167115fc59f15c1bd6"
+      },
+      "supervisor": {
+        "budget": {
+          "rss_bytes": 8589934592,
+          "wall_seconds": 600
+        },
+        "child_cpu_ns": 54524936000,
+        "child_spawned": true,
+        "cleanup_method": "wait4",
+        "cpu_scope": "Exact owned-child Linux wait4 user-plus-system CPU; includes inherited waited-descendant accounting",
+        "exit_code": 0,
+        "memory_scope": "sampled_peak_rss_bytes is direct-child 50ms RSS; waited_child_peak_rss_bytes is exact owned-child Linux wait4 ru_maxrss in KiB times 1024, a maximum single-process high-water with inherited waited-descendant accounting; neither is simultaneous process-tree RSS",
+        "observed_wall_ns": 28425338160,
+        "observer_cpu_ns": 233402181,
+        "outcome": "success",
+        "owned_child_echild_observed": false,
+        "owned_child_exit_observed": true,
+        "owned_child_reap_resolved": true,
+        "rss_observation_gap_count": 1,
+        "sample_interval_ms": 50,
+        "sampled_peak_rss_bytes": 1489833984,
+        "stop_reason": null,
+        "terminal_reconciliation_profile": "linux-held-pidfd-irreversible-exit-v1",
+        "waited_child_observation_error": null,
+        "waited_child_peak_rss_bytes": 1487527936,
+        "waited_child_reaped": true
+      },
+      "supervisor_commitment": {
+        "bytes": 2839,
+        "sha256": "5c664215ec89e69f12e3986ef502abe248d8701978b45c08e05953ec41ebd30b"
+      }
+    },
+    "confounded": {
+      "process_log_commitment": {
+        "bytes": 506,
+        "sha256": "6e590e1a0ec8633805a3c7ab1300d97ff1dff39a3186ba0cf9c8c5dc081ad71e"
+      },
+      "receipt": {
+        "action_tokens": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ],
+        "actions": [
+          {
+            "action_id": "no",
+            "completion": "no"
+          },
+          {
+            "action_id": "yes",
+            "completion": "yes"
+          }
+        ],
+        "alternate_tokenization_not_scored": {
+          " NO": [
+            10921
+          ],
+          " YES": [
+            718,
+            2097
+          ],
+          " no": [
+            787
+          ],
+          " yes": [
+            9805
+          ],
+          "No": [
+            5230
+          ],
+          "Yes": [
+            10539
+          ]
+        },
+        "analysis_source_sha256": "8e82b702b4100b2d977f6ed25f5fdf1f040272c2e4e4f91a8be3766cd0aa83cb",
+        "artifact": "a746fd8dca7ff0e8550563a49367239d2be79186c834d917784927a7f43b908a",
+        "authority": {
+          "hepta_final_use": false,
+          "independent_accepted": false,
+          "installation_authorized": false,
+          "prospective_accepted": false,
+          "public_reward_eligible": false,
+          "selection_authorized": false
+        },
+        "backbone": "c320c094769446c21d7e4a33795d7f9310b5e4c8ca5a6fecca40207b1f735b7c",
+        "complete_result_count": 64,
+        "contract": "b38e704a709e29c499b27cb20a2a79e14ee66b262cab9f2d6fb74264dc054f74",
+        "cost_events": [
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 310378084,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 327819264,
+            "outcome": "success",
+            "stage": "material-verification",
+            "wall_ns": 310409385
+          },
+          {
+            "bytes_read": 10473472,
+            "bytes_written": 0,
+            "cpu_ns": 7850925941,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 369758208,
+            "outcome": "success",
+            "stage": "runtime-import",
+            "wall_ns": 9979163832
+          },
+          {
+            "bytes_read": 233472,
+            "bytes_written": 4096,
+            "cpu_ns": 3248114759,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "model-load",
+            "wall_ns": 2055077334
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 494114253,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "complete-backbone-tokenizer-verification",
+            "wall_ns": 495177504
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 43746515,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "parent-material-verification",
+            "wall_ns": 43749832
+          },
+          {
+            "bytes_read": 512000,
+            "bytes_written": 0,
+            "cpu_ns": 309843934,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "adapter-insertion",
+            "wall_ns": 320647589
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 52007609,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "actual-parent-reload",
+            "wall_ns": 52021542
+          },
+          {
+            "bytes_read": 4096,
+            "bytes_written": 0,
+            "cpu_ns": 828114116,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 220670785
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 731594278,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 190150539
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 868704576,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 225152442
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 744240667,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 194664744
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 496888665,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 129589510
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 699567397,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 186061749
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 692276157,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 179546659
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 721018903,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 191079446
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 784039345,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 206600650
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 768736979,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 200551123
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 649528780,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 169308248
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 555659594,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 144574981
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 517851607,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 134432175
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 640598984,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 166286433
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 648530506,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 167619274
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 640573778,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 166110798
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 605439395,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 157347381
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 615744842,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 161270144
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 503385235,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 130576895
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 497545344,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 129232972
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 485508853,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 126046196
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 431805652,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 112100221
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 585731048,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 152549575
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 568989271,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 149410298
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 433139638,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 112835114
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 666417525,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 173437402
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 647170177,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 168550522
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 608751840,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 159501597
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 634632144,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 165160281
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 466139422,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 120781688
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 554469003,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 143839245
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 571799256,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 148864666
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 642452647,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 175411629
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 565130610,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 147079051
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 495689879,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 129083204
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 532926928,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 138999933
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 476540859,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 124077928
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 520037486,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 135335766
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 510435234,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 132825494
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 473546649,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 123431760
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 584272105,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 151479461
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 409174379,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 106110294
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 589968023,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 154209456
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 518310736,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 134606878
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 494638753,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 128820714
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 543647375,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 142477522
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 570216224,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 147058255
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 563348821,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 147157602
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 567379287,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 147102839
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 460622351,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 119603783
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 500182364,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 129729564
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 403427278,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 105244257
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 583569384,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 152563036
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 510679679,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 132989077
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 588684564,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 152812476
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 538422491,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 139413675
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 498786282,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 128492382
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 644399675,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 167977244
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 597828757,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 155994329
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 539224310,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 139749825
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 483426549,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 125822668
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 496458087,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 129868874
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 565528004,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 146934996
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 410511971,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1497944064,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 106737930
+          }
+        ],
+        "initialized_control": false,
+        "input_sha256": "18eed59c4beb8bdd9320c0639354cc5561b94612a83d0fcc7430c76e88c4d7cb",
+        "install": {
+          "bootstrap_pip_version": "26.3.1",
+          "locked_packages": 50
+        },
+        "original_math_block_sha256": "41570993383f573f4c013260344e49e76e521a5fd39178ffcc8c123f4984f84b",
+        "original_worker_sha256": "bd332677a78cf63d217f06b7f8acf38d69e7ba753dbcc3585006cbbb376f8f72",
+        "outcome": "success",
+        "profile": "0a9970333edb4e539a93318b3989d751dd1e9479d4457bc24742b36215865554",
+        "schema": "trnm-public-boolq-source-exact-action-score-v1",
+        "tokenizer": "a1883207efeacecee399f4dc699d2b547eb2d6ddb7500522933ed76c1521fb93"
+      },
+      "receipt_commitment": {
+        "bytes": 48544,
+        "sha256": "268e77ff3a8a88e1773abc0c96579b8cfd1c0f543c9b7aca850656fc3a7ba7a9"
+      },
+      "supervisor": {
+        "budget": {
+          "rss_bytes": 8589934592,
+          "wall_seconds": 600
+        },
+        "child_cpu_ns": 56065771000,
+        "child_spawned": true,
+        "cleanup_method": "wait4",
+        "cpu_scope": "Exact owned-child Linux wait4 user-plus-system CPU; includes inherited waited-descendant accounting",
+        "exit_code": 0,
+        "memory_scope": "sampled_peak_rss_bytes is direct-child 50ms RSS; waited_child_peak_rss_bytes is exact owned-child Linux wait4 ru_maxrss in KiB times 1024, a maximum single-process high-water with inherited waited-descendant accounting; neither is simultaneous process-tree RSS",
+        "observed_wall_ns": 30404234525,
+        "observer_cpu_ns": 280834604,
+        "outcome": "success",
+        "owned_child_echild_observed": false,
+        "owned_child_exit_observed": true,
+        "owned_child_reap_resolved": true,
+        "rss_observation_gap_count": 1,
+        "sample_interval_ms": 50,
+        "sampled_peak_rss_bytes": 1499521024,
+        "stop_reason": null,
+        "terminal_reconciliation_profile": "linux-held-pidfd-irreversible-exit-v1",
+        "waited_child_observation_error": null,
+        "waited_child_peak_rss_bytes": 1497944064,
+        "waited_child_reaped": true
+      },
+      "supervisor_commitment": {
+        "bytes": 2839,
+        "sha256": "c35c5eddc3f35d2ddddf3cc70fcacc9999aec10426cad4e3f13361ff08077057"
+      }
+    },
+    "initialized": {
+      "process_log_commitment": {
+        "bytes": 504,
+        "sha256": "0e2614c54d43cfd541de142758880ee07bc8f00312e4d6a7d1a92c6166b92cae"
+      },
+      "receipt": {
+        "action_tokens": [
+          [
+            4607
+          ],
+          [
+            10407
+          ]
+        ],
+        "actions": [
+          {
+            "action_id": "no",
+            "completion": "no"
+          },
+          {
+            "action_id": "yes",
+            "completion": "yes"
+          }
+        ],
+        "alternate_tokenization_not_scored": {
+          " NO": [
+            10921
+          ],
+          " YES": [
+            718,
+            2097
+          ],
+          " no": [
+            787
+          ],
+          " yes": [
+            9805
+          ],
+          "No": [
+            5230
+          ],
+          "Yes": [
+            10539
+          ]
+        },
+        "analysis_source_sha256": "8e82b702b4100b2d977f6ed25f5fdf1f040272c2e4e4f91a8be3766cd0aa83cb",
+        "artifact": "9c0a398b30163bd48c4e8fb1e02f7b77c6bd3239e5084453ce292ea4fd85f7e1",
+        "authority": {
+          "hepta_final_use": false,
+          "independent_accepted": false,
+          "installation_authorized": false,
+          "prospective_accepted": false,
+          "public_reward_eligible": false,
+          "selection_authorized": false
+        },
+        "backbone": "c320c094769446c21d7e4a33795d7f9310b5e4c8ca5a6fecca40207b1f735b7c",
+        "complete_result_count": 64,
+        "contract": "72624967da63761b58267edee01640921daeb8a6a2aa15b41da6ec35a0fc9f33",
+        "cost_events": [
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 254733080,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 325255168,
+            "outcome": "success",
+            "stage": "material-verification",
+            "wall_ns": 254756559
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 7257770538,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 372252672,
+            "outcome": "success",
+            "stage": "runtime-import",
+            "wall_ns": 7011777240
+          },
+          {
+            "bytes_read": 17670144,
+            "bytes_written": 4096,
+            "cpu_ns": 3640941134,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "model-load",
+            "wall_ns": 2264541179
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 685244624,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "complete-backbone-tokenizer-verification",
+            "wall_ns": 685379887
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 455003491,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "adapter-insertion",
+            "wall_ns": 455114314
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 715539293,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 191288731
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 839634166,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 222378977
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 846709419,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 219973781
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 871550870,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 228624770
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 615894132,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 160839288
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 704337678,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 183405000
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 762015023,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 199266790
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 815347674,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 212710170
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 788673083,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 205440248
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 711686549,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 187859134
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 874265558,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 228005265
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 704032640,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 186319671
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 692184956,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 180890474
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 780463798,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 207323413
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 748082602,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 194701141
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 759529766,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 198095672
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 714666094,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 186231130
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 731807057,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 193607579
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 597729652,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 154662392
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 609801054,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 157894253
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 641095355,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 167177258
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 451983140,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 116948978
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 790432735,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 211159540
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 648976950,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 168018053
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 466160711,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 120882655
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 656212514,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 171922571
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 716832754,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 190399280
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 674384457,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 177939868
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 681152017,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 178139533
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 534685418,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 139502250
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 669665681,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 173235815
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 778041966,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 205583526
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 833978865,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 216723721
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 779249836,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 206335804
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 928647651,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 244752240
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 991116076,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 261612777
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 888345657,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 233416570
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 941202515,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 248391517
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 835861014,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 222567495
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 762161931,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 199647586
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 873228003,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 237920136
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 607716827,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 157475970
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 823499007,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 212657535
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 805596111,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 211668800
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 808729048,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 215735053
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 797996877,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 207405587
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 720146824,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 190031358
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 780988226,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 207412189
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 833693504,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 220104200
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 780842170,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 208277215
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 810873056,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 212361887
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 698120109,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 182926678
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 933032841,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 244379615
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 771063341,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 202325803
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 783898491,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 206871611
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 783162770,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 211244515
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 533117215,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 139183149
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 870178791,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 227779731
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 744453204,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 193399529
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 685044161,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 177779114
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 658734834,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 176707123
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 813373425,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 211987921
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 828113052,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 214788301
+          },
+          {
+            "bytes_read": 0,
+            "bytes_written": 0,
+            "cpu_ns": 565050641,
+            "error_type": null,
+            "gpu_ns": 0,
+            "memory_peak_bytes": 1496780800,
+            "outcome": "success",
+            "stage": "heldout-original-action-math",
+            "wall_ns": 150118563
+          }
+        ],
+        "initialized_control": true,
+        "input_sha256": "18eed59c4beb8bdd9320c0639354cc5561b94612a83d0fcc7430c76e88c4d7cb",
+        "install": {
+          "bootstrap_pip_version": "26.3.1",
+          "locked_packages": 50
+        },
+        "original_math_block_sha256": "41570993383f573f4c013260344e49e76e521a5fd39178ffcc8c123f4984f84b",
+        "original_worker_sha256": "bd332677a78cf63d217f06b7f8acf38d69e7ba753dbcc3585006cbbb376f8f72",
+        "outcome": "success",
+        "profile": "0a9970333edb4e539a93318b3989d751dd1e9479d4457bc24742b36215865554",
+        "schema": "trnm-public-boolq-source-exact-action-score-v1",
+        "tokenizer": "a1883207efeacecee399f4dc699d2b547eb2d6ddb7500522933ed76c1521fb93"
+      },
+      "receipt_commitment": {
+        "bytes": 48144,
+        "sha256": "0d122d50eb7bc2846a4eece789de7de5b47ca04c3c388171d0352b10a7bdd9e0"
+      },
+      "supervisor": {
+        "budget": {
+          "rss_bytes": 8589934592,
+          "wall_seconds": 600
+        },
+        "child_cpu_ns": 69665855000,
+        "child_spawned": true,
+        "cleanup_method": "wait4",
+        "cpu_scope": "Exact owned-child Linux wait4 user-plus-system CPU; includes inherited waited-descendant accounting",
+        "exit_code": 0,
+        "memory_scope": "sampled_peak_rss_bytes is direct-child 50ms RSS; waited_child_peak_rss_bytes is exact owned-child Linux wait4 ru_maxrss in KiB times 1024, a maximum single-process high-water with inherited waited-descendant accounting; neither is simultaneous process-tree RSS",
+        "observed_wall_ns": 39055124541,
+        "observer_cpu_ns": 370884560,
+        "outcome": "success",
+        "owned_child_echild_observed": false,
+        "owned_child_exit_observed": true,
+        "owned_child_reap_resolved": true,
+        "rss_observation_gap_count": 1,
+        "sample_interval_ms": 50,
+        "sampled_peak_rss_bytes": 1500385280,
+        "stop_reason": null,
+        "terminal_reconciliation_profile": "linux-held-pidfd-irreversible-exit-v1",
+        "waited_child_observation_error": null,
+        "waited_child_peak_rss_bytes": 1496780800,
+        "waited_child_reaped": true
+      },
+      "supervisor_commitment": {
+        "bytes": 2839,
+        "sha256": "e586c425ecc946751cb010fde5d37582892dbf610a118aac848fe18f32c0c71e"
+      }
+    }
+  },
+  "install_report_sha256": "586a0f380265ec7e1a7aedb804c7c6e5dc2375503ef36035fb4221ea0a3cd373",
+  "license": "CC BY-SA 3.0",
+  "no_retraining": true,
+  "official_dataset_identity_sha256": "7001a22fa61ac8a75ac0cc7f67dda9e42d1390d5ec2bde34a90acc216e871bd5",
+  "original_action_block_sha256": "41570993383f573f4c013260344e49e76e521a5fd39178ffcc8c123f4984f84b",
+  "original_action_source_sha256": "bd332677a78cf63d217f06b7f8acf38d69e7ba753dbcc3585006cbbb376f8f72",
+  "original_runtime_profile": "0a9970333edb4e539a93318b3989d751dd1e9479d4457bc24742b36215865554",
+  "partial_api_crosscheck_sha256": "2c4748566cafcc96d4fed301db85ab640fa08ca3a124391e35cb4822b21c11ff",
+  "protocol_sha256": "9a4b949000669d600dee0efc53fc2c093dc3239a345414e7c4a4923205a65a11",
+  "publisher_dataset": "google/boolq",
+  "publisher_revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+  "runtime_snapshot_sha256": "55afb0887f50519fdfbf08a6702c635b7f0b5fe1d7666750ed7f0f4bdc503229",
+  "schema": "trnm-public-boolq-actual-execution-v1",
+  "score_source_sha256": "23e5964830137d6df6337d06d130e9526ce3d59013def57ba2d2e13bb95df325",
+  "scores": {
+    "bytes": 158721,
+    "sha256": "cc54b35be4412cee5a14aa3aa42ace14feadc310d263677ac689a4dbede03ca4"
+  },
+  "selection_source_sha256": "cb0027dc69dc2f31a24db4ef4fa2377ccf2064127689eff61231093be327aea1",
+  "source_parent": "7854f0dbd84a5686aee80c04cf535d1bccc64949"
+}

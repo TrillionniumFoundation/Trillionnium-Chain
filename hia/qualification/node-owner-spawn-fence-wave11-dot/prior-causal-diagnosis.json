@@ -1,0 +1,110 @@
+{
+  "baseline": {
+    "ordinary_traced_default_suites": {
+      "passes_each": 15,
+      "runs": 2
+    },
+    "ordinary_traced_selected_suites": {
+      "passes_each": 21,
+      "runs": 3
+    },
+    "selected_executable": {
+      "bytes": 16753976,
+      "sha256": "4164417df73e885fb2a5fa3b771c5a314e62e1c369751d565ee190c86514795a"
+    },
+    "unperturbed_default_full_suites": {
+      "passes_each": 15,
+      "runs": 12
+    },
+    "unperturbed_selected_full_suites": [
+      {
+        "failures": 1,
+        "passes": 20,
+        "refusal": "PGH2 WRITER_BUSY"
+      },
+      {
+        "failures": 1,
+        "passes": 20,
+        "refusal": "PNH1 WRITER_BUSY"
+      }
+    ]
+  },
+  "causal_interpretation": "CLOEXEC closes the child copy at exec, not clone; same open-description owner lock remains held by the spawned child in the pre-exec interval after the original owner FD has been closed, so the original single nonblocking cold reopen genuinely fails.",
+  "controlled_preexec": {
+    "child_fd_flags_octal": "02500002",
+    "clone_files_shared": false,
+    "clone_flags": [
+      "CLONE_VM",
+      "CLONE_VFORK",
+      "CLONE_CLEAR_SIGHAND"
+    ],
+    "command_scope": "same actual selected binary with strace execve entry delay 5ms; scheduling perturbation only",
+    "events": [
+      {
+        "child_fd_sample_after_eagain_us": 641,
+        "clone_returns_us": 5124,
+        "close_return_us": 0,
+        "exec_entry_us": -127,
+        "fixture": "PGH2",
+        "flock_eagain_us": 1075,
+        "new_open_return_us": 982,
+        "observed_same_inode": 7747286,
+        "old_fd": 25,
+        "reopened_fd": 25
+      },
+      {
+        "child_fd_sample_after_eagain_us": 715,
+        "clone_returns_us": 5683,
+        "close_return_us": 0,
+        "exec_entry_us": 574,
+        "fixture": "PNH1",
+        "flock_eagain_us": 1679,
+        "new_open_return_us": 1576,
+        "observed_same_inode": 7747279,
+        "old_fd": 6,
+        "reopened_fd": 4
+      }
+    ],
+    "failed_acquisition_flags": [
+      "LOCK_EX",
+      "LOCK_NB"
+    ],
+    "failures": 2,
+    "fd_samples": 10225,
+    "old_owner_open_flags": [
+      "O_NOFOLLOW",
+      "O_CLOEXEC"
+    ],
+    "passes": 19,
+    "raw_fd_observations": {
+      "bytes": 3328529,
+      "sha256": "5a2714264f98cdae6dfd7c9aa431aa05778e0e05d8cc419f52ab7bf4cfb767b0"
+    },
+    "raw_stdout": {
+      "bytes": 3470,
+      "sha256": "63363e56f1d663cfcc9294826a50e3bf7695d8d09a4b813ce5f4e2448dfc8bca"
+    },
+    "raw_trace": {
+      "bytes": 14738340,
+      "sha256": "f1e476e1dfdcde49cb898f98755de8b0fdf2aa4ce8626bfa166fb31758277fe2"
+    }
+  },
+  "fix_candidate": {
+    "child_wait_held": false,
+    "database_io_held": false,
+    "explicit_unlock": false,
+    "flock_retry": false,
+    "poison_bypass": false,
+    "qualification_complete": false,
+    "raw_candidate_patch": {
+      "bytes": 10318,
+      "sha256": "08dd14fddb8f9f947bc74d7e8fa22a966f11df7047d19cef5dd06253bfcc3352"
+    },
+    "root_scope": "only selected in-process native schedule/classical-auth spawn handshake and four canonical owner-lock single flock sites",
+    "timeout_extension": false,
+    "unchanged_default_when_unselected": true
+  },
+  "production_authority": false,
+  "schema": "trnm-node-owner-lock-selected-native-preexec-diagnosis-v1",
+  "scope": "Linux x86-64 selected research schedule test executable; pre-fix observed behavior, not production qualification"
+}

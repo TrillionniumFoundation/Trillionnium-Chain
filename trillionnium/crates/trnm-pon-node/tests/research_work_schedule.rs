@@ -1715,3 +1715,114 @@ fn selected_composed_exact_checked_horizon_uses_bounded_route_transport() {
     .unwrap();
     assert_eq!(selected, original);
 }
+
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+#[test]
+fn selected_anchor_receipt_actual_both_wires_activation_retention_forks_and_cancellation() {
+    use trnm_pon_node::research_work_schedule::HistoryPrecheckProfile;
+    let selected = HistoryPrecheckProfile::HiaSelfhostChecked;
+    for backend in [Backend::Pnh1, Backend::Pgh2] {
+        for activation in [0, 1, 7] {
+            let directory = tempfile::tempdir().unwrap();
+            let settings = backend.settings();
+            let policy = if activation == 0 {
+                Policy::FixedTarget
+            } else {
+                Policy::AnchoredAsert {
+                    activation_height: activation,
+                    half_life_seconds: u64::MAX,
+                }
+            };
+            let profile = Profile::for_node(&settings, policy).unwrap();
+            let mut node = backend.open(directory.path(), settings);
+            let mut original = IncrementalWorkSchedule::new(&profile);
+            let mut actual = IncrementalWorkSchedule::new(&profile);
+            for height in 1..=13 {
+                let context = original.next_context().unwrap();
+                assert_eq!(
+                    actual.next_context_with_precheck_profile(selected).unwrap(),
+                    context
+                );
+                let timestamp = GENESIS_TIME + height * 10;
+                let packet = backend.make(&node, original.tip(), timestamp, height);
+                let mut callbacks = 0;
+                let expected_receipt = packet
+                    .check_with_progress(&context, &mut || {
+                        callbacks += 1;
+                        Ok(())
+                    })
+                    .unwrap();
+                let prior_original = original.clone();
+                let prior_actual = actual.clone();
+                if height == activation || (activation == 0 && height == 1) {
+                    let mut calls = 0;
+                    let mut cancel = || {
+                        calls += 1;
+                        if calls == callbacks + 1 {
+                            Err("SCHEDULE_ANCHOR_APPEND_FINAL_CANCEL".into())
+                        } else {
+                            Ok(())
+                        }
+                    };
+                    let rejected =
+                        match &packet {
+                            NativePacket::Pnh1(p) => actual
+                                .append_pnh1_packet_with_precheck_profile(p, selected, &mut cancel),
+                            NativePacket::Pgh2(p) => actual
+                                .append_pgh2_packet_with_precheck_profile(p, selected, &mut cancel),
+                        };
+                    assert_eq!(
+                        rejected.unwrap_err().to_string(),
+                        "SCHEDULE_ANCHOR_APPEND_FINAL_CANCEL"
+                    );
+                    assert_eq!(calls, callbacks + 1);
+                    assert_eq!(actual, prior_actual);
+                }
+                let original_receipt = packet.advance(&mut original, &mut || Ok(())).unwrap();
+                let selected_receipt = match &packet {
+                    NativePacket::Pnh1(p) => {
+                        actual.append_pnh1_packet_with_precheck_profile(p, selected, &mut || Ok(()))
+                    }
+                    NativePacket::Pgh2(p) => {
+                        actual.append_pgh2_packet_with_precheck_profile(p, selected, &mut || Ok(()))
+                    }
+                }
+                .unwrap();
+                assert_eq!(expected_receipt, original_receipt);
+                assert_eq!(selected_receipt, original_receipt);
+                assert_eq!(actual, original);
+                if activation != 0 && height == activation {
+                    let alternate =
+                        backend.make(&node, prior_original.tip(), timestamp + 1, height + 100);
+                    let mut fork_original = prior_original.clone();
+                    let mut fork_actual = prior_actual.clone();
+                    let fork_receipt = alternate
+                        .advance(&mut fork_original, &mut || Ok(()))
+                        .unwrap();
+                    let alternate_selected = match &alternate {
+                        NativePacket::Pnh1(p) => fork_actual
+                            .append_pnh1_packet_with_precheck_profile(p, selected, &mut || Ok(())),
+                        NativePacket::Pgh2(p) => fork_actual
+                            .append_pgh2_packet_with_precheck_profile(p, selected, &mut || Ok(())),
+                    }
+                    .unwrap();
+                    assert_eq!(alternate_selected, fork_receipt);
+                    assert_eq!(fork_actual, fork_original);
+                    assert_ne!(
+                        fork_actual.anchor().unwrap().key(),
+                        actual.anchor().unwrap().key()
+                    );
+                    assert_eq!(
+                        fork_actual.anchor().unwrap().parent_time(),
+                        actual.anchor().unwrap().parent_time()
+                    );
+                }
+                assert_eq!(backend.admit(&mut node, &packet).unwrap(), actual.tip());
+            }
+            assert_eq!(
+                actual.next_context_with_precheck_profile(selected).unwrap(),
+                inspect_retained_branch(&node, &profile, actual.tip(), &mut || Ok(())).unwrap()
+            );
+        }
+    }
+}

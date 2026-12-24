@@ -8,6 +8,9 @@ pub mod shell_program;
 #[cfg(worker_journal_record_capacity_hia)]
 pub mod journal_record_capacity;
 
+#[cfg(worker_journal_byte_extent_hia)]
+pub mod journal_byte_extent;
+
 #[cfg(worker_decisions_hia)]
 pub mod ack_flush_verdict;
 

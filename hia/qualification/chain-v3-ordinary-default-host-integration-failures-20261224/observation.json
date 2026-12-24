@@ -1,0 +1,105 @@
+{
+  "actual_failed_integration_tests": [
+    {
+      "actual_elf": {
+        "bytes": 275456992,
+        "sha256": "c901118f3d2fc179bee5a51b84c91cdb54e899cfd31e2c66d56042e53ac9a08c"
+      },
+      "actual_status": "FAIL",
+      "failure_extract": {
+        "bytes": 5854,
+        "sha256": "dc89288b4aa4d0519478f81c4281414a677fa9de0be41d622012745a3345e89b"
+      },
+      "observation": "original retained delivery/replay invariant failed; all observed mode/scenario/sample records refused PUBLIC_HOST_KERNEL_PARENT",
+      "original_native_error": "PUBLIC_HOST_KERNEL_PARENT",
+      "raw_stdout_byte_interval": [
+        253171,
+        259025
+      ],
+      "source": {
+        "bytes": 36607,
+        "path": "trillionnium/crates/trnm-pon-node/tests/architecture_delivery_compare.rs",
+        "sha256": "a247c14aa7213a93275fc6a6089f37ebb7841da70d0ed08f4a62deb2d34de661"
+      },
+      "target": "architecture_delivery_compare",
+      "test": "signed_dag_delivery_comparison_uses_same_native_business_and_confirmation_contract"
+    },
+    {
+      "actual_elf": {
+        "bytes": 272813624,
+        "sha256": "a4c3e0d64099570da3461cf01522a125e27306a867ef1f474966edc5ae669280"
+      },
+      "actual_status": "FAIL",
+      "failure_extract": {
+        "bytes": 3877,
+        "sha256": "355df4186e5f73b09c110d679b5210f60a15910c8b589925fb52680d3e633f1b"
+      },
+      "observation": "original child exit2 PUBLIC_HOST_KERNEL_PARENT; recorded public request counters zero before refusal",
+      "original_native_error": "PUBLIC_HOST_KERNEL_PARENT",
+      "raw_stdout_byte_interval": [
+        266168,
+        270045
+      ],
+      "source": {
+        "bytes": 30433,
+        "path": "trillionnium/crates/trnm-pon-node/tests/evaluation_sync_observation.rs",
+        "sha256": "402f29fa7ef75e4ba3b406290890a960db335d084620125d95c9cc539e857b04"
+      },
+      "target": "evaluation_sync_observation",
+      "test": "actual_public_full_sync_query_partial_refusals_reorg_and_retirement"
+    },
+    {
+      "actual_elf": {
+        "bytes": 269413568,
+        "sha256": "fbd7f5c2e5a8d754624d784d1948f520117798cae9992ba177145199d22ac857"
+      },
+      "actual_status": "FAIL",
+      "failure_extract": {
+        "bytes": 417,
+        "sha256": "bd8cde10a07d9e46de27957a7a865a4fc12b2596cea81849803b296a7ea5ffbc"
+      },
+      "observation": "original subprocess exit2 PUBLIC_HOST_KERNEL_PARENT before service confirmation",
+      "original_native_error": "PUBLIC_HOST_KERNEL_PARENT",
+      "raw_stdout_byte_interval": [
+        276773,
+        277190
+      ],
+      "source": {
+        "bytes": 15899,
+        "path": "trillionnium/crates/trnm-pon-node/tests/mining_service_budget.rs",
+        "sha256": "de77046e05414963efb186e10c4ae9795ef69033f9a4bfd662537412bbafa8b2"
+      },
+      "target": "mining_service_budget",
+      "test": "mining_runtime_ends_before_service_and_fresh_native_follower_confirms_last_chain"
+    }
+  ],
+  "actual_host_prerequisite_observation": {
+    "approved_parent_path": "/sys/fs/cgroup/trnmponpublic.slice",
+    "approved_parent_present": false,
+    "current_replay_process_cgroup_class": "user.slice",
+    "guard_source": {
+      "bytes": 67363,
+      "path": "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs",
+      "sha256": "6645e5718115e6e31d270f34d4049a3f57b324bf594dbbe7660e9c2220e01836"
+    },
+    "local_provisioning_or_guard_change": false,
+    "native_rule": "fixed top-level canonical systemd parent, root uid and no group/world write; native current finite CPU, memory, swap and pids ceilings and calling membership protected"
+  },
+  "actual_v3_rebind_receipt": {
+    "bytes": 1438811,
+    "sha256": "bd43588e8f498f3cfb39ca2342b899954bab7ada8642ad4a9b14f7b7f5840d52"
+  },
+  "classification": "same actual host prerequisite refusal across three separate original integration cases; no inference of ordinary business parity or defect independence",
+  "hosted_success_claimed": false,
+  "original_complete_default_and_selected_qualification": "not_terminal_at_observation",
+  "original_default_integration_stdout_prefix": {
+    "bytes": 277190,
+    "sha256": "447862a6ef6ac67d677d5ec39dff8b49f62637e9f42e2bfe9601da0586f21ce6"
+  },
+  "original_default_unit_observation_reference": "hia/qualification/chain-v3-ordinary-default-failures-20261224/observation.json",
+  "prior_unit_four_failures_remain": true,
+  "production_activation_claimed": false,
+  "schema": "trnm.node.v3.ordinary-default-host-integration-observation.v1",
+  "source_parent": "0d688de9eac96a1a43cc4fa487612199d4ce5d45",
+  "source_parent_tree": "2166c0caddd901d579d204031c1d0f50818bf45d"
+}

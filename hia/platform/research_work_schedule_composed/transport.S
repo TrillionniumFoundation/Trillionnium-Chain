@@ -3,6 +3,30 @@
 .extern f0
 .section .text
 _start:
+    pushfq
+    push %rax
+    push %rcx
+    push %rdx
+    push %rsi
+    push %rdi
+    push %r11
+ready_write:
+    mov $1,%eax
+    mov $2,%edi
+    lea ready_marker(%rip),%rsi
+    mov $1,%edx
+    syscall
+    cmp $-4,%rax
+    je ready_write
+    cmp $1,%rax
+    jne transport_fail
+    pop %r11
+    pop %rdi
+    pop %rsi
+    pop %rdx
+    pop %rcx
+    pop %rax
+    popfq
     xor %ebx,%ebx
 read_frame:
     xor %eax,%eax
@@ -62,6 +86,7 @@ transport_fail:
     mov $60,%eax
     syscall
 .section .data
+ready_marker: .byte 0x52
 .balign 16
 result:
     .quad 0

@@ -15,6 +15,10 @@ import subprocess
 import tempfile
 import unittest
 
+# The existing mandatory source job discovers this module only. Keep the
+# current successor's exact admission controls in the same executable roster.
+from test_node_authenticated_ingress_ready_ci import ReadyIngressSuccessorTests
+
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/hia-native-migration.yml"
 PREPARE = ROOT / "scripts/ci/prepare_node_authenticated_ingress.sh"
@@ -28,7 +32,10 @@ TOOLCHAIN = "f33d8da316de8fdf27b504371f1a5310997ff548"
 SOURCE = "source scripts/ci/bind_native_component_source.sh"
 SETUP = "source scripts/ci/prepare_node_authenticated_ingress.sh"
 BOOTSTRAP = "source scripts/ci/bootstrap_native_hia_compiler.sh"
-COMMAND = "python3 -B -m hia.platform.node_authenticated_ingress.qualify"
+HISTORICAL_COMMAND = "python3 -B -m hia.platform.node_authenticated_ingress.qualify"
+COMMAND = "python3 -B -m hia.platform.node_authenticated_ingress.ready_ci"
+HISTORICAL_WORKFLOW = "3c6d6da586a1bad0d72612fc9495b2b8ea934548"
+HISTORICAL_WORKFLOW_SHA = "334b197c3e698bcd16a44904bbfafbc54e12c6a1776f37adde80f04df2ac5f43"
 SOURCE_TEST = "python3 -B -m unittest discover -s scripts/ci -p 'test_node_authenticated_ingress_ci.py' -v"
 
 
@@ -54,11 +61,12 @@ def jobs(text):
             for i, match in enumerate(headers)}
 
 
-def validate_workflow(text):
+def validate_workflow(text, *, command=COMMAND):
+    require(command in (COMMAND, HISTORICAL_COMMAND), "unknown exact Node route")
+    other_command = HISTORICAL_COMMAND if command == COMMAND else COMMAND
     roster = jobs(text)
     expected = {PREFIX + stage for stage in STAGES}
     require({name for name in roster if name.startswith(PREFIX)} == expected, "mandatory Node stage roster")
-    require(len(text.encode()) <= 490_000, "hosted workflow byte limit")
     require(roster["source-and-archive"].count(SOURCE_TEST) == 1, "mandatory Node source and receipt controls")
     for stage in STAGES:
         body = roster[PREFIX + stage]
@@ -86,8 +94,8 @@ def validate_workflow(text):
                 and "          ref: " + TOOLCHAIN + "\n" in body, "exact candidate/compiler revisions")
         for item in (SOURCE, SETUP, BOOTSTRAP):
             require(body.count("        run: " + item + "\n") == 1, "mandatory preparation step")
-        entry = COMMAND + " --stage " + stage
-        require(body.count(entry + " \\\n") == 1 and body.count(COMMAND) == 1,
+        entry = command + " --stage " + stage
+        require(body.count(entry + " \\\n") == 1 and body.count(command) == 1 and other_command not in body,
                 "exact actual qualifier entry")
         require(body.index(SOURCE) < body.index(SETUP) < body.index(BOOTSTRAP) < body.index(entry),
                 "source admission before preparation and execution")
@@ -144,6 +152,10 @@ def validate_workflow(text):
         require(body.count(provider) == int(stage == "native"), "retained all-features provider preparation")
         if stage == "native":
             require(body.index(provider) < body.index(entry), "provider before complete all-features compilation")
+    # Check semantic guards even for a mutated fixture that also exceeds the
+    # tight hosted byte budget. A structurally valid oversize workflow still
+    # fails the same unchanged hard limit.
+    require(len(text.encode()) <= 490_000, "hosted workflow byte limit")
     return roster
 
 
@@ -155,6 +167,49 @@ class NodeIngressWorkflowGuards(unittest.TestCase):
     def test_actual_mandatory_four_stage_contract(self):
         self.assertEqual(set(validate_workflow(self.text)) & {PREFIX + s for s in STAGES},
                          {PREFIX + s for s in STAGES})
+
+    def test_immutable_historical_four_stage_workflow_remains_admitted(self):
+        # Historical workflow and receipt schemas remain readable. This is a
+        # source/contract assertion, not a claim that its different graph is
+        # currently qualified or that an old producer may satisfy current CI.
+        raw = subprocess.check_output(["git", "-C", str(ROOT), "show",
+            HISTORICAL_WORKFLOW + ":.github/workflows/hia-native-migration.yml"], timeout=15)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), HISTORICAL_WORKFLOW_SHA)
+        self.assertEqual(set(validate_workflow(raw.decode(), command=HISTORICAL_COMMAND))
+                         & {PREFIX + stage for stage in STAGES}, {PREFIX + stage for stage in STAGES})
+        with self.assertRaisesRegex(ValueError, "exact actual qualifier entry"):
+            validate_workflow(raw.decode())
+
+    def test_current_route_refuses_legacy_or_mixed_stage(self):
+        for stage in STAGES:
+            body = jobs(self.text)[PREFIX + stage]
+            altered = body.replace(COMMAND + " --stage " + stage,
+                                   HISTORICAL_COMMAND + " --stage " + stage, 1)
+            with self.subTest(stage=stage), self.assertRaisesRegex(ValueError, "exact actual qualifier entry"):
+                validate_workflow(self.text.replace(body, altered, 1))
+
+    def test_exact_hosted_byte_cap_and_overflow_refused(self):
+        remaining = 490_000 - len(self.text.encode())
+        self.assertGreaterEqual(remaining, 0)
+        # Trailing spaces preserve the same workflow and mandatory contracts.
+        exact = self.text + " " * remaining
+        self.assertEqual(len(exact.encode()), 490_000)
+        validate_workflow(exact)
+        with self.assertRaisesRegex(ValueError, "hosted workflow byte limit"):
+            validate_workflow(exact + " ")
+
+    def test_current_driver_has_exact_staged_cli(self):
+        import sys
+        argv = [sys.executable, "-B", "-m", "hia.platform.node_authenticated_ingress.ready_ci"]
+        help = subprocess.run(argv + ["--help"], cwd=ROOT, capture_output=True, timeout=15, check=True)
+        text = help.stdout.decode()
+        self.assertIn("{original,default,native,compare}", text)
+        for flag in ("--stage", "--output", "--cargo-target", "--original-bundle",
+                     "--default-bundle", "--native-bundle"):
+            self.assertIn(flag, text)
+        bad = subprocess.run(argv + ["--stage", "not-a-stage"], cwd=ROOT, capture_output=True, timeout=15)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn(b"invalid choice", bad.stderr)
 
     def test_runner_and_step_contexts_are_refused_before_job_start(self):
         for stage in STAGES:
@@ -322,6 +377,36 @@ class NodeIngressReceiptGuards(unittest.TestCase):
         self.assertEqual(len(raw), int(size[0].replace(b"_", b"")))
         self.assertEqual(hashlib.sha256(raw).hexdigest(), digest[0].decode())
         self.assertNotIn(b"TRNM_HIA_CLASSICAL_AUTH_IMAGE", adapter)
+
+
+    def test_current_ready_image_manifest_and_selected_embedded_admission(self):
+        # This is physical source/image admission only. The actual current
+        # staged qualification must independently rebuild and execute them.
+        relative = ROOT / "trillionnium/crates/trnm-pon-node/src/ingress"
+        adapter = (relative / "hia_classical_auth.rs").read_bytes()
+        self.assertEqual(adapter.count(b'include_bytes!("native/authenticated_request_ready_v1.elf")'), 1)
+        size = re.findall(rb"const READY_IMAGE_BYTES: usize = ([0-9_]+);", adapter)
+        digest = re.findall(rb'const READY_IMAGE_SHA256: &str = "([0-9a-f]{64})";', adapter)
+        self.assertEqual((len(size), len(digest)), (1, 1))
+        native = relative / "native"
+        manifest = json.loads((native / "entry_ready_v1_manifest.json").read_bytes())
+        self.assertEqual(manifest["schema"], "trnm.node-authenticated-ingress-entry-ready-v1")
+        self.assertEqual(manifest["status"], "EMITTED_NOT_NODE_QUALIFIED")
+        self.assertIs(manifest["production_activation"], False)
+        self.assertIs(manifest["original_complete_elf_reconstructable"], True)
+        self.assertEqual(manifest["entry_marker"], self.q.identity(b"R"))
+        self.assertEqual(set(manifest["images"]), {"authenticated_request","test_only_hang","test_only_io"})
+        for name, row in manifest["images"].items():
+            original = (native / (name + ".elf")).read_bytes()
+            ready = (native / (name + "_ready_v1.elf")).read_bytes()
+            self.assertEqual(self.q.identity(original), row["original"])
+            self.assertEqual(self.q.identity(ready), row["ready"])
+            self.assertEqual(len(ready) - len(original), manifest["carrier"]["bytes"])
+        selected = manifest["images"]["authenticated_request"]["ready"]
+        self.assertEqual(selected, {"bytes":int(size[0].replace(b"_", b"")),
+                                    "sha256":digest[0].decode()})
+        self.assertEqual(adapter.count(b"sealed(READY_IMAGE, true)"), 1)
+        self.assertNotIn(b"sealed(IMAGE, true)", adapter)
 
 
 if __name__ == "__main__":

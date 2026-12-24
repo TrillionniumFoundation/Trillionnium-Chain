@@ -21,6 +21,7 @@ SOURCE="hia/src/consensus/work_schedule_history_precheck.hepta"
 COMPILER="87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 TOOLCHAIN="f33d8da316de8fdf27b504371f1a5310997ff548"
 RUNTIME_SOURCES={
+    "FENCE_SOURCE":NODE+"src/native_process_owner_fence.rs",
     "HIA_SOURCE":SOURCE,
     "TRANSPORT_SOURCE":PREFIX+"transport.S",
     "BUILD_SOURCE":PREFIX+"build.py",
@@ -52,12 +53,12 @@ def save(path,data):
     with Path(path).open("xb") as f:f.write(data);f.flush();os.fsync(f.fileno())
     require(read(path)==data,"output readback differs")
 def json_bytes(value):return (json.dumps(value,sort_keys=True,indent=2)+"\n").encode()
-def command(argv,out,label,stdin=None):
+def command(argv,out,label,stdin=None,expected_stderr=b""):
     r=subprocess.run([str(x) for x in argv],cwd=ROOT,input=stdin,capture_output=True,timeout=60)
     save(out/(label+".stdout.raw"),r.stdout);save(out/(label+".stderr.raw"),r.stderr)
     save(out/(label+".command.json"),json_bytes({"returncode":r.returncode,
          "stdout":identity(r.stdout),"stderr":identity(r.stderr)}))
-    require(r.returncode==0 and not r.stderr,"actual "+label+" command failed")
+    require(r.returncode==0 and r.stderr==expected_stderr,"actual "+label+" command failed")
     return r.stdout
 def sources():
     _, composed=compose_source(ROOT/SOURCE)
@@ -113,7 +114,7 @@ def smoke(image_path,out):
            (frame[:328]+(9).to_bytes(8,"little"),36,None),
            (frame[:328]+(10).to_bytes(8,"little"),37,None)]
     for i,(input_data,code,value) in enumerate(cases):
-        raw=command([image_path],out,"transport-smoke-"+str(i),stdin=input_data)
+        raw=command([image_path],out,"transport-smoke-"+str(i),stdin=input_data,expected_stderr=b"R")
         require(len(raw)==376 and int.from_bytes(raw[:8],"little")==code
                 and raw[32:40]==bytes((0x19,0x7e,0,0xff,0x31,0x55,0xa6,0xcc))
                 and raw[40:]==input_data,"actual transport status or immutable spans differ")
@@ -121,9 +122,9 @@ def smoke(image_path,out):
         require(raw[8:32]==expected,"actual transport output differs")
     for i,data in enumerate((frame[:-1],frame+b"\x00")):
         r=subprocess.run([str(image_path)],input=data,capture_output=True,timeout=10)
-        require(r.returncode==1 and not r.stdout and not r.stderr,"transport accepts nonexact input length")
+        require(r.returncode==1 and not r.stdout and r.stderr==b"R","transport accepts nonexact input length")
         save(out/("transport-length-"+str(i)+".json"),json_bytes({"returncode":r.returncode,"stdout":identity(r.stdout),"stderr":identity(r.stderr)}))
-    return {"exact_frames":5,"short_or_overlong_refusals":2,"scope":"transport smoke only"}
+    return {"exact_frames":5,"short_or_overlong_refusals":2,"entry_readiness":identity(b"R"),"scope":"transport smoke only"}
 def build(out,install):
     out=Path(out).absolute()
     require(out.resolve()==out and not out.exists() and not out.is_relative_to(ROOT),"fresh external output required")

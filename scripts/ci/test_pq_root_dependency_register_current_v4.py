@@ -24,7 +24,13 @@ class CurrentRootTests(unittest.TestCase):
         for path in [*mapping["current_source_files_sha256"], current.DEFAULT_MAP, frozen.DEFAULT_MANIFEST]:
             target = self.root / path
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / path, target)
+            if path in ("trillionnium/crates/trnm-pon-node/Cargo.toml", "trillionnium/crates/trnm-pon-node/src/lib.rs"):
+                fixture = ROOT / "tests/fixtures/pq-root-register-current-v4-37a69c7" / Path(path).name
+                raw = fixture.read_bytes()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), mapping["current_source_files_sha256"][path])
+                target.write_bytes(raw)
+            else:
+                shutil.copyfile(ROOT / path, target)
 
     def test_current_46_sources_and_historical_snapshot_are_separate(self):
         result = current.inspect(self.root)

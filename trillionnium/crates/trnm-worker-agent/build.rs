@@ -50,6 +50,32 @@ fn main() {
         );
         println!("cargo::rustc-cfg=worker_journal_record_capacity_hia");
     }
+    const JOURNAL_BYTE_EXTENT_PROFILE: &str = "TRNM_WORKER_JOURNAL_BYTE_EXTENT_PROFILE";
+    println!("cargo::rustc-check-cfg=cfg(worker_journal_byte_extent_hia)");
+    println!("cargo::rerun-if-env-changed={JOURNAL_BYTE_EXTENT_PROFILE}");
+    if let Some(profile) = std::env::var_os(JOURNAL_BYTE_EXTENT_PROFILE) {
+        assert!(
+            std::env::var_os("CARGO_FEATURE_WORKER_JOURNAL_BYTE_EXTENT_CANDIDATE").is_some(),
+            "Worker journal byte-extent profile requires --features worker-journal-byte-extent-candidate"
+        );
+        assert_eq!(
+            profile,
+            std::ffi::OsStr::new("selfhost"),
+            "unsupported Worker journal byte-extent profile"
+        );
+        assert!(
+            std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
+                && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
+            "native Worker journal byte-extent requires x86_64-unknown-linux-gnu host and target"
+        );
+        assert_eq!(
+            std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_JOURNAL_BYTE_EXTENT")
+                .as_deref(),
+            Ok("selfhost"),
+            "verified native Worker journal byte-extent metadata is missing"
+        );
+        println!("cargo::rustc-cfg=worker_journal_byte_extent_hia");
+    }
     const DECISIONS_PROFILE: &str = "TRNM_WORKER_DECISIONS_PROFILE";
     println!("cargo::rustc-check-cfg=cfg(worker_decisions_hia)");
     println!("cargo::rerun-if-env-changed={DECISIONS_PROFILE}");

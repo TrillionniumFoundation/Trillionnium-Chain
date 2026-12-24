@@ -15,6 +15,18 @@ compile_error!("TCP frame HIA requires the source-qualified selfhost profile");
 pub mod socket_nonblocking;
 #[cfg(all(feature = "hia-socket-nonblocking-native", not(socket_nonblocking_hia)))]
 compile_error!("Socket nonblocking HIA requires the source-qualified selfhost profile");
+#[cfg(feature = "hia-socket-nodelay-native")]
+pub mod socket_nodelay;
+#[cfg(all(feature = "hia-socket-nodelay-native", not(socket_nodelay_hia)))]
+compile_error!("Socket TCP_NODELAY HIA requires the source-qualified selfhost profile");
+#[cfg(feature = "hia-socket-peer-addr-native")]
+pub mod socket_peer_addr;
+#[cfg(all(feature = "hia-socket-peer-addr-native", not(socket_peer_addr_hia)))]
+compile_error!("Socket peer-address HIA requires the source-qualified selfhost profile");
+#[cfg(feature = "hia-socket-timeout-native")]
+pub mod socket_timeout;
+#[cfg(all(feature = "hia-socket-timeout-native", not(socket_timeout_hia)))]
+compile_error!("Socket fixed timeout HIA requires the source-qualified selfhost profile");
 
 use std::{error::Error, fmt};
 

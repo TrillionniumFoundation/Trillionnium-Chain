@@ -1,6 +1,7 @@
 """Finite strict V3 current-correspondence controls; no historical or native execution."""
 from copy import deepcopy
 import hashlib
+import gzip
 import json
 from pathlib import Path
 import shutil
@@ -51,7 +52,19 @@ class CurrentCorrespondenceTests(unittest.TestCase):
         for path in PATHS | {MAP, predecessor.DEFAULT_MAP, legacy.DEFAULT_MANIFEST, legacy.DEFAULT_SOURCE_LOCK}:
             target = self.root / path
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / path, target)
+            if path == "trillionnium/crates/trnm-pon-node/src/store.rs":
+                owner = ROOT / "config/pon/pq128-v3-historical-event-source-fixture"
+                manifest = json.loads((owner / "manifest.json").read_bytes())
+                compressed = (owner / "store.rs.gz").read_bytes()
+                raw = gzip.decompress(compressed)
+                expected = json.loads((ROOT / MAP).read_bytes())["current_source_files_sha256"][path]
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
+                self.assertEqual(manifest["content"]["sha256"], expected)
+                self.assertEqual(manifest["gzip"]["sha256"], hashlib.sha256(compressed).hexdigest())
+                self.assertIs(manifest["historical_only"], True)
+                target.write_bytes(raw)
+            else:
+                shutil.copyfile(ROOT / path, target)
         self.mapping = json.loads((self.root / MAP).read_bytes())
         self.source = self.root / "trillionnium/crates/trnm-pon-node/src/store.rs"
 

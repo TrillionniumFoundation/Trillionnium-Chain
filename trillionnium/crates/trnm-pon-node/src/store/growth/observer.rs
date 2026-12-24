@@ -209,10 +209,17 @@ impl Snapshot {
             "GROWTH_OBSERVATION_NAMESPACE_CHANGED",
         )?;
         let source_owner = Input::open(&source_path.join("owner.lock"))?;
-        source_owner
-            .file
-            .try_lock_exclusive()
-            .map_err(|_| Error::from("WRITER_BUSY"))?;
+        {
+            #[cfg(any(
+                feature = "hia-research-schedule-precheck-native",
+                feature = "hia-classical-auth-native"
+            ))]
+            let _spawn_fence = crate::native_process_owner_fence::acquire()?;
+            source_owner
+                .file
+                .try_lock_exclusive()
+                .map_err(|_| Error::from("WRITER_BUSY"))?;
+        }
         check_directory(&source_directory, &source_path)?;
         source_owner.check()?;
         preflight()?;
