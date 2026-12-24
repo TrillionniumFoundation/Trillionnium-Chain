@@ -1,0 +1,222 @@
+{
+  "actual_binary": {
+    "bytes": 116292776,
+    "sha256": "9abd3965affc21df40957c78aa36c49917a282538943304d471ed6f902cb73c7"
+  },
+  "actual_raw_report": {
+    "bytes": 167536,
+    "sha256": "acc15075a535635af4bc1d50a00ca75d970f5e558fb3be80ed9416866f68ec61"
+  },
+  "cases": [
+    {
+      "elapsed_wall_ns": 1755473090,
+      "exit_code": 101,
+      "expected": "fail",
+      "expected_outcome_observed": true,
+      "failure": null,
+      "group": "budget",
+      "started": true,
+      "stderr": {
+        "bytes": 558,
+        "sha256": "a9bcca195a6f917c7c07359c7eaf1f85bfd4610c1cd3155a865e9870be16f7d0"
+      },
+      "stdout": {
+        "bytes": 25053,
+        "sha256": "d9576680b5a89311742625795d6f45f204771a8a38dc3240f6ed7784857a8bc2"
+      },
+      "test": "ingress::history_import::tests::detached_budget_controls::shared_detached_history_continues_from_real_deficit_without_new_credit"
+    },
+    {
+      "elapsed_wall_ns": 1311218538,
+      "exit_code": 101,
+      "expected": "fail",
+      "expected_outcome_observed": true,
+      "failure": null,
+      "group": "budget",
+      "started": true,
+      "stderr": {
+        "bytes": 555,
+        "sha256": "52c4c2c85ab796aecae9456039e29671144b76b937fef2f54911ab513b7c36d0"
+      },
+      "stdout": {
+        "bytes": 25037,
+        "sha256": "5eb82a5c719416f6c4ec3bfc5e77753880e1981fdbd2dc94c13ce8b38ac1f5f7"
+      },
+      "test": "ingress::history_import::tests::detached_budget_controls::shared_detached_history_refill_keeps_original_resource_cancellation"
+    },
+    {
+      "elapsed_wall_ns": 1378661864,
+      "exit_code": 101,
+      "expected": "fail",
+      "expected_outcome_observed": true,
+      "failure": null,
+      "group": "budget",
+      "started": true,
+      "stderr": {
+        "bytes": 549,
+        "sha256": "302bcf37a802a536f6f07d5318274318b945f6882d2c3a0471874fcc18bcaf23"
+      },
+      "stdout": {
+        "bytes": 25025,
+        "sha256": "b2b42abba18b5eba4006a117793bb1f22e774639d116d042fbf87ab3f001a472"
+      },
+      "test": "ingress::history_import::tests::detached_budget_controls::shared_detached_history_refill_cannot_renew_original_deadline"
+    },
+    {
+      "elapsed_wall_ns": 261730531,
+      "exit_code": 101,
+      "expected": "fail",
+      "expected_outcome_observed": true,
+      "failure": null,
+      "group": "budget",
+      "started": true,
+      "stderr": {
+        "bytes": 309,
+        "sha256": "cfad4c6f8880deadb4296eb4f2f895be03dab4a0fab789d1ec20b2378129796f"
+      },
+      "stdout": {
+        "bytes": 365,
+        "sha256": "158abd8609a490cd3f312d20dea5ca875605dc85900a20b71f9c4ecc860f10cd"
+      },
+      "test": "mining::prepare_control_tests::registered_prepare_pre_cancel_keeps_error_before_material_or_parent_io"
+    },
+    {
+      "elapsed_wall_ns": 2050993138,
+      "exit_code": 101,
+      "expected": "fail",
+      "expected_outcome_observed": true,
+      "failure": null,
+      "group": "budget",
+      "started": true,
+      "stderr": {
+        "bytes": 359,
+        "sha256": "2a1437c171fec5ead6081d2d2ec2fa5f62b99dea6523b488fcc3019a6e79cb4a"
+      },
+      "stdout": {
+        "bytes": 357,
+        "sha256": "ee7ab84f29ea7be6be7ef12ac6ec2b5712b64c90a72d448642c9f0e2078a1347"
+      },
+      "test": "mining::prepare_control_tests::registered_prepare_cancels_inside_active_row_scan_before_execution"
+    },
+    {
+      "elapsed_wall_ns": 588092310,
+      "exit_code": 101,
+      "expected": "fail",
+      "expected_outcome_observed": true,
+      "failure": null,
+      "group": "budget",
+      "started": true,
+      "stderr": {
+        "bytes": 360,
+        "sha256": "644dde1e9b633d1cd97d729266bea0d0ae66b138f6ba65eb154e10fc3ddb170c"
+      },
+      "stdout": {
+        "bytes": 361,
+        "sha256": "25331b41b7bbb5eba13a77a62fd26d19c39b0759ac22c22f5b76144e9f5aa936"
+      },
+      "test": "mining::prepare_control_tests::registered_prepare_cancels_during_inactive_ancestry_read_and_retries"
+    },
+    {
+      "elapsed_wall_ns": 10006085835,
+      "exit_code": 0,
+      "expected": "pass",
+      "expected_outcome_observed": true,
+      "failure": null,
+      "group": "budget",
+      "started": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 227,
+        "sha256": "f27a036a77bbf19376cd92de400cee7828f0ae0a3177d11ea5b1d2ed69650686"
+      },
+      "test": "mining::prepare_control_tests::registered_prepare_control_preserves_packets_errors_and_cold_commit"
+    }
+  ],
+  "commands": [
+    {
+      "elapsed_wall_ns": 661683384,
+      "exit_code": 0,
+      "failure": null,
+      "label": "locked-cargo-metadata",
+      "started": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 893833,
+        "sha256": "1d43331d996fcba8f50dac101639df57e002b881608df9cf8dcbb5be69ed50ac"
+      }
+    },
+    {
+      "elapsed_wall_ns": 1108412469928,
+      "exit_code": 0,
+      "failure": null,
+      "label": "original-locked-release-libtest-build",
+      "started": true,
+      "stderr": {
+        "bytes": 188,
+        "sha256": "c22a0bbaf1c9e870289a5b160ddcdc207d0c1a0ecb7401d1a3dcea4c9b1081d6"
+      },
+      "stdout": {
+        "bytes": 121788,
+        "sha256": "d4030bfb0755b3ae33073e8c588e70970c4bd6bc16c78eecc558f16d3a6bf664"
+      }
+    },
+    {
+      "elapsed_wall_ns": 7210424,
+      "exit_code": 0,
+      "failure": null,
+      "label": "actual-libtest-list",
+      "started": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 179364,
+        "sha256": "40a00120801b5036e0a32a2441e9a04a737951fe3cfe440488497c1e0a7e6c98"
+      }
+    }
+  ],
+  "driver_reference": "83c8c076550ee620f63a889d5f6f14f9a3192a07",
+  "hosted_same_input_pair_qualified": false,
+  "original_expected_negative": 6,
+  "original_expected_positive": 1,
+  "original_libtest_listed": 1575,
+  "original_observed_negative": 6,
+  "original_observed_positive": 1,
+  "production_activation": false,
+  "retained_failure": {
+    "r1": "offline cargo-graph lacked exact curve25519-dalek v5.0.0; zero controls",
+    "r2": "locked fetch+graph passed; old release compile exit101 missing two original include_str fixtures, zero controls",
+    "r2_compiler_stderr": {
+      "bytes": 4322,
+      "sha256": "94721064dbc19ec099359883ae8f1f24a23b5849becda9054680b579d264226e"
+    },
+    "r2_compiler_stdout": {
+      "bytes": 126131,
+      "sha256": "28bebed6c69d70bb8a8699a17d998b9774fd1dbb322d4e4c2e32e2e3c0c65383"
+    },
+    "r2_raw_report": {
+      "bytes": 3438,
+      "sha256": "61f361add74082cef61dd11f5093bc147f6e7570d74b69443079cf06b316804b"
+    }
+  },
+  "schema": "trnm.local-historical-budget-v3-missing-fixture-recovery.v1",
+  "scope": "exact original historical native control group only, not full repository source verifier or hosted pair; original release flags/validator; prior isolated target reused after exact fixture restoration",
+  "source_materialization": {
+    "restored_git_blobs": {
+      "formal/pon-nakamoto-v1/vectors/consensus-arithmetic-v1.json": "c3a86442e0b2d0b57fbdd5d0954288b5e92e6dc2",
+      "formal/pon-nakamoto-v1/vectors/consensus-domain-v2.json": "97203541ef5d72bda982dfdb9bff2d6d3202e943"
+    },
+    "workspace_blobs_preverified": 1700
+  },
+  "status": "PASS",
+  "subject": "270eb51919d9b02e3962ffab5140ccffbbbb1470",
+  "throughput_measured": false,
+  "whole_business_liveness_qualified": false
+}
