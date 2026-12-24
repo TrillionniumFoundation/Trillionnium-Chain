@@ -1,0 +1,1159 @@
+{
+  "actual_benefit_verified": false,
+  "additional_alpha_ppm": 0,
+  "adoption_authorized": false,
+  "binaries": {
+    "head_contract_merge": "1f5098568cffbb3c0de96063686229b9d1fd921517a3d015c1584b7f943e84fe",
+    "native_route": "1d1f75b7f22a2d3803104dc6d5ad85cd743cf9edb0f9ef79fcc4e5b6bca2b1fe",
+    "replay": "08938b55fdc4cd150ac7282fdc2bee10c6bd20c74a0484af0afcdd3072855b35"
+  },
+  "committed": false,
+  "consensus_work_admitted": false,
+  "consumer_counterexample": {
+    "consumer_context_refusal": "CONSUMER_CONTEXT_COUNT",
+    "current_tasks": 55,
+    "different_model_schema": true,
+    "independent_control_proven": false,
+    "meter_as_context_rejections": 3,
+    "registered_tasks": 2156,
+    "transferable": false
+  },
+  "costs": {
+    "evaluation_cpu_ns": null,
+    "resident_bytes": null,
+    "retained_byte_seconds": null,
+    "serving_p95_ns": null,
+    "training_cpu_ns": null,
+    "transferred_bytes": null
+  },
+  "costs_measured": false,
+  "credit_authorized": false,
+  "different_controller_authenticated": false,
+  "different_process": true,
+  "disclosure_authorized": false,
+  "disposition": "Refused",
+  "execution_authenticated": false,
+  "external_payment_executed": false,
+  "final_use_granted": false,
+  "gate_decision": null,
+  "gate_files": {
+    "hepta_g4_trial_bridge.py": "339261a6b922a51edce7848a2abfebe6be36bd9fb3a4d3393605c9c6c767ca8b",
+    "public_cost_run.py": "846020b933f5c35178669688498189bf3726dc2b64f00cf57e0cd0ccf5c2cb3e",
+    "public_readback_protocol.md": "bce45f0a9c2fb64ee5e9e23fd7a2d2fe34244da76ffb8d531006d6e3c574eeb7",
+    "public_readback_worker.py": "1cc83929586d4cb9cf0fd97ce5cd839b01be4250e4e101dc752ea239812c6c01",
+    "replay_cell_panel.py": "e12ee73a002b27157e22e15ad1342bab5e639577691034ebfe46fddd2ff11ebb",
+    "useful_learning_gate.py": "2aad0fd4532a2f78104b417feab281e1cd4da9252a07e2fa336999ad3b40bede"
+  },
+  "hepta_local": "86e4a5879c919439d6a83f80d860f0c80129e750",
+  "hepta_remote": "b1fc655aa2f0371196f6ce69c39ca9456bae032e",
+  "hepta_tree": "3854755a404e966fd20cb74f3993aa2122d23724",
+  "illustrative_caps": {
+    "evaluation_cpu_ns": 10000000000,
+    "resident_bytes": 536870912,
+    "retained_byte_seconds": 1048576,
+    "serving_p95_ns": 2000000,
+    "training_cpu_ns": 10000000000,
+    "transferred_bytes": 33554432
+  },
+  "independence_authenticated": false,
+  "independent_consumer_verified": false,
+  "installed": false,
+  "known_excluded": 358,
+  "local_diagnostic_costs": {
+    "evaluation_cpu_ns": {
+      "high": 713512000,
+      "low": 605018000,
+      "median": 632330000
+    },
+    "resident_bytes": {
+      "high": 468508672,
+      "low": 468008960,
+      "median": 468443136
+    },
+    "retained_byte_seconds": {
+      "high": 49837,
+      "low": 38424,
+      "median": 45626
+    },
+    "serving_p95_ns": {
+      "high": 9995,
+      "low": 8663,
+      "median": 9794
+    },
+    "training_cpu_ns": {
+      "high": 3661074000,
+      "low": 2498694000,
+      "median": 2593147000
+    },
+    "transferred_bytes": {
+      "high": 8095025,
+      "low": 8095024,
+      "median": 8095024
+    }
+  },
+  "local_only": true,
+  "meter_schema": {
+    "fields": {
+      "evaluation_cpu_ns": {
+        "coverage_root": "49079dd4051d9b6ce75158a508134458fc3ae8af94cff0ba9530483f3df53f46",
+        "method_root": "03d4d27edb01dcfc157f9729f6ec75c6207117bdd8d129982896e767043ea4e6",
+        "phase": "evaluation",
+        "unit": "cpu_ns"
+      },
+      "resident_bytes": {
+        "coverage_root": "62f764e6244fd64ba4f28a48bdf2c126a14f65a07842d76c94ddb859ed37eea2",
+        "method_root": "e34e96f11ab01ae2f2b9a7ecf2b2adaad778b2bff23c861bd529de257d89df3e",
+        "phase": "resident",
+        "unit": "bytes"
+      },
+      "retained_byte_seconds": {
+        "coverage_root": "27a1d1cc1e8ab6b26ffe4cc47054475d35d38c588c6504e38906be4af21de962",
+        "method_root": "0b2b3e993007edc53d7ccf47cbe389eb950700a3b44b2893e045b8b681e02f39",
+        "phase": "retention",
+        "unit": "byte_seconds"
+      },
+      "serving_p95_ns": {
+        "coverage_root": "f65d53a4a8f207957b2e80772ceaf47fd0b819196bbb9e75e37cc2f5da3e740e",
+        "method_root": "a3e0167b30210335afbfd9332dbfadb9f1c2263820857a79eb46c9efc8443f14",
+        "phase": "serving",
+        "unit": "wall_ns"
+      },
+      "training_cpu_ns": {
+        "coverage_root": "246e67c7e4ad9cce493cbf4d00c3eb89e8678ecccb79dbbbaaa0d18b14f4e587",
+        "method_root": "a70293766bb9198de1f97a05893eee5fc6d4d6affc32686c43de8363616c22b6",
+        "phase": "training",
+        "unit": "cpu_ns"
+      },
+      "transferred_bytes": {
+        "coverage_root": "3ffa99b6d7f61c9549ccf0194739d9caee1f9aaa0507f2af1d3650d18377006e",
+        "method_root": "71131369e8335fe178b1c1b84f028e86d0553bbc23dde82b43d09069c2b7877e",
+        "phase": "transfer",
+        "unit": "bytes"
+      }
+    },
+    "schema": "hepta.g4-readout-trial-request.v1/measurement-schema"
+  },
+  "net_benefit": null,
+  "new_independent_groups": 0,
+  "new_trial_attempts": 0,
+  "old_decision": "Aborted",
+  "old_pins": {
+    "exposure": "48e02d3ba88491437515056bc61bd5b3fcafd6255617a42675ce6224be92a541",
+    "groups": "4a3749f8c24c3ea7d43f643f0807f89977a9ff90942bb029bd87d8bd6b652909",
+    "models": "4b80c090e2237b287b06bf222c3b55e0189851b91c419989148b77eb8e4925c9",
+    "panel": "06c71ef75ca75dd7593a7263d5c3db45caa6656e292266ab6dffaed77cbe8128"
+  },
+  "plan": "cbe3ef325a8b5443cd3ac1f220fa081de4009317",
+  "production_activation": false,
+  "protocol_sha256": "bce45f0a9c2fb64ee5e9e23fd7a2d2fe34244da76ffb8d531006d6e3c574eeb7",
+  "reason": "historical_diagnostic_only",
+  "records": [
+    {
+      "capture": "4a6c7722ee4100aef5681e0e5c624ecc97621c3273a89c405471277f9ec964fc",
+      "diagnostics": {
+        "illustrative": {
+          "actual_benefit_verified": false,
+          "adoption_authorized": false,
+          "blocked": [],
+          "committed": false,
+          "consensus_work_admitted": false,
+          "costs_measured": false,
+          "credit_authorized": false,
+          "disclosure_authorized": false,
+          "disposition": "Refused",
+          "execution_authenticated": false,
+          "external_payment_executed": false,
+          "final_use_granted": false,
+          "gate_decision": "NoUpdate",
+          "independence_authenticated": false,
+          "independent_consumer_verified": false,
+          "installed": false,
+          "passed_checks": 0,
+          "production_activation": false,
+          "reason": "historical_diagnostic_only",
+          "receipt_digest": "a977216654bf0571b78617fab089147eab936a14af40e692d9622037b617b413",
+          "replay_only": true,
+          "resource_failures": [],
+          "reward_authorized": false,
+          "schema": "trajectory-useful-learning/local-meter-readback-v1/review",
+          "source_truth_authenticated": false
+        },
+        "no_budget": {
+          "actual_benefit_verified": false,
+          "adoption_authorized": false,
+          "blocked": [
+            "no_external_caps"
+          ],
+          "committed": false,
+          "consensus_work_admitted": false,
+          "costs_measured": false,
+          "credit_authorized": false,
+          "disclosure_authorized": false,
+          "disposition": "Refused",
+          "execution_authenticated": false,
+          "external_payment_executed": false,
+          "final_use_granted": false,
+          "gate_decision": "Aborted",
+          "independence_authenticated": false,
+          "independent_consumer_verified": false,
+          "installed": false,
+          "passed_checks": 0,
+          "production_activation": false,
+          "reason": "no_external_caps",
+          "receipt_digest": "c8f438a6e0965421cea5fcfc0a10f06013dd5a0e95c3bfe8bad2c9de86f161c8",
+          "replay_only": true,
+          "resource_failures": null,
+          "reward_authorized": false,
+          "schema": "trajectory-useful-learning/local-meter-readback-v1/review",
+          "source_truth_authenticated": false
+        },
+        "refusals": {
+          "budget_changed": true,
+          "cross_context": true,
+          "missing_field": true,
+          "stale": true,
+          "version_changed": true,
+          "withdrawn": true,
+          "withdrawn_at_readback": true
+        },
+        "resource_controls": {
+          "evaluation_cpu_ns": [
+            "evaluation_cpu_ns"
+          ],
+          "resident_bytes": [
+            "resident_bytes"
+          ],
+          "retained_byte_seconds": [
+            "retained_byte_seconds"
+          ],
+          "serving_p95_ns": [
+            "serving_p95_ns"
+          ],
+          "training_cpu_ns": [
+            "training_cpu_ns"
+          ],
+          "transferred_bytes": [
+            "transferred_bytes"
+          ]
+        }
+      },
+      "packet": {
+        "index": 1,
+        "meters": {
+          "evaluation_cpu_ns": {
+            "coverage_root": "49079dd4051d9b6ce75158a508134458fc3ae8af94cff0ba9530483f3df53f46",
+            "method_root": "03d4d27edb01dcfc157f9729f6ec75c6207117bdd8d129982896e767043ea4e6",
+            "phase": "evaluation",
+            "receipt_root": "604ecb5d930bbc348397235aa329846934291eb245f961c7b418c3cfda93531c",
+            "unit": "cpu_ns",
+            "value": 632330000,
+            "work_context_root": "2ab585f5d89ea623fc539ff16fa35d5424f8a257e8b75a08e3ac97cc3a743b92"
+          },
+          "resident_bytes": {
+            "coverage_root": "62f764e6244fd64ba4f28a48bdf2c126a14f65a07842d76c94ddb859ed37eea2",
+            "method_root": "e34e96f11ab01ae2f2b9a7ecf2b2adaad778b2bff23c861bd529de257d89df3e",
+            "phase": "resident",
+            "receipt_root": "e5527215633de0cbc9e544405f16dd43e6990f614d91aa6eb9fb9ef90afceaa8",
+            "unit": "bytes",
+            "value": 468443136,
+            "work_context_root": "2ab585f5d89ea623fc539ff16fa35d5424f8a257e8b75a08e3ac97cc3a743b92"
+          },
+          "retained_byte_seconds": {
+            "coverage_root": "27a1d1cc1e8ab6b26ffe4cc47054475d35d38c588c6504e38906be4af21de962",
+            "method_root": "0b2b3e993007edc53d7ccf47cbe389eb950700a3b44b2893e045b8b681e02f39",
+            "phase": "retention",
+            "receipt_root": "447a596f097583ff166763baa360dc2524bda352fbd97cef5d4425cdf209f11a",
+            "unit": "byte_seconds",
+            "value": 45626,
+            "work_context_root": "2ab585f5d89ea623fc539ff16fa35d5424f8a257e8b75a08e3ac97cc3a743b92"
+          },
+          "serving_p95_ns": {
+            "coverage_root": "f65d53a4a8f207957b2e80772ceaf47fd0b819196bbb9e75e37cc2f5da3e740e",
+            "method_root": "a3e0167b30210335afbfd9332dbfadb9f1c2263820857a79eb46c9efc8443f14",
+            "phase": "serving",
+            "receipt_root": "7ad138a3b11a1334b6f4e76cdf0685b900e99a86a71302def5e2a80a29c59ac6",
+            "unit": "wall_ns",
+            "value": 9794,
+            "work_context_root": "2ab585f5d89ea623fc539ff16fa35d5424f8a257e8b75a08e3ac97cc3a743b92"
+          },
+          "training_cpu_ns": {
+            "coverage_root": "246e67c7e4ad9cce493cbf4d00c3eb89e8678ecccb79dbbbaaa0d18b14f4e587",
+            "method_root": "a70293766bb9198de1f97a05893eee5fc6d4d6affc32686c43de8363616c22b6",
+            "phase": "training",
+            "receipt_root": "ec166210be709f37ca4286d668953ea215a1ead4865e8ef12365ffb71c44b2e9",
+            "unit": "cpu_ns",
+            "value": 2498694000,
+            "work_context_root": "2ab585f5d89ea623fc539ff16fa35d5424f8a257e8b75a08e3ac97cc3a743b92"
+          },
+          "transferred_bytes": {
+            "coverage_root": "3ffa99b6d7f61c9549ccf0194739d9caee1f9aaa0507f2af1d3650d18377006e",
+            "method_root": "71131369e8335fe178b1c1b84f028e86d0553bbc23dde82b43d09069c2b7877e",
+            "phase": "transfer",
+            "receipt_root": "4d3ebb67ff1baab3b321702d40ec5c072b1f774a9c0e28f8fc41e503f08349fb",
+            "unit": "bytes",
+            "value": 8095025,
+            "work_context_root": "2ab585f5d89ea623fc539ff16fa35d5424f8a257e8b75a08e3ac97cc3a743b92"
+          }
+        },
+        "payload": {
+          "report": {
+            "calls": [
+              [
+                "head_contract_merge",
+                222754,
+                52468
+              ],
+              [
+                "head_contract_merge",
+                539420,
+                58116
+              ],
+              [
+                "head_contract_merge",
+                229086,
+                42206
+              ],
+              [
+                "head_contract_merge",
+                311259,
+                53128
+              ],
+              [
+                "head_contract_merge",
+                911868,
+                63535
+              ],
+              [
+                "head_contract_merge",
+                2146931,
+                66899
+              ],
+              [
+                "head_contract_merge",
+                989043,
+                49133
+              ],
+              [
+                "head_contract_merge",
+                1158868,
+                60531
+              ],
+              [
+                "native_route",
+                90938,
+                8567
+              ],
+              [
+                "native_route",
+                91391,
+                8560
+              ],
+              [
+                "native_route",
+                96197,
+                8582
+              ],
+              [
+                "native_route",
+                252245,
+                24617
+              ],
+              [
+                "native_route",
+                252237,
+                24612
+              ],
+              [
+                "native_route",
+                257188,
+                24646
+              ]
+            ],
+            "checks": {
+              "illustrative_limits": {
+                "blocked": [],
+                "gate_decision": "NoUpdate",
+                "receipt_digest": "a977216654bf0571b78617fab089147eab936a14af40e692d9622037b617b413",
+                "resource_failures": []
+              },
+              "no_owner_limits": {
+                "blocked": [
+                  "no_external_caps"
+                ],
+                "gate_decision": "Aborted",
+                "receipt_digest": "c8f438a6e0965421cea5fcfc0a10f06013dd5a0e95c3bfe8bad2c9de86f161c8",
+                "resource_failures": null
+              }
+            },
+            "costs": {
+              "evaluation_cpu_ns": 632330000,
+              "resident_bytes": 468443136,
+              "retained_byte_seconds": 45626,
+              "serving_p95_ns": 9794,
+              "training_cpu_ns": 2498694000,
+              "transferred_bytes": 8095025
+            },
+            "externally_authenticated": false,
+            "limits_sha256": "2b360cbb06735b98e89cffba779c44ce6c9f3f12e96925e22206b0d70ffe6c9d",
+            "local_p95_ns": {
+              "airline": 9434,
+              "retail": 9794
+            },
+            "measured": {
+              "exposure": "48e02d3ba88491437515056bc61bd5b3fcafd6255617a42675ce6224be92a541",
+              "groups": "4a3749f8c24c3ea7d43f643f0807f89977a9ff90942bb029bd87d8bd6b652909",
+              "models": "4b80c090e2237b287b06bf222c3b55e0189851b91c419989148b77eb8e4925c9",
+              "panel": "7c2fd6a24232fb04327b1c0f2682be1a0c430a9feb3efbda8368161efbf0755e"
+            },
+            "original": {
+              "exposure": "48e02d3ba88491437515056bc61bd5b3fcafd6255617a42675ce6224be92a541",
+              "groups": "4a3749f8c24c3ea7d43f643f0807f89977a9ff90942bb029bd87d8bd6b652909",
+              "models": "4b80c090e2237b287b06bf222c3b55e0189851b91c419989148b77eb8e4925c9",
+              "panel": "06c71ef75ca75dd7593a7263d5c3db45caa6656e292266ab6dffaed77cbe8128"
+            },
+            "retained": [
+              [
+                "airline-parent",
+                20768,
+                24150993
+              ],
+              [
+                "airline-reference",
+                20768,
+                15517541
+              ],
+              [
+                "airline-candidate",
+                20768,
+                30394643
+              ],
+              [
+                "retail-parent",
+                60192,
+                31928434
+              ],
+              [
+                "retail-reference",
+                60192,
+                45438699
+              ],
+              [
+                "retail-candidate",
+                60192,
+                109941501
+              ],
+              [
+                "weights",
+                50916,
+                646085693
+              ]
+            ]
+          },
+          "usage": {
+            "cpu_ns": [
+              [
+                2250827000,
+                2413000
+              ],
+              [
+                4370517000,
+                381417000
+              ],
+              [
+                4821221000,
+                563043000
+              ]
+            ],
+            "peak_kib": [
+              228732,
+              228732
+            ]
+          }
+        },
+        "schema": "trajectory-useful-learning/local-meter-readback-v1"
+      }
+    },
+    {
+      "capture": "be22bf2c41e51a3e2fc949fd14d9c7e7ba551b4975173ec11e6fb28467d60968",
+      "diagnostics": {
+        "illustrative": {
+          "actual_benefit_verified": false,
+          "adoption_authorized": false,
+          "blocked": [],
+          "committed": false,
+          "consensus_work_admitted": false,
+          "costs_measured": false,
+          "credit_authorized": false,
+          "disclosure_authorized": false,
+          "disposition": "Refused",
+          "execution_authenticated": false,
+          "external_payment_executed": false,
+          "final_use_granted": false,
+          "gate_decision": "NoUpdate",
+          "independence_authenticated": false,
+          "independent_consumer_verified": false,
+          "installed": false,
+          "passed_checks": 0,
+          "production_activation": false,
+          "reason": "historical_diagnostic_only",
+          "receipt_digest": "a220218cec1ee38d60c298ea767aa158e376c9eaee4bf5f852202239a8813eed",
+          "replay_only": true,
+          "resource_failures": [],
+          "reward_authorized": false,
+          "schema": "trajectory-useful-learning/local-meter-readback-v1/review",
+          "source_truth_authenticated": false
+        },
+        "no_budget": {
+          "actual_benefit_verified": false,
+          "adoption_authorized": false,
+          "blocked": [
+            "no_external_caps"
+          ],
+          "committed": false,
+          "consensus_work_admitted": false,
+          "costs_measured": false,
+          "credit_authorized": false,
+          "disclosure_authorized": false,
+          "disposition": "Refused",
+          "execution_authenticated": false,
+          "external_payment_executed": false,
+          "final_use_granted": false,
+          "gate_decision": "Aborted",
+          "independence_authenticated": false,
+          "independent_consumer_verified": false,
+          "installed": false,
+          "passed_checks": 0,
+          "production_activation": false,
+          "reason": "no_external_caps",
+          "receipt_digest": "9c77a7da268e3422572d05e70c0c0385dbe0adf1b05b2270dfbd7f9a78b527c8",
+          "replay_only": true,
+          "resource_failures": null,
+          "reward_authorized": false,
+          "schema": "trajectory-useful-learning/local-meter-readback-v1/review",
+          "source_truth_authenticated": false
+        },
+        "refusals": {
+          "budget_changed": true,
+          "cross_context": true,
+          "missing_field": true,
+          "stale": true,
+          "version_changed": true,
+          "withdrawn": true,
+          "withdrawn_at_readback": true
+        },
+        "resource_controls": {
+          "evaluation_cpu_ns": [
+            "evaluation_cpu_ns"
+          ],
+          "resident_bytes": [
+            "resident_bytes"
+          ],
+          "retained_byte_seconds": [
+            "retained_byte_seconds"
+          ],
+          "serving_p95_ns": [
+            "serving_p95_ns"
+          ],
+          "training_cpu_ns": [
+            "training_cpu_ns"
+          ],
+          "transferred_bytes": [
+            "transferred_bytes"
+          ]
+        }
+      },
+      "packet": {
+        "index": 2,
+        "meters": {
+          "evaluation_cpu_ns": {
+            "coverage_root": "49079dd4051d9b6ce75158a508134458fc3ae8af94cff0ba9530483f3df53f46",
+            "method_root": "03d4d27edb01dcfc157f9729f6ec75c6207117bdd8d129982896e767043ea4e6",
+            "phase": "evaluation",
+            "receipt_root": "5d75a07ef783a9cff7dd40919f31528f8785b39a15d2a8ee595127e332f14870",
+            "unit": "cpu_ns",
+            "value": 713512000,
+            "work_context_root": "c86e24fe6c15ef29da0a5be7521130a2d2f5d8ca551a695a159dddf92fad65e6"
+          },
+          "resident_bytes": {
+            "coverage_root": "62f764e6244fd64ba4f28a48bdf2c126a14f65a07842d76c94ddb859ed37eea2",
+            "method_root": "e34e96f11ab01ae2f2b9a7ecf2b2adaad778b2bff23c861bd529de257d89df3e",
+            "phase": "resident",
+            "receipt_root": "a00e4efc235fc2d4866e16aee7739e75a07312177e05753ef6b044ef42701982",
+            "unit": "bytes",
+            "value": 468508672,
+            "work_context_root": "c86e24fe6c15ef29da0a5be7521130a2d2f5d8ca551a695a159dddf92fad65e6"
+          },
+          "retained_byte_seconds": {
+            "coverage_root": "27a1d1cc1e8ab6b26ffe4cc47054475d35d38c588c6504e38906be4af21de962",
+            "method_root": "0b2b3e993007edc53d7ccf47cbe389eb950700a3b44b2893e045b8b681e02f39",
+            "phase": "retention",
+            "receipt_root": "c9d76633b6c7f3fd524ae3b0190d9237cf8ecaf52780498fffedb8dda5dea98c",
+            "unit": "byte_seconds",
+            "value": 49837,
+            "work_context_root": "c86e24fe6c15ef29da0a5be7521130a2d2f5d8ca551a695a159dddf92fad65e6"
+          },
+          "serving_p95_ns": {
+            "coverage_root": "f65d53a4a8f207957b2e80772ceaf47fd0b819196bbb9e75e37cc2f5da3e740e",
+            "method_root": "a3e0167b30210335afbfd9332dbfadb9f1c2263820857a79eb46c9efc8443f14",
+            "phase": "serving",
+            "receipt_root": "05cd7cf2b2c603eb0ba56f32c524cbd18dfa2dab755bc9a18ba8c87f850f0fc9",
+            "unit": "wall_ns",
+            "value": 9995,
+            "work_context_root": "c86e24fe6c15ef29da0a5be7521130a2d2f5d8ca551a695a159dddf92fad65e6"
+          },
+          "training_cpu_ns": {
+            "coverage_root": "246e67c7e4ad9cce493cbf4d00c3eb89e8678ecccb79dbbbaaa0d18b14f4e587",
+            "method_root": "a70293766bb9198de1f97a05893eee5fc6d4d6affc32686c43de8363616c22b6",
+            "phase": "training",
+            "receipt_root": "4a27b47abf0c65e287c2b5f9e798956afc60a93e9fe17aefda15d345587a00f0",
+            "unit": "cpu_ns",
+            "value": 2593147000,
+            "work_context_root": "c86e24fe6c15ef29da0a5be7521130a2d2f5d8ca551a695a159dddf92fad65e6"
+          },
+          "transferred_bytes": {
+            "coverage_root": "3ffa99b6d7f61c9549ccf0194739d9caee1f9aaa0507f2af1d3650d18377006e",
+            "method_root": "71131369e8335fe178b1c1b84f028e86d0553bbc23dde82b43d09069c2b7877e",
+            "phase": "transfer",
+            "receipt_root": "462ad0102246b42da3d1ba0fff12374cb56d7474156313032bc96e7d5ad2dda0",
+            "unit": "bytes",
+            "value": 8095024,
+            "work_context_root": "c86e24fe6c15ef29da0a5be7521130a2d2f5d8ca551a695a159dddf92fad65e6"
+          }
+        },
+        "payload": {
+          "report": {
+            "calls": [
+              [
+                "head_contract_merge",
+                222754,
+                52468
+              ],
+              [
+                "head_contract_merge",
+                539420,
+                58116
+              ],
+              [
+                "head_contract_merge",
+                229086,
+                42206
+              ],
+              [
+                "head_contract_merge",
+                311259,
+                53128
+              ],
+              [
+                "head_contract_merge",
+                911868,
+                63535
+              ],
+              [
+                "head_contract_merge",
+                2146931,
+                66899
+              ],
+              [
+                "head_contract_merge",
+                989043,
+                49133
+              ],
+              [
+                "head_contract_merge",
+                1158868,
+                60531
+              ],
+              [
+                "native_route",
+                90938,
+                8566
+              ],
+              [
+                "native_route",
+                91391,
+                8560
+              ],
+              [
+                "native_route",
+                96197,
+                8582
+              ],
+              [
+                "native_route",
+                252245,
+                24617
+              ],
+              [
+                "native_route",
+                252237,
+                24612
+              ],
+              [
+                "native_route",
+                257188,
+                24646
+              ]
+            ],
+            "checks": {
+              "illustrative_limits": {
+                "blocked": [],
+                "gate_decision": "NoUpdate",
+                "receipt_digest": "a220218cec1ee38d60c298ea767aa158e376c9eaee4bf5f852202239a8813eed",
+                "resource_failures": []
+              },
+              "no_owner_limits": {
+                "blocked": [
+                  "no_external_caps"
+                ],
+                "gate_decision": "Aborted",
+                "receipt_digest": "9c77a7da268e3422572d05e70c0c0385dbe0adf1b05b2270dfbd7f9a78b527c8",
+                "resource_failures": null
+              }
+            },
+            "costs": {
+              "evaluation_cpu_ns": 713512000,
+              "resident_bytes": 468508672,
+              "retained_byte_seconds": 49837,
+              "serving_p95_ns": 9995,
+              "training_cpu_ns": 2593147000,
+              "transferred_bytes": 8095024
+            },
+            "externally_authenticated": false,
+            "limits_sha256": "2b360cbb06735b98e89cffba779c44ce6c9f3f12e96925e22206b0d70ffe6c9d",
+            "local_p95_ns": {
+              "airline": 8152,
+              "retail": 9995
+            },
+            "measured": {
+              "exposure": "48e02d3ba88491437515056bc61bd5b3fcafd6255617a42675ce6224be92a541",
+              "groups": "4a3749f8c24c3ea7d43f643f0807f89977a9ff90942bb029bd87d8bd6b652909",
+              "models": "4b80c090e2237b287b06bf222c3b55e0189851b91c419989148b77eb8e4925c9",
+              "panel": "10f940b9dec0d9c9615a4361de1616a2dd6e653356bc33fa66cfee1bc9180855"
+            },
+            "original": {
+              "exposure": "48e02d3ba88491437515056bc61bd5b3fcafd6255617a42675ce6224be92a541",
+              "groups": "4a3749f8c24c3ea7d43f643f0807f89977a9ff90942bb029bd87d8bd6b652909",
+              "models": "4b80c090e2237b287b06bf222c3b55e0189851b91c419989148b77eb8e4925c9",
+              "panel": "06c71ef75ca75dd7593a7263d5c3db45caa6656e292266ab6dffaed77cbe8128"
+            },
+            "retained": [
+              [
+                "airline-parent",
+                20768,
+                13597612
+              ],
+              [
+                "airline-reference",
+                20768,
+                25573160
+              ],
+              [
+                "airline-candidate",
+                20768,
+                14033236
+              ],
+              [
+                "retail-parent",
+                60192,
+                65510786
+              ],
+              [
+                "retail-reference",
+                60192,
+                76172778
+              ],
+              [
+                "retail-candidate",
+                60192,
+                68153885
+              ],
+              [
+                "weights",
+                50916,
+                709025834
+              ]
+            ]
+          },
+          "usage": {
+            "cpu_ns": [
+              [
+                2061305000,
+                5804000
+              ],
+              [
+                4254194000,
+                406062000
+              ],
+              [
+                4751419000,
+                622349000
+              ]
+            ],
+            "peak_kib": [
+              228764,
+              228764
+            ]
+          }
+        },
+        "schema": "trajectory-useful-learning/local-meter-readback-v1"
+      }
+    },
+    {
+      "capture": "4d89cea7f8413082594c6c252141c0b83fcf5da7d875a7add5739c33002bf9e3",
+      "diagnostics": {
+        "illustrative": {
+          "actual_benefit_verified": false,
+          "adoption_authorized": false,
+          "blocked": [],
+          "committed": false,
+          "consensus_work_admitted": false,
+          "costs_measured": false,
+          "credit_authorized": false,
+          "disclosure_authorized": false,
+          "disposition": "Refused",
+          "execution_authenticated": false,
+          "external_payment_executed": false,
+          "final_use_granted": false,
+          "gate_decision": "NoUpdate",
+          "independence_authenticated": false,
+          "independent_consumer_verified": false,
+          "installed": false,
+          "passed_checks": 0,
+          "production_activation": false,
+          "reason": "historical_diagnostic_only",
+          "receipt_digest": "8fc508d8c9941d177911c9dcd81d819bf28c7b4bbc2f76a5cacf267276afa4a5",
+          "replay_only": true,
+          "resource_failures": [],
+          "reward_authorized": false,
+          "schema": "trajectory-useful-learning/local-meter-readback-v1/review",
+          "source_truth_authenticated": false
+        },
+        "no_budget": {
+          "actual_benefit_verified": false,
+          "adoption_authorized": false,
+          "blocked": [
+            "no_external_caps"
+          ],
+          "committed": false,
+          "consensus_work_admitted": false,
+          "costs_measured": false,
+          "credit_authorized": false,
+          "disclosure_authorized": false,
+          "disposition": "Refused",
+          "execution_authenticated": false,
+          "external_payment_executed": false,
+          "final_use_granted": false,
+          "gate_decision": "Aborted",
+          "independence_authenticated": false,
+          "independent_consumer_verified": false,
+          "installed": false,
+          "passed_checks": 0,
+          "production_activation": false,
+          "reason": "no_external_caps",
+          "receipt_digest": "16880ed92257e68c12cc97e9a6ab00dd27bea6ec15352914150a6a42ef08fdc6",
+          "replay_only": true,
+          "resource_failures": null,
+          "reward_authorized": false,
+          "schema": "trajectory-useful-learning/local-meter-readback-v1/review",
+          "source_truth_authenticated": false
+        },
+        "refusals": {
+          "budget_changed": true,
+          "cross_context": true,
+          "missing_field": true,
+          "stale": true,
+          "version_changed": true,
+          "withdrawn": true,
+          "withdrawn_at_readback": true
+        },
+        "resource_controls": {
+          "evaluation_cpu_ns": [
+            "evaluation_cpu_ns"
+          ],
+          "resident_bytes": [
+            "resident_bytes"
+          ],
+          "retained_byte_seconds": [
+            "retained_byte_seconds"
+          ],
+          "serving_p95_ns": [
+            "serving_p95_ns"
+          ],
+          "training_cpu_ns": [
+            "training_cpu_ns"
+          ],
+          "transferred_bytes": [
+            "transferred_bytes"
+          ]
+        }
+      },
+      "packet": {
+        "index": 3,
+        "meters": {
+          "evaluation_cpu_ns": {
+            "coverage_root": "49079dd4051d9b6ce75158a508134458fc3ae8af94cff0ba9530483f3df53f46",
+            "method_root": "03d4d27edb01dcfc157f9729f6ec75c6207117bdd8d129982896e767043ea4e6",
+            "phase": "evaluation",
+            "receipt_root": "353f0b60ead1c8df85573ea0db5bc6b98940612a08ac836e8a94ca6df8d1a592",
+            "unit": "cpu_ns",
+            "value": 605018000,
+            "work_context_root": "b56de4cdfa36cd9f2a27105a236e226e767b8f7339421b8fea14bb085845734c"
+          },
+          "resident_bytes": {
+            "coverage_root": "62f764e6244fd64ba4f28a48bdf2c126a14f65a07842d76c94ddb859ed37eea2",
+            "method_root": "e34e96f11ab01ae2f2b9a7ecf2b2adaad778b2bff23c861bd529de257d89df3e",
+            "phase": "resident",
+            "receipt_root": "6f8a584fd0921623011b00df6d8151236bbfcff2af261760f9119470a905b3cf",
+            "unit": "bytes",
+            "value": 468008960,
+            "work_context_root": "b56de4cdfa36cd9f2a27105a236e226e767b8f7339421b8fea14bb085845734c"
+          },
+          "retained_byte_seconds": {
+            "coverage_root": "27a1d1cc1e8ab6b26ffe4cc47054475d35d38c588c6504e38906be4af21de962",
+            "method_root": "0b2b3e993007edc53d7ccf47cbe389eb950700a3b44b2893e045b8b681e02f39",
+            "phase": "retention",
+            "receipt_root": "7afcef97253dbf1ffa21a73d1fd987872e8a8a885f214b075a1dda29dba29438",
+            "unit": "byte_seconds",
+            "value": 38424,
+            "work_context_root": "b56de4cdfa36cd9f2a27105a236e226e767b8f7339421b8fea14bb085845734c"
+          },
+          "serving_p95_ns": {
+            "coverage_root": "f65d53a4a8f207957b2e80772ceaf47fd0b819196bbb9e75e37cc2f5da3e740e",
+            "method_root": "a3e0167b30210335afbfd9332dbfadb9f1c2263820857a79eb46c9efc8443f14",
+            "phase": "serving",
+            "receipt_root": "65627e172171d1bea5912f4ce6ff0151377eed54b20d74d2ac81265824fe506e",
+            "unit": "wall_ns",
+            "value": 8663,
+            "work_context_root": "b56de4cdfa36cd9f2a27105a236e226e767b8f7339421b8fea14bb085845734c"
+          },
+          "training_cpu_ns": {
+            "coverage_root": "246e67c7e4ad9cce493cbf4d00c3eb89e8678ecccb79dbbbaaa0d18b14f4e587",
+            "method_root": "a70293766bb9198de1f97a05893eee5fc6d4d6affc32686c43de8363616c22b6",
+            "phase": "training",
+            "receipt_root": "cbd0753140e1f1943a85729e2486ff18c33c51b53301f612c9bfa57c2e37b31b",
+            "unit": "cpu_ns",
+            "value": 3661074000,
+            "work_context_root": "b56de4cdfa36cd9f2a27105a236e226e767b8f7339421b8fea14bb085845734c"
+          },
+          "transferred_bytes": {
+            "coverage_root": "3ffa99b6d7f61c9549ccf0194739d9caee1f9aaa0507f2af1d3650d18377006e",
+            "method_root": "71131369e8335fe178b1c1b84f028e86d0553bbc23dde82b43d09069c2b7877e",
+            "phase": "transfer",
+            "receipt_root": "b5b0000f4f1d50d97fbdf456c58c9213ccb5898f5b7fa336684cdfeb40472005",
+            "unit": "bytes",
+            "value": 8095024,
+            "work_context_root": "b56de4cdfa36cd9f2a27105a236e226e767b8f7339421b8fea14bb085845734c"
+          }
+        },
+        "payload": {
+          "report": {
+            "calls": [
+              [
+                "head_contract_merge",
+                222754,
+                52468
+              ],
+              [
+                "head_contract_merge",
+                539420,
+                58116
+              ],
+              [
+                "head_contract_merge",
+                229086,
+                42206
+              ],
+              [
+                "head_contract_merge",
+                311259,
+                53128
+              ],
+              [
+                "head_contract_merge",
+                911868,
+                63535
+              ],
+              [
+                "head_contract_merge",
+                2146931,
+                66899
+              ],
+              [
+                "head_contract_merge",
+                989043,
+                49133
+              ],
+              [
+                "head_contract_merge",
+                1158868,
+                60531
+              ],
+              [
+                "native_route",
+                90938,
+                8566
+              ],
+              [
+                "native_route",
+                91391,
+                8560
+              ],
+              [
+                "native_route",
+                96197,
+                8582
+              ],
+              [
+                "native_route",
+                252245,
+                24617
+              ],
+              [
+                "native_route",
+                252237,
+                24612
+              ],
+              [
+                "native_route",
+                257188,
+                24646
+              ]
+            ],
+            "checks": {
+              "illustrative_limits": {
+                "blocked": [],
+                "gate_decision": "NoUpdate",
+                "receipt_digest": "8fc508d8c9941d177911c9dcd81d819bf28c7b4bbc2f76a5cacf267276afa4a5",
+                "resource_failures": []
+              },
+              "no_owner_limits": {
+                "blocked": [
+                  "no_external_caps"
+                ],
+                "gate_decision": "Aborted",
+                "receipt_digest": "16880ed92257e68c12cc97e9a6ab00dd27bea6ec15352914150a6a42ef08fdc6",
+                "resource_failures": null
+              }
+            },
+            "costs": {
+              "evaluation_cpu_ns": 605018000,
+              "resident_bytes": 468008960,
+              "retained_byte_seconds": 38424,
+              "serving_p95_ns": 8663,
+              "training_cpu_ns": 3661074000,
+              "transferred_bytes": 8095024
+            },
+            "externally_authenticated": false,
+            "limits_sha256": "2b360cbb06735b98e89cffba779c44ce6c9f3f12e96925e22206b0d70ffe6c9d",
+            "local_p95_ns": {
+              "airline": 8663,
+              "retail": 8533
+            },
+            "measured": {
+              "exposure": "48e02d3ba88491437515056bc61bd5b3fcafd6255617a42675ce6224be92a541",
+              "groups": "4a3749f8c24c3ea7d43f643f0807f89977a9ff90942bb029bd87d8bd6b652909",
+              "models": "4b80c090e2237b287b06bf222c3b55e0189851b91c419989148b77eb8e4925c9",
+              "panel": "184edc3c55e83fd04f60b5eaa7bf77c63faffd5d6627557c8d1af0a9133f3d9a"
+            },
+            "original": {
+              "exposure": "48e02d3ba88491437515056bc61bd5b3fcafd6255617a42675ce6224be92a541",
+              "groups": "4a3749f8c24c3ea7d43f643f0807f89977a9ff90942bb029bd87d8bd6b652909",
+              "models": "4b80c090e2237b287b06bf222c3b55e0189851b91c419989148b77eb8e4925c9",
+              "panel": "06c71ef75ca75dd7593a7263d5c3db45caa6656e292266ab6dffaed77cbe8128"
+            },
+            "retained": [
+              [
+                "airline-parent",
+                20768,
+                30226463
+              ],
+              [
+                "airline-reference",
+                20768,
+                20174234
+              ],
+              [
+                "airline-candidate",
+                20768,
+                15894294
+              ],
+              [
+                "retail-parent",
+                60192,
+                31902259
+              ],
+              [
+                "retail-reference",
+                60192,
+                35777128
+              ],
+              [
+                "retail-candidate",
+                60192,
+                38661559
+              ],
+              [
+                "weights",
+                50916,
+                601888790
+              ]
+            ]
+          },
+          "usage": {
+            "cpu_ns": [
+              [
+                2617013000,
+                2382000
+              ],
+              [
+                5664309000,
+                616160000
+              ],
+              [
+                6151421000,
+                734066000
+              ]
+            ],
+            "peak_kib": [
+              228520,
+              228520
+            ]
+          }
+        },
+        "schema": "trajectory-useful-learning/local-meter-readback-v1"
+      }
+    }
+  ],
+  "replay_only": true,
+  "resource_failures": null,
+  "reward_authorized": false,
+  "schema": "trajectory-useful-learning/local-meter-readback-v1",
+  "source_truth_authenticated": false,
+  "sources": {
+    "METER_PROTOCOL.md": "a00af2cb017aaf361b4fce612456e615ac776d70deeedb32be1c2efd94b749d9",
+    "attribution/PROTOCOL.md": "69bf7f4f89140d26ea1f77f39a2205f718b06d0eb8cf72bd987bbcb11af34bf3",
+    "attribution/__init__.py": "2419c14a1930107a7c62db621753cb0281cebef22d27e473ec9af29b12570d98",
+    "attribution/results.json": "5be0dc5fc34aeca87882b7da74bc9040d6825e5ed6ed7e699cb7d346a952ac0e",
+    "attribution/retrain.py": "8f7ef7431d98ee0b5e00fc4c93498273bc17351d01719f67ac936f10620bf3ae",
+    "attribution/study.py": "1e2c0e2f42e6941a0848ab9a62ef8e860c8ec9e4d718cb663f3d7283febbb286",
+    "chain_replay.json": "ea58daec779bb3b04d69780a29ebefdf7d59fd8f236d1e1184834065c8248a4d",
+    "discover.py": "ace6226321a56cf4c2f271d9632323af6a60f78beda0f1b5febcce2a1141483c",
+    "federation/consumer.py": "2f3320c806bf80ee01d43e30b45b6ed79d97ff8caa3ad5e96d0b393ecf92f1db",
+    "federation/registration.json": "5f73895f3b84a11900d997ef08bc50f817a8f9b6139d8093ae091732e6be092f",
+    "federation/results.json": "a828f3c6986538df2a85da199c60f02ddcea93fa1faa67a521411a1e670ddc4b",
+    "freeze.json": "6ca000b06af09ff2716ffe586d6e0ea7ae561ac1f8c549525bbecb1b20d117b4",
+    "inputs.json": "5fd70c6ed3758e7d7cbb5a9f705aab9a25dff802ffe643cab8404cb795c323fd",
+    "local_limits.json": "2b360cbb06735b98e89cffba779c44ce6c9f3f12e96925e22206b0d70ffe6c9d",
+    "meter.py": "6908e6a956a835f2acf295041267ba6f1b4a0b3c9598783fdcf0c3d126e3c85c",
+    "meter_results.json": "4d9cd53b4ec9bc44685a66d81126ebd6c41ea2cbc29944bd1f4a83f3a1c3632d",
+    "moments.py": "bf5ae826607a297241cf33152b600c72d86c93aa433cbe4e55cef225560f0500",
+    "native_route.rs": "66ffd531bb8ac7a4fa38f8b8b09a82e51828bfee48b4b1786ab3b6611b0fc9de",
+    "outcomes.py": "96ee95932744c4a1366a4447312d16d3e488a85166d87d482d391985a0ed99b5",
+    "prefix.py": "e4e149a621ff11e6607d714f4b368c432955c030801713d0fcd4f3c646a471e4",
+    "route_results.json": "8fe070cd3bcf0c46b01965d2b5ffc2c2fe3d493a26efb37f243e2bc091849c29",
+    "route_study.py": "88927ab0e9fc43648ed78ac8c846557f2b6b0d8aa6fd457ec4f3553876bd4d6e",
+    "stream_owner.py": "39dd8e34ac147687e2e01a043a063658f618145cd206f0d6d7082943f8140785",
+    "transfer.py": "94a5f5a55caf8e87cf0b87379c8de56a33c36e2912ac1fd0d2be3b76b4b86cc5",
+    "transfer_results.json": "dc7d8e08ba0c78a471c53ab49eaf3e88744bad875134fa3b48b88df0aaea9d2f"
+  }
+}
