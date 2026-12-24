@@ -1,0 +1,59 @@
+{
+  "actual_dispatch_attempt": {
+    "exit_code": 0,
+    "expected_frozen_head": "31dc61364dcbf3e3be37467e4e0b9f43f72e21f9",
+    "expected_frozen_tree": "c2a658fde94263ba4b4362885e87d8a7949f6b75",
+    "local_admin_action": false,
+    "not_found_refusal": false,
+    "permission_refusal": false,
+    "rate_limit_refusal": false,
+    "raw_output": {
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "ref": "feature/chain-hia-native",
+    "repository": "TrillionniumFoundation/Trillionnium-Chain",
+    "run_identity_verification_pending": true,
+    "schema": "trnm.node.v13.original-official-host-workflow-dispatch-attempt.v1",
+    "single_attempt": true,
+    "source_or_host_guard_changed": false,
+    "workflow": "trnm-required-baseline.yml"
+  },
+  "actual_run_metadata": {
+    "conclusion": null,
+    "databaseId": 51663086179,
+    "event": "workflow_dispatch",
+    "headBranch": "feature/chain-hia-native",
+    "headSha": "31dc61364dcbf3e3be37467e4e0b9f43f72e21f9",
+    "status": "queued",
+    "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/51663086179",
+    "workflowName": "trnm-required-baseline"
+  },
+  "actual_single_attempt_receipt": {
+    "bytes": 889,
+    "sha256": "657f7e9a2c0182049e81970a7303423d5f8fad491e7e4b0652eb98cf7c095c86"
+  },
+  "original_host_wrapper_containing_job_metadata": [
+    {
+      "id": 159696866688,
+      "name": "cross-arch-cost (x64)",
+      "status": "queued"
+    },
+    {
+      "id": 159696866784,
+      "name": "cross-arch-cost (arm64)",
+      "status": "queued"
+    }
+  ],
+  "production_activation": false,
+  "schema": "trnm.node.v13.official-host-workflow-dispatch-exact-run-identity.v1",
+  "scope": "Actual existing original official workflow dispatch accepted once on exact frozen V13 ref; independent exact run head metadata verified. No new workflow/runner setting, local host/admin action, guard change or raw hosted log/artifact access. Actual original Host provisioning, original run source receipts, and test outcomes pending. No selected/whole Node/current Host qualification claim.",
+  "status": "DISPATCH_ACCEPTED_EXACT_HEAD_RUN_QUEUED_HOST_QUALIFICATION_PENDING",
+  "whole_node_qualified": false
+}
