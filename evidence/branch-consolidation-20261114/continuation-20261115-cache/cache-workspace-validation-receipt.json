@@ -3,11 +3,11 @@
   "base": "32989461a183dd5cc723100721e409a5450b72e3",
   "environment": {
     "CARGO_BUILD_JOBS": "1",
-    "CARGO_HOME": "/home/agent/.cargo",
+    "CARGO_HOME": "/redacted/local-path-1",
     "CARGO_INCREMENTAL": "0",
     "CARGO_TARGET_DIR": "/workspace/scratch/b333277443cf/build-target",
-    "LD_LIBRARY_PATH": "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
-    "RUSTC": "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+    "LD_LIBRARY_PATH": "/redacted/local-path-2",
+    "RUSTC": "/redacted/local-path-3"
   },
   "full_workspace_tests_executed": false,
   "original_performance_gate_executed": false,
@@ -41,7 +41,7 @@
     },
     {
       "argv": [
-        "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/local-path-4",
         "metadata",
         "--locked",
         "--offline",
@@ -70,7 +70,7 @@
     },
     {
       "argv": [
-        "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/local-path-4",
         "clippy",
         "--locked",
         "--offline",
@@ -105,7 +105,7 @@
     },
     {
       "argv": [
-        "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/local-path-4",
         "fmt",
         "--all",
         "--",

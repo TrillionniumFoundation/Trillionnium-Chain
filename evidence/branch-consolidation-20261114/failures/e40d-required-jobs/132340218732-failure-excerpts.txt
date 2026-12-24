@@ -9,14 +9,14 @@
 4321: 2026-11-14T05:04:59.9298598Z ERROR: setUpClass (__main__.CurrentCiTests)
 4322: 2026-11-14T05:04:59.9299382Z ----------------------------------------------------------------------
 4323: 2026-11-14T05:04:59.9299996Z Traceback (most recent call last):
-4324: 2026-11-14T05:04:59.9300906Z   File "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/scripts/ci/test_w1_qrom_current_ci.py", line 46, in setUpClass
+4324: 2026-11-14T05:04:59.9300906Z   File "/redacted/local-path-1", line 46, in setUpClass
 4325: 2026-11-14T05:04:59.9301837Z     cls.drift = ci.observe_drift(ROOT, root)
 4326: 2026-11-14T05:04:59.9302282Z                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-4327: 2026-11-14T05:04:59.9303156Z   File "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/scripts/ci/w1_qrom_current_ci.py", line 280, in observe_drift
+4327: 2026-11-14T05:04:59.9303156Z   File "/redacted/local-path-2", line 280, in observe_drift
 4328: 2026-11-14T05:04:59.9304079Z     validate_drift(report, contract, legacy)
-4329: 2026-11-14T05:04:59.9304964Z   File "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/scripts/ci/w1_qrom_current_ci.py", line 315, in validate_drift
+4329: 2026-11-14T05:04:59.9304964Z   File "/redacted/local-path-2", line 315, in validate_drift
 4330: 2026-11-14T05:04:59.9306472Z     require(report.get('selected_source_differences') == expected and len(expected) == 2,
-4331: 2026-11-14T05:04:59.9307538Z   File "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/scripts/ci/w1_qrom_current_ci.py", line 59, in require
+4331: 2026-11-14T05:04:59.9307538Z   File "/redacted/local-path-2", line 59, in require
 4332: 2026-11-14T05:04:59.9308391Z     raise ObservationError(reason)
 4333: 2026-11-14T05:04:59.9309221Z w1_qrom_current_ci.ObservationError: historical/current selected-byte differences lost
 4334: 2026-11-14T05:04:59.9309757Z 
@@ -36,10 +36,10 @@
 4348: 2026-11-14T05:05:00.1977931Z   CARGO_TERM_COLOR: never
 4349: 2026-11-14T05:05:00.1978353Z   PYTHONDONTWRITEBYTECODE: 1
 4350: 2026-11-14T05:05:00.1979160Z   TRNM_EXPECTED_SOURCE_SHA: e40d7071c4724e6600deef8a2820bf35c1982289
-4351: 2026-11-14T05:05:00.1979913Z   CARGO_HOME: /home/runner/work/_temp/cargo-repository-truth
-4352: 2026-11-14T05:05:00.1980633Z   CARGO_TARGET_DIR: /home/runner/work/_temp/target-repository-truth
-4353: 2026-11-14T05:05:00.1981407Z   TRNM_CI_RECEIPT_DIR: /home/runner/work/_temp/ci-observations
-4354: 2026-11-14T05:05:00.1982226Z   TRNM_RUNTIME_RELEASE_PYTHON: /home/runner/work/_temp/runtime-release-env/bin/python
+4351: 2026-11-14T05:05:00.1979913Z   CARGO_HOME: /redacted/local-path-3
+4352: 2026-11-14T05:05:00.1980633Z   CARGO_TARGET_DIR: /redacted/local-path-4
+4353: 2026-11-14T05:05:00.1981407Z   TRNM_CI_RECEIPT_DIR: /redacted/local-path-5
+4354: 2026-11-14T05:05:00.1982226Z   TRNM_RUNTIME_RELEASE_PYTHON: /redacted/local-path-6
 4355: 2026-11-14T05:05:00.1982936Z ##[endgroup]
 4356: 2026-11-14T05:05:04.8965297Z {
 4357: 2026-11-14T05:05:04.8965692Z   "base": null,
@@ -56,10 +56,10 @@
 4368: 2026-11-14T05:05:04.8971383Z }
 4384: 2026-11-14T05:05:04.9136105Z   PYTHONDONTWRITEBYTECODE: 1
 4385: 2026-11-14T05:05:04.9136464Z   TRNM_EXPECTED_SOURCE_SHA: e40d7071c4724e6600deef8a2820bf35c1982289
-4386: 2026-11-14T05:05:04.9136878Z   CARGO_HOME: /home/runner/work/_temp/cargo-repository-truth
-4387: 2026-11-14T05:05:04.9137437Z   CARGO_TARGET_DIR: /home/runner/work/_temp/target-repository-truth
-4388: 2026-11-14T05:05:04.9137874Z   TRNM_CI_RECEIPT_DIR: /home/runner/work/_temp/ci-observations
-4389: 2026-11-14T05:05:04.9138584Z   TRNM_RUNTIME_RELEASE_PYTHON: /home/runner/work/_temp/runtime-release-env/bin/python
+4386: 2026-11-14T05:05:04.9136878Z   CARGO_HOME: /redacted/local-path-3
+4387: 2026-11-14T05:05:04.9137437Z   CARGO_TARGET_DIR: /redacted/local-path-4
+4388: 2026-11-14T05:05:04.9137874Z   TRNM_CI_RECEIPT_DIR: /redacted/local-path-5
+4389: 2026-11-14T05:05:04.9138584Z   TRNM_RUNTIME_RELEASE_PYTHON: /redacted/local-path-6
 4390: 2026-11-14T05:05:04.9139173Z ##[endgroup]
 4391: 2026-11-14T05:05:05.0935287Z (node:3643) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
 4392: 2026-11-14T05:05:05.0936563Z (Use `node --trace-deprecation ...` to show where the warning was created)
@@ -78,9 +78,9 @@
 4405: 2026-11-14T05:05:06.0739952Z Post job cleanup.
 4406: 2026-11-14T05:05:06.1625562Z [command]/usr/bin/git version
 4407: 2026-11-14T05:05:06.1675875Z git version 2.56.1
-4408: 2026-11-14T05:05:06.1717227Z Temporarily overriding HOME='/home/runner/work/_temp/0802d4cf-7c0a-4220-96b3-c320e1e1aefc' before making global git config changes
+4408: 2026-11-14T05:05:06.1717227Z Temporarily overriding HOME='/redacted/local-path-7' before making global git config changes
 4409: 2026-11-14T05:05:06.1718812Z Adding repository directory to the temporary git global config as a safe directory
-4410: 2026-11-14T05:05:06.1723158Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Trillionnium-Chain/Trillionnium-Chain
+4410: 2026-11-14T05:05:06.1723158Z [command]/usr/bin/git config --global --add safe.directory /redacted/local-path-8
 4411: 2026-11-14T05:05:06.1767893Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
 4412: 2026-11-14T05:05:06.1810971Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
 4413: 2026-11-14T05:05:06.2172610Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader

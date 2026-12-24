@@ -14,7 +14,7 @@
   },
   "root_combined_native_validation": {
     "summary": {
-      "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/summary.json",
+      "path": "/redacted/local-path-1",
       "sha256": "9bf4d7e7a91bb77e17e974a75c024ba639db3eb231f62984acebcdabbd6fc758",
       "bytes": 7296,
       "copied_path": "/private/tmp/chain-ci-multi-base6-review-20261114/post-baseline-validation-evidence-v1/root-linux-1897-summary.json"
@@ -37,42 +37,42 @@
           "exit": 0,
           "seconds": 0.038,
           "sha256": "29aaae57601cc357c22f2d3185d722d324b12d45289c05be50872b794b1a9640",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/preflight-before.log"
+          "log": "/redacted/local-path-2"
         },
         {
           "label": "bundle-verify",
           "exit": 0,
           "seconds": 0.01,
           "sha256": "26b7b5a6b640b56b2935dedffbcbebaa6bd3686485a387e51deab886ab0a9f93",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/bundle-verify.log"
+          "log": "/redacted/local-path-3"
         },
         {
           "label": "bundle-fetch",
           "exit": 0,
           "seconds": 0.395,
           "sha256": "892c6e0c65ff272a3940c792534298e324eb4705ab53bc6aff9b4c46a7129432",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/bundle-fetch.log"
+          "log": "/redacted/local-path-4"
         },
         {
           "label": "fast-forward",
           "exit": 0,
           "seconds": 0.084,
           "sha256": "e38adefdedf83c81d678fced8aef1ccd5a850885b6b68c0f98d185e314a100e4",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/fast-forward.log"
+          "log": "/redacted/local-path-5"
         },
         {
           "label": "preflight-combined",
           "exit": 0,
           "seconds": 0.036,
           "sha256": "29aaae57601cc357c22f2d3185d722d324b12d45289c05be50872b794b1a9640",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/preflight-combined.log"
+          "log": "/redacted/local-path-6"
         },
         {
           "label": "w1-report-original31",
           "exit": 0,
           "seconds": 1.377,
           "sha256": "97016ad70daa6b4ae84b8b1b47abbc0aebf365bf64170a3c85b56de8d91f90e0",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/w1-report-original31.log",
+          "log": "/redacted/local-path-7",
           "python_tests": 31
         },
         {
@@ -80,7 +80,7 @@
           "exit": 0,
           "seconds": 0.182,
           "sha256": "69ae91ba3fa05a1c306c25244c0a0646ef7b3929365719c9cec3bd1f728f65e4",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/w1-current-stage-original10.log",
+          "log": "/redacted/local-path-8",
           "python_tests": 10
         },
         {
@@ -88,7 +88,7 @@
           "exit": 0,
           "seconds": 11.186,
           "sha256": "b47e2320b0e5496f686a2cfd6494b00b00780fc8bfcd3dfa848120f23d6c150b",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/generation-ledger-original18.log",
+          "log": "/redacted/local-path-9",
           "tests": [
             {
               "result": "ok",
@@ -103,7 +103,7 @@
           "exit": 0,
           "seconds": 212.132,
           "sha256": "254d0c4bffc40232b9b55adef95a7019d17bb5b58f6007346597200a967ca5b9",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/host-current-and-original-boundaries.log",
+          "log": "/redacted/local-path-10",
           "tests": [
             {
               "result": "ok",
@@ -118,7 +118,7 @@
           "exit": 0,
           "seconds": 0.893,
           "sha256": "3b1c361913989176e48bebb32646469b6356f9e06eeaa1efe52e267180e9f987",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/generation-node-original-three-backends.log",
+          "log": "/redacted/local-path-11",
           "tests": [
             {
               "result": "ok",
@@ -133,7 +133,7 @@
           "exit": 0,
           "seconds": 1.575,
           "sha256": "482e89484c9925d8705f50f8da2e4b0f5cc48602e70a652601ff32bfdef43246",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/successor-effect-original-three-backends.log",
+          "log": "/redacted/local-path-12",
           "tests": [
             {
               "result": "ok",
@@ -148,7 +148,7 @@
           "exit": 0,
           "seconds": 3.352,
           "sha256": "ac0e50e16af0db2c48e8013dc39647d7b99e689df2785f4e3c30e6a628182c88",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/release-successor-original-three-backends.log",
+          "log": "/redacted/local-path-13",
           "tests": [
             {
               "result": "ok",
@@ -163,7 +163,7 @@
           "exit": 0,
           "seconds": 2.548,
           "sha256": "9e4f48002f308d068df3a924759642a490fc1a457d1dd1d9cc57d3aa79213b97",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/account-query-all-current-and-original-aba.log",
+          "log": "/redacted/local-path-14",
           "tests": [
             {
               "result": "ok",
@@ -178,7 +178,7 @@
           "exit": 0,
           "seconds": 49.437,
           "sha256": "e5c4fb13f0999ab32db970557a8a14b9ba83aa33c4d7bf8a02cb8c26fd86a756",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/public-v3-full-composition272.log",
+          "log": "/redacted/local-path-15",
           "tests": [
             {
               "result": "ok",
@@ -193,7 +193,7 @@
           "exit": 0,
           "seconds": 5.845,
           "sha256": "26e1d1af5f2cf9eada38bc7e07a149bf7be880bee2268d89c15c91230e2d20ef",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/relay-current-and-original31.log",
+          "log": "/redacted/local-path-16",
           "tests": [
             {
               "result": "ok",
@@ -208,7 +208,7 @@
           "exit": 0,
           "seconds": 6.916,
           "sha256": "5c7ab2eaad82939f420ca70dfa327525e359ffc51bf9860a7e86886041db3363",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/thp2-fresh-time-original10.log",
+          "log": "/redacted/local-path-17",
           "tests": [
             {
               "result": "ok",
@@ -231,7 +231,7 @@
     "total_passed_methods": 429,
     "receipt_zip": {
       "host": "rog",
-      "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-1897-receipts-v1.zip",
+      "path": "/redacted/local-path-18",
       "bytes": 183777,
       "sha256": "92d40e3b2932c78cdebc23f1f03118a6cf2eb7cc656a821cd6a9c729adad411e"
     }
@@ -255,7 +255,7 @@
           "exit": 0,
           "seconds": 11.186,
           "sha256": "b47e2320b0e5496f686a2cfd6494b00b00780fc8bfcd3dfa848120f23d6c150b",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/generation-ledger-original18.log",
+          "log": "/redacted/local-path-9",
           "tests": [
             {
               "result": "ok",
@@ -270,7 +270,7 @@
           "exit": 0,
           "seconds": 0.893,
           "sha256": "3b1c361913989176e48bebb32646469b6356f9e06eeaa1efe52e267180e9f987",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/generation-node-original-three-backends.log",
+          "log": "/redacted/local-path-11",
           "tests": [
             {
               "result": "ok",
@@ -303,7 +303,7 @@
           "exit": 0,
           "seconds": 212.132,
           "sha256": "254d0c4bffc40232b9b55adef95a7019d17bb5b58f6007346597200a967ca5b9",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/host-current-and-original-boundaries.log",
+          "log": "/redacted/local-path-10",
           "tests": [
             {
               "result": "ok",
@@ -323,7 +323,7 @@
         "explicit_original_child_cases": 20,
         "basis": "The passed bounded-parent method executes the original 20 cases with the exact ignored child selector; no zero-test execution is counted as acceptance. Root confirmed actual native child execution.",
         "raw_log": {
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/host-current-and-original-boundaries.log",
+          "path": "/redacted/local-path-10",
           "sha256": "254d0c4bffc40232b9b55adef95a7019d17bb5b58f6007346597200a967ca5b9",
           "bytes": 21018,
           "copied_path": "/private/tmp/chain-ci-multi-base6-review-20261114/post-baseline-validation-evidence-v1/root-linux-1897-host-boundaries.log"
@@ -348,7 +348,7 @@
           "exit": 0,
           "seconds": 212.132,
           "sha256": "254d0c4bffc40232b9b55adef95a7019d17bb5b58f6007346597200a967ca5b9",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/host-current-and-original-boundaries.log",
+          "log": "/redacted/local-path-10",
           "tests": [
             {
               "result": "ok",
@@ -368,7 +368,7 @@
         "explicit_original_child_cases": 20,
         "basis": "The passed bounded-parent method executes the original 20 cases with the exact ignored child selector; no zero-test execution is counted as acceptance. Root confirmed actual native child execution.",
         "raw_log": {
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/host-current-and-original-boundaries.log",
+          "path": "/redacted/local-path-10",
           "sha256": "254d0c4bffc40232b9b55adef95a7019d17bb5b58f6007346597200a967ca5b9",
           "bytes": 21018,
           "copied_path": "/private/tmp/chain-ci-multi-base6-review-20261114/post-baseline-validation-evidence-v1/root-linux-1897-host-boundaries.log"
@@ -393,7 +393,7 @@
           "exit": 0,
           "seconds": 1.575,
           "sha256": "482e89484c9925d8705f50f8da2e4b0f5cc48602e70a652601ff32bfdef43246",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/successor-effect-original-three-backends.log",
+          "log": "/redacted/local-path-12",
           "tests": [
             {
               "result": "ok",
@@ -408,7 +408,7 @@
           "exit": 0,
           "seconds": 3.352,
           "sha256": "ac0e50e16af0db2c48e8013dc39647d7b99e689df2785f4e3c30e6a628182c88",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/release-successor-original-three-backends.log",
+          "log": "/redacted/local-path-13",
           "tests": [
             {
               "result": "ok",
@@ -441,7 +441,7 @@
           "exit": 0,
           "seconds": 2.548,
           "sha256": "9e4f48002f308d068df3a924759642a490fc1a457d1dd1d9cc57d3aa79213b97",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/account-query-all-current-and-original-aba.log",
+          "log": "/redacted/local-path-14",
           "tests": [
             {
               "result": "ok",
@@ -473,7 +473,7 @@
           "exit": 0,
           "seconds": 1.377,
           "sha256": "97016ad70daa6b4ae84b8b1b47abbc0aebf365bf64170a3c85b56de8d91f90e0",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/w1-report-original31.log",
+          "log": "/redacted/local-path-7",
           "python_tests": 31
         },
         {
@@ -481,7 +481,7 @@
           "exit": 0,
           "seconds": 0.182,
           "sha256": "69ae91ba3fa05a1c306c25244c0a0646ef7b3929365719c9cec3bd1f728f65e4",
-          "log": "/home/qian-qi/chain-final-consolidation-20261114-root/native-ownership-composition-1897-v1/w1-current-stage-original10.log",
+          "log": "/redacted/local-path-8",
           "python_tests": 10
         }
       ],
