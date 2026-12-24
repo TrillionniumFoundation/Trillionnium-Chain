@@ -20,7 +20,7 @@
   {
     "label": "rustc-version",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "/redacted/host-path-00002242",
       "--version"
     ],
     "started_unix": 1794393111.2216334,
@@ -38,7 +38,7 @@
   {
     "label": "cargo-version",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "--version"
     ],
     "started_unix": 1794393111.3372715,
@@ -56,7 +56,7 @@
   {
     "label": "metadata",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "metadata",
       "--manifest-path",
       "trillionnium/Cargo.toml",

@@ -1,4 +1,4 @@
-   Compiling trnm-mempool v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-mempool)
+   Compiling trnm-mempool v0.1.0 (/redacted/host-path-00002371)
    Compiling version_check v0.9.5
    Compiling cfg-if v1.0.4
    Compiling typenum v1.19.0
@@ -37,7 +37,7 @@
    Compiling getrandom v0.4.2
    Compiling fastrand v2.3.0
    Compiling fs2 v0.4.3
-   Compiling trnm-types v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-types)
+   Compiling trnm-types v0.1.0 (/redacted/host-path-00002382)
    Compiling tempfile v3.27.0
    Compiling shlex v1.3.0
    Compiling zerocopy v0.8.48
@@ -52,7 +52,7 @@
    Compiling toml_parser v1.1.3+spec-1.1.0
    Compiling indexmap v2.13.1
    Compiling libsqlite3-sys v0.30.1
-   Compiling trnm-peer-lease v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-peer-lease)
+   Compiling trnm-peer-lease v0.1.0 (/redacted/host-path-00002374)
    Compiling anyhow v1.0.103
    Compiling toml_datetime v1.1.1+spec-1.1.0
    Compiling toml_edit v0.25.13+spec-1.1.0
@@ -67,43 +67,43 @@
    Compiling thiserror v1.0.69
    Compiling borsh-derive v1.8.0
    Compiling thiserror-impl v1.0.69
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-crypto-primitives)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00002366)
    Compiling rusqlite v0.32.1
    Compiling utf8parse v0.2.2
    Compiling anstyle-parse v1.0.0
-   Compiling trnm-checkpoint-types v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-checkpoint-types)
+   Compiling trnm-checkpoint-types v0.1.0 (/redacted/host-path-00002364)
    Compiling anstyle v1.0.14
    Compiling colorchoice v1.0.5
    Compiling anstyle-query v1.1.5
    Compiling is_terminal_polyfill v1.70.2
    Compiling anstream v1.0.0
-   Compiling trnm-task-kernel v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-task-kernel)
-   Compiling trnm-protocol v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-protocol)
+   Compiling trnm-task-kernel v0.1.0 (/redacted/host-path-00002380)
+   Compiling trnm-protocol v0.1.0 (/redacted/host-path-00002375)
    Compiling heck v0.5.0
    Compiling clap_lex v1.1.0
    Compiling strsim v0.11.1
    Compiling clap_builder v4.6.0
    Compiling clap_derive v4.6.0
-   Compiling trnm-checkpoint-store v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-checkpoint-store)
+   Compiling trnm-checkpoint-store v0.1.0 (/redacted/host-path-00002363)
    Compiling clap v4.6.0
-   Compiling trnm-audit-events v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-audit-events)
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-mvcc-fee)
-   Compiling trnm-research-protocol v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-research-protocol)
-   Compiling trnm-executor v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-executor)
+   Compiling trnm-audit-events v0.1.0 (/redacted/host-path-00002361)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/host-path-00002372)
+   Compiling trnm-research-protocol v0.1.0 (/redacted/host-path-00002377)
+   Compiling trnm-executor v0.1.0 (/redacted/host-path-00002369)
    Compiling wait-timeout v0.2.1
-   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-verification-profiles)
-   Compiling trnm-transport v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-transport)
+   Compiling trnm-verification-profiles v0.1.0 (/redacted/host-path-00002383)
+   Compiling trnm-transport v0.1.0 (/redacted/host-path-00002381)
    Compiling shell-escape v0.1.5
-   Compiling trnm-worker-agent v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-worker-agent)
-   Compiling trnm-bench v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-bench)
-   Compiling trnm-escrow-vault v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-escrow-vault)
-   Compiling trnm-governance-guard v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-governance-guard)
-   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-service-settlement)
-   Compiling trnm-state-import v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-state-import)
-   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-oracle v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-oracle)
-   Compiling trnm-release-bundle v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-release-bundle)
-   Compiling trnm-control-plane v0.1.0 (/home/qian-qi/Documents/chain-pon-model-closure-20260929/trillionnium/crates/trnm-control-plane)
+   Compiling trnm-worker-agent v0.1.0 (/redacted/host-path-00002384)
+   Compiling trnm-bench v0.1.0 (/redacted/host-path-00002362)
+   Compiling trnm-escrow-vault v0.1.0 (/redacted/host-path-00002368)
+   Compiling trnm-governance-guard v0.1.0 (/redacted/host-path-00002370)
+   Compiling trnm-service-settlement v0.1.0 (/redacted/host-path-00002378)
+   Compiling trnm-state-import v0.1.0 (/redacted/host-path-00002379)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00002367)
+   Compiling trnm-oracle v0.1.0 (/redacted/host-path-00002373)
+   Compiling trnm-release-bundle v0.1.0 (/redacted/host-path-00002376)
+   Compiling trnm-control-plane v0.1.0 (/redacted/host-path-00002365)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 16s
      Running unittests src/lib.rs (/tmp/trnm-model-closure-target-20260929/debug/deps/trnm_audit_events-364338f19e3c774c)
 

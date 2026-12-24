@@ -98,12 +98,12 @@
   "current_source_commit": "cdd984808a088e6c2e13b1e1ae6630a94d500c89",
   "desktop_environment_preparation": {
     "advisory_database": {
-      "archive": "/home/qian-qi/chain-pq-a418-final-ci-tools/preparation-evidence/continuation-1/advisories-28d73fc95e5972af3403225a217def57dcaba3c4.tar.gz",
+      "archive": "/redacted/host-path-00004554",
       "archive_sha256": "fcc2e8035756170b2dd9e292dcc8e6ee9194b35b6e50e54eab513269db3ccf4d",
       "commit_time": "2026-11-10T14:45:03+01:00",
       "head": "28d73fc95e5972af3403225a217def57dcaba3c4",
       "origin": "https://github.com/RustSec/advisory-db",
-      "path": "/home/qian-qi/chain-pq-a418-final-cargo-home/advisory-dbs/advisory-db-3157b0e258782691",
+      "path": "/redacted/host-path-00004546",
       "status": "",
       "tree": "247ffa118a3e073e70825e62bde8c473d4ac6b45"
     },
@@ -130,7 +130,7 @@
     "local_official_advisory_archive": "/workspace/scratch/a4188f5c86b5/desktop-evidence/cdd984808a088e6c2e13b1e1ae6630a94d500c89/primary-evidence-v1/tool-preparation/continuation-1/advisories-28d73fc95e5972af3403225a217def57dcaba3c4.tar.gz",
     "local_report_path": "/workspace/scratch/a4188f5c86b5/desktop-evidence/cdd984808a088e6c2e13b1e1ae6630a94d500c89/primary-evidence-v1/tool-preparation/continuation-1/preparation-report.json",
     "prior_preparation_failure_preserved": true,
-    "report_path": "/home/qian-qi/chain-pq-a418-final-ci-tools/preparation-evidence/continuation-1/preparation-report.json",
+    "report_path": "/redacted/host-path-00004570",
     "report_sha256": "812de8b6bd9b11068543fe0b6e1182b0853835ce4c1c4362e59f4474ff732629",
     "status": "PREPARED_REAL_TOOL_LOCKED_GRAPHS_AND_CLEAN_OFFICIAL_DB",
     "supply_chain_policy_pass_claimed": false,
@@ -138,10 +138,10 @@
       "bytes": 8802728,
       "copied_exactly": true,
       "elf": true,
-      "path": "/home/qian-qi/chain-pq-a418-final-ci-tools/deny-0.20.2/bin/cargo-deny",
+      "path": "/redacted/host-path-00004548",
       "rebuilt": false,
       "sha256": "5c6fbc977c16a36144f91ff4959e14a6e3468be150d6b2ac693bcdbdd591a535",
-      "source": "/home/qian-qi/work/chain-security-tools-20261104/deny-0.20.2/bin/cargo-deny"
+      "source": "/redacted/host-path-00023329"
     }
   },
   "desktop_full_receipt_archive": {
@@ -150,7 +150,7 @@
     "local_extracted_directory": "/workspace/scratch/a4188f5c86b5/desktop-evidence/cdd984808a088e6c2e13b1e1ae6630a94d500c89/primary-evidence-v1",
     "local_path": "/workspace/scratch/a4188f5c86b5/desktop-evidence/cdd984808a088e6c2e13b1e1ae6630a94d500c89/desktop-primary-evidence-v1.tar.gz",
     "member_count": 52,
-    "remote_path": "/home/qian-qi/chain-pq-a418-final-ci-tools/desktop-primary-evidence-v1.tar.gz",
+    "remote_path": "/redacted/host-path-00004550",
     "sha256": "6325997d4238a8fcdfc3ea59c3a55951d8c77066468111f31813eff418764f9c",
     "status": "COMPLETE_AND_HASH_VERIFIED",
     "transfer_report": "/workspace/scratch/a4188f5c86b5/desktop-evidence/cdd984808a088e6c2e13b1e1ae6630a94d500c89/primary-transfer-verification.json",
@@ -158,14 +158,14 @@
   },
   "desktop_node_test_binary": {
     "bytes": 534143600,
-    "canonical_path": "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final-target/debug/deps/trnm_pon_node-2cfc25289c60243c",
+    "canonical_path": "/redacted/host-path-00004761",
     "device": 2050,
     "elf": true,
     "executable": true,
     "identity_scope": "post-run readback of actual reported test executable; no at-execution signature asserted",
     "inode": 60880238,
     "mtime_ns": 1794363077753253803,
-    "path": "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final-target/debug/deps/trnm_pon_node-2cfc25289c60243c",
+    "path": "/redacted/host-path-00004761",
     "sha256": "87ca599d29ed8a168694f4ff3b290c2eeefdcba1608804a70d131857a1558cad",
     "stat_stable_during_hash": true
   },
@@ -3045,10 +3045,10 @@
         "stderr.log": "69d3ec1facb02260a16688817ffdebe157fc0e43e43e15217895da1ff863c021",
         "stdout.log": "f922fad0103073414bca80aef215b74c218c2fb579ad49a70cee81fbdad82cda"
       },
-      "record_directory": "/home/qian-qi/chain-pq-a418-final-records/validation/cdd984808a088e6c2e13b1e1ae6630a94d500c89/node-new-tests",
+      "record_directory": "/redacted/host-path-00004610",
       "recorded_pass": true,
       "running_binary_lines": [
-        "     Running unittests src/lib.rs (/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final-target/debug/deps/trnm_pon_node-2cfc25289c60243c)"
+        "     Running unittests src/lib.rs (/redacted/host-path-00004761)"
       ],
       "source_commit": "cdd984808a088e6c2e13b1e1ae6630a94d500c89",
       "source_tree": "1ed39b6ebe55cb00c238f26f6bfc9361ab93faec",
@@ -3094,7 +3094,7 @@
         "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stdout.log": "da31fbe4f4567eebe98e8554d607f4ed5190dc4d3f7f8b4d02de9e9c2ee04f26"
       },
-      "record_directory": "/home/qian-qi/chain-pq-a418-final-records/validation/cdd984808a088e6c2e13b1e1ae6630a94d500c89/preflight",
+      "record_directory": "/redacted/host-path-00004651",
       "recorded_pass": true,
       "running_binary_lines": [],
       "source_commit": "cdd984808a088e6c2e13b1e1ae6630a94d500c89",
@@ -3118,7 +3118,7 @@
           "--expected-head",
           "cdd984808a088e6c2e13b1e1ae6630a94d500c89",
           "--output",
-          "/home/qian-qi/chain-pq-a418-final-records/source-before.json"
+          "/redacted/host-path-00004598"
         ],
         "child_resources": {
           "maximum_rss_kib": 119948,
@@ -3145,7 +3145,7 @@
         "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stdout.log": "318b5e572d587c852ae1829b067e9b1e63f2b2dde33d36b60b5f610c772502d8"
       },
-      "record_directory": "/home/qian-qi/chain-pq-a418-final-records/validation/cdd984808a088e6c2e13b1e1ae6630a94d500c89/source-before",
+      "record_directory": "/redacted/host-path-00004725",
       "recorded_pass": true,
       "running_binary_lines": [],
       "source_commit": "cdd984808a088e6c2e13b1e1ae6630a94d500c89",
@@ -3200,7 +3200,7 @@
         "stderr.log": "a790066df722acc40459c9e231f3a33b9316c4955143a26f78277ad3314d28b3",
         "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
-      "record_directory": "/home/qian-qi/chain-pq-a418-final-records/validation/cdd984808a088e6c2e13b1e1ae6630a94d500c89/strict-workspace-clippy",
+      "record_directory": "/redacted/host-path-00004730",
       "recorded_pass": true,
       "running_binary_lines": [],
       "source_commit": "cdd984808a088e6c2e13b1e1ae6630a94d500c89",
@@ -3252,7 +3252,7 @@
         "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stdout.log": "1aaca3cef6a9487b66ce8e67be3d96752ce916973f7819c43cd167642c9e17ed"
       },
-      "record_directory": "/home/qian-qi/chain-pq-a418-final-records/validation/cdd984808a088e6c2e13b1e1ae6630a94d500c89/workspace-graph",
+      "record_directory": "/redacted/host-path-00004735",
       "recorded_pass": true,
       "running_binary_lines": [],
       "source_commit": "cdd984808a088e6c2e13b1e1ae6630a94d500c89",
@@ -3269,7 +3269,7 @@
     "desktop_captured_utc": "2026-11-11T02:15:17.406729+00:00",
     "desktop_full_raw_receipts_available_locally": true,
     "desktop_incomplete_context_directories_at_snapshot": [
-      "/home/qian-qi/chain-pq-a418-final-records/validation/cdd984808a088e6c2e13b1e1ae6630a94d500c89/repository-truth"
+      "/redacted/host-path-00004656"
     ],
     "desktop_raw_readback_path": "/workspace/scratch/a4188f5c86b5/coordination/desktop-preparation-and-validation-readback.json",
     "desktop_raw_readback_sha256": "40eba1a3ae16abe5d18a34ce0cc4093b65367aeaa95c156d1ce6d19d52e1ed6a",

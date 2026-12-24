@@ -2,7 +2,7 @@
   "commands": [
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "/redacted/host-path-00034958",
         "-Vv"
       ],
       "label": "rustc-version",
@@ -13,7 +13,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "-V"
       ],
       "label": "cargo-version",
@@ -24,7 +24,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "metadata",
         "--locked",
         "--offline",
@@ -41,7 +41,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "metadata",
         "--locked",
         "--offline",
@@ -59,7 +59,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "fmt",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -75,7 +75,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--locked",
         "--offline",

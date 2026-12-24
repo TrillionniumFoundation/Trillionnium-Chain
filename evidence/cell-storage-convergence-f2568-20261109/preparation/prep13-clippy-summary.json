@@ -5,7 +5,7 @@
   "commands": [
     {
       "command": [
-        "/home/qq/.cargo/bin/rustup",
+        "/redacted/host-path-00034068",
         "run",
         "1.95.0",
         "cargo",
@@ -27,12 +27,12 @@
       "started_unix": 1794200916.9465423,
       "stderr": {
         "bytes": 351,
-        "path": "/home/qq/work/chain-cell-storage-convergence-prep13-clippy/strict-workspace-clippy.stderr",
+        "path": "/redacted/host-path-00043224",
         "sha256": "ca4743a1ec6e5b5ea968223ce88ce6e7e5ada7062d4da7b04e290cbaab814a55"
       },
       "stdout": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-cell-storage-convergence-prep13-clippy/strict-workspace-clippy.stdout",
+        "path": "/redacted/host-path-00043225",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     }
@@ -50,7 +50,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-convergence-prep13-clippy-tmp",
+      "path": "/redacted/host-path-00043221",
       "used_bytes": 1304186691584
     },
     "out": {
@@ -63,7 +63,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-convergence-prep13-clippy",
+      "path": "/redacted/host-path-00043220",
       "used_bytes": 1304186691584
     },
     "root": {
@@ -76,7 +76,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109",
+      "path": "/redacted/host-path-00042790",
       "used_bytes": 1304186691584
     },
     "target": {
@@ -89,7 +89,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-convergence-f2568-target",
+      "path": "/redacted/host-path-00042951",
       "used_bytes": 1304186691584
     }
   },
@@ -99,88 +99,88 @@
     "actual_version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
     "exports": {
       "OPENSSL_CONF": "/dev/null",
-      "OPENSSL_DIR": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
-      "OPENSSL_MODULES": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+      "OPENSSL_DIR": "/redacted/host-path-00040477",
+      "OPENSSL_MODULES": "/redacted/host-path-00040485",
       "OPENSSL_STATIC": "1",
-      "TRNM_PQ_OPENSSL": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+      "TRNM_PQ_OPENSSL": "/redacted/host-path-00040478",
       "TRNM_PQ_OPENSSL_SHA256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
       "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
     },
     "native_backend_inputs": [
       {
         "bytes": 8985944,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+        "path": "/redacted/host-path-00040478",
         "sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62"
       },
       {
         "bytes": 3449,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/opensslv.h",
+        "path": "/redacted/host-path-00040480",
         "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
       },
       {
         "bytes": 4729,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/configuration.h",
+        "path": "/redacted/host-path-00040479",
         "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
       },
       {
         "bytes": 12442360,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libcrypto.a",
+        "path": "/redacted/host-path-00040483",
         "sha256": "17042eb9e4235d2b7051c7253add6f3fda619a324c6d6e3e3b35c46157196b0e"
       },
       {
         "bytes": 2149026,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libssl.a",
+        "path": "/redacted/host-path-00040484",
         "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
       }
     ],
     "preparation_script": {
       "bytes": 8110,
-      "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109/scripts/ci/prepare_pq_provider.sh",
+      "path": "/redacted/host-path-00042948",
       "sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa"
     },
     "receipt": {
       "backend_exported": true,
-      "build_directory": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV",
-      "cli_executable": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+      "build_directory": "/redacted/host-path-00040476",
+      "cli_executable": "/redacted/host-path-00040478",
       "cli_sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
       "cli_version_output": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
       "elapsed_wall_seconds": 60,
       "exit_code": 0,
       "github_actions_reported": false,
       "independent_cryptographic_implementation_claim": false,
-      "install_prefix": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
+      "install_prefix": "/redacted/host-path-00040477",
       "last_stage": "complete",
       "ml_dsa_65_sign_verify_and_wrong_message_rejection": true,
       "native_backend_inputs": [
         {
           "bytes": 8985944,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+          "path": "/redacted/host-path-00040478",
           "sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62"
         },
         {
           "bytes": 3449,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/opensslv.h",
+          "path": "/redacted/host-path-00040480",
           "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
         },
         {
           "bytes": 4729,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/configuration.h",
+          "path": "/redacted/host-path-00040479",
           "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
         },
         {
           "bytes": 12442360,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libcrypto.a",
+          "path": "/redacted/host-path-00040483",
           "sha256": "17042eb9e4235d2b7051c7253add6f3fda619a324c6d6e3e3b35c46157196b0e"
         },
         {
           "bytes": 2149026,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libssl.a",
+          "path": "/redacted/host-path-00040484",
           "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
         }
       ],
       "native_rust_pq_tests_run_by_preparation": false,
       "openssl_conf": "/dev/null",
-      "openssl_modules": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+      "openssl_modules": "/redacted/host-path-00040485",
       "preparation_script_sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa",
       "production_activation": false,
       "result": "PREPARED_AND_SMOKE_VERIFIED",
@@ -197,12 +197,12 @@
     },
     "receipt_file": {
       "bytes": 3067,
-      "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/observations/pq-provider/provider.json",
+      "path": "/redacted/host-path-00040475",
       "sha256": "f8caa27f65326ca7891999adeba8b282a54f7f5fbb82f33220e525ae98ea6e2e"
     },
     "validation_file": {
       "bytes": 1155,
-      "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/validated-provider.json",
+      "path": "/redacted/host-path-00040487",
       "sha256": "c000e5f1b3b987e485a1440820c131b6df4b591e0c5d9631623ee3f0dda18468"
     }
   },
@@ -210,88 +210,88 @@
     "actual_version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
     "exports": {
       "OPENSSL_CONF": "/dev/null",
-      "OPENSSL_DIR": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
-      "OPENSSL_MODULES": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+      "OPENSSL_DIR": "/redacted/host-path-00040477",
+      "OPENSSL_MODULES": "/redacted/host-path-00040485",
       "OPENSSL_STATIC": "1",
-      "TRNM_PQ_OPENSSL": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+      "TRNM_PQ_OPENSSL": "/redacted/host-path-00040478",
       "TRNM_PQ_OPENSSL_SHA256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
       "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
     },
     "native_backend_inputs": [
       {
         "bytes": 8985944,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+        "path": "/redacted/host-path-00040478",
         "sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62"
       },
       {
         "bytes": 3449,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/opensslv.h",
+        "path": "/redacted/host-path-00040480",
         "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
       },
       {
         "bytes": 4729,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/configuration.h",
+        "path": "/redacted/host-path-00040479",
         "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
       },
       {
         "bytes": 12442360,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libcrypto.a",
+        "path": "/redacted/host-path-00040483",
         "sha256": "17042eb9e4235d2b7051c7253add6f3fda619a324c6d6e3e3b35c46157196b0e"
       },
       {
         "bytes": 2149026,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libssl.a",
+        "path": "/redacted/host-path-00040484",
         "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
       }
     ],
     "preparation_script": {
       "bytes": 8110,
-      "path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109/scripts/ci/prepare_pq_provider.sh",
+      "path": "/redacted/host-path-00042948",
       "sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa"
     },
     "receipt": {
       "backend_exported": true,
-      "build_directory": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV",
-      "cli_executable": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+      "build_directory": "/redacted/host-path-00040476",
+      "cli_executable": "/redacted/host-path-00040478",
       "cli_sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
       "cli_version_output": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
       "elapsed_wall_seconds": 60,
       "exit_code": 0,
       "github_actions_reported": false,
       "independent_cryptographic_implementation_claim": false,
-      "install_prefix": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
+      "install_prefix": "/redacted/host-path-00040477",
       "last_stage": "complete",
       "ml_dsa_65_sign_verify_and_wrong_message_rejection": true,
       "native_backend_inputs": [
         {
           "bytes": 8985944,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+          "path": "/redacted/host-path-00040478",
           "sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62"
         },
         {
           "bytes": 3449,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/opensslv.h",
+          "path": "/redacted/host-path-00040480",
           "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
         },
         {
           "bytes": 4729,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/configuration.h",
+          "path": "/redacted/host-path-00040479",
           "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
         },
         {
           "bytes": 12442360,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libcrypto.a",
+          "path": "/redacted/host-path-00040483",
           "sha256": "17042eb9e4235d2b7051c7253add6f3fda619a324c6d6e3e3b35c46157196b0e"
         },
         {
           "bytes": 2149026,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libssl.a",
+          "path": "/redacted/host-path-00040484",
           "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
         }
       ],
       "native_rust_pq_tests_run_by_preparation": false,
       "openssl_conf": "/dev/null",
-      "openssl_modules": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+      "openssl_modules": "/redacted/host-path-00040485",
       "preparation_script_sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa",
       "production_activation": false,
       "result": "PREPARED_AND_SMOKE_VERIFIED",
@@ -308,12 +308,12 @@
     },
     "receipt_file": {
       "bytes": 3067,
-      "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/observations/pq-provider/provider.json",
+      "path": "/redacted/host-path-00040475",
       "sha256": "f8caa27f65326ca7891999adeba8b282a54f7f5fbb82f33220e525ae98ea6e2e"
     },
     "validation_file": {
       "bytes": 1155,
-      "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/validated-provider.json",
+      "path": "/redacted/host-path-00040487",
       "sha256": "c000e5f1b3b987e485a1440820c131b6df4b591e0c5d9631623ee3f0dda18468"
     }
   },
@@ -321,7 +321,7 @@
   "removed_environment_names": [],
   "rustup": {
     "bytes": 21347088,
-    "path": "/home/qq/.cargo/bin/rustup",
+    "path": "/redacted/host-path-00034068",
     "sha256": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55"
   },
   "schema": "cell-storage-convergence-preparation-clippy-v1",
@@ -332,7 +332,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-convergence-f2568-20261109",
+        "/redacted/host-path-00042790",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -346,7 +346,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-convergence-prep13-clippy",
+        "/redacted/host-path-00043220",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -360,7 +360,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-convergence-f2568-target",
+        "/redacted/host-path-00042951",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -374,7 +374,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-convergence-prep13-clippy-tmp",
+        "/redacted/host-path-00043221",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -428,7 +428,7 @@
     },
     {
       "command": [
-        "/home/qq/.cargo/bin/rustup",
+        "/redacted/host-path-00034068",
         "run",
         "1.95.0",
         "rustc",
@@ -441,7 +441,7 @@
     },
     {
       "command": [
-        "/home/qq/.cargo/bin/rustup",
+        "/redacted/host-path-00034068",
         "run",
         "1.95.0",
         "cargo",
@@ -454,7 +454,7 @@
     },
     {
       "command": [
-        "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+        "/redacted/host-path-00040478",
         "version"
       ],
       "exit_code": 0,
@@ -464,7 +464,7 @@
     },
     {
       "command": [
-        "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+        "/redacted/host-path-00040478",
         "version"
       ],
       "exit_code": 0,

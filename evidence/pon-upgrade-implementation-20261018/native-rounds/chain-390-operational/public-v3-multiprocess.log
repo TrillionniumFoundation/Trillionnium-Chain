@@ -1,6 +1,6 @@
-   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-performance/trillionnium/crates/trnm-pon-node)
+   Compiling trnm-pon-node v0.1.0 (/redacted/host-path-00030091)
     Finished `release` profile [optimized] target(s) in 4.52s
-     Running tests/public_v3_multiprocess.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/deps/public_v3_multiprocess-ed1f83f1304f9903)
+     Running tests/public_v3_multiprocess.rs (/redacted/host-path-00030338)
 
 running 1 test
 test separate_process_work_and_signed_confirmation_campaign ... P0 native campaign: honest 1024 signed transfers and 21 business blocks
@@ -17,11 +17,11 @@ P0 native campaign: phase from-zero 30s / 24 attacker processes
 P0 native campaign: phase late-product 30s / 24 attacker processes
 
 thread 'separate_process_work_and_signed_confirmation_campaign' (291454) panicked at crates/trnm-pon-node/tests/public_v3_multiprocess.rs:1096:5:
-finite experiment criteria failed; full counterexample retained at /home/qian-qi/work/pon-upgrade-implementation-20261018/chain-390-operational/public-v3-multiprocess
+finite experiment criteria failed; full counterexample retained at /redacted/host-path-00029956
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 thread 'separate_process_work_and_signed_confirmation_campaign' (291454) panicked at crates/trnm-pon-node/tests/public_v3_multiprocess.rs:900:9:
-campaign failed; retained /home/qian-qi/work/pon-upgrade-implementation-20261018/chain-390-operational/public-v3-multiprocess
+campaign failed; retained /redacted/host-path-00029956
 FAILED
 
 failures:

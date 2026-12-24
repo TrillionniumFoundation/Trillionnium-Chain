@@ -1,7 +1,7 @@
 {
   "schema": "trnm-admission-fence-source-integration-v1",
   "state": "reviewed_source_applied_pending_docs_and_frozen_validation",
-  "root": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+  "root": "/redacted/host-path-00008886",
   "baseline": "819309fd312298e099642e1253b1d4ba07113e98",
   "baseline_tree": "f9d63abb9e2931fd78e26ccb87e3a7955068f267",
   "commands": [
@@ -152,8 +152,8 @@
         "git",
         "apply",
         "--check",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/proposal/production-v1.patch",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/proposal/regression-v1.patch"
+        "/redacted/host-path-00006210",
+        "/redacted/host-path-00006215"
       ],
       "state": "completed",
       "exit": 0,
@@ -170,8 +170,8 @@
       "argv": [
         "git",
         "apply",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/proposal/production-v1.patch",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/proposal/regression-v1.patch"
+        "/redacted/host-path-00006210",
+        "/redacted/host-path-00006215"
       ],
       "state": "completed",
       "exit": 0,
@@ -186,7 +186,7 @@
     {
       "label": "format-source",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "fmt",
         "--manifest-path",
@@ -222,7 +222,7 @@
     {
       "label": "format-generated",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "fmt",
         "--manifest-path",
@@ -383,7 +383,7 @@
     {
       "label": "format-check",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "fmt",
         "--manifest-path",

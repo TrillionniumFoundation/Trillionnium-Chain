@@ -5,7 +5,7 @@
     "executable": "/usr/bin/python3",
     "args": [
       "-c",
-      "from pathlib import Path\nimport hashlib,tarfile,runpy,json\nbundle=Path('/Users/qianqi/work/chain-joint-original-ci-42778406804-20261110-8e76.tar.gz')\nraw=bundle.read_bytes();assert hashlib.sha256(raw).hexdigest()=='41027dc525e4d0fab2452f94c22346d8a91d05ae30d8acbedc67af6653d3d1c4'\nfolder=Path('/Users/qianqi/work/chain-joint-original-ci-publication-20261110-8e76');folder.mkdir(mode=0o700,exist_ok=False)\nwith tarfile.open(bundle,'r:gz') as t:\n assert sorted(t.getnames())==['payload.gz','publish_mac.py']\n for m in t.getmembers():\n  assert m.isfile();p=folder/m.name\n  with p.open('xb') as f:f.write(t.extractfile(m).read())\n  p.chmod(0o600)\nrunpy.run_path(str(folder/'publish_mac.py'),run_name='__main__')\n"
+      "from pathlib import Path\nimport hashlib,tarfile,runpy,json\nbundle=Path('/redacted/host-path-00000043')\nraw=bundle.read_bytes();assert hashlib.sha256(raw).hexdigest()=='41027dc525e4d0fab2452f94c22346d8a91d05ae30d8acbedc67af6653d3d1c4'\nfolder=Path('/redacted/host-path-00000044');folder.mkdir(mode=0o700,exist_ok=False)\nwith tarfile.open(bundle,'r:gz') as t:\n assert sorted(t.getnames())==['payload.gz','publish_mac.py']\n for m in t.getmembers():\n  assert m.isfile();p=folder/m.name\n  with p.open('xb') as f:f.write(t.extractfile(m).read())\n  p.chmod(0o600)\nrunpy.run_path(str(folder/'publish_mac.py'),run_name='__main__')\n"
     ],
     "idempotency_key": "joint-original-ci-publication-42778406804-20261110-8e76-v1",
     "timeout_seconds": 900
@@ -24,7 +24,7 @@
     "content": [
       {
         "type": "text",
-        "text": "{\"chunk_sha256\":\"ed39fb79592d626cc6ff256aea85cec06d9c73c7460ef22d2830cd2bddf5d240\",\"data_base64\":\"UG9zdCAiaHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9yZXBvcy9UcmlsbGlvbm5pdW1Gb3VuZGF0aW9uL1RyaWxsaW9ubml1bS1DaGFpbi9naXQvYmxvYnMiOiBkaWFsIHRjcCAxNDAuODIuMTEyLjY6NDQzOiBpL28gdGltZW91dAo=\",\"eof\":true,\"next_offset\":128,\"offset\":0,\"path\":\"/Users/qianqi/work/chain-joint-original-ci-publication-20261110-8e76/records/020-blob-13.stderr\",\"size\":128,\"version\":\"16777233:599326760:128:1794306699355222684:1794306699355222684\"}"
+        "text": "{\"chunk_sha256\":\"ed39fb79592d626cc6ff256aea85cec06d9c73c7460ef22d2830cd2bddf5d240\",\"data_base64\":\"UG9zdCAiaHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9yZXBvcy9UcmlsbGlvbm5pdW1Gb3VuZGF0aW9uL1RyaWxsaW9ubml1bS1DaGFpbi9naXQvYmxvYnMiOiBkaWFsIHRjcCAxNDAuODIuMTEyLjY6NDQzOiBpL28gdGltZW91dAo=\",\"eof\":true,\"next_offset\":128,\"offset\":0,\"path\":\"/redacted/host-path-00000045\",\"size\":128,\"version\":\"16777233:599326760:128:1794306699355222684:1794306699355222684\"}"
       }
     ],
     "structuredContent": null,

@@ -7,7 +7,7 @@
   "observed_qualifier": "Observer success means all six observations retained; five complete original artifacts/readers, one transfer UNKNOWN.",
   "package_command": [
     "/usr/bin/python3",
-    "/home/qian-qi/throughput-final-ci-observation-20261107/build_w1_transport_v2_package_b.py"
+    "/redacted/host-path-00012931"
   ],
   "records": {
     "final819_w1_transport_v2_prep_start": {
@@ -17,7 +17,7 @@
           "-"
         ],
         "created_unix_ms": 1794083299992,
-        "cwd": "/home/qian-qi/throughput-final-ci-observation-20261107",
+        "cwd": "/redacted/host-path-00012151",
         "env_keys": [],
         "executable": "/usr/bin/python3",
         "execution_mode": "operator",
@@ -26,7 +26,7 @@
         "idempotency_key": "acceptance-final819-prepare-authorized-transport-v2",
         "launch_error": null,
         "launch_state": "launched",
-        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1b7b2a298-12894-bef",
+        "remote_job_dir": "/redacted/host-path-00002181",
         "request_digest": "050817cb947390d3308ff2df8c3186c793b846cfbf54f244490190e169e6066d",
         "request_fingerprint": 362565933139726500,
         "ssh_target": "desktop-ts",
@@ -94,17 +94,17 @@
         "next_offset": 391,
         "offset": 0,
         "size": 391,
-        "text": "{\"path\": \"/home/qian-qi/throughput-final-ci-observation-20261107/read_w1_artifacts_transport_v2_819.py\", \"bytes\": 11297, \"sha256\": \"4f2ae33947d6ad05a3dabac276f81d5a8a6ba63c0a5be2003fd3fd92b3b048c0\"}\n{\"path\": \"/home/qian-qi/throughput-final-ci-observation-20261107/run_w1_pure_transport_v2_819.py\", \"bytes\": 5125, \"sha256\": \"feb9923de4af4df75d30745f1d1adfca570843a4c929b664096cbe25c204e3f9\"}\n"
+        "text": "{\"path\": \"/redacted/host-path-00013841\", \"bytes\": 11297, \"sha256\": \"4f2ae33947d6ad05a3dabac276f81d5a8a6ba63c0a5be2003fd3fd92b3b048c0\"}\n{\"path\": \"/redacted/host-path-00013847\", \"bytes\": 5125, \"sha256\": \"feb9923de4af4df75d30745f1d1adfca570843a4c929b664096cbe25c204e3f9\"}\n"
       }
     },
     "final819_w1_transport_v2_start": {
       "audit_recorded": true,
       "job": {
         "args": [
-          "/home/qian-qi/throughput-final-ci-observation-20261107/read_w1_artifacts_transport_v2_819.py"
+          "/redacted/host-path-00013841"
         ],
         "created_unix_ms": 1794083356372,
-        "cwd": "/home/qian-qi/throughput-final-ci-observation-20261107",
+        "cwd": "/redacted/host-path-00012151",
         "env_keys": [],
         "executable": "/usr/bin/python3",
         "execution_mode": "operator",
@@ -113,7 +113,7 @@
         "idempotency_key": "acceptance-final819-authorized-six-timeout-only-transport-v2",
         "launch_error": null,
         "launch_state": "launched",
-        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1b7b37ed4-12894-bf2",
+        "remote_job_dir": "/redacted/host-path-00002182",
         "request_digest": "fa50cb60784b1add09743f51596608cbb50c23499606a5ff30656de91e40f22d",
         "request_fingerprint": 18037140122814323000,
         "ssh_target": "desktop-ts",
@@ -133,10 +133,10 @@
       "audit_recorded": true,
       "job": {
         "args": [
-          "/home/qian-qi/throughput-final-ci-observation-20261107/run_w1_pure_transport_v2_819.py"
+          "/redacted/host-path-00013847"
         ],
         "created_unix_ms": 1794083443938,
-        "cwd": "/home/qian-qi/throughput-final-ci-observation-20261107",
+        "cwd": "/redacted/host-path-00012151",
         "env_keys": [],
         "executable": "/usr/bin/python3",
         "execution_mode": "operator",
@@ -145,7 +145,7 @@
         "idempotency_key": "acceptance-final819-once-pure-read-new-transport-v2-originals",
         "launch_error": null,
         "launch_state": "launched",
-        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1b7b4d4e2-12894-bf4",
+        "remote_job_dir": "/redacted/host-path-00002183",
         "request_digest": "00cea0695b4f9155ea2eae8bcd49fa436f98609d6eca92e76630e62cf0dc7d72",
         "request_fingerprint": 58160219566346584,
         "ssh_target": "desktop-ts",
@@ -278,7 +278,7 @@
           "-"
         ],
         "created_unix_ms": 1794083719932,
-        "cwd": "/home/qian-qi/throughput-final-ci-observation-20261107",
+        "cwd": "/redacted/host-path-00012151",
         "env_keys": [],
         "executable": "/usr/bin/python3",
         "execution_mode": "operator",
@@ -287,7 +287,7 @@
         "idempotency_key": "acceptance-final819-prepare-transport-v2-metadata-seal",
         "launch_error": null,
         "launch_state": "launched",
-        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1b7b90afc-12894-c08",
+        "remote_job_dir": "/redacted/host-path-00002184",
         "request_digest": "6d15a9bd9077d20100f4c486016929ed53152c384f40fd63eaf8eec440f3fe0b",
         "request_fingerprint": 7860375356282754000,
         "ssh_target": "desktop-ts",
@@ -318,7 +318,7 @@
         "next_offset": 194,
         "offset": 0,
         "size": 194,
-        "text": "{\"path\": \"/home/qian-qi/throughput-final-ci-observation-20261107/build_w1_transport_v2_package.py\", \"bytes\": 12643, \"sha256\": \"3b86a258bad39a724766214e2c8e981673bc9147572e3371ae2adf91f7d788f5\"}\n"
+        "text": "{\"path\": \"/redacted/host-path-00012930\", \"bytes\": 12643, \"sha256\": \"3b86a258bad39a724766214e2c8e981673bc9147572e3371ae2adf91f7d788f5\"}\n"
       }
     },
     "final819_w1_v2_package_b_prep_start": {
@@ -328,7 +328,7 @@
           "-"
         ],
         "created_unix_ms": 1794084361641,
-        "cwd": "/home/qian-qi/throughput-final-ci-observation-20261107",
+        "cwd": "/redacted/host-path-00012151",
         "env_keys": [],
         "executable": "/usr/bin/python3",
         "execution_mode": "operator",
@@ -337,7 +337,7 @@
         "idempotency_key": "acceptance-final819-prepare-v2-package-frozen-source-binding",
         "launch_error": null,
         "launch_state": "launched",
-        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1b7c2d5a9-12894-c2e",
+        "remote_job_dir": "/redacted/host-path-00002185",
         "request_digest": "e4dd32b1bdd22e9544d60ac7422881c8fa5bcfff1df90cc98e9fb8bcbc89e35b",
         "request_fingerprint": 16491393149475893000,
         "ssh_target": "desktop-ts",
@@ -368,7 +368,7 @@
         "next_offset": 196,
         "offset": 0,
         "size": 196,
-        "text": "{\"path\": \"/home/qian-qi/throughput-final-ci-observation-20261107/build_w1_transport_v2_package_b.py\", \"bytes\": 14084, \"sha256\": \"119a9cc151c41ecbf84c1273a5c5d7f04ed329b892f907c1bf9773794dcc6c56\"}\n"
+        "text": "{\"path\": \"/redacted/host-path-00012931\", \"bytes\": 14084, \"sha256\": \"119a9cc151c41ecbf84c1273a5c5d7f04ed329b892f907c1bf9773794dcc6c56\"}\n"
       }
     },
     "final819_w1_v2_second_statFirst": {

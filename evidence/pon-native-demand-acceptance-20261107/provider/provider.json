@@ -1,46 +1,46 @@
 {
   "backend_exported": true,
-  "build_directory": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX",
-  "cli_executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install/bin/openssl",
+  "build_directory": "/redacted/host-path-00031571",
+  "cli_executable": "/redacted/host-path-00031575",
   "cli_sha256": "8ff7dd91270fd4a8fc377031f0fd2f2cee1cd17a32ce30e4fd773a25730a120f",
   "cli_version_output": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
   "elapsed_wall_seconds": 194,
   "exit_code": 0,
   "github_actions_reported": false,
   "independent_cryptographic_implementation_claim": false,
-  "install_prefix": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install",
+  "install_prefix": "/redacted/host-path-00031572",
   "last_stage": "complete",
   "ml_dsa_65_sign_verify_and_wrong_message_rejection": true,
   "native_backend_inputs": [
     {
       "bytes": 8933408,
-      "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install/bin/openssl",
+      "path": "/redacted/host-path-00031575",
       "sha256": "8ff7dd91270fd4a8fc377031f0fd2f2cee1cd17a32ce30e4fd773a25730a120f"
     },
     {
       "bytes": 3449,
-      "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install/include/openssl/opensslv.h",
+      "path": "/redacted/host-path-00031666",
       "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
     },
     {
       "bytes": 4729,
-      "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install/include/openssl/configuration.h",
+      "path": "/redacted/host-path-00031605",
       "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
     },
     {
       "bytes": 12381776,
-      "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install/lib/libcrypto.a",
+      "path": "/redacted/host-path-00031726",
       "sha256": "dabf2189afd2e29591c5b597ac2cb9b7cd7066eaf7ce674106123614da32eb0f"
     },
     {
       "bytes": 2123138,
-      "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install/lib/libssl.a",
+      "path": "/redacted/host-path-00031727",
       "sha256": "f355167951857505b5b0305fd2e8ea8f224fa29d780211175d32767b07234727"
     }
   ],
   "native_rust_pq_tests_run_by_preparation": false,
   "openssl_conf": "/dev/null",
-  "openssl_modules": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install/lib/ossl-modules",
+  "openssl_modules": "/redacted/host-path-00031728",
   "preparation_script_sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa",
   "production_activation": false,
   "result": "PREPARED_AND_SMOKE_VERIFIED",

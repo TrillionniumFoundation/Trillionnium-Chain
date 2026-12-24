@@ -16,7 +16,7 @@
     "TMPDIR": "/data/chain-abg-70ae-20261108/evidence/r3-contract-gates/tmp",
     "CARGO_TARGET_DIR": "/data/chain-abg-70ae-20261108/evidence/r3-contract-gates/cargo-metadata-target"
   },
-  "cargo_executable": "/home/qian-qi/.cargo/bin/cargo",
+  "cargo_executable": "/redacted/host-path-00000875",
   "gates": [
     {
       "label": "source-before",
@@ -359,12 +359,12 @@
     {
       "label": "cargo-version",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "--version",
         "--verbose"
       ],
-      "command": "/home/qian-qi/.cargo/bin/cargo +1.95.0 --version --verbose",
+      "command": "/redacted/host-path-00000875 +1.95.0 --version --verbose",
       "cwd": "/data/chain-abg-70ae-20261108/source",
       "expected_head": "ef025cbea963e3dee54ec4a17e3db7336c11409b",
       "expected_tree": "8de2f7b477aa41b75e9818634fc3aaf04f12f4df",
@@ -405,7 +405,7 @@
     {
       "label": "cargo-metadata-default",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "metadata",
         "--offline",
@@ -415,7 +415,7 @@
         "--format-version",
         "1"
       ],
-      "command": "/home/qian-qi/.cargo/bin/cargo +1.95.0 metadata --offline --locked --manifest-path trillionnium/Cargo.toml --format-version 1",
+      "command": "/redacted/host-path-00000875 +1.95.0 metadata --offline --locked --manifest-path trillionnium/Cargo.toml --format-version 1",
       "cwd": "/data/chain-abg-70ae-20261108/source",
       "expected_head": "ef025cbea963e3dee54ec4a17e3db7336c11409b",
       "expected_tree": "8de2f7b477aa41b75e9818634fc3aaf04f12f4df",
@@ -466,7 +466,7 @@
     {
       "label": "cargo-metadata-all-features",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "metadata",
         "--offline",
@@ -477,7 +477,7 @@
         "--format-version",
         "1"
       ],
-      "command": "/home/qian-qi/.cargo/bin/cargo +1.95.0 metadata --offline --locked --manifest-path trillionnium/Cargo.toml --all-features --format-version 1",
+      "command": "/redacted/host-path-00000875 +1.95.0 metadata --offline --locked --manifest-path trillionnium/Cargo.toml --all-features --format-version 1",
       "cwd": "/data/chain-abg-70ae-20261108/source",
       "expected_head": "ef025cbea963e3dee54ec4a17e3db7336c11409b",
       "expected_tree": "8de2f7b477aa41b75e9818634fc3aaf04f12f4df",
@@ -528,7 +528,7 @@
     {
       "label": "cargo-test-dependency-graph",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "tree",
         "--offline",
@@ -540,7 +540,7 @@
         "--edges",
         "normal,build,dev"
       ],
-      "command": "/home/qian-qi/.cargo/bin/cargo +1.95.0 tree --offline --locked --manifest-path trillionnium/Cargo.toml --workspace --all-features --edges normal,build,dev",
+      "command": "/redacted/host-path-00000875 +1.95.0 tree --offline --locked --manifest-path trillionnium/Cargo.toml --workspace --all-features --edges normal,build,dev",
       "cwd": "/data/chain-abg-70ae-20261108/source",
       "expected_head": "ef025cbea963e3dee54ec4a17e3db7336c11409b",
       "expected_tree": "8de2f7b477aa41b75e9818634fc3aaf04f12f4df",
@@ -581,7 +581,7 @@
     {
       "label": "cargo-metadata-fuzz",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "metadata",
         "--offline",
@@ -591,7 +591,7 @@
         "--format-version",
         "1"
       ],
-      "command": "/home/qian-qi/.cargo/bin/cargo +1.95.0 metadata --offline --locked --manifest-path tests/fuzz/Cargo.toml --format-version 1",
+      "command": "/redacted/host-path-00000875 +1.95.0 metadata --offline --locked --manifest-path tests/fuzz/Cargo.toml --format-version 1",
       "cwd": "/data/chain-abg-70ae-20261108/source",
       "expected_head": "ef025cbea963e3dee54ec4a17e3db7336c11409b",
       "expected_tree": "8de2f7b477aa41b75e9818634fc3aaf04f12f4df",

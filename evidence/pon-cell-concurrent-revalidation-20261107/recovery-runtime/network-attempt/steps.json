@@ -4,7 +4,7 @@
       "bash",
       "scripts/project-preflight.sh"
     ],
-    "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final",
+    "cwd": "/redacted/host-path-00015049",
     "exit_code": 0,
     "name": "source-preflight"
   },
@@ -14,7 +14,7 @@
       "rev-parse",
       "HEAD"
     ],
-    "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final",
+    "cwd": "/redacted/host-path-00015049",
     "exit_code": 0,
     "name": "base-head",
     "seconds": 0.0031332969665527344
@@ -25,7 +25,7 @@
       "rev-parse",
       "HEAD^{tree}"
     ],
-    "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final",
+    "cwd": "/redacted/host-path-00015049",
     "exit_code": 0,
     "name": "base-tree",
     "seconds": 0.0956834820099175
@@ -36,7 +36,7 @@
       "status",
       "--porcelain"
     ],
-    "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final",
+    "cwd": "/redacted/host-path-00015049",
     "exit_code": 0,
     "name": "base-status",
     "seconds": 0.032129060942679644
@@ -48,7 +48,7 @@
       "get-url",
       "origin"
     ],
-    "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final",
+    "cwd": "/redacted/host-path-00015049",
     "exit_code": 0,
     "name": "origin-url",
     "seconds": 0.0031576850451529026
@@ -67,9 +67,9 @@
       "--branch",
       "fix/chain-six-axis-performance-20261103",
       "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
-      "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-evidence-recovery-93ddee66-v1"
+      "/redacted/host-path-00015046"
     ],
-    "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107",
+    "cwd": "/redacted/host-path-00015043",
     "exit_code": 0,
     "name": "clone-full-worktree",
     "seconds": 8.758129087043926
@@ -85,7 +85,7 @@
       "--detach",
       "acc2ec24fac7e6fbebb49384fc7efc7c9f8b2030"
     ],
-    "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-evidence-recovery-93ddee66-v1",
+    "cwd": "/redacted/host-path-00015046",
     "exit_code": 128,
     "name": "select-acc2",
     "seconds": 1176.7378806800116

@@ -30,32 +30,32 @@
   },
   "binaries": {
     "A": {
-      "path": "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/packed_carry_backend",
+      "path": "/redacted/host-path-00029188",
       "sha256": "7368cad1899b2c4e009a2d7337f33635b1c55076cc370dc7da88767be263ba8b"
     },
     "B": {
-      "path": "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_backend",
+      "path": "/redacted/host-path-00029189",
       "sha256": "603372ccc69a5eac569284378396bd7d2e1bca9c14760649f6536d08662dd9e7"
     },
     "wire": {
-      "path": "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_wire_controls",
+      "path": "/redacted/host-path-00029190",
       "sha256": "2daf04007ebef3be071c1181e2a2b284d67b3b2cac8f04c4c2be717dd0f96932"
     }
   },
   "fixtures": {
     "retained": {
       "statement": {
-        "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/01-retained-B/prepared/statement.bin",
+        "path": "/redacted/host-path-00029141",
         "sha256": "d8b06f64c5e3ff0242e1fe30110280be56fe9eca9cfb55086f7ed7ab5bdb3b6c",
         "bytes": 377290
       },
       "header": {
-        "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.expected-header.bin",
+        "path": "/redacted/host-path-00029168",
         "sha256": "7b96038f228a1eedccf7b29ffc54802aba691be7259e33937846c6bf6126d78f",
         "bytes": 318
       },
       "artifacts": {
-        "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.artifacts.bin",
+        "path": "/redacted/host-path-00029167",
         "sha256": "802adcdd951cfb4cd7271df22c3bca6af66fee9f40454c74f8b5ff2c98a1b683",
         "bytes": 64
       }

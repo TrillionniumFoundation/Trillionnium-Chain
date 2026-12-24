@@ -1,0 +1,1210 @@
+{
+  "schema": "public-evidence-redaction.v2",
+  "scope": "Verified raw evidence local paths. Redacted derivatives are not original hash-bound evidence.",
+  "source_ref": "821b87f24c26478a6a29614a90dbbebe47647d22",
+  "batch": 3,
+  "source_backup_sha256": "9551ec732a1362354cfd6511006e0792d7605e0a6dd9c2c5ebcd75eb578e8c6a",
+  "paths": [
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/new-restore-cases-observation.json",
+      "source_sha256": "65625b21ba3d37ab591e61f54898e84e02083909f6629167d46650b40d02318c",
+      "redacted_sha256": "53a95246dcf57821b121b6bb4b9a193a5c25971f6d3b17b3ff9519f44daada03",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/new-restore-cases-start.json",
+      "source_sha256": "38cdd22c1278407dc2c4be34621a0dfad5244c2db7ecd85b03ace3045b3f379e",
+      "redacted_sha256": "e853f05daa5f613fd060d3416c05d0214f079ae89fb7a4b75faaa5565046de20",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/new-restore-cases.log",
+      "source_sha256": "f342d911fa6c05f343682c0826f62dfe3de108eab198b1f56e335516deab2453",
+      "redacted_sha256": "87f1253f43d696676fdbb8cf069e8005adc7757afb2508086875a01f4e133e9f",
+      "redactions": 13
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/node-storage-observation.json",
+      "source_sha256": "f94d6edf55a10013d6d9a4195794bf8e92bf8b91695d7f8cd7f1bae497122a8b",
+      "redacted_sha256": "b45a569dc3dcb9bfceda9a4e7331e819bb417c9d360c722eaebf2a0b08f5f9b7",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/node-storage-start.json",
+      "source_sha256": "a8711501be0879389b24bf4caca43d2e47a13ac70999c98e60d783eaa525f050",
+      "redacted_sha256": "7f000fd6c9cd147ad4504fc517e8da904b7724816a1ea5bd7f1c9cc7780c6511",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/node-storage.log",
+      "source_sha256": "bc8c65406f3b448735d597bcb431bf146bcf4c9eab717465d8ab8602656bfd6b",
+      "redacted_sha256": "9a4620112b3b53a8eb219f445a9c9be659882d4b453485f37969e2fb8f0829ae",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/observation.json",
+      "source_sha256": "71a902edb3c7ca12887ed2d7b320066dcfc59db1c2de0969d6ecc558a89b579f",
+      "redacted_sha256": "aa63afd57dc7889f594a785ba06ec51ed5dc19f6fa78f8169e7a8cb0559a2c1d",
+      "redactions": 8
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/old-copy-entry-observation.json",
+      "source_sha256": "4fb45d8aab42cf252bbfe8b50d8a60ef69e06925a43083b40b0934b90eccba37",
+      "redacted_sha256": "c15f7a60b3b243d53f8fa6b497eacf68cb1f0439005c145b03e3fc6b08c943f2",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/old-copy-entry-start.json",
+      "source_sha256": "f18758a1a76f5e4a3ff88c25e7990f97b42f5f0d537af377d294e8c44df46248",
+      "redacted_sha256": "c0f7f9177ab91e98b9159f271dc29115f9a72cc42842d40cc10ef46921a1c5ce",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/old-copy-entry.log",
+      "source_sha256": "a733f8ed72a7ca1a6fb00e38bf7b36e99c6cec1cc5424c87715a7b292afc299f",
+      "redacted_sha256": "660b13cfdcc506245639ec1e7aa09ec3b00fa2d08b5f3dc02da211a8410bb89f",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/preflight-start.json",
+      "source_sha256": "51b26f9ae4be5798b4e552aea9615ebcc419e2f223bf8da9ae7382ad6ec71ccf",
+      "redacted_sha256": "9e98be9b7a8892c83bcff627741e11c1797a4980edc3bfdc160abf7ec41369a8",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/repository-and-links-start.json",
+      "source_sha256": "f62ac63ad3ac4eb54e6c886f06558c65546bc6f5cb2b8c168db59b62be4ce306",
+      "redacted_sha256": "54c4b1a8c2a1d53febaf225113f2782b62a17cfe906136bc29a2979355897d07",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/source-integrity-negatives-start.json",
+      "source_sha256": "79f39a169f606e8ab0f2d68c50f915b7a8c13c7e6d3650ec9c3c83a066d5eb81",
+      "redacted_sha256": "bbbb8f6f62e294db95bc2333ddea6ffdc38aa2969fa6806462988db9d4d538d0",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/source-integrity-negatives.log",
+      "source_sha256": "7bbbfd016db282ce69072157c956bf49d25637395dd73c1ad43225508f3bec0e",
+      "redacted_sha256": "452764a4f190b2e990b0452e2a154905b67cff25bf290b37ed874c0e8251a573",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/start.json",
+      "source_sha256": "71786bf6e88114487ec7abfd5294b27680cd190d7d96ef2d1230f7c9eda8003d",
+      "redacted_sha256": "4d75af5ffd9cd069cb406ef01c38b732027ef1d1b8ce1c9035a206f8d1546dd1",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/strict-clippy-observation.json",
+      "source_sha256": "e3c394ac2965e4be97f3178b6f15d23ac84787f866f0deb3759eb913ef85f583",
+      "redacted_sha256": "b7674f058ffe28a0a6e4a46660cc6ec149093405688cf8991b5a337dd5893aa6",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/strict-clippy-start.json",
+      "source_sha256": "c8f5e5e9bc25dfa21b0f6627cf98f854709a356f1bfdff83a5e33861225655bf",
+      "redacted_sha256": "0bc9b3381fc71ee1b5817d5f5d6e720d8ee160704ec96736e10b35cc7c2fb6e2",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/qualification/strict-clippy.log",
+      "source_sha256": "8af275d14bae23b846c8bc95be2931cab89d00ac80b42193ac0891bb9e3217b0",
+      "redacted_sha256": "7044caf9e5fac42eb3a0df6789a2e59e967d28da61994a9cae4538dfc7adaf47",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/real-model/admission.json",
+      "source_sha256": "ec838d52ab5fe191a6231070018adaa23f63daa22b3b70478dddb05b178a225e",
+      "redacted_sha256": "ae001ac2fac4a22c8f71260e78d67fc65a49f896b7af99ae700910677089c5d1",
+      "redactions": 30
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/real-model/execution-result.json",
+      "source_sha256": "56f924449e4ff2bd8c01521cec8669f16730aa18041a5112b939d13bd3928af6",
+      "redacted_sha256": "b8587cf8637af2daf3f1621dcbe87f2a5763552a8ce0b0a1d8635cb9868ae30a",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/real-model/execution-start.json",
+      "source_sha256": "6ad25bd9b5f0aae3e404d4af0498cacef128f7bf94465182d523af0f6806e21e",
+      "redacted_sha256": "3ee1afe4e899c9c35923c069ac00fccc84adb22a4d7c37c0cf8190ade490de81",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/real-model/native-result.json",
+      "source_sha256": "195954d3f7b158443a719f2e79ced11c918afbd6a334e7e3513032fa49be92a3",
+      "redacted_sha256": "b0e4eef51ccef2839cd14790abdf2252c73ec04dfc41fc609684274f3071fe53",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/real-model/native.stdout",
+      "source_sha256": "85474e28e5c5b0d54be1b77d66454879e9a5cc9107f56bb89942eae8565c4c7e",
+      "redacted_sha256": "7a821ef6bf8a756f25c0288902b909a93197000a0828b50f3957c211e1c35a60",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-paged-model-release-34e09-20261110/real-model/original-paged-source-inputs.json",
+      "source_sha256": "f1a5f11fafda16ff865b1cc71fab4d64aa652e2ca7addb5a2a3ab9ce03deead6",
+      "redacted_sha256": "27a143b89861334d0fa4678bef3a3baeae6b11c26014bb40450e7906480cdfe3",
+      "redactions": 32
+    },
+    {
+      "path": "evidence/cell-six-capabilities-20261108/mac-clone-observation.json",
+      "source_sha256": "5fb348ede71888610bf312bbe5c7fd0c45d08e79f87519fbb5e72d9f158292be",
+      "redacted_sha256": "8a7adedd5c51f8de33cffa339af14527cdc61e0927ff20805e030128786bd005",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/ci-readback19.members.json",
+      "source_sha256": "27a65c70df362f08d35b43034c3ba5527702f1308785327778277c8a9877f641",
+      "redacted_sha256": "6811d0e88fa51fd5ac342440774cf963f9cac6285fe41d520ca789265e7dd1bc",
+      "redactions": 97
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/ci-source-maintenance19.members.json",
+      "source_sha256": "1bc47972c915cb075e3d42245594cba6f0d060caffc2944b3844861b43e8270e",
+      "redacted_sha256": "d3d5a59674e5af8c636cdf96a15fe037c5ae2140f7be5e5024ebe7e6303603c2",
+      "redactions": 64
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation-original-files.json",
+      "source_sha256": "c205dbbe275dc565cbbf9ebb66b4309a2cad2606fe22259e8ca3d6d7264945fc",
+      "redacted_sha256": "4f2294df1327ef7f58233a3d945af007b25d2b19e26ce3a151d127324bdd2244",
+      "redactions": 117
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/commit66-independent-audit.json",
+      "source_sha256": "70b575cc9b1839d6800a6fc1d624cea684932f1519a5cac086d8e557d8b7250a",
+      "redacted_sha256": "67295d375d40fbf0ae2bd07f2bbd05a712973287459a45b550a1ce31cc99aae6",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/differential02-original-summary.json",
+      "source_sha256": "e2b4c2a0c20909c35e41a023c623508bbbeb26b416d274ec97d4eb0825768bdd",
+      "redacted_sha256": "b953d49570bfaf0b080e6523ab120d52e98e1aa6317777a5a579d0b0afccd86b",
+      "redactions": 133
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/differential66-stdin-readback.json",
+      "source_sha256": "b4eb001a815ec417fa8f9a194fd0f0ce9d8cfb3426d1a892dbeb9c4a868d34ad",
+      "redacted_sha256": "966d2b8e59f533ec9ffc150dc85a64e352bf35839eaa17fe3c67cb08b5a58b0a",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/differential66-summary.json",
+      "source_sha256": "bfa1a6dde204e322e2c218843b610e817573e134eb365f4e5c910b74504bfc72",
+      "redacted_sha256": "ebc97cc335c52e3305e32e7af194e6aae86aedd00a8611e7e7e010aa0f1f743b",
+      "redactions": 133
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/exact097-original-summary.json",
+      "source_sha256": "a8e418e7d4e83063270a2c5eb64bff3964383bf243d0e9890b1cdc2767dc3552",
+      "redacted_sha256": "26dc8da574e589eadfb2319b99c190fd7cdd0ba9c174c76a205866b9db8dbaae",
+      "redactions": 270
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/exact66-summary.json",
+      "source_sha256": "e79b0e0677f6abba662a2ea4932092f1c8f3f9c6ef73cf51da596e9a3bbe5b37",
+      "redacted_sha256": "d5048627504f1c03d9c8df7e1faeb40ca2db6a2f6341fb94cdb39db684378ca3",
+      "redactions": 270
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/loader17-controls.json",
+      "source_sha256": "cc1c24ff98e9f066d6f1aa0cc4a49d742cacde3b3fc4f794d2c9e09c5c19ce81",
+      "redacted_sha256": "1ec598d806baed89773788d56d9ce59baaf38895f231c6eb2e44a02a12c59772",
+      "redactions": 38
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/model-attempt01-observation.json",
+      "source_sha256": "e62799ba720cb13a68fcf1e150b0927c2810a8412fb6a2616dfa0af9af29789a",
+      "redacted_sha256": "360718a01aece5e8e8ab8385e170568ff4142ead8312a6997ee520887df1208f",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/model-attempt01-worker-process.log",
+      "source_sha256": "9a040d40107a5e905f9e9492105deb82f68a77f710b2e69d4419b1d6feb63228",
+      "redacted_sha256": "8d0f25e5338981bbef3b9418d7bb296f1f7c7019661fccace3e6dab78f1d5e63",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/model-attempt02-observation.json",
+      "source_sha256": "8f8f8d2e8368ed895272d4a30c9e6f4dc0c58866e3c5b299aca03cf310f0a3bf",
+      "redacted_sha256": "e82392c6a43655452a8210fbf60453d5925773941991e200f95b898b24905de8",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/model-attempt02-worker-process.log",
+      "source_sha256": "7c012d029ff344b201f22378d4a015c834257bcd6e007531c0e8d6236e8a517f",
+      "redacted_sha256": "64048b44f2d147bc5862180e0471f4d61ec2e6413da572c2c874bd35698b51fa",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/model-attempt03-observation.json",
+      "source_sha256": "d31725b6bd959abea325c11fd2cecac3f43c4467de1ece4a8201debb945a44f2",
+      "redacted_sha256": "876b267def52d26f78c3c35d191ae3c12fa74b22daa6d9757334edb09af55435",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/prep07-compile.stderr",
+      "source_sha256": "ee21e97cda7c167641bbddd965c5459cf13d8350d5fe10ac2a075c2be6713027",
+      "redacted_sha256": "d528c453ec3244fd212d2693b1be6703ce7e9be567dd83253d28b0fdd76543ad",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/prep08-compile.stderr",
+      "source_sha256": "6a91d3cc69fb92234c0b4e380a72a8700e174c0709d1105f59d19ff17d39752e",
+      "redacted_sha256": "c9b5bbbbd9dd83668e097c9dc83ae47e2dee436520408448b711821896f7e19a",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/prep12-clippy.stderr",
+      "source_sha256": "5bc0466bc32739e638c64f00e650264c6d7e5294433c9f195e7c72bbaf94545f",
+      "redacted_sha256": "83eab32b5149eb7913c4d12130ba12336fa9add6d33bcb693fb10281fbc647cf",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/prep13-clippy-source-identity.json",
+      "source_sha256": "5e27caf1a0ece440a471ba00e5a4b58ffcb57e54deaff0f5f98afd65b4eb4a61",
+      "redacted_sha256": "ceabd0219baf15b9dfa149ca1273271ea09dcb037f2cdce72bd9e0d70e2c661b",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/prep13-clippy-summary.json",
+      "source_sha256": "66f08871d62d9b50d144c1ad196c1f232b6b89338374d9ddf800ef79080f11c4",
+      "redacted_sha256": "a03c8e8275fc4f27de86ed49c8f66f9242713889bd0d74996ce6742e2284880b",
+      "redactions": 56
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/prep13-clippy.stderr",
+      "source_sha256": "ca4743a1ec6e5b5ea968223ce88ce6e7e5ada7062d4da7b04e290cbaab814a55",
+      "redacted_sha256": "cb9cc292992c23b4f05bec94686710921e5bb26a1cfd6db3f707886c17bf8dd3",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparation/verification66-independent-archive-readback.json",
+      "source_sha256": "d0696e9133245223a80505513d982e70b0ea5985fc240bea7f6abf953e241c1a",
+      "redacted_sha256": "0d5a628c0e710777407fcba24b97a2aeac67a5627a88401298bd4b686c61bafc",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparations02.members.json",
+      "source_sha256": "199e0013ceb023da957883847b99094a5bc76ba49f7feb054b6b9dd7c47113d3",
+      "redacted_sha256": "bf51e6ea11479b1a406ecc0f08c8d2331d4c4b807ccdb0abd18f1355e395f16a",
+      "redactions": 71
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparations03.members.json",
+      "source_sha256": "349439c6ef7c230d03a8444f207ef17341d86e3bd9247e0388785d9170c05ec0",
+      "redacted_sha256": "45755237ecf64cc31b661caf1c2285a7de862161c30429dc79f653eb501757c4",
+      "redactions": 60
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparations04.members.json",
+      "source_sha256": "4143037c457f08f0d6f8cba0db3817df67931200bc63c8a7dc64cb9d7e98daf8",
+      "redacted_sha256": "e86eaddd777c725051171241f30be83b477bd24c9bdb83690b33602c02e44691",
+      "redactions": 175
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparations05.members.json",
+      "source_sha256": "ec104eb94d04cf05a9f25df7860d2bfb5181baae44584cd02c04a19473a62fa5",
+      "redacted_sha256": "0ad7990738f6745f82bfb2c20e42e5cea930cf247886e94f24b6f5154a13b8bc",
+      "redactions": 79
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/preparations06.members.json",
+      "source_sha256": "d559a591a131278ac3296a81a0fe0ee7703d17cc573677f7177f024d7980e71b",
+      "redacted_sha256": "555769c708f883a48246b1f4ee3c193105fd428da9cd0a86ec99624991eec9c0",
+      "redactions": 114
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/storage-convergence-exact-gates-config-template.json",
+      "source_sha256": "2890269d8268f6fa548414520b89a71370b42c0f091b7518ad3a6105950f78af",
+      "redacted_sha256": "1308af6455b1336f461e52b0c7365e4e63f8f1ee85ce4f36cf601c1e6249f526",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/storage-convergence-process-death-observation.json",
+      "source_sha256": "2cb662ae41ac64242233b0595eab2886f564b1ef53f445ea0ed82c8618530102",
+      "redacted_sha256": "13de301d1782d01a49921328f4aa0ca74a50d91cdd20b153f4b6968e7d5d6898",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/tools/storage-convergence-process-death-prefixed-observation.json",
+      "source_sha256": "8a82150e6dca5cd2c8635cd62a9f45f15c56542b774d74932d2ec7eef11892c7",
+      "redacted_sha256": "690ecc0d6026382ae67c1c00c6fad44abaf5a2b0543988eb397e2c6c2e10d9c7",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/verification097.members.json",
+      "source_sha256": "fdad7f3d97e66f3a4256fca72658f09f24c2f6f108535f64f65ad1ce0b581308",
+      "redacted_sha256": "a5c576f773ad63da4c2090669bb7d7f625c98f34e39fa766135108877215c835",
+      "redactions": 111
+    },
+    {
+      "path": "evidence/cell-storage-convergence-f2568-20261109/verification66.members.json",
+      "source_sha256": "2d87b86269bd38b9b0bacd63b4f979111a9fc49ed2c512fd95e11155d09c0104",
+      "redacted_sha256": "5f8301a9a305fd0fa6e2eeb205924a9bba717c75e05bd6eb24d83d5bc11b911d",
+      "redactions": 111
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/cell_sealed_research_next_use_v2-tests.stderr",
+      "source_sha256": "b064777922d381b55dfd30754bde7de9b554e65913ba42a69e65a53a504e5a3e",
+      "redacted_sha256": "5125c7e2c70e74dd9f0fa250a43361e6b9e48894ce4af5bf0c3a1db2f45f68fd",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/cell_sealed_research_paged_next_use_v1-tests.stderr",
+      "source_sha256": "f9b5f542d84f8bdb55c054ec5eee5457ab169ca555b7b70913a866fd299267bb",
+      "redacted_sha256": "fdf5e944176b56045a48cec4f05010032f6328e23263e1a6a230d19de9ae75e4",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/clippy-default-trnm-data-availability.stderr",
+      "source_sha256": "12259354307ccb740cf80545781d204c81beda499a7e60fd3ee677c66c54af87",
+      "redacted_sha256": "88032e674504aa7908fcffcc6eaa3df6f72cb5e66077ebceddc1980d1cbf3914",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/clippy-default-trnm-pon-node.stderr",
+      "source_sha256": "f2700de168476d52566d9612231f8b4404948e5ae3f0351cf2f73029c8969357",
+      "redacted_sha256": "8a90d28c006775a8ee536738614a79df73f985bab2508041e882aa52960a7e65",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/da-complete.stderr",
+      "source_sha256": "c0d357c40c50367f4d64d6e808303ebc6300f3fc78347efa972b6eb39f23d0bf",
+      "redacted_sha256": "3319fb4a9cb928bb742f6bd5f4bfaf05130fc459d0cfcc5f03019ba304f6a723",
+      "redactions": 13
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/da-required-01.stderr",
+      "source_sha256": "ed8951681e6096108e6edee41f3b66d401f326164274beb6fd04e466a9f0e9b6",
+      "redacted_sha256": "470606e1dc7368515231f7be31efa49ca76f346e62e89cd742e4df265804c111",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/da-required-02.stderr",
+      "source_sha256": "ed8951681e6096108e6edee41f3b66d401f326164274beb6fd04e466a9f0e9b6",
+      "redacted_sha256": "470606e1dc7368515231f7be31efa49ca76f346e62e89cd742e4df265804c111",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/da-required-03.stderr",
+      "source_sha256": "ed8951681e6096108e6edee41f3b66d401f326164274beb6fd04e466a9f0e9b6",
+      "redacted_sha256": "470606e1dc7368515231f7be31efa49ca76f346e62e89cd742e4df265804c111",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/da-required-04.stderr",
+      "source_sha256": "ed8951681e6096108e6edee41f3b66d401f326164274beb6fd04e466a9f0e9b6",
+      "redacted_sha256": "470606e1dc7368515231f7be31efa49ca76f346e62e89cd742e4df265804c111",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/da-required-05.stderr",
+      "source_sha256": "fd07f0366df915734ccf08c0f8e7af1e832a5bfa9a2be70e1ef871fff9ee8ef4",
+      "redacted_sha256": "b95b1cd2392bd0f4cd9bdafa1cfea3ea6fd75343fd20a7225ed3b54ae4101650",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/locked-all-feature-graph.stdout",
+      "source_sha256": "5def5df5f5ab15f765ba026323f9acdcedfe636b29639d37c220dfd7a601e656",
+      "redacted_sha256": "0df69d17761e6847c1d1698a39457bf306fa256936f894691d12a2bc42648a52",
+      "redactions": 1441
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/locked-graph.stdout",
+      "source_sha256": "e3099fda69a738bdf2c6c303f4c8756e6d5d9dd056c65fbb078fe817083ee139",
+      "redacted_sha256": "8f740843608a50e2104d71adeeb0d6323373de4156fcd86e55ae69fc60ea1183",
+      "redactions": 1428
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/node-required-01.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/node-required-02.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/node-required-03.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/node-required-04.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/node-required-05.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/node-required-06.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/node-required-07.stderr",
+      "source_sha256": "f9544e65566406cd83df3f730cc5522eaa808c0c9b0161da25cbd5ee40683edb",
+      "redacted_sha256": "ee95a88fcfd9b3cda41ecac42b5c0fa127ef6139aaf18c12a24f2961aa15d081",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/node-required-08.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/node-required-09.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/node-required-10.stderr",
+      "source_sha256": "f9544e65566406cd83df3f730cc5522eaa808c0c9b0161da25cbd5ee40683edb",
+      "redacted_sha256": "ee95a88fcfd9b3cda41ecac42b5c0fa127ef6139aaf18c12a24f2961aa15d081",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/node-required-11.stderr",
+      "source_sha256": "f9544e65566406cd83df3f730cc5522eaa808c0c9b0161da25cbd5ee40683edb",
+      "redacted_sha256": "ee95a88fcfd9b3cda41ecac42b5c0fa127ef6139aaf18c12a24f2961aa15d081",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/node-required-12.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/node-required-13.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/node-storage-default.stderr",
+      "source_sha256": "b0c80a853b944afa22820e4df1f4256f73fc3128997c8adb50c9a4fef2c239e5",
+      "redacted_sha256": "73942008f33f58ab07e152bd719c65f7c16b40903e1153876e567864d986a845",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/node-storage.stderr",
+      "source_sha256": "badb2fad80050c20b20026cb15ffa283199d526d2d0de9eae601f402fe33f23c",
+      "redacted_sha256": "41fb75773656964317c8f21f435f396e21fd87a38d2d2cb607ea1973c3d4b2f5",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/strict-clippy.stderr",
+      "source_sha256": "aad7357d96db37a5cfaaed74d2a1fbafdb20997e45c3dfbd4e6184da8acdc20f",
+      "redacted_sha256": "d2b7d7d3c15d51c8ee9fbf0d23982266004e9e597932df604270f8e25cfd276f",
+      "redactions": 14
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/summary.json",
+      "source_sha256": "98e514c9f632d9919bf8f2615018ebc73a688fea393b848116a65d0adcabc75c",
+      "redacted_sha256": "9c14ead06d33f2754e4371d9b80929ae60295c5ca214ed5dd420c4d6bd84d27a",
+      "redactions": 128
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/candidate/test_ci_source_integrity.stdout",
+      "source_sha256": "c70c728aad380f4be7765e63440be11536ae410f407f187a64e9612870df63cb",
+      "redacted_sha256": "1fd44a50797f09cdae90481c1488d6a6024071d0ceab21f29801b2eee68b8273",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/controller/candidate-pty.log",
+      "source_sha256": "eb0e5558bdee1c8a5bb0a8d92681d4efc7bf6b061ff8b127457ab1a7358c3e0e",
+      "redacted_sha256": "2e788ab2842aa398416b1fb8fcf9bbc99cde2fd9faaae2e5211499d56208aa0e",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/controller/packaging-first-attempt.log",
+      "source_sha256": "92fbfca3ff4459737a12892912c4694ea954f5a2c9953ebd85abd1781696a830",
+      "redacted_sha256": "80c498f85b23821a2f237a13e4b3948279724c2c1b2be23d7dd83130c6b79ec2",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/controller/phase-pty.log",
+      "source_sha256": "2254e9ace64fe1e954109a51af536237f025d3c4217d25d1b89bb30981016081",
+      "redacted_sha256": "e7b8e85d339abf63da0ed631f618f4a4d5137c4992c14451d53375a02b8ee219",
+      "redactions": 17
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/controller/source-root-probe.log",
+      "source_sha256": "723ee4ff38ff78a0b811c489b4d7c1c9fa3bbd8f9ef8c8449e4d77a860beb3be",
+      "redacted_sha256": "e9f9952fbb0f3680b6538a478990abb5c0d4a22ab3f7edf905b80cde1c8ffe91",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/manifest.json",
+      "source_sha256": "2512a6d43341d7a95e0ab8cbb1a288e7e53090dffd913889267ca7b7e9f6e51e",
+      "redacted_sha256": "0a0d7c354b09906849ebccc21218e34c752b3a1c0efc58dae8dc43b3c3814d09",
+      "redactions": 206
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/admission.json",
+      "source_sha256": "068f40bba0edbfe79aa880ba4e35f1c44502520fbec89a3c6b83a5110920d4ca",
+      "redacted_sha256": "498321dd23bab667b1b5d07a44809c74189ca6e0a3ccfb27784aa97c5934c374",
+      "redactions": 43
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/candidate-gates.json",
+      "source_sha256": "98e514c9f632d9919bf8f2615018ebc73a688fea393b848116a65d0adcabc75c",
+      "redacted_sha256": "9c14ead06d33f2754e4371d9b80929ae60295c5ca214ed5dd420c4d6bd84d27a",
+      "redactions": 128
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/execution-start.json",
+      "source_sha256": "aa8481939a152510f27d819453ea041f64cae03d707efd1a22fef5abdc2b74aa",
+      "redacted_sha256": "7738bae0c08c56cd500923b4eefd036f5d37986bb9658bbce4c7be730df15ad2",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/fresh-input.json",
+      "source_sha256": "cfeb462afd142ba0c2dd29f722216161346810038e19c0ac1815b12f4828d107",
+      "redacted_sha256": "73353bf979057fd8f19b16046d77574fe3d318d1361675e1046e0bac4f617af6",
+      "redactions": 32
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/native.stdout",
+      "source_sha256": "06e226c0e24d3d92a3cd9bfde03752c2fd13f5afcb491ce24bbafc52ce28e1f9",
+      "redacted_sha256": "1cd05fa35a1e73869f3009a6924aca668e5141624ef38b34c9e94af132bce537",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/observer-gates.json",
+      "source_sha256": "5f3f100dda83ba4689006367831f35916356eff6024cc002f234ae07388b7e40",
+      "redacted_sha256": "e481a6a8b4db51b86c7b08202c2dcdf963abdab259df2338e0304c4bb7f4dc0d",
+      "redactions": 21
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/operation-metadata/independent-execution-inputs.json",
+      "source_sha256": "d2ca855124411da012008f7edb85dad16512c34c449da82eb3b4f7710a588ea1",
+      "redacted_sha256": "51486c3de30adf92fb16ca1ca8d9d1a863c3963753a5729a3dc229e91411a43e",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/operation-metadata/native-result.json",
+      "source_sha256": "f838b26ff6074852f6ddd72e516fb4d03706560d93799ef32ad9600e50b4706a",
+      "redacted_sha256": "443236d287a7bbc0eb7394b2315184cb5d92967eef67a574b9430173f55b752b",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/operation-metadata/original-paged-source-inputs.json",
+      "source_sha256": "cfeb462afd142ba0c2dd29f722216161346810038e19c0ac1815b12f4828d107",
+      "redacted_sha256": "73353bf979057fd8f19b16046d77574fe3d318d1361675e1046e0bac4f617af6",
+      "redactions": 32
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/original-input.json",
+      "source_sha256": "f1a5f11fafda16ff865b1cc71fab4d64aa652e2ca7addb5a2a3ab9ce03deead6",
+      "redacted_sha256": "27a143b89861334d0fa4678bef3a3baeae6b11c26014bb40450e7906480cdfe3",
+      "redactions": 32
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/preflight-result.json",
+      "source_sha256": "5b45af85918547c17eaa6950ba3a47af38bc5314670f4ef905f3d83b0a76c5f3",
+      "redacted_sha256": "8f263d257c3ee8ab121ad4d450191af0bca4e8498eb69558789d00da60ec4a07",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/preflight-start.json",
+      "source_sha256": "685f678d4090002cb333ec807b37bd99ce09d2c28a98c2d2d1f6d499e30020d9",
+      "redacted_sha256": "3f9292694a036f320fa47bbd18e35d20e2684b103732ca0f358a50ff6372a45b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/source-after-result.json",
+      "source_sha256": "db8d10b6905d55298b1fa14aaef8c7962f2cf4cf15226f8be90fb098cc6f0c87",
+      "redacted_sha256": "bc75faada474ce6809118edcbbcfdd2c5424d42890ccff0e3b2694be8bce97f9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/source-after-start.json",
+      "source_sha256": "f9cec17ab3547be1a3de099d76805f66a1799c553630bf96fb0778aed9ef054e",
+      "redacted_sha256": "714ad4d6963bfeff3e38da4510afaac58c24cf39ddfc8809cf4d7b13df83050f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/source-before-result.json",
+      "source_sha256": "465a2b6ccfb5a828a48acd4b61799f40214f000a8914d000bd0a9af942326288",
+      "redacted_sha256": "14dea7f5fdb4a3cb75e382bc7a17a13c201fc9eeaa0d5d8a29e4fe08a659f33d",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/source-before-start.json",
+      "source_sha256": "d5d0e49430cac38e0af344fd0466b39b46d38aa6a7c00fdc35fbae28c5fa1557",
+      "redacted_sha256": "d6ffb9534beaeb63b86f9d3c8bd138b4087d61a2ddce7a88c20c214fd928016c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/model/summary.json",
+      "source_sha256": "f94d2090cd084d69863113c77f1011796574ffc0c8936ca783e324c20385bd3b",
+      "redacted_sha256": "c4da0f2fc681830017d7f640986c7fa3d32d90014249a982ba4efb686a677b34",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/observers/residency-observation.stderr",
+      "source_sha256": "8651b8f8ef399fafb4c72dbf176a353abff9b673d58dd262510d32eb50076b2a",
+      "redacted_sha256": "cb4879fceae27086f25d0d64ad15de090ae45d338bcbd7a18d9af5eafb5db620",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/observers/summary.json",
+      "source_sha256": "5f3f100dda83ba4689006367831f35916356eff6024cc002f234ae07388b7e40",
+      "redacted_sha256": "e481a6a8b4db51b86c7b08202c2dcdf963abdab259df2338e0304c4bb7f4dc0d",
+      "redactions": 21
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/originals/fresh-input.json",
+      "source_sha256": "cfeb462afd142ba0c2dd29f722216161346810038e19c0ac1815b12f4828d107",
+      "redacted_sha256": "73353bf979057fd8f19b16046d77574fe3d318d1361675e1046e0bac4f617af6",
+      "redactions": 32
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/originals/original-input.json",
+      "source_sha256": "f1a5f11fafda16ff865b1cc71fab4d64aa652e2ca7addb5a2a3ab9ce03deead6",
+      "redacted_sha256": "27a143b89861334d0fa4678bef3a3baeae6b11c26014bb40450e7906480cdfe3",
+      "redactions": 32
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/phase-supervisor/events.jsonl",
+      "source_sha256": "acdb900925346400f93bd02fc556b9c481a5daed790410288fe88c4e0a5de2ac",
+      "redacted_sha256": "5c42b6d3e43c0728bd0a95ca6d9edc28a9a32aa81d570eb7ab48052ac18ce1e6",
+      "redactions": 15
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/current/phase-supervisor/summary.json",
+      "source_sha256": "7c229407fef8837d576d750066ead890309d43f0e8138858230c68debbd91d98",
+      "redacted_sha256": "5867ea01b5843bab6c3c7bde49854fb3e6afbad5b03088859a6c09da5e4ad987",
+      "redactions": 17
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/desktop-publication/expanded/MANIFEST.json",
+      "source_sha256": "912d69198f6ca15c0ecbcda05748f2ff72aab741f53d3825a05d5773e175d28c",
+      "redacted_sha256": "ae77680470d92e5756ba94940d8d25a7a1453b55fd85b5d1a30029896e875fae",
+      "redactions": 117
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/desktop-publication/expanded/pty/desktop-c3-draft-publication.log",
+      "source_sha256": "ec69b67d821b0390c8418796343fdbae13b9983b9ca0752f501331eb9dcb8e46",
+      "redacted_sha256": "3db45b9f6cff73d6be23f6a08556c405255f24c22dc725c97a1de8478cd107bc",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/desktop-publication/expanded/pty/desktop-c3-full-source-audit.log",
+      "source_sha256": "21cec3038b03f243b3056b9b70dd019d8a26eb89ed1467945ee5a47e3fffe63d",
+      "redacted_sha256": "4525d7e947fc30528e2e66cfede04901a2fe6361349a422dd9cbdbd5ed699840",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/desktop-publication/expanded/pty/desktop-c3-import.log",
+      "source_sha256": "cb70c4cc1732d4c2dd11a4d733ee10d4e84bc4b3a817280383f9b30f968957a0",
+      "redacted_sha256": "6b23f07e40e33a963248f4c5238e096c9e57ac8058b07f1cda75717881d3a15f",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/desktop-publication/expanded/pty/desktop-publication-setup.log",
+      "source_sha256": "2e97fde89d4382b6741190da6adde9e8fae10bff7be3f6dceb3c9644886887cd",
+      "redacted_sha256": "ed80e50e2be3f752b385b6d733df0962894f1544718a6f0aa6973f2f72382e4b",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/desktop-publication/expanded/pty/desktop-readonly-preparation.log",
+      "source_sha256": "9ee0540d79d31843f6b2a4f23417109734deb80f5654134ee24ced57cce0dfc4",
+      "redacted_sha256": "514ac412a71e287039c9051f079122b289248d6bf6c7650c6e52941a038b21e6",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/desktop-publication/expanded/pty/desktop-setup-receipt-validation.log",
+      "source_sha256": "cb54157a1e7d045b2a18c3e74d767f45a757220c987269c9dfacaa671c7a24e5",
+      "redacted_sha256": "327d7d839bea382ea82785bbbbb390e9d6ec47b796694f3982b96e30a22cabff",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/desktop-publication/expanded/setup/c3-full-source-audit/summary.json",
+      "source_sha256": "58a0ad6211ec1c870579ad37415369cc3755f7ccf2b106a51d46ef23daf2d995",
+      "redacted_sha256": "975fc9a78e7492035db2ebb1a32b043d8528cdb2c537071a4609334b32ab98c6",
+      "redactions": 16
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/desktop-publication/expanded/setup/interim-c3-import/bundle-fetch.stderr",
+      "source_sha256": "1000c5861e04cc2dee3b283eab8b745b8c60a28c4bbd46482539c02ae511ee6b",
+      "redacted_sha256": "c8a1c12a0734a64dd127455640bd66e8cf0c2cc7667a7c48d583a097b627833a",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/desktop-publication/expanded/setup/interim-c3-import/bundle-verify.stderr",
+      "source_sha256": "229cab7d70400751e9904ed11ed24f58279282087dd4c7058c4088ac023aa559",
+      "redacted_sha256": "76e1aa79dd2d53b1493a567f5cbcf60dcd731f71f3fe6f0f8d9361d78462a82d",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/desktop-publication/expanded/setup/interim-c3-import/summary.json",
+      "source_sha256": "c80a93155523abfd5ee443a2fdf1c57f2023e0bb0b2b8b8167f6da5f1707e54b",
+      "redacted_sha256": "9d5d19f00a3151433711c76dcefaeef6155e7b026369e1aa22f74a8808672845",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/desktop-publication/expanded/setup/interim-c3-publication/summary.json",
+      "source_sha256": "b5a8863d5a176e3f54ba82f7e49b81041ab3ad8666142f37b23412d0356b0cea",
+      "redacted_sha256": "d93d949fba17e0100e70c36c9552cf5f343ea4f5d0cd0c06c1e602ceaf30c353",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/desktop-publication/expanded/setup/isolated-clone.stderr",
+      "source_sha256": "e6eb7c2a23b3ea6d30c0c61b2d7cbaeaf7434560b13ffafcdcacf2796d6a75a7",
+      "redacted_sha256": "6462e85b067a6892ffcaaf5ff2faedc697bed324cbc26830d98fdabc4fc41973",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/desktop-publication/expanded/setup/original-after-config-path.stdout",
+      "source_sha256": "a529aadcb5948bdf54bbfc337416ea33ea6c255691c06464b2e533cace1c162b",
+      "redacted_sha256": "61069981ca27c9765099726b506391505be7cabd3cd8e6f2c494312e499e4e29",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/desktop-publication/expanded/setup/summary.validated.json",
+      "source_sha256": "ced7f02a1cb3a5ce4693c29cecb190630637afac69e22f9b82d2799a25835814",
+      "redacted_sha256": "95e641f060531a544ed47eea52abab1b9fcc3626b1c98cdc737a68ca4c8b4f1e",
+      "redactions": 21
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/hosted-ci/next-work-qrom/FINAL_RECEIPT.json",
+      "source_sha256": "266ba5996783ae15ce3d01e3989177223f748574d1622974114e719b9aed8026",
+      "redacted_sha256": "def237f5690f52ae37ecd8d028e8b3ba991ffb2e9720d120dd5d39b241f941b1",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/SNAPSHOT_MANIFEST.json",
+      "source_sha256": "ed94260e8d5dcc476357244ce63bb72eb696bdae87afd0dcb4297bee96a643ee",
+      "redacted_sha256": "d2ca8cad351d67f064a0c922abb64f59e89d1de9eb334536d5df5108b0204b9b",
+      "redactions": 185
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-before-full-gates/authenticated_v3_all_withholding_sources_refuse_with_original_deadline_and_counters.stderr",
+      "source_sha256": "d771281f8f9a13bea60eb092b77c93cb4870c46af6f9f0f6edeb61e7f409d76f",
+      "redacted_sha256": "5c4482578dbb21ac8e2c6063fb65e73683cee37ad720611a8476c6105d655961",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-before-full-gates/authenticated_v3_three_withholding_sources_leave_time_for_honest_fourth_cold_fetch.stderr",
+      "source_sha256": "d29b9c412e3b3c2e3b7499c014f6addd9a65a5ba49d9ae476e3aa905534e2fea",
+      "redacted_sha256": "2a110c59c41007b1a534039009ec2d0eeb11c02f56cfaaedfa9eff1332b97cb6",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-before-full-gates/authenticated_v3_time_sharing_never_refunds_exhausted_connection_budget.stderr",
+      "source_sha256": "67c1d760a2379cba954d93804edf4ced4d94c783527f11719273072010fea2c4",
+      "redacted_sha256": "beedb16b219482f6b972ff5b2f6a95706cb3f2a215a58c2142c7e8c874da1b06",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-before-full-gates/summary.json",
+      "source_sha256": "dec008511fd9cb7318887b057114c92a721e1d15656de4e08d26e047f755a5ec",
+      "redacted_sha256": "e9d099d59806e1f3787a7f8b2c7f3c8ec08dccdf27ccca24ca46c325540f520a",
+      "redactions": 23
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-before-gates/source-before.stderr",
+      "source_sha256": "66dc4854d9d5e969594dc369942a7cd8229d56cab3dc890057eb1f9fbe642e64",
+      "redacted_sha256": "2dce82cdc0ab9bbd18bb33aa8c2d25a50f8d5a2559a42d20ad74f463328b58a5",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-before-gates/summary.json",
+      "source_sha256": "3c03a32bcf11fa052b89e171bf5504eeefb8be1b3f4f4c6fa5fab79a679928a9",
+      "redacted_sha256": "73f2f06c7911b840fc6db9e18777bcc33309a43fb97ff87ba97ecf70ce96c014",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c1-gates/source-before.stderr",
+      "source_sha256": "6a9ef0196105fed9c8423e008de0916c47d2811c7f74a3c4c494334179756e72",
+      "redacted_sha256": "17163a069ac0bb4a786d644afb792140dc5a2530b012ee6f40fff28c50e70856",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c1-gates/summary.json",
+      "source_sha256": "f7f95feb0759e2f0adf47fd57c550dff634d84bc9eee38756078c730119aeecc",
+      "redacted_sha256": "75457407058e86ec361c25be5718eb91018ed10109970c0a03809c85d04b6763",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/cell_sealed_research_next_use_v2-tests.stderr",
+      "source_sha256": "8cf1639f9c825db639a3baa0c45f07a186d5b2ded87203da6c70b09deea453c4",
+      "redacted_sha256": "b04309d2ca93ab75d7557f7057de5da4b6bdb8018a1f4d28fe59023116fadb71",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/cell_sealed_research_paged_next_use_v1-tests.stderr",
+      "source_sha256": "e13d930e65d8a4dc7733f4d01c95838c8c3108cba08f5eb66951c3a385c67f77",
+      "redacted_sha256": "25b2e2824add75f9729525d8ea5f861a7a143447332ae8bc3858aee0f192b589",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/clippy-default-trnm-data-availability.stderr",
+      "source_sha256": "22281fb871e8c89026ece0a79c33f6c03ab8b0a925619dd6b37a171c31041b93",
+      "redacted_sha256": "39a8ac12433017dd328ec1b690d7bf2427ff685b57019fbc8ef43ebd17fad24e",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/clippy-default-trnm-pon-node.stderr",
+      "source_sha256": "1e3456f7c146744dae8b77ef6a8dbf56ed084fb35a912cd7e9088f3fa041a029",
+      "redacted_sha256": "aa41ac232fad5af0932e216239724b58435ada8410b4ca300dd0bb5bffe72ab1",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/da-complete.stderr",
+      "source_sha256": "8e5efb5f9c66d02a2f2f600a065d6390c880cef972f56d4bfe500dafaa5051bb",
+      "redacted_sha256": "180dbdbe7b0be1fadd3fb2b2bd73d433101e16404b03e5b06a6394734555e44a",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/da-required-01.stderr",
+      "source_sha256": "1ed15f5ae35b0469bb853f260d8ed40db79a0d1fab093665be75770163dcb2e6",
+      "redacted_sha256": "f24f3d55de7e55ace13d6d048a4b1f64c0a79b57b09b51f9da14514ef980cfc2",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/da-required-02.stderr",
+      "source_sha256": "1ed15f5ae35b0469bb853f260d8ed40db79a0d1fab093665be75770163dcb2e6",
+      "redacted_sha256": "f24f3d55de7e55ace13d6d048a4b1f64c0a79b57b09b51f9da14514ef980cfc2",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/da-required-03.stderr",
+      "source_sha256": "1ed15f5ae35b0469bb853f260d8ed40db79a0d1fab093665be75770163dcb2e6",
+      "redacted_sha256": "f24f3d55de7e55ace13d6d048a4b1f64c0a79b57b09b51f9da14514ef980cfc2",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/da-required-04.stderr",
+      "source_sha256": "1ed15f5ae35b0469bb853f260d8ed40db79a0d1fab093665be75770163dcb2e6",
+      "redacted_sha256": "f24f3d55de7e55ace13d6d048a4b1f64c0a79b57b09b51f9da14514ef980cfc2",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/da-required-05.stderr",
+      "source_sha256": "1ed15f5ae35b0469bb853f260d8ed40db79a0d1fab093665be75770163dcb2e6",
+      "redacted_sha256": "f24f3d55de7e55ace13d6d048a4b1f64c0a79b57b09b51f9da14514ef980cfc2",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/locked-all-feature-graph.stdout",
+      "source_sha256": "5def5df5f5ab15f765ba026323f9acdcedfe636b29639d37c220dfd7a601e656",
+      "redacted_sha256": "0df69d17761e6847c1d1698a39457bf306fa256936f894691d12a2bc42648a52",
+      "redactions": 1441
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/locked-graph.stdout",
+      "source_sha256": "e3099fda69a738bdf2c6c303f4c8756e6d5d9dd056c65fbb078fe817083ee139",
+      "redacted_sha256": "8f740843608a50e2104d71adeeb0d6323373de4156fcd86e55ae69fc60ea1183",
+      "redactions": 1428
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/node-required-01.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/node-required-02.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/node-required-03.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/node-required-04.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/node-required-05.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/node-required-06.stderr",
+      "source_sha256": "f9544e65566406cd83df3f730cc5522eaa808c0c9b0161da25cbd5ee40683edb",
+      "redacted_sha256": "ee95a88fcfd9b3cda41ecac42b5c0fa127ef6139aaf18c12a24f2961aa15d081",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/node-required-07.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/node-required-08.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/node-required-09.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/node-required-10.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/node-required-11.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/node-required-12.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/node-required-13.stderr",
+      "source_sha256": "7444ab8272969aa605019a1c32d10737afd27ef8db0e06428b630242db83e378",
+      "redacted_sha256": "ffb3f821b43d4d32b9f14a68a61d19dfcf155828430a13aecd69c5edffda0d54",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/node-storage-default.stderr",
+      "source_sha256": "77f4a07275e9f303a4496de31805841d2e983c036c7f735f275e557f875ee0b0",
+      "redacted_sha256": "b1bdeddb6ad29738a2f27d2167461c1becab2aa332edd874cc6dba273e998fec",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/node-storage.stderr",
+      "source_sha256": "4aabe19853e6677bb04165fcb8761074051f980085f12c9106578b48a792a22e",
+      "redacted_sha256": "9023e579074f21dbaa2f380c36503a53a836f98eec7fb1782643618d0396dd2b",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/strict-clippy.stderr",
+      "source_sha256": "a5b06526d163a93ab31bec7b2179449b561a5d9892d6b0109a572a0fe79f00bb",
+      "redacted_sha256": "76e875242c111af7bdcc7278119ff1e93263f679e3cf38186cf6fb95447af014",
+      "redactions": 24
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/summary.json",
+      "source_sha256": "c77ec94b831757e8acd3c2f9f5b9032648536965f9575f2f729a42fc6d24fdcb",
+      "redacted_sha256": "4864e192b1895dfde1012079ff89decd0651b4e24d6d26c5720daba05d0e1b72",
+      "redactions": 128
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/prior/chain-cell-four-gates-2bfb-c2-full-gates/test_ci_source_integrity.stdout",
+      "source_sha256": "91ca28cb155beee21e61ef9dd0303fb2cbae1794730f3e2be423795e46262d1c",
+      "redacted_sha256": "2c1025726f7a11db6ddebaf04f95aee505b86f0f27729604d51b1c361cefeabb",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/publication-recovery/archive-admission.json",
+      "source_sha256": "2245d9267ba9662b34bcfbe5f69c7c4795d6c1a76da4c4945da9038e6f7862ba",
+      "redacted_sha256": "0d468b609ea21bd05280058463a67b476250748ab8f8943ccf40f27ef64f7aa4",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/publication-recovery/assembly-attempt-v1/assembly-error.txt",
+      "source_sha256": "bb3b1a7eca0d149c4dbc6029a2b4aa3273e1cd7c387357cdbba09ddc011809c3",
+      "redacted_sha256": "50e1170ba63bd7dc6cf357e0697b92a32680218b2c1e9a9cb0ddf18de6a17dfe",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/publication-recovery/assembly-attempt-v1/prior-manifest-shape.json",
+      "source_sha256": "2b255e5a715aeaf747902aabedfd16c24a5bc6d6d8798c16d396b522ff036190",
+      "redacted_sha256": "2d274ba13a1a923ff10fc349f299f5979a41e9ce251d0575d26b90fddfec56e1",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/publication-recovery/assembly-attempt-v1/summary.json",
+      "source_sha256": "d075ef9a6f1693c36cea1b8494f7263d198fa1b70ecee0c52cabd840a68feaa2",
+      "redacted_sha256": "82894cebffeaaa681f6a553f9ea8bf1eb414a30365815c91c6c82a084e8dec74",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/publication-recovery/authoring.json",
+      "source_sha256": "0cfb34f997b2a5e379d3597982c64e66ec754d8afe84eafda60d4ad02d849fbf",
+      "redacted_sha256": "766bc6302b2536b67d0e4df1aaee4d3d85269d03402f8f5cbd59c7c0726ca698",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/publication-recovery/index-attempt-v1/index-error.txt",
+      "source_sha256": "5ad74c45020b1ff1d3ca81bc5fae034801ff422c85f243adc04522c455623cd5",
+      "redacted_sha256": "d4531fa21b402a02599c009e18eaaabbc2ac001ec83fa65710169de70e0722c5",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/publication-recovery/index-attempt-v1/summary.json",
+      "source_sha256": "cf77771671548a78c9c751c211040aca14fcd57c6a17732f84b7a30a918819ea",
+      "redacted_sha256": "c7d6a8c8e9afb3e500ea2aa46f8600792726d05b8491a9ca1c22c97a0270ed30",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/publication-recovery/interrupted-local-review.json",
+      "source_sha256": "90b51137dff0073e7a4ff0b10d2246cf0f908ce35f9c2bdcd1d58f1873298b6f",
+      "redacted_sha256": "5677779cd429d1798ced92581d5a1e80bbe1dc6a057934452d00544e636ded4b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/publication-recovery/original-package-recovery.json",
+      "source_sha256": "a494d2c22944f654725cfc109f72606c6391762ed3661cdfc9df3a355798663a",
+      "redacted_sha256": "605d02be953377fe8852fbe1f2708725d9cc31eadcbce4099b9e66c5534f1975",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/publication-recovery/physical-restoration-attempt-v1/error.txt",
+      "source_sha256": "c581fccf89e80427d1cb641a99653673d576a8ae5bc7bbf124a929b6d1e5fb9f",
+      "redacted_sha256": "6839c60747d9061f5266e7e14b3acff689f3d86091bcec3d6e046fa9e2d2286f",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/publication-recovery/physical-restoration-attempt-v1/publication-summary.json",
+      "source_sha256": "52bcca9c4f0ae1de50cd6f42a35959ee59c204b0da6426d3e2e5f30d979ca69f",
+      "redacted_sha256": "e3f96ec8bee9283371d03e56162e91bf92659d5636f0bf449381891785c08c70",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/publication-recovery/physical-restoration/all-missing-links.json",
+      "source_sha256": "4e072656836dc6bf8d393b0308d21ee33354dbfeb5b0817f9c48835db0104909",
+      "redacted_sha256": "7dfef2acea885f7a8bba36a6936fea8188982d0cdf644325f5c812b2c5299a3e",
+      "redactions": 30
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/publication-recovery/physical-restoration/summary.json",
+      "source_sha256": "e141b6931b7ccd725d5b4e2864e78a0911ec12a4f2ace003f8f9ee5996486f6d",
+      "redacted_sha256": "cba6ac70b817c9bb755a90129eba18f5a7bfa5b2a4b3db459932df70dab93f9f",
+      "redactions": 10
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/publication-recovery/repository-attempt-v1/index-v2-error.txt",
+      "source_sha256": "935a44c91b558814aa483ed6ae7dd997b5f16a532d7c88ccd324e973507c53d1",
+      "redacted_sha256": "ccb79ad0d30981cbd114d0aff4a24d5b9cad1e79009f70f816674204e6beb79a",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/cell-storage-four-gates-20261111/publication-recovery/repository-attempt-v1/summary.json",
+      "source_sha256": "635749a653036256ed7ce46810a5c0f693390a3a5d3c067925a5899aba5d3567",
+      "redacted_sha256": "c2190fa07f7203d9c30a10de95f0d7d9e2439c677b22970fb7d698d25a2cf4c4",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/chain-hepta-closure-20261109-481716/native/M4/archive-summary.json",
+      "source_sha256": "39ed67af93f756a5eed11d09219e33b249f2671c1639d179d376949126172506",
+      "redacted_sha256": "52fede51b65eaca2c2b8cf21548747a2358939ae93a3bd6ccee06eeb0ec0d7a7",
+      "redactions": 19
+    },
+    {
+      "path": "evidence/chain-hepta-closure-20261109-481716/native/M4/archive-transfer-receipt.json",
+      "source_sha256": "e9915d92965d285747b2df0a96cfac0e07622a26d1a95e753831a809ccc2098c",
+      "redacted_sha256": "f16c622718c8248c61f2ee15ab7a19f7ac5dc6590497013f979ee26bd066926b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/chain-hepta-closure-20261109-481716/native/M4/controller-terminal-receipts.json",
+      "source_sha256": "291e784436345ce2883ae352b4c282d51bf6df13df2f0974faf9b0333e4a613a",
+      "redacted_sha256": "e70095171c973e61562d4cfe653fcdaac9036f57e9b7c91a109007abebc646bd",
+      "redactions": 16
+    },
+    {
+      "path": "evidence/chain-hepta-closure-20261109-481716/native/M4/local-validation.json",
+      "source_sha256": "23858efa6b18b2146215751362e84c11287c565cd0b342a71e5c8110b4c1724d",
+      "redacted_sha256": "1df4a62399144bc0bf2d0266b7ee100470824d05417eca851d6b6bd62aa978c9",
+      "redactions": 8
+    },
+    {
+      "path": "evidence/chain-hepta-closure-20261109-481716/original-history-snapshots/mac-attempts/attempts-summary.json",
+      "source_sha256": "6ae269cf126828a2d6ac1774a368f35888589d2af33f74823628f60d69d45885",
+      "redacted_sha256": "4b61d467b0514ce653102a9cdb46f16913ead41773ce3c6e68e5fc9d6f54e618",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/chain-hepta-closure-20261109-481716/original-history-snapshots/mac-attempts/metadata-preflight.json",
+      "source_sha256": "3abd9980529d35b047e3446d786be3823e260508206004bccdf7838109565f47",
+      "redacted_sha256": "4b9e2de71326978dc73c09fee8f441d826e1689b0f86a3b545426a50b2ccf299",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/chain-hepta-closure-20261109-481716/original-history-snapshots/mac-attempts/partial-final-identity.json",
+      "source_sha256": "657a2828ab449de5b57494338513e1a1e830362bc697ef90809277a700a130aa",
+      "redacted_sha256": "b07b428bb93e433a20ddaea6d881332663b47f96641e7814ddbc901749bb6a0a",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/chain-hepta-closure-20261109-481716/publication/draft-pr-create-01-plan.json",
+      "source_sha256": "03fffcb3a98477a93100c8ef697076c6ff20e29905bd223292f49911485c0710",
+      "redacted_sha256": "6fcdcf36ef64053c38b92f46beefb68e9efcf6fafe3b21281df17c8991f2bfbb",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/chain-hepta-closure-20261109-481716/publication/final-readiness/observation-01.json",
+      "source_sha256": "e3885d32e4a15b0bea87b170f4a1acb522e6fab412a63c877b6b160261c937cf",
+      "redacted_sha256": "635f2e06a34631840d8057654a9af2521270b3a14372a93e25252116418b97cc",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/chain-hepta-closure-20261109-481716/publication/final-readiness/observation-01.request.json",
+      "source_sha256": "9f3709f5e0dbaed74a69c97b8e3435a5e5a45fab6141ce9b62ce4da4b70340d2",
+      "redacted_sha256": "9b97fa0df7161a8bd2ae475d53297df5181b60389fe9755e7cdd33b129cc7828",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/chain-hepta-closure-20261109-481716/publication/final-readiness/observation-01.stdout.jsonl",
+      "source_sha256": "f3b982fae983f30fe685222e51ae6425cff1a5cfc5c375f79e2437d19720e9d5",
+      "redacted_sha256": "3e3539df06d0bbd90820670ecb853cd3774c441a7b4bc97fae956a60bb5c6774",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/chain-hepta-closure-20261109-481716/publication/publication-M4-record.json",
+      "source_sha256": "253fa67e63c21e64539ebbb2f972cb28c8b0b29c1c3f94dcc17ca65e7931edc8",
+      "redacted_sha256": "b21fe4ba860cc3dc640033209c979a4cb8bd10715a5e506d1e74a6a3e5e9e54e",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/chain-hepta-closure-20261109-481716/publication/publication-observation-M4-02-classification.json",
+      "source_sha256": "4f482a87f31173eb95985d8bd3e9734e81eac2e5836d77791ce57ac70a68d4fb",
+      "redacted_sha256": "2c441d0686f5e1c2e42621f1f9b410e5ee3f4331d3cb656f0e6b869d6220ba9a",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/chain-hepta-closure-20261109-481716/publication/publication-observation-M4-02-retention.json",
+      "source_sha256": "018bff3e9a9c2269b803549d46d4b7d8de50ceed5c38e0f07a070de8cb79ea47",
+      "redacted_sha256": "3ad41a9603e72956fa8467d88402b608161055e8cfda9610029ce17e987dfdc5",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/chain-hepta-closure-20261109-481716/publication/publication-readiness-M5-01.json",
+      "source_sha256": "4c29979a85c20783fa55acd70a98619d8a683ad3a581f4c7e1c30c1da9b9ff68",
+      "redacted_sha256": "912f52c387392a55bbd27137e94e909fe2ce8ed1db00af7813d3e1c0650b30b0",
+      "redactions": 1
+    }
+  ],
+  "held_active_exact_paths": 29
+}

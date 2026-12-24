@@ -2,13 +2,13 @@
   "status": "read-only-coordination-advice; native build and final repository tests not executed by this agent",
   "repository": "TrillionniumFoundation/Trillionnium-Chain",
   "base": "df927b6ffaecff293b9e9428e3ba516f47cd101a",
-  "checkout": "/home/qian-qi/chain-pq-profile-boundary-20261110-a418",
+  "checkout": "/redacted/host-path-00004741",
   "runtime": {
     "host": "desktop",
     "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
     "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
-    "cargo_home": "/home/qian-qi/.cargo",
-    "toolchain_bin": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin",
+    "cargo_home": "/redacted/host-path-00000872",
+    "toolchain_bin": "/redacted/host-path-00002238",
     "default_system_openssl": "/usr/bin/openssl is 3.0.13; use the separately verified native PQ provider",
     "cache_observation": {
       "registry_packages_in_workspace_lock": 156,
@@ -26,7 +26,7 @@
     }
   },
   "provider": {
-    "directory": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install",
+    "directory": "/redacted/host-path-00009911",
     "version_output": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
     "all_five_files_independently_hashed": true,
     "files": [
@@ -58,21 +58,21 @@
     ]
   },
   "recommended_environment": {
-    "CARGO_HOME": "/home/qian-qi/.cargo",
-    "CARGO_TARGET_DIR": "/home/qian-qi/chain-pq-profile-boundary-20261110-a418-target",
+    "CARGO_HOME": "/redacted/host-path-00000872",
+    "CARGO_TARGET_DIR": "/redacted/host-path-00004742",
     "CARGO_BUILD_JOBS": "2",
     "CARGO_INCREMENTAL": "0",
     "RUST_TEST_THREADS": "1",
     "CARGO_TERM_COLOR": "never",
     "CARGO_NET_OFFLINE": "true",
     "PYTHONDONTWRITEBYTECODE": "1",
-    "OPENSSL_DIR": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install",
+    "OPENSSL_DIR": "/redacted/host-path-00009911",
     "OPENSSL_STATIC": "1",
-    "TRNM_PQ_OPENSSL": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/bin/openssl",
+    "TRNM_PQ_OPENSSL": "/redacted/host-path-00009914",
     "TRNM_PQ_OPENSSL_SHA256": "41d5b79f937beed7f94d9623be504db72c5048fcd952965fc0e13305d2802a33",
     "TRNM_PQ_OPENSSL_VERSION": "3.5.9",
     "OPENSSL_CONF": "/dev/null",
-    "OPENSSL_MODULES": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/lib/ossl-modules"
+    "OPENSSL_MODULES": "/redacted/host-path-00010067"
   },
   "environment_cautions": [
     "Use the dedicated target above; do not reuse another active session target.",
@@ -81,7 +81,7 @@
     "Raw Rust tests require the verified PQ provider to exercise real native paths; system OpenSSL 3.0.13 is not the selected provider."
   ],
   "commands": {
-    "working_directory": "/home/qian-qi/chain-pq-profile-boundary-20261110-a418",
+    "working_directory": "/redacted/host-path-00004741",
     "setup_gate": [
       "bash scripts/project-preflight.sh",
       "cargo metadata --locked --offline --all-features --manifest-path trillionnium/Cargo.toml --format-version 1",
@@ -210,11 +210,11 @@
   },
   "refresh_helper": {
     "local_path": "/workspace/scratch/a4188f5c86b5/coordination/refresh_account_current_source_bindings.py",
-    "remote_path": "/home/qian-qi/refresh-account-current-source-bindings-a418.py",
+    "remote_path": "/redacted/host-path-00010590",
     "bytes": 27024,
     "sha256": "5c9f29ca73b982ae7226f5c73e212bfbba0fcfbcd4ec5971d265cde55ef45d24",
     "validation": "Python syntax and 6 pure in-memory helper checks PASS; actual repository dry run still required after source X is frozen.",
-    "dry_run": "python3 -B /home/qian-qi/refresh-account-current-source-bindings-a418.py --repo /home/qian-qi/chain-pq-profile-boundary-20261110-a418 --reviewed-source-commit X",
+    "dry_run": "python3 -B /redacted/host-path-00010590 --repo /redacted/host-path-00004741 --reviewed-source-commit X",
     "apply": "Same command with --write, only after inspecting the dry-run full field-change report.",
     "behavior": "Requires exact base, ancestor X, HEAD==X, clean index/tree, fixed 9 implementation/doc/inventory paths and fixed 8 binding output files; all old selected locks must match base. No commits/push/build/fixture changes. Reports all JSON leaf/literal changes and old-cohort mismatches. Unknown/stale contracts refuse."
   },

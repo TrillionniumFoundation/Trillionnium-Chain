@@ -4,17 +4,17 @@
     "build_stdout_sha256": "09eeeed16e3269fac49f199bcd435f66fbefca4d5066f007b6b5966e75047157",
     "bytes": 19752832,
     "cargo_artifact": {
-      "executable": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-target/release/examples/cell_native_shard_research_next_use_v2",
+      "executable": "/redacted/host-path-00039600",
       "features": [
         "default",
         "pq-native-openssl"
       ],
       "filenames": [
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-target/release/examples/cell_native_shard_research_next_use_v2"
+        "/redacted/host-path-00039600"
       ],
       "fresh": false,
-      "manifest_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b/trillionnium/crates/trnm-pon-node/Cargo.toml",
-      "package_id": "path+file:///home/qq/work/chain-bt-owner-convergence-20261112-4a0b/trillionnium/crates/trnm-pon-node#0.1.0",
+      "manifest_path": "/redacted/host-path-00039786",
+      "package_id": "path+file:///redacted/host-path-00039785",
       "profile": {
         "debug_assertions": false,
         "debuginfo": 0,
@@ -34,13 +34,13 @@
           "example"
         ],
         "name": "cell_native_shard_research_next_use_v2",
-        "src_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b/trillionnium/crates/trnm-pon-node/examples/cell_native_shard_research_next_use_v2.rs",
+        "src_path": "/redacted/host-path-00039787",
         "test": false
       }
     },
     "historical_s3_profile_performance_reused": false,
     "native_operation_started": false,
-    "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-target/release/examples/cell_native_shard_research_next_use_v2",
+    "path": "/redacted/host-path-00039600",
     "profile": "release",
     "provider_sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
     "schema": "trnm.bt-frozen-b-native-release-main.v1",
@@ -68,7 +68,7 @@
         "--audit"
       ],
       "completed_unix_ns": 1794472425103450715,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.03227306599728763,
       "exit_code": 0,
       "name": "preflight",
@@ -85,7 +85,7 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/verify_ci_source.py",
         "--kind",
@@ -94,7 +94,7 @@
         "031d442dd0acb693afcfaf42f9cc4db446ba52cb"
       ],
       "completed_unix_ns": 1794472431143850364,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 6.0388624938204885,
       "exit_code": 0,
       "name": "source-before",
@@ -111,7 +111,7 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "-m",
         "unittest",
@@ -123,7 +123,7 @@
         "-v"
       ],
       "completed_unix_ns": 1794472431566492048,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.41631934186443686,
       "exit_code": 0,
       "name": "sealed-research-python-controls",
@@ -140,14 +140,14 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/test_cell_storage_convergence_ci.py",
         "--check-sealed-controls",
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/sealed-research-python-controls.stdout"
+        "/redacted/host-path-00039704"
       ],
       "completed_unix_ns": 1794472431601857803,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.03289271402172744,
       "exit_code": 0,
       "name": "sealed-research-python-readback",
@@ -164,7 +164,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -183,7 +183,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472601041409881,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 169.43726545199752,
       "exit_code": 0,
       "name": "native-grouped-example-pq",
@@ -200,7 +200,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -221,7 +221,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472609456956328,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 8.405336203984916,
       "exact_native_test_observed": true,
       "exit_code": 0,
@@ -239,15 +239,15 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/native-complete-selection-pq.stdout",
+        "/redacted/host-path-00039640",
         "--test",
         "cell_native_shard_research_v2::tests::native_callback_requires_complete_current_release_selection_after_recovery"
       ],
       "completed_unix_ns": 1794472609500737920,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.033322178991511464,
       "exit_code": 0,
       "name": "native-complete-selection-pq-readback",
@@ -264,7 +264,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -281,7 +281,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472848563987536,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 239.06085522286594,
       "exit_code": 0,
       "name": "node-storage-default",
@@ -298,7 +298,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -316,7 +316,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472848935440165,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.3656871470157057,
       "exact_native_test_observed": true,
       "exit_code": 0,
@@ -334,15 +334,15 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-01.stdout",
+        "/redacted/host-path-00039648",
         "--test",
         "store::storage_service::tests::version::native_version_reorg_keeps_custody_but_cannot_grant_new_funding_or_foreign_retirement"
       ],
       "completed_unix_ns": 1794472848971446217,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.03309521684423089,
       "exit_code": 0,
       "name": "node-required-01-readback",
@@ -359,7 +359,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -377,7 +377,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472849488757908,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.5153404818847775,
       "exact_native_test_observed": true,
       "exit_code": 0,
@@ -395,15 +395,15 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-02.stdout",
+        "/redacted/host-path-00039652",
         "--test",
         "store::storage_service::tests::version::native_version_scheduler_pending_metadata_accepts_only_new_funded_copy_then_reopens_done"
       ],
       "completed_unix_ns": 1794472849509007518,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.017271067947149277,
       "exit_code": 0,
       "name": "node-required-02-readback",
@@ -420,7 +420,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -438,7 +438,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472849675634421,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.1648544268682599,
       "exact_native_test_observed": true,
       "exit_code": 0,
@@ -456,15 +456,15 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-03.stdout",
+        "/redacted/host-path-00039656",
         "--test",
         "store::storage_service::tests::version::native_version_pending_monetary_effect_cannot_retry_copy_with_a_new_source"
       ],
       "completed_unix_ns": 1794472849712045318,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.033114886144176126,
       "exit_code": 0,
       "name": "node-required-03-readback",
@@ -481,7 +481,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -499,7 +499,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472849878711130,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.16480943909846246,
       "exact_native_test_observed": true,
       "exit_code": 0,
@@ -517,15 +517,15 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-04.stdout",
+        "/redacted/host-path-00039660",
         "--test",
         "store::storage_service::tests::version::native_version_scope_alias_and_late_funding_errors_precede_every_reservation"
       ],
       "completed_unix_ns": 1794472849916245407,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.0327809089794755,
       "exit_code": 0,
       "name": "node-required-04-readback",
@@ -542,7 +542,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -560,7 +560,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472850084142504,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.16519672493450344,
       "exact_native_test_observed": true,
       "exit_code": 0,
@@ -578,15 +578,15 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-05.stdout",
+        "/redacted/host-path-00039664",
         "--test",
         "store::storage_service::tests::version::native_version_outer_history_cannot_invent_missing_member_intents"
       ],
       "completed_unix_ns": 1794472850120319400,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.03323764191009104,
       "exit_code": 0,
       "name": "node-required-05-readback",
@@ -603,7 +603,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -621,7 +621,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472850287941357,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.16529720090329647,
       "exact_native_test_observed": true,
       "exit_code": 0,
@@ -639,15 +639,15 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-06.stdout",
+        "/redacted/host-path-00039668",
         "--test",
         "store::storage_service::tests::shard::native_shard_real_funding_target_readback_and_repair_keep_original_debits"
       ],
       "completed_unix_ns": 1794472850325419036,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.03343804506585002,
       "exit_code": 0,
       "name": "node-required-06-readback",
@@ -664,7 +664,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -682,7 +682,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472850443832197,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.11522389599122107,
       "exact_native_test_observed": true,
       "exit_code": 0,
@@ -700,15 +700,15 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-07.stdout",
+        "/redacted/host-path-00039672",
         "--test",
         "store::storage_service::tests::shard::native_shard_pending_initial_effect_cannot_dispatch_even_with_source_present"
       ],
       "completed_unix_ns": 1794472850464008590,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.016628060955554247,
       "exit_code": 0,
       "name": "node-required-07-readback",
@@ -725,7 +725,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -743,7 +743,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472850631830210,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.16480103903450072,
       "exact_native_test_observed": true,
       "exit_code": 0,
@@ -761,15 +761,15 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-08.stdout",
+        "/redacted/host-path-00039676",
         "--test",
         "store::storage_service::tests::shard::native_shard_unknown_repair_never_reissues_and_foreign_owner_cannot_retire"
       ],
       "completed_unix_ns": 1794472850669492242,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.034470496932044625,
       "exit_code": 0,
       "name": "node-required-08-readback",
@@ -786,7 +786,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -804,7 +804,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472851637760636,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.9661630198825151,
       "exact_native_test_observed": true,
       "exit_code": 0,
@@ -822,15 +822,15 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-09.stdout",
+        "/redacted/host-path-00039680",
         "--test",
         "store::storage_service::tests::version::shard_plan::native_complete_version_to_complete_local_shard_plan_reopens_without_sources_or_new_debits"
       ],
       "completed_unix_ns": 1794472851674436394,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.03305010893382132,
       "exit_code": 0,
       "name": "node-required-09-readback",
@@ -847,7 +847,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -865,7 +865,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472852794244195,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 1.1172769321128726,
       "exact_native_test_observed": true,
       "exit_code": 0,
@@ -883,15 +883,15 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-10.stdout",
+        "/redacted/host-path-00039684",
         "--test",
         "store::storage_service::tests::version::shard_plan::recovery::native_shard_plan_automatic_recovery_uses_four_targets_after_all_sources_are_deleted"
       ],
       "completed_unix_ns": 1794472852817347472,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.01818651403300464,
       "exit_code": 0,
       "name": "node-required-10-readback",
@@ -908,7 +908,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -926,7 +926,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472853685140738,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.8654529100749642,
       "exact_native_test_observed": true,
       "exit_code": 0,
@@ -944,15 +944,15 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-11.stdout",
+        "/redacted/host-path-00039688",
         "--test",
         "store::storage_service::tests::version::shard_plan::recovery::native_shard_plan_recovery_refuses_missing_quorum_without_spending_new_repairs_or_refunding_reads"
       ],
       "completed_unix_ns": 1794472853731475678,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.03293124306946993,
       "exit_code": 0,
       "name": "node-required-11-readback",
@@ -969,7 +969,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -987,7 +987,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472854801076329,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 1.0667995519470423,
       "exact_native_test_observed": true,
       "exit_code": 0,
@@ -1005,15 +1005,15 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-12.stdout",
+        "/redacted/host-path-00039692",
         "--test",
         "store::storage_service::tests::version::shard_plan::recovery::native_shard_plan_pending_repair_cannot_redispatch_and_needs_independent_new_funding"
       ],
       "completed_unix_ns": 1794472854838439902,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.03330448898486793,
       "exit_code": 0,
       "name": "node-required-12-readback",
@@ -1030,7 +1030,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -1048,7 +1048,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794472855858866955,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 1.0166890888940543,
       "exact_native_test_observed": true,
       "exit_code": 0,
@@ -1066,15 +1066,15 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-13.stdout",
+        "/redacted/host-path-00039696",
         "--test",
         "store::storage_service::tests::version::shard_plan::recovery::native_shard_plan_recovery_preflight_cpu_and_metadata_fail_closed_without_hidden_copies"
       ],
       "completed_unix_ns": 1794472855901895094,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.03351926105096936,
       "exit_code": 0,
       "name": "node-required-13-readback",
@@ -1091,7 +1091,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -1110,7 +1110,7 @@
         "--test-threads=1"
       ],
       "completed_unix_ns": 1794473055244867641,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 199.33938261587173,
       "exit_code": 0,
       "name": "node-storage",
@@ -1127,7 +1127,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "build",
         "--release",
         "--locked",
@@ -1145,7 +1145,7 @@
         "--message-format=json"
       ],
       "completed_unix_ns": 1794473060026280202,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 4.773203586926684,
       "exit_code": 0,
       "name": "native-release-main-build",
@@ -1162,7 +1162,7 @@
     },
     {
       "argv": [
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-B",
         "scripts/ci/verify_ci_source.py",
         "--kind",
@@ -1171,7 +1171,7 @@
         "031d442dd0acb693afcfaf42f9cc4db446ba52cb"
       ],
       "completed_unix_ns": 1794473062325940170,
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 2.2686866039875895,
       "exit_code": 0,
       "name": "source-after",
@@ -1191,22 +1191,22 @@
   "completed_unix_ns": 1794473062401998788,
   "environment": {
     "CARGO_BUILD_JOBS": "2",
-    "CARGO_HOME": "/home/qq/.cargo",
+    "CARGO_HOME": "/redacted/host-path-00034065",
     "CARGO_INCREMENTAL": "0",
-    "CARGO_TARGET_DIR": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-target",
+    "CARGO_TARGET_DIR": "/redacted/host-path-00039343",
     "GIT_TERMINAL_PROMPT": "0",
-    "LD_LIBRARY_PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "LD_LIBRARY_PATH": "/redacted/host-path-00034962",
     "OPENSSL_CONF": "/dev/null",
-    "OPENSSL_DIR": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
-    "OPENSSL_MODULES": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+    "OPENSSL_DIR": "/redacted/host-path-00040477",
+    "OPENSSL_MODULES": "/redacted/host-path-00040485",
     "OPENSSL_STATIC": "1",
-    "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "PATH": "/redacted/host-path-00034961",
     "PYTHONDONTWRITEBYTECODE": "1",
-    "RUSTC": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
-    "RUSTDOC": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "RUSTC": "/redacted/host-path-00034958",
+    "RUSTDOC": "/redacted/host-path-00034959",
     "RUST_TEST_THREADS": "1",
-    "TMPDIR": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/tmp",
-    "TRNM_PQ_OPENSSL": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+    "TMPDIR": "/redacted/host-path-00039736",
+    "TRNM_PQ_OPENSSL": "/redacted/host-path-00040478",
     "TRNM_PQ_OPENSSL_SHA256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
     "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
   },

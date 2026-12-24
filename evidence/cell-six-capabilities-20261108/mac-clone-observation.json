@@ -4,7 +4,7 @@
   "job_id": "1a1bae9e6c4-12894-1e4b",
   "created_unix_ms": 1794137253572,
   "timeout_seconds": 900,
-  "requested_destination": "/Users/qianqi/work/chain-cell-six-capabilities-20261108-d95a",
+  "requested_destination": "/redacted/host-path-00000039",
   "requested_origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
   "requested_branch": "feature/chain-next-architecture-security-20261108",
   "expected_base": "9f54b05c643185a5041fc1f78cef77e95877f52a",
@@ -61,7 +61,7 @@
       "next_offset": 127,
       "offset": 0,
       "size": 127,
-      "text": "{\"phase\": \"admission\", \"destination\": \"/Users/qianqi/work/chain-cell-six-capabilities-20261108-d95a\", \"already_exists\": false}\n"
+      "text": "{\"phase\": \"admission\", \"destination\": \"/redacted/host-path-00000039\", \"already_exists\": false}\n"
     }
   }
 }

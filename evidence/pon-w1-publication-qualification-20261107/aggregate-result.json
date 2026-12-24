@@ -6,12 +6,12 @@
         "scripts/project-preflight.sh",
         "--dev"
       ],
-      "cwd": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/integration-repo",
+      "cwd": "/redacted/host-path-00026946",
       "exit": 0,
       "label": "aggregate/preflight",
-      "stderr_path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/clean-C2-build-qualification-01/aggregate-run-01/preflight.stderr",
+      "stderr_path": "/redacted/host-path-00025291",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stdout_path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/clean-C2-build-qualification-01/aggregate-run-01/preflight.stdout",
+      "stdout_path": "/redacted/host-path-00025292",
       "stdout_sha256": "22e2178221fa739d1cacc4bd4cfc5debe14a6dcccbe6f397a79e0b0c43b25b07"
     },
     {
@@ -23,27 +23,27 @@
         "--expected-head",
         "cc4dd8bdd89309c635831db30b508af2f89419d7",
         "--output",
-        "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/clean-C2-build-qualification-01/aggregate-run-01/source-before.json"
+        "/redacted/host-path-00025299"
       ],
-      "cwd": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/integration-repo",
+      "cwd": "/redacted/host-path-00026946",
       "exit": 0,
       "label": "aggregate/source-before",
-      "stderr_path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/clean-C2-build-qualification-01/aggregate-run-01/source-before.stderr",
+      "stderr_path": "/redacted/host-path-00025300",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stdout_path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/clean-C2-build-qualification-01/aggregate-run-01/source-before.stdout",
+      "stdout_path": "/redacted/host-path-00025301",
       "stdout_sha256": "863fe8c81b74365a4a69b65eec394208068feb304d8fe1ed13db9294eeba0738"
     },
     {
       "argv": [
-        "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/fixed-backend-01/r0vm",
+        "/redacted/host-path-00026821",
         "--version"
       ],
-      "cwd": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/integration-repo",
+      "cwd": "/redacted/host-path-00026946",
       "exit": 0,
       "label": "aggregate/r0vm-version",
-      "stderr_path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/clean-C2-build-qualification-01/aggregate-run-01/r0vm-version.stderr",
+      "stderr_path": "/redacted/host-path-00025293",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stdout_path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/clean-C2-build-qualification-01/aggregate-run-01/r0vm-version.stdout",
+      "stdout_path": "/redacted/host-path-00025294",
       "stdout_sha256": "23b765c616c3240aa069b42ddab21169793e1af4530c68ddc1da72b7456b3d30"
     },
     {
@@ -55,14 +55,14 @@
         "--expected-head",
         "cc4dd8bdd89309c635831db30b508af2f89419d7",
         "--output",
-        "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/clean-C2-build-qualification-01/aggregate-run-01/source-after.json"
+        "/redacted/host-path-00025296"
       ],
-      "cwd": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/integration-repo",
+      "cwd": "/redacted/host-path-00026946",
       "exit": 0,
       "label": "aggregate/source-after",
-      "stderr_path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/clean-C2-build-qualification-01/aggregate-run-01/source-after.stderr",
+      "stderr_path": "/redacted/host-path-00025297",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stdout_path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/clean-C2-build-qualification-01/aggregate-run-01/source-after.stdout",
+      "stdout_path": "/redacted/host-path-00025298",
       "stdout_sha256": "863fe8c81b74365a4a69b65eec394208068feb304d8fe1ed13db9294eeba0738"
     }
   ],
@@ -72,7 +72,7 @@
   "fresh_proof_generations": 0,
   "qualification": {
     "bytes": 226149,
-    "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/clean-C2-build-qualification-01/qualification.json",
+    "path": "/redacted/host-path-00025382",
     "sha256": "01947ed12ac65cd24dc4d9364f3e12af93a6539fb6abcfac26b7b43ed3587dbb"
   },
   "schema": "TRNM-W1-C2-AGGREGATE-ATTEMPT1",
@@ -81,7 +81,7 @@
   "test_bodies_executed": false,
   "wrapper": {
     "bytes": 30303,
-    "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/clean-C2-build-qualification-01/aggregate-run-01/build_qualification.py",
+    "path": "/redacted/host-path-00025288",
     "sha256": "dbd76d406345cd120c73b5e5ae318d19fde13293294cd39752630569e3c0bd12"
   }
 }

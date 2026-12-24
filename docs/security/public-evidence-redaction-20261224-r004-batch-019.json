@@ -1,0 +1,670 @@
+{
+  "schema": "public-evidence-redaction.v2",
+  "scope": "Verified raw evidence local paths. Redacted derivatives are not original hash-bound evidence.",
+  "source_ref": "821b87f24c26478a6a29614a90dbbebe47647d22",
+  "batch": 19,
+  "source_backup_sha256": "9551ec732a1362354cfd6511006e0792d7605e0a6dd9c2c5ebcd75eb578e8c6a",
+  "paths": [
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/pq-provider/provider.json",
+      "source_sha256": "577b6873dba6fe6a53c8467f58e210828e59e117a6c9652fea093d6a01651e31",
+      "redacted_sha256": "b91208b49dcc071bf443d8223543358ff419fcaa22f8cdcd1b3d8b6f0a854ca0",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/prepare-pq-provider.command.json",
+      "source_sha256": "fae0c18432e05752274dad67fbd8bafa237b4c95f4f8956bcaff36a7a254c11a",
+      "redacted_sha256": "aed3c9da60bdb72e5ac05f0b037410852049a55d9e2b2154243cf96649d16a4d",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/prepare-pq-provider.stdout",
+      "source_sha256": "f591bcb0b90ce92b392003d5dfa6365c5b69e1ad35d88b29ab34d89b203fa4d8",
+      "redacted_sha256": "a9de54a75459c478abdfa7d153376ab6c4602472fa3089dc223a86cf64298364",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/project-boundary-before.command.json",
+      "source_sha256": "9dd56e97df84fae3ad30b2427f1fbfb52c15f6f7303c5616ca1aac7c281b99b9",
+      "redacted_sha256": "370e252c8fa3d9031c4cebf16a9a212eddcd7554ac02ccfe3083e7e2e3d7349c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/project-boundary-negatives.command.json",
+      "source_sha256": "6c7d4156ec6b41b7aca2f61c2e90bf7ede65a1fb361ac2342917a8c23524778d",
+      "redacted_sha256": "d07880b75c0d999495997454400b2c918c8c580b401fba5ca4d23453e821c76b",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/provider-observation-after.json",
+      "source_sha256": "9c8e6e2730f4cf46eefbb216bf7671bca0d344b5f6706d8016564916b110a3f7",
+      "redacted_sha256": "54c66a82fdb55cd000f8ece717e1b57d96f3062bcebe3122051a16d27a263275",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/provider-observation-before.json",
+      "source_sha256": "9c8e6e2730f4cf46eefbb216bf7671bca0d344b5f6706d8016564916b110a3f7",
+      "redacted_sha256": "54c66a82fdb55cd000f8ece717e1b57d96f3062bcebe3122051a16d27a263275",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/reader-cell_adoption_readback.command.json",
+      "source_sha256": "aac7df3073a71f986b153c632d6d2a40a53f1efb71dada87b8eb2359c87fb96e",
+      "redacted_sha256": "cbe331b09b0cf80945e4ffec1c745bab73069b1d4f386f72a92875775d8165a5",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/reader-cell_learning_completion_join.command.json",
+      "source_sha256": "78d69df2c499e5fc72f70f9831321a85dacc7ca223c53005dfae05f9bd5c4614",
+      "redacted_sha256": "cb539f69b73520047ab77cf8b92003f6b7c475af06c8f92ec09ce9cce2e78a4b",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/reader-cell_learning_iteration_join.command.json",
+      "source_sha256": "da2bb3aaf33df24f35930c733aff184e43871b86196018d63eb39e3d1ef2a42b",
+      "redacted_sha256": "cf608664afafe400ed9e4917076e192c266d0120659aeeeb044317aa89d564a7",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/reader-cell_learning_local_decision_join.command.json",
+      "source_sha256": "99bb95d60a8a522281dc52e1b2c8ba478c75ff96e560e3f86b74b34838b112f9",
+      "redacted_sha256": "8fdb2dbc7990cd2998927855729e3936bda06d74c70e1dac08b3da92d8c93a51",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/reader-cell_learning_local_use_join.command.json",
+      "source_sha256": "469bd81840a40e6e680e4d67b0c839c4e0a2ca19ecebff742744fcee40fbe126",
+      "redacted_sha256": "51ea966b343ee7624f485dba6b5cc9b64706c453075f0ae2d5cd0bd896386ef7",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/reader-cell_learning_scope_join.command.json",
+      "source_sha256": "e60b18ae77bd57260720f2cfcf0100105e35b366b5842f47d60a3051e8f191e6",
+      "redacted_sha256": "d87bab516ba11dcf49c30d6bca5e2438db1c93d17ee556c34fe495aeb8a1e769",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/repository-and-links.command.json",
+      "source_sha256": "6929d22e639618a20d2e42bfc4072be1410321b6de3c353c1a62f5342ba02a79",
+      "redacted_sha256": "2bba3fedd04a5f429bb9f66d575c556d487cf38c98ad52a735d8340a59209029",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/source-after.command.json",
+      "source_sha256": "8baf015996bcfda5a31db8d60b0b131228db5959d0519bdb55fd7565094b29f8",
+      "redacted_sha256": "496f263de33f9db5c599ec3fed1ed8a9e036e622a59d1c5dc1744a7610a79f87",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/source-before.command.json",
+      "source_sha256": "090c9c532b4dd892c7406ca90b8cb31eaea0fd0a68e1491fa696c134e01be5c8",
+      "redacted_sha256": "5bd832df2df2936bbeb7e8f06e3966f519cf0eed3a118ac3cb649df64ec73508",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/source-integrity-negatives.command.json",
+      "source_sha256": "882d79d7b8a7deaed7a13397da18cb421183bfda8bb56f76c0e567b8a6d778f9",
+      "redacted_sha256": "a4c8b1beb3cc6e45ea8b51393b42eb312d09d904628b9adbe07831eaf8b1b2a8",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/terminal-original-read.json",
+      "source_sha256": "fa32c8365ec3020a01561b1b40cc8303b3a944bad88d2bdc79a7ec2c173460a3",
+      "redacted_sha256": "cd6ab7d421b223ee76771290d44ebfc40d3bc6e5d1798d0ddadd044495c6f321",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/toolchain.command.json",
+      "source_sha256": "817e7b25fbb3926a4cb0c8e1a9d583e034231481a1be07960c47055469125ff9",
+      "redacted_sha256": "4fc5985fe0480cebbc8f9c808cbd1008dd8cc4ce034f8269bf61d0a2d3898412",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/workspace-strict-clippy.command.json",
+      "source_sha256": "c5e637b6c4344df6f1ba6490de39c3d593ec8fd80111445806a9b8c29e5fc72a",
+      "redacted_sha256": "02c5788a9b0a86600320ed8658bf629ebce1837e33a546df0b84e98c50fd78cf",
+      "redactions": 35
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/workspace-strict-clippy.stderr",
+      "source_sha256": "29295931208e7c17869e6d20bd206f696a064dd37dac2a6b63642c5d56315da7",
+      "redacted_sha256": "f7e97b5a1ff53aab3372b78c8954a1694ae99f5f088fb405f9ee438fd74ad43e",
+      "redactions": 21
+    },
+    {
+      "path": "evidence/pon-learning-outcome-composition-20261111/native-c2/workspace-strict-clippy.stdout",
+      "source_sha256": "ff5011fe10b2b8c2766400d4d1b2564e6cec4b986f18124afdce5cda5df8ebeb",
+      "redacted_sha256": "f052d857207bb0f243012f883b166bbe9cf60b1e621fb7595a587a23e2d53994",
+      "redactions": 2366
+    },
+    {
+      "path": "evidence/pon-legal-work-fairness-20261107/compute-readiness.json",
+      "source_sha256": "f7e14b0d145dfab1f24bb0fc916dc8b70511b47198f505010b9d09fcc90f4647",
+      "redacted_sha256": "2a79a87d3fbba9c4cb043b556d24ff79a25dd06ab9c5c81ec9dba7da7c7e0890",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-legal-work-fairness-20261107/gpu/cloud-lifecycle-checkpoint.json",
+      "source_sha256": "78ae31a83aabda6f77c9f00999bdd3d4481a8477a8346a616e013b1567faf3c6",
+      "redacted_sha256": "dd1cb74a84df60024dbebcd4eb5ff41bf06d021ed222d7e0a9fb5a8708b20e22",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/pon-legal-work-fairness-20261107/gpu/cloud-lifecycle.json",
+      "source_sha256": "c3a36dd5d1c70922bb82f1630e719448396b2d8522c99001cb92e9ef7acb0808",
+      "redacted_sha256": "1ca9db3cf304a79262d7c10afa9423f7c7f26e6b76e53f17c7e0a4ca760b574c",
+      "redactions": 49
+    },
+    {
+      "path": "evidence/pon-legal-work-fairness-20261107/gpu/first-attempt-receipts.json",
+      "source_sha256": "26b77f9ba5cfe86934c8cae166cfd965367b58a0028ede52a295a23d79be45fe",
+      "redacted_sha256": "7b29d0a0ae72553c05de0188ff69ec4bcd81450ea281560ac3912070035ee2b2",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/pon-legal-work-fairness-20261107/gpu/initial-compute-inspection.json",
+      "source_sha256": "f7e14b0d145dfab1f24bb0fc916dc8b70511b47198f505010b9d09fcc90f4647",
+      "redacted_sha256": "2a79a87d3fbba9c4cb043b556d24ff79a25dd06ab9c5c81ec9dba7da7c7e0890",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-legal-work-fairness-20261107/gpu/logs-download-receipt.json",
+      "source_sha256": "3c4d5f032f3d6e16e9f513641f34efce08472f05a707a9ff955037975d9d9fab",
+      "redacted_sha256": "26c7839cfdab6513f64727a35829623045b78c85b5867b10fd15d1ed9a51b031",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/checks.json",
+      "source_sha256": "e8899e4dbd85a0adda893689fbba3fc963826c96ea0509508081a96a0d90d6f6",
+      "redacted_sha256": "a2e657e3786165fad04cc2949da5bde77a83c18c5921b5511982645be1c0e6c5",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/journal-library-check.stderr",
+      "source_sha256": "a13520234912ba4d52c8ec63c11e798dffcb4733d1ace463f856557a53ce5bc9",
+      "redacted_sha256": "c8cbf8d3508b15ee382791f3bfdc8c90e4b3c820ebae3766793d8b2a3d7e9f6d",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/journal-native-examples.stderr",
+      "source_sha256": "ce2f65da1d9874e1a37ca6be7fc9a7fa0b7af19b20009b01cf62fe740e4215ce",
+      "redacted_sha256": "d395d4c29b762df628ab4ef360dbebde74ebaaca2ca8bf96c21e8bd9325dadd8",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/journal-native-tests.stderr",
+      "source_sha256": "4d46c364dd422277fbfed0e255a46bd5ff9998312553f4c88a30a637827a0dfe",
+      "redacted_sha256": "bea33afcef2b2119957d3117283400dfd2a60e6d5c83ae6d7ae21a854e218d9d",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query.stdout",
+      "source_sha256": "f81c491acfaa716c200596c6bbc95c528697f7f69159ce329e4725dd385da66f",
+      "redacted_sha256": "d0609c9dac86eaed00c3fe0da8a45016afddce43bbbfa6dd2bb4931be51fe6aa",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-binaries-after.json",
+      "source_sha256": "fec1d4a3d03adeda6cd74d93b8b9c0833737d6c2cdd08d3d13c9df1be5efee53",
+      "redacted_sha256": "561ea019386db496d2d289bd1176b92ede7bafa01643841d2c959a319bd06cb9",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-binaries-before.json",
+      "source_sha256": "fec1d4a3d03adeda6cd74d93b8b9c0833737d6c2cdd08d3d13c9df1be5efee53",
+      "redacted_sha256": "561ea019386db496d2d289bd1176b92ede7bafa01643841d2c959a319bd06cb9",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls.json",
+      "source_sha256": "a734fef3275d19d18d9a0f084b9e70a0223e47f93245e4b80fa38e6cf3f24849",
+      "redacted_sha256": "f72d0d16038d520bd698802e8bb380c0464c3f1df2bbd858b99727733ebd4711",
+      "redactions": 21
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0001/observation.json",
+      "source_sha256": "3ace297b9f6f808e4a3d659632fe87c9641f20a5ec332b3cc5b54f7bd9e1d6f0",
+      "redacted_sha256": "9a26bd45b223c4acec5d2df327fdf787a8dad3862edbeefab618604711fdbf92",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0002/observation.json",
+      "source_sha256": "3a99f6a605e408f149eba262b69447d19449c68dfbf58018e24cb8fc6605aac8",
+      "redacted_sha256": "e51090ba528654d84feb5ffed90864478f205df6fd04b2cdb8e6108b34723124",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0003/observation.json",
+      "source_sha256": "c9a81275950d9680bc8b9405cc61a4f9ac5480e1ddcacf42ec3d68b4dde1d8db",
+      "redacted_sha256": "deefd9268d7619c3b3d887cead9eb75430d296bd44152fc8884bdc3070f7e6df",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0004/observation.json",
+      "source_sha256": "9fc5795d47e0ee8b6ccf0e16303e6188e55cfd78b9a1c72b2d95ea2e7a51e37d",
+      "redacted_sha256": "75bf0b0d5bb4975efee6539a25765316bcc52a410ccc85bbf5747b2d41673262",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0005/observation.json",
+      "source_sha256": "0a59c3aa00449ad55c504f092349fcc40f062e3ca3507d72bcd6f508d8ccaa72",
+      "redacted_sha256": "49b5af5d5f6c4d56ab3ec34ebb19ce8bc6f90648d11f54e58b79e919b28048fb",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0006/observation.json",
+      "source_sha256": "0e86b91061846dc9c4327520ce09a35089c1e65f1cb2b68de9b50b9d55ca68f4",
+      "redacted_sha256": "daa5eb3a6ace901076372047d1ab818ed289c917293fbfb8f1584bbbec2fdcd1",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0007/observation.json",
+      "source_sha256": "029745b54e72612c0965d6a3903f6631c0325b446099488935beec541cbcaf04",
+      "redacted_sha256": "1bcdeafecdf0d1fc92132ff752c0a9fdc1dfd07642cd739758f1adf56ea716f5",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0008/observation.json",
+      "source_sha256": "a0f985c3b40e4555c971063e8f6858bb44ad8e2e5d3f9f6080b44f296f58bbd1",
+      "redacted_sha256": "954b35fb72b58e022359316328f29005296de901bf0b3111293db4490967eb6c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0009/observation.json",
+      "source_sha256": "44fe7859caf41bfb589d7d2728a2a41a96297a8fa3139d95c84b39d1b66b8708",
+      "redacted_sha256": "fa77c11d68977033b62b5f68b6b03a62096a8a3ec7112b16632ff06109fb6524",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0010/observation.json",
+      "source_sha256": "2d94a3528ded5cb18125e339f7ea10e9cbe27e7dee4c567e134db69f1bf0e676",
+      "redacted_sha256": "96c5f4a42c80346903e7def1d63107842cc078e951c4e054d1cb63508fe0cc74",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0011/observation.json",
+      "source_sha256": "965d5e6c34abeadc742ea55730b779e4ac3743fae8eaca8540f016ec037c4100",
+      "redacted_sha256": "3fc958a568aaa4eabd2b43b1af761fad9f74cad6670512ae114491508e3b084f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0012/observation.json",
+      "source_sha256": "fd080ac83e574d2a7c59d5152780a7da3ed8185614316c3160d734fa2ae42e49",
+      "redacted_sha256": "083a8df4a04dc6abb7e13ca7690577f8a2ac9415732c62dd0caf4f461713d5db",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0013/observation.json",
+      "source_sha256": "6813d0ff5b7aeb4a6b1b5926c4f70f0e32e28fe3e66e172ec1bce62b03ac162a",
+      "redacted_sha256": "5c136ac6c28bfe4c4f0d8319d1bd4c18d57dced14c42cfb9a94ed5f09dee5317",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0014/observation.json",
+      "source_sha256": "dc54bcee3bbd8e0946138662b2d044a3e09ad0d8196b9e917799f668082c87fd",
+      "redacted_sha256": "841af46fda99b5cbcc0fe07ea0d2efbe323e95bc844e1be1725ead05e703450f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0015/observation.json",
+      "source_sha256": "8737df522789a8e5aac945da603b7d52ec87bc4ebaeec3d13e1fdd36fc8f9847",
+      "redacted_sha256": "e39942022f17fd4125bcbec4cf62151a10fb64f337c377bbefbc7ef408887193",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0016/observation.json",
+      "source_sha256": "d4c378846cdb556d29c5a1e90cbbe2ac439f282f70f9fb1c51cf7656035e93c1",
+      "redacted_sha256": "1e1d615b70500fe7e2c00a83888ae88a9f6f6660bbd167271b53382c58f37a74",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0017/observation.json",
+      "source_sha256": "73a50f94d41b4155d528c6a7ec385eae3bc5bc21c45782373873b8a9959105d3",
+      "redacted_sha256": "3f493fc0c1be4ed620c1be403c19c2f3c57f1fafd37ce2c4e6b228a9fb7a672e",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0018/observation.json",
+      "source_sha256": "7b397a1c47d9b155a971a4a66375a7dcacee211761e8d561299f5390a18a6d16",
+      "redacted_sha256": "452e7d2115ea959ae4f4ddc50cbcef53b3857df3363d4b0eec04d533e43db692",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0019/observation.json",
+      "source_sha256": "240b97465f9643b9f02eed017565f963a62b0ae736f6722ab007f380dde5f4fc",
+      "redacted_sha256": "df8de012d6111462d889c17d56cdfd58f16ab34fd39f223589541c22d4b8c1b4",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0020/observation.json",
+      "source_sha256": "f02cca1210481e80eb802b29d3632688d166d125561a7f6088a800318fb2abdc",
+      "redacted_sha256": "012cd5040d06c61cc4a6044c3a71ca34fb698e5ef0cd245eaefedb21d3761a87",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/native-calls/0021/observation.json",
+      "source_sha256": "77cc0bc57aa2fe8cfc4cb4050ea4b7cba31a40ca401395d7a10ab8135f2737fc",
+      "redacted_sha256": "078aec223f4374d96ee782b3ed63867507043d5be35f16f7de18055a41b8a38f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-01/lifecycle-query/summary.json",
+      "source_sha256": "393b6d95625740e26b3e47feeaba976c9e039bb56785a904ed5a2c3c93c59def",
+      "redacted_sha256": "b8122ddca841c661173124b89af7691c33119a650fc098ae3490516e342d1ae6",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-02/checks.json",
+      "source_sha256": "0ff4b99b26002850e74c2c0667201fe9a94310d9e7f27251203f6861ba74d311",
+      "redacted_sha256": "8d0ef206cf5bb767ac9f6b3f5503d3076bdd4a16e465deb00218a4087b268f85",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-02/journal-reader-tests.stderr",
+      "source_sha256": "9813faeed0024a4ef421d4d80d1db37875341b05e2c6b1756c536454bf3cab7d",
+      "redacted_sha256": "c9ed263ce17f460304904946da904700acbe44859910a096e7b9e9e679ed8e6e",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-02/native-journal-observation.stdout",
+      "source_sha256": "783e67dee6d5d53d1495e94c85d518f7ac3a8dd67084df873f2b08bdc2b6b513",
+      "redacted_sha256": "138ed638e0eda4c0c23c0addea10fb2d7e4ec2405f52f679510ec69e1d7c19c9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-02/native-owner-journal/crash-plan.json",
+      "source_sha256": "9455c2cc1043b1a12a51919fb7ca30a3ac70a9abf06822563c34bcf13c5f9536",
+      "redacted_sha256": "80e82bd097a8e89c2bcaa5297122c0592c87c3ab35f4ae27d1311da0cbd071ea",
+      "redactions": 10
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-03/certificate-composition/attempt.json",
+      "source_sha256": "7495564d0830cf4a8df1819262b2ecf915a4a04f45423cf53f6afdefd7750262",
+      "redacted_sha256": "1baf83bf4d6c3bac720c65675323a16486c337300354fe2eca5601da56095db9",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-03/certificate-composition/summary.json",
+      "source_sha256": "45885293d72a930efc5712b90195f3498fb1717749da342fe492efedb5965f8c",
+      "redacted_sha256": "13ea0ebc9a8acece10d6212f84afae9736a29b837b97e4070ca4c80ab5029fcc",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-03/checks.json",
+      "source_sha256": "436028c2f55b4a22c8a8269bb726aa71bf665f387f5a2bc8cf092170dee0302d",
+      "redacted_sha256": "00c1ed75eee65f4cc1240b353b9b6880e5fb9e6ae49c4b94b09230a7f32b655a",
+      "redactions": 8
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/attempt-03/strict-new-native-clippy.stderr",
+      "source_sha256": "448f0f1364fa18c1b624a035ce7e653ab55ec16322a2f6fdd8ebc1a936bb1be0",
+      "redacted_sha256": "23451e2f507746d13f1093f96d0a52e5225b6559b1e4e4d6e8d59c57a3708d35",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/format-01/checks.json",
+      "source_sha256": "189b5bf914ef79e7e959edb5a56d6e4128deb8e7a9371a34e7deb25e6d088505",
+      "redacted_sha256": "3c6e6c59e37755c17e41a8c18ef6856757d074479486c6be4da313eb7697a5f3",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/format-01/workspace-format-before.stdout",
+      "source_sha256": "5b9c94c35618d019bf64f9ed495252e7a5d1b8a14dcbdbbbd5c8e7593e50f424",
+      "redacted_sha256": "300c1a5ea9ad8d06f5e4c319723a2ec5042ed6b84a43c369ca9f53564f0e67c3",
+      "redactions": 100
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/setup-logs/base-native-library.stderr",
+      "source_sha256": "7ab85a6db4cfdaf72ea9df3c2acd651b6c30ffd439412f527c55c179d2aae862",
+      "redacted_sha256": "07e4b4e923872ee45cde4a0e1787e8604c2132a0d16ee45fc6a03bc1ea52ee9b",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/setup-logs/base-work-binaries.stderr",
+      "source_sha256": "5bb50cc3266e4d89d6ff4bb2ed661daef48b1e4d5b66c9c90c41eb131c28bc9e",
+      "redacted_sha256": "2c62436ed9dcd94047dd4c44ffa06ab919d6289c518d22506a1e61a9cb729094",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/setup-logs/cargo-metadata.stdout",
+      "source_sha256": "e544bc13273a2502cf807ad05a83dc238c53d0e2dc2183699736e186ba223794",
+      "redacted_sha256": "6fcffb062c515e53b1e7e154688c49b575698c3e1492a8ced5e585db5e665d64",
+      "redactions": 1376
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/setup-logs/commands.json",
+      "source_sha256": "941bc2ab0e1ea0c343bd887b2ff2aa27783889a329611d7da5080bb247d9e3df",
+      "redacted_sha256": "c454d10a6c0f5cea85eae9aef2c4d55e7b64d493685cc7f9817e5b3300043f47",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/pon-lifecycle-closure-20261107/desktop-components/setup-logs/git-init.stdout",
+      "source_sha256": "b92262859f05ad91b4ffad9605f3f7b74430bdae61cf5e6c07205869cf034fed",
+      "redacted_sha256": "e96d49b7cbb3771b62748868c0a6f49c2ab81a2c5e5315cbe04887f4d0c54b8b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-monotone-daa-20261111/ci/source-head-diagnosis-transfer.json",
+      "source_sha256": "96e03f47590e1764a5b232d94edd43f15913f66e9faffe6ac5f866febb48fe7f",
+      "redacted_sha256": "2da1287f9fc657ee37f3a76965efda5be9df77767868fe1d5c7a285881d5f5fd",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/pon-monotone-daa-20261111/native/native-run-d23488c5-v1-archive.json",
+      "source_sha256": "74dbde813897144c0d220584eb1731c72ccd5f8ff597c0de85924b9eb7939a15",
+      "redacted_sha256": "2da39ef80af308bf1c984677fb25f4d8bf3fcf814aa00c56abe6aa0bb2c55f77",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-monotone-daa-20261111/native/terminal-readback.json",
+      "source_sha256": "7f792b415678cee7f2502a93dad37353e402d79ecff5c8312960053d73ae1356",
+      "redacted_sha256": "cabba72f4570f2edea4741bcad95a5cbbc33307ed5ce9907da183773f3a06e72",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-monotone-daa-20261111/publication/intermediate-git-readback.json",
+      "source_sha256": "50b982deec9d67c5cae4368124cc4d32b73551ef1396c489b0ab9dfbe6d630dd",
+      "redacted_sha256": "571c34811226fb142bf36a3dfcee9fa906c7730e207ad39d2ffac02ddc38d6bb",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-monotone-daa-20261111/recovery/local-environment-and-checkpoint.json",
+      "source_sha256": "163a8dc1bef686e04f30a0337c59de498dd7f36d063018a4b012cb4d9bfd2ea5",
+      "redacted_sha256": "f7cec17756069946cc33d14358f8702c59b4968a0406b0d3eff2f783236b00c3",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-monotone-daa-20261111/recovery/native-intermediate-publication-tool-observations.json",
+      "source_sha256": "ed36f2798bc12a9702211378a6cd079f384f0316a3c18a46937529bb34aa0b11",
+      "redacted_sha256": "d2fa0d9f347bef1092e1c934844ec3ecc440d8c0f466a5d257120ddcc99ef775",
+      "redactions": 10
+    },
+    {
+      "path": "evidence/pon-monotone-daa-20261111/recovery/work-time-transfer/canonical-upload.json",
+      "source_sha256": "9810b8e162a401461a688e011882f271ba37aaa877add8eac7b23b8bae83448c",
+      "redacted_sha256": "14c41f05f601e32153de275037f26335a9db52d6865c79d17cddd04c8376fccc",
+      "redactions": 27
+    },
+    {
+      "path": "evidence/pon-monotone-daa-20261111/recovery/work-time-transfer/manifest.json",
+      "source_sha256": "1d4552bdef02432612c68367f078ad50f15fc7707e040fca25afeea6ab548950",
+      "redacted_sha256": "35f6bc14ce92e16c2d86c8b3b8ab0d4658fe41729a04e0b9cbb7adae62ba526e",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/pon-monotone-daa-20261111/recovery/work-time-transfer/original-parts-pty-readback.json",
+      "source_sha256": "f269a43423b5c8145321ffaa3f9e843c14d384c06436905240cc6c5e48fe7fb1",
+      "redacted_sha256": "112c0168310f69c4db7440eea94138f4db5d0751eabaefec39572ecae1cab06c",
+      "redactions": 14
+    },
+    {
+      "path": "evidence/pon-monotone-daa-20261111/recovery/work-time-transfer/write-observations.json",
+      "source_sha256": "2627b4d863dd9521c56195738d255d18c13657356584aa3da47d194b7f3d144f",
+      "redacted_sha256": "81ce2462da47ab53bf811785899110f62283d7c886eb7dc774b7ddcebc828176",
+      "redactions": 22
+    },
+    {
+      "path": "evidence/pon-monotone-daa-20261111/remote-artifact-plan.json",
+      "source_sha256": "6a7b822519c6718c76e671eb9f53bc85f4b706c6ddbe95fbd5e8fbc82726c980",
+      "redacted_sha256": "1c4337dd056a5bebc57187f6fdddbdd8607edca065b27b76be5cbee3909e7c79",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-native-cell-v1-20261107/retained-validation.json",
+      "source_sha256": "4f37f58e19dc5958e96bf55d587bcdf24050ef5acbd505e2efb6eff91ba5cf20",
+      "redacted_sha256": "a6dad023ce8410ee07b0fb708185731be6209aff433b0cdff26f80329da9760f",
+      "redactions": 13
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/baseline-native-corrected-filter/commands.json",
+      "source_sha256": "365714ca50db7adc6106cd14fa5d05a1ea944d7c925c75934744ca5437726e0c",
+      "redacted_sha256": "19f3f564e1bbc71ae165504a73dca69c902bf90076402b87dbc01c50f2d027f9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/baseline-native-corrected-filter/environment.json",
+      "source_sha256": "214eedf82aab92fd15458d119de4640106dab07f3b40ef1bc61d5c19a42af0da",
+      "redacted_sha256": "6c288eb50b9ce042848bcd35a40b9543439dce614d8d2104d74712a4301aaf62",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/baseline-native/commands.json",
+      "source_sha256": "16caf074ea8693c0d3c0152b79c004b02b0faac89e54fc96dae3de508893deb3",
+      "redacted_sha256": "a3cc6d4a95053ab142a25d69874bcbdc254381ec88bab2946082bf0b2742d765",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/candidate-contract-gates/07-cargo-version.json",
+      "source_sha256": "871f803b8bcf57a3432e6d78b79c5802a0a4506b0e57a3c9ccab02b5e49716fb",
+      "redacted_sha256": "7117b696bc2a4d786dad5a3426017683732caa9c1d2ce0669ec0f6b58ada3b18",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/candidate-contract-gates/08-cargo-metadata-default.json",
+      "source_sha256": "4ca4824a3b99627a96b937658b7b1fe66c08b1242680a4441a6d6f61af9d1653",
+      "redacted_sha256": "d3c296f9abd36eba46af9ff1584b0618fc94ce61af40980cb1247ffdb9bb14ff",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/candidate-contract-gates/08-cargo-metadata-default.stdout",
+      "source_sha256": "7a6768cd3e231b3628d4b351c222915d6601c0c2b61313a33588c80ecc04d0cd",
+      "redacted_sha256": "9499a39295bf846374b647a6d9a0975a9516db3b2c2a1dbc2d30f730b365efe1",
+      "redactions": 781
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/candidate-contract-gates/09-cargo-metadata-all-features.json",
+      "source_sha256": "31b20b05570988572729abccbeb011fafbc7d24b5883f6d7707de45eb0fbb40f",
+      "redacted_sha256": "a316aefb99b6de63ee5486697800588f36622e73ca0b788eba54646bef733156",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/candidate-contract-gates/09-cargo-metadata-all-features.stdout",
+      "source_sha256": "aec76b19e23713903649d9d1a70450eca1833f7d3cd107a33acd0bd603e2cd7f",
+      "redacted_sha256": "9931d9784a307f2e730ace3c3ef4c6c44865592a1428ccef1b6ac2c8ef8367d9",
+      "redactions": 794
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/candidate-contract-gates/10-cargo-test-dependency-graph.json",
+      "source_sha256": "75bbce2e452a85a9dc4f8d0352464c244b6a8101d7b1c51a5f72826324e6e2b2",
+      "redacted_sha256": "a7afd7bc4f5cf68eb4c58d855f63afb0016fcd366a5b5a4160820c75fc42c4c7",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/candidate-contract-gates/11-cargo-metadata-fuzz.json",
+      "source_sha256": "da22f139b43f0832114f482980b55ca63e32ab335f824dfc162359bd37f7825f",
+      "redacted_sha256": "1799a6bc6b8694e8091f7cb782018413daf81e5bfcbf759173f72fa7540a2b4f",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/candidate-contract-gates/11-cargo-metadata-fuzz.stdout",
+      "source_sha256": "3c032a81de430d7627e50e6eb9447749f022b2927c1dbb776d1352d09c1c191a",
+      "redacted_sha256": "cbb415691814ee477f7e38c2d4012bb74b65de2f8bd2f988ab92d897e568a581",
+      "redactions": 687
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/candidate-contract-gates/summary.json",
+      "source_sha256": "b51001937b50f6f0333c411f390e35b6d6d401d726c934b25310f8fae2bf51ab",
+      "redacted_sha256": "2889abf060079d471e9c92759cef0038c58e70e5b61d0c0d58dee5398333d5f4",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/candidate-retained-native/commands.json",
+      "source_sha256": "26c9bc63ede5147df48599cf820d5d6934d09f72015374bc3424ef41394cacf0",
+      "redacted_sha256": "675647fd1313c565e64f7e80d8e8d9e4142d3e8c2177e434a427eeee28cf1c37",
+      "redactions": 10
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/candidate-retained-native/environment.json",
+      "source_sha256": "35c610650a1aa8fa70b5823039e3f2a20d654cda3034774b5588a805bc1dc243",
+      "redacted_sha256": "82edd51e7a76ee6fe28225c0dd870f613266797b237754dc3b692d862fef0cbd",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/green-native-first/commands.json",
+      "source_sha256": "cf8e7daaeefb54d41d00035bfce74af8da431b0539b096445eba88f84e3815a3",
+      "redacted_sha256": "9865c29788950ea5ee0927ae7bf29ed608a1e3482c1fb0237ffb3d6dc548cf9d",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/green-native-first/environment.json",
+      "source_sha256": "418472b88197b94665d8f2ad121b8867ad811ea33e5dc119333eab92ef330517",
+      "redacted_sha256": "612f5d652133ef849e5bc99022551ee13adc55cc3c790e21284a82bf32dadec3",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/green-native-isolated-target/commands.json",
+      "source_sha256": "04680596402484687ebba0d6446e85ab69a04c66260ecdb9f5cf6f2e9e635a97",
+      "redacted_sha256": "00ffa6faa5335be076459b92dc2442c863caf8f3d1aaf2ea64d159452b3e80d9",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/green-native-isolated-target/environment.json",
+      "source_sha256": "35c610650a1aa8fa70b5823039e3f2a20d654cda3034774b5588a805bc1dc243",
+      "redacted_sha256": "82edd51e7a76ee6fe28225c0dd870f613266797b237754dc3b692d862fef0cbd",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/r2-contract-gates/07-cargo-version.json",
+      "source_sha256": "823a3e0810e57e62015d8141045cb145cfb35c0d6976c8c72f3afb946c426ee5",
+      "redacted_sha256": "31f9879a1b05d7f0fa22aa29c3438cc966bca89dab56f648ad2fa2e39e76bd73",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/r2-contract-gates/08-cargo-metadata-default.json",
+      "source_sha256": "c01590c38ce3ea302fac605012f537f0625250e978f2835cef46ed789e4b826b",
+      "redacted_sha256": "3de62a9e84ab8ad31cfff92cf3bc36804dfb1ba8609ccbad0adbde93814ee71d",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/r2-contract-gates/08-cargo-metadata-default.stdout",
+      "source_sha256": "ffc5f4936f936c70cc19f4529967a6300d408567353ecefa9b2efe137e5abe72",
+      "redacted_sha256": "383ce89640a8795a2b7c8511f6d44f301b9b7f529bf87e5983f5c8b2a339fffd",
+      "redactions": 781
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/r2-contract-gates/09-cargo-metadata-all-features.json",
+      "source_sha256": "7b6dd16d3bb9e3123795aca6740346edc719f0c2ecdc296abc1d310fe091a1ef",
+      "redacted_sha256": "ea7107607c48b05813192f443c99c2ef317147d60beec72b8c570ec07e2ef731",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/r2-contract-gates/09-cargo-metadata-all-features.stdout",
+      "source_sha256": "3b31f6ba5da43683939e26d5b73c43cf9bd8a2fa97854771d0712576906189e7",
+      "redacted_sha256": "e5672c92594a36302f2a89a28f06cf575843001a2425616c3b41283ff94addd4",
+      "redactions": 794
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/r2-contract-gates/10-cargo-test-dependency-graph.json",
+      "source_sha256": "d88f7e356dec23f35548a38e6cc7f83f627c841919ba59cd22e302f2521aefc4",
+      "redacted_sha256": "56ef005270675a71d7acae9780728a6095e95ae492bc632516f9547f92695a8f",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-native-completion-20261109/observations/r2-contract-gates/11-cargo-metadata-fuzz.json",
+      "source_sha256": "e4795aa868a3f67b4a8782db50f1e125ed11451aa479d0d22a119e50a49a791a",
+      "redacted_sha256": "86c5109c143d12b428f5cc29f9f14a13d91f51bdfeed4751628967d87fd0934e",
+      "redactions": 2
+    }
+  ],
+  "held_active_exact_paths": 29
+}

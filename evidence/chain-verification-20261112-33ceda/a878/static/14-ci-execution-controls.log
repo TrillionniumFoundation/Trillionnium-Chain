@@ -59,17 +59,17 @@ test_source_fence_clean_child_keeps_actual_success_and_bytes (test_ci_source_int
 test_source_fence_clean_commit_switch_during_command_is_rejected (test_ci_source_integrity.TrackedSourceTests.test_source_fence_clean_commit_switch_during_command_is_rejected) ... ok
 test_source_fence_clean_wrong_head_cannot_start_child (test_ci_source_integrity.TrackedSourceTests.test_source_fence_clean_wrong_head_cannot_start_child) ... ok
 test_source_fence_dirty_before_command_cannot_start_child (test_ci_source_integrity.TrackedSourceTests.test_source_fence_dirty_before_command_cannot_start_child) ... ok
-test_source_fence_dirty_source_preserves_primary_failure (test_ci_source_integrity.TrackedSourceTests.test_source_fence_dirty_source_preserves_primary_failure) ... {"receipt": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/tmp/trnm-ci-raw-source-8dfvitcn/.git/receipt", "result": "FAIL"}
+test_source_fence_dirty_source_preserves_primary_failure (test_ci_source_integrity.TrackedSourceTests.test_source_fence_dirty_source_preserves_primary_failure) ... {"receipt": "/redacted/host-path-00037772", "result": "FAIL"}
 ok
 test_source_fence_existing_fuzz_and_supply_callers_pin_every_command (test_ci_source_integrity.TrackedSourceTests.test_source_fence_existing_fuzz_and_supply_callers_pin_every_command) ... ok
-test_source_fence_finish_clean_other_commit_cannot_borrow_pass (test_ci_source_integrity.TrackedSourceTests.test_source_fence_finish_clean_other_commit_cannot_borrow_pass) ... {"receipt": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/tmp/trnm-ci-raw-source-yohonx06/.git/receipt", "result": "FAIL"}
+test_source_fence_finish_clean_other_commit_cannot_borrow_pass (test_ci_source_integrity.TrackedSourceTests.test_source_fence_finish_clean_other_commit_cannot_borrow_pass) ... {"receipt": "/redacted/host-path-00037780", "result": "FAIL"}
 ok
-test_source_fence_finish_dirty_source_cannot_write_pass (test_ci_source_integrity.TrackedSourceTests.test_source_fence_finish_dirty_source_cannot_write_pass) ... {"receipt": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/tmp/trnm-ci-raw-source-1loihrf7/.git/receipt", "result": "FAIL"}
+test_source_fence_finish_dirty_source_cannot_write_pass (test_ci_source_integrity.TrackedSourceTests.test_source_fence_finish_dirty_source_cannot_write_pass) ... {"receipt": "/redacted/host-path-00037769", "result": "FAIL"}
 ok
-test_source_fence_finish_requires_initial_pin (test_ci_source_integrity.TrackedSourceTests.test_source_fence_finish_requires_initial_pin) ... {"receipt": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/tmp/trnm-ci-raw-source-73zrx548/.git/receipt", "result": "FAIL"}
+test_source_fence_finish_requires_initial_pin (test_ci_source_integrity.TrackedSourceTests.test_source_fence_finish_requires_initial_pin) ... {"receipt": "/redacted/host-path-00037771", "result": "FAIL"}
 ok
-test_source_fence_finish_valid_source_never_upgrades_existing_failure (test_ci_source_integrity.TrackedSourceTests.test_source_fence_finish_valid_source_never_upgrades_existing_failure) ... {"receipt": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/tmp/trnm-ci-raw-source-pdxxiw2j/.git/receipt-PASS", "result": "PASS"}
-{"receipt": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/tmp/trnm-ci-raw-source-pdxxiw2j/.git/receipt-FAIL", "result": "FAIL"}
+test_source_fence_finish_valid_source_never_upgrades_existing_failure (test_ci_source_integrity.TrackedSourceTests.test_source_fence_finish_valid_source_never_upgrades_existing_failure) ... {"receipt": "/redacted/host-path-00037779", "result": "PASS"}
+{"receipt": "/redacted/host-path-00037778", "result": "FAIL"}
 ok
 test_source_fence_index_hidden_child_mutation_still_refuses (test_ci_source_integrity.TrackedSourceTests.test_source_fence_index_hidden_child_mutation_still_refuses) ... ok
 test_source_fence_keeps_nonzero_primary_error_and_drift (test_ci_source_integrity.TrackedSourceTests.test_source_fence_keeps_nonzero_primary_error_and_drift) ... ok

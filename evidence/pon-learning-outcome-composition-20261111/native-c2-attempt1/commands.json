@@ -1,5 +1,5 @@
 {
-  "cargo_entry": "/home/qian-qi/.cargo/bin/cargo",
+  "cargo_entry": "/redacted/host-path-00000875",
   "commands": [
     {
       "accepted": true,
@@ -7,7 +7,7 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.116122,
       "execution_error": null,
       "exit_code": 0,
@@ -50,9 +50,9 @@
         "--expected-head",
         "04f5b5515774aab6663bb80cf7831fe07367ba81",
         "--output",
-        "/home/qian-qi/work/chain-pon-outcome-7612-c2-gates-04f5b5515774/source-before.json"
+        "/redacted/host-path-00020151"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 33.204708,
       "execution_error": null,
       "exit_code": 0,
@@ -87,13 +87,13 @@
     {
       "accepted": true,
       "command": [
-        "/home/qian-qi/.cargo/bin/rustup",
+        "/redacted/host-path-00000880",
         "which",
         "--toolchain",
         "1.95.0",
         "rustc"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.017084,
       "execution_error": null,
       "exit_code": 0,
@@ -128,13 +128,13 @@
     {
       "accepted": true,
       "command": [
-        "/home/qian-qi/.cargo/bin/rustup",
+        "/redacted/host-path-00000880",
         "which",
         "--toolchain",
         "1.95.0",
         "rustdoc"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.016781,
       "execution_error": null,
       "exit_code": 0,
@@ -169,10 +169,10 @@
     {
       "accepted": true,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "/redacted/host-path-00002242",
         "-Vv"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.01669,
       "execution_error": null,
       "exit_code": 0,
@@ -207,10 +207,10 @@
     {
       "accepted": true,
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "-Vv"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.032902,
       "execution_error": null,
       "exit_code": 0,
@@ -245,7 +245,7 @@
     {
       "accepted": true,
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "metadata",
         "--locked",
         "--offline",
@@ -254,7 +254,7 @@
         "--format-version",
         "1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.373543,
       "execution_error": null,
       "exit_code": 0,
@@ -289,7 +289,7 @@
     {
       "accepted": true,
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "fmt",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -297,7 +297,7 @@
         "--",
         "--check"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 22.122988,
       "execution_error": null,
       "exit_code": 0,
@@ -319,7 +319,7 @@
       "record_sha256": "a5e0def919ad73337dcff8a05019d95855fd6b2ddf07ed993f0f4dce9cd1d7aa",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [],
       "started_utc": "2026-11-12T00:58:59.466167+00:00",
@@ -337,7 +337,7 @@
         "scripts/ci/test_ci_source_integrity.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 4.777792,
       "execution_error": null,
       "exit_code": 0,
@@ -361,7 +361,7 @@
       "record_sha256": "0981106310ce3d1c9d70259c2d6e13ccc368e4b19d3d88cd337331001f6f82bb",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [],
       "started_utc": "2026-11-12T00:59:21.591029+00:00",
@@ -379,7 +379,7 @@
         "scripts/ci/test_project_boundary.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 6.032481,
       "execution_error": null,
       "exit_code": 0,
@@ -403,7 +403,7 @@
       "record_sha256": "0c3b4343af13a3d066f5c04cc555ab09e65c57f91a66b9d1a083527f48eeb3a5",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [],
       "started_utc": "2026-11-12T00:59:26.371349+00:00",
@@ -420,7 +420,7 @@
         "-B",
         "scripts/ci/check_repository.py"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 30.352817,
       "execution_error": null,
       "exit_code": 0,
@@ -442,7 +442,7 @@
       "record_sha256": "75bc250e753f8a6affb4daf572514ad51aaffdcda95d7a86cde0e55a11b54fce",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [],
       "started_utc": "2026-11-12T00:59:32.405398+00:00",
@@ -460,7 +460,7 @@
         "scripts/test_cell_adoption_readback.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.265638,
       "execution_error": null,
       "exit_code": 0,
@@ -484,7 +484,7 @@
       "record_sha256": "73f7410ee4d206c2d1ae8fc0e69fbaaf5ee2a97a760ef5efaf7aa1094e9e29dc",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [],
       "started_utc": "2026-11-12T01:00:02.760320+00:00",
@@ -502,7 +502,7 @@
         "scripts/test_cell_learning_scope_join.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 2.069862,
       "execution_error": null,
       "exit_code": 0,
@@ -526,7 +526,7 @@
       "record_sha256": "3038ec80a8287c6aecb436be392a101a701bfae1bd2685fb584d89106fd71534",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [],
       "started_utc": "2026-11-12T01:00:03.028133+00:00",
@@ -544,7 +544,7 @@
         "scripts/test_cell_learning_completion_join.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.869063,
       "execution_error": null,
       "exit_code": 0,
@@ -568,7 +568,7 @@
       "record_sha256": "cb269f6bb08f074ea65f465800cceccc83c6fcff0d21daf02756b77eb3459f22",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [],
       "started_utc": "2026-11-12T01:00:05.101531+00:00",
@@ -586,7 +586,7 @@
         "scripts/test_cell_learning_iteration_join.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.616671,
       "execution_error": null,
       "exit_code": 0,
@@ -610,7 +610,7 @@
       "record_sha256": "cc941a247eb127a748807257e755c4198e019a587ad357fdc69c2733d775ff38",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [],
       "started_utc": "2026-11-12T01:00:05.972633+00:00",
@@ -628,7 +628,7 @@
         "scripts/test_cell_learning_local_decision_join.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.717165,
       "execution_error": null,
       "exit_code": 0,
@@ -652,7 +652,7 @@
       "record_sha256": "5c6cdab33b7460f839d01a71e7564a77f35f066b9db6841de5b4844d7b95c51b",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [],
       "started_utc": "2026-11-12T01:00:06.592134+00:00",
@@ -670,7 +670,7 @@
         "scripts/test_cell_learning_local_use_join.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 3.224062,
       "execution_error": null,
       "exit_code": 0,
@@ -694,7 +694,7 @@
       "record_sha256": "c280be9d4b527f5a18ac3fda9d6c8fe150a77c98e3b5e4851bf5fcdd0aff604b",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [],
       "started_utc": "2026-11-12T01:00:07.311535+00:00",
@@ -707,7 +707,7 @@
     {
       "accepted": true,
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--offline",
@@ -722,7 +722,7 @@
         "--nocapture",
         "--test-threads=1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 17.666039,
       "execution_error": null,
       "exit_code": 0,
@@ -742,7 +742,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/proc-macro2-4a599ed645bc3058/out",
+            "out_dir": "/redacted/host-path-00020717",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106",
             "reason": "build-script-executed"
           },
@@ -751,7 +751,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/quote-0570cbb96c29a4e7/out",
+            "out_dir": "/redacted/host-path-00020719",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45",
             "reason": "build-script-executed"
           },
@@ -762,7 +762,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/generic-array-8dfb2b39765de00e/out",
+            "out_dir": "/redacted/host-path-00020697",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7",
             "reason": "build-script-executed"
           },
@@ -771,7 +771,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde_core-e9531bdb6193ba06/out",
+            "out_dir": "/redacted/host-path-00020730",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.228",
             "reason": "build-script-executed"
           },
@@ -782,7 +782,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/libc-8c2ef3391ee0c0df/out",
+            "out_dir": "/redacted/host-path-00020703",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#libc@0.2.184",
             "reason": "build-script-executed"
           },
@@ -794,10 +794,10 @@
               "static=sha256"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out",
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out"
+              "native=/redacted/host-path-00020735",
+              "native=/redacted/host-path-00020735"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out",
+            "out_dir": "/redacted/host-path-00020735",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2-asm@0.6.4",
             "reason": "build-script-executed"
           },
@@ -808,7 +808,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/num-traits-021b026d3beb07e5/out",
+            "out_dir": "/redacted/host-path-00020711",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#num-traits@0.2.19",
             "reason": "build-script-executed"
           },
@@ -817,7 +817,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/zmij-3e9c54f9d8e35349/out",
+            "out_dir": "/redacted/host-path-00020743",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21",
             "reason": "build-script-executed"
           },
@@ -826,7 +826,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/thiserror-55ba6e71ece5289f/out",
+            "out_dir": "/redacted/host-path-00020737",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#thiserror@1.0.69",
             "reason": "build-script-executed"
           },
@@ -837,7 +837,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde-be62b92d4562b0f4/out",
+            "out_dir": "/redacted/host-path-00020727",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde@1.0.228",
             "reason": "build-script-executed"
           },
@@ -849,7 +849,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/curve25519-dalek-6a336085fd84cc17/out",
+            "out_dir": "/redacted/host-path-00020695",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@4.1.3",
             "reason": "build-script-executed"
           },
@@ -866,7 +866,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/rustix-45904a0d500e0c0b/out",
+            "out_dir": "/redacted/host-path-00020722",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.4",
             "reason": "build-script-executed"
           },
@@ -875,7 +875,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/anyhow-0f85b58ad6563fc7/out",
+            "out_dir": "/redacted/host-path-00020689",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.103",
             "reason": "build-script-executed"
           },
@@ -886,7 +886,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde_json-4f2c012de7ce2979/out",
+            "out_dir": "/redacted/host-path-00020731",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149",
             "reason": "build-script-executed"
           },
@@ -895,7 +895,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/getrandom-b37e72086bc7b097/out",
+            "out_dir": "/redacted/host-path-00020702",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.2",
             "reason": "build-script-executed"
           },
@@ -906,9 +906,9 @@
               "static=sqlite3"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/libsqlite3-sys-10fe53ba697a87a6/out"
+              "native=/redacted/host-path-00020707"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/libsqlite3-sys-10fe53ba697a87a6/out",
+            "out_dir": "/redacted/host-path-00020707",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#libsqlite3-sys@0.39.0",
             "reason": "build-script-executed"
           },
@@ -919,7 +919,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/borsh-6bdef03b031dcba8/out",
+            "out_dir": "/redacted/host-path-00020691",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#borsh@1.8.0",
             "reason": "build-script-executed"
           }
@@ -942,7 +942,7 @@
       "record_sha256": "070593040222e218d34b3d130c42384d7d3d9217ff860e8800272e89fbca9c0c",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [],
       "started_utc": "2026-11-12T01:00:10.538362+00:00",
@@ -955,7 +955,7 @@
     {
       "accepted": true,
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--offline",
@@ -970,7 +970,7 @@
         "--nocapture",
         "--test-threads=1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 6.333966,
       "execution_error": null,
       "exit_code": 0,
@@ -990,7 +990,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/proc-macro2-4a599ed645bc3058/out",
+            "out_dir": "/redacted/host-path-00020717",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106",
             "reason": "build-script-executed"
           },
@@ -999,7 +999,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/quote-0570cbb96c29a4e7/out",
+            "out_dir": "/redacted/host-path-00020719",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45",
             "reason": "build-script-executed"
           },
@@ -1010,7 +1010,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/generic-array-8dfb2b39765de00e/out",
+            "out_dir": "/redacted/host-path-00020697",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7",
             "reason": "build-script-executed"
           },
@@ -1021,7 +1021,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/libc-8c2ef3391ee0c0df/out",
+            "out_dir": "/redacted/host-path-00020703",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#libc@0.2.184",
             "reason": "build-script-executed"
           },
@@ -1030,7 +1030,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde_core-e9531bdb6193ba06/out",
+            "out_dir": "/redacted/host-path-00020730",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.228",
             "reason": "build-script-executed"
           },
@@ -1042,10 +1042,10 @@
               "static=sha256"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out",
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out"
+              "native=/redacted/host-path-00020735",
+              "native=/redacted/host-path-00020735"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out",
+            "out_dir": "/redacted/host-path-00020735",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2-asm@0.6.4",
             "reason": "build-script-executed"
           },
@@ -1056,7 +1056,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/num-traits-021b026d3beb07e5/out",
+            "out_dir": "/redacted/host-path-00020711",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#num-traits@0.2.19",
             "reason": "build-script-executed"
           },
@@ -1067,7 +1067,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde-be62b92d4562b0f4/out",
+            "out_dir": "/redacted/host-path-00020727",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde@1.0.228",
             "reason": "build-script-executed"
           },
@@ -1076,7 +1076,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/zmij-3e9c54f9d8e35349/out",
+            "out_dir": "/redacted/host-path-00020743",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21",
             "reason": "build-script-executed"
           },
@@ -1085,7 +1085,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/thiserror-55ba6e71ece5289f/out",
+            "out_dir": "/redacted/host-path-00020737",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#thiserror@1.0.69",
             "reason": "build-script-executed"
           },
@@ -1097,7 +1097,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/curve25519-dalek-6a336085fd84cc17/out",
+            "out_dir": "/redacted/host-path-00020695",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@4.1.3",
             "reason": "build-script-executed"
           },
@@ -1106,7 +1106,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/anyhow-0f85b58ad6563fc7/out",
+            "out_dir": "/redacted/host-path-00020689",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.103",
             "reason": "build-script-executed"
           },
@@ -1117,7 +1117,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde_json-4f2c012de7ce2979/out",
+            "out_dir": "/redacted/host-path-00020731",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149",
             "reason": "build-script-executed"
           },
@@ -1134,7 +1134,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/rustix-45904a0d500e0c0b/out",
+            "out_dir": "/redacted/host-path-00020722",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.4",
             "reason": "build-script-executed"
           },
@@ -1145,9 +1145,9 @@
               "static=sqlite3"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/libsqlite3-sys-10fe53ba697a87a6/out"
+              "native=/redacted/host-path-00020707"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/libsqlite3-sys-10fe53ba697a87a6/out",
+            "out_dir": "/redacted/host-path-00020707",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#libsqlite3-sys@0.39.0",
             "reason": "build-script-executed"
           },
@@ -1158,7 +1158,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/borsh-6bdef03b031dcba8/out",
+            "out_dir": "/redacted/host-path-00020691",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#borsh@1.8.0",
             "reason": "build-script-executed"
           },
@@ -1167,7 +1167,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/getrandom-b37e72086bc7b097/out",
+            "out_dir": "/redacted/host-path-00020702",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.2",
             "reason": "build-script-executed"
           }
@@ -1190,7 +1190,7 @@
       "record_sha256": "b14df7057bb401d3b184e84d21a3fb48add0f4e61609366646a13abd40930782",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [],
       "started_utc": "2026-11-12T01:00:28.210876+00:00",
@@ -1203,7 +1203,7 @@
     {
       "accepted": true,
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--offline",
@@ -1218,7 +1218,7 @@
         "--nocapture",
         "--test-threads=1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 47.992944,
       "execution_error": null,
       "exit_code": 0,
@@ -1236,7 +1236,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/generic-array-8dfb2b39765de00e/out",
+            "out_dir": "/redacted/host-path-00020697",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7",
             "reason": "build-script-executed"
           },
@@ -1249,7 +1249,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/proc-macro2-4a599ed645bc3058/out",
+            "out_dir": "/redacted/host-path-00020717",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106",
             "reason": "build-script-executed"
           },
@@ -1258,7 +1258,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/quote-0570cbb96c29a4e7/out",
+            "out_dir": "/redacted/host-path-00020719",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45",
             "reason": "build-script-executed"
           },
@@ -1270,10 +1270,10 @@
               "static=sha256"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out",
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out"
+              "native=/redacted/host-path-00020735",
+              "native=/redacted/host-path-00020735"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out",
+            "out_dir": "/redacted/host-path-00020735",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2-asm@0.6.4",
             "reason": "build-script-executed"
           },
@@ -1282,7 +1282,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde_core-e9531bdb6193ba06/out",
+            "out_dir": "/redacted/host-path-00020730",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.228",
             "reason": "build-script-executed"
           },
@@ -1291,7 +1291,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/zmij-3e9c54f9d8e35349/out",
+            "out_dir": "/redacted/host-path-00020743",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21",
             "reason": "build-script-executed"
           },
@@ -1302,7 +1302,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/libc-90cda0789b1beb49/out",
+            "out_dir": "/redacted/host-path-00020704",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#libc@0.2.184",
             "reason": "build-script-executed"
           },
@@ -1313,9 +1313,9 @@
               "static=sqlite3"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/libsqlite3-sys-10fe53ba697a87a6/out"
+              "native=/redacted/host-path-00020707"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/libsqlite3-sys-10fe53ba697a87a6/out",
+            "out_dir": "/redacted/host-path-00020707",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#libsqlite3-sys@0.39.0",
             "reason": "build-script-executed"
           },
@@ -1327,7 +1327,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/curve25519-dalek-6a336085fd84cc17/out",
+            "out_dir": "/redacted/host-path-00020695",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@4.1.3",
             "reason": "build-script-executed"
           },
@@ -1338,7 +1338,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde-be62b92d4562b0f4/out",
+            "out_dir": "/redacted/host-path-00020727",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde@1.0.228",
             "reason": "build-script-executed"
           },
@@ -1349,7 +1349,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde_json-556b6cf5c302a042/out",
+            "out_dir": "/redacted/host-path-00020732",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149",
             "reason": "build-script-executed"
           },
@@ -1360,7 +1360,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/num-traits-021b026d3beb07e5/out",
+            "out_dir": "/redacted/host-path-00020711",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#num-traits@0.2.19",
             "reason": "build-script-executed"
           },
@@ -1369,7 +1369,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/thiserror-55ba6e71ece5289f/out",
+            "out_dir": "/redacted/host-path-00020737",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#thiserror@1.0.69",
             "reason": "build-script-executed"
           },
@@ -1378,7 +1378,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/anyhow-0f85b58ad6563fc7/out",
+            "out_dir": "/redacted/host-path-00020689",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.103",
             "reason": "build-script-executed"
           },
@@ -1389,7 +1389,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/borsh-6bdef03b031dcba8/out",
+            "out_dir": "/redacted/host-path-00020691",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#borsh@1.8.0",
             "reason": "build-script-executed"
           },
@@ -1406,7 +1406,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/rustix-fcd6140c69dfca0b/out",
+            "out_dir": "/redacted/host-path-00020726",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.4",
             "reason": "build-script-executed"
           },
@@ -1415,7 +1415,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/getrandom-b37e72086bc7b097/out",
+            "out_dir": "/redacted/host-path-00020702",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.2",
             "reason": "build-script-executed"
           },
@@ -1427,7 +1427,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/nix-36067d6bef9cb6fd/out",
+            "out_dir": "/redacted/host-path-00020709",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#nix@0.30.1",
             "reason": "build-script-executed"
           },
@@ -1449,10 +1449,10 @@
               "static=trnm_sqlite_layout_witness"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/trnm-sqlite-io-boundary-d67ff94a357995c9/out"
+              "native=/redacted/host-path-00020741"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/trnm-sqlite-io-boundary-d67ff94a357995c9/out",
-            "package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+            "out_dir": "/redacted/host-path-00020741",
+            "package_id": "path+file:///redacted/host-path-00020629",
             "reason": "build-script-executed"
           }
         ],
@@ -1474,7 +1474,7 @@
       "record_sha256": "b355db3890f0eebe6f779f794684a8a7b4cdc462c0a737407fa8a4cf5880711b",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": true,
       "sqlite_witnesses": [
         {
@@ -1497,10 +1497,10 @@
               "static=trnm_sqlite_layout_witness"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/trnm-sqlite-io-boundary-d67ff94a357995c9/out"
+              "native=/redacted/host-path-00020741"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/trnm-sqlite-io-boundary-d67ff94a357995c9/out",
-            "package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+            "out_dir": "/redacted/host-path-00020741",
+            "package_id": "path+file:///redacted/host-path-00020629",
             "reason": "build-script-executed"
           }
         }
@@ -1515,7 +1515,7 @@
     {
       "accepted": true,
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--offline",
@@ -1532,7 +1532,7 @@
         "--nocapture",
         "--test-threads=1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.218034,
       "execution_error": null,
       "exit_code": 0,
@@ -1552,7 +1552,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/proc-macro2-4a599ed645bc3058/out",
+            "out_dir": "/redacted/host-path-00020717",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106",
             "reason": "build-script-executed"
           },
@@ -1561,7 +1561,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/quote-0570cbb96c29a4e7/out",
+            "out_dir": "/redacted/host-path-00020719",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45",
             "reason": "build-script-executed"
           },
@@ -1572,7 +1572,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/generic-array-8dfb2b39765de00e/out",
+            "out_dir": "/redacted/host-path-00020697",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7",
             "reason": "build-script-executed"
           },
@@ -1581,7 +1581,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde_core-e9531bdb6193ba06/out",
+            "out_dir": "/redacted/host-path-00020730",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.228",
             "reason": "build-script-executed"
           },
@@ -1593,10 +1593,10 @@
               "static=sha256"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out",
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out"
+              "native=/redacted/host-path-00020735",
+              "native=/redacted/host-path-00020735"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out",
+            "out_dir": "/redacted/host-path-00020735",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2-asm@0.6.4",
             "reason": "build-script-executed"
           },
@@ -1607,7 +1607,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/num-traits-021b026d3beb07e5/out",
+            "out_dir": "/redacted/host-path-00020711",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#num-traits@0.2.19",
             "reason": "build-script-executed"
           },
@@ -1618,7 +1618,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde-be62b92d4562b0f4/out",
+            "out_dir": "/redacted/host-path-00020727",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde@1.0.228",
             "reason": "build-script-executed"
           },
@@ -1627,7 +1627,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/zmij-3e9c54f9d8e35349/out",
+            "out_dir": "/redacted/host-path-00020743",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21",
             "reason": "build-script-executed"
           },
@@ -1636,7 +1636,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/thiserror-55ba6e71ece5289f/out",
+            "out_dir": "/redacted/host-path-00020737",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#thiserror@1.0.69",
             "reason": "build-script-executed"
           },
@@ -1648,7 +1648,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/curve25519-dalek-6a336085fd84cc17/out",
+            "out_dir": "/redacted/host-path-00020695",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@4.1.3",
             "reason": "build-script-executed"
           },
@@ -1657,7 +1657,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/anyhow-0f85b58ad6563fc7/out",
+            "out_dir": "/redacted/host-path-00020689",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.103",
             "reason": "build-script-executed"
           },
@@ -1668,7 +1668,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde_json-556b6cf5c302a042/out",
+            "out_dir": "/redacted/host-path-00020732",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149",
             "reason": "build-script-executed"
           },
@@ -1685,7 +1685,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/rustix-d6ec53f5b3a92967/out",
+            "out_dir": "/redacted/host-path-00020725",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.4",
             "reason": "build-script-executed"
           }
@@ -1708,7 +1708,7 @@
       "record_sha256": "9d00e5fd8492690efd16de17b54c2e13cc433c7da5abc5f4fdc39e7596d4a232",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [],
       "started_utc": "2026-11-12T01:01:22.547145+00:00",
@@ -1721,7 +1721,7 @@
     {
       "accepted": true,
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--offline",
@@ -1738,7 +1738,7 @@
         "--nocapture",
         "--test-threads=1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 1.828394,
       "execution_error": null,
       "exit_code": 0,
@@ -1756,7 +1756,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/generic-array-8dfb2b39765de00e/out",
+            "out_dir": "/redacted/host-path-00020697",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7",
             "reason": "build-script-executed"
           },
@@ -1769,7 +1769,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/proc-macro2-4a599ed645bc3058/out",
+            "out_dir": "/redacted/host-path-00020717",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106",
             "reason": "build-script-executed"
           },
@@ -1778,7 +1778,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/quote-0570cbb96c29a4e7/out",
+            "out_dir": "/redacted/host-path-00020719",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45",
             "reason": "build-script-executed"
           },
@@ -1790,10 +1790,10 @@
               "static=sha256"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out",
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out"
+              "native=/redacted/host-path-00020735",
+              "native=/redacted/host-path-00020735"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out",
+            "out_dir": "/redacted/host-path-00020735",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2-asm@0.6.4",
             "reason": "build-script-executed"
           },
@@ -1802,7 +1802,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde_core-e9531bdb6193ba06/out",
+            "out_dir": "/redacted/host-path-00020730",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.228",
             "reason": "build-script-executed"
           },
@@ -1811,7 +1811,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/zmij-3e9c54f9d8e35349/out",
+            "out_dir": "/redacted/host-path-00020743",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21",
             "reason": "build-script-executed"
           },
@@ -1822,7 +1822,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/libc-90cda0789b1beb49/out",
+            "out_dir": "/redacted/host-path-00020704",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#libc@0.2.184",
             "reason": "build-script-executed"
           },
@@ -1834,7 +1834,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/curve25519-dalek-6a336085fd84cc17/out",
+            "out_dir": "/redacted/host-path-00020695",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@4.1.3",
             "reason": "build-script-executed"
           },
@@ -1845,9 +1845,9 @@
               "static=sqlite3"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/libsqlite3-sys-10fe53ba697a87a6/out"
+              "native=/redacted/host-path-00020707"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/libsqlite3-sys-10fe53ba697a87a6/out",
+            "out_dir": "/redacted/host-path-00020707",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#libsqlite3-sys@0.39.0",
             "reason": "build-script-executed"
           },
@@ -1858,7 +1858,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde_json-556b6cf5c302a042/out",
+            "out_dir": "/redacted/host-path-00020732",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149",
             "reason": "build-script-executed"
           },
@@ -1869,7 +1869,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde-be62b92d4562b0f4/out",
+            "out_dir": "/redacted/host-path-00020727",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde@1.0.228",
             "reason": "build-script-executed"
           },
@@ -1880,7 +1880,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/num-traits-021b026d3beb07e5/out",
+            "out_dir": "/redacted/host-path-00020711",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#num-traits@0.2.19",
             "reason": "build-script-executed"
           },
@@ -1889,7 +1889,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/thiserror-55ba6e71ece5289f/out",
+            "out_dir": "/redacted/host-path-00020737",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#thiserror@1.0.69",
             "reason": "build-script-executed"
           },
@@ -1898,7 +1898,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/anyhow-0f85b58ad6563fc7/out",
+            "out_dir": "/redacted/host-path-00020689",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.103",
             "reason": "build-script-executed"
           },
@@ -1909,7 +1909,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/borsh-6bdef03b031dcba8/out",
+            "out_dir": "/redacted/host-path-00020691",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#borsh@1.8.0",
             "reason": "build-script-executed"
           },
@@ -1926,7 +1926,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/rustix-fcd6140c69dfca0b/out",
+            "out_dir": "/redacted/host-path-00020726",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.4",
             "reason": "build-script-executed"
           },
@@ -1935,7 +1935,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/getrandom-b37e72086bc7b097/out",
+            "out_dir": "/redacted/host-path-00020702",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.2",
             "reason": "build-script-executed"
           },
@@ -1947,7 +1947,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/nix-36067d6bef9cb6fd/out",
+            "out_dir": "/redacted/host-path-00020709",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#nix@0.30.1",
             "reason": "build-script-executed"
           },
@@ -1969,10 +1969,10 @@
               "static=trnm_sqlite_layout_witness"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/trnm-sqlite-io-boundary-d67ff94a357995c9/out"
+              "native=/redacted/host-path-00020741"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/trnm-sqlite-io-boundary-d67ff94a357995c9/out",
-            "package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+            "out_dir": "/redacted/host-path-00020741",
+            "package_id": "path+file:///redacted/host-path-00020629",
             "reason": "build-script-executed"
           }
         ],
@@ -1994,7 +1994,7 @@
       "record_sha256": "786a1331f5af58152f809e15e354dff42f4b3954558a1ff55e6144bdc705edaf",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": true,
       "sqlite_witnesses": [
         {
@@ -2017,10 +2017,10 @@
               "static=trnm_sqlite_layout_witness"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/trnm-sqlite-io-boundary-d67ff94a357995c9/out"
+              "native=/redacted/host-path-00020741"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/trnm-sqlite-io-boundary-d67ff94a357995c9/out",
-            "package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+            "out_dir": "/redacted/host-path-00020741",
+            "package_id": "path+file:///redacted/host-path-00020629",
             "reason": "build-script-executed"
           }
         }
@@ -2035,7 +2035,7 @@
     {
       "accepted": true,
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--offline",
@@ -2051,7 +2051,7 @@
         "--nocapture",
         "--test-threads=1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.218748,
       "execution_error": null,
       "exit_code": 0,
@@ -2071,7 +2071,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/proc-macro2-4a599ed645bc3058/out",
+            "out_dir": "/redacted/host-path-00020717",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106",
             "reason": "build-script-executed"
           },
@@ -2080,7 +2080,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/quote-0570cbb96c29a4e7/out",
+            "out_dir": "/redacted/host-path-00020719",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45",
             "reason": "build-script-executed"
           },
@@ -2091,7 +2091,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/generic-array-8dfb2b39765de00e/out",
+            "out_dir": "/redacted/host-path-00020697",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7",
             "reason": "build-script-executed"
           },
@@ -2100,7 +2100,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde_core-e9531bdb6193ba06/out",
+            "out_dir": "/redacted/host-path-00020730",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.228",
             "reason": "build-script-executed"
           },
@@ -2112,10 +2112,10 @@
               "static=sha256"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out",
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out"
+              "native=/redacted/host-path-00020735",
+              "native=/redacted/host-path-00020735"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out",
+            "out_dir": "/redacted/host-path-00020735",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2-asm@0.6.4",
             "reason": "build-script-executed"
           },
@@ -2126,7 +2126,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/num-traits-021b026d3beb07e5/out",
+            "out_dir": "/redacted/host-path-00020711",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#num-traits@0.2.19",
             "reason": "build-script-executed"
           },
@@ -2135,7 +2135,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/thiserror-55ba6e71ece5289f/out",
+            "out_dir": "/redacted/host-path-00020737",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#thiserror@1.0.69",
             "reason": "build-script-executed"
           },
@@ -2146,7 +2146,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde-be62b92d4562b0f4/out",
+            "out_dir": "/redacted/host-path-00020727",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde@1.0.228",
             "reason": "build-script-executed"
           },
@@ -2155,7 +2155,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/zmij-3e9c54f9d8e35349/out",
+            "out_dir": "/redacted/host-path-00020743",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21",
             "reason": "build-script-executed"
           },
@@ -2167,7 +2167,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/curve25519-dalek-6a336085fd84cc17/out",
+            "out_dir": "/redacted/host-path-00020695",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@4.1.3",
             "reason": "build-script-executed"
           },
@@ -2178,7 +2178,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde_json-556b6cf5c302a042/out",
+            "out_dir": "/redacted/host-path-00020732",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149",
             "reason": "build-script-executed"
           },
@@ -2187,7 +2187,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/anyhow-0f85b58ad6563fc7/out",
+            "out_dir": "/redacted/host-path-00020689",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.103",
             "reason": "build-script-executed"
           },
@@ -2204,7 +2204,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/rustix-d6ec53f5b3a92967/out",
+            "out_dir": "/redacted/host-path-00020725",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.4",
             "reason": "build-script-executed"
           }
@@ -2227,7 +2227,7 @@
       "record_sha256": "a058c6e8ea5d608e87fa0318df8892a95349af1429de8e65a1401a3716aed70c",
       "rejections": [],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [],
       "started_utc": "2026-11-12T01:01:24.614876+00:00",
@@ -2240,7 +2240,7 @@
     {
       "accepted": false,
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "clippy",
         "--locked",
         "--offline",
@@ -2254,7 +2254,7 @@
         "-D",
         "warnings"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 96.623685,
       "execution_error": null,
       "exit_code": 101,
@@ -2272,7 +2272,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/generic-array-8dfb2b39765de00e/out",
+            "out_dir": "/redacted/host-path-00020697",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7",
             "reason": "build-script-executed"
           },
@@ -2284,10 +2284,10 @@
               "static=sha256"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out",
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out"
+              "native=/redacted/host-path-00020735",
+              "native=/redacted/host-path-00020735"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/sha2-asm-5496e21e45cba969/out",
+            "out_dir": "/redacted/host-path-00020735",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2-asm@0.6.4",
             "reason": "build-script-executed"
           },
@@ -2300,7 +2300,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/proc-macro2-4a599ed645bc3058/out",
+            "out_dir": "/redacted/host-path-00020717",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106",
             "reason": "build-script-executed"
           },
@@ -2309,7 +2309,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/quote-0570cbb96c29a4e7/out",
+            "out_dir": "/redacted/host-path-00020719",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45",
             "reason": "build-script-executed"
           },
@@ -2320,7 +2320,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/libc-90cda0789b1beb49/out",
+            "out_dir": "/redacted/host-path-00020704",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#libc@0.2.184",
             "reason": "build-script-executed"
           },
@@ -2329,7 +2329,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde_core-e9531bdb6193ba06/out",
+            "out_dir": "/redacted/host-path-00020730",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.228",
             "reason": "build-script-executed"
           },
@@ -2340,7 +2340,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde-be62b92d4562b0f4/out",
+            "out_dir": "/redacted/host-path-00020727",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde@1.0.228",
             "reason": "build-script-executed"
           },
@@ -2349,7 +2349,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/zmij-3e9c54f9d8e35349/out",
+            "out_dir": "/redacted/host-path-00020743",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21",
             "reason": "build-script-executed"
           },
@@ -2360,7 +2360,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/serde_json-4f2c012de7ce2979/out",
+            "out_dir": "/redacted/host-path-00020731",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149",
             "reason": "build-script-executed"
           },
@@ -2372,7 +2372,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/curve25519-dalek-296d962297d715fc/out",
+            "out_dir": "/redacted/host-path-00020694",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@4.1.3",
             "reason": "build-script-executed"
           },
@@ -2389,7 +2389,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/rustix-fcd6140c69dfca0b/out",
+            "out_dir": "/redacted/host-path-00020726",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.4",
             "reason": "build-script-executed"
           },
@@ -2398,7 +2398,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/thiserror-55ba6e71ece5289f/out",
+            "out_dir": "/redacted/host-path-00020737",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#thiserror@1.0.69",
             "reason": "build-script-executed"
           },
@@ -2407,7 +2407,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/getrandom-7e5026a8956dcd91/out",
+            "out_dir": "/redacted/host-path-00020701",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.2",
             "reason": "build-script-executed"
           },
@@ -2418,7 +2418,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/num-traits-021b026d3beb07e5/out",
+            "out_dir": "/redacted/host-path-00020711",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#num-traits@0.2.19",
             "reason": "build-script-executed"
           },
@@ -2427,7 +2427,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/anyhow-0f85b58ad6563fc7/out",
+            "out_dir": "/redacted/host-path-00020689",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.103",
             "reason": "build-script-executed"
           },
@@ -2456,7 +2456,7 @@
               "crypto"
             ],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/openssl-sys-be5042f97574949f/out",
+            "out_dir": "/redacted/host-path-00020716",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#openssl-sys@0.9.117",
             "reason": "build-script-executed"
           },
@@ -2476,7 +2476,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/openssl-0ddd1081380424e2/out",
+            "out_dir": "/redacted/host-path-00020713",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#openssl@0.10.81",
             "reason": "build-script-executed"
           },
@@ -2487,9 +2487,9 @@
               "static=sqlite3"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/libsqlite3-sys-10fe53ba697a87a6/out"
+              "native=/redacted/host-path-00020707"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/libsqlite3-sys-10fe53ba697a87a6/out",
+            "out_dir": "/redacted/host-path-00020707",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#libsqlite3-sys@0.39.0",
             "reason": "build-script-executed"
           },
@@ -2500,7 +2500,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/borsh-6bdef03b031dcba8/out",
+            "out_dir": "/redacted/host-path-00020691",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#borsh@1.8.0",
             "reason": "build-script-executed"
           },
@@ -2522,10 +2522,10 @@
               "static=trnm_sqlite_layout_witness"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/trnm-sqlite-io-boundary-ff1375e9f7008b9d/out"
+              "native=/redacted/host-path-00020742"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/trnm-sqlite-io-boundary-ff1375e9f7008b9d/out",
-            "package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+            "out_dir": "/redacted/host-path-00020742",
+            "package_id": "path+file:///redacted/host-path-00020629",
             "reason": "build-script-executed"
           },
           {
@@ -2536,7 +2536,7 @@
             "env": [],
             "linked_libs": [],
             "linked_paths": [],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/nix-36067d6bef9cb6fd/out",
+            "out_dir": "/redacted/host-path-00020709",
             "package_id": "registry+https://github.com/rust-lang/crates.io-index#nix@0.30.1",
             "reason": "build-script-executed"
           }
@@ -2554,7 +2554,7 @@
         "command did not complete successfully"
       ],
       "source_snapshot_sha256": null,
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [
         {
@@ -2577,10 +2577,10 @@
               "static=trnm_sqlite_layout_witness"
             ],
             "linked_paths": [
-              "native=/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/trnm-sqlite-io-boundary-ff1375e9f7008b9d/out"
+              "native=/redacted/host-path-00020742"
             ],
-            "out_dir": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target/debug/build/trnm-sqlite-io-boundary-ff1375e9f7008b9d/out",
-            "package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+            "out_dir": "/redacted/host-path-00020742",
+            "package_id": "path+file:///redacted/host-path-00020629",
             "reason": "build-script-executed"
           }
         }
@@ -2603,9 +2603,9 @@
         "--expected-head",
         "04f5b5515774aab6663bb80cf7831fe07367ba81",
         "--output",
-        "/home/qian-qi/work/chain-pon-outcome-7612-c2-gates-04f5b5515774/source-after.json"
+        "/redacted/host-path-00020150"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 15.707322,
       "execution_error": null,
       "exit_code": 0,
@@ -2627,7 +2627,7 @@
       "record_sha256": "906180dc24db8a59d43cbcb7ee7c7065de4a0be39d984247e5d8af1997229b52",
       "rejections": [],
       "source_snapshot_sha256": "23f2bf83703a27301f81eddec791709d30a023d981acc60f03ca9999960fae62",
-      "sqlite_package_id": "path+file:///home/qian-qi/work/chain-pon-outcome-7612-publish/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0",
+      "sqlite_package_id": "path+file:///redacted/host-path-00020629",
       "sqlite_witness_required": false,
       "sqlite_witnesses": [],
       "started_utc": "2026-11-12T01:03:01.471618+00:00",
@@ -2642,6 +2642,6 @@
   "production_activation": false,
   "schema": "pon-learning-outcome-c2-command-observation-v1",
   "source_head": "04f5b5515774aab6663bb80cf7831fe07367ba81",
-  "source_root": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
-  "target_directory": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target"
+  "source_root": "/redacted/host-path-00020163",
+  "target_directory": "/redacted/host-path-00020687"
 }

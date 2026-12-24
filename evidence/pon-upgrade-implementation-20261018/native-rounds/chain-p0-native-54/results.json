@@ -27,7 +27,7 @@
     {
       "name": "fmt",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "fmt",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -41,7 +41,7 @@
     {
       "name": "quorum-native",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--manifest-path",
@@ -57,7 +57,7 @@
     {
       "name": "two-generation-quorum",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--manifest-path",
@@ -78,7 +78,7 @@
     {
       "name": "model-evidence-native",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--manifest-path",
@@ -94,7 +94,7 @@
     {
       "name": "public-evaluation-native",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--manifest-path",
@@ -114,7 +114,7 @@
     {
       "name": "unpaid-shared64-native",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--manifest-path",
@@ -133,7 +133,7 @@
     {
       "name": "intake-native",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--manifest-path",
@@ -149,7 +149,7 @@
     {
       "name": "public-services-native",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--manifest-path",
@@ -171,7 +171,7 @@
     {
       "name": "strict-clippy",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "clippy",
         "--locked",
         "--manifest-path",
@@ -193,7 +193,7 @@
     {
       "name": "w1-seed1",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "run",
         "--offline",
         "--release",
@@ -218,13 +218,13 @@
       ],
       "returncode": 0,
       "elapsed_seconds": 61.55600511498051,
-      "target_dir": "/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance",
+      "target_dir": "/redacted/host-path-00030128",
       "stdout_bytes": 160318
     },
     {
       "name": "w1-seed2",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "run",
         "--offline",
         "--release",
@@ -249,13 +249,13 @@
       ],
       "returncode": 0,
       "elapsed_seconds": 0.604967896011658,
-      "target_dir": "/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance",
+      "target_dir": "/redacted/host-path-00030128",
       "stdout_bytes": 161970
     },
     {
       "name": "w1-exhausted",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "run",
         "--offline",
         "--release",
@@ -280,13 +280,13 @@
       ],
       "returncode": 0,
       "elapsed_seconds": 0.19374496897216886,
-      "target_dir": "/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance",
+      "target_dir": "/redacted/host-path-00030128",
       "stdout_bytes": 20517
     },
     {
       "name": "w1-receiver-budget",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "run",
         "--offline",
         "--release",
@@ -311,7 +311,7 @@
       ],
       "returncode": 0,
       "elapsed_seconds": 2.9447038890211843,
-      "target_dir": "/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance",
+      "target_dir": "/redacted/host-path-00030128",
       "stdout_bytes": 7545247
     }
   ]

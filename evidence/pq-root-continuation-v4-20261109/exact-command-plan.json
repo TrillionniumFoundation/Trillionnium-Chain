@@ -18,7 +18,7 @@
   {
     "name": "versions-openssl",
     "argv": [
-      "/home/qq/trnm-v4-e12ecc-recovery/tmp/trnm-pq-provider-3.5.9.EuFYF5vc/install/bin/openssl",
+      "/redacted/host-path-00039126",
       "version",
       "-a"
     ]
@@ -257,7 +257,7 @@
       "python3",
       "scripts/ci/run_pq_root_continuation_v4.py",
       "--out",
-      "/home/qq/trnm-v4-e12ecc-recovery/exact-0d999240/native-v4"
+      "/redacted/host-path-00039111"
     ]
   },
   {
@@ -266,7 +266,7 @@
       "python3",
       "scripts/ci/run_pq_root_native_v3.py",
       "--out",
-      "/home/qq/trnm-v4-e12ecc-recovery/exact-0d999240/native-v3"
+      "/redacted/host-path-00039110"
     ]
   },
   {

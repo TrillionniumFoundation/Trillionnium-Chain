@@ -1,6 +1,6 @@
-   Compiling trnm-data-availability v0.1.0 (/home/qq/work/chain-cell-paged-model-34e09-20261110/trillionnium/crates/trnm-data-availability)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00042084)
     Finished `release` profile [optimized] target(s) in 47.48s
-     Running unittests src/lib.rs (/home/qq/work/chain-cell-paged-model-34e09-20261110-target/release/deps/trnm_data_availability-005cca701b2d81ac)
+     Running unittests src/lib.rs (/redacted/host-path-00041988)
 
 running 11 tests
 test cell::erasure::retained_plan::paged::restore::tests::paged_consumer_restore_catalog_change_cannot_be_hidden_by_a_readable_selected_version ... ok
@@ -17,67 +17,67 @@ test cell::erasure::retained_plan::paged::restore::tests::paged_consumer_restore
 
 test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 762 filtered out; finished in 10.73s
 
-     Running unittests src/bin/trnm-cell.rs (/home/qq/work/chain-cell-paged-model-34e09-20261110-target/release/deps/trnm_cell-ea003aa4561b7e72)
+     Running unittests src/bin/trnm-cell.rs (/redacted/host-path-00041986)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running unittests src/bin/trnm-cell-discovery.rs (/home/qq/work/chain-cell-paged-model-34e09-20261110-target/release/deps/trnm_cell_discovery-1c1a4b1be69e5808)
+     Running unittests src/bin/trnm-cell-discovery.rs (/redacted/host-path-00041987)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests/cell_cache_wal_cli.rs (/home/qq/work/chain-cell-paged-model-34e09-20261110-target/release/deps/cell_cache_wal_cli-2b68b96423705d79)
+     Running tests/cell_cache_wal_cli.rs (/redacted/host-path-00041977)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
 
-     Running tests/cell_closure_cli.rs (/home/qq/work/chain-cell-paged-model-34e09-20261110-target/release/deps/cell_closure_cli-862321df03ef3167)
+     Running tests/cell_closure_cli.rs (/redacted/host-path-00041978)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
 
-     Running tests/cell_discovery_cli.rs (/home/qq/work/chain-cell-paged-model-34e09-20261110-target/release/deps/cell_discovery_cli-0ce3396339a8a68c)
+     Running tests/cell_discovery_cli.rs (/redacted/host-path-00041979)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
 
-     Running tests/cell_fetch_deadline_cli.rs (/home/qq/work/chain-cell-paged-model-34e09-20261110-target/release/deps/cell_fetch_deadline_cli-d835b9e919067acf)
+     Running tests/cell_fetch_deadline_cli.rs (/redacted/host-path-00041980)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
 
-     Running tests/cell_persistent_cli.rs (/home/qq/work/chain-cell-paged-model-34e09-20261110-target/release/deps/cell_persistent_cli-f3377dd996b7fb46)
+     Running tests/cell_persistent_cli.rs (/redacted/host-path-00041981)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
 
-     Running tests/cell_provider_ready_cli.rs (/home/qq/work/chain-cell-paged-model-34e09-20261110-target/release/deps/cell_provider_ready_cli-dc1ccfa7f173acd6)
+     Running tests/cell_provider_ready_cli.rs (/redacted/host-path-00041982)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
 
-     Running tests/cell_release_cli.rs (/home/qq/work/chain-cell-paged-model-34e09-20261110-target/release/deps/cell_release_cli-ffffa49dba5fc49d)
+     Running tests/cell_release_cli.rs (/redacted/host-path-00041983)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
 
-     Running tests/cell_tensor_cli.rs (/home/qq/work/chain-cell-paged-model-34e09-20261110-target/release/deps/cell_tensor_cli-0feadea145bfb942)
+     Running tests/cell_tensor_cli.rs (/redacted/host-path-00041984)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
 
-     Running tests/pq_cell_cli.rs (/home/qq/work/chain-cell-paged-model-34e09-20261110-target/release/deps/pq_cell_cli-30fbc1d39314c1a7)
+     Running tests/pq_cell_cli.rs (/redacted/host-path-00041985)
 
 running 0 tests
 

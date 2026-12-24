@@ -29,7 +29,7 @@
         "--expected-head",
         "1d29818ad927f549f43d74a06f51e91771feac70",
         "--output",
-        "/home/qian-qi/work/chain-pq-seven-layer-composition-20261108-21690/validation-source-1d29818-v2/source-before.json"
+        "/redacted/host-path-00022526"
       ],
       "exit_code": 0,
       "finished_unix_seconds": 1794138714.4554439,
@@ -478,7 +478,7 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "--version"
       ],
       "exit_code": 0,
@@ -497,7 +497,7 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "metadata",
         "--locked",
         "--offline",
@@ -522,7 +522,7 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "metadata",
         "--locked",
         "--offline",
@@ -548,7 +548,7 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "metadata",
         "--locked",
         "--offline",
@@ -573,7 +573,7 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "fmt",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -597,7 +597,7 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "clippy",
         "--locked",
         "--offline",
@@ -626,7 +626,7 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "test",
         "--locked",
         "--offline",
@@ -664,7 +664,7 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "test",
         "--locked",
         "--offline",
@@ -711,7 +711,7 @@
         "--expected-head",
         "1d29818ad927f549f43d74a06f51e91771feac70",
         "--output",
-        "/home/qian-qi/work/chain-pq-seven-layer-composition-20261108-21690/validation-source-1d29818-v2/source-after.json"
+        "/redacted/host-path-00022525"
       ],
       "exit_code": 0,
       "finished_unix_seconds": 1794139291.7358336,
@@ -738,7 +738,7 @@
   "native_checks_requested": true,
   "production_activation": false,
   "result": "PASS",
-  "root": "/home/qian-qi/work/chain-pq-seven-layer-composition-20261108-21690/repo-worktree",
+  "root": "/redacted/host-path-00022524",
   "runner": {
     "bytes": 8871,
     "sha256": "080dc1c54fb7f9a9990fcdcbdb83baf74e7065ab78c32534f65e8717990ce638"

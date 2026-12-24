@@ -1,0 +1,748 @@
+{
+  "schema": "public-evidence-redaction.v2",
+  "scope": "Verified raw evidence local paths. Redacted derivatives are not original hash-bound evidence.",
+  "source_ref": "821b87f24c26478a6a29614a90dbbebe47647d22",
+  "batch": 17,
+  "source_backup_sha256": "9551ec732a1362354cfd6511006e0792d7605e0a6dd9c2c5ebcd75eb578e8c6a",
+  "paths": [
+    {
+      "path": "evidence/pon-joint-consensus-daa-20261108/native-run-01.stderr",
+      "source_sha256": "02a4cc107584a54677b8e454efcab77e9d765b9c942453c6a1991d63e8fc5ac4",
+      "redacted_sha256": "4d104792fe3653a0c7ea52c940bbbe37f179a993ed9ccabcf8a572e74b021ad8",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-consensus-daa-20261108/native-run-02.json",
+      "source_sha256": "05e99606ad97d3b590510d6cff34476a1edfefa04ed8d09486c84b550aa7f02f",
+      "redacted_sha256": "5f3742f78661802bbac8dbd155252d27c273964cfdbf46f7c4a7868cd1b0746f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-consensus-daa-20261108/native-run-02.stderr.log",
+      "source_sha256": "08dee0962b9bdfe4cc080b4c6033b539e0ace3de7786986eedf975cdb99227c9",
+      "redacted_sha256": "d662d2bce802ee851880be5aa744080db40bae6da85649f3e16710affd01a896",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-consensus-daa-20261108/native-run-03.json",
+      "source_sha256": "14e92389fbad5d28f491d44d72d553af8179148a26762b43435ec02d833842e3",
+      "redacted_sha256": "6ec0d0e2a6d51ac78c2af33ebd4baa1d51518e76a12209614ab502e8377a30bb",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-consensus-daa-20261108/native-run-03.stderr.log",
+      "source_sha256": "037632c8b1912a40b293a87d2e42ffc2e756dac7c43ba69a4ce28991f02da4b0",
+      "redacted_sha256": "c7432ff7c959b1603042736ec57cb34a8e969daf2266a93316b4d988f9fe1352",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-consensus-daa-20261108/pq-provider-final/provider-reuse-verification-v1.json",
+      "source_sha256": "22c1799419d09edabfb14acfe0c08aae57973e437213ae5d04e664189d07fddd",
+      "redacted_sha256": "fda19c53cf0a4228a9f49cc4cedc2fadd805f6cfdf380b41b6ed39347ad822b4",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/pon-joint-consensus-daa-20261108/pq-provider-final/source-provider-v3.json",
+      "source_sha256": "3719f973337dc8fed5054665ba981d6b3c67be552dbe16dad9ad9073d5ac40a3",
+      "redacted_sha256": "d04bd234fb5db784079dc52f89f761a1cf829b0f6b71819c1c3efb243f742ff6",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/pon-joint-consensus-daa-20261108/profile-control-after.json",
+      "source_sha256": "110039f930f36539385b2e49ac7ccd001c39834bff12ca23d878ec10c8c9d5a0",
+      "redacted_sha256": "2a7a4a59df6d95fbe82569f50ad61830fbbaafc007039d2e9aa3aa604c775115",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-consensus-daa-20261108/profile-control-before.json",
+      "source_sha256": "4449ae9cabca7b995e58f307f7b3cb9f8c287a60e984ed36746c8b35e582a090",
+      "redacted_sha256": "0964d7f1ab5e9e499ca81c7545fe43a03679c9a2c93c83f14e21ac3f9cd97cf6",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-consensus-daa-20261108/reader-checks-02.json",
+      "source_sha256": "55db6ddd537b7d888bea221b1212103c965dbd09d362ac6debb97dece3369a2c",
+      "redacted_sha256": "f83344eb7eb95ff87a9e9f142d9932249a62b9835a77eb1290518fcdef7baee3",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-joint-consensus-daa-20261108/source-checks-02.json",
+      "source_sha256": "069692a868910ca26fbde79b81d8585f5d240bca28e1b05459feba29e1c28628",
+      "redacted_sha256": "1cb2675b0393995d5adcfb95aa36aaed669a10a2cbfba6d3f58130f8244a3828",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-consensus-daa-20261108/strict-clippy.stderr.log",
+      "source_sha256": "5481ce07c0824d3a50162118361b1d441ac06c692435d4dc10e706f167b76323",
+      "redacted_sha256": "dd65653306d79aa3f9cd8ec64e903398acb5e8c1f020d6612165554e2f4369e9",
+      "redactions": 28
+    },
+    {
+      "path": "evidence/pon-joint-consensus-daa-20261108/summary.json",
+      "source_sha256": "8de935edbe1614793b02a0d429af0df4c609216fc59482bfaf7cfdbce864aec4",
+      "redacted_sha256": "6181f625718212bfe6975d1e48381ca466e9ae50e076a479c94022300a3ada84",
+      "redactions": 20
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/ci-head-341b-terminal/publication-control.json",
+      "source_sha256": "ab2c3d82e19d62385b1bb1a5924fb573cde48adde89d8dcdc8487609c8e5a64f",
+      "redacted_sha256": "787c9f5e7ec41aef79520a6a889b134ca3c2e794a73200443549fc9d112c7a25",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/ci-original-42778406804/publication-failure.json",
+      "source_sha256": "fb856aea8dfe78621238c756a0dc8e2692c3e72ac1a1078e59b4f1993fd72e18",
+      "redacted_sha256": "4039a847eca59d33befcbeaec62900c0b60b08e7253c2ad1312eb37179efc88b",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/inventory-fix/shard-recovery-control.json",
+      "source_sha256": "b560af1ec732d5d136b51992189f5e0a56c2ea9d703f45907d067a145dff987c",
+      "redacted_sha256": "06a11844da22d491d212f6ae470b54b5a821e5be4f88ee50b222816ffe4a9378",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/native-control/CONTROL_RECOVERY_CHECKPOINT.json",
+      "source_sha256": "593e20b2aa1b6b6139e343a5bf8ab1c67b05a42dbba7e539da85eb748360c63a",
+      "redacted_sha256": "b9b62f67b979455081020d4bc62d594821ba95fea8a0a5f3151556149a5aff48",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/native-control/deploy-request.json",
+      "source_sha256": "3562b4c11cbb19560acb79658f0ab8b768da6974cc58723314c39f39e1f6098d",
+      "redacted_sha256": "0eb83bc408ba408e800389333b01b7ce72d722bb0331200bdad7792e9463ef86",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/native-control/deployed-file-info.json",
+      "source_sha256": "0d353386dd6a8519c8f577fcea55a3f634a0da9719980e5f9f7048f30c1fe027",
+      "redacted_sha256": "f022ceaf13490f3ac6dd2326edf8c74762e50ca435d92265f069829a3756c675",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/native-control/early-record-list.json",
+      "source_sha256": "214664a829ed9ccada3be21a48c26aeea34e6db4b7358daf40bcf6d5bcd50967",
+      "redacted_sha256": "6f86d71d4ac55832acad06e973f4cc304c0acf0c273cd74f68a51d798ce334f9",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/native-control/findings.json",
+      "source_sha256": "9074dfdc75a35da3ab72c6cda446f75976947b6e4393d9d041807f097ef7b965",
+      "redacted_sha256": "5814e44a5a231bf43a66f68aa8f757f61e0aa51f3308d9c93d61a735a50e900d",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/native-control/start-request.json",
+      "source_sha256": "15f3a0273d9391ad6ec0fd9ebd7c05c39c9fbcd30a736566da19819fedd1b0ae",
+      "redacted_sha256": "36b67fcdbd774227f3b26c732cdce287ee64f64bbbb2e26c6489f5ea0d530333",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/r1-terminal-validation/mac-control-timeout.json",
+      "source_sha256": "7834f689cd1a2afbd881dabab68999f12f1987f77c3eb99db9996e71219eb91f",
+      "redacted_sha256": "2b1adc5b6d79d4b2d31e6b8c4292907264e8ec029c1b00a0bf8e1b16b7961e1c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/r1-terminal/archive_info.json",
+      "source_sha256": "2b4516fb3e72f6ddc32a059de06897b0aa49afbb8ec56a24ada7cc4696a92d4c",
+      "redacted_sha256": "262472855c937f296516672ca046b48c5bba2f62033ea752044932541aa93075",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/r1-terminal/archive_read.json",
+      "source_sha256": "4775e3cd6f6328ea620bbe0f50988dfcb04ff941469964858c6feeb2632637d2",
+      "redacted_sha256": "010c7d40319f65f61bb823fea0570f78401e84d3386ea94c6b21d8a65136d8e9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/r1-terminal/process.stdout.log",
+      "source_sha256": "97453a726efed8680a97f675a1a08096b4f1e4a2a112a9179f58c098b3a29e03",
+      "redacted_sha256": "6b3f6b5911b5afb0236860f0bf02dae1773ac600363a10cdcd9a568209a61fdc",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/r1-terminal/process_read.json",
+      "source_sha256": "2b519b4b745a2146427a1bcee396f9f9d2acf2a3ddc13d41dcef5860f5467be1",
+      "redacted_sha256": "28c21b674d7d3b63d90f7924d1d22b64fb16e2140254cf6c4632ae314e5cdd20",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/r1-terminal/raw/environment.json",
+      "source_sha256": "d6183490efaf04694c92eefa5949573c955fb910e9f221e320e7fda1d77cab29",
+      "redacted_sha256": "bdd516501bfb9ada1a8dfa473f5ca371201b2afe5c71771224cbb1abb1c065ed",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/r1-terminal/raw/ownership.json",
+      "source_sha256": "7f54522af732a7e8ec9f569f8f690400c421e426e62396f852b8f5a3d9e1fcc1",
+      "redacted_sha256": "ad9434cfc3f6a9ffe1b031d1067974813d7827606c9546861c53d874c1d17a3d",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/r1-terminal/raw/raw-records-index.json",
+      "source_sha256": "3921b3a05cdc2dc42140ff65043eb9f273dce62bdd547839e19fcb41cd594153",
+      "redacted_sha256": "34e706e5e714b859c4160983c3a3b40a4b69a1a1faa6fcf7cff6641a42a43516",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/r1-terminal/recovery-request.json",
+      "source_sha256": "15f3a0273d9391ad6ec0fd9ebd7c05c39c9fbcd30a736566da19819fedd1b0ae",
+      "redacted_sha256": "36b67fcdbd774227f3b26c732cdce287ee64f64bbbb2e26c6489f5ea0d530333",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/r1-terminal/recovery.json",
+      "source_sha256": "0632560924ea4ebb5549a70b6e2d74fadf7e6290af0faecbd20602387344f3be",
+      "redacted_sha256": "2f7daba7fc9546d00203e4dbd63b1f46326de469c4ab2d246c1d67487a353898",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/r1-terminal/runner_info.json",
+      "source_sha256": "3e00481f598af055b42ef83de0ec557dfcb5b4e5e578ddd82781d9ac92d32371",
+      "redacted_sha256": "baba2c37471f7245289dc72e33c70c29e33386590749744e5617bf5fd7122196",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/runtime-shards-341b/current-publication-failure.json",
+      "source_sha256": "1d05a0f0ab1974511ff949361e81da45978c9aa7eb37039e243bd7717808b664",
+      "redacted_sha256": "58282ce9094db6ca72d5dbd676d1f78835cf17a9f7a7c24fe20100419378c9c7",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/pon-joint-production-tail-20261110/runtime-shards-341b/primary-terminal.json",
+      "source_sha256": "ae8295526db2b535692b23455e028b9604ded969fa74ac9503a1301ecb1dd209",
+      "redacted_sha256": "408872b5993f93df0dc46d93b96367ea2ff9f6c99f7a3b0b181c8f0019e9febf",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-joint-resource-competition-20261112/campaign/report.json",
+      "source_sha256": "caaa69a603e13d12c99cc145dc32c1afb47bbe8e4456e2cb29020a84d0d9da24",
+      "redacted_sha256": "05c501443e39942c1942bfb62d80689b5b5a52dbd737d8b77516fa0b83429a8a",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-resource-competition-20261112/collector-v1-failure-summary.json",
+      "source_sha256": "be1021609a3a99e9e1da68f07fd9593d40de650fec1d4be770b7d5955e94a65d",
+      "redacted_sha256": "2a3c01244ac5a3f06813c4972fd5d289dbbeb7c0addc6e62c69fb42021010617",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-resource-competition-20261112/formal-execution-summary-A.json",
+      "source_sha256": "cdbc237bbad5e0ad9eead69b00fce17f715d1491501d57fb2b4e2e2a947666d9",
+      "redacted_sha256": "a55fb968df2fd28d34a80912392afb26b3023ebcc998ee47127400e169a2af7a",
+      "redactions": 10
+    },
+    {
+      "path": "evidence/pon-joint-resource-competition-20261112/fullanalysis.json",
+      "source_sha256": "b5139d1353e7bebe7f4702ec6931a98133143e945ee8c039b62a51ba715f3d65",
+      "redacted_sha256": "05b8d2388b216cc89c50ec624645352d33b4b51779849aa86201b11640e396e5",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-resource-competition-20261112/native-execution-summary-A.json",
+      "source_sha256": "f028e870242e0e072ff7e6b3c52682c95720730b6acf7d44537ddde1d1198708",
+      "redacted_sha256": "780605f76f436dd34c125080dc1eeb8cff35c429e7c16d79342a95286ed33487",
+      "redactions": 17
+    },
+    {
+      "path": "evidence/pon-joint-resource-competition-20261112/posthoc-execution-summary.json",
+      "source_sha256": "5191e3656cb03d0b16d6ddc3bc2c09c436e58222d105584297f56e91febc6926",
+      "redacted_sha256": "21b085f52fd0ebb1f98f8c558c98ec53c5885079cf1f10fccf3b4f548aa142f3",
+      "redactions": 10
+    },
+    {
+      "path": "evidence/pon-joint-resource-competition-20261112/posthoc-summary.json",
+      "source_sha256": "284af634733aca925c5f92f4d4852673fb4a28ee7283e395fa99164d134a1d8c",
+      "redacted_sha256": "183bbc8ba7e2142252facda4b9865cc4556440924dd92ccf97bb8e1a0d6b95df",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-resource-competition-20261112/publication-index-recovery.json",
+      "source_sha256": "7f74173315f4fda89450ba25ac4474c141cc55581deebb216f046972f684bca2",
+      "redacted_sha256": "1f2b0ad4601df16ecb7c329f11c10d93770d7691434771908ea1c7f3e96f9145",
+      "redactions": 300
+    },
+    {
+      "path": "evidence/pon-joint-resource-competition-20261112/publication-packaging-provenance.json",
+      "source_sha256": "4cd651757c0a63f2f7cf4f55ef124d8c0f0385d8e907eb735d7c794e1ec67d58",
+      "redacted_sha256": "02c82d4555be1ee9d8d1a765da592ba836c01eec59a58dddf1d9a1ff61f460f8",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/pon-joint-resource-competition-20261112/raw-archive-inventory-A.json",
+      "source_sha256": "29674ec3ed2213306e478abce5371a9acf1a34c2e8f179d38e8484a3ace4fc96",
+      "redacted_sha256": "f7a4ab422dee8446b6b2059c079cdc5bd5c6056f05e182144280af56ca2391a2",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-joint-resource-competition-20261112/raw-archive-inventory.json",
+      "source_sha256": "8255893e357507e8d61c9de63cbe62f103ac5750811e7c99127be52d0817c60c",
+      "redacted_sha256": "e865ab7ad7d5b86503edc00d8559a824d9b36617eed107739c47c6f11d82e815",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/pon-joint-resource-competition-20261112/source-freeze.json",
+      "source_sha256": "9f8d50b50de62ae367178cc31c55b8ff83d182a284d3364b1218529c57d4bfa3",
+      "redacted_sha256": "dd4a5cb10e075bf3c72382b751fbc38af67f568f73752bda6abfb8871a944146",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-resource-contract-20261109/inventories/117-desktop-publication-receipts-files.json",
+      "source_sha256": "c64a93b0c18aa0736b6ab4298531c347395142da313b872bcac5e7c7b97a911f",
+      "redacted_sha256": "23277f113e38d90c6298dd76b5ed5ea6f780f445c8f1732ac031fbca86c6ff60",
+      "redactions": 320
+    },
+    {
+      "path": "evidence/pon-joint-resource-contract-20261109/main-hosted-readback-summary.json",
+      "source_sha256": "dbf300ae4c986afb37168a5eeb74849c61a1bb99576c84a1ddcd21da111078c1",
+      "redacted_sha256": "0aacfd8012e397fe591de2b969ea6a872b84962bcea1b00ae7486f7352afa22a",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-joint-resource-contract-20261109/native-components-summary.json",
+      "source_sha256": "73090032efbb98d9e0cf8976e9a79ff0892d49bb3963c9d9c5827db2bef2dfab",
+      "redacted_sha256": "3b196f31ac06014906f582e2978d72cd61c0f608faba285b785d3d10a135438c",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/pon-joint-resource-contract-20261109/root-main-readback.json",
+      "source_sha256": "d573640184364715cc5783f8aeca02d1c75daca096c3f7f2489ecf795b424eae",
+      "redacted_sha256": "60150f7d754bf0304d7fa4a3b8cfdd6242f44638f89848bc353fb168ccc536fd",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/b66-delivery-receipt.json",
+      "source_sha256": "6756c1eb3213639e2b92b484ea7950a3c033b72b002296ad8184625adf35b4dd",
+      "redacted_sha256": "e3e3509e746d0904a4709e89257cfbf08e2aa73d4e197593df344c64855fd1cf",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/b66-remote/native-complete-source-gates/cargo-metadata-locked-offline.log",
+      "source_sha256": "8ab9b5a47c1d461e9da1a9ced5d00ffda415608d39ea33033afa3448806da3ce",
+      "redacted_sha256": "9d5cc48beaaf07806497ddb773d7e5627cd1e7d83091dd072d292970ef91cd21",
+      "redactions": 1380
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/b66-remote/native-complete-source-gates/environment.json",
+      "source_sha256": "3c5c5bd69489ca6929d4365cc9fe62cc5b96d7fadd576f1962e94a9820608263",
+      "redacted_sha256": "d620bbb3da307c7e36181a4b06279a11806e3d0c7ee7d5fb8ce62b79687ab6e8",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/b66-remote/native-complete-source-gates/fetch-exact-bundle.log",
+      "source_sha256": "aa7754a2eb3e71d385c00c595bfc587088bc881bcb626293020d29b6cd7b95df",
+      "redacted_sha256": "cdcfef8e7e37c559830e14efc76130164e25398a977ffdb6c4ca6f427cb73293",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/b66-remote/native-complete-source-gates/initial-readiness.json",
+      "source_sha256": "29ec6e4cf1c51c55982d9c14291bdefd9c0367f5cc1298d01856c49ae50e5123",
+      "redacted_sha256": "295a2cb8a48daf447fb868a23bcf4ffa4a4d33406e20e52bac5c565d7f6b9fa7",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/b66-remote/native-complete-source-gates/native-owner-and-risk-tests.log",
+      "source_sha256": "a38a0c8ae40346517f271a5e7e992fe3bfa900b841b463df015dfa9a3227571e",
+      "redacted_sha256": "5c5bd39a851e3f0dd32a0776fd955d7b468316462f38be4d17f0bca802e6558e",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/b66-remote/native-complete-source-gates/scope.json",
+      "source_sha256": "ddc0791d64b076d1b95d13d3391b32a8e1d1f2eac3dc9a89ba697eddae86aa40",
+      "redacted_sha256": "ac594b481fe510fd488e7806e2e33277bcef7e6670073e4fb12b7770bf25724e",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/b66-remote/native-complete-source-gates/stages.json",
+      "source_sha256": "0ce45bebcd54cec2e24eb588e0a2b24ab570356c2c45b777090976416045ff96",
+      "redacted_sha256": "da05ef069a962df12eded56540b33beffb423b7a31290aa8efa374404ad3ad78",
+      "redactions": 13
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/b66-remote/native-complete-source-gates/strict-clippy-owner-and-risk.log",
+      "source_sha256": "94a72157fd4b219bb99934ea58be89be6d775b9ba7165547f4d6ebe918bf6e37",
+      "redacted_sha256": "cac93b16879f5afa77aa0146b9088298ce686e99574de87fc6a491dbed1db521",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/copy-integrity.json",
+      "source_sha256": "b2a5c92ef654f324aa87c5bca33357773802a7ed54b2e9ee276cf17992639262",
+      "redacted_sha256": "afa935ab6230ea2fed35579b4eea47e0644247a85a5c419e349045add8a05f63",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merge-review-receipt.json",
+      "source_sha256": "8ad278b55af85d1707154847557a7cfe62c0360ffdaf16e1615daea802a78a15",
+      "redacted_sha256": "602195e9312aed7641b44f52c3d62c694f2f40a77850a284af0429254af5f1c9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/binary-sha256.json",
+      "source_sha256": "b507923712cc09660f7236e0b36e4d53f7de969c5130fca6e4ecd4f3ae36351a",
+      "redacted_sha256": "d037dae10786427784bc550902ba006b2ace2556ec5c4a8e822d947a634390c8",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02-runtime-stdout.log",
+      "source_sha256": "f689422dee55c6367ef06913bd94171779cc1b6751cd546f97a1f9bfe0a67040",
+      "redacted_sha256": "f4e0d8ddbe8b18876431c54c6bdfea824692cfbf6fa0ff147a8bff051862ac4b",
+      "redactions": 21
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/build-fresh-owner-risk-examples.log",
+      "source_sha256": "c74d39d1ffab6856a2e281f6fe502de27905d2f3faa07fc90132802c17d506bf",
+      "redacted_sha256": "113b13c38a0be5852190a2e908f5c72cfa5cf214a8a57658c652e36e4745ebf0",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/cargo-metadata-locked-offline.log",
+      "source_sha256": "198da7909179191e90cb62423aba46466b2d8f118406a1626b342de2bacc91e9",
+      "redacted_sha256": "19911e995f982f00bad2227b48f48db1843696cb07649291ca3ca5fcac6cfefd",
+      "redactions": 1381
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/composition/attempt.json",
+      "source_sha256": "64635e70cecd6a19d775793b49e659090b2bfc4d921464c5367d5e36bdae9468",
+      "redacted_sha256": "790b9ded6402e91106e868a15ad365cdd48da04498490bf9955735bb948a7c73",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/composition/summary.json",
+      "source_sha256": "c27b5f567ce5b5b5f248c108268926a49847efec6316f70f7ea7e07108c3caaf",
+      "redacted_sha256": "a143877f0d3a82376c26a0d839ac845aeb379ad1cc40cb2bf85c3d067d5a4b62",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/environment.json",
+      "source_sha256": "0343207b800b03ff3138c22a44b6378761bd3824bad9a62622b6162e70a61f33",
+      "redacted_sha256": "4791091f2ec571f55468fe4186d535e70d762398eb6051e95677767d8f23c730",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/fresh-native-owner-scenario.log",
+      "source_sha256": "2831490a4209e3c8c496661c347b8392746c2b7cf8f2c720d9327c5d48e8f535",
+      "redacted_sha256": "36d39fd66cc7334ba160b9722434de8391aa544f3f0a03a89bd6a9a82bb57d77",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/fresh-native-owner/crash-plan.json",
+      "source_sha256": "35a66026cf7fb1eba86316168941caace5da6642d7ab3bb6c404281035ea7642",
+      "redacted_sha256": "98596d2b1f5be7be210af887ab7b09bf8671016e9cea81a4fcb5c616e66c9720",
+      "redactions": 10
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/fresh-native-risk-scenario.log",
+      "source_sha256": "faf56df570680cbdc99e8f0d9c4fb760de28e723c13f55cb3fae50ccc08758a8",
+      "redacted_sha256": "36a87c79083bb506db423d65bdb19f0cba6d45ae80413b40c96fe46fe542f912",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/fresh-native-risk/child-1-plan.json",
+      "source_sha256": "02ae2f6ad23fe3c64133e543b1496779117b7f8decfbaac783a7740359e107e3",
+      "redacted_sha256": "fcfcf861fdd56ad0a39504bf38fa6e83b22b8d3e2c204825cfea7f9a651f4380",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/fresh-native-risk/child-2-plan.json",
+      "source_sha256": "19df84530fdf1347ec57672d543da3a7082425b46f3e023cd7c32c8a56196a99",
+      "redacted_sha256": "16f1b6a483c8aee68ccb8eff9ab2e14cc2f35066d3c576476b04508b5a971691",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/retained-four-native-targets.log",
+      "source_sha256": "02429e9ed566d08852b2945e1de12d6140c8aa393c2662c20e7fdfd5dda6da6a",
+      "redacted_sha256": "b483df9ea3221eaf3f94f78d746ab2a711cfe5a8f5ec1c4201448b8cd597a5b2",
+      "redactions": 15
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/stages.json",
+      "source_sha256": "687986015d6e02943bba295aa06698bf81d22d386ca8ec336528136a47503456",
+      "redacted_sha256": "9877b256ac47cdd4b1c6b1a10e287dc05f98befdb7938a02ea6cf9bd28c9391e",
+      "redactions": 21
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/strict-clippy-lib-owner-risk-observation-cell.log",
+      "source_sha256": "ddbe922b23ae569945a31f187f2629673906b8782dfbd9b044371800d183edb1",
+      "redacted_sha256": "280dc94e38fd318c18f40cfe244c64c524e20f49965ea9977f23a6dad76de4ff",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/applicability.command.json",
+      "source_sha256": "f8ae17ebfb81567b1ecd4138decc360cd74e4f61660ad3468ce0dd644c737b1d",
+      "redacted_sha256": "764f7867178c1a388dfa50f4711b7d2001b51f350f7808edbecd839a0d663e41",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/applicability.stderr.log",
+      "source_sha256": "4aa1d72a07448f6a17b99bb97f33f16e282577294baea1e43c67837cbf9d7fcc",
+      "redacted_sha256": "b7c94d46e2d13ce719210f6e7dd74bfa68d92fa4aac2c981c72ae0d577363c67",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/ci-contract-negative.command.json",
+      "source_sha256": "0e952f45a2cd2fc060c0d33d84ec9aa90b6c3cf06601aad87cd4575a95b98812",
+      "redacted_sha256": "97447cfc0de629a69f7798bcd613238fb34ff6b86f1c677d745d986da88a67c9",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/ci-contract-static.command.json",
+      "source_sha256": "bac5ffac014bf17116f42ac99bf4c5c26851464c24a84dcf5544de176fa010b5",
+      "redacted_sha256": "784ca8a520db75805b193f64231126ba56eff91e9b8ea46c7302b7ba62f78df0",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/ci-execution.command.json",
+      "source_sha256": "3a51c624ceec5ca8ba53f99bd143898dec86cb4e9122b4e80633282446d737c8",
+      "redacted_sha256": "5e4af68d939d549971c8430bbea17e2ba0ccad82dc82cf844b2e8fb37dbbee4b",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/current-implementation.command.json",
+      "source_sha256": "7340b60c72141a73c115752967e0f214de3e60ee1250c4054b4bf0c9b42e07b7",
+      "redacted_sha256": "b01a134af2052b6dc96e549cd7374e466996cc4f2a90980f564154dc9afe4b15",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/detailed-contracts.command.json",
+      "source_sha256": "cc66e2d823cf21ba1a3fd976fbec1de92f0c92943b36928d20b62f09a84508a6",
+      "redacted_sha256": "96a6d212c41b627f72f6f4759de6d256a86d8b68c22723eff66112b2cd372244",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/detailed-contracts.stderr.log",
+      "source_sha256": "6232b3a3b2f825765a44318f81f4e64b58c64443699750230b68555cf00d24b0",
+      "redacted_sha256": "94327e1749652d9f71ffa4e1865fb258cc3df9542d6fe3e4b58c5094fd118771",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/environment.json",
+      "source_sha256": "5c16ad45c716e011da543b67eee28c4587a604d4f4ffd3d3aa5096802e25498c",
+      "redacted_sha256": "6f12980472f93830e04e1dff19003392ac133ea8b4f8fc0c00dddae771eb97a0",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/event-coverage.command.json",
+      "source_sha256": "684eacbb4c4966cea3a545307cc4de6550a31f850fab2b356a937a5108bd4d3c",
+      "redacted_sha256": "cbd6a385588e7c6a43784e879876aebd66a9f5dda5ec396023aaddc22f1bdd3a",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/finite-joint-state.command.json",
+      "source_sha256": "c2548470a8290ee98e87a484c5daafb72309f8fb136c619786893bc864594f1b",
+      "redacted_sha256": "990a2f5186102578a1223d30e48f0c34aab904e0afc464db07b1f2e665b7a6a4",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/invariants.command.json",
+      "source_sha256": "7fdd30c4e4a5c33b04e3c40fbf2a4797064942c32d589b3f3c9bb8e8f4a20f39",
+      "redacted_sha256": "d2f39bc4156b1fb3782a108a749849f3c3fb213a06f36456965ed2259a3e44b9",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/lifecycle-query.command.json",
+      "source_sha256": "eb2130e82c423a0cbaa67bd319d33493f68f115c86b166970fc48d9513307e6b",
+      "redacted_sha256": "a4aae182d3d3674b5a3a067701a021a0ad4b215c6822e6d0c720b9761f1c3106",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/preflight.command.json",
+      "source_sha256": "6235e77c44effce35d6e2c0bcf7e38fa78d0a6dbdddfe074b8c26cab031d88bb",
+      "redacted_sha256": "90961061301ae71191ad69a3713696ee61f4106b42d9a73a4f28f9271fdea45c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/source-integrity.command.json",
+      "source_sha256": "c11b7e3cb5cbcc8bd38289491e641510e135ba740be831f1c492b95f6e8ce8cc",
+      "redacted_sha256": "7c9346c1ff3284409c960b07ee1c58ff41951cad389cff73e416ddaa08df2985",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/source-inventory.command.json",
+      "source_sha256": "54b9f3b4a6f8dff819e535044bae875ca8cb1de405111f92290db89ae1e68f10",
+      "redacted_sha256": "898ae5b7a8cead22d49ce8111008ab167db79f2b2b3d8816588638521feed776",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/attempt-01/summary.json",
+      "source_sha256": "8ffac8b0797b79e0dbb30841185c4da07672d338d54955b3d5ce24e082ecb07e",
+      "redacted_sha256": "baa002630f7a0dd63296566edb1413ccac9442dae71f6809e4323a98d980ad3d",
+      "redactions": 24
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/module-fixtures-attempt-01/applicability.command.json",
+      "source_sha256": "9c79dd3d300e370d7a47dbb5532a92904b0d0f57036db642305b14a58668884f",
+      "redacted_sha256": "33a90ab1c2c969d89e09c22f5927bff257285b6637cfa16b96d13222b37542d6",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/module-fixtures-attempt-01/current-implementation-check.command.json",
+      "source_sha256": "355696b8c780a9e28adec86eceb58c089184211be53450d26740bd3d4b790d36",
+      "redacted_sha256": "b4a894cb9698fc29fcf2e7dc2d83fb9855f26fdfafd557be0c18165f0cb2521f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/module-fixtures-attempt-01/detailed-contracts.command.json",
+      "source_sha256": "37013a75864a24db37dd96fbbcdf11bd676e9515021b5e68a17a95bee0ba2b19",
+      "redacted_sha256": "67ba51cf728a3fcf13b09a0fbd839d37f0aa67d7a000f1f399ad5ea183818d33",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/module-fixtures-attempt-01/summary.json",
+      "source_sha256": "be5634c120faecb9a8014dfb05808bcce24194a9265a5ecdff59c971bd5da276",
+      "redacted_sha256": "9be52a3818a79f8458506f5ab4ea77ce9773b020c51a3e4571c9aa431797a61b",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/original/runtime-job-logs/1a1b87eaa52-12894-fca.stdout.log",
+      "source_sha256": "e68411a2b6a9e3881bfdd893443202d552fde0a2b16c798420464e23478a340d",
+      "redacted_sha256": "a51eccb633535a2a8cd8d2ba2bface8bdcd731ccaa6e2b8abd945f463a5f26d6",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/physical-sha256.json",
+      "source_sha256": "959cd763d1b4297ca00ccdfdb1d65b380e3b150287fec4b2a0f087087cf8f7bd",
+      "redacted_sha256": "f8d3501561b8631cb529345935bee362ab4e662c3e7cfb133dff9dc339ae1c96",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-python/source-identity.json",
+      "source_sha256": "0e2900ffee75c90b44451571f6e0747ae8ae49b028ac11b0e57987ab6bb28d52",
+      "redacted_sha256": "43c62136618d44799fe7d755061c9fe1126174bca8d1845929831d8f54c0c2ff",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/manifest.json",
+      "source_sha256": "1c111bb0c67ab85e6032e30679768b4766d48457d3989d2c2946aa979a170613",
+      "redacted_sha256": "473e4c74390c38c49e859503ba36fcd4ac1080c6e9f761aee605b71f2381cbc7",
+      "redactions": 16
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/command-receipts.json",
+      "source_sha256": "8dab610017bb9410d7f8db27aaae406401ef4c0184d1cf49639599ecebbed1f1",
+      "redacted_sha256": "2a9f1b06c07e83a81b0f49d32a3d3bb4d1f6198d384a5873587e294e646dc487",
+      "redactions": 32
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/copy-batch-02.json",
+      "source_sha256": "924dc2d2fbc46bec7fd7a7d1d30ba948f93663f54f25200fc3201524e2d20af0",
+      "redacted_sha256": "e746729f62d51342e1210612e7fe60f644b8f65162cd1d6c9be77e947e3b6332",
+      "redactions": 10
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/copy-batch-03.json",
+      "source_sha256": "6ec428ad1e899632a19dbaae85ab00cdf4a6897358b4a6ca9eb67956f77a9f3d",
+      "redacted_sha256": "558090e49b4399a568e51f45b57dff7f71e2f64ed38782adabd809ff52b78d31",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/cross-arch-arm-copy-receipt.json",
+      "source_sha256": "17d929a92f7d546748be802ceb88971ab9d12f7bf7a06726329e6a31c9096e21",
+      "redacted_sha256": "9c66a1711cc7b041fa2a2492dadde95b79cd5d9383f94d114ebfabaa00456a97",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/final-pr-publication-copy-receipt.json",
+      "source_sha256": "87376050a766babbf99aa40a1c1070b291259d6948f3f49c82a9651de4ee0914",
+      "redacted_sha256": "e970d05d5b7fe3bd00fa3fc80dfc3d00800b2d4e4f1aee8f8ce52cd210b82f7b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/final-pr-readback-01-copy-receipt.json",
+      "source_sha256": "1ec6fa2681ac71c64bff5b589246aee4b0c4ce5a0c1d3edf84b1ed93ac3fa7d1",
+      "redacted_sha256": "37d4eaf11c6a19fe40e3be11572f90484c76b56fdac5bc8586386316f732fb09",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/final-pr-readback-02-copy-receipt.json",
+      "source_sha256": "cb415c7307415510597257b9695b475fd6413aade07b857f832abac71be23f9c",
+      "redacted_sha256": "12e21c9eb6a91419f996d4339a74a869d3ce518cc321939a24cd01ea58979d9b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/final-pr-readback-03-copy-receipt.json",
+      "source_sha256": "9ba0c69817f2073549a795f5ad149493eb884dccf4f53495753c52053eb008f9",
+      "redacted_sha256": "fb1bf8e1470a5c7b9610cc5d3e6066574ecb1cadd850e4dc60dcac84aa28d28f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/final-pr-readback-04-copy-receipt.json",
+      "source_sha256": "26af61aceca109b40cd0fd5801b9378bc1af6a1e1565039d638d16c4605ece6a",
+      "redacted_sha256": "1025cc92191f51ccdec09e3f54a1ac8c795f3ffe634659c9275c7b062263e3e9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/final-pr-readback-05-copy-receipt.json",
+      "source_sha256": "486f31db0fa6d8d70a0ad5efc6dd80947566e74fe1e3efd5107404a42d1acb08",
+      "redacted_sha256": "2f7617d4950a7c77c682599f770125fe4dcc3a09f51bd115280796b8f35f3012",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/final-publication-attempt-01-copy-receipt.json",
+      "source_sha256": "07c3bdbc009bd621d63f1d9a4777d7910c03c7504116470923c8bf056a1e40d1",
+      "redacted_sha256": "cdb2f475e09cb131803bfdb907de7bf40eca16b86a8a3aed8068c3fb0b0e0356",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/final-publication-link-check-copy-receipt.json",
+      "source_sha256": "a6c0f9a6957f7ccda9a4c056d50fc01caccae5d6cfc5bd9decea0842c1bbd866",
+      "redacted_sha256": "ee743e2cc64034a175374a4dc838d6eb059f8ce4a592897ecd2988d2e4de10c9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/final-publication-push-copy-receipt.json",
+      "source_sha256": "668b5100aa138481fcdfeb489df8e18739a83f54c0df0f32265976eb77f0bfea",
+      "redacted_sha256": "3d0852a5ad0e0846b36db7989f63a9b13bd811074b8a599451ef47db64c6d612",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/other-failures-copy-receipt.json",
+      "source_sha256": "2845cbb684404d75739935f4c233576793f276a1724e4b4d13af1c2943234373",
+      "redacted_sha256": "17eb8f0f72a21644aa8f46c819444cc74637753743c8b3652126d746b8f8e974",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/protocol-contract-copy-receipt.json",
+      "source_sha256": "293565b6b7ef6fe3a9a95a025267aa1cb713d103b988600468291802f80bbc50",
+      "redacted_sha256": "c2d8990f59346024166ab71e3fd591ecdc06dd1e2ae94d98b110cb3dfc4c432b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/protocol-source-freeze.json",
+      "source_sha256": "c9d345ee8bb9cb9fc9d273d0129b76df28352fdd1cdbaa3a3892f17e0806988e",
+      "redacted_sha256": "4e6ab02f8c1c8c155e52d9bfbd5b44ca173edd69ae010d86b186893cbbfed415",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/publication-remote-precheck-copy-receipt.json",
+      "source_sha256": "807de128ae455568c6fd7b9ce00d59c65376bc3ab95107188cbb2d0cc43dff2d",
+      "redacted_sha256": "82d69f8853c97283a4f492f9915958a116d720c0a798db9dad2f74110989ac0c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/repository-truth-copy-receipt.json",
+      "source_sha256": "87cfcfaaac515d41bf2f1319715479de20ba232996cdaa8e609429dd014b81b9",
+      "redacted_sha256": "3d39896be1bc4da5edf15944886135c502551b307375f6e74c3099cc488a61a3",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/retained-historical-copy-receipt.json",
+      "source_sha256": "5c2c9ec3c08127176265e51c11ce13d207a21d81038b047c88ea9252083d2a39",
+      "redacted_sha256": "cb3a8fb86f19f6e176ba0007f6cf93ca6b9e12075a5172b11c39a02c0849a257",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/setup-attempt-01/stdout.log",
+      "source_sha256": "c7c84374a0761e00d1321ad75ce15263c898f09735fb9b4aef35d65d54a28d24",
+      "redacted_sha256": "a215067350a1d5218dfb19b9f14f8cefe711aaa2112bf5899f9b5e975b19d67c",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/preparation/setup-attempt-02/stderr.log",
+      "source_sha256": "a680e9a94f1a307ddad37ede191d24a6ae31813329408406d2299d4cbb5c9c87",
+      "redacted_sha256": "3be9a8f632507a353510a6191cd7b97b03e7766f814350f1cb55cd3ca443ee3a",
+      "redactions": 5
+    }
+  ],
+  "held_active_exact_paths": 29
+}

@@ -3,9 +3,9 @@
     "argv": [
       "/usr/bin/python3",
       "-B",
-      "/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/formal/throughput-v1/proof_cpu_metrics.py",
+      "/redacted/host-path-00005345",
       "--evidence-dir",
-      "/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/evidence/pon-throughput-20261108/proof-cpu"
+      "/redacted/host-path-00005342"
     ],
     "exit_code": 0,
     "expected_exit_code": 0,
@@ -19,9 +19,9 @@
     "argv": [
       "/usr/bin/python3",
       "-B",
-      "/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/formal/throughput-v1/cell_model_metrics.py",
+      "/redacted/host-path-00005344",
       "--manifest",
-      "/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/evidence/pon-throughput-20261108/cell-model/input-manifest.json",
+      "/redacted/host-path-00005340",
       "--manifest-sha256",
       "9e3c64afcd03bb17ac8746d1146a98c78d214000ccaf71ed2aed0ea96a6a3d25"
     ],
@@ -37,9 +37,9 @@
     "argv": [
       "/usr/bin/python3",
       "-B",
-      "/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/formal/pon-native-fullpath-v1/transaction_throughput.py",
+      "/redacted/host-path-00005343",
       "original",
-      "/home/qian-qi/chain-throughput-engineering-20261108-86a09d93-evidence/frozen-original-reproduced/historical-originals/processes",
+      "/redacted/host-path-00004928",
       "--preregistration-sha256",
       "e7687531f92da803ae0f5dd3d02cb25271ef7d1d09dbe371e9808b9fddc4117e"
     ],
@@ -55,9 +55,9 @@
     "argv": [
       "/usr/bin/python3",
       "-B",
-      "/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/formal/pon-native-fullpath-v1/transaction_throughput.py",
+      "/redacted/host-path-00005343",
       "original",
-      "/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/evidence/pon-throughput-20261108/native-fresh/processes",
+      "/redacted/host-path-00005341",
       "--preregistration-sha256",
       "57c785320e087b796202de0f6e5ac96459ae44181bf478f75be85849b819140f"
     ],

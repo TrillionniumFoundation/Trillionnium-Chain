@@ -10,7 +10,7 @@
       "--locked",
       "--offline",
       "--archive-file",
-      "/home/qian-qi/work/hepta-learning-native-bridge-4f559bf-archive-v1/agentd-nextest.tar.zst"
+      "/redacted/host-path-00028884"
     ],
     "end_unix_ns": 1794164084600758034,
     "exit_code": 0,
@@ -52,7 +52,7 @@
       "ldd_exit": 0,
       "ldd_stderr": "",
       "ldd_stdout": "\tlinux-vdso.so.1 (0x0000713b874ae000)\n\tlibssl.so.3 => /usr/lib/x86_64-linux-gnu/libssl.so.3 (0x0000713b7d8ef000)\n\tlibcrypto.so.3 => /usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x0000713b7d200000)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000713b87466000)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x0000713b7d0da000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x0000713b7ce00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x0000713b874b0000)\n\tlibz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x0000713b87446000)\n\tlibzstd.so.1 => /usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x0000713b7d82c000)\n",
-      "path": "/home/qq/hepta-learning-native-4f559bf-d9fb-20261108/extracted-v4/target/debug/deps/codex_hepta_agentd-8345a11e98df03a2",
+      "path": "/redacted/host-path-00038234",
       "sha256": "4f7c12cff11523d922470a03bf12ed78a53b2d0c9701c2f949fdfd7314d75b1f"
     }
   ],

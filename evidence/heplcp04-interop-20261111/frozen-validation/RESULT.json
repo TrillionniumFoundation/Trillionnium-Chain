@@ -7,7 +7,7 @@
         "scripts/project-preflight.sh",
         "--audit"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.03190447110682726,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -22,7 +22,7 @@
         "diff",
         "--check"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.007908844854682684,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -38,7 +38,7 @@
         "scripts/test_cell_learning_completion_join.py",
         "-v"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.3171939179301262,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -54,7 +54,7 @@
         "scripts/test_cell_learning_iteration_join.py",
         "-v"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.2146413759328425,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -70,7 +70,7 @@
         "scripts/test_cell_learning_scope_join.py",
         "-v"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.5676221598405391,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -90,7 +90,7 @@
         "-m",
         "feat(chain): add HEPLCP04 local-decision structural readback"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.03179671405814588,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -106,7 +106,7 @@
         "scripts/test_cell_learning_local_decision_join.py",
         "-v"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.2656298619695008,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -120,7 +120,7 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.03180761402472854,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -135,7 +135,7 @@
         "scripts/project-preflight.sh",
         "--staged"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.16375494585372508,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -154,9 +154,9 @@
         "--expected-head",
         "843934e3c377f7344a48b4b462a3672cf4b3f00d",
         "--output",
-        "/home/qq/af52-chain-20261111/frozen-validation-3/full-source-after.json"
+        "/redacted/host-path-00034967"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.11467156186699867,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -175,9 +175,9 @@
         "--expected-head",
         "843934e3c377f7344a48b4b462a3672cf4b3f00d",
         "--output",
-        "/home/qq/af52-chain-20261111/frozen-validation-3/full-source-before.json"
+        "/redacted/host-path-00034968"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.11459869495593011,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -256,7 +256,7 @@
         "scripts/cell_learning_local_decision_join.py",
         "scripts/test_cell_learning_local_decision_join.py"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.0315340431407094,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -272,7 +272,7 @@
         "--cached",
         "--check"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.007425202056765556,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"
@@ -289,7 +289,7 @@
         "--",
         "evidence/heplcp04-interop-20261111/attempts/reader-attempt1.stderr.log"
       ],
-      "cwd": "/home/qq/af52-chain-20261111/source-sparse",
+      "cwd": "/redacted/host-path-00035166",
       "elapsed_seconds": 0.015541319968178868,
       "explicit_environment": {
         "PYTHONDONTWRITEBYTECODE": "1"

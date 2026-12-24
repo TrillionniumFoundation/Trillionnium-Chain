@@ -169,7 +169,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/verify_ci_source.py",
             "--kind",
@@ -198,7 +198,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/verify_ci_source.py",
             "--kind",
@@ -922,7 +922,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "-m",
             "unittest",
@@ -986,11 +986,11 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/test_cell_storage_convergence_ci.py",
             "--check-sealed-controls",
-            "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/sealed-research-python-controls.stdout"
+            "/redacted/host-path-00039704"
           ],
           "exit_code": 0,
           "raw_verified": true,
@@ -1680,7 +1680,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -1765,7 +1765,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -1839,10 +1839,10 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/check_required_native_test.py",
-            "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/native-complete-selection-pq.stdout",
+            "/redacted/host-path-00039640",
             "--test",
             "cell_native_shard_research_v2::tests::native_callback_requires_complete_current_release_selection_after_recovery"
           ],
@@ -1909,7 +1909,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -1989,7 +1989,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -2060,10 +2060,10 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/check_required_native_test.py",
-            "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-01.stdout",
+            "/redacted/host-path-00039648",
             "--test",
             "store::storage_service::tests::version::native_version_reorg_keeps_custody_but_cannot_grant_new_funding_or_foreign_retirement"
           ],
@@ -2120,7 +2120,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -2163,10 +2163,10 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/check_required_native_test.py",
-            "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-02.stdout",
+            "/redacted/host-path-00039652",
             "--test",
             "store::storage_service::tests::version::native_version_scheduler_pending_metadata_accepts_only_new_funded_copy_then_reopens_done"
           ],
@@ -2196,7 +2196,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -2239,10 +2239,10 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/check_required_native_test.py",
-            "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-03.stdout",
+            "/redacted/host-path-00039656",
             "--test",
             "store::storage_service::tests::version::native_version_pending_monetary_effect_cannot_retry_copy_with_a_new_source"
           ],
@@ -2272,7 +2272,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -2315,10 +2315,10 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/check_required_native_test.py",
-            "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-04.stdout",
+            "/redacted/host-path-00039660",
             "--test",
             "store::storage_service::tests::version::native_version_scope_alias_and_late_funding_errors_precede_every_reservation"
           ],
@@ -2348,7 +2348,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -2391,10 +2391,10 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/check_required_native_test.py",
-            "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-05.stdout",
+            "/redacted/host-path-00039664",
             "--test",
             "store::storage_service::tests::version::native_version_outer_history_cannot_invent_missing_member_intents"
           ],
@@ -2424,7 +2424,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -2467,10 +2467,10 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/check_required_native_test.py",
-            "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-06.stdout",
+            "/redacted/host-path-00039668",
             "--test",
             "store::storage_service::tests::shard::native_shard_real_funding_target_readback_and_repair_keep_original_debits"
           ],
@@ -2500,7 +2500,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -2543,10 +2543,10 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/check_required_native_test.py",
-            "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-07.stdout",
+            "/redacted/host-path-00039672",
             "--test",
             "store::storage_service::tests::shard::native_shard_pending_initial_effect_cannot_dispatch_even_with_source_present"
           ],
@@ -2576,7 +2576,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -2619,10 +2619,10 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/check_required_native_test.py",
-            "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-08.stdout",
+            "/redacted/host-path-00039676",
             "--test",
             "store::storage_service::tests::shard::native_shard_unknown_repair_never_reissues_and_foreign_owner_cannot_retire"
           ],
@@ -2652,7 +2652,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -2695,10 +2695,10 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/check_required_native_test.py",
-            "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-09.stdout",
+            "/redacted/host-path-00039680",
             "--test",
             "store::storage_service::tests::version::shard_plan::native_complete_version_to_complete_local_shard_plan_reopens_without_sources_or_new_debits"
           ],
@@ -2728,7 +2728,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -2771,10 +2771,10 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/check_required_native_test.py",
-            "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-10.stdout",
+            "/redacted/host-path-00039684",
             "--test",
             "store::storage_service::tests::version::shard_plan::recovery::native_shard_plan_automatic_recovery_uses_four_targets_after_all_sources_are_deleted"
           ],
@@ -2804,7 +2804,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -2847,10 +2847,10 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/check_required_native_test.py",
-            "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-11.stdout",
+            "/redacted/host-path-00039688",
             "--test",
             "store::storage_service::tests::version::shard_plan::recovery::native_shard_plan_recovery_refuses_missing_quorum_without_spending_new_repairs_or_refunding_reads"
           ],
@@ -2880,7 +2880,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -2923,10 +2923,10 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/check_required_native_test.py",
-            "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-12.stdout",
+            "/redacted/host-path-00039692",
             "--test",
             "store::storage_service::tests::version::shard_plan::recovery::native_shard_plan_pending_repair_cannot_redispatch_and_needs_independent_new_funding"
           ],
@@ -2956,7 +2956,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -2999,10 +2999,10 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/check_required_native_test.py",
-            "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-13.stdout",
+            "/redacted/host-path-00039696",
             "--test",
             "store::storage_service::tests::version::shard_plan::recovery::native_shard_plan_recovery_preflight_cpu_and_metadata_fail_closed_without_hidden_copies"
           ],
@@ -3032,7 +3032,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "test",
             "--release",
             "--locked",
@@ -3076,7 +3076,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "clippy",
             "--locked",
             "--offline",
@@ -3117,7 +3117,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "clippy",
             "--locked",
             "--offline",
@@ -3158,7 +3158,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "/redacted/host-path-00034955",
             "clippy",
             "--release",
             "--locked",
@@ -3229,7 +3229,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/verify_ci_source.py",
             "--kind",
@@ -3258,7 +3258,7 @@
         {
           "accepted_exit_observation": true,
           "argv": [
-            "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+            "/redacted/host-path-00039064",
             "-B",
             "scripts/ci/verify_ci_source.py",
             "--kind",

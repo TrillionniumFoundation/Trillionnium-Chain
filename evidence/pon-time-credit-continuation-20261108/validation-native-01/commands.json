@@ -22,7 +22,7 @@
       "--expected-head",
       "bd696c35f8b838823fad7ccf2868582554f33559",
       "--output",
-      "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-native-01/source-before.json"
+      "/redacted/host-path-00023355"
     ],
     "extra_env": {},
     "exit_code": 0,
@@ -34,7 +34,7 @@
   {
     "name": "strict-clippy",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "clippy",
       "--locked",
@@ -58,7 +58,7 @@
   {
     "name": "green-public-regression",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -84,7 +84,7 @@
   {
     "name": "growth-branch-clock",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -109,7 +109,7 @@
   {
     "name": "research-terminal-height",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -134,7 +134,7 @@
   {
     "name": "cli-resampled-clock",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -161,7 +161,7 @@
   {
     "name": "research-work-schedule",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -176,7 +176,7 @@
       "--test-threads=1"
     ],
     "extra_env": {
-      "TRNM_WORK_SCHEDULE_RESEARCH_DIR": "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-native-01/branch-work-schedule"
+      "TRNM_WORK_SCHEDULE_RESEARCH_DIR": "/redacted/host-path-00023347"
     },
     "exit_code": 0,
     "elapsed_seconds": 19.251,
@@ -190,7 +190,7 @@
       "python3",
       "scripts/pon_branch_work_schedule_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-native-01/branch-work-schedule/pnh1-authenticated",
+      "/redacted/host-path-00023349",
       "--report-sha256",
       "e3fd4c236991529124ab5a493c31c0559694403aa57ec570267f8ac7ad0fec6d"
     ],
@@ -207,7 +207,7 @@
       "python3",
       "scripts/ci/test_pon_branch_work_schedule_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-native-01/branch-work-schedule/pnh1-authenticated",
+      "/redacted/host-path-00023349",
       "--report-sha256",
       "e3fd4c236991529124ab5a493c31c0559694403aa57ec570267f8ac7ad0fec6d",
       "-v"
@@ -225,7 +225,7 @@
       "python3",
       "scripts/pon_branch_work_schedule_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-native-01/branch-work-schedule/pgh2-growth",
+      "/redacted/host-path-00023348",
       "--report-sha256",
       "5a80454acc7f899d3440bdfdda2a7856df5030c3bf7ba089e96abe8a405add04"
     ],
@@ -242,7 +242,7 @@
       "python3",
       "scripts/ci/test_pon_branch_work_schedule_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-native-01/branch-work-schedule/pgh2-growth",
+      "/redacted/host-path-00023348",
       "--report-sha256",
       "5a80454acc7f899d3440bdfdda2a7856df5030c3bf7ba089e96abe8a405add04",
       "-v"
@@ -257,7 +257,7 @@
   {
     "name": "growth-cli",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -281,7 +281,7 @@
   {
     "name": "growth-public-cli",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -305,7 +305,7 @@
   {
     "name": "growth-persistence-cancellation",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -329,7 +329,7 @@
   {
     "name": "growth-owner",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -353,7 +353,7 @@
   {
     "name": "public-growth",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -377,7 +377,7 @@
   {
     "name": "consensus",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -401,7 +401,7 @@
   {
     "name": "legacy-reorg",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -425,7 +425,7 @@
   {
     "name": "reorg-readback",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -449,7 +449,7 @@
   {
     "name": "append-readback",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -473,7 +473,7 @@
   {
     "name": "joint-daa",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -488,7 +488,7 @@
       "--test-threads=1"
     ],
     "extra_env": {
-      "TRNM_JOINT_DAA_EVIDENCE_DIR": "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-native-01/joint-daa"
+      "TRNM_JOINT_DAA_EVIDENCE_DIR": "/redacted/host-path-00023351"
     },
     "exit_code": 0,
     "elapsed_seconds": 37.666,
@@ -502,7 +502,7 @@
       "python3",
       "scripts/pon_joint_daa_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-native-01/joint-daa/pnh1-authenticated",
+      "/redacted/host-path-00023353",
       "--expected-report-sha256",
       "664ef8549b32794aac16ea884860f1d447e59cae779c0f33dc370ffde13f175c"
     ],
@@ -519,7 +519,7 @@
       "python3",
       "scripts/ci/test_pon_joint_daa_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-native-01/joint-daa/pnh1-authenticated"
+      "/redacted/host-path-00023353"
     ],
     "extra_env": {},
     "exit_code": 0,
@@ -534,7 +534,7 @@
       "python3",
       "scripts/pon_joint_daa_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-native-01/joint-daa/pgh2-growth",
+      "/redacted/host-path-00023352",
       "--expected-report-sha256",
       "d0e548d0a685a6da9e022a6d94576168d959a45c70e45d3c8590d71eca674dda"
     ],
@@ -551,7 +551,7 @@
       "python3",
       "scripts/ci/test_pon_joint_daa_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-native-01/joint-daa/pgh2-growth"
+      "/redacted/host-path-00023352"
     ],
     "extra_env": {},
     "exit_code": 0,
@@ -563,7 +563,7 @@
   {
     "name": "daa-adversarial",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",
@@ -578,7 +578,7 @@
       "--test-threads=1"
     ],
     "extra_env": {
-      "TRNM_DAA_EVIDENCE_DIR": "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-native-01/daa-bounds"
+      "TRNM_DAA_EVIDENCE_DIR": "/redacted/host-path-00023350"
     },
     "exit_code": 0,
     "elapsed_seconds": 21.059,
@@ -592,7 +592,7 @@
       "python3",
       "scripts/pon_daa_schedule_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-native-01/daa-bounds",
+      "/redacted/host-path-00023350",
       "--expected-report-sha256",
       "c08f5c11419656408ee179ea49f41701c2edcb25178dc9b963b995a460cb62db"
     ],
@@ -609,7 +609,7 @@
       "python3",
       "scripts/ci/test_pon_daa_schedule_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-native-01/daa-bounds"
+      "/redacted/host-path-00023350"
     ],
     "extra_env": {},
     "exit_code": 0,
@@ -628,7 +628,7 @@
       "--expected-head",
       "bd696c35f8b838823fad7ccf2868582554f33559",
       "--output",
-      "/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence/validation-native-01/source-after.json"
+      "/redacted/host-path-00023354"
     ],
     "extra_env": {},
     "exit_code": 0,

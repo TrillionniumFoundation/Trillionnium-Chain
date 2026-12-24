@@ -20,7 +20,7 @@
           "idempotency_key": "chain-hepta-481716-native-host-probe-01",
           "launch_error": null,
           "launch_state": "launched",
-          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1c0b4b6d0-11c5a-26",
+          "remote_job_dir": "/redacted/host-path-00002201",
           "request_digest": "78a1257bc8d1961f9d13bc742f3c09497b8ce60134e9ace4827ad8f6ca078e27",
           "request_fingerprint": 8692269969382152000,
           "ssh_target": "rog-ts",
@@ -91,7 +91,7 @@
           "idempotency_key": "chain-hepta-481716-native-dir-01",
           "launch_error": null,
           "launch_state": "launched",
-          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1c0ba20df-11c5a-3f",
+          "remote_job_dir": "/redacted/host-path-00002202",
           "request_digest": "271fe57e77da05827d4bedbec56edce0ebfb4326a84972ba98489aaae8621de5",
           "request_fingerprint": 2819224223096637000,
           "ssh_target": "rog-ts",
@@ -153,7 +153,7 @@
         "audit_recorded": true,
         "job": {
           "created_unix_ms": 1794235206636,
-          "cwd": "/home/qian-qi/chain-hepta-481716-native-check",
+          "cwd": "/redacted/host-path-00004484",
           "env_keys": [],
           "executable": "/usr/bin/python3",
           "execution_mode": "operator",
@@ -162,7 +162,7 @@
           "idempotency_key": "chain-hepta-481716-native-source-01",
           "launch_error": null,
           "launch_state": "launched",
-          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1c0c08bec-11c5a-56",
+          "remote_job_dir": "/redacted/host-path-00002203",
           "request_digest": "f0c62f72554709c268f6f7aa3d7b7ec655d77987ba03d2c35f1197efc1310296",
           "request_fingerprint": 17349606782594910000,
           "ssh_target": "rog-ts",
@@ -224,7 +224,7 @@
         "audit_recorded": true,
         "job": {
           "created_unix_ms": 1794235363209,
-          "cwd": "/home/qian-qi/chain-hepta-481716-native-check/source",
+          "cwd": "/redacted/host-path-00004522",
           "env_keys": [
             "PYTHONDONTWRITEBYTECODE"
           ],
@@ -235,7 +235,7 @@
           "idempotency_key": "chain-hepta-481716-native-check-01",
           "launch_error": null,
           "launch_state": "launched",
-          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1c0c2ef89-11c5a-5a",
+          "remote_job_dir": "/redacted/host-path-00002204",
           "request_digest": "fe4bdf9aed66d6e6808cd40156dc68908f99823014cbd4f5c95779896d477e73",
           "request_fingerprint": 18323985365387893000,
           "ssh_target": "rog-ts",
@@ -297,7 +297,7 @@
         "audit_recorded": true,
         "job": {
           "created_unix_ms": 1794235997188,
-          "cwd": "/home/qian-qi/chain-hepta-481716-native-check/source",
+          "cwd": "/redacted/host-path-00004522",
           "env_keys": [
             "PYTHONDONTWRITEBYTECODE"
           ],
@@ -308,7 +308,7 @@
           "idempotency_key": "native-retained-tests-01",
           "launch_error": null,
           "launch_state": "launched",
-          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1c0cc9c04-11c5a-74",
+          "remote_job_dir": "/redacted/host-path-00002205",
           "request_digest": "89af47e8022b3cba66aee9d35de8e5406f59ec999094565ae611d1021f45df40",
           "request_fingerprint": 9921227565914866000,
           "ssh_target": "rog-ts",
@@ -370,7 +370,7 @@
         "audit_recorded": true,
         "job": {
           "created_unix_ms": 1794236401060,
-          "cwd": "/home/qian-qi/chain-hepta-481716-native-check/source",
+          "cwd": "/redacted/host-path-00004522",
           "env_keys": [
             "PYTHONDONTWRITEBYTECODE"
           ],
@@ -381,7 +381,7 @@
           "idempotency_key": "native-retained-tests-02",
           "launch_error": null,
           "launch_state": "launched",
-          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1c0d2c5a4-336d-3",
+          "remote_job_dir": "/redacted/host-path-00002206",
           "request_digest": "44b9bc73045c7ae5d371222c158dcaaa21b841d9c988fe2cc78738f33cd49b66",
           "request_fingerprint": 4952196467451002000,
           "ssh_target": "rog-ts",
@@ -443,7 +443,7 @@
         "audit_recorded": true,
         "job": {
           "created_unix_ms": 1794237701662,
-          "cwd": "/home/qian-qi/chain-hepta-481716-native-check",
+          "cwd": "/redacted/host-path-00004484",
           "env_keys": [],
           "executable": "/usr/bin/python3",
           "execution_mode": "operator",
@@ -452,7 +452,7 @@
           "idempotency_key": "native-retained-tests-02-stop-review-01",
           "launch_error": null,
           "launch_state": "launched",
-          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1c0e69e1e-336d-27",
+          "remote_job_dir": "/redacted/host-path-00002207",
           "request_digest": "46c0a52aa6c128449257281b3a7903a75cf72276ef8aa77962ed6c04992aa49d",
           "request_fingerprint": 5098256380788287000,
           "ssh_target": "rog-ts",
@@ -514,7 +514,7 @@
         "audit_recorded": true,
         "job": {
           "created_unix_ms": 1794237854442,
-          "cwd": "/home/qian-qi/chain-hepta-481716-native-check/source",
+          "cwd": "/redacted/host-path-00004522",
           "env_keys": [
             "PYTHONDONTWRITEBYTECODE"
           ],
@@ -525,7 +525,7 @@
           "idempotency_key": "native-retained-tests-03",
           "launch_error": null,
           "launch_state": "launched",
-          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1c0e8f2ea-336d-2b",
+          "remote_job_dir": "/redacted/host-path-00002208",
           "request_digest": "dd28495dd324c77dbeed6abfc6652436762221beab11996bfbfac95e36191618",
           "request_fingerprint": 15936067948773690000,
           "ssh_target": "rog-ts",
@@ -587,7 +587,7 @@
         "audit_recorded": true,
         "job": {
           "created_unix_ms": 1794238259482,
-          "cwd": "/home/qian-qi/chain-hepta-481716-native-check",
+          "cwd": "/redacted/host-path-00004484",
           "env_keys": [
             "PYTHONDONTWRITEBYTECODE"
           ],
@@ -598,7 +598,7 @@
           "idempotency_key": "chain-hepta-481716-native-collect-01",
           "launch_error": null,
           "launch_state": "launched",
-          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1c0ef211a-336d-39",
+          "remote_job_dir": "/redacted/host-path-00002209",
           "request_digest": "9b35abc75fa535b1b93a31a84a3a5c150f775d4e222afd70dee313733370e086",
           "request_fingerprint": 11184034122436000000,
           "ssh_target": "rog-ts",

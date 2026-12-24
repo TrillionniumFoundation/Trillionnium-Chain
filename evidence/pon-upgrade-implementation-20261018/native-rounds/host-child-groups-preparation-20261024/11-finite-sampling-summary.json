@@ -20,7 +20,7 @@
       "-o",
       "ServerAliveCountMax=2",
       "desktop-ts",
-      "nohup /usr/bin/python3.12 -I -B /home/qian-qi/Documents/Codex/2026-10-22/pon-controlled-qualification/work/host-child-groups-native-20261024T134248Z-ee0d0d35dd97/native_host_probe.py --source-root /home/qian-qi/Documents/Codex/2026-10-22/pon-controlled-qualification/work/host-child-groups-native-20261024T134248Z-ee0d0d35dd97/source --manifest /home/qian-qi/Documents/Codex/2026-10-22/pon-controlled-qualification/work/host-child-groups-native-20261024T134248Z-ee0d0d35dd97/source-manifest.json --output /home/qian-qi/Documents/Codex/2026-10-22/pon-controlled-qualification/work/host-child-groups-native-20261024T134248Z-ee0d0d35dd97/evidence --admit-once --prepare-child-groups </dev/null >/dev/null 2>&1 &\nprobe_launch_pid=$!\nprintf '%s\\n' \"$probe_launch_pid\"\n"
+      "nohup /usr/bin/python3.12 -I -B /redacted/host-path-00002258 --source-root /redacted/host-path-00002259 --manifest /redacted/host-path-00002260 --output /redacted/host-path-00002257 --admit-once --prepare-child-groups </dev/null >/dev/null 2>&1 &\nprobe_launch_pid=$!\nprintf '%s\\n' \"$probe_launch_pid\"\n"
     ],
     "owned_local_client_pid": 720739,
     "client_exit_status": 0,

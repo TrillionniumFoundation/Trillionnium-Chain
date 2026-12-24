@@ -11,7 +11,7 @@
   {
     "stage": "rustfmt",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "/redacted/host-path-00002244",
       "--edition",
       "2021",
       "trillionnium/crates/trnm-pon-node/src/native_risk_ledger.rs",
@@ -45,7 +45,7 @@
   {
     "stage": "native-tests",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "test",
       "--locked",
       "--offline",
@@ -66,7 +66,7 @@
   {
     "stage": "build-example",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "build",
       "--locked",
       "--offline",
@@ -83,8 +83,8 @@
   {
     "stage": "actual-native-scenario",
     "args": [
-      "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/risk-target/debug/examples/native_risk_ledger_v1",
-      "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/native-risk-attempt-01/native-run"
+      "/redacted/host-path-00018607",
+      "/redacted/host-path-00018110"
     ],
     "returncode": 0,
     "elapsed_seconds": 51.93755888938904
@@ -92,12 +92,12 @@
   {
     "stage": "independent-reader",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "formal/pon-nakamoto-v1/native_risk_ledger.py",
       "--run",
-      "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/native-risk-attempt-01/native-run/run.json",
+      "/redacted/host-path-00018111",
       "--output",
-      "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/native-risk-attempt-01/checked.json"
+      "/redacted/host-path-00018109"
     ],
     "returncode": 0,
     "elapsed_seconds": 0.21631598472595215
@@ -105,7 +105,7 @@
   {
     "stage": "reader-tests",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "-m",
       "unittest",
       "discover",

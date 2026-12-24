@@ -37,7 +37,7 @@
         "git",
         "bundle",
         "verify",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/W1_QROM_native_fixes_1e4bffc371bc.bundle"
+        "/redacted/host-path-00022539"
       ],
       "exit_code": 0,
       "label": "bundle-verify",
@@ -52,7 +52,7 @@
         "git",
         "bundle",
         "list-heads",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/W1_QROM_native_fixes_1e4bffc371bc.bundle"
+        "/redacted/host-path-00022539"
       ],
       "exit_code": 0,
       "label": "bundle-heads",
@@ -67,7 +67,7 @@
         "git",
         "fetch",
         "--no-tags",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/W1_QROM_native_fixes_1e4bffc371bc.bundle",
+        "/redacted/host-path-00022539",
         "HEAD:refs/heads/w1-qrom-native-A-1e4bffc371bc"
       ],
       "exit_code": 0,
@@ -209,7 +209,7 @@
         "--expected-head",
         "1e4bffc371bcdc53aabc621b6b6cb2485ab36f53",
         "--output",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/publication-prepare-A-1e4bffc-v1/complete-source.json"
+        "/redacted/host-path-00022623"
       ],
       "exit_code": 1,
       "label": "complete-source-check",

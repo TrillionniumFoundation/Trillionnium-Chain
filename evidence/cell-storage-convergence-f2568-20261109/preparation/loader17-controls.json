@@ -4,32 +4,32 @@
     "model_executed": false,
     "owner_sources": {
       "torch._classes": {
-        "class_initializer_filename": "/home/qq/hepta-smollm2-weight-research-20261103/ci-env/lib/python3.12/site-packages/torch/_classes.py",
+        "class_initializer_filename": "/redacted/host-path-00039027",
         "exact_class": true,
         "loader_class": "PinnedPythonSource",
         "loader_expected": "0db3dc302e28fd085065ea2883ce33fa4af406b9fd1439f2a431f053e9a764b9",
-        "loader_path": "/home/qq/hepta-smollm2-weight-research-20261103/ci-env/lib/python3.12/site-packages/torch/_classes.py",
-        "origin": "/home/qq/hepta-smollm2-weight-research-20261103/ci-env/lib/python3.12/site-packages/torch/_classes.py",
-        "resolved_by_corrected_worker": "/home/qq/hepta-smollm2-weight-research-20261103/ci-env/lib/python3.12/site-packages/torch/_classes.py",
+        "loader_path": "/redacted/host-path-00039027",
+        "origin": "/redacted/host-path-00039027",
+        "resolved_by_corrected_worker": "/redacted/host-path-00039027",
         "same_owner_singleton": true,
         "same_root_alias": true,
         "sha256": "0db3dc302e28fd085065ea2883ce33fa4af406b9fd1439f2a431f053e9a764b9",
         "snapshot_matches": true,
-        "spec_origin": "/home/qq/hepta-smollm2-weight-research-20261103/ci-env/lib/python3.12/site-packages/torch/_classes.py"
+        "spec_origin": "/redacted/host-path-00039027"
       },
       "torch._ops": {
-        "class_initializer_filename": "/home/qq/hepta-smollm2-weight-research-20261103/ci-env/lib/python3.12/site-packages/torch/_ops.py",
+        "class_initializer_filename": "/redacted/host-path-00039028",
         "exact_class": true,
         "loader_class": "PinnedPythonSource",
         "loader_expected": "3b58079d356d15cc73082c20b1279468ee9cfe7f5e1340d329a93b6e877a30d5",
-        "loader_path": "/home/qq/hepta-smollm2-weight-research-20261103/ci-env/lib/python3.12/site-packages/torch/_ops.py",
-        "origin": "/home/qq/hepta-smollm2-weight-research-20261103/ci-env/lib/python3.12/site-packages/torch/_ops.py",
-        "resolved_by_corrected_worker": "/home/qq/hepta-smollm2-weight-research-20261103/ci-env/lib/python3.12/site-packages/torch/_ops.py",
+        "loader_path": "/redacted/host-path-00039028",
+        "origin": "/redacted/host-path-00039028",
+        "resolved_by_corrected_worker": "/redacted/host-path-00039028",
         "same_owner_singleton": true,
         "same_root_alias": true,
         "sha256": "3b58079d356d15cc73082c20b1279468ee9cfe7f5e1340d329a93b6e877a30d5",
         "snapshot_matches": true,
-        "spec_origin": "/home/qq/hepta-smollm2-weight-research-20261103/ci-env/lib/python3.12/site-packages/torch/_ops.py"
+        "spec_origin": "/redacted/host-path-00039028"
       }
     },
     "passed": true,
@@ -57,19 +57,19 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/host-path-00042790",
       "ended_unix": 1794207390.2796063,
       "exit_code": 0,
       "label": "preflight",
       "started_unix": 1794207390.2531238,
       "stderr": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/preflight.stderr",
+        "path": "/redacted/host-path-00043099",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 180,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/preflight.stdout",
+        "path": "/redacted/host-path-00043100",
         "sha256": "579c1abf6dbb49074700e3f1d25d6c75bda18b52cf89e838dcabb885b04e0394"
       },
       "timed_out": false,
@@ -81,19 +81,19 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/host-path-00042790",
       "ended_unix": 1794207390.2803092,
       "exit_code": 0,
       "label": "head-before",
       "started_unix": 1794207390.2796109,
       "stderr": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/head-before.stderr",
+        "path": "/redacted/host-path-00043091",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 41,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/head-before.stdout",
+        "path": "/redacted/host-path-00043092",
         "sha256": "24306674731824e90866cbd473fd636c26fb3b192098842acc3b14f10d33ff96"
       },
       "timed_out": false,
@@ -105,19 +105,19 @@
         "rev-parse",
         "HEAD^{tree}"
       ],
-      "cwd": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/host-path-00042790",
       "ended_unix": 1794207390.2813895,
       "exit_code": 0,
       "label": "tree-before",
       "started_unix": 1794207390.280313,
       "stderr": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/tree-before.stderr",
+        "path": "/redacted/host-path-00043110",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 41,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/tree-before.stdout",
+        "path": "/redacted/host-path-00043111",
         "sha256": "fe5cda1ffff9935b528ba8b08a1a6c3a92c12885900d76471a115338bc3ac9eb"
       },
       "timed_out": false,
@@ -130,19 +130,19 @@
         "--porcelain",
         "--untracked-files=all"
       ],
-      "cwd": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/host-path-00042790",
       "ended_unix": 1794207390.318618,
       "exit_code": 0,
       "label": "status-before",
       "started_unix": 1794207390.281392,
       "stderr": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/status-before.stderr",
+        "path": "/redacted/host-path-00043108",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/status-before.stdout",
+        "path": "/redacted/host-path-00043109",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "timed_out": false,
@@ -156,24 +156,24 @@
         "unittest",
         "discover",
         "-s",
-        "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/scripts",
+        "/redacted/host-path-00043102",
         "-p",
         "test_llm_cell_sealed_worker_v1.py",
         "-v"
       ],
-      "cwd": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation",
+      "cwd": "/redacted/host-path-00043079",
       "ended_unix": 1794207390.7720485,
       "exit_code": 0,
       "label": "fixed24",
       "started_unix": 1794207390.321649,
       "stderr": {
         "bytes": 4701,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/fixed24.stderr",
+        "path": "/redacted/host-path-00043087",
         "sha256": "c00ce14163f0785a3c646d6e09085f27059d4b06b99c5f49ca4d153f2a814f41"
       },
       "stdout": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/fixed24.stdout",
+        "path": "/redacted/host-path-00043088",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "timed_out": false,
@@ -186,27 +186,27 @@
         "PATH=/usr/bin:/bin",
         "LANG=C.UTF-8",
         "LC_ALL=C.UTF-8",
-        "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+        "/redacted/host-path-00039064",
         "-I",
         "-S",
         "-B",
         "-X",
-        "pycache_prefix=/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/unused-bytecode",
-        "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/actual-runtime-origin-check.py"
+        "pycache_prefix=/redacted/host-path-00043112",
+        "/redacted/host-path-00043083"
       ],
-      "cwd": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation",
+      "cwd": "/redacted/host-path-00043079",
       "ended_unix": 1794207399.2229598,
       "exit_code": 0,
       "label": "actual-pinned-runtime-origin",
       "started_unix": 1794207390.772137,
       "stderr": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/actual-pinned-runtime-origin.stderr",
+        "path": "/redacted/host-path-00043080",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 2305,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/actual-pinned-runtime-origin.stdout",
+        "path": "/redacted/host-path-00043081",
         "sha256": "de7e22e49bf2516d16b08071dfda81fa4f338ad11967a67f16d5f84015ad818e"
       },
       "timed_out": false,
@@ -218,19 +218,19 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/host-path-00042790",
       "ended_unix": 1794207399.2255354,
       "exit_code": 0,
       "label": "head-after",
       "started_unix": 1794207399.2235057,
       "stderr": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/head-after.stderr",
+        "path": "/redacted/host-path-00043089",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 41,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/head-after.stdout",
+        "path": "/redacted/host-path-00043090",
         "sha256": "24306674731824e90866cbd473fd636c26fb3b192098842acc3b14f10d33ff96"
       },
       "timed_out": false,
@@ -243,19 +243,19 @@
         "--porcelain",
         "--untracked-files=all"
       ],
-      "cwd": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/host-path-00042790",
       "ended_unix": 1794207399.2541144,
       "exit_code": 0,
       "label": "status-after",
       "started_unix": 1794207399.225544,
       "stderr": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/status-after.stderr",
+        "path": "/redacted/host-path-00043106",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-cell-storage-convergence-loader-fix17-preparation/status-after.stdout",
+        "path": "/redacted/host-path-00043107",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "timed_out": false,

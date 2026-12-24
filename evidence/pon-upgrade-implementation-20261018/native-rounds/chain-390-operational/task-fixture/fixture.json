@@ -1,6 +1,6 @@
 {
   "accept_block": "c6f167a1ef9775a4bce1ffb5a6e59da13480da9948e683d6a5a52caac9963046",
-  "accept_packet": "/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-390-operational/task-fixture/accept.packet",
+  "accept_packet": "/redacted/host-path-00030072",
   "accept_packet_bytes": 49733,
   "accept_packet_sha256": "b7547015d581a07108a607834f4d1ce994ad5c2281429e595f14d4b14bf48434",
   "accept_tx_id": "77fdfdd939837f12047372fb330f59bfb322393f79f7fe442264263bc11dab79",
@@ -24,12 +24,12 @@
     {
       "block": "f1b1b7c61cca01b94e2b47ceb8778571bf63aa435c6624b55f7cc78fde0832ab",
       "height": 1,
-      "path": "/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-390-operational/task-fixture/prefix-1.packet"
+      "path": "/redacted/host-path-00030074"
     },
     {
       "block": "dbb11931517939f84c8a70f7c0cac8bbd929a8bfdacb82b7905c1e1c83485e72",
       "height": 2,
-      "path": "/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-390-operational/task-fixture/prefix-2.packet"
+      "path": "/redacted/host-path-00030075"
     }
   ],
   "prepared_state": {
@@ -56,7 +56,7 @@
   "provider_nonce": 1,
   "schema": "hepta-native-development-task-fixture-v1",
   "state_backend": "authenticated-v1",
-  "store": "/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-390-operational/task-fixture/node",
+  "store": "/redacted/host-path-00030073",
   "task_id": "e964afb1626a16a7590ca6ab2ddc323e6159270c280fda88f69039a5f283bbbd",
   "task_profile": "legacy-task-v1"
 }

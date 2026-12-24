@@ -2,11 +2,11 @@
   {
     "label": "format",
     "argv": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "fmt",
       "--manifest-path",
-      "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml"
+      "/redacted/host-path-00023866"
     ],
     "exit_code": 0,
     "wall_seconds": 0.12504707998596132
@@ -14,11 +14,11 @@
   {
     "label": "metadata",
     "argv": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "metadata",
       "--manifest-path",
-      "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+      "/redacted/host-path-00023866",
       "--locked",
       "--offline",
       "--format-version",
@@ -30,11 +30,11 @@
   {
     "label": "wire-tests",
     "argv": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--manifest-path",
-      "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+      "/redacted/host-path-00023866",
       "--release",
       "--locked",
       "--offline",
@@ -49,11 +49,11 @@
   {
     "label": "build",
     "argv": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "build",
       "--manifest-path",
-      "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+      "/redacted/host-path-00023866",
       "--release",
       "--locked",
       "--offline"

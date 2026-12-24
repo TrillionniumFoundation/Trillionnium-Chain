@@ -53,7 +53,7 @@
    Compiling hex v0.4.3
    Compiling getrandom v0.4.2
    Compiling borsh-derive v1.8.0
-   Compiling trnm-protocol v0.1.0 (/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-performance/trillionnium/crates/trnm-protocol)
+   Compiling trnm-protocol v0.1.0 (/redacted/host-path-00030099)
    Compiling ed25519-dalek v2.2.0
    Compiling hashlink v0.9.1
    Compiling itoa v1.0.18
@@ -62,14 +62,14 @@
    Compiling memchr v2.8.0
    Compiling fallible-iterator v0.3.0
    Compiling linux-raw-sys v0.12.1
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-performance/trillionnium/crates/trnm-crypto-primitives)
-   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-performance/trillionnium/crates/trnm-verification-profiles)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00030078)
+   Compiling trnm-verification-profiles v0.1.0 (/redacted/host-path-00030108)
    Compiling fastrand v2.3.0
    Compiling tempfile v3.27.0
    Compiling rusqlite v0.32.1
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-performance/trillionnium/crates/trnm-mvcc-fee)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/host-path-00030087)
     Finished `release` profile [optimized] target(s) in 1m 53s
-     Running unittests src/lib.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/deps/trnm_mvcc_fee-8067cdff91cb0d54)
+     Running unittests src/lib.rs (/redacted/host-path-00030344)
 
 running 1 test
 test pon_commitment::bounded_encoding_tests::canonical_buffer_reuse_component_timing ... {"comparisons_per_sample":16,"exact_comparison_equal":true,"order":"alternating paired arms","original_allocating_ns":[1523655,842282,845589,794821,837453,764420,759970,859329,764575,736309,722623,724278,729562,728891,728757,730571],"physical_memory_bound":false,"public_tps_measured":false,"reused_encoder_ns":[760660,742665,699691,703529,694652,696941,666699,670810,645760,644959,713737,650006,645865,646002,646401,647494],"samples_per_arm":16,"schema":"canonical-buffer-reuse-component-v1","scope":"canonical byte comparison only; no state, history, root or authority checks omitted","state_keys":64}
@@ -79,55 +79,55 @@ ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 71 filtered out; finished in 1.78s
 
-     Running tests/capacity_progress.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/deps/capacity_progress-a147ba96b49d9620)
+     Running tests/capacity_progress.rs (/redacted/host-path-00030177)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
 
-     Running tests/checkpoint_tile_material_v1.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/deps/checkpoint_tile_material_v1-2117807ab65f17ea)
+     Running tests/checkpoint_tile_material_v1.rs (/redacted/host-path-00030178)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
 
-     Running tests/checkpoint_tile_policy_v1.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/deps/checkpoint_tile_policy_v1-3db35407090fa30f)
+     Running tests/checkpoint_tile_policy_v1.rs (/redacted/host-path-00030179)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
 
-     Running tests/continuity_v1.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/deps/continuity_v1-d15f4dae43662505)
+     Running tests/continuity_v1.rs (/redacted/host-path-00030180)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
 
-     Running tests/incremental_prefix.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/deps/incremental_prefix-f88fae5df853dcec)
+     Running tests/incremental_prefix.rs (/redacted/host-path-00030184)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
 
-     Running tests/pon_commitment.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/deps/pon_commitment-454d1a4ec3fc39b5)
+     Running tests/pon_commitment.rs (/redacted/host-path-00030333)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
 
-     Running tests/qualified_task_lifecycle_v2.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/deps/qualified_task_lifecycle_v2-dbe02debcabee841)
+     Running tests/qualified_task_lifecycle_v2.rs (/redacted/host-path-00030340)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
 
-     Running tests/qualified_task_lifecycle_v3.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/deps/qualified_task_lifecycle_v3-cdf5a9c5699d9431)
+     Running tests/qualified_task_lifecycle_v3.rs (/redacted/host-path-00030341)
 
 running 0 tests
 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
 
-     Running tests/qualified_task_lifecycle_v4.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/deps/qualified_task_lifecycle_v4-7bd0fec2894ceb6b)
+     Running tests/qualified_task_lifecycle_v4.rs (/redacted/host-path-00030342)
 
 running 0 tests
 

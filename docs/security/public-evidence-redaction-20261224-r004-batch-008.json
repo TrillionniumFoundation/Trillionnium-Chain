@@ -1,0 +1,820 @@
+{
+  "schema": "public-evidence-redaction.v2",
+  "scope": "Verified raw evidence local paths. Redacted derivatives are not original hash-bound evidence.",
+  "source_ref": "821b87f24c26478a6a29614a90dbbebe47647d22",
+  "batch": 8,
+  "source_backup_sha256": "9551ec732a1362354cfd6511006e0792d7605e0a6dd9c2c5ebcd75eb578e8c6a",
+  "paths": [
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/084e60bdb1f3bbece87522d8814b6f35a7a1265be13af73d8f493fddd7fb0e80.json",
+      "source_sha256": "084e60bdb1f3bbece87522d8814b6f35a7a1265be13af73d8f493fddd7fb0e80",
+      "redacted_sha256": "290f45a509798937fa0cc5cfebfe16743eb3f7dfec9fe4371aa4923024e89db3",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/59b44591bc63a47de36e7ea65f4f69d40af2bdce9fd3fdc7b2692a5071c8cec8.json",
+      "source_sha256": "59b44591bc63a47de36e7ea65f4f69d40af2bdce9fd3fdc7b2692a5071c8cec8",
+      "redacted_sha256": "ca1c12581aafced826f318b782b9eaab5746a315eb235f7ec5eb605e1b2e3949",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/6153a34c224ecc57af41b706ed5b7e1fccae6b59dcee9da5e684ff6a82a76d1a.ref.json",
+      "source_sha256": "f32ce8562adb990f58ad327e90d2e1922b5056e088c63b403e5d9fd02db3fa8c",
+      "redacted_sha256": "cd57be464d276efb29a8ef7334a2e9235909132896c47d8e587ac94057f4b697",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/76727f359baeb7a425aa99209a6e640171cc3ab3faedd8a34a77e581bfa41276.ref.json",
+      "source_sha256": "8815130955ba2f1a7e1cff2af4b12dd220d5aa6d5373c421e968d98672f1f78d",
+      "redacted_sha256": "de97f78517cb4641ac0fb1905365bea4f44f6d7b75349d36069f5d7e48d4d188",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/84f4bd68e49a5358cc693411f7265895c90dc21322be5ce916a1bdb4ff3a1b24.ref.json",
+      "source_sha256": "7087848b93803add65bff2b9f7f78ad98ca079bbc1636cd9427a8f863b8de6f8",
+      "redacted_sha256": "598161724a8c49687b79f6895178d378d9d7673c69e8f63dd1c43f56f56c0f44",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/85b22578b8b16331b0d75fd6d6f2c7a9da7970ed29cb5879438666b612cb926f.ref.json",
+      "source_sha256": "8cffd5e1f6c40552bec1fd038062d9ca08decb6c8e7595c97feaec10155b8c8b",
+      "redacted_sha256": "c71deb26e6bf19b9308d4780ff1819814b0af81d9ae7f17297b5f7347450a5cc",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/87119e6634888449e3387bfe6db5e0ab6c8e00179bc575141ad576a2f6432413.json",
+      "source_sha256": "87119e6634888449e3387bfe6db5e0ab6c8e00179bc575141ad576a2f6432413",
+      "redacted_sha256": "f6aa1793961fc18ff5c727b25371e9c5f36a5930bd3da11393d307a0721d5347",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/887594c911114e4f9362e08359fe537fbfa42318bde2ed888717e2936874d1f9.ref.json",
+      "source_sha256": "67cfa2ed9c055be31c8d76b9c9626ee70ddd34d5ff606ddd0060d0827286d53a",
+      "redacted_sha256": "3087a7430f5aba9437af6c2409a43ecca9a2ed4d55bc0f67932382599b4ff070",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/a43568db9ec3201fd0019ccbbc98801e7a869118aa17ad270efe1e7a2a47aa5f.ref.json",
+      "source_sha256": "59c13750cab9b19e0e113e3f177e1a0715d5ec99f5f56953ba1ad1d9252cf403",
+      "redacted_sha256": "89a69825c93a09de8b9137bd29284310648127011570dc7c3619273b21828b03",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/a7aba5089c5bd89e2abffeabf5af714303996cdc2d031759314de7f6ec4efed2.ref.json",
+      "source_sha256": "264d185f2ae2b496e35abda6eced71675d013218f97949ce3c97c8404dab2a7c",
+      "redacted_sha256": "d902051810c533ef855f49c02d6a433429691f9b39bcec33fbf635e2f0f7c039",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/e947ab029640b42a4dc4e5b1949401b0e8f6e7ac83c2a2738da2bd1d58266cfa.json",
+      "source_sha256": "e947ab029640b42a4dc4e5b1949401b0e8f6e7ac83c2a2738da2bd1d58266cfa",
+      "redacted_sha256": "27477c56daa71da896ba0d92d832ce3d3943e78a8783413b1669c04e99ab90f9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/f5ce335c39b9864e21d13a00b1ab6c7ede073ddfc5d15e0ca580ca7ced64e409.ref.json",
+      "source_sha256": "21f85ea0d91b9e40d71cd74f52e90aac3170974ef01ec6b4413d326ed3c1199e",
+      "redacted_sha256": "aac3f14938b67e2a75f10ec234d2e6aaf79d19a8fbd23f6b51200d878a85eea4",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/requests/0d7747c147a11c599baec1d1ff76814df290f6a1a2a3b240c7ab3dbdc10f86e6.done.json",
+      "source_sha256": "fdc6a72173fd6c5fcacd1e75d8e3eeda97eeec21aa2bffe6e2fd09c7ec45cf14",
+      "redacted_sha256": "d3f813f88d1463b0ef39d13d6b35bda69731d7f2a29149cd6802e7b11eef2a48",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/requests/1093af64dae0ae7d4aad533b1d438825edf8897912f6c465d0bdc58a03cede3a.done.json",
+      "source_sha256": "bd6254f3088cd95eec0fb589007ba4b0aa990489a901a324c18b8d812055305a",
+      "redacted_sha256": "ab2d3286081c93d805af9e9374447739c324f1f2a62320798c15c2c807b91e2f",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/requests/35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5.done.json",
+      "source_sha256": "f6047d7020b61582817a75647d3b101e19f2e9ebfc253b3bce529e909079fa17",
+      "redacted_sha256": "11b72ce6bd059d6657d33bb53155f8ac0d0457916aeb80dac5e87202604a73af",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/requests/35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5.pending.json",
+      "source_sha256": "3ff2a5695cd3bc874fe1df079ca93d0d1fbe63f7eb82a5c8a24d920fed2cd719",
+      "redacted_sha256": "41d6351249692feec531a587a306d3a43a9c556f80a2b22e6b6b077aa71227e0",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/requests/4fc39a4b1f8b4a3842560d927d47eabdaefa02e140b20e2f16016884d124b1f4.done.json",
+      "source_sha256": "f37093f4e4edf9cd7a384a5ea7beb7feb397917639ce269790204f0e3227d947",
+      "redacted_sha256": "87677f5430c861a025fba5cfb86812291d45412ab0fb5d43f57763da4f1958ad",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval-store/requests/a715c72baa3eb0628e7f44a6c5aba00a279be37c68f718ad391a53c5617b33a5.done.json",
+      "source_sha256": "02f4fae18cbf1f4fcd85195191f64b17f2d9b636dafe483601a6bee9b909c0c4",
+      "redacted_sha256": "73825cdc128bc2883e108c4fde7a36421b72d96f5de9666577f723e2a6d8c010",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/parent-eval.jsonl",
+      "source_sha256": "38c2e8b45ed6e58c5b6114757bbc513c5d10a5f605bad3ba8b423ace02b19d5d",
+      "redacted_sha256": "e7c7a48527299664e2eb2a83baa5fed869c4d2954e4baf1bd3a96384dd4fe6f7",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/prepare-result.json",
+      "source_sha256": "a472348e885cc464a70c521764015d68bf3ce923c0e2757f8da8351ec4fd4d61",
+      "redacted_sha256": "ee0b7ce676501a2ac186e99aa0e8ff97d65ee6ce8ce3a2c3f3217d865fbb3c89",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-18cbfb249570f999d2b8-cold.jsonl",
+      "source_sha256": "78dae1de8064d57e365dc9fc7f062d82080084a77a583237025eeee185bcc322",
+      "redacted_sha256": "5074b0eee316ac484c4003a08380ba2b30e2e11fc15a5792dfcfcb0e07ce18ab",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-18cbfb249570f999d2b8-hot.jsonl",
+      "source_sha256": "bba2c3eae34478a2537e291e6c1b129585fc273243aa83ca5a445d5dd1654ebb",
+      "redacted_sha256": "43751a87a4d52bfb230f6863981c49bf98ffd557d6b966e3c55f8e145159fe5f",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-18cbfb249570f999d2b8-response.json",
+      "source_sha256": "54a76ee54e81e480acb305db03dc3c3d84f5d1bb99e08161a354bce23edf465a",
+      "redacted_sha256": "b9c4a4925ad114b26cae4fd3f4eb2c519d765fd9a37b80d9cb9f889bf3bf43a2",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-18cbfb249570f999d2b8-result.json",
+      "source_sha256": "00fe70d2878249789582903dc2228975110acd2bf80dc3967d1a19c38edf5493",
+      "redacted_sha256": "7598babdf43ff389c2eba22be3d1726aed1b50c8030ab67ff17676adb088d406",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-18cbfb249570f999d2b8-store/3b2fea7938d5a7940b2979c0f90400f504e3510eb3576e9e5da2c41f07f6d66a.json",
+      "source_sha256": "3b2fea7938d5a7940b2979c0f90400f504e3510eb3576e9e5da2c41f07f6d66a",
+      "redacted_sha256": "ad25f0cbbd7465e72ba62640734a60197e9a8a3feab724025865431636f1543d",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-18cbfb249570f999d2b8-store/445391de6a1e305fed09cf8f113542cad852eb12faad6bd92cc30e8327815914.ref.json",
+      "source_sha256": "8c2b13f4e61905b55171a7567e86a93f06d472cfc9e37b36091fdfc7474d854f",
+      "redacted_sha256": "5da08ba79bb5500d9af7d3b174106405db65ee94c87d177c09d571289e5c1024",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-18cbfb249570f999d2b8-store/477814de7cbf33bafe6997411b30c8b3396e1eb1a18d14b222b44ad7104bfaae.ref.json",
+      "source_sha256": "27e1890ea713cdee32c8afc21ec7c760d77160f8bd3e10f852b015e89871e15e",
+      "redacted_sha256": "954a637fce7ba1bd25fd3467d5d6a593ba9585b8ba28bae13d513b1f5a1b5971",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-18cbfb249570f999d2b8-store/requests/35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5.done.json",
+      "source_sha256": "0aa5f1f1cb41e8eda75b7b320dc43d4847307273230122bc1bb6f6cdbfc20932",
+      "redacted_sha256": "e6d7c120f3bcdabda92cd1cabc3bc6b6590a779022d9dd0524c45ae5a667e522",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-18cbfb249570f999d2b8-store/requests/35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5.pending.json",
+      "source_sha256": "1ccdf848cdcc2d45ee9331884697c2b98868438c4c742f7c562495d8aa5f4d95",
+      "redacted_sha256": "9ef89c413504e4ff3f1502caf444986cdc16f6b58707a7ca578f820b7fb502e9",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-18cbfb249570f999d2b8-store/requests/e513914ee0862a00c733c730c820443f0cfeecb1993d79d1b594dcc3bb6d3179.done.json",
+      "source_sha256": "9b401936e8607504bf0b27ebf794fd63d8dec1aa7968041ef451a9828b33df04",
+      "redacted_sha256": "ea77a45dfa041cd0d2e3cac2c1a342206fa09f25e6e1c0e40165f67195358f91",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-a286791eb5fbd4d4c5ec-hot.jsonl",
+      "source_sha256": "bfa74965cb3e9b9b7d99bca41d769299a3c717d9fb3c67985bbfd8fec459a22f",
+      "redacted_sha256": "3d01c9456a1431f46cf54fd6d86c950ffb20924f797a4e963aa07632a0ec6843",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-a286791eb5fbd4d4c5ec-response.json",
+      "source_sha256": "730136bf6b3c80ec3d69420b5b42a5c31a5eb51a7883493148a4afb3a1f636c9",
+      "redacted_sha256": "fb7c115de877995c8e585665f9af3d05e25a02170a7b57ed540ed3e8f72d4854",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-a286791eb5fbd4d4c5ec-result.json",
+      "source_sha256": "1e4947371642c7affd8b991237c835c7dcae5d7778f9343c65ae289156b8a609",
+      "redacted_sha256": "4089dabb59341f399624abbd98c61bbe86fc33bb7f88fa7a7d2868147308beed",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-a286791eb5fbd4d4c5ec-store/7a71025710f8da7f7f41413fcb7c99dbbafb5d11ac8e96e78a050977b40453e8.ref.json",
+      "source_sha256": "2f8b53e15a81e86f1e3d47c935f56afea3070a59660392038e71498b5f2cfdf7",
+      "redacted_sha256": "9256abda729d40602e2b4587efcdd3ef8d1843b8a2b3dbf03040d3119b53d2ce",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-a286791eb5fbd4d4c5ec-store/9910d0c0e84e390dd7d19d2b5c5d9f84705cfad7eec2defa0efbb013ed3ebab1.ref.json",
+      "source_sha256": "f62c92dc146f8f236af2c6141f1c5abaa35a8fb943438875d71f26cc373ced56",
+      "redacted_sha256": "c5a1e028c3a10430bce35017db85d7a0d8b0597bc570a716abe7770bc7ff8719",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-a286791eb5fbd4d4c5ec-store/ae6d40ef77de3be99beab3fe043f5889f2b5e7fd2118f9b870928f104410a083.json",
+      "source_sha256": "ae6d40ef77de3be99beab3fe043f5889f2b5e7fd2118f9b870928f104410a083",
+      "redacted_sha256": "d592e79c3967aeabe47b4982d528c5480a2796e080e884ec48a1f09571150521",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-a286791eb5fbd4d4c5ec-store/requests/35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5.done.json",
+      "source_sha256": "b578771a1f51b342e9cef29344a81d32e19fcbdc61de1bd05df1614bc2dec842",
+      "redacted_sha256": "0dde33f0bf0ebb0e92a037b94220e3c0b935d0fe457db6a902366b1c291a7d95",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-a286791eb5fbd4d4c5ec-store/requests/35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5.pending.json",
+      "source_sha256": "bf040b2ce7fe6acebf10dd56830a5a4d8e29961fea7527c8835f6d59322b26fc",
+      "redacted_sha256": "792285bcc1e77f98b1a39ff9098b67e64bb3acda1c08f6f2a4cf1dbaca9a5dc9",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe-a286791eb5fbd4d4c5ec-store/requests/e513914ee0862a00c733c730c820443f0cfeecb1993d79d1b594dcc3bb6d3179.done.json",
+      "source_sha256": "77681b25cd5817631dcc962492cfbd21ccdf75dda484b9d2eb70743a8fb20f30",
+      "redacted_sha256": "364d7003f429002fcccf724239b93ef035742894faaa27fcc1279c6dce8d9395",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/probe_recover-18cbfb249570f999d2b8-result.json",
+      "source_sha256": "45d91adc357bb8ec303833ee025716b5f955681ff07c695204e7ab6bb47fd52d",
+      "redacted_sha256": "0a9bfe5d059e94650e84ba58554c79348f5302ad4f5f25b3ade2494bf54681c4",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/train-result.json",
+      "source_sha256": "cd0e8ffb0ac8cd97295075494103f9eaff302216e2e9b2360555fbd5856a0df0",
+      "redacted_sha256": "6b895da1c714491235c44087c264ff50dbb42ad063e3138a8d03d7d8fe88549e",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/training-command.json",
+      "source_sha256": "7299b5e47b6efa4c658a2fdf7185d7d38dfb44b6ffe12de1857e19866a29032d",
+      "redacted_sha256": "531d87cee1ce2b3ba90e3441db4f6cb4f3339f987c7d2d1ffb388f5797e1ab01",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/training.log",
+      "source_sha256": "04189556a1fc61a932ac4031f42c5f7dec2622650995b0f7d671355bf3b946df",
+      "redacted_sha256": "48f30964bed31fa698d8dd0b51da0e5998a6ab9d870aa40681eb910a485a2ea3",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/training/execution-plan.json",
+      "source_sha256": "ea8bbc6f9b9f1d1f938edee6504b9e76bd57b1c28e93f6b9adf2df86c9d5539a",
+      "redacted_sha256": "319e520a5bc5a32ec782ef5430ec39ef979628c799074788a8cc9222f40984fb",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/training/worker/actual-receipt.json",
+      "source_sha256": "01c46e190e01171c3ff0883b90da1fe0cf37af9a952426952387d30a1ffedad4",
+      "redacted_sha256": "d90831dabb7a413e878f1d3163d28e4f926874fd60cf33a37f8fc1a1e503b53a",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/model/training/worker/parent-material.json",
+      "source_sha256": "ac2e2bae800ae786fafc0b20356eafbadffefcdfeee669437ebfde09ef740aa0",
+      "redacted_sha256": "a41c2bb5204ee750948f4b1d225185c2903c338dd7f707e2b22bb249dd9dfa34",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/test-admission.json",
+      "source_sha256": "fab57250525d6546abb09c18d4bf5a29425b36ba8b50499929e9d08b25cf3576",
+      "redacted_sha256": "d4dea530ba5c1288337a6f5bdf04c66f9e624cccc8ec14738dd612d3d30e578b",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/hepta-real-native-learning-20261108/v8/test.log",
+      "source_sha256": "55c6641347c629a11da702eb8a45cf6d6945faeabccf1af5413edc23874aa15e",
+      "redacted_sha256": "3c40a3d1efe83a42cc8ffbf2133919ecb331d6c39842295aa25f01fa023c7939",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/execution-index.json",
+      "source_sha256": "fbbd0b15842efa5da68513704a11ce8aa1f4f126836d26c5e431985ba5d9a411",
+      "redacted_sha256": "062f3f4cf82cb88de22de53300254041ba603c34e16b4f430920dbc212268479",
+      "redactions": 30
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-1/cargo-graph.stdout",
+      "source_sha256": "f8670b60fc81bffe4fcc44f76cfc95c06e588d7a46955415eb9f90f60bae260e",
+      "redacted_sha256": "f0b84870ccddd1a500abe37bf3db2bedf5313ccf708a3aa33e6b5fda62600063",
+      "redactions": 1384
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-1/commands.json",
+      "source_sha256": "8f0d81aaf74111364cbcc71b9a24fcd0f8fd28833f325b23d4af6f5ddc2883e7",
+      "redacted_sha256": "5b73508da3abc8dfbbd5c95628a443d305a1e7003e26bd18f5ca7bee23d11063",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-1/native-packet-observer.stderr",
+      "source_sha256": "0f667ae85516a0636da01059925109e78e52864ce2b8ca643532a118e4da0c35",
+      "redacted_sha256": "47a049fa125da6c5878ed94c447d3185a90bff534a4be71c718ed3565b2aa68b",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-1/p2p-complete.stderr",
+      "source_sha256": "0426cc99bf74b36eae3cf4a8438a60dbd598a87ed4e4a506104898ecf9ffc9ce",
+      "redacted_sha256": "3d1a23241766dbde9155d19295f341ac0a8af7cb19b0ec80bfafab7818eefe5f",
+      "redactions": 15
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-2/cargo-graph.stdout",
+      "source_sha256": "f8670b60fc81bffe4fcc44f76cfc95c06e588d7a46955415eb9f90f60bae260e",
+      "redacted_sha256": "f0b84870ccddd1a500abe37bf3db2bedf5313ccf708a3aa33e6b5fda62600063",
+      "redactions": 1384
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-2/commands.json",
+      "source_sha256": "1ddd83917bc00aa9d6cdbb66575a3dcb2e9a6f599887e41d9d45aa39062ab0ba",
+      "redacted_sha256": "c028078e99b1528568b81b143f7e7e285b19260d567b0ce35176f34b2c26fe3d",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-2/native-packet-observer.stderr",
+      "source_sha256": "2ddb4c2a43cfe3ef1408445d82c943ef032304d56460acd74bd816ca87a51d98",
+      "redacted_sha256": "4ccb0adad2ea180bf187d2c6bf07f694767c113f53bebb0652862e70601bdbba",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-2/p2p-complete.stderr",
+      "source_sha256": "d89a65ca0d74330500d37b93667dba7d54462e0acf7e979c2781dc4891ef3cf3",
+      "redacted_sha256": "83bb7b88f58efeb4894d5fe61aaa58a66aa7cb50cbdd2315d0ffeac73b98031e",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-3/commands.json",
+      "source_sha256": "85cd0ac0ebdc76c498dd1346099121aa1f612afcb47e754d03862bf4e6f1ba48",
+      "redacted_sha256": "f07bbe22d0fa8231e49d6682b701b5b523aeed87e725fae6fdc4196539e731e6",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/cargo-graph.stdout",
+      "source_sha256": "f8670b60fc81bffe4fcc44f76cfc95c06e588d7a46955415eb9f90f60bae260e",
+      "redacted_sha256": "f0b84870ccddd1a500abe37bf3db2bedf5313ccf708a3aa33e6b5fda62600063",
+      "redactions": 1384
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/cell_bep52_cost_v1.stderr",
+      "source_sha256": "e3e09fcf010cc692a16fe4d181b3ae75e489eca8662cc7338e261d5a3e7213a4",
+      "redacted_sha256": "ca3d51655ce15a972e7047ba648ba61d7a6a4cc56f43fe91620c07fa4a7b64e6",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/cell_rs46_cost_v1.stderr",
+      "source_sha256": "94254cb49577f6fbe3d4855f92d0b66f0d2701039cd681acb593e252f7e7e8cf",
+      "redacted_sha256": "9a93ba4cab185719ac6a2ea89d23c7d229da32e0f1d93c13b8f77eb24cb79a06",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/clippy-trnm-data-availability.stderr",
+      "source_sha256": "bcaddd17497eacce7ab93a9c26224f04031f01f1c0b8cd28fa11665d1f17b7f8",
+      "redacted_sha256": "e01f68279c8e557f4601a9331de1f24962d07d7b4da5fa9539329af35bdb86bf",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/clippy-trnm-pon-node.stderr",
+      "source_sha256": "036b8723862c9e9b14fe2b9a29d58a923fa7bbafb8d71302c0008df7b57512e9",
+      "redacted_sha256": "bacbedef8845b87a835ca2a5e1b5f642106477984d4b1237cec69d8be80fcefd",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/commands.json",
+      "source_sha256": "22becb53d847787692b89bf75dbf242c739d87f5285f71d12d954f79ee582753",
+      "redacted_sha256": "c49d9fc8802d57a9b07d4212f11d1f8d85d49d8bb89591cdf1d8eb2f75e06036",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/growth-cli-packet-cold.stderr",
+      "source_sha256": "8cb6e922bd68a20bf49722c08b0162cd79862eb9830d44087ad1b0e1f917f288",
+      "redacted_sha256": "6c51c668055fb98c0e7a3b10070d07edb9c5ee73ccb182504250b44458ffedc9",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/hepta-classical-receiver.stderr",
+      "source_sha256": "b9b1f0cac139e3edd2fb2046198c6a678c9fa03ec6106786dafe884d01b57afa",
+      "redacted_sha256": "afcace158571f533e3f5bed1638ac61a8051f4f5a88fa4ba09ce986bfef7d286",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/hepta-pq-receiver.stderr",
+      "source_sha256": "75a75af1949bfc2033d2bfa215c6ddf8c80e4523305c9e88083f9240d2efd1e0",
+      "redacted_sha256": "bef0572717c55df729b0898ac4b9c30b0bc9b39996f81fd7d5c0f33b1c723c0c",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/native-accepted-task.stderr",
+      "source_sha256": "65b91fe2f7a5255573fd321422274aeb52fc5ea5bffa35e2ca5411effa2d932b",
+      "redacted_sha256": "77b90e806cdd44116236ee486d0d1fe48129f911126c4eaabae0669d140e5e0f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/native-node-packet-status.stderr",
+      "source_sha256": "1ad05b4f2e7c4d7ab57bafb58b55d569d88c2c34c1faaae0fb478859a603fed6",
+      "redacted_sha256": "f8a2a85185a6799e02103ae47ea6cefcdc5a030d2ad4fa9c70e9a1500f5e79e2",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/native-packet-observer.stderr",
+      "source_sha256": "e376ccbeb792b975a41103eec6e21ce2a8bbe341a58293755de7127ed22c0711",
+      "redacted_sha256": "a4cc2e58f2aa0b09a4752da54f1c31705ac3a62b829195b49f36da4a08aa3851",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/native-settlement-cold-readback.stderr",
+      "source_sha256": "a5c7d9a7be1bd497a7cf544208406527e9ab614ee7b30d357f20c4ff2c0f298b",
+      "redacted_sha256": "21a238d35e268c31b398b85dfc5d7b91e826695151855a2d855db03d34b7bea8",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/native_growth_v2_cold_observer.stderr",
+      "source_sha256": "94fd7e9a25a70febf5071892993bf05323d35fa0ccf3d26e4b261351793f3bf0",
+      "redacted_sha256": "3a682c661eec562918ec6cf16343fb820cd33ab7786b609659b8ea04392584d9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/native_growth_v2_exact_packet_observation.stderr",
+      "source_sha256": "ceade36890ba4d559f840793e0de4a2ca2beee652637eac0f2fbfc006ec092a9",
+      "redacted_sha256": "6b37c9cc0e606851f6dfe9044edbfd77943ab146b1b4a7797182007141126390",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/native_growth_v2_packet_observer.stderr",
+      "source_sha256": "65b91fe2f7a5255573fd321422274aeb52fc5ea5bffa35e2ca5411effa2d932b",
+      "redacted_sha256": "77b90e806cdd44116236ee486d0d1fe48129f911126c4eaabae0669d140e5e0f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/p2p-complete.stderr",
+      "source_sha256": "ddb7abed4a707613d623994177d588cec2cab72848a43090472ddd8be05cee70",
+      "redacted_sha256": "97bf195011338a05a513ef14121dba74921c7a0b60157545942f62acfd00f366",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/test_authenticated_cli_push_and_sync_share_one_durable_outbox_owner.stderr",
+      "source_sha256": "85cf0698118e00ea527bc2466d9c2be7f5b38103edfffd70222eb34acf41ffd1",
+      "redacted_sha256": "566f393aa2b5b1f3d6be7dc9857de1779322789702a2697cf4660c45a2a64644",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/test_confirmed_transfer_is_removed_by_a_real_heavier_fork.stderr",
+      "source_sha256": "527b4a38b21489af8ccf7cbd92b93e74d9e7f5ad148ee3f0cc1d18ef70a26c2c",
+      "redacted_sha256": "8025bde021a9c2684596bbd09aa906e794e6b2b2dfa098b336c58f33adca4a3a",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/test_every_reorg_process_cut_and_admission_gap_recovers_once.stderr",
+      "source_sha256": "3e084980e04c2f22681c94c1d284278da81c810af287edd70158cb8d839b3724",
+      "redacted_sha256": "8b66ae0d4269a50d1c9917427da03cd50bd22ea27d62f741fa2417e762d9ebe3",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/attempt-4/transport-replay.stderr",
+      "source_sha256": "94fd7e9a25a70febf5071892993bf05323d35fa0ccf3d26e4b261351793f3bf0",
+      "redacted_sha256": "3a682c661eec562918ec6cf16343fb820cd33ab7786b609659b8ea04392584d9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/b-tcp-diagnostic/receipt.json",
+      "source_sha256": "6014eb7fb98130d0d442221a13091384308c3f65e63f0e2b6025a2dfff2a33c1",
+      "redacted_sha256": "0f5429f381f2cc425e702825363f6a0421c8c39aca2dd7bd2d772bf549fb2061",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/cell-cost-observation/cell_bep52_cost_v1.result.json",
+      "source_sha256": "fd4f0159b83b714372d81aaaa2df2041a5908e6222b3b150dc319515c8be2cb5",
+      "redacted_sha256": "e3a10754edc65826a36976fbd609a09bb8369b5a96307fd3cda605f1afcd26c1",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/cell-cost-observation/cell_rs46_cost_v1.result.json",
+      "source_sha256": "4d757b31edc5094b6611f9c4966a66f92da64f7abaf87d3b03eb6aa87659e32b",
+      "redacted_sha256": "b3fd4d4adcea7ab3400e509b6339e34a11dec6d0e50abc25211355724e0080d4",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/cell-cost-observation/summary.json",
+      "source_sha256": "52dfb8ae1464decb83d2290c9c8021fad6e4fa4648c282fece7014d649c3ce30",
+      "redacted_sha256": "1a4a687d452d3b1e5fe30aebde87e2f0f1e7c28ff30e50daa33962ef01f78a2d",
+      "redactions": 8
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/cell-cost-source-controls/commands.json",
+      "source_sha256": "78982d477687439d11ed8f715bdd3225fa7ed53e1a2692438512f70223fcacbc",
+      "redacted_sha256": "280b32770f7ed344c47ecb5b30fc3c01543bf16da089eb35180fdb6470e1ca4b",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/cell-cost-source-controls/measurement.stdout",
+      "source_sha256": "e09b8e519e6599aa97488bcfd988a43c1d01844a1ff1454571dc609d6102695a",
+      "redacted_sha256": "dec392da54ce76faf885c0c93c3d955f314fcf9d6b81bd7ff2c66e7f4d2a3ae7",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/ci-x86-head-cost-analysis.json",
+      "source_sha256": "32a11e8dea84c7b78d8d3e14b70cf24f84496f52b0b1e17d1ea7055be944a866",
+      "redacted_sha256": "982b585f1dfdbd994953eff9f22929b3c1a32cf90e542b069bf17091941bcca8",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/source-io-incident/attempt3-progress-after-timeout.json",
+      "source_sha256": "35910616f7d4faa696c63e55558793c250506ecb81551e7de742eba8d397ec5d",
+      "redacted_sha256": "b4e58cf7110d09ef3b42d458f5193e7379a7d8e5731aca1d1138495e80653b76",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/next-architecture-security-20261108/raw/source-io-incident/attempt3-progress.json",
+      "source_sha256": "992b42d05b68e76c49845df8624c26ca2bafcabfce2267c0bb2ccd8344213d98",
+      "redacted_sha256": "ff8e48ac9ec2cd179ca867ed41e5068e1bc0bbc641a4d062fc5ca4c94c00541a",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/p0-unified-qualification-20261108/hepta/hepta-native-plan.json",
+      "source_sha256": "2ff911aedd238af432ff2b65e8e55a6fcd90f9743022c7a0216d5115b1d8a3e6",
+      "redacted_sha256": "ba5eac3c00739a97c897e85841407075bb529f020b85982d767c4e0c469dc93a",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/p0-unified-qualification-20261108/hepta/hepta-stage-trace.json",
+      "source_sha256": "ff73b0ad6e25b508cbb55215cd70727a7e67398774abf895a60017fa0fab6a0d",
+      "redacted_sha256": "29faecc61c6e964a12fb6c627b41df922dd605212e7fdd5150b4a06a124f38f5",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/binary-identities.json",
+      "source_sha256": "a86196bdad23a838ad73c4e76696c2696609dd3deea8de50d2d1f178f91cd01e",
+      "redacted_sha256": "6072aae2fafe416c3daf9b09475cb108e444626224bf2cfbe850cc53003734d2",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/manifest.json",
+      "source_sha256": "1cd194b938a4fc576d642e321d9266c1310a94b83a91e0a61b9d7dec32ead902",
+      "redacted_sha256": "4cfbadc7b5d4f00acc1bf7aecfd2c3356ccbec31e6dd80af4589da63a93ca814",
+      "redactions": 162
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/record-index.json",
+      "source_sha256": "107aca045659010446ee8e150243b283e8652dfa5fe2cc0fe2bc0cc7eae8c789",
+      "redacted_sha256": "043cf6d6e7a5dce7ceff5e1e02af2de69d9d4f54bc23bebafc808ef0df0cab7f",
+      "redactions": 185
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/desktop-target-inventory-before-enospc-recovery.json",
+      "source_sha256": "ee7ae6e78cfd54f26fd30e33816a0d9fb18e03bdb9ac50d19e4a8d7713bc649b",
+      "redacted_sha256": "8936971da215bd4fc5a156039e50fe3e286961bf6996f2a5568263d57cbc0384",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/final-validation-full-rust-readonly.json",
+      "source_sha256": "361e6b1cb4c8c788efc86eaa6ef3a262e4dfcdb85c3a4a2a37ca6cd5653f0301",
+      "redacted_sha256": "e881c8affff66df669d553974ed3cef8e2f1fc8ebe2a455c84dffa02953e0356",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/github-read-only/candidate-readonly-refresh-0404.json",
+      "source_sha256": "9b53d08d755ab39bf26ca75de205d4ab9a496c96acc7ed30730740d953d64c92",
+      "redacted_sha256": "9f34d746674965df70fd262a26ad36eaa363bc20711fdbbb80e0a6150d1f53df",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/github-read-only/pre-e-candidate-refresh-reconciled-start-tool-text.json",
+      "source_sha256": "6c5bce59b31e8a90c5a9f370e0e4bd1f2db11e14650001551500420ab135f316",
+      "redacted_sha256": "69633187343823c70f9274e88bf8d02ec6ec7e1231fe295db29eefc6df269275",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/historical/delivery-evidence-plan.before-e-preparation-support.json",
+      "source_sha256": "dd113245a56029843c0dbaf6d96996918f73702a27184a2aeeb618a0465adaa0",
+      "redacted_sha256": "d3c3071d8aa3ef49b502d0c58fff52ad4ca53cb6d957029cbd47fa498b6d367f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/historical/delivery-evidence-plan.before-final-data.json",
+      "source_sha256": "3f932409882e0da481b8e066f93174303bb9c313e7a360cd810b4b686e4be7ab",
+      "redacted_sha256": "4bda07e0f9ddb8fa1e7dc1ff799f101273b8d3a94b540997b7ad7a33cc820b34",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/historical/delivery-evidence-plan.before-incomplete.json",
+      "source_sha256": "33130abc660cbf3aa5191e0c57ee669c344af169c0e8fd879d0e4ec6cecb7d2c",
+      "redacted_sha256": "8dc4ce92f67f59a72583abf7a861f15847281f82aedca66d69c2fdc8588583c2",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/historical/delivery-evidence-plan.before-scoped-attributes.json",
+      "source_sha256": "b59185a8f0b0b77e75475cf0014d6d2127fa1d7f5527e2e9c77622825557002d",
+      "redacted_sha256": "7d6aa565a8a95371f2a55e8b1f1f4f6baec1c5495ae4d509dcaf9f09654b3079",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/historical/delivery-evidence-plan.incomplete-controls-reviewed.json",
+      "source_sha256": "1633f0b86ea2a40e0a8c74b4e0b3152215a58c4edd7bcca63dd92f341ab46204",
+      "redacted_sha256": "be5acc51b1d70a8577a7d2ef0b63f541a283ea345575ed17efc40f4d30f829ae",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/historical/final-validation-inventory-before-additional-desktop.json",
+      "source_sha256": "71faab9525dda048156bae629721840456a9c1ad9e590109c5a05cecd819b682",
+      "redacted_sha256": "b852ec3cc064fe09a90b94358a2e0393da89c7723794de1fb3c059f3e41d8419",
+      "redactions": 16
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/historical/final-validation-inventory-before-node-queues.json",
+      "source_sha256": "91c7762d7918111a2276c059dae78da1e455a2f82036ab8edfaf1e3c2b626947",
+      "redacted_sha256": "11e24e1d5ad6fae6060adbbc6b751140d18187cc175ce146a67c70486f1d2913",
+      "redactions": 87
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/independent_incomplete_exception_review.json",
+      "source_sha256": "52b754b2bb076b9e2fd6d176d643644ca865172c11196d68c4b1ff2d853a52d3",
+      "redacted_sha256": "3737fe32986e3f8c63fa46726266073d4a769540f8f173a4dc488474cc479c57",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/node-data-retry-launch-args.json",
+      "source_sha256": "7f368c0254f99e4467c55e1b28c46e1a58f864939fc9a02b66da94054094274f",
+      "redacted_sha256": "bc6cc2cc4706428422eaf9dcb303bc14867a1af5c540ee5fcd9b4a88eca14fe1",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/node-enospc-diagnostic-launch-args.json",
+      "source_sha256": "ab44bece5902d5e0e770d594550243c74488764b256c4245b83a1921cc54b544",
+      "redacted_sha256": "d37901a7d99e8d78143fd0e9346e5edcf48624109df25933060033170004c488",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/node-enospc-disk-probe-pty-prefix.json",
+      "source_sha256": "c67285491bfee918ab7723ec435668da7028726adffc22d62f2698b2a24647cf",
+      "redacted_sha256": "3f66a8450033e3e22b565f065887e64fea3e0aaa7bb1db95963ed1269f643c4c",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/coordination/node-source-records-revalidation-args.json",
+      "source_sha256": "d9935f2a181f4428598b8d876aae85adb8445f9da5c89fcfbd2e80cdf5b368e6",
+      "redacted_sha256": "e7eb35d5cda60ae41a964a5dd44a5cfad517a7998e867ce85b25d44b44c79bc8",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/delivery-evidence-plan.json",
+      "source_sha256": "115aa74ccaa2057aeb05a9d9f2876d1ae913b296671d38611fe4d74ab3b30685",
+      "redacted_sha256": "6dc7db4dd59048748bcd9beeaf113668cebe09b4418518fc4415305f527c64cc",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/data-native-export-observations/node-data-evidence-export-read-2.json",
+      "source_sha256": "a3f59cc1e9b4eeedd48eed7ce09d421f9426a7b37ee726c9324d83071b8d6ac5",
+      "redacted_sha256": "4765a3ace73f39ef1aee8b9d27f54277b6266d0f712d58dbef76f1955a78530f",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/data-transfer/node-retained-data-transfer-transport/read-0-limit16384-tool-result.json",
+      "source_sha256": "cdf0a3dc062929aee0763839e4b059460ee52ffa17c1cbdde5509faa11e4441c",
+      "redacted_sha256": "39d5ae1e45ed1b899ec577df58c650a68d48f3fecde13be7a95686882c1c10af",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/data-transfer/node-retained-data-transfer-transport/read-0-limit32768-timeout-tool-result.json",
+      "source_sha256": "ddd1b6c4873c3f0011cb88e0815f6efc5b6215e2bfab1fcf854582de8143815a",
+      "redacted_sha256": "88b3f20804a982366f72bd60c939c6eefc0e6538e35724e6b86589b8d45d342b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/data-transfer/node-retained-data-transfer-transport/read-16384-limit16384-tool-result.json",
+      "source_sha256": "e2df4b68e93f3d8ca8ccd930567ae9ae24e820757cf6f58d41cb935bc581a0cd",
+      "redacted_sha256": "77e4d637389e20cbf685a844b14f4e359c5e6dabdf715766b33d829ece4e6185",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/data-transfer/node-retained-data-transfer-transport/read-32768-limit16384-tool-result.json",
+      "source_sha256": "a93848ce6e8a4e1f31619dc861c50e50db3de9c57a5a9d63203d6411b3ff6607",
+      "redacted_sha256": "78a49d779bf29d8ad6bbf90e5b0b1f34813b8edb0479220e39dcdbfa27577d9b",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/data-transfer/node-retained-data-transfer-transport/read-49152-limit16384-tool-result.json",
+      "source_sha256": "735e3017d877d173816236ab69a166ebea200279c045310fd393152f2824f7bc",
+      "redacted_sha256": "f29c243d82180d9f4baade59c9fd1bd4d821c12309958f3e0f11ff0ceed0bd0f",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/data-transfer/node-retained-data-transfer/chunk-0.json",
+      "source_sha256": "e40fd9871e995908f553db86d70c4a561da9456b3dade4dc33a385c8abd35be8",
+      "redacted_sha256": "993b3b7f19584f4ed05b94687be3e4099197de9d55e085e34d2fbe4073849cc1",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/data-transfer/node-retained-data-transfer/chunk-16384.json",
+      "source_sha256": "320419790fde841e84f362d960f772f5ba81f1dcd37a69eafbd32ba778bc97b4",
+      "redacted_sha256": "dae633b7bad95b089bc3ba1f8bc36e4c08a760f6e11a6c7bc00ebd33ee5e9868",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/data-transfer/node-retained-data-transfer/chunk-32768.json",
+      "source_sha256": "1877d4705caab95c92c327ce03d4e042cdf12f3a3847c7e7edc62247257357cc",
+      "redacted_sha256": "fadb5bc1e687e6483be1fecee770319331375dc53ead2f4ee9606d9da7b96c3b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/data-transfer/node-retained-data-transfer/chunk-49152.json",
+      "source_sha256": "1d9b33a69ee9de94533afda9dd9d9f39c24b93925ce37b3504006aa6a5fc75d3",
+      "redacted_sha256": "cec85e469c3ea3cc8e9375cc99619f9f8d23ac0233b90fd1483335dde47ec9fa",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/desktop-environment-audit.json",
+      "source_sha256": "2a763a0235e6049f66248c3de52c8927abf0c816a96276bda840c3cc29027140",
+      "redacted_sha256": "ffe6fa0c7d995f3eb3082482fea30eab9144962789a088b64b6ea89f5242a7ad",
+      "redactions": 39
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/desktop-preparation-and-validation-readback.json",
+      "source_sha256": "40eba1a3ae16abe5d18a34ce0cc4093b65367aeaa95c156d1ce6d19d52e1ed6a",
+      "redacted_sha256": "5c8cf7ff8a4db27642a9446239b813e88f614ef422a65e79a5ec0199c5fc8cb4",
+      "redactions": 39
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/diagnostic_da_baseline_readonly.json",
+      "source_sha256": "ac8d2d019cffc36eb55837180818d203b390c752642cb42db1224ead7033870e",
+      "redacted_sha256": "c67be393b3fa270623618830f1db2da731dcddb7564d3a9d7f99df9f7f264963",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/diagnostic_da_rs46_readonly.json",
+      "source_sha256": "3913eacb20711ad19c9ed27fb098c0d25a94eb344f3b5952e0324bfb2417174b",
+      "redacted_sha256": "dd6556b16c619c0d76a52ab5e6c0170b72d8e6faead34c891aa4061a9dd245a6",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/diagnostic_node_post_panic.json",
+      "source_sha256": "bc785f0be43fcb7e1af50ed0f035665c38418d0abfa3be1d763f0a3007917eba",
+      "redacted_sha256": "f31116e752c24952cfb1eac007c0ff32596d6d35b983b4db2c3db4d19efee6a9",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/full-rust-bundle-independent-readback.json",
+      "source_sha256": "bb3cebc6d2283db2d722c8508953d2d98879e679f20c786931d349bc33730e5f",
+      "redacted_sha256": "405ede4d6ec1a5a8dfa92f0c29233a2abfbe1ae6534042892b821fda711a29a6",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/node-data-final-execution-summary.json",
+      "source_sha256": "79b5283dd828ef1f2723c05e1495575dc50bbe22d092c4c3a69f5aebf275dfe7",
+      "redacted_sha256": "fe14029734794b529e89f2e8a943425f427fe881b245be25e7a85f2169784a2e",
+      "redactions": 123
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/node-incomplete-bundle-independent-readback.json",
+      "source_sha256": "f4c9137e4a87e6061b4564cb3d8caaffd6d3831f15484daf6522b1a6b89b49a8",
+      "redacted_sha256": "c288d0de0df8e7282c5b1729563ef5bd081428f56303261235855b1ccef3ef21",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/node-runtime-incident/chain-pq-a418-mount-capacity.json",
+      "source_sha256": "efc9a84f71a7ae6a48c0955c89a1ae9f4c7d9fe441d01c9fbe86a6a31b15557e",
+      "redacted_sha256": "ba35a7beacf7450f1dac4d6d2570a8ae71e824b809c50c91c21568a59e4f0126",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/node-runtime-incident/chain-pq-a418-target-inventory-20261111.json",
+      "source_sha256": "ee7ae6e78cfd54f26fd30e33816a0d9fb18e03bdb9ac50d19e4a8d7713bc649b",
+      "redacted_sha256": "8936971da215bd4fc5a156039e50fe3e286961bf6996f2a5568263d57cbc0384",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/node-runtime-incident/native-read-multiple-files-payload.json",
+      "source_sha256": "1ecf06465c18d2285d6fcb08700dabcd9493c6a6f3ee8abcd481726008bc32cb",
+      "redacted_sha256": "1be0728ac395446f37fe2625aad5a273768f0623dca18e94ddaba525c06092e1",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/quiet-activity/data-node-quiet-activity-native-read-payload.json",
+      "source_sha256": "f1ca05d161f600cdb60091fc83c81df82f2fb27438eeab579d495242c0bc5797",
+      "redacted_sha256": "6ca3f960e338f2d08a2fef4e3f0db2db22fe26bfec7d8aa5506df7762048957c",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/quiet-activity/data-node-quiet-activity-observation-1.json",
+      "source_sha256": "8240af7ef8da59e7f9b3181c007000a46892923d8328b03723112e12f002bf37",
+      "redacted_sha256": "5554ac62cac1fe606ed1662d068fe229de80bc961bbfda815066e2a9045c959e",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/quiet-activity/data-node-quiet-activity-readonly-launch.json",
+      "source_sha256": "aefea2527c4755bb6dbd96db5876f523970a6b45ff2bb7cf233ecff536c91ead",
+      "redacted_sha256": "42ffae53890df414ea1ac24c3c691df74127f080b75b17e4638bb893e6ae4239",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-account-authorization-boundary-20261111/support/desktop/remote-build-environment.json",
+      "source_sha256": "ba267446879606ff269f511309223e323d45afe30d47443e64a6d33daf178350",
+      "redacted_sha256": "d0206c6111bdd80c61feacd6b213b1a93130e677e7892866bcc0cef7fcc85cad",
+      "redactions": 17
+    }
+  ],
+  "held_active_exact_paths": 29
+}

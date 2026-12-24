@@ -4,21 +4,21 @@
   "logs": [
     {
       "member": "fresh-service/fresh.log",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/internal-small-01/fresh-service__fresh.log",
+      "path": "/redacted/host-path-00026903",
       "bytes": 914,
       "sha256": "31e8059dd96a44de6ea02b6fb24801af290a17ebc86dfc6ebcdf7ad17ce836fc",
       "text": "\nrunning 1 test\ntest fresh_challenge::fresh_challenge_signed_confirmation_keeps_original_pressure_budget ... {\"finite_target_met\":false,\"report_path\":\"/home/runner/work/_temp/w1-fresh-service-head-42422952132-1/fresh-service/fresh/report.json\",\"schema\":\"public-v3-fresh-challenge-confirmation-pressure-v1\"}\n\nthread 'fresh_challenge::fresh_challenge_signed_confirmation_keeps_original_pressure_budget' (5190) panicked at crates/trnm-pon-node/tests/public_v3_from_zero/fresh_challenge.rs:244:5:\nfresh challenges failed the original four-second/six-depth business target; retain report.json, no post-window success credit\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nFAILED\n\nfailures:\n\nfailures:\n    fresh_challenge::fresh_challenge_signed_confirmation_keeps_original_pressure_budget\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 9.31s\n\n"
     },
     {
       "member": "fresh-service/original.log",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/internal-small-01/fresh-service__original.log",
+      "path": "/redacted/host-path-00026904",
       "bytes": 420,
       "sha256": "aae7aaa3174e6e486163f331e59263532fbb49625d9ab8a7f81d6dc1df835a6d",
       "text": "\nrunning 1 test\ntest from_zero_signed_business_reports_confirmation_in_original_pressure_window_against_same_packet_baseline ... {\"finite_target_met\":false,\"report_path\":\"/home/runner/work/_temp/w1-fresh-service-head-42422952132-1/fresh-service/original/report.json\",\"schema\":\"public-v3-signed-confirmation-pressure-v1\"}\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 8.89s\n\n"
     },
     {
       "member": "fresh-service-host/systemd-run.log",
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/head-artifact-01/internal-small-01/fresh-service-host__systemd-run.log",
+      "path": "/redacted/host-path-00026902",
       "bytes": 541,
       "sha256": "8f9820b23be9022ae250543ba95ed09cf9dec0116c884b2146f35ffed87352b6",
       "text": "Running as unit: trnm-from-zero-42422952132-1-fresh-challenge-service-2368.service\n{\"passed\": false, \"failures\": [\"from_zero_signed_business_reports_confirmation_in_original_pressure_window_against_same_packet_baseline: CONFIRMATION_TARGET\", \"fresh_challenge::fresh_challenge_signed_confirmation_keeps_original_pressure_budget: FRESH_NATIVE_PROCESS_REQUIRED\"]}\nFinished with result: exit-code\nMain processes terminated with: code=exited/status=1\nService runtime: 1min 3.589s\nCPU time consumed: 15.112s\nMemory peak: 3.2M\nMemory swap peak: 0B\n"

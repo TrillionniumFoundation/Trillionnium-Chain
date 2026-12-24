@@ -1,8 +1,8 @@
 {
   "schema": "trnm-hosted-archive-preparation-v1",
   "prepared_at": "2026-11-08T01:17:33.952662+00:00",
-  "canonical_repository": "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/repo",
-  "archive_repository": "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/hosted-pr784-archive-worktree",
+  "canonical_repository": "/redacted/host-path-00015809",
+  "archive_repository": "/redacted/host-path-00015776",
   "base_head": "b5c655ebe9611b3d62cf739e61e6867decc053e3",
   "base_tree": "51ae39a63851cdbfbe5ad4ebc1fb039a9b95abff",
   "requested_branch_rejected": "archive/chain-pon-pr784-hosted-observations-20261108",
@@ -56,9 +56,9 @@
     }
   },
   "canonical_unchanged": true,
-  "independent_git_directory": "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/hosted-pr784-archive-worktree/.git",
+  "independent_git_directory": "/redacted/host-path-00015777",
   "shared_object_alternates": [
-    "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/repo/.git/objects"
+    "/redacted/host-path-00015810"
   ],
   "archive_sparse_patterns": [
     "/AGENTS.md",

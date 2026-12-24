@@ -1,6 +1,6 @@
     Checking typenum v1.20.1
     Checking cfg-if v1.0.4
-    Checking trnm-mempool v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-mempool)
+    Checking trnm-mempool v0.1.0 (/redacted/host-path-00023458)
     Checking cpufeatures v0.2.17
     Checking zeroize v1.8.2
     Checking sha2-asm v0.6.4
@@ -54,16 +54,16 @@
     Checking rusqlite v0.39.0
     Checking ed25519-dalek v2.2.0
     Checking digest v0.11.3
-    Checking trnm-protocol v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-protocol)
+    Checking trnm-protocol v0.1.0 (/redacted/host-path-00023771)
     Checking shake v0.1.0
     Checking signature v3.0.0
     Checking borsh v1.8.0
     Checking fs2 v0.4.3
     Checking der v0.8.3
-    Checking trnm-verification-profiles v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-verification-profiles)
-    Checking trnm-transport v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-transport)
-    Checking trnm-task-kernel v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-task-kernel)
-    Checking trnm-types v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-types)
+    Checking trnm-verification-profiles v0.1.0 (/redacted/host-path-00023838)
+    Checking trnm-transport v0.1.0 (/redacted/host-path-00023812)
+    Checking trnm-task-kernel v0.1.0 (/redacted/host-path-00023805)
+    Checking trnm-types v0.1.0 (/redacted/host-path-00023817)
     Checking utf8parse v0.2.2
     Checking anstyle-parse v1.0.0
     Checking anstyle v1.0.14
@@ -76,32 +76,32 @@
     Checking strsim v0.11.1
     Checking ml-dsa v0.1.1
     Checking clap_lex v1.1.0
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-sqlite-io-boundary)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00023794)
    Compiling heck v0.5.0
     Checking clap_builder v4.6.0
    Compiling clap_derive v4.6.0
-    Checking trnm-checkpoint-types v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-checkpoint-types)
-    Checking trnm-checkpoint-store v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-checkpoint-store)
+    Checking trnm-checkpoint-types v0.1.0 (/redacted/host-path-00023392)
+    Checking trnm-checkpoint-store v0.1.0 (/redacted/host-path-00023385)
     Checking tempfile v3.27.0
-    Checking trnm-peer-lease v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-peer-lease)
+    Checking trnm-peer-lease v0.1.0 (/redacted/host-path-00023658)
     Checking wait-timeout v0.2.1
-    Checking trnm-audit-events v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-audit-events)
+    Checking trnm-audit-events v0.1.0 (/redacted/host-path-00023377)
     Checking shell-escape v0.1.5
     Checking shlex v1.3.0
-    Checking trnm-executor v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-executor)
-    Checking trnm-governance-guard v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-governance-guard)
-    Checking trnm-escrow-vault v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-escrow-vault)
-    Checking trnm-crypto-primitives v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-crypto-primitives)
-    Checking trnm-service-settlement v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-service-settlement)
+    Checking trnm-executor v0.1.0 (/redacted/host-path-00023450)
+    Checking trnm-governance-guard v0.1.0 (/redacted/host-path-00023454)
+    Checking trnm-escrow-vault v0.1.0 (/redacted/host-path-00023446)
+    Checking trnm-crypto-primitives v0.1.0 (/redacted/host-path-00023400)
+    Checking trnm-service-settlement v0.1.0 (/redacted/host-path-00023790)
     Checking clap v4.6.0
-    Checking trnm-worker-agent v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-worker-agent)
-    Checking trnm-bench v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-bench)
-    Checking trnm-mvcc-fee v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-mvcc-fee)
-    Checking trnm-data-availability v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-data-availability)
-    Checking trnm-research-protocol v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-research-protocol)
-    Checking trnm-release-bundle v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-release-bundle)
-    Checking trnm-state-import v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-state-import)
-    Checking trnm-pon-node v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-pon-node)
-    Checking trnm-oracle v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-oracle)
-    Checking trnm-control-plane v0.1.0 (/home/qian-qi/work/chain-time-credit-20261108-qf01/trillionnium/crates/trnm-control-plane)
+    Checking trnm-worker-agent v0.1.0 (/redacted/host-path-00023845)
+    Checking trnm-bench v0.1.0 (/redacted/host-path-00023381)
+    Checking trnm-mvcc-fee v0.1.0 (/redacted/host-path-00023626)
+    Checking trnm-data-availability v0.1.0 (/redacted/host-path-00023428)
+    Checking trnm-research-protocol v0.1.0 (/redacted/host-path-00023784)
+    Checking trnm-release-bundle v0.1.0 (/redacted/host-path-00023780)
+    Checking trnm-state-import v0.1.0 (/redacted/host-path-00023801)
+    Checking trnm-pon-node v0.1.0 (/redacted/host-path-00023672)
+    Checking trnm-oracle v0.1.0 (/redacted/host-path-00023654)
+    Checking trnm-control-plane v0.1.0 (/redacted/host-path-00023396)
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 11s

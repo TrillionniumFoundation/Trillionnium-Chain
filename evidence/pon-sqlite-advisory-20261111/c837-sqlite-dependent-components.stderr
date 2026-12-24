@@ -16,16 +16,16 @@
    Compiling openssl v0.10.81
    Compiling tempfile v3.27.0
    Compiling ml-dsa v0.1.1
-   Compiling trnm-task-kernel v0.1.0 (/home/qq/work/chain-sqlite-advisory-20261110/trillionnium/crates/trnm-task-kernel)
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qq/work/chain-sqlite-advisory-20261110/trillionnium/crates/trnm-crypto-primitives)
+   Compiling trnm-task-kernel v0.1.0 (/redacted/host-path-00044612)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00044179)
    Compiling fs2 v0.4.3
-   Compiling trnm-service-settlement v0.1.0 (/home/qq/work/chain-sqlite-advisory-20261110/trillionnium/crates/trnm-service-settlement)
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qq/work/chain-sqlite-advisory-20261110/trillionnium/crates/trnm-sqlite-io-boundary)
-   Compiling trnm-state-import v0.1.0 (/home/qq/work/chain-sqlite-advisory-20261110/trillionnium/crates/trnm-state-import)
-   Compiling trnm-data-availability v0.1.0 (/home/qq/work/chain-sqlite-advisory-20261110/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qq/work/chain-sqlite-advisory-20261110/trillionnium/crates/trnm-mvcc-fee)
+   Compiling trnm-service-settlement v0.1.0 (/redacted/host-path-00044597)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00044601)
+   Compiling trnm-state-import v0.1.0 (/redacted/host-path-00044608)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00044211)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/host-path-00044411)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 37.46s
-     Running unittests src/lib.rs (/home/qq/work/chain-sqlite-advisory-20261110-checks/native-target/debug/deps/trnm_data_availability-8bbc672735fa8318)
+     Running unittests src/lib.rs (/redacted/host-path-00044125)
 
 thread 'cell::retention::tests::retention_process_child' (776524) panicked at crates/trnm-data-availability/src/cell/retention/tests.rs:32:84:
 called `Result::unwrap()` on an `Err` value: Invalid("cache WAL backend version")

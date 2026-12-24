@@ -5,8 +5,8 @@
       "git",
       "apply",
       "--check",
-      "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/proposal/production-v1.patch",
-      "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/proposal/regression-v1.patch"
+      "/redacted/host-path-00006210",
+      "/redacted/host-path-00006215"
     ],
     "exit_code": 0,
     "stderr": "",
@@ -17,12 +17,12 @@
   "patches": {
     "production-v1.patch": {
       "bytes": 8181,
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/proposal/production-v1.patch",
+      "path": "/redacted/host-path-00006210",
       "sha256": "8e93c923fd0379e37cd79fe430fb2e686cafcf9fc6d461697e211cc165ecb9a8"
     },
     "regression-v1.patch": {
       "bytes": 11057,
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/proposal/regression-v1.patch",
+      "path": "/redacted/host-path-00006215",
       "sha256": "416a86230434742de34406220342a2eb56efbe9160262d39c5e9c02abc290a32"
     }
   },
