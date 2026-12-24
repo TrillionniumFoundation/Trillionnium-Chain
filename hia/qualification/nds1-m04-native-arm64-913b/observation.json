@@ -1,0 +1,278 @@
+{
+  "actual_counts": {
+    "m04_abi_guards": 4,
+    "m04_guard_cases": 16552,
+    "m04_original_tests": 10,
+    "m04_separate_eintr_replay": 1,
+    "nds1_abi_guards": 4,
+    "nds1_filesystem_calls": 128,
+    "nds1_vectors": 8949,
+    "original_negative_tests": 7
+  },
+  "actual_original_report": {
+    "bytes": 8601,
+    "sha256": "116c3135979d59d26eb082ce613efc69c721e392c7e30e10f022dcc25afa7b2b"
+  },
+  "archive": {
+    "bytes": 40148,
+    "sha256": "fa1ed29b2951c34c6e61cb741c340d2d76a2a30b73d57c6ff144caadf9232fca"
+  },
+  "execution": {
+    "architecture": "aarch64",
+    "environment": "Linux VM hosted on ARM64 macOS",
+    "github_hosted_native": false,
+    "glibc": "glibc 2.41",
+    "host_architecture": "arm64",
+    "kernel": "6.12.76-linuxkit",
+    "native_direct_execution": true,
+    "physical_bare_metal_asserted": false,
+    "python": {
+      "elf_machine": 183,
+      "identity": {
+        "bytes": 6673712,
+        "sha256": "273cb29e073b748379ba546affa562283ed795f84ff230349e12ce610e60975c"
+      },
+      "path": "/usr/bin/python3.13"
+    },
+    "qemu_used": false,
+    "rustc": {
+      "bytes": 2333568,
+      "sha256": "db0c9200524653ed0ff20a2950b49402879887ad4932c4de18606df9de5cf3d9",
+      "version": "rustc 1.95.0 (59807616e 2026-04-14)"
+    },
+    "system": "Linux"
+  },
+  "members": {
+    "driver/current-head.command.json": {
+      "bytes": 566,
+      "sha256": "bcf6e9efbb2b6e35c28b72708ff3c18e65d988a24161494f95a714b4503f8822"
+    },
+    "driver/current-head.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "driver/current-head.stdout": {
+      "bytes": 41,
+      "sha256": "2d74517e6a86795841156de71f1d8960af5fea44667fa69a909be5511d6bec0d"
+    },
+    "driver/current-tree.command.json": {
+      "bytes": 573,
+      "sha256": "d609f17b306b79de3a6292d59740d3bc528c36527774dd7df61d25fff3cf0747"
+    },
+    "driver/current-tree.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "driver/current-tree.stdout": {
+      "bytes": 41,
+      "sha256": "107075426c9288408c06e3a199d21abfd58c366a8be5632d1d3502f1ec32ad0b"
+    },
+    "driver/native-rustc-path.command.json": {
+      "bytes": 614,
+      "sha256": "342c2385ff46617312c2e42ee2596c84ff30ba420dc6dc606236e1b07c9d1bea"
+    },
+    "driver/native-rustc-path.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "driver/native-rustc-path.stdout": {
+      "bytes": 72,
+      "sha256": "b5a02a3eee5dc02b9b0ecef05a334b619f19d12dfc95215dd8333dd55804bbf7"
+    },
+    "driver/original-dev-preflight.command.json": {
+      "bytes": 623,
+      "sha256": "ed2a0a15fbf8cb4e86eaae5c502989de10b4ed720cdc526ce565576138a97695"
+    },
+    "driver/original-dev-preflight.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "driver/original-dev-preflight.stdout": {
+      "bytes": 175,
+      "sha256": "cacdf12f56824b8c615224db86c271ed87e7bf672bb91f41df956c6cd1822aba"
+    },
+    "driver/original-native-replay.command.json": {
+      "bytes": 914,
+      "sha256": "fa3d4b920e991b5d902b9c396177c7c98ef293ff841f2d3e7bfd9294fbc0f223"
+    },
+    "driver/original-native-replay.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "driver/original-native-replay.stdout": {
+      "bytes": 50,
+      "sha256": "7c2f6f19bd1f860ac2ab0a25e868a3697c62b667762d88b38126ab1d13d52c2e"
+    },
+    "driver/original-negative-source-tests.command.json": {
+      "bytes": 679,
+      "sha256": "e782f892804af8e2812b73b31334f7c40e3eff130a292685084b0ff71b05f747"
+    },
+    "driver/original-negative-source-tests.stderr": {
+      "bytes": 1102,
+      "sha256": "04c1ba42c31d20742fe38cfe57cf814e194e20578be0b64d7bed8b982b87d7ee"
+    },
+    "driver/original-negative-source-tests.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "driver/result.json": {
+      "bytes": 8390,
+      "sha256": "df30f720506aeb676bd8203708c2f0dd146b275a1da9a4e1c7745294d5ef0c3c"
+    },
+    "previous-runtime/m04-native-tests.stderr": {
+      "bytes": 180,
+      "sha256": "835936f3daa429a5b88bd6e5fb72bcf0df5dee7ae2751303190f7fb91dcc9f97"
+    },
+    "previous-runtime/m04-native-tests.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "previous-runtime/terminal.json": {
+      "bytes": 727,
+      "sha256": "a39e7453abe3051d0403c8270a7c2a9e0de4eb0ef76771d71269f95ef3f3c9a7"
+    },
+    "product/m04-native-eintr.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product/m04-native-eintr.stdout": {
+      "bytes": 185,
+      "sha256": "81da62bad16d8c52b081b999d25297caa43489a04a5955a848fd5e6a80d58ed6"
+    },
+    "product/m04-native-guards.stderr": {
+      "bytes": 61,
+      "sha256": "8cace758942bf2786885fe4fb97eea28c1d526085d434d54bd48dba99f49f871"
+    },
+    "product/m04-native-guards.stdout": {
+      "bytes": 4104928,
+      "sha256": "aa33f7a104dbfec84f6206aec8582d588f0d068a4465c455bd1f0c2462b6a8c2"
+    },
+    "product/m04-native-tests.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product/m04-native-tests.stdout": {
+      "bytes": 682,
+      "sha256": "1511a4fbeca5198931fefd25086d450f94ad5465270366e4f6a1b1d66a864bca"
+    },
+    "product/nds1-native-rust-oracle.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product/nds1-native-rust-oracle.stdout": {
+      "bytes": 128,
+      "sha256": "bb3694b2273ce91784dd88660684394f12f83331fd2d3355377cdad66203be42"
+    },
+    "product/nds1-native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product/nds1-native.stdout": {
+      "bytes": 2381000,
+      "sha256": "8e4d874e86ac97f22913dc908c5847ecb61e7fbd8787dcd01d6f16f28059de6f"
+    },
+    "product/report.json": {
+      "bytes": 8601,
+      "sha256": "116c3135979d59d26eb082ce613efc69c721e392c7e30e10f022dcc25afa7b2b"
+    },
+    "product/rust-oracle-build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product/rust-oracle-build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product/rustc-version.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product/rustc-version.stdout": {
+      "bytes": 36,
+      "sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148"
+    },
+    "product/rustc-vv.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product/rustc-vv.stdout": {
+      "bytes": 197,
+      "sha256": "9e52f76a6e81c8cce82c76c2ee87a3c9999e56d92106b19142416460b9d2c727"
+    },
+    "runtime/Dockerfile": {
+      "bytes": 261,
+      "sha256": "984c95c0a654454373536c0991e6f5cdca9ea15076643c35d2f19b4527dbb707"
+    },
+    "runtime/terminal.json": {
+      "bytes": 730,
+      "sha256": "4a35356764cb599abb973071bf57e28bcb8c1d591ffebe569b47e891b333efdb"
+    }
+  },
+  "previous_attempt": {
+    "failure_relabelled": false,
+    "job_id": "1a2a9968a0b-d253-1fa5a",
+    "loader_requirement": "GLIBC_2.39",
+    "m04_tests_executed": 0,
+    "natural_exit_code": 1,
+    "original_error": {
+      "bytes": 180,
+      "sha256": "835936f3daa429a5b88bd6e5fb72bcf0df5dee7ae2751303190f7fb91dcc9f97"
+    },
+    "original_image_id": "sha256:1187187c63742ec8b64aae3756f1013745f0772741c50e3b59704dfd4abb636e",
+    "original_terminal": {
+      "bytes": 727,
+      "sha256": "a39e7453abe3051d0403c8270a7c2a9e0de4eb0ef76771d71269f95ef3f3c9a7"
+    },
+    "status": "native_loader_failure"
+  },
+  "program_and_original_runner_bytes_unchanged": true,
+  "research_targets": [],
+  "runner_image": {
+    "base": {
+      "architecture": "arm64",
+      "id": "sha256:97c9565543c4cafa69fbdefa703ada7b3929895b2f91192925b8aece495f0074",
+      "os": "linux",
+      "reference": "docker.io/library/rust@sha256:e14e87345b4d5964ddcc3491d27ee046a0f23820f340c3c1e24da6880141f7c0",
+      "repo_digests": [
+        "rust@sha256:e14e87345b4d5964ddcc3491d27ee046a0f23820f340c3c1e24da6880141f7c0"
+      ]
+    },
+    "dockerfile": {
+      "bytes": 261,
+      "sha256": "984c95c0a654454373536c0991e6f5cdca9ea15076643c35d2f19b4527dbb707"
+    },
+    "image_id": "sha256:8cac439f94b48a43483ffcfb5cb724dddf762f7e22e1a8638d60d43a0357fdee"
+  },
+  "runtime": {
+    "complete": true,
+    "durable": true,
+    "job_id": "1a2a9a04b6f-d253-1fb6a",
+    "natural_exit_code": 0,
+    "original_private_receipt_identity": {
+      "bytes": 14914,
+      "sha256": "857f47b3d9450d8d6f74dad85f1d2ab654910044a15bd11bc28ec83c1a3bbba9"
+    },
+    "original_private_runtime_identity": {
+      "bytes": 6543,
+      "sha256": "220e36ae9d576748e9a2a1998af13af25a212e4b12a4c23706cef79005e8d846"
+    },
+    "terminal": {
+      "bytes": 730,
+      "sha256": "4a35356764cb599abb973071bf57e28bcb8c1d591ffebe569b47e891b333efdb"
+    }
+  },
+  "schema": "trnm.hia.nds1-m04.native-arm64-observation.v1",
+  "scope": {
+    "cross_target_global_gate": "OPEN",
+    "fresh_hia_recompile": false,
+    "full_current_node_qualified": false,
+    "full_worker_qualified": false,
+    "open_global_gates": 9,
+    "production_gate_qualified": false,
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "source_commit": "903b39b206d1f1f738482becb837db3786c5046a",
+  "source_tree": "df1884cd911cfcc394211ee13c58a4d4cf037139",
+  "status": "finite_native_replay_pass"
+}

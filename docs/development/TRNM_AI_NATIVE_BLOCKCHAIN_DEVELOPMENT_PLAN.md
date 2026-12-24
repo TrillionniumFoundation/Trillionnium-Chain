@@ -21535,3 +21535,12 @@ M00 现有 market_reputation 两个纯数值核和 M05 现有 lane_quota 的只�
 进一步三树元数据验证：隔离实际合体投影保留当前主线5,083个脱敏/新增路径、67个冲突全部取主线现版本，另外3个旧内容直接对象别名不应进入合体。仍有 feature-only 768 个历史 evidence 路径待内容安全验证，其中316需隔离审查（255个当前PQ必需、4个V6参与源绑定），另452个结构化或未知路径尚未获得发布清晰度。因此本批 V7 **只沿原 c6cc feature 父提交正常推进**；主线合体和 PR 原 Host 资格继续 HOLD，任何现有历史证据删除/脱敏衍生需单独确切权限与来源再绑定，不以旧哈希匹配冒充安全发布。新增本批报告是新实测的脱敏结果，不加入旧原始内容。
 
 原有 SRV1 大样本之外，新增纯 sorted leaf-tuple partition projection HIA 实际 E3/Direct 与原 Rust exact prefix/slice reference 同输出（真实大样本和边界），但 native 含封装约5–6ms，Rust原 projection 约0.15ms；当前 pinned buffer 只有逐字节读取及 bulk copy/fill，尚无已审查范围等价原语。此为独立原性能负结果和后续工具链研究边界，不选择普通 Node 消费者、不改变原 cache/根权威或资源预算。
+
+
+## Direct ARM64 NDS1 and M04 execution at 903b39b
+
+The original directory-sync and TCP-frame artifacts completed direct native execution on Linux aarch64 with Rust 1.95.0 and glibc 2.41. The exact executed source is commit 903b39b206d1f1f738482becb837db3786c5046a; HIA source, archived ELF and original replay programs are unchanged. The Linux VM is hosted on ARM64 macOS without QEMU.
+
+All 7 original refusal tests, 8,949 NDS1 vectors, 128 filesystem calls, 4 NDS1 ABI guards, 10 original M04 TCP tests, the separate actual EINTR replay, 16,552 M04 guarded cases and 4 M04 ABI guards passed. The first image's GLIBC_2.39 loader failure remains in the archive; the compatible image reran all original obligations.
+
+The [native ARM64 observation](../../hia/qualification/nds1-m04-native-arm64-913b/README.md) retains the original report, exact streams, terminal and image identity. This closes the finite NDS1/M04 native ARM64 replay gap. Current full Node/Worker integration, fresh HIA recompilation on other targets, service budgets, model-loop acceptance and whole-chain gates continue independently. Nine global gates remain open and zero retained packages are retired.
