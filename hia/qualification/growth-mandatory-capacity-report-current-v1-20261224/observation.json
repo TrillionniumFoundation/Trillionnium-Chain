@@ -1,0 +1,98 @@
+{
+  "actual": {
+    "capture_sha256": "e69cf50dd9a2d5411e4cced3801d1ee9d95c40d734523a06df801672a2dd75bf",
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "coverage": "64 varied synthetic owner sets, escrow/reward types, overlap, due boundary heights including u64 max-1, zero reward rows/ignored zero escrow, and one 65536-row synthetic extreme. Extreme is a typed report bound test, not a claim that a real checked Node snapshot may admit that physical working size.",
+    "direct": {
+      "artifact_sha256": "b7b266c350446e56da79719679f0f0c4ec0666c572898f8d38208d0e7841951b",
+      "capacity_refusals": 66,
+      "exact_positive": 130,
+      "height_overflow_refusals": 1,
+      "malformed_refusals": 12
+    },
+    "full_frame_bytes": 655392,
+    "full_typed_row_extent": 65536,
+    "native_observations": 418,
+    "original_binary_sha256": "37938272718305a2714b926ec5c368c6da31889dce390d5f0d53ae02219285b7",
+    "result": "PASS",
+    "rust_toolchain": "1.95.0",
+    "selfhost": {
+      "artifact_sha256": "8d876f93e138dae877a1a7c70488e18366ba1909ed034ffa3c277d6c52586f5a",
+      "capacity_refusals": 66,
+      "exact_positive": 130,
+      "height_overflow_refusals": 1,
+      "malformed_refusals": 12
+    },
+    "serde_json": "1.0.157",
+    "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548"
+  },
+  "candidate_source_pins": {
+    "hia/src/consensus/growth_mandatory_capacity_report_v1.hepta": "bcc2b0ebbab11f5f95aa2e26b6cbcc44a077aed19a2459384875f8401d6ff1d9",
+    "hia/tests/rust_growth_mandatory_capacity_report_v1_reference.rs": "d0e5c763fc8e9623d9e4786eb6f66052b62b996313b451bfff9c640339bb31ff",
+    "hia/tests/test_growth_mandatory_capacity_report_v1.py": "8f3508d9ad09c7a509927a5721340428329902344e00067753d74c8146376f3d"
+  },
+  "contract": {
+    "input": "GMCRPT01 frame: 32-byte header (tag, height u64, original checked owner cardinality u64, typed row count u64), maximum 65536 ten-byte rows (0 escrow or 1 reward, owner index u8 into original checked set of at most32, due height u64 LE). The original owner guard, checked snapshot and original typed row projection remain outside candidate. Strict type, index, extent and complete union coverage before output.",
+    "output": "93 bytes: original 11 u64 numerical diagnostic fields (owner limit/cardinality, distinct escrow/reward/shared counts, unused slots, record counts, next height, escrow/reward due counts) and five original true/false scope flags including false admission authority. Original schema/scope constant checked by reference.",
+    "refusals": "100 malformed frame/type/extent/index/coverage,101 height overflow,102 insufficient output. No output writes on refusal, read-only frame and scratch unchanged, output tail untouched",
+    "scope": "read-only diagnostic classification after original checked owner result. No owner validation/selection, monetary amount computation, admission, transaction or state mutation"
+  },
+  "original_reference": {
+    "body_bytes": 2883,
+    "exact_original_function_body_sha256": "1f36f751a6f8274d1af522221b26a828de93eb61d3db7efdb6d63a1b42d63b1a",
+    "original_guard_refusals": 5,
+    "original_scope_guards": "original mandatory owner guard, canonical owner checks and typed row selection are retained; zero escrow rows ignored, zero-valued rewards included by original; no real payment, owner authority or store access",
+    "original_typed_rows": 65,
+    "reference_witness_passed": 1,
+    "retained_original_test_passed": 1,
+    "source": "growth_cli.rs::mandatory_capacity, exact body copied verbatim from tracked source into isolated actual current trnm-mvcc-fee lib test; adapter has projected original height:u64 and working:State fields only, actual original State and Result aliases and mandatory_owners unchanged. Not actual Node type or CLI build; Node checked snapshot custody and Node Error conversion unqualified."
+  },
+  "public_data": "synthetic report inputs and aggregate identities only; no raw historical evidence",
+  "reference_commit": "1b25848bf5db26fa990039872fc076c0617745c1",
+  "reference_source_files_verified": 2292,
+  "reference_source_pins": {
+    "hia/components.json": {
+      "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/toolchain.lock.json": {
+      "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "trillionnium/Cargo.lock": {
+      "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/crates/trnm-mvcc-fee/src/lib.rs": {
+      "git_blob": "707e3056f28d866e673853310272637309253935",
+      "sha256": "4a679f79eaa3ac10a1e6731e3cd2a4709422cc10db9d6572e389d01feef61ec0"
+    },
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_executor/growth.rs": {
+      "git_blob": "29cd629757f29d45cc0333db0aaf6309551bbe39",
+      "sha256": "c2e2059fa93fbfa8f5acd3edf856812137a928d3975c50b6d6860e9dc3b8925f"
+    },
+    "trillionnium/crates/trnm-pon-node/src/growth_cli.rs": {
+      "git_blob": "540e1fce02b2b88eb862a6ae2f0e14d947c94221",
+      "sha256": "d443217428ab6fc0d07c2f170a41f912eedd3ddff1cc1320eea01fb4872a1023"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/growth.rs": {
+      "git_blob": "a6e6453812f9f76e093555bc57c73f56c951fcbd",
+      "sha256": "79d4048bf04061cb839bb3c23f19ef1c63b0bdabb77aa68dc981abc152131ea2"
+    }
+  },
+  "reference_tree": "cc15fbbbc9b38b5fe6868cbe42338299b97f486b",
+  "remaining": {
+    "actual_node_cli_qualification": false,
+    "admission_authority": false,
+    "default_selected": false,
+    "global_components_changed": false,
+    "native_selected": false,
+    "node_integration_complete": false,
+    "ordinary_original_caller": "growth-status explicitly selected development CLI calls status() then original mandatory_capacity after growth_current_working; exact source lines46\u2013118",
+    "production_activation": false,
+    "remaining_boundary": "original checked active-state read/commitment, owner guard, typed row projection and ordinary Node CLI remain Rust; explicit diagnostic-only candidate has no selected runtime route",
+    "retirement_accepted": false
+  },
+  "schema": "trnm.hia.growth-mandatory-capacity-report-current-v1",
+  "source_patch_sha256": "a617eb3b8dae3fb12fdf209731f0ea01526a88717007da160e4d051900052ef0"
+}
