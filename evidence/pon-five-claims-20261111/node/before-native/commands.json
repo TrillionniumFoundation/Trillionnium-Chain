@@ -44,7 +44,7 @@
       "git",
       "apply",
       "--check",
-      "/home/qian-qi/work/pon-five-claims-w1-artifacts-d6cb/negative-probe.patch"
+      "/redacted/host-path-00029611"
     ],
     "started_unix": 1794392074.9023633,
     "finished_unix": 1794392074.910822,
@@ -63,7 +63,7 @@
     "argv": [
       "git",
       "apply",
-      "/home/qian-qi/work/pon-five-claims-w1-artifacts-d6cb/negative-probe.patch"
+      "/redacted/host-path-00029611"
     ],
     "started_unix": 1794392074.9117908,
     "finished_unix": 1794392074.9201586,
@@ -80,7 +80,7 @@
   {
     "label": "rustfmt-probe",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "/redacted/host-path-00002244",
       "--edition",
       "2021",
       "trillionnium/crates/trnm-pon-node/src/ingress/submit_activation_history_tests.rs"
@@ -200,7 +200,7 @@
   {
     "label": "rustc-version",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "/redacted/host-path-00002242",
       "--version"
     ],
     "started_unix": 1794392087.7592363,
@@ -218,7 +218,7 @@
   {
     "label": "cargo-version",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "--version"
     ],
     "started_unix": 1794392087.7767885,
@@ -236,7 +236,7 @@
   {
     "label": "metadata",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "metadata",
       "--manifest-path",
       "trillionnium/Cargo.toml",
@@ -260,7 +260,7 @@
   {
     "label": "build",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "test",
       "--manifest-path",
       "trillionnium/Cargo.toml",
@@ -288,7 +288,7 @@
   {
     "label": "native-probe",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--exact",
       "ingress::submit_activation_history_tests::submit_future_ancestor_is_checked_after_full_work_before_m06",
       "--nocapture",

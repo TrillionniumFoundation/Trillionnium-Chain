@@ -19,12 +19,12 @@ test_quarter_winners_quarter_domain_does_not_quarter_density (test_fixed_probabi
 ERROR: test_actual_mu1_sources_bind_without_promoting_the_cost_gate (test_fixed_probability_contract.ContractTests.test_actual_mu1_sources_bind_without_promoting_the_cost_gate)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_fixed_probability_contract.py", line 22, in test_actual_mu1_sources_bind_without_promoting_the_cost_gate
+  File "/redacted/host-path-00004476", line 22, in test_actual_mu1_sources_bind_without_promoting_the_cost_gate
     result = contract.audit_contract(self.value)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/fixed_probability_contract.py", line 159, in audit_contract
+  File "/redacted/host-path-00004474", line 159, in audit_contract
     require(sha256_file(path) == pin, "SOURCE_DIGEST_MISMATCH")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/fixed_probability_contract.py", line 59, in require
+  File "/redacted/host-path-00004474", line 59, in require
     raise ContractError(code)
 fixed_probability_contract.ContractError: SOURCE_DIGEST_MISMATCH
 
@@ -36,9 +36,9 @@ fixed_probability_contract.ContractError: SOURCE_DIGEST_MISMATCH
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_fixed_probability_contract.py", line 59, in test_lifecycle_reset_and_omitted_strategies_are_rejected
+  File "/redacted/host-path-00004476", line 59, in test_lifecycle_reset_and_omitted_strategies_are_rejected
     self.reject(value, "ACCOUNTING_CONTRACT")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_fixed_probability_contract.py", line 18, in reject
+  File "/redacted/host-path-00004476", line 18, in reject
     with self.assertRaisesRegex(contract.ContractError, "^" + reason + "$"):
 AssertionError: "^ACCOUNTING_CONTRACT$" does not match "SOURCE_DIGEST_MISMATCH"
 
@@ -50,9 +50,9 @@ fixed_probability_contract.ContractError: SOURCE_DIGEST_MISMATCH
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_fixed_probability_contract.py", line 48, in test_missing_scale_class_or_duplicate_scale_is_rejected
+  File "/redacted/host-path-00004476", line 48, in test_missing_scale_class_or_duplicate_scale_is_rejected
     self.reject(value, "COST_GRID")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_fixed_probability_contract.py", line 18, in reject
+  File "/redacted/host-path-00004476", line 18, in reject
     with self.assertRaisesRegex(contract.ContractError, "^" + reason + "$"):
 AssertionError: "^COST_GRID$" does not match "SOURCE_DIGEST_MISMATCH"
 
@@ -64,9 +64,9 @@ fixed_probability_contract.ContractError: SOURCE_DIGEST_MISMATCH
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_fixed_probability_contract.py", line 43, in test_no_unknown_cost_is_replaced_by_zero_or_observed_time
+  File "/redacted/host-path-00004476", line 43, in test_no_unknown_cost_is_replaced_by_zero_or_observed_time
     self.reject(value, "UNSUPPORTED_COST_CERTIFICATE")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_fixed_probability_contract.py", line 18, in reject
+  File "/redacted/host-path-00004476", line 18, in reject
     with self.assertRaisesRegex(contract.ContractError, "^" + reason + "$"):
 AssertionError: "^UNSUPPORTED_COST_CERTIFICATE$" does not match "SOURCE_DIGEST_MISMATCH"
 
@@ -78,9 +78,9 @@ fixed_probability_contract.ContractError: SOURCE_DIGEST_MISMATCH
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_fixed_probability_contract.py", line 66, in test_open_proof_obligation_cannot_be_deleted
+  File "/redacted/host-path-00004476", line 66, in test_open_proof_obligation_cannot_be_deleted
     self.reject(self.value, "UNPROVED_OBLIGATION_PROMOTION")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_fixed_probability_contract.py", line 18, in reject
+  File "/redacted/host-path-00004476", line 18, in reject
     with self.assertRaisesRegex(contract.ContractError, "^" + reason + "$"):
 AssertionError: "^UNPROVED_OBLIGATION_PROMOTION$" does not match "SOURCE_DIGEST_MISMATCH"
 

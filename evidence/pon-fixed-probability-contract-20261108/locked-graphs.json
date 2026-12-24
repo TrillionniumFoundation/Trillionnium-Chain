@@ -3,7 +3,7 @@
     {
       "manifest": "trillionnium/Cargo.toml",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "metadata",
         "--offline",
@@ -24,7 +24,7 @@
     {
       "manifest": "tests/fuzz/Cargo.toml",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "metadata",
         "--offline",

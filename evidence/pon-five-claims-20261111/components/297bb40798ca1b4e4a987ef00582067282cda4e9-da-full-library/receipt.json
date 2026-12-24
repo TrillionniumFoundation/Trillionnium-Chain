@@ -1,24 +1,24 @@
 {
   "argv": [
-    "/home/qian-qi/work/pon-five-claims-component-artifacts-d6cb/297bb40798ca1b4e4a987ef00582067282cda4e9-all/da/binaries/trnm_data_availability-64b25e344716c90a",
+    "/redacted/host-path-00029342",
     "--nocapture",
     "--test-threads=1"
   ],
   "assertions_changed": false,
   "binary_after": {
     "bytes": 16411728,
-    "path": "/home/qian-qi/work/pon-five-claims-component-artifacts-d6cb/297bb40798ca1b4e4a987ef00582067282cda4e9-all/da/binaries/trnm_data_availability-64b25e344716c90a",
+    "path": "/redacted/host-path-00029342",
     "sha256": "ac7491d9888890f10e60e31336b7c2cb5c74f3df89264dbd8ab8272037537c9f"
   },
   "binary_before": {
     "bytes": 16411728,
-    "path": "/home/qian-qi/work/pon-five-claims-component-artifacts-d6cb/297bb40798ca1b4e4a987ef00582067282cda4e9-all/da/binaries/trnm_data_availability-64b25e344716c90a",
+    "path": "/redacted/host-path-00029342",
     "sha256": "ac7491d9888890f10e60e31336b7c2cb5c74f3df89264dbd8ab8272037537c9f"
   },
   "binary_stable": true,
   "combined_stdout_stderr": {
     "bytes": 97047,
-    "path": "/home/qian-qi/work/pon-five-claims-component-artifacts-d6cb/297bb40798ca1b4e4a987ef00582067282cda4e9-da-full-library/native-combined.log",
+    "path": "/redacted/host-path-00029387",
     "sha256": "c0d8e29a365bfa2ee29906cf1f44bb959e4f37ad869d9ba17d305b954b0fe241"
   },
   "counts": {
@@ -28,7 +28,7 @@
     "measured": 0,
     "passed": 740
   },
-  "cwd": "/home/qian-qi/work/chain-pon-five-claims-20261111-d6cb/trillionnium/crates/trnm-data-availability",
+  "cwd": "/redacted/host-path-00017992",
   "deadline_changed": false,
   "elapsed_ns": 228485649201,
   "exit_code": 101,
@@ -53,7 +53,7 @@
     "observation": {
       "bytes": 16411728,
       "device": 2050,
-      "exe_link": "/home/qian-qi/work/pon-five-claims-component-artifacts-d6cb/297bb40798ca1b4e4a987ef00582067282cda4e9-all/da/binaries/trnm_data_availability-64b25e344716c90a",
+      "exe_link": "/redacted/host-path-00029342",
       "executable_opened_monotonic_ns": 1473347077134607,
       "hash_finished_monotonic_ns": 1473347127808641,
       "inode": 56425488,
@@ -69,7 +69,7 @@
     },
     "owned_pid": 141084,
     "performance_measurement": false,
-    "requested_path": "/home/qian-qi/work/pon-five-claims-component-artifacts-d6cb/297bb40798ca1b4e4a987ef00582067282cda4e9-all/da/binaries/trnm_data_availability-64b25e344716c90a",
+    "requested_path": "/redacted/host-path-00029342",
     "schema": "trnm-pinned-native-process-v1",
     "status": "PINNED_AND_OBSERVED"
   },
