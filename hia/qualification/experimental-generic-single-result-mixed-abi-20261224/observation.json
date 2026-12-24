@@ -1,0 +1,565 @@
+{
+  "actual_result": {
+    "activation": null,
+    "authority": "HOLD",
+    "boundary_stream": {
+      "bytes": 855,
+      "sha256": "7702e627110ed33ba3413b4cab02bdb8a18b490bf95177afb00a2f0a04c247f1"
+    },
+    "core_source": {
+      "bytes": 1246,
+      "sha256": "dd0a1ae05ad46a2c7761403b6fc0994e8308b063013c600ff7f0577eb82744fe"
+    },
+    "empty_span_semantic_refusals_each_backend": 3,
+    "explicit_export_contract_refused": true,
+    "generic_only": true,
+    "multi_result_refused": true,
+    "new_experimental_source": {
+      "bytes": 9825,
+      "sha256": "3757e57effc6d3733b1c986de25e7f950411bfc3a57efe8100ee34258d4e7ff1"
+    },
+    "numeric_boundary_refusals_each_backend": 12,
+    "old_byte_only_refusal_preserved": true,
+    "optimizer_qualified": false,
+    "ordinary_positive_f0": 512,
+    "ordinary_semantic_refusal_f0": 5,
+    "output_stream": {
+      "bytes": 1071048,
+      "sha256": "c9b6be43f1733fbde50dc0c495cbb31bb32bd05bd80c714da4d16dca3878c00d"
+    },
+    "physical_arm64_qualified": false,
+    "pinned_toolchain_replaced": false,
+    "production_activation": false,
+    "request_status_qualified": false,
+    "signed_i16_comparisons": 917504,
+    "status": "PASS_SEPARATE_GENERIC_EXPERIMENTAL_MIXED_SINGLE_RESULT_ABI",
+    "strict_controls": 47,
+    "u8_bool_values": 512,
+    "unchanged_toolchain_sources": {
+      "hia_native_byte_abi.py": {
+        "bytes": 6602,
+        "sha256": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39"
+      },
+      "hia_program_llvm.py": {
+        "bytes": 59581,
+        "sha256": "334776f8bf9623ffbb172393cda8a59d6950e66c9794f7c9d41d7f9bbd57667b"
+      },
+      "hia_program_llvm_byte_probe.py": {
+        "bytes": 10654,
+        "sha256": "6263250d9d0f021e31a56761fbd3a1cacecf34ae5f03ccd13a2d7b9a400f75c8"
+      },
+      "hia_program_native.py": {
+        "bytes": 52188,
+        "sha256": "84f0ac31384218c0e9f3f0adb41f5551ce3aa6cf84ebec3a5eb70416a021d81a"
+      }
+    },
+    "unreachable_owner_allocation_refused": true,
+    "whole_chain_qualified": false
+  },
+  "archive": {
+    "bytes": 16060,
+    "member_count": 25,
+    "members": {
+      "aarch64-unknown-linux-gnu-compile.json": {
+        "bytes": 1269,
+        "sha256": "7946925f8f7a971daaec2305bcbf2bd79289682bd5ed3b03c5d5560667b5612c"
+      },
+      "aarch64-unknown-linux-gnu.ll": {
+        "bytes": 8959,
+        "sha256": "617ff72eb186d03a82cc039b3d94f8db4d066e7d20f86416b85580ec54dfec7f"
+      },
+      "aarch64-unknown-linux-gnu.o": {
+        "bytes": 1000,
+        "sha256": "d010e6f252e42ff417704f96226cece4d8252e2a94853db239f2a23ded2e045b"
+      },
+      "aarch64/guards.txt": {
+        "bytes": 855,
+        "sha256": "7702e627110ed33ba3413b4cab02bdb8a18b490bf95177afb00a2f0a04c247f1"
+      },
+      "aarch64/oracle.bin": {
+        "bytes": 1071048,
+        "sha256": "c9b6be43f1733fbde50dc0c495cbb31bb32bd05bd80c714da4d16dca3878c00d"
+      },
+      "aarch64/replay.bin": {
+        "bytes": 1071048,
+        "sha256": "c9b6be43f1733fbde50dc0c495cbb31bb32bd05bd80c714da4d16dca3878c00d"
+      },
+      "actual-result.json": {
+        "bytes": 1911,
+        "sha256": "6bbb7907bf44f9d1fda586dada2fc4541a1a498382ea17f91c1252a378dba9ba"
+      },
+      "fixture.rs": {
+        "bytes": 1464,
+        "sha256": "a9793a0a3b7aedf8ca60ef916b2891c9099ed1ecd0293b2995690d0f6d2c4aa3"
+      },
+      "generic.hepta": {
+        "bytes": 1246,
+        "sha256": "dd0a1ae05ad46a2c7761403b6fc0994e8308b063013c600ff7f0577eb82744fe"
+      },
+      "hia_program_llvm_mixed_probe.py": {
+        "bytes": 9825,
+        "sha256": "3757e57effc6d3733b1c986de25e7f950411bfc3a57efe8100ee34258d4e7ff1"
+      },
+      "oracle.rs": {
+        "bytes": 508,
+        "sha256": "8a61d0b738656831f8966ede646d9653c8196de774ca560df675d224f17f39d8"
+      },
+      "replay.rs": {
+        "bytes": 1789,
+        "sha256": "14f3c352562b3f43aad44c6b54af256f9984a0bdf88258d95116adab5c4b27cc"
+      },
+      "rustc-version.txt": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "stock-direct-compile.json": {
+        "bytes": 1270,
+        "sha256": "d14b1140befc0c3a0bd24d34919952fd0773324a8a77788d4db8e80a86ddeb88"
+      },
+      "stock-direct.o": {
+        "bytes": 3016,
+        "sha256": "3e5cf11379d8572322d92d24e0d273915d797036eb96dbc87d575642ff8efcb2"
+      },
+      "stock-direct/guards.txt": {
+        "bytes": 855,
+        "sha256": "7702e627110ed33ba3413b4cab02bdb8a18b490bf95177afb00a2f0a04c247f1"
+      },
+      "stock-direct/replay.bin": {
+        "bytes": 1071048,
+        "sha256": "c9b6be43f1733fbde50dc0c495cbb31bb32bd05bd80c714da4d16dca3878c00d"
+      },
+      "strict-controls.json": {
+        "bytes": 7873,
+        "sha256": "23582c4a8c75847af9120e8adafa44cfb9ffbf04ddb696af46b2bd39b88efefb"
+      },
+      "test_mixed_probe.py": {
+        "bytes": 6381,
+        "sha256": "e0a78ca65dd95893b68733d32e2a2f1b34bb63d9762f22e3c7a785d15fd9e434"
+      },
+      "x86_64-unknown-linux-gnu-compile.json": {
+        "bytes": 1269,
+        "sha256": "8898b0282d9e35202a31897ab92571106d9433964aa35e595d69afe4b8ba428a"
+      },
+      "x86_64-unknown-linux-gnu.ll": {
+        "bytes": 9006,
+        "sha256": "a2410252925f3567696ad62f84256d519ed8682b1089c610323dbc843241ea70"
+      },
+      "x86_64-unknown-linux-gnu.o": {
+        "bytes": 1032,
+        "sha256": "22c03b7779b9ad072416c809285590cd3ef4c9320b6017a683798c227ffa3e99"
+      },
+      "x86_64/guards.txt": {
+        "bytes": 855,
+        "sha256": "7702e627110ed33ba3413b4cab02bdb8a18b490bf95177afb00a2f0a04c247f1"
+      },
+      "x86_64/oracle.bin": {
+        "bytes": 1071048,
+        "sha256": "c9b6be43f1733fbde50dc0c495cbb31bb32bd05bd80c714da4d16dca3878c00d"
+      },
+      "x86_64/replay.bin": {
+        "bytes": 1071048,
+        "sha256": "c9b6be43f1733fbde50dc0c495cbb31bb32bd05bd80c714da4d16dca3878c00d"
+      }
+    },
+    "sha256": "8e55abad3fc470da296d84fce5d7247ddc04e9fddbb25ab2950667ee2de354a7"
+  },
+  "executables": {
+    "aarch64/oracle": {
+      "bytes": 4367632,
+      "elf_machine": 183,
+      "retained_in_archive": false,
+      "sha256": "232ddafb89c11041fd5a23e8618d607347fa0d5699bb0fbc9ef9d3afbe7d894d"
+    },
+    "aarch64/replay": {
+      "bytes": 4435752,
+      "elf_machine": 183,
+      "retained_in_archive": false,
+      "sha256": "ded529f882a674547876188e147861990c8d8ec1aab5a104173a95dd238fbd0d"
+    },
+    "stock-direct/replay": {
+      "bytes": 4358400,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "650f437d4b1274650ff4c857ddeb02d98af494f9e3244e8940fbce0e10f9dfa5"
+    },
+    "x86_64/oracle": {
+      "bytes": 4348384,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "bb5f6bd9454d1e8d920c521e58eee44ce249710be2983b482f69a0a12b7a2753"
+    },
+    "x86_64/replay": {
+      "bytes": 4356680,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "354b732f7f85e39b04a5cc3c031521f5f2b4ba64dc5ab627225e6e8d5698f991"
+    }
+  },
+  "llvm_compilation": {
+    "aarch64": {
+      "allocation_provenance_proved": false,
+      "artifact_bytes": 1000,
+      "artifact_sha256": "d010e6f252e42ff417704f96226cece4d8252e2a94853db239f2a23ded2e045b",
+      "binary_inventory": {
+        "defined": [
+          "f0",
+          "fold_u8",
+          "lt_i16"
+        ],
+        "undefined": []
+      },
+      "compiler_sha256": "b15e7640bf3082f36ef14321711706b265df3058721e3c2caef3a4b83895d07d",
+      "compiler_version": "Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)",
+      "core_sha256": "28d275c69892aaaebac87c952436462925a856e45d5883a0e9f01f7618ebd1c5",
+      "cross_target_compilation": true,
+      "exports": [
+        "f0",
+        "fold_u8",
+        "lt_i16"
+      ],
+      "extent": 64,
+      "implementation_sha256": "2d00351e568a4a7470e58dbfb8e06f8facc314742f66ecf3c9996b1291eae954",
+      "input_sha256": "28d275c69892aaaebac87c952436462925a856e45d5883a0e9f01f7618ebd1c5",
+      "llvm_ir_sha256": "617ff72eb186d03a82cc039b3d94f8db4d066e7d20f86416b85580ec54dfec7f",
+      "native_execution_qualified": false,
+      "scalar_exports": [
+        "fold_u8",
+        "lt_i16"
+      ],
+      "schema": "hepta.hia.program.experimental-llvm-explicit-single-result-mixed-f0-object.v1",
+      "status": "experimental_mixed_object_compiled_not_executed",
+      "stock_byte_only_abi_changed": false,
+      "stock_scalar_abi_changed": false,
+      "target": "aarch64-unknown-linux-gnu"
+    },
+    "x86_64": {
+      "allocation_provenance_proved": false,
+      "artifact_bytes": 1032,
+      "artifact_sha256": "22c03b7779b9ad072416c809285590cd3ef4c9320b6017a683798c227ffa3e99",
+      "binary_inventory": {
+        "defined": [
+          "f0",
+          "fold_u8",
+          "lt_i16"
+        ],
+        "undefined": []
+      },
+      "compiler_sha256": "b15e7640bf3082f36ef14321711706b265df3058721e3c2caef3a4b83895d07d",
+      "compiler_version": "Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)",
+      "core_sha256": "28d275c69892aaaebac87c952436462925a856e45d5883a0e9f01f7618ebd1c5",
+      "cross_target_compilation": false,
+      "exports": [
+        "f0",
+        "fold_u8",
+        "lt_i16"
+      ],
+      "extent": 64,
+      "implementation_sha256": "2d00351e568a4a7470e58dbfb8e06f8facc314742f66ecf3c9996b1291eae954",
+      "input_sha256": "28d275c69892aaaebac87c952436462925a856e45d5883a0e9f01f7618ebd1c5",
+      "llvm_ir_sha256": "a2410252925f3567696ad62f84256d519ed8682b1089c610323dbc843241ea70",
+      "native_execution_qualified": false,
+      "scalar_exports": [
+        "fold_u8",
+        "lt_i16"
+      ],
+      "schema": "hepta.hia.program.experimental-llvm-explicit-single-result-mixed-f0-object.v1",
+      "status": "experimental_mixed_object_compiled_not_executed",
+      "stock_byte_only_abi_changed": false,
+      "stock_scalar_abi_changed": false,
+      "target": "x86_64-unknown-linux-gnu"
+    }
+  },
+  "new_source_only": {
+    "fixture.rs": {
+      "bytes": 1464,
+      "sha256": "a9793a0a3b7aedf8ca60ef916b2891c9099ed1ecd0293b2995690d0f6d2c4aa3"
+    },
+    "generic.hepta": {
+      "bytes": 1246,
+      "sha256": "dd0a1ae05ad46a2c7761403b6fc0994e8308b063013c600ff7f0577eb82744fe"
+    },
+    "hia_program_llvm_mixed_probe.py": {
+      "bytes": 9825,
+      "sha256": "3757e57effc6d3733b1c986de25e7f950411bfc3a57efe8100ee34258d4e7ff1"
+    },
+    "oracle.rs": {
+      "bytes": 508,
+      "sha256": "8a61d0b738656831f8966ede646d9653c8196de774ca560df675d224f17f39d8"
+    },
+    "replay.rs": {
+      "bytes": 1789,
+      "sha256": "14f3c352562b3f43aad44c6b54af256f9984a0bdf88258d95116adab5c4b27cc"
+    },
+    "test_mixed_probe.py": {
+      "bytes": 6381,
+      "sha256": "e0a78ca65dd95893b68733d32e2a2f1b34bb63d9762f22e3c7a785d15fd9e434"
+    }
+  },
+  "qualification_scope": {
+    "activation": null,
+    "authority": "HOLD",
+    "compiler_source_published_to_upstream": false,
+    "generic_public_synthetic_only": true,
+    "multi_result_scalar_not_admitted": true,
+    "new_explicit_profile_only": true,
+    "old_byte_only_and_stock_scalar_refusal_and_source_preserved": true,
+    "optimizer_qualified": false,
+    "physical_arm64_qualified": false,
+    "pinned_toolchain_replaced": false,
+    "production_activation": false,
+    "request_status_qualified": false,
+    "reviewed_byte_wrapper_text_and_scalar_wrapper_text_exact": true,
+    "whole_chain_qualified": false,
+    "whole_module_nonallocating_primitive_only": true
+  },
+  "schema": "TRNM-HIA-EXPERIMENTAL-GENERIC-SINGLE-RESULT-MIXED-ABI-OBSERVATION-v1",
+  "status": "PASS_SEPARATE_GENERIC_EXPERIMENTAL_MIXED_SINGLE_RESULT_ABI",
+  "stock_direct_compilation": {
+    "artifact_bytes": 3016,
+    "artifact_sha256": "3e5cf11379d8572322d92d24e0d273915d797036eb96dbc87d575642ff8efcb2",
+    "binary_inventory": {
+      "defined": [
+        "f0",
+        "fold_u8",
+        "lt_i16"
+      ],
+      "undefined": [
+        "abort"
+      ]
+    },
+    "core_sha256": "28d275c69892aaaebac87c952436462925a856e45d5883a0e9f01f7618ebd1c5",
+    "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+    "foreign_buffer_exports": [
+      [
+        "f0",
+        64
+      ]
+    ],
+    "implementation_sha256": "ce622f4e903a9ec410c30d0dd49ff2c32dfc12226b6327c049afe4db60a41a80",
+    "input_sha256": "28d275c69892aaaebac87c952436462925a856e45d5883a0e9f01f7618ebd1c5",
+    "kind": "object",
+    "machine_text_bytes": 1969,
+    "machine_text_sha256": "5d57560012e8bf6ab12e14cd7b297689e777edeec08592734bb41299b2c696bc",
+    "object_sha256": "3e5cf11379d8572322d92d24e0d273915d797036eb96dbc87d575642ff8efcb2",
+    "original_receipt": {
+      "bytes": 4224,
+      "sha256": "ee9b10069544b9c54a8b204f482fc0821109159636874e6095dbb8cdc788a8d6"
+    },
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "schema": "hepta.hia.program.direct-native.v1",
+    "status": "native_emitted_not_executed",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "strict_controls": {
+    "borrowed_wrapper_exact": true,
+    "controls": [
+      {
+        "message": "E_HIA_LLVM_BYTE_PROBE: probe cannot extend a scalar or nominal export contract",
+        "name": "x86_64-unknown-linux-gnu/old-byte-only"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: complete immutable canonical Core scalar roster required",
+        "name": "x86_64-unknown-linux-gnu/empty"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: complete immutable canonical Core scalar roster required",
+        "name": "x86_64-unknown-linux-gnu/omitted"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: complete immutable canonical Core scalar roster required",
+        "name": "x86_64-unknown-linux-gnu/extra"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: complete immutable canonical Core scalar roster required",
+        "name": "x86_64-unknown-linux-gnu/duplicate"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: complete immutable canonical Core scalar roster required",
+        "name": "x86_64-unknown-linux-gnu/unsorted"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: complete immutable canonical Core scalar roster required",
+        "name": "x86_64-unknown-linux-gnu/mutable"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: complete immutable canonical Core scalar roster required",
+        "name": "x86_64-unknown-linux-gnu/f0-in-scalar"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact immutable single f0 borrowed roster required",
+        "name": "x86_64-unknown-linux-gnu/no-loan"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact immutable single f0 borrowed roster required",
+        "name": "x86_64-unknown-linux-gnu/wrong-name"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact immutable single f0 borrowed roster required",
+        "name": "x86_64-unknown-linux-gnu/extra-loan"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact immutable single f0 borrowed roster required",
+        "name": "x86_64-unknown-linux-gnu/mutable-loan"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact immutable single f0 borrowed roster required",
+        "name": "x86_64-unknown-linux-gnu/extent-zero"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact immutable single f0 borrowed roster required",
+        "name": "x86_64-unknown-linux-gnu/extent-too-large"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact immutable single f0 borrowed roster required",
+        "name": "x86_64-unknown-linux-gnu/bool-extent"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: scalar contract not representable as one C result",
+        "name": "x86_64-unknown-linux-gnu/multi-return"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact first three-loan f0 required",
+        "name": "x86_64-unknown-linux-gnu/f0-not-first"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: only implicit standalone primitive Core v8 admitted",
+        "name": "x86_64-unknown-linux-gnu/explicit-export-contract"
+      },
+      {
+        "message": "E_HIA_PROGRAM_LLVM: an immutable VerifiedProgram from verify_program is required",
+        "name": "x86_64-unknown-linux-gnu/nonverified-dict"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: whole module must remain nonallocating primitive scalar/borrowed data",
+        "name": "x86_64-unknown-linux-gnu/unreachable-owner-allocation"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: mixed IR differs from independent regeneration",
+        "name": "x86_64-unknown-linux-gnu/forged-ir"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: mixed IR differs from independent regeneration",
+        "name": "x86_64-unknown-linux-gnu/forged-export"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: new output path required",
+        "name": "x86_64-unknown-linux-gnu/already-existing"
+      },
+      {
+        "message": "E_HIA_LLVM_BYTE_PROBE: probe cannot extend a scalar or nominal export contract",
+        "name": "aarch64-unknown-linux-gnu/old-byte-only"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: complete immutable canonical Core scalar roster required",
+        "name": "aarch64-unknown-linux-gnu/empty"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: complete immutable canonical Core scalar roster required",
+        "name": "aarch64-unknown-linux-gnu/omitted"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: complete immutable canonical Core scalar roster required",
+        "name": "aarch64-unknown-linux-gnu/extra"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: complete immutable canonical Core scalar roster required",
+        "name": "aarch64-unknown-linux-gnu/duplicate"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: complete immutable canonical Core scalar roster required",
+        "name": "aarch64-unknown-linux-gnu/unsorted"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: complete immutable canonical Core scalar roster required",
+        "name": "aarch64-unknown-linux-gnu/mutable"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: complete immutable canonical Core scalar roster required",
+        "name": "aarch64-unknown-linux-gnu/f0-in-scalar"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact immutable single f0 borrowed roster required",
+        "name": "aarch64-unknown-linux-gnu/no-loan"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact immutable single f0 borrowed roster required",
+        "name": "aarch64-unknown-linux-gnu/wrong-name"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact immutable single f0 borrowed roster required",
+        "name": "aarch64-unknown-linux-gnu/extra-loan"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact immutable single f0 borrowed roster required",
+        "name": "aarch64-unknown-linux-gnu/mutable-loan"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact immutable single f0 borrowed roster required",
+        "name": "aarch64-unknown-linux-gnu/extent-zero"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact immutable single f0 borrowed roster required",
+        "name": "aarch64-unknown-linux-gnu/extent-too-large"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact immutable single f0 borrowed roster required",
+        "name": "aarch64-unknown-linux-gnu/bool-extent"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: scalar contract not representable as one C result",
+        "name": "aarch64-unknown-linux-gnu/multi-return"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: exact first three-loan f0 required",
+        "name": "aarch64-unknown-linux-gnu/f0-not-first"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: only implicit standalone primitive Core v8 admitted",
+        "name": "aarch64-unknown-linux-gnu/explicit-export-contract"
+      },
+      {
+        "message": "E_HIA_PROGRAM_LLVM: an immutable VerifiedProgram from verify_program is required",
+        "name": "aarch64-unknown-linux-gnu/nonverified-dict"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: whole module must remain nonallocating primitive scalar/borrowed data",
+        "name": "aarch64-unknown-linux-gnu/unreachable-owner-allocation"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: mixed IR differs from independent regeneration",
+        "name": "aarch64-unknown-linux-gnu/forged-ir"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: mixed IR differs from independent regeneration",
+        "name": "aarch64-unknown-linux-gnu/forged-export"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: new output path required",
+        "name": "aarch64-unknown-linux-gnu/already-existing"
+      },
+      {
+        "message": "E_HIA_LLVM_MIXED_PROBE: explicit GNU/Linux x86-64 or AArch64 LP64 target required",
+        "name": "unsupported-target"
+      }
+    ],
+    "count": 47,
+    "old_byte_only_refusal_preserved": true,
+    "status": "PASS_EXACT_MIXED_GENERIC_ADMISSION_CONTROLS",
+    "stock_scalar_wrapper_exact": true
+  },
+  "toolchain": {
+    "clang_sha256": "b15e7640bf3082f36ef14321711706b265df3058721e3c2caef3a4b83895d07d",
+    "qemu_aarch64_static_sha256": "e4f8d99e9ff69c3cefffab71cee358ce2af1ecba1282d04c3eeb44ef76f5a71e",
+    "rustc": [
+      "rustc 1.95.0 (59807616e 2026-04-14)",
+      "binary: rustc",
+      "commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860",
+      "commit-date: 2026-04-14",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.95.0",
+      "LLVM version: 22.1.2"
+    ]
+  },
+  "upstream_base_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "upstream_base_tree": "378bc0dc613befc7006f1514bd2229357ae0d07c"
+}

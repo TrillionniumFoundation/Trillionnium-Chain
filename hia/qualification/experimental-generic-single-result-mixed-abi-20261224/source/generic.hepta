@@ -1,0 +1,39 @@
+hia-asm.v1 hepta.hia.program.v8 experimental_mixed_pure_scalar_and_byte
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  one:usize = const() {"value":1}
+  n:usize = buffer.len(r)
+  m:usize = buffer.len(o)
+  k:usize = buffer.len(w)
+  exact:bool = compare.eq(n,one)
+  out_ok:bool = compare.le(one,m)
+  work_ok:bool = compare.le(one,k)
+  a:bool = bool.and(exact,out_ok)
+  good:bool = bool.and(a,work_ok)
+  branch good emit(r,o,w) refuse()
+block emit(er:readbuf,eo:mutbuf,ew:mutbuf)
+  z:usize = const() {"value":0}
+  val:u8 = buffer.load(er,z)
+  yes:bool = const() {"value":true}
+  cooked:u8 = call(val,yes) {"function":"fold_u8"}
+  _ = buffer.store(eo,z,cooked)
+  _ = buffer.store(ew,z,val)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block refuse()
+  bad:u32 = const() {"value":7}
+  ret(bad)
+end
+fn fold_u8(v:u8,p:bool) -> (u8) effects(read,write,trap) entry(entry)
+block entry(v:u8,p:bool)
+  c:u8 = const() {"value":17}
+  up:u8 = int.add.wrap(v,c)
+  down:u8 = int.sub.wrap(v,c)
+  result:u8 = select(p,up,down)
+  ret(result)
+end
+fn lt_i16(a:i16,b:i16) -> (bool) effects(read,write,trap) entry(entry)
+block entry(a:i16,b:i16)
+  result:bool = compare.lt(a,b)
+  ret(result)
+end
