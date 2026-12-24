@@ -1,0 +1,2116 @@
+{
+  "actual_result": {
+    "activation": null,
+    "actual_current_original_builds": {
+      "aarch64": {
+        "actual_build_events": {
+          "bytes": 42389,
+          "sha256": "fc4c0ac68f6dada7056b37597a15629e1b293506839296df05ab54ce7505b24d"
+        },
+        "actual_build_stderr": {
+          "bytes": 1183,
+          "sha256": "db8546fc02ae91cb66459bdc69bd0d1b9de1d6e49c841e80dc143337228425d6"
+        },
+        "actual_cargo_artifact_roles": [
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "custom-build"
+            ],
+            "target_name": "build-script-build"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "version_check"
+          },
+          {
+            "features": [
+              "more_lengths"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "custom-build"
+            ],
+            "target_name": "build-script-build"
+          },
+          {
+            "features": [
+              "proc-macro"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "custom-build"
+            ],
+            "target_name": "build-script-build"
+          },
+          {
+            "features": [
+              "const-generics"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "typenum"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "libc"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "hybrid_array"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "unicode_ident"
+          },
+          {
+            "features": [
+              "proc-macro"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "custom-build"
+            ],
+            "target_name": "build-script-build"
+          },
+          {
+            "features": [
+              "default",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "semver"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "rustc_version"
+          },
+          {
+            "features": [
+              "proc-macro"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "proc_macro2"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "block_buffer"
+          },
+          {
+            "features": [
+              "more_lengths"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "generic_array"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "cfg_if"
+          },
+          {
+            "features": [
+              "block-api",
+              "default"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "digest"
+          },
+          {
+            "features": [
+              "digest",
+              "precomputed-tables",
+              "zeroize"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "custom-build"
+            ],
+            "target_name": "build-script-build"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "crypto_common"
+          },
+          {
+            "features": [
+              "proc-macro"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "quote"
+          },
+          {
+            "features": [
+              "result",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "custom-build"
+            ],
+            "target_name": "build-script-build"
+          },
+          {
+            "features": [
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "crypto_common"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "block_buffer"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "cpufeatures"
+          },
+          {
+            "features": [
+              "default",
+              "derive",
+              "serde_derive",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "custom-build"
+            ],
+            "target_name": "build-script-build"
+          },
+          {
+            "features": [
+              "const-generics"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "subtle"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "signature"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "zeroize"
+          },
+          {
+            "features": [
+              "clone-impls",
+              "derive",
+              "parsing",
+              "printing",
+              "proc-macro"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "syn"
+          },
+          {
+            "features": [
+              "digest",
+              "precomputed-tables",
+              "zeroize"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "curve25519_dalek"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "ed25519"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "sha2"
+          },
+          {
+            "features": [
+              "alloc",
+              "block-buffer",
+              "core-api",
+              "default",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "digest"
+          },
+          {
+            "features": [
+              "default"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "proc-macro"
+            ],
+            "target_name": "serde_derive"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "cpufeatures"
+          },
+          {
+            "features": [
+              "default"
+            ],
+            "registry_package": false,
+            "target_kind": [
+              "custom-build"
+            ],
+            "target_name": "build-script-build"
+          },
+          {
+            "features": [
+              "default",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "sha2"
+          },
+          {
+            "features": [
+              "default",
+              "fast",
+              "zeroize"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "ed25519_dalek"
+          },
+          {
+            "features": [
+              "alloc",
+              "default",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "hex"
+          },
+          {
+            "features": [
+              "result",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "serde_core"
+          },
+          {
+            "features": [
+              "default",
+              "derive",
+              "serde_derive",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "serde"
+          },
+          {
+            "features": [
+              "default"
+            ],
+            "registry_package": false,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "trnm_types"
+          }
+        ],
+        "actual_default_trnm_types_rlib": {
+          "bytes": 3183720,
+          "sha256": "4992fba5182eddedba9497efb26cb5af84f58694a94c6dc139ee0be75709454a"
+        },
+        "actual_serde_features": [
+          "default",
+          "derive",
+          "serde_derive",
+          "std"
+        ],
+        "actual_serde_version": "1.0.229",
+        "actual_trnm_types_features": [
+          "default"
+        ],
+        "current_original_output": {
+          "bytes": 1766710,
+          "sha256": "23b9dd0e6c0b27c15a1eb33b7760166f758f8d1adb023abc3413687333c1067d"
+        },
+        "current_original_reference_executable": {
+          "bytes": 4460128,
+          "sha256": "c9993c458c4f76eb8b56a80c8cec107e0f6133fe1301b1da31a24e9ca06c331b"
+        },
+        "original_seven_tests": {
+          "passed": 7,
+          "stderr": {
+            "bytes": 615,
+            "sha256": "9a53640c116ee0977e48fbe34872d620ef65b6218c51b3cb6c57620f88e9b7e5"
+          },
+          "stdout": {
+            "bytes": 641,
+            "sha256": "9f6da480e8976bc63535644ceed2ba0f408c572460c4b35798c1df1964535ccd"
+          }
+        },
+        "serde_json_artifact_linked": false
+      },
+      "x86_64": {
+        "actual_build_events": {
+          "bytes": 40715,
+          "sha256": "442915263c36e227ecf7e204c7c7a05bddd0261e5bd8cbdfcc71d36145ce91ce"
+        },
+        "actual_build_stderr": {
+          "bytes": 1226,
+          "sha256": "6a73be180c680cedafcc70590e9db78e290f0d0c4df3deb254bceb8d99ad5351"
+        },
+        "actual_cargo_artifact_roles": [
+          {
+            "features": [
+              "default",
+              "proc-macro"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "custom-build"
+            ],
+            "target_name": "build-script-build"
+          },
+          {
+            "features": [
+              "default",
+              "proc-macro"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "custom-build"
+            ],
+            "target_name": "build-script-build"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "unicode_ident"
+          },
+          {
+            "features": [
+              "const-generics"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "typenum"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "version_check"
+          },
+          {
+            "features": [
+              "default",
+              "proc-macro"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "proc_macro2"
+          },
+          {
+            "features": [
+              "more_lengths"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "custom-build"
+            ],
+            "target_name": "build-script-build"
+          },
+          {
+            "features": [
+              "default",
+              "proc-macro"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "quote"
+          },
+          {
+            "features": [
+              "default",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "semver"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "hybrid_array"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "rustc_version"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "block_buffer"
+          },
+          {
+            "features": [
+              "more_lengths"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "generic_array"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "cfg_if"
+          },
+          {
+            "features": [
+              "block-api",
+              "default"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "digest"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "crypto_common"
+          },
+          {
+            "features": [
+              "digest",
+              "precomputed-tables",
+              "zeroize"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "custom-build"
+            ],
+            "target_name": "build-script-build"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "cpufeatures"
+          },
+          {
+            "features": [
+              "result",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "custom-build"
+            ],
+            "target_name": "build-script-build"
+          },
+          {
+            "features": [
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "crypto_common"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "block_buffer"
+          },
+          {
+            "features": [
+              "clone-impls",
+              "derive",
+              "parsing",
+              "printing",
+              "proc-macro"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "syn"
+          },
+          {
+            "features": [
+              "clone-impls",
+              "default",
+              "derive",
+              "full",
+              "parsing",
+              "printing",
+              "proc-macro"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "syn"
+          },
+          {
+            "features": [
+              "const-generics"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "subtle"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "proc-macro"
+            ],
+            "target_name": "curve25519_dalek_derive"
+          },
+          {
+            "features": [
+              "default",
+              "derive",
+              "serde_derive",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "custom-build"
+            ],
+            "target_name": "build-script-build"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "zeroize"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "signature"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "ed25519"
+          },
+          {
+            "features": [
+              "digest",
+              "precomputed-tables",
+              "zeroize"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "curve25519_dalek"
+          },
+          {
+            "features": [
+              "alloc",
+              "block-buffer",
+              "core-api",
+              "default",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "digest"
+          },
+          {
+            "features": [
+              "default"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "proc-macro"
+            ],
+            "target_name": "serde_derive"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "sha2"
+          },
+          {
+            "features": [],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "cpufeatures"
+          },
+          {
+            "features": [
+              "default"
+            ],
+            "registry_package": false,
+            "target_kind": [
+              "custom-build"
+            ],
+            "target_name": "build-script-build"
+          },
+          {
+            "features": [
+              "default",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "sha2"
+          },
+          {
+            "features": [
+              "default",
+              "fast",
+              "zeroize"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "ed25519_dalek"
+          },
+          {
+            "features": [
+              "alloc",
+              "default",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "hex"
+          },
+          {
+            "features": [
+              "result",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "serde_core"
+          },
+          {
+            "features": [
+              "default",
+              "derive",
+              "serde_derive",
+              "std"
+            ],
+            "registry_package": true,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "serde"
+          },
+          {
+            "features": [
+              "default"
+            ],
+            "registry_package": false,
+            "target_kind": [
+              "lib"
+            ],
+            "target_name": "trnm_types"
+          }
+        ],
+        "actual_default_trnm_types_rlib": {
+          "bytes": 3148866,
+          "sha256": "fc8c88381e37f667dee9095bedc476abaa1cf1754b1e3a30e4df51a1ec83ee4f"
+        },
+        "actual_serde_features": [
+          "default",
+          "derive",
+          "serde_derive",
+          "std"
+        ],
+        "actual_serde_version": "1.0.229",
+        "actual_trnm_types_features": [
+          "default"
+        ],
+        "current_original_output": {
+          "bytes": 1766710,
+          "sha256": "23b9dd0e6c0b27c15a1eb33b7760166f758f8d1adb023abc3413687333c1067d"
+        },
+        "current_original_reference_executable": {
+          "bytes": 4449704,
+          "sha256": "d0682639ed774d3f3b7e65fbeb18afe5482577d8570e418981cf83ebb4531f3e"
+        },
+        "original_seven_tests": {
+          "passed": 7,
+          "stderr": {
+            "bytes": 588,
+            "sha256": "0f7a52eefe543c6ec643b03dfa609186a873c69c5438374c644b0bc8dee6a206"
+          },
+          "stdout": {
+            "bytes": 641,
+            "sha256": "996f67e40de54b0a886672922f9fb0114cb91b2ef3a85d15572f4d966eca05bc"
+          }
+        },
+        "serde_json_artifact_linked": false
+      }
+    },
+    "actual_current_original_source_count": 91,
+    "authority": "HOLD",
+    "boundary_stream": {
+      "bytes": 585,
+      "sha256": "80fcf9b2a86dcc49784aa5b88571d9065cf6e2e7b98519c79332491325545a71"
+    },
+    "corpus": {
+      "dynamic_transition_calls": 7,
+      "expected_final_state": 3,
+      "invalid_or_short_calls": 1454,
+      "max_input": 300020,
+      "max_output_capacity": 400119,
+      "methods": {
+        "test_actual_unchanged_original_crate_and_all_request_status_tests": 1242,
+        "test_all_public_methods_and_full_transition_matrix": 1242,
+        "test_canonical_envelope_and_invalid_states_refuse_without_mutation": 786,
+        "test_every_short_output_and_exact_output_boundary": 396,
+        "test_invalid_utf8_never_enters_string_methods": 276,
+        "test_large_strings_have_no_new_semantic_length_limit": 4,
+        "test_native_result_drives_the_next_transition": 7,
+        "test_no_non_ascii_case_folding_or_additional_separators": 800,
+        "test_unicode_trim_and_unknown_payload_are_exact": 1257
+      },
+      "original_positive_calls": 4556,
+      "statuses": {
+        "0": 4556,
+        "100": 786,
+        "101": 276,
+        "102": 392
+      },
+      "total": 6010
+    },
+    "current_hia_source_unmodified": true,
+    "exact_previous_scalar_stream": {
+      "bytes": 2230272,
+      "sha256": "51e66951d47e527c40511cc2e0324c2793235646517e77c32df50a6c0b75f186"
+    },
+    "experimental_mixed_source": {
+      "bytes": 9825,
+      "sha256": "3757e57effc6d3733b1c986de25e7f950411bfc3a57efe8100ee34258d4e7ff1"
+    },
+    "full_native_output": {
+      "bytes": 929157,
+      "sha256": "d6d377ee771c34af988664d24eaced06c8c2ba374196eb544fd487d7a0720710"
+    },
+    "internal_helper_comparison": {
+      "byte_normalize_inputs": 256,
+      "literal_byte_offsets_each": 65,
+      "literal_tag_inputs": 17,
+      "literal_tags_not_independent_public_rust_methods": true,
+      "output": {
+        "bytes": 1115609,
+        "sha256": "6d3375759df92060f86427042b1013bd1a816740a04b4f7b27ee5cdc9b180869"
+      },
+      "unicode_codepoint_domain": 1114112,
+      "valid_unicode_scalar_values_compared_to_rust": 1112064
+    },
+    "native_guard_stream": {
+      "bytes": 450110,
+      "sha256": "617df44b90c0c7df8a9f332ee0f6407e48eb5c6ebd7325690fde5942d21b2d67"
+    },
+    "numeric_abi_boundary_count_each_backend": 12,
+    "old_byte_only_refusal_both_targets": true,
+    "optimizer_qualified": false,
+    "original_source_transition": {
+      "trillionnium/crates/trnm-bench/Cargo.toml": {
+        "current": {
+          "bytes": 568,
+          "git_blob": "3e440e35c4c170933bbcd9e5bd2cbcb388ad78ac",
+          "sha256": "b3f083cc9dc160f20422a730947c3b0cf50862593389493293b4953e68cc1827"
+        },
+        "old": {
+          "bytes": 341,
+          "git_blob": "70d56f08c4892ec14c7e16b10e534b53224689fd",
+          "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3"
+        }
+      }
+    },
+    "original_valid_public_scalar_pairs": 49,
+    "physical_arm64_qualified": false,
+    "production_activation": false,
+    "public_scalar_domain_pairs": 69696,
+    "status": "PASS_SEPARATE_EXPERIMENTAL_MIXED_REQUEST_STATUS_FULL_ORIGINAL_PUBLIC_CORPUS",
+    "stock_pinned_arm_byte_hold": true,
+    "whole_chain_qualified": false
+  },
+  "archive": {
+    "bytes": 127372,
+    "member_count": 51,
+    "members": {
+      "aarch64-compile.json": {
+        "bytes": 1613,
+        "sha256": "f1383c5b9edcd179f207bef153871811cc4c59b1ca7b8d4324797fda75663117"
+      },
+      "aarch64.ll": {
+        "bytes": 68494,
+        "sha256": "ea9b4ac57e3094a2c34ca896d722246aa9ddf984917a01917609aba9ed80a29f"
+      },
+      "aarch64.o": {
+        "bytes": 14008,
+        "sha256": "797e28c98de0aeb3e182dee6db9e1b2e167709dd669930fb72b6e226809686ea"
+      },
+      "aarch64/boundary-output.txt": {
+        "bytes": 585,
+        "sha256": "80fcf9b2a86dcc49784aa5b88571d9065cf6e2e7b98519c79332491325545a71"
+      },
+      "aarch64/current-original-output.txt": {
+        "bytes": 1766710,
+        "sha256": "23b9dd0e6c0b27c15a1eb33b7760166f758f8d1adb023abc3413687333c1067d"
+      },
+      "aarch64/current-original-tests.stdout": {
+        "bytes": 641,
+        "sha256": "9f6da480e8976bc63535644ceed2ba0f408c572460c4b35798c1df1964535ccd"
+      },
+      "aarch64/guards.txt": {
+        "bytes": 450110,
+        "sha256": "617df44b90c0c7df8a9f332ee0f6407e48eb5c6ebd7325690fde5942d21b2d67"
+      },
+      "aarch64/helper-output.bin": {
+        "bytes": 1115609,
+        "sha256": "6d3375759df92060f86427042b1013bd1a816740a04b4f7b27ee5cdc9b180869"
+      },
+      "aarch64/replay.bin": {
+        "bytes": 929157,
+        "sha256": "d6d377ee771c34af988664d24eaced06c8c2ba374196eb544fd487d7a0720710"
+      },
+      "aarch64/scalar-boundary-pairs.output.bin": {
+        "bytes": 2230272,
+        "sha256": "51e66951d47e527c40511cc2e0324c2793235646517e77c32df50a6c0b75f186"
+      },
+      "aarch64/valid-pairs.output.bin": {
+        "bytes": 1568,
+        "sha256": "c918cba975f98400bf60a07a942ed98e254656583990799c541ec12e36da7e77"
+      },
+      "actual-result.json": {
+        "bytes": 24237,
+        "sha256": "0ec5b1f16e77fee57f4676cfc6aaf6a21c9ee2b59adf9c145a2f3537ef67e3c0"
+      },
+      "boundary-replay.rs": {
+        "bytes": 1117,
+        "sha256": "98b73ab4eae647c023666ae2eaac08a5c305fd5e01c5e634edb9bd67f5456d6a"
+      },
+      "composed.hepta": {
+        "bytes": 45786,
+        "sha256": "26f9bc9ac6b41284a6bbce3526c2f2c0416e14075c1b10c36d22f22e4a6b691b"
+      },
+      "corpus-counts.json": {
+        "bytes": 899,
+        "sha256": "81b83a5fb7a0b213178e3609a59afcb27203e71baf7ce7525b8355a7d3b390a7"
+      },
+      "current-original-source-identities.json": {
+        "bytes": 21606,
+        "sha256": "d6ea1a9d778f503081509a508b994951cd9009250ed4a301d1bd974ff99880f9"
+      },
+      "experimental-mixed-probe.py": {
+        "bytes": 9825,
+        "sha256": "3757e57effc6d3733b1c986de25e7f950411bfc3a57efe8100ee34258d4e7ff1"
+      },
+      "generate-corpus.py": {
+        "bytes": 2249,
+        "sha256": "856468e80cb99366e6646e6f50d6cd934955c0dbd27dbfc3f6234650ed48f0eb"
+      },
+      "helper-replay.rs": {
+        "bytes": 996,
+        "sha256": "3594705efa76f36ca87fa2b1499be59fca19209ff15c68818b6e10547b7f9590"
+      },
+      "original-reference.rs": {
+        "bytes": 3789,
+        "sha256": "bb6ce9fba6523ad9c873bb659bb8cf6ad7d2c284c0cf8918ab2f00c7fe2232c8"
+      },
+      "original-source-transition.json": {
+        "bytes": 430,
+        "sha256": "496eb9b887f55befceb9702af080813b6d1be1db2a6b0ce59efbbbce908f46ad"
+      },
+      "original-test.py": {
+        "bytes": 13528,
+        "sha256": "74f1b9e2bbc8e17eb5496b23ca38e324cb2423b4bfe1724426dd7af5fb40bd39"
+      },
+      "public-scalar-replay.rs": {
+        "bytes": 667,
+        "sha256": "c3f4634fceaf3a54ca6ac68a14008cd5701083b5ec0836cf3564d39b791fa93b"
+      },
+      "reference-expected.txt": {
+        "bytes": 1766710,
+        "sha256": "23b9dd0e6c0b27c15a1eb33b7760166f758f8d1adb023abc3413687333c1067d"
+      },
+      "reference-input.txt": {
+        "bytes": 1328000,
+        "sha256": "d904be225052185a22cd7fe99f4ef5f328bf0e7e78ac7cb51207ccf279a3cacf"
+      },
+      "replay-stimulus.bin": {
+        "bytes": 2198892,
+        "sha256": "9698ab7fba6b1eac3675a6a891d00be21fef56afa16bc139dd0be63d55905d48"
+      },
+      "replay.rs": {
+        "bytes": 1855,
+        "sha256": "5c5779cee7c403deaf02b55baf7c10fbf95168eb7814985ad582344605367abc"
+      },
+      "scalar-boundary-pairs.bin": {
+        "bytes": 1115136,
+        "sha256": "e816efadbf83b1d9247e825436d84fdae019e87399c0d3ec7a85aba5cd9f5745"
+      },
+      "scope.json": {
+        "bytes": 1456,
+        "sha256": "7b7426bf0f563904759856783c993d61bb10f9b46cfb29d6463e5bd7d86f24b9"
+      },
+      "source-identities.json": {
+        "bytes": 3595,
+        "sha256": "30a2b484a62339ba944f16237191780c3e0cc13801ac2054f53bdcca002c361b"
+      },
+      "source.hepta": {
+        "bytes": 33847,
+        "sha256": "360d41dbb16870e3a8ff6dcee5a5a638987ee2a785a5294938dc3e956db91f16"
+      },
+      "stock-direct-compile.json": {
+        "bytes": 1390,
+        "sha256": "2c1f28d0290d09047ba22fd60dcd6c8222fa7a99736fa36d8908172d6597a500"
+      },
+      "stock-direct.o": {
+        "bytes": 50976,
+        "sha256": "a7d593d87b2f9ca0eccfc329fa8f2269bdaccb627f0a210697b03c28bf9610f2"
+      },
+      "stock-direct/boundary-output.txt": {
+        "bytes": 585,
+        "sha256": "80fcf9b2a86dcc49784aa5b88571d9065cf6e2e7b98519c79332491325545a71"
+      },
+      "stock-direct/guards.txt": {
+        "bytes": 450110,
+        "sha256": "617df44b90c0c7df8a9f332ee0f6407e48eb5c6ebd7325690fde5942d21b2d67"
+      },
+      "stock-direct/helper-output.bin": {
+        "bytes": 1115609,
+        "sha256": "6d3375759df92060f86427042b1013bd1a816740a04b4f7b27ee5cdc9b180869"
+      },
+      "stock-direct/replay.bin": {
+        "bytes": 929157,
+        "sha256": "d6d377ee771c34af988664d24eaced06c8c2ba374196eb544fd487d7a0720710"
+      },
+      "stock-direct/scalar-boundary-pairs.output.bin": {
+        "bytes": 2230272,
+        "sha256": "51e66951d47e527c40511cc2e0324c2793235646517e77c32df50a6c0b75f186"
+      },
+      "stock-direct/valid-pairs.output.bin": {
+        "bytes": 1568,
+        "sha256": "c918cba975f98400bf60a07a942ed98e254656583990799c541ec12e36da7e77"
+      },
+      "valid-pairs.bin": {
+        "bytes": 784,
+        "sha256": "5095843e5ef184d7c011ab8b13796c29bde8e87d4e16a79eb9525c641bbddc9a"
+      },
+      "x86_64-compile.json": {
+        "bytes": 1613,
+        "sha256": "9735b52846e42c844e2cfa5e7569222f2eb6866622dc4784a10f74e053fb85fb"
+      },
+      "x86_64.ll": {
+        "bytes": 68517,
+        "sha256": "ef18f63ffbe3034f1a9d7409f0b3449f947e55e8cff663c44511faf485976dd8"
+      },
+      "x86_64.o": {
+        "bytes": 13528,
+        "sha256": "7627d7143196d03a1fd7272d646a9a75c7ffd2b8865c73a9adb8fa0d2d95ed65"
+      },
+      "x86_64/boundary-output.txt": {
+        "bytes": 585,
+        "sha256": "80fcf9b2a86dcc49784aa5b88571d9065cf6e2e7b98519c79332491325545a71"
+      },
+      "x86_64/current-original-output.txt": {
+        "bytes": 1766710,
+        "sha256": "23b9dd0e6c0b27c15a1eb33b7760166f758f8d1adb023abc3413687333c1067d"
+      },
+      "x86_64/current-original-tests.stdout": {
+        "bytes": 641,
+        "sha256": "996f67e40de54b0a886672922f9fb0114cb91b2ef3a85d15572f4d966eca05bc"
+      },
+      "x86_64/guards.txt": {
+        "bytes": 450110,
+        "sha256": "617df44b90c0c7df8a9f332ee0f6407e48eb5c6ebd7325690fde5942d21b2d67"
+      },
+      "x86_64/helper-output.bin": {
+        "bytes": 1115609,
+        "sha256": "6d3375759df92060f86427042b1013bd1a816740a04b4f7b27ee5cdc9b180869"
+      },
+      "x86_64/replay.bin": {
+        "bytes": 929157,
+        "sha256": "d6d377ee771c34af988664d24eaced06c8c2ba374196eb544fd487d7a0720710"
+      },
+      "x86_64/scalar-boundary-pairs.output.bin": {
+        "bytes": 2230272,
+        "sha256": "51e66951d47e527c40511cc2e0324c2793235646517e77c32df50a6c0b75f186"
+      },
+      "x86_64/valid-pairs.output.bin": {
+        "bytes": 1568,
+        "sha256": "c918cba975f98400bf60a07a942ed98e254656583990799c541ec12e36da7e77"
+      }
+    },
+    "sha256": "ad887dddc41e9f39a3ef4deba96a2d39f14ff4a952f78fcc333214950718660c"
+  },
+  "current_hia_source_identities": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "git_blob": "659234f8508a42d9bbdcad7653b3f44cc66c8ce4",
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/control_plane/core.hepta": {
+      "bytes": 109130,
+      "git_blob": "269ef614f1f7f02737d6dbf8087b6da1424e9834",
+      "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "git_blob": "94b234b26a3a094f496829ef8bafdeb4ea7c8732",
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/oracle/values.hepta": {
+      "bytes": 180671,
+      "git_blob": "af555d227be161856339d97b4fdfe01da322b089",
+      "sha256": "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed"
+    },
+    "hia/src/types/request_status.hepta": {
+      "bytes": 33847,
+      "git_blob": "b06512293ee12aac52a9e8a6e6b67f9865dcbeb8",
+      "sha256": "360d41dbb16870e3a8ff6dcee5a5a638987ee2a785a5294938dc3e956db91f16"
+    },
+    "hia/tests/rust_request_status_reference.rs": {
+      "bytes": 3789,
+      "git_blob": "a2a1e3c2f6a39ce3617de9cb86070d45a20d1aeb",
+      "sha256": "bb6ce9fba6523ad9c873bb659bb8cf6ad7d2c284c0cf8918ab2f00c7fe2232c8"
+    },
+    "hia/tests/test_request_status.py": {
+      "bytes": 13528,
+      "git_blob": "4bff7521863547a737454e4dcec83e01ad356a39",
+      "sha256": "74f1b9e2bbc8e17eb5496b23ca38e324cb2423b4bfe1724426dd7af5fb40bd39"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/crates/trnm-types/src/request_status/mod.rs": {
+      "bytes": 5459,
+      "git_blob": "2c2a8700b279b59c7b0bf30364aa78c99311d018",
+      "sha256": "6a7c533ac80bc312768d05985f57b5f55fed1c909f6c0f051006da0e8a8a2695"
+    },
+    "trillionnium/crates/trnm-types/src/request_status/models.rs": {
+      "bytes": 859,
+      "git_blob": "c1cb7e8e87bc0444fc0d34f5aa8fef90865b294b",
+      "sha256": "b6edaa492be5f74533955f11ba02d67ca1f3fbca2da7e92de5ede7e9fe845312"
+    },
+    "trillionnium/crates/trnm-types/src/request_status/parsing.rs": {
+      "bytes": 3152,
+      "git_blob": "104240f0a5bbfb1d915ff368abd124cd6420035b",
+      "sha256": "c10c87fb6b5ee5409017bad70fad63ea08a820a0738874ba986359847fe916d2"
+    },
+    "trillionnium/crates/trnm-types/src/request_status/selected.rs": {
+      "bytes": 9665,
+      "git_blob": "e26dc4316f4ffad589cc4ce5c034dfe8de937c67",
+      "sha256": "9ba4924f59c5bf0f7e2321c8a3e0d06afeb1004bce41408b34a6961b295c36a0"
+    },
+    "trillionnium/crates/trnm-types/src/request_status/transitions.rs": {
+      "bytes": 1356,
+      "git_blob": "f9d04aa4d651e2c59ef80012a9dba6315e4b6214",
+      "sha256": "48067606ba9612669f198b20541d82ce312bb99f34b866d3fd4d69ed22d1aa7f"
+    }
+  },
+  "current_original_rust_source_projection": {
+    "hia/tests/rust_request_status_reference.rs": {
+      "bytes": 3789,
+      "git_blob": "a2a1e3c2f6a39ce3617de9cb86070d45a20d1aeb",
+      "sha256": "bb6ce9fba6523ad9c873bb659bb8cf6ad7d2c284c0cf8918ab2f00c7fe2232c8"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2366,
+      "git_blob": "97489b8835be600182af1323349bf7778c5e2b03",
+      "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+    },
+    "trillionnium/crates/trnm-audit-events/Cargo.toml": {
+      "bytes": 273,
+      "git_blob": "0252a6a570ac9ac64745697706d994a255602a5a",
+      "sha256": "3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81"
+    },
+    "trillionnium/crates/trnm-bench/Cargo.toml": {
+      "bytes": 568,
+      "git_blob": "3e440e35c4c170933bbcd9e5bd2cbcb388ad78ac",
+      "sha256": "b3f083cc9dc160f20422a730947c3b0cf50862593389493293b4953e68cc1827"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/Cargo.toml": {
+      "bytes": 1076,
+      "git_blob": "55f5d41a3c6dcb329f7136b1e665ffe5d8f6d9b3",
+      "sha256": "be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c"
+    },
+    "trillionnium/crates/trnm-checkpoint-types/Cargo.toml": {
+      "bytes": 331,
+      "git_blob": "957d104fd3bab32bfdd69c9dd54a67d025eea8bd",
+      "sha256": "fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15"
+    },
+    "trillionnium/crates/trnm-control-plane/Cargo.toml": {
+      "bytes": 333,
+      "git_blob": "4b41ec5aa5901ba9fb330e0e6990af5e5fbafa47",
+      "sha256": "680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
+      "bytes": 1475,
+      "git_blob": "baa0c33724cd74ac86e7b3553f5ed57683d09753",
+      "sha256": "4fca192b152328f744bb7292ec53d5e6f37b9298d291e0d56b3c9d5c96fa5c8b"
+    },
+    "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+      "bytes": 1623,
+      "git_blob": "d86f6f2e506630a68adbec1ea1026d7b107faaff",
+      "sha256": "3827a0f22f91d12c7c1b4143a1a4258e5a09c69f504c17108095685f65968c96"
+    },
+    "trillionnium/crates/trnm-escrow-vault/Cargo.toml": {
+      "bytes": 347,
+      "git_blob": "6ff7598967a829c71b634264947e3871cd99c1bd",
+      "sha256": "d7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e"
+    },
+    "trillionnium/crates/trnm-executor/Cargo.toml": {
+      "bytes": 184,
+      "git_blob": "6ed0a58b6557204f2384bba131305d3634ef347e",
+      "sha256": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml": {
+      "bytes": 827,
+      "git_blob": "6b0255d298f64e4fe8c1a70461ec88cf629a2dd4",
+      "sha256": "980f113631642951d7ab0dfa0028ea7e8fbedd75de33179db382f881bc843e3b"
+    },
+    "trillionnium/crates/trnm-governance-guard/Cargo.toml": {
+      "bytes": 351,
+      "git_blob": "c2196efdc03ccc339c50c98017e3925d2ef3bf98",
+      "sha256": "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf"
+    },
+    "trillionnium/crates/trnm-mempool/Cargo.toml": {
+      "bytes": 290,
+      "git_blob": "5f8e00ae2c88d5cd971c7951fa3f6f3c963b1766",
+      "sha256": "bb428dc88e25ec394b366b7adc2d9decd5238ab85890358d4ec31315111655d0"
+    },
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
+      "bytes": 998,
+      "git_blob": "303c9cf5670099d7b544a4aa1a9507f9545f87ca",
+      "sha256": "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b"
+    },
+    "trillionnium/crates/trnm-oracle/Cargo.toml": {
+      "bytes": 251,
+      "git_blob": "7c04204d59971846729f5dd6133e1fee708cb251",
+      "sha256": "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004"
+    },
+    "trillionnium/crates/trnm-peer-lease/Cargo.toml": {
+      "bytes": 2011,
+      "git_blob": "73687c9dbc823eb90062efb8b21d5c878bb97f7c",
+      "sha256": "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 5038,
+      "git_blob": "c263399fa239735622802270181077497a1607f8",
+      "sha256": "33a3241bc927e096a1437a5ef56e9d5d3ceadb24706861e10e53292f7fa49328"
+    },
+    "trillionnium/crates/trnm-pq-public-verify-bridge/Cargo.toml": {
+      "bytes": 376,
+      "git_blob": "bfe283b816f3439a69c53020b1609bb2cb4fab6f",
+      "sha256": "3f84b7394847cc0d92b62371575b7602d921f43893413a0972c4e11f2f60babd"
+    },
+    "trillionnium/crates/trnm-protocol/Cargo.toml": {
+      "bytes": 684,
+      "git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
+      "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+    },
+    "trillionnium/crates/trnm-release-bundle/Cargo.toml": {
+      "bytes": 673,
+      "git_blob": "3bb6a071982b4c21be5a8a4481d0e46276f42a57",
+      "sha256": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e"
+    },
+    "trillionnium/crates/trnm-research-protocol/Cargo.toml": {
+      "bytes": 442,
+      "git_blob": "0cc1c71d4fee1bb88f5db32cf09ae9599109b2a9",
+      "sha256": "141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b"
+    },
+    "trillionnium/crates/trnm-service-settlement/Cargo.toml": {
+      "bytes": 1692,
+      "git_blob": "cd0baf750f0f17ad02f33400911579ea8bedfc8d",
+      "sha256": "d64fb69c78524143aef819b770755027c41b3bf0d63e4eefb80f7a15e46b6589"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": {
+      "bytes": 686,
+      "git_blob": "6e8d020b0604138535d196a4a289a91a30301789",
+      "sha256": "04db258a376c4aaafc80e06489ec767f42a1535126ce0245922e1be7b64a67b8"
+    },
+    "trillionnium/crates/trnm-state-import/Cargo.toml": {
+      "bytes": 408,
+      "git_blob": "4a30501a73aa419fd16e130f8b0c69e990fd631c",
+      "sha256": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04"
+    },
+    "trillionnium/crates/trnm-task-kernel/Cargo.toml": {
+      "bytes": 563,
+      "git_blob": "27b44911eaefd67ab18a8185b4237a6dd6e9325f",
+      "sha256": "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738"
+    },
+    "trillionnium/crates/trnm-transport/Cargo.toml": {
+      "bytes": 696,
+      "git_blob": "e3c68378771a42cc61b4cb30b728b69ef4f7f8f4",
+      "sha256": "405c72add7e079e07ee09f563d6176bf76bde6407e609459858534d043d24b00"
+    },
+    "trillionnium/crates/trnm-types/Cargo.toml": {
+      "bytes": 434,
+      "git_blob": "bffdd75110f20bd0fb1f89eaabfe92af0e316066",
+      "sha256": "6d50da1b6f871cdcbab96ff60e07f80aad7cba09a307c176717097bc72b640e0"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity.rs": {
+      "bytes": 191686,
+      "git_blob": "355a3ab285f6e77ca1c441f42cf98387c6a7941c",
+      "sha256": "db9dad83b84525476871f07e148a3b770c9372e8f2c7cf7ee7f7f3846b65d80d"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/error.rs": {
+      "bytes": 7539,
+      "git_blob": "d80bba053d5c7d3b7cdc9b1a5e05a88829d2d47b",
+      "sha256": "142cfdbeef3339353304b299e4d609213522415b8645b00b3e3bd8e6eb071c18"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/hashing.rs": {
+      "bytes": 2762,
+      "git_blob": "d2fea3f6b6a514c455663c4809eae69f3b531280",
+      "sha256": "de90fa6d5444493bbde4a5013436c9912bf7a023b1abb7fc4d588a035981510f"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/identity.rs": {
+      "bytes": 4614,
+      "git_blob": "819b72af296e6ce0fe514ebf89cfb81984bffeea",
+      "sha256": "ed49366431a246740dddf8482cc9f7c72d2f19df3b05dbf423d64b4871e98c04"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/identity/audit.rs": {
+      "bytes": 1754,
+      "git_blob": "c3936410516ff16d7c470c3f6c02a7750b0cec5f",
+      "sha256": "653f5c68e0d51f551473aba3990ab673cb977dc600b1f3d638b198015b137c28"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/identity/capability.rs": {
+      "bytes": 6876,
+      "git_blob": "5069dc5ef693357cd01bf67eb0ba21ad8a0a6bb3",
+      "sha256": "f5b18ad7f433304daf6cee0524f032ec10d58c96ef256df15429c74891b8eddb"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/identity/did_validation.rs": {
+      "bytes": 4938,
+      "git_blob": "f72ddbcd0b8767c30cc9cab720691df85eb19f63",
+      "sha256": "d9cd4e6823f8ad289e02e414c5771b16a825113fa03e7b1ff73ceafe20d74b03"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/normalize.rs": {
+      "bytes": 2718,
+      "git_blob": "0fd3c44612298af7bf58d782a0a88f71e53f33b3",
+      "sha256": "fd180288e5c247aa10736286b1b17f33f9c5e22f1367b599cbc4d3fb2f1ee5d6"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/settlement.rs": {
+      "bytes": 6399,
+      "git_blob": "1428c4d0f8366db6b528c82d91bb1fdad614b3df",
+      "sha256": "dc1c4d75677607a25534831ae1d7d89ee59526f851d566c7be00f7cfc5d14bd1"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/mod.rs": {
+      "bytes": 45,
+      "git_blob": "5ccd2c610ed430ac8347ccb059b46ba81fd2ee24",
+      "sha256": "7dd23e7ba58eb27ada79c4a60d8ca4be4ef1f16c559f4481fe456004969286ae"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry.rs": {
+      "bytes": 301,
+      "git_blob": "6911f6338ae48a73f278f5d81ae6886727561155",
+      "sha256": "ca38d2a6ab1370be6f00c07559a3988fe2f77d121487c7940f1a70d86828884e"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/audit.rs": {
+      "bytes": 6528,
+      "git_blob": "1ced1629faf31e705f330116fca00f362c44102b",
+      "sha256": "3f27e5bdafabaf9372dd9456f028664a9578dbc835bbac88e8c863e245dbf765"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability.rs": {
+      "bytes": 300,
+      "git_blob": "ffeef1a2920b0d4e3496dfd188cd7afbbb7c677c",
+      "sha256": "2cf9d42e00a1e2762fd3224517aa4f0488b6815ae0a7b63d0c3b4ee21ba46ce9"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/activity_windows.rs": {
+      "bytes": 1571,
+      "git_blob": "90b92fab3b0db09cf01171e5be74bd72dffab152",
+      "sha256": "27bbbbbbfdc8815499a37ff60d91720673e0d99c25650987efba0d0d5a85b98c"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/issuance.rs": {
+      "bytes": 1575,
+      "git_blob": "f28edca5a9cf470d513f0f375f48c44cdc90bbea",
+      "sha256": "9d68cad00ef645dab18c52b91885e0f0059668afa9d9c8b633edade79087ebd9"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/renewal.rs": {
+      "bytes": 5650,
+      "git_blob": "d34333188e40913aa3fcc17cc69fdb4c6195c8f2",
+      "sha256": "801eeb60f065f5eeff1625299571596544e8a13128e5fce7b83d2d217a4bfccf"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/renewal_error_paths.rs": {
+      "bytes": 4394,
+      "git_blob": "768403d4bafde4e6309d81c47bfe1a93c56d5afe",
+      "sha256": "6571dd9266cfb50aa61d770418c101234a3c2488bfe32cdb60e5919c1da7c103"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/revocation.rs": {
+      "bytes": 5486,
+      "git_blob": "c5b762615831343c1dabba7ad0c335c02cde3397",
+      "sha256": "bafe0ffacf1a3bfebb10397aef8830b22ab78d740719baaac219fe661ed64b8d"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/did.rs": {
+      "bytes": 9648,
+      "git_blob": "529d823dd35125b6d1265b99cb489db7dfbcd1c5",
+      "sha256": "e5528c6acf9610bb03165014b7d0e9a9acce6a3451e83422849fac0d10eba61d"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths.rs": {
+      "bytes": 523,
+      "git_blob": "6756ff732ff1031b53a29dfe024f57b6c73582e2",
+      "sha256": "462d21721be07de66a0fe18db162970dca4ce5facccb0d3010333409ce1a233c"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/controller_mismatch.rs": {
+      "bytes": 4500,
+      "git_blob": "de08a295a7a24af25027af2c94a849bb711d9b14",
+      "sha256": "d5b237562b6c6d521a08aca4f2ec12a313414503b16e20de58aae8941ecc5fd2"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/lifecycle_and_issue_inputs.rs": {
+      "bytes": 7187,
+      "git_blob": "619689a1cf58180d1bc4a25b2dfc25c4865ec555",
+      "sha256": "40a986f4ab75d78793bc2cf03e1502c09911853d83f8bbcb1bb179ec0a38c8f2"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/missing_subject_and_unknown_token.rs": {
+      "bytes": 3846,
+      "git_blob": "f0030b060727fd572de2768e338bac42ed4c1dc9",
+      "sha256": "2c5aed83e848dab466ab426aff51ad92459adb0bc90b96a9e4608a45e31e8537"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/renew_actor_sanitation.rs": {
+      "bytes": 8529,
+      "git_blob": "d93eb6dce1b3a0c9269028ce0e8d1954464a4ba0",
+      "sha256": "97f8591533593300dfcead07e47e2939a1f6d24501436bdb0d2f9164364ca10a"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/revoke_actor_sanitation.rs": {
+      "bytes": 6619,
+      "git_blob": "6a76a8eeccb65314ac356b8ef6af1ebec29b2f80",
+      "sha256": "04b4d0d0f4e6073efb234c8f77fdf75bd47c8d9eebb549edb45d735d3e41c4c3"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/verify_actor_sanitation.rs": {
+      "bytes": 8800,
+      "git_blob": "8a61566a1ae2effb65dbe908c15924dfceb29968",
+      "sha256": "62fcb2737f1befdb8af6a3205fd8e18dfb010773d18706efe10df75fd404c783"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/registry_core.rs": {
+      "bytes": 10571,
+      "git_blob": "936f77ccc17dbcd1edfd0b97adcb4ea1f5ee97bc",
+      "sha256": "ecbd08c54b28303db1d6c9055db8e4321cf1f0c399aff8e00f9636d1e3483b1a"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify.rs": {
+      "bytes": 231,
+      "git_blob": "e5afdf2380751ec6d6bdb7229972e61ebd5ae7af",
+      "sha256": "d9ec28b8e5f96cb22a5d687dcde14c26d2633c9edf5ec90c5f327c39de757891"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/controller.rs": {
+      "bytes": 2999,
+      "git_blob": "463aaec1e704e3ec94029ff0b9d7dfbc45323959",
+      "sha256": "b3cf0a3a2b0745126e4d5d7f8c6197510269943e372a5bfdc69629814f6d8c51"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/error_paths.rs": {
+      "bytes": 5877,
+      "git_blob": "d66821944a3bd65c3a779c58283603507eac1db2",
+      "sha256": "b1255b15c05c49163809c0a151faab16051b9836b8da65c8bd40dac641c0ecde"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/happy_path.rs": {
+      "bytes": 2597,
+      "git_blob": "be9cfae14c57a281bc9d127040cb300a28809501",
+      "sha256": "ea8aaeafe99382dad4673df3f78af46cf39f4b8150070b56e538f9b428a4ac09"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/proof_claim_binding.rs": {
+      "bytes": 2132,
+      "git_blob": "49bd4997db5c1c9e43125b6dba6e5119111ece24",
+      "sha256": "42b145e46c05ffd33125d65ed5cad2e71dfd42e2c95c3f1f742957611d7cb34a"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement.rs": {
+      "bytes": 70,
+      "git_blob": "c46cc246a597e607aaffb4835611c403918a7325",
+      "sha256": "6a417085ff58fbd317109fdeb8b5f0f03679b823a1e6f2d84881c349408a205e"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/error_paths.rs": {
+      "bytes": 2566,
+      "git_blob": "d97a684194dd17c8558f6a7b0981e7100246be59",
+      "sha256": "813d6a25fac9e2afd460b939a41465b09b13406420ded52e7ed2994da9623fbc"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle.rs": {
+      "bytes": 221,
+      "git_blob": "9b15269f6dd296dc3286bc596b8b1b8209610e5a",
+      "sha256": "18b49dd0bc562369dae41c6ab2fc21c84f586e8b074b58e2591603b404909176"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle/revert_reason_aliases.rs": {
+      "bytes": 2621,
+      "git_blob": "3483aa747f6b6459b0f9f5918c792e5091b62104",
+      "sha256": "fea9edd4b6ba2292ae0066f97b714d54a396465f94ea13781f115e5462d14e26"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle/terminal_conflicts.rs": {
+      "bytes": 5765,
+      "git_blob": "6189f18296a45027caa25b4199ea97d4831f6bc2",
+      "sha256": "abf23c37feaea6020e95448e8376e2a3bab7dffb650cfcfeefffb950485673a9"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle/terminal_reapply.rs": {
+      "bytes": 3466,
+      "git_blob": "a66a52e529cc9adeddd9466d7380a473536a0ca0",
+      "sha256": "eb071c9b7bdac807143ed69179e0547747ee12e782b6391f2701ecb84c59e18b"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/route.rs": {
+      "bytes": 12697,
+      "git_blob": "e0e4de25f76b8c48ccc33213931d5eee1d1fe0dc",
+      "sha256": "4a0f911d1a4af6d682d38f6e0a23d12a29c4840ff05823dceee86d71507ddad3"
+    },
+    "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/status.rs": {
+      "bytes": 7780,
+      "git_blob": "43e70a11dd927c3edbd2e3f44e5fba7b6383e59e",
+      "sha256": "499beca6aa11baa102fee173d1b9dffc8cd36eb5ebca2b158bd7914927054906"
+    },
+    "trillionnium/crates/trnm-types/src/lib.rs": {
+      "bytes": 71974,
+      "git_blob": "4cab95896e3851222a81f02afab2c8bfbbfe0ddd",
+      "sha256": "02a267a189cec97bf421c2841368281d0491a246fccfb4df2c083c4edb7e7cc6"
+    },
+    "trillionnium/crates/trnm-types/src/market_reputation.rs": {
+      "bytes": 3858,
+      "git_blob": "5579dde5b81e177d597df8d3d78dcc332539a091",
+      "sha256": "e27ce377793f6230d97fed3cc05a1337fd19cff64aca5859bea5be0f8c269b0a"
+    },
+    "trillionnium/crates/trnm-types/src/market_reputation_selected.rs": {
+      "bytes": 3087,
+      "git_blob": "c72f8fd7c0ef99f82fdb435e0d816c639308c955",
+      "sha256": "7a7b89fdf41a79e3d6ed8fbe4b0f5ff366267d1d85a2815fe81c084e9ef87d2e"
+    },
+    "trillionnium/crates/trnm-types/src/relay.rs": {
+      "bytes": 56420,
+      "git_blob": "e090f7807a8f039fecc05fa98446a20263b830ab",
+      "sha256": "05f2445b550f19f564efabe5710d428a382d93b4256772b661885e28da1c1979"
+    },
+    "trillionnium/crates/trnm-types/src/relay/auth_envelope.rs": {
+      "bytes": 3710,
+      "git_blob": "c0dd1bbb152acf7a3f2958d976c08fed0c9fd3b8",
+      "sha256": "c67c1ad0cb77fbd71b59aa40acb593ab5abffb138a8992ff211a8388132d281d"
+    },
+    "trillionnium/crates/trnm-types/src/relay/records.rs": {
+      "bytes": 695,
+      "git_blob": "d5cdab18edcf3e88862cf245baa1e570020ccc71",
+      "sha256": "ec7a92c3c19b72c78d7fa84457e2f3e04543ce3849670a1d66f53f4d1ff20ec0"
+    },
+    "trillionnium/crates/trnm-types/src/relay/verifier.rs": {
+      "bytes": 9373,
+      "git_blob": "01e1c9f39044d2e43eb9505f7e59da0dffe1aafa",
+      "sha256": "4528d2e108d16bb395b1be9ea08da1ca49cce8a9f5c28036593a889a594cadc6"
+    },
+    "trillionnium/crates/trnm-types/src/request_status/mod.rs": {
+      "bytes": 5459,
+      "git_blob": "2c2a8700b279b59c7b0bf30364aa78c99311d018",
+      "sha256": "6a7c533ac80bc312768d05985f57b5f55fed1c909f6c0f051006da0e8a8a2695"
+    },
+    "trillionnium/crates/trnm-types/src/request_status/models.rs": {
+      "bytes": 859,
+      "git_blob": "c1cb7e8e87bc0444fc0d34f5aa8fef90865b294b",
+      "sha256": "b6edaa492be5f74533955f11ba02d67ca1f3fbca2da7e92de5ede7e9fe845312"
+    },
+    "trillionnium/crates/trnm-types/src/request_status/parsing.rs": {
+      "bytes": 3152,
+      "git_blob": "104240f0a5bbfb1d915ff368abd124cd6420035b",
+      "sha256": "c10c87fb6b5ee5409017bad70fad63ea08a820a0738874ba986359847fe916d2"
+    },
+    "trillionnium/crates/trnm-types/src/request_status/selected.rs": {
+      "bytes": 9665,
+      "git_blob": "e26dc4316f4ffad589cc4ce5c034dfe8de937c67",
+      "sha256": "9ba4924f59c5bf0f7e2321c8a3e0d06afeb1004bce41408b34a6961b295c36a0"
+    },
+    "trillionnium/crates/trnm-types/src/request_status/transitions.rs": {
+      "bytes": 1356,
+      "git_blob": "f9d04aa4d651e2c59ef80012a9dba6315e4b6214",
+      "sha256": "48067606ba9612669f198b20541d82ce312bb99f34b866d3fd4d69ed22d1aa7f"
+    },
+    "trillionnium/crates/trnm-types/src/transcript/mod.rs": {
+      "bytes": 6478,
+      "git_blob": "c180596a888f8705876354dc317f656d50999c7c",
+      "sha256": "148f9b49806364b04ca14002595356ffd0756883730893e5ceaab73c569b2ea6"
+    },
+    "trillionnium/crates/trnm-types/src/transcript/normalization.rs": {
+      "bytes": 2141,
+      "git_blob": "07da3166b2b244b81e8272fdcb69b0e8ef9ec971",
+      "sha256": "796f7c2fe656bb9912d25eb3d6f0b61b89ed10a428a315c60aeee8c452c35bd3"
+    },
+    "trillionnium/crates/trnm-types/src/transcript/records.rs": {
+      "bytes": 2424,
+      "git_blob": "ec7efff288eb1515a704ee39b18486b2b9de8462",
+      "sha256": "bfac6fff2efbee48450234aa61be9c725332f5cea1a8c34515787ebc75870376"
+    },
+    "trillionnium/crates/trnm-types/src/transcript/verification.rs": {
+      "bytes": 1437,
+      "git_blob": "7b25ae36192a3fcea7dab15b71b49c3ac91a75bf",
+      "sha256": "7335373a5d2cc7edac0da2f1e68e32deb214b70334b6ed349ccd9825234a2b99"
+    },
+    "trillionnium/crates/trnm-types/src/transfer.rs": {
+      "bytes": 9102,
+      "git_blob": "21b5107f4e1ed1cded4ce67cb6e692acba4edaf6",
+      "sha256": "05ab34afcfa625248315ddd23bf46a147f7c111d338bc6a11be8885b9584d083"
+    },
+    "trillionnium/crates/trnm-verification-profiles/Cargo.toml": {
+      "bytes": 336,
+      "git_blob": "40c52b49b2bb599e5e4d3fc77281b98b8f0ea24b",
+      "sha256": "a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155"
+    },
+    "trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml": {
+      "bytes": 298,
+      "git_blob": "f21ee07d02dc123c95570e3785deff2318f0164e",
+      "sha256": "a3942387f7cb4271a23fb96861cde1502c653143026c43221c7bdc64b8ab85e2"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 1990,
+      "git_blob": "3c9e7244253f6ca43b3bb6258590524fe2a159a2",
+      "sha256": "a88551aa23d5cc11ee0f66c1c63940beae4e9f46a5e74406afc4bbdc53f6e154"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml": {
+      "bytes": 528,
+      "git_blob": "8235819927859055b3b6a666de046f66d675fdbd",
+      "sha256": "46e53b468c336b09e63c73dc29a41f676b6d953311d7b3c72b06447af31467f7"
+    }
+  },
+  "executables": {
+    "aarch64/boundary-replay": {
+      "bytes": 4363720,
+      "elf_machine": 183,
+      "retained_in_archive": false,
+      "sha256": "988f1d76cc4ffcdcfc68f1feea72fb3d745674ed3597af3c1766c234f4c70883"
+    },
+    "aarch64/current-original-reference": {
+      "bytes": 4460128,
+      "elf_machine": 183,
+      "retained_in_archive": false,
+      "sha256": "c9993c458c4f76eb8b56a80c8cec107e0f6133fe1301b1da31a24e9ca06c331b"
+    },
+    "aarch64/helper-replay": {
+      "bytes": 4433432,
+      "elf_machine": 183,
+      "retained_in_archive": false,
+      "sha256": "e33b8498a724f06981a260ab7c2d304a10c60b410f38617e7f30811146445453"
+    },
+    "aarch64/public-scalar-replay": {
+      "bytes": 4435160,
+      "elf_machine": 183,
+      "retained_in_archive": false,
+      "sha256": "ad6b4ae7a9bb15062d20140c9dcd4edfc7d30725d3c2c5d723c1a642217dfc2c"
+    },
+    "aarch64/replay": {
+      "bytes": 4440576,
+      "elf_machine": 183,
+      "retained_in_archive": false,
+      "sha256": "52774568b341a55a7b391a6806fdba1906044c4bf52b5c7fa63b0945382f6ae2"
+    },
+    "stock-direct/boundary-replay": {
+      "bytes": 4387056,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "8d8c905676d8e004e6fb471362e92267829325af5ec454a186b0d9d97d8f051f"
+    },
+    "stock-direct/helper-replay": {
+      "bytes": 4395136,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "91ce691bc9cd856e24997303588d70905884947537135d3bc104dee572b7c38f"
+    },
+    "stock-direct/public-scalar-replay": {
+      "bytes": 4398160,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "917f141c2b37385a7dc9b2d99982cbec114430a039c5622c9ea699b500198a4b"
+    },
+    "stock-direct/replay": {
+      "bytes": 4412208,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "888504a76cf420ace36f929d4f5539f93433204d9634afaa435623dccfc98b15"
+    },
+    "x86_64/boundary-replay": {
+      "bytes": 4350576,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "a82939b1e0022afbce2789e28ce7a07a21c0217e00d6d19fb3a846fc8ff5254f"
+    },
+    "x86_64/current-original-reference": {
+      "bytes": 4449704,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "d0682639ed774d3f3b7e65fbeb18afe5482577d8570e418981cf83ebb4531f3e"
+    },
+    "x86_64/helper-replay": {
+      "bytes": 4358656,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "cf8a4d3561e4b67a7faa659146bc239769856b0be719bb5c1c27840fdc4c3829"
+    },
+    "x86_64/public-scalar-replay": {
+      "bytes": 4361680,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "ef028eb85a39a22e43f3156518b217373cd8934a1c33fe4f8544392dac49186c"
+    },
+    "x86_64/replay": {
+      "bytes": 4375728,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "f075ba5bd00656e47d6bced005f77a74ced2d88b49c06fcaa50a55c57b883a6a"
+    }
+  },
+  "experimental_generic_predecessor": {
+    "generic_observation_sha256": "b6f2470d1dab68e56943479b3839cc449a65e7972bfe4bacf83f10f3b0ae42f9",
+    "module_sha256": "3757e57effc6d3733b1c986de25e7f950411bfc3a57efe8100ee34258d4e7ff1"
+  },
+  "llvm_compilation": {
+    "aarch64": {
+      "allocation_provenance_proved": false,
+      "artifact_bytes": 14008,
+      "artifact_sha256": "797e28c98de0aeb3e182dee6db9e1b2e167709dd669930fb72b6e226809686ea",
+      "binary_inventory": {
+        "defined": [
+          "f0",
+          "or_space",
+          "rs_can",
+          "rs_flags",
+          "rs_literal_byte",
+          "rs_literal_len",
+          "rs_normal_byte",
+          "rs_terminal"
+        ],
+        "undefined": [
+          "abort"
+        ]
+      },
+      "compiler_sha256": "b15e7640bf3082f36ef14321711706b265df3058721e3c2caef3a4b83895d07d",
+      "compiler_version": "Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)",
+      "core_sha256": "bf15408af96f14b64e6c9e17e1d29f76bed8203d39586d92682f267d7012c4c8",
+      "cross_target_compilation": true,
+      "exports": [
+        "f0",
+        "or_space",
+        "rs_can",
+        "rs_flags",
+        "rs_literal_byte",
+        "rs_literal_len",
+        "rs_normal_byte",
+        "rs_terminal"
+      ],
+      "extent": 1048576,
+      "implementation_sha256": "2d00351e568a4a7470e58dbfb8e06f8facc314742f66ecf3c9996b1291eae954",
+      "input_sha256": "bf15408af96f14b64e6c9e17e1d29f76bed8203d39586d92682f267d7012c4c8",
+      "llvm_ir_sha256": "ea9b4ac57e3094a2c34ca896d722246aa9ddf984917a01917609aba9ed80a29f",
+      "native_execution_qualified": false,
+      "scalar_exports": [
+        "or_space",
+        "rs_can",
+        "rs_flags",
+        "rs_literal_byte",
+        "rs_literal_len",
+        "rs_normal_byte",
+        "rs_terminal"
+      ],
+      "schema": "hepta.hia.program.experimental-llvm-explicit-single-result-mixed-f0-object.v1",
+      "status": "experimental_mixed_object_compiled_not_executed",
+      "stock_byte_only_abi_changed": false,
+      "stock_scalar_abi_changed": false,
+      "target": "aarch64-unknown-linux-gnu"
+    },
+    "x86_64": {
+      "allocation_provenance_proved": false,
+      "artifact_bytes": 13528,
+      "artifact_sha256": "7627d7143196d03a1fd7272d646a9a75c7ffd2b8865c73a9adb8fa0d2d95ed65",
+      "binary_inventory": {
+        "defined": [
+          "f0",
+          "or_space",
+          "rs_can",
+          "rs_flags",
+          "rs_literal_byte",
+          "rs_literal_len",
+          "rs_normal_byte",
+          "rs_terminal"
+        ],
+        "undefined": [
+          "abort"
+        ]
+      },
+      "compiler_sha256": "b15e7640bf3082f36ef14321711706b265df3058721e3c2caef3a4b83895d07d",
+      "compiler_version": "Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)",
+      "core_sha256": "bf15408af96f14b64e6c9e17e1d29f76bed8203d39586d92682f267d7012c4c8",
+      "cross_target_compilation": false,
+      "exports": [
+        "f0",
+        "or_space",
+        "rs_can",
+        "rs_flags",
+        "rs_literal_byte",
+        "rs_literal_len",
+        "rs_normal_byte",
+        "rs_terminal"
+      ],
+      "extent": 1048576,
+      "implementation_sha256": "2d00351e568a4a7470e58dbfb8e06f8facc314742f66ecf3c9996b1291eae954",
+      "input_sha256": "bf15408af96f14b64e6c9e17e1d29f76bed8203d39586d92682f267d7012c4c8",
+      "llvm_ir_sha256": "ef18f63ffbe3034f1a9d7409f0b3449f947e55e8cff663c44511faf485976dd8",
+      "native_execution_qualified": false,
+      "scalar_exports": [
+        "or_space",
+        "rs_can",
+        "rs_flags",
+        "rs_literal_byte",
+        "rs_literal_len",
+        "rs_normal_byte",
+        "rs_terminal"
+      ],
+      "schema": "hepta.hia.program.experimental-llvm-explicit-single-result-mixed-f0-object.v1",
+      "status": "experimental_mixed_object_compiled_not_executed",
+      "stock_byte_only_abi_changed": false,
+      "stock_scalar_abi_changed": false,
+      "target": "x86_64-unknown-linux-gnu"
+    }
+  },
+  "mixed_scope": {
+    "composed_byte_identical_to_prior": true,
+    "old_byte_probe_refusals": {
+      "aarch64": "E_HIA_LLVM_BYTE_PROBE: probe cannot extend a scalar or nominal export contract",
+      "x86_64": "E_HIA_LLVM_BYTE_PROBE: probe cannot extend a scalar or nominal export contract"
+    },
+    "scalar_roster": [
+      "or_space",
+      "rs_can",
+      "rs_flags",
+      "rs_literal_byte",
+      "rs_literal_len",
+      "rs_normal_byte",
+      "rs_terminal"
+    ],
+    "scalar_signatures": {
+      "f0": {
+        "params": [
+          "readbuf",
+          "mutbuf",
+          "mutbuf"
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      "or_space": {
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "rs_can": {
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "rs_flags": {
+        "params": [
+          "u64",
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "rs_literal_byte": {
+        "params": [
+          "u64",
+          "u64"
+        ],
+        "returns": [
+          "u8"
+        ]
+      },
+      "rs_literal_len": {
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      "rs_normal_byte": {
+        "params": [
+          "u8"
+        ],
+        "returns": [
+          "u8"
+        ]
+      },
+      "rs_terminal": {
+        "params": [
+          "u64"
+        ],
+        "returns": [
+          "u64"
+        ]
+      }
+    },
+    "source_unchanged": true
+  },
+  "qualification_scope": {
+    "activation": null,
+    "authority": "HOLD",
+    "current_exact_hia_original_source_unmodified": true,
+    "current_original_public_rust_default_actual": true,
+    "experimental_mixed_profile_only": true,
+    "native_ordinary_selected_consumer_qualified": false,
+    "old_byte_only_refusal_unchanged": true,
+    "optimizer_qualified": false,
+    "physical_arm64_qualified": false,
+    "pinned_toolchain_replaced": false,
+    "production_activation": false,
+    "stock_pinned_arm_byte_hold": true,
+    "whole_chain_qualified": false
+  },
+  "schema": "TRNM-HIA-EXPERIMENTAL-MIXED-REQUEST-STATUS-FULL-CROSS-TARGET-OBSERVATION-v1",
+  "source_commit": "aad0d042dec3724c43328b0dd19a7022dfad42a1",
+  "source_tree": "157ac5e43f4763f316f6f05be2e30092df1ea180",
+  "status": "PASS_SEPARATE_EXPERIMENTAL_MIXED_REQUEST_STATUS_FULL_ORIGINAL_PUBLIC_CORPUS",
+  "stock_direct_compilation": {
+    "artifact_bytes": 50976,
+    "artifact_sha256": "a7d593d87b2f9ca0eccfc329fa8f2269bdaccb627f0a210697b03c28bf9610f2",
+    "binary_inventory": {
+      "defined": [
+        "f0",
+        "or_space",
+        "rs_can",
+        "rs_flags",
+        "rs_literal_byte",
+        "rs_literal_len",
+        "rs_normal_byte",
+        "rs_terminal"
+      ],
+      "undefined": [
+        "abort"
+      ]
+    },
+    "core_sha256": "bf15408af96f14b64e6c9e17e1d29f76bed8203d39586d92682f267d7012c4c8",
+    "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+    "foreign_buffer_exports": [
+      [
+        "f0",
+        1048576
+      ]
+    ],
+    "implementation_sha256": "ce622f4e903a9ec410c30d0dd49ff2c32dfc12226b6327c049afe4db60a41a80",
+    "input_sha256": "bf15408af96f14b64e6c9e17e1d29f76bed8203d39586d92682f267d7012c4c8",
+    "kind": "object",
+    "machine_text_bytes": 47095,
+    "machine_text_sha256": "83ec76656dde3c9089a89c6e7594c40461c70f34036003b05be7dec53a77ed68",
+    "object_sha256": "a7d593d87b2f9ca0eccfc329fa8f2269bdaccb627f0a210697b03c28bf9610f2",
+    "original_receipt": {
+      "bytes": 4963,
+      "sha256": "805ede821ec35bf4231b6fa77d5a47588a898d26e5f074d07567ec9d03cd3775"
+    },
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "schema": "hepta.hia.program.direct-native.v1",
+    "status": "native_emitted_not_executed",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "toolchain": {
+    "clang_sha256": "b15e7640bf3082f36ef14321711706b265df3058721e3c2caef3a4b83895d07d",
+    "hepta_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "hepta_tree": "378bc0dc613befc7006f1514bd2229357ae0d07c",
+    "qemu_aarch64_static_sha256": "e4f8d99e9ff69c3cefffab71cee358ce2af1ecba1282d04c3eeb44ef76f5a71e",
+    "unchanged_byte_only_probe_sha256": "6263250d9d0f021e31a56761fbd3a1cacecf34ae5f03ccd13a2d7b9a400f75c8",
+    "unchanged_stock_scalar_sha256": "334776f8bf9623ffbb172393cda8a59d6950e66c9794f7c9d41d7f9bbd57667b"
+  }
+}
