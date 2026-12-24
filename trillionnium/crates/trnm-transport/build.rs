@@ -14,6 +14,12 @@ mod build_socket_nonblocking;
 mod build_socket_peer_addr;
 #[cfg(feature = "hia-socket-timeout-native")]
 mod build_socket_timeout;
+#[cfg(all(
+    feature = "hia-tcp-frame-native",
+    target_os = "linux",
+    target_arch = "aarch64"
+))]
+mod build_tcp_frame_aarch64;
 fn main() {
     println!("cargo:rerun-if-env-changed={PROFILE}");
     println!("cargo:rustc-check-cfg=cfg(tcp_frame_hia)");
@@ -22,12 +28,16 @@ fn main() {
     assert!(profile.is_none(), "{PROFILE} requires hia-tcp-frame-native");
     #[cfg(feature = "hia-tcp-frame-native")]
     {
-        assert_eq!(
-            profile.as_deref(),
-            Some(std::ffi::OsStr::new("selfhost")),
-            "hia-tcp-frame-native requires {PROFILE}=selfhost without fallback"
-        );
-        selected::configure();
+        match profile.as_deref().and_then(|value| value.to_str()) {
+            Some("selfhost") => selected::configure(),
+            Some("aarch64-direct") => {
+                #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+                build_tcp_frame_aarch64::configure();
+                #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
+                panic!("aarch64-direct TCP frame profile requires native Linux AArch64");
+            }
+            _ => panic!("hia-tcp-frame-native requires {PROFILE}=selfhost or aarch64-direct"),
+        }
     }
     println!("cargo:rerun-if-env-changed={NONBLOCK_PROFILE}");
     println!("cargo:rustc-check-cfg=cfg(socket_nonblocking_hia)");

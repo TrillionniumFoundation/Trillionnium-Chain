@@ -1,4 +1,4 @@
-//! Selected Linux x86-64 borrowed TCP frame transport; no production activation.
+//! Explicitly selected native Linux borrowed TCP frame transport; no production activation.
 #![deny(unsafe_op_in_unsafe_fn)]
 use std::io;
 use std::net::TcpStream;

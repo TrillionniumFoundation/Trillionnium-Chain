@@ -10,7 +10,7 @@
 #[cfg(feature = "hia-tcp-frame-native")]
 pub mod tcp_frame;
 #[cfg(all(feature = "hia-tcp-frame-native", not(tcp_frame_hia)))]
-compile_error!("TCP frame HIA requires the source-qualified selfhost profile");
+compile_error!("TCP frame HIA requires its source-qualified selfhost or aarch64-direct profile");
 #[cfg(feature = "hia-socket-nonblocking-native")]
 pub mod socket_nonblocking;
 #[cfg(all(feature = "hia-socket-nonblocking-native", not(socket_nonblocking_hia)))]
