@@ -1,0 +1,1080 @@
+{
+  "actual_complete_node_test_crate_check": {
+    "receipt": {
+      "bytes": 4274,
+      "sha256": "045a3f1ba3f388e77e2a5ea84dc76daf274e694f18808320abffef2e35ec6140"
+    },
+    "result": {
+      "commands": [
+        {
+          "label": "all-five-selected-check-all-original-test-crates",
+          "log": {
+            "bytes": 2820,
+            "mode": 384,
+            "sha256": "160ce72b0bb6ea472642bc997596677c14efebc8faf9c27260a5d1d18129a479"
+          },
+          "returncode": 0
+        },
+        {
+          "label": "all-five-selected-strict-clippy-all-targets",
+          "log": {
+            "bytes": 1629,
+            "mode": 384,
+            "sha256": "fe23000e6a73f02a592c12249112c201fad02113bb8085983b00576cb94863f8"
+          },
+          "returncode": 0
+        },
+        {
+          "label": "default-check-all-original-test-crates",
+          "log": {
+            "bytes": 327,
+            "mode": 384,
+            "sha256": "d807bbdcb559af554c953bfcb8dca3c7f17d0425ccfc8d9000a7adb0affae0e0"
+          },
+          "returncode": 0
+        },
+        {
+          "label": "default-strict-clippy-all-targets",
+          "log": {
+            "bytes": 199,
+            "mode": 384,
+            "sha256": "5e79a03dd0408b6c596da7bd45dff38d92e944850933d1a5a8a1ac17b58b35da"
+          },
+          "returncode": 0
+        }
+      ],
+      "exact_generated_anchor_inventory_only": {
+        "actual_producer_manifest": {
+          "bytes": 9079,
+          "mode": 384,
+          "sha256": "20ad72e29bb9c7b1e3b9935205382f803defa26588ebc9b7bcbf9641f0adac1c"
+        },
+        "bytes": 22024,
+        "mode": 420,
+        "path": "trillionnium/crates/trnm-pon-node/src/research_work_schedule_native_composed/anchor.elf",
+        "selected_anchor_profile": false,
+        "sha256": "64eac3caecbd6bd6dfbb4b90d439f7f10b7f285d678d14748515fbaaa8624e38"
+      },
+      "exact_tracked_restores": [
+        {
+          "bytes": 25761,
+          "git_blob": "3acd1f39c4078aea1ea4c28b545dff5a349d5f12",
+          "git_mode": "100644",
+          "mode": 420,
+          "path": "evidence/cell-capacity-release-dc0357-20261109/model/index.json",
+          "sha256": "7fca2784bd10f7dd2643f3b6b113bb04a50bfe2588dc116bdc959e3297597031"
+        },
+        {
+          "bytes": 10219,
+          "git_blob": "eb49bb867ee310dd1a196dd192a873ac78b0f9ba",
+          "git_mode": "100644",
+          "mode": 420,
+          "path": "evidence/cell-capacity-release-dc0357-20261109/model/source-inputs.v2.json",
+          "sha256": "488b838dfdf05ab9768fff18ee81c0874b7bb471cbceeefdf15ab42c5dde6d48"
+        },
+        {
+          "bytes": 94521,
+          "git_blob": "880cba7c9ecd4fd471e54dd350e0d5fab50662ba",
+          "git_mode": "100644",
+          "mode": 420,
+          "path": "formal/pon-nakamoto-v1/vectors/evaluation-quorum-v2.json",
+          "sha256": "711a3cbde34f04394b7d995d0f0f1d077743ea1299407572fb3c789f1b3e587d"
+        },
+        {
+          "bytes": 58922,
+          "git_blob": "0903107d5ff92f32eaefe58f3aaf7c2de0ab044f",
+          "git_mode": "100644",
+          "mode": 420,
+          "path": "formal/pon-nakamoto-v1/vectors/model-evolution-v5.json",
+          "sha256": "c572fea49b7ea4c1beee64623c499fe2565ab462bfe431747aeaea0dc27db1e5"
+        },
+        {
+          "bytes": 4640,
+          "git_blob": "d19c689ce2923edb96c36ba5de3562a874f46e95",
+          "git_mode": "100644",
+          "mode": 420,
+          "path": "scripts/cell_sealed_bootstrap_v1.py",
+          "sha256": "0f1f10fdae8a60725ff489bac367b31454eda9223a71d358488bed3603ea7962"
+        },
+        {
+          "bytes": 45100,
+          "git_blob": "015d6cc4af9146cfd62967463614f27dc6945ee5",
+          "git_mode": "100644",
+          "mode": 420,
+          "path": "scripts/llm_cell_sealed_worker_v1.py",
+          "sha256": "e93bfc47f8055786f2088fc65f61c1f0d2482a0b8b4e5b8b9e30e8707fbb8c1b"
+        }
+      ],
+      "expanded_source_map_count": 10596,
+      "expanded_source_map_sha256": "15eef664ed39581bde5d06e7d3439f4686abda2b85ccb2f9bac69671aaf081ea",
+      "explicit_module_count": 405,
+      "full_ordinary_node_runtime": false,
+      "full_source_interval_unchanged": true,
+      "literal_concat_count": 2268,
+      "physical_snapshot_parent": "37a69c71be77a5c253ab2247f7b4fa1f84b97aab",
+      "physical_snapshot_sha256": "50f2b77f2c5c089ae181cd5af7b5fe4873066908760494f5bb5a9830159a96b1",
+      "pre_existing_source_map_count": 10589,
+      "pre_existing_source_map_sha256": "5862fe2751f5256cc26ae8c4d28f8dcc1e446b13bb0676a2e1b72473ddfbb73b",
+      "production_activation": false,
+      "schema": "trnm.node.selected-fixed-timeout.complete-test-crate-check.v1",
+      "selected_consensus_anchor_profile": false,
+      "source_patch": {
+        "bytes": 35727,
+        "mode": 384,
+        "sha256": "9e6fd9e88390385174411071c3c411f9c7cc8b89c0b68870495f0adc0c33bd30"
+      },
+      "status": "PASS_EXACT_COMPLETE_NODE_TEST_CRATE_CHECK_AND_CLIPPY"
+    }
+  },
+  "actual_exact_node_adapter_runtime": {
+    "receipt": {
+      "bytes": 8667,
+      "sha256": "27bdfe46a35cd2b937e0b082b22f909ffdc4f9d1f3a2c03439168b0d074f4a02"
+    },
+    "result": {
+      "harness": {
+        "bytes": 2901,
+        "sha256": "e528a3f80cbe2677a0b6164f224620442a9f933cb3247a85e3b3162e153b3805"
+      },
+      "production_activation": false,
+      "profiles": {
+        "all-five": {
+          "actual_timeout_success_requests": [
+            [
+              "SO_RCVTIMEO",
+              5,
+              0
+            ],
+            [
+              "SO_SNDTIMEO",
+              5,
+              0
+            ],
+            [
+              "SO_RCVTIMEO",
+              0,
+              0
+            ],
+            [
+              "SO_SNDTIMEO",
+              0,
+              0
+            ],
+            [
+              "SO_RCVTIMEO",
+              5,
+              0
+            ],
+            [
+              "SO_SNDTIMEO",
+              5,
+              0
+            ],
+            [
+              "SO_RCVTIMEO",
+              0,
+              0
+            ],
+            [
+              "SO_SNDTIMEO",
+              0,
+              0
+            ]
+          ],
+          "cargo_fingerprint": {
+            "bytes": 762,
+            "sha256": "6d84724bb3befa19b5892f0d9a3727add19d1cdb9b19fb22fc2f00a4c9bdf465"
+          },
+          "compile": {
+            "returncode": 0,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "elf": {
+            "bytes": 8070024,
+            "sha256": "5b931b84b585312cc68fb84b0f326a6d31647854876394981f0a7b4cf70b6f93"
+          },
+          "execution": {
+            "returncode": 0,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 196,
+              "sha256": "507b70ae83783eabbccae64eeb0cb349e8134931e70ab37f465ae72e2eba1078"
+            }
+          },
+          "features": [
+            "default",
+            "hia-tcp-frame-native",
+            "hia-socket-nonblocking-native",
+            "hia-socket-nodelay-native",
+            "hia-socket-peer-addr-native",
+            "hia-socket-timeout-native"
+          ],
+          "qualified_cargo_log": {
+            "bytes": 3204,
+            "sha256": "d480b11090f69c37b579007c6f259124cf174cbb3ab276abfb80b8fa7fe96f5a"
+          },
+          "rlib": {
+            "bytes": 3343886,
+            "sha256": "b27027a8282ba9f4e08b77ef0f6c4f494447f4501637434f8bff76f7e6a6ecf0"
+          },
+          "symbols": {
+            "returncode": 0,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 66760,
+              "sha256": "633cf63644dca9b46e55698a56f8fcf3cd473de41515430e56fa36eb0c3a4c79"
+            }
+          },
+          "trace": {
+            "bytes": 1196,
+            "sha256": "9e5b41286a5e1d3d85a270210a5369fe76bccf6f6a308f6fd28de3c4679ae141"
+          },
+          "trace_test": {
+            "returncode": 0,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 196,
+              "sha256": "507b70ae83783eabbccae64eeb0cb349e8134931e70ab37f465ae72e2eba1078"
+            }
+          },
+          "typed_zero_no_syscall": true
+        },
+        "default": {
+          "actual_timeout_success_requests": [
+            [
+              "SO_RCVTIMEO",
+              5,
+              0
+            ],
+            [
+              "SO_SNDTIMEO",
+              5,
+              0
+            ],
+            [
+              "SO_RCVTIMEO",
+              0,
+              0
+            ],
+            [
+              "SO_SNDTIMEO",
+              0,
+              0
+            ],
+            [
+              "SO_RCVTIMEO",
+              5,
+              0
+            ],
+            [
+              "SO_SNDTIMEO",
+              5,
+              0
+            ],
+            [
+              "SO_RCVTIMEO",
+              0,
+              0
+            ],
+            [
+              "SO_SNDTIMEO",
+              0,
+              0
+            ]
+          ],
+          "compile": {
+            "returncode": 0,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "elf": {
+            "bytes": 6970768,
+            "sha256": "68aa248e1f9fb510f455f1d1eb93c0450a574dff4255dfc9ca40972c377156d1"
+          },
+          "execution": {
+            "returncode": 0,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 196,
+              "sha256": "507b70ae83783eabbccae64eeb0cb349e8134931e70ab37f465ae72e2eba1078"
+            }
+          },
+          "symbols": {
+            "returncode": 0,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 55110,
+              "sha256": "ac0d538a1a08d3bf4e1333bd8c73d815d8e1a455ba513341b3f12c43034868bb"
+            }
+          },
+          "trace": {
+            "bytes": 1196,
+            "sha256": "b792775c75a2c9c31fb15c0c691fed70e786e422e5906fa8f56d05d372c00cab"
+          },
+          "trace_test": {
+            "returncode": 0,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 196,
+              "sha256": "507b70ae83783eabbccae64eeb0cb349e8134931e70ab37f465ae72e2eba1078"
+            }
+          },
+          "typed_zero_no_syscall": true
+        },
+        "timeout": {
+          "actual_timeout_success_requests": [
+            [
+              "SO_RCVTIMEO",
+              5,
+              0
+            ],
+            [
+              "SO_SNDTIMEO",
+              5,
+              0
+            ],
+            [
+              "SO_RCVTIMEO",
+              0,
+              0
+            ],
+            [
+              "SO_SNDTIMEO",
+              0,
+              0
+            ],
+            [
+              "SO_RCVTIMEO",
+              5,
+              0
+            ],
+            [
+              "SO_SNDTIMEO",
+              5,
+              0
+            ],
+            [
+              "SO_RCVTIMEO",
+              0,
+              0
+            ],
+            [
+              "SO_SNDTIMEO",
+              0,
+              0
+            ]
+          ],
+          "cargo_fingerprint": {
+            "bytes": 639,
+            "sha256": "05d191d2bae222ad5bff8255c3cafbb97a5b01528d9067318418a2872c42dfd8"
+          },
+          "compile": {
+            "returncode": 0,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "elf": {
+            "bytes": 7997784,
+            "sha256": "9164b5d11e272b4bb232e47396eb10c35f281a296cc91d7a6c4340057f6d21f3"
+          },
+          "execution": {
+            "returncode": 0,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 196,
+              "sha256": "507b70ae83783eabbccae64eeb0cb349e8134931e70ab37f465ae72e2eba1078"
+            }
+          },
+          "features": [
+            "default",
+            "hia-socket-timeout-native"
+          ],
+          "qualified_cargo_log": {
+            "bytes": 2024,
+            "sha256": "af391d1cfab54455926abc90baa1e07817e14703f10294c0a47923eb403fd29a"
+          },
+          "rlib": {
+            "bytes": 2826360,
+            "sha256": "210880df4c6e783b8145e68e924a1da426b8e12c8098639fefba3387f00a78bc"
+          },
+          "symbols": {
+            "returncode": 0,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 66456,
+              "sha256": "b6da5ee06587a1e6297bc90e2f23814370a9a45ce11498e991d1a37380e0e124"
+            }
+          },
+          "trace": {
+            "bytes": 1196,
+            "sha256": "2d5d3df0c02b9a092088c33554c4a36f2cb4e8154f4fe03bf57f7f606b257193"
+          },
+          "trace_test": {
+            "returncode": 0,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 196,
+              "sha256": "507b70ae83783eabbccae64eeb0cb349e8134931e70ab37f465ae72e2eba1078"
+            }
+          },
+          "typed_zero_no_syscall": true
+        }
+      },
+      "schema": "trnm.node.exact-borrowed-fixed-timeout-adapters.runtime.v1",
+      "scope": "exact two ordinary fixed timeout helpers and exact Node fixture, real localhost IPv4+IPv6 with actual Cargo selected M04 rlib; not full ordinary Node runtime",
+      "source": {
+        "bytes": 243186,
+        "sha256": "25fc500bc8f7f4b14af2582b30c404a71ed7949e8b8ed4e74192ea12c89b2053"
+      },
+      "status": "PASS_EXACT_NODE_ADAPTER_RUNTIME",
+      "whole_node_qualified": false
+    }
+  },
+  "actual_m04_qualification": {
+    "receipt": {
+      "bytes": 4394,
+      "sha256": "a7aaefa1db0a278bc150638e8ad37b18f0634d1d837f795e5eccf40783df8d7d"
+    },
+    "result": {
+      "base_parent": "37a69c71be77a5c253ab2247f7b4fa1f84b97aab",
+      "commands": [
+        {
+          "expected": 0,
+          "label": "timeout-strict-clippy",
+          "log": {
+            "bytes": 2080,
+            "sha256": "d7ac944c034e7411925a3ccef332222580581fc0c0eb18b49326c68789776047"
+          },
+          "returncode": 0
+        },
+        {
+          "expected": 0,
+          "label": "all-five-strict-clippy",
+          "log": {
+            "bytes": 200,
+            "sha256": "61f01185ad6b057fa78cb5358c0f1a6be95c667b07b71917fac871803e73a8a2"
+          },
+          "returncode": 0
+        },
+        {
+          "expected": 0,
+          "label": "triple-strict-clippy",
+          "log": {
+            "bytes": 200,
+            "sha256": "37c5ba3eebdc4e7dd72029096299cde20bd663d31d6930883b22ac5309948653"
+          },
+          "returncode": 0
+        },
+        {
+          "expected": 0,
+          "label": "quad-strict-clippy",
+          "log": {
+            "bytes": 200,
+            "sha256": "67348175d182b648e64551d80fcee1a992a06529291d9812a0a381c112612987"
+          },
+          "returncode": 0
+        },
+        {
+          "expected": 0,
+          "label": "default-strict-clippy",
+          "log": {
+            "bytes": 200,
+            "sha256": "0ab3284c0d8330931baf6805054426517bb5a60fd87aacee32d916f5bff59dbd"
+          },
+          "returncode": 0
+        },
+        {
+          "actual_test_count": 13,
+          "expected": 0,
+          "label": "default-tests",
+          "log": {
+            "bytes": 3049,
+            "sha256": "b909129838c9b3dd633312301497c36fe24c12d83ba4f9e1d560789e359ed763"
+          },
+          "returncode": 0
+        },
+        {
+          "actual_test_count": 13,
+          "expected": 0,
+          "label": "tcp-tests",
+          "log": {
+            "bytes": 1797,
+            "sha256": "a8a27d580cfaee15d00a06e1e1cf2a29633469b38022c3bd5e7c43986dafef3a"
+          },
+          "returncode": 0
+        },
+        {
+          "actual_test_count": 16,
+          "expected": 0,
+          "label": "nonblock-tests",
+          "log": {
+            "bytes": 1955,
+            "sha256": "d2428d3f0ce0335ee4a50c4fd25605bf791965df7561cf0b48f01565ec1248fb"
+          },
+          "returncode": 0
+        },
+        {
+          "actual_test_count": 16,
+          "expected": 0,
+          "label": "nodelay-tests",
+          "log": {
+            "bytes": 1943,
+            "sha256": "6866bb6b978c8e15726af54bc6e9b5546e8b776560d9e7d5c38bb65ef583740a"
+          },
+          "returncode": 0
+        },
+        {
+          "actual_test_count": 19,
+          "expected": 0,
+          "label": "peer-tests",
+          "log": {
+            "bytes": 2202,
+            "sha256": "18d2995d45a1fe2f7adb7679dff6a0cb9e1a98ea81ed6619959c1909bf1b3107"
+          },
+          "returncode": 0
+        },
+        {
+          "actual_test_count": 19,
+          "expected": 0,
+          "label": "triple-tests",
+          "log": {
+            "bytes": 2258,
+            "sha256": "b9d0a4e29544de6d8c832468a6bfd49952fd7d9d3e9ba341daf818176efcff9f"
+          },
+          "returncode": 0
+        },
+        {
+          "actual_test_count": 25,
+          "expected": 0,
+          "label": "quad-tests",
+          "log": {
+            "bytes": 2820,
+            "sha256": "e1cdacf3ef93bd8799fe3975adc6e9d625f53d5096bd0ba8f803a80b1c01f1b3"
+          },
+          "returncode": 0
+        },
+        {
+          "actual_test_count": 17,
+          "expected": 0,
+          "label": "timeout-tests",
+          "log": {
+            "bytes": 2024,
+            "sha256": "af391d1cfab54455926abc90baa1e07817e14703f10294c0a47923eb403fd29a"
+          },
+          "returncode": 0
+        },
+        {
+          "actual_test_count": 29,
+          "expected": 0,
+          "label": "all-five-tests",
+          "log": {
+            "bytes": 3204,
+            "sha256": "d480b11090f69c37b579007c6f259124cf174cbb3ab276abfb80b8fa7fe96f5a"
+          },
+          "returncode": 0
+        },
+        {
+          "expected": 101,
+          "label": "feature-without-profile-refusal",
+          "log": {
+            "bytes": 1520,
+            "sha256": "55d376b1790507c5c1dc7bda9008d64db7a73a714719dcd25ec3dbd23dafbf2d"
+          },
+          "returncode": 101
+        },
+        {
+          "expected": 101,
+          "label": "profile-without-feature-refusal",
+          "log": {
+            "bytes": 1261,
+            "sha256": "a060a67c53f9cf973eb5297d8776669cc34a70fe94b6da5c46a670bc7fb38d53"
+          },
+          "returncode": 101
+        },
+        {
+          "expected": 101,
+          "label": "wrong-profile-refusal",
+          "log": {
+            "bytes": 1372,
+            "sha256": "10e507efdca960f6fcf1bcd8fd2cac53a34f68b83396c34419e2c9d93d86bcdc"
+          },
+          "returncode": 101
+        }
+      ],
+      "production_activation": false,
+      "schema": "trnm.socket-timeout.selected-ordinary-consumer.qualification.v1",
+      "status": "PASS_M04_SELECTED_TIMEOUT_TESTS_AND_STRICT",
+      "whole_ordinary_node_runtime": false
+    }
+  },
+  "actual_selected_build_script_controls": {
+    "receipt": {
+      "bytes": 1573,
+      "sha256": "f641f7d47ad445735841e8256fc97156c0405d867aab9f11159e8a9483ea7fc3"
+    },
+    "result": {
+      "actual_build_output": {
+        "bytes": 4185,
+        "sha256": "d3017b33f004b5c6b39da1d8bdddb668196cef7081f6e010858b9f0e2b9cf885"
+      },
+      "actual_build_script": {
+        "bytes": 4517328,
+        "sha256": "b86f1538be6a8afe1a0ffcbe750625b414d0598e330be05043aad240f2c4f256"
+      },
+      "cargo_check": {
+        "exit": 0,
+        "stderr": {
+          "bytes": 200,
+          "sha256": "77d224f6459ad68d61ffdad540e1cf18c5254751ae00a0c8f663b6a950c14e0a"
+        },
+        "stdout": {
+          "bytes": 11832,
+          "sha256": "6dd5af282c8ba948cacceb1a3c71dc65706e6474d4328c67413e6eb91c455cf8"
+        }
+      },
+      "controls": [
+        {
+          "label": "exact-source",
+          "log": {
+            "bytes": 4813,
+            "sha256": "f921df08efde0caeb4e32f65c81fe20a4ff43d7efb7c0896e0b74bde34baf43d"
+          },
+          "returncode": 0
+        },
+        {
+          "label": "unsupported-aarch64-target",
+          "log": {
+            "bytes": 786,
+            "sha256": "dc50b264ac2f3c32ec6a500adb5abea9bdfe6ade6073f61a574b7200a45dec99"
+          },
+          "returncode": 101
+        },
+        {
+          "label": "tampered-step",
+          "log": {
+            "bytes": 3706,
+            "sha256": "c60ac47240de13c8101054ef153fe8de70796b53acc7d3bb3b5232a8914f2bb1"
+          },
+          "returncode": 101
+        },
+        {
+          "label": "tampered-archive",
+          "log": {
+            "bytes": 1256,
+            "sha256": "3ff0da04dc4e0f94b5ab8705ae22183c1d33a1a308e18028702c7be953a83eef"
+          },
+          "returncode": 101
+        }
+      ],
+      "schema": "trnm.socket-timeout.actual-selected-native-build-script-controls.v1",
+      "source_interval_unchanged": true,
+      "status": "PASS_EXACT_NATIVE_BUILD_SCRIPT_CONTROLS"
+    }
+  },
+  "exact_all_features_ci_scope": {
+    "exact_historical_fixture_identity_roster": {
+      "bytes": 2223,
+      "sha256": "481485fa1f1a66b9c9d9e1cd09c4bc31982cb4cc3f2ce8926ce8db9db5900f9d"
+    },
+    "focused_actual_results": [
+      {
+        "bytes": 103,
+        "exit": 0,
+        "sha256": "16d79433166307af8d4c02c0168eb9dfdd4d4bf381912414b8385d5aaf684f92",
+        "test": "native-helper"
+      },
+      {
+        "bytes": 105,
+        "exit": 0,
+        "sha256": "9c19df9f1bd2c0f286d09454679f4a25c53748d2921f77116dc4d9c0c22fe1c4",
+        "test": "workspace-feature-roster"
+      }
+    ],
+    "full_historical_actual_replay": {
+      "exact_historical_restore_count": 6,
+      "exit": 0,
+      "fixture_identity_sha256": "481485fa1f1a66b9c9d9e1cd09c4bc31982cb4cc3f2ce8926ce8db9db5900f9d",
+      "log_bytes": 119,
+      "log_sha256": "e7ebb24cedb01bf56cecccf69b10d2c5333466e52d990e9682e380aa471c7f33"
+    },
+    "prior_actual_failure_receipt": {
+      "bytes": 353,
+      "sha256": "a9dbc0031287c40130f03eaebe7080fc370c9ed0d5ad1b31ae5aa8432b2649d4"
+    },
+    "prior_actual_failure_scope": "existing new Worker byte-extent feature roster and missing historical fixture bytes; final exact feature/workflow maps and full historical replay actually pass",
+    "source": {
+      "patch": {
+        "bytes": 53823,
+        "sha256": "cbd8e13bd9dfd9af4758ccb35f130bcb571d1f0aa8f525f634c96fd3b7f31c09"
+      },
+      "prior_actual_failure_receipt": {
+        "bytes": 353,
+        "sha256": "a9dbc0031287c40130f03eaebe7080fc370c9ed0d5ad1b31ae5aa8432b2649d4"
+      },
+      "source_apply_readback": true,
+      "source_map": {
+        ".github/workflows/pon-baseline-diagnostic-readback.yml": {
+          "after": {
+            "bytes": 30269,
+            "sha256": "3e80f2179ae6d67020e7053d3221517ce22f90733d94c2919fa1fabd8a0f2cab"
+          },
+          "before": {
+            "bytes": 29949,
+            "sha256": "c85126c5ebdaa7e42a2e55baeabd46c2fa97bf58823a739b8fd98979682ece66"
+          }
+        },
+        ".github/workflows/pon-branch-encoding-acceptance.yml": {
+          "after": {
+            "bytes": 19524,
+            "sha256": "fde8a3d18401422dbe9ceca969bc1dfa0a7aea94e45fc95a53db43b222ff873b"
+          },
+          "before": {
+            "bytes": 19204,
+            "sha256": "687f8893a17ab2ec237804dedb71aa0d60633da1d1ebf7b61d274f1663d14bbb"
+          }
+        },
+        ".github/workflows/pon-legacy-reorg-cost-20261104.yml": {
+          "after": {
+            "bytes": 41840,
+            "sha256": "905cc3546c6eeb7dffc03064df874140db6c297d1fabe1cc81e5236d3d916c5d"
+          },
+          "before": {
+            "bytes": 40685,
+            "sha256": "a5a390d938ea8be771c5b2b49a1187883bc6bae2f52efd84c04a31fb84b42d72"
+          }
+        },
+        ".github/workflows/pon-original-workspace-large-state-cpu.yml": {
+          "after": {
+            "bytes": 35292,
+            "sha256": "4b9d4effcaeed349a1b7e8bae2a36a578310fdc70126344e262e5d13301f9180"
+          },
+          "before": {
+            "bytes": 34783,
+            "sha256": "d731d9d184d5f3d62d3360f2e3eed50ad512128b0cf9dabed8502209309ec21a"
+          }
+        },
+        ".github/workflows/pon-throughput-evidence.yml": {
+          "after": {
+            "bytes": 14649,
+            "sha256": "574d746e47788877b04a0b6f8c9c2c5cf0eaf6de7469a566a9a7d4074325de4f"
+          },
+          "before": {
+            "bytes": 14329,
+            "sha256": "42eb5fcb11dd3f1ce68fe99fc3c0666cf2eba632525086eb77b500a0704da203"
+          }
+        },
+        ".github/workflows/pon-w1-work-security.yml": {
+          "after": {
+            "bytes": 44207,
+            "sha256": "b2ee2783dd20f72e0336570cdd4df10229e2193aa7069d0e7b78ef1f38d5b130"
+          },
+          "before": {
+            "bytes": 43887,
+            "sha256": "f306cd95a3e0bdd80de0741243248ed14bdcc032fe7f427124d12a9ea8fa8564"
+          }
+        },
+        "scripts/ci/native_all_features_profiles.sh": {
+          "after": {
+            "bytes": 4814,
+            "sha256": "399d751f75fe93bf16fe1806272343b3c38bf0c904983135a59e559a6ce7c43f"
+          },
+          "before": {
+            "bytes": 4442,
+            "sha256": "747544488639a88007b20ac6223ea2752c3f1fca592f3bbd8111136c04d497e8"
+          }
+        },
+        "scripts/ci/test_authenticated_suite_count.py": {
+          "after": {
+            "bytes": 32916,
+            "sha256": "4d3539a9fe60a2b573c3e08afcea07a62801d89700e841e360dcee2961bf06ae"
+          },
+          "before": {
+            "bytes": 32887,
+            "sha256": "47d0e953b5a13b09ce5200e88e7a15601f900e0d6dad5c6cf06b60870847bfb8"
+          }
+        },
+        "scripts/ci/test_native_all_features_profiles.py": {
+          "after": {
+            "bytes": 17155,
+            "sha256": "037b58d3dc37ddabf510313b2e6a4c96397fe89e5ab1edf2949b08ae19d6429f"
+          },
+          "before": {
+            "bytes": 15733,
+            "sha256": "47b920ffb8b6c140dfc517087e92f85b07e046c033d7bc814b133e5e49acac57"
+          }
+        }
+      }
+    }
+  },
+  "production_activation": false,
+  "schema": "trnm.hia.socket-fixed-timeout.ordinary-ingress-selected-qualification.v1",
+  "scope_limits": [
+    "ten fixed-five-second ordinary call sites only, two exact adapters and one Node fixture actually executed; not full ordinary Node runtime",
+    "default original Rust setters unaffected; selected HIA owns Duration/None and zero no-call decision; typed original static error materialization retained no-syscall branch only, no valid duration or native kernel fallback",
+    "old four M04 machine archives unchanged; all five manifests reemitted; final combined graph must reemit affected owners and validate actual full Node",
+    "Linux x86-64 explicit feature/selfhost only; ordinary ARM unsupported, standalone ARM separate",
+    "M15 native and consensus selected anchor not enabled; actual generated anchor ELF copied only for compile inventory, no selected qualification",
+    "public servers, TLS, authentication, admission budgets, consensus, descriptor ownership and production flags unchanged"
+  ],
+  "source_and_actual_publications": {
+    "archive_publications": {
+      "socket_nodelay_v1": {
+        "archive": [
+          7582,
+          "21e2454b87dbd2d3061d3ec8491ac7a0f089b6087d6ad8f07ec34558101cae66"
+        ],
+        "hex": {
+          "bytes": 15164,
+          "mode": 384,
+          "sha256": "d36b2e4a442420510139b3da8573917bbcaccd95bbb285b6308a12d53e70f573"
+        },
+        "manifest": {
+          "bytes": 3239,
+          "mode": 384,
+          "sha256": "7c96ab62802f1dbb5135e6183628a068bc2314b26ab9cff604011b025ba17a7b"
+        },
+        "receipt": {
+          "bytes": 53063,
+          "mode": 384,
+          "sha256": "35388c946bc4e509ed68837d85e7b4d471b082070eee0197eb8a059d9326a291"
+        }
+      },
+      "socket_nonblocking_v1": {
+        "archive": [
+          7018,
+          "47a3f1e326faea3ba7b029baf8eae4010afaa444ecc9538ca7ef3f6e9f505150"
+        ],
+        "hex": {
+          "bytes": 14036,
+          "mode": 384,
+          "sha256": "ba05e9460fb47333847acbfbdd32394e2095ca44383130631a966530218ff3e7"
+        },
+        "manifest": {
+          "bytes": 2777,
+          "mode": 384,
+          "sha256": "002c1aa7dc7f24cd2a009c26ed73712c7e8ed794507659e17056a818eaf4398c"
+        },
+        "receipt": {
+          "bytes": 48554,
+          "mode": 384,
+          "sha256": "c925336022a628d7c95999c5276f8835e6fb70177dc581eb1f5b1caf922734c5"
+        }
+      },
+      "socket_peer_addr_v1": {
+        "archive": [
+          10800,
+          "efe5dd29debb87f19237fb17de45b67304213ac5471a2d9d6990e8a70cce0a59"
+        ],
+        "hex": {
+          "bytes": 21600,
+          "mode": 384,
+          "sha256": "a12988f7b0daf2325c1e4bf0cd42a34e99e273462e06e82ec0ccc26a57ee9191"
+        },
+        "manifest": {
+          "bytes": 4065,
+          "mode": 384,
+          "sha256": "dbba773dbcd9a20295096d2cc660d934f283d15e24b02f0e2f630dc3c0bf0f88"
+        },
+        "receipt": {
+          "bytes": 76393,
+          "mode": 384,
+          "sha256": "2ada93f900fc5a44278e766b647358e0448613ee1657a0ea4f99a3c635a8782a"
+        }
+      },
+      "socket_timeout_v1": {
+        "archive": [
+          12406,
+          "ab3739b8d2128d32bc7fe08d071c03c9f8be3b50fb7b5ce710649bcef219514a"
+        ],
+        "hex": {
+          "bytes": 24812,
+          "mode": 384,
+          "sha256": "074795d0c8c8bdfe166e67635cff840225c3e9775c30ca1d8783c9175d52a419"
+        },
+        "manifest": {
+          "bytes": 3277,
+          "mode": 384,
+          "sha256": "7d690bacda05667dbac8ade8e1f1c6f83492869f2eb440085e8dbe695f1c0a5f"
+        },
+        "receipt": {
+          "bytes": 84153,
+          "mode": 384,
+          "sha256": "7c29aa8a37fd9dbeccbb43fbede8dd41872199b620738843b957199bf86a6752"
+        }
+      },
+      "tcp_frame_io_v1": {
+        "archive": [
+          17182,
+          "b16f1edf019c8d53f203ceb0ba26bc57c62a64db973241ac5fe856eed641f676"
+        ],
+        "hex": {
+          "bytes": 34364,
+          "mode": 384,
+          "sha256": "94e6bf01c8ae2cbfad86d258ee4d5e50003406564e0b7321dfd7af34852d1d47"
+        },
+        "manifest": {
+          "bytes": 3271,
+          "mode": 384,
+          "sha256": "4ca25ec8d30a09ea60042a15aa1513bece44fab78c6a3730dc58250817bffa02"
+        },
+        "receipt": {
+          "bytes": 120485,
+          "mode": 384,
+          "sha256": "dc84d92876c8a706e8ff3588ce9dd196c73f5dff73d304d7a1bc0d8a7d3272f4"
+        }
+      }
+    },
+    "ordinary_ingress_exact_hunks": [
+      "@@ -1916,6 +1916,28 @@",
+      "@@ -2026,8 +2048,8 @@",
+      "@@ -2418,8 +2440,8 @@",
+      "@@ -2467,8 +2489,8 @@",
+      "@@ -2542,8 +2564,8 @@",
+      "@@ -2705,8 +2727,8 @@",
+      "@@ -3286,6 +3308,43 @@"
+    ],
+    "other_prior_source_unchanged": true,
+    "parent": "37a69c71be77a5c253ab2247f7b4fa1f84b97aab",
+    "parent_tree": "0e3e58b771fbbe1d1f6df3d93277f738403b104e",
+    "physical_source_map_sha256": "50f2b77f2c5c089ae181cd5af7b5fe4873066908760494f5bb5a9830159a96b1",
+    "production_activation": false,
+    "source_added": {
+      "hia/platform/socket_timeout_v1/CONSUMER.md": {
+        "bytes": 1578,
+        "mode": 384,
+        "sha256": "d339fcef3efdbe621b94b0d14bbf73c7dabfc61d298d83813a786f65ca5353e3"
+      },
+      "hia/platform/socket_timeout_v1/consumer_publish.py": {
+        "bytes": 5128,
+        "mode": 384,
+        "sha256": "635f0645389fc0d9ed69e6c11d2ad97a81511ba4ec98b2e3004256622bdf12de"
+      },
+      "trillionnium/crates/trnm-transport/build_socket_timeout.rs": {
+        "bytes": 4287,
+        "mode": 384,
+        "sha256": "04c60d647ed7e8d7906d176c154b522f2401534a5d8826afccd56e6b4675679b"
+      },
+      "trillionnium/crates/trnm-transport/src/socket_timeout.rs": {
+        "bytes": 12935,
+        "mode": 384,
+        "sha256": "fd26bb1b7789978393aaa8ec8c04177094e583dac94271566d89f4be41ff055b"
+      }
+    },
+    "source_apply_readback": true,
+    "source_modified": {
+      "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+        "after": {
+          "bytes": 4715,
+          "mode": 384,
+          "sha256": "2a29523e0c708e07864a3507692a4bd3a5028e0b1445e35ebb6f33b060b8d1cd"
+        },
+        "before": {
+          "bytes": 4559,
+          "mode": 384,
+          "sha256": "c0f446bd35fa85fa271afa165dff67294f802ce9e0cc34690622c3798797d3a6"
+        }
+      },
+      "trillionnium/crates/trnm-pon-node/src/ingress.rs": {
+        "after": {
+          "bytes": 243186,
+          "mode": 384,
+          "sha256": "25fc500bc8f7f4b14af2582b30c404a71ed7949e8b8ed4e74192ea12c89b2053"
+        },
+        "before": {
+          "bytes": 240179,
+          "mode": 384,
+          "sha256": "dabf150b40db4f0a3651be2da62e4070f3358526d8cd54c66a018d9fe5a5b9e2"
+        }
+      },
+      "trillionnium/crates/trnm-transport/Cargo.toml": {
+        "after": {
+          "bytes": 696,
+          "mode": 384,
+          "sha256": "405c72add7e079e07ee09f563d6176bf76bde6407e609459858534d043d24b00"
+        },
+        "before": {
+          "bytes": 655,
+          "mode": 384,
+          "sha256": "15a1f60cab99445fffc066fdf6d766951db8813b9f7ef5d4fabff5a2f4740729"
+        }
+      },
+      "trillionnium/crates/trnm-transport/build.rs": {
+        "after": {
+          "bytes": 8686,
+          "mode": 384,
+          "sha256": "c01190eee60101d4d24c291bc77b5fc34a9646d9ffeeb9ffedc0e2a29b476452"
+        },
+        "before": {
+          "bytes": 7902,
+          "mode": 384,
+          "sha256": "e8f9026378f7369eed72df785aac0246519c4cefb1534eece9268119fc29608f"
+        }
+      },
+      "trillionnium/crates/trnm-transport/src/lib.rs": {
+        "after": {
+          "bytes": 21721,
+          "mode": 384,
+          "sha256": "6dfde8f632e6920865a80fb238df1307f4832af3e1b59dfff486f55e50efb8f5"
+        },
+        "before": {
+          "bytes": 21484,
+          "mode": 384,
+          "sha256": "c197be752ca3e840afdd35caf98af9ce8b0d611d7ae0b008d7a8ab545622cf05"
+        }
+      }
+    },
+    "source_patch": {
+      "bytes": 35727,
+      "mode": 384,
+      "sha256": "9e6fd9e88390385174411071c3c411f9c7cc8b89c0b68870495f0adc0c33bd30"
+    }
+  },
+  "whole_chain_native": false,
+  "whole_node_qualified": false
+}

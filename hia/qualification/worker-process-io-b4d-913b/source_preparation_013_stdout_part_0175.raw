@@ -1,0 +1,56 @@
+{
+  "actual_compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "actual_native_receipt": {
+    "bytes": 1298,
+    "sha256": "e2cecede6a5d1d574579a401bcb6e0d0399a781959497e88d898b47e1fc646c2"
+  },
+  "actual_observation": {
+    "actual_results": [
+      {
+        "child_cpu_including_worker_marshalling_ns": 27365449000,
+        "elapsed_wall_ns": 27613015687,
+        "output_suffix_unchanged": true,
+        "root_equal": true,
+        "scratch_suffix_unchanged": true,
+        "status": "returned",
+        "value": 0
+      },
+      {
+        "child_cpu_including_worker_marshalling_ns": 26343060000,
+        "elapsed_wall_ns": 26549117847,
+        "output_suffix_unchanged": true,
+        "root_equal": true,
+        "scratch_suffix_unchanged": true,
+        "status": "returned",
+        "value": 0
+      }
+    ],
+    "actual_rust_reference_elf": {
+      "bytes": 60391832,
+      "sha256": "e5ccef77674bc4f8f73acba5765832f001eaa2f24c7e8256ba2f0ad5ef17a330"
+    },
+    "actual_rust_root": "ccf9fb7989651500404b64dcb886daecbdc646855401fca914ba61ece73cf8f1",
+    "byte_relation_only": true,
+    "fixture_key_count": 2100,
+    "input": {
+      "bytes": 8641508,
+      "sha256": "d31f9e2ac99900cd59549c34eaf44b0f07f0bf0f5628781e3db9c331437e529d"
+    },
+    "native_artifact": {
+      "bytes": 213864,
+      "sha256": "71d9820fae1a514a32c594741614aa895fff9158d3338491963b3175e50bbedb"
+    },
+    "native_artifact_sha_matches": true,
+    "node_grammar_not_migrated": true,
+    "source": {
+      "bytes": 221073,
+      "sha256": "a5b236c0411fa5808b748beef6393508de7b1a40170b14cbeb7612b34ff75466"
+    }
+  },
+  "actual_source_path": "hia/src/protocol/state_root.hepta",
+  "performance_conclusion": "Actual full standalone HIA route took 26.34\u201327.37s child CPU including worker/marshalling for this fixture; it is unsuitable as an unchanged replacement under the current ordinary Node CPU budget. This is negative performance evidence, not direct inference of a warmed incremental native cache. Current Rust original full root1.043\u20131.091s and existing warmed pure arithmetic11.0\u201313.1ms from separate exact actual rlib benchmark. Need independently qualified bounded HIA incremental/cache leaf, not deadline or guard relaxation.",
+  "production_activation": false,
+  "schema": "trnm.node.v3.existing-native-full-byte-root-large-fixture-observation.v1",
+  "scope": "Existing standalone Selfhost f0 SRV1 canonical byte relation on 2100 synthetic 4080-byte ASCII strings. Actual original Rust M06 reference ELF, exact output equality, read-only input, output/scratch suffix guards; worker-inclusive CPU not isolated kernel timing. Existing max input extent17MiB, worker deadline60s unchanged. No M06 JSON grammar, cache invalidation, state/storage authority or production migration.",
+  "source_parent": "0d688de9eac96a1a43cc4fa487612199d4ce5d45"
+}

@@ -1,0 +1,83 @@
+{
+  "actual_build_receipts": {
+    "bytes": 2758,
+    "sha256": "e97ec9f27f0a12ba8a0dcd9daf0fe903c8d7e549da829700dbb86a8a94645724"
+  },
+  "actual_build_source_map": {
+    "bytes": 95241,
+    "sha256": "772f11af29fb26cdc47d15e4800ed45a054f45218ebb033136bfd1a560640df2"
+  },
+  "actual_cli_counts": {
+    "provenance_export": 48,
+    "provenance_query": 72,
+    "query_refusal": 130,
+    "query_success": 306
+  },
+  "actual_cli_invocations": 556,
+  "actual_cli_raw_report": {
+    "bytes": 3825439,
+    "sha256": "7d75e73a1640ca8a4e13b6d96de67cb878dee779e2b2fad254ac3c73263ee2fb"
+  },
+  "actual_parent": "0d688de9eac96a1a43cc4fa487612199d4ce5d45",
+  "actual_raw_output_readback_verified": true,
+  "actual_worker_publication_count": 20,
+  "actual_worker_six_archive_bytes_preserved": true,
+  "actual_worker_static_receipt": {
+    "bytes": 34897,
+    "sha256": "f7d52a5698da7cac8df76aa39dec86bcf32fbdf1e3455f07e2b35efe5ff5c2f6"
+  },
+  "final_global_raw_readback": {
+    "bytes": 991,
+    "sha256": "507ccb30655863ac59ab5a6600346d7ca90bf6b00318d0780be829fbe911a089"
+  },
+  "historical_helpers_unchanged": true,
+  "historical_qualification_or_binding_invoked": false,
+  "ordinary_cli_binary": {
+    "default": {
+      "complete_import_free_text_count": 0,
+      "identity": {
+        "bytes": 5347760,
+        "sha256": "d1618a9a9c2785ac7487be211e22b6cdc442908af0a4dd81241a451940046d3c"
+      },
+      "required_native_symbol_count": 0
+    },
+    "selfhost": {
+      "complete_import_free_text_count": 30,
+      "identity": {
+        "bytes": 7504600,
+        "sha256": "60fb12832e069827f493d89d7d92481e1cc1976e02aba819672283133c11dde2"
+      },
+      "required_native_symbol_count": 41
+    }
+  },
+  "predecessor_lock": {
+    "bytes": 283069,
+    "sha256": "ef08bb5405ae9f3798056df56a07f34eb86970dd24775283e9095db431ccc6af"
+  },
+  "production_activation": false,
+  "retirement_accepted": false,
+  "reviewed_delta": {
+    "bytes": 7753,
+    "sha256": "7dc01b8e4a874af3a332bb6121d522dd1733d514e0c2d6f500af695174308457"
+  },
+  "schema": "trnm.worker-audit-shell-current-combined-qualification.v1",
+  "scope": "actual ordinary Linux x86_64 Worker default and all selected shell/decision/clock/lock/append/ingress profiles; exact current audit CLI only",
+  "source_and_binary_before_after_equal": true,
+  "source_binding": {
+    "bytes": 187,
+    "path": "hia/platform/worker_decisions/audit_shell_current_v1_binding.json",
+    "sha256": "55c65e861899fb4bfa5d59ae1488a470972eafa63c9471e388e220ccd4dc5279"
+  },
+  "source_lock": {
+    "actual_build_source_count": 498,
+    "bytes": 283877,
+    "path": "hia/platform/worker_decisions/audit_shell_current_v1_sources.json",
+    "producer_manifest_count": 7,
+    "sha256": "7f49e9e0591a341b3a30d27b2717cc46b9fa37c357eab688fd2e7728d3e3b862",
+    "source_count": 924
+  },
+  "status": "PASS_CURRENT_COMBINED_ACTUAL_ORDINARY_CLI",
+  "synthetic_worker_observations": false,
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

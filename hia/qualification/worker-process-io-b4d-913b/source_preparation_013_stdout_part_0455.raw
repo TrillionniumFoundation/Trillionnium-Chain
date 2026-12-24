@@ -1,0 +1,433 @@
+{
+  "consensus_authority": false,
+  "cryptographic_authority_qualified": false,
+  "default_profile": "rust-v1",
+  "differential": {
+    "backend_comparisons": {
+      "direct": {
+        "abi_refusals": 10,
+        "accepted": 279,
+        "alignment_residues": 8,
+        "input_guard_output_tail_scratch_readback": true,
+        "matched": 5899,
+        "rejected": 5620
+      },
+      "selfhost": {
+        "abi_refusals": 10,
+        "accepted": 279,
+        "alignment_residues": 8,
+        "input_guard_output_tail_scratch_readback": true,
+        "matched": 5899,
+        "rejected": 5620
+      }
+    },
+    "corpus": 5899,
+    "cryptographic_authority_qualified": false,
+    "original_executable_sha256": "c51ef454c28bed414ff5558ffadf41d0591e4a1ffdc209db3b705059468ec5f0",
+    "original_stdout_bytes": 114512,
+    "original_stdout_sha256": "2288e799703feac775055e1bb5982775a170bea9bdc428bf7e259285567584b0",
+    "schema": "trnm.hia.pq-public-spki-differential.v1",
+    "shared_objects": {
+      "direct": "0c4b1db7afb84121a85a25941f38c064c1cc72e683da8c2227dd0082e016fb7f",
+      "selfhost": "f9f7d75f110ffca7f32777990a6c8b265496a4e6c36131894826bfa104f97475"
+    }
+  },
+  "differential_source": {
+    "bytes": 4747,
+    "sha256": "f4af3a3889c932b6b1928daa3935c53e77aff7e388d63151e58dba6a7fc5db21"
+  },
+  "existing_manifest_static_reemission": {
+    "artifacts": {
+      "fixed_hash32_text.o": [
+        4824,
+        "dc8c75d94c6e31162f1328ede5427e72d94e70d01049b938f9a61c4bd98a5a38"
+      ],
+      "fixed_hash32_text.original.o": [
+        4800,
+        "f5c99fa072cd4d1e37fcb920b5d5e08278aa094b6dc6302e31aaa6e431afa779"
+      ],
+      "libtrnm_manifest_hash32_hia.a": [
+        5070,
+        "c5d615ed06aec35174818f37e4894facb71009f07f1ced7f1a4b03736e5a4cf5"
+      ]
+    },
+    "chain_migration": {
+      "backend": "selfhost",
+      "composed_source_sha256": "2f6034435a63b59f96dd6ba979de0c9c1a8b863a97c6b018752d11a7c8e23f2d",
+      "core_sha256": "6fc91c029e5395e6ed3c289ae40d9d21a8aa3d30eac22b14309cd8c3f723eaa9",
+      "hosted_build_driver": true,
+      "inputs": [
+        {
+          "path": "src/crypto/fixed_hash32_text.hepta",
+          "sha256": "2f6034435a63b59f96dd6ba979de0c9c1a8b863a97c6b018752d11a7c8e23f2d"
+        },
+        {
+          "path": "components.json",
+          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+        }
+      ],
+      "source_sha256": "2f6034435a63b59f96dd6ba979de0c9c1a8b863a97c6b018752d11a7c8e23f2d",
+      "toolchain_repository": "TrillionniumFoundation/Hepta",
+      "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+      "whole_chain_native": false
+    },
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "compiler_wire_sha256": "dae05c4ae7324e0c90dca7ed245073d2a36f988d8f7382f4198cc61d2b69a578",
+    "object_sha256": "f5c99fa072cd4d1e37fcb920b5d5e08278aa094b6dc6302e31aaa6e431afa779",
+    "production_activation": false,
+    "schema": "trnm.manifest.hash32.static.v1",
+    "status": "emitted_not_executed"
+  },
+  "focused_da_rustfmt": "pass",
+  "git_diff_check": "pass",
+  "historical_manifest_evidence_relabelled": false,
+  "locked_rust_baseline": {
+    "default_manifest_cli_passed": 1,
+    "pq_frame_unit_passed": 8,
+    "selected_manifest_unit_plus_cli_passed": 2
+  },
+  "locked_rust_candidate_configurations": [
+    {
+      "features": [],
+      "manifest_cli_passed": 1,
+      "pq_public_cli_passed": 2,
+      "unit_passed": 0
+    },
+    {
+      "features": [
+        "hia-manifest-hash32-native"
+      ],
+      "manifest_cli_passed": 1,
+      "pq_public_cli_passed": 2,
+      "unit_passed": 1
+    },
+    {
+      "features": [
+        "hia-pq-public-key-id-native"
+      ],
+      "manifest_cli_passed": 1,
+      "pq_public_cli_passed": 2,
+      "unit_passed": 2
+    },
+    {
+      "features": [
+        "hia-manifest-hash32-native",
+        "hia-pq-public-key-id-native"
+      ],
+      "manifest_cli_passed": 1,
+      "pq_public_cli_passed": 2,
+      "unit_passed": 3
+    }
+  ],
+  "mandatory_original_rust_key_id_readback": true,
+  "native_emission": {
+    "direct": {
+      "artifact_bytes": 206272,
+      "chain_migration": {
+        "backend": "direct",
+        "composed_source_sha256": "77d609b7d8ca96be2fdb0a8951f9343b822455b631c5b8899ffa1f5e90f53842",
+        "core_sha256": "62f0f178bcb4054316501f92cbf543efd7a762282e3dfe12f5501ca94f8d6b34",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/crypto/pq_frame.hepta",
+            "sha256": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          },
+          {
+            "path": "src/crypto/keccak_stream.hepta",
+            "sha256": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea"
+          },
+          {
+            "path": "src/crypto/ml_dsa.hepta",
+            "sha256": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358"
+          },
+          {
+            "path": "src/crypto/ml_dsa_poly.hepta",
+            "sha256": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2"
+          },
+          {
+            "path": "src/crypto/ml_dsa_keygen.hepta",
+            "sha256": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea"
+          },
+          {
+            "path": "src/crypto/sha256_stream.hepta",
+            "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+          },
+          {
+            "path": "src/crypto/sha512_arena.hepta",
+            "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+          },
+          {
+            "path": "src/crypto/sha512_stream.hepta",
+            "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
+          }
+        ],
+        "source_sha256": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "d0c7d510178dbd5cd25d1fd296bc668262c71f9b61a9883357e53f1d3e1266be"
+    },
+    "selfhost": {
+      "artifact_bytes": 185912,
+      "chain_migration": {
+        "backend": "selfhost",
+        "composed_source_sha256": "77d609b7d8ca96be2fdb0a8951f9343b822455b631c5b8899ffa1f5e90f53842",
+        "core_sha256": "62f0f178bcb4054316501f92cbf543efd7a762282e3dfe12f5501ca94f8d6b34",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "src/crypto/pq_frame.hepta",
+            "sha256": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e"
+          },
+          {
+            "path": "components.json",
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          },
+          {
+            "path": "src/crypto/keccak_stream.hepta",
+            "sha256": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea"
+          },
+          {
+            "path": "src/crypto/ml_dsa.hepta",
+            "sha256": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358"
+          },
+          {
+            "path": "src/crypto/ml_dsa_poly.hepta",
+            "sha256": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2"
+          },
+          {
+            "path": "src/crypto/ml_dsa_keygen.hepta",
+            "sha256": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea"
+          },
+          {
+            "path": "src/crypto/sha256_stream.hepta",
+            "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+          },
+          {
+            "path": "src/crypto/sha512_arena.hepta",
+            "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+          },
+          {
+            "path": "src/crypto/sha512_stream.hepta",
+            "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
+          }
+        ],
+        "source_sha256": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "object_sha256": "4704a5ca2ddd791d28b38c8e4fac1891a6b49565ab809e88785b638af86cdc6f"
+    }
+  },
+  "native_secret_input": false,
+  "native_static_reemission": {
+    "artifacts": {
+      "libtrnm_pq_public_spki_id_hia.a": [
+        186180,
+        "e4fbee7fb578cf9a120b20280f1c28dd135356ea6abc9035425bdd8200c4d1a3"
+      ],
+      "pq_frame_keyid.o": [
+        185936,
+        "138a7d9e74b4cfa67e20511638915375048ad95241c9853048a1a61cfd473a0d"
+      ],
+      "selfhost.original.o": [
+        185912,
+        "4704a5ca2ddd791d28b38c8e4fac1891a6b49565ab809e88785b638af86cdc6f"
+      ]
+    },
+    "chain_migration": {
+      "backend": "selfhost",
+      "composed_source_sha256": "77d609b7d8ca96be2fdb0a8951f9343b822455b631c5b8899ffa1f5e90f53842",
+      "core_sha256": "62f0f178bcb4054316501f92cbf543efd7a762282e3dfe12f5501ca94f8d6b34",
+      "hosted_build_driver": true,
+      "inputs": [
+        {
+          "path": "src/crypto/pq_frame.hepta",
+          "sha256": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e"
+        },
+        {
+          "path": "components.json",
+          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+        },
+        {
+          "path": "src/crypto/keccak_stream.hepta",
+          "sha256": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea"
+        },
+        {
+          "path": "src/crypto/ml_dsa.hepta",
+          "sha256": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358"
+        },
+        {
+          "path": "src/crypto/ml_dsa_poly.hepta",
+          "sha256": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2"
+        },
+        {
+          "path": "src/crypto/ml_dsa_keygen.hepta",
+          "sha256": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea"
+        },
+        {
+          "path": "src/crypto/sha256_stream.hepta",
+          "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+        },
+        {
+          "path": "src/crypto/sha512_arena.hepta",
+          "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+        },
+        {
+          "path": "src/crypto/sha512_stream.hepta",
+          "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
+        }
+      ],
+      "source_sha256": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e",
+      "toolchain_repository": "TrillionniumFoundation/Hepta",
+      "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+      "whole_chain_native": false
+    },
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "compiler_wire_sha256": "58380611d9be89f2190592322e5ceec4fe0e2a9a6bb58065d15c55c84aeb4e27",
+    "object_sha256": "4704a5ca2ddd791d28b38c8e4fac1891a6b49565ab809e88785b638af86cdc6f",
+    "production_activation": false,
+    "schema": "trnm.pq.public-spki-id.static.v1",
+    "status": "emitted_not_executed"
+  },
+  "original_locked_protocol_rlib": {
+    "bytes": 2907706,
+    "sha256": "e5e6591118153f971dec943c5764467d5023f9b998b7e6487ddf4f9cf7347392"
+  },
+  "original_oracle_source": {
+    "bytes": 881,
+    "sha256": "59f33492092a084f66bb82cb7c678b86f26a4bf6809a4f23c22dd172b3db1db8"
+  },
+  "parent": "3c6d6da586a1bad0d72612fc9495b2b8ea934548",
+  "pq_signature_tls_qrom_full_gate_qualified": false,
+  "production_activation": false,
+  "profile": "selfhost-linux-x64-v1",
+  "reference_rustfmt": "pass",
+  "retained_attempts": [
+    "direct shared object initial link without its libc imports failed; repeat explicit libc link succeeded",
+    "initial original protocol test lacked exact tracked sparse fixture; hydrated unchanged then original 8/8 passed",
+    "initial candidate test-only fixture passed nonzeroizing array to existing Zeroizing API; corrected fixture without changing production function",
+    "initial reformatted fixture pin extent mismatch was correctly refused; recomputed exact source extent and all 30 pins revalidated"
+  ],
+  "rust_toolchain": "1.95.0",
+  "schema": "trnm.pq.public-spki-id.selected-caller-qualification.v1",
+  "scope": "existing ordinary trnm-cell pq-key-public, public-only SPKI key-ID op0",
+  "selected_build_stdout": {
+    "bytes": 3828,
+    "sha256": "b877ff27914d27490bd492219e82e059d187c81aea0da4cbba8905b0b19137b1"
+  },
+  "selected_mismatch_fallback": false,
+  "selected_strict_clippy": "pass",
+  "selected_unique_dependency_count": 25,
+  "source_binding_row_count": 30,
+  "source_bindings": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/fixed_hash32_text_caller_v1/build_static.py": {
+      "bytes": 3592,
+      "sha256": "c05a17b4ce64268def43df4a99c0a10c4873a792a575e0eb6ef951192b68c56a"
+    },
+    "hia/platform/pq_spki_id_caller_v1/build_static.py": {
+      "bytes": 3241,
+      "sha256": "c42071dd314943da6dac1763f1aa762bbf14bcafc40e5824ea4edbd18983606f"
+    },
+    "hia/src/crypto/fixed_hash32_text.hepta": {
+      "bytes": 3599,
+      "sha256": "2f6034435a63b59f96dd6ba979de0c9c1a8b863a97c6b018752d11a7c8e23f2d"
+    },
+    "hia/src/crypto/keccak_stream.hepta": {
+      "bytes": 58424,
+      "sha256": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea"
+    },
+    "hia/src/crypto/ml_dsa.hepta": {
+      "bytes": 61970,
+      "sha256": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358"
+    },
+    "hia/src/crypto/ml_dsa_keygen.hepta": {
+      "bytes": 31245,
+      "sha256": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea"
+    },
+    "hia/src/crypto/ml_dsa_poly.hepta": {
+      "bytes": 23302,
+      "sha256": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2"
+    },
+    "hia/src/crypto/pq_frame.hepta": {
+      "bytes": 52081,
+      "sha256": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/crypto/sha512_arena.hepta": {
+      "bytes": 33204,
+      "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+    },
+    "hia/src/crypto/sha512_stream.hepta": {
+      "bytes": 19160,
+      "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42602,
+      "sha256": "478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs": {
+      "bytes": 12902,
+      "sha256": "536270dab4fd54a243a10c90eff2a4269911ad1537196dc937b6e3a33082929b"
+    },
+    "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+      "bytes": 1455,
+      "sha256": "493284f146ad56f6565d46a6ca8622fd6335a9bb14bdf1dbc9760ea9da32dc29"
+    },
+    "trillionnium/crates/trnm-data-availability/native/manifest_hash32_selfhost.hex": {
+      "bytes": 10141,
+      "sha256": "1e430dbf4fcbb1dd6a3078a6e2ddb8e33bc5206e7726d3be52a1b84f13269805"
+    },
+    "trillionnium/crates/trnm-data-availability/native/pq_public_spki_id_selfhost.hex": {
+      "bytes": 372361,
+      "sha256": "015c828967cd553ba2db53806fd74499e9e583288194a409ea1c78e65feb73af"
+    },
+    "trillionnium/crates/trnm-data-availability/src/bin/cell_manifest_hash32_native/mod.rs": {
+      "bytes": 2984,
+      "sha256": "dc09e72c17139c6fa826c2b67eaaee8a8af744360212d0b63a9c3db833046739"
+    },
+    "trillionnium/crates/trnm-data-availability/src/bin/cell_pq/mod.rs": {
+      "bytes": 2562,
+      "sha256": "a78a31d81cf04a34391a339aa476527176d17cb80cc8f66da5a83f09fba642f5"
+    },
+    "trillionnium/crates/trnm-data-availability/src/bin/cell_pq_spki_id_native/mod.rs": {
+      "bytes": 6416,
+      "sha256": "6c4ac8d0efec9cc8937af9de50db6a11b1aa9d8dfaca7ec4c73318f12ce5e599"
+    },
+    "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs": {
+      "bytes": 40729,
+      "sha256": "6b4629df528f586644b0568be0304865444365da59e296d4e52e4fe1614f5473"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell.rs": {
+      "bytes": 16077,
+      "sha256": "19b52fd2ef2e08cdfb461276965e3a22d8b1282780625a2cd147898644d2e3e1"
+    },
+    "trillionnium/crates/trnm-protocol/src/pq_frame.rs": {
+      "bytes": 13891,
+      "sha256": "9fd553c520759f05e0f81b5d740a25a045a8c0424349aa94ff786f74b881a429"
+    }
+  },
+  "whole_workspace_fmt": "not passed: unrelated existing worker formatting and sparse original fuzz support fixture absent; no unrelated files edited"
+}

@@ -1,0 +1,37 @@
+{
+  "alignment_residues": 8,
+  "analytical_predicate_matches": 161793,
+  "backends": {
+    "direct": {
+      "matched": 161793,
+      "shared_sha256": "3460b69a7bc761ea3721cd074363fd7737397ffa320f176baf43494b83d85b58"
+    },
+    "selfhost": {
+      "matched": 161793,
+      "shared_sha256": "f9c4c26ced86d7e3c771f154b261b1adf27a02b1ae92906f4b57f86d4f235f81"
+    }
+  },
+  "corpus": {
+    "adjacent_cut_pair_grid": 16245,
+    "all_across_row_index_pairs": 65536,
+    "all_tail_padding_values": 14080,
+    "all_within_row_index_pairs": 65536,
+    "every_boundary_extreme_pairs": 180,
+    "every_row_extreme_pairs": 216
+  },
+  "cryptographic_authority": false,
+  "fixture_sha256": "1ca235f61928421a173a171780beb00264ae9155dc33c52a11e1766cc7979034",
+  "fixture_tcId": 1,
+  "input_output_scratch_guards_checked": true,
+  "original_executable_sha256": "281e46104d10ba714fd004fd1b3882b6b8447dff1a09839bca54e258c366800e",
+  "original_input_sha256": "cb03f25145d1f987d8959112653482e6054d782012bf4f7f80acfb9e09d269c2",
+  "original_output_sha256": "8c3107882760ba7bf2188bf7dce2a6c4f18fca9b4f8bb667f776295ddbdb6caa",
+  "production_activation": false,
+  "schema": "trnm.pq.public-hint-interaction-probe.v1",
+  "scope": "public hint encoding shape only; original public signature z section fixed, no signature verification",
+  "total": 161793,
+  "verdicts": {
+    "0": 106481,
+    "2": 55312
+  }
+}

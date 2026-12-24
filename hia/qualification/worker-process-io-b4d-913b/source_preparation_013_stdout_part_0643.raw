@@ -1,0 +1,370 @@
+{
+  "actual_compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "actual_normalized_build_receipt": {
+    "bytes": 1500,
+    "sha256": "a669a0fd24867798a357dd55ed2c36f5a8175a450afbd054bd459ab88f2127db"
+  },
+  "actual_normalized_runtime_receipt": {
+    "bytes": 2117,
+    "sha256": "99a6c711b4595332fd696c887c7ef2e00b4ced05e744d11a61bf79a9f3920baf"
+  },
+  "actual_original_rust_protocol_rlib": {
+    "bytes": 13195552,
+    "sha256": "cd9450a2329a77ee8e7de2ff893c6c981fceb1e8e2214e15ba6d107265f9621c"
+  },
+  "actual_rust_reference_harness": {
+    "bytes": 5266,
+    "sha256": "facef77b4e392d9d4e8e662cf498c12835774f7861e68ed7e72cfd80993e09fa"
+  },
+  "backends": {
+    "direct": {
+      "actual_build": {
+        "artifact": {
+          "bytes": 22152,
+          "sha256": "7e85d5ebe539ff39438d4c6395f829d0a5651e2b2d98148fc77b33d7ff08b7bb"
+        },
+        "byte_identical_to_old": true,
+        "core": {
+          "bytes": 70299,
+          "sha256": "f0c5df304c215eda091af555bb412767cc3e485a2b60bd1964a47dad2333b2a9"
+        },
+        "receipt": {
+          "bytes": 5996,
+          "sha256": "4a9e88e0af903039e296b3602437ec9aa14ec071c0c52f82319414521d61610d"
+        }
+      },
+      "actual_runtime": {
+        "actual_artifact": {
+          "bytes": 22152,
+          "sha256": "7e85d5ebe539ff39438d4c6395f829d0a5651e2b2d98148fc77b33d7ff08b7bb"
+        },
+        "actual_exit": 0,
+        "actual_rust_elf": {
+          "bytes": 6800392,
+          "sha256": "4ed75989bed6edac196d8d85320ab3a42996107440ecf02d3b26957becc6347d"
+        },
+        "compile": 0,
+        "loader_exact": true,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 819,
+          "sha256": "f6f90d6a5980556c95d84991c4e4f84f03c3b389188d11332ec245c762fcda39"
+        }
+      },
+      "changed_state_reused_partitions": 1627,
+      "malformed_controls": 7,
+      "native_ffi_pack_median_ns": 5293605.5,
+      "paired_thread_cpu_ns_rust_projection_native_ffi_pack": [
+        [
+          151803,
+          5470369
+        ],
+        [
+          167433,
+          5293228
+        ],
+        [
+          149161,
+          5265284
+        ],
+        [
+          156730,
+          5293983
+        ],
+        [
+          158312,
+          5288333
+        ],
+        [
+          148633,
+          5305347
+        ],
+        [
+          146161,
+          5286211
+        ],
+        [
+          153282,
+          5276145
+        ],
+        [
+          148240,
+          5256178
+        ],
+        [
+          142758,
+          5195371
+        ],
+        [
+          140078,
+          5227704
+        ],
+        [
+          148707,
+          5152543
+        ],
+        [
+          151413,
+          5144556
+        ],
+        [
+          153009,
+          5148981
+        ],
+        [
+          151352,
+          5144459
+        ],
+        [
+          148423,
+          5171200
+        ],
+        [
+          169907,
+          5192327
+        ],
+        [
+          150533,
+          5174156
+        ],
+        [
+          152966,
+          5349009
+        ],
+        [
+          164566,
+          5303109
+        ],
+        [
+          149083,
+          5365662
+        ],
+        [
+          151049,
+          5306222
+        ],
+        [
+          140545,
+          5326185
+        ],
+        [
+          141673,
+          5304989
+        ],
+        [
+          164174,
+          5345249
+        ],
+        [
+          151404,
+          5329352
+        ],
+        [
+          145562,
+          5370831
+        ],
+        [
+          161268,
+          5422974
+        ],
+        [
+          140485,
+          5300044
+        ],
+        [
+          154834,
+          5309130
+        ]
+      ],
+      "rust_projection_median_ns": 151200.5,
+      "same_state_reused_partitions": 1628,
+      "valid_controls": 9
+    },
+    "selfhost": {
+      "actual_build": {
+        "artifact": {
+          "bytes": 21352,
+          "sha256": "51b5d6bb07eab17e79620d009014e2a6409eb6f0d26dca9ff1fd3374b896386a"
+        },
+        "byte_identical_to_old": true,
+        "core": {
+          "bytes": 70299,
+          "sha256": "f0c5df304c215eda091af555bb412767cc3e485a2b60bd1964a47dad2333b2a9"
+        },
+        "receipt": {
+          "bytes": 1820,
+          "sha256": "96899860a1632a96572e40b98d744a62d38b0945234da9855fe21dc83d2cddca"
+        }
+      },
+      "actual_runtime": {
+        "actual_artifact": {
+          "bytes": 21352,
+          "sha256": "51b5d6bb07eab17e79620d009014e2a6409eb6f0d26dca9ff1fd3374b896386a"
+        },
+        "actual_exit": 0,
+        "actual_rust_elf": {
+          "bytes": 6800392,
+          "sha256": "4ed75989bed6edac196d8d85320ab3a42996107440ecf02d3b26957becc6347d"
+        },
+        "compile": 0,
+        "loader_exact": true,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 819,
+          "sha256": "7e1aab11288eb08df21d241dd9052d83ac3956ab84b606d6511d1f5c6f86c277"
+        }
+      },
+      "changed_state_reused_partitions": 1627,
+      "malformed_controls": 7,
+      "native_ffi_pack_median_ns": 5389543.5,
+      "paired_thread_cpu_ns_rust_projection_native_ffi_pack": [
+        [
+          149584,
+          5632875
+        ],
+        [
+          168081,
+          5372549
+        ],
+        [
+          147908,
+          5397826
+        ],
+        [
+          152255,
+          5481431
+        ],
+        [
+          140805,
+          5404015
+        ],
+        [
+          146695,
+          5333383
+        ],
+        [
+          177423,
+          5270424
+        ],
+        [
+          128767,
+          5253540
+        ],
+        [
+          146730,
+          5054168
+        ],
+        [
+          143282,
+          5343977
+        ],
+        [
+          151130,
+          5425309
+        ],
+        [
+          155342,
+          5129159
+        ],
+        [
+          141990,
+          5268368
+        ],
+        [
+          145185,
+          5334680
+        ],
+        [
+          163742,
+          5146176
+        ],
+        [
+          150586,
+          5466074
+        ],
+        [
+          140870,
+          5426990
+        ],
+        [
+          146529,
+          5392089
+        ],
+        [
+          156928,
+          5349006
+        ],
+        [
+          148784,
+          5388341
+        ],
+        [
+          162176,
+          5362759
+        ],
+        [
+          169135,
+          5393260
+        ],
+        [
+          161995,
+          5390746
+        ],
+        [
+          175446,
+          5292370
+        ],
+        [
+          153715,
+          5399219
+        ],
+        [
+          157520,
+          5448168
+        ],
+        [
+          164563,
+          5417853
+        ],
+        [
+          146684,
+          5410782
+        ],
+        [
+          184014,
+          5386357
+        ],
+        [
+          149070,
+          5440023
+        ]
+      ],
+      "rust_projection_median_ns": 150858.0,
+      "same_state_reused_partitions": 1628,
+      "valid_controls": 9
+    }
+  },
+  "prior_unnormalized_observation": {
+    "bytes": 7643,
+    "path": "hia/qualification/chain-v3-native-root-partition-projection-standalone-20261224/observation.json",
+    "sha256": "9a8e3b0d56166d49a5978ab5ff789c8a10be83fd86a198bbfe6394dc3eb2071b"
+  },
+  "production_activation": false,
+  "schema": "trnm.protocol.state-root-partition-projection-native-standalone-normalized-observation.v1",
+  "scope": "Same standalone exact PRV1 projection; old/current actual Rust-computed sorted leaf tuples, output matching partition flags only. Nine valid, seven malformed, thirty paired thread CPU observations each backend, same original harness and artifact identities after actual re-emission. No authority/cache publication, M06 grammar or ordinary production consumer. Measured native still slower; no selection.",
+  "source_after": {
+    "bytes": 10261,
+    "sha256": "53504f8e003b178ae92ee12b31b1b44d66066a098abe8d7b2d26a81be37bb7e0"
+  },
+  "source_before": {
+    "bytes": 10262,
+    "sha256": "db3528756488f2369d51b4e0c106b20fbe6fc03660bfcd7f69d25efccfe8a123"
+  },
+  "source_normalization": "Remove the one extra LF at EOF (no other bytes changed); new actual source and build/runtime gates, not prior raw relabeling."
+}

@@ -1,0 +1,366 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_consensus_work_schedule_window_append_v1
+fn f0(input:readbuf,output:mutbuf,arena:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,arena:mutbuf)
+  length:usize = buffer.len(input)
+  expected_length:usize = const() {"value":120}
+  exact:bool = compare.eq(length,expected_length)
+  branch exact header(input,output) frame_bad()
+block header(hi:readbuf,ho:mutbuf)
+  marker_pos:usize = const() {"value":0}
+  marker:u64 = call(hi,marker_pos) {"function":"cw_read64"}
+  want:u64 = const() {"value":3544385890922223438}
+  known:bool = compare.eq(marker,want)
+  branch known output_length(hi,ho) frame_bad()
+block output_length(oi:readbuf,oo:mutbuf)
+  olen:usize = buffer.len(oo)
+  required:usize = const() {"value":112}
+  enough:bool = compare.ge(olen,required)
+  branch enough count(oi,oo) output_bad()
+block count(ci:readbuf,co:mutbuf)
+  count_pos:usize = const() {"value":8}
+  n:u64 = call(ci,count_pos) {"function":"cw_read64"}
+  min_count:u64 = const() {"value":1}
+  max_count:u64 = const() {"value":11}
+  minimum:bool = compare.ge(n,min_count)
+  maximum:bool = compare.le(n,max_count)
+  valid_count:bool = bool.and(minimum,maximum)
+  branch valid_count scan_init(ci,co,n) count_bad()
+block scan_init(si:readbuf,so:mutbuf,sn:u64)
+  max_pos:usize = const() {"value":16}
+  old_max:u64 = call(si,max_pos) {"function":"cw_read64"}
+  z:usize = const() {"value":0}
+  sn_usize:usize = int.cast(sn) {"mode":"wrap"}
+  jump scan(si,so,sn_usize,old_max,z)
+block scan(vi:readbuf,vo:mutbuf,vn:usize,vm:u64,vj:usize)
+  span:usize = const() {"value":11}
+  done:bool = compare.eq(vj,span)
+  branch done append_init(vi,vo,vn,vm) scan_word(vi,vo,vn,vm,vj)
+block scan_word(wi:readbuf,wo:mutbuf,wn:usize,wm:u64,wj:usize)
+  width:usize = const() {"value":8}
+  row_base:usize = const() {"value":32}
+  delta:usize = int.mul.checked(wj,width)
+  pos:usize = int.add.checked(row_base,delta)
+  value:u64 = call(wi,pos) {"function":"cw_read64"}
+  used:bool = compare.lt(wj,wn)
+  branch used scan_used(wi,wo,wn,wm,wj,value) scan_unused(wi,wo,wn,wm,wj,value)
+block scan_used(ui:readbuf,uo:mutbuf,un:usize,um:u64,uj:usize,uv:u64)
+  within:bool = compare.le(uv,um)
+  branch within advance(ui,uo,un,um,uj) max_bad()
+block scan_unused(zi:readbuf,zo:mutbuf,zn:usize,zm:u64,zj:usize,zv:u64)
+  zero_word:u64 = const() {"value":0}
+  canonical:bool = compare.eq(zv,zero_word)
+  branch canonical advance(zi,zo,zn,zm,zj) padding_bad()
+block advance(ai:readbuf,ao:mutbuf,an:usize,am:u64,aj:usize)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(aj,one)
+  jump scan(ai,ao,an,am,next)
+block append_init(pi:readbuf,po:mutbuf,pn:usize,pm:u64)
+  accepted_pos:usize = const() {"value":24}
+  accepted:u64 = call(pi,accepted_pos) {"function":"cw_read64"}
+  max_recent:bool = compare.ge(accepted,pm)
+  new_max:u64 = select(max_recent,accepted,pm)
+  capacity:usize = const() {"value":11}
+  full:bool = compare.eq(pn,capacity)
+  one_p:usize = const() {"value":1}
+  zero_p:usize = const() {"value":0}
+  start:usize = select(full,one_p,zero_p)
+  retained:usize = int.sub.checked(pn,start)
+  new_n:usize = int.add.checked(retained,one_p)
+  clear_status:u32 = call(po) {"function":"clear"}
+  count_out:usize = const() {"value":0}
+  new_n_u64:u64 = int.cast(new_n) {"mode":"wrap"}
+  count_status:u32 = call(po,count_out,new_n_u64) {"function":"cw_store64"}
+  maximum_out:usize = const() {"value":16}
+  max_status:u32 = call(po,maximum_out,new_max) {"function":"cw_store64"}
+  jump copy(pi,po,start,retained,zero_p,accepted,new_n)
+block copy(yi:readbuf,yo:mutbuf,ys:usize,yr:usize,yj:usize,yaccepted:u64,yn:usize)
+  finished:bool = compare.eq(yj,yr)
+  branch finished tail(yo,yj,yaccepted,yn) copy_word(yi,yo,ys,yr,yj,yaccepted,yn)
+block copy_word(ki:readbuf,ko:mutbuf,ks:usize,kr:usize,kj:usize,kaccepted:u64,kn:usize)
+  ix:usize = int.add.checked(ks,kj)
+  width_k:usize = const() {"value":8}
+  delta_k:usize = int.mul.checked(ix,width_k)
+  base_k:usize = const() {"value":32}
+  read_pos:usize = int.add.checked(base_k,delta_k)
+  kv:u64 = call(ki,read_pos) {"function":"cw_read64"}
+  write_k:u32 = call(ko,kj,kv) {"function":"store_window"}
+  one_k:usize = const() {"value":1}
+  next_k:usize = int.add.checked(kj,one_k)
+  jump copy(ki,ko,ks,kr,next_k,kaccepted,kn)
+block tail(to:mutbuf,tj:usize,taccepted:u64,tn:usize)
+  tail_status:u32 = call(to,tj,taccepted) {"function":"store_window"}
+  median:u64 = call(to,tn) {"function":"median_rank"}
+  median_out:usize = const() {"value":8}
+  median_status:u32 = call(to,median_out,median) {"function":"cw_store64"}
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block frame_bad()
+  frame_bad_status:u32 = const() {"value":1}
+  ret(frame_bad_status)
+block output_bad()
+  output_bad_status:u32 = const() {"value":2}
+  ret(output_bad_status)
+block count_bad()
+  count_bad_status:u32 = const() {"value":3}
+  ret(count_bad_status)
+block padding_bad()
+  padding_bad_status:u32 = const() {"value":4}
+  ret(padding_bad_status)
+block max_bad()
+  max_bad_status:u32 = const() {"value":5}
+  ret(max_bad_status)
+end
+fn clear(out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(out:mutbuf)
+  start:usize = const() {"value":0}
+  jump loop(out,start)
+block loop(o:mutbuf,p:usize)
+  end_pos:usize = const() {"value":112}
+  done:bool = compare.eq(p,end_pos)
+  branch done finish() store(o,p)
+block store(so:mutbuf,sp:usize)
+  zero:u64 = const() {"value":0}
+  clear_word:u32 = call(so,sp,zero) {"function":"cw_store64"}
+  step:usize = const() {"value":8}
+  next:usize = int.add.checked(sp,step)
+  jump loop(so,next)
+block finish()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
+fn store_window(out:mutbuf,index:usize,value:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(out:mutbuf,index:usize,value:u64)
+  width:usize = const() {"value":8}
+  delta:usize = int.mul.checked(index,width)
+  start:usize = const() {"value":24}
+  pos:usize = int.add.checked(start,delta)
+  status:u32 = call(out,pos,value) {"function":"cw_store64"}
+  ret(status)
+end
+fn load_window(out:mutbuf,index:usize) -> (u64) effects(read,write,trap) entry(entry)
+block entry(out:mutbuf,index:usize)
+  width:usize = const() {"value":8}
+  delta:usize = int.mul.checked(index,width)
+  start:usize = const() {"value":24}
+  pos:usize = int.add.checked(start,delta)
+  value:u64 = call(out,pos) {"function":"cw_load64"}
+  ret(value)
+end
+fn median_rank(out:mutbuf,n:usize) -> (u64) effects(read,write,trap) entry(entry)
+block entry(out:mutbuf,n:usize)
+  one:usize = const() {"value":1}
+  rank:usize = int.shr.checked(n,one)
+  zero:usize = const() {"value":0}
+  jump candidate(out,n,rank,zero)
+block candidate(co:mutbuf,cn:usize,cr:usize,ci:usize)
+  exhausted:bool = compare.eq(ci,cn)
+  branch exhausted unreachable_rank() start_count(co,cn,cr,ci)
+block start_count(so:mutbuf,sn:usize,sr:usize,si:usize)
+  c:u64 = call(so,si) {"function":"load_window"}
+  z:usize = const() {"value":0}
+  jump scan(so,sn,sr,si,c,z,z,z)
+block scan(ao:mutbuf,an:usize,ar:usize,ai:usize,av:u64,aj:usize,al:usize,ae:usize)
+  complete:bool = compare.eq(aj,an)
+  branch complete choose(ao,an,ar,ai,av,al,ae) count_word(ao,an,ar,ai,av,aj,al,ae)
+block count_word(wo:mutbuf,wn:usize,wr:usize,wi:usize,wv:u64,wj:usize,wl:usize,we:usize)
+  v:u64 = call(wo,wj) {"function":"load_window"}
+  less:bool = compare.lt(v,wv)
+  equal:bool = compare.eq(v,wv)
+  one_w:usize = const() {"value":1}
+  zero_w:usize = const() {"value":0}
+  less_add:usize = select(less,one_w,zero_w)
+  equal_add:usize = select(equal,one_w,zero_w)
+  next_less:usize = int.add.checked(wl,less_add)
+  next_equal:usize = int.add.checked(we,equal_add)
+  next_j:usize = int.add.checked(wj,one_w)
+  jump scan(wo,wn,wr,wi,wv,next_j,next_less,next_equal)
+block choose(ho:mutbuf,hn:usize,hr:usize,hi:usize,hv:u64,hl:usize,he:usize)
+  past:usize = int.add.checked(hl,he)
+  left:bool = compare.le(hl,hr)
+  right:bool = compare.lt(hr,past)
+  chosen:bool = bool.and(left,right)
+  branch chosen result(hv) next_candidate(ho,hn,hr,hi)
+block next_candidate(no:mutbuf,nn:usize,nr:usize,ni:usize)
+  one_n:usize = const() {"value":1}
+  next_i:usize = int.add.checked(ni,one_n)
+  jump candidate(no,nn,nr,next_i)
+block result(result_v:u64)
+  ret(result_v)
+block unreachable_rank()
+  trap user
+end
+fn cw_read64(input:readbuf,offset:usize) -> (u64) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,offset:usize)
+  v0:u64 = const() {"value":0}
+  v1:usize = const() {"value":0}
+  v2:usize = int.add.checked(offset,v1)
+  v3:u8 = buffer.load(input,v2)
+  v4:u64 = int.cast(v3) {"mode":"wrap"}
+  v5:u64 = const() {"value":0}
+  v6:u64 = int.shl.checked(v4,v5)
+  v7:u64 = bit.or(v0,v6)
+  v8:usize = const() {"value":1}
+  v9:usize = int.add.checked(offset,v8)
+  v10:u8 = buffer.load(input,v9)
+  v11:u64 = int.cast(v10) {"mode":"wrap"}
+  v12:u64 = const() {"value":8}
+  v13:u64 = int.shl.checked(v11,v12)
+  v14:u64 = bit.or(v7,v13)
+  v15:usize = const() {"value":2}
+  v16:usize = int.add.checked(offset,v15)
+  v17:u8 = buffer.load(input,v16)
+  v18:u64 = int.cast(v17) {"mode":"wrap"}
+  v19:u64 = const() {"value":16}
+  v20:u64 = int.shl.checked(v18,v19)
+  v21:u64 = bit.or(v14,v20)
+  v22:usize = const() {"value":3}
+  v23:usize = int.add.checked(offset,v22)
+  v24:u8 = buffer.load(input,v23)
+  v25:u64 = int.cast(v24) {"mode":"wrap"}
+  v26:u64 = const() {"value":24}
+  v27:u64 = int.shl.checked(v25,v26)
+  v28:u64 = bit.or(v21,v27)
+  v29:usize = const() {"value":4}
+  v30:usize = int.add.checked(offset,v29)
+  v31:u8 = buffer.load(input,v30)
+  v32:u64 = int.cast(v31) {"mode":"wrap"}
+  v33:u64 = const() {"value":32}
+  v34:u64 = int.shl.checked(v32,v33)
+  v35:u64 = bit.or(v28,v34)
+  v36:usize = const() {"value":5}
+  v37:usize = int.add.checked(offset,v36)
+  v38:u8 = buffer.load(input,v37)
+  v39:u64 = int.cast(v38) {"mode":"wrap"}
+  v40:u64 = const() {"value":40}
+  v41:u64 = int.shl.checked(v39,v40)
+  v42:u64 = bit.or(v35,v41)
+  v43:usize = const() {"value":6}
+  v44:usize = int.add.checked(offset,v43)
+  v45:u8 = buffer.load(input,v44)
+  v46:u64 = int.cast(v45) {"mode":"wrap"}
+  v47:u64 = const() {"value":48}
+  v48:u64 = int.shl.checked(v46,v47)
+  v49:u64 = bit.or(v42,v48)
+  v50:usize = const() {"value":7}
+  v51:usize = int.add.checked(offset,v50)
+  v52:u8 = buffer.load(input,v51)
+  v53:u64 = int.cast(v52) {"mode":"wrap"}
+  v54:u64 = const() {"value":56}
+  v55:u64 = int.shl.checked(v53,v54)
+  v56:u64 = bit.or(v49,v55)
+  ret(v56)
+end
+fn cw_store64(a:mutbuf,p:usize,value:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(a:mutbuf,p:usize,value:u64)
+  v0:usize = const() {"value":0}
+  v1:usize = int.add.checked(p,v0)
+  v2:u64 = const() {"value":0}
+  v3:u64 = int.shr.checked(value,v2)
+  v4:u8 = int.cast(v3) {"mode":"wrap"}
+  _ = buffer.store(a,v1,v4)
+  v5:usize = const() {"value":1}
+  v6:usize = int.add.checked(p,v5)
+  v7:u64 = const() {"value":8}
+  v8:u64 = int.shr.checked(value,v7)
+  v9:u8 = int.cast(v8) {"mode":"wrap"}
+  _ = buffer.store(a,v6,v9)
+  v10:usize = const() {"value":2}
+  v11:usize = int.add.checked(p,v10)
+  v12:u64 = const() {"value":16}
+  v13:u64 = int.shr.checked(value,v12)
+  v14:u8 = int.cast(v13) {"mode":"wrap"}
+  _ = buffer.store(a,v11,v14)
+  v15:usize = const() {"value":3}
+  v16:usize = int.add.checked(p,v15)
+  v17:u64 = const() {"value":24}
+  v18:u64 = int.shr.checked(value,v17)
+  v19:u8 = int.cast(v18) {"mode":"wrap"}
+  _ = buffer.store(a,v16,v19)
+  v20:usize = const() {"value":4}
+  v21:usize = int.add.checked(p,v20)
+  v22:u64 = const() {"value":32}
+  v23:u64 = int.shr.checked(value,v22)
+  v24:u8 = int.cast(v23) {"mode":"wrap"}
+  _ = buffer.store(a,v21,v24)
+  v25:usize = const() {"value":5}
+  v26:usize = int.add.checked(p,v25)
+  v27:u64 = const() {"value":40}
+  v28:u64 = int.shr.checked(value,v27)
+  v29:u8 = int.cast(v28) {"mode":"wrap"}
+  _ = buffer.store(a,v26,v29)
+  v30:usize = const() {"value":6}
+  v31:usize = int.add.checked(p,v30)
+  v32:u64 = const() {"value":48}
+  v33:u64 = int.shr.checked(value,v32)
+  v34:u8 = int.cast(v33) {"mode":"wrap"}
+  _ = buffer.store(a,v31,v34)
+  v35:usize = const() {"value":7}
+  v36:usize = int.add.checked(p,v35)
+  v37:u64 = const() {"value":56}
+  v38:u64 = int.shr.checked(value,v37)
+  v39:u8 = int.cast(v38) {"mode":"wrap"}
+  _ = buffer.store(a,v36,v39)
+  v40:u32 = const() {"value":0}
+  ret(v40)
+end
+fn cw_load64(input:mutbuf,offset:usize) -> (u64) effects(read,write,trap) entry(entry)
+block entry(input:mutbuf,offset:usize)
+  v0:u64 = const() {"value":0}
+  v1:usize = const() {"value":0}
+  v2:usize = int.add.checked(offset,v1)
+  v3:u8 = buffer.load(input,v2)
+  v4:u64 = int.cast(v3) {"mode":"wrap"}
+  v5:u64 = const() {"value":0}
+  v6:u64 = int.shl.checked(v4,v5)
+  v7:u64 = bit.or(v0,v6)
+  v8:usize = const() {"value":1}
+  v9:usize = int.add.checked(offset,v8)
+  v10:u8 = buffer.load(input,v9)
+  v11:u64 = int.cast(v10) {"mode":"wrap"}
+  v12:u64 = const() {"value":8}
+  v13:u64 = int.shl.checked(v11,v12)
+  v14:u64 = bit.or(v7,v13)
+  v15:usize = const() {"value":2}
+  v16:usize = int.add.checked(offset,v15)
+  v17:u8 = buffer.load(input,v16)
+  v18:u64 = int.cast(v17) {"mode":"wrap"}
+  v19:u64 = const() {"value":16}
+  v20:u64 = int.shl.checked(v18,v19)
+  v21:u64 = bit.or(v14,v20)
+  v22:usize = const() {"value":3}
+  v23:usize = int.add.checked(offset,v22)
+  v24:u8 = buffer.load(input,v23)
+  v25:u64 = int.cast(v24) {"mode":"wrap"}
+  v26:u64 = const() {"value":24}
+  v27:u64 = int.shl.checked(v25,v26)
+  v28:u64 = bit.or(v21,v27)
+  v29:usize = const() {"value":4}
+  v30:usize = int.add.checked(offset,v29)
+  v31:u8 = buffer.load(input,v30)
+  v32:u64 = int.cast(v31) {"mode":"wrap"}
+  v33:u64 = const() {"value":32}
+  v34:u64 = int.shl.checked(v32,v33)
+  v35:u64 = bit.or(v28,v34)
+  v36:usize = const() {"value":5}
+  v37:usize = int.add.checked(offset,v36)
+  v38:u8 = buffer.load(input,v37)
+  v39:u64 = int.cast(v38) {"mode":"wrap"}
+  v40:u64 = const() {"value":40}
+  v41:u64 = int.shl.checked(v39,v40)
+  v42:u64 = bit.or(v35,v41)
+  v43:usize = const() {"value":6}
+  v44:usize = int.add.checked(offset,v43)
+  v45:u8 = buffer.load(input,v44)
+  v46:u64 = int.cast(v45) {"mode":"wrap"}
+  v47:u64 = const() {"value":48}
+  v48:u64 = int.shl.checked(v46,v47)
+  v49:u64 = bit.or(v42,v48)
+  v50:usize = const() {"value":7}
+  v51:usize = int.add.checked(offset,v50)
+  v52:u8 = buffer.load(input,v51)
+  v53:u64 = int.cast(v52) {"mode":"wrap"}
+  v54:u64 = const() {"value":56}
+  v55:u64 = int.shl.checked(v53,v54)
+  v56:u64 = bit.or(v49,v55)
+  ret(v56)
+end

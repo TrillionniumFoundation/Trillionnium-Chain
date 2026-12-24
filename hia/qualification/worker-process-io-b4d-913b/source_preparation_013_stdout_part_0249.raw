@@ -1,0 +1,22 @@
+[package]
+publish = false
+name = "trnm-types"
+version = "0.1.0"
+edition = "2021"
+license.workspace = true
+
+[features]
+default = []
+hia-market-reputation-native = ["dep:sha2"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+hex = "0.4"
+ed25519-dalek = "3"
+
+[dev-dependencies]
+serde_json = "1"
+
+[build-dependencies]
+sha2 = { version = "=0.10.9", optional = true }

@@ -1,0 +1,422 @@
+{
+  "schema": "trnm-pq128-lifetime-composition-current-v6",
+  "purpose": "research-obligation-bridge",
+  "frozen_review_base_revision": "0f9b30549328e5be20f4d3e6e27bd132b42d90de",
+  "frozen_composition": {
+    "path": "config/pon/pq128-lifetime-composition-v2.json",
+    "sha256": "5b527fbd56885bf7a7cba7516a45f0f911479b0d2867d03ff5361ee3e7a8b052"
+  },
+  "prior_current_composition": {
+    "path": "config/pon/pq128-lifetime-composition-current-v5.json",
+    "sha256": "499c44da0ee3f58c80880c2d3ff634f17b653483992994a02c833b278185eefd"
+  },
+  "previous_current_composition": {
+    "path": "config/pon/pq128-lifetime-composition-current-v4.json",
+    "sha256": "c47dbd0b46a72b915da2ddce8574928d00fce9bc7e3d5a3d5a71efd0c4d142d3"
+  },
+  "older_current_composition": {
+    "path": "config/pon/pq128-lifetime-composition-current-v3.json",
+    "sha256": "80b098c3dcdfe036003e954ef3b6e55c963bebc34c04fd6b0ac06a025c5c117f"
+  },
+  "current_lifetime_correspondence": {
+    "path": "config/pon/pq128-source-correspondence-current-v5.json",
+    "sha256": "16f41197154e0b0fe240d7cf84391f672313ec93ef45944953077e6ad3061bc8",
+    "source_snapshot_sha256": "7f1f02f690d323b6a00930ba2959b444311fbacdae88b3f1358b85ac0cba97b7"
+  },
+  "current_root_correspondence": {
+    "path": "config/pon/pq-root-source-correspondence-current-v6.json",
+    "sha256": "251b22d6e801005c804e78cd41614b19dcfda94c1fa34953c795e15c933294cc",
+    "source_snapshot_sha256": "f4a56306dfebe7e051fd96ab0e01d09dc311c7163ea53bd3e84c6b7897bcf1c0"
+  },
+  "input_manifests": {
+    "legacy": {
+      "path": "config/pon/pq128-lifetime-budget-v1.json",
+      "sha256": "0315e07ca2988b3b209a6fd2980ca6d9aa22a5bb3aa98b5444a041852b2f0afd",
+      "declared_revision": "0f9b30549328e5be20f4d3e6e27bd132b42d90de",
+      "revision_semantics": "declared-event-source-revision"
+    },
+    "root": {
+      "path": "config/pon/pq-root-dependency-register-v3.json",
+      "sha256": "f7d5acafefc33571663b483c0fbd17b55d33be98fcc1df4336de5aa4c2c2ac9a",
+      "declared_revision": "822b973426c3c40d6aab11c74ef7ee69f60257c3",
+      "revision_semantics": "review-base-context-not-all-source-revision"
+    }
+  },
+  "experiment": {
+    "id": "trnm-proposed-joint-lifetime-experiment-v2",
+    "model": "quantum-adaptive-lifetime",
+    "profile": "proposed-native-pnw1-with-root-v2-v3-v4",
+    "status": "uninstantiated",
+    "horizon": null,
+    "stopping_rule": null,
+    "initial_state_and_advice": "unqualified",
+    "prior_preprocessing_included": true,
+    "authority_after_retirement_included": true,
+    "joint_corruption_and_custody_model": "unqualified"
+  },
+  "scope_mappings": {
+    "legacy_domains_to_current_candidate": "unproved",
+    "root_to_legacy_domains": "unproved",
+    "root_replaces_legacy_signature_term": false,
+    "root_is_added_to_legacy_sum": false,
+    "joint_bound_derived": false
+  },
+  "primitive_scope_bridge": {
+    "sha256": {
+      "public_parameter_id": "FIPS180-4/SHA-256",
+      "budget_identity": "one-shared-lifetime-scope-across-both-registers",
+      "maximum": null,
+      "query_unit": null,
+      "merge_rule": "identity-union-no-budget-sum-or-min",
+      "reset_at_register_key_epoch_role_recovery": false
+    },
+    "sha512": {
+      "public_parameter_id": "FIPS180-4/SHA-512",
+      "budget_identity": "one-shared-lifetime-scope-across-both-registers",
+      "maximum": null,
+      "query_unit": null,
+      "merge_rule": "identity-union-no-budget-sum-or-min",
+      "reset_at_register_key_epoch_role_recovery": false
+    },
+    "shake128": {
+      "public_parameter_id": "FIPS202/SHAKE128",
+      "budget_identity": "one-shared-lifetime-scope-across-both-registers",
+      "maximum": null,
+      "query_unit": null,
+      "merge_rule": "identity-union-no-budget-sum-or-min",
+      "reset_at_register_key_epoch_role_recovery": false
+    },
+    "shake256": {
+      "public_parameter_id": "FIPS202/SHAKE256",
+      "budget_identity": "one-shared-lifetime-scope-across-both-registers",
+      "maximum": null,
+      "query_unit": null,
+      "merge_rule": "identity-union-no-budget-sum-or-min",
+      "reset_at_register_key_epoch_role_recovery": false
+    }
+  },
+  "shared_substrates": {
+    "keccak-p1600-24": {
+      "interfaces": [
+        "shake128",
+        "shake256"
+      ],
+      "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+      "interface_level": "xof-to-permutation-mapping-uninstantiated",
+      "resource_transform": null,
+      "maximum_queries": null,
+      "joint_oracle_replacement_bound": null,
+      "independent_oracles_proved": false,
+      "other_sha3_profiles_included": false
+    }
+  },
+  "resource_instances": {
+    "common": {
+      "status": "uninstantiated",
+      "theorem_reference": null,
+      "query_unit": null,
+      "quantum_access_model": null,
+      "auxiliary_state_kind": "unknown",
+      "advice_generation_scope": "unknown",
+      "variables": {
+        "adversary_total_queries": null,
+        "online_queries": null,
+        "offline_search_queries": null,
+        "preprocessing_queries": null,
+        "honest_queries": null,
+        "simulator_queries": null,
+        "extractor_queries": null,
+        "classical_advice_bits": null,
+        "quantum_advice_qubits": null,
+        "total_keys": null,
+        "total_rosters": null,
+        "total_epochs": null,
+        "signing_queries": null,
+        "verification_attempts": null
+      },
+      "coverage_labels": [
+        "online",
+        "offline",
+        "preprocessing",
+        "failed",
+        "cancelled",
+        "rejected",
+        "unpublished",
+        "helpers",
+        "recursive",
+        "all-keys",
+        "all-epochs",
+        "shared-uses",
+        "authority-surviving-retirement"
+      ],
+      "coverage_labels_are_disjoint_buckets": false,
+      "theorem_resource_transform": null,
+      "honest_simulator_extractor_inclusion": "theorem-dependent-uninstantiated",
+      "node_limits_bound_external_queries": false
+    },
+    "shared": {
+      "status": "uninstantiated",
+      "theorem_reference": null,
+      "query_unit": null,
+      "quantum_access_model": null,
+      "auxiliary_state_kind": "unknown",
+      "advice_generation_scope": "unknown",
+      "variables": {
+        "adversary_total_queries": null,
+        "online_queries": null,
+        "offline_search_queries": null,
+        "preprocessing_queries": null,
+        "honest_queries": null,
+        "simulator_queries": null,
+        "extractor_queries": null,
+        "classical_advice_bits": null,
+        "quantum_advice_qubits": null,
+        "total_keys": null,
+        "total_rosters": null,
+        "total_epochs": null,
+        "signing_queries": null,
+        "verification_attempts": null
+      },
+      "coverage_labels": [
+        "online",
+        "offline",
+        "preprocessing",
+        "failed",
+        "cancelled",
+        "rejected",
+        "unpublished",
+        "helpers",
+        "recursive",
+        "all-keys",
+        "all-epochs",
+        "shared-uses",
+        "authority-surviving-retirement"
+      ],
+      "coverage_labels_are_disjoint_buckets": false,
+      "theorem_resource_transform": null,
+      "honest_simulator_extractor_inclusion": "theorem-dependent-uninstantiated",
+      "node_limits_bound_external_queries": false
+    },
+    "ml": {
+      "status": "uninstantiated",
+      "theorem_reference": null,
+      "query_unit": null,
+      "quantum_access_model": null,
+      "auxiliary_state_kind": "unknown",
+      "advice_generation_scope": "unknown",
+      "variables": {
+        "adversary_total_queries": null,
+        "online_queries": null,
+        "offline_search_queries": null,
+        "preprocessing_queries": null,
+        "honest_queries": null,
+        "simulator_queries": null,
+        "extractor_queries": null,
+        "classical_advice_bits": null,
+        "quantum_advice_qubits": null,
+        "total_keys": null,
+        "total_rosters": null,
+        "total_epochs": null,
+        "signing_queries": null,
+        "verification_attempts": null
+      },
+      "coverage_labels": [
+        "online",
+        "offline",
+        "preprocessing",
+        "failed",
+        "cancelled",
+        "rejected",
+        "unpublished",
+        "helpers",
+        "recursive",
+        "all-keys",
+        "all-epochs",
+        "shared-uses",
+        "authority-surviving-retirement"
+      ],
+      "coverage_labels_are_disjoint_buckets": false,
+      "theorem_resource_transform": null,
+      "honest_simulator_extractor_inclusion": "theorem-dependent-uninstantiated",
+      "node_limits_bound_external_queries": false
+    },
+    "slh": {
+      "status": "uninstantiated",
+      "theorem_reference": null,
+      "query_unit": null,
+      "quantum_access_model": null,
+      "auxiliary_state_kind": "unknown",
+      "advice_generation_scope": "unknown",
+      "variables": {
+        "adversary_total_queries": null,
+        "online_queries": null,
+        "offline_search_queries": null,
+        "preprocessing_queries": null,
+        "honest_queries": null,
+        "simulator_queries": null,
+        "extractor_queries": null,
+        "classical_advice_bits": null,
+        "quantum_advice_qubits": null,
+        "total_keys": null,
+        "total_rosters": null,
+        "total_epochs": null,
+        "signing_queries": null,
+        "verification_attempts": null
+      },
+      "coverage_labels": [
+        "online",
+        "offline",
+        "preprocessing",
+        "failed",
+        "cancelled",
+        "rejected",
+        "unpublished",
+        "helpers",
+        "recursive",
+        "all-keys",
+        "all-epochs",
+        "shared-uses",
+        "authority-surviving-retirement"
+      ],
+      "coverage_labels_are_disjoint_buckets": false,
+      "theorem_resource_transform": null,
+      "honest_simulator_extractor_inclusion": "theorem-dependent-uninstantiated",
+      "node_limits_bound_external_queries": false
+    }
+  },
+  "root_event_relation": {
+    "statement": "Bad_root subset C union (B_ML intersection B_SLH)",
+    "status": "unproved-for-project",
+    "common_failure_obligations": [
+      "same-complete-statement-purpose-and-current-roster",
+      "thresholds-distinct-signers-and-successor-possession",
+      "implementation-refinement-and-owner-authority",
+      "corruption-custody-revocation-and-all-state-recovery",
+      "actual-external-effects-and-surviving-liabilities"
+    ]
+  },
+  "conditional_root_arithmetic": {
+    "schema": "trnm-pq128-root-composition-arithmetic-v2",
+    "purpose": "research-model",
+    "experiment_id": "trnm-proposed-joint-lifetime-experiment-v2",
+    "game_id": "uninstantiated-common-root-game-v2",
+    "combiner": "common-plus-shared-plus-min-complete-family-bounds",
+    "family_population": {
+      "roles": [
+        "root-approval",
+        "successor-possession",
+        "anchor-writer",
+        "anchor-response",
+        "effect-provider",
+        "witness-response"
+      ],
+      "required_by_role": {
+        "root-approval": {
+          "required": 2,
+          "roster_size": 3
+        },
+        "successor-possession": {
+          "required": 3,
+          "roster_size": 3
+        },
+        "anchor-writer": {
+          "required": 2,
+          "roster_size": 3
+        },
+        "anchor-response": {
+          "required": 2,
+          "roster_size": 3
+        },
+        "effect-provider": {
+          "required": 2,
+          "roster_size": 3
+        },
+        "witness-response": {
+          "required": 2,
+          "roster_size": 3
+        }
+      },
+      "scope": "all-keys-all-epochs-including-retired-authority",
+      "corruption_model": "unqualified",
+      "threshold_to_forgery_reduction": "uninstantiated"
+    },
+    "inputs": {
+      "common_failure": {
+        "experiment_id": "trnm-proposed-joint-lifetime-experiment-v2",
+        "game_id": "uninstantiated-common-root-game-v2",
+        "model": "quantum-adaptive-lifetime",
+        "scope": "root-common-failure-whole-lifetime",
+        "profile": "joint-root",
+        "resource_instance_id": "common",
+        "status": "unknown",
+        "bound": null,
+        "theorem": null
+      },
+      "shared_game_loss": {
+        "experiment_id": "trnm-proposed-joint-lifetime-experiment-v2",
+        "game_id": "uninstantiated-common-root-game-v2",
+        "model": "quantum-adaptive-lifetime",
+        "scope": "common-game-replacement-whole-lifetime",
+        "profile": "joint-root",
+        "resource_instance_id": "shared",
+        "status": "unknown",
+        "bound": null,
+        "theorem": null
+      },
+      "ml_event": {
+        "experiment_id": "trnm-proposed-joint-lifetime-experiment-v2",
+        "game_id": "uninstantiated-common-root-game-v2",
+        "model": "quantum-adaptive-lifetime",
+        "scope": "threshold-family-whole-lifetime",
+        "profile": "ML-DSA-87",
+        "resource_instance_id": "ml",
+        "status": "unknown",
+        "bound": null,
+        "theorem": null
+      },
+      "ml_loss": {
+        "experiment_id": "trnm-proposed-joint-lifetime-experiment-v2",
+        "game_id": "uninstantiated-common-root-game-v2",
+        "model": "quantum-adaptive-lifetime",
+        "scope": "family-reduction-whole-lifetime",
+        "profile": "ML-DSA-87",
+        "resource_instance_id": "ml",
+        "status": "unknown",
+        "bound": null,
+        "theorem": null
+      },
+      "slh_event": {
+        "experiment_id": "trnm-proposed-joint-lifetime-experiment-v2",
+        "game_id": "uninstantiated-common-root-game-v2",
+        "model": "quantum-adaptive-lifetime",
+        "scope": "threshold-family-whole-lifetime",
+        "profile": "SLH-DSA-SHA2-256s",
+        "resource_instance_id": "slh",
+        "status": "unknown",
+        "bound": null,
+        "theorem": null
+      },
+      "slh_loss": {
+        "experiment_id": "trnm-proposed-joint-lifetime-experiment-v2",
+        "game_id": "uninstantiated-common-root-game-v2",
+        "model": "quantum-adaptive-lifetime",
+        "scope": "family-reduction-whole-lifetime",
+        "profile": "SLH-DSA-SHA2-256s",
+        "resource_instance_id": "slh",
+        "status": "unknown",
+        "bound": null,
+        "theorem": null
+      }
+    }
+  },
+  "additional_loss_accounting": {
+    "placement_in_eight_domains": "unproved",
+    "total": null,
+    "known_budget_headroom_is_not_a_security_bound": true
+  },
+  "actual_lifetime_failure_bound": null,
+  "composition_coverage_proved": false,
+  "whole_chain_hash_query_scope_closed": false,
+  "whole_chain_pq_qualified": false,
+  "production_activation": false
+}

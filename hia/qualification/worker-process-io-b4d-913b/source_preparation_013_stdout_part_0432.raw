@@ -1,0 +1,55 @@
+{
+  "new_helper_sha256": "c47e872ec32756ffea1080e224c501c0353fa4a43754776d60c524bbe5ccd65d",
+  "new_observations": {
+    "3.12.16": {
+      "existing_contract": 17,
+      "failed": 0,
+      "passed": 23,
+      "strict_posix_finder": 2,
+      "virtual_namespace": 4
+    },
+    "3.12.3": {
+      "existing_contract": 17,
+      "failed": 0,
+      "passed": 23,
+      "strict_posix_finder": 2,
+      "virtual_namespace": 4
+    },
+    "3.14.4": {
+      "existing_contract": 17,
+      "failed": 0,
+      "passed": 23,
+      "strict_posix_finder": 2,
+      "virtual_namespace": 4
+    }
+  },
+  "new_regression_test_sha256": "37f82bee7c9014ecccaf3a93bae4c63cc6fcb681b8a3a04eeaaf3d277d53b74d",
+  "new_virtual_test_sha256": "63592360ad093d3bf09cf4f5b7d19b1d215d1ac1399a687d49c944356d06d23a",
+  "old_helper_sha256": "efbc7cebb7c3c026a72754c95216866e52ec4542db1feebd5a50a6b66c4ef02d",
+  "old_observation": {
+    "pinned_3_12_16": "4 of 4",
+    "system_3_12_3": "3 of 4 virtual-origin tests; RecursionError before ntpath admission",
+    "system_3_14_4": "4 of 4"
+  },
+  "old_virtual_test_sha256": "60b457e8dbe048bb6a571bff3d2d864b5054c307f35c8b664791874b2f47396f",
+  "patch_sha256": "34473bb5db7c69e80b24cef2fdda41aaa6dba73ccf3bb40d1cc998d3d351aacd",
+  "pinned_original_aggregate": {
+    "existing_skips": 130,
+    "failed": 0,
+    "passed": 323,
+    "total": 453
+  },
+  "raw_log_identity": {
+    "stderr": {
+      "bytes": 1521,
+      "sha256": "dd488a3835ee9f01ceb05f383b46a1bed22023bc4713ae8f4bbd28ab1a6fd323"
+    },
+    "stdout": {
+      "bytes": 1645,
+      "sha256": "396dd5e62fc7e4a06e07bb25beb762181e713f850b562e360d22884237e17fdb"
+    }
+  },
+  "schema": "trnm-runtime-strict-posix-path-research-evidence-v1",
+  "scope": "strict canonical POSIX path resolution removes lazy pathlib imports in active finder; no model replay, authority, or prior profile relabeling",
+  "source_parent": "7854f0dbd84a5686aee80c04cf535d1bccc64949"
+}

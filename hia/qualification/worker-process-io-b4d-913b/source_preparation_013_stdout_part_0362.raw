@@ -1,0 +1,3729 @@
+{
+  "authorizes_signature": false,
+  "cpu_budget_ns": 200000000,
+  "cpu_timer": "CLOCK_THREAD_CPUTIME_ID",
+  "production_timing_qualified": false,
+  "rows": [
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200159331,
+        "budget_ops": 51840,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200194049,
+        "cpu_per_op": {
+          "max_ns": 4452,
+          "min_ns": 2504,
+          "n": 100,
+          "p50_ns": 4139,
+          "p95_ns": 4384
+        },
+        "fixed_cpu_ns": 26207254,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 26173449,
+        "wall_per_op": {
+          "max_ns": 4447,
+          "min_ns": 2502,
+          "n": 100,
+          "p50_ns": 4135,
+          "p95_ns": 4384
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200182284,
+        "budget_ops": 9664,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200196114,
+        "cpu_per_op": {
+          "max_ns": 31783,
+          "min_ns": 13685,
+          "n": 100,
+          "p50_ns": 21643,
+          "p95_ns": 30168
+        },
+        "fixed_cpu_ns": 145541441,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 145440231,
+        "wall_per_op": {
+          "max_ns": 31777,
+          "min_ns": 13680,
+          "n": 100,
+          "p50_ns": 21620,
+          "p95_ns": 30163
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200437331,
+        "budget_ops": 9920,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 203452848,
+        "cpu_per_op": {
+          "max_ns": 26027,
+          "min_ns": 13425,
+          "n": 100,
+          "p50_ns": 19339,
+          "p95_ns": 23360
+        },
+        "fixed_cpu_ns": 123311518,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 123761799,
+        "wall_per_op": {
+          "max_ns": 30699,
+          "min_ns": 13422,
+          "n": 100,
+          "p50_ns": 19321,
+          "p95_ns": 23752
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200669485,
+        "budget_ops": 10176,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200686310,
+        "cpu_per_op": {
+          "max_ns": 23124,
+          "min_ns": 12533,
+          "n": 100,
+          "p50_ns": 20289,
+          "p95_ns": 22071
+        },
+        "fixed_cpu_ns": 116190672,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 116127423,
+        "wall_per_op": {
+          "max_ns": 23101,
+          "min_ns": 12526,
+          "n": 100,
+          "p50_ns": 20285,
+          "p95_ns": 22046
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200797165,
+        "budget_ops": 9152,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200843034,
+        "cpu_per_op": {
+          "max_ns": 25926,
+          "min_ns": 13663,
+          "n": 100,
+          "p50_ns": 21224,
+          "p95_ns": 24250
+        },
+        "fixed_cpu_ns": 131537781,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 131444939,
+        "wall_per_op": {
+          "max_ns": 25921,
+          "min_ns": 13660,
+          "n": 100,
+          "p50_ns": 21214,
+          "p95_ns": 24238
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200234693,
+        "budget_ops": 53120,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200285872,
+        "cpu_per_op": {
+          "max_ns": 4669,
+          "min_ns": 3540,
+          "n": 100,
+          "p50_ns": 4195,
+          "p95_ns": 4594
+        },
+        "fixed_cpu_ns": 26863048,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 26822849,
+        "wall_per_op": {
+          "max_ns": 4665,
+          "min_ns": 3535,
+          "n": 100,
+          "p50_ns": 4191,
+          "p95_ns": 4589
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200652113,
+        "budget_ops": 7296,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200665723,
+        "cpu_per_op": {
+          "max_ns": 30221,
+          "min_ns": 26693,
+          "n": 100,
+          "p50_ns": 27754,
+          "p95_ns": 29801
+        },
+        "fixed_cpu_ns": 179096141,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 179059481,
+        "wall_per_op": {
+          "max_ns": 30215,
+          "min_ns": 26688,
+          "n": 100,
+          "p50_ns": 27749,
+          "p95_ns": 29795
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 135
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 201300155,
+        "budget_ops": 10496,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 201331088,
+        "cpu_per_op": {
+          "max_ns": 28872,
+          "min_ns": 13454,
+          "n": 100,
+          "p50_ns": 26809,
+          "p95_ns": 28472
+        },
+        "fixed_cpu_ns": 155867974,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 155815097,
+        "wall_per_op": {
+          "max_ns": 28867,
+          "min_ns": 13451,
+          "n": 100,
+          "p50_ns": 26805,
+          "p95_ns": 28466
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 135
+    },
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200124957,
+        "budget_ops": 52992,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200144057,
+        "cpu_per_op": {
+          "max_ns": 4635,
+          "min_ns": 4237,
+          "n": 100,
+          "p50_ns": 4403,
+          "p95_ns": 4574
+        },
+        "fixed_cpu_ns": 28193744,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 28160030,
+        "wall_per_op": {
+          "max_ns": 4630,
+          "min_ns": 4232,
+          "n": 100,
+          "p50_ns": 4399,
+          "p95_ns": 4567
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 135
+    },
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200003290,
+        "budget_ops": 49024,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200633423,
+        "cpu_per_op": {
+          "max_ns": 4502,
+          "min_ns": 3988,
+          "n": 100,
+          "p50_ns": 4169,
+          "p95_ns": 4281
+        },
+        "fixed_cpu_ns": 26699722,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 26679582,
+        "wall_per_op": {
+          "max_ns": 4668,
+          "min_ns": 3983,
+          "n": 100,
+          "p50_ns": 4164,
+          "p95_ns": 4276
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 135
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200514166,
+        "budget_ops": 8640,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200536952,
+        "cpu_per_op": {
+          "max_ns": 28638,
+          "min_ns": 25683,
+          "n": 100,
+          "p50_ns": 26818,
+          "p95_ns": 28085
+        },
+        "fixed_cpu_ns": 172589284,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 172551689,
+        "wall_per_op": {
+          "max_ns": 28633,
+          "min_ns": 25678,
+          "n": 100,
+          "p50_ns": 26813,
+          "p95_ns": 28080
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 135
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200281991,
+        "budget_ops": 9024,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 207514410,
+        "cpu_per_op": {
+          "max_ns": 30411,
+          "min_ns": 13972,
+          "n": 100,
+          "p50_ns": 24687,
+          "p95_ns": 26972
+        },
+        "fixed_cpu_ns": 137818680,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 137736752,
+        "wall_per_op": {
+          "max_ns": 30393,
+          "min_ns": 13967,
+          "n": 100,
+          "p50_ns": 24661,
+          "p95_ns": 26955
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200226366,
+        "budget_ops": 22400,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200253281,
+        "cpu_per_op": {
+          "max_ns": 11745,
+          "min_ns": 5283,
+          "n": 100,
+          "p50_ns": 8740,
+          "p95_ns": 9319
+        },
+        "fixed_cpu_ns": 49822200,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 49779754,
+        "wall_per_op": {
+          "max_ns": 11727,
+          "min_ns": 5278,
+          "n": 100,
+          "p50_ns": 8730,
+          "p95_ns": 9314
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200152769,
+        "budget_ops": 43264,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200166419,
+        "cpu_per_op": {
+          "max_ns": 4786,
+          "min_ns": 4529,
+          "n": 100,
+          "p50_ns": 4603,
+          "p95_ns": 4730
+        },
+        "fixed_cpu_ns": 29555100,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 29522429,
+        "wall_per_op": {
+          "max_ns": 4782,
+          "min_ns": 4523,
+          "n": 100,
+          "p50_ns": 4597,
+          "p95_ns": 4724
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200573566,
+        "budget_ops": 18176,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200591234,
+        "cpu_per_op": {
+          "max_ns": 12749,
+          "min_ns": 11109,
+          "n": 100,
+          "p50_ns": 11809,
+          "p95_ns": 12587
+        },
+        "fixed_cpu_ns": 75884675,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 75849599,
+        "wall_per_op": {
+          "max_ns": 12744,
+          "min_ns": 11086,
+          "n": 100,
+          "p50_ns": 11804,
+          "p95_ns": 12582
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200181042,
+        "budget_ops": 23616,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200205944,
+        "cpu_per_op": {
+          "max_ns": 10852,
+          "min_ns": 9755,
+          "n": 100,
+          "p50_ns": 10296,
+          "p95_ns": 10602
+        },
+        "fixed_cpu_ns": 65602011,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 65563014,
+        "wall_per_op": {
+          "max_ns": 10847,
+          "min_ns": 9750,
+          "n": 100,
+          "p50_ns": 10291,
+          "p95_ns": 10593
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200127021,
+        "budget_ops": 59072,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 203152227,
+        "cpu_per_op": {
+          "max_ns": 4508,
+          "min_ns": 2595,
+          "n": 100,
+          "p50_ns": 3118,
+          "p95_ns": 4103
+        },
+        "fixed_cpu_ns": 21023597,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 20994137,
+        "wall_per_op": {
+          "max_ns": 4504,
+          "min_ns": 2592,
+          "n": 100,
+          "p50_ns": 3115,
+          "p95_ns": 4097
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200193235,
+        "budget_ops": 24000,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 202833821,
+        "cpu_per_op": {
+          "max_ns": 10155,
+          "min_ns": 5308,
+          "n": 100,
+          "p50_ns": 9387,
+          "p95_ns": 9914
+        },
+        "fixed_cpu_ns": 58984487,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 78276788,
+        "wall_per_op": {
+          "max_ns": 56733,
+          "min_ns": 5305,
+          "n": 100,
+          "p50_ns": 9406,
+          "p95_ns": 56015
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200150975,
+        "budget_ops": 83904,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200441535,
+        "cpu_per_op": {
+          "max_ns": 2609,
+          "min_ns": 2398,
+          "n": 100,
+          "p50_ns": 2490,
+          "p95_ns": 2586
+        },
+        "fixed_cpu_ns": 15970595,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 15937725,
+        "wall_per_op": {
+          "max_ns": 2604,
+          "min_ns": 2388,
+          "n": 100,
+          "p50_ns": 2485,
+          "p95_ns": 2580
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200243890,
+        "budget_ops": 21760,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200280584,
+        "cpu_per_op": {
+          "max_ns": 12093,
+          "min_ns": 10908,
+          "n": 100,
+          "p50_ns": 11340,
+          "p95_ns": 11985
+        },
+        "fixed_cpu_ns": 73134867,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 73100297,
+        "wall_per_op": {
+          "max_ns": 12088,
+          "min_ns": 10903,
+          "n": 100,
+          "p50_ns": 11336,
+          "p95_ns": 11980
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200578485,
+        "budget_ops": 24192,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 203609162,
+        "cpu_per_op": {
+          "max_ns": 17489,
+          "min_ns": 5373,
+          "n": 100,
+          "p50_ns": 6785,
+          "p95_ns": 9661
+        },
+        "fixed_cpu_ns": 48746399,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 48717494,
+        "wall_per_op": {
+          "max_ns": 17470,
+          "min_ns": 5370,
+          "n": 100,
+          "p50_ns": 6774,
+          "p95_ns": 9655
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200186994,
+        "budget_ops": 26560,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 206201243,
+        "cpu_per_op": {
+          "max_ns": 10185,
+          "min_ns": 5320,
+          "n": 100,
+          "p50_ns": 9354,
+          "p95_ns": 9956
+        },
+        "fixed_cpu_ns": 57911952,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 57864395,
+        "wall_per_op": {
+          "max_ns": 10179,
+          "min_ns": 5315,
+          "n": 100,
+          "p50_ns": 9350,
+          "p95_ns": 9952
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200568267,
+        "budget_ops": 23360,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 203585519,
+        "cpu_per_op": {
+          "max_ns": 10426,
+          "min_ns": 9240,
+          "n": 100,
+          "p50_ns": 9840,
+          "p95_ns": 10302
+        },
+        "fixed_cpu_ns": 62943018,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 62906902,
+        "wall_per_op": {
+          "max_ns": 10422,
+          "min_ns": 9232,
+          "n": 100,
+          "p50_ns": 9835,
+          "p95_ns": 10296
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200128494,
+        "budget_ops": 113920,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 215011872,
+        "cpu_per_op": {
+          "max_ns": 2541,
+          "min_ns": 2245,
+          "n": 100,
+          "p50_ns": 2392,
+          "p95_ns": 2473
+        },
+        "fixed_cpu_ns": 15242626,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 15209994,
+        "wall_per_op": {
+          "max_ns": 2534,
+          "min_ns": 2240,
+          "n": 100,
+          "p50_ns": 2384,
+          "p95_ns": 2467
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200056799,
+        "budget_ops": 26880,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200096129,
+        "cpu_per_op": {
+          "max_ns": 11956,
+          "min_ns": 4634,
+          "n": 100,
+          "p50_ns": 8217,
+          "p95_ns": 8839
+        },
+        "fixed_cpu_ns": 47518878,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 47468085,
+        "wall_per_op": {
+          "max_ns": 11947,
+          "min_ns": 4631,
+          "n": 100,
+          "p50_ns": 8206,
+          "p95_ns": 8829
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200275528,
+        "budget_ops": 26752,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200312434,
+        "cpu_per_op": {
+          "max_ns": 16908,
+          "min_ns": 4573,
+          "n": 100,
+          "p50_ns": 7544,
+          "p95_ns": 8217
+        },
+        "fixed_cpu_ns": 45688625,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 45642916,
+        "wall_per_op": {
+          "max_ns": 16883,
+          "min_ns": 4570,
+          "n": 100,
+          "p50_ns": 7538,
+          "p95_ns": 8205
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200000484,
+        "budget_ops": 19897280,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 201226304,
+        "cpu_per_op": {
+          "max_ns": 30,
+          "min_ns": 10,
+          "n": 100,
+          "p50_ns": 11,
+          "p95_ns": 14
+        },
+        "fixed_cpu_ns": 79330,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 51507,
+        "wall_per_op": {
+          "max_ns": 9,
+          "min_ns": 7,
+          "n": 100,
+          "p50_ns": 7,
+          "p95_ns": 8
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200000325,
+        "budget_ops": 18256448,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200478746,
+        "cpu_per_op": {
+          "max_ns": 23,
+          "min_ns": 7,
+          "n": 100,
+          "p50_ns": 7,
+          "p95_ns": 9
+        },
+        "fixed_cpu_ns": 53352,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 34333,
+        "wall_per_op": {
+          "max_ns": 6,
+          "min_ns": 5,
+          "n": 100,
+          "p50_ns": 5,
+          "p95_ns": 5
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200012577,
+        "budget_ops": 26496,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200040896,
+        "cpu_per_op": {
+          "max_ns": 8259,
+          "min_ns": 4433,
+          "n": 100,
+          "p50_ns": 6913,
+          "p95_ns": 8071
+        },
+        "fixed_cpu_ns": 41936326,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 41883347,
+        "wall_per_op": {
+          "max_ns": 8227,
+          "min_ns": 4430,
+          "n": 100,
+          "p50_ns": 6908,
+          "p95_ns": 8055
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 135
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200031252,
+        "budget_ops": 26048,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200047408,
+        "cpu_per_op": {
+          "max_ns": 9640,
+          "min_ns": 7153,
+          "n": 100,
+          "p50_ns": 7640,
+          "p95_ns": 7999
+        },
+        "fixed_cpu_ns": 49164479,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 49058551,
+        "wall_per_op": {
+          "max_ns": 9630,
+          "min_ns": 7141,
+          "n": 100,
+          "p50_ns": 7630,
+          "p95_ns": 7978
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 135
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200408437,
+        "budget_ops": 9152,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 201961140,
+        "cpu_per_op": {
+          "max_ns": 26265,
+          "min_ns": 14181,
+          "n": 100,
+          "p50_ns": 20591,
+          "p95_ns": 24487
+        },
+        "fixed_cpu_ns": 130801525,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 130667903,
+        "wall_per_op": {
+          "max_ns": 26260,
+          "min_ns": 14172,
+          "n": 100,
+          "p50_ns": 20578,
+          "p95_ns": 24483
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200679856,
+        "budget_ops": 11136,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 209711824,
+        "cpu_per_op": {
+          "max_ns": 24077,
+          "min_ns": 12278,
+          "n": 100,
+          "p50_ns": 18128,
+          "p95_ns": 22032
+        },
+        "fixed_cpu_ns": 116002530,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 115879155,
+        "wall_per_op": {
+          "max_ns": 24018,
+          "min_ns": 12273,
+          "n": 100,
+          "p50_ns": 18105,
+          "p95_ns": 22028
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200055276,
+        "budget_ops": 50688,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200105056,
+        "cpu_per_op": {
+          "max_ns": 4555,
+          "min_ns": 3206,
+          "n": 100,
+          "p50_ns": 4048,
+          "p95_ns": 4279
+        },
+        "fixed_cpu_ns": 25158919,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 25125968,
+        "wall_per_op": {
+          "max_ns": 4550,
+          "min_ns": 3203,
+          "n": 100,
+          "p50_ns": 4043,
+          "p95_ns": 4274
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200199436,
+        "budget_ops": 53760,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200215984,
+        "cpu_per_op": {
+          "max_ns": 4415,
+          "min_ns": 3517,
+          "n": 100,
+          "p50_ns": 3940,
+          "p95_ns": 4322
+        },
+        "fixed_cpu_ns": 25326734,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 25287786,
+        "wall_per_op": {
+          "max_ns": 4411,
+          "min_ns": 3512,
+          "n": 100,
+          "p50_ns": 3935,
+          "p95_ns": 4318
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200606157,
+        "budget_ops": 10304,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200663843,
+        "cpu_per_op": {
+          "max_ns": 25324,
+          "min_ns": 13268,
+          "n": 100,
+          "p50_ns": 20108,
+          "p95_ns": 23365
+        },
+        "fixed_cpu_ns": 128100417,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 128555803,
+        "wall_per_op": {
+          "max_ns": 28382,
+          "min_ns": 13263,
+          "n": 100,
+          "p50_ns": 20136,
+          "p95_ns": 24584
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200041641,
+        "budget_ops": 9664,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200626462,
+        "cpu_per_op": {
+          "max_ns": 25473,
+          "min_ns": 13924,
+          "n": 100,
+          "p50_ns": 20410,
+          "p95_ns": 24681
+        },
+        "fixed_cpu_ns": 129303886,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 132186021,
+        "wall_per_op": {
+          "max_ns": 66553,
+          "min_ns": 13916,
+          "n": 100,
+          "p50_ns": 20506,
+          "p95_ns": 24724
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200052181,
+        "budget_ops": 9344,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 203262346,
+        "cpu_per_op": {
+          "max_ns": 25009,
+          "min_ns": 13911,
+          "n": 100,
+          "p50_ns": 21049,
+          "p95_ns": 24684
+        },
+        "fixed_cpu_ns": 135402766,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 135295379,
+        "wall_per_op": {
+          "max_ns": 25004,
+          "min_ns": 13908,
+          "n": 100,
+          "p50_ns": 21024,
+          "p95_ns": 24678
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 140
+    },
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200128434,
+        "budget_ops": 48768,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 203296880,
+        "cpu_per_op": {
+          "max_ns": 4607,
+          "min_ns": 3488,
+          "n": 100,
+          "p50_ns": 4124,
+          "p95_ns": 4524
+        },
+        "fixed_cpu_ns": 26512372,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 26476158,
+        "wall_per_op": {
+          "max_ns": 4602,
+          "min_ns": 3484,
+          "n": 100,
+          "p50_ns": 4116,
+          "p95_ns": 4519
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 140
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200699481,
+        "budget_ops": 8384,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200753171,
+        "cpu_per_op": {
+          "max_ns": 27500,
+          "min_ns": 19805,
+          "n": 100,
+          "p50_ns": 22457,
+          "p95_ns": 25619
+        },
+        "fixed_cpu_ns": 145985949,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 145881750,
+        "wall_per_op": {
+          "max_ns": 27494,
+          "min_ns": 19781,
+          "n": 100,
+          "p50_ns": 22443,
+          "p95_ns": 25614
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 140
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200935654,
+        "budget_ops": 9088,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200979063,
+        "cpu_per_op": {
+          "max_ns": 25364,
+          "min_ns": 20614,
+          "n": 100,
+          "p50_ns": 23234,
+          "p95_ns": 24920
+        },
+        "fixed_cpu_ns": 149260699,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 149190676,
+        "wall_per_op": {
+          "max_ns": 25351,
+          "min_ns": 20604,
+          "n": 100,
+          "p50_ns": 23220,
+          "p95_ns": 24910
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 140
+    },
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200075244,
+        "budget_ops": 51392,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200119805,
+        "cpu_per_op": {
+          "max_ns": 6878,
+          "min_ns": 2530,
+          "n": 100,
+          "p50_ns": 3882,
+          "p95_ns": 5429
+        },
+        "fixed_cpu_ns": 25056595,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 25007048,
+        "wall_per_op": {
+          "max_ns": 6868,
+          "min_ns": 2528,
+          "n": 100,
+          "p50_ns": 3877,
+          "p95_ns": 5376
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 140
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200163290,
+        "budget_ops": 9280,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 206187039,
+        "cpu_per_op": {
+          "max_ns": 27875,
+          "min_ns": 14609,
+          "n": 100,
+          "p50_ns": 21144,
+          "p95_ns": 23323
+        },
+        "fixed_cpu_ns": 132462409,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 132387859,
+        "wall_per_op": {
+          "max_ns": 27862,
+          "min_ns": 14605,
+          "n": 100,
+          "p50_ns": 21134,
+          "p95_ns": 23310
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200031031,
+        "budget_ops": 51200,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200050015,
+        "cpu_per_op": {
+          "max_ns": 4909,
+          "min_ns": 3774,
+          "n": 100,
+          "p50_ns": 4222,
+          "p95_ns": 4605
+        },
+        "fixed_cpu_ns": 27131430,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 27089499,
+        "wall_per_op": {
+          "max_ns": 4903,
+          "min_ns": 3769,
+          "n": 100,
+          "p50_ns": 4217,
+          "p95_ns": 4595
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200195117,
+        "budget_ops": 23744,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 222059674,
+        "cpu_per_op": {
+          "max_ns": 11734,
+          "min_ns": 5899,
+          "n": 100,
+          "p50_ns": 10001,
+          "p95_ns": 11183
+        },
+        "fixed_cpu_ns": 62451634,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 62401694,
+        "wall_per_op": {
+          "max_ns": 11729,
+          "min_ns": 5896,
+          "n": 100,
+          "p50_ns": 9996,
+          "p95_ns": 11177
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200049026,
+        "budget_ops": 22016,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200908001,
+        "cpu_per_op": {
+          "max_ns": 11705,
+          "min_ns": 5765,
+          "n": 100,
+          "p50_ns": 9054,
+          "p95_ns": 11235
+        },
+        "fixed_cpu_ns": 59423538,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 59352607,
+        "wall_per_op": {
+          "max_ns": 11700,
+          "min_ns": 5729,
+          "n": 100,
+          "p50_ns": 9043,
+          "p95_ns": 11228
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200369796,
+        "budget_ops": 24512,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 205087111,
+        "cpu_per_op": {
+          "max_ns": 14145,
+          "min_ns": 5562,
+          "n": 100,
+          "p50_ns": 9559,
+          "p95_ns": 10247
+        },
+        "fixed_cpu_ns": 54018321,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 53972613,
+        "wall_per_op": {
+          "max_ns": 14136,
+          "min_ns": 5559,
+          "n": 100,
+          "p50_ns": 9550,
+          "p95_ns": 10242
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200621746,
+        "budget_ops": 20928,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 206686524,
+        "cpu_per_op": {
+          "max_ns": 11079,
+          "min_ns": 6169,
+          "n": 100,
+          "p50_ns": 9762,
+          "p95_ns": 10584
+        },
+        "fixed_cpu_ns": 62592105,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 62552459,
+        "wall_per_op": {
+          "max_ns": 11074,
+          "min_ns": 6166,
+          "n": 100,
+          "p50_ns": 9757,
+          "p95_ns": 10575
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200057531,
+        "budget_ops": 55360,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 203095766,
+        "cpu_per_op": {
+          "max_ns": 5039,
+          "min_ns": 2887,
+          "n": 100,
+          "p50_ns": 4321,
+          "p95_ns": 4713
+        },
+        "fixed_cpu_ns": 26932072,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 26891126,
+        "wall_per_op": {
+          "max_ns": 5033,
+          "min_ns": 2883,
+          "n": 100,
+          "p50_ns": 4315,
+          "p95_ns": 4708
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200454463,
+        "budget_ops": 25408,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200508253,
+        "cpu_per_op": {
+          "max_ns": 12903,
+          "min_ns": 5928,
+          "n": 100,
+          "p50_ns": 9347,
+          "p95_ns": 10120
+        },
+        "fixed_cpu_ns": 57826187,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 57769929,
+        "wall_per_op": {
+          "max_ns": 12894,
+          "min_ns": 5925,
+          "n": 100,
+          "p50_ns": 9339,
+          "p95_ns": 10114
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200209685,
+        "budget_ops": 24704,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200236534,
+        "cpu_per_op": {
+          "max_ns": 9877,
+          "min_ns": 5549,
+          "n": 100,
+          "p50_ns": 9372,
+          "p95_ns": 9806
+        },
+        "fixed_cpu_ns": 56313021,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 56274833,
+        "wall_per_op": {
+          "max_ns": 9872,
+          "min_ns": 5546,
+          "n": 100,
+          "p50_ns": 9367,
+          "p95_ns": 9801
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200036532,
+        "budget_ops": 104448,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200057059,
+        "cpu_per_op": {
+          "max_ns": 2332,
+          "min_ns": 2065,
+          "n": 100,
+          "p50_ns": 2152,
+          "p95_ns": 2237
+        },
+        "fixed_cpu_ns": 13839194,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 13808469,
+        "wall_per_op": {
+          "max_ns": 2311,
+          "min_ns": 2060,
+          "n": 100,
+          "p50_ns": 2147,
+          "p95_ns": 2230
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200006526,
+        "budget_ops": 105216,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200023457,
+        "cpu_per_op": {
+          "max_ns": 2253,
+          "min_ns": 1306,
+          "n": 100,
+          "p50_ns": 1948,
+          "p95_ns": 2126
+        },
+        "fixed_cpu_ns": 12253496,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 12219589,
+        "wall_per_op": {
+          "max_ns": 2250,
+          "min_ns": 1303,
+          "n": 100,
+          "p50_ns": 1943,
+          "p95_ns": 2122
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200456468,
+        "budget_ops": 24576,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 201043555,
+        "cpu_per_op": {
+          "max_ns": 8374,
+          "min_ns": 4668,
+          "n": 100,
+          "p50_ns": 4897,
+          "p95_ns": 8153
+        },
+        "fixed_cpu_ns": 35564491,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 35531243,
+        "wall_per_op": {
+          "max_ns": 8369,
+          "min_ns": 4665,
+          "n": 100,
+          "p50_ns": 4894,
+          "p95_ns": 8145
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200317709,
+        "budget_ops": 25280,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200371288,
+        "cpu_per_op": {
+          "max_ns": 20325,
+          "min_ns": 4785,
+          "n": 100,
+          "p50_ns": 8187,
+          "p95_ns": 11854
+        },
+        "fixed_cpu_ns": 51502801,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 51409393,
+        "wall_per_op": {
+          "max_ns": 20308,
+          "min_ns": 4782,
+          "n": 100,
+          "p50_ns": 8173,
+          "p95_ns": 11832
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200334418,
+        "budget_ops": 29312,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200404259,
+        "cpu_per_op": {
+          "max_ns": 11126,
+          "min_ns": 4267,
+          "n": 100,
+          "p50_ns": 7168,
+          "p95_ns": 7873
+        },
+        "fixed_cpu_ns": 43160064,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 43106105,
+        "wall_per_op": {
+          "max_ns": 11119,
+          "min_ns": 4215,
+          "n": 100,
+          "p50_ns": 7144,
+          "p95_ns": 7864
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200000864,
+        "budget_ops": 19576896,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200027314,
+        "cpu_per_op": {
+          "max_ns": 28,
+          "min_ns": 10,
+          "n": 100,
+          "p50_ns": 12,
+          "p95_ns": 13
+        },
+        "fixed_cpu_ns": 80658,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 54414,
+        "wall_per_op": {
+          "max_ns": 9,
+          "min_ns": 7,
+          "n": 100,
+          "p50_ns": 8,
+          "p95_ns": 8
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200211309,
+        "budget_ops": 27648,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200921898,
+        "cpu_per_op": {
+          "max_ns": 8705,
+          "min_ns": 4265,
+          "n": 100,
+          "p50_ns": 6985,
+          "p95_ns": 8418
+        },
+        "fixed_cpu_ns": 42410474,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 42384130,
+        "wall_per_op": {
+          "max_ns": 8666,
+          "min_ns": 4262,
+          "n": 100,
+          "p50_ns": 6977,
+          "p95_ns": 8413
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200103457,
+        "budget_ops": 25984,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 201133724,
+        "cpu_per_op": {
+          "max_ns": 8077,
+          "min_ns": 4671,
+          "n": 100,
+          "p50_ns": 7257,
+          "p95_ns": 7849
+        },
+        "fixed_cpu_ns": 45437696,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 45376777,
+        "wall_per_op": {
+          "max_ns": 8058,
+          "min_ns": 4667,
+          "n": 100,
+          "p50_ns": 7248,
+          "p95_ns": 7826
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200000635,
+        "budget_ops": 18446464,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 209111935,
+        "cpu_per_op": {
+          "max_ns": 16,
+          "min_ns": 7,
+          "n": 100,
+          "p50_ns": 7,
+          "p95_ns": 8
+        },
+        "fixed_cpu_ns": 52174,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 33712,
+        "wall_per_op": {
+          "max_ns": 6,
+          "min_ns": 5,
+          "n": 100,
+          "p50_ns": 5,
+          "p95_ns": 5
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 140
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200300135,
+        "budget_ops": 28160,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200328849,
+        "cpu_per_op": {
+          "max_ns": 8395,
+          "min_ns": 4196,
+          "n": 100,
+          "p50_ns": 6271,
+          "p95_ns": 8112
+        },
+        "fixed_cpu_ns": 38341258,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 38307792,
+        "wall_per_op": {
+          "max_ns": 8389,
+          "min_ns": 4193,
+          "n": 100,
+          "p50_ns": 6258,
+          "p95_ns": 8106
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 140
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 201077089,
+        "budget_ops": 10176,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 204096129,
+        "cpu_per_op": {
+          "max_ns": 25535,
+          "min_ns": 13451,
+          "n": 100,
+          "p50_ns": 20255,
+          "p95_ns": 24400
+        },
+        "fixed_cpu_ns": 124855120,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 139725658,
+        "wall_per_op": {
+          "max_ns": 68168,
+          "min_ns": 13447,
+          "n": 100,
+          "p50_ns": 20293,
+          "p95_ns": 25501
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200051861,
+        "budget_ops": 57088,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200086134,
+        "cpu_per_op": {
+          "max_ns": 4006,
+          "min_ns": 3442,
+          "n": 100,
+          "p50_ns": 3613,
+          "p95_ns": 3881
+        },
+        "fixed_cpu_ns": 23387723,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 23334666,
+        "wall_per_op": {
+          "max_ns": 3998,
+          "min_ns": 3435,
+          "n": 100,
+          "p50_ns": 3607,
+          "p95_ns": 3857
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200073050,
+        "budget_ops": 10624,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200158681,
+        "cpu_per_op": {
+          "max_ns": 22232,
+          "min_ns": 14550,
+          "n": 100,
+          "p50_ns": 20421,
+          "p95_ns": 21836
+        },
+        "fixed_cpu_ns": 129713081,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 129618948,
+        "wall_per_op": {
+          "max_ns": 22193,
+          "min_ns": 14544,
+          "n": 100,
+          "p50_ns": 20405,
+          "p95_ns": 21824
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 201458352,
+        "budget_ops": 9536,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 201534787,
+        "cpu_per_op": {
+          "max_ns": 23917,
+          "min_ns": 14438,
+          "n": 100,
+          "p50_ns": 21704,
+          "p95_ns": 23204
+        },
+        "fixed_cpu_ns": 135200089,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 138114646,
+        "wall_per_op": {
+          "max_ns": 68915,
+          "min_ns": 14435,
+          "n": 100,
+          "p50_ns": 21690,
+          "p95_ns": 23288
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200035860,
+        "budget_ops": 56768,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 209064006,
+        "cpu_per_op": {
+          "max_ns": 4418,
+          "min_ns": 2713,
+          "n": 100,
+          "p50_ns": 4239,
+          "p95_ns": 4376
+        },
+        "fixed_cpu_ns": 26309022,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 26275682,
+        "wall_per_op": {
+          "max_ns": 4413,
+          "min_ns": 2710,
+          "n": 100,
+          "p50_ns": 4235,
+          "p95_ns": 4371
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 201015071,
+        "budget_ops": 10496,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 205124003,
+        "cpu_per_op": {
+          "max_ns": 24607,
+          "min_ns": 13406,
+          "n": 100,
+          "p50_ns": 19736,
+          "p95_ns": 21304
+        },
+        "fixed_cpu_ns": 124044533,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 123899487,
+        "wall_per_op": {
+          "max_ns": 24595,
+          "min_ns": 13400,
+          "n": 100,
+          "p50_ns": 19714,
+          "p95_ns": 21284
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200053564,
+        "budget_ops": 58496,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 206308610,
+        "cpu_per_op": {
+          "max_ns": 5247,
+          "min_ns": 2391,
+          "n": 100,
+          "p50_ns": 3488,
+          "p95_ns": 3981
+        },
+        "fixed_cpu_ns": 20538369,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 20501062,
+        "wall_per_op": {
+          "max_ns": 5236,
+          "min_ns": 2388,
+          "n": 100,
+          "p50_ns": 3484,
+          "p95_ns": 3978
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 1
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200653787,
+        "budget_ops": 10560,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 210353520,
+        "cpu_per_op": {
+          "max_ns": 30052,
+          "min_ns": 12644,
+          "n": 100,
+          "p50_ns": 17497,
+          "p95_ns": 20716
+        },
+        "fixed_cpu_ns": 109522921,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 109431588,
+        "wall_per_op": {
+          "max_ns": 30012,
+          "min_ns": 12637,
+          "n": 100,
+          "p50_ns": 17471,
+          "p95_ns": 20688
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 1
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200616005,
+        "budget_ops": 9920,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 203512598,
+        "cpu_per_op": {
+          "max_ns": 24242,
+          "min_ns": 13228,
+          "n": 100,
+          "p50_ns": 19838,
+          "p95_ns": 23011
+        },
+        "fixed_cpu_ns": 125426523,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 125332928,
+        "wall_per_op": {
+          "max_ns": 24224,
+          "min_ns": 13225,
+          "n": 100,
+          "p50_ns": 19823,
+          "p95_ns": 22995
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 1
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200466306,
+        "budget_ops": 9280,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200494300,
+        "cpu_per_op": {
+          "max_ns": 27801,
+          "min_ns": 14050,
+          "n": 100,
+          "p50_ns": 21202,
+          "p95_ns": 24918
+        },
+        "fixed_cpu_ns": 133886417,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 136835489,
+        "wall_per_op": {
+          "max_ns": 63391,
+          "min_ns": 14045,
+          "n": 100,
+          "p50_ns": 21291,
+          "p95_ns": 25162
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 1
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 201065107,
+        "budget_ops": 9664,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 203251680,
+        "cpu_per_op": {
+          "max_ns": 27327,
+          "min_ns": 13426,
+          "n": 100,
+          "p50_ns": 18990,
+          "p95_ns": 25746
+        },
+        "fixed_cpu_ns": 123701487,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 124202987,
+        "wall_per_op": {
+          "max_ns": 35632,
+          "min_ns": 13423,
+          "n": 100,
+          "p50_ns": 18971,
+          "p95_ns": 25732
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 1
+    },
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200099308,
+        "budget_ops": 54592,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200128585,
+        "cpu_per_op": {
+          "max_ns": 4162,
+          "min_ns": 2609,
+          "n": 100,
+          "p50_ns": 3810,
+          "p95_ns": 4070
+        },
+        "fixed_cpu_ns": 23698422,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 23662799,
+        "wall_per_op": {
+          "max_ns": 4143,
+          "min_ns": 2606,
+          "n": 100,
+          "p50_ns": 3805,
+          "p95_ns": 4060
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200457078,
+        "budget_ops": 23296,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 201271585,
+        "cpu_per_op": {
+          "max_ns": 10293,
+          "min_ns": 5797,
+          "n": 100,
+          "p50_ns": 9210,
+          "p95_ns": 10090
+        },
+        "fixed_cpu_ns": 57324230,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 57268510,
+        "wall_per_op": {
+          "max_ns": 10288,
+          "min_ns": 5794,
+          "n": 100,
+          "p50_ns": 9204,
+          "p95_ns": 10084
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200722354,
+        "budget_ops": 23616,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 201154606,
+        "cpu_per_op": {
+          "max_ns": 15858,
+          "min_ns": 5243,
+          "n": 100,
+          "p50_ns": 8022,
+          "p95_ns": 9307
+        },
+        "fixed_cpu_ns": 49024910,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 48981775,
+        "wall_per_op": {
+          "max_ns": 15846,
+          "min_ns": 5240,
+          "n": 100,
+          "p50_ns": 8017,
+          "p95_ns": 9303
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200194735,
+        "budget_ops": 53248,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200297492,
+        "cpu_per_op": {
+          "max_ns": 5164,
+          "min_ns": 2575,
+          "n": 100,
+          "p50_ns": 3855,
+          "p95_ns": 4313
+        },
+        "fixed_cpu_ns": 23862906,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 23825735,
+        "wall_per_op": {
+          "max_ns": 5160,
+          "min_ns": 2573,
+          "n": 100,
+          "p50_ns": 3842,
+          "p95_ns": 4309
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200147238,
+        "budget_ops": 54144,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200320145,
+        "cpu_per_op": {
+          "max_ns": 4407,
+          "min_ns": 2526,
+          "n": 100,
+          "p50_ns": 3757,
+          "p95_ns": 4171
+        },
+        "fixed_cpu_ns": 22054464,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 22020253,
+        "wall_per_op": {
+          "max_ns": 4401,
+          "min_ns": 2523,
+          "n": 100,
+          "p50_ns": 3752,
+          "p95_ns": 4166
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200377338,
+        "budget_ops": 24192,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200451830,
+        "cpu_per_op": {
+          "max_ns": 9126,
+          "min_ns": 5357,
+          "n": 100,
+          "p50_ns": 8219,
+          "p95_ns": 8844
+        },
+        "fixed_cpu_ns": 52222161,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 52182010,
+        "wall_per_op": {
+          "max_ns": 9121,
+          "min_ns": 5353,
+          "n": 100,
+          "p50_ns": 8212,
+          "p95_ns": 8835
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200145315,
+        "budget_ops": 23616,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 206775014,
+        "cpu_per_op": {
+          "max_ns": 16718,
+          "min_ns": 5397,
+          "n": 100,
+          "p50_ns": 8413,
+          "p95_ns": 9236
+        },
+        "fixed_cpu_ns": 53489885,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 53435892,
+        "wall_per_op": {
+          "max_ns": 16690,
+          "min_ns": 5394,
+          "n": 100,
+          "p50_ns": 8406,
+          "p95_ns": 9207
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200254069,
+        "budget_ops": 23168,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200794713,
+        "cpu_per_op": {
+          "max_ns": 16568,
+          "min_ns": 5043,
+          "n": 100,
+          "p50_ns": 8608,
+          "p95_ns": 9153
+        },
+        "fixed_cpu_ns": 52610028,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 52564737,
+        "wall_per_op": {
+          "max_ns": 16548,
+          "min_ns": 5040,
+          "n": 100,
+          "p50_ns": 8599,
+          "p95_ns": 9148
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200090822,
+        "budget_ops": 113216,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200117015,
+        "cpu_per_op": {
+          "max_ns": 2213,
+          "min_ns": 1312,
+          "n": 100,
+          "p50_ns": 2011,
+          "p95_ns": 2151
+        },
+        "fixed_cpu_ns": 12735968,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 12701529,
+        "wall_per_op": {
+          "max_ns": 2209,
+          "min_ns": 1308,
+          "n": 100,
+          "p50_ns": 2006,
+          "p95_ns": 2146
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200246865,
+        "budget_ops": 25088,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200270643,
+        "cpu_per_op": {
+          "max_ns": 13009,
+          "min_ns": 5542,
+          "n": 100,
+          "p50_ns": 9340,
+          "p95_ns": 9849
+        },
+        "fixed_cpu_ns": 56942649,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 56905048,
+        "wall_per_op": {
+          "max_ns": 12999,
+          "min_ns": 5537,
+          "n": 100,
+          "p50_ns": 9328,
+          "p95_ns": 9843
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200381747,
+        "budget_ops": 23744,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200400546,
+        "cpu_per_op": {
+          "max_ns": 9932,
+          "min_ns": 5319,
+          "n": 100,
+          "p50_ns": 9183,
+          "p95_ns": 9728
+        },
+        "fixed_cpu_ns": 52398978,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 52926841,
+        "wall_per_op": {
+          "max_ns": 18606,
+          "min_ns": 5317,
+          "n": 100,
+          "p50_ns": 9176,
+          "p95_ns": 9730
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200102485,
+        "budget_ops": 103680,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200137053,
+        "cpu_per_op": {
+          "max_ns": 2247,
+          "min_ns": 2072,
+          "n": 100,
+          "p50_ns": 2131,
+          "p95_ns": 2202
+        },
+        "fixed_cpu_ns": 13669797,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 13636219,
+        "wall_per_op": {
+          "max_ns": 2243,
+          "min_ns": 2068,
+          "n": 100,
+          "p50_ns": 2127,
+          "p95_ns": 2196
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200141138,
+        "budget_ops": 26560,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200937500,
+        "cpu_per_op": {
+          "max_ns": 9507,
+          "min_ns": 4825,
+          "n": 100,
+          "p50_ns": 7644,
+          "p95_ns": 8631
+        },
+        "fixed_cpu_ns": 44104014,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 44060691,
+        "wall_per_op": {
+          "max_ns": 9503,
+          "min_ns": 4822,
+          "n": 100,
+          "p50_ns": 7634,
+          "p95_ns": 8609
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200000785,
+        "budget_ops": 19973888,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 218717264,
+        "cpu_per_op": {
+          "max_ns": 24,
+          "min_ns": 10,
+          "n": 100,
+          "p50_ns": 11,
+          "p95_ns": 14
+        },
+        "fixed_cpu_ns": 75334,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 50203,
+        "wall_per_op": {
+          "max_ns": 8,
+          "min_ns": 7,
+          "n": 100,
+          "p50_ns": 7,
+          "p95_ns": 8
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200373392,
+        "budget_ops": 28736,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 218988251,
+        "cpu_per_op": {
+          "max_ns": 9011,
+          "min_ns": 4902,
+          "n": 100,
+          "p50_ns": 7862,
+          "p95_ns": 8841
+        },
+        "fixed_cpu_ns": 48462856,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 48412047,
+        "wall_per_op": {
+          "max_ns": 9005,
+          "min_ns": 4899,
+          "n": 100,
+          "p50_ns": 7855,
+          "p95_ns": 8835
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200315172,
+        "budget_ops": 31104,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200371232,
+        "cpu_per_op": {
+          "max_ns": 9043,
+          "min_ns": 4287,
+          "n": 100,
+          "p50_ns": 7155,
+          "p95_ns": 7883
+        },
+        "fixed_cpu_ns": 41469311,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 41422456,
+        "wall_per_op": {
+          "max_ns": 9037,
+          "min_ns": 4283,
+          "n": 100,
+          "p50_ns": 7151,
+          "p95_ns": 7875
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200052883,
+        "budget_ops": 31616,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 204949760,
+        "cpu_per_op": {
+          "max_ns": 7880,
+          "min_ns": 4233,
+          "n": 100,
+          "p50_ns": 6608,
+          "p95_ns": 7377
+        },
+        "fixed_cpu_ns": 37617176,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 37569322,
+        "wall_per_op": {
+          "max_ns": 7840,
+          "min_ns": 4230,
+          "n": 100,
+          "p50_ns": 6603,
+          "p95_ns": 7366
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200470293,
+        "budget_ops": 27776,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200491276,
+        "cpu_per_op": {
+          "max_ns": 10187,
+          "min_ns": 4277,
+          "n": 100,
+          "p50_ns": 6812,
+          "p95_ns": 7643
+        },
+        "fixed_cpu_ns": 42061148,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 42021270,
+        "wall_per_op": {
+          "max_ns": 10183,
+          "min_ns": 4274,
+          "n": 100,
+          "p50_ns": 6807,
+          "p95_ns": 7638
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 1
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200000415,
+        "budget_ops": 18345472,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 203012274,
+        "cpu_per_op": {
+          "max_ns": 19,
+          "min_ns": 9,
+          "n": 100,
+          "p50_ns": 10,
+          "p95_ns": 12
+        },
+        "fixed_cpu_ns": 71218,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 48311,
+        "wall_per_op": {
+          "max_ns": 8,
+          "min_ns": 6,
+          "n": 100,
+          "p50_ns": 7,
+          "p95_ns": 8
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 1
+    },
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200080554,
+        "budget_ops": 57920,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 215342119,
+        "cpu_per_op": {
+          "max_ns": 4518,
+          "min_ns": 2434,
+          "n": 100,
+          "p50_ns": 3571,
+          "p95_ns": 4016
+        },
+        "fixed_cpu_ns": 21755840,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 21721050,
+        "wall_per_op": {
+          "max_ns": 4509,
+          "min_ns": 2431,
+          "n": 100,
+          "p50_ns": 3566,
+          "p95_ns": 4012
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200559921,
+        "budget_ops": 9792,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200610991,
+        "cpu_per_op": {
+          "max_ns": 26104,
+          "min_ns": 12940,
+          "n": 100,
+          "p50_ns": 22449,
+          "p95_ns": 25256
+        },
+        "fixed_cpu_ns": 132721035,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 132662167,
+        "wall_per_op": {
+          "max_ns": 26088,
+          "min_ns": 12935,
+          "n": 100,
+          "p50_ns": 22444,
+          "p95_ns": 25237
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200559481,
+        "budget_ops": 9920,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200621451,
+        "cpu_per_op": {
+          "max_ns": 27540,
+          "min_ns": 13098,
+          "n": 100,
+          "p50_ns": 19727,
+          "p95_ns": 21320
+        },
+        "fixed_cpu_ns": 120313652,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 121741909,
+        "wall_per_op": {
+          "max_ns": 44204,
+          "min_ns": 13095,
+          "n": 100,
+          "p50_ns": 19691,
+          "p95_ns": 21511
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200403047,
+        "budget_ops": 10048,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200454899,
+        "cpu_per_op": {
+          "max_ns": 24245,
+          "min_ns": 12925,
+          "n": 100,
+          "p50_ns": 19642,
+          "p95_ns": 22458
+        },
+        "fixed_cpu_ns": 122161752,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 122064006,
+        "wall_per_op": {
+          "max_ns": 24176,
+          "min_ns": 12922,
+          "n": 100,
+          "p50_ns": 19625,
+          "p95_ns": 22447
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200613241,
+        "budget_ops": 10112,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200642089,
+        "cpu_per_op": {
+          "max_ns": 23082,
+          "min_ns": 15135,
+          "n": 100,
+          "p50_ns": 21047,
+          "p95_ns": 22144
+        },
+        "fixed_cpu_ns": 132489995,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 132366249,
+        "wall_per_op": {
+          "max_ns": 23067,
+          "min_ns": 15124,
+          "n": 100,
+          "p50_ns": 21015,
+          "p95_ns": 22102
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200093389,
+        "budget_ops": 57152,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200128318,
+        "cpu_per_op": {
+          "max_ns": 4206,
+          "min_ns": 2512,
+          "n": 100,
+          "p50_ns": 3612,
+          "p95_ns": 3908
+        },
+        "fixed_cpu_ns": 23002062,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 22961142,
+        "wall_per_op": {
+          "max_ns": 4203,
+          "min_ns": 2509,
+          "n": 100,
+          "p50_ns": 3607,
+          "p95_ns": 3904
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200620063,
+        "budget_ops": 10048,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 209087434,
+        "cpu_per_op": {
+          "max_ns": 28238,
+          "min_ns": 13250,
+          "n": 100,
+          "p50_ns": 20063,
+          "p95_ns": 22759
+        },
+        "fixed_cpu_ns": 125639760,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 125512975,
+        "wall_per_op": {
+          "max_ns": 28215,
+          "min_ns": 13247,
+          "n": 100,
+          "p50_ns": 20040,
+          "p95_ns": 22739
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 21
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200337504,
+        "budget_ops": 10816,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200656347,
+        "cpu_per_op": {
+          "max_ns": 25501,
+          "min_ns": 12818,
+          "n": 100,
+          "p50_ns": 18824,
+          "p95_ns": 23169
+        },
+        "fixed_cpu_ns": 120596746,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 120478476,
+        "wall_per_op": {
+          "max_ns": 25466,
+          "min_ns": 12815,
+          "n": 100,
+          "p50_ns": 18813,
+          "p95_ns": 23142
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 21
+    },
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200021012,
+        "budget_ops": 61056,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 217536486,
+        "cpu_per_op": {
+          "max_ns": 4322,
+          "min_ns": 2460,
+          "n": 100,
+          "p50_ns": 3155,
+          "p95_ns": 3918
+        },
+        "fixed_cpu_ns": 20186918,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 20156690,
+        "wall_per_op": {
+          "max_ns": 4317,
+          "min_ns": 2458,
+          "n": 100,
+          "p50_ns": 3148,
+          "p95_ns": 3912
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 21
+    },
+    {
+      "expected_shape": true,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200258888,
+        "budget_ops": 56384,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200299469,
+        "cpu_per_op": {
+          "max_ns": 4858,
+          "min_ns": 2809,
+          "n": 100,
+          "p50_ns": 3917,
+          "p95_ns": 4654
+        },
+        "fixed_cpu_ns": 23799633,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 31745791,
+        "wall_per_op": {
+          "max_ns": 50243,
+          "min_ns": 2806,
+          "n": 100,
+          "p50_ns": 3938,
+          "p95_ns": 4850
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 21
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200180522,
+        "budget_ops": 11392,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 209793977,
+        "cpu_per_op": {
+          "max_ns": 27527,
+          "min_ns": 13488,
+          "n": 100,
+          "p50_ns": 21577,
+          "p95_ns": 25823
+        },
+        "fixed_cpu_ns": 133390934,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 133301991,
+        "wall_per_op": {
+          "max_ns": 27514,
+          "min_ns": 13485,
+          "n": 100,
+          "p50_ns": 21562,
+          "p95_ns": 25791
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 21
+    },
+    {
+      "expected_shape": true,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200492474,
+        "budget_ops": 11840,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200530080,
+        "cpu_per_op": {
+          "max_ns": 34734,
+          "min_ns": 12412,
+          "n": 100,
+          "p50_ns": 12976,
+          "p95_ns": 20411
+        },
+        "fixed_cpu_ns": 92603659,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 92562244,
+        "wall_per_op": {
+          "max_ns": 34717,
+          "min_ns": 12409,
+          "n": 100,
+          "p50_ns": 12973,
+          "p95_ns": 20383
+        }
+      },
+      "stratum": "challenge_changed_shape_only",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200471785,
+        "budget_ops": 24320,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200490356,
+        "cpu_per_op": {
+          "max_ns": 11182,
+          "min_ns": 4902,
+          "n": 100,
+          "p50_ns": 8020,
+          "p95_ns": 8970
+        },
+        "fixed_cpu_ns": 47771262,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 47710924,
+        "wall_per_op": {
+          "max_ns": 11159,
+          "min_ns": 4899,
+          "n": 100,
+          "p50_ns": 8004,
+          "p95_ns": 8958
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200031952,
+        "budget_ops": 57728,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200063257,
+        "cpu_per_op": {
+          "max_ns": 5600,
+          "min_ns": 2505,
+          "n": 100,
+          "p50_ns": 3776,
+          "p95_ns": 3906
+        },
+        "fixed_cpu_ns": 21640122,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 21606655,
+        "wall_per_op": {
+          "max_ns": 5588,
+          "min_ns": 2503,
+          "n": 100,
+          "p50_ns": 3771,
+          "p95_ns": 3901
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200144223,
+        "budget_ops": 22528,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200605262,
+        "cpu_per_op": {
+          "max_ns": 22618,
+          "min_ns": 5592,
+          "n": 100,
+          "p50_ns": 8451,
+          "p95_ns": 9986
+        },
+        "fixed_cpu_ns": 55133483,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 55063611,
+        "wall_per_op": {
+          "max_ns": 22593,
+          "min_ns": 5589,
+          "n": 100,
+          "p50_ns": 8444,
+          "p95_ns": 9969
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200586440,
+        "budget_ops": 23808,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200652119,
+        "cpu_per_op": {
+          "max_ns": 13627,
+          "min_ns": 6114,
+          "n": 100,
+          "p50_ns": 10342,
+          "p95_ns": 11785
+        },
+        "fixed_cpu_ns": 63238060,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 63208432,
+        "wall_per_op": {
+          "max_ns": 13605,
+          "min_ns": 6111,
+          "n": 100,
+          "p50_ns": 10338,
+          "p95_ns": 11780
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200020762,
+        "budget_ops": 54912,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200936442,
+        "cpu_per_op": {
+          "max_ns": 4144,
+          "min_ns": 2609,
+          "n": 100,
+          "p50_ns": 3935,
+          "p95_ns": 4084
+        },
+        "fixed_cpu_ns": 24947961,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 24902975,
+        "wall_per_op": {
+          "max_ns": 4139,
+          "min_ns": 2606,
+          "n": 100,
+          "p50_ns": 3927,
+          "p95_ns": 4079
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200297550,
+        "budget_ops": 24256,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 203915356,
+        "cpu_per_op": {
+          "max_ns": 12745,
+          "min_ns": 5269,
+          "n": 100,
+          "p50_ns": 6851,
+          "p95_ns": 9032
+        },
+        "fixed_cpu_ns": 47581692,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 47534911,
+        "wall_per_op": {
+          "max_ns": 12742,
+          "min_ns": 5265,
+          "n": 100,
+          "p50_ns": 6846,
+          "p95_ns": 9025
+        }
+      },
+      "stratum": "norm_boundary_control",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200111231,
+        "budget_ops": 94592,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 206178321,
+        "cpu_per_op": {
+          "max_ns": 2425,
+          "min_ns": 2055,
+          "n": 100,
+          "p50_ns": 2307,
+          "p95_ns": 2379
+        },
+        "fixed_cpu_ns": 14663247,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 14627734,
+        "wall_per_op": {
+          "max_ns": 2421,
+          "min_ns": 2050,
+          "n": 100,
+          "p50_ns": 2303,
+          "p95_ns": 2374
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200345930,
+        "budget_ops": 20160,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200373017,
+        "cpu_per_op": {
+          "max_ns": 10243,
+          "min_ns": 7732,
+          "n": 100,
+          "p50_ns": 9385,
+          "p95_ns": 9744
+        },
+        "fixed_cpu_ns": 59534062,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 59480419,
+        "wall_per_op": {
+          "max_ns": 10229,
+          "min_ns": 7727,
+          "n": 100,
+          "p50_ns": 9375,
+          "p95_ns": 9737
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200279496,
+        "budget_ops": 21184,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200299530,
+        "cpu_per_op": {
+          "max_ns": 10573,
+          "min_ns": 5141,
+          "n": 100,
+          "p50_ns": 9388,
+          "p95_ns": 10093
+        },
+        "fixed_cpu_ns": 56541040,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 56501969,
+        "wall_per_op": {
+          "max_ns": 10569,
+          "min_ns": 5138,
+          "n": 100,
+          "p50_ns": 9382,
+          "p95_ns": 10089
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200031061,
+        "budget_ops": 20160,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200049553,
+        "cpu_per_op": {
+          "max_ns": 11692,
+          "min_ns": 5438,
+          "n": 100,
+          "p50_ns": 8663,
+          "p95_ns": 10946
+        },
+        "fixed_cpu_ns": 56241584,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 56200118,
+        "wall_per_op": {
+          "max_ns": 11687,
+          "min_ns": 5435,
+          "n": 100,
+          "p50_ns": 8657,
+          "p95_ns": 10942
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200074303,
+        "budget_ops": 21440,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 203094882,
+        "cpu_per_op": {
+          "max_ns": 9864,
+          "min_ns": 5493,
+          "n": 100,
+          "p50_ns": 9108,
+          "p95_ns": 9604
+        },
+        "fixed_cpu_ns": 55699137,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 61528689,
+        "wall_per_op": {
+          "max_ns": 55059,
+          "min_ns": 5490,
+          "n": 100,
+          "p50_ns": 9138,
+          "p95_ns": 9670
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "budget_actual_cpu_ns": 200068041,
+        "budget_ops": 96128,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200139641,
+        "cpu_per_op": {
+          "max_ns": 2388,
+          "min_ns": 1331,
+          "n": 100,
+          "p50_ns": 2038,
+          "p95_ns": 2251
+        },
+        "fixed_cpu_ns": 12748276,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 12713172,
+        "wall_per_op": {
+          "max_ns": 2383,
+          "min_ns": 1328,
+          "n": 100,
+          "p50_ns": 2034,
+          "p95_ns": 2246
+        }
+      },
+      "stratum": "hint_count_over55",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200070204,
+        "budget_ops": 22976,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200144360,
+        "cpu_per_op": {
+          "max_ns": 10167,
+          "min_ns": 4973,
+          "n": 100,
+          "p50_ns": 8777,
+          "p95_ns": 9971
+        },
+        "fixed_cpu_ns": 56174117,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 56130708,
+        "wall_per_op": {
+          "max_ns": 10163,
+          "min_ns": 4970,
+          "n": 100,
+          "p50_ns": 8771,
+          "p95_ns": 9966
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200199277,
+        "budget_ops": 27584,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200222146,
+        "cpu_per_op": {
+          "max_ns": 9829,
+          "min_ns": 4525,
+          "n": 100,
+          "p50_ns": 8163,
+          "p95_ns": 8919
+        },
+        "fixed_cpu_ns": 50013088,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 49964882,
+        "wall_per_op": {
+          "max_ns": 9824,
+          "min_ns": 4522,
+          "n": 100,
+          "p50_ns": 8159,
+          "p95_ns": 8915
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200000634,
+        "budget_ops": 17454592,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200055073,
+        "cpu_per_op": {
+          "max_ns": 20,
+          "min_ns": 7,
+          "n": 100,
+          "p50_ns": 8,
+          "p95_ns": 9
+        },
+        "fixed_cpu_ns": 54201,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 34794,
+        "wall_per_op": {
+          "max_ns": 6,
+          "min_ns": 5,
+          "n": 100,
+          "p50_ns": 5,
+          "p95_ns": 5
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "rust_original_parser",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200000585,
+        "budget_ops": 17040896,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 210592583,
+        "cpu_per_op": {
+          "max_ns": 33,
+          "min_ns": 14,
+          "n": 100,
+          "p50_ns": 15,
+          "p95_ns": 17
+        },
+        "fixed_cpu_ns": 98849,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 65735,
+        "wall_per_op": {
+          "max_ns": 11,
+          "min_ns": 9,
+          "n": 100,
+          "p50_ns": 10,
+          "p95_ns": 10
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_preallocated",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200077116,
+        "budget_ops": 26752,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200119484,
+        "cpu_per_op": {
+          "max_ns": 11412,
+          "min_ns": 4349,
+          "n": 100,
+          "p50_ns": 7399,
+          "p95_ns": 8695
+        },
+        "fixed_cpu_ns": 42175613,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 42137364,
+        "wall_per_op": {
+          "max_ns": 11406,
+          "min_ns": 4344,
+          "n": 100,
+          "p50_ns": 7387,
+          "p95_ns": 8686
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 21
+    },
+    {
+      "expected_shape": false,
+      "method": "native_shape_guarded",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "budget_actual_cpu_ns": 200308600,
+        "budget_ops": 25856,
+        "budget_target_ns": 200000000,
+        "budget_wall_ns": 200328475,
+        "cpu_per_op": {
+          "max_ns": 10685,
+          "min_ns": 5085,
+          "n": 100,
+          "p50_ns": 8425,
+          "p95_ns": 10418
+        },
+        "fixed_cpu_ns": 54401513,
+        "fixed_operations": 6400,
+        "fixed_wall_ns": 54359494,
+        "wall_per_op": {
+          "max_ns": 10680,
+          "min_ns": 5082,
+          "n": 100,
+          "p50_ns": 8414,
+          "p95_ns": 10413
+        }
+      },
+      "stratum": "width3308",
+      "tcId": 21
+    }
+  ],
+  "schema": "trnm.pq.public-shape-local-cost.v1"
+}

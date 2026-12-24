@@ -1,0 +1,218 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_partition_projection_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  input_len_native:usize = buffer.len(input)
+  input_len:u64 = int.cast(input_len_native) {"mode":"wrap"}
+  header_len:u64 = const() {"value":12}
+  enough:bool = compare.ge(input_len,header_len)
+  branch enough header(input,output,scratch,input_len) short()
+block short()
+  short_code:u32 = const() {"value":1}
+  ret(short_code)
+block header(h_in:readbuf,h_out:mutbuf,h_scratch:mutbuf,h_len:u64)
+  h_zero:u64 = const() {"value":0}
+  h_magic:u64 = call(h_in,h_zero) {"function":"pp_read32"}
+  h_expected:u64 = const() {"value":827740752}
+  h_ok:bool = compare.eq(h_magic,h_expected)
+  branch h_ok counts(h_in,h_out,h_scratch,h_len) magic()
+block magic()
+  magic_code:u32 = const() {"value":2}
+  ret(magic_code)
+block counts(c_in:readbuf,c_out:mutbuf,c_scratch:mutbuf,c_len:u64)
+  c_four:u64 = const() {"value":4}
+  c_eight:u64 = const() {"value":8}
+  c_prior:u64 = call(c_in,c_four) {"function":"pp_read32"}
+  c_current:u64 = call(c_in,c_eight) {"function":"pp_read32"}
+  c_bound:u64 = const() {"value":65536}
+  c_prior_ok:bool = compare.le(c_prior,c_bound)
+  c_current_ok:bool = compare.le(c_current,c_bound)
+  c_both:bool = bool.and(c_prior_ok,c_current_ok)
+  branch c_both extent(c_in,c_out,c_scratch,c_len,c_prior,c_current) bounds()
+block bounds()
+  bounds_code:u32 = const() {"value":3}
+  ret(bounds_code)
+block extent(e_in:readbuf,e_out:mutbuf,e_scratch:mutbuf,e_len:u64,e_prior:u64,e_current:u64)
+  e_row:u64 = const() {"value":64}
+  e_head:u64 = const() {"value":12}
+  e_prior_size:u64 = int.mul.wrap(e_prior,e_row)
+  e_current_size:u64 = int.mul.wrap(e_current,e_row)
+  e_mid:u64 = int.add.wrap(e_head,e_prior_size)
+  e_total:u64 = int.add.wrap(e_mid,e_current_size)
+  e_input_ok:bool = compare.eq(e_len,e_total)
+  e_out_native:usize = buffer.len(e_out)
+  e_out_len:u64 = int.cast(e_out_native) {"mode":"wrap"}
+  e_mask:u64 = const() {"value":4096}
+  e_out_ok:bool = compare.ge(e_out_len,e_mask)
+  e_both:bool = bool.and(e_input_ok,e_out_ok)
+  branch e_both validate(e_in,e_out,e_scratch,e_head,e_mid,e_total) bounds()
+block validate(v_in:readbuf,v_out:mutbuf,v_scratch:mutbuf,v_start:u64,v_mid:u64,v_total:u64)
+  v_prior_valid:bool = call(v_in,v_start,v_mid) {"function":"pp_order"}
+  branch v_prior_valid validate_current(v_in,v_out,v_scratch,v_start,v_mid,v_total) unordered()
+block validate_current(cu_in:readbuf,cu_out:mutbuf,cu_scratch:mutbuf,cu_start:u64,cu_mid:u64,cu_total:u64)
+  cu_valid:bool = call(cu_in,cu_mid,cu_total) {"function":"pp_order"}
+  branch cu_valid emit(cu_in,cu_out,cu_scratch,cu_start,cu_mid,cu_total) unordered()
+block unordered()
+  unordered_code:u32 = const() {"value":4}
+  ret(unordered_code)
+block emit(m_in:readbuf,m_out:mutbuf,m_scratch:mutbuf,m_start:u64,m_mid:u64,m_total:u64)
+  m_status:u32 = call(m_in,m_out,m_start,m_mid,m_total) {"function":"pp_emit"}
+  ret(m_status)
+end
+
+fn pp_lex(input:readbuf,left:u64,right:u64,count:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,left:u64,right:u64,count:u64)
+  zero:u64 = const() {"value":0}
+  jump loop(input,left,right,count,zero)
+block loop(l_in:readbuf,l_left:u64,l_right:u64,l_count:u64,l_index:u64)
+  l_more:bool = compare.lt(l_index,l_count)
+  branch l_more load(l_in,l_left,l_right,l_count,l_index) equal()
+block load(b_in:readbuf,b_left:u64,b_right:u64,b_count:u64,b_index:u64)
+  b_a:u64 = int.add.wrap(b_left,b_index)
+  b_b:u64 = int.add.wrap(b_right,b_index)
+  b_aidx:usize = int.cast(b_a) {"mode":"wrap"}
+  b_bidx:usize = int.cast(b_b) {"mode":"wrap"}
+  b_byte_a:u8 = buffer.load(b_in,b_aidx)
+  b_byte_b:u8 = buffer.load(b_in,b_bidx)
+  b_less:bool = compare.lt(b_byte_a,b_byte_b)
+  branch b_less less() check(b_in,b_left,b_right,b_count,b_index,b_byte_a,b_byte_b)
+block check(c_in:readbuf,c_left:u64,c_right:u64,c_count:u64,c_index:u64,c_a:u8,c_b:u8)
+  c_greater:bool = compare.gt(c_a,c_b)
+  branch c_greater greater() advance(c_in,c_left,c_right,c_count,c_index)
+block advance(a_in:readbuf,a_left:u64,a_right:u64,a_count:u64,a_index:u64)
+  a_one:u64 = const() {"value":1}
+  a_next:u64 = int.add.wrap(a_index,a_one)
+  jump loop(a_in,a_left,a_right,a_count,a_next)
+block equal()
+  equal_code:u32 = const() {"value":0}
+  ret(equal_code)
+block less()
+  less_code:u32 = const() {"value":1}
+  ret(less_code)
+block greater()
+  greater_code:u32 = const() {"value":2}
+  ret(greater_code)
+end
+
+fn pp_order(input:readbuf,start:u64,endoff:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,start:u64,endoff:u64)
+  row:u64 = const() {"value":64}
+  next:u64 = int.add.wrap(start,row)
+  jump loop(input,start,next,endoff)
+block loop(o_in:readbuf,o_prior:u64,o_next:u64,o_end:u64)
+  o_more:bool = compare.lt(o_next,o_end)
+  branch o_more check(o_in,o_prior,o_next,o_end) valid()
+block check(c_in:readbuf,c_prior:u64,c_next:u64,c_end:u64)
+  c_key_len:u64 = const() {"value":32}
+  c_cmp:u32 = call(c_in,c_prior,c_next,c_key_len) {"function":"pp_lex"}
+  c_one:u32 = const() {"value":1}
+  c_ok:bool = compare.eq(c_cmp,c_one)
+  branch c_ok advance(c_in,c_next,c_end) invalid()
+block advance(a_in:readbuf,a_current:u64,a_end:u64)
+  a_row:u64 = const() {"value":64}
+  a_next:u64 = int.add.wrap(a_current,a_row)
+  jump loop(a_in,a_current,a_next,a_end)
+block valid()
+  valid_value:bool = const() {"value":true}
+  ret(valid_value)
+block invalid()
+  invalid_value:bool = const() {"value":false}
+  ret(invalid_value)
+end
+
+fn pp_prefix(input:readbuf,rowoff:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,rowoff:u64)
+  one:u64 = const() {"value":1}
+  second:u64 = int.add.wrap(rowoff,one)
+  firstidx:usize = int.cast(rowoff) {"mode":"wrap"}
+  secondidx:usize = int.cast(second) {"mode":"wrap"}
+  first:u8 = buffer.load(input,firstidx)
+  secondbyte:u8 = buffer.load(input,secondidx)
+  first64:u64 = int.cast(first) {"mode":"wrap"}
+  second64:u64 = int.cast(secondbyte) {"mode":"wrap"}
+  four:u64 = const() {"value":4}
+  high:u64 = int.shl.checked(first64,four)
+  low:u64 = int.shr.checked(second64,four)
+  prefix:u64 = bit.or(high,low)
+  ret(prefix)
+end
+
+fn pp_group_end(input:readbuf,start:u64,endoff:u64,prefix:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,start:u64,endoff:u64,prefix:u64)
+  jump loop(input,start,endoff,prefix)
+block loop(l_in:readbuf,l_offset:u64,l_end:u64,l_prefix:u64)
+  l_more:bool = compare.lt(l_offset,l_end)
+  branch l_more check(l_in,l_offset,l_end,l_prefix) done(l_offset)
+block check(c_in:readbuf,c_offset:u64,c_end:u64,c_prefix:u64)
+  c_actual:u64 = call(c_in,c_offset) {"function":"pp_prefix"}
+  c_matches:bool = compare.eq(c_actual,c_prefix)
+  branch c_matches advance(c_in,c_offset,c_end,c_prefix) done(c_offset)
+block advance(a_in:readbuf,a_offset:u64,a_end:u64,a_prefix:u64)
+  a_row:u64 = const() {"value":64}
+  a_next:u64 = int.add.wrap(a_offset,a_row)
+  jump loop(a_in,a_next,a_end,a_prefix)
+block done(d_offset:u64)
+  ret(d_offset)
+end
+
+fn pp_emit(input:readbuf,output:mutbuf,prior_start:u64,mid:u64,total:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,prior_start:u64,mid:u64,total:u64)
+  zero:u64 = const() {"value":0}
+  jump loop(input,output,prior_start,mid,mid,total,zero)
+block loop(l_in:readbuf,l_out:mutbuf,l_prior:u64,l_current:u64,l_mid:u64,l_total:u64,l_prefix:u64)
+  l_bound:u64 = const() {"value":4096}
+  l_more:bool = compare.lt(l_prefix,l_bound)
+  branch l_more groups(l_in,l_out,l_prior,l_current,l_mid,l_total,l_prefix) done()
+block groups(g_in:readbuf,g_out:mutbuf,g_prior:u64,g_current:u64,g_mid:u64,g_total:u64,g_prefix:u64)
+  g_prior_end:u64 = call(g_in,g_prior,g_mid,g_prefix) {"function":"pp_group_end"}
+  g_current_end:u64 = call(g_in,g_current,g_total,g_prefix) {"function":"pp_group_end"}
+  g_prior_len:u64 = int.sub.wrap(g_prior_end,g_prior)
+  g_current_len:u64 = int.sub.wrap(g_current_end,g_current)
+  g_nonempty:bool = compare.gt(g_current_end,g_current)
+  g_same_len:bool = compare.eq(g_prior_len,g_current_len)
+  g_can_match:bool = bool.and(g_nonempty,g_same_len)
+  branch g_can_match compare(g_in,g_out,g_prior,g_current,g_mid,g_total,g_prefix,g_prior_end,g_current_end,g_current_len) miss(g_in,g_out,g_prior_end,g_current_end,g_mid,g_total,g_prefix)
+block compare(c_in:readbuf,c_out:mutbuf,c_prior:u64,c_current:u64,c_mid:u64,c_total:u64,c_prefix:u64,c_prior_end:u64,c_current_end:u64,c_len:u64)
+  c_cmp:u32 = call(c_in,c_prior,c_current,c_len) {"function":"pp_lex"}
+  c_zero:u32 = const() {"value":0}
+  c_equal:bool = compare.eq(c_cmp,c_zero)
+  c_one_bit:u8 = const() {"value":1}
+  c_zero_bit:u8 = const() {"value":0}
+  c_bit:u8 = select(c_equal,c_one_bit,c_zero_bit)
+  jump store(c_in,c_out,c_prior_end,c_current_end,c_mid,c_total,c_prefix,c_bit)
+block miss(m_in:readbuf,m_out:mutbuf,m_prior:u64,m_current:u64,m_mid:u64,m_total:u64,m_prefix:u64)
+  m_zero:u8 = const() {"value":0}
+  jump store(m_in,m_out,m_prior,m_current,m_mid,m_total,m_prefix,m_zero)
+block store(s_in:readbuf,s_out:mutbuf,s_prior:u64,s_current:u64,s_mid:u64,s_total:u64,s_prefix:u64,s_bit:u8)
+  s_index:usize = int.cast(s_prefix) {"mode":"wrap"}
+  _ = buffer.store(s_out,s_index,s_bit)
+  s_one:u64 = const() {"value":1}
+  s_next:u64 = int.add.wrap(s_prefix,s_one)
+  jump loop(s_in,s_out,s_prior,s_current,s_mid,s_total,s_next)
+block done()
+  done_code:u32 = const() {"value":0}
+  ret(done_code)
+end
+
+fn pp_read32(v0:readbuf,v1:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:readbuf,v1:u64)
+  v2:u64 = const() {"value":0}
+  jump b1(v0,v1,v2,v2)
+block b1(v3:readbuf,v4:u64,v5:u64,v6:u64)
+  v7:u64 = const() {"value":4}
+  v8:bool = compare.lt(v6,v7)
+  branch v8 b2(v3,v4,v5,v6) b3(v3,v5)
+block b2(v9:readbuf,v10:u64,v11:u64,v12:u64)
+  v17:u64 = int.add.wrap(v10,v12)
+  v18:usize = int.cast(v17) {"mode":"wrap"}
+  v19:u8 = buffer.load(v9,v18)
+  v20:u64 = int.cast(v19) {"mode":"wrap"}
+  v21:u64 = const() {"value":8}
+  v22:u64 = int.mul.wrap(v12,v21)
+  v23:u64 = int.shl.checked(v20,v22)
+  v24:u64 = bit.or(v11,v23)
+  v25:u64 = const() {"value":1}
+  v26:u64 = int.add.wrap(v12,v25)
+  jump b1(v9,v10,v24,v26)
+block b3(v13:readbuf,v15:u64)
+  ret(v15)
+end

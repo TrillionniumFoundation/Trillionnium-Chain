@@ -1,0 +1,57 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_journal_byte_extent_v1
+fn f0(raw:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(raw:readbuf,output:mutbuf,scratch:mutbuf)
+  size:usize = buffer.len(raw)
+  sixteen:usize = const() {"value":16}
+  valid:bool = compare.eq(size,sixteen)
+  branch valid measure(raw) malformed()
+block measure(input:readbuf)
+  left_offset:usize = const() {"value":0}
+  right_offset:usize = const() {"value":8}
+  left:u64 = call(input,left_offset) {"function":"le_u64"}
+  right:u64 = call(input,right_offset) {"function":"le_u64"}
+  sum:u64 = int.add.wrap(left,right)
+  sum_wrapped:bool = compare.lt(sum,left)
+  branch sum_wrapped overflow() separator(sum)
+block separator(total:u64)
+  one:u64 = const() {"value":1}
+  framed:u64 = int.add.wrap(total,one)
+  zero:u64 = const() {"value":0}
+  separator_wrapped:bool = compare.eq(framed,zero)
+  branch separator_wrapped overflow() capacity(framed)
+block capacity(checked_total:u64)
+  limit:u64 = const() {"value":67108864}
+  fits:bool = compare.le(checked_total,limit)
+  accepted:u32 = const() {"value":0}
+  refused:u32 = const() {"value":2}
+  capacity_result:u32 = select(fits,accepted,refused)
+  ret(capacity_result)
+block overflow()
+  overflow_result:u32 = const() {"value":1}
+  ret(overflow_result)
+block malformed()
+  malformed_result:u32 = const() {"value":3}
+  ret(malformed_result)
+end
+fn le_u64(input:readbuf,base:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(input:readbuf,base:usize)
+  eight:usize = const() {"value":8}
+  initial:u64 = const() {"value":0}
+  jump read_next(input,base,eight,initial)
+block read_next(ri:readbuf,rb:usize,rr:usize,ra:u64)
+  zero:usize = const() {"value":0}
+  done:bool = compare.eq(rr,zero)
+  branch done finish(ra) octet(ri,rb,rr,ra)
+block octet(oi:readbuf,ob:usize,orr:usize,oa:u64)
+  one:usize = const() {"value":1}
+  next:usize = int.sub.wrap(orr,one)
+  at:usize = int.add.wrap(ob,next)
+  byte:u8 = buffer.load(oi,at)
+  widened:u64 = int.cast(byte) {"mode":"wrap"}
+  radix:u64 = const() {"value":256}
+  shifted:u64 = int.mul.wrap(oa,radix)
+  combined:u64 = int.add.wrap(shifted,widened)
+  jump read_next(oi,ob,next,combined)
+block finish(value:u64)
+  ret(value)
+end

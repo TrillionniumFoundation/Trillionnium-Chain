@@ -1,0 +1,131 @@
+{
+  "m15_both_selected_passes": 40,
+  "m15_current_actual": [
+    {
+      "name": "both-selected-test",
+      "returncode": 0,
+      "seconds": 18.515,
+      "stderr_sha256": "0ba8c688cb362023b8df8df00ee61d00563b39da48f3717878fc5e57369d6085",
+      "stdout_sha256": "ff27c242eda5c92dec1127561231f952d450cea5379b478e4034cc7d5c0fc2d1",
+      "totals": [
+        40,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "both-selected-strict",
+      "returncode": 0,
+      "seconds": 36.509,
+      "stderr_sha256": "4cc4b264b12d1fe1c366edc5324113858da193b4c07acc4c01053e8ea1df1db3",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "both-selected-raw",
+      "returncode": 0,
+      "seconds": 35.307,
+      "stderr_sha256": "7a94f1bb7c7ee5c2be2b70ff4360c78fd284338b73def14b7e446e885fdd18ba",
+      "stdout_sha256": "1e3161a5cb5326dd79f2b38ebbc331d83bcab4305c06829ad3c60078c5658858"
+    }
+  ],
+  "node_combined_actual": [
+    {
+      "name": "combined-lib-check",
+      "returncode": 0,
+      "seconds": 37.919,
+      "stderr_sha256": "8c97bd59cbf783ca5f0f0c7e2c0b0883556bd01247dd8ae356f05ca9ad8d0e7f",
+      "stdout_sha256": "7697bfb9990a2926a40656bb928a95840b6eac1770aea3483a96bb9edbea0075"
+    },
+    {
+      "name": "combined-lib-strict",
+      "returncode": 0,
+      "seconds": 55.217,
+      "stderr_sha256": "349a2b54cd9ab06aba5d468ee1476b3d768f7d8663ba0667d980f5c963277c3e",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "default-all-target-check",
+      "returncode": 101,
+      "seconds": 5.53,
+      "stderr_sha256": "5d5190dc16af0474ac4fa8eab8ec097b8079fcbac897acf1900e45eb90a2b84a",
+      "stdout_sha256": "c922aaac57ecf3346140ec13e38ed66ec9bed9dab4ee1e83f02e6da4505fdf89"
+    },
+    {
+      "name": "combined-all-target-check",
+      "returncode": 101,
+      "seconds": 52.312,
+      "stderr_sha256": "58259c5b761b1c909c00c848a21fc6fbee28c433dfaade75286849c9d07476a4",
+      "stdout_sha256": "feac799be47abb428aae4993cd5fb0d1b80dcda0461bdde7cb3a9ae62b8650a4"
+    },
+    {
+      "name": "combined-all-target-strict",
+      "returncode": 101,
+      "seconds": 66.404,
+      "stderr_sha256": "788ffebf6dce69789ef5e06ec2b8991d6eb1febd7bf7a3536bd4a0702722e858",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "combined-schedule-test",
+      "returncode": 0,
+      "seconds": 357.305,
+      "stderr_sha256": "34376b25da5509733df65e02077da23f6dfd5e3830abfb8554f6a2c335370984",
+      "stdout_sha256": "ec3c91fa2311e04a2859d97ce0cce527bccfa6508eb828eea8d78cdc793a9e07"
+    },
+    {
+      "name": "combined-ingress-socket-exact",
+      "returncode": 0,
+      "seconds": 738.675,
+      "stderr_sha256": "fe21489e6eae439f4dbc936ace1a907919b46eff1c41e99cc89c813f25328b94",
+      "stdout_sha256": "0cd7d18a6400f8f70cd69a1d68ea37fd788a44a4ee7cab5f213fcc2a05596494"
+    }
+  ],
+  "node_default_all_target_strict": {
+    "actual_stderr_bytes": 473,
+    "completion": "Finished dev unoptimized profile in 1m 33s",
+    "returncode": 0
+  },
+  "node_default_and_selected_current_all_target_checks": [
+    {
+      "name": "default-all-targets",
+      "returncode": 0,
+      "seconds": 119.719,
+      "stderr_sha256": "a68260889800bb8b33995bdbb67e976d999647d4987a01f8a2241741696dd243",
+      "stdout_sha256": "9c42d87c6b81ed7677966cb109b081a196a1fcb3d1987a3f52c29af74276020d"
+    },
+    {
+      "name": "selected-all-targets",
+      "returncode": 0,
+      "seconds": 71.499,
+      "stderr_sha256": "1f5d76f8b85a0ddda0f2c6133f2235cddb9d1665a1e88d30bf7a081558fa329f",
+      "stdout_sha256": "a1b393cd15cf7d843b6e3b90e137f11e760fcf987b2751570f4d4ff4170f1f6d"
+    },
+    {
+      "name": "selected-all-targets-strict",
+      "returncode": 0,
+      "seconds": 114.849,
+      "stderr_sha256": "e22b5fd8f0884ce4d1f6aa86f66cb0047fe35c5ca1684d1247ee7f82ef8a9092",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "node_original_first_source_failures_preserved": {
+    "initial_default_and_selected": {
+      "bytes": 1093,
+      "sha256": "6aabd936c02387fee1519805c60e50bd098c51a40c39d32c339f7a3f5cd24c0d"
+    },
+    "scope": "Earlier missing tracked physical includes and direct Write import compile failure retained; current exact tracked fixtures restored, import repaired, current all-target checks passed.",
+    "sparse_fixture_retry_r2": {
+      "bytes": 275,
+      "sha256": "415d660b00a21a6304788103f2a883e17f0ac8bdab251e8b9ff0d894e9510f9a"
+    }
+  },
+  "node_schedule_passes": 21,
+  "node_socket_passes": 1,
+  "parent_commit": "a85ac159756611bb0f5fb9fc6de288d08bdaa0b0",
+  "parent_tree": "b5464da4dde6cb658d0cdacb07fcb59cf685fe88",
+  "production_activation": false,
+  "retirement_accepted": false,
+  "schema": "trnm.v6-root-combined-runtime-additive-observation.v1",
+  "scope": "Current V6 prior combined selected Node five M04 plus reserve/auth/schedule (Node init not selected in that Node binary), actual default/selected all-target checks and strict, actual original schedule21 and reconnect1. Independent root final V6 M15 init+reserve selected40 and strict/raw. No full ordinary Node or full staged auth runtime assertion.",
+  "status": "PASS_EXPLICIT_CURRENT_BOUNDED_PROFILES_NOT_WHOLE_NODE",
+  "whole_node_qualified": false
+}

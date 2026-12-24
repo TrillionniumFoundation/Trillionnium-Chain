@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "--no-optional-locks",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "maintenance.auto=false",
+    "-C",
+    "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/worktree-r2",
+    "rev-parse",
+    "HEAD^{tree}"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1",
+  "exit_code": 0,
+  "name": "verify-real-canonical-tree",
+  "stderr": {
+    "bytes": 0,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/preparation-r2/command-009.stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 41,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/preparation-r2/command-009.stdout.raw",
+    "sha256": "864e2b063c9ee8612b2e11415de6089b57cbb4136e5a96e58e373ba69df1c72b"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/usr/bin/x86_64-linux-gnu-objcopy",
+    "--redefine-sym",
+    "f0=trnm_worker_pipe_step_hia_v1",
+    "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/component-validation-r1/retained_pipe-static-build/worker-pipe-step-original.o",
+    "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/component-validation-r1/retained_pipe-static-build/worker-pipe-step.o"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/worktree-r2",
+  "returncode": 0,
+  "stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/component-validation-r1/retained_pipe-static-build/command-03.stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/component-validation-r1/retained_pipe-static-build/command-03.stdout.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

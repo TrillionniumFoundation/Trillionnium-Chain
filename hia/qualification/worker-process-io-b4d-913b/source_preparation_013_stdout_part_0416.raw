@@ -1,0 +1,738 @@
+{
+  "actual_cargo_refusal_controls": {
+    "absent": {
+      "actual_expected_refusal": true,
+      "exit_code": 101,
+      "stderr": {
+        "bytes": 1255,
+        "sha256": "a0aa706e6c00b36b133fd77b00555e9c34f1071e1812eca81bdf4788febe8544"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "archive-drift": {
+      "actual_expected_refusal": true,
+      "exit_code": 101,
+      "stderr": {
+        "bytes": 1641,
+        "sha256": "fa67ee3dab257b24bb91806083d22d87b14dbc6194efa51d7acd6b7a54252e8e"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "arm-target": {
+      "actual_expected_refusal": true,
+      "exit_code": 101,
+      "stderr": {
+        "bytes": 1499,
+        "sha256": "77f2cede316cb19abdb471b8382ba803250787b3d033ce1dcd94344eca1c7ec5"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "source-drift": {
+      "actual_expected_refusal": true,
+      "exit_code": 101,
+      "stderr": {
+        "bytes": 2150,
+        "sha256": "8dc7197857c1a4400b0d61be6bf7dd76000e70bf160fff59bfa2eea0e10b1104"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "unselected": {
+      "actual_expected_refusal": true,
+      "exit_code": 101,
+      "stderr": {
+        "bytes": 1153,
+        "sha256": "15f822436c481783f73324c997373198a042394b8264d4af920ed790f6fdc713"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "wrong": {
+      "actual_expected_refusal": true,
+      "exit_code": 101,
+      "stderr": {
+        "bytes": 1265,
+        "sha256": "d05dedc65a50edbdf80ffe0d07bdcfbd6a263854b155bf747c66b07c5415202a"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "actual_exact_local_route": {
+    "default": {
+      "actual_elf": {
+        "bytes": 6953928,
+        "sha256": "696c4d8b9b089362256a058408b80768b9c0db289c3d16ebdf6c93173f696a47"
+      },
+      "passed": 1,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 198,
+        "sha256": "660ef309f3d64d5d4ef0e21f773b46a406c268ed6769ba97d9c11711fcc3728e"
+      }
+    },
+    "exact_locked_transport_library_build_log": {
+      "bytes": 12398,
+      "sha256": "07eebf72f922076f162c2ea9130b0bb12f36b754b2d6c21489648563324aa5a3"
+    },
+    "harness_source": {
+      "bytes": 2745,
+      "sha256": "a886f72776f4a14d161063d9a6a6f6744aaa16e9f8c5022d189d791602e9b365"
+    },
+    "scope": "exact ordinary helper functions and actual original Node fixture function body; real selected original Cargo transport library, minimal Rust harness, not a full Node binary",
+    "selected": {
+      "actual_elf": {
+        "bytes": 7995472,
+        "sha256": "95a564689fdf62710bad8dcababc207702413e3cee6ffd6c811c07925864729f"
+      },
+      "actual_getpeername_calls": 12,
+      "actual_tcp_nodelay_calls": 2,
+      "passed": 1,
+      "private_raw_trace": {
+        "bytes": 2188,
+        "sha256": "9afa566ec322a25735d4f8360f5d7a9f40e9afc00c16b9ab9e20302452427d9a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 198,
+        "sha256": "b24ef1e2a54f188a2db5c4e80455224f868b92c87eb6d4762da823784b69b83a"
+      }
+    },
+    "source_extraction": {
+      "exact_function_bytes": {
+        "ordinary_reconnect_peer_adapter_retains_borrow_deadline_and_nodelay_order": {
+          "bytes": 2026,
+          "sha256": "6271a4eeba633bf5a82b8792293368bf89a41d92b2c6f479b6ac698d0cd26514"
+        },
+        "ordinary_reconnect_peer_addr": {
+          "bytes": 311,
+          "sha256": "c706fbe063d007dcf0ca384c81716c6dd2e7a53a61e9a02a1d5e049310592077"
+        },
+        "ordinary_set_nodelay": {
+          "bytes": 306,
+          "sha256": "cc571448e6f30c403dfbebbf37992f5f6422b2bb77dade8fe749ce54ee3ccdb5"
+        }
+      },
+      "harness_only_imports_and_test_attribute": true,
+      "source": "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+      "source_sha256": "dabf150b40db4f0a3651be2da62e4070f3358526d8cd54c66a018d9fe5a5b9e2"
+    }
+  },
+  "actual_locked_graph": {
+    "build_not_inferred_from_metadata": true,
+    "feature_rosters": {
+      "trnm-pon-node": [
+        "default",
+        "hia-classical-auth-native",
+        "hia-generation-checked-bulk-fold-native",
+        "hia-generation-dispatch-native",
+        "hia-generation-local-mutation-native",
+        "hia-generation-payment-native",
+        "hia-generation-prepare-native",
+        "hia-generation-settlement-native",
+        "hia-generation-verify-native",
+        "hia-node-init-io-native",
+        "hia-research-schedule-precheck-native",
+        "hia-socket-nodelay-native",
+        "hia-socket-nonblocking-native",
+        "hia-socket-peer-addr-native",
+        "hia-tcp-frame-native",
+        "pq-native-openssl",
+        "pq-root-v3"
+      ],
+      "trnm-transport": [
+        "default",
+        "hia-socket-nodelay-native",
+        "hia-socket-nonblocking-native",
+        "hia-socket-peer-addr-native",
+        "hia-tcp-frame-native"
+      ]
+    },
+    "metadata": {
+      "bytes": 927175,
+      "sha256": "63661b86bc2a322cb9c9a6a0f8ba0e6f1e127e75e530603fe707d10a2012fa55"
+    },
+    "workspace_members": 29
+  },
+  "actual_tests_and_checks": {
+    "node-check-quad": {
+      "argv": [
+        "cargo",
+        "check",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--features",
+        "hia-tcp-frame-native,hia-socket-nonblocking-native,hia-socket-nodelay-native,hia-socket-peer-addr-native",
+        "--all-targets"
+      ],
+      "exit_code": 0,
+      "selected_environment": {
+        "TRNM_SOCKET_NODELAY_PROFILE": "selfhost",
+        "TRNM_SOCKET_NONBLOCKING_PROFILE": "selfhost",
+        "TRNM_SOCKET_PEER_ADDR_PROFILE": "selfhost",
+        "TRNM_TCP_FRAME_PROFILE": "selfhost"
+      },
+      "stderr": {
+        "bytes": 455,
+        "sha256": "0b02011877d5dea3ea0a413932f2ee296b71d55c954334f0faef4cdda5284a17"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "node-local-default": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--lib",
+        "ingress::tests::ordinary_reconnect_peer_adapter_retains_borrow_deadline_and_nodelay_order",
+        "--",
+        "--exact",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "failed": 0,
+      "filtered": 1583,
+      "passed": 1,
+      "selected_environment": {},
+      "selector": "ingress::tests::ordinary_reconnect_peer_adapter_retains_borrow_deadline_and_nodelay_order",
+      "stderr": {
+        "bytes": 2405,
+        "sha256": "52042108b64719fb6c3a66658ed339eb282c482b4ec20030498e8713384fe475"
+      },
+      "stdout": {
+        "bytes": 217,
+        "sha256": "417a8c96eb4076ba7b6e8d56b81d3025de122c05de2d76292eb0e29735f34748"
+      }
+    },
+    "node-local-quad": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--features",
+        "hia-tcp-frame-native,hia-socket-nonblocking-native,hia-socket-nodelay-native,hia-socket-peer-addr-native",
+        "--lib",
+        "ingress::tests::ordinary_reconnect_peer_adapter_retains_borrow_deadline_and_nodelay_order",
+        "--",
+        "--exact",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "failed": 0,
+      "filtered": 1583,
+      "passed": 1,
+      "selected_environment": {
+        "TRNM_SOCKET_NODELAY_PROFILE": "selfhost",
+        "TRNM_SOCKET_NONBLOCKING_PROFILE": "selfhost",
+        "TRNM_SOCKET_PEER_ADDR_PROFILE": "selfhost",
+        "TRNM_TCP_FRAME_PROFILE": "selfhost"
+      },
+      "selector": "ingress::tests::ordinary_reconnect_peer_adapter_retains_borrow_deadline_and_nodelay_order",
+      "stderr": {
+        "bytes": 372,
+        "sha256": "648b73fe9d6361658e49a9377d1239abcc7204877bfae37dd4543de897eef671"
+      },
+      "stdout": {
+        "bytes": 217,
+        "sha256": "417a8c96eb4076ba7b6e8d56b81d3025de122c05de2d76292eb0e29735f34748"
+      }
+    },
+    "node-strict-quad": {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--features",
+        "hia-tcp-frame-native,hia-socket-nonblocking-native,hia-socket-nodelay-native,hia-socket-peer-addr-native",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "selected_environment": {
+        "TRNM_SOCKET_NODELAY_PROFILE": "selfhost",
+        "TRNM_SOCKET_NONBLOCKING_PROFILE": "selfhost",
+        "TRNM_SOCKET_PEER_ADDR_PROFILE": "selfhost",
+        "TRNM_TCP_FRAME_PROFILE": "selfhost"
+      },
+      "stderr": {
+        "bytes": 333,
+        "sha256": "66116d3262c49758dbdcf2d4347936b2d1049a7de2b14fafd9059180a0d6b536"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "transport-default": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-transport",
+        "--lib",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "failed": 0,
+      "filtered": 0,
+      "passed": 13,
+      "selected_environment": {},
+      "stderr": {
+        "bytes": 321,
+        "sha256": "9a240cbe790b50d5230bd0de7d9cd3ab01fc303f982808d5308fb7220096ce72"
+      },
+      "stdout": {
+        "bytes": 1156,
+        "sha256": "5bf7d337a0129014e030e3553c2021841f74cf744ffe5abcc5a2f6a4f97d6853"
+      }
+    },
+    "transport-peer": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-transport",
+        "--lib",
+        "--features",
+        "hia-socket-peer-addr-native",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "failed": 0,
+      "filtered": 0,
+      "passed": 19,
+      "selected_environment": {
+        "TRNM_SOCKET_PEER_ADDR_PROFILE": "selfhost"
+      },
+      "stderr": {
+        "bytes": 321,
+        "sha256": "6e89c28ff08e4abf8620a4388ff2a5605fec0f80430cd6e8a966add98dd68987"
+      },
+      "stdout": {
+        "bytes": 1718,
+        "sha256": "49563eeb341614ab2f9145e9cef313646985f03bf96ad60c171f8ecc31dc1e01"
+      }
+    },
+    "transport-quad": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-transport",
+        "--lib",
+        "--features",
+        "hia-tcp-frame-native,hia-socket-nonblocking-native,hia-socket-nodelay-native,hia-socket-peer-addr-native",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "failed": 0,
+      "filtered": 0,
+      "passed": 25,
+      "selected_environment": {
+        "TRNM_SOCKET_NODELAY_PROFILE": "selfhost",
+        "TRNM_SOCKET_NONBLOCKING_PROFILE": "selfhost",
+        "TRNM_SOCKET_PEER_ADDR_PROFILE": "selfhost",
+        "TRNM_TCP_FRAME_PROFILE": "selfhost"
+      },
+      "stderr": {
+        "bytes": 321,
+        "sha256": "e43a5900b7c53e9eeb5ae4c65fe44a93a8c9edb73c124982efcb2fa48076e4cf"
+      },
+      "stdout": {
+        "bytes": 2336,
+        "sha256": "ff6efae749f7f0a234a6295326ab9cd3fea9f3cdf501e84a715c2624bb7b49f8"
+      }
+    },
+    "transport-strict-peer": {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-transport",
+        "--all-targets",
+        "--features",
+        "hia-socket-peer-addr-native",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "selected_environment": {
+        "TRNM_SOCKET_PEER_ADDR_PROFILE": "selfhost"
+      },
+      "stderr": {
+        "bytes": 194,
+        "sha256": "e4a9781e7613a52c1f0c506e33ca62e466ddbd8146c20ebb2834431e190ec2b1"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "transport-strict-quad": {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-transport",
+        "--all-targets",
+        "--features",
+        "hia-tcp-frame-native,hia-socket-nonblocking-native,hia-socket-nodelay-native,hia-socket-peer-addr-native",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "selected_environment": {
+        "TRNM_SOCKET_NODELAY_PROFILE": "selfhost",
+        "TRNM_SOCKET_NONBLOCKING_PROFILE": "selfhost",
+        "TRNM_SOCKET_PEER_ADDR_PROFILE": "selfhost",
+        "TRNM_TCP_FRAME_PROFILE": "selfhost"
+      },
+      "stderr": {
+        "bytes": 194,
+        "sha256": "7137ee038b04ef555a0e2acaf321a05278f40ada22b0ce3a01b52c154bed8722"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "actual_toolchain": {
+    "architecture": "x86_64-unknown-linux-gnu",
+    "cargo_version": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+    "cargo_version_receipt": {
+      "bytes": 36,
+      "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+    },
+    "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "rustc_version_receipt": {
+      "bytes": 196,
+      "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+    },
+    "selfhost_compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "all_m04_archives": {
+    "socket_nodelay": {
+      "archive": {
+        "bytes": 7582,
+        "sha256": "21e2454b87dbd2d3061d3ec8491ac7a0f089b6087d6ad8f07ec34558101cae66"
+      },
+      "manifest": {
+        "bytes": 3239,
+        "sha256": "b4d209ad3abfc8fa145903e3954ca012375c12749f021e4b39318d7ae0c6ca79"
+      },
+      "raw_producer_receipt": {
+        "bytes": 53061,
+        "sha256": "14d2c50d200b47e5ac087c44ef07a52c6e83bd4202bee9c883e1b84ae1fab66d"
+      },
+      "source_paths": 25
+    },
+    "socket_nonblocking": {
+      "archive": {
+        "bytes": 7018,
+        "sha256": "47a3f1e326faea3ba7b029baf8eae4010afaa444ecc9538ca7ef3f6e9f505150"
+      },
+      "manifest": {
+        "bytes": 2777,
+        "sha256": "e978bc187de803a032e122a8a1d08fba5a65463d9f2fdf63edf87c1771999f71"
+      },
+      "raw_producer_receipt": {
+        "bytes": 48552,
+        "sha256": "23538d78316db40faae9657fa6126ce13947b0f282eecd32634627157621bed7"
+      },
+      "source_paths": 21
+    },
+    "socket_peer_addr": {
+      "archive": {
+        "bytes": 10800,
+        "sha256": "efe5dd29debb87f19237fb17de45b67304213ac5471a2d9d6990e8a70cce0a59"
+      },
+      "manifest": {
+        "bytes": 4065,
+        "sha256": "37f3bbbfeef97c394448589bc1e96811191fff1e021098859a1fc348a5b096dd"
+      },
+      "raw_producer_receipt": {
+        "bytes": 76391,
+        "sha256": "d9e03d13d034e3943f976436aa2c4001743b4afa6dac09d426b4aed168763fa4"
+      },
+      "source_paths": 31
+    },
+    "tcp_frame": {
+      "archive": {
+        "bytes": 17182,
+        "sha256": "b16f1edf019c8d53f203ceb0ba26bc57c62a64db973241ac5fe856eed641f676"
+      },
+      "manifest": {
+        "bytes": 3271,
+        "sha256": "284861897a0b41ca68c6d8b8a6ca328ca4e8e256002db9f7cbccff9433921596"
+      },
+      "raw_producer_receipt": {
+        "bytes": 120483,
+        "sha256": "12fbccef768b8c227ccc1dae3d2a67d19681baf0c26ad1cf2c79ef9a03dcfd3b"
+      },
+      "source_paths": 25
+    }
+  },
+  "full_node_original_cargo_runtime_test": {
+    "node-local-default": "passed",
+    "node-local-quad": "passed"
+  },
+  "full_node_selected_first_attempt": {
+    "exit_code": 124,
+    "same_source_retry_passed": true,
+    "status": "outer_command_budget_expired_before_test_verdict",
+    "stderr": {
+      "bytes": 242,
+      "sha256": "6ac5ff51211f0e695479c9bc162469a416f441fac2f94058631e5ad3d6efbd31"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "test_failure_observed": false
+  },
+  "native_peer_trace": {
+    "actual_selected_test_elf": {
+      "bytes": 8835480,
+      "sha256": "68da7e8076bd7c68aa6e0fd6b54b78bf2ed1947595a856aa02a530a9e30c76e7"
+    },
+    "actual_syscall_results": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_calls": 4,
+    "physical_arm": false,
+    "private_raw_trace": {
+      "bytes": 528,
+      "sha256": "f6545e26efa28ea1bb2c15660453b257c8a68c79f51c5eff80548df9bdc06880"
+    },
+    "same_descriptor_pairs": 2,
+    "socklen": [
+      128,
+      16
+    ],
+    "stdout": {
+      "bytes": 204,
+      "sha256": "ab7240987b782a1dfef3c5c6dfbc54bec8477cab0c3ad6c14064160533874356"
+    },
+    "test": "socket_peer_addr::tests::exact_one_getpeername_per_original_and_selected_query"
+  },
+  "peer_exact_prior_selfhost_object": {
+    "bytes": 9624,
+    "sha256": "291128789e2fe06c0c5ec4355cd9683f4dd58b6291959a5fe04cdbd0e76fd43f"
+  },
+  "remaining_integration_blockers": {
+    "all_features_ci_profile_successor_required": true,
+    "current_pq_authority_successor_required": true,
+    "final_combined_source_qualification_required": true,
+    "m15_current_native_source_rebind_required": true
+  },
+  "schema": "trnm.hia.experimental.socket-peer-addr-selected-consumer-observation.v1",
+  "selected_scope": {
+    "absolute_deadline_and_existing_nodelay_order_retained": true,
+    "cross_target_consumer_activated": false,
+    "default_std_retained": true,
+    "feature": "hia-socket-peer-addr-native",
+    "native_kernel_eintr_induced": false,
+    "no_retry_or_fd_ownership_change": true,
+    "ordinary_production_qualified": false,
+    "ordinary_scope": "one ingress protected-request reconnect peer-address query",
+    "physical_arm_qualification": false,
+    "profile": "TRNM_SOCKET_PEER_ADDR_PROFILE=selfhost",
+    "retirement_authorized": false,
+    "standalone_foundation_already_qualified_x64": true,
+    "whole_node_runtime_qualified": false
+  },
+  "source_binding": {
+    "cargo_lock": {
+      "bytes": 42602,
+      "sha256": "478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119"
+    },
+    "explicit_previous_manifest_rebinds": [
+      "trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.manifest",
+      "trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.manifest"
+    ],
+    "nodelay_predecessor_patch": {
+      "bytes": 27721,
+      "sha256": "7e5ac357c76e6e8487846ec7730e06dd23266651df68b16d04993ec18c45f1f8"
+    },
+    "peer_additive_delta": {
+      "bytes": 37315,
+      "sha256": "5112b42c45a1bbf546c40f781ff1a37d17663f0e98321aeaeb801495395bb089"
+    },
+    "peer_delta_paths": {
+      "hia/platform/socket_peer_addr_v1/CONSUMER.md": {
+        "new": {
+          "bytes": 2137,
+          "git_blob": "2e24813f65f0227e6fd0d2473eeafda0f784a6a4",
+          "sha256": "3697b79016a766dfd9fedfe146e022071efd2fd473e91ee9908a61358f152996"
+        },
+        "old": null
+      },
+      "hia/platform/socket_peer_addr_v1/consumer_publish.py": {
+        "new": {
+          "bytes": 5525,
+          "git_blob": "eae8bba33808dfd2ae136ff4be6df7b1b06bf97e",
+          "sha256": "cf1c2bc85c15722080167d100ee87f606cac41b36bf47ad608af9c141fbd39fb"
+        },
+        "old": null
+      },
+      "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+        "new": {
+          "bytes": 4559,
+          "git_blob": "cae402a31ff63e52edbb6dc78ecfa4394de0908f",
+          "sha256": "c0f446bd35fa85fa271afa165dff67294f802ce9e0cc34690622c3798797d3a6"
+        },
+        "old": {
+          "bytes": 4482,
+          "git_blob": "17dcc2b1244e7c87ca182ca8f38ec09b3a88c666",
+          "sha256": "9f7832eaa281914e8613c76fe2840203345476de3e39d2ae4a1892fe8345b389"
+        }
+      },
+      "trillionnium/crates/trnm-pon-node/src/ingress.rs": {
+        "new": {
+          "bytes": 240179,
+          "git_blob": "ff8df45523f7ee01c52c7040b285e770d74af476",
+          "sha256": "dabf150b40db4f0a3651be2da62e4070f3358526d8cd54c66a018d9fe5a5b9e2"
+        },
+        "old": {
+          "bytes": 237725,
+          "git_blob": "bfaf6d3e39ea7763431b697f329eebcd4486274a",
+          "sha256": "2694c9cc2478768bfccd6842876482ecb2ef2602a6d8f2fe08687b787ce10c6d"
+        }
+      },
+      "trillionnium/crates/trnm-transport/Cargo.toml": {
+        "new": {
+          "bytes": 655,
+          "git_blob": "cc665c159b8a3c65d3c87ae1e3178d164d9e1516",
+          "sha256": "15a1f60cab99445fffc066fdf6d766951db8813b9f7ef5d4fabff5a2f4740729"
+        },
+        "old": {
+          "bytes": 612,
+          "git_blob": "59e9e6255b742414e592d07e4c19cb5fe2154d81",
+          "sha256": "eddf24931bfef8ac5a6a284efae2072711f6bac495fdc91bf376ae286f223c4e"
+        }
+      },
+      "trillionnium/crates/trnm-transport/build.rs": {
+        "new": {
+          "bytes": 7902,
+          "git_blob": "552a4a9a6a151316d8618825eb631866ff9b4f5b",
+          "sha256": "e8f9026378f7369eed72df785aac0246519c4cefb1534eece9268119fc29608f"
+        },
+        "old": {
+          "bytes": 7090,
+          "git_blob": "4aaef4f3086dbd3a5e0341f287a2fa60b1b6d393",
+          "sha256": "9c3257b693e48386961dd1181c7d85bb552346345c880588e126f9f03009c30a"
+        }
+      },
+      "trillionnium/crates/trnm-transport/build_socket_peer_addr.rs": {
+        "new": {
+          "bytes": 4673,
+          "git_blob": "c37de283f1694f5fc77aa323cad38b71334085a2",
+          "sha256": "c2bf887ea4bb26ffc0916f1283b27b90bf59b20351123c2e8ebe0f7ca12c1013"
+        },
+        "old": null
+      },
+      "trillionnium/crates/trnm-transport/src/lib.rs": {
+        "new": {
+          "bytes": 21484,
+          "git_blob": "8013a2743eadb5df6c5e46428ca2267e7bef48b8",
+          "sha256": "c197be752ca3e840afdd35caf98af9ce8b0d611d7ae0b008d7a8ab545622cf05"
+        },
+        "old": {
+          "bytes": 21240,
+          "git_blob": "eba9fb5eddcba94c47d30d1536904e6ec690e1bf",
+          "sha256": "a4eec6717d8f677ae9e9946c11c0e0575e0c68b21a88e02f75971963d6ac9c02"
+        }
+      },
+      "trillionnium/crates/trnm-transport/src/socket_peer_addr.rs": {
+        "new": {
+          "bytes": 15804,
+          "git_blob": "5cf99994964cd4aa0802d6bd44e54eebdbded94c",
+          "sha256": "c3e62b7505d00600fb533a7d352e2abfd53a20385876a71a3e488f4f56c4a074"
+        },
+        "old": null
+      }
+    },
+    "source_identity_interval_rechecked": true,
+    "unchanged_after_two_explicit_generated_manifest_rebinds": 202,
+    "unchanged_before_generated_manifest_rebinds": 204,
+    "wave10_seed": {
+      "bytes": 58829,
+      "sha256": "249f7b0789f49579e3cdfde64540840e6e573da6cc891301af6d0a2a2dae24d9"
+    }
+  },
+  "status": "finite_selected_x86_64_compiled_and_observed"
+}

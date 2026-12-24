@@ -1,0 +1,642 @@
+"""Capture the four Worker process-I/O components qualified on the fixed b4d canonical parent.
+This module does not admit a complete Worker or whole-chain qualification.
+"""
+from __future__ import annotations
+import argparse,copy,hashlib,importlib.util,json,os,re,stat,struct,subprocess,sys,types
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+from threading import Lock
+sys.dont_write_bytecode=True
+INPUT_SCHEMA="trnm.worker-process-io.b4d.component-capture-inputs.v1"
+CAPTURE_SCHEMA="trnm.worker-process-io.b4d.component-source-capture.v1"
+CAPTURE_STATUS="COMPONENT_VALIDATED_NOT_WHOLE_WORKER"
+BASE="b4d12adcfa597690113671e8f98801c07704645f"
+TREE="d9743d50be87aa06b8e4609e66c207fecc7deb04"
+PARENT_REPOSITORY=Path("/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/native-import-r2/objects.git")
+CAPTURE_PREFIX="chain-hia-913b-worker-process-io-b4d-component-capture-"
+NATIVE_SYMBOLS=("trnm_worker_group_signal_step_hia_v1","trnm_worker_group_kill_once_v1",
+ "trnm_worker_pidfd_step_hia_v1","trnm_worker_pidfd_open_once_v1","trnm_worker_waitid_step_hia_v1",
+ "trnm_worker_waitid_once_v1","trnm_worker_pipe_step_hia_v1","trnm_worker_pipe_read_once_v1",
+ "trnm_worker_pipe_fcntl_once_v1")
+PUBLIC_SYMBOLS=("trnm_worker_group_kill_once_v1","trnm_worker_pidfd_open_once_v1",
+ "trnm_worker_waitid_once_v1","trnm_worker_pipe_read_once_v1","trnm_worker_pipe_fcntl_once_v1")
+NATIVE_ROLES=(
+ ("group_signal","worker_group_signal_v1","trnm_worker_group_signal_step_hia_v1","trnm_worker_group_kill_once_v1"),
+ ("retained_pidfd","worker_pidfd_v1","trnm_worker_pidfd_step_hia_v1","trnm_worker_pidfd_open_once_v1"),
+ ("retained_waitid","worker_waitid_v1","trnm_worker_waitid_step_hia_v1","trnm_worker_waitid_once_v1"),
+ ("retained_pipe","worker_pipe_borrowed_v1","trnm_worker_pipe_step_hia_v1","trnm_worker_pipe_read_once_v1"))
+FEATURES=["worker-group-signal-candidate","worker-pidfd-candidate","worker-pipe-drain-candidate","worker-waitid-candidate"]
+SELECTORS=("TRNM_WORKER_GROUP_SIGNAL_PROFILE","TRNM_WORKER_PIDFD_PROFILE",
+ "TRNM_WORKER_WAITID_PROFILE","TRNM_WORKER_PIPE_DRAIN_PROFILE")
+EXPECTED_CORPUS_TRANSITION=json.loads("{\"candidate_qualification_pending\":true,\"common_source_commit\":\"4fa93f305488edd3adb7192d3d4683c93f53e6af\",\"cryptographic_acceptance\":false,\"current_pinned_blob_changes\":{\"config/hia-migration-additions-v2.json\":{\"current\":{\"bytes\":288867,\"git_blob\":\"707118626be08cc6af7466feeb32fe4dbf2212f0\",\"sha256\":\"def35a96af99e2e5cef13c826a1fe98d14aa96320bec7893611355abaf86b7d2\"},\"previous\":{\"bytes\":281537,\"git_blob\":\"8bea862e2bd3fbf371dec3e17cfa0c12a5d49818\",\"sha256\":\"74d3ae7e51870865606bfa79d09505b5d3db5fa6aa7e910c39551b8ee764c240\"}}},\"previous_canonical_corpus\":{\"bytes\":878699,\"git_blob\":\"8d6c4d0c0306c666c9cffe46132d84d94ca6eea2\",\"sha256\":\"341c4e8c4ff358149585b84dd0ea2a2f005b8f114452aa5fdc20ed25347c20b5\"},\"previous_canonical_source_commit\":\"d0d9d686315dc8e34ecb1440b63794c990d36ac1\",\"prior_source_records_are_current_acceptance\":false,\"production_activation\":false,\"published_component_corpus\":{\"bytes\":778799,\"git_blob\":\"b157d0bc7ce8629eb46f5cec32f9bfd3425833a7\",\"sha256\":\"f5999c72127cf2aecd46a707eb8b22e4665e312fe8f034719444a40f5700cdbe\"},\"published_component_source_commit\":\"3abe0e31bfd8ec4e59f4533bcf03c056447bea00\",\"required_path_count\":3723,\"retained_published_component_transition\":{\"components\":[\"borrowed_pipe\",\"waitid\",\"pidfd_acquisition\",\"process_group_signal\"],\"cryptographic_acceptance\":false,\"current_pinned_blob_changes\":{\"config/hia-migration-additions-v2.json\":{\"current\":{\"bytes\":253927,\"git_blob\":\"7551c6ab954926718e569054cd966a8e9b6ddf9b\",\"sha256\":\"ff9de9c7e26baf6aa6e65384cdc6ce5c93712bbb2ce2981627dcb0c6960b64a2\"},\"previous\":{\"bytes\":246597,\"git_blob\":\"94b9f25811c51a14c1dd7589f6b6887c2ff97631\",\"sha256\":\"f12a397bc4fbb65ef9bc0e150e2acffed4e6e8c033356fd2ed6174786591711d\"}}},\"previous_corpus\":{\"bytes\":777391,\"git_blob\":\"ac03df31927b9ed402eafb26a81abae7a72b02b7\",\"sha256\":\"94997da4a67d8dc1397144fa68ae0f39e8007903c10bbfc425cad512661b6b85\"},\"previous_source_commit\":\"4fa93f305488edd3adb7192d3d4683c93f53e6af\",\"prior_source_records_are_current_acceptance\":false,\"production_activation\":false,\"required_path_count\":3660,\"schema\":\"trnm.worker-process-io4fa.current-source-transition.v1\",\"scope\":\"Source-identity metadata for the four ordinary Worker process-I/O components only\",\"unchanged_pinned_blob_count\":3755,\"whole_chain_native_qualification\":false},\"schema\":\"trnm.worker-process-io.canonical-source-transition.v1\",\"scope\":\"Source identity integration of four published ordinary Worker process-I/O components into the fixed canonical source\",\"unchanged_pinned_blob_count\":3818,\"whole_chain_native_qualification\":false}")
+CHECKOUT=None
+TRACKED={}
+_TRACKED_LOCK=Lock()
+REPORTS={}
+def require(ok,message):
+ if not ok:raise ValueError(message)
+def identity(raw):return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+def strict_json(raw):
+ def pairs(rows):
+  out={}
+  for key,value in rows:
+   require(key not in out,"Duplicate JSON object key")
+   out[key]=value
+  return out
+ return json.loads(raw,object_pairs_hook=pairs)
+def relative(name):
+ require(isinstance(name,str) and name and not name.startswith("/") and "\\" not in name
+  and "\x00" not in name and all(x not in ("",".","..") for x in name.split("/"))
+  and not any(ord(x)<32 for x in name),"Unsafe relative source path")
+ return name
+def pin(row):
+ value=row.get("identity",row)
+ require(isinstance(value,dict) and type(value.get("bytes")) is int and value["bytes"]>=0
+  and isinstance(value.get("sha256"),str) and re.fullmatch("[0-9a-f]{64}",value["sha256"]) is not None,
+  "Exact full byte identity required")
+ return {"bytes":value["bytes"],"sha256":value["sha256"]}
+def reference(row):
+ require(isinstance(row,dict) and isinstance(row.get("path"),str),"Exact absolute reference required")
+ return {"path":row["path"],"identity":pin(row)}
+def read(path,links=False):
+ p=Path(path);require(p.is_absolute() and p.resolve(strict=True)==p,"Canonical absolute file required")
+ before=p.lstat()
+ require(stat.S_ISREG(before.st_mode) and (links or before.st_nlink==1),"Regular single-link evidence required")
+ raw=p.read_bytes();after=p.lstat()
+ attrs=("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")
+ frame=tuple(getattr(after,k) for k in attrs)
+ require(all(getattr(before,k)==getattr(after,k) for k in attrs),"Evidence changed while read")
+ mode=stat.S_IMODE(after.st_mode);observed={"identity":identity(raw),"posix_mode":mode,"frame":frame}
+ with _TRACKED_LOCK:
+  require(str(p) not in TRACKED or TRACKED[str(p)]==observed,"An original input changed during validation")
+  TRACKED[str(p)]=observed
+ return raw,{"path":str(p),**identity(raw),"mode":mode}
+def fixed(row):
+ raw,actual=read(row["path"])
+ require(identity(raw)==pin(row),"Pinned full evidence identity differs: "+row["path"])
+ expected_mode=row.get("physical_mode",row.get("mode",row.get("posix_mode")))
+ if expected_mode is not None:require(actual["mode"]==expected_mode,"Pinned physical mode differs")
+ return raw
+def document(row):return strict_json(fixed(row))
+def recheck():
+ with _TRACKED_LOCK:observed=list(TRACKED.items())
+ def recheck_one(item):
+  name,old=item;raw,actual=read(name)
+  require(identity(raw)==old["identity"] and actual["mode"]==old["posix_mode"],"Evidence interval changed")
+ with ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(recheck_one,observed))
+def git_blob(raw):
+ return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+def source_row(raw,mode):
+ return {**identity(raw),"mode":"100755" if mode&0o111 else "100644","blob":git_blob(raw),"posix_mode":mode}
+def add_report(role,row):
+ require(re.fullmatch("[a-z][a-z0-9_]*",role) is not None and role not in REPORTS,"Unique report role required")
+ normalized=reference(row);raw=fixed(row)
+ REPORTS[role]={"filename":role+".raw","original":normalized,"physical_mode":TRACKED[normalized["path"]]["posix_mode"]}
+ return strict_json(raw) if role.endswith("_json") else raw
+def namespace(root):
+ result=set()
+ for directory,dirs,files in os.walk(root,followlinks=False):
+  if Path(directory)==root:dirs[:]=[name for name in dirs if name!=".git"]
+  for name in dirs:require(not (Path(directory)/name).is_symlink(),"Symlink source directory rejected")
+  for name in files:
+   path=Path(directory)/name;rel=path.relative_to(root).as_posix();relative(rel)
+   require(not path.is_symlink(),"Symlink source rejected")
+   result.add(rel)
+ return result
+def snapshot(root,names):
+ require(namespace(root)==set(names),"Complete actual source namespace differs")
+ def read_one(name):
+  relative(name);raw,row=read(root/name)
+  return name,source_row(raw,row["mode"])
+ with ThreadPoolExecutor(max_workers=8) as pool:return dict(pool.map(read_one,sorted(names)))
+def parent_tree():
+ env={"PATH":"/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","GIT_OPTIONAL_LOCKS":"0",
+  "GIT_NO_LAZY_FETCH":"1","GIT_NO_REPLACE_OBJECTS":"1","GIT_TERMINAL_PROMPT":"0"}
+ prefix=["/usr/bin/git","--no-optional-locks","-c","gc.auto=0","-c","maintenance.auto=false",
+  "--git-dir",str(PARENT_REPOSITORY)]
+ def run(args):
+  result=subprocess.run(prefix+args,env=env,capture_output=True,timeout=60)
+  require(result.returncode==0,"Read-only actual parent Git verification failed")
+  return result.stdout
+ commit=run(["cat-file","commit",BASE])
+ require(commit.startswith(("tree "+TREE+"\n").encode()),"Actual Git parent tree differs")
+ rows={}
+ for entry in run(["ls-tree","-r","-z","--full-tree",BASE]).split(b"\0"):
+  if not entry:continue
+  header,name=entry.split(b"\t",1);mode,kind,blob=header.decode().split()
+  relative(name.decode());require(name.decode() not in rows,"Duplicate actual Git tree source")
+  rows[name.decode()]={"mode":mode,"kind":kind,"blob":blob}
+ require(len(rows)==56260,"Original complete actual Git tree differs")
+ return rows
+
+def elf(raw):
+ assert raw[:6]==b"\x7fELF\x02\x01"
+ h=struct.unpack_from("<16sHHIQQQIHHHHHH",raw,0);assert h[2]==62
+ rows=[struct.unpack_from("<IIQQQQIIQQ",raw,h[6]+i*h[11]) for i in range(h[12])]
+ names=rows[h[13]];strings=raw[names[4]:names[4]+names[5]]
+ def name(table,at):return table[at:table.index(b"\0",at)].decode()
+ sections={name(strings,r[0]):r for r in rows};symbols={}
+ for r in rows:
+  if r[1]!=2:continue
+  t=rows[r[6]];tab=raw[t[4]:t[4]+t[5]]
+  for at in range(r[4],r[4]+r[5],r[9]):
+   n,info,other,ndx,value,size=struct.unpack_from("<IBBHQQ",raw,at)
+   if ndx and n:symbols.setdefault(name(tab,n),[]).append({"value":value,"size":size,"info":info,"visibility":other,"section":ndx})
+ loads=[struct.unpack_from("<IIQQQQQQ",raw,h[5]+i*h[9]) for i in range(h[10])]
+ return sections,symbols,loads
+def native_text(executable,obj,symbol):
+ eraw=read(executable)[0];oraw=read(obj)[0]
+ es,ey,loads=elf(eraw);ss,sy,_=elf(oraw)
+ assert len(ey.get(symbol,[]))==len(sy.get(symbol,[]))==1,symbol
+ section=ss[".text"];original=oraw[section[4]:section[4]+section[5]]
+ first=ey[symbol][0]["value"]-(sy[symbol][0]["value"]-section[3]);last=first+len(original)
+ matching=[p for p in loads if p[0]==1 and p[1]&5==5 and not p[1]&2 and p[3]<=first and last<=p[3]+p[5]]
+ assert len(matching)==1
+ p=matching[0];at=p[2]+first-p[3];actual=eraw[at:at+len(original)]
+ assert actual==original,(symbol,len(original))
+ return {"symbol":symbol,"object":read(obj)[1],"loaded_text_bytes":len(original),"loaded_text_sha256":hashlib.sha256(original).hexdigest(),"virtual_address":first,"visibility":ey[symbol][0]["visibility"],"binding":ey[symbol][0]["info"]>>4,"complete_rx_text_equal":True}
+
+
+
+def report_json(role,row):
+ raw=add_report(role,row)
+ return strict_json(raw) if isinstance(raw,(bytes,bytearray)) else raw
+def command_rows(rows,prefix):
+ require(isinstance(rows,list) and rows,"Original command records required")
+ result={}
+ for index,row in enumerate(rows):
+  require(isinstance(row,dict),"Command record shape differs")
+  name=row.get("name",str(index));require(isinstance(name,str) and name not in result,"Unique command name required")
+  require("record" in row,"Command original is missing")
+  original=report_json(prefix+"_"+str(index).zfill(3)+"_command_json",row["record"])
+  require(original=={k:v for k,v in row.items() if k!="record"},"Embedded command and original differ")
+  rc=row.get("exit_code",row.get("returncode"))
+  require(type(rc) is int and rc==0 and not row.get("launch_error") and not row.get("timed_out",False),"Original command did not succeed naturally")
+  require(isinstance(row.get("argv"),list) and row["argv"] and all(isinstance(x,str) for x in row["argv"]),"Command argv differs")
+  for stream in ("stdout","stderr"):add_report(prefix+"_"+str(index).zfill(3)+"_"+stream,row[stream])
+  result[name]=row
+ return result
+def normalized_sources(flat):
+ require(isinstance(flat,dict) and flat,"Complete source map required")
+ rows={}
+ for name,item in flat.items():
+  relative(name);raw=fixed(item);mode=TRACKED[item["path"]]["posix_mode"]
+  rows[name]=source_row(raw,mode)
+ return rows
+
+
+def complete_source_contract(c,r,s,tree):
+ require(s["schema"]=="trnm.worker-process-io.fixed-b4d-source-admission.v1" and s["status"]=="FIXED_B4D_SOURCE_PREPARED_NOT_QUALIFIED","Actual source preparation differs")
+ require(s["actual_parent"]==r["actual_parent"]==BASE and s["parent_tree"]==TREE and s["component_commit"]=="3abe0e31bfd8ec4e59f4533bcf03c056447bea00","Actual Git parent differs")
+ require(reference(r["source_definition"])==reference(c["source_definition"]) and reference(r["source_overlay"])==reference(s["source_overlay"]),"Actual product source definition differs")
+ require(s["research_targets"]==r["research_targets"]==[] and s["product_builds_executed"] is False,"Source-only provenance was relabelled")
+ for k in ("original_sources_unchanged","original_published_admin_unchanged","original_canonical_index_unchanged"):require(s[k] is True,"Source preparation changed a frozen input")
+ require(s["source_count"]==7453 and s["baseline_source_count"]==7421 and s["expected_qualified_source_count"]==7465,"Actual source preparation counts differ")
+ root=Path(c["worktree"]);require(str(root)==s["worktree"] and root.is_absolute() and root.resolve(strict=True)==root,"Exact tested workspace differs")
+ parent_map=report_json("actual_parent_sources_json",s["canonical_baseline_source_map"])
+ parent=normalized_sources(parent_map);require(len(parent)==7421,"Actual parent source count differs")
+ for name,row in parent.items():
+  require(tree.get(name)=={"kind":"blob","mode":row["mode"],"blob":row["blob"]},"Actual parent full Git source differs: "+name)
+ pre=s["source_map"];require(len(pre)==7453,"Admitted source map differs")
+ before=report_json("component_source_before_json",r["complete_component_source_before"])
+ require(len(before)==r["complete_component_source_count"]==7465,"Exact before-source scope differs")
+ require(all(Path(v["path"])==root/k for k,v in before.items()),"Actual source-before map refers to another workspace")
+ sources=snapshot(root,before)
+ for name,row in before.items():
+  require(pin(row)=={k:sources[name][k] for k in ("bytes","sha256")} and row["mode"]==sources[name]["posix_mode"],"Current source differs from actual run")
+ for name,row in pre.items():
+  raw=fixed(row)
+  require(name in sources and source_row(raw,TRACKED[row["path"]]["posix_mode"])==sources[name],"A pre-native source changed during qualification")
+ overlay=report_json("source_overlay_json",s["source_overlay"]);inverse=report_json("complete_source_inverse_json",s["complete_source_inverse"])
+ require(set(overlay)==set(inverse) and len(overlay)==38,"Complete source overlay/inverse differs")
+ for index,(name,row) in enumerate(sorted(overlay.items())):
+  raw=add_report("source_after_"+str(index).zfill(3),row)
+  require(name in sources and source_row(raw,TRACKED[row["path"]]["posix_mode"])==sources[name],"Current overlay source differs")
+  item=inverse[name];old=item["before"];new=item["after"]
+  require(reference(new)==reference(row) and fixed(new)==raw and item["after_git_blob"]==git_blob(raw),"Whole source forward bytes differ")
+  if old is None:
+   require(name not in parent and name not in tree and item["before_git"] is None,"New source has a fabricated parent")
+  else:
+   oldraw=add_report("source_before_"+str(index).zfill(3),old)
+   require(name in parent and source_row(oldraw,TRACKED[old["path"]]["posix_mode"])==parent[name] and item["before_git"]==tree[name],"Whole source inverse differs from actual parent")
+ changed=sorted(name for name,row in sources.items() if tree.get(name,{}).get("blob")!=row["blob"] or tree.get(name,{}).get("mode")!=row["mode"])
+ modified=sorted(name for name in changed if name in parent);added=sorted(set(sources)-set(parent))
+ require(len(modified)==6 and len(added)==44 and len(changed)==50,"Actual Git parent source delta differs")
+ require(set(parent)<=set(pre) and len(set(pre)-set(parent))==32,"Prepared new source roster differs")
+ require(set(pre)==set(parent)|set(overlay) and set(overlay)==set(changed)&set(pre),"Prepared source namespace or modified source roster differs")
+ require(all(sources[k]==parent[k] for k in parent if k not in modified),"Unchanged actual parent source bytes or mode differ")
+ generated=set(s["omitted_fresh_metadata"])
+ require(len(generated)==12 and set(sources)-set(pre)==generated and not(generated&set(tree)),"Fresh metadata does not match absent actual-parent paths")
+ registry="config/hia-migration-additions-v2.json"
+ old=strict_json(fixed(parent_map[registry]));new=strict_json(read(root/registry)[0])
+ require(set(old)==set(new) and {k:v for k,v in old.items() if k!="native_foundations"}=={k:v for k,v in new.items() if k!="native_foundations"},"Registration fields changed")
+ old_entries=old["native_foundations"];new_entries=new["native_foundations"]
+ require(len(old_entries)==90 and len(new_entries)==94 and new_entries[:90]==old_entries,"Original registrations must remain in order")
+ require(s["registry_before_count"]==r["registry_before_count"]==90 and s["registry_after_count"]==r["registry_after_count"]==94,"Registration count differs")
+ ids=[v["id"] for v in new_entries];require(len(ids)==len(set(ids)),"Registration identities are not unique")
+ additions=new_entries[90:];new_hia=sorted(name for name in set(sources)-set(parent) if name.endswith(".hepta"))
+ require(new_hia==sorted(s["component_new_hia_sources"])==sorted(x for row in additions for x in row["sources"]) and len(new_hia)==4,"New HIA source registration differs")
+ for row in additions:
+  require(row["node_integration_complete"] is False and row["retirement_accepted"] is False and all(x in sources for x in row["sources"]+row["tests"]),"Component registration overstates its scope or omits a source")
+ require(sum(x.endswith(".hepta") for x in parent)==s["canonical_hia_source_count"]==1136 and sum(x.endswith(".hepta") for x in sources)==1140,"Complete HIA source inventory differs")
+ report_json("retained_failed_preparation_json",s["retained_failed_preparation"])
+ for i,row in enumerate(s["commands"]):
+  cmd=report_json("source_preparation_"+str(i).zfill(3)+"_command_json",row)
+  require(cmd.get("exit_code",cmd.get("returncode"))==0 and not cmd.get("launch_error") and not cmd.get("timed_out",False),"Source preparation command did not pass")
+  for stream in ("stdout","stderr"):add_report("source_preparation_"+str(i).zfill(3)+"_"+stream,cmd[stream])
+ return root,sources,changed,parent,pre,overlay
+
+
+def ar_members(raw):
+ require(raw.startswith(b"!<arch>\n"),"Native archive header differs")
+ at=8;names=b"";pending=[];result={}
+ while at<len(raw):
+  require(at+60<=len(raw),"Truncated native archive member")
+  header=raw[at:at+60];require(header[58:60]==b"\x60\n","Native archive member trailer differs")
+  size=int(header[48:58]);name=header[:16].decode("ascii").strip();start=at+60;end=start+size
+  require(end<=len(raw),"Truncated archive bytes");data=raw[start:end]
+  if name=="//":names=data
+  elif name not in ("/","/SYM64/"):pending.append((name,data))
+  at=end+(size&1)
+ require(at==len(raw),"Native archive trailing bytes")
+ for name,data in pending:
+  if name.startswith("/") and name[1:].isdigit():
+   offset=int(name[1:]);stop=names.find(b"/\n",offset);require(stop>=offset,"Archive long name missing")
+   name=names[offset:stop].decode()
+  else:name=name.removesuffix("/")
+  require(Path(name).name==name and name not in result,"Duplicate or unsafe native archive member")
+  result[name]=data
+ return result
+def native_artifacts(c,r,sources,pre,commands):
+ require(set(r["actual_native_artifacts"])=={x[0] for x in NATIVE_ROLES},"Native component roster differs")
+ require(r["new_native_members"]==8 and r["new_metadata_files"]==12 and r["all_four_components_rebuilt_from_this_actual_parent_source"] is True,"Fresh native scope differs")
+ artifacts={};metadata={};root=Path(c["worktree"])
+ for role,platform,step_symbol,transport_symbol in NATIVE_ROLES:
+  product=report_json(role+"_static_result_json",r["actual_native_artifacts"][role])
+  require(product["status"]=="PASS" and product["whole_worker_qualified"] is False and len(product["objects"])==2 and len(product["metadata"])==3,"Native component result scope differs")
+  for name,row in product["source_map"].items():
+   require(name in sources and pin(row)=={k:sources[name][k] for k in ("bytes","sha256")} and row["mode"]==sources[name]["posix_mode"],"Native compiler source map differs")
+  command=commands[role+"-real-selfhost-and-static-archive"];argv=command["argv"]
+  require(argv[:3]==["/usr/bin/python3.12","-B",str(root/"hia/platform"/platform/"static_build.py")] and argv[3:5]==["--source-root",str(root)] and command["cwd"]==str(root),"Native producer source root differs")
+  require(argv[5]=="--output" and Path(r["actual_native_artifacts"][role]["path"]).parent==Path(argv[6]) and argv[7]=="--compiler" and len(argv)==9,"Native output/compiler command differs")
+  compiler_raw,compiler=read(argv[8]);require(pin(product["compiler"])==identity(compiler_raw) and product["compiler"]["mode"]==compiler["mode"],"Native compiler differs")
+  emission=product["emission"];claims=emission["claims"]
+  require(emission["ok"] is True and emission["status"]=="native_emitted_not_executed" and emission["compiler_sha256"]==compiler["sha256"] and claims["self_hosted"] is True and claims["direct_machine_code"] is True and claims["fallback_used"] is False and claims["python_emitter_used"] is False,"Native compiler emission scope differs")
+  command_rows(product["commands"],role+"_native")
+  archive_raw=fixed(product["archive"]);members=ar_members(archive_raw)
+  require(set(members)==set(product["objects"]),"Exact native archive members differ")
+  for name,row in product["objects"].items():require(members[name]==fixed(row),"Complete native member bytes differ")
+  steps=[v for k,v in product["objects"].items() if k.endswith("-step.o")]
+  transports=[v for k,v in product["objects"].items() if k.endswith("-transport.o")]
+  require(len(steps)==len(transports)==1,"Native object roles differ")
+  artifacts[role]={"product":product,"step":steps[0],"transport":transports[0]}
+  hex_count=0
+  for name,row in product["metadata"].items():
+   relative(name);require(name not in metadata and name not in pre and name in sources,"Fresh generated metadata scope differs")
+   raw=fixed(row);require(source_row(raw,TRACKED[row["path"]]["posix_mode"])==sources[name],"Installed fresh metadata differs")
+   if name.endswith(".hex"):
+    require(bytes.fromhex(raw.decode().strip())==archive_raw,"Archive and generated hex bytes differ");hex_count+=1
+   add_report(role+"_metadata_"+str(len(metadata)).zfill(2),row)
+   metadata[name]=row
+  require(hex_count==1,"Native generated archive metadata is missing")
+ require(set(metadata)==set(sources)-set(pre) and len(metadata)==12,"Complete generated source namespace differs")
+ installs=r["metadata_installations"];require(len(installs)==12 and {x["relative"] for x in installs}==set(metadata),"Actual metadata installation roster differs")
+ for item in installs:
+  name=item["relative"];require(item["before"] is None and reference(item["producer"])==reference(metadata[name]),"Native publication is not fresh")
+  require(item["installed"]["path"]==str(root/name) and pin(item["installed"])==pin(metadata[name]),"Actual metadata publication target differs")
+ return artifacts
+
+
+def feature_args(profile):
+ return [] if profile=="original_rust" else ["--features","worker-group-signal-candidate,worker-pidfd-candidate,worker-waitid-candidate,worker-pipe-drain-candidate"]
+def product_evidence(c,r,sources,parent,artifacts,commands):
+ scope={"full_worker_crate_builds":2,"ordinary_worker_binary_builds":2,"original_collector_tests":15,"selected_collector_tests":38,"new_group_signal_tests":6,"worker_full9_27_36_executed":False}
+ require(r["schema"]=="trnm.worker-process-io.canonical-b4d.actual-component.v1" and r["status"]=="PASS_ACTUAL_FOUR_COMPONENTS_ON_FIXED_B4D" and r["scope"]==scope,"Actual component result scope differs")
+ for key in ("whole_worker_qualified","whole_chain_qualified","production_root_written"):require(r[key] is False,"Component evidence overstates its scope")
+ require(r["global_gates_open"]==9 and r["global_gates_retired"]==0,"Global completion claims differ")
+ for key in ("complete_component_source_unchanged","candidate_source_unchanged","original_rust_has_no_native_signal_pidfd_waitid_or_pipe_symbols","ordinary_default_all_nine_native_symbols_absent"):require(r[key] is True,"Actual source/ELF preservation claim differs")
+ root=Path(c["worktree"]);out=Path(c["component_result"]["path"]).parent
+ expected=["original-preflight-before-native-build"]+[x+"-real-selfhost-and-static-archive" for x in ("retained_pipe","retained_waitid","retained_pidfd","group_signal")]+["generated-binding-format-check"]
+ for profile in ("original_rust","selected"):
+  expected +=[profile+"-"+v for v in ("exact-locked-cargo-graph","complete-worker-crate-build","actual-unit-roster","complete-collector-and-component-tests","ordinary-non-test-worker-binary-build","strict-worker-clippy")]
+ expected+=["complete-current-original-migration-gate"]
+ require(list(commands)==expected and len(expected)==19,"Actual component command order differs")
+ require(commands[expected[0]]["argv"]==["/usr/bin/bash","scripts/project-preflight.sh","--dev"] and commands[expected[0]]["cwd"]==str(root),"Original preflight differs")
+ s=document(r["source_definition"])
+ pm=document(s["canonical_baseline_source_map"])
+ original=fixed(pm["trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs"]).decode()
+ pattern=r"#\[test\]\s*fn\s+([A-Za-z_][A-Za-z_0-9]*)"
+ original_names=re.findall(pattern,original);require(len(original_names)==len(set(original_names))==15,"Original collector roster differs")
+ extra=[]
+ for name,count in (("group_signal",6),("pidfd",7),("waitid",6),("pipe",4)):
+  raw=read(root/("trillionnium/crates/trnm-worker-agent/src/command_runtime_"+name+"_hia_tests.rs"))[0]
+  names=re.findall(pattern,raw.decode());require(len(names)==len(set(names))==count,"Current component test roster differs")
+  extra+=names
+ require(len(set(original_names+extra))==38,"Component tests have duplicate identities")
+ proof={};target_dirs=[]
+ for profile in ("original_rust","selected"):
+  features=[] if profile=="original_rust" else FEATURES;fargs=feature_args(profile)
+  rows={k:commands[profile+"-"+k] for k in ("exact-locked-cargo-graph","complete-worker-crate-build","actual-unit-roster","complete-collector-and-component-tests","ordinary-non-test-worker-binary-build","strict-worker-clippy")}
+  for command in rows.values():
+   selectors={k:v for k,v in command["environment"].items() if k.startswith("TRNM_")}
+   require(selectors==({} if profile=="original_rust" else {k:"selfhost" for k in SELECTORS}),"Actual component native selection differs")
+   require(command["environment"]["CARGO_TARGET_DIR"]==str(out/profile/"cargo-target"),"Cargo profile isolation differs")
+  target_dirs.append(rows["complete-worker-crate-build"]["environment"]["CARGO_TARGET_DIR"])
+  cargo=rows["complete-worker-crate-build"]["argv"][0]
+  require(Path(cargo).name=="cargo","Actual Cargo executable differs")
+  require(rows["exact-locked-cargo-graph"]["argv"]==[cargo,"metadata","--offline","--locked","--format-version=1","--manifest-path",str(root/"trillionnium/crates/trnm-worker-agent/Cargo.toml"),"--no-default-features"]+fargs,"Locked Cargo graph command differs")
+  require(rows["complete-worker-crate-build"]["argv"]==[cargo,"test","--offline","--locked","-p","trnm-worker-agent","--bin","trnm-worker-agent","--no-default-features","--no-run","--message-format=json"]+fargs,"Complete Worker unit build differs")
+  require(rows["ordinary-non-test-worker-binary-build"]["argv"]==[cargo,"build","--offline","--locked","-p","trnm-worker-agent","--bin","trnm-worker-agent","--no-default-features","--message-format=json"]+fargs,"Ordinary Worker binary build differs")
+  require(rows["strict-worker-clippy"]["argv"]==[cargo,"clippy","--offline","--locked","-p","trnm-worker-agent","--all-targets","--no-default-features"]+fargs+["--","-D","warnings"],"Strict Worker Clippy command differs")
+  for key in ("exact-locked-cargo-graph","complete-worker-crate-build","ordinary-non-test-worker-binary-build","strict-worker-clippy"):
+   require(rows[key]["cwd"]==str(root/"trillionnium"),"Cargo working directory differs")
+  graph=r["cargo_graphs"][profile];raw_graph=fixed(rows["exact-locked-cargo-graph"]["stdout"]);g=strict_json(raw_graph)
+  require(reference(graph["command"])==reference(rows["exact-locked-cargo-graph"]["record"]) and reference(graph["raw_graph"])==reference(rows["exact-locked-cargo-graph"]["stdout"]),"Original Cargo graph linkage differs")
+  packages=[x for x in g["packages"] if x["name"]=="trnm-worker-agent" and x["manifest_path"]==str(root/"trillionnium/crates/trnm-worker-agent/Cargo.toml")]
+  require(len(packages)==1,"Actual Worker package differs");package=packages[0]["id"]
+  nodes=[x for x in g["resolve"]["nodes"] if x["id"]==package]
+  require(len(nodes)==1 and sorted(nodes[0]["features"])==features and graph["worker_package"]==package and graph["worker_features"]==features and graph["resolved_packages"]==len(g["resolve"]["nodes"]) and graph["workspace_members"]==g["workspace_members"],"Actual Cargo graph source/features differ")
+  roster=r["test_rosters"][profile];ordinary=r["ordinary_binaries"][profile]
+  require(roster["actual_features"]==ordinary["actual_features"]==features and ordinary["profile_test"] is False,"Actual binary features or ordinary mode differs")
+  require(reference(ordinary["build_command"])==reference(rows["ordinary-non-test-worker-binary-build"]["record"]),"Ordinary build command original differs")
+  for kind,row,key,test in (("unit",roster,"complete-worker-crate-build",True),("ordinary",ordinary,"ordinary-non-test-worker-binary-build",False)):
+   raw=fixed(row["binary"]);require(pin(row["cargo_origin"])==identity(raw),"Independent binary bytes differ from original Cargo observation")
+   messages=[strict_json(line) for line in fixed(rows[key]["stdout"]).splitlines() if line.startswith(b"{")]
+   outputs=[x for x in messages if x.get("reason")=="compiler-artifact" and x.get("target",{}).get("name")=="trnm-worker-agent" and x.get("profile",{}).get("test")==test and x.get("executable")]
+   require(len(outputs)==1 and outputs[0]["package_id"]==package and sorted(outputs[0]["features"])==features and outputs[0]["executable"]==row["cargo_origin"]["path"],"Actual compiler-artifact identity differs")
+   _,symbols,_=elf(raw)
+   if profile=="original_rust":
+    require(not any(symbols.get(name) for name in NATIVE_SYMBOLS),"Default binary imports a native process component")
+   else:
+    require(all(len(symbols.get(name,[]))==1 for name in NATIVE_SYMBOLS) and all(symbols[name][0]["info"]>>4==1 for name in PUBLIC_SYMBOLS),"Selected binary native symbol scope differs")
+    proofs=[]
+    for role,platform,step,transport in NATIVE_ROLES:
+     proofs.extend([native_text(row["binary"]["path"],artifacts[role]["step"]["path"],step),native_text(row["binary"]["path"],artifacts[role]["transport"]["path"],transport)])
+    old=r["complete_native_text_proofs" if kind=="unit" else "ordinary_complete_native_text_proofs"][profile]
+    require(proofs==old and len(proofs)==8,"Complete selected native RX object proof differs")
+    proof[kind]=proofs
+  names=roster["tests"];expected_names=set(original_names if profile=="original_rust" else original_names+extra)
+  listing=fixed(rows["actual-unit-roster"]["stdout"]).decode()
+  actual=sorted(line.removesuffix(": test") for line in listing.splitlines() if line.endswith(": test") and line.startswith("command_runtime_exec::"))
+  require(names==actual and roster["count"]==len(names)==len(expected_names) and {x.rsplit("::",1)[-1] for x in names}==expected_names,"Complete actual collector roster differs")
+  require(rows["actual-unit-roster"]["argv"]==[roster["binary"]["path"],"--list"] and rows["complete-collector-and-component-tests"]["argv"]==[roster["binary"]["path"],"command_runtime_exec::","--nocapture","--test-threads=1"],"Actual collector execution argv differs")
+  text=fixed(rows["complete-collector-and-component-tests"]["stdout"]).decode()
+  require(f"test result: ok. {len(names)} passed; 0 failed;" in text and all("test "+name+" ... ok" in text for name in names),"Actual collector completion differs")
+ require(len(set(target_dirs))==2,"Default and selected Cargo targets were combined")
+ return {"reported_scope":scope,"selected_unit_native_text":proof["unit"],"selected_ordinary_native_text":proof["ordinary"],"default_nine_native_symbols_absent_in_unit_and_ordinary":True,"original_command_count":19,"cargo_graph_count":2,"strict_clippy_count":2}
+
+
+def migration_evidence(c,r,sources,tree):
+ s=document(c["source_definition"]);gate=r["current_original_migration_gate"]
+ cmd=report_json("migration_gate_command_json",gate["command"])
+ require(reference(c["migration_gate"])==reference(gate["command"]),"Migration command reference differs")
+ commands=[v for v in r["commands"] if v["name"]=="complete-current-original-migration-gate"]
+ require(len(commands)==1 and r["commands"][-1]==commands[0] and reference(commands[0]["record"])==reference(gate["command"]),"Full migration is not the actual final component command")
+ require(cmd["argv"]==["/usr/bin/python3.12","-B",str(Path(c["worktree"])/"hia/tools/check_migration.py")] and cmd["cwd"]==c["worktree"] and cmd.get("exit_code",cmd.get("returncode"))==0 and not cmd.get("timed_out",False) and not cmd.get("launch_error"),"Original migration command did not complete naturally")
+ for stream in ("stdout","stderr"):add_report("migration_gate_"+stream,cmd[stream])
+ actual=strict_json(fixed(cmd["stdout"]))
+ require(actual==gate["result"] and actual["result"]=="PASS" and actual["retired_packages"]==0 and actual["whole_chain_native"] is False and actual["old_stack_can_be_removed"] is False and actual["legacy_packages_accounted_for"]==26,"Complete original migration result differs")
+ require(actual["open_gates"]==["system-io","persistent-node","cryptography","node-integration","service-budget","cross-target","model-loop","consensus-research","retirement"] and actual["all_hia_source_files"]==1140,"Original open gates or HIA source inventory differs")
+ history=s["retained_original_gate_inputs"]
+ require(len(history)==3 and set(history)<=set(sources),"Complete original migration history inputs are missing from the actual tested source")
+ for i,(name,item) in enumerate(sorted(history.items())):
+  original=item["retained_actual_parent_source"];raw=add_report("migration_parent_history_"+str(i),original["source"])
+  add_report("migration_parent_mac_report_"+str(i)+"_json",original["mac_report"])
+  entry=item["canonical_entry"];wanted={"kind":"blob","mode":entry["mode"],"blob":entry["oid"]}
+  require(tree[name]==wanted and git_blob(raw)==original["git_blob"]==entry["oid"] and sources[name]==source_row(raw,0o644),"Historical source is not the unchanged actual b4d Git blob")
+  require(item["in_component_capture"] is False and item["in_d0d_to_b4d_delta"] is False and item["in_fixed4fa_to_d0d_delta"] is False,"Historical source transport provenance differs")
+ require(actual["archive_index_sha256"]==sources["evidence/pon-learning-outcome-composition-20261111/CHECKOUT_VISIBILITY_ARCHIVE.json"]["sha256"],"Original archive index identity differs")
+ return {"component_sources":len(sources),"actual_parent_history_inputs":3,"same_actual_component_workspace":True,"original_checker_command":reference(gate["command"]),"complete_original_gate_passed":True,"original_result":actual,"products_reexecuted":False}
+
+
+def api_documents(value):
+ result=[]
+ def walk(item):
+  if isinstance(item,dict):
+   result.append(item)
+   for child in item.values():walk(child)
+  elif isinstance(item,list):
+   for child in item:walk(child)
+  elif isinstance(item,str) and item.lstrip().startswith(("{","[")):
+   try:parsed=strict_json(item)
+   except (ValueError,TypeError):return
+   if parsed!=item:walk(parsed)
+ walk(value)
+ unique={json.dumps(v,sort_keys=True,separators=(",",":")):v for v in result}
+ return list(unique.values())
+def has_reference(value,row):
+ if isinstance(value,dict):
+  if isinstance(value.get("path"),str):
+   try:
+    if reference(value)==reference(row):return True
+   except (KeyError,ValueError,TypeError):pass
+  return any(has_reference(v,row) for v in value.values())
+ if isinstance(value,list):return any(has_reference(v,row) for v in value)
+ return False
+def runtime_evidence(role,item,result_ref,controller=None):
+ archive=report_json(role+"_runtime_originals_json",item["original_apis"])
+ require(archive["schema"]=="trnm.worker-process-io.canonical-b4d.component-runtime-originals.v1" and set(archive)=={"schema","original_request","original_launch_json","original_terminal_json","original_stream_json"},"Original runtime index differs")
+ require(all(isinstance(archive[k],str) and archive[k] for k in ("original_launch_json","original_terminal_json","original_stream_json")),"Exact original API text is missing")
+ docs=api_documents([archive]);job=item["job_id"];nonce=item["launch_nonce"]
+ launches=[v for v in docs if isinstance(v.get("job"),dict) and v["job"].get("id")==job and isinstance(v.get("launch"),dict)]
+ require(launches,"Original runtime launch is missing")
+ signatures={json.dumps(v["job"],sort_keys=True) for v in launches}
+ require(len(signatures)==1 and all(v["launch"].get("ok") is True for v in launches),"Runtime launch records disagree")
+ launch=launches[0];spec=launch["job"]
+ request=archive["original_request"]
+ require(request["host"]==spec["host"] and request["executable"]==spec["executable"] and request["args"]==spec["args"] and request["cwd"]==spec["cwd"] and request["idempotency_key"]==spec["idempotency_key"] and sorted(request["env"])==spec["env_keys"] and request["env"]=={"PYTHONDONTWRITEBYTECODE":"1"} and type(request["timeout_seconds"]) is int and request["timeout_seconds"]>0,"Original dispatch request differs from launch")
+ require(spec["host"]=="desktop" and spec["executable"]=="/usr/bin/python3.12" and spec.get("launch_error") is None and spec.get("idempotency_key"),"Actual runtime dispatch differs")
+ if controller is not None:
+  require(spec["args"]==["-B",controller["path"]],"Actual runtime did not execute the pinned component controller")
+ terminals=[v for v in docs if v.get("job_id")==job and "output_complete" in v and "exit_code" in v]
+ critical=("job_id","launch_nonce","state","exit_code","cancelled","timed_out","automatic_retry","output_complete","output_durable","log_bytes","log_truncated","log_errors")
+ require(terminals and len({json.dumps({k:v.get(k) for k in critical},sort_keys=True) for v in terminals})==1,"Original natural terminal is missing or ambiguous")
+ terminal=terminals[0]
+ require(terminal["state"]=="succeeded" and terminal["exit_code"]==0 and terminal["launch_nonce"]==nonce and terminal["cancelled"] is False and terminal["timed_out"] is False and terminal["automatic_retry"] is False and terminal["output_complete"] is True and terminal["output_durable"] is True,"Runtime completion is not natural and durable")
+ streams={}
+ for stream in ("stdout","stderr"):
+  chunks=[v[stream] for v in docs if v.get("job_id")==job and isinstance(v.get(stream),dict) and "offset" in v[stream]]
+  require(chunks,"Original complete runtime stream is missing")
+  seen=terminal["log_bytes"][stream]["seen"];require(seen==terminal["log_bytes"][stream]["stored"] and terminal["log_truncated"][stream] is False and terminal["log_errors"][stream] is None,"Runtime stream was truncated")
+  data=bytearray(seen);filled=bytearray(seen);eof=False
+  for chunk in chunks:
+   raw=bytes.fromhex(chunk["bytes_hex"]);require(raw.decode()==chunk["text"],"Original runtime text/bytes differ")
+   start=chunk["offset"];end=chunk["next_offset"]
+   require(end-start==len(raw) and 0<=start<=end<=seen and end<=chunk["size"]<=seen,"Original stream cursor differs")
+   for i,value in enumerate(raw,start):
+    require(not filled[i] or data[i]==value,"Overlapping runtime stream bytes disagree")
+    data[i]=value;filled[i]=1
+   if chunk["eof"] and end==chunk["size"]==seen:eof=True
+  require(eof and all(filled),"Complete original runtime stream has a gap")
+  streams[stream]=bytes(data)
+ stdout_json=[]
+ for line in streams["stdout"].splitlines():
+  try:stdout_json.append(strict_json(line))
+  except (ValueError,TypeError):pass
+ require(any(has_reference(v,result_ref) for v in stdout_json),"Natural runtime stdout does not bind the exact result report")
+ return {"job_id":job,"launch_nonce":nonce,"original_apis":reference(item["original_apis"]),"result":reference(result_ref),"natural_exit_code":0,"complete":True,"durable":True,"stdout":identity(streams["stdout"]),"stderr":identity(streams["stderr"])}
+
+
+
+def publication_metadata_evidence(s,sources,parent,overlay,tree):
+ corpus="config/pon/pq-cross-branch-corpus-v1.json";registry="config/hia-migration-additions-v2.json"
+ field="worker_process_io_canonical_source_identity_transition_v1"
+ inverse=document(s["complete_source_inverse"])
+ require(corpus in inverse and registry in inverse,"Current source-identity inverse is missing")
+ oldraw=fixed(inverse[corpus]["before"]);newraw=fixed(inverse[corpus]["after"])
+ require(source_row(oldraw,TRACKED[inverse[corpus]["before"]["path"]]["posix_mode"])==parent[corpus] and source_row(newraw,TRACKED[inverse[corpus]["after"]["path"]]["posix_mode"])==sources[corpus],"Complete corpus bytes differ")
+ old=strict_json(oldraw);new=strict_json(newraw)
+ require(set(new)==set(old)|{field} and field not in old and len(old["pinned_blobs"])==3819 and len(old["required_paths"])==3723,"Original corpus field or path inventory changed")
+ require({k:v for k,v in old.items() if k!="pinned_blobs"}=={k:v for k,v in new.items() if k not in ("pinned_blobs",field)} and {k:v for k,v in old["pinned_blobs"].items() if k!=registry}=={k:v for k,v in new["pinned_blobs"].items() if k!=registry},"Historical corpus fields or another source pin changed")
+ require(old["pinned_blobs"][registry]==parent[registry]["blob"] and new["pinned_blobs"][registry]==sources[registry]["blob"],"Current registry source pin differs")
+ transition=new[field]
+ require(transition==EXPECTED_CORPUS_TRANSITION,"Actual canonical source-identity transition differs")
+ require(transition["previous_canonical_corpus"]=={**identity(oldraw),"git_blob":git_blob(oldraw)} and transition["current_pinned_blob_changes"]=={registry:{"previous":{**{k:parent[registry][k] for k in ("bytes","sha256")},"git_blob":parent[registry]["blob"]},"current":{**{k:sources[registry][k] for k in ("bytes","sha256")},"git_blob":sources[registry]["blob"]}}},"Source-identity provenance bytes differ")
+ require(transition["candidate_qualification_pending"] is True and transition["cryptographic_acceptance"] is False and transition["production_activation"] is False and transition["whole_chain_native_qualification"] is False and transition["prior_source_records_are_current_acceptance"] is False,"Historical source metadata was relabelled as qualification")
+ return {"source":corpus,"modified_source_pin_paths":[registry],"unchanged_source_pins":3818,"required_paths_unchanged":3723,"complete_source_inverse":reference(s["complete_source_inverse"]),"historical_source_definition_remains_pending":True,"actual_qualification_is_separate":True,"historical_fields_relabelled":False,"cryptographic_acceptance":False,"whole_chain_qualified":False,"production_activation":False}
+
+def qualification_administration(c,r,s,admin):
+ before=report_json("component_git_admin_before_json",r["git_administrative_state_before"])
+ after=report_json("component_git_admin_after_json",r["git_administrative_state_after"])
+ require(before==after==s["git_administrative_state"] and r["git_administration_unchanged"] is True,"Actual qualification Git/index administration changed")
+ names={k for k in admin if not k.startswith("objects/") or k=="objects/info/alternates"}
+ require(names==set(before),"Actual qualification Git admin namespace differs")
+ for name,row in before.items():
+  raw,observed=read(Path(c["worktree"])/".git"/name)
+  require(pin(row)==identity(raw) and row["mode"]==observed["mode"] and tuple(row["stat"])==TRACKED[observed["path"]]["frame"],"Actual qualification Git/index interval differs")
+
+def native_parent_evidence(c):
+ p=report_json("actual_native_git_parent_transport_json",c["native_parent_transport"])
+ require(p["schema"]=="trnm.component-canonical.fixed-b4d-delta-native-objects.v1" and p["status"]=="EXACT_FIXED_DELTA_NATIVE_OBJECTS_EXPORTED" and p["canonical"]==BASE and Path(p["private_repository"])==PARENT_REPOSITORY,"Actual native Git parent transport differs")
+ require(p["base"]=="4fa93f305488edd3adb7192d3d4683c93f53e6af" and p["component"]=="3abe0e31bfd8ec4e59f4533bcf03c056447bea00" and p["original_inputs_unchanged"] is True and p["research_targets"]==[],"Native Git provenance differs")
+ for key in ("native_object_manifest","original_transport"):report_json("native_parent_"+key+"_json",p[key])
+ add_report("native_parent_pack_index",p["index"])
+ return {"actual_parent":BASE,"actual_parent_tree":TREE,"native_repository":str(PARENT_REPOSITORY),"native_transport":reference(c["native_parent_transport"]),"complete_tree_entries":56260}
+
+def administrative_state(root):
+ git=root/".git";require(git.is_dir() and git.resolve(strict=True)==git,"Private component Git directory differs")
+ rows={}
+ for directory,dirs,files in os.walk(git,followlinks=False):
+  for name in dirs:require(not (Path(directory)/name).is_symlink(),"Git admin directory symlink")
+  for name in files:
+   p=Path(directory)/name;raw,row=read(p);rows[p.relative_to(git).as_posix()]={"identity":identity(raw),"posix_mode":row["mode"]}
+ return rows
+def observe(inputs_ref):
+ require(sys.flags.optimize==0,"Assertion-preserving source validation required")
+ c=report_json("capture_inputs_json",inputs_ref)
+ require(c["schema"]==INPUT_SCHEMA and c["status"]=="READY_AFTER_ACTUAL_COMPONENT_VALIDATION" and c["base"]==BASE and c["tree"]==TREE and c["research_targets"]==[],"Actual component capture input contract differs")
+ require(set(c["controls"])=={"capture-worker-process-io.py"},"Capture control roster differs")
+ own=c["controls"]["capture-worker-process-io.py"]
+ require(Path(own["path"])==Path(__file__).resolve(),"Actual capture controller path differs")
+ add_report("capture_controller",own);add_report("component_controller",c["component_controller"])
+ out=Path(c["capture_root"]);root=Path(c["worktree"])
+ require(out.is_absolute() and out.parent.resolve(strict=True)==out.parent and out.name.startswith(CAPTURE_PREFIX) and not out.is_relative_to(root) and not root.is_relative_to(out),"Separate literal capture output required")
+ admin_before=administrative_state(root)
+ r=report_json("actual_component_result_json",c["component_result"]);s=report_json("source_definition_json",c["source_definition"])
+ require(reference(r["controller"])==reference(c["component_controller"]),"Actual component controller differs")
+ parent_evidence=native_parent_evidence(c)
+ tree=parent_tree()
+ root,sources,changed,parent,pre,overlay=complete_source_contract(c,r,s,tree)
+ qualification_administration(c,r,s,admin_before)
+ metadata=publication_metadata_evidence(s,sources,parent,overlay,tree)
+ commands=command_rows(r["commands"],"component")
+ artifacts=native_artifacts(c,r,sources,pre,commands)
+ products=product_evidence(c,r,sources,parent,artifacts,commands)
+ migration=migration_evidence(c,r,sources,tree)
+ require(set(c["runtime"])=={"component"},"Actual runtime roster differs")
+ runtime={"component":runtime_evidence("component",c["runtime"]["component"],c["component_result"],c["component_controller"])}
+ require(runtime["component"]["job_id"]=="1a2a921ee4f-d253-1ebb6","Actual completed component job differs")
+ for role,row in c.get("additional_original_reports",{}).items():add_report("retained_"+role,row)
+ require(administrative_state(root)==admin_before,"Component source Git/index changed during capture validation")
+ require(snapshot(root,sources)==sources,"Actual component source interval changed")
+ recheck()
+ scope={"components":["borrowed_pipe","waitid","pidfd_acquisition","process_group_signal"],
+        "actual_parent_source_count":len(parent),"initial_component_source_count":len(pre),"qualified_source_count":len(sources),
+        "changed_source_files":len(changed),"modified_parent_files":6,"new_source_files":44,
+        "fresh_native_archives":4,"fresh_native_objects":8,"fresh_metadata_files":12,
+        "full_worker_crate_unit_builds":2,"ordinary_worker_binary_builds":2,
+        "default_collector_tests":15,"selected_collector_tests":38,
+        "locked_cargo_graphs":2,"strict_clippy_commands":2,
+        "selected_unit_complete_rx_objects":8,"selected_ordinary_complete_rx_objects":8,
+        "default_native_symbols_absent_in_each_binary":9,"complete_original_migration_gate_passed":True,
+        "whole_node_qualified":False,"whole_worker_qualified":False,"whole_worker_9_27_36_executed":False,
+        "whole_chain_qualified":False,"production_activation":False,"retired_packages":0}
+ reports={role:{"filename":item["filename"],"original":item["original"],
+          "captured":{"path":str(out/"reports"/item["filename"]),"identity":item["original"]["identity"]}}
+          for role,item in sorted(REPORTS.items())}
+ names=[item["filename"] for item in reports.values()]
+ require(len(names)==len(set(names)) and all(re.fullmatch(r"[a-z][a-z0-9_]*\.raw",v) for v in names),"Captured report names are not unique")
+ doc={"schema":CAPTURE_SCHEMA,"status":CAPTURE_STATUS,"base":BASE,"tree":TREE,"worktree":str(root),
+      "inputs":reference(inputs_ref),"captured_source_root":str(out/"source"),"sources":sources,
+      "changed_sources":changed,"source_count":len(sources),"original_reports":reports,
+      "scope":scope,"component_result":reference(c["component_result"]),"source_definition":reference(c["source_definition"]),
+      "migration_gate":reference(c["migration_gate"]),"runtime_completion":runtime,
+      "actual_git_parent_evidence":parent_evidence,
+      "native_and_product_evidence":products,"original_migration_evidence":migration,
+      "publication_metadata_evidence":metadata,
+      "source_administrative_state":admin_before,"source_index_modified":False,
+      "source_bytes_and_modes_captured":True,"historical_reports_relabelled":False,"tests_reexecuted":False,
+      "open_global_gates":9,"retired_packages":0,"research_targets":[]}
+ return c,doc
+def verify_captured_files(doc):
+ root=Path(doc["captured_source_root"])
+ require(root.is_absolute() and root.resolve(strict=True)==root,"Canonical captured source root required")
+ require(snapshot(root,doc["sources"])==doc["sources"],"Complete captured source bytes/modes differ")
+ reports=root.parent/"reports"
+ require(namespace(reports)=={x["filename"] for x in doc["original_reports"].values()},"Original report snapshot namespace differs")
+ def verify_report_one(entry):
+  role,item=entry
+  require(Path(item["captured"]["path"])==reports/item["filename"] and fixed(item["captured"])==fixed(item["original"]),"Original report bytes were changed or relabelled")
+ with ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(verify_report_one,doc["original_reports"].items()))
+ recheck()
+def _validate_capture_for_publication(inputs_ref,capture_ref):
+ c,expected=observe(inputs_ref)
+ require(Path(capture_ref["path"])==Path(c["capture_root"])/"result.json","Exact capture result path differs")
+ raw=fixed(capture_ref);doc=strict_json(raw)
+ require(doc==expected,"Capture differs from current complete component qualification")
+ verify_captured_files(doc)
+ return doc,raw
+def fresh_module():
+ path=Path(__file__).resolve();raw=path.read_bytes()
+ module=types.ModuleType("_worker_process_io_b4d_fresh_capture")
+ module.__file__=str(path)
+ exec(compile(raw,str(path),"exec",optimize=0),module.__dict__)
+ return module
+def validate_capture_for_publication(inputs_ref,capture_ref):
+ return fresh_module()._validate_capture_for_publication(inputs_ref,capture_ref)
+
+
+def write_new(path,raw,mode=0o600):
+ path=Path(path);path.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
+ require(path.parent.resolve(strict=True)==path.parent and not path.exists() and not path.is_symlink(),"Fresh canonical output required")
+ with path.open("xb") as handle:
+  handle.write(raw);handle.flush();os.fsync(handle.fileno())
+ path.chmod(mode)
+ require(read(path)[0]==raw,"Written snapshot readback differs")
+ return {"path":str(path),"identity":identity(raw)}
+def main():
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument("--inputs",required=True,type=Path);parser.add_argument("--inputs-sha256",required=True);parser.add_argument("--output",required=True,type=Path)
+ args=parser.parse_args();raw=read(args.inputs)[0]
+ require(identity(raw)["sha256"]==args.inputs_sha256,"Capture inputs SHA differs")
+ inputs_ref={"path":str(args.inputs),"identity":identity(raw)}
+ c,doc=observe(inputs_ref);out=Path(c["capture_root"])
+ require(args.output==out and not out.exists() and not out.is_symlink(),"Fresh exact capture directory required")
+ out.mkdir(mode=0o700);(out/"source").mkdir(mode=0o700);(out/"reports").mkdir(mode=0o700)
+ from concurrent.futures import ThreadPoolExecutor
+ tasks=[]
+ for name,row in doc["sources"].items():tasks.append((Path(c["worktree"])/name,out/"source"/name,row["posix_mode"],{k:row[k] for k in ("bytes","sha256")}))
+ for role,item in doc["original_reports"].items():tasks.append((Path(item["original"]["path"]),Path(item["captured"]["path"]),REPORTS[role]["physical_mode"],item["original"]["identity"]))
+ def copy_one(task):
+  source,target,mode,wanted=task;data=read(source)[0]
+  require(identity(data)==wanted,"Original source/report changed during snapshot")
+  write_new(target,data,mode)
+ with ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(copy_one,tasks))
+ verify_captured_files(doc)
+ require(administrative_state(Path(c["worktree"]))==doc["source_administrative_state"],"Source Git/index interval changed")
+ recheck()
+ result_ref=write_new(out/"result.json",(json.dumps(doc,sort_keys=True,indent=2)+"\n").encode())
+ checked,exact=validate_capture_for_publication(inputs_ref,result_ref)
+ require(checked==doc and exact==fixed(result_ref),"Read-only publication validation differs after capture")
+ print(json.dumps({"status":CAPTURE_STATUS,"result":result_ref,"source_count":len(doc["sources"]),"changed_source_files":len(doc["changed_sources"]),"scope":doc["scope"]},sort_keys=True))
+if __name__=="__main__":main()

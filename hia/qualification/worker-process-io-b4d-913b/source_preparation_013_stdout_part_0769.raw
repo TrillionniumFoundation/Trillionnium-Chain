@@ -1,0 +1,114 @@
+{
+  "actual_bench_elf": {
+    "bytes": 60669936,
+    "sha256": "5496f8baf5c6879ee1bb4328730637df042309c19a3fbe74fb0300eb6758bfb0"
+  },
+  "actual_bench_receipt": {
+    "bytes": 985,
+    "sha256": "3c28acf57642ce6905c18142e2e15e2744b293209760e535eb9c1ac368f0e3c9"
+  },
+  "actual_bench_source": {
+    "bytes": 2679,
+    "sha256": "2f74ea3b99c0b2bf925a979054c07af2829b1b10bf8a060a19a2c76c8712a91c"
+  },
+  "actual_compiled_rlibs": {
+    "libserde_json-a91b3599af627e6f.rlib": {
+      "bytes": 4454364,
+      "sha256": "470e5292ff60aa8d29773b6155696930ba668385fc4a9b021064c0d6ff45d953"
+    },
+    "libtrnm_mvcc_fee-7456340ba2b2f1bc.rlib": {
+      "bytes": 90461670,
+      "sha256": "14101e96073505c131b7d9acb1fb0f50bf0ef5041775252b6b5dff5f6d2ff99a"
+    }
+  },
+  "actual_output": {
+    "actual_payload_bytes": 8624700,
+    "benchmark_not_node_qualification": true,
+    "controls": 10,
+    "fixture_keys": 2100,
+    "paired_thread_cpu_ns_warm_reference_arithmetic": [
+      [
+        134933614,
+        1043272794,
+        11111536
+      ],
+      [
+        133617068,
+        1043074780,
+        11055227
+      ],
+      [
+        133086348,
+        1043164134,
+        11000459
+      ],
+      [
+        134344060,
+        1052306155,
+        11525799
+      ],
+      [
+        135688532,
+        1060806468,
+        12655119
+      ],
+      [
+        151735902,
+        1079075003,
+        13103844
+      ],
+      [
+        134400674,
+        1051380736,
+        12220870
+      ],
+      [
+        151942117,
+        1091350165,
+        11122405
+      ],
+      [
+        141504445,
+        1049599475,
+        11847425
+      ],
+      [
+        134282872,
+        1045875525,
+        11077724
+      ]
+    ],
+    "same_actual_m06_rlib": true,
+    "snapshot_none": true
+  },
+  "actual_raw_stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "actual_raw_stdout": {
+    "bytes": 527,
+    "sha256": "a0f35b9de510ecbdef23e52629e5505716748c1350d9999ba41f555893e26810"
+  },
+  "exact_scope": "Linked existing actual M06 rlib from original V3 source with test-only caller phase observation; M06 source unchanged. Compare original pon_executor::root with existing FullRootArithmetic::root after actual checked_snapshot_with_arithmetic warm on >8MiB state and independent fresh Value State. Reference root equal every pair. Exact changed/reverted/deleted/inserted/mixed/invalid/empty controls and retained cap/snapshot_none. No SQL/Node runtime parity asserted by this pure benchmark. Current original append fast path otherwise uses independent current SQL readback before commit; candidate to reuse bounded pure arithmetic still requires actual original Node qualification.",
+  "guard_changes": false,
+  "production_activation": false,
+  "schema": "trnm.node.v3.append-root-existing-bounded-arithmetic-differential.v1",
+  "source_inputs": [
+    {
+      "bytes": 403675,
+      "path": "trillionnium/crates/trnm-pon-node/src/store.rs",
+      "sha256": "57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb"
+    },
+    {
+      "bytes": 111392,
+      "path": "trillionnium/crates/trnm-mvcc-fee/src/pon_commitment.rs",
+      "sha256": "624b2fb4bb9bd511999ff94883dc4e76891565d2c9beaf43a735b8ae1fea0fe6"
+    },
+    {
+      "bytes": 161926,
+      "path": "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs",
+      "sha256": "86365541647e8ded120c87c43959074578ad78c933baeab4e4b0b9387b2c5059"
+    }
+  ],
+  "source_parent": "0d688de9eac96a1a43cc4fa487612199d4ce5d45"
+}

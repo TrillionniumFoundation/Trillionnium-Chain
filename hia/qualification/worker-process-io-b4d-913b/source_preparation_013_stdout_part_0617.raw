@@ -1,0 +1,69 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_pq_public_signature_shape_probe_v1
+fn f0(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,work:mutbuf)
+  isize:usize = buffer.len(input)
+  osize:usize = buffer.len(output)
+  wsize:usize = buffer.len(work)
+  minout:usize = const() {"value":24}
+  minwork:usize = const() {"value":32768}
+  maximum:usize = const() {"value":1048576}
+  shortout:bool = compare.lt(osize,minout)
+  shortwork:bool = compare.lt(wsize,minwork)
+  longinput:bool = compare.gt(isize,maximum)
+  longout:bool = compare.gt(osize,maximum)
+  longwork:bool = compare.gt(wsize,maximum)
+  short:bool = bool.or(shortout,shortwork)
+  longio:bool = bool.or(longinput,longout)
+  long:bool = bool.or(longio,longwork)
+  bad:bool = bool.or(short,long)
+  branch bad malformed() width(input,output,work,isize)
+block width(i:readbuf,o:mutbuf,w:mutbuf,n:usize)
+  expected:usize = const() {"value":3309}
+  exact:bool = compare.eq(n,expected)
+  branch exact init(i,o,w) wrong_width(o)
+block init(ii:readbuf,oo:mutbuf,ww:mutbuf)
+  begin:usize = const() {"value":0}
+  extent:usize = const() {"value":32768}
+  zero:u8 = const() {"value":0}
+  _ = buffer.fill_range(ww,begin,extent,zero)
+  hoff:u64 = const() {"value":3248}
+  k:u64 = const() {"value":6}
+  omega:u64 = const() {"value":55}
+  h:u64 = call(ii,hoff,ww,k,omega) {"function":"md_hint_decode"}
+  z64:u64 = const() {"value":0}
+  good:bool = compare.eq(h,z64)
+  branch good norm(ii,oo,ww) clear_refuse(oo,ww)
+block norm(iii:readbuf,ooo:mutbuf,www:mutbuf)
+  zoff:u64 = const() {"value":48}
+  ell:u64 = const() {"value":5}
+  beta:u64 = const() {"value":196}
+  z:u64 = call(iii,zoff,www,ell,beta) {"function":"md_z_decode"}
+  zero64:u64 = const() {"value":0}
+  norm_ok:bool = compare.eq(z,zero64)
+  branch norm_ok clear_accept(ooo,www) clear_refuse(ooo,www)
+block clear_accept(out_a:mutbuf,work_a:mutbuf)
+  a0:usize = const() {"value":0}
+  an:usize = const() {"value":32768}
+  ab:u8 = const() {"value":0}
+  _ = buffer.fill_range(work_a,a0,an,ab)
+  yes:u64 = const() {"value":0}
+  reply_a:u32 = call(out_a,yes,yes,yes) {"function":"md_reply"}
+  ret(reply_a)
+block clear_refuse(out_r:mutbuf,work_r:mutbuf)
+  r0:usize = const() {"value":0}
+  rn:usize = const() {"value":32768}
+  rb:u8 = const() {"value":0}
+  _ = buffer.fill_range(work_r,r0,rn,rb)
+  no:u64 = const() {"value":2}
+  zero_r:u64 = const() {"value":0}
+  reply_r:u32 = call(out_r,no,zero_r,zero_r) {"function":"md_reply"}
+  ret(reply_r)
+block wrong_width(out_w:mutbuf)
+  no_width:u64 = const() {"value":2}
+  zero_w:u64 = const() {"value":0}
+  reply_w:u32 = call(out_w,no_width,zero_w,zero_w) {"function":"md_reply"}
+  ret(reply_w)
+block malformed()
+  refused:u32 = const() {"value":4294967293}
+  ret(refused)
+end

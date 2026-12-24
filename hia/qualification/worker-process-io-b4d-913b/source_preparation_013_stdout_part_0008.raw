@@ -1,0 +1,7 @@
+# Native state-root partition projection (standalone)
+
+The existing Rust owner computes original key/leaf hashes only from complete actual canonical inputs, sorts them, checks the key-path collision guard, retains bounded immutable material, and selects matching 12-bit partition slices. This leaf has no root or authority input/output and cannot publish a cache or accept a State.
+
+Input PRV1: 4-byte magic, old row count u32 LE, current row count u32 LE, then old_count and current_count 64-byte tuples (key_path[32], leaf_hash[32]) in strict ascending key-path order. Counts are individually at most 65536; input extent must be exact. The 4096-byte output marks only nonempty current partitions whose full tuple slice exactly equals the old partition's full slice. Suffix bytes and scratch are untouched. Invalid input leaves the entire output unchanged (1 short header, 2 magic, 3 count/extent/output, 4 duplicate or unordered path). The existing owner remains responsible for original grammar, budgets, bounds, computed hashes, collision checks, root selection, state freshness, string cache invalidation and publication; raw tuple input is never authority.
+
+The paired original Rust projection and actual native artifact observations are in the associated qualification evidence. Both backends agree on tested large-state updates and malformed frames. Measured projection performance is slower than original; no ordinary consumer/profile, production or complete Node qualification is claimed.

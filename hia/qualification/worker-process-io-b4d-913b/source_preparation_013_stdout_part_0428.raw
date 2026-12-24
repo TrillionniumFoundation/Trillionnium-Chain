@@ -1,0 +1,74 @@
+{
+  "jobs": [
+    {
+      "architecture": "X64",
+      "artifact": {
+        "expired": false,
+        "id": 17773376321,
+        "sha256": "9fd7575120d23a05461c215d9ba505385ab50dad942dc2b08996dd4347a5f55f",
+        "size_bytes": 55948
+      },
+      "conclusion": "success",
+      "job_id": 159316772074,
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Verify actual native runner and reject tampered replay inputs"
+        },
+        {
+          "conclusion": "success",
+          "name": "Prepare locked public Hepta and native LLVM"
+        },
+        {
+          "conclusion": "success",
+          "name": "Execute frozen native Ack ELF and freshly compiled native Ack"
+        },
+        {
+          "conclusion": "success",
+          "name": "Upload artifact"
+        }
+      ],
+      "terminal": "completed"
+    },
+    {
+      "architecture": "ARM64",
+      "artifact": {
+        "expired": false,
+        "id": 17771119190,
+        "sha256": "d31d054af0ab382a02c603052fbc03c985977f496381bb122734be7c18bded88",
+        "size_bytes": 43820
+      },
+      "conclusion": "success",
+      "job_id": 159316772469,
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Verify actual native runner and reject tampered replay inputs"
+        },
+        {
+          "conclusion": "success",
+          "name": "Prepare locked public Hepta and native LLVM"
+        },
+        {
+          "conclusion": "success",
+          "name": "Execute frozen native Ack ELF and freshly compiled native Ack"
+        },
+        {
+          "conclusion": "success",
+          "name": "Upload artifact"
+        }
+      ],
+      "terminal": "completed"
+    }
+  ],
+  "observed_utc": "2026-12-24T14:11Z",
+  "production_activation": false,
+  "retirement_accepted": false,
+  "run_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/51549197233",
+  "schema": "trnm.hia.ack-native-hosted-physical-readback.v1",
+  "scope": "GitHub Actions terminal job and step metadata with artifact identities; archive contents not independently downloaded or interpreted. No production activation or whole-node qualification.",
+  "source_commit": "0d688de9eac96a1a43cc4fa487612199d4ce5d45",
+  "status": "PASS_HOSTED_EXPERIMENTAL_ACK_X64_ARM64",
+  "whole_node_qualified": false,
+  "workflow_run_id": 51549197233
+}

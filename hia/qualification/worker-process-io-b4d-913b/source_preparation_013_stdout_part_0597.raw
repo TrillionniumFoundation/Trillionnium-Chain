@@ -1,0 +1,190 @@
+{
+  "archive_sha256": "c73afa51d3bb038d330cdbf77133574cff14173a2988625f4423bf0cd4c21ded",
+  "expected_sha256": "bb988850ba0bd0de07e06ba07c66354ab318d05e38bc7c80f4675433b05ecec1",
+  "fresh_compilation": {
+    "driver_object_sha256": "55ec992deb0fb78bddf137eeed145042755a290d486a8284d981632d0f8c88c5",
+    "execution": {
+      "actual_bytes": 158968,
+      "actual_sha256": "bb988850ba0bd0de07e06ba07c66354ab318d05e38bc7c80f4675433b05ecec1",
+      "descriptor_controls": 30,
+      "elf_sha256": "d7c60f0fad7e3fcfbad95181e2e12b1939b2ea06a24277942e2ef9881445120a",
+      "exit_code": 0,
+      "mode": "direct-native-ELF",
+      "read_only_input": {
+        "elf_machine": 62,
+        "read_only_load_segment": {
+          "file_size": 60656,
+          "flags": 4,
+          "memory_size": 60656,
+          "segment_index": 1,
+          "virtual_address": 2097152
+        },
+        "rows_symbol_address": 2097536,
+        "rows_symbol_bytes": 57632
+      },
+      "semantic_cases": 1801,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "linker_sha256": "7ad9a0e8fe6d0e79b71172d731e33872c0274e49fceb7b516d774876d5a58ade",
+    "linker_version": "Ubuntu LLD 18.1.3 (compatible with GNU linkers)",
+    "receipt": {
+      "allocation_provenance_proved": false,
+      "artifact_bytes": 1096,
+      "artifact_sha256": "0455ef89b676f8439fe597c1c24f2a1ff0b5c047f81986ccf4d334987e2c0d74",
+      "binary_inventory": {
+        "defined": [
+          "f0"
+        ],
+        "undefined": []
+      },
+      "compiler_sha256": "b15e7640bf3082f36ef14321711706b265df3058721e3c2caef3a4b83895d07d",
+      "compiler_version": "Ubuntu clang version 20.1.2 (0ubuntu1~24.04.3)",
+      "core_sha256": "48fcec9583e43971e385507d74ccb20c1b88c06bcf44a7a7e546e684ddf1f4c6",
+      "cross_target_compilation": false,
+      "extent": 1048576,
+      "implementation_sha256": "3258dc44d0c0e679aea0571a1ef530c4c958c156e8cc98d7b7d9c850db089564",
+      "input_sha256": "48fcec9583e43971e385507d74ccb20c1b88c06bcf44a7a7e546e684ddf1f4c6",
+      "llvm_ir_sha256": "760188a070d03a7bed05095edc54aefaf20df01e32815bbeb4e981c8aad06c2d",
+      "native_execution_qualified": false,
+      "numeric_pointer_admission_only": true,
+      "schema": "hepta.hia.program.experimental-llvm-three-loan-f0-object.v1",
+      "status": "experimental_object_compiled_not_executed",
+      "stock_scalar_abi_changed": false,
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "same_core_object_as_frozen": true
+  },
+  "frozen_execution": {
+    "direct-x86_64": {
+      "actual_bytes": 158968,
+      "actual_sha256": "bb988850ba0bd0de07e06ba07c66354ab318d05e38bc7c80f4675433b05ecec1",
+      "descriptor_controls": 30,
+      "elf_sha256": "bf4763659705050591a07c44ec40e38c114df6b79a6a51ffc989b1f67ec3569a",
+      "exit_code": 0,
+      "mode": "direct-native-ELF",
+      "read_only_input": {
+        "elf_machine": 62,
+        "read_only_load_segment": {
+          "file_size": 60656,
+          "flags": 4,
+          "memory_size": 60656,
+          "segment_index": 1,
+          "virtual_address": 2097152
+        },
+        "rows_symbol_address": 2097536,
+        "rows_symbol_bytes": 57632
+      },
+      "semantic_cases": 1801,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "x86_64": {
+      "actual_bytes": 158968,
+      "actual_sha256": "bb988850ba0bd0de07e06ba07c66354ab318d05e38bc7c80f4675433b05ecec1",
+      "descriptor_controls": 30,
+      "elf_sha256": "ee37662e9bf70d6898eee7b2365919eb4efd85939c956caed6e82cc40ac83796",
+      "exit_code": 0,
+      "mode": "direct-native-ELF",
+      "read_only_input": {
+        "elf_machine": 62,
+        "read_only_load_segment": {
+          "file_size": 60656,
+          "flags": 4,
+          "memory_size": 60656,
+          "segment_index": 1,
+          "virtual_address": 2097152
+        },
+        "rows_symbol_address": 2097536,
+        "rows_symbol_bytes": 57632
+      },
+      "semantic_cases": 1801,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "host": {
+    "elf_machine": 62,
+    "machine": "x86_64",
+    "os": "Linux"
+  },
+  "hosted_attempt": null,
+  "hosted_run_id": null,
+  "mode": "local",
+  "observation_sha256": "ac69cdf4dbf0a326d4d3cefab3bc6097a00985c41d3838cafb2f2c99d9aa6b0e",
+  "production": false,
+  "qemu_used": false,
+  "result": "PASS_EXPERIMENTAL_NATIVE_ACK_EXTERNAL_BYTE",
+  "schema": "trnm.hia.ack-external-byte-native-replay.v1",
+  "source_binding": {
+    "head": "4e6de45cde63be5df266388683c2470d046eb5bd",
+    "runner_sources": {
+      ".github/workflows/hia-ack-external-byte-native-replay.yml": {
+        "blob": "7e570b17dbcbfa03fc49451b2b3a229ac502c7ea",
+        "sha256": "cf10bd1458a3d42080baf90ca4424637be94060707fa9c1c03eb3028f50a0d3e"
+      },
+      "scripts/ci/hia_ack_external_byte_native_replay.py": {
+        "blob": "5d7a191d6b1f75bd889f240f9384bb948f914860",
+        "sha256": "e343d6cfc19f19537a19196cd3070c6f918466ba1ae5f8d2d1677f23c114624a"
+      },
+      "scripts/ci/test_hia_ack_external_byte_native_replay.py": {
+        "blob": "dc2078c6de0ef064b9fafa51ddf2bd072d3d43d0",
+        "sha256": "561365349605694dd8f5d4ca6b0ff3b3554bee1a36a5f8f3d61046b510fd3828"
+      }
+    },
+    "sources": {
+      ".github/workflows/hia-arm64-abr1-borrowed.yml": {
+        "blob": "4e5c41622984171309392e601516e3fcfb837e48",
+        "sha256": "1a11419dcfdb0bcbb78a990bedc209e6b31ef39f584070de96d9daed3b6d716b"
+      },
+      "config/hia-migration-v1.json": {
+        "blob": "8a71d5b73355efccfb16680f8c5e6597d211e59f",
+        "sha256": "143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34"
+      },
+      "hia/src/node/sqlite_auth_borrowed_rows_structure.hepta": {
+        "blob": "5b6cfec4e03ee38354ee43d22925d49ef2439265",
+        "sha256": "a3fed2b83d684702c4a3a6478d4b2dde1870a0c181aa5ab15022001c5c296bef"
+      },
+      "hia/src/worker_agent/ack_flush_verdict.hepta": {
+        "blob": "b18a1ad02da4fb78769d5f9321215f06fbd85218",
+        "sha256": "0e6faac9abbd48f7f32c1baa156ef914418fb69781cc7ca44a6bbb3610cf329c"
+      },
+      "hia/tests/rust_worker_ack_flush_value_observer.rs": {
+        "blob": "16d3ab0f721c0eb221e8a5c9cd41e9b8ad54adb2",
+        "sha256": "fbaa17c7452fd3ec8c56f53d9272a3b65cf94fea639ef1c1c3dd9beb554c5875"
+      },
+      "hia/tests/test_worker_ack_flush_verdict.py": {
+        "blob": "f48aba94d9c73de53ebcc9a6865b00633f437f79",
+        "sha256": "7ccf8ce3c76a82bd5f8df5563052a458f2da4b8fbe85b2a950b0c44cea6d6b3b"
+      },
+      "hia/tests/worker_ack_flush_original.py": {
+        "blob": "31c4e2d80cf73d668df2b2a001d89b936ade1591",
+        "sha256": "80bb205dc03bf5834b9a77ae4d94d77668324c921632b0f91f214c98253b14be"
+      },
+      "hia/toolchain.lock.json": {
+        "blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "hia/tools/toolchain.py": {
+        "blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "rust-toolchain.toml": {
+        "blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+        "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+      },
+      "scripts/ci/hia_arm64_abr1_borrowed.py": {
+        "blob": "320c6eb909176588be1620bd2095bda978f9996d",
+        "sha256": "e382a572526c15bb697fafd77606c782d091fb10490b3c185828978fd041890a"
+      },
+      "scripts/ci/hia_arm64_abr1_driver.rs": {
+        "blob": "cf21e0a5affd4cbc406e989ca1aaf2e5804f5e9e",
+        "sha256": "21b14a702a6de5e2a4828d3c7cf3c99212b8a6936da57526800a30734b93dd76"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/flush_submission.rs": {
+        "blob": "76dc889fe5ee02360fa15a852801b966055b4c62",
+        "sha256": "00f6176dcd8578cbcb4fffe732b421a78796173e6ec02c852b5c8744eadae416"
+      }
+    },
+    "tree": "7189199e05f0c77f0eff1fbcb9e39b7b7c4b80a8"
+  },
+  "stock_pin_changed": false,
+  "whole_chain_gate": false
+}

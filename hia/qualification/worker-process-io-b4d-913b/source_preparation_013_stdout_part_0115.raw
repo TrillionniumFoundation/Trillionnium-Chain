@@ -1,0 +1,110 @@
+{
+  "binding": {
+    "bytes": 1537,
+    "sha256": "bab2c803acfead156f812e2cb5a4b8bc27f6af7ab2eb25d7db53c2ec7cddf779"
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "consensus_authority": false,
+  "image": {
+    "bytes": 17776,
+    "sha256": "6f785f537cf205b64bfb590d84a1a1d6a3816eb80e7d5f23f79b6aa76a907b78"
+  },
+  "inspection": {
+    "complete_hia_text": {
+      "bytes": 9708,
+      "sha256": "606b3be682dcfaa60cbe1d20694fbdac373318b777198581f0ba06cd8bb8f3f4"
+    },
+    "dynamic_linker": false,
+    "external_imports": 0,
+    "load_segment": "R-X",
+    "undeclared_relocations": 0
+  },
+  "object": {
+    "bytes": 10288,
+    "sha256": "2025dc2e8b6a21ed8659d03404e6a60d675e45508cfd89bc6dd249d1e5478076"
+  },
+  "ordinary_node_admission_qualified": false,
+  "production_activation": false,
+  "schema": "trnm.research-work-schedule-history-precheck-process.v1",
+  "sources": {
+    "formal/pon-nakamoto-v1/vectors/quantum-daa-asert-bchn-v1.json": {
+      "bytes": 6993,
+      "sha256": "7412b08ebb1bbdfbdc6d2d6debeb006a8d1375e6a19061b11cc21f70fa1adb7d"
+    },
+    "hia/components.json": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/research_work_schedule_history_precheck/README.md": {
+      "bytes": 2448,
+      "sha256": "4dade362ae770efd23cebd7f6f9a4453529da63213cac19373e56eb209c0df5c"
+    },
+    "hia/platform/research_work_schedule_history_precheck/build.py": {
+      "bytes": 11174,
+      "sha256": "5ef04e4c6d0a7f5bae72f297cab535bace2233300810a938f718878bffbd5b9e"
+    },
+    "hia/platform/research_work_schedule_history_precheck/transport.S": {
+      "bytes": 1829,
+      "sha256": "bd9341cb415e1340fec635eda394f3c17c112944ac3f324bbf94d32f97cd098a"
+    },
+    "hia/platform/worker_journal_file/contract.py": {
+      "bytes": 3345,
+      "sha256": "b3c9a3dd9da8145c1cdd2201a091ff3f39799ec1bdff15a26f7709c9777576bf"
+    },
+    "hia/platform/worker_journal_write/contract.py": {
+      "bytes": 10053,
+      "sha256": "bfbd49c1213bb2042da3f0c4aa8f78f4f64265e7ae1063fb868d4e85bbe83d0e"
+    },
+    "hia/src/consensus/work_schedule_history_precheck.hepta": {
+      "bytes": 11129,
+      "sha256": "cdee67c7032c74e7ab37454b269fd25ac3cb90104f8fbdb0fcb2cb606030c022"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 5038,
+      "sha256": "33a3241bc927e096a1437a5ef56e9d5d3ceadb24706861e10e53292f7fa49328"
+    },
+    "trillionnium/crates/trnm-pon-node/src/native_process_owner_fence.rs": {
+      "bytes": 7422,
+      "sha256": "b8a19a52da554b397cdee03850b727495dc003dc40bf512af2f2cd332aa4242c"
+    },
+    "trillionnium/crates/trnm-pon-node/src/research_work_schedule.rs": {
+      "bytes": 64967,
+      "sha256": "21d358dd2176892c6601796603a5462bf967d465020754cd63fe2c78501459be"
+    },
+    "trillionnium/crates/trnm-pon-node/src/research_work_schedule_native.rs": {
+      "bytes": 11548,
+      "sha256": "0477a24c4452cab2995d45b79a70d6979565f26bb90be96711323bb4be945008"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/research_work_schedule.rs": {
+      "bytes": 68728,
+      "sha256": "fec64e15942730ec78b309994ea5425a1386db7592601e5ef527f1a051021fba"
+    }
+  },
+  "status": "EMITTED_AND_TRANSPORT_SMOKE_NOT_NODE_QUALIFIED",
+  "toolchain_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "transport_object": {
+    "bytes": 2072,
+    "sha256": "a514b98237435e38b8de0ba4245a1820f4f83e8a684a4cb73b7d3f014fa8d135"
+  },
+  "transport_smoke": {
+    "entry_readiness": {
+      "bytes": 1,
+      "sha256": "8c2574892063f995fdf756bce07f46c1a5193e54cd52837ed91e32008ccf41ac"
+    },
+    "exact_frames": 5,
+    "scope": "transport smoke only",
+    "short_or_overlong_refusals": 2
+  }
+}

@@ -1,0 +1,173 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_pq_public_signature_shape_scratchless_probe_v1
+fn f0(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,work:mutbuf)
+  isize:usize = buffer.len(input)
+  osize:usize = buffer.len(output)
+  wsize:usize = buffer.len(work)
+  minout:usize = const() {"value":24}
+  exact_work:usize = const() {"value":32}
+  maximum:usize = const() {"value":1048576}
+  shortout:bool = compare.lt(osize,minout)
+  wrong_work:bool = compare.ne(wsize,exact_work)
+  longinput:bool = compare.gt(isize,maximum)
+  longout:bool = compare.gt(osize,maximum)
+  short:bool = bool.or(shortout,wrong_work)
+  longio:bool = bool.or(longinput,longout)
+  bad:bool = bool.or(short,longio)
+  branch bad malformed() width(input,output,work,isize)
+block width(i:readbuf,o:mutbuf,w:mutbuf,n:usize)
+  expected:usize = const() {"value":3309}
+  exact:bool = compare.eq(n,expected)
+  branch exact init(i,o,w) wrong_width(o)
+block init(ii:readbuf,oo:mutbuf,ww:mutbuf)
+  h:u64 = call(ii) {"function":"shape_hint"}
+  z64:u64 = const() {"value":0}
+  good:bool = compare.eq(h,z64)
+  branch good norm(ii,oo,ww) clear_refuse(oo,ww)
+block norm(iii:readbuf,ooo:mutbuf,www:mutbuf)
+  z:u64 = call(iii) {"function":"shape_norm_pairs"}
+  zero64:u64 = const() {"value":0}
+  norm_ok:bool = compare.eq(z,zero64)
+  branch norm_ok clear_accept(ooo,www) clear_refuse(ooo,www)
+block clear_accept(out_a:mutbuf,work_a:mutbuf)
+  yes:u64 = const() {"value":0}
+  reply_a:u32 = call(out_a,yes,yes,yes) {"function":"md_reply"}
+  ret(reply_a)
+block clear_refuse(out_r:mutbuf,work_r:mutbuf)
+  no:u64 = const() {"value":2}
+  zero_r:u64 = const() {"value":0}
+  reply_r:u32 = call(out_r,no,zero_r,zero_r) {"function":"md_reply"}
+  ret(reply_r)
+block wrong_width(out_w:mutbuf)
+  no_width:u64 = const() {"value":2}
+  zero_w:u64 = const() {"value":0}
+  reply_w:u32 = call(out_w,no_width,zero_w,zero_w) {"function":"md_reply"}
+  ret(reply_w)
+block malformed()
+  refused:u32 = const() {"value":4294967293}
+  ret(refused)
+end
+fn shape_norm_pairs(input:readbuf) -> (u64) effects(read,trap) entry(start)
+block start(input:readbuf)
+  first:u64 = const() {"value":48}
+  jump scan(input,first)
+block scan(a:readbuf,at:u64)
+  end_at:u64 = const() {"value":3248}
+  more:bool = compare.lt(at,end_at)
+  branch more pair(a,at) accept()
+block pair(b:readbuf,p:u64)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  five:u64 = const() {"value":5}
+  p1:u64 = int.add.wrap(p,one)
+  p2:u64 = int.add.wrap(p,two)
+  p3:u64 = int.add.wrap(p,three)
+  p4:u64 = int.add.wrap(p,four)
+  n0:usize = int.cast(p) {"mode":"wrap"}
+  n1:usize = int.cast(p1) {"mode":"wrap"}
+  n2:usize = int.cast(p2) {"mode":"wrap"}
+  n3:usize = int.cast(p3) {"mode":"wrap"}
+  n4:usize = int.cast(p4) {"mode":"wrap"}
+  b0:u8 = buffer.load(b,n0)
+  b1:u8 = buffer.load(b,n1)
+  b2:u8 = buffer.load(b,n2)
+  b3:u8 = buffer.load(b,n3)
+  b4:u8 = buffer.load(b,n4)
+  v0:u64 = int.cast(b0) {"mode":"wrap"}
+  v1:u64 = int.cast(b1) {"mode":"wrap"}
+  v2:u64 = int.cast(b2) {"mode":"wrap"}
+  v3:u64 = int.cast(b3) {"mode":"wrap"}
+  v4:u64 = int.cast(b4) {"mode":"wrap"}
+  c4:u64 = const() {"value":4}
+  c8:u64 = const() {"value":8}
+  c12:u64 = const() {"value":12}
+  c16:u64 = const() {"value":16}
+  mask:u64 = const() {"value":15}
+  s1:u64 = int.shl.checked(v1,c8)
+  lo2:u64 = bit.and(v2,mask)
+  s2:u64 = int.shl.checked(lo2,c16)
+  a01:u64 = bit.or(v0,s1)
+  x:u64 = bit.or(a01,s2)
+  hi2:u64 = int.shr.checked(v2,c4)
+  s3:u64 = int.shl.checked(v3,c4)
+  s4:u64 = int.shl.checked(v4,c12)
+  b01:u64 = bit.or(hi2,s3)
+  y:u64 = bit.or(b01,s4)
+  first_valid:u64 = const() {"value":197}
+  valid_span:u64 = const() {"value":1048183}
+  shifted_x:u64 = int.sub.wrap(x,first_valid)
+  shifted_y:u64 = int.sub.wrap(y,first_valid)
+  good_x:bool = compare.lt(shifted_x,valid_span)
+  good_y:bool = compare.lt(shifted_y,valid_span)
+  good:bool = bool.and(good_x,good_y)
+  next:u64 = int.add.wrap(p,five)
+  branch good scan(b,next) reject()
+block accept()
+  yes:u64 = const() {"value":0}
+  ret(yes)
+block reject()
+  no:u64 = const() {"value":1}
+  ret(no)
+end
+fn shape_hint(input:readbuf) -> (u64) effects(read,trap) entry(start)
+block start(input:readbuf)
+  zero:u64 = const() {"value":0}
+  jump cut_loop(input,zero,zero)
+block cut_loop(c:readbuf,row:u64,begin_at:u64)
+  rows:u64 = const() {"value":6}
+  more:bool = compare.lt(row,rows)
+  branch more cut_read(c,row,begin_at) tail_loop(c,begin_at)
+block cut_read(cr:readbuf,r:u64,begin:u64)
+  cut_base:u64 = const() {"value":3303}
+  cut_pos:u64 = int.add.wrap(cut_base,r)
+  cut_offset:usize = int.cast(cut_pos) {"mode":"wrap"}
+  raw_cut:u8 = buffer.load(cr,cut_offset)
+  end_at:u64 = int.cast(raw_cut) {"mode":"wrap"}
+  omega:u64 = const() {"value":55}
+  descending:bool = compare.lt(end_at,begin)
+  oversize:bool = compare.gt(end_at,omega)
+  bad:bool = bool.or(descending,oversize)
+  prev_zero:u64 = const() {"value":0}
+  branch bad reject() interval(cr,r,begin,end_at,begin,prev_zero)
+block interval(i:readbuf,rr:u64,start_at:u64,last_at:u64,at:u64,prev:u64)
+  more_index:bool = compare.lt(at,last_at)
+  branch more_index index_read(i,rr,start_at,last_at,at,prev) next_row(i,rr,last_at)
+block index_read(ir:readbuf,rrr:u64,start_index:u64,end_index:u64,index:u64,previous:u64)
+  index_base:u64 = const() {"value":3248}
+  index_pos:u64 = int.add.wrap(index_base,index)
+  index_offset:usize = int.cast(index_pos) {"mode":"wrap"}
+  raw_val:u8 = buffer.load(ir,index_offset)
+  val:u64 = int.cast(raw_val) {"mode":"wrap"}
+  not_first:bool = compare.gt(index,start_index)
+  nonincreasing:bool = compare.le(val,previous)
+  invalid:bool = bool.and(not_first,nonincreasing)
+  one_idx:u64 = const() {"value":1}
+  advance:u64 = int.add.wrap(index,one_idx)
+  branch invalid reject() interval(ir,rrr,start_index,end_index,advance,val)
+block next_row(nr:readbuf,row_index:u64,next_start:u64)
+  one_row:u64 = const() {"value":1}
+  next_index:u64 = int.add.wrap(row_index,one_row)
+  jump cut_loop(nr,next_index,next_start)
+block tail_loop(t:readbuf,pos:u64)
+  max_hint:u64 = const() {"value":55}
+  more_tail:bool = compare.lt(pos,max_hint)
+  branch more_tail tail_read(t,pos) accept()
+block tail_read(tr:readbuf,tail_pos:u64)
+  hint_base:u64 = const() {"value":3248}
+  absolute:u64 = int.add.wrap(hint_base,tail_pos)
+  offset:usize = int.cast(absolute) {"mode":"wrap"}
+  raw_tail:u8 = buffer.load(tr,offset)
+  z:u8 = const() {"value":0}
+  nonzero:bool = compare.ne(raw_tail,z)
+  one_tail:u64 = const() {"value":1}
+  next_tail:u64 = int.add.wrap(tail_pos,one_tail)
+  branch nonzero reject() tail_loop(tr,next_tail)
+block accept()
+  yes:u64 = const() {"value":0}
+  ret(yes)
+block reject()
+  no:u64 = const() {"value":1}
+  ret(no)
+end

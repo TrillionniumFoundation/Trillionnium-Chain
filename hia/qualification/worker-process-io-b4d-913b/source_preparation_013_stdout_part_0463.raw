@@ -1,0 +1,83 @@
+{
+  "NDS_M04_hosted_replay_unit_controls": {
+    "passed": 7,
+    "stderr": {
+      "bytes": 1264,
+      "sha256": "c161e748adda0baa0e09eba187026825b3ac69a5643361b1e3658d9c90020946"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "actual_targets": {
+    "aarch64": {
+      "abi_controls": 4,
+      "guard_records": 8278,
+      "original_runtime_tests": 5,
+      "physical_arm": false,
+      "raw_guard": {
+        "bytes": 1788080,
+        "sha256": "dbde16e09e0f32d564031920ad2f0501039fe59af72deec64cc853c06e1490ce"
+      },
+      "raw_test_stdout": {
+        "bytes": 501,
+        "sha256": "da93d24e5baee1cdc54d9017a103fe03f5a844431f3a7e3318a50d9767af9767"
+      },
+      "runtime_identity_verified": true
+    },
+    "x86_64": {
+      "abi_controls": 4,
+      "guard_records": 8278,
+      "original_runtime_tests": 5,
+      "physical_arm": null,
+      "raw_guard": {
+        "bytes": 1788080,
+        "sha256": "dbde16e09e0f32d564031920ad2f0501039fe59af72deec64cc853c06e1490ce"
+      },
+      "raw_test_stdout": {
+        "bytes": 501,
+        "sha256": "1e847ecf59e1020f67d63d7ca32b202c5f668842e5477a38887be264dfa5dcb3"
+      },
+      "runtime_identity_verified": true
+    }
+  },
+  "archive": {
+    "bytes": 4340176,
+    "sha256": "7255a451ee05531186561a058b548a5fde37dbdaa8df245a92968936d2253669"
+  },
+  "arm_transport_negatives": [
+    {
+      "case": 1,
+      "observed_process_status": -5,
+      "trace": {
+        "bytes": 143,
+        "sha256": "90a4f9b6e1ba9177179ae4ec9d6f95683fdc0c79793527b01305752b021d63af"
+      },
+      "zero_ioctl": true
+    },
+    {
+      "case": 2,
+      "observed_process_status": -5,
+      "trace": {
+        "bytes": 143,
+        "sha256": "90a4f9b6e1ba9177179ae4ec9d6f95683fdc0c79793527b01305752b021d63af"
+      },
+      "zero_ioctl": true
+    },
+    {
+      "case": 3,
+      "observed_process_status": -5,
+      "trace": {
+        "bytes": 143,
+        "sha256": "90a4f9b6e1ba9177179ae4ec9d6f95683fdc0c79793527b01305752b021d63af"
+      },
+      "zero_ioctl": true
+    }
+  ],
+  "base_revision": "33bd68c133cdd628446142f7322dbd88cf5df72c",
+  "physical_arm_qualified": false,
+  "production_activation": false,
+  "schema": "trnm.hia.socket-nonblocking-cross-target-root-replay.v1",
+  "whole_node_qualified": false
+}

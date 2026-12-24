@@ -1,0 +1,149 @@
+{
+  "actual_native_archive_sha256": "b16f1edf019c8d53f203ceb0ba26bc57c62a64db973241ac5fe856eed641f676",
+  "actual_selected_build_script_output_identities": [
+    {
+      "bytes": 2930,
+      "file": "selected-build-script-trnm-transport-dff179a3e633db51.raw",
+      "rerun_paths_count": 20,
+      "sha256": "4654c7a0332dfb5f81e27e505f5a4c865ff69e9a92bdbf083be2e36969c19645"
+    },
+    {
+      "bytes": 2930,
+      "file": "selected-build-script-trnm-transport-d51e1d78ef2b2451.raw",
+      "rerun_paths_count": 20,
+      "sha256": "da0d171e84773d60b8857e6449fb97de981c9dfde299db8e255b5e2601dcbd6f"
+    }
+  ],
+  "actual_static_producer_raw_receipt_sha256": "d08a0560bac7b3c0fdc330800d878c93f834f62af4344dba55ac70ba9226ea3e",
+  "actual_transport_raw_receipt_sha256": "b579292d8f2fd45943ba334b92812336bad25d757c839902c263cfd99a3b281d",
+  "actual_transport_tests": {
+    "default-clippy": {
+      "exit": 0,
+      "stderr_sha256": "1d954c5e747bda5aa41b84181d90de962756d204b58882902c43a1e5e0bbdf35",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    "default-test": {
+      "exit": 0,
+      "stderr_sha256": "9747dc11603ef27fd89a5876e8e52df1b160ef9a571cce91091042e9d914fd71",
+      "stdout_sha256": "54f8f1e46121ad5bdf828d702e4489a2c7d234c9d707028179c8cd6b21e9a706",
+      "summary": [
+        "test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    },
+    "selected-clippy": {
+      "exit": 0,
+      "stderr_sha256": "0937f4abe026ee713dae632e2ba432c6d356407e42319a0b242cdbb0d4732dda",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": []
+    },
+    "selected-test": {
+      "exit": 0,
+      "stderr_sha256": "4d6d13b5c3e72d5d2b2a29c8486e5179c48c2a466265d199effdcfd3dbf7bb88",
+      "stdout_sha256": "7637761323646aaf25ce6fd812b84eeee35e344d7440457792a8bcc45869f1f1",
+      "summary": [
+        "test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    }
+  },
+  "cross_target_gate_closed": false,
+  "current_source_manifest_sha256": "e772f6256b1bd4258f42422ec72b34ab99c81d09c055d03d5a1dcad797f1d347",
+  "current_sources": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/tcp_frame_io_v1/CONTRACT.md": {
+      "bytes": 3844,
+      "sha256": "da52eb5568b723ede8a5e2f2c859e38fdd3e70df09012c5287101eb1c6d739aa"
+    },
+    "hia/platform/tcp_frame_io_v1/consumer_publish.py": {
+      "bytes": 4361,
+      "sha256": "5dfde499c2a3ba49d4cc75ac00d43658783a4d3e2a80bfb1e2a049a7bfe2bc77"
+    },
+    "hia/platform/tcp_frame_io_v1/frame_io.rs": {
+      "bytes": 16880,
+      "sha256": "f04cae6df28a952c12b8bba993334669b6280d4556e2916ca79933fb599e5947"
+    },
+    "hia/platform/tcp_frame_io_v1/ingress-original-exact.rs": {
+      "bytes": 2395,
+      "sha256": "f8086a181a335b4c1b76ae9738d88b396367601a165150ed1378cfa3d6cc1275"
+    },
+    "hia/platform/tcp_frame_io_v1/ingress-slow-original-exact.rs": {
+      "bytes": 777,
+      "sha256": "23a6ed3b2fcd7f1f8e96f4db6fdb9b435cbe60f7c07e2f878f92648108ae1f5d"
+    },
+    "hia/platform/tcp_frame_io_v1/linux_x64.S": {
+      "bytes": 693,
+      "sha256": "fa6b60fafef17dd21b587b07906d5fae1b47b2e6deff43b4963b4336557044c0"
+    },
+    "hia/platform/tcp_frame_io_v1/qualify.py": {
+      "bytes": 5624,
+      "sha256": "cc30b3bd912e53d221ddc1142b00b2a33a7f9f41e3694bcb0ed7ac2586ce66ad"
+    },
+    "hia/platform/tcp_frame_io_v1/step.hepta": {
+      "bytes": 13463,
+      "sha256": "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42602,
+      "sha256": "478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 4055,
+      "sha256": "2bf04b495bf0fe3ff346578de3b7bd773ab2ef8d4f42ce66f706ced29fcae4ac"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs": {
+      "bytes": 232120,
+      "sha256": "661e69aeb334ee31089b9191c2f68cc3ea50cdabfc03f6f6f65de856ef15bdf4"
+    },
+    "trillionnium/crates/trnm-transport/Cargo.toml": {
+      "bytes": 526,
+      "sha256": "84c7dd96e65b7c42ba4d17b0793d745a09c50f43190a3047295f8e6b5b0a42f3"
+    },
+    "trillionnium/crates/trnm-transport/build.rs": {
+      "bytes": 4987,
+      "sha256": "4e713ebeecbf4c4f911d1d074dd6ad676589b5c6f5835bb5f631465f429e3aa9"
+    },
+    "trillionnium/crates/trnm-transport/src/lib.rs": {
+      "bytes": 20754,
+      "sha256": "6566c3237143f3e2dc0a28df895239fdfd1ac97f38683e62d15b9844e2182d1f"
+    },
+    "trillionnium/crates/trnm-transport/src/tcp_frame.rs": {
+      "bytes": 6196,
+      "sha256": "d41ca1a74c65237be1775101259347cf4fca7d1d7725a269a03ad46004724e81"
+    }
+  },
+  "lock_sha256": "478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119",
+  "parent": "0d688de9eac96a1a43cc4fa487612199d4ce5d45",
+  "prior_independent_node_ingress_observation": {
+    "normal_loader_qualified": true,
+    "raw_report_sha256": "712983ff29c428ce0aa546cdfe569526a9a0f791a0fa74c16315a8e04152b31d",
+    "scope": "corrected R2 independent prior candidate; not final combined publication runtime",
+    "selected_existing_ignored": 1,
+    "selected_new_frame_tests": 2,
+    "selected_original_ingress_tests_passed": 58,
+    "unchanged_slow_fixture_tests": 1
+  },
+  "prior_strict_lint_failure": {
+    "observed": "manual_is_multiple_of, even-length check in build.rs",
+    "raw_stderr_sha256": "660972587788d9cd7d4873e0e24389319efbcb20c32b5a638c93c356925a96d7",
+    "repair": "exact data.len().is_multiple_of(2), original nonempty guard preserved; no lint suppression",
+    "retained_as_failure": true
+  },
+  "production_activation": false,
+  "retirement_accepted": false,
+  "schema": "trnm.tcp-frame.combined-consumer-observation.v1",
+  "scope": "actual selected/default transport crate and strict Clippy on combined source; prior selected Node ingress source observation separately retained; no complete Node qualification",
+  "system_io_gate_closed": false,
+  "whole_chain_native": false,
+  "whole_node_qualified": false
+}

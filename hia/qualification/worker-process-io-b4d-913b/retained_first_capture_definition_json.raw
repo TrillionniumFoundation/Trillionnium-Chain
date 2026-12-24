@@ -1,0 +1,90 @@
+{
+  "actual_completed_handoff": {
+    "bytes": 15310,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/handoff-r1/handoff.json",
+    "sha256": "f3a7940d256541cbaa8d582de3dece8b54769f3dd5d45cbc3ee7f55cf65bb519"
+  },
+  "actual_parent": "b4d12adcfa597690113671e8f98801c07704645f",
+  "actual_parent_metadata_invented": false,
+  "before": {
+    "bytes": 55002,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io4fa-capture-controls-r4/candidate-r1/capture-worker-process-io.py",
+    "sha256": "c38537ae03f7998941d1ef1b515556abca3ead4e69763fcc8458ca12f3ed1669"
+  },
+  "capture": {
+    "bytes": 55735,
+    "mode": 432,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-b4d-capture-controls-r1/candidate-r1/capture-worker-process-io.py",
+    "sha256": "63b5f736c3f5c2d98322037da0f7c133f777524a15e0cb9394241d674548a432"
+  },
+  "capture_executed": false,
+  "changed_functions": [
+    "complete_source_contract",
+    "fresh_module",
+    "migration_evidence",
+    "observe",
+    "parent_tree",
+    "product_evidence",
+    "publication_metadata_evidence",
+    "runtime_evidence"
+  ],
+  "changed_sources": 50,
+  "complete_source_inverse_equal": true,
+  "diff": {
+    "bytes": 42918,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-b4d-capture-controls-r1/definition-r1/source.diff",
+    "sha256": "1298265bd2c5a9a5ea1dc2415de1eadb6f7518cfc8cab032d533dc1873f4e87e"
+  },
+  "inverse": {
+    "bytes": 294129,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-b4d-capture-controls-r1/definition-r1/source-inverse.json",
+    "sha256": "d7611804816b4a59713090e1a8d25bf90a3a56aad07f96f483a52f7fe2874ae2"
+  },
+  "new_functions": [
+    "native_parent_evidence",
+    "qualification_administration"
+  ],
+  "preserved_functions": [
+    "_validate_capture_for_publication",
+    "add_report",
+    "administrative_state",
+    "api_documents",
+    "ar_members",
+    "command_rows",
+    "document",
+    "elf",
+    "feature_args",
+    "fixed",
+    "git_blob",
+    "has_reference",
+    "identity",
+    "main",
+    "namespace",
+    "native_artifacts",
+    "native_text",
+    "normalized_sources",
+    "pin",
+    "read",
+    "recheck",
+    "reference",
+    "relative",
+    "report_json",
+    "require",
+    "snapshot",
+    "source_row",
+    "strict_json",
+    "validate_capture_for_publication",
+    "verify_captured_files",
+    "write_new"
+  ],
+  "products_reexecuted": false,
+  "qualified_sources": 7465,
+  "research_targets": [],
+  "schema": "trnm.worker-process-io.b4d.capture-control-definition.v1",
+  "status": "SOURCE_ONLY_CAPTURE_CONTROL_PREPARED",
+  "syntax_compiled": true
+}

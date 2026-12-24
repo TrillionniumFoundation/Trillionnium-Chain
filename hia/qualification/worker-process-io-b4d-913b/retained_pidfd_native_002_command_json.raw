@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "git",
+    "-C",
+    "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "status",
+    "--porcelain=v1",
+    "--untracked-files=no"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/worktree-r2",
+  "returncode": 0,
+  "stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/component-validation-r1/retained_pidfd-static-build/command-02.stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/component-validation-r1/retained_pidfd-static-build/command-02.stdout.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

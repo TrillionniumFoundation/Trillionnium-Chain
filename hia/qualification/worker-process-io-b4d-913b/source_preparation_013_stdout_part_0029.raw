@@ -1,0 +1,26 @@
+{
+  "answers_sha256": "54bd9de462a6b7ae74b7232860cee5b9def1e34510c5c2727147048725dd5c67",
+  "eligible_rows": 628,
+  "existing_model_profile": "0a9970333edb4e539a93318b3989d751dd1e9479d4457bc24742b36215865554",
+  "license": "CC BY-SA 3.0",
+  "model_artifact_ids": {
+    "balanced": "66c51167b137de14cbde2060bd30057dd00a0e0658326d6b7243d6e7f914d556",
+    "confounded": "a746fd8dca7ff0e8550563a49367239d2be79186c834d917784927a7f43b908a",
+    "initialized": "9c0a398b30163bd48c4e8fb1e02f7b77c6bd3239e5084453ce292ea4fd85f7e1"
+  },
+  "no_retraining": true,
+  "pre_observed_label_distribution": {
+    "no": 22,
+    "yes": 42
+  },
+  "primary": "fixed bare no and yes exact single-token original Q32 score, larger chosen, tie incorrect; all64 as-is",
+  "prompts_sha256": "18eed59c4beb8bdd9320c0639354cc5561b94612a83d0fcc7430c76e88c4d7cb",
+  "publisher": "google/boolq",
+  "publisher_revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+  "sample_rows": 64,
+  "schema": "trnm-public-boolq-action-score-preregistration-v1",
+  "scope": "official length-eligible validation subset only, no hidden test, no pretraining-contamination guarantee, no independent owner/production authority",
+  "secondary": "class-level accuracy, balanced accuracy, majority baseline, Wilson95 descriptive CIs and paired exact binomial McNemar; global argmax bare-action rate and actual float32/Q32/logits SHA all per-item; no alternate tokenization scoring",
+  "selection_rule": "scan all official validation rows with exact verified tokenizer; exclude empty, duplicate question, overlap official train question or actual training question/prompt, prompt bytes>4096 or full chat context tokens>128; no truncation; hash rank by fixed seed/index/question+passage content hash; first 64 regardless of label",
+  "selection_sha256": "4438706efb7d5db32af888c5cb4beccb4e3ebf77024de3022f2458b349aab04b"
+}

@@ -1,0 +1,23 @@
+{
+  "changed": [
+    {
+      "current_bytes": 1455,
+      "current_sha256": "493284f146ad56f6565d46a6ca8622fd6335a9bb14bdf1dbc9760ea9da32dc29",
+      "path": "trillionnium/crates/trnm-data-availability/Cargo.toml",
+      "previous_bytes": 1329,
+      "previous_sha256": "a411e308043ec01d1d3b3901d2ab630ee31442eab7ebd24a395573cb3649f997"
+    },
+    {
+      "current_bytes": 40729,
+      "current_sha256": "6b4629df528f586644b0568be0304865444365da59e296d4e52e4fe1614f5473",
+      "path": "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs",
+      "previous_bytes": 39350,
+      "previous_sha256": "9770c79b07a70d875cc0fa40ff4edc439cd805662c6b0a98c9ff510c679b4cc7"
+    }
+  ],
+  "historical_evidence_relabelled": false,
+  "old_archive_sha256": "c5d615ed06aec35174818f37e4894facb71009f07f1ced7f1a4b03736e5a4cf5",
+  "parent": "3c6d6da586a1bad0d72612fc9495b2b8ea934548",
+  "reason": "add separate public-only PQ SPKI key-ID CLI profile; original manifest implementation and archive unchanged",
+  "schema": "trnm.manifest.hash32.source-rebinding.v2"
+}

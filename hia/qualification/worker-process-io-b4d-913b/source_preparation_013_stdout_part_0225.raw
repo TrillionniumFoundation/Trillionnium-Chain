@@ -1,0 +1,72 @@
+{
+  "actual_original_elf": {
+    "bytes": 273224016,
+    "sha256": "ef54493e8182b256067cc9661aa504cae8fa035a25d1cb00eb1e793005b5fbfe"
+  },
+  "actual_which_predicate_failed": "unknown",
+  "interpretation": "Two original-context failures (full and focused), exact same original ELF alternate placement observed pass. Original final-page guard and original complete failure remain. Wall-time differences may affect refill but not causally established. No guard or accounting change, no sole storage attribution, no production qualification.",
+  "original_complete_failure": "PUBLIC_MUTATION_CPU_UNAVAILABLE",
+  "original_source_close_predicates": "known observation, actual-flow present, authentication accounting available; final in_flight=0 and stored_credit>=0; latches unknown if no clean epoch",
+  "same_original_physical_ext4_focused": {
+    "actual_elf": {
+      "bytes": 273224016,
+      "sha256": "ef54493e8182b256067cc9661aa504cae8fa035a25d1cb00eb1e793005b5fbfe"
+    },
+    "actual_native_error": "PUBLIC_MUTATION_CPU_UNAVAILABLE",
+    "guards_unchanged": true,
+    "not_original_full_qualification": true,
+    "physical_temp_ext4_same_as_original": true,
+    "receipt": {
+      "bytes": 707,
+      "sha256": "487b9413bb08b93bf40c615ca0f1240852d42a717f96a0f84d8a7a34da94cd84"
+    },
+    "returncode": 101,
+    "stderr": {
+      "bytes": 660,
+      "sha256": "97cde9f116cbd34b50aff060fb2e5ff0dd397e46746c35135c57d9b61f257472"
+    },
+    "stdout": {
+      "bytes": 305,
+      "sha256": "353b5b3afd59f1492355641f8584f4484f555d2077f2865dbce52da68232dcb6"
+    },
+    "summary": "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 31 filtered out; finished in 5.76s",
+    "test": "test_full_transaction_pages_use_byte_limits_and_recover_all_native_state"
+  },
+  "schema": "trnm.node.v3.full-history-original-exact-volume-comparison.v1",
+  "second_physical_ext4_focused": {
+    "elf": {
+      "bytes": 273224016,
+      "sha256": "ef54493e8182b256067cc9661aa504cae8fa035a25d1cb00eb1e793005b5fbfe"
+    },
+    "name": "test_full_transaction_pages_use_byte_limits_and_recover_all_native_state",
+    "receipt": {
+      "bytes": 1491,
+      "sha256": "90ff39ae475bdccca370a6b526354c4af876ed03be984bb26a0d6bbe42c3ab26"
+    },
+    "returncode": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 198,
+      "sha256": "df556835fc05f6e2bdb94ea113482eb3f939ade0850891629b07ea7e817d0de5"
+    },
+    "summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 9.34s",
+    "target": "native_node"
+  },
+  "source_parent": "0d688de9eac96a1a43cc4fa487612199d4ce5d45",
+  "source_paths": [
+    {
+      "bytes": 62584,
+      "path": "trillionnium/crates/trnm-pon-node/tests/native_node.rs",
+      "sha256": "733aa817d0aa25a915576ab85acd50acc21166afbff526e54895c3ca0ec6b05c"
+    },
+    {
+      "bytes": 120278,
+      "path": "trillionnium/crates/trnm-pon-node/src/store/operator_continuous_owner.rs",
+      "sha256": "59398375101f36e234001dbd5bb15cd767a7b8537f457ccb104c41b110dfef4a"
+    }
+  ],
+  "test": "test_full_transaction_pages_use_byte_limits_and_recover_all_native_state"
+}

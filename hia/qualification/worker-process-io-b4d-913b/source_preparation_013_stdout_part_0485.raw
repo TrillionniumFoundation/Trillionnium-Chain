@@ -1,0 +1,216 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_socket_timeout_step_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  n:usize = buffer.len(i)
+  expected:usize = const() {"value":56}
+  valid:bool = compare.eq(n,expected)
+  branch valid capacity(i,o) invalid()
+block capacity(ci:readbuf,co:mutbuf)
+  on:usize = buffer.len(co)
+  need:usize = const() {"value":64}
+  fits:bool = compare.ge(on,need)
+  branch fits decode(ci,co) short()
+block decode(di:readbuf,do_:mutbuf)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p24:usize = const() {"value":24}
+  p32:usize = const() {"value":32}
+  p40:usize = const() {"value":40}
+  p48:usize = const() {"value":48}
+  phase:u64 = call(di,p0,p8) {"function":"st_read"}
+  kind:u64 = call(di,p8,p8) {"function":"st_read"}
+  present:u64 = call(di,p16,p8) {"function":"st_read"}
+  sec:u64 = call(di,p24,p8) {"function":"st_read"}
+  nanos:u64 = call(di,p32,p8) {"function":"st_read"}
+  raw:u64 = call(di,p40,p8) {"function":"st_read"}
+  reserved:u64 = call(di,p48,p8) {"function":"st_read"}
+  dzero:u64 = const() {"value":0}
+  done:u64 = const() {"value":1}
+  maxn:u64 = const() {"value":999999999}
+  kindok:bool = compare.le(kind,done)
+  presentok:bool = compare.le(present,done)
+  nanosok:bool = compare.le(nanos,maxn)
+  reserveok:bool = compare.eq(reserved,dzero)
+  flagsok:bool = bool.and(kindok,presentok)
+  domainok:bool = bool.and(nanosok,reserveok)
+  validfields:bool = bool.and(flagsok,domainok)
+  branch validfields option_geometry(do_,phase,kind,present,sec,nanos,raw) invalid()
+block option_geometry(go:mutbuf,gp:u64,gk:u64,gsome:u64,gs:u64,gn:u64,gr:u64)
+  gzero:u64 = const() {"value":0}
+  absent:bool = compare.eq(gsome,gzero)
+  branch absent none_geometry(go,gp,gk,gsome,gs,gn,gr) some_geometry(go,gp,gk,gsome,gs,gn,gr)
+block none_geometry(no:mutbuf,np:u64,nk:u64,nsome:u64,ns:u64,nn:u64,nr:u64)
+  nzero:u64 = const() {"value":0}
+  nsok:bool = compare.eq(ns,nzero)
+  nnok:bool = compare.eq(nn,nzero)
+  noneok:bool = bool.and(nsok,nnok)
+  branch noneok dispatch(no,np,nk,nsome,ns,nn,nr) invalid()
+block some_geometry(so:mutbuf,sp:u64,sk:u64,ssome:u64,ss:u64,sn:u64,sr:u64)
+  szero:u64 = const() {"value":0}
+  sseczero:bool = compare.eq(ss,szero)
+  snanozero:bool = compare.eq(sn,szero)
+  zero_duration:bool = bool.and(sseczero,snanozero)
+  branch zero_duration zero_timeout(so,sp,sr) dispatch(so,sp,sk,ssome,ss,sn,sr)
+block zero_timeout(zo:mutbuf,zp:u64,zr:u64)
+  zzero:u64 = const() {"value":0}
+  zpok:bool = compare.eq(zp,zzero)
+  zrok:bool = compare.eq(zr,zzero)
+  zok:bool = bool.and(zpok,zrok)
+  branch zok zero_error(zo) invalid()
+block zero_error(eo:mutbuf)
+  eaction:u64 = const() {"value":4}
+  ezero:u64 = const() {"value":0}
+  eret:u32 = call(eo,eaction,ezero,ezero,ezero,ezero,ezero,ezero,ezero) {"function":"st_emit"}
+  ret(eret)
+block dispatch(xo:mutbuf,xp:u64,xk:u64,xsome:u64,xs:u64,xn:u64,xr:u64)
+  xzero:u64 = const() {"value":0}
+  begin:bool = compare.eq(xp,xzero)
+  branch begin request(xo,xk,xsome,xs,xn,xr) later(xo,xp,xr)
+block request(ro:mutbuf,rk:u64,rsome:u64,rs:u64,rn:u64,rr:u64)
+  rzero:u64 = const() {"value":0}
+  requestok:bool = compare.eq(rr,rzero)
+  branch requestok clamp(ro,rk,rsome,rs,rn) invalid()
+block clamp(co_:mutbuf,ck:u64,csome:u64,cs:u64,cn:u64)
+  maxsec:u64 = const() {"value":9223372036854775807}
+  exceeds:bool = compare.gt(cs,maxsec)
+  branch exceeds clamped(co_,ck,csome,maxsec,cn) retained(co_,ck,csome,cs,cn)
+block clamped(jo:mutbuf,jk:u64,jsome:u64,js:u64,jn:u64)
+  jump convert(jo,jk,jsome,js,jn)
+block retained(io_:mutbuf,ik:u64,isome:u64,isec:u64,inano:u64)
+  jump convert(io_,ik,isome,isec,inano)
+block convert(vo:mutbuf,vk:u64,vsome:u64,vs:u64,vn:u64)
+  thousand:u64 = const() {"value":1000}
+  micro:u64 = int.div.checked(vn,thousand)
+  vzero:u64 = const() {"value":0}
+  vone:u64 = const() {"value":1}
+  vseczero:bool = compare.eq(vs,vzero)
+  vmicrozero:bool = compare.eq(micro,vzero)
+  vpresent:bool = compare.eq(vsome,vone)
+  vboth:bool = bool.and(vseczero,vmicrozero)
+  need_min:bool = bool.and(vboth,vpresent)
+  branch need_min min_micro(vo,vk,vs,vone) normal_micro(vo,vk,vs,micro)
+block min_micro(mo:mutbuf,mk:u64,ms:u64,mm:u64)
+  jump choose(mo,mk,ms,mm)
+block normal_micro(nmo:mutbuf,nmk:u64,nms:u64,nmm:u64)
+  jump choose(nmo,nmk,nms,nmm)
+block choose(ho:mutbuf,hk:u64,hs:u64,hm:u64)
+  hzero:u64 = const() {"value":0}
+  read_kind:bool = compare.eq(hk,hzero)
+  branch read_kind read_request(ho,hs,hm) write_request(ho,hs,hm)
+block read_request(ao:mutbuf,asec:u64,amicro:u64)
+  aaction:u64 = const() {"value":1}
+  asys:u64 = const() {"value":54}
+  alevel:u64 = const() {"value":1}
+  aopt:u64 = const() {"value":20}
+  alen:u64 = const() {"value":16}
+  azero:u64 = const() {"value":0}
+  aret:u32 = call(ao,aaction,asys,alevel,aopt,asec,amicro,alen,azero) {"function":"st_emit"}
+  ret(aret)
+block write_request(wo:mutbuf,wsec:u64,wmicro:u64)
+  waction:u64 = const() {"value":1}
+  wsys:u64 = const() {"value":54}
+  wlevel:u64 = const() {"value":1}
+  wopt:u64 = const() {"value":21}
+  wlen:u64 = const() {"value":16}
+  wzero:u64 = const() {"value":0}
+  wret:u32 = call(wo,waction,wsys,wlevel,wopt,wsec,wmicro,wlen,wzero) {"function":"st_emit"}
+  ret(wret)
+block later(lo:mutbuf,lp:u64,lr:u64)
+  lone:u64 = const() {"value":1}
+  terminal:bool = compare.eq(lp,lone)
+  branch terminal result(lo,lr) invalid()
+block result(fo:mutbuf,fr:u64)
+  maxint:u64 = const() {"value":2147483647}
+  success:bool = compare.le(fr,maxint)
+  branch success completed(fo) errno_range(fo,fr)
+block errno_range(yo:mutbuf,yr:u64)
+  minerr:u64 = const() {"value":18446744073709547521}
+  errvalid:bool = compare.ge(yr,minerr)
+  branch errvalid error(yo,yr) invalid()
+block completed(bo:mutbuf)
+  baction:u64 = const() {"value":2}
+  bzero:u64 = const() {"value":0}
+  bret:u32 = call(bo,baction,bzero,bzero,bzero,bzero,bzero,bzero,bzero) {"function":"st_emit"}
+  ret(bret)
+block error(ko:mutbuf,kr:u64)
+  kzero:u64 = const() {"value":0}
+  errno:u64 = int.sub.wrap(kzero,kr)
+  kaction:u64 = const() {"value":3}
+  kret:u32 = call(ko,kaction,errno,kzero,kzero,kzero,kzero,kzero,kzero) {"function":"st_emit"}
+  ret(kret)
+block invalid()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+block short()
+  small:u32 = const() {"value":4294967294}
+  ret(small)
+end
+
+fn st_emit(o:mutbuf,a:u64,b:u64,c:u64,d:u64,e:u64,f:u64,g:u64,h:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,a:u64,b:u64,c:u64,d:u64,e:u64,f:u64,g:u64,h:u64)
+  p0:usize = const() {"value":0}
+  r0:u32 = call(o,p0,a) {"function":"st_write"}
+  p8:usize = const() {"value":8}
+  r8:u32 = call(o,p8,b) {"function":"st_write"}
+  p16:usize = const() {"value":16}
+  r16:u32 = call(o,p16,c) {"function":"st_write"}
+  p24:usize = const() {"value":24}
+  r24:u32 = call(o,p24,d) {"function":"st_write"}
+  p32:usize = const() {"value":32}
+  r32:u32 = call(o,p32,e) {"function":"st_write"}
+  p40:usize = const() {"value":40}
+  r40:u32 = call(o,p40,f) {"function":"st_write"}
+  p48:usize = const() {"value":48}
+  r48:u32 = call(o,p48,g) {"function":"st_write"}
+  p56:usize = const() {"value":56}
+  r56:u32 = call(o,p56,h) {"function":"st_write"}
+  zero:u32 = const() {"value":0}
+  ret(zero)
+end
+
+fn st_read(i:readbuf,at:usize,width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize,width:usize)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  jump byte(i,at,width,zero,one)
+block byte(byte__bi:readbuf,byte__ba:usize,byte__bw:usize,byte__bv:u64,byte__bm:u64)
+  byte__octet:u8 = buffer.load(byte__bi,byte__ba)
+  byte__value:u64 = int.cast(byte__octet) {"mode":"wrap"}
+  byte__part:u64 = int.mul.wrap(byte__value,byte__bm)
+  byte__next:u64 = int.add.wrap(byte__bv,byte__part)
+  byte__single:usize = const() {"value":1}
+  byte__remaining:usize = int.sub.wrap(byte__bw,byte__single)
+  byte__finished:bool = compare.eq(byte__bw,byte__single)
+  branch byte__finished done(byte__next) again(byte__bi,byte__ba,byte__remaining,byte__next,byte__bm)
+block again(again__ai:readbuf,again__aa:usize,again__aw:usize,again__av:u64,again__am:u64)
+  again__step:usize = const() {"value":1}
+  again__base:u64 = const() {"value":256}
+  again__after:usize = int.add.wrap(again__aa,again__step)
+  again__multiplier:u64 = int.mul.wrap(again__am,again__base)
+  jump byte(again__ai,again__after,again__aw,again__av,again__multiplier)
+block done(done__result:u64)
+  ret(done__result)
+end
+
+fn st_write(o:mutbuf,at:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,value:u64)
+  width:usize = const() {"value":8}
+  jump byte(o,at,value,width)
+block byte(byte__bo:mutbuf,byte__ba:usize,byte__bv:u64,byte__bw:usize)
+  byte__octet:u8 = int.cast(byte__bv) {"mode":"wrap"}
+  _ = buffer.store(byte__bo,byte__ba,byte__octet)
+  byte__single:usize = const() {"value":1}
+  byte__finished:bool = compare.eq(byte__bw,byte__single)
+  branch byte__finished done() again(byte__bo,byte__ba,byte__bv,byte__bw)
+block again(again__ao:mutbuf,again__aa:usize,again__av:u64,again__aw:usize)
+  again__one:usize = const() {"value":1}
+  again__base:u64 = const() {"value":256}
+  again__after:usize = int.add.wrap(again__aa,again__one)
+  again__rest:u64 = int.div.checked(again__av,again__base)
+  again__remaining:usize = int.sub.wrap(again__aw,again__one)
+  jump byte(again__ao,again__after,again__rest,again__remaining)
+block done()
+  done__success:u32 = const() {"value":0}
+  ret(done__success)
+end

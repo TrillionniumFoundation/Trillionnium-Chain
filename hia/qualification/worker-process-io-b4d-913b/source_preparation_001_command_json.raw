@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "init",
+    "--initial-branch=feature/chain-hia-worker-process-io-b4d-913b",
+    "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/worktree-r2"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1",
+  "exit_code": 0,
+  "name": "init-private-qualification-worktree",
+  "stderr": {
+    "bytes": 0,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/preparation-r2/command-001.stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 119,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/preparation-r2/command-001.stdout.raw",
+    "sha256": "a0ab3978304f3285df15d2a5653863cb00f0d2633a41aac2dafceed72a18b001"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/usr/bin/x86_64-linux-gnu-as",
+    "--64",
+    "-o",
+    "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/component-validation-r1/group_signal-static-build/worker-group-signal-transport.o",
+    "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/worktree-r2/hia/platform/worker_group_signal_v1/linux_x64.S"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/worktree-r2",
+  "returncode": 0,
+  "stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/component-validation-r1/group_signal-static-build/command-05.stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/component-validation-r1/group_signal-static-build/command-05.stdout.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

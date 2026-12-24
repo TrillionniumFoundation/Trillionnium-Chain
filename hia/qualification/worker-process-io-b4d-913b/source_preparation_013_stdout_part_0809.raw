@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Emit the separately selected Worker journal append line break candidate from pinned Selfhost."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from hia.tools.toolchain import build_native
+from hia.platform.worker_journal_write.contract import elf
+
+COMPILER = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+TOOLCHAIN = "f33d8da316de8fdf27b504371f1a5310997ff548"
+SOURCE = "hia/src/worker_agent/journal_append_line_break.hepta"
+SYMBOL = "trnm_worker_journal_append_line_break_hia_v1"
+WORKER = "trillionnium/crates/trnm-worker-agent/"
+BOUNDARY = "trillionnium/crates/trnm-worker-task-state-boundary/"
+ROSTER = sorted([
+    SOURCE, "hia/toolchain.lock.json", "hia/tools/toolchain.py",
+    "hia/platform/worker_journal_append_line_break/static_build.py",
+    "hia/src/worker_agent/journal_append_policy.hepta",
+    "hia/src/worker_agent/journal_append_line_break.md",
+    "hia/tests/test_worker_journal_append_line_break.py",
+    *[WORKER + path for path in ["Cargo.toml", "build.rs", "src/main.rs",
+        "src/worker_journal.rs"]],
+    *[BOUNDARY + path for path in ["Cargo.toml", "build.rs",
+        "src/lib.rs", "src/journal_append_line_break.rs", "journal_append_line_break_build.rs"]],
+])
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+def identity(raw):
+    return {"bytes": len(raw), "sha256": digest(raw)}
+
+def source_map():
+    result = {}
+    for name in ROSTER:
+        path = ROOT / name
+        assert path.is_file() and path.stat().st_nlink == 1
+        assert not any(parent.is_symlink() for parent in (path, *path.parents))
+        result[name] = identity(path.read_bytes())
+    return result
+
+def emit(output):
+    output = Path(output).resolve()
+    assert not output.is_relative_to(ROOT), "emission must be outside checkout"
+    output.mkdir(parents=True, exist_ok=False)
+    subprocess.run(["bash", "scripts/project-preflight.sh", "--dev"], cwd=ROOT, check=True)
+    compiler = Path(os.environ["HIA_NATIVE_COMPILER"])
+    toolchain = Path(os.environ["HIA_TOOLCHAIN_ROOT"])
+    assert digest(compiler.read_bytes()) == COMPILER
+    assert subprocess.check_output(["git", "-C", str(toolchain), "rev-parse", "HEAD"]).decode().strip() == TOOLCHAIN
+    before = source_map()
+    original = output / "original.o"
+    renamed = output / "journal_append_line_break.o"
+    receipt, core = build_native(ROOT / SOURCE, original, kind="object",
+        byte_exports=("f0",), backend="selfhost", compiler=str(compiler),
+        compiler_sha256=COMPILER)
+    assert receipt["compiler_sha256"] == COMPILER
+    assert receipt["claims"]["self_hosted"] and not receipt["claims"]["fallback_used"]
+    subprocess.run(["objcopy", "--redefine-sym", "f0=" + SYMBOL, original, renamed], check=True)
+    _, sections, symbols, _ = elf(renamed.read_bytes())
+    _, original_sections, _, _ = elf(original.read_bytes())
+    code = sections[".text"]["data"]
+    assert sections[".text"]["flags"] == 6 and code == original_sections[".text"]["data"]
+    assert not any(s["bytes"] for s in sections.values() if s["type"] in (4, 9))
+    table = symbols(".symtab")
+    assert not any(s["name"] and not s["section"] for s in table)
+    assert [s["name"] for s in table if s["section"] and s["info"] >> 4 == 1] == [SYMBOL]
+    archive = output / "libtrnm_worker_journal_append_line_break_hia.a"
+    subprocess.run(["ar", "crsD", archive, renamed], check=True)
+    assert subprocess.check_output(["ar", "t", archive]) == b"journal_append_line_break.o\n"
+    raw = archive.read_bytes()
+    compact = raw.hex()
+    encoded = ("\n".join(compact[i:i+96] for i in range(0, len(compact), 96)) + "\n").encode()
+    assert before == source_map(), "source changed during emission"
+    manifest = {"schema": "trnm.worker-journal-append-line-break-static.v1", "compiler_sha256": COMPILER,
+        "toolchain_commit": TOOLCHAIN, "backend": "selfhost", "target": "x86_64-unknown-linux-gnu",
+        "self_hosted": True, "fallback_used": False, "sources": before, "archive": identity(raw),
+        "object": identity(renamed.read_bytes()), "code": identity(code), "symbol": SYMBOL}
+    manifest_raw = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode()
+    lines = ["// Generated only from actual pinned Selfhost emission.",
+        f"pub const MANIFEST_BYTES: usize = {len(manifest_raw)};",
+        f'pub const MANIFEST_SHA256: &str = "{digest(manifest_raw)}";',
+        f"pub const ARCHIVE_BYTES: usize = {len(raw)};",
+        f"pub const ARCHIVE_HEX_BYTES: usize = {len(encoded)};",
+        f'pub const ARCHIVE_SHA256: &str = "{digest(raw)}";',
+        "pub const SOURCES: &[(&str, usize, &str)] = &["]
+    for name, info in before.items():
+        lines.append(f'    ({json.dumps(name)}, {info["bytes"]}, "{info["sha256"]}"),')
+    (output / "journal_append_line_break_archive.hex").write_bytes(encoded)
+    (output / "journal_append_line_break_manifest.json").write_bytes(manifest_raw)
+    (output / "journal_append_line_break_binding.rs").write_text("\n".join(lines + ["];"]) + "\n")
+    (output / "receipt.json").write_text(json.dumps(receipt, default=str, indent=2))
+    (output / "core.json").write_text(json.dumps(core, default=str, indent=2))
+    return manifest
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    print(json.dumps(emit(args.output), sort_keys=True))

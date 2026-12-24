@@ -1,0 +1,65 @@
+[package]
+publish = false
+name = "trnm-worker-agent"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[features]
+worker-group-signal-candidate = []
+worker-pidfd-candidate = []
+worker-waitid-candidate = []
+worker-pipe-drain-candidate = []
+worker-journal-blank-record-candidate = [
+    "dep:trnm-worker-task-state-boundary",
+    "trnm-worker-task-state-boundary/journal-blank-record-candidate",
+]
+worker-journal-append-line-break-candidate = [
+    "dep:trnm-worker-task-state-boundary",
+    "trnm-worker-task-state-boundary/journal-append-line-break-candidate",
+]
+worker-journal-byte-extent-candidate = [
+    "dep:trnm-worker-task-state-boundary",
+    "trnm-worker-task-state-boundary/journal-byte-extent-candidate",
+]
+worker-journal-record-capacity-candidate = [
+    "dep:trnm-worker-task-state-boundary",
+    "trnm-worker-task-state-boundary/journal-record-capacity-candidate",
+]
+worker-shell-program-candidate = [
+    "dep:trnm-worker-task-state-boundary",
+    "trnm-worker-task-state-boundary/shell-program-candidate",
+]
+worker-decisions-candidate = [
+    "dep:trnm-worker-task-state-boundary",
+    "trnm-worker-task-state-boundary/decisions-candidate",
+]
+worker-task-state-candidate = ["dep:trnm-worker-task-state-boundary"]
+worker-task-lock-candidate = [
+    "dep:trnm-worker-task-state-boundary",
+    "trnm-worker-task-state-boundary/task-lock-candidate",
+]
+
+[dependencies]
+trnm-worker-task-state-boundary = { version = "=0.1.0", path = "../trnm-worker-task-state-boundary", optional = true }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+getrandom = "0.4"
+hex = "0.4"
+shlex = "1"
+shell-escape = "0.1"
+trnm-types = { version = "0.1.0", path = "../trnm-types" }
+wait-timeout = "0.2"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1.6", features = ["fs", "process"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[build-dependencies]
+sha2 = "0.10"

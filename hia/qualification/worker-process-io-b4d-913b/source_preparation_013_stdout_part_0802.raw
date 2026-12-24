@@ -1,0 +1,144 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_journal_record_capacity_v1
+fn f0(raw:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(raw:readbuf,output:mutbuf,scratch:mutbuf)
+  size:usize = buffer.len(raw)
+  start:usize = const() {"value":0}
+  count:u32 = const() {"value":0}
+  blank:bool = const() {"value":false}
+  jump scan(raw,size,start,count,blank)
+block scan(si:readbuf,sn:usize,sa:usize,sc:u32,content:bool)
+  more:bool = compare.lt(sa,sn)
+  branch more octet(si,sn,sa,sc,content) finish(sc,content)
+block octet(oi:readbuf,on:usize,oa:usize,oc:u32,seen:bool)
+  current:u8 = buffer.load(oi,oa)
+  lf:u8 = const() {"value":10}
+  newline:bool = compare.eq(current,lf)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(oa,one)
+  branch newline line(oi,on,next,oc,seen) nonnewline(oi,on,oa,oc,seen,current,next)
+block line(li:readbuf,ln:usize,la:usize,lc:u32,ls:bool)
+  one_count:u32 = const() {"value":1}
+  zero_count:u32 = const() {"value":0}
+  increment:u32 = select(ls,one_count,zero_count)
+  total:u32 = int.add.wrap(lc,increment)
+  cap:u32 = const() {"value":100001}
+  excessive:bool = compare.eq(total,cap)
+  blank_again:bool = const() {"value":false}
+  branch excessive saturated() scan(li,ln,la,total,blank_again)
+block nonnewline(ni:readbuf,nn:usize,na:usize,nc:u32,ns:bool,nb:u8,nnext:usize)
+  branch ns scan(ni,nn,nnext,nc,ns) classify(ni,nn,na,nc,nb,nnext)
+block classify(ci:readbuf,cn:usize,ca:usize,cc:u32,cb:u8,cnx:usize)
+  remaining:usize = int.sub.wrap(cn,ca)
+  width:usize = call(ci,ca,remaining,cb) {"function":"space_width"}
+  zero_width:usize = const() {"value":0}
+  nonspace:bool = compare.eq(width,zero_width)
+  branch nonspace mark(ci,cn,cnx,cc) advance_space(ci,cn,ca,cc,width)
+block mark(mi:readbuf,mn:usize,ma:usize,mc:u32)
+  yes:bool = const() {"value":true}
+  jump scan(mi,mn,ma,mc,yes)
+block advance_space(wi:readbuf,wn:usize,wa:usize,wc:u32,ww:usize)
+  after:usize = int.add.wrap(wa,ww)
+  no:bool = const() {"value":false}
+  jump scan(wi,wn,after,wc,no)
+block finish(fc:u32,fs:bool)
+  fone:u32 = const() {"value":1}
+  fzero:u32 = const() {"value":0}
+  finc:u32 = select(fs,fone,fzero)
+  result:u32 = int.add.wrap(fc,finc)
+  ret(result)
+block saturated()
+  limit:u32 = const() {"value":100001}
+  ret(limit)
+end
+fn space_width(input:readbuf,offset:usize,remaining:usize,byte:u8) -> (usize) effects(read,trap) entry(entry)
+block entry(input:readbuf,offset:usize,remaining:usize,byte:u8)
+  tab:u8 = const() {"value":9}
+  carriage:u8 = const() {"value":13}
+  space:u8 = const() {"value":32}
+  lo:bool = compare.ge(byte,tab)
+  hi:bool = compare.le(byte,carriage)
+  ascii_range:bool = bool.and(lo,hi)
+  ascii_space:bool = compare.eq(byte,space)
+  ascii_ws:bool = bool.or(ascii_range,ascii_space)
+  branch ascii_ws one_byte() multibyte(input,offset,remaining,byte)
+block multibyte(mi:readbuf,ma:usize,mr:usize,mb:u8)
+  c2:u8 = const() {"value":194}
+  twice:bool = compare.eq(mb,c2)
+  two:usize = const() {"value":2}
+  room:bool = compare.ge(mr,two)
+  test_two:bool = bool.and(twice,room)
+  branch test_two second(mi,ma) triple_guard(mi,ma,mr,mb)
+block second(bi:readbuf,ba:usize)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(ba,one)
+  b:u8 = buffer.load(bi,next)
+  nel:u8 = const() {"value":133}
+  nbsp:u8 = const() {"value":160}
+  is_nel:bool = compare.eq(b,nel)
+  is_nbsp:bool = compare.eq(b,nbsp)
+  ws:bool = bool.or(is_nel,is_nbsp)
+  branch ws two_byte() not_space()
+block triple_guard(ti:readbuf,ta:usize,tr:usize,tb:u8)
+  e1:u8 = const() {"value":225}
+  e3:u8 = const() {"value":227}
+  elo:bool = compare.ge(tb,e1)
+  ehi:bool = compare.le(tb,e3)
+  ematch:bool = bool.and(elo,ehi)
+  three:usize = const() {"value":3}
+  enough:bool = compare.ge(tr,three)
+  allow:bool = bool.and(ematch,enough)
+  branch allow packed(ti,ta,tb) not_space()
+block packed(pi:readbuf,pa:usize,pb:u8)
+  po:usize = const() {"value":1}
+  pt:usize = const() {"value":2}
+  at1:usize = int.add.wrap(pa,po)
+  at2:usize = int.add.wrap(pa,pt)
+  b1:u8 = buffer.load(pi,at1)
+  b2:u8 = buffer.load(pi,at2)
+  x0:u32 = int.cast(pb) {"mode":"wrap"}
+  x1:u32 = int.cast(b1) {"mode":"wrap"}
+  x2:u32 = int.cast(b2) {"mode":"wrap"}
+  radix:u32 = const() {"value":256}
+  first:u32 = int.mul.wrap(x0,radix)
+  first_two:u32 = int.add.wrap(first,x1)
+  shifted:u32 = int.mul.wrap(first_two,radix)
+  packed_word:u32 = int.add.wrap(shifted,x2)
+  jump unicode_space(packed_word)
+block unicode_space(word:u32)
+  ogham:u32 = const() {"value":14785152}
+  ulo:u32 = const() {"value":14844032}
+  uhi:u32 = const() {"value":14844042}
+  line_sep:u32 = const() {"value":14844072}
+  para_sep:u32 = const() {"value":14844073}
+  narrow_nbsp:u32 = const() {"value":14844079}
+  medium:u32 = const() {"value":14844319}
+  ideographic:u32 = const() {"value":14909568}
+  g:bool = compare.eq(word,ogham)
+  a:bool = compare.ge(word,ulo)
+  uupper:bool = compare.le(word,uhi)
+  r:bool = bool.and(a,uupper)
+  l:bool = compare.eq(word,line_sep)
+  q:bool = compare.eq(word,para_sep)
+  n:bool = compare.eq(word,narrow_nbsp)
+  m:bool = compare.eq(word,medium)
+  i:bool = compare.eq(word,ideographic)
+  g1:bool = bool.or(g,r)
+  g2:bool = bool.or(l,q)
+  g3:bool = bool.or(n,m)
+  g4:bool = bool.or(g1,g2)
+  g5:bool = bool.or(g3,i)
+  ws3:bool = bool.or(g4,g5)
+  branch ws3 three_byte() not_space()
+block one_byte()
+  width1:usize = const() {"value":1}
+  ret(width1)
+block two_byte()
+  width2:usize = const() {"value":2}
+  ret(width2)
+block three_byte()
+  width3:usize = const() {"value":3}
+  ret(width3)
+block not_space()
+  width0:usize = const() {"value":0}
+  ret(width0)
+end

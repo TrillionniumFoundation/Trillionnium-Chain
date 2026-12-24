@@ -1,0 +1,59 @@
+{
+  "M15_native_profile_selected": false,
+  "actual_m04_comparison_report_sha256": "3c6ebe7d59b6309f8be3ceb7faa37dbd72d1d581546beaba3794a98ecd73c923",
+  "actual_runtime_receipt": {
+    "bytes": 658,
+    "sha256": "2f338d1f2f724e3212071596b608cc230fbc836a080001f5d19ee5769d6267ae"
+  },
+  "historical_full_test_crate_check_refusal": {
+    "actual_log": {
+      "bytes": 821,
+      "sha256": "af71cc70f42ecd2d11764e4cf159b079ac0cf1c23820b35c607d74685752becb"
+    },
+    "reason": "Missing exact tracked Q4 integration fixture before test compilation; narrow lib runtime does not qualify all integration crates."
+  },
+  "production_activation": false,
+  "public_write_source_delta_sha256": "e9702ecf7350184086181b9acb652b929b4f328ec0e0d2c3f535aa395b333a4c",
+  "retirement_accepted": false,
+  "route_observations": {
+    "default": {
+      "actual_log": {
+        "bytes": 881,
+        "sha256": "f70fbc9cfba1ae3d8e66905e1a4d1b77ef2ef5832c46de8b7f3820ad909acd1e"
+      },
+      "actual_unit_elf": {
+        "bytes": 668777368,
+        "sha256": "fbc4cde7649148c34815c54b632c2cba635c095126e54293c6b74c6d8d834199"
+      },
+      "normal_loader_unqualified_warning": false,
+      "other_tests_filtered": 1579,
+      "passed": 2,
+      "tests": [
+        "ingress::public_v2::client_write_route_tests::actual_public_client_write_preserves_uncapped_raw_wire_and_deadline",
+        "ingress::public_v3::client_write_route_tests::actual_public_client_write_preserves_uncapped_raw_wire_and_deadline"
+      ]
+    },
+    "selected": {
+      "actual_log": {
+        "bytes": 4154,
+        "sha256": "c4d8f03fac9ec79674f9da61712d09159de9f6fa8b4263a7896bc546d1c740c7"
+      },
+      "actual_unit_elf": {
+        "bytes": 668860720,
+        "sha256": "84a27a844106d70e8eeb257d7405a6420011fdf98b526fa0e4185bf08215ea47"
+      },
+      "normal_loader_unqualified_warning": false,
+      "other_tests_filtered": 1579,
+      "passed": 2,
+      "tests": [
+        "ingress::public_v2::client_write_route_tests::actual_public_client_write_preserves_uncapped_raw_wire_and_deadline",
+        "ingress::public_v3::client_write_route_tests::actual_public_client_write_preserves_uncapped_raw_wire_and_deadline"
+      ]
+    }
+  },
+  "schema": "trnm.public-client-write.actual-node-route-observation.v1",
+  "source_reference": "30b7b5c5ef52f0721d93d7d4fc81be537d00e1c9",
+  "status": "PASS_ACTUAL_NODE_ROUTE_TESTS_TCP_PROFILE_ONLY",
+  "whole_chain_native": false,
+  "whole_node_qualified": false
+}

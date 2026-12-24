@@ -1,0 +1,393 @@
+{
+  "actual_original_command": {
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "trnm-pon-node",
+      "--no-default-features",
+      "--no-fail-fast",
+      "--",
+      "--test-threads=1"
+    ],
+    "command_receipt": {
+      "bytes": 622,
+      "sha256": "0b82da50f43bb56debda260f88c02c64f07d9ec5e5982da8fa7f247b08d90dc7"
+    },
+    "elapsed_seconds": 8049.255403029732,
+    "returncode": 101,
+    "stderr": {
+      "bytes": 18739,
+      "sha256": "5357901e4a1fe6f0eac8331782423074e01af7e5b370eab911d566842cee4eed"
+    },
+    "stdout": {
+      "bytes": 320704,
+      "sha256": "c50c7c0baaaba4870b73793a41d2cd056508020fd0bae9a7ce59a933e50536a1"
+    },
+    "timed_out": false
+  },
+  "actual_remaining_full_history_cpu_cause": "not established",
+  "actual_v3_installed_receipt": {
+    "bytes": 1438811,
+    "sha256": "bd43588e8f498f3cfb39ca2342b899954bab7ada8642ad4a9b14f7b7f5840d52"
+  },
+  "failed_tests": [
+    {
+      "actual_status": "FAIL",
+      "classification": "public_mutation_cpu_budget",
+      "original_actual_elf": {
+        "bytes": 668777192,
+        "sha256": "6a0901224868ab81594c1e032dac5b589149e2ccc3b1e8f19edc6fa07a41ad4e"
+      },
+      "original_stdout_extract": {
+        "bytes": 34544,
+        "sha256": "d74a42c32022d0b116dc776428f07bb5497d94672395f4ae6b6d3762661a12ec"
+      },
+      "raw_stdout_byte_interval": [
+        193728,
+        228272
+      ],
+      "target": "lib",
+      "test": "store::detached_admission::tests::admitted_custom_genesis_over_eight_mib_keeps_original_held_schedule_and_cpu_owner"
+    },
+    {
+      "actual_status": "FAIL",
+      "classification": "unclean_epoch_diagnostic_hidden_result",
+      "original_actual_elf": {
+        "bytes": 668777192,
+        "sha256": "6a0901224868ab81594c1e032dac5b589149e2ccc3b1e8f19edc6fa07a41ad4e"
+      },
+      "original_stdout_extract": {
+        "bytes": 4455,
+        "sha256": "09b31f516bebf76764f8ab08e0a192bf3c0ae8c3dee08dfea317b4ad3d753520"
+      },
+      "raw_stdout_byte_interval": [
+        228273,
+        232728
+      ],
+      "target": "lib",
+      "test": "store::native_authenticated_tests::native_inactive_page_parents_use_checked_material_without_early_activation"
+    },
+    {
+      "actual_status": "FAIL",
+      "classification": "witness_deadline_original",
+      "original_actual_elf": {
+        "bytes": 668777192,
+        "sha256": "6a0901224868ab81594c1e032dac5b589149e2ccc3b1e8f19edc6fa07a41ad4e"
+      },
+      "original_stdout_extract": {
+        "bytes": 834,
+        "sha256": "a240fac6d6d112ca4b66624cf9d54b0abae0a1071dee21decaee98dd80d5e08a"
+      },
+      "raw_stdout_byte_interval": [
+        232729,
+        233563
+      ],
+      "target": "lib",
+      "test": "store::pq_rollback_witness::combined_tests::guarded_npq6_valid_submit_exact_replay_and_independent_process_restart"
+    },
+    {
+      "actual_status": "FAIL",
+      "classification": "witness_stage_gate_original",
+      "original_actual_elf": {
+        "bytes": 668777192,
+        "sha256": "6a0901224868ab81594c1e032dac5b589149e2ccc3b1e8f19edc6fa07a41ad4e"
+      },
+      "original_stdout_extract": {
+        "bytes": 12078,
+        "sha256": "646f0bb3dabbaac53413b60b34d4f775edba40c19231b1501fededc4db991e8e"
+      },
+      "raw_stdout_byte_interval": [
+        233564,
+        245642
+      ],
+      "target": "lib",
+      "test": "store::pq_rollback_witness::combined_tests::mutation_stage_regression::real_current_resource_cas_stages_preserve_order_deadlines_and_failure_latching"
+    },
+    {
+      "actual_status": "FAIL",
+      "classification": "host_parent_absent",
+      "original_actual_elf": {
+        "bytes": 275456992,
+        "sha256": "c901118f3d2fc179bee5a51b84c91cdb54e899cfd31e2c66d56042e53ac9a08c"
+      },
+      "original_stdout_extract": {
+        "bytes": 5854,
+        "sha256": "dc89288b4aa4d0519478f81c4281414a677fa9de0be41d622012745a3345e89b"
+      },
+      "raw_stdout_byte_interval": [
+        253171,
+        259025
+      ],
+      "source": {
+        "bytes": 36607,
+        "path": "trillionnium/crates/trnm-pon-node/tests/architecture_delivery_compare.rs",
+        "sha256": "a247c14aa7213a93275fc6a6089f37ebb7841da70d0ed08f4a62deb2d34de661"
+      },
+      "target": "architecture_delivery_compare",
+      "test": "signed_dag_delivery_comparison_uses_same_native_business_and_confirmation_contract"
+    },
+    {
+      "actual_status": "FAIL",
+      "classification": "host_parent_absent",
+      "original_actual_elf": {
+        "bytes": 272813624,
+        "sha256": "a4c3e0d64099570da3461cf01522a125e27306a867ef1f474966edc5ae669280"
+      },
+      "original_stdout_extract": {
+        "bytes": 3877,
+        "sha256": "355df4186e5f73b09c110d679b5210f60a15910c8b589925fb52680d3e633f1b"
+      },
+      "raw_stdout_byte_interval": [
+        266168,
+        270045
+      ],
+      "source": {
+        "bytes": 30433,
+        "path": "trillionnium/crates/trnm-pon-node/tests/evaluation_sync_observation.rs",
+        "sha256": "402f29fa7ef75e4ba3b406290890a960db335d084620125d95c9cc539e857b04"
+      },
+      "target": "evaluation_sync_observation",
+      "test": "actual_public_full_sync_query_partial_refusals_reorg_and_retirement"
+    },
+    {
+      "actual_status": "FAIL",
+      "classification": "host_parent_absent",
+      "original_actual_elf": {
+        "bytes": 269413568,
+        "sha256": "fbd7f5c2e5a8d754624d784d1948f520117798cae9992ba177145199d22ac857"
+      },
+      "original_stdout_extract": {
+        "bytes": 417,
+        "sha256": "bd8cde10a07d9e46de27957a7a865a4fc12b2596cea81849803b296a7ea5ffbc"
+      },
+      "raw_stdout_byte_interval": [
+        276773,
+        277190
+      ],
+      "source": {
+        "bytes": 15899,
+        "path": "trillionnium/crates/trnm-pon-node/tests/mining_service_budget.rs",
+        "sha256": "de77046e05414963efb186e10c4ae9795ef69033f9a4bfd662537412bbafa8b2"
+      },
+      "target": "mining_service_budget",
+      "test": "mining_runtime_ends_before_service_and_fresh_native_follower_confirms_last_chain"
+    },
+    {
+      "actual_status": "FAIL",
+      "classification": "host_parent_absent",
+      "original_actual_elf": {
+        "bytes": 273224016,
+        "sha256": "ef54493e8182b256067cc9661aa504cae8fa035a25d1cb00eb1e793005b5fbfe"
+      },
+      "original_stdout_extract": {
+        "bytes": 340,
+        "sha256": "2a25251cffb234e70de1b9433bc2db9de99fad88df83ec20fd0ae20a7b9e0258"
+      },
+      "raw_stdout_byte_interval": [
+        285110,
+        285450
+      ],
+      "source": {
+        "bytes": 62584,
+        "path": "trillionnium/crates/trnm-pon-node/tests/native_node.rs",
+        "sha256": "733aa817d0aa25a915576ab85acd50acc21166afbff526e54895c3ca0ec6b05c"
+      },
+      "target": "native_node",
+      "test": "test_authenticated_cli_push_and_sync_share_one_durable_outbox_owner"
+    },
+    {
+      "actual_status": "FAIL",
+      "classification": "public_mutation_cpu_unavailable",
+      "original_actual_elf": {
+        "bytes": 273224016,
+        "sha256": "ef54493e8182b256067cc9661aa504cae8fa035a25d1cb00eb1e793005b5fbfe"
+      },
+      "original_stdout_extract": {
+        "bytes": 672,
+        "sha256": "ac4c572c2e2160782fb2c2fc2e791541c3dff008fdd83bfecf55e73c7c7c7988"
+      },
+      "raw_stdout_byte_interval": [
+        285451,
+        286123
+      ],
+      "source": {
+        "bytes": 62584,
+        "path": "trillionnium/crates/trnm-pon-node/tests/native_node.rs",
+        "sha256": "733aa817d0aa25a915576ab85acd50acc21166afbff526e54895c3ca0ec6b05c"
+      },
+      "target": "native_node",
+      "test": "test_full_transaction_pages_use_byte_limits_and_recover_all_native_state"
+    },
+    {
+      "actual_status": "FAIL",
+      "classification": "host_parent_absent",
+      "original_actual_elf": {
+        "bytes": 268320144,
+        "sha256": "678a83d012f68223ba35210e8414a803b98146dd0bd95d58788b7e22ef8dfc8a"
+      },
+      "original_stdout_extract": {
+        "bytes": 353,
+        "sha256": "9b6488c867a8bf1496df3c0852b217e0d91fe68bd865ff74a4a57eccfeba7d10"
+      },
+      "raw_stdout_byte_interval": [
+        300277,
+        300630
+      ],
+      "source": {
+        "bytes": 10378,
+        "path": "trillionnium/crates/trnm-pon-node/tests/public_cli.rs",
+        "sha256": "376d26752b617c7dac4b0d35ee1fb95cc78cdc096fac790149376de69c25890b"
+      },
+      "target": "public_cli",
+      "test": "actual_public_cli_pins_server_denials_fail_and_sync_verifies_native_history"
+    },
+    {
+      "actual_status": "FAIL",
+      "classification": "host_parent_absent",
+      "original_actual_elf": {
+        "bytes": 269270880,
+        "sha256": "b665ab91c78c66d5f8eba52e2eda781be0a01eb996de22e8f9e06e52b56c7a5d"
+      },
+      "original_stdout_extract": {
+        "bytes": 497,
+        "sha256": "b7cef7a3231370f93ad711e3d1da369bccc79468f9bd0a4a2f676b9e25c1d91c"
+      },
+      "raw_stdout_byte_interval": [
+        301835,
+        302332
+      ],
+      "source": {
+        "bytes": 11112,
+        "path": "trillionnium/crates/trnm-pon-node/tests/public_intake_v2.rs",
+        "sha256": "2bd91aac6dafab96a1e8dc3858ad4b0b8628779384fce4ddb4940e3fee594429"
+      },
+      "target": "public_intake_v2",
+      "test": "one_packet_history_preserves_partial_progress_and_independent_validation"
+    },
+    {
+      "actual_status": "FAIL",
+      "classification": "host_parent_absent",
+      "original_actual_elf": {
+        "bytes": 269270880,
+        "sha256": "b665ab91c78c66d5f8eba52e2eda781be0a01eb996de22e8f9e06e52b56c7a5d"
+      },
+      "original_stdout_extract": {
+        "bytes": 446,
+        "sha256": "87461f592a1b51e63348d624b2befcc3da277a25218da9bb8c19cd0da642b7e8"
+      },
+      "raw_stdout_byte_interval": [
+        302333,
+        302779
+      ],
+      "source": {
+        "bytes": 11112,
+        "path": "trillionnium/crates/trnm-pon-node/tests/public_intake_v2.rs",
+        "sha256": "2bd91aac6dafab96a1e8dc3858ad4b0b8628779384fce4ddb4940e3fee594429"
+      },
+      "target": "public_intake_v2",
+      "test": "unknown_caller_cannot_override_ledger_and_full_sync_independently_verifies_actual_work"
+    },
+    {
+      "actual_status": "FAIL",
+      "classification": "host_parent_absent_confirmed_focused_inherited_stderr",
+      "independent_exact_focused_failure": {
+        "direct_host_code": "PUBLIC_HOST_KERNEL_PARENT",
+        "returncode": 101,
+        "stderr": {
+          "bytes": 457,
+          "sha256": "dabe1b8fa7f5e0df6b89a664b45ba712c915a38b96228386514f78e0242fa1ee"
+        },
+        "stdout": {
+          "bytes": 296,
+          "sha256": "1b2ed0e45a5808dca57054f915d60b13d50ab9c9d94eee707f2c58e9dab498a8"
+        },
+        "test_summary": "0 passed; 1 failed; 0 ignored"
+      },
+      "original_actual_elf": {
+        "bytes": 269903784,
+        "sha256": "465401a7c135a9b0e19c958c42a4598374491b4835984b329b528aa95c4184e2"
+      },
+      "original_stdout_extract": {
+        "bytes": 517,
+        "sha256": "ebcc161247004b1592824bd675fa54d404cb7eabec991e95b7e933a168322a45"
+      },
+      "raw_stdout_byte_interval": [
+        303505,
+        304022
+      ],
+      "source": {
+        "bytes": 37556,
+        "path": "trillionnium/crates/trnm-pon-node/tests/public_pool_cli.rs",
+        "sha256": "d2c3f9ff4f5826beef9427abf6ad995cb09bcd15892eb4688cd2f57d548b23db"
+      },
+      "target": "public_pool_cli",
+      "test": "actual_pinned_peer_cli_follows_native_blocks_and_closes_shared_owner"
+    },
+    {
+      "actual_status": "FAIL",
+      "classification": "host_parent_absent",
+      "original_actual_elf": {
+        "bytes": 269903784,
+        "sha256": "465401a7c135a9b0e19c958c42a4598374491b4835984b329b528aa95c4184e2"
+      },
+      "original_stdout_extract": {
+        "bytes": 334,
+        "sha256": "255e6ca1ef81dd982eca2bd8ef378ed1885f365a3fc31825868ee0949e32c373"
+      },
+      "raw_stdout_byte_interval": [
+        304023,
+        304357
+      ],
+      "source": {
+        "bytes": 37556,
+        "path": "trillionnium/crates/trnm-pon-node/tests/public_pool_cli.rs",
+        "sha256": "d2c3f9ff4f5826beef9427abf6ad995cb09bcd15892eb4688cd2f57d548b23db"
+      },
+      "target": "public_pool_cli",
+      "test": "actual_v3_cli_unknown_guest_funding_and_atomic_renewal_reach_native_receiver"
+    }
+  ],
+  "host_prerequisite": {
+    "actual_missing_approved_fixed_parent": "/sys/fs/cgroup/trnmponpublic.slice",
+    "failed_integration_direct_host_code_count": 8,
+    "failed_integration_separate_exact_focused_confirmed_host_code_count": 1,
+    "guard_changes": false,
+    "guard_source": {
+      "bytes": 67363,
+      "path": "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs",
+      "sha256": "6645e5718115e6e31d270f34d4049a3f57b324bf594dbbe7660e9c2220e01836"
+    },
+    "local_provisioning": false
+  },
+  "prior_original_failures_not_relabeled": true,
+  "production_activation": false,
+  "retained_separate_prior_evidence": [
+    "hia/qualification/chain-v3-ordinary-default-failures-20261224/observation.json",
+    "hia/qualification/chain-v3-ordinary-default-host-integration-failures-20261224/observation.json",
+    "hia/qualification/chain-v3-witness-physical-volume-diagnostic-20261224/observation.json"
+  ],
+  "schema": "trnm.node.v3.ordinary-default-complete-runtime-failure.v1",
+  "selected_complete_qualification": "not_terminal_at_observation",
+  "source_parent": "0d688de9eac96a1a43cc4fa487612199d4ce5d45",
+  "source_parent_tree": "2166c0caddd901d579d204031c1d0f50818bf45d",
+  "terminal_test_summary": {
+    "failed": 14,
+    "ignored": 74,
+    "integration_and_doc": {
+      "failed": 10,
+      "ignored": 31,
+      "passed": 493
+    },
+    "passed": 2025,
+    "summary_count": 111,
+    "unit": {
+      "failed": 4,
+      "ignored": 43,
+      "passed": 1532
+    }
+  },
+  "whole_node_qualified": false
+}

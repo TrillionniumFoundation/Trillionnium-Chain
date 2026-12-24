@@ -1,0 +1,744 @@
+{
+  "exact_original_runtime_pilot_sha256": "13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7",
+  "infer": {
+    "raw_receipt_sha256": "aca0ed4842901796b13a0451608f93c79794ea7fd8d6311d344de021b0a1b951",
+    "raw_supervisor_sha256": "8d8284fb0ad8c74c6e817f00c8af397ae49d6b5265104d7a85579ab9e57d6009",
+    "receipt": {
+      "actual_loaded_parent": "d7b4d1ee929c73362069d4e868796362839f315d0f0bdfda8ecf84191bf976e4",
+      "artifact": "d7b4d1ee929c73362069d4e868796362839f315d0f0bdfda8ecf84191bf976e4",
+      "authority": {
+        "hepta_final_use": false,
+        "independent_accepted": false,
+        "installation_authorized": false,
+        "prospective_accepted": false,
+        "public_reward_eligible": false,
+        "selection_authorized": false
+      },
+      "backbone": "c320c094769446c21d7e4a33795d7f9310b5e4c8ca5a6fecca40207b1f735b7c",
+      "contract": "96d28db66945651f926ac7d0203a9d0bddc9bd8aa5796685f8e95b192568d2a3",
+      "cost_events": [
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 189700406,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 326815744,
+          "outcome": "success",
+          "stage": "material-verification",
+          "wall_ns": 189743707
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 2473920942,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 326815744,
+          "outcome": "success",
+          "stage": "runtime-import",
+          "wall_ns": 2165788610
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 4096,
+          "cpu_ns": 3446680352,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1497427968,
+          "outcome": "success",
+          "stage": "model-load",
+          "wall_ns": 2809062620
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 342054370,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1497427968,
+          "outcome": "success",
+          "stage": "complete-backbone-tokenizer-verification",
+          "wall_ns": 342095233
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 35127020,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1497427968,
+          "outcome": "success",
+          "stage": "parent-material-verification",
+          "wall_ns": 35137469
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 199842659,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1497427968,
+          "outcome": "success",
+          "stage": "adapter-insertion",
+          "wall_ns": 199863523
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 36629742,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1497427968,
+          "outcome": "success",
+          "stage": "actual-parent-reload",
+          "wall_ns": 36631806
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 2137193464,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1497427968,
+          "outcome": "success",
+          "stage": "original-input-forward",
+          "wall_ns": 561724299
+        }
+      ],
+      "expected_answer": "yes",
+      "forward_executed": true,
+      "input_sha256": "7cc6821393448709cc056a18338dfbf94113ecfd66f7e68a023444d984fe1345",
+      "install": {
+        "bootstrap_pip_version": "26.3.1",
+        "locked_packages": 50
+      },
+      "install_report_sha256": "2d19216941a4887954e3c46f9a9704bb515f77d5c44fee36ac10d8de0370dbae",
+      "mode": "infer",
+      "model_answer_correct": false,
+      "observed_runtime_origin": "source-bound",
+      "operation_id": "security-v525-C-research-v1",
+      "outcome": "success",
+      "prediction": {
+        "actual_device": "cpu",
+        "artifact": "d7b4d1ee929c73362069d4e868796362839f315d0f0bdfda8ecf84191bf976e4",
+        "generated_tokens": 8,
+        "input_tokens": 51,
+        "logits_sha256": "249a61f0800ddd7a82542a99821e8a7f1f5ed773a462416a822d9613da2309e9",
+        "numeric_dtype": "float32",
+        "output_sha256": "9390298f3fb0c5b160498935d79cb139aef28e1c47358b4bbba61862b9c26e59",
+        "request": {
+          "attention_mask": [
+            [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          ],
+          "contract": "96d28db66945651f926ac7d0203a9d0bddc9bd8aa5796685f8e95b192568d2a3",
+          "generation_tokens": 8,
+          "input_ids": [
+            [
+              1,
+              9690,
+              198,
+              2683,
+              359,
+              253,
+              5356,
+              5646,
+              11173,
+              3365,
+              3511,
+              308,
+              34519,
+              28,
+              7018,
+              411,
+              407,
+              19712,
+              8182,
+              2,
+              198,
+              1,
+              4093,
+              198,
+              21350,
+              351,
+              805,
+              9805,
+              355,
+              787,
+              30,
+              1431,
+              216,
+              33,
+              34,
+              35,
+              36,
+              37,
+              2852,
+              670,
+              216,
+              41,
+              40,
+              39,
+              47,
+              2,
+              198,
+              1,
+              520,
+              9531,
+              198
+            ]
+          ],
+          "schema": "pon-causal-decoder-request-v1"
+        },
+        "request_id": "e689dd67566db0da37d7124b997c746ad08602a5c271ab8be9650429c2c35eb8",
+        "response": {
+          "contract": "96d28db66945651f926ac7d0203a9d0bddc9bd8aa5796685f8e95b192568d2a3",
+          "decoded_outputs": [
+            "no"
+          ],
+          "generated_token_ids": [
+            [
+              4607,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          "request": "e689dd67566db0da37d7124b997c746ad08602a5c271ab8be9650429c2c35eb8",
+          "schema": "pon-causal-decoder-reported-response-v1"
+        },
+        "role": "security-profile-research-input",
+        "snapshot": "e04953cee0b571cc23ddcf2665e9e1d7ba03b7bd07d98c198a7f156957dfd317",
+        "task": "748c8004d9628874165b6d3bc82ffde39a31914df40ba8ca9eac59446fa992fd"
+      },
+      "profile": "ae5229c8347aa55afc9fe2d5e0137de42a648f80940e95df36fc73a7e667da72",
+      "prompt": "Answer with only yes or no. Is 12345 greater than 987?",
+      "runtime_snapshot_sha256": "482f93a866520e9e2830a5fe96e0d0315d88dfe0d4f98215876c4b79ed595e72",
+      "schema": "trnm-transformers-525-cpu-x64-public-research-v1",
+      "source_pins": {
+        "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+        "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+        "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+        "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+        "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+        "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+        "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+        "scripts/ci/model-runtime-cpu-security-525-x64.lock.txt": "451537aaf213054ee302b704b89d1439f040abdba09b462db9b8de167dcd76e9",
+        "scripts/llm_answer_eos_research_v3.py": "e46d01776cfbdb77f8b5bd51422dc45dfa3360483b9050ae1fb3ae9482d680d0",
+        "scripts/llm_answer_eos_task_research_v4.py": "029a95bcf86864bed51765f22745a463c13c37115d58039e6befbc2489f953a9",
+        "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+        "scripts/llm_binary_answer_observed_v2.py": "6e588493c7c956b5fb55f6b5875dab3fb951b964783c1dc8366caa9178e827fc",
+        "scripts/llm_binary_diverse60_observed_v3.py": "3527247303c4929e568523354c1536b2b7f64f9510873bfef7998b9999663b65",
+        "scripts/llm_cell_host_handoff.py": "c025aa16593f67e6949cbfaf61d4bfb999e8e9460bf011445a37ea1e82ca942e",
+        "scripts/llm_cell_installed_executable.py": "e65dbd0c7998b25ceaf362581c42714d483ba8b29a6a9e15b5da968ae4f66231",
+        "scripts/llm_cell_release.py": "3846fc7e03e1edee09b53d3ab0a09bfcff45a9190d793b09a73ad43e2d911bfb",
+        "scripts/llm_cell_sealed_worker_v1.py": "e93bfc47f8055786f2088fc65f61c1f0d2482a0b8b4e5b8b9e30e8707fbb8c1b",
+        "scripts/llm_exit_repro.py": "9432bac3a65b011c1836d748e8eef2bcb23ecc47f36800029381014d0de116a1",
+        "scripts/llm_inherited_runtime.py": "069ad93e4adde21761a3e5343a181128b36fe7697e881d2d41c5a6fbc06f155b",
+        "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+        "scripts/llm_loaded_decoder_research_v3.py": "c2d08e5a94dbe2ab75e0ce98d05014e0be90d043335f10eab3c244dae4a3c1a0",
+        "scripts/llm_loaded_decoder_research_v4.py": "fffc4a22353c3e59d6706f110db666936be497e7db41d779c8a8d48c3084603c",
+        "scripts/llm_neural_read_worker.py": "bd332677a78cf63d217f06b7f8acf38d69e7ba753dbcc3585006cbbb376f8f72",
+        "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+        "scripts/llm_python_runtime_contract.py": "efbc7cebb7c3c026a72754c95216866e52ec4542db1feebd5a50a6b66c4ef02d",
+        "scripts/llm_runtime_assessment.py": "10045ea089335c96d351dcdc710f47f3f7b31fbe49c0ca91675b92ae3526149c",
+        "scripts/llm_runtime_candidate_observation_v1.py": "89c5036a885bda61ff1c11f2e721225325849c0faa4cba9c95ae9ea2f599d07b",
+        "scripts/llm_runtime_evidence_frames.py": "8f291b3e413275d32f175c0a2a7d98210d279b83f5f3a65e24bcca9c57cb9449",
+        "scripts/llm_runtime_evidence_pipe.py": "f91c14223f7128dc307e82c580ff0d09b57ef7521badb5796f37ec4827a3bed5",
+        "scripts/llm_runtime_exit_observation.py": "c1aa0ab8889e2cbe2efd8cc80ae4f9bbb52b464aebc756a51cc5bd872c3dd086",
+        "scripts/llm_runtime_exit_subset_observation.py": "c24af5385011acdf898a9b899f73f64c660c30dae0fadcda6e6957f80f501aff",
+        "scripts/llm_runtime_exit_worker_observation.py": "1ef1155708871370a3ec9e11d67ff0a1bee2c7ee205af9c47e61ad5747bf8c7b",
+        "scripts/llm_runtime_host_aggregate.py": "ad2bee0012128b7afebcf45cbb1788918782a7f1f5f1ff8212b301a54f5e9ada",
+        "scripts/llm_runtime_host_controller.py": "c98f89da49f8e0316e9e0bad600a6dfc4b263c157a86c184e9b8ac2d2e0b2ffa",
+        "scripts/llm_runtime_host_scope.py": "0f7c55a53e9e5f7956849afc09ba9bf1cf1abeb28506ecadcf62a5b7c618e60d",
+        "scripts/llm_runtime_host_scope_io.py": "b7d34c569f674ac67158ce25c96fa9a4a3145abd35cbff5496b4b3721eeb356f",
+        "scripts/llm_runtime_kernel_aggregate.py": "6fb401bd45a76702c94ae0e3c1efa85e19bbf3ff97b4ff784b6ddeb64c4a6c30",
+        "scripts/llm_runtime_kernel_owned.py": "5c046187dc1c28c25fbf475e1961bc7e09dcf0ab196b454a830fd95ed2bf8387",
+        "scripts/llm_runtime_observed_execution_v1.py": "c8df782befe0cfda7197d9c8c999188e616a73c103c9b24603d706bbd07f0856",
+        "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+        "scripts/llm_runtime_parent_step_task_v2.py": "cd0d1a2c65fd3d95c78ea9db2522e7a30dbf2b30d8c1e241faa93a932bd41f76",
+        "scripts/llm_runtime_parent_step_v2.py": "78bfeb03de547088fa74de0d85c6138f759653534a34715d1bd8f98410edcef9",
+        "scripts/llm_runtime_pilot.py": "13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7",
+        "scripts/llm_runtime_release.py": "0fed4045d6a5d9f27a411a416653e337b42ebaa5e6078511f3632a1a06285d07",
+        "scripts/llm_runtime_rss_diagnostics.py": "d15f4ddc914475ecc8ab473a16f8916b7dd805d8b39d741e49a9d2f63d8fe320",
+        "scripts/llm_runtime_security_candidate_v1.py": "d4db9dc1b97e4a1ba6e31d639d01d204c9f6ad9d84faa893a89cad5a4850d4ee",
+        "scripts/llm_runtime_trial_ledger.py": "56d04adad59a365ba832e4297e25b39d667dbd54b6bb9e356e62e077c6507d83",
+        "scripts/llm_runtime_v5_contract_candidate.py": "309a474af40723a471ac413f1386561876bac596d060bb167ca6e701b81ea753",
+        "scripts/llm_tokenizer_checked_snapshot_v1.py": "2e1d1ab2fa382e056fa71a7f01f585de331b179e50f5523f425244a05ecb5759",
+        "scripts/llm_tokenizer_contract_v2.py": "810abcd1f8a94bf41e59f1946a7a2c996c6f94d4d9cf4ebfc4040d150e8b964d",
+        "scripts/llm_tokenizer_contract_v3.py": "0cb653be76d4a582c7b3809220b162623ed64a96f51c19d92d37a0907215e155"
+      },
+      "tokenizer": "a1883207efeacecee399f4dc699d2b547eb2d6ddb7500522933ed76c1521fb93"
+    },
+    "supervisor": {
+      "budget": {
+        "rss_bytes": 8589934592,
+        "wall_seconds": 600
+      },
+      "child_cpu_ns": 14454372000,
+      "child_spawned": true,
+      "cleanup_method": "wait4",
+      "cpu_scope": "Exact owned-child Linux wait4 user-plus-system CPU; includes inherited waited-descendant accounting",
+      "exit_code": 0,
+      "memory_scope": "sampled_peak_rss_bytes is direct-child 50ms RSS; waited_child_peak_rss_bytes is exact owned-child Linux wait4 ru_maxrss in KiB times 1024, a maximum single-process high-water with inherited waited-descendant accounting; neither is simultaneous process-tree RSS",
+      "observed_wall_ns": 14562805021,
+      "observer_cpu_ns": 96753611,
+      "outcome": "success",
+      "owned_child_echild_observed": false,
+      "owned_child_exit_observed": true,
+      "owned_child_reap_resolved": true,
+      "rss_observation_gaps": [],
+      "sample_interval_ms": 50,
+      "sampled_peak_rss_bytes": 1255149568,
+      "stop_reason": null,
+      "terminal_reconciliation_profile": "linux-held-pidfd-irreversible-exit-v1",
+      "waited_child_observation_error": null,
+      "waited_child_peak_rss_bytes": 1497427968,
+      "waited_child_reaped": true
+    }
+  },
+  "install_report_sha256": "2d19216941a4887954e3c46f9a9704bb515f77d5c44fee36ac10d8de0370dbae",
+  "public_material": {
+    "members": 7,
+    "model": "SmolLM2-135M-Instruct",
+    "safetensors_bytes": 269060552,
+    "safetensors_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+  },
+  "python": {
+    "archive_sha256": "482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad",
+    "interpreter_sha256": "9a073c8d6862d78257f05069dbc1b426903e394403c0666d28a8ed2a33839976",
+    "version": "3.12.16"
+  },
+  "runtime_snapshot": {
+    "files": 31933,
+    "sha256": "482f93a866520e9e2830a5fe96e0d0315d88dfe0d4f98215876c4b79ed595e72",
+    "total_bytes": 1241255506
+  },
+  "schema": "trnm-transformers-525-cpu-x64-security-research-evidence-v1",
+  "scope": "explicit non-authorizing research; old runtime remains unchanged",
+  "source_parent": "7854f0dbd84a5686aee80c04cf535d1bccc64949",
+  "test_observations": {
+    "new_runtime": {
+      "architecture": 4,
+      "binding_pending": 10,
+      "initial_pending": 14
+    },
+    "old_runtime": {
+      "architecture": 4,
+      "binding_pending": 10,
+      "initial_pending": 14
+    },
+    "original_aggregate": {
+      "errors": 2,
+      "errors_detail": [
+        "legacy host fixture missing worker runtime_snapshot",
+        "legacy direct neural.worker invocation bypasses main bootstrap of global python_runtime"
+      ],
+      "failures": 0,
+      "passed": 321,
+      "skipped": 130,
+      "tests": 453
+    }
+  },
+  "train": {
+    "raw_receipt_sha256": "d064ec9a5ed31cf55a254ebc9f128dcf64bd729f0ac154ed155315d49112e0b0",
+    "raw_supervisor_sha256": "c4869b784c47805050699679242d1fd05024442471e92da61fb51e8bdc42c302",
+    "receipt": {
+      "actual_loaded_parent": "b714bb4edffc31b4207b6b995985e451a133079e03726e481478343c414cd4cf",
+      "artifact": "d7b4d1ee929c73362069d4e868796362839f315d0f0bdfda8ecf84191bf976e4",
+      "artifact_files": {
+        "artifact.safetensors": {
+          "bytes": 933544,
+          "sha256": "02ab309eea053c3b59c8ba43651ab92500f61f8e178b36a1f0b392ffa6bcf7b1"
+        },
+        "target-contract.json": {
+          "bytes": 56809,
+          "sha256": "4c495a2b0c1751b0b4783e91b00949a1d567863fbc9b28b71b22df3812e57699"
+        },
+        "wrapped-adapter.json": {
+          "bytes": 20962,
+          "sha256": "d9f01e3c51c8c0f676388e5699af4f396a8c67c9ca52b32e418af6ecf739c4ed"
+        }
+      },
+      "authority": {
+        "hepta_final_use": false,
+        "independent_accepted": false,
+        "installation_authorized": false,
+        "prospective_accepted": false,
+        "public_reward_eligible": false,
+        "selection_authorized": false
+      },
+      "backbone": "c320c094769446c21d7e4a33795d7f9310b5e4c8ca5a6fecca40207b1f735b7c",
+      "contract": "96d28db66945651f926ac7d0203a9d0bddc9bd8aa5796685f8e95b192568d2a3",
+      "cost_events": [
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 185765565,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 327307264,
+          "outcome": "success",
+          "stage": "material-verification",
+          "wall_ns": 185780081
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 2305610378,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 328667136,
+          "outcome": "success",
+          "stage": "runtime-import",
+          "wall_ns": 1996043380
+        },
+        {
+          "bytes_read": 20480,
+          "bytes_written": 4096,
+          "cpu_ns": 3320711928,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1514979328,
+          "outcome": "success",
+          "stage": "model-load",
+          "wall_ns": 2667854081
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 333172415,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1514979328,
+          "outcome": "success",
+          "stage": "complete-backbone-tokenizer-verification",
+          "wall_ns": 333217425
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 185292210,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1514979328,
+          "outcome": "success",
+          "stage": "adapter-insertion",
+          "wall_ns": 185337429
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 22758867857,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 3082633216,
+          "outcome": "success",
+          "stage": "training",
+          "wall_ns": 17924104143
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 933888,
+          "cpu_ns": 1947072,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 3168276480,
+          "outcome": "success",
+          "stage": "artifact-save",
+          "wall_ns": 1951617
+        }
+      ],
+      "input_sha256": "507bc2c55c3536d70d156c5c6355f6c1dc7306d4eea4a46c15a84804daf3d0b7",
+      "install": {
+        "bootstrap_pip_version": "26.3.1",
+        "locked_packages": 50
+      },
+      "install_report_sha256": "2d19216941a4887954e3c46f9a9704bb515f77d5c44fee36ac10d8de0370dbae",
+      "mode": "train",
+      "observed_runtime_origin": "source-bound",
+      "operation_id": "security-v525-fresh-A1-research-v1",
+      "outcome": "success",
+      "parameter_change": true,
+      "parent_material_sha256": "59cc1cc9735889cbc25a6f7bdb156ed54d05e2cc0ce6ed99bf964055cba0787a",
+      "profile": "ae5229c8347aa55afc9fe2d5e0137de42a648f80940e95df36fc73a7e667da72",
+      "runtime_snapshot_sha256": "482f93a866520e9e2830a5fe96e0d0315d88dfe0d4f98215876c4b79ed595e72",
+      "schema": "trnm-transformers-525-cpu-x64-public-research-v1",
+      "source_pins": {
+        "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+        "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+        "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+        "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+        "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+        "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+        "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+        "scripts/ci/model-runtime-cpu-security-525-x64.lock.txt": "451537aaf213054ee302b704b89d1439f040abdba09b462db9b8de167dcd76e9",
+        "scripts/llm_answer_eos_research_v3.py": "e46d01776cfbdb77f8b5bd51422dc45dfa3360483b9050ae1fb3ae9482d680d0",
+        "scripts/llm_answer_eos_task_research_v4.py": "029a95bcf86864bed51765f22745a463c13c37115d58039e6befbc2489f953a9",
+        "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+        "scripts/llm_binary_answer_observed_v2.py": "6e588493c7c956b5fb55f6b5875dab3fb951b964783c1dc8366caa9178e827fc",
+        "scripts/llm_binary_diverse60_observed_v3.py": "3527247303c4929e568523354c1536b2b7f64f9510873bfef7998b9999663b65",
+        "scripts/llm_cell_host_handoff.py": "c025aa16593f67e6949cbfaf61d4bfb999e8e9460bf011445a37ea1e82ca942e",
+        "scripts/llm_cell_installed_executable.py": "e65dbd0c7998b25ceaf362581c42714d483ba8b29a6a9e15b5da968ae4f66231",
+        "scripts/llm_cell_release.py": "3846fc7e03e1edee09b53d3ab0a09bfcff45a9190d793b09a73ad43e2d911bfb",
+        "scripts/llm_cell_sealed_worker_v1.py": "e93bfc47f8055786f2088fc65f61c1f0d2482a0b8b4e5b8b9e30e8707fbb8c1b",
+        "scripts/llm_exit_repro.py": "9432bac3a65b011c1836d748e8eef2bcb23ecc47f36800029381014d0de116a1",
+        "scripts/llm_inherited_runtime.py": "069ad93e4adde21761a3e5343a181128b36fe7697e881d2d41c5a6fbc06f155b",
+        "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+        "scripts/llm_loaded_decoder_research_v3.py": "c2d08e5a94dbe2ab75e0ce98d05014e0be90d043335f10eab3c244dae4a3c1a0",
+        "scripts/llm_loaded_decoder_research_v4.py": "fffc4a22353c3e59d6706f110db666936be497e7db41d779c8a8d48c3084603c",
+        "scripts/llm_neural_read_worker.py": "bd332677a78cf63d217f06b7f8acf38d69e7ba753dbcc3585006cbbb376f8f72",
+        "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+        "scripts/llm_python_runtime_contract.py": "efbc7cebb7c3c026a72754c95216866e52ec4542db1feebd5a50a6b66c4ef02d",
+        "scripts/llm_runtime_assessment.py": "10045ea089335c96d351dcdc710f47f3f7b31fbe49c0ca91675b92ae3526149c",
+        "scripts/llm_runtime_candidate_observation_v1.py": "89c5036a885bda61ff1c11f2e721225325849c0faa4cba9c95ae9ea2f599d07b",
+        "scripts/llm_runtime_evidence_frames.py": "8f291b3e413275d32f175c0a2a7d98210d279b83f5f3a65e24bcca9c57cb9449",
+        "scripts/llm_runtime_evidence_pipe.py": "f91c14223f7128dc307e82c580ff0d09b57ef7521badb5796f37ec4827a3bed5",
+        "scripts/llm_runtime_exit_observation.py": "c1aa0ab8889e2cbe2efd8cc80ae4f9bbb52b464aebc756a51cc5bd872c3dd086",
+        "scripts/llm_runtime_exit_subset_observation.py": "c24af5385011acdf898a9b899f73f64c660c30dae0fadcda6e6957f80f501aff",
+        "scripts/llm_runtime_exit_worker_observation.py": "1ef1155708871370a3ec9e11d67ff0a1bee2c7ee205af9c47e61ad5747bf8c7b",
+        "scripts/llm_runtime_host_aggregate.py": "ad2bee0012128b7afebcf45cbb1788918782a7f1f5f1ff8212b301a54f5e9ada",
+        "scripts/llm_runtime_host_controller.py": "c98f89da49f8e0316e9e0bad600a6dfc4b263c157a86c184e9b8ac2d2e0b2ffa",
+        "scripts/llm_runtime_host_scope.py": "0f7c55a53e9e5f7956849afc09ba9bf1cf1abeb28506ecadcf62a5b7c618e60d",
+        "scripts/llm_runtime_host_scope_io.py": "b7d34c569f674ac67158ce25c96fa9a4a3145abd35cbff5496b4b3721eeb356f",
+        "scripts/llm_runtime_kernel_aggregate.py": "6fb401bd45a76702c94ae0e3c1efa85e19bbf3ff97b4ff784b6ddeb64c4a6c30",
+        "scripts/llm_runtime_kernel_owned.py": "5c046187dc1c28c25fbf475e1961bc7e09dcf0ab196b454a830fd95ed2bf8387",
+        "scripts/llm_runtime_observed_execution_v1.py": "c8df782befe0cfda7197d9c8c999188e616a73c103c9b24603d706bbd07f0856",
+        "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+        "scripts/llm_runtime_parent_step_task_v2.py": "cd0d1a2c65fd3d95c78ea9db2522e7a30dbf2b30d8c1e241faa93a932bd41f76",
+        "scripts/llm_runtime_parent_step_v2.py": "78bfeb03de547088fa74de0d85c6138f759653534a34715d1bd8f98410edcef9",
+        "scripts/llm_runtime_pilot.py": "13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7",
+        "scripts/llm_runtime_release.py": "0fed4045d6a5d9f27a411a416653e337b42ebaa5e6078511f3632a1a06285d07",
+        "scripts/llm_runtime_rss_diagnostics.py": "d15f4ddc914475ecc8ab473a16f8916b7dd805d8b39d741e49a9d2f63d8fe320",
+        "scripts/llm_runtime_security_candidate_v1.py": "d4db9dc1b97e4a1ba6e31d639d01d204c9f6ad9d84faa893a89cad5a4850d4ee",
+        "scripts/llm_runtime_trial_ledger.py": "56d04adad59a365ba832e4297e25b39d667dbd54b6bb9e356e62e077c6507d83",
+        "scripts/llm_runtime_v5_contract_candidate.py": "309a474af40723a471ac413f1386561876bac596d060bb167ca6e701b81ea753",
+        "scripts/llm_tokenizer_checked_snapshot_v1.py": "2e1d1ab2fa382e056fa71a7f01f585de331b179e50f5523f425244a05ecb5759",
+        "scripts/llm_tokenizer_contract_v2.py": "810abcd1f8a94bf41e59f1946a7a2c996c6f94d4d9cf4ebfc4040d150e8b964d",
+        "scripts/llm_tokenizer_contract_v3.py": "0cb653be76d4a582c7b3809220b162623ed64a96f51c19d92d37a0907215e155"
+      },
+      "tokenizer": "a1883207efeacecee399f4dc699d2b547eb2d6ddb7500522933ed76c1521fb93",
+      "training": {
+        "flop_scope": "profiler-supported-operators-only-not-total-work",
+        "loss": [
+          "3.96016216278",
+          "3.62071847916",
+          "1.08996760845",
+          "1.42350840569",
+          "0.81425756216",
+          "0.438867360353",
+          "0.241445720196",
+          "0.115949243307",
+          "0.276785641909",
+          "0.0352072156966"
+        ],
+        "steps": 10,
+        "supervised_tokens": 40,
+        "supported_profile_flops": 288582555217,
+        "tokens": 525
+      }
+    },
+    "supervisor": {
+      "budget": {
+        "rss_bytes": 17179869184,
+        "wall_seconds": 1800
+      },
+      "child_cpu_ns": 37613975000,
+      "child_spawned": true,
+      "cleanup_method": "wait4",
+      "cpu_scope": "Exact owned-child Linux wait4 user-plus-system CPU; includes inherited waited-descendant accounting",
+      "exit_code": 0,
+      "memory_scope": "sampled_peak_rss_bytes is direct-child 50ms RSS; waited_child_peak_rss_bytes is exact owned-child Linux wait4 ru_maxrss in KiB times 1024, a maximum single-process high-water with inherited waited-descendant accounting; neither is simultaneous process-tree RSS",
+      "observed_wall_ns": 31818732364,
+      "observer_cpu_ns": 201642025,
+      "outcome": "success",
+      "owned_child_echild_observed": false,
+      "owned_child_exit_observed": true,
+      "owned_child_reap_resolved": true,
+      "rss_observation_gaps": [
+        {
+          "after": {
+            "error": "pidfd-coordinate-unavailable",
+            "owned_pid": 2253808,
+            "parent_nspid": [
+              2253806
+            ],
+            "pidfd_nspid": [
+              -1
+            ],
+            "pidfd_ready": true,
+            "pidfd_visible_pid": -1
+          },
+          "at_wall_ns": 31783105889,
+          "before": {
+            "child": {
+              "NSpid": "2253808",
+              "PPid": "2253806",
+              "Pid": "2253808",
+              "State": "Z (zombie)",
+              "Threads": "2",
+              "VmRSS": null,
+              "VmSize": null
+            },
+            "exit_cleanup_proof": {
+              "kernel_release": "7.0.0-44-generic",
+              "observed_at_monotonic_ns": 1631109602949028,
+              "owned_pid": 2253808,
+              "pidfd_nspid": [
+                2253808
+              ],
+              "pidfd_visible_pid": 2253808,
+              "rss_sample_produced": false,
+              "schema": "linux-owned-thread-group-exit-cleanup-v1",
+              "threads": [
+                {
+                  "flags": 4227084,
+                  "start_time_ticks": 163107781,
+                  "state": "Z",
+                  "tid": 2253808
+                },
+                {
+                  "flags": 4195404,
+                  "start_time_ticks": 163108401,
+                  "state": "R",
+                  "tid": 2253865
+                }
+              ]
+            },
+            "owned_pid": 2253808,
+            "owned_threads": [
+              {
+                "NSpid": "2253808",
+                "NStgid": "2253808",
+                "PPid": "2253806",
+                "Pid": "2253808",
+                "State": "Z (zombie)",
+                "Tgid": "2253808",
+                "VmRSS": null,
+                "VmSize": null
+              },
+              {
+                "NSpid": "2253865",
+                "NStgid": "2253808",
+                "PPid": "2253806",
+                "Pid": "2253865",
+                "State": "R (running)",
+                "Tgid": "2253808",
+                "VmRSS": null,
+                "VmSize": null
+              }
+            ],
+            "parent_nspid": [
+              2253806
+            ],
+            "pidfd_identity_changed_during_read": false,
+            "pidfd_nspid": [
+              2253808
+            ],
+            "pidfd_ready": false,
+            "pidfd_visible_pid": 2253808
+          },
+          "reconciliation": {
+            "absolute_wall_deadline_ns": 1632877819097857,
+            "elapsed_ns": 34651138,
+            "exit_cleanup_proof": {
+              "kernel_release": "7.0.0-44-generic",
+              "observed_at_monotonic_ns": 1631109603184504,
+              "owned_pid": 2253808,
+              "pidfd_nspid": [
+                2253808
+              ],
+              "pidfd_visible_pid": 2253808,
+              "rss_sample_produced": false,
+              "schema": "linux-owned-thread-group-exit-cleanup-v1",
+              "threads": [
+                {
+                  "flags": 4227084,
+                  "start_time_ticks": 163107781,
+                  "state": "Z",
+                  "tid": 2253808
+                },
+                {
+                  "flags": 4195404,
+                  "start_time_ticks": 163108401,
+                  "state": "R",
+                  "tid": 2253865
+                }
+              ]
+            },
+            "initial_reap": "live",
+            "mode": "kernel-exit-cleanup",
+            "pidfd_ready_after_wait": true,
+            "terminal_reap": "terminal",
+            "wait_deadline_ns": 1632877819097857,
+            "wait_polls": 1
+          }
+        }
+      ],
+      "sample_interval_ms": 50,
+      "sampled_peak_rss_bytes": 3173302272,
+      "stop_reason": null,
+      "terminal_reconciliation_profile": "linux-held-pidfd-irreversible-exit-v1",
+      "waited_child_observation_error": null,
+      "waited_child_peak_rss_bytes": 3168276480,
+      "waited_child_reaped": true
+    }
+  },
+  "wheel_lock_sha256": "451537aaf213054ee302b704b89d1439f040abdba09b462db9b8de167dcd76e9"
+}

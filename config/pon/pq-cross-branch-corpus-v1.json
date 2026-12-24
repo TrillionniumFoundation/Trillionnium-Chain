@@ -2489,7 +2489,7 @@
     ".github/workflows/worker-current-graph-v11.yml": "6a8a0bb8afafdbb2c259b9bdc55ce268687a84b7",
     ".github/workflows/worker-persisted-v9-qualification.yml": "ac2437befedc72a886e27971afb4e2934a8539bc",
     "config/consensus-mainline.json": "b193c404177350c5e1443104f02bb0ac114f6aeb",
-    "config/hia-migration-additions-v2.json": "8bea862e2bd3fbf371dec3e17cfa0c12a5d49818",
+    "config/hia-migration-additions-v2.json": "707118626be08cc6af7466feeb32fe4dbf2212f0",
     "config/pon/applicability-v1.json": "3a4eab9a7693c9e0553d7d43463772005ee061f3",
     "config/pon/binary-diverse60-training-v3.json": "4bad08228c9e85570a67a30f5a546b9cf418bd01",
     "config/pon/cpq1-content-commitments-v1.json": "d4a13b2a15338b3e7ab47bfa2565479c1a3bb969",
@@ -9997,5 +9997,79 @@
     "parity": "5c39176168476de17606d991446b4305493ae918",
     "roster": "02fac1a0f814600501036f0450d7876fd28cc59b",
     "witness": "f7b044f654b8865b41433dedeb2788f771aea572"
+  },
+  "worker_process_io_canonical_source_identity_transition_v1": {
+    "candidate_qualification_pending": true,
+    "common_source_commit": "4fa93f305488edd3adb7192d3d4683c93f53e6af",
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      "config/hia-migration-additions-v2.json": {
+        "current": {
+          "bytes": 288867,
+          "git_blob": "707118626be08cc6af7466feeb32fe4dbf2212f0",
+          "sha256": "def35a96af99e2e5cef13c826a1fe98d14aa96320bec7893611355abaf86b7d2"
+        },
+        "previous": {
+          "bytes": 281537,
+          "git_blob": "8bea862e2bd3fbf371dec3e17cfa0c12a5d49818",
+          "sha256": "74d3ae7e51870865606bfa79d09505b5d3db5fa6aa7e910c39551b8ee764c240"
+        }
+      }
+    },
+    "previous_canonical_corpus": {
+      "bytes": 878699,
+      "git_blob": "8d6c4d0c0306c666c9cffe46132d84d94ca6eea2",
+      "sha256": "341c4e8c4ff358149585b84dd0ea2a2f005b8f114452aa5fdc20ed25347c20b5"
+    },
+    "previous_canonical_source_commit": "d0d9d686315dc8e34ecb1440b63794c990d36ac1",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "published_component_corpus": {
+      "bytes": 778799,
+      "git_blob": "b157d0bc7ce8629eb46f5cec32f9bfd3425833a7",
+      "sha256": "f5999c72127cf2aecd46a707eb8b22e4665e312fe8f034719444a40f5700cdbe"
+    },
+    "published_component_source_commit": "3abe0e31bfd8ec4e59f4533bcf03c056447bea00",
+    "required_path_count": 3723,
+    "retained_published_component_transition": {
+      "components": [
+        "borrowed_pipe",
+        "waitid",
+        "pidfd_acquisition",
+        "process_group_signal"
+      ],
+      "cryptographic_acceptance": false,
+      "current_pinned_blob_changes": {
+        "config/hia-migration-additions-v2.json": {
+          "current": {
+            "bytes": 253927,
+            "git_blob": "7551c6ab954926718e569054cd966a8e9b6ddf9b",
+            "sha256": "ff9de9c7e26baf6aa6e65384cdc6ce5c93712bbb2ce2981627dcb0c6960b64a2"
+          },
+          "previous": {
+            "bytes": 246597,
+            "git_blob": "94b9f25811c51a14c1dd7589f6b6887c2ff97631",
+            "sha256": "f12a397bc4fbb65ef9bc0e150e2acffed4e6e8c033356fd2ed6174786591711d"
+          }
+        }
+      },
+      "previous_corpus": {
+        "bytes": 777391,
+        "git_blob": "ac03df31927b9ed402eafb26a81abae7a72b02b7",
+        "sha256": "94997da4a67d8dc1397144fa68ae0f39e8007903c10bbfc425cad512661b6b85"
+      },
+      "previous_source_commit": "4fa93f305488edd3adb7192d3d4683c93f53e6af",
+      "prior_source_records_are_current_acceptance": false,
+      "production_activation": false,
+      "required_path_count": 3660,
+      "schema": "trnm.worker-process-io4fa.current-source-transition.v1",
+      "scope": "Source-identity metadata for the four ordinary Worker process-I/O components only",
+      "unchanged_pinned_blob_count": 3755,
+      "whole_chain_native_qualification": false
+    },
+    "schema": "trnm.worker-process-io.canonical-source-transition.v1",
+    "scope": "Source identity integration of four published ordinary Worker process-I/O components into the fixed canonical source",
+    "unchanged_pinned_blob_count": 3818,
+    "whole_chain_native_qualification": false
   }
 }

@@ -1,0 +1,144 @@
+{
+  "actual_controls": {
+    "alternate_complete_pgh2_at_activation": 2,
+    "alternate_complete_pnh1_at_activation": 2,
+    "input_output_canary_scratch": true,
+    "original_checked_work_receipt_bytes": true,
+    "original_distinct_activation_fork_anchor_keys": true,
+    "original_final_cancellation_unchanged_prefix": true,
+    "original_point_anchor_work_commit_equality": true,
+    "raw_frame_output_shape_receipt_binding_prior_anchor_guards": true,
+    "real_pgh2_node_make_admit": 39,
+    "real_pnh1_node_make_admit": 39
+  },
+  "actual_final_transcript_utf8": {
+    "stderr": {
+      "bytes": 4392,
+      "sha256": "70d13076395ed04d70241066254ac5c73b0123a35e72af9dac4353152e7bbfe0"
+    },
+    "stdout": {
+      "bytes": 430,
+      "sha256": "fada5df9350ae6c6dffa5c77610acb56fb65339923a52c722c111e6d4049fa5f"
+    }
+  },
+  "actual_locked_workspace": {
+    "bytes": 42602,
+    "sha256": "478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119"
+  },
+  "actual_native_backends": {
+    "direct": {
+      "actual_build_receipt": {
+        "bytes": 5943,
+        "sha256": "8ef918148bcd5f3af3d9aa11bbc6e3d060ec6b7f670025e295a2dd9a4f8565f7"
+      },
+      "actual_calls": 109,
+      "actual_complete_alternate_activation_fork_receipts": 4,
+      "actual_original_complete_packet_receipts": 82,
+      "actual_original_node_make_admit_receipts": 78,
+      "actual_producer_claims": {
+        "assembler_used": false,
+        "backend_refinement_proved": false,
+        "c_codegen_used": false,
+        "direct_machine_code": true,
+        "external_linker_used": true,
+        "fallback_used": false,
+        "foreign_buffer_entrypoints_exposed": true,
+        "llvm_codegen_used": false,
+        "llvm_ir_used": false,
+        "native_execution_qualified": false,
+        "rust_codegen_used": false,
+        "rust_reference_required": false,
+        "self_hosted": false,
+        "source_ast_required": false,
+        "standalone_core_reverified": true,
+        "whole_language_soundness_proved": false
+      },
+      "artifact": {
+        "bytes": 26248,
+        "sha256": "1b4bfa011b6edd62181eceffdf7257ea49d960c37966e900908c8cfd73591ace"
+      },
+      "compiler_sha256": null,
+      "raw_abi_controls": 27,
+      "repeat_actual_artifact_sha256_matches_test": true
+    },
+    "selfhost": {
+      "actual_build_receipt": {
+        "bytes": 1765,
+        "sha256": "57d3a885a8dee2216a4162b111908290859e8b9bbd6f63bd98001e2da316521c"
+      },
+      "actual_calls": 109,
+      "actual_complete_alternate_activation_fork_receipts": 4,
+      "actual_original_complete_packet_receipts": 82,
+      "actual_original_node_make_admit_receipts": 78,
+      "actual_producer_claims": {
+        "direct_machine_code": true,
+        "external_linker_used": true,
+        "fallback_used": false,
+        "python_emitter_used": false,
+        "self_hosted": true,
+        "whole_native_delivery_qualified": false
+      },
+      "artifact": {
+        "bytes": 25448,
+        "sha256": "a229f0b35adca7755c50a317599a2ba96c5b8c1f0a76ab056e3702cf34afc97b"
+      },
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "raw_abi_controls": 27,
+      "repeat_actual_artifact_sha256_matches_test": true
+    }
+  },
+  "actual_node_manifest": {
+    "bytes": 4332,
+    "sha256": "f6a484f142a4fd39280dcdffbe549c600940ddcecabd120ec61b07bcec552c0e"
+  },
+  "actual_original_transitions": {
+    "before": 12,
+    "create": 8,
+    "fixed": 26,
+    "retain": 36
+  },
+  "actual_project_preflight": "PASS",
+  "actual_subject": "exact frozen wave10 current source snapshot including selected composition and final current graph; HEAD is prior published a148 parent, not a claim that source is a148 tree alone",
+  "base_commit": "a148b0c21cc5433bcb06a5e684516be0747b0261",
+  "consensus_authority": false,
+  "node_integration_complete": false,
+  "original_consensus_work_source": {
+    "bytes": 20510,
+    "sha256": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d"
+  },
+  "original_rust_source": {
+    "bytes": 59873,
+    "path": "trillionnium/crates/trnm-pon-node/src/research_work_schedule.rs",
+    "sha256": "ab94bc6eb871b2a58bfb31dbe55f9e3b59b7cf754942e34e0c195333f57a0a3e"
+  },
+  "production_activation": false,
+  "retained_observations": [
+    "prior isolated 231b composed caller exact full source hash equals current wave10 caller; final actual original Rust compiled in separate current wave10 source snapshot and independent target, not old warm graph",
+    "native smoke both actual backends passed every fixed/before/create/retain case before actual original receipt differential; repeated shared artifacts exact tested bytes"
+  ],
+  "retirement_accepted": false,
+  "rustc": "1.95.0",
+  "schema": "trnm.consensus-work-schedule-anchor-append-standalone-qualification.v1",
+  "scope_limit": "Standalone accepted complete work-schedule receipt/anchor/point projection. Original checked history/proof/State boundary, checked work, final cancellation and commit remain authoritative. No ordinary Node feature or selected caller change in this standalone foundation.",
+  "source_identities": {
+    "hia/src/consensus/WORK_SCHEDULE_ANCHOR_APPEND.md": {
+      "bytes": 3414,
+      "sha256": "6d6f5fdc0778a39287e592628241692e8f42abe4e4643894782c6063c290aee6"
+    },
+    "hia/src/consensus/work_schedule_anchor_append.hepta": {
+      "bytes": 15933,
+      "sha256": "cf217725109dc0a316ff89786a19cf5f4ae598a69116fe7b089a8df7f0079d39"
+    },
+    "hia/tests/rust_consensus_work_schedule_anchor_append_reference.rs": {
+      "bytes": 8840,
+      "sha256": "4a5a17147024880816c581dbe0cffad4aa277401181a40507e12c8616c0794c6"
+    },
+    "hia/tests/test_consensus_work_schedule_anchor_append.py": {
+      "bytes": 6381,
+      "sha256": "ab244a4fac119a01b8aa8eda648f9b3e538dba857dfe7d3da9fb552060f8d257"
+    }
+  },
+  "status": "PASS_BOTH_NATIVE_BACKENDS_ACTUAL_ORIGINAL_COMPLETE_CHECKED_RECEIPTS",
+  "test_wall_seconds": 142.372,
+  "toolchain_commit": "f33d8da316de8fdf27b504371f1a5310997ff548"
+}

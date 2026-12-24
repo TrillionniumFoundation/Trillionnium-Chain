@@ -1,0 +1,144 @@
+{
+  "baseline": {
+    "ordinary_traced_default_suites": {
+      "passes_each": 15,
+      "runs": 2
+    },
+    "ordinary_traced_selected_suites": {
+      "passes_each": 21,
+      "runs": 3
+    },
+    "selected_executable": {
+      "bytes": 16753976,
+      "sha256": "4164417df73e885fb2a5fa3b771c5a314e62e1c369751d565ee190c86514795a"
+    },
+    "unperturbed_default_full_suites": {
+      "passes_each": 15,
+      "runs": 12
+    },
+    "unperturbed_selected_full_suites": [
+      {
+        "failures": 1,
+        "passes": 20,
+        "refusal": "PGH2 WRITER_BUSY"
+      },
+      {
+        "failures": 1,
+        "passes": 20,
+        "refusal": "PNH1 WRITER_BUSY"
+      }
+    ]
+  },
+  "causal_interpretation": "CLOEXEC closes the child copy at exec, not clone; same open-description owner lock remains held by the spawned child in the pre-exec interval after the original owner FD has been closed, so the original single nonblocking cold reopen genuinely fails.",
+  "controlled_preexec": {
+    "child_fd_flags_octal": "02500002",
+    "clone_files_shared": false,
+    "clone_flags": [
+      "CLONE_VM",
+      "CLONE_VFORK",
+      "CLONE_CLEAR_SIGHAND"
+    ],
+    "command_scope": "same actual selected binary with strace execve entry delay 5ms; scheduling perturbation only",
+    "events": [
+      {
+        "child_fd_sample_after_eagain_us": 641,
+        "clone_returns_us": 5124,
+        "close_return_us": 0,
+        "exec_entry_us": -127,
+        "fixture": "PGH2",
+        "flock_eagain_us": 1075,
+        "new_open_return_us": 982,
+        "observed_same_inode": 7747286,
+        "old_fd": 25,
+        "reopened_fd": 25
+      },
+      {
+        "child_fd_sample_after_eagain_us": 715,
+        "clone_returns_us": 5683,
+        "close_return_us": 0,
+        "exec_entry_us": 574,
+        "fixture": "PNH1",
+        "flock_eagain_us": 1679,
+        "new_open_return_us": 1576,
+        "observed_same_inode": 7747279,
+        "old_fd": 6,
+        "reopened_fd": 4
+      }
+    ],
+    "failed_acquisition_flags": [
+      "LOCK_EX",
+      "LOCK_NB"
+    ],
+    "failures": 2,
+    "fd_samples": 10225,
+    "old_owner_open_flags": [
+      "O_NOFOLLOW",
+      "O_CLOEXEC"
+    ],
+    "passes": 19,
+    "raw_fd_observations": {
+      "bytes": 3328529,
+      "sha256": "5a2714264f98cdae6dfd7c9aa431aa05778e0e05d8cc419f52ab7bf4cfb767b0"
+    },
+    "raw_stdout": {
+      "bytes": 3470,
+      "sha256": "63363e56f1d663cfcc9294826a50e3bf7695d8d09a4b813ce5f4e2448dfc8bca"
+    },
+    "raw_trace": {
+      "bytes": 14738340,
+      "sha256": "f1e476e1dfdcde49cb898f98755de8b0fdf2aa4ce8626bfa166fb31758277fe2"
+    }
+  },
+  "fix_candidate": {
+    "child_wait_held": false,
+    "database_io_held": false,
+    "explicit_unlock": false,
+    "flock_retry": false,
+    "poison_bypass": false,
+    "qualification_complete": false,
+    "raw_candidate_patch": {
+      "bytes": 10318,
+      "sha256": "08dd14fddb8f9f947bc74d7e8fa22a966f11df7047d19cef5dd06253bfcc3352"
+    },
+    "root_scope": "only selected in-process native schedule/classical-auth spawn handshake and four canonical owner-lock single flock sites",
+    "timeout_extension": false,
+    "unchanged_default_when_unselected": true
+  },
+  "postfix_candidate_preflight": "PASS",
+  "postfix_controlled_preexec": {
+    "actual_interval_audit": {
+      "excluded_direct_nonclassified_clone3_returns": 14,
+      "matched_native_clone_start_return_intervals": 3280,
+      "native_exec": 3280,
+      "overlap_with_measured_native_clone_interval": 0,
+      "owner_lock_nonblocking_entries": 16
+    },
+    "binary": {
+      "bytes": 16750704,
+      "sha256": "46080ea59110eca480b0f4d4db2bb05b083ae1d4a2a16b4ed48d2da4b68135d1"
+    },
+    "exit": 0,
+    "flock_eagain_all_direct_or_resume": 0,
+    "native_exec_entries": 3280,
+    "owner_lock_flock_eagain_direct": 0,
+    "result": "test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.04s",
+    "scope": "same full original selected test executable, deliberate exec-enter 5ms schedule perturbation; not ordinary qualification",
+    "stdout": {
+      "bytes": 1807,
+      "sha256": "58f2774de29c08d5dd732c42d8ac8823c72cd17105ac7adff89c865bcfbd1876"
+    },
+    "trace": {
+      "bytes": 3549490,
+      "sha256": "432a0add0b0fc0b2476254b459974b43562776542c71101b3c0c3e55b522b9b8"
+    }
+  },
+  "postfix_unperturbed_selected_first_locked": {
+    "actual_selected_anchor": true,
+    "failures": 0,
+    "original_pnh1_and_pgh2_cold_reopen": true,
+    "passes": 21
+  },
+  "production_authority": false,
+  "schema": "trnm-node-owner-lock-selected-native-preexec-diagnosis-v1",
+  "scope": "Linux x86-64 selected research schedule test executable; pre-fix observed behavior, not production qualification"
+}

@@ -1,0 +1,1574 @@
+{
+  "actual_test_observations": {
+    "actual_import_mutation_controls": [
+      "invalid direct caller rejected",
+      "filesystem generated import rejected",
+      "data drift rejected",
+      "module replacement rejected",
+      "caller export drift rejected",
+      "loader method substitution rejected",
+      "restored exact module and full immutable runtime"
+    ],
+    "candidate_controls": {
+      "generated_profile": 4,
+      "ordinary_virtual_namespace": 4,
+      "original_aggregate": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 323,
+        "skipped": 130,
+        "total": 453
+      },
+      "v5_architecture": 4
+    },
+    "old_wheel_profile_controls": {
+      "passed": 3,
+      "skipped": 1
+    }
+  },
+  "attempt1_old_generated_directory_contract": {
+    "artifact_files": {},
+    "raw_process_log": {
+      "bytes": 16995,
+      "sha256": "a9619d168b8272eb1d8e0c9633219ac0f84e03b2357428b761911d3545e842c2"
+    },
+    "raw_receipt": {
+      "bytes": 10028,
+      "sha256": "829e4f6fdfc3a332aa5f936aadc5820fcc497af3a1c09827f2189da504968b9f"
+    },
+    "raw_supervisor": {
+      "bytes": 996,
+      "sha256": "f1f81ec40ff57acd35fd69474e49daa0a8956e6a200fccd9d3dcb65ab077c9c4"
+    },
+    "receipt": {
+      "authority": {
+        "hepta_final_use": false,
+        "independent_accepted": false,
+        "installation_authorized": false,
+        "prospective_accepted": false,
+        "public_reward_eligible": false,
+        "selection_authorized": false
+      },
+      "cost_events": [
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 200697548,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 328527872,
+          "outcome": "success",
+          "stage": "material-verification",
+          "wall_ns": 200711492
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 3335971944,
+          "error_type": "ValueError",
+          "gpu_ns": 0,
+          "memory_peak_bytes": 362643456,
+          "outcome": "failed",
+          "stage": "runtime-import",
+          "wall_ns": 3069543470
+        }
+      ],
+      "error_type": "ValueError",
+      "input_sha256": "507bc2c55c3536d70d156c5c6355f6c1dc7306d4eea4a46c15a84804daf3d0b7",
+      "install": {
+        "bootstrap_pip_version": "26.3.1",
+        "locked_packages": 50
+      },
+      "install_report_sha256": "586a0f380265ec7e1a7aedb804c7c6e5dc2375503ef36035fb4221ea0a3cd373",
+      "mode": "train",
+      "operation_id": "security-v525-torch213-A1-research-v1",
+      "outcome": "failed",
+      "profile": "e6426c143c66c5009f524d1d4bdd0f97b5d803f58e01659be4a844e43ae72b08",
+      "runtime_snapshot_sha256": "55afb0887f50519fdfbf08a6702c635b7f0b5fe1d7666750ed7f0f4bdc503229",
+      "schema": "trnm-transformers-525-torch213-cpu-x64-public-research-v1",
+      "source_pins": {
+        "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+        "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+        "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+        "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+        "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+        "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+        "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+        "scripts/ci/model-runtime-cpu-security-525-torch213-x64.lock.txt": "55baf0e87d80078bdb43fec212afc07f5a571e5a6625caa34a79fc549de83c52",
+        "scripts/llm_answer_eos_research_v3.py": "e46d01776cfbdb77f8b5bd51422dc45dfa3360483b9050ae1fb3ae9482d680d0",
+        "scripts/llm_answer_eos_task_research_v4.py": "029a95bcf86864bed51765f22745a463c13c37115d58039e6befbc2489f953a9",
+        "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+        "scripts/llm_binary_answer_observed_v2.py": "6e588493c7c956b5fb55f6b5875dab3fb951b964783c1dc8366caa9178e827fc",
+        "scripts/llm_binary_diverse60_observed_v3.py": "3527247303c4929e568523354c1536b2b7f64f9510873bfef7998b9999663b65",
+        "scripts/llm_cell_host_handoff.py": "c025aa16593f67e6949cbfaf61d4bfb999e8e9460bf011445a37ea1e82ca942e",
+        "scripts/llm_cell_installed_executable.py": "e65dbd0c7998b25ceaf362581c42714d483ba8b29a6a9e15b5da968ae4f66231",
+        "scripts/llm_cell_release.py": "3846fc7e03e1edee09b53d3ab0a09bfcff45a9190d793b09a73ad43e2d911bfb",
+        "scripts/llm_cell_sealed_worker_v1.py": "e93bfc47f8055786f2088fc65f61c1f0d2482a0b8b4e5b8b9e30e8707fbb8c1b",
+        "scripts/llm_exit_repro.py": "9432bac3a65b011c1836d748e8eef2bcb23ecc47f36800029381014d0de116a1",
+        "scripts/llm_inherited_runtime.py": "069ad93e4adde21761a3e5343a181128b36fe7697e881d2d41c5a6fbc06f155b",
+        "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+        "scripts/llm_loaded_decoder_research_v3.py": "c2d08e5a94dbe2ab75e0ce98d05014e0be90d043335f10eab3c244dae4a3c1a0",
+        "scripts/llm_loaded_decoder_research_v4.py": "fffc4a22353c3e59d6706f110db666936be497e7db41d779c8a8d48c3084603c",
+        "scripts/llm_neural_read_worker.py": "bd332677a78cf63d217f06b7f8acf38d69e7ba753dbcc3585006cbbb376f8f72",
+        "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+        "scripts/llm_python_runtime_contract.py": "efbc7cebb7c3c026a72754c95216866e52ec4542db1feebd5a50a6b66c4ef02d",
+        "scripts/llm_python_runtime_torch213_profile.py": "7480a8f52a33d2cc25ea5e2996e8d1956ec9001634b87ac96548458c554eedf8",
+        "scripts/llm_runtime_assessment.py": "10045ea089335c96d351dcdc710f47f3f7b31fbe49c0ca91675b92ae3526149c",
+        "scripts/llm_runtime_candidate_observation_v1.py": "89c5036a885bda61ff1c11f2e721225325849c0faa4cba9c95ae9ea2f599d07b",
+        "scripts/llm_runtime_evidence_frames.py": "8f291b3e413275d32f175c0a2a7d98210d279b83f5f3a65e24bcca9c57cb9449",
+        "scripts/llm_runtime_evidence_pipe.py": "f91c14223f7128dc307e82c580ff0d09b57ef7521badb5796f37ec4827a3bed5",
+        "scripts/llm_runtime_exit_observation.py": "c1aa0ab8889e2cbe2efd8cc80ae4f9bbb52b464aebc756a51cc5bd872c3dd086",
+        "scripts/llm_runtime_exit_subset_observation.py": "c24af5385011acdf898a9b899f73f64c660c30dae0fadcda6e6957f80f501aff",
+        "scripts/llm_runtime_exit_worker_observation.py": "1ef1155708871370a3ec9e11d67ff0a1bee2c7ee205af9c47e61ad5747bf8c7b",
+        "scripts/llm_runtime_host_aggregate.py": "ad2bee0012128b7afebcf45cbb1788918782a7f1f5f1ff8212b301a54f5e9ada",
+        "scripts/llm_runtime_host_controller.py": "c98f89da49f8e0316e9e0bad600a6dfc4b263c157a86c184e9b8ac2d2e0b2ffa",
+        "scripts/llm_runtime_host_scope.py": "0f7c55a53e9e5f7956849afc09ba9bf1cf1abeb28506ecadcf62a5b7c618e60d",
+        "scripts/llm_runtime_host_scope_io.py": "b7d34c569f674ac67158ce25c96fa9a4a3145abd35cbff5496b4b3721eeb356f",
+        "scripts/llm_runtime_kernel_aggregate.py": "6fb401bd45a76702c94ae0e3c1efa85e19bbf3ff97b4ff784b6ddeb64c4a6c30",
+        "scripts/llm_runtime_kernel_owned.py": "5c046187dc1c28c25fbf475e1961bc7e09dcf0ab196b454a830fd95ed2bf8387",
+        "scripts/llm_runtime_observed_execution_v1.py": "c8df782befe0cfda7197d9c8c999188e616a73c103c9b24603d706bbd07f0856",
+        "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+        "scripts/llm_runtime_parent_step_task_v2.py": "cd0d1a2c65fd3d95c78ea9db2522e7a30dbf2b30d8c1e241faa93a932bd41f76",
+        "scripts/llm_runtime_parent_step_v2.py": "78bfeb03de547088fa74de0d85c6138f759653534a34715d1bd8f98410edcef9",
+        "scripts/llm_runtime_pilot.py": "13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7",
+        "scripts/llm_runtime_release.py": "0fed4045d6a5d9f27a411a416653e337b42ebaa5e6078511f3632a1a06285d07",
+        "scripts/llm_runtime_rss_diagnostics.py": "d15f4ddc914475ecc8ab473a16f8916b7dd805d8b39d741e49a9d2f63d8fe320",
+        "scripts/llm_runtime_security_candidate_v1.py": "d4db9dc1b97e4a1ba6e31d639d01d204c9f6ad9d84faa893a89cad5a4850d4ee",
+        "scripts/llm_runtime_security_torch213_candidate_v1.py": "c66ba77ab5903858b275250955f2ba2f3737fc276c9590d83770823a687927d4",
+        "scripts/llm_runtime_trial_ledger.py": "56d04adad59a365ba832e4297e25b39d667dbd54b6bb9e356e62e077c6507d83",
+        "scripts/llm_runtime_v5_contract_candidate.py": "309a474af40723a471ac413f1386561876bac596d060bb167ca6e701b81ea753",
+        "scripts/llm_tokenizer_checked_snapshot_v1.py": "2e1d1ab2fa382e056fa71a7f01f585de331b179e50f5523f425244a05ecb5759",
+        "scripts/llm_tokenizer_contract_v2.py": "810abcd1f8a94bf41e59f1946a7a2c996c6f94d4d9cf4ebfc4040d150e8b964d",
+        "scripts/llm_tokenizer_contract_v3.py": "0cb653be76d4a582c7b3809220b162623ed64a96f51c19d92d37a0907215e155"
+      }
+    },
+    "refusal": "NEURAL_RUNTIME_GENERATED_DIRECTORY",
+    "supervisor": {
+      "budget": {
+        "rss_bytes": 17179869184,
+        "wall_seconds": 1800
+      },
+      "child_cpu_ns": 6055367000,
+      "child_spawned": true,
+      "cleanup_method": "wait4",
+      "cpu_scope": "Exact owned-child Linux wait4 user-plus-system CPU; includes inherited waited-descendant accounting",
+      "exit_code": 1,
+      "memory_scope": "sampled_peak_rss_bytes is direct-child 50ms RSS; waited_child_peak_rss_bytes is exact owned-child Linux wait4 ru_maxrss in KiB times 1024, a maximum single-process high-water with inherited waited-descendant accounting; neither is simultaneous process-tree RSS",
+      "observed_wall_ns": 5798089106,
+      "observer_cpu_ns": 42006936,
+      "outcome": "failed",
+      "owned_child_echild_observed": false,
+      "owned_child_exit_observed": true,
+      "owned_child_reap_resolved": true,
+      "rss_observation_gaps_sanitized": [],
+      "sample_interval_ms": 50,
+      "sampled_peak_rss_bytes": 364683264,
+      "stop_reason": null,
+      "terminal_reconciliation_profile": "linux-held-pidfd-irreversible-exit-v1",
+      "waited_child_observation_error": null,
+      "waited_child_peak_rss_bytes": 364933120,
+      "waited_child_reaped": true
+    }
+  },
+  "attempt2_wrong_loader_metaclass_contract": {
+    "artifact_files": {},
+    "raw_process_log": {
+      "bytes": 16771,
+      "sha256": "b04f868c443fa37ce386337606e0755e8cc4edf3767d546d72817544a5d9d45b"
+    },
+    "raw_receipt": {
+      "bytes": 10028,
+      "sha256": "a7f724d1f43fc334b8f23b6d3cbad72900489004d20812961f9c77353d52a8a6"
+    },
+    "raw_supervisor": {
+      "bytes": 996,
+      "sha256": "2eb6ffe01bdcb63f9f9470e7d3b6f072e7eace32dc1f73e4bd9cfda060b7f584"
+    },
+    "receipt": {
+      "authority": {
+        "hepta_final_use": false,
+        "independent_accepted": false,
+        "installation_authorized": false,
+        "prospective_accepted": false,
+        "public_reward_eligible": false,
+        "selection_authorized": false
+      },
+      "cost_events": [
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 194749873,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 328519680,
+          "outcome": "success",
+          "stage": "material-verification",
+          "wall_ns": 194766383
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 3397338227,
+          "error_type": "ValueError",
+          "gpu_ns": 0,
+          "memory_peak_bytes": 360423424,
+          "outcome": "failed",
+          "stage": "runtime-import",
+          "wall_ns": 3136039195
+        }
+      ],
+      "error_type": "ValueError",
+      "input_sha256": "507bc2c55c3536d70d156c5c6355f6c1dc7306d4eea4a46c15a84804daf3d0b7",
+      "install": {
+        "bootstrap_pip_version": "26.3.1",
+        "locked_packages": 50
+      },
+      "install_report_sha256": "586a0f380265ec7e1a7aedb804c7c6e5dc2375503ef36035fb4221ea0a3cd373",
+      "mode": "train",
+      "operation_id": "security-v525-torch213-A1-research-v2",
+      "outcome": "failed",
+      "profile": "a9d2de3f5f6d34fe44474e2c161e180fd6ce77666ede869c9809783d9be27a2c",
+      "runtime_snapshot_sha256": "55afb0887f50519fdfbf08a6702c635b7f0b5fe1d7666750ed7f0f4bdc503229",
+      "schema": "trnm-transformers-525-torch213-cpu-x64-public-research-v1",
+      "source_pins": {
+        "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+        "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+        "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+        "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+        "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+        "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+        "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+        "scripts/ci/model-runtime-cpu-security-525-torch213-x64.lock.txt": "55baf0e87d80078bdb43fec212afc07f5a571e5a6625caa34a79fc549de83c52",
+        "scripts/llm_answer_eos_research_v3.py": "e46d01776cfbdb77f8b5bd51422dc45dfa3360483b9050ae1fb3ae9482d680d0",
+        "scripts/llm_answer_eos_task_research_v4.py": "029a95bcf86864bed51765f22745a463c13c37115d58039e6befbc2489f953a9",
+        "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+        "scripts/llm_binary_answer_observed_v2.py": "6e588493c7c956b5fb55f6b5875dab3fb951b964783c1dc8366caa9178e827fc",
+        "scripts/llm_binary_diverse60_observed_v3.py": "3527247303c4929e568523354c1536b2b7f64f9510873bfef7998b9999663b65",
+        "scripts/llm_cell_host_handoff.py": "c025aa16593f67e6949cbfaf61d4bfb999e8e9460bf011445a37ea1e82ca942e",
+        "scripts/llm_cell_installed_executable.py": "e65dbd0c7998b25ceaf362581c42714d483ba8b29a6a9e15b5da968ae4f66231",
+        "scripts/llm_cell_release.py": "3846fc7e03e1edee09b53d3ab0a09bfcff45a9190d793b09a73ad43e2d911bfb",
+        "scripts/llm_cell_sealed_worker_v1.py": "e93bfc47f8055786f2088fc65f61c1f0d2482a0b8b4e5b8b9e30e8707fbb8c1b",
+        "scripts/llm_exit_repro.py": "9432bac3a65b011c1836d748e8eef2bcb23ecc47f36800029381014d0de116a1",
+        "scripts/llm_inherited_runtime.py": "069ad93e4adde21761a3e5343a181128b36fe7697e881d2d41c5a6fbc06f155b",
+        "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+        "scripts/llm_loaded_decoder_research_v3.py": "c2d08e5a94dbe2ab75e0ce98d05014e0be90d043335f10eab3c244dae4a3c1a0",
+        "scripts/llm_loaded_decoder_research_v4.py": "fffc4a22353c3e59d6706f110db666936be497e7db41d779c8a8d48c3084603c",
+        "scripts/llm_neural_read_worker.py": "bd332677a78cf63d217f06b7f8acf38d69e7ba753dbcc3585006cbbb376f8f72",
+        "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+        "scripts/llm_python_runtime_contract.py": "efbc7cebb7c3c026a72754c95216866e52ec4542db1feebd5a50a6b66c4ef02d",
+        "scripts/llm_python_runtime_torch213_profile.py": "dd6dd701941b0aa39cf6feb03106fbccd11b1ccf5487eb40e5fe6b6ff7e8f5e9",
+        "scripts/llm_runtime_assessment.py": "10045ea089335c96d351dcdc710f47f3f7b31fbe49c0ca91675b92ae3526149c",
+        "scripts/llm_runtime_candidate_observation_v1.py": "89c5036a885bda61ff1c11f2e721225325849c0faa4cba9c95ae9ea2f599d07b",
+        "scripts/llm_runtime_evidence_frames.py": "8f291b3e413275d32f175c0a2a7d98210d279b83f5f3a65e24bcca9c57cb9449",
+        "scripts/llm_runtime_evidence_pipe.py": "f91c14223f7128dc307e82c580ff0d09b57ef7521badb5796f37ec4827a3bed5",
+        "scripts/llm_runtime_exit_observation.py": "c1aa0ab8889e2cbe2efd8cc80ae4f9bbb52b464aebc756a51cc5bd872c3dd086",
+        "scripts/llm_runtime_exit_subset_observation.py": "c24af5385011acdf898a9b899f73f64c660c30dae0fadcda6e6957f80f501aff",
+        "scripts/llm_runtime_exit_worker_observation.py": "1ef1155708871370a3ec9e11d67ff0a1bee2c7ee205af9c47e61ad5747bf8c7b",
+        "scripts/llm_runtime_host_aggregate.py": "ad2bee0012128b7afebcf45cbb1788918782a7f1f5f1ff8212b301a54f5e9ada",
+        "scripts/llm_runtime_host_controller.py": "c98f89da49f8e0316e9e0bad600a6dfc4b263c157a86c184e9b8ac2d2e0b2ffa",
+        "scripts/llm_runtime_host_scope.py": "0f7c55a53e9e5f7956849afc09ba9bf1cf1abeb28506ecadcf62a5b7c618e60d",
+        "scripts/llm_runtime_host_scope_io.py": "b7d34c569f674ac67158ce25c96fa9a4a3145abd35cbff5496b4b3721eeb356f",
+        "scripts/llm_runtime_kernel_aggregate.py": "6fb401bd45a76702c94ae0e3c1efa85e19bbf3ff97b4ff784b6ddeb64c4a6c30",
+        "scripts/llm_runtime_kernel_owned.py": "5c046187dc1c28c25fbf475e1961bc7e09dcf0ab196b454a830fd95ed2bf8387",
+        "scripts/llm_runtime_observed_execution_v1.py": "c8df782befe0cfda7197d9c8c999188e616a73c103c9b24603d706bbd07f0856",
+        "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+        "scripts/llm_runtime_parent_step_task_v2.py": "cd0d1a2c65fd3d95c78ea9db2522e7a30dbf2b30d8c1e241faa93a932bd41f76",
+        "scripts/llm_runtime_parent_step_v2.py": "78bfeb03de547088fa74de0d85c6138f759653534a34715d1bd8f98410edcef9",
+        "scripts/llm_runtime_pilot.py": "13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7",
+        "scripts/llm_runtime_release.py": "0fed4045d6a5d9f27a411a416653e337b42ebaa5e6078511f3632a1a06285d07",
+        "scripts/llm_runtime_rss_diagnostics.py": "d15f4ddc914475ecc8ab473a16f8916b7dd805d8b39d741e49a9d2f63d8fe320",
+        "scripts/llm_runtime_security_candidate_v1.py": "d4db9dc1b97e4a1ba6e31d639d01d204c9f6ad9d84faa893a89cad5a4850d4ee",
+        "scripts/llm_runtime_security_torch213_candidate_v1.py": "c66ba77ab5903858b275250955f2ba2f3737fc276c9590d83770823a687927d4",
+        "scripts/llm_runtime_trial_ledger.py": "56d04adad59a365ba832e4297e25b39d667dbd54b6bb9e356e62e077c6507d83",
+        "scripts/llm_runtime_v5_contract_candidate.py": "309a474af40723a471ac413f1386561876bac596d060bb167ca6e701b81ea753",
+        "scripts/llm_tokenizer_checked_snapshot_v1.py": "2e1d1ab2fa382e056fa71a7f01f585de331b179e50f5523f425244a05ecb5759",
+        "scripts/llm_tokenizer_contract_v2.py": "810abcd1f8a94bf41e59f1946a7a2c996c6f94d4d9cf4ebfc4040d150e8b964d",
+        "scripts/llm_tokenizer_contract_v3.py": "0cb653be76d4a582c7b3809220b162623ed64a96f51c19d92d37a0907215e155"
+      }
+    },
+    "refusal": "NEURAL_RUNTIME_TORCH213_GENERATED_LOADER",
+    "supervisor": {
+      "budget": {
+        "rss_bytes": 17179869184,
+        "wall_seconds": 1800
+      },
+      "child_cpu_ns": 6174053000,
+      "child_spawned": true,
+      "cleanup_method": "wait4",
+      "cpu_scope": "Exact owned-child Linux wait4 user-plus-system CPU; includes inherited waited-descendant accounting",
+      "exit_code": 1,
+      "memory_scope": "sampled_peak_rss_bytes is direct-child 50ms RSS; waited_child_peak_rss_bytes is exact owned-child Linux wait4 ru_maxrss in KiB times 1024, a maximum single-process high-water with inherited waited-descendant accounting; neither is simultaneous process-tree RSS",
+      "observed_wall_ns": 5949199474,
+      "observer_cpu_ns": 42991858,
+      "outcome": "failed",
+      "owned_child_echild_observed": false,
+      "owned_child_exit_observed": true,
+      "owned_child_reap_resolved": true,
+      "rss_observation_gaps_sanitized": [],
+      "sample_interval_ms": 50,
+      "sampled_peak_rss_bytes": 363388928,
+      "stop_reason": null,
+      "terminal_reconciliation_profile": "linux-held-pidfd-irreversible-exit-v1",
+      "waited_child_observation_error": null,
+      "waited_child_peak_rss_bytes": 360423424,
+      "waited_child_reaped": true
+    }
+  },
+  "attempt3_supervisor_refusal": {
+    "artifact_files": {
+      "artifact.safetensors": {
+        "bytes": 933544,
+        "sha256": "02ab309eea053c3b59c8ba43651ab92500f61f8e178b36a1f0b392ffa6bcf7b1"
+      },
+      "target-contract.json": {
+        "bytes": 56809,
+        "sha256": "9dd5c95cda8b2c49e752046dab20ff6696e420dfb772e0aa28ab1dd7e84d5704"
+      },
+      "wrapped-adapter.json": {
+        "bytes": 20962,
+        "sha256": "6e1d3e692871f7b64f48b49df1797ca901f0f4c1bd6f525724d18c5ba3c0f24f"
+      }
+    },
+    "raw_process_log": {
+      "bytes": 607,
+      "sha256": "78b50a2ddfaad54ce42f3f7615b40e6076c20583be560bed88b63702feeb87d5"
+    },
+    "raw_receipt": {
+      "bytes": 11817,
+      "sha256": "f3e143d640479b0b8f7c2ef7f326df585d24cfae66e541dc9ca64d3f8220dda8"
+    },
+    "raw_supervisor": {
+      "bytes": 3815,
+      "sha256": "f757a51d659b6a62511f7dfbf1d1b7a6a89d3dce6c46218be0759798c92c9652"
+    },
+    "receipt": {
+      "actual_loaded_parent": "eaaef711f4e1c2eb41cf082b05f765b58c38b9ae4b13d2e8c06a34d6bc14594d",
+      "artifact": "8abca804cd39c32d7df7fc2764918ccd9a72f871e4c2a6a8d40d09706713af1b",
+      "authority": {
+        "hepta_final_use": false,
+        "independent_accepted": false,
+        "installation_authorized": false,
+        "prospective_accepted": false,
+        "public_reward_eligible": false,
+        "selection_authorized": false
+      },
+      "backbone": "c320c094769446c21d7e4a33795d7f9310b5e4c8ca5a6fecca40207b1f735b7c",
+      "contract": "d6114b745c0b9cdc23dc92749acba100e583c81c231a9d436b28773e0edcfbef",
+      "cost_events": [
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 205911141,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 329199616,
+          "outcome": "success",
+          "stage": "material-verification",
+          "wall_ns": 205927235
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 4549931986,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 416800768,
+          "outcome": "success",
+          "stage": "runtime-import",
+          "wall_ns": 4282364358
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 4096,
+          "cpu_ns": 1875160472,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1552064512,
+          "outcome": "success",
+          "stage": "model-load",
+          "wall_ns": 1232151096
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 368623682,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1552064512,
+          "outcome": "success",
+          "stage": "complete-backbone-tokenizer-verification",
+          "wall_ns": 368642644
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 219451470,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1552064512,
+          "outcome": "success",
+          "stage": "adapter-insertion",
+          "wall_ns": 222447638
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 28814202258,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 3634085888,
+          "outcome": "success",
+          "stage": "training",
+          "wall_ns": 23456210694
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 933888,
+          "cpu_ns": 2355687,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 3634085888,
+          "outcome": "success",
+          "stage": "artifact-save",
+          "wall_ns": 2359803
+        }
+      ],
+      "input_sha256": "507bc2c55c3536d70d156c5c6355f6c1dc7306d4eea4a46c15a84804daf3d0b7",
+      "install": {
+        "bootstrap_pip_version": "26.3.1",
+        "locked_packages": 50
+      },
+      "install_report_sha256": "586a0f380265ec7e1a7aedb804c7c6e5dc2375503ef36035fb4221ea0a3cd373",
+      "mode": "train",
+      "observed_runtime_origin": "source-bound",
+      "operation_id": "security-v525-torch213-A1-research-v3",
+      "outcome": "success",
+      "parameter_change": true,
+      "parent_material_sha256": "2a1192ea4b0554abec9920a984e310a60aa69fb039edca4264c5617f1c0fc649",
+      "profile": "cd93c45513b6dbb1dc77196638bc92bf112afb958e2e25ee9883b9998446e1ae",
+      "runtime_snapshot_sha256": "55afb0887f50519fdfbf08a6702c635b7f0b5fe1d7666750ed7f0f4bdc503229",
+      "schema": "trnm-transformers-525-torch213-cpu-x64-public-research-v1",
+      "source_pins": {
+        "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+        "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+        "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+        "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+        "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+        "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+        "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+        "scripts/ci/model-runtime-cpu-security-525-torch213-x64.lock.txt": "55baf0e87d80078bdb43fec212afc07f5a571e5a6625caa34a79fc549de83c52",
+        "scripts/llm_answer_eos_research_v3.py": "e46d01776cfbdb77f8b5bd51422dc45dfa3360483b9050ae1fb3ae9482d680d0",
+        "scripts/llm_answer_eos_task_research_v4.py": "029a95bcf86864bed51765f22745a463c13c37115d58039e6befbc2489f953a9",
+        "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+        "scripts/llm_binary_answer_observed_v2.py": "6e588493c7c956b5fb55f6b5875dab3fb951b964783c1dc8366caa9178e827fc",
+        "scripts/llm_binary_diverse60_observed_v3.py": "3527247303c4929e568523354c1536b2b7f64f9510873bfef7998b9999663b65",
+        "scripts/llm_cell_host_handoff.py": "c025aa16593f67e6949cbfaf61d4bfb999e8e9460bf011445a37ea1e82ca942e",
+        "scripts/llm_cell_installed_executable.py": "e65dbd0c7998b25ceaf362581c42714d483ba8b29a6a9e15b5da968ae4f66231",
+        "scripts/llm_cell_release.py": "3846fc7e03e1edee09b53d3ab0a09bfcff45a9190d793b09a73ad43e2d911bfb",
+        "scripts/llm_cell_sealed_worker_v1.py": "e93bfc47f8055786f2088fc65f61c1f0d2482a0b8b4e5b8b9e30e8707fbb8c1b",
+        "scripts/llm_exit_repro.py": "9432bac3a65b011c1836d748e8eef2bcb23ecc47f36800029381014d0de116a1",
+        "scripts/llm_inherited_runtime.py": "069ad93e4adde21761a3e5343a181128b36fe7697e881d2d41c5a6fbc06f155b",
+        "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+        "scripts/llm_loaded_decoder_research_v3.py": "c2d08e5a94dbe2ab75e0ce98d05014e0be90d043335f10eab3c244dae4a3c1a0",
+        "scripts/llm_loaded_decoder_research_v4.py": "fffc4a22353c3e59d6706f110db666936be497e7db41d779c8a8d48c3084603c",
+        "scripts/llm_neural_read_worker.py": "bd332677a78cf63d217f06b7f8acf38d69e7ba753dbcc3585006cbbb376f8f72",
+        "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+        "scripts/llm_python_runtime_contract.py": "efbc7cebb7c3c026a72754c95216866e52ec4542db1feebd5a50a6b66c4ef02d",
+        "scripts/llm_python_runtime_torch213_profile.py": "24186e7309d0e961fc31c88b7f817e8b8d55fc45c5fd031ed81af1a4f13583e7",
+        "scripts/llm_runtime_assessment.py": "10045ea089335c96d351dcdc710f47f3f7b31fbe49c0ca91675b92ae3526149c",
+        "scripts/llm_runtime_candidate_observation_v1.py": "89c5036a885bda61ff1c11f2e721225325849c0faa4cba9c95ae9ea2f599d07b",
+        "scripts/llm_runtime_evidence_frames.py": "8f291b3e413275d32f175c0a2a7d98210d279b83f5f3a65e24bcca9c57cb9449",
+        "scripts/llm_runtime_evidence_pipe.py": "f91c14223f7128dc307e82c580ff0d09b57ef7521badb5796f37ec4827a3bed5",
+        "scripts/llm_runtime_exit_observation.py": "c1aa0ab8889e2cbe2efd8cc80ae4f9bbb52b464aebc756a51cc5bd872c3dd086",
+        "scripts/llm_runtime_exit_subset_observation.py": "c24af5385011acdf898a9b899f73f64c660c30dae0fadcda6e6957f80f501aff",
+        "scripts/llm_runtime_exit_worker_observation.py": "1ef1155708871370a3ec9e11d67ff0a1bee2c7ee205af9c47e61ad5747bf8c7b",
+        "scripts/llm_runtime_host_aggregate.py": "ad2bee0012128b7afebcf45cbb1788918782a7f1f5f1ff8212b301a54f5e9ada",
+        "scripts/llm_runtime_host_controller.py": "c98f89da49f8e0316e9e0bad600a6dfc4b263c157a86c184e9b8ac2d2e0b2ffa",
+        "scripts/llm_runtime_host_scope.py": "0f7c55a53e9e5f7956849afc09ba9bf1cf1abeb28506ecadcf62a5b7c618e60d",
+        "scripts/llm_runtime_host_scope_io.py": "b7d34c569f674ac67158ce25c96fa9a4a3145abd35cbff5496b4b3721eeb356f",
+        "scripts/llm_runtime_kernel_aggregate.py": "6fb401bd45a76702c94ae0e3c1efa85e19bbf3ff97b4ff784b6ddeb64c4a6c30",
+        "scripts/llm_runtime_kernel_owned.py": "5c046187dc1c28c25fbf475e1961bc7e09dcf0ab196b454a830fd95ed2bf8387",
+        "scripts/llm_runtime_observed_execution_v1.py": "c8df782befe0cfda7197d9c8c999188e616a73c103c9b24603d706bbd07f0856",
+        "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+        "scripts/llm_runtime_parent_step_task_v2.py": "cd0d1a2c65fd3d95c78ea9db2522e7a30dbf2b30d8c1e241faa93a932bd41f76",
+        "scripts/llm_runtime_parent_step_v2.py": "78bfeb03de547088fa74de0d85c6138f759653534a34715d1bd8f98410edcef9",
+        "scripts/llm_runtime_pilot.py": "13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7",
+        "scripts/llm_runtime_release.py": "0fed4045d6a5d9f27a411a416653e337b42ebaa5e6078511f3632a1a06285d07",
+        "scripts/llm_runtime_rss_diagnostics.py": "d15f4ddc914475ecc8ab473a16f8916b7dd805d8b39d741e49a9d2f63d8fe320",
+        "scripts/llm_runtime_security_candidate_v1.py": "d4db9dc1b97e4a1ba6e31d639d01d204c9f6ad9d84faa893a89cad5a4850d4ee",
+        "scripts/llm_runtime_security_torch213_candidate_v1.py": "c66ba77ab5903858b275250955f2ba2f3737fc276c9590d83770823a687927d4",
+        "scripts/llm_runtime_trial_ledger.py": "56d04adad59a365ba832e4297e25b39d667dbd54b6bb9e356e62e077c6507d83",
+        "scripts/llm_runtime_v5_contract_candidate.py": "309a474af40723a471ac413f1386561876bac596d060bb167ca6e701b81ea753",
+        "scripts/llm_tokenizer_checked_snapshot_v1.py": "2e1d1ab2fa382e056fa71a7f01f585de331b179e50f5523f425244a05ecb5759",
+        "scripts/llm_tokenizer_contract_v2.py": "810abcd1f8a94bf41e59f1946a7a2c996c6f94d4d9cf4ebfc4040d150e8b964d",
+        "scripts/llm_tokenizer_contract_v3.py": "0cb653be76d4a582c7b3809220b162623ed64a96f51c19d92d37a0907215e155"
+      },
+      "tokenizer": "a1883207efeacecee399f4dc699d2b547eb2d6ddb7500522933ed76c1521fb93",
+      "training": {
+        "flop_scope": "profiler-supported-operators-only-not-total-work",
+        "loss": [
+          "3.96016216278",
+          "3.62071847916",
+          "1.08996760845",
+          "1.42350840569",
+          "0.81425756216",
+          "0.438867360353",
+          "0.241445720196",
+          "0.115949243307",
+          "0.276785641909",
+          "0.0352072156966"
+        ],
+        "steps": 10,
+        "supervised_tokens": 40,
+        "supported_profile_flops": 288582555217,
+        "tokens": 525
+      }
+    },
+    "refusal": "rss-observation-unavailable; child exit zero, completed training, no admissible supervisor verdict",
+    "supervisor": {
+      "budget": {
+        "rss_bytes": 17179869184,
+        "wall_seconds": 1800
+      },
+      "child_cpu_ns": 48591520000,
+      "child_spawned": true,
+      "cleanup_method": "wait4",
+      "cpu_scope": "Exact owned-child Linux wait4 user-plus-system CPU; includes inherited waited-descendant accounting",
+      "exit_code": 0,
+      "memory_scope": "sampled_peak_rss_bytes is direct-child 50ms RSS; waited_child_peak_rss_bytes is exact owned-child Linux wait4 ru_maxrss in KiB times 1024, a maximum single-process high-water with inherited waited-descendant accounting; neither is simultaneous process-tree RSS",
+      "observed_wall_ns": 42331275430,
+      "observer_cpu_ns": 319475742,
+      "outcome": "failed",
+      "owned_child_echild_observed": false,
+      "owned_child_exit_observed": true,
+      "owned_child_reap_resolved": true,
+      "rss_gap_diagnostic": {
+        "diagnostic_status": "observed",
+        "held_pidfd_identity_unchanged_after": true,
+        "held_pidfd_poll_events": [],
+        "identity_verified": true,
+        "leader_rss_fields": null,
+        "leader_state": "R",
+        "leader_state_after": "R",
+        "missing_sample_detail": {
+          "error_errno": null,
+          "error_type": null,
+          "reason": "vmrss-missing",
+          "same_sample_exit_classification": {
+            "attempted": false,
+            "borrowed_owner_present": false,
+            "diagnostic_only": true,
+            "initial_state": "R",
+            "initial_threads": 1,
+            "missing_sample_ns": 1633051128169109,
+            "precondition": "no-matching-owner-context",
+            "result": "not-attempted",
+            "source": "original-child-status-read-before-return"
+          }
+        },
+        "monotonic_ns": 1633051180647831,
+        "reported_threads": 1,
+        "reported_threads_after": 1,
+        "schema": "llm-owned-child-post-rss-gap-v1",
+        "scope": "post-gap diagnostic snapshot; not the missing sample or resource qualification",
+        "task_list_after": [
+          "2282413"
+        ],
+        "task_list_before": [
+          "2282413"
+        ],
+        "task_list_stable": true,
+        "task_list_truncated": false,
+        "task_samples": [
+          {
+            "identity": {
+              "NSpid": [
+                "2282413"
+              ],
+              "NStgid": [
+                "2282413"
+              ],
+              "PPid": [
+                "2282337"
+              ],
+              "Pid": [
+                "2282413"
+              ],
+              "Tgid": [
+                "2282413"
+              ]
+            },
+            "leader": true,
+            "rss_fields": null,
+            "stat": {
+              "flags": 4194316,
+              "pf_exiting": true,
+              "pf_kthread": false,
+              "pid": 2282413,
+              "ppid": 2282337,
+              "rss_pages": 0,
+              "starttime_ticks": 163300887,
+              "state": "R",
+              "vsize_bytes": 0
+            },
+            "state": "R"
+          }
+        ],
+        "task_samples_after": [
+          {
+            "identity": {
+              "NSpid": [
+                "2282413"
+              ],
+              "NStgid": [
+                "2282413"
+              ],
+              "PPid": [
+                "2282337"
+              ],
+              "Pid": [
+                "2282413"
+              ],
+              "Tgid": [
+                "2282413"
+              ]
+            },
+            "leader": true,
+            "rss_fields": null,
+            "stat": {
+              "flags": 4194316,
+              "pf_exiting": true,
+              "pf_kthread": false,
+              "pid": 2282413,
+              "ppid": 2282337,
+              "rss_pages": 0,
+              "starttime_ticks": 163300887,
+              "state": "R",
+              "vsize_bytes": 0
+            },
+            "state": "R"
+          }
+        ]
+      },
+      "rss_observation_gaps_sanitized": [
+        {
+          "after_pidfd_ready": false,
+          "after_state": "R (running)",
+          "after_threads": "1",
+          "after_vm_rss": null,
+          "after_vm_size": null,
+          "before_pidfd_ready": false,
+          "before_state": "R (running)",
+          "before_threads": "1",
+          "before_vm_rss": null,
+          "before_vm_size": null,
+          "elapsed_ns": 50295771,
+          "mode": "unproved-exit-race",
+          "reason": "ValueError:leader-not-zombie-or-thread-count",
+          "wait_polls": 1
+        }
+      ],
+      "sample_interval_ms": 50,
+      "sampled_peak_rss_bytes": 3639021568,
+      "stop_reason": "rss-observation-unavailable",
+      "terminal_reconciliation_profile": "linux-held-pidfd-irreversible-exit-v1",
+      "waited_child_observation_error": null,
+      "waited_child_peak_rss_bytes": 3634085888,
+      "waited_child_reaped": true
+    }
+  },
+  "attempt4_input_pin_refusal": {
+    "cause": "caller supplied mistyped expected digest; corrected only CLI input pin; not a training attempt",
+    "child_spawned": false,
+    "refusal": "SECURITY_INPUT_PIN"
+  },
+  "cross_profile_parent_refusal": {
+    "artifact_files": {},
+    "raw_process_log": {
+      "bytes": 920,
+      "sha256": "48bb94faa720fd9579c6b796ebccdee9d31486506112f95abbfb1cffdaea0a83"
+    },
+    "raw_receipt": {
+      "bytes": 10602,
+      "sha256": "7edb5561b9c08ed2249a82baf43f452691edfe688b4b837565590e7064c258b1"
+    },
+    "raw_supervisor": {
+      "bytes": 2834,
+      "sha256": "620cde43e8bc51220bb609eb76b0c7fda3df602e98b7f3b92352c10e14e59f8e"
+    },
+    "receipt": {
+      "authority": {
+        "hepta_final_use": false,
+        "independent_accepted": false,
+        "installation_authorized": false,
+        "prospective_accepted": false,
+        "public_reward_eligible": false,
+        "selection_authorized": false
+      },
+      "cost_events": [
+        {
+          "bytes_read": 1331200,
+          "bytes_written": 0,
+          "cpu_ns": 194446843,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 327995392,
+          "outcome": "success",
+          "stage": "material-verification",
+          "wall_ns": 207182357
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 4336391301,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 415363072,
+          "outcome": "success",
+          "stage": "runtime-import",
+          "wall_ns": 4070960694
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 4096,
+          "cpu_ns": 1745767462,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1550389248,
+          "outcome": "success",
+          "stage": "model-load",
+          "wall_ns": 1161779047
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 349869329,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1550389248,
+          "outcome": "success",
+          "stage": "complete-backbone-tokenizer-verification",
+          "wall_ns": 349964787
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 34349496,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1550389248,
+          "outcome": "success",
+          "stage": "parent-material-verification",
+          "wall_ns": 34350878
+        }
+      ],
+      "error_type": "ValueError",
+      "input_sha256": "28e1793a70263c295e1db6eb675b2208aaf6c36ec709d3f779e39fe8a0329e4c",
+      "install": {
+        "bootstrap_pip_version": "26.3.1",
+        "locked_packages": 50
+      },
+      "install_report_sha256": "586a0f380265ec7e1a7aedb804c7c6e5dc2375503ef36035fb4221ea0a3cd373",
+      "mode": "infer",
+      "operation_id": "security-v525-torch213-C-research-v1",
+      "outcome": "failed",
+      "profile": "cd93c45513b6dbb1dc77196638bc92bf112afb958e2e25ee9883b9998446e1ae",
+      "runtime_snapshot_sha256": "55afb0887f50519fdfbf08a6702c635b7f0b5fe1d7666750ed7f0f4bdc503229",
+      "schema": "trnm-transformers-525-torch213-cpu-x64-public-research-v1",
+      "source_pins": {
+        "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+        "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+        "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+        "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+        "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+        "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+        "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+        "scripts/ci/model-runtime-cpu-security-525-torch213-x64.lock.txt": "55baf0e87d80078bdb43fec212afc07f5a571e5a6625caa34a79fc549de83c52",
+        "scripts/llm_answer_eos_research_v3.py": "e46d01776cfbdb77f8b5bd51422dc45dfa3360483b9050ae1fb3ae9482d680d0",
+        "scripts/llm_answer_eos_task_research_v4.py": "029a95bcf86864bed51765f22745a463c13c37115d58039e6befbc2489f953a9",
+        "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+        "scripts/llm_binary_answer_observed_v2.py": "6e588493c7c956b5fb55f6b5875dab3fb951b964783c1dc8366caa9178e827fc",
+        "scripts/llm_binary_diverse60_observed_v3.py": "3527247303c4929e568523354c1536b2b7f64f9510873bfef7998b9999663b65",
+        "scripts/llm_cell_host_handoff.py": "c025aa16593f67e6949cbfaf61d4bfb999e8e9460bf011445a37ea1e82ca942e",
+        "scripts/llm_cell_installed_executable.py": "e65dbd0c7998b25ceaf362581c42714d483ba8b29a6a9e15b5da968ae4f66231",
+        "scripts/llm_cell_release.py": "3846fc7e03e1edee09b53d3ab0a09bfcff45a9190d793b09a73ad43e2d911bfb",
+        "scripts/llm_cell_sealed_worker_v1.py": "e93bfc47f8055786f2088fc65f61c1f0d2482a0b8b4e5b8b9e30e8707fbb8c1b",
+        "scripts/llm_exit_repro.py": "9432bac3a65b011c1836d748e8eef2bcb23ecc47f36800029381014d0de116a1",
+        "scripts/llm_inherited_runtime.py": "069ad93e4adde21761a3e5343a181128b36fe7697e881d2d41c5a6fbc06f155b",
+        "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+        "scripts/llm_loaded_decoder_research_v3.py": "c2d08e5a94dbe2ab75e0ce98d05014e0be90d043335f10eab3c244dae4a3c1a0",
+        "scripts/llm_loaded_decoder_research_v4.py": "fffc4a22353c3e59d6706f110db666936be497e7db41d779c8a8d48c3084603c",
+        "scripts/llm_neural_read_worker.py": "bd332677a78cf63d217f06b7f8acf38d69e7ba753dbcc3585006cbbb376f8f72",
+        "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+        "scripts/llm_python_runtime_contract.py": "efbc7cebb7c3c026a72754c95216866e52ec4542db1feebd5a50a6b66c4ef02d",
+        "scripts/llm_python_runtime_torch213_profile.py": "24186e7309d0e961fc31c88b7f817e8b8d55fc45c5fd031ed81af1a4f13583e7",
+        "scripts/llm_runtime_assessment.py": "10045ea089335c96d351dcdc710f47f3f7b31fbe49c0ca91675b92ae3526149c",
+        "scripts/llm_runtime_candidate_observation_v1.py": "89c5036a885bda61ff1c11f2e721225325849c0faa4cba9c95ae9ea2f599d07b",
+        "scripts/llm_runtime_evidence_frames.py": "8f291b3e413275d32f175c0a2a7d98210d279b83f5f3a65e24bcca9c57cb9449",
+        "scripts/llm_runtime_evidence_pipe.py": "f91c14223f7128dc307e82c580ff0d09b57ef7521badb5796f37ec4827a3bed5",
+        "scripts/llm_runtime_exit_observation.py": "c1aa0ab8889e2cbe2efd8cc80ae4f9bbb52b464aebc756a51cc5bd872c3dd086",
+        "scripts/llm_runtime_exit_subset_observation.py": "c24af5385011acdf898a9b899f73f64c660c30dae0fadcda6e6957f80f501aff",
+        "scripts/llm_runtime_exit_worker_observation.py": "1ef1155708871370a3ec9e11d67ff0a1bee2c7ee205af9c47e61ad5747bf8c7b",
+        "scripts/llm_runtime_host_aggregate.py": "ad2bee0012128b7afebcf45cbb1788918782a7f1f5f1ff8212b301a54f5e9ada",
+        "scripts/llm_runtime_host_controller.py": "c98f89da49f8e0316e9e0bad600a6dfc4b263c157a86c184e9b8ac2d2e0b2ffa",
+        "scripts/llm_runtime_host_scope.py": "0f7c55a53e9e5f7956849afc09ba9bf1cf1abeb28506ecadcf62a5b7c618e60d",
+        "scripts/llm_runtime_host_scope_io.py": "b7d34c569f674ac67158ce25c96fa9a4a3145abd35cbff5496b4b3721eeb356f",
+        "scripts/llm_runtime_kernel_aggregate.py": "6fb401bd45a76702c94ae0e3c1efa85e19bbf3ff97b4ff784b6ddeb64c4a6c30",
+        "scripts/llm_runtime_kernel_owned.py": "5c046187dc1c28c25fbf475e1961bc7e09dcf0ab196b454a830fd95ed2bf8387",
+        "scripts/llm_runtime_observed_execution_v1.py": "c8df782befe0cfda7197d9c8c999188e616a73c103c9b24603d706bbd07f0856",
+        "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+        "scripts/llm_runtime_parent_step_task_v2.py": "cd0d1a2c65fd3d95c78ea9db2522e7a30dbf2b30d8c1e241faa93a932bd41f76",
+        "scripts/llm_runtime_parent_step_v2.py": "78bfeb03de547088fa74de0d85c6138f759653534a34715d1bd8f98410edcef9",
+        "scripts/llm_runtime_pilot.py": "13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7",
+        "scripts/llm_runtime_release.py": "0fed4045d6a5d9f27a411a416653e337b42ebaa5e6078511f3632a1a06285d07",
+        "scripts/llm_runtime_rss_diagnostics.py": "d15f4ddc914475ecc8ab473a16f8916b7dd805d8b39d741e49a9d2f63d8fe320",
+        "scripts/llm_runtime_security_candidate_v1.py": "d4db9dc1b97e4a1ba6e31d639d01d204c9f6ad9d84faa893a89cad5a4850d4ee",
+        "scripts/llm_runtime_security_torch213_candidate_v1.py": "c66ba77ab5903858b275250955f2ba2f3737fc276c9590d83770823a687927d4",
+        "scripts/llm_runtime_trial_ledger.py": "56d04adad59a365ba832e4297e25b39d667dbd54b6bb9e356e62e077c6507d83",
+        "scripts/llm_runtime_v5_contract_candidate.py": "309a474af40723a471ac413f1386561876bac596d060bb167ca6e701b81ea753",
+        "scripts/llm_tokenizer_checked_snapshot_v1.py": "2e1d1ab2fa382e056fa71a7f01f585de331b179e50f5523f425244a05ecb5759",
+        "scripts/llm_tokenizer_contract_v2.py": "810abcd1f8a94bf41e59f1946a7a2c996c6f94d4d9cf4ebfc4040d150e8b964d",
+        "scripts/llm_tokenizer_contract_v3.py": "0cb653be76d4a582c7b3809220b162623ed64a96f51c19d92d37a0907215e155"
+      }
+    },
+    "refusal": "SECURITY_PARENT_CONTRACT before adapter insertion or forward",
+    "supervisor": {
+      "budget": {
+        "rss_bytes": 8589934592,
+        "wall_seconds": 600
+      },
+      "child_cpu_ns": 9541951000,
+      "child_spawned": true,
+      "cleanup_method": "wait4",
+      "cpu_scope": "Exact owned-child Linux wait4 user-plus-system CPU; includes inherited waited-descendant accounting",
+      "exit_code": 1,
+      "memory_scope": "sampled_peak_rss_bytes is direct-child 50ms RSS; waited_child_peak_rss_bytes is exact owned-child Linux wait4 ru_maxrss in KiB times 1024, a maximum single-process high-water with inherited waited-descendant accounting; neither is simultaneous process-tree RSS",
+      "observed_wall_ns": 8968085980,
+      "observer_cpu_ns": 76092239,
+      "outcome": "failed",
+      "owned_child_echild_observed": false,
+      "owned_child_exit_observed": true,
+      "owned_child_reap_resolved": true,
+      "rss_observation_gaps_sanitized": [
+        {
+          "after_pidfd_ready": true,
+          "after_state": null,
+          "after_threads": null,
+          "after_vm_rss": null,
+          "after_vm_size": null,
+          "before_pidfd_ready": false,
+          "before_state": "Z (zombie)",
+          "before_threads": "2",
+          "before_vm_rss": null,
+          "before_vm_size": null,
+          "elapsed_ns": 16587499,
+          "mode": "kernel-exit-cleanup",
+          "reason": null,
+          "wait_polls": 1
+        }
+      ],
+      "sample_interval_ms": 50,
+      "sampled_peak_rss_bytes": 1515569152,
+      "stop_reason": null,
+      "terminal_reconciliation_profile": "linux-held-pidfd-irreversible-exit-v1",
+      "waited_child_observation_error": null,
+      "waited_child_peak_rss_bytes": 1550389248,
+      "waited_child_reaped": true
+    }
+  },
+  "infer": {
+    "actual": "no",
+    "answer_correct": false,
+    "artifact_files": {},
+    "expected": "yes",
+    "public_prompt": "Answer with only yes or no. Is 12345 greater than 987?",
+    "raw_process_log": {
+      "bytes": 423,
+      "sha256": "cc5fe13416cd4682643dd1ccc90c05ae6039137e16c57941989880db9718dbd3"
+    },
+    "raw_receipt": {
+      "bytes": 13149,
+      "sha256": "c3fe5bfdaad4c1215a91425522462742d9fcd6c29d7738ebbe3d78cd8f84a1fc"
+    },
+    "raw_supervisor": {
+      "bytes": 2838,
+      "sha256": "b5b408a59b1312b7cf6ad8ac5e14c3d504b5f86774049b13487f5c76f297f4ce"
+    },
+    "receipt": {
+      "actual_loaded_parent": "8abca804cd39c32d7df7fc2764918ccd9a72f871e4c2a6a8d40d09706713af1b",
+      "artifact": "8abca804cd39c32d7df7fc2764918ccd9a72f871e4c2a6a8d40d09706713af1b",
+      "authority": {
+        "hepta_final_use": false,
+        "independent_accepted": false,
+        "installation_authorized": false,
+        "prospective_accepted": false,
+        "public_reward_eligible": false,
+        "selection_authorized": false
+      },
+      "backbone": "c320c094769446c21d7e4a33795d7f9310b5e4c8ca5a6fecca40207b1f735b7c",
+      "contract": "d6114b745c0b9cdc23dc92749acba100e583c81c231a9d436b28773e0edcfbef",
+      "cost_events": [
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 187944431,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 328470528,
+          "outcome": "success",
+          "stage": "material-verification",
+          "wall_ns": 187949218
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 4803314899,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 415744000,
+          "outcome": "success",
+          "stage": "runtime-import",
+          "wall_ns": 4538468336
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 4096,
+          "cpu_ns": 1991122101,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1550168064,
+          "outcome": "success",
+          "stage": "model-load",
+          "wall_ns": 1263773646
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 371129449,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1550168064,
+          "outcome": "success",
+          "stage": "complete-backbone-tokenizer-verification",
+          "wall_ns": 371161596
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 38849134,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1550168064,
+          "outcome": "success",
+          "stage": "parent-material-verification",
+          "wall_ns": 38851864
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 246957637,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1550168064,
+          "outcome": "success",
+          "stage": "adapter-insertion",
+          "wall_ns": 246995901
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 39222331,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1550168064,
+          "outcome": "success",
+          "stage": "actual-parent-reload",
+          "wall_ns": 39225444
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 2323130233,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1550168064,
+          "outcome": "success",
+          "stage": "original-input-forward",
+          "wall_ns": 613205616
+        }
+      ],
+      "forward_executed": true,
+      "input_sha256": "28e1793a70263c295e1db6eb675b2208aaf6c36ec709d3f779e39fe8a0329e4c",
+      "install": {
+        "bootstrap_pip_version": "26.3.1",
+        "locked_packages": 50
+      },
+      "install_report_sha256": "586a0f380265ec7e1a7aedb804c7c6e5dc2375503ef36035fb4221ea0a3cd373",
+      "mode": "infer",
+      "observed_runtime_origin": "source-bound",
+      "operation_id": "security-v525-torch213-C-research-v1",
+      "outcome": "success",
+      "prediction": {
+        "actual_device": "cpu",
+        "artifact": "8abca804cd39c32d7df7fc2764918ccd9a72f871e4c2a6a8d40d09706713af1b",
+        "generated_tokens": 8,
+        "input_tokens": 51,
+        "logits_sha256": "249a61f0800ddd7a82542a99821e8a7f1f5ed773a462416a822d9613da2309e9",
+        "numeric_dtype": "float32",
+        "output_sha256": "9390298f3fb0c5b160498935d79cb139aef28e1c47358b4bbba61862b9c26e59",
+        "request": {
+          "attention_mask": [
+            [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          ],
+          "contract": "d6114b745c0b9cdc23dc92749acba100e583c81c231a9d436b28773e0edcfbef",
+          "generation_tokens": 8,
+          "input_ids": [
+            [
+              1,
+              9690,
+              198,
+              2683,
+              359,
+              253,
+              5356,
+              5646,
+              11173,
+              3365,
+              3511,
+              308,
+              34519,
+              28,
+              7018,
+              411,
+              407,
+              19712,
+              8182,
+              2,
+              198,
+              1,
+              4093,
+              198,
+              21350,
+              351,
+              805,
+              9805,
+              355,
+              787,
+              30,
+              1431,
+              216,
+              33,
+              34,
+              35,
+              36,
+              37,
+              2852,
+              670,
+              216,
+              41,
+              40,
+              39,
+              47,
+              2,
+              198,
+              1,
+              520,
+              9531,
+              198
+            ]
+          ],
+          "schema": "pon-causal-decoder-request-v1"
+        },
+        "request_id": "39ef79ad1cea7da6cb4393de4e44abd4e868e30251e93a39555b42c96cadca52",
+        "response": {
+          "contract": "d6114b745c0b9cdc23dc92749acba100e583c81c231a9d436b28773e0edcfbef",
+          "decoded_outputs": [
+            "no"
+          ],
+          "generated_token_ids": [
+            [
+              4607,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          "request": "39ef79ad1cea7da6cb4393de4e44abd4e868e30251e93a39555b42c96cadca52",
+          "schema": "pon-causal-decoder-reported-response-v1"
+        },
+        "role": "security-profile-research-input",
+        "snapshot": "e04953cee0b571cc23ddcf2665e9e1d7ba03b7bd07d98c198a7f156957dfd317",
+        "task": "ebb61901648bb71ae178d59c8f319f891d91a85a491ae0e3b8ff3fe05d682922"
+      },
+      "profile": "cd93c45513b6dbb1dc77196638bc92bf112afb958e2e25ee9883b9998446e1ae",
+      "runtime_snapshot_sha256": "55afb0887f50519fdfbf08a6702c635b7f0b5fe1d7666750ed7f0f4bdc503229",
+      "schema": "trnm-transformers-525-torch213-cpu-x64-public-research-v1",
+      "source_pins": {
+        "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+        "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+        "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+        "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+        "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+        "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+        "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+        "scripts/ci/model-runtime-cpu-security-525-torch213-x64.lock.txt": "55baf0e87d80078bdb43fec212afc07f5a571e5a6625caa34a79fc549de83c52",
+        "scripts/llm_answer_eos_research_v3.py": "e46d01776cfbdb77f8b5bd51422dc45dfa3360483b9050ae1fb3ae9482d680d0",
+        "scripts/llm_answer_eos_task_research_v4.py": "029a95bcf86864bed51765f22745a463c13c37115d58039e6befbc2489f953a9",
+        "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+        "scripts/llm_binary_answer_observed_v2.py": "6e588493c7c956b5fb55f6b5875dab3fb951b964783c1dc8366caa9178e827fc",
+        "scripts/llm_binary_diverse60_observed_v3.py": "3527247303c4929e568523354c1536b2b7f64f9510873bfef7998b9999663b65",
+        "scripts/llm_cell_host_handoff.py": "c025aa16593f67e6949cbfaf61d4bfb999e8e9460bf011445a37ea1e82ca942e",
+        "scripts/llm_cell_installed_executable.py": "e65dbd0c7998b25ceaf362581c42714d483ba8b29a6a9e15b5da968ae4f66231",
+        "scripts/llm_cell_release.py": "3846fc7e03e1edee09b53d3ab0a09bfcff45a9190d793b09a73ad43e2d911bfb",
+        "scripts/llm_cell_sealed_worker_v1.py": "e93bfc47f8055786f2088fc65f61c1f0d2482a0b8b4e5b8b9e30e8707fbb8c1b",
+        "scripts/llm_exit_repro.py": "9432bac3a65b011c1836d748e8eef2bcb23ecc47f36800029381014d0de116a1",
+        "scripts/llm_inherited_runtime.py": "069ad93e4adde21761a3e5343a181128b36fe7697e881d2d41c5a6fbc06f155b",
+        "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+        "scripts/llm_loaded_decoder_research_v3.py": "c2d08e5a94dbe2ab75e0ce98d05014e0be90d043335f10eab3c244dae4a3c1a0",
+        "scripts/llm_loaded_decoder_research_v4.py": "fffc4a22353c3e59d6706f110db666936be497e7db41d779c8a8d48c3084603c",
+        "scripts/llm_neural_read_worker.py": "bd332677a78cf63d217f06b7f8acf38d69e7ba753dbcc3585006cbbb376f8f72",
+        "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+        "scripts/llm_python_runtime_contract.py": "efbc7cebb7c3c026a72754c95216866e52ec4542db1feebd5a50a6b66c4ef02d",
+        "scripts/llm_python_runtime_torch213_profile.py": "24186e7309d0e961fc31c88b7f817e8b8d55fc45c5fd031ed81af1a4f13583e7",
+        "scripts/llm_runtime_assessment.py": "10045ea089335c96d351dcdc710f47f3f7b31fbe49c0ca91675b92ae3526149c",
+        "scripts/llm_runtime_candidate_observation_v1.py": "89c5036a885bda61ff1c11f2e721225325849c0faa4cba9c95ae9ea2f599d07b",
+        "scripts/llm_runtime_evidence_frames.py": "8f291b3e413275d32f175c0a2a7d98210d279b83f5f3a65e24bcca9c57cb9449",
+        "scripts/llm_runtime_evidence_pipe.py": "f91c14223f7128dc307e82c580ff0d09b57ef7521badb5796f37ec4827a3bed5",
+        "scripts/llm_runtime_exit_observation.py": "c1aa0ab8889e2cbe2efd8cc80ae4f9bbb52b464aebc756a51cc5bd872c3dd086",
+        "scripts/llm_runtime_exit_subset_observation.py": "c24af5385011acdf898a9b899f73f64c660c30dae0fadcda6e6957f80f501aff",
+        "scripts/llm_runtime_exit_worker_observation.py": "1ef1155708871370a3ec9e11d67ff0a1bee2c7ee205af9c47e61ad5747bf8c7b",
+        "scripts/llm_runtime_host_aggregate.py": "ad2bee0012128b7afebcf45cbb1788918782a7f1f5f1ff8212b301a54f5e9ada",
+        "scripts/llm_runtime_host_controller.py": "c98f89da49f8e0316e9e0bad600a6dfc4b263c157a86c184e9b8ac2d2e0b2ffa",
+        "scripts/llm_runtime_host_scope.py": "0f7c55a53e9e5f7956849afc09ba9bf1cf1abeb28506ecadcf62a5b7c618e60d",
+        "scripts/llm_runtime_host_scope_io.py": "b7d34c569f674ac67158ce25c96fa9a4a3145abd35cbff5496b4b3721eeb356f",
+        "scripts/llm_runtime_kernel_aggregate.py": "6fb401bd45a76702c94ae0e3c1efa85e19bbf3ff97b4ff784b6ddeb64c4a6c30",
+        "scripts/llm_runtime_kernel_owned.py": "5c046187dc1c28c25fbf475e1961bc7e09dcf0ab196b454a830fd95ed2bf8387",
+        "scripts/llm_runtime_observed_execution_v1.py": "c8df782befe0cfda7197d9c8c999188e616a73c103c9b24603d706bbd07f0856",
+        "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+        "scripts/llm_runtime_parent_step_task_v2.py": "cd0d1a2c65fd3d95c78ea9db2522e7a30dbf2b30d8c1e241faa93a932bd41f76",
+        "scripts/llm_runtime_parent_step_v2.py": "78bfeb03de547088fa74de0d85c6138f759653534a34715d1bd8f98410edcef9",
+        "scripts/llm_runtime_pilot.py": "13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7",
+        "scripts/llm_runtime_release.py": "0fed4045d6a5d9f27a411a416653e337b42ebaa5e6078511f3632a1a06285d07",
+        "scripts/llm_runtime_rss_diagnostics.py": "d15f4ddc914475ecc8ab473a16f8916b7dd805d8b39d741e49a9d2f63d8fe320",
+        "scripts/llm_runtime_security_candidate_v1.py": "d4db9dc1b97e4a1ba6e31d639d01d204c9f6ad9d84faa893a89cad5a4850d4ee",
+        "scripts/llm_runtime_security_torch213_candidate_v1.py": "c66ba77ab5903858b275250955f2ba2f3737fc276c9590d83770823a687927d4",
+        "scripts/llm_runtime_trial_ledger.py": "56d04adad59a365ba832e4297e25b39d667dbd54b6bb9e356e62e077c6507d83",
+        "scripts/llm_runtime_v5_contract_candidate.py": "309a474af40723a471ac413f1386561876bac596d060bb167ca6e701b81ea753",
+        "scripts/llm_tokenizer_checked_snapshot_v1.py": "2e1d1ab2fa382e056fa71a7f01f585de331b179e50f5523f425244a05ecb5759",
+        "scripts/llm_tokenizer_contract_v2.py": "810abcd1f8a94bf41e59f1946a7a2c996c6f94d4d9cf4ebfc4040d150e8b964d",
+        "scripts/llm_tokenizer_contract_v3.py": "0cb653be76d4a582c7b3809220b162623ed64a96f51c19d92d37a0907215e155"
+      },
+      "tokenizer": "a1883207efeacecee399f4dc699d2b547eb2d6ddb7500522933ed76c1521fb93"
+    },
+    "refusal": null,
+    "supervisor": {
+      "budget": {
+        "rss_bytes": 8589934592,
+        "wall_seconds": 600
+      },
+      "child_cpu_ns": 15501511000,
+      "child_spawned": true,
+      "cleanup_method": "wait4",
+      "cpu_scope": "Exact owned-child Linux wait4 user-plus-system CPU; includes inherited waited-descendant accounting",
+      "exit_code": 0,
+      "memory_scope": "sampled_peak_rss_bytes is direct-child 50ms RSS; waited_child_peak_rss_bytes is exact owned-child Linux wait4 ru_maxrss in KiB times 1024, a maximum single-process high-water with inherited waited-descendant accounting; neither is simultaneous process-tree RSS",
+      "observed_wall_ns": 13026107641,
+      "observer_cpu_ns": 91851255,
+      "outcome": "success",
+      "owned_child_echild_observed": false,
+      "owned_child_exit_observed": true,
+      "owned_child_reap_resolved": true,
+      "rss_observation_gaps_sanitized": [
+        {
+          "after_pidfd_ready": true,
+          "after_state": null,
+          "after_threads": null,
+          "after_vm_rss": null,
+          "after_vm_size": null,
+          "before_pidfd_ready": false,
+          "before_state": "Z (zombie)",
+          "before_threads": "2",
+          "before_vm_rss": null,
+          "before_vm_size": null,
+          "elapsed_ns": 21062722,
+          "mode": "kernel-exit-cleanup",
+          "reason": null,
+          "wait_polls": 1
+        }
+      ],
+      "sample_interval_ms": 50,
+      "sampled_peak_rss_bytes": 1322897408,
+      "stop_reason": null,
+      "terminal_reconciliation_profile": "linux-held-pidfd-irreversible-exit-v1",
+      "waited_child_observation_error": null,
+      "waited_child_peak_rss_bytes": 1550168064,
+      "waited_child_reaped": true
+    }
+  },
+  "installation_report": {
+    "bytes": 803311,
+    "sha256": "586a0f380265ec7e1a7aedb804c7c6e5dc2375503ef36035fb4221ea0a3cd373"
+  },
+  "prior_cross_runtime_public_fixture_observation": {
+    "new_artifact_file_sha256": "02ab309eea053c3b59c8ba43651ab92500f61f8e178b36a1f0b392ffa6bcf7b1",
+    "new_logits_sha256": "249a61f0800ddd7a82542a99821e8a7f1f5ed773a462416a822d9613da2309e9",
+    "old_artifact_file_sha256": "02ab309eea053c3b59c8ba43651ab92500f61f8e178b36a1f0b392ffa6bcf7b1",
+    "old_logits_sha256": "249a61f0800ddd7a82542a99821e8a7f1f5ed773a462416a822d9613da2309e9",
+    "same_artifact_bytes": true,
+    "same_logits_bytes": true,
+    "scope": "this single fixture only; contracts and source profiles remain distinct"
+  },
+  "public_material": {
+    "members": 7,
+    "model": "SmolLM2-135M-Instruct",
+    "safetensors_bytes": 269060552,
+    "safetensors_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+  },
+  "python": {
+    "archive_sha256": "482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad",
+    "interpreter_sha256": "9a073c8d6862d78257f05069dbc1b426903e394403c0666d28a8ed2a33839976",
+    "version": "3.12.16"
+  },
+  "runtime_snapshot": {
+    "files": 32740,
+    "managed": 32728,
+    "sha256": "55afb0887f50519fdfbf08a6702c635b7f0b5fe1d7666750ed7f0f4bdc503229",
+    "total_bytes": 1268324960
+  },
+  "schema": "trnm-transformers-525-torch213-cpu-x64-security-research-evidence-v1",
+  "source_identities": {
+    "scripts/ci/model-runtime-cpu-security-525-torch213-x64.lock.txt": "55baf0e87d80078bdb43fec212afc07f5a571e5a6625caa34a79fc549de83c52",
+    "scripts/ci/model-runtime-cpu-security-525-x64.lock.txt": "451537aaf213054ee302b704b89d1439f040abdba09b462db9b8de167dcd76e9",
+    "scripts/llm_python_runtime_contract.py": "efbc7cebb7c3c026a72754c95216866e52ec4542db1feebd5a50a6b66c4ef02d",
+    "scripts/llm_python_runtime_torch213_profile.py": "24186e7309d0e961fc31c88b7f817e8b8d55fc45c5fd031ed81af1a4f13583e7",
+    "scripts/llm_runtime_pilot.py": "13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7",
+    "scripts/llm_runtime_security_candidate_v1.py": "d4db9dc1b97e4a1ba6e31d639d01d204c9f6ad9d84faa893a89cad5a4850d4ee",
+    "scripts/llm_runtime_security_torch213_candidate_v1.py": "c66ba77ab5903858b275250955f2ba2f3737fc276c9590d83770823a687927d4",
+    "scripts/test_llm_python_runtime_torch213_profile.py": "fdc437d946463b94f83334c6de896468532118ab5f30f1b1acd150a19234f4a3",
+    "scripts/test_llm_runtime_torch213_actual_generated_guard.py": "a14eeb69e6ee7d2a1ac675629c5a54d2510ad40fa5fd7277e397fa12b774c35a"
+  },
+  "source_parent": "7854f0dbd84a5686aee80c04cf535d1bccc64949",
+  "strict_limits": {
+    "all_authority_flags_false": true,
+    "arbitrary_model_admitted": false,
+    "old_profile_relabelled": false,
+    "owner_installation_authorized": false,
+    "remote_code_admitted": false,
+    "whole_security_gate_qualified": false
+  },
+  "torch_wheel": {
+    "bytes": 191817609,
+    "sha256": "4ca4a9394b0c771238a4f73590fdbbc4debad85ed0fa63d026ae1b085da7d6e2"
+  },
+  "train": {
+    "artifact_files": {
+      "artifact.safetensors": {
+        "bytes": 933544,
+        "sha256": "02ab309eea053c3b59c8ba43651ab92500f61f8e178b36a1f0b392ffa6bcf7b1"
+      },
+      "target-contract.json": {
+        "bytes": 56809,
+        "sha256": "9dd5c95cda8b2c49e752046dab20ff6696e420dfb772e0aa28ab1dd7e84d5704"
+      },
+      "wrapped-adapter.json": {
+        "bytes": 20962,
+        "sha256": "6e1d3e692871f7b64f48b49df1797ca901f0f4c1bd6f525724d18c5ba3c0f24f"
+      }
+    },
+    "raw_process_log": {
+      "bytes": 606,
+      "sha256": "e3907dbcd6718a13c30ce952289def80b04c18071c5cac0572104c7533344119"
+    },
+    "raw_receipt": {
+      "bytes": 11822,
+      "sha256": "2a49e5d457aad230b8e215ad9de7887044ce6a25e17971e7d90cad503f238f85"
+    },
+    "raw_supervisor": {
+      "bytes": 2842,
+      "sha256": "afcfd30d3c0abe096fc2d7b7a43056e0672d7fcad413a9c529ffa016766af18e"
+    },
+    "receipt": {
+      "actual_loaded_parent": "eaaef711f4e1c2eb41cf082b05f765b58c38b9ae4b13d2e8c06a34d6bc14594d",
+      "artifact": "8abca804cd39c32d7df7fc2764918ccd9a72f871e4c2a6a8d40d09706713af1b",
+      "authority": {
+        "hepta_final_use": false,
+        "independent_accepted": false,
+        "installation_authorized": false,
+        "prospective_accepted": false,
+        "public_reward_eligible": false,
+        "selection_authorized": false
+      },
+      "backbone": "c320c094769446c21d7e4a33795d7f9310b5e4c8ca5a6fecca40207b1f735b7c",
+      "contract": "d6114b745c0b9cdc23dc92749acba100e583c81c231a9d436b28773e0edcfbef",
+      "cost_events": [
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 201468181,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 328478720,
+          "outcome": "success",
+          "stage": "material-verification",
+          "wall_ns": 201540548
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 4663039306,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 415105024,
+          "outcome": "success",
+          "stage": "runtime-import",
+          "wall_ns": 4400858205
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 4096,
+          "cpu_ns": 2005984001,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1550114816,
+          "outcome": "success",
+          "stage": "model-load",
+          "wall_ns": 1266686729
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 365046660,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1550114816,
+          "outcome": "success",
+          "stage": "complete-backbone-tokenizer-verification",
+          "wall_ns": 365073624
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 234506102,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 1550114816,
+          "outcome": "success",
+          "stage": "adapter-insertion",
+          "wall_ns": 234556953
+        },
+        {
+          "bytes_read": 0,
+          "bytes_written": 0,
+          "cpu_ns": 28309323258,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 3634642944,
+          "outcome": "success",
+          "stage": "training",
+          "wall_ns": 23059413838
+        },
+        {
+          "bytes_read": 131072,
+          "bytes_written": 933888,
+          "cpu_ns": 2308479,
+          "error_type": null,
+          "gpu_ns": 0,
+          "memory_peak_bytes": 3634642944,
+          "outcome": "success",
+          "stage": "artifact-save",
+          "wall_ns": 2565782
+        }
+      ],
+      "input_sha256": "507bc2c55c3536d70d156c5c6355f6c1dc7306d4eea4a46c15a84804daf3d0b7",
+      "install": {
+        "bootstrap_pip_version": "26.3.1",
+        "locked_packages": 50
+      },
+      "install_report_sha256": "586a0f380265ec7e1a7aedb804c7c6e5dc2375503ef36035fb4221ea0a3cd373",
+      "mode": "train",
+      "observed_runtime_origin": "source-bound",
+      "operation_id": "security-v525-torch213-A1-research-v3",
+      "outcome": "success",
+      "parameter_change": true,
+      "parent_material_sha256": "2638915cee93837acf224974b855d50da84c394547a9bc397e175350ddf151d9",
+      "profile": "cd93c45513b6dbb1dc77196638bc92bf112afb958e2e25ee9883b9998446e1ae",
+      "runtime_snapshot_sha256": "55afb0887f50519fdfbf08a6702c635b7f0b5fe1d7666750ed7f0f4bdc503229",
+      "schema": "trnm-transformers-525-torch213-cpu-x64-public-research-v1",
+      "source_pins": {
+        "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+        "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+        "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+        "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+        "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+        "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+        "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+        "scripts/ci/model-runtime-cpu-security-525-torch213-x64.lock.txt": "55baf0e87d80078bdb43fec212afc07f5a571e5a6625caa34a79fc549de83c52",
+        "scripts/llm_answer_eos_research_v3.py": "e46d01776cfbdb77f8b5bd51422dc45dfa3360483b9050ae1fb3ae9482d680d0",
+        "scripts/llm_answer_eos_task_research_v4.py": "029a95bcf86864bed51765f22745a463c13c37115d58039e6befbc2489f953a9",
+        "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+        "scripts/llm_binary_answer_observed_v2.py": "6e588493c7c956b5fb55f6b5875dab3fb951b964783c1dc8366caa9178e827fc",
+        "scripts/llm_binary_diverse60_observed_v3.py": "3527247303c4929e568523354c1536b2b7f64f9510873bfef7998b9999663b65",
+        "scripts/llm_cell_host_handoff.py": "c025aa16593f67e6949cbfaf61d4bfb999e8e9460bf011445a37ea1e82ca942e",
+        "scripts/llm_cell_installed_executable.py": "e65dbd0c7998b25ceaf362581c42714d483ba8b29a6a9e15b5da968ae4f66231",
+        "scripts/llm_cell_release.py": "3846fc7e03e1edee09b53d3ab0a09bfcff45a9190d793b09a73ad43e2d911bfb",
+        "scripts/llm_cell_sealed_worker_v1.py": "e93bfc47f8055786f2088fc65f61c1f0d2482a0b8b4e5b8b9e30e8707fbb8c1b",
+        "scripts/llm_exit_repro.py": "9432bac3a65b011c1836d748e8eef2bcb23ecc47f36800029381014d0de116a1",
+        "scripts/llm_inherited_runtime.py": "069ad93e4adde21761a3e5343a181128b36fe7697e881d2d41c5a6fbc06f155b",
+        "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+        "scripts/llm_loaded_decoder_research_v3.py": "c2d08e5a94dbe2ab75e0ce98d05014e0be90d043335f10eab3c244dae4a3c1a0",
+        "scripts/llm_loaded_decoder_research_v4.py": "fffc4a22353c3e59d6706f110db666936be497e7db41d779c8a8d48c3084603c",
+        "scripts/llm_neural_read_worker.py": "bd332677a78cf63d217f06b7f8acf38d69e7ba753dbcc3585006cbbb376f8f72",
+        "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+        "scripts/llm_python_runtime_contract.py": "efbc7cebb7c3c026a72754c95216866e52ec4542db1feebd5a50a6b66c4ef02d",
+        "scripts/llm_python_runtime_torch213_profile.py": "24186e7309d0e961fc31c88b7f817e8b8d55fc45c5fd031ed81af1a4f13583e7",
+        "scripts/llm_runtime_assessment.py": "10045ea089335c96d351dcdc710f47f3f7b31fbe49c0ca91675b92ae3526149c",
+        "scripts/llm_runtime_candidate_observation_v1.py": "89c5036a885bda61ff1c11f2e721225325849c0faa4cba9c95ae9ea2f599d07b",
+        "scripts/llm_runtime_evidence_frames.py": "8f291b3e413275d32f175c0a2a7d98210d279b83f5f3a65e24bcca9c57cb9449",
+        "scripts/llm_runtime_evidence_pipe.py": "f91c14223f7128dc307e82c580ff0d09b57ef7521badb5796f37ec4827a3bed5",
+        "scripts/llm_runtime_exit_observation.py": "c1aa0ab8889e2cbe2efd8cc80ae4f9bbb52b464aebc756a51cc5bd872c3dd086",
+        "scripts/llm_runtime_exit_subset_observation.py": "c24af5385011acdf898a9b899f73f64c660c30dae0fadcda6e6957f80f501aff",
+        "scripts/llm_runtime_exit_worker_observation.py": "1ef1155708871370a3ec9e11d67ff0a1bee2c7ee205af9c47e61ad5747bf8c7b",
+        "scripts/llm_runtime_host_aggregate.py": "ad2bee0012128b7afebcf45cbb1788918782a7f1f5f1ff8212b301a54f5e9ada",
+        "scripts/llm_runtime_host_controller.py": "c98f89da49f8e0316e9e0bad600a6dfc4b263c157a86c184e9b8ac2d2e0b2ffa",
+        "scripts/llm_runtime_host_scope.py": "0f7c55a53e9e5f7956849afc09ba9bf1cf1abeb28506ecadcf62a5b7c618e60d",
+        "scripts/llm_runtime_host_scope_io.py": "b7d34c569f674ac67158ce25c96fa9a4a3145abd35cbff5496b4b3721eeb356f",
+        "scripts/llm_runtime_kernel_aggregate.py": "6fb401bd45a76702c94ae0e3c1efa85e19bbf3ff97b4ff784b6ddeb64c4a6c30",
+        "scripts/llm_runtime_kernel_owned.py": "5c046187dc1c28c25fbf475e1961bc7e09dcf0ab196b454a830fd95ed2bf8387",
+        "scripts/llm_runtime_observed_execution_v1.py": "c8df782befe0cfda7197d9c8c999188e616a73c103c9b24603d706bbd07f0856",
+        "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+        "scripts/llm_runtime_parent_step_task_v2.py": "cd0d1a2c65fd3d95c78ea9db2522e7a30dbf2b30d8c1e241faa93a932bd41f76",
+        "scripts/llm_runtime_parent_step_v2.py": "78bfeb03de547088fa74de0d85c6138f759653534a34715d1bd8f98410edcef9",
+        "scripts/llm_runtime_pilot.py": "13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7",
+        "scripts/llm_runtime_release.py": "0fed4045d6a5d9f27a411a416653e337b42ebaa5e6078511f3632a1a06285d07",
+        "scripts/llm_runtime_rss_diagnostics.py": "d15f4ddc914475ecc8ab473a16f8916b7dd805d8b39d741e49a9d2f63d8fe320",
+        "scripts/llm_runtime_security_candidate_v1.py": "d4db9dc1b97e4a1ba6e31d639d01d204c9f6ad9d84faa893a89cad5a4850d4ee",
+        "scripts/llm_runtime_security_torch213_candidate_v1.py": "c66ba77ab5903858b275250955f2ba2f3737fc276c9590d83770823a687927d4",
+        "scripts/llm_runtime_trial_ledger.py": "56d04adad59a365ba832e4297e25b39d667dbd54b6bb9e356e62e077c6507d83",
+        "scripts/llm_runtime_v5_contract_candidate.py": "309a474af40723a471ac413f1386561876bac596d060bb167ca6e701b81ea753",
+        "scripts/llm_tokenizer_checked_snapshot_v1.py": "2e1d1ab2fa382e056fa71a7f01f585de331b179e50f5523f425244a05ecb5759",
+        "scripts/llm_tokenizer_contract_v2.py": "810abcd1f8a94bf41e59f1946a7a2c996c6f94d4d9cf4ebfc4040d150e8b964d",
+        "scripts/llm_tokenizer_contract_v3.py": "0cb653be76d4a582c7b3809220b162623ed64a96f51c19d92d37a0907215e155"
+      },
+      "tokenizer": "a1883207efeacecee399f4dc699d2b547eb2d6ddb7500522933ed76c1521fb93",
+      "training": {
+        "flop_scope": "profiler-supported-operators-only-not-total-work",
+        "loss": [
+          "3.96016216278",
+          "3.62071847916",
+          "1.08996760845",
+          "1.42350840569",
+          "0.81425756216",
+          "0.438867360353",
+          "0.241445720196",
+          "0.115949243307",
+          "0.276785641909",
+          "0.0352072156966"
+        ],
+        "steps": 10,
+        "supervised_tokens": 40,
+        "supported_profile_flops": 288582555217,
+        "tokens": 525
+      }
+    },
+    "refusal": null,
+    "supervisor": {
+      "budget": {
+        "rss_bytes": 17179869184,
+        "wall_seconds": 1800
+      },
+      "child_cpu_ns": 48518168000,
+      "child_spawned": true,
+      "cleanup_method": "wait4",
+      "cpu_scope": "Exact owned-child Linux wait4 user-plus-system CPU; includes inherited waited-descendant accounting",
+      "exit_code": 0,
+      "memory_scope": "sampled_peak_rss_bytes is direct-child 50ms RSS; waited_child_peak_rss_bytes is exact owned-child Linux wait4 ru_maxrss in KiB times 1024, a maximum single-process high-water with inherited waited-descendant accounting; neither is simultaneous process-tree RSS",
+      "observed_wall_ns": 43212875204,
+      "observer_cpu_ns": 314360919,
+      "outcome": "success",
+      "owned_child_echild_observed": false,
+      "owned_child_exit_observed": true,
+      "owned_child_reap_resolved": true,
+      "rss_observation_gaps_sanitized": [
+        {
+          "after_pidfd_ready": true,
+          "after_state": null,
+          "after_threads": null,
+          "after_vm_rss": null,
+          "after_vm_size": null,
+          "before_pidfd_ready": false,
+          "before_state": "Z (zombie)",
+          "before_threads": "2",
+          "before_vm_rss": null,
+          "before_vm_size": null,
+          "elapsed_ns": 105846508,
+          "mode": "kernel-exit-cleanup",
+          "reason": null,
+          "wait_polls": 3
+        }
+      ],
+      "sample_interval_ms": 50,
+      "sampled_peak_rss_bytes": 3636711424,
+      "stop_reason": null,
+      "terminal_reconciliation_profile": "linux-held-pidfd-irreversible-exit-v1",
+      "waited_child_observation_error": null,
+      "waited_child_peak_rss_bytes": 3634642944,
+      "waited_child_reaped": true
+    }
+  }
+}

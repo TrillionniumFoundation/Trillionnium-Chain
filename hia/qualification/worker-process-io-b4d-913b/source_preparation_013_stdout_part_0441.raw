@@ -1,0 +1,26 @@
+{
+  "bundle": {
+    "bytes": 1002989,
+    "sha256": "504eb8514cdd1126db5cc0436c76aba12dfa3aab62d99852d0bca45d22d8e0d9"
+  },
+  "parser_version": "1.4.3",
+  "projections": {
+    "train": {
+      "bytes": 6283496,
+      "rows": 9427,
+      "sha256": "4748ef62c44d6ecf53b08a7c9ddae4744eb9962e4b56c53594d4d34a0f36dcc1"
+    },
+    "train_questions": {
+      "bytes": 687000,
+      "rows": 9427,
+      "sha256": "00cd43da1619b26f6c4bc5d3d5e058c45c26d0bc9329742e216bf0dece1059ac"
+    },
+    "validation": {
+      "bytes": 2154899,
+      "rows": 3270,
+      "sha256": "9d3c2548c601a3b0a0aa85ea430c4734ee7c6d8fb085b4d8f596f6bf2a015419"
+    }
+  },
+  "publisher_revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+  "wheel_sha256": "1b35491db98ccd11d151165497c084a9d29d3dc42fc80abea2715a6c861ca43d"
+}

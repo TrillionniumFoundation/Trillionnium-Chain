@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/usr/bin/bash",
+    "scripts/project-preflight.sh",
+    "--dev"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/worktree-r2",
+  "exit_code": 0,
+  "name": "original-current-component-preflight-after-edits",
+  "stderr": {
+    "bytes": 0,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/preparation-r2/command-015.stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 175,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1/preparation-r2/command-015.stdout.raw",
+    "sha256": "cacdf12f56824b8c615224db86c271ed87e7bf672bb91f41df956c6cd1822aba"
+  }
+}

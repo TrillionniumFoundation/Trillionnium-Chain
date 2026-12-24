@@ -1,0 +1,26 @@
+{
+  "dataset_card_sha256": "07447668f46c7c1e62e24b650ea2a73f1ab34f2b3759b1587c7b7a81b4bf1cf4",
+  "files": [
+    {
+      "bytes": 3685146,
+      "git_pointer_oid": "f152937cb6c6524fa73fec33160342c37c3f568b",
+      "path": "data/train-00000-of-00001.parquet",
+      "sha256": "4f028e992c0bd4df30b9f056f4946b64f5c23028034ff0ed5ea467d8538cc623",
+      "url": "https://huggingface.co/datasets/google/boolq/resolve/35b264d03638db9f4ce671b711558bf7ff0f80d5/data/train-00000-of-00001.parquet"
+    },
+    {
+      "bytes": 1257630,
+      "git_pointer_oid": "3d58243757bfad1d0808c65cdb0b48f927c58a16",
+      "path": "data/validation-00000-of-00001.parquet",
+      "sha256": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8",
+      "url": "https://huggingface.co/datasets/google/boolq/resolve/35b264d03638db9f4ce671b711558bf7ff0f80d5/data/validation-00000-of-00001.parquet"
+    }
+  ],
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "official_readme_sha256": "0afe70d7cdbb644637592212f0cb15339389910bf00f35764ec3c545257aa663",
+  "official_repository_commit": "90af34107399cc7a446b373dc4ee35b8001da7c2",
+  "original_bucket_read": "HTTP403; publisher dataset revision used instead",
+  "publisher": "google/boolq",
+  "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5"
+}

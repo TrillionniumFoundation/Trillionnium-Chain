@@ -1,0 +1,200 @@
+{
+  "projection": {
+    "authority": {
+      "hepta_final_use": false,
+      "independent_accepted": false,
+      "installation_authorized": false,
+      "prospective_accepted": false,
+      "public_reward_eligible": false,
+      "selection_authorized": false
+    },
+    "baseline": {
+      "adapter": "e95d5735b9b3de7796d460b1a12001c9d518236c2c6eae65375a00e05cd6822a",
+      "contract": "efdbc579a14e31def909aff3cf3c0e9f3403f132c2d96a1309e217b44baa5eec",
+      "file_sha256": "02ab309eea053c3b59c8ba43651ab92500f61f8e178b36a1f0b392ffa6bcf7b1",
+      "generation": 1,
+      "operation_id": "current-7854-fresh-research-A1-v1",
+      "schema": "hepta-smollm-parent-material-v1"
+    },
+    "candidate": {
+      "adapter": "66079c7ecbf6b82b03a50dca668b1979381ef08e9d055d64cc9b6862c0a230ec",
+      "contract": "efdbc579a14e31def909aff3cf3c0e9f3403f132c2d96a1309e217b44baa5eec",
+      "file_sha256": "ab05aa41f5967e2ee229668e37775a6855cdaec6adab15ef6b371be2310ef442",
+      "generation": 2,
+      "operation_id": "current-7854-fresh-research-A2-v1",
+      "schema": "hepta-smollm-parent-material-v1"
+    },
+    "independently_custodied": false,
+    "profile": "hepta-smollm-single-token-action-score-v1",
+    "prospective_accepted": false,
+    "schema": "trnm-smollm-public-post-artifact-comparison-v1",
+    "scope": "operator-controlled-public-fixtures",
+    "seed": "610a3638ea0a0bfae5a63485781b57222ce9a117c16f4b1bac3de672f9a77e1c",
+    "tasks": [
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 9849 greater than 3768?",
+        "request_id": "public-next-task-0"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 2726 greater than 8910?",
+        "request_id": "public-next-task-1"
+      },
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 5880 greater than 1739?",
+        "request_id": "public-next-task-2"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 601 greater than 6183?",
+        "request_id": "public-next-task-3"
+      },
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 9281 greater than 7116?",
+        "request_id": "public-next-task-4"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 6065 greater than 9469?",
+        "request_id": "public-next-task-5"
+      },
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 8193 greater than 3228?",
+        "request_id": "public-next-task-6"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 1770 greater than 8462?",
+        "request_id": "public-next-task-7"
+      },
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 4680 greater than 955?",
+        "request_id": "public-next-task-8"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 4088 greater than 7385?",
+        "request_id": "public-next-task-9"
+      },
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 5619 greater than 4338?",
+        "request_id": "public-next-task-10"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 2977 greater than 5242?",
+        "request_id": "public-next-task-11"
+      },
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 3431 greater than 2934?",
+        "request_id": "public-next-task-12"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 1064 greater than 6635?",
+        "request_id": "public-next-task-13"
+      },
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 8303 greater than 8037?",
+        "request_id": "public-next-task-14"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 3669 greater than 9206?",
+        "request_id": "public-next-task-15"
+      },
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 2855 greater than 2480?",
+        "request_id": "public-next-task-16"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 3373 greater than 7870?",
+        "request_id": "public-next-task-17"
+      },
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 6967 greater than 269?",
+        "request_id": "public-next-task-18"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 4196 greater than 8325?",
+        "request_id": "public-next-task-19"
+      },
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 9087 greater than 4791?",
+        "request_id": "public-next-task-20"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 3021 greater than 5449?",
+        "request_id": "public-next-task-21"
+      },
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 9947 greater than 8163?",
+        "request_id": "public-next-task-22"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 3825 greater than 7398?",
+        "request_id": "public-next-task-23"
+      },
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 7395 greater than 370?",
+        "request_id": "public-next-task-24"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 7649 greater than 8328?",
+        "request_id": "public-next-task-25"
+      },
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 6027 greater than 4940?",
+        "request_id": "public-next-task-26"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 2508 greater than 5064?",
+        "request_id": "public-next-task-27"
+      },
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 6976 greater than 3495?",
+        "request_id": "public-next-task-28"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 3158 greater than 7966?",
+        "request_id": "public-next-task-29"
+      },
+      {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 9428 greater than 497?",
+        "request_id": "public-next-task-30"
+      },
+      {
+        "expected_output": "no",
+        "prompt": "Answer with only yes or no. Is 4188 greater than 5805?",
+        "request_id": "public-next-task-31"
+      }
+    ]
+  },
+  "raw_identity": {
+    "bytes": 6652,
+    "sha256": "0d44f59a67eb6a6a3e4c1a9cf3ac771c99e849eeb73f994a73c9228b1a699840"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "actual_controls": {
+    "both_wire_profiles": true,
+    "input_output_canary_scratch": true,
+    "legacy_boundary_index_nonzero": true,
+    "negative_asert_time_delta_from_original_anchor_parent": true,
+    "original_checked_history_horizon_4096_points": true,
+    "original_math_target_equivalence": true,
+    "raw_compound_horizon_before_anchor_subtraction": true
+  },
+  "actual_final_transcript_utf8": {
+    "stderr": {
+      "bytes": 301,
+      "sha256": "d398518426ef1b8f0dcc460a59cf369d5d2db3a6f0e95ee1951386da1625b4ce"
+    },
+    "stdout": {
+      "bytes": 372,
+      "sha256": "15fad55c119695f54dd734f326aad0fb3b1b3b09a8aca6e37856c973a6868d60"
+    }
+  },
+  "actual_native_backends": {
+    "direct": {
+      "actual_build_receipt": {
+        "bytes": 6007,
+        "sha256": "1df148930deca39911831679a743ff1321eafa8652ff6b93b01ee971c64113ff"
+      },
+      "actual_calls": 1448,
+      "actual_original_checked_context_rows": 1424,
+      "actual_producer_claims": {
+        "assembler_used": false,
+        "backend_refinement_proved": false,
+        "c_codegen_used": false,
+        "direct_machine_code": true,
+        "external_linker_used": true,
+        "fallback_used": false,
+        "foreign_buffer_entrypoints_exposed": true,
+        "llvm_codegen_used": false,
+        "llvm_ir_used": false,
+        "native_execution_qualified": false,
+        "rust_codegen_used": false,
+        "rust_reference_required": false,
+        "self_hosted": false,
+        "source_ast_required": false,
+        "standalone_core_reverified": true,
+        "whole_language_soundness_proved": false
+      },
+      "artifact": {
+        "bytes": 30424,
+        "sha256": "92999b3f6f7815ed3863238b3f1ddc4ab9fe44bd7266bccde736355c94f071bb"
+      },
+      "compiler_sha256": null,
+      "raw_abi_negative_and_empty_controls": 24,
+      "repeat_actual_artifact_sha256_matches_test": true
+    },
+    "selfhost": {
+      "actual_build_receipt": {
+        "bytes": 1764,
+        "sha256": "4bc38342e4f526378ec1f7c63c94e34d506959a413641b9523656964bbb174a4"
+      },
+      "actual_calls": 1448,
+      "actual_original_checked_context_rows": 1424,
+      "actual_producer_claims": {
+        "direct_machine_code": true,
+        "external_linker_used": true,
+        "fallback_used": false,
+        "python_emitter_used": false,
+        "self_hosted": true,
+        "whole_native_delivery_qualified": false
+      },
+      "artifact": {
+        "bytes": 29544,
+        "sha256": "e0583b96a3ccfffddd41dfd5d98c089c2bdf58a8d5d3b63aeb4c9011f7cd6667"
+      },
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "raw_abi_negative_and_empty_controls": 24,
+      "repeat_actual_artifact_sha256_matches_test": true
+    }
+  },
+  "base_commit": "231b894dd400b9af36d91995f0051f07fb228567",
+  "consensus_authority": false,
+  "node_integration_complete": false,
+  "original_checked_schedule_tag_counts": {
+    "anchor_absent": 310,
+    "anchor_present": 402,
+    "anchored_asert_arguments": 402,
+    "fixed_target": 143,
+    "legacy_hold": 160,
+    "legacy_retarget_arguments": 7
+  },
+  "original_locked_workspace": {
+    "bytes": 42602,
+    "sha256": "478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119"
+  },
+  "original_rust_source": {
+    "bytes": 33431,
+    "git_blob": "5dca81f8c0182b1db69c509de2a456855f36441d",
+    "path": "trillionnium/crates/trnm-pon-node/src/research_work_schedule.rs",
+    "sha256": "0f473982fe4a7252830ac869b7cb6b8a2716691cf80067d8a263bb95733bbbfd"
+  },
+  "production_activation": false,
+  "retained_failures": [
+    "initial full checkout copy timed out under I/O; partial checkout exact parent recovered and scoped file identity checked",
+    "initial native compiler source composition refused missing declared HIA component paths; restored matching committed blobs only",
+    "initial HIA Core verifier refused call without typed u32 result; fixed explicit return bindings",
+    "initial smoke test runner refused timeout90 (max60); corrected test runner timeout to60",
+    "initial original 1424 rows passed on both backends; single raw malformed anchor control expected36 but actual34 correctly reflected earlier parent-height horizon because first anchor was also tip; preserved compound raw expected34 and added distinct non-tip-anchor isolated malformed expected36, no HIA code change"
+  ],
+  "retirement_accepted": false,
+  "rustc": "1.95.0",
+  "schema": "trnm.consensus-work-schedule-target-route-standalone-qualification.v1",
+  "scope_limit": "Standalone checked-history anchor/target route projection only; synthetic schedule histories are not authenticated blocks. Actual original Rust checks context and computes target against returned route arguments. No complete history authentication, proof replay, production admission, native target arithmetic replacement, consumer migration, or retirement claim.",
+  "source_identities": {
+    "hia/src/consensus/WORK_SCHEDULE_TARGET_ROUTE.md": {
+      "bytes": 3456,
+      "sha256": "f8e8688c2a263e2db5f023213992aa94fe98924ff1e25c204b3ea31dd21eaba3"
+    },
+    "hia/src/consensus/work_schedule_target_route.hepta": {
+      "bytes": 19837,
+      "sha256": "25134d4cddab275538e747fbe288eb3655e91741819b82345d8a8a9303ca1303"
+    },
+    "hia/tests/rust_consensus_work_schedule_target_route_reference.rs": {
+      "bytes": 11333,
+      "sha256": "eff9451a1671f19dabec2daec7b0a5f56ada5b498d3068d86e13949f43c8c619"
+    },
+    "hia/tests/test_consensus_work_schedule_target_route.py": {
+      "bytes": 6493,
+      "sha256": "d8bbb680440d2bbb5e563ec4cb36aedafba405b92de7dc8601f0f38c3ed63c22"
+    }
+  },
+  "source_materialization": {
+    "all_declared_hia_components_exact": 767,
+    "original_workspace_and_hia_tools_paths_exact": 1943,
+    "project_preflight_audit": "PASS",
+    "restored_declared_components": 269,
+    "scope": "original locked actual Node library compiled successfully; not full repository census",
+    "unexpected_physical_drift": 0,
+    "unmaterialized_unused_docs_and_test_helper_scripts": 62
+  },
+  "status": "PASS_BOTH_NATIVE_BACKENDS_ACTUAL_ORIGINAL_CHECKED_CONTEXT",
+  "test_wall_seconds": 139.208,
+  "toolchain_commit": "f33d8da316de8fdf27b504371f1a5310997ff548"
+}

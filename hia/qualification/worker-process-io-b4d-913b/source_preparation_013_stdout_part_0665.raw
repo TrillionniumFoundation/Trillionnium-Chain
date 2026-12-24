@@ -1,0 +1,961 @@
+{
+  "actual_v7_public_source_commit": "65be4136eed3a901ff85e7cfabd9695b4d1fea8b",
+  "all_27_initial_failed_case_replays_passed": true,
+  "composite_replayed_target_terminal": {
+    "aggregate_replace_only_affected_target_results": [
+      3922,
+      0,
+      18
+    ],
+    "da_original_official_serial": [
+      1003,
+      0,
+      0
+    ],
+    "initial_default_actual_totals": [
+      3895,
+      27,
+      18
+    ],
+    "monolithic_default_pass_claimed": false,
+    "peer_cross_original_serial": [
+      8,
+      0,
+      0
+    ],
+    "peer_lib_original_serial": [
+      90,
+      0,
+      0
+    ],
+    "settlement_lib_original_serial": [
+      136,
+      0,
+      1
+    ]
+  },
+  "da_official_serial_pending": false,
+  "evidence": {
+    "broad_default_initial_missing_fixture": {
+      "data": {
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--exclude",
+          "trnm-pon-node",
+          "--no-fail-fast"
+        ],
+        "failed_test_names": [],
+        "returncode": 101,
+        "seconds": 125.537,
+        "source_lock": {
+          "bytes": 42774,
+          "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
+        },
+        "stderr": {
+          "bytes": 7596,
+          "sha256": "6e88dde69d5cd00ca2a57021956c31d2bcb908edfb8a9aea8f7bbb4c6ea0912e"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "terminals": 0,
+        "totals": [
+          0,
+          0,
+          0
+        ]
+      },
+      "receipt": {
+        "bytes": 661,
+        "sha256": "f88e426309e7f07f51793625a54d08d91b404a62c4c3919a19ce3b0b690a37f4"
+      }
+    },
+    "broad_default_lib_bin_tests_actual": {
+      "data": {
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--exclude",
+          "trnm-pon-node",
+          "--lib",
+          "--bins",
+          "--tests",
+          "--no-fail-fast"
+        ],
+        "exact_original_formal_restores": {
+          "bytes": 693,
+          "sha256": "cdfd01c426eb4d50b445b44cef17507c0dedef5e9434471a498036539bfba171"
+        },
+        "examples_qualified": false,
+        "failed_test_names": [
+          "test cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_stalled_first_handshake_does_not_hide_the_ready_second_supplier ... FAILED",
+          "test cell::bep52_storage::peer::tests::window::parallel_controls::parallel_ready_supplier_finishes_before_stalled_setup_consumes_original_deadline ... FAILED",
+          "test cell::release::transport_tests::explicit_rarest_release_profile_keeps_inventory_and_all_members_on_one_v1_budget ... FAILED",
+          "test cell::release::transport_tests::rarest::v3_release_closure_model_and_tensor_keep_one_pool_and_aggregate_inventory_budget ... FAILED",
+          "test cell::residency::budget_task_tests::prefetch_ram_capacity_refuses_after_metadata_before_any_payload_request ... FAILED",
+          "test cell::release_tests::post_link_failure_preserves_complete_marker_for_same_identity_readback ... FAILED",
+          "test cell::discovery::tests::owner_manifest_and_observed_source_limits_are_independent_permanent_caps ... FAILED",
+          "test cell::release::transport_tests::all_marker_profiles_fetch_two_members_through_one_persistent_connection ... FAILED",
+          "test cell::release::transport_tests::aggregate_frame_exhaustion_never_publishes_and_explicit_retry_uses_verified_prefix ... FAILED",
+          "test cell::release_tests::closure_prefetch_rejects_changed_owner_generation_before_cache_or_network_work ... FAILED",
+          "test cell::release_tests::closure_prefetch_repeat_is_fully_local_and_reuses_the_same_version ... FAILED",
+          "test cell::residency::budget_task_tests::task_working_set_is_complete_deduplicated_and_runs_with_no_disk_or_peer ... FAILED",
+          "test cell::residency::release_selection::tests::complete_release_switch_rejects_stale_aba_and_foreign_tickets ... FAILED",
+          "test cell::residency::release_selection::tests::complete_release_upgrade_is_explicit_and_legacy_selected_paths_refuse ... FAILED",
+          "test cell::release_tests::closure_prefetch_uses_real_transport_without_publishing_a_marker ... FAILED",
+          "test cell::erasure::retained_plan::paged::restore::tests::paged_consumer_restore_wrong_content_pin_refuses_even_when_shards_are_available ... FAILED",
+          "test cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs ... FAILED",
+          "test unix::tests::client_deadline_covers_fragmented_response_as_one_operation ... FAILED",
+          "test unix::tests::binding_digest_is_stable_and_changes_on_socket_replacement ... FAILED",
+          "test daemon_disconnects_do_not_revoke_other_sessions_v1 ... FAILED",
+          "test parallel_clients_retain_one_durable_scope_winner_v1 ... FAILED",
+          "test separate_daemon_process_survives_restart_and_fences_old_generation ... FAILED",
+          "test separate_daemon_process_refuses_tampered_and_partial_journals ... FAILED",
+          "test daemon_guard_closes_listener_on_assertion_unwind ... FAILED",
+          "test stalled_connection_capacity_is_released_without_restarting_authority_v1 ... FAILED",
+          "test daemon_anchor_io_failure_still_terminates_authority_v1 ... FAILED",
+          "test native_budget::tests::native_store_path_controls::native_openers_refuse_nonregular_sidecars_before_creating_database ... FAILED"
+        ],
+        "prior_original_missing_compile_input_receipt": {
+          "bytes": 661,
+          "sha256": "f88e426309e7f07f51793625a54d08d91b404a62c4c3919a19ce3b0b690a37f4"
+        },
+        "returncode": 101,
+        "seconds": 938.583,
+        "source_lock": {
+          "bytes": 42774,
+          "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
+        },
+        "stderr": {
+          "bytes": 58090,
+          "sha256": "850e22ad358d930db24de5f24006abca0280b07e1680c1df2898d83a6684a539"
+        },
+        "stdout": {
+          "bytes": 441709,
+          "sha256": "61e0c28f50e08acdbc71c1fdc2fafa0a05a5b56cc8f35f66eef172a106f4200a"
+        },
+        "terminals": 280,
+        "totals": [
+          3895,
+          27,
+          18
+        ]
+      },
+      "receipt": {
+        "bytes": 4240,
+        "sha256": "235ead7069890a310b39e6e966ca0774e57b646d708a26d4917c989b86cb42f8"
+      }
+    },
+    "ci_official_serial_harness_source_audit": {
+      "receipt": {
+        "bytes": 3487,
+        "sha256": "683a6a3911885d0c923f923544a12fa86b80d6b9d5a13478af7ba9dbc403455f"
+      },
+      "scope": "repository workflow/script source establishes RUST_TEST_THREADS=1 and explicit DA --test-threads=1; no repository NOFILE policy"
+    },
+    "da_exact_individual_metadata": {
+      "data": {
+        "binary": {
+          "bytes": 163760736,
+          "sha256": "fe20bbdb0c8e2cf9e831642b648611de97a25f24b61a6557001447f3ce7ebbc8"
+        },
+        "cpu_count": 48,
+        "original_failed_names": [
+          "cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_stalled_first_handshake_does_not_hide_the_ready_second_supplier",
+          "cell::bep52_storage::peer::tests::window::parallel_controls::parallel_ready_supplier_finishes_before_stalled_setup_consumes_original_deadline",
+          "cell::release::transport_tests::explicit_rarest_release_profile_keeps_inventory_and_all_members_on_one_v1_budget",
+          "cell::release::transport_tests::rarest::v3_release_closure_model_and_tensor_keep_one_pool_and_aggregate_inventory_budget",
+          "cell::residency::budget_task_tests::prefetch_ram_capacity_refuses_after_metadata_before_any_payload_request",
+          "cell::release_tests::post_link_failure_preserves_complete_marker_for_same_identity_readback",
+          "cell::discovery::tests::owner_manifest_and_observed_source_limits_are_independent_permanent_caps",
+          "cell::release::transport_tests::all_marker_profiles_fetch_two_members_through_one_persistent_connection",
+          "cell::release::transport_tests::aggregate_frame_exhaustion_never_publishes_and_explicit_retry_uses_verified_prefix",
+          "cell::release_tests::closure_prefetch_rejects_changed_owner_generation_before_cache_or_network_work",
+          "cell::release_tests::closure_prefetch_repeat_is_fully_local_and_reuses_the_same_version",
+          "cell::residency::budget_task_tests::task_working_set_is_complete_deduplicated_and_runs_with_no_disk_or_peer",
+          "cell::residency::release_selection::tests::complete_release_switch_rejects_stale_aba_and_foreign_tickets",
+          "cell::residency::release_selection::tests::complete_release_upgrade_is_explicit_and_legacy_selected_paths_refuse",
+          "cell::release_tests::closure_prefetch_uses_real_transport_without_publishing_a_marker",
+          "cell::erasure::retained_plan::paged::restore::tests::paged_consumer_restore_wrong_content_pin_refuses_even_when_shards_are_available",
+          "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs"
+        ],
+        "rlimit_nofile": [
+          1024,
+          1048576
+        ],
+        "scope": "same actual original default DA test binary, one exact original test per process, unchanged limits and assertions; parallel original failure retained"
+      },
+      "receipt": {
+        "bytes": 2412,
+        "sha256": "2ca1d78fedeb8c98a05ebc81a9195111abfb1baaea0e0a19d4ab0e6ff69066a8"
+      }
+    },
+    "da_exact_individual_rows": {
+      "data": [
+        {
+          "exit": 0,
+          "name": "cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_stalled_first_handshake_does_not_hide_the_ready_second_supplier",
+          "passed": true,
+          "seconds": 0.278,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 267,
+            "sha256": "f0a63efa124fa632a76309c5f44525a9fac6667e8f532d308e6da06b37d04ee7"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 0.27s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::bep52_storage::peer::tests::window::parallel_controls::parallel_ready_supplier_finishes_before_stalled_setup_consumes_original_deadline",
+          "passed": true,
+          "seconds": 0.306,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 269,
+            "sha256": "199956c0893451c8a3169f30870fc0767ecc268cad3743e00c59dc74d094cfb6"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 0.30s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::release::transport_tests::explicit_rarest_release_profile_keeps_inventory_and_all_members_on_one_v1_budget",
+          "passed": true,
+          "seconds": 0.321,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 240,
+            "sha256": "f06011db2dcdba3e4a4ad8b1990effd8424c5273c5262bd961b6164263f20510"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 0.32s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::release::transport_tests::rarest::v3_release_closure_model_and_tensor_keep_one_pool_and_aggregate_inventory_budget",
+          "passed": true,
+          "seconds": 1.403,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 248,
+            "sha256": "334a7a109c805384f88388d1f1eb70abc118a3d80543129e66d79f69915d3875"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 1.40s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::residency::budget_task_tests::prefetch_ram_capacity_refuses_after_metadata_before_any_payload_request",
+          "passed": true,
+          "seconds": 0.407,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 235,
+            "sha256": "35fbfbd6f19b9fa4458a3ca73eb80537caf62ac12042583ce2d9897904880634"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 0.40s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::release_tests::post_link_failure_preserves_complete_marker_for_same_identity_readback",
+          "passed": true,
+          "seconds": 0.469,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 219,
+            "sha256": "5f63c731e882d9692298fab724521fb8e7a1799195b66de43cec15d3ae683245"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 0.46s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::discovery::tests::owner_manifest_and_observed_source_limits_are_independent_permanent_caps",
+          "passed": true,
+          "seconds": 7.598,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 224,
+            "sha256": "f8e58784de3845d2bd475cdc86d0c02dada71fcfd7eb1456020d2d6c7423de75"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 7.59s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::release::transport_tests::all_marker_profiles_fetch_two_members_through_one_persistent_connection",
+          "passed": true,
+          "seconds": 1.221,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 231,
+            "sha256": "3ac40836b07268b09a6744e742cc7e076de882f30def5c0a06f2d54a04561fec"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 1.21s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::release::transport_tests::aggregate_frame_exhaustion_never_publishes_and_explicit_retry_uses_verified_prefix",
+          "passed": true,
+          "seconds": 1.055,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 242,
+            "sha256": "e64082a6209dafa4b30ba3b70fd175943886d0a6208f160da91864fb4253b5ef"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 1.05s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::release_tests::closure_prefetch_rejects_changed_owner_generation_before_cache_or_network_work",
+          "passed": true,
+          "seconds": 0.327,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 227,
+            "sha256": "f99c22ddfebfe7085eda53024598719cf1f3af93e8e575d27ecc43bfde5641e9"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 0.32s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::release_tests::closure_prefetch_repeat_is_fully_local_and_reuses_the_same_version",
+          "passed": true,
+          "seconds": 0.511,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 215,
+            "sha256": "66f428c790ce95a5848f711b36f7a1086ee07c9c16776c2787596572ceeda152"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 0.51s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::residency::budget_task_tests::task_working_set_is_complete_deduplicated_and_runs_with_no_disk_or_peer",
+          "passed": true,
+          "seconds": 0.301,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 235,
+            "sha256": "e9f4ccb73558e12922bc751a44be08b3d8a7d4a49da52eb25996b2d305f9123e"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 0.30s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::residency::release_selection::tests::complete_release_switch_rejects_stale_aba_and_foreign_tickets",
+          "passed": true,
+          "seconds": 0.393,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 232,
+            "sha256": "c1392bb8ce96576508f8912c4b50bb104aa016ae09a353b698f7f72f9a6ebf90"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 0.39s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::residency::release_selection::tests::complete_release_upgrade_is_explicit_and_legacy_selected_paths_refuse",
+          "passed": true,
+          "seconds": 0.3,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 240,
+            "sha256": "cd733b25b55c3e2f407f6038c6876f2b74971447d10c6339d5ae15c6dda01e43"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 0.29s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::release_tests::closure_prefetch_uses_real_transport_without_publishing_a_marker",
+          "passed": true,
+          "seconds": 0.475,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 213,
+            "sha256": "9010c57ec4fbfb3ec1a5332f637dce10efac89ab925b3bb8b9e1651a79e5211b"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 0.47s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::erasure::retained_plan::paged::restore::tests::paged_consumer_restore_wrong_content_pin_refuses_even_when_shards_are_available",
+          "passed": true,
+          "seconds": 3.834,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 260,
+            "sha256": "e47aabe0af75319a173050e887f794f0b2a1e44ad4b21ed8737d77858cb5d401"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 3.83s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs",
+          "passed": true,
+          "seconds": 17.837,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 265,
+            "sha256": "11d3efc8421c914af021e92adc9dc104c961cc17998d136773eb8e50afca00d9"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1002 filtered out; finished in 17.83s"
+          ]
+        }
+      ],
+      "receipt": {
+        "bytes": 9504,
+        "sha256": "37f7290398f4eac706cf25278bf2afeb61b4105a3c80256ebf4beb2bfbbf0d74"
+      }
+    },
+    "da_four_thread_diagnostic": {
+      "data": {
+        "binary": {
+          "bytes": 163760736,
+          "sha256": "fe20bbdb0c8e2cf9e831642b648611de97a25f24b61a6557001447f3ce7ebbc8"
+        },
+        "failed_names": [
+          "test cell::discovery::equivocation_history_tests::tcp_higher_sequence_cannot_hide_observed_earlier_sequence_equivocation ... FAILED",
+          "test cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs ... FAILED"
+        ],
+        "requested_harness_threads": 4,
+        "returncode": 101,
+        "rlimit_nofile": [
+          1024,
+          1048576
+        ],
+        "sample_count": 4160,
+        "sampled_fd_at_or_above_90pct": 0,
+        "sampled_fd_peak": 157,
+        "scope": "same actual original DA binary full 1003 roster, only test harness concurrent test count4, original per-test assertions/deadlines/internal concurrency and process resource limits unchanged; original default parallel failure preserved",
+        "seconds": 421.389,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 137738,
+          "sha256": "e05f0a917208abcf738de3bf65e713970519aacdc56ea330a67d1d879bfb7fb0"
+        },
+        "terminal": [
+          "FAILED. 1001 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 420.01s"
+        ]
+      },
+      "receipt": {
+        "bytes": 1264,
+        "sha256": "6c19d32dade4f9e9cc21263c28de78389a71a7b766f37a61a376f034db1c8f99"
+      }
+    },
+    "da_official_serial_actual": {
+      "data": {
+        "binary": {
+          "bytes": 163760736,
+          "sha256": "fe20bbdb0c8e2cf9e831642b648611de97a25f24b61a6557001447f3ce7ebbc8"
+        },
+        "failed_names": [],
+        "requested_harness_threads": 1,
+        "returncode": 0,
+        "rlimit_nofile": [
+          1024,
+          1048576
+        ],
+        "sample_count": 10933,
+        "sampled_fd_at_or_above_90pct": 0,
+        "sampled_fd_peak": 120,
+        "scope": "same actual original DA default debug unit binary full1003 roster, repository official serial harness dimension RUST_TEST_THREADS=1 and --test-threads=1; per-test guards/internal concurrency and process NOFILE unchanged, original default and 4-thread diagnostic failures preserved. Not the architecture workflow release build.",
+        "seconds": 1105.91,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 113685,
+          "sha256": "378de36dd4c884bc5f5cb4a35c0bd5d7ebe10bb8ea1703d0471c7c692436e96f"
+        },
+        "terminal": [
+          "ok. 1003 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1104.48s"
+        ]
+      },
+      "receipt": {
+        "bytes": 1052,
+        "sha256": "469df2a75918c370b6ff39edd8a9d6fe7f424fe2aa39533c632e7f75fbf92f7e"
+      }
+    },
+    "exact_original_formal_restores": {
+      "data": [
+        {
+          "bytes": 94521,
+          "git_oid": "880cba7c9ecd4fd471e54dd350e0d5fab50662ba",
+          "path": "formal/pon-nakamoto-v1/vectors/evaluation-quorum-v2.json",
+          "sha256": "711a3cbde34f04394b7d995d0f0f1d077743ea1299407572fb3c789f1b3e587d",
+          "source_references": [
+            "trillionnium/crates/trnm-mvcc-fee/tests/evaluation_quorum_v2.rs"
+          ]
+        },
+        {
+          "bytes": 58922,
+          "git_oid": "0903107d5ff92f32eaefe58f3aaf7c2de0ab044f",
+          "path": "formal/pon-nakamoto-v1/vectors/model-evolution-v5.json",
+          "sha256": "c572fea49b7ea4c1beee64623c499fe2565ab462bfe431747aeaea0dc27db1e5",
+          "source_references": [
+            "trillionnium/crates/trnm-mvcc-fee/tests/model_evolution_v5.rs"
+          ]
+        }
+      ],
+      "receipt": {
+        "bytes": 693,
+        "sha256": "cdfd01c426eb4d50b445b44cef17507c0dedef5e9434471a498036539bfba171"
+      }
+    },
+    "peer_settlement_full_serial_metadata": {
+      "data": {
+        "binaries": {
+          "peer-cross": {
+            "bytes": 15353312,
+            "sha256": "72415354e8c47ab3628c0e3f73e7d766e10c4c85c99006a21dacf3b16e22aa0c"
+          },
+          "peer-lib": {
+            "bytes": 17196752,
+            "sha256": "ea21ec191908f27ed223822bb65a276b973ed77cc167a8d2d2db07fe53284c6d"
+          },
+          "settlement-lib": {
+            "bytes": 43516352,
+            "sha256": "9d4bb0f57c6ba1fd1770770fe5c518d34c0cfaae260be39de9a55f89fb829a44"
+          }
+        },
+        "rlimit_nofile": [
+          1024,
+          1048576
+        ],
+        "same_volume": true,
+        "scope": "same three actual original default affected target binaries, full test rosters, repository serial harness, same filesystem short private temp root; original socket path guards and deadlines unchanged",
+        "tmp_root_bytes": 17
+      },
+      "receipt": {
+        "bytes": 739,
+        "sha256": "20e5d24a10c8e2988d254facd34669961ef4cc6e8a90cec07eb08fcdc600c1f4"
+      }
+    },
+    "peer_settlement_full_serial_rows": {
+      "data": [
+        {
+          "exit": 0,
+          "failed_names": [],
+          "original_roster": 90,
+          "role": "peer-lib",
+          "seconds": 6.934,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 7668,
+            "sha256": "d0d2c1857343c0207a01bd30244470002ab0175d310f8a7e552e3aa83419eeb8"
+          },
+          "terminal": [
+            "ok. 90 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.92s"
+          ]
+        },
+        {
+          "exit": 0,
+          "failed_names": [],
+          "original_roster": 8,
+          "role": "peer-cross",
+          "seconds": 6.547,
+          "stderr": {
+            "bytes": 246,
+            "sha256": "270a38397c76c861077a7213b58d5d9ff098a45da5ca76653cac3ab00c0900da"
+          },
+          "stdout": {
+            "bytes": 672,
+            "sha256": "432356b156c02ffde9a5605f8f1fb597fe76e1b192bf928638988838825ea24e"
+          },
+          "terminal": [
+            "ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.54s"
+          ]
+        },
+        {
+          "exit": 0,
+          "failed_names": [],
+          "original_roster": 137,
+          "role": "settlement-lib",
+          "seconds": 45.875,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 13985,
+            "sha256": "3f6a5fca08e99d35f9de0e467d321696ddaf9b798a4ee6c9193d3ad67a962ae6"
+          },
+          "terminal": [
+            "ok. 136 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 45.69s"
+          ]
+        }
+      ],
+      "receipt": {
+        "bytes": 1473,
+        "sha256": "6e2cffd17e2de3e485eff955a8415120cde6c6a9446e788c0feea054bd950b3d"
+      }
+    },
+    "peer_short_first_two_metadata": {
+      "data": {
+        "binaries": {
+          "peer-cross": {
+            "bytes": 12197832,
+            "sha256": "41395bc5b69271f45f4f8a6d082cd85cf4908894172cdfdd3837ed0b9128e184"
+          },
+          "peer-lib": {
+            "bytes": 17196752,
+            "sha256": "ea21ec191908f27ed223822bb65a276b973ed77cc167a8d2d2db07fe53284c6d"
+          },
+          "settlement-lib": {
+            "bytes": 43516352,
+            "sha256": "9d4bb0f57c6ba1fd1770770fe5c518d34c0cfaae260be39de9a55f89fb829a44"
+          }
+        },
+        "original_failed_test_count": 10,
+        "original_tmp_root_bytes": 80,
+        "rlimit_nofile": [
+          1024,
+          1048576
+        ],
+        "same_volume": true,
+        "scope": "same actual binaries, same host/filesystem, original socket path guard and deadline, only shorter private temp root and per-test independent process",
+        "short_private_tmp_root_bytes": 17
+      },
+      "receipt": {
+        "bytes": 771,
+        "sha256": "f5eb337c359464513a7dc2cb7631c6e17f9e4d64d9cc1eaff3e3c2812542c439"
+      }
+    },
+    "peer_short_first_two_rows": {
+      "data": [
+        {
+          "exit": 0,
+          "name": "unix::tests::client_deadline_covers_fragmented_response_as_one_operation",
+          "passed": true,
+          "role": "peer-lib",
+          "seconds": 0.188,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 198,
+            "sha256": "6e403081b0cc32e9a7dfad84f90045d96e625882782f7f88b710a90fb3abee77"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 89 filtered out; finished in 0.18s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "unix::tests::binding_digest_is_stable_and_changes_on_socket_replacement",
+          "passed": true,
+          "role": "peer-lib",
+          "seconds": 0.004,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 197,
+            "sha256": "cff125c8dd1fd1a34e0ece94cd9d77443943b791d0336a56532f9c2cb331492d"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 89 filtered out; finished in 0.00s"
+          ]
+        }
+      ],
+      "receipt": {
+        "bytes": 1086,
+        "sha256": "e02f9bba1116000e810b5ff4767a6a6acecdbdba8656dfd633d9d1053eb245fe"
+      }
+    },
+    "peer_short_remaining_metadata": {
+      "data": {
+        "binaries": {
+          "peer-cross": {
+            "bytes": 15353312,
+            "sha256": "72415354e8c47ab3628c0e3f73e7d766e10c4c85c99006a21dacf3b16e22aa0c"
+          },
+          "settlement-lib": {
+            "bytes": 43516352,
+            "sha256": "9d4bb0f57c6ba1fd1770770fe5c518d34c0cfaae260be39de9a55f89fb829a44"
+          }
+        },
+        "original_remaining_failed_count": 8,
+        "original_tmp_root_bytes": 80,
+        "prior_two_actual_passes": {
+          "bytes": 1086,
+          "sha256": "e02f9bba1116000e810b5ff4767a6a6acecdbdba8656dfd633d9d1053eb245fe"
+        },
+        "rlimit_nofile": [
+          1024,
+          1048576
+        ],
+        "same_volume": true,
+        "scope": "exact actual peer cross test binary distinguished by original test roster; same host/filesystem, original socket/deadline guards, shorter private root and per-test independent process",
+        "short_private_tmp_root_bytes": 17
+      },
+      "receipt": {
+        "bytes": 813,
+        "sha256": "884d7ccbdf2257b3dff91be145e190104b6d79960ffc28c18912683f7aa22a63"
+      }
+    },
+    "peer_short_remaining_rows": {
+      "data": [
+        {
+          "exit": 0,
+          "name": "daemon_disconnects_do_not_revoke_other_sessions_v1",
+          "passed": true,
+          "role": "peer-cross",
+          "seconds": 0.087,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 175,
+            "sha256": "d4e85cd02ccf8ffa4a5590fe59716bb41a9b10b0a2d81d3970661580f97e8247"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.08s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "parallel_clients_retain_one_durable_scope_winner_v1",
+          "passed": true,
+          "role": "peer-cross",
+          "seconds": 0.111,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 176,
+            "sha256": "05f175262ddd2d8fe8338af4f5ff41f17244d081771849874658820537883378"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.11s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "separate_daemon_process_survives_restart_and_fences_old_generation",
+          "passed": true,
+          "role": "peer-cross",
+          "seconds": 5.268,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 191,
+            "sha256": "df6a88ff749a87c9d83f1d87934bfe2ac4304460cf532ed03f92f36010056ff9"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 5.26s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "separate_daemon_process_refuses_tampered_and_partial_journals",
+          "passed": true,
+          "role": "peer-cross",
+          "seconds": 0.21,
+          "stderr": {
+            "bytes": 168,
+            "sha256": "c7aff36588cc73015f4f722c670f69cc026048e23da59490faf323bbc5909dc2"
+          },
+          "stdout": {
+            "bytes": 186,
+            "sha256": "25815c3ff18924625ee18b478071d46951149096e2e78aa24e476367bae9d6fb"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.20s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "daemon_guard_closes_listener_on_assertion_unwind",
+          "passed": true,
+          "role": "peer-cross",
+          "seconds": 0.038,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 173,
+            "sha256": "85c5840838ff62e4e2acfd564a263f25cc4c020ac2e2fa290cb724c9c9da0ccd"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.03s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "stalled_connection_capacity_is_released_without_restarting_authority_v1",
+          "passed": true,
+          "role": "peer-cross",
+          "seconds": 0.234,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 196,
+            "sha256": "914430ebfec74c7b9cace832a61a946245196186656aa3758cd3c307b7bd0d9e"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.23s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "daemon_anchor_io_failure_still_terminates_authority_v1",
+          "passed": true,
+          "role": "peer-cross",
+          "seconds": 0.093,
+          "stderr": {
+            "bytes": 78,
+            "sha256": "57c834f437193144b1cd8ef9725e6e8757b4866aadb0c86a05016b137aa4bb7c"
+          },
+          "stdout": {
+            "bytes": 179,
+            "sha256": "2bfc8e8e38b766d1e110a879678b1a07dbde69386c648d4b4d3f745e931c86ac"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.09s"
+          ]
+        },
+        {
+          "exit": 0,
+          "name": "native_budget::tests::native_store_path_controls::native_openers_refuse_nonregular_sidecars_before_creating_database",
+          "passed": true,
+          "role": "settlement-lib",
+          "seconds": 0.012,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 243,
+            "sha256": "7b1fd05a063809a2ca193595a6deac2fb6b8c0c431c28fda17e59386b6c60919"
+          },
+          "terminal": [
+            "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 136 filtered out; finished in 0.01s"
+          ]
+        }
+      ],
+      "receipt": {
+        "bytes": 4296,
+        "sha256": "3d24c3e2548dbe83d5c4666f8637cd8d272e08c3c2ddc9138a955e322b838e71"
+      }
+    }
+  },
+  "original_four_thread_diagnostic_failure_classes": [
+    "original TCP request deadline/WouldBlock at exact announce before provider selection; no claim about final semantic assertion",
+    "CacheWriterBusy at original retained shard capacity fixture"
+  ],
+  "production_activation": false,
+  "publication_parent": "d0d9d686315dc8e34ecb1440b63794c990d36ac1",
+  "retirement_accepted": false,
+  "schema": "trnm.v7-nonnode-original-workspace-regression-replay-bounded.v1",
+  "scope": "Actual current V7 default non-Node workspace lib/bin/integration original test scope and exact affected original target reruns. Initial sparse formal compile inputs restored by exact Git identity; two explicitly held DA example evidence inputs were not read/restored or claimed. Original default unbounded harness result 3895/27/18 retained, every failed case individually passed on the same actual binaries, then all four complete affected targets passed under repository serial harness, with same original per-test rules and same NOFILE; short same-volume private temp root used for original socket-path peer/settlement targets. DA four-thread diagnostic two failures retained, sampled peak157/1024, no sole causality claimed; official serial DA1003/1003 passed, sampled peak120/1024. Aggregate replacement readback is 3922 passed,0 failed,18 existing ignores across original tested targets; not a single monolithic clean default invocation, no Node/DA example/release/whole-chain/production qualification.",
+  "source_parent": "c6cc005c9bb30a6051c1392f9c910ea6c5ea10e5",
+  "status": "PASS_BOUNDED_ORIGINAL_NONNODE_REPLAY_COMPOSITE",
+  "whole_chain_native": false
+}

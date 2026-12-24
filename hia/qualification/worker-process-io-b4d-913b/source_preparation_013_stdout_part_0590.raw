@@ -1,0 +1,18 @@
+original lines 1823-1829
+        lifetime > Duration::ZERO && lifetime <= Duration::from_secs(3600),
+        "SERVER_BUDGET",
+    )?;
+    listener.set_nonblocking(true)?;
+    let listeners = (0..3)
+        .map(|_| listener.try_clone())
+        .collect::<std::io::Result<Vec<_>>>()?;
+
+original lines 1894-1900
+                            .lock()
+                            .map_err(|_| "METRICS_POISONED")?
+                            .socket_connections += 1;
+                        socket.set_nonblocking(false)?;
+                        if admission.is_some() {
+                            socket.set_nodelay(true)?;
+                        }
+

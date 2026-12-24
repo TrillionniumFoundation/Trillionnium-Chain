@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Qualify the four published HIA process-I/O components on the fixed b4d canonical source."""
+import hashlib,json,os,re,stat,struct,subprocess,sys,traceback
+from pathlib import Path
+ROOT=Path("/home/qian-qi/chain-hia-913b-component-canonical-b4d-qualification-r1");WORK=ROOT/"worktree-r2";CAND=ROOT/"candidate-r1";OUT=ROOT/"component-validation-r1"
+SOURCE_DEFINITION_SHA256="3bd604c3d1b8773f4a2ed255dd6bf15cb5b7fa0aafecc4f13da780af62dff9f2"
+RUST=Path("/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin")
+COMPILER=Path("/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf")
+os.umask(0o077);sys.dont_write_bytecode=True
+def read(p,links=False):
+ p=Path(p);assert p.is_absolute() and p.resolve(strict=True)==p,str(p)
+ a=p.lstat();assert stat.S_ISREG(a.st_mode) and (links or a.st_nlink==1),str(p)
+ raw=p.read_bytes();b=p.lstat()
+ assert all(getattr(a,k)==getattr(b,k) for k in ("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")),str(p)
+ return raw,{"path":str(p),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"mode":stat.S_IMODE(b.st_mode)}
+def git_admin_state():
+ g=WORK/".git";result={}
+ for p in sorted(g.rglob("*")):
+  name=p.relative_to(g).as_posix()
+  if name.startswith("objects/") and name!="objects/info/alternates":continue
+  assert not p.is_symlink()
+  if not p.is_file():continue
+  a=p.lstat();before=(a.st_dev,a.st_ino,a.st_mode,a.st_nlink,a.st_size,a.st_mtime_ns,a.st_ctime_ns)
+  body,pin=read(p);z=p.lstat();assert before==(z.st_dev,z.st_ino,z.st_mode,z.st_nlink,z.st_size,z.st_mtime_ns,z.st_ctime_ns)
+  result[name]={"bytes":pin["bytes"],"sha256":pin["sha256"],"mode":pin["mode"],"stat":list(before)}
+ return result
+def put(p,b,mode=0o600):
+ p=Path(p);assert p.is_relative_to(ROOT);p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open("xb") as f:f.write(b)
+ os.chmod(p,mode);assert read(p)[0]==b;return read(p)[1]
+def save(p,j):return put(p,(json.dumps(j,indent=2,sort_keys=True)+"\n").encode())
+assert not OUT.exists();OUT.mkdir();(OUT/"tmp").mkdir()
+env={"PATH":str(RUST)+":/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1","GIT_OPTIONAL_LOCKS":"0","GIT_NO_LAZY_FETCH":"1","TMPDIR":str(OUT/"tmp"),"HIA_TOOLCHAIN_ROOT":"/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta","CARGO_HOME":"/home/qian-qi/.cargo","CARGO_TARGET_DIR":str(OUT/"cargo-target"),"CARGO_BUILD_JOBS":"2","RUSTC":str(RUST/"rustc"),"RUSTDOC":str(RUST/"rustdoc"),"LD_LIBRARY_PATH":str(RUST.parent/"lib")}
+commands=[]
+def run(name,argv,extra=None,cwd=WORK,timeout=1200,expected=0):
+ ee=dict(env);ee.update(extra or {});i=len(commands);row={"name":name,"argv":[str(x) for x in argv],"cwd":str(cwd),"environment":ee};commands.append(row);r=None
+ try:
+  r=subprocess.run(row["argv"],cwd=cwd,env=ee,capture_output=True,timeout=timeout);row["exit_code"]=r.returncode
+ except BaseException as e:row["launch_error"]={"type":type(e).__name__,"message":str(e)};raise
+ finally:
+  if r is not None:
+   for k in ("stdout","stderr"):row[k]=put(OUT/f"command-{i:02}.{k}.raw",getattr(r,k))
+  row["record"]=save(OUT/f"command-{i:02}.json",row)
+ if expected is not None:assert r.returncode==expected,(name,r.returncode,r.stderr[-8192:])
+ if git_before is not None:assert git_admin_state()==git_before,(name,"qualification Git administration changed")
+ return r,row
+def elf(raw):
+ assert raw[:6]==b"\x7fELF\x02\x01"
+ h=struct.unpack_from("<16sHHIQQQIHHHHHH",raw,0);assert h[2]==62
+ rows=[struct.unpack_from("<IIQQQQIIQQ",raw,h[6]+i*h[11]) for i in range(h[12])]
+ names=rows[h[13]];strings=raw[names[4]:names[4]+names[5]]
+ def name(table,at):return table[at:table.index(b"\0",at)].decode()
+ sections={name(strings,r[0]):r for r in rows};symbols={}
+ for r in rows:
+  if r[1]!=2:continue
+  t=rows[r[6]];tab=raw[t[4]:t[4]+t[5]]
+  for at in range(r[4],r[4]+r[5],r[9]):
+   n,info,other,ndx,value,size=struct.unpack_from("<IBBHQQ",raw,at)
+   if ndx and n:symbols.setdefault(name(tab,n),[]).append({"value":value,"size":size,"info":info,"visibility":other,"section":ndx})
+ loads=[struct.unpack_from("<IIQQQQQQ",raw,h[5]+i*h[9]) for i in range(h[10])]
+ return sections,symbols,loads
+def native_text(executable,obj,symbol):
+ eraw=read(executable)[0];oraw=read(obj)[0]
+ es,ey,loads=elf(eraw);ss,sy,_=elf(oraw)
+ assert len(ey.get(symbol,[]))==len(sy.get(symbol,[]))==1,symbol
+ section=ss[".text"];original=oraw[section[4]:section[4]+section[5]]
+ first=ey[symbol][0]["value"]-(sy[symbol][0]["value"]-section[3]);last=first+len(original)
+ matching=[p for p in loads if p[0]==1 and p[1]&5==5 and not p[1]&2 and p[3]<=first and last<=p[3]+p[5]]
+ assert len(matching)==1
+ p=matching[0];at=p[2]+first-p[3];actual=eraw[at:at+len(original)]
+ assert actual==original,(symbol,len(original))
+ return {"symbol":symbol,"object":read(obj)[1],"loaded_text_bytes":len(original),"loaded_text_sha256":hashlib.sha256(original).hexdigest(),"virtual_address":first,"visibility":ey[symbol][0]["visibility"],"binding":ey[symbol][0]["info"]>>4,"complete_rx_text_equal":True}
+
+report={"schema":"trnm.worker-process-io.canonical-b4d.actual-component.v1","status":"FAIL","actual_parent":None,"research_targets":[],"whole_worker_qualified":False,"whole_chain_qualified":False,"global_gates_open":9,"global_gates_retired":0,"production_root_written":False,"scope":{"full_worker_crate_builds":0,"ordinary_worker_binary_builds":0,"original_collector_tests":0,"selected_collector_tests":0,"new_group_signal_tests":0,"worker_full9_27_36_executed":False}}
+before=candidate_before=git_before=None
+try:
+ raw_source_definition=read(ROOT/"preparation-r2/result.json")[0]
+ assert hashlib.sha256(raw_source_definition).hexdigest()==SOURCE_DEFINITION_SHA256
+ src=json.loads(raw_source_definition)
+ assert src["status"]=="FIXED_B4D_SOURCE_PREPARED_NOT_QUALIFIED"
+ assert src["actual_parent"]=="b4d12adcfa597690113671e8f98801c07704645f"
+ assert src["component_commit"]=="3abe0e31bfd8ec4e59f4533bcf03c056447bea00"
+ assert src["source_count"]==len(src["source_map"])
+ assert src["expected_qualified_source_count"]==src["source_count"]+12
+ assert len(src["omitted_fresh_metadata"])==12
+ assert src["original_sources_unchanged"] is True and src["research_targets"]==[]
+ git_before=git_admin_state();assert git_before==src["git_administrative_state"]
+ report["git_administrative_state_before"]=save(OUT/"git-admin-before.json",git_before)
+ report["actual_parent"]=src["actual_parent"]
+ report["source_overlay"]=src["source_overlay"]
+ report["registry_before_count"]=src["registry_before_count"];report["registry_after_count"]=src["registry_after_count"]
+ assert report["registry_before_count"]==90 and report["registry_after_count"]==94
+ report["source_definition"]=read(ROOT/"preparation-r2/result.json")[1]
+ report["controller"]=read(Path(__file__).resolve())[1]
+ candidate_before={rel:read(row["path"])[1] for rel,row in src["source_map"].items()}
+ for rel,row in candidate_before.items():
+  assert all(row[k]==src["source_map"][rel][k] for k in ("bytes","sha256","mode")),(rel,"admitted source identity changed")
+  work_body,work_pin=read(WORK/rel)
+  assert work_body==read(row["path"])[0] and work_pin["mode"]==row["mode"]
+ assert {p.relative_to(WORK).as_posix() for p in WORK.rglob("*") if p.is_file() and ".git" not in p.relative_to(WORK).parts}==set(candidate_before)
+ assert subprocess.check_output(["/usr/bin/git","-C",str(WORK),"rev-parse","HEAD"],env=env).decode().strip()==src["actual_parent"]
+ run("original-preflight-before-native-build",["/usr/bin/bash","scripts/project-preflight.sh","--dev"])
+ artifacts={};report["metadata_installations"]=[]
+ for role,platform in (("retained_pipe","worker_pipe_borrowed_v1"),("retained_waitid","worker_waitid_v1"),("retained_pidfd","worker_pidfd_v1"),("group_signal","worker_group_signal_v1")):
+  target=OUT/(role+"-static-build")
+  run(role+"-real-selfhost-and-static-archive",["/usr/bin/python3.12","-B",WORK/"hia/platform"/platform/"static_build.py","--source-root",WORK,"--output",target,"--compiler",COMPILER],timeout=300)
+  product=json.loads(read(target/"result.json")[0]);assert product["status"]=="PASS" and len(product["objects"])==2 and len(product["metadata"])==3
+  for rel,ref in product["metadata"].items():
+   raw,pin=read(ref["path"]);assert all(pin[k]==v for k,v in ref.items() if k in pin)
+   installed=WORK/rel;old=None
+   assert not installed.exists(),("fresh canonical candidate already has generated component metadata",rel)
+   put(installed,raw,pin["mode"])
+   report["metadata_installations"].append({"relative":rel,"before":old,"producer":ref,"installed":read(installed)[1]})
+  artifacts[role]={"result":read(target/"result.json")[1],"product":product}
+ report["actual_native_artifacts"]={role:v["result"] for role,v in artifacts.items()}
+ report["new_native_members"]=8;report["new_metadata_files"]=12
+ assert len(report["metadata_installations"])==12
+ assert {row["relative"] for row in report["metadata_installations"]}==set(src["omitted_fresh_metadata"])
+ report["all_four_components_rebuilt_from_this_actual_parent_source"]=True
+ run("generated-binding-format-check",[RUST/"rustfmt","--edition","2021","--config","skip_children=true","--check",WORK/"trillionnium/crates/trnm-worker-agent/native/worker_group_signal_binding.rs",WORK/"trillionnium/crates/trnm-worker-agent/native/worker_pidfd_binding.rs",WORK/"trillionnium/crates/trnm-worker-agent/native/worker_waitid_binding.rs",WORK/"trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_binding.rs",WORK/"trillionnium/crates/trnm-worker-agent/build.rs"])
+ before={p.relative_to(WORK).as_posix():read(p)[1] for p in sorted(WORK.rglob("*")) if p.is_file() and ".git" not in p.relative_to(WORK).parts}
+ assert len(before)==src["expected_qualified_source_count"],(len(before),src["expected_qualified_source_count"])
+ report["complete_component_source_before"]=save(OUT/"source-before.json",before)
+ report["complete_component_source_count"]=len(before)
+ original=read(ROOT/"originals-r1/trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs")[0].decode()
+ names=re.findall(r"#\[test\]\s*fn\s+([A-Za-z_][A-Za-z_0-9]*)",original)
+ assert len(names)==len(set(names))==15,names
+ new_tests=re.findall(r"#\[test\]\s*fn\s+([A-Za-z_][A-Za-z_0-9]*)",read(WORK/"trillionnium/crates/trnm-worker-agent/src/command_runtime_group_signal_hia_tests.rs")[0].decode())
+ pidfd_tests=re.findall(r"#\[test\]\s*fn\s+([A-Za-z_][A-Za-z_0-9]*)",read(WORK/"trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia_tests.rs")[0].decode())
+ waitid_tests=re.findall(r"#\[test\]\s*fn\s+([A-Za-z_][A-Za-z_0-9]*)",read(WORK/"trillionnium/crates/trnm-worker-agent/src/command_runtime_waitid_hia_tests.rs")[0].decode())
+ pipe_tests=re.findall(r"#\[test\]\s*fn\s+([A-Za-z_][A-Za-z_0-9]*)",read(WORK/"trillionnium/crates/trnm-worker-agent/src/command_runtime_pipe_hia_tests.rs")[0].decode())
+ assert len(new_tests)==6 and len(pidfd_tests)==7 and len(waitid_tests)==6 and len(pipe_tests)==4
+ report["test_rosters"]={};report["complete_native_text_proofs"]={};report["ordinary_binaries"]={};report["ordinary_complete_native_text_proofs"]={}
+ symbols=("trnm_worker_group_signal_step_hia_v1","trnm_worker_group_kill_once_v1","trnm_worker_pidfd_step_hia_v1","trnm_worker_pidfd_open_once_v1","trnm_worker_waitid_step_hia_v1","trnm_worker_waitid_once_v1","trnm_worker_pipe_step_hia_v1","trnm_worker_pipe_read_once_v1","trnm_worker_pipe_fcntl_once_v1")
+ for profile in ("original_rust","selected"):
+  ee={} if profile=="original_rust" else {"TRNM_WORKER_GROUP_SIGNAL_PROFILE":"selfhost","TRNM_WORKER_PIDFD_PROFILE":"selfhost","TRNM_WORKER_WAITID_PROFILE":"selfhost","TRNM_WORKER_PIPE_DRAIN_PROFILE":"selfhost"}
+  ee["CARGO_TARGET_DIR"]=str(OUT/profile/"cargo-target")
+  metadata_argv=[RUST/"cargo","metadata","--offline","--locked","--format-version=1","--manifest-path",WORK/"trillionnium/crates/trnm-worker-agent/Cargo.toml","--no-default-features"]
+  if profile=="selected":metadata_argv+=["--features","worker-group-signal-candidate,worker-pidfd-candidate,worker-waitid-candidate,worker-pipe-drain-candidate"]
+  metadata_result,metadata_command=run(profile+"-exact-locked-cargo-graph",metadata_argv,extra=ee,cwd=WORK/"trillionnium")
+  metadata_doc=json.loads(metadata_result.stdout)
+  worker_packages=[x for x in metadata_doc["packages"] if x["name"]=="trnm-worker-agent" and x["manifest_path"]==str(WORK/"trillionnium/crates/trnm-worker-agent/Cargo.toml")]
+  assert len(worker_packages)==1
+  worker_nodes=[x for x in metadata_doc["resolve"]["nodes"] if x["id"]==worker_packages[0]["id"]]
+  assert len(worker_nodes)==1
+  expected_graph_features=[] if profile=="original_rust" else ["worker-group-signal-candidate","worker-pidfd-candidate","worker-pipe-drain-candidate","worker-waitid-candidate"]
+  assert sorted(worker_nodes[0]["features"])==expected_graph_features,worker_nodes[0]["features"]
+  report.setdefault("cargo_graphs",{})[profile]={"command":metadata_command["record"],"raw_graph":metadata_command["stdout"],"worker_package":worker_packages[0]["id"],"worker_features":expected_graph_features,"resolved_packages":len(metadata_doc["resolve"]["nodes"]),"workspace_members":metadata_doc["workspace_members"]}
+  argv=[RUST/"cargo","test","--offline","--locked","-p","trnm-worker-agent","--bin","trnm-worker-agent","--no-default-features","--no-run","--message-format=json"]
+  if profile=="selected":argv+=["--features","worker-group-signal-candidate,worker-pidfd-candidate,worker-waitid-candidate,worker-pipe-drain-candidate"]
+  result,command=run(profile+"-complete-worker-crate-build",argv,extra=ee,cwd=WORK/"trillionnium",timeout=7200)
+  messages=[json.loads(line) for line in result.stdout.decode().splitlines() if line.startswith("{")]
+  binaries=[m["executable"] for m in messages if m.get("reason")=="compiler-artifact" and m.get("target",{}).get("name")=="trnm-worker-agent" and m.get("profile",{}).get("test") and m.get("executable")]
+  assert len(set(binaries))==1,binaries
+  raw,origin=read(Path(binaries[0]),links=True);binary=OUT/profile/"unit.elf";binary_ref=put(binary,raw,0o500)
+  report["scope"]["full_worker_crate_builds"]+=1
+  listing,_=run(profile+"-actual-unit-roster",[binary,"--list"],extra=ee)
+  roster=sorted(line.removesuffix(": test") for line in listing.stdout.decode().splitlines() if line.endswith(": test") and line.startswith("command_runtime_exec::"))
+  expected=set(names) if profile=="original_rust" else set(names+new_tests+pidfd_tests+waitid_tests+pipe_tests)
+  assert len(roster)==len(expected) and {v.rsplit("::",1)[-1] for v in roster}==expected,(profile,roster,expected)
+  compiled=[m for m in messages if m.get("reason")=="compiler-artifact" and m.get("executable")==binaries[0]]
+  assert len(compiled)==1
+  actual_features=sorted(compiled[0]["features"])
+  assert actual_features==([] if profile=="original_rust" else ["worker-group-signal-candidate","worker-pidfd-candidate","worker-pipe-drain-candidate","worker-waitid-candidate"]),actual_features
+  report["test_rosters"][profile]={"actual_features":actual_features,"binary":binary_ref,"cargo_origin":origin,"tests":roster,"count":len(roster)}
+  _,sy,_=elf(raw)
+  if profile=="original_rust":
+   assert not any(sy.get(symbol) for symbol in symbols)
+   report["original_rust_has_no_native_signal_pidfd_waitid_or_pipe_symbols"]=True
+  else:
+   proofs=[]
+   for role,step_symbol,transport_symbol in (
+    ("group_signal","trnm_worker_group_signal_step_hia_v1","trnm_worker_group_kill_once_v1"),
+    ("retained_pidfd","trnm_worker_pidfd_step_hia_v1","trnm_worker_pidfd_open_once_v1"),
+    ("retained_waitid","trnm_worker_waitid_step_hia_v1","trnm_worker_waitid_once_v1"),
+    ("retained_pipe","trnm_worker_pipe_step_hia_v1","trnm_worker_pipe_read_once_v1")):
+    product=artifacts[role]["product"];step=next(ref for name,ref in product["objects"].items() if name.endswith("-step.o"));transport=next(ref for name,ref in product["objects"].items() if name.endswith("-transport.o"))
+    proofs += [native_text(binary,step["path"],step_symbol),native_text(binary,transport["path"],transport_symbol)]
+   assert all(len(sy.get(symbol,[]))==1 for symbol in symbols)
+   assert all(sy[symbol][0]["info"]>>4==1 for symbol in ("trnm_worker_group_kill_once_v1","trnm_worker_pidfd_open_once_v1","trnm_worker_waitid_once_v1","trnm_worker_pipe_read_once_v1","trnm_worker_pipe_fcntl_once_v1"))
+   report["complete_native_text_proofs"][profile]=proofs
+  result,_=run(profile+"-complete-collector-and-component-tests",[binary,"command_runtime_exec::","--nocapture","--test-threads=1"],extra=ee,timeout=180)
+  text=result.stdout.decode();assert f"test result: ok. {len(roster)} passed; 0 failed;" in text,text[-8192:]
+  for name in roster:assert ("test "+name+" ... ok") in text,name
+  if profile=="original_rust":report["scope"]["original_collector_tests"]=len(roster)
+  else:report["scope"]["selected_collector_tests"]=len(roster);report["scope"]["new_group_signal_tests"]=len(new_tests)
+  ordinary_argv=[RUST/"cargo","build","--offline","--locked","-p","trnm-worker-agent","--bin","trnm-worker-agent","--no-default-features","--message-format=json"]
+  if profile=="selected":ordinary_argv+=["--features","worker-group-signal-candidate,worker-pidfd-candidate,worker-waitid-candidate,worker-pipe-drain-candidate"]
+  ordinary_result,ordinary_command=run(profile+"-ordinary-non-test-worker-binary-build",ordinary_argv,extra=ee,cwd=WORK/"trillionnium",timeout=7200)
+  ordinary_messages=[json.loads(line) for line in ordinary_result.stdout.decode().splitlines() if line.startswith("{")]
+  ordinary_artifacts=[m for m in ordinary_messages if m.get("reason")=="compiler-artifact" and m.get("target",{}).get("name")=="trnm-worker-agent" and not m.get("profile",{}).get("test") and m.get("executable")]
+  assert len(ordinary_artifacts)==1
+  ordinary_features=sorted(ordinary_artifacts[0]["features"]);assert ordinary_features==actual_features
+  ordinary_raw,ordinary_origin=read(Path(ordinary_artifacts[0]["executable"]),links=True)
+  ordinary_binary=OUT/profile/"trnm-worker-agent.elf";ordinary_ref=put(ordinary_binary,ordinary_raw,0o500)
+  report["ordinary_binaries"][profile]={"binary":ordinary_ref,"cargo_origin":ordinary_origin,"actual_features":ordinary_features,"build_command":ordinary_command["record"],"profile_test":False}
+  report["scope"]["ordinary_worker_binary_builds"]+=1
+  _,ordinary_symbols,_=elf(ordinary_raw)
+  if profile=="original_rust":
+   assert not any(ordinary_symbols.get(symbol) for symbol in symbols)
+   report["ordinary_default_all_nine_native_symbols_absent"]=True
+  else:
+   ordinary_proofs=[]
+   for role,step_symbol,transport_symbol in (
+    ("group_signal","trnm_worker_group_signal_step_hia_v1","trnm_worker_group_kill_once_v1"),
+    ("retained_pidfd","trnm_worker_pidfd_step_hia_v1","trnm_worker_pidfd_open_once_v1"),
+    ("retained_waitid","trnm_worker_waitid_step_hia_v1","trnm_worker_waitid_once_v1"),
+    ("retained_pipe","trnm_worker_pipe_step_hia_v1","trnm_worker_pipe_read_once_v1")):
+    product=artifacts[role]["product"];step=next(ref for name,ref in product["objects"].items() if name.endswith("-step.o"));transport=next(ref for name,ref in product["objects"].items() if name.endswith("-transport.o"))
+    ordinary_proofs += [native_text(ordinary_binary,step["path"],step_symbol),native_text(ordinary_binary,transport["path"],transport_symbol)]
+   assert all(len(ordinary_symbols.get(symbol,[]))==1 for symbol in symbols)
+   assert all(ordinary_symbols[symbol][0]["info"]>>4==1 for symbol in ("trnm_worker_group_kill_once_v1","trnm_worker_pidfd_open_once_v1","trnm_worker_waitid_once_v1","trnm_worker_pipe_read_once_v1","trnm_worker_pipe_fcntl_once_v1"))
+   report["ordinary_complete_native_text_proofs"][profile]=ordinary_proofs
+  clippy=[RUST/"cargo","clippy","--offline","--locked","-p","trnm-worker-agent","--all-targets","--no-default-features"]
+  if profile=="selected":clippy+=["--features","worker-group-signal-candidate,worker-pidfd-candidate,worker-waitid-candidate,worker-pipe-drain-candidate"]
+  clippy+=["--","-D","warnings"]
+  run(profile+"-strict-worker-clippy",clippy,extra=ee,cwd=WORK/"trillionnium",timeout=7200)
+ migration_result,migration_command=run("complete-current-original-migration-gate",["/usr/bin/python3.12","-B",WORK/"hia/tools/check_migration.py"],timeout=300)
+ migration=json.loads(migration_result.stdout);assert migration["result"]=="PASS" and migration["retired_packages"]==0 and len(migration["open_gates"])==9 and migration["whole_chain_native"] is False
+ report["current_original_migration_gate"]={"command":migration_command["record"],"result":migration}
+ after={p.relative_to(WORK).as_posix():read(p)[1] for p in sorted(WORK.rglob("*")) if p.is_file() and ".git" not in p.relative_to(WORK).parts};assert before==after
+ assert len(report["ordinary_complete_native_text_proofs"]["selected"])==8
+ assert report["scope"]["ordinary_worker_binary_builds"]==2
+ assert candidate_before=={rel:read(row["path"])[1] for rel,row in src["source_map"].items()}
+ git_after=git_admin_state();assert git_after==git_before
+ report["git_administrative_state_after"]=save(OUT/"git-admin-after.json",git_after)
+ report["git_administration_unchanged"]=True
+ report["complete_component_source_unchanged"]=True;report["candidate_source_unchanged"]=True
+ report["group_signal_natural_errno_child_cases"]=8;report["created_group_cases"]=4;report["group_signal_errno_abi_cases"]=4095;report["inherited_pidfd_errno_child_cases"]=8;report["inherited_pidfd_descriptor_zero_child_cases"]=1;report["inherited_waitid_errno_child_cases"]=8
+ report["status"]="PASS_ACTUAL_FOUR_COMPONENTS_ON_FIXED_B4D"
+except BaseException as e:
+ report["failure"]={"type":type(e).__name__,"message":str(e),"traceback":traceback.format_exc()};raise
+finally:
+ report["commands"]=commands;ref=save(OUT/"result.json",report)
+ print(json.dumps({"status":report["status"],"result":ref,"scope":report["scope"]},sort_keys=True))

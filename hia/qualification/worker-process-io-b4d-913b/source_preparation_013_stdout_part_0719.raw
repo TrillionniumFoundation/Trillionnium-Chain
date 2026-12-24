@@ -1,0 +1,36 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_journal_append_line_break_v1
+fn f0(raw:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,output:mutbuf,scratch:mutbuf)
+  position:u64 = call(raw) {"function":"wja_line_break"}
+  extent:usize = buffer.len(raw)
+  length:u64 = int.cast(extent) {"mode":"wrap"}
+  found:bool = compare.lt(position,length)
+  yes:u32 = const() {"value":1}
+  no:u32 = const() {"value":0}
+  status:u32 = select(found,yes,no)
+  ret(status)
+end
+fn wja_line_break(v0:readbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(v0:readbuf)
+  v1:u64 = const() {"value":0}
+  v2:usize = buffer.len(v0)
+  v3:u64 = int.cast(v2) {"mode":"wrap"}
+  jump loop(v0,v1,v3)
+block loop(v4:readbuf,v5:u64,v6:u64)
+  v7:bool = compare.lt(v5,v6)
+  branch v7 byte(v4,v5,v6) done(v6)
+block byte(v8:readbuf,v9:u64,v10:u64)
+  v11:usize = int.cast(v9) {"mode":"wrap"}
+  v12:u8 = buffer.load(v8,v11)
+  v13:u64 = int.cast(v12) {"mode":"wrap"}
+  v14:u64 = const() {"value":10}
+  v15:bool = compare.eq(v13,v14)
+  v16:u64 = const() {"value":13}
+  v17:bool = compare.eq(v13,v16)
+  v18:bool = bool.or(v15,v17)
+  v19:u64 = const() {"value":1}
+  v20:u64 = int.add.wrap(v9,v19)
+  branch v18 done(v9) loop(v8,v20,v10)
+block done(v21:u64)
+  ret(v21)
+end

@@ -1,0 +1,95 @@
+{
+  "actual_backends": {
+    "direct": {
+      "actual_false_calls": 2,
+      "actual_ioctl_calls": 4,
+      "actual_true_calls": 2,
+      "object": {
+        "bytes": 7176,
+        "sha256": "e1181aeb1f77bc32d6102ff51fb8a5c26c7ea3ca47b836d1aefc82d8d5462613"
+      },
+      "runtime_tests": 5,
+      "test_elf": {
+        "bytes": 7058824,
+        "sha256": "7acadd739dcef14b890615a407d4a1e7e13c677eeb7c7e62adceb4d192fdfe43"
+      },
+      "test_stdout": {
+        "bytes": 501,
+        "sha256": "1e847ecf59e1020f67d63d7ca32b202c5f668842e5477a38887be264dfa5dcb3"
+      },
+      "trace": {
+        "bytes": 326,
+        "sha256": "61f25fcdc4d56ebd271cd76c5278dfc798b04d24dc0b3302fba140c4059be2e9"
+      }
+    },
+    "selfhost": {
+      "actual_false_calls": 2,
+      "actual_ioctl_calls": 4,
+      "actual_true_calls": 2,
+      "object": {
+        "bytes": 5840,
+        "sha256": "3f4f5002e688e9ef555427b4c3cb9f6c3f977e1d6965cefef53b1a787ad20f33"
+      },
+      "runtime_tests": 5,
+      "test_elf": {
+        "bytes": 7057928,
+        "sha256": "3c8c89644664bf3cfbf5b104ebb0557e545074d558bf111149ae3569afab9f8c"
+      },
+      "test_stdout": {
+        "bytes": 501,
+        "sha256": "1e847ecf59e1020f67d63d7ca32b202c5f668842e5477a38887be264dfa5dcb3"
+      },
+      "trace": {
+        "bytes": 326,
+        "sha256": "ca517f8a3a4f486eb1dfada77cdaeaac477ffb4ee3705f0772b17d49cb821ae1"
+      }
+    }
+  },
+  "actual_raw_receipt_sha256": "ed54c1f2b070835d8c6648c7339dc98d90d4ac952074ae75de18f88fc92efd03",
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "linux_abi_static_assertions_passed": true,
+  "ordinary_consumer_activated": false,
+  "original_ingress_sha256": "e8a0c96ac18c53f04143559f8ce93a44e6a1b55b5642a76060b6788ff9e5b964",
+  "production_activation": false,
+  "raw_trace_retained_externally": true,
+  "retirement_accepted": false,
+  "rust_std_source_sha256": "0a196515a392a124277b9d5f13e7585e8d3a79beb223f10192d901440c118fd0",
+  "source_identities": {
+    "CONTRACT.md": {
+      "bytes": 2851,
+      "sha256": "041f9043d1d50c859bd2648d634eae0d7edf1c41b1be04e8046595dfff88ac51"
+    },
+    "abi_check.c": {
+      "bytes": 203,
+      "sha256": "3ebcdcdd0a2705f40c27df84a7b9455c7c7880972b03c1797c9d3a42587ae0a1"
+    },
+    "ingress-callers-original.txt": {
+      "bytes": 650,
+      "sha256": "558560b21de14d6c23782601c4c258a740feb17a94377b540b81d22d080f145c"
+    },
+    "linux_x64.S": {
+      "bytes": 311,
+      "sha256": "3aba8a1529f38d76dfe4302821bf6d87b99b654d4abb0b53b1adffb4d382080c"
+    },
+    "qualify.py": {
+      "bytes": 5404,
+      "sha256": "5677ca85ad71a5ae9634ae196738673aca5d4601b74addf63e1fc31a6449afbb"
+    },
+    "rust-std-set-nonblocking-exact.rs": {
+      "bytes": 230,
+      "sha256": "28d69d9cf5dd3ac2986a080317084814d4c707e76ff336c4c2b23a9ee33c99de"
+    },
+    "socket_nonblocking.rs": {
+      "bytes": 9691,
+      "sha256": "6d7c86c94cd0778c6bee7c65b235754b7597a9e37cc5b6f5099ffefb177b09f2"
+    },
+    "step.hepta": {
+      "bytes": 5523,
+      "sha256": "bbbcbbb11cf46e49c4b98d73753afb981077461383e9d609056f35bd0c0faba8"
+    }
+  },
+  "source_parent": "30b7b5c5ef52f0721d93d7d4fc81be537d00e1c9",
+  "status": "PASS_STANDALONE_SOCKET_NONBLOCKING",
+  "whole_chain_native": false,
+  "whole_node_qualified": false
+}

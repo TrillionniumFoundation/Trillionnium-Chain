@@ -1,0 +1,10 @@
+//! Exact original locked Rust signature encoding decoder, no key or signing.
+use ml_dsa::{MlDsa65,Signature};
+use std::io::{self,BufRead};
+fn main(){
+ for line in io::stdin().lock().lines(){
+  let line=line.unwrap(); assert_eq!(line.len()%2,0);
+  let bytes:Vec<u8>=(0..line.len()).step_by(2).map(|i|u8::from_str_radix(&line[i..i+2],16).unwrap()).collect();
+  println!("{}",if Signature::<MlDsa65>::try_from(bytes.as_slice()).is_ok(){0}else{2});
+ }
+}

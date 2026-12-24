@@ -1,0 +1,21 @@
+{
+  "schema": "trnm-pq128-v4-historical-event-source-fixture.v1",
+  "original_git_parent": "c6cc005c9bb30a6051c1392f9c910ea6c5ea10e5",
+  "historical_only": true,
+  "prior_map_sha256": "deb9b109076845b30cadea19ed06a7dfe02317fc3543b96de9b76649409c63e5",
+  "sources": {
+    "trillionnium/crates/trnm-data-availability/src/cell/pq.rs": {
+      "decoded_original": {
+        "bytes": 17612,
+        "sha256": "906e3c38a8f038a346e589c514b69dcb585f4d930bd7167d83aa6c495dd2ed33",
+        "git_blob": "9739dbb7882da42af42bae5d103d73637feb3ad9"
+      },
+      "archive_path": "config/pon/pq128-v4-historical-event-source-fixture/da-cell-pq.rs.gz",
+      "archive": {
+        "bytes": 4546,
+        "sha256": "a0bbb75196f9508fd7e3f021d0dfd8d0d7c6140c482b08799458b490ba89bc29",
+        "git_blob": "95e994d4cf9c7af2d3231fc3934cba0262329604"
+      }
+    }
+  }
+}

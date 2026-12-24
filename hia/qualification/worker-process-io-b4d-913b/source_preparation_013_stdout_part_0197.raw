@@ -1,0 +1,329 @@
+{
+  "actual_runtime": {
+    "native_selected_passes": 7,
+    "owner_fence_passes": 3,
+    "receipt": {
+      "bytes": 8347,
+      "sha256": "fab7709030fae110ece0c940fb06b23c0f8d55091831b51df69a4c337d02c111"
+    },
+    "retained_original_auth_passes": 12,
+    "rows": [
+      {
+        "exit": 0,
+        "expected": 7,
+        "filter": "ingress::hia_classical_auth::tests",
+        "passed": true,
+        "role": "selected-native-auth-seven",
+        "seconds": 30.598,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 842,
+          "sha256": "0a3636ce282998221a8cc9a7b15d9bc0b3ca1eb047b1e218806a7b69fd1d7ab4"
+        },
+        "test_terminals": [
+          "ok. 7 passed; 0 failed; 0 ignored; 0 measured; 1593 filtered out; finished in 30.59s"
+        ]
+      },
+      {
+        "exit": 0,
+        "expected": 3,
+        "filter": "native_process_owner_fence::tests",
+        "passed": true,
+        "role": "selected-owner-fence-three",
+        "seconds": 0.225,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 436,
+          "sha256": "237f447e23e324a489ea4118ac3455209d6c461d791ddb6e30d482d2fc5051d5"
+        },
+        "test_terminals": [
+          "ok. 3 passed; 0 failed; 0 ignored; 0 measured; 1597 filtered out; finished in 0.21s"
+        ]
+      },
+      {
+        "exit": 0,
+        "expected": 1,
+        "filter": "ingress::tests::test_authenticated_bytes_bind_session_signature_and_canonical_request",
+        "passed": true,
+        "role": "retained-original-auth-01",
+        "seconds": 0.474,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 213,
+          "sha256": "dfbc2025f3acf10da0336c6667508905234cb7a6aeb704c1cabc7c48922dd3de"
+        },
+        "test_terminals": [
+          "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 0.47s"
+        ]
+      },
+      {
+        "exit": 0,
+        "expected": 1,
+        "filter": "ingress::account_scope_tests::invalid_account_scope_refuses_classical_session_and_signed_request",
+        "passed": true,
+        "role": "retained-original-auth-02",
+        "seconds": 0.018,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 224,
+          "sha256": "d3776224296bb18af56f3833262be7e78d57ea842d76bf2866e3a26fe47de79c"
+        },
+        "test_terminals": [
+          "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 0.01s"
+        ]
+      },
+      {
+        "exit": 0,
+        "expected": 1,
+        "filter": "ingress::account_scope_tests::current_local_scope_refuses_previously_valid_classical_request",
+        "passed": true,
+        "role": "retained-original-auth-03",
+        "seconds": 0.445,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 220,
+          "sha256": "d9953897735be42494d7bf7897d7b1dc68ca66bc26ed4de5ad1c7409e803c875"
+        },
+        "test_terminals": [
+          "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 0.44s"
+        ]
+      },
+      {
+        "exit": 0,
+        "expected": 1,
+        "filter": "ingress::account_scope_tests::valid_development_scope_retains_classical_signature_and_socket_path",
+        "passed": true,
+        "role": "retained-original-auth-04",
+        "seconds": 0.228,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 225,
+          "sha256": "8f9119f4959a3640cf4daa1bdfd27f697cf0f44c2687282e8c51f60cf9fe6712"
+        },
+        "test_terminals": [
+          "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 0.22s"
+        ]
+      },
+      {
+        "exit": 0,
+        "expected": 1,
+        "filter": "ingress::account_scope_tests::explicit_pq_selector_retains_classical_route_refusal_precedence",
+        "passed": true,
+        "role": "retained-original-auth-05",
+        "seconds": 0.014,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 221,
+          "sha256": "51fc67ae1267c9a84a3ddf5264867e7cbd1f1a29c12273b4c27aede88202d87e"
+        },
+        "test_terminals": [
+          "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 0.01s"
+        ]
+      },
+      {
+        "exit": 0,
+        "expected": 1,
+        "filter": "ingress::tests::test_slow_partial_frame_cannot_extend_the_absolute_deadline",
+        "passed": true,
+        "role": "retained-original-auth-06",
+        "seconds": 0.15,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 203,
+          "sha256": "c46c54a2b096a066b2d549d092f07c5c56a6635fee2a48425eb3e481ff15a647"
+        },
+        "test_terminals": [
+          "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 0.14s"
+        ]
+      },
+      {
+        "exit": 0,
+        "expected": 1,
+        "filter": "ingress::tests::test_durable_pending_request_recovers_and_completed_response_replays",
+        "passed": true,
+        "role": "retained-original-auth-07",
+        "seconds": 1.103,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 212,
+          "sha256": "4019bbeb5278b3290be5977be67485e919f633c4092662b46df1da6d8a222702"
+        },
+        "test_terminals": [
+          "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 1.10s"
+        ]
+      },
+      {
+        "exit": 0,
+        "expected": 1,
+        "filter": "ingress::tests::test_committed_submit_with_missing_auth_ack_recovers_without_work_replay",
+        "passed": true,
+        "role": "retained-original-auth-08",
+        "seconds": 1.244,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 216,
+          "sha256": "0f9a76ceb704fa2ef9ed28bfe2715afcdeb857354609c623cb632b1d872762bc"
+        },
+        "test_terminals": [
+          "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 1.24s"
+        ]
+      },
+      {
+        "exit": 0,
+        "expected": 1,
+        "filter": "ingress::tests::test_authenticated_socket_replays_response_after_client_loses_first_ack",
+        "passed": true,
+        "role": "retained-original-auth-09",
+        "seconds": 0.465,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 215,
+          "sha256": "69724130fe7c443e6f73f634091184317f4fc031ff02923f06ab89658b3a7ed4"
+        },
+        "test_terminals": [
+          "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 0.46s"
+        ]
+      },
+      {
+        "exit": 0,
+        "expected": 1,
+        "filter": "ingress::tests::test_cached_terminal_error_is_reverified_and_counted_as_rejected",
+        "passed": true,
+        "role": "retained-original-auth-10",
+        "seconds": 0.545,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 208,
+          "sha256": "de1abc42ca55ebbd785603008969375c88c0fad0b9f2e3cd5486b64dc89555cb"
+        },
+        "test_terminals": [
+          "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 0.54s"
+        ]
+      },
+      {
+        "exit": 0,
+        "expected": 1,
+        "filter": "ingress::tests::test_durable_client_outbox_survives_network_loss_and_rejects_changed_request",
+        "passed": true,
+        "role": "retained-original-auth-11",
+        "seconds": 0.141,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 220,
+          "sha256": "c3c95f5ab3bbadb027aed121f1cbcc60fe082c36ad133217d38a8a7f1667d947"
+        },
+        "test_terminals": [
+          "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 0.14s"
+        ]
+      },
+      {
+        "exit": 0,
+        "expected": 1,
+        "filter": "ingress::tests::test_durable_client_retries_exact_wire_after_lost_server_response",
+        "passed": true,
+        "role": "retained-original-auth-12",
+        "seconds": 0.544,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 209,
+          "sha256": "111034322aee2a79841097b818695ad4349f800fa16c34bf5defd871e81ab69e"
+        },
+        "test_terminals": [
+          "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 0.54s"
+        ]
+      }
+    ],
+    "total": 22
+  },
+  "actual_selected_binary_readback": {
+    "data": {
+      "binary": {
+        "bytes": 674167736,
+        "sha256": "bc1c55a25a4faaab7ad73a351a1064a7d1004a3a0874b334d889367957737658"
+      },
+      "ready_images": [
+        {
+          "complete_image_occurrences": 1,
+          "identity": {
+            "bytes": 450181,
+            "sha256": "9c46d663559506b15438ca406dcc148315c2c01253f91aaeb75d39641aea765d"
+          },
+          "path": "trillionnium/crates/trnm-pon-node/src/ingress/native/authenticated_request_ready_v1.elf"
+        },
+        {
+          "complete_image_occurrences": 1,
+          "identity": {
+            "bytes": 1252,
+            "sha256": "cb3d0cfe46c63b4df77cd1a166c1f25f2627a265469aad4996c2367f024238ad"
+          },
+          "path": "trillionnium/crates/trnm-pon-node/src/ingress/native/test_only_hang_ready_v1.elf"
+        },
+        {
+          "complete_image_occurrences": 1,
+          "identity": {
+            "bytes": 516,
+            "sha256": "32005b3f9c35e78f72ce08c7e83f287c90cee61f7650db51b51cc3f561798eb8"
+          },
+          "path": "trillionnium/crates/trnm-pon-node/src/ingress/native/test_only_io_ready_v1.elf"
+        }
+      ]
+    },
+    "receipt": {
+      "bytes": 1015,
+      "sha256": "04e1102ea103cd858ffb0b6c8c0a2e59db3c028584c4d59ee3ce866bb17de512"
+    }
+  },
+  "cargo_lock": {
+    "bytes": 42774,
+    "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
+  },
+  "parent_commit": "c6cc005c9bb30a6051c1392f9c910ea6c5ea10e5",
+  "production_activation": false,
+  "retirement_accepted": false,
+  "schema": "trnm.node-v7-current-selected-auth-owner-retained-extra-qualification.v1",
+  "scope": "Actual final V7 source/lock selected ordinary Node unit binary tested native classical auth seven, original ready owner fence three, and original retained auth 12 individually. Explicit profile only; no whole-node, physical ARM, service Host or production acceptance.",
+  "status": "PASS_BOUNDED_EXACT_SELECTED_UNIT_ROSTER",
+  "whole_node_qualified": false
+}

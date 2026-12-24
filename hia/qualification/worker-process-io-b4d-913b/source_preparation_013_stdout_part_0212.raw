@@ -1,0 +1,3 @@
+# Worker generic journal decode blank-record selector
+
+Pure exact Rust Unicode White_Space line predicate using the retained native space_width helper verbatim. A valid UTF-8 line returns one when every scalar is whitespace (including empty), zero on first nonspace. Rust retains its original UTF-8 check, line splitting, generic serde deserialization, exact JSON error context and order, all I/O, ownership, locks and publication. The existing record-capacity counter is unchanged and owns a different read_locked boundary. Default/feature-only Rust remains. No cross-target, whole-worker, authority or retirement claim.
