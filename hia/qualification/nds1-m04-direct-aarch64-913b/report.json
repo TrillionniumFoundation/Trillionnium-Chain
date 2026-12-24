@@ -1,0 +1,1591 @@
+{
+  "architecture": "aarch64",
+  "chain_binding": {
+    "head": "2d4f58eb8d7b3955b49abc4e2f4a9dfba86d4083",
+    "historical_ingress": {
+      "blob": "54c9187ccaef2582a924f3e862a98a9586f5235d",
+      "commit": "4e6de45cde63be5df266388683c2470d046eb5bd",
+      "sha256": "e8a0c96ac18c53f04143559f8ce93a44e6a1b55b5642a76060b6788ff9e5b964"
+    },
+    "migration_gate": {
+      "bytes": 613313,
+      "sha256": "143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34"
+    },
+    "runner_sources": {
+      ".github/workflows/hia-nds1-m04-native-replay.yml": {
+        "blob": "0a82c927f53dd198235ade6e8038d967c7b264c9",
+        "bytes": 4671,
+        "sha256": "54adbac07c49a35c2c28b8d08d7b47a345531e4d57472fd55ad43de878065663"
+      },
+      "scripts/ci/hia_nds1_m04_native_replay.py": {
+        "blob": "21b932b661b11cf96809a91f72520f5fec2ecd01",
+        "bytes": 24598,
+        "sha256": "3ac7a47c43d3206e759f3dc4810b4280f61961b6f49b52ce9bfb88e96992803a"
+      },
+      "scripts/ci/test_hia_nds1_m04_native_replay.py": {
+        "blob": "7352ded970f186a6a8abcd42065b9245bff0bb6d",
+        "bytes": 5925,
+        "sha256": "b61e1645881877e5c73d67eba6add272b1744af89306fed0ec9e6cb43429bf4e"
+      }
+    },
+    "sources": {
+      "hia/components.json": {
+        "blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+        "bytes": 1100655,
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      "hia/platform/node_directory_sync_v1/CONTRACT.md": {
+        "blob": "8c62c1f8d826cb284496ccd2ec5af78b051b777b",
+        "bytes": 6481,
+        "sha256": "8bce58e97f59eeda9648905a9603137568e64dbfce7d4275221203464e9c8293"
+      },
+      "hia/platform/node_directory_sync_v1/step.hepta": {
+        "blob": "4dc5a4412672c80d63d072065f41646cff656980",
+        "bytes": 5177,
+        "sha256": "ebe18e37e12aa396cb22ec0a437adab9b6dd0791991c9cb0b6dd921b2969b518"
+      },
+      "hia/platform/node_init_cleanup_v1/step.hepta": {
+        "blob": "e7509fb9bce000afcc3419cc763d9c3dba4033d7",
+        "bytes": 29273,
+        "sha256": "7e175c2b0aac449fe7a7ddd83f97bf60c4639b3be96ca2ac04e5757c1538990b"
+      },
+      "hia/platform/tcp_frame_io_v1/CONTRACT.md": {
+        "blob": "e1c5d284fff407098afdb0cf9d79d7d24ef01dcd",
+        "bytes": 3844,
+        "sha256": "da52eb5568b723ede8a5e2f2c859e38fdd3e70df09012c5287101eb1c6d739aa"
+      },
+      "hia/platform/tcp_frame_io_v1/frame_io.rs": {
+        "blob": "0413c5b09196989b97cd33871c5ae232eecf1bf7",
+        "bytes": 16880,
+        "sha256": "f04cae6df28a952c12b8bba993334669b6280d4556e2916ca79933fb599e5947"
+      },
+      "hia/platform/tcp_frame_io_v1/ingress-original-exact.rs": {
+        "blob": "95b7902b5be76df83b684a3e43aaa48fb7f6d229",
+        "bytes": 2395,
+        "sha256": "f8086a181a335b4c1b76ae9738d88b396367601a165150ed1378cfa3d6cc1275"
+      },
+      "hia/platform/tcp_frame_io_v1/ingress-slow-original-exact.rs": {
+        "blob": "7383afe1b3cc5d01654f02591951f9f66fcb9454",
+        "bytes": 777,
+        "sha256": "23a6ed3b2fcd7f1f8e96f4db6fdb9b435cbe60f7c07e2f878f92648108ae1f5d"
+      },
+      "hia/platform/tcp_frame_io_v1/linux_x64.S": {
+        "blob": "e649ccb56c321a655d50c3302c7aeb6bc7e9610a",
+        "bytes": 693,
+        "sha256": "fa6b60fafef17dd21b587b07906d5fae1b47b2e6deff43b4963b4336557044c0"
+      },
+      "hia/platform/tcp_frame_io_v1/qualify.py": {
+        "blob": "a1961a9f323f0f0eab402fd4a19ab107c7210303",
+        "bytes": 5624,
+        "sha256": "cc30b3bd912e53d221ddc1142b00b2a33a7f9f41e3694bcb0ed7ac2586ce66ad"
+      },
+      "hia/platform/tcp_frame_io_v1/step.hepta": {
+        "blob": "12347f785f9711cf67bd100a1470f5f60e1691c4",
+        "bytes": 13463,
+        "sha256": "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a"
+      },
+      "hia/tests/node_directory_sync_vectors.py": {
+        "blob": "aeb165134ae64a6976cd2f09247d3bfcbd294955",
+        "bytes": 4443,
+        "sha256": "cf3e7f37ab0b2385b9cb18e7d0cce27e1a0eaf8d4abe8460c98e41668e1dd133"
+      },
+      "hia/tests/rust_node_directory_sync_boundary.rs": {
+        "blob": "40003950c2b2b499e6681c155a185b28f83a910f",
+        "bytes": 4532,
+        "sha256": "db0c8d3881136bb5fa5e36adf070a04d3cee6ff96f61e7eb7a92f26485e756da"
+      },
+      "hia/toolchain.lock.json": {
+        "blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+        "bytes": 221,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "hia/tools/toolchain.py": {
+        "blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+        "bytes": 14370,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "rust-toolchain.toml": {
+        "blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+        "bytes": 86,
+        "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+      }
+    },
+    "tree": "d101d8e8a49672f47d7e534e6702d16af057ec23"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/bin/bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/inputs/chain",
+      "finished_monotonic_ns": 452499773040,
+      "returncode": 0,
+      "started_monotonic_ns": 452455677956,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/original-dev-preflight.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 173,
+          "sha256": "b9529f82a5b29a4d427c0fd576f6639eb6fde8237597bcfd42b18bb1c64936fe"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/original-dev-preflight.stdout"
+      },
+      "tag": "original-dev-preflight",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/inputs/chain/scripts/ci/test_hia_nds1_m04_native_replay.py",
+        "-v"
+      ],
+      "cwd": "/inputs/chain",
+      "finished_monotonic_ns": 459626154460,
+      "returncode": 0,
+      "started_monotonic_ns": 452500545790,
+      "stderr": {
+        "identity": {
+          "bytes": 1102,
+          "sha256": "7973bc01c8b3396056d8c40885d0a13453fc4375185cbad0274c4084fd1edd45"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/original-seven-negative-tests.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/original-seven-negative-tests.stdout"
+      },
+      "tag": "original-seven-negative-tests",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "rustup",
+        "which",
+        "--toolchain",
+        "1.95.0",
+        "rustc"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 459647587668,
+      "returncode": 0,
+      "started_monotonic_ns": 459627000002,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/native-rustc-path.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 72,
+          "sha256": "b5a02a3eee5dc02b9b0ecef05a334b619f19d12dfc95215dd8333dd55804bbf7"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/native-rustc-path.stdout"
+      },
+      "tag": "native-rustc-path",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--version"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 459720688460,
+      "returncode": 0,
+      "started_monotonic_ns": 459648162252,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/native-rustc-version.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 36,
+          "sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/native-rustc-version.stdout"
+      },
+      "tag": "native-rustc-version",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "-vV"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 459727376210,
+      "returncode": 0,
+      "started_monotonic_ns": 459721331502,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/native-rustc-verbose.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 197,
+          "sha256": "9e52f76a6e81c8cce82c76c2ee87a3c9999e56d92106b19142416460b9d2c727"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/native-rustc-verbose.stdout"
+      },
+      "tag": "native-rustc-verbose",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "--version"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 459730954460,
+      "returncode": 0,
+      "started_monotonic_ns": 459728012335,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/native-gcc-version.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 253,
+          "sha256": "5cff681ee6fa3598c2114fe54268535ad5e1a1f92f82647fc89022c8f18c3183"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/native-gcc-version.stdout"
+      },
+      "tag": "native-gcc-version",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ld",
+        "--version"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 459733466835,
+      "returncode": 0,
+      "started_monotonic_ns": 459731452252,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/native-ld-version.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 281,
+          "sha256": "cfff299abc32f737f1cb856667d31ff328f3755d06d98bc093a3ed8e98d4339e"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/native-ld-version.stdout"
+      },
+      "tag": "native-ld-version",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--print",
+        "sysroot"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 459752418293,
+      "returncode": 0,
+      "started_monotonic_ns": 459734027793,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/native-rust-sysroot.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 62,
+          "sha256": "7646cf159c07aa8bcc33ddf2129697809d28a385f76cf804b2190e23e79c5a9a"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/native-rust-sysroot.stdout"
+      },
+      "tag": "native-rust-sysroot",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-O2",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-stack-protector",
+        "-fno-pie",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-unwind-tables",
+        "-MD",
+        "-MF",
+        "/tmp/trnm-direct-arm-components-c-r1/work/nds1/driver.d",
+        "-c",
+        "/tmp/trnm-direct-arm-components-c-r1/work/nds1/driver.c",
+        "-o",
+        "/tmp/trnm-direct-arm-components-c-r1/work/nds1/driver.o"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1/work/nds1",
+      "finished_monotonic_ns": 460559413419,
+      "returncode": 0,
+      "started_monotonic_ns": 459773627085,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/nds1-original-c-driver-compile.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/nds1-original-c-driver-compile.stdout"
+      },
+      "tag": "nds1-original-c-driver-compile",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-fno-pie",
+        "-MD",
+        "-MF",
+        "/tmp/trnm-direct-arm-components-c-r1/work/nds1/entry.d",
+        "-c",
+        "/tmp/trnm-direct-arm-components-c-r1/work/nds1/entry.S",
+        "-o",
+        "/tmp/trnm-direct-arm-components-c-r1/work/nds1/entry.o"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1/work/nds1",
+      "finished_monotonic_ns": 460568299419,
+      "returncode": 0,
+      "started_monotonic_ns": 460562645335,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/nds1-original-entry-assemble.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/nds1-original-entry-assemble.stdout"
+      },
+      "tag": "nds1-original-entry-assemble",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ld",
+        "-static",
+        "-z",
+        "noexecstack",
+        "-z",
+        "separate-code",
+        "-e",
+        "_start",
+        "-Map=/tmp/trnm-direct-arm-components-c-r1/work/nds1/link.map",
+        "/tmp/trnm-direct-arm-components-c-r1/work/nds1/entry.o",
+        "/tmp/trnm-direct-arm-components-c-r1/work/nds1/driver.o",
+        "/tmp/trnm-direct-arm-components-c-r1/work/nds1/program.o",
+        "-o",
+        "/tmp/trnm-direct-arm-components-c-r1/work/nds1/nds1"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1/work/nds1",
+      "finished_monotonic_ns": 460572094460,
+      "returncode": 0,
+      "started_monotonic_ns": 460568821502,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/nds1-fresh-link.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/nds1-fresh-link.stdout"
+      },
+      "tag": "nds1-fresh-link",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--edition",
+        "2024",
+        "-O",
+        "--emit=link,dep-info",
+        "-C",
+        "linker=/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-C",
+        "link-arg=-Wl,-Map=/tmp/trnm-direct-arm-components-c-r1/work/nds1/oracle.map",
+        "/tmp/trnm-direct-arm-components-c-r1/work/nds1/oracle.rs",
+        "-o",
+        "/tmp/trnm-direct-arm-components-c-r1/work/nds1/oracle"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1/work/nds1",
+      "finished_monotonic_ns": 460864296127,
+      "returncode": 0,
+      "started_monotonic_ns": 460572629544,
+      "stderr": {
+        "identity": {
+          "bytes": 157,
+          "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/nds1-original-rust-oracle-build.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/nds1-original-rust-oracle-build.stdout"
+      },
+      "tag": "nds1-original-rust-oracle-build",
+      "timed_out": false,
+      "timeout_seconds": 90
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-fPIC",
+        "-MD",
+        "-MF",
+        "/tmp/trnm-direct-arm-components-c-r1/work/m04/transport.d",
+        "-c",
+        "/tmp/trnm-direct-arm-components-c-r1/work/m04/linux_aarch64.S",
+        "-o",
+        "/tmp/trnm-direct-arm-components-c-r1/work/m04/transport.o"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1/work/m04",
+      "finished_monotonic_ns": 460870424710,
+      "returncode": 0,
+      "started_monotonic_ns": 460865148252,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/m04-original-transport-assemble.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/m04-original-transport-assemble.stdout"
+      },
+      "tag": "m04-original-transport-assemble",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--edition",
+        "2024",
+        "-O",
+        "--emit=link,dep-info",
+        "-C",
+        "linker=/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-C",
+        "link-arg=/tmp/trnm-direct-arm-components-c-r1/work/m04/program.o",
+        "-C",
+        "link-arg=-Wl,-z,noexecstack",
+        "--test",
+        "--crate-name",
+        "frame_io",
+        "-C",
+        "link-arg=/tmp/trnm-direct-arm-components-c-r1/work/m04/transport.o",
+        "-C",
+        "link-arg=-Wl,-Map=/tmp/trnm-direct-arm-components-c-r1/work/m04/tests.map",
+        "/tmp/trnm-direct-arm-components-c-r1/work/m04/frame_io.rs",
+        "-o",
+        "/tmp/trnm-direct-arm-components-c-r1/work/m04/m04-tests"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1/work/m04",
+      "finished_monotonic_ns": 461298725419,
+      "returncode": 0,
+      "started_monotonic_ns": 460871191460,
+      "stderr": {
+        "identity": {
+          "bytes": 157,
+          "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/m04-original-tests-fresh-link.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/m04-original-tests-fresh-link.stdout"
+      },
+      "tag": "m04-original-tests-fresh-link",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--edition",
+        "2024",
+        "-O",
+        "--emit=link,dep-info",
+        "-C",
+        "linker=/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-C",
+        "link-arg=/tmp/trnm-direct-arm-components-c-r1/work/m04/program.o",
+        "-C",
+        "link-arg=-Wl,-z,noexecstack",
+        "--crate-name",
+        "guards",
+        "-C",
+        "link-arg=-Wl,-Map=/tmp/trnm-direct-arm-components-c-r1/work/m04/guards.map",
+        "/tmp/trnm-direct-arm-components-c-r1/work/m04/guards.rs",
+        "-o",
+        "/tmp/trnm-direct-arm-components-c-r1/work/m04/m04-guards"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1/work/m04",
+      "finished_monotonic_ns": 461484124127,
+      "returncode": 0,
+      "started_monotonic_ns": 461299785294,
+      "stderr": {
+        "identity": {
+          "bytes": 157,
+          "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/m04-original-guards-fresh-link.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/m04-original-guards-fresh-link.stdout"
+      },
+      "tag": "m04-original-guards-fresh-link",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "/tmp/trnm-direct-arm-components-c-r1/work/m04/m04-tests"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461507998711,
+      "returncode": 0,
+      "started_monotonic_ns": 461504453502,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/m04-tests-plt-disassembly.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 34316,
+          "sha256": "868b765a0fb0dd26b9168dd342f92902edd55b32d2f9c8033dd7d9cf3fd1708c"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/m04-tests-plt-disassembly.stdout"
+      },
+      "tag": "m04-tests-plt-disassembly",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "/tmp/trnm-direct-arm-components-c-r1/work/m04/m04-guards"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461515393877,
+      "returncode": 0,
+      "started_monotonic_ns": 461513083919,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/m04-guards-plt-disassembly.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 15502,
+          "sha256": "0ef19e85887a897d8339f18b07b529b2edef184848ed90ad76bf0b1217f70ef7"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/m04-guards-plt-disassembly.stdout"
+      },
+      "tag": "m04-guards-plt-disassembly",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-prog-name=cc1"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461520447961,
+      "returncode": 0,
+      "started_monotonic_ns": 461518492044,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-location-cc1.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 42,
+          "sha256": "d5c654a1875f19ac386022bc2bd70fd5abfbd4763c05dd26b6d46dba33f81559"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-location-cc1.stdout"
+      },
+      "tag": "compiler-location-cc1",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-prog-name=as"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461523336961,
+      "returncode": 0,
+      "started_monotonic_ns": 461520971877,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-location-as.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 3,
+          "sha256": "8b97bca79750847558d488e2ea4de79903c9c71c9af27ecf1b3dff5dba2abdd9"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-location-as.stdout"
+      },
+      "tag": "compiler-location-as",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-prog-name=collect2"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461526398294,
+      "returncode": 0,
+      "started_monotonic_ns": 461523878627,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-location-collect2.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 47,
+          "sha256": "dde85d8b62afd12cbf5d29f705464488dc175713b8f380a8f36a62b51cf70c2a"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-location-collect2.stdout"
+      },
+      "tag": "compiler-location-collect2",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-prog-name=ld"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461529284252,
+      "returncode": 0,
+      "started_monotonic_ns": 461526872627,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-location-ld.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 3,
+          "sha256": "3b6cb8ae51045d062a7c7de7cc488ad8785144cfbc0a7fc9546ed52429e0d97f"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-location-ld.stdout"
+      },
+      "tag": "compiler-location-ld",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=libgcc.a"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461531541252,
+      "returncode": 0,
+      "started_monotonic_ns": 461529787044,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-libgcc-a.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 43,
+          "sha256": "81e61cf695a3d3cc114d197be50974f84befc3dcd42334c93cb295c6caf3a363"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-libgcc-a.stdout"
+      },
+      "tag": "compiler-library-libgcc-a",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=libgcc_s.so.1"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461534355419,
+      "returncode": 0,
+      "started_monotonic_ns": 461532101086,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-libgcc_s-so-1.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 75,
+          "sha256": "48f8d93f255cecf8f87c38930f0fd80ac1f05eb4e435bc9e5c418515fc17dc03"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-libgcc_s-so-1.stdout"
+      },
+      "tag": "compiler-library-libgcc_s-so-1",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=crtbeginS.o"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461536519502,
+      "returncode": 0,
+      "started_monotonic_ns": 461534773877,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-crtbeginS-o.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 46,
+          "sha256": "e1dc4403c426872ab6318fa98b2b54ed6c67ae1ca6bce2dc1dc46f8e85ac37ec"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-crtbeginS-o.stdout"
+      },
+      "tag": "compiler-library-crtbeginS-o",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=crtendS.o"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461540340711,
+      "returncode": 0,
+      "started_monotonic_ns": 461538090836,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-crtendS-o.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 44,
+          "sha256": "181747a676ba577433ed343cc579dec283581b0a0311d8db08b8cf8af39b3f41"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-crtendS-o.stdout"
+      },
+      "tag": "compiler-library-crtendS-o",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=Scrt1.o"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461542526544,
+      "returncode": 0,
+      "started_monotonic_ns": 461540778169,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-Scrt1-o.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 69,
+          "sha256": "8f910ac7cceab95aba3981780852ec8c280bdde992b6f0a2da886e5f6bfab3ff"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-Scrt1-o.stdout"
+      },
+      "tag": "compiler-library-Scrt1-o",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=crti.o"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461545311211,
+      "returncode": 0,
+      "started_monotonic_ns": 461543098669,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-crti-o.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 68,
+          "sha256": "d51189896b40c57b3f01c26900f34cfc36dba9b4d9e1ecce033c9e8ac20d5598"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-crti-o.stdout"
+      },
+      "tag": "compiler-library-crti-o",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=crtn.o"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461547573169,
+      "returncode": 0,
+      "started_monotonic_ns": 461545769961,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-crtn-o.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 68,
+          "sha256": "691caa9b20e728a0c59c938a40bc7ad12bdbd3fbac25a027ddf223973444337c"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-crtn-o.stdout"
+      },
+      "tag": "compiler-library-crtn-o",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=libc.so"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461550971461,
+      "returncode": 0,
+      "started_monotonic_ns": 461547990627,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-libc-so.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 69,
+          "sha256": "1733cd2877f8f4be5533904aa44d959a102d21c60d4b7d02ffc115bcfd888d5f"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-libc-so.stdout"
+      },
+      "tag": "compiler-library-libc-so",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-14",
+        "-print-file-name=libm.so"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461553449586,
+      "returncode": 0,
+      "started_monotonic_ns": 461551463086,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-libm-so.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 69,
+          "sha256": "c7da89016e6bb8a7763491b5f244ddab5e22f48ad9c55a996446217f26cd63ec"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/compiler-library-libm-so.stdout"
+      },
+      "tag": "compiler-library-libm-so",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/bin/aarch64-linux-gnu-as"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461557130044,
+      "returncode": 0,
+      "started_monotonic_ns": 461555019877,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/dependency-ldd-595695f1775a.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 567,
+          "sha256": "f4da27b1216ba22b5264337112d0d17bea12014962646054333966c90d9dc235"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/dependency-ldd-595695f1775a.stdout"
+      },
+      "tag": "dependency-ldd-595695f1775a",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/bin/aarch64-linux-gnu-gcc-14"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461563017252,
+      "returncode": 0,
+      "started_monotonic_ns": 461557696752,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/dependency-ldd-140aab9bc5fe.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 155,
+          "sha256": "4dd0af2a7c4cd6c936a2b7f17243ee41022b951184771da07dbb04767d9c3f32"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/dependency-ldd-140aab9bc5fe.stdout"
+      },
+      "tag": "dependency-ldd-140aab9bc5fe",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/bin/aarch64-linux-gnu-ld.bfd"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461568368044,
+      "returncode": 0,
+      "started_monotonic_ns": 461563593211,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/dependency-ldd-6b6136f5b78c.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 619,
+          "sha256": "52798f1bb0ae4279ad6ce8b31700b8cafa11be53176413e3b2956b1429132155"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/dependency-ldd-6b6136f5b78c.stdout"
+      },
+      "tag": "dependency-ldd-6b6136f5b78c",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/bin/python3.13"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461571314086,
+      "returncode": 0,
+      "started_monotonic_ns": 461568928336,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/dependency-ldd-8544b3b66ceb.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 367,
+          "sha256": "c77ab2f2fdaf3ff681f6b05ce1c25903b01289ffdb61e10279097dcb0bfe4206"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/dependency-ldd-8544b3b66ceb.stdout"
+      },
+      "tag": "dependency-ldd-8544b3b66ceb",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/libexec/gcc/aarch64-linux-gnu/14/cc1"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461574291002,
+      "returncode": 0,
+      "started_monotonic_ns": 461571840169,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/dependency-ldd-48d6bbd208ed.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 659,
+          "sha256": "b760caf4018cf7d643549c16d3fcd4c8e6c363d8625330ef0402bc2eca04d6af"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/dependency-ldd-48d6bbd208ed.stdout"
+      },
+      "tag": "dependency-ldd-48d6bbd208ed",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/libexec/gcc/aarch64-linux-gnu/14/collect2"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461577500377,
+      "returncode": 0,
+      "started_monotonic_ns": 461574895086,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/dependency-ldd-3830897892a6.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 155,
+          "sha256": "9556791ba78db1592b25f3f915a3f4bd0768415917190edb261f81f670e58f9d"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/dependency-ldd-3830897892a6.stdout"
+      },
+      "tag": "dependency-ldd-3830897892a6",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1",
+      "finished_monotonic_ns": 461580963502,
+      "returncode": 0,
+      "started_monotonic_ns": 461577998252,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/dependency-ldd-2297b72c9bac.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 932,
+          "sha256": "cb5691f896f97ce6416b5109d6a309340e4ddd5bafcb4c5fcfa0c26b8da1adea"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/dependency-ldd-2297b72c9bac.stdout"
+      },
+      "tag": "dependency-ldd-2297b72c9bac",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/tmp/trnm-direct-arm-components-c-r1/work/nds1/oracle"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1/work/nds1/fixture",
+      "error": null,
+      "finished_monotonic_ns": 462078686336,
+      "original_run_function": true,
+      "returncode": 0,
+      "started_monotonic_ns": 462071471169,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/nds1-native-rust-oracle.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 128,
+          "sha256": "bb3694b2273ce91784dd88660684394f12f83331fd2d3355377cdad66203be42"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/nds1-native-rust-oracle.stdout"
+      },
+      "tag": "nds1-native-rust-oracle",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/tmp/trnm-direct-arm-components-c-r1/work/nds1/nds1"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1/work/nds1/fixture",
+      "error": null,
+      "finished_monotonic_ns": 462107370086,
+      "original_run_function": true,
+      "returncode": 0,
+      "started_monotonic_ns": 462079291753,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/nds1-native-direct-object.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 2381000,
+          "sha256": "8e4d874e86ac97f22913dc908c5847ecb61e7fbd8787dcd01d6f16f28059de6f"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/nds1-native-direct-object.stdout"
+      },
+      "tag": "nds1-native-direct-object",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/tmp/trnm-direct-arm-components-c-r1/work/nds1/verify.py"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1/work/nds1",
+      "finished_monotonic_ns": 462137393169,
+      "returncode": 0,
+      "started_monotonic_ns": 462111537086,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/nds1-original-trace-validator.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 798,
+          "sha256": "bb158977aa57186d3a1acf673fc72e976e6e43f409885a2ebb76a000d1902599"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/commands/nds1-original-trace-validator.stdout"
+      },
+      "tag": "nds1-original-trace-validator",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/tmp/trnm-direct-arm-components-c-r1/work/m04/m04-tests",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1/work/m04",
+      "error": null,
+      "finished_monotonic_ns": 463385888420,
+      "original_run_function": true,
+      "returncode": 0,
+      "started_monotonic_ns": 462138178586,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/m04-original-tests.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 682,
+          "sha256": "765f10737480e3be3c70667a2fb69c8b159c7b6aaaee6a5eaaaf270a27500511"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/m04-original-tests.stdout"
+      },
+      "tag": "m04-original-tests",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/tmp/trnm-direct-arm-components-c-r1/work/m04/m04-tests",
+        "--test-threads=1",
+        "tests::actual_eintr_retries_under_original_absolute_deadline",
+        "--exact"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1/work/m04",
+      "error": null,
+      "finished_monotonic_ns": 463524618295,
+      "original_run_function": true,
+      "returncode": 0,
+      "started_monotonic_ns": 463388134170,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/m04-original-targeted-eintr.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 185,
+          "sha256": "81da62bad16d8c52b081b999d25297caa43489a04a5955a848fd5e6a80d58ed6"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/m04-original-targeted-eintr.stdout"
+      },
+      "tag": "m04-original-targeted-eintr",
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/tmp/trnm-direct-arm-components-c-r1/work/m04/m04-guards"
+      ],
+      "cwd": "/tmp/trnm-direct-arm-components-c-r1/work/m04",
+      "error": null,
+      "finished_monotonic_ns": 463584412253,
+      "original_run_function": true,
+      "returncode": 0,
+      "started_monotonic_ns": 463541658003,
+      "stderr": {
+        "identity": {
+          "bytes": 61,
+          "sha256": "8cace758942bf2786885fe4fb97eea28c1d526085d434d54bd48dba99f49f871"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/m04-original-guard-matrix.stderr"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 4104928,
+          "sha256": "aa33f7a104dbfec84f6206aec8582d588f0d068a4465c455bd1f0c2462b6a8c2"
+        },
+        "path": "/tmp/trnm-direct-arm-components-c-r1/m04-original-guard-matrix.stdout"
+      },
+      "tag": "m04-original-guard-matrix",
+      "timeout_seconds": 60
+    }
+  ],
+  "compiler_dependencies": {
+    "identity": {
+      "bytes": 34675,
+      "sha256": "e58f818629598271bdecee74b6922c51c7b5dfece62f7393c05d7a036ff77105"
+    },
+    "path": "/tmp/trnm-direct-arm-components-c-r1/compiler-dependencies.json"
+  },
+  "compiler_revision": "62649f3b05e84ef1309837de52958ca6df8fb923",
+  "controller": {
+    "bytes": 21752,
+    "sha256": "1fd53e3cfc2b7cdb47392e9d7cd03554ad2cd29af1b9b7ab1f7d1cefbfe4486a"
+  },
+  "current_full_node_qualified": false,
+  "elf_checks": {
+    "m04_guards": {
+      "bytes": 4437736,
+      "direct_exec": true,
+      "elf_type": 3,
+      "machine": 183,
+      "read_only_symbols": [
+        "_ZN6guards4main2RO17h[0-9a-f]+E"
+      ],
+      "sha256": "779ff26c8e303c03661962288b14a18d191d06f7c50c32a80c4820b69ebd386b"
+    },
+    "m04_tests": {
+      "bytes": 7145920,
+      "direct_exec": true,
+      "elf_type": 3,
+      "machine": 183,
+      "read_only_symbols": [],
+      "sha256": "9fdb48c74f74560b1868b9f7f604a085398613318550e1a6186697a4b63a2b35"
+    },
+    "nds1": {
+      "bytes": 3786480,
+      "direct_exec": true,
+      "elf_type": 2,
+      "machine": 183,
+      "read_only_symbols": [
+        "rows",
+        "paths"
+      ],
+      "sha256": "5d40bbaf8d0ab0514a9827f7e0bac5c497921c5c605ad6aad8450aad9003718d"
+    }
+  },
+  "external_compilation_scope": "Unchanged original C/Rust test drivers, original syscall assembly and native standard libraries only.",
+  "fresh_hia_compilation_in_container": false,
+  "fresh_object_link_performed": true,
+  "gid": 20,
+  "github_hosted_native": false,
+  "input_objects": {
+    "m04": {
+      "bytes": 19992,
+      "sha256": "efc1c18ea4eadd8f1178a05153b600412a1cff0f2986425a23147c3d30f51584"
+    },
+    "nds1": {
+      "bytes": 32832,
+      "sha256": "9c7a8b39be98451ba9bcfbd2e8a2c49c1b1063dab8f58adf54b14a25a547e0f2"
+    }
+  },
+  "kernel": "6.12.76-linuxkit",
+  "linked_code_binding": {
+    "identity": {
+      "bytes": 36620,
+      "sha256": "fb2c59dd53d85da8a82f4d39fb89d844e8095829d7fffffd6097b4935bfcbb72"
+    },
+    "path": "/tmp/trnm-direct-arm-components-c-r1/linked-code-binding.json"
+  },
+  "m04": {
+    "abi_guards": 4,
+    "actual_eintr_raw_minus4_assertion": true,
+    "actual_guard_stream": {
+      "bytes": 4104928,
+      "sha256": "aa33f7a104dbfec84f6206aec8582d588f0d068a4465c455bd1f0c2462b6a8c2"
+    },
+    "guard_cases": 16552,
+    "native_runtime": {
+      "glibc": "glibc 2.41",
+      "matches_previous_sysroot_bytes": false,
+      "resolved": {
+        "ld-linux-aarch64.so.1": {
+          "bytes": 201344,
+          "sha256": "1d8b77f28b7cec0329dca107a28fb0a850193b1dcce59be68fa0b06b514548cc"
+        },
+        "libc.so.6": {
+          "bytes": 1716616,
+          "sha256": "9a325944115b36e74077786b29531963d96cd55cd6c82f11750a352cdb58fab0"
+        },
+        "libgcc_s.so.1": {
+          "bytes": 133768,
+          "sha256": "9a146967dc38c3820c5dc21c3209812655f66b6551264072b187bd0e787947e0"
+        }
+      }
+    },
+    "targeted_eintr_tests": [
+      "tests::actual_eintr_retries_under_original_absolute_deadline"
+    ],
+    "tests": [
+      "native_slow::unchanged_fixture",
+      "reference::slow::unchanged_fixture",
+      "tests::actual_eintr_retries_under_original_absolute_deadline",
+      "tests::blocking_timeouts_remain_raw_os_errors",
+      "tests::broken_peer_is_os_error_not_sigpipe",
+      "tests::limit_eof_and_expired_order",
+      "tests::loopback_partial_read_and_borrowed_socket_reuse",
+      "tests::max_frame_roundtrip_and_nonblocking_partial_write",
+      "tests::slow_partial_frame_absolute_deadline",
+      "tests::state_machine_geometry_and_edges"
+    ]
+  },
+  "nds1": {
+    "abi_guards": 4,
+    "actual": {
+      "bytes": 2381000,
+      "sha256": "8e4d874e86ac97f22913dc908c5847ecb61e7fbd8787dcd01d6f16f28059de6f"
+    },
+    "filesystem_calls": 128,
+    "fixture_unchanged": true,
+    "historical_x86_trace_only_not_reexecuted": true,
+    "original_rust_oracle": {
+      "bytes": 128,
+      "sha256": "bb3694b2273ce91784dd88660684394f12f83331fd2d3355377cdad66203be42"
+    },
+    "original_trace_validator": {
+      "aarch64": {
+        "abi_controls": 4,
+        "actual_sha256": "8e4d874e86ac97f22913dc908c5847ecb61e7fbd8787dcd01d6f16f28059de6f",
+        "bytes": 2381000,
+        "path_status_counts": {
+          "0": 64,
+          "2": 24,
+          "20": 8,
+          "40": 8,
+          "4294967298": 24
+        },
+        "paths": 128,
+        "syscall_semantic_counts": {
+          "257": 104,
+          "3": 64,
+          "74": 64
+        },
+        "vectors": 8949
+      },
+      "x86_64": {
+        "abi_controls": 4,
+        "actual_sha256": "8e4d874e86ac97f22913dc908c5847ecb61e7fbd8787dcd01d6f16f28059de6f",
+        "bytes": 2381000,
+        "path_status_counts": {
+          "0": 64,
+          "2": 24,
+          "20": 8,
+          "40": 8,
+          "4294967298": 24
+        },
+        "paths": 128,
+        "syscall_semantic_counts": {
+          "257": 104,
+          "3": 64,
+          "74": 64
+        },
+        "vectors": 8949
+      }
+    },
+    "vectors": 8949
+  },
+  "object_localization_performed": false,
+  "objects_recompiled_in_container": false,
+  "open_global_gates": 9,
+  "original_negative_tests": 7,
+  "original_object_exports": {
+    "m04": [
+      "f0"
+    ],
+    "nds1": [
+      "f0",
+      "nc_errno"
+    ]
+  },
+  "original_validator_sources": {
+    "scripts/ci/hia_nds1_m04_native_replay.py": {
+      "bytes": 24598,
+      "sha256": "3ac7a47c43d3206e759f3dc4810b4280f61961b6f49b52ce9bfb88e96992803a"
+    },
+    "scripts/ci/test_hia_nds1_m04_native_replay.py": {
+      "bytes": 5925,
+      "sha256": "b61e1645881877e5c73d67eba6add272b1744af89306fed0ec9e6cb43429bf4e"
+    }
+  },
+  "physical_bare_metal_asserted": false,
+  "python": {
+    "identity": {
+      "bytes": 6673712,
+      "sha256": "273cb29e073b748379ba546affa562283ed795f84ff230349e12ce610e60975c"
+    },
+    "path": "/usr/bin/python3.13",
+    "physical_mode": 493
+  },
+  "qemu_used": false,
+  "research_targets": [],
+  "retired_packages": 0,
+  "schema": "trnm.chain.fresh-direct-aarch64-original-component-suite.v1",
+  "self_hosted_compiler": false,
+  "source_emission_manifest": {
+    "bytes": 15871,
+    "sha256": "c80ebfb844ad3e3ddf62df3bf62ced44655141165b76315a5642730629ff6caa"
+  },
+  "status": "PASS_ACTUAL_FRESH_DIRECT_OBJECTS_ORIGINAL_SUITES",
+  "stock_toolchain_contract_changed": false,
+  "system": "Linux",
+  "uid": 501,
+  "whole_chain_native": false
+}

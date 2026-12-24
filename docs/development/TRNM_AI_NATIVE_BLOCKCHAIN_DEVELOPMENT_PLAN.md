@@ -21544,3 +21544,13 @@ The original directory-sync and TCP-frame artifacts completed direct native exec
 All 7 original refusal tests, 8,949 NDS1 vectors, 128 filesystem calls, 4 NDS1 ABI guards, 10 original M04 TCP tests, the separate actual EINTR replay, 16,552 M04 guarded cases and 4 M04 ABI guards passed. The first image's GLIBC_2.39 loader failure remains in the archive; the compatible image reran all original obligations.
 
 The [native ARM64 observation](../../hia/qualification/nds1-m04-native-arm64-913b/README.md) retains the original report, exact streams, terminal and image identity. This closes the finite NDS1/M04 native ARM64 replay gap. Current full Node/Worker integration, fresh HIA recompilation on other targets, service budgets, model-loop acceptance and whole-chain gates continue independently. Nine global gates remain open and zero retained packages are retired.
+
+### R913B fresh direct HIA AArch64 execution for NDS1 and M04
+
+The explicit direct backend has now run from original HIA sources through canonical Core v8 and new ELF objects to native Linux ARM64 execution. Chain source is `2d4f58eb8d7b3955b49abc4e2f4a9dfba86d4083`; Hepta compiler is `62649f3b05e84ef1309837de52958ca6df8fb923`, using `aarch64-direct`. The isolated producer attempted no external compiler process. Original source bytes, stock toolchain contract and validators are preserved.
+
+The original 7 rejection tests, NDS1 8,949 vectors / 128 filesystem cases / 4 ABI guards, and M04 10 tests / separate EINTR replay / 16,552 boundary cases / 4 ABI guards passed on the new objects. All 43 inner and 8 outer commands exited with code zero. Full executable-code binding includes 72 NDS1 and 46 M04 CALL26 relocations. Raw objects were not transformed; the original NDS1 nc_errno export remains visible.
+
+Evidence and the exact producer are in [the direct AArch64 qualification](../../hia/qualification/nds1-m04-direct-aarch64-913b/README.md). The original Linux report, command outputs, raw objects, linked executables and 119 compiler/runtime dependency identities are retained. Explicit public receipt projections replace private artifact paths and retain original statuses and identities.
+
+This component execution used native Linux ARM64 in an ARM64-hosted VM. The original source-admission failure and historical x86 fixture remain identified as their original roles. Full current Node / Worker, stock cross-target build integration, hosted CI, self hosting and retirement retain their own acceptance obligations. All nine global gates remain open; retired packages remain zero.
