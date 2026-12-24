@@ -1,0 +1,31 @@
+{
+  "current": {
+    "cold": {
+      "child_cpu_us": 353335176,
+      "driver_cpu_ns": 11771411058,
+      "wall_ns": 366201441281
+    },
+    "file_memory": {
+      "child_cpu_us": 52359280,
+      "driver_cpu_ns": 2196359888,
+      "wall_ns": 54537923662
+    }
+  },
+  "fit_and_prepare": {
+    "child_cpu_us": 8027030,
+    "driver_cpu_ns": 2388671025,
+    "wall_ns": 10426579383
+  },
+  "historical": {
+    "cold": {
+      "child_cpu_us": 38905876,
+      "driver_cpu_ns": 9136690089,
+      "wall_ns": 47907681040
+    },
+    "file_memory": {
+      "child_cpu_us": 5897742,
+      "driver_cpu_ns": 1417901034,
+      "wall_ns": 7293213277
+    }
+  }
+}
