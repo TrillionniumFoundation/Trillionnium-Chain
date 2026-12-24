@@ -1,0 +1,128 @@
+{
+  "authority": {
+    "default_changed": false,
+    "new_financial_operations": false,
+    "ordinary_original_validation_preserved": true,
+    "production_activation": false,
+    "read_only_development_projection": true,
+    "whole_chain_native": false
+  },
+  "execution": {
+    "absent_callbacks_uninvoked": 3,
+    "architecture": "x86_64",
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "trnm-pon-node",
+      "--test",
+      "native_demand_evidence",
+      "--",
+      "--test-threads=1"
+    ],
+    "cargo_locked": true,
+    "cargo_offline": true,
+    "compile_seconds": 372,
+    "elf_bytes": 270419104,
+    "elf_sha256": "361757ce3925d8c85e9ec354dd2afa574e84e3a6431eae8e9fcb2d6796bd8210",
+    "exit_code": 0,
+    "explicit_refusal_controls": 12,
+    "failed": 0,
+    "filtered": 0,
+    "fixture_backends": [
+      "LegacyContract",
+      "AuthenticatedContract",
+      "GrowthOrdinaryTask"
+    ],
+    "full_original_report_byte_comparisons": 9,
+    "fuzz_execution_qualified": false,
+    "ignored": 0,
+    "native_hia_execution_qualified_by_this_rust_fixture": false,
+    "passed": 2,
+    "physical_arm64_qualified": false,
+    "present_typed_callback_observations": 6,
+    "rust_toolchain": "1.95.0-x86_64-unknown-linux-gnu",
+    "test_seconds": 21.03,
+    "tests": [
+      "complete_contract_real_arbitration_reconciles_after_restart_reorg_and_epoch",
+      "ordinary_growth_task_keeps_native_evidence_without_claiming_full_contract"
+    ]
+  },
+  "historical_observation_preserved": true,
+  "schema": "trnm.m12-node-development-payment-report-facade-current-v14-observation.v1",
+  "source_binding": {
+    "approved_source_delta_sha256": "f166e2d7eb12a6c7b60b5c4dec779ebb8a3f6e3cf7f3e161a6ce7c40fea7398f",
+    "build_scope": "2301 exact physically verified tracked paths within retained original fixture build scope; parent plus approved M12 source transition; before and after execution",
+    "current_sqlite_boundary_source_changes": [
+      {
+        "current": "195dc19ff3aa5e513ebf2b3d9f69942fe3603e0c",
+        "old": "fa34144f7711300b621adafca8c052701ced5228",
+        "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs"
+      },
+      {
+        "current": "fa3b3e8302053bd251dec9e9c8c2bf104855e24c",
+        "old": "d2b303b30f3237f278cbf054828dd67c83a7d3cc",
+        "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json"
+      },
+      {
+        "current": "429979f1a4eec023886febf2c871751f928327d3",
+        "old": "69fdf43aecb8d8ea37575783c0fbc37baa99d237",
+        "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs"
+      },
+      {
+        "current": "565df651a0891f0734f82fd1db51c3ad992cd5fa",
+        "old": "ffb99be3b43b9d5517bb4f75db0914533301177d",
+        "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json"
+      }
+    ],
+    "full_v14_hia_runtime_source_admission": false,
+    "parent": "46aa5dd51919a19669b0761db13c13f46d0df7ca",
+    "physical_source_path_count": 2301,
+    "physical_source_roster_sha256": "01ed0ea7976ed15b827b3fa204220bd43fceaab06637b5ac8d7439d418507105",
+    "source_paths": {
+      "trillionnium/Cargo.lock": {
+        "bytes": 42774,
+        "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      },
+      "trillionnium/crates/trnm-pon-node/src/store/demand_evidence.rs": {
+        "bytes": 29263,
+        "git_blob": "10dc1d4df1b2ceab223396d7ba2129f5d41cbf0c",
+        "sha256": "bbd22e2964ed8d5fc8f128e5c6b63d2883f50c62fd5f2ba0a6eff478fc5fb77b"
+      },
+      "trillionnium/crates/trnm-pon-node/tests/native_demand_evidence.rs": {
+        "bytes": 19296,
+        "git_blob": "b9d04206c31f3a0d921b17d727b8b2cbe2c0919d",
+        "sha256": "e2d9441a635d5fc393d0051f53455d5c92a99c2573c1757bdfe94c46b4125ac3"
+      },
+      "trillionnium/crates/trnm-service-settlement/src/native_budget/evidence.rs": {
+        "bytes": 19977,
+        "git_blob": "ba1f86f92e73d47a4accc6197cb890cb6c3c7149",
+        "sha256": "e59f5c88ba43dfb4cf9156d103611c4dbcb71cce2a1342ccab8c57448febf150"
+      },
+      "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs": {
+        "bytes": 729577,
+        "git_blob": "195dc19ff3aa5e513ebf2b3d9f69942fe3603e0c",
+        "sha256": "3c828e26e90871e9e77abae5c4a8e6afb889b3405bcc1a5f912ff3e54bcf76a6"
+      },
+      "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json": {
+        "bytes": 757248,
+        "git_blob": "fa3b3e8302053bd251dec9e9c8c2bf104855e24c",
+        "sha256": "dc4366a541d3f42726a203ac03fcdfb3da1581790e5d89b244697a25392a35bd"
+      },
+      "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs": {
+        "bytes": 729658,
+        "git_blob": "429979f1a4eec023886febf2c871751f928327d3",
+        "sha256": "59b814bc71d2f0996ffebf7599fe783047a5a551f0a8e4cc24dbb99c85000943"
+      },
+      "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json": {
+        "bytes": 5125559,
+        "git_blob": "565df651a0891f0734f82fd1db51c3ad992cd5fa",
+        "sha256": "38a2b38810d07c1b3f8d69f2a84341f9e266de2552d108cad9e9ce6e18262a34"
+      }
+    }
+  },
+  "status": "CURRENT_V14_NARROW_ORIGINAL_RUST_FIXTURE_PASS_NOT_WHOLE_CHAIN_NATIVE"
+}
