@@ -40,3 +40,39 @@ The [socket job](https://github.com/TrillionniumFoundation/Trillionnium-Chain/ac
 was still queued at 17:29 UTC. A later local Python run covering 320
 tests had 282 passes and the same 38 bind errors. The isolated checkpoint
 probe cannot replace the actual socket recovery tests.
+
+## Native scoring and independent usefulness
+
+The [version and evidence study](public_version.md) traces the difference
+between reserving verification capacity and a later accepted use. The
+positive archival examples retain HOLD_NO_GO and DENY_ALL. The
+[drift solver](public_drift.md) shows why bounds on how much weight
+a single group can gain matter even on a fixed population.
+
+1. A [native three-class source attribution model](public_native_fit.md)
+   with 3,855 integer parameters reaches the development CLI. This
+   success is scoped to the matching model contract. The [consumer
+   compatibility results](public_consumer.md) still apply to other
+   action vocabularies.
+2. [All 430 consumer records](public_native_fit_full.md) were run on
+   both the historical and compatibility builds. The initial twelve
+   are a subset. Within-file memory changes 70 predictions and adds
+   nine correct records but decreases equally weighted accuracy by
+   0.1729 percentage points across the 34 files. A batch boundary
+   changes the model's behavior. The current unmodified lock has
+   not been exercised by the compatibility build.
+3. [Equal-weight training](public_fit_quality.md) raises the three
+   file-weighted results to 81.07%, 88.01%, and 81.28%, while the
+   calibrated controls score 80.64%, 87.60%, and 81.80%. All three
+   original tests fail. On panel B even a label-aware choice among
+   these experts can win in only six files. The smallest attainable
+   one-sided sign probability there is 1/64, above 1/80. This
+   limitation applies to hard selection from the frozen expert set.
+   Averages, retraining and other expert sets are different models.
+
+A [sample capacity protocol](public_fit_capacity_protocol.md) separates
+expert diversity from the need for new independent files. None of
+the public files already measured qualifies as a fresh challenge.
+At 18:25 UTC the socket job was still queued. A local run covering
+393 tests had 355 passes and the same 38 checkpoint bind failures.
+These status observations do not certify later commits.
