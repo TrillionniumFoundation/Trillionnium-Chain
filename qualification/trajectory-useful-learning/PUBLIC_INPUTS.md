@@ -15,3 +15,16 @@ cd qualification/trajectory-useful-learning
 python3 -B -m unittest test_public_inputs_v1
 cmp public_inputs_v1.json "$HEPTA_CI/research/cell_utility/recheck/exposure.json"
 ```
+
+## 已接入的独立持久化配置
+
+[CatalogueOwner](public_inputs_owner.py)把事先登记的有序来源映射、上游材料清单版本和原所有者配置一并绑定到检查点。它只接受事先列出的来源。映射中的来源不等于已经使用的来源。只有实际进入学习、校准或挑战的记录才追加暴露量。每个事件推进时、调用原生写入之前，以及每次从持久历史冷读时，都重新执行上述检查。使用相同策略范围，已初始化的旧配置和新配置不能静默切换。该接口没有处理生产账本升级或迁移。
+
+[原生实测](public_inputs_owner_results.json)使用与[原先实验](capacity_v3_owner.md)相同的 Rust 进程。固定顺序和随机顺序各 6 步，每步换连接并重复提交同一操作，结果均只落一条。最终计算身份数为 423，即历史 358 加 32 个组、32 个来源、1 份共享档案。两种模式分别在写清单前测试了已用电信任务和 Bitext 文件，均保持账本只含原来的两个事件。拒绝后没有退回一次已经占用的试验。未登记的来源、换目录、从旧接口打开已有新配置均被拒。两次完整复算逐字节相同。
+
+[测试程序](test_public_inputs_owner.py)复用了同机保管与真实原生组件。为了保留原实验的源文件绑定，旧接口不变，新配置自行复算祖先。其代价是对长历史重复检查，当前没有大规模恢复时间保证。独立目录的真实性依赖保管者，版本绑定无法证明来源没有伪报。
+
+```bash
+python3 -B -m unittest test_public_inputs_owner test_public_inputs_v1
+python3 -B test_public_inputs_owner.py "$PROBE" | cmp - public_inputs_owner_results.json
+```

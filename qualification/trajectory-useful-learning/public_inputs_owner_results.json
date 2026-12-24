@@ -1,0 +1,236 @@
+[
+  {
+    "blocked_before_manifest": [
+      "archive",
+      "telecom"
+    ],
+    "checkpoint": "cc7a562db50ce10d4d9183449f7dce0389d0051a9e9ef9662285e922f320a9a8",
+    "mode": "fixed-order",
+    "report": {
+      "additional_balanced_rounds": 32662,
+      "additional_rounds_is_upper_bound": true,
+      "adoption_authorized": false,
+      "allocated_alpha_ppm": 50000,
+      "catalogue": "df04c318affeaa31c63131e173a2480aabf9f90ab7683503d42faa2ca57e7aa0",
+      "consensus_work_admitted": false,
+      "costs_measured": false,
+      "credit_authorized": false,
+      "disclosure_authorized": false,
+      "draws": {
+        "count": 0,
+        "root": "d3eca3847cc34b8b039e79bc0bdaa8ea31034fde7be9b4dd28d76e131f9e678d"
+      },
+      "durable_trial_committed": false,
+      "execution_authenticated": false,
+      "exposed_identities": 423,
+      "freeze_order_authenticated": false,
+      "history_schema": "trajectory-useful-learning/capacity-v3/finite-synthetic",
+      "independence_authenticated": false,
+      "last_attempt": {
+        "alpha": "1/160",
+        "mode": "fixed-order",
+        "observed_groups": 32,
+        "prefix": {
+          "arms": [
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": null,
+              "first_evidence": null,
+              "first_impossible": 16,
+              "seen": 16,
+              "size": 16,
+              "sum_ppm": 0,
+              "target_sum_ppm": 0
+            },
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": null,
+              "first_evidence": null,
+              "first_impossible": 16,
+              "seen": 16,
+              "size": 16,
+              "sum_ppm": 0,
+              "target_sum_ppm": 0
+            },
+            {
+              "final_sum_bounds_ppm": [
+                16000000,
+                16000000
+              ],
+              "first_certified": 8,
+              "first_evidence": null,
+              "first_impossible": null,
+              "seen": 16,
+              "size": 16,
+              "sum_ppm": 16000000,
+              "target_sum_ppm": -800000
+            },
+            {
+              "final_sum_bounds_ppm": [
+                16000000,
+                16000000
+              ],
+              "first_certified": 8,
+              "first_evidence": null,
+              "first_impossible": null,
+              "seen": 16,
+              "size": 16,
+              "sum_ppm": 16000000,
+              "target_sum_ppm": -800000
+            }
+          ],
+          "current": "ruled_out",
+          "first_decisive_group": 31,
+          "first_joint_group": null,
+          "observed_groups": 32
+        },
+        "reserved_groups": 32,
+        "statistical_indication": false,
+        "status": "stopped",
+        "study": 1,
+        "trial": 1
+      },
+      "origin_registration": "bf2174fb5d289da60156ff1e81564fdeac3dabe57f7143f395071f87d3ed3c8e",
+      "owner": "53364e0ecf51e2e1680c7fdf6b3028382154f660b2be704ceb4090a6a7f78961",
+      "owner_authenticated": false,
+      "owner_profile": "trajectory-useful-learning/finite-research-origin-owner-v1",
+      "pin": {
+        "count": 6,
+        "root": "1687010e0b4fab644c75e2c80aa9d8b05197e00bea235daa0bdf1b89685a15ec"
+      },
+      "production_activation": false,
+      "replay_only": true,
+      "reward_authorized": false,
+      "schema": "hepta-research-round2-public-inputs-v1",
+      "source_manifest": "c1372f7ae5689aeae4ce79c812f078456ba6a1b4fa43131f7f25a37c54481e8e",
+      "source_truth_authenticated": false,
+      "spent_attempts": 1,
+      "studies": 1,
+      "uniformity_authenticated": false
+    },
+    "steps": 6
+  },
+  {
+    "blocked_before_manifest": [
+      "archive",
+      "telecom"
+    ],
+    "checkpoint": "8158a29114bb66dafd2722b88050af5fdde6ce446ca6b338cd45219a0bac242f",
+    "mode": "uniform-without-replacement",
+    "report": {
+      "additional_balanced_rounds": 32662,
+      "additional_rounds_is_upper_bound": true,
+      "adoption_authorized": false,
+      "allocated_alpha_ppm": 50000,
+      "catalogue": "df04c318affeaa31c63131e173a2480aabf9f90ab7683503d42faa2ca57e7aa0",
+      "consensus_work_admitted": false,
+      "costs_measured": false,
+      "credit_authorized": false,
+      "disclosure_authorized": false,
+      "draws": {
+        "count": 32,
+        "root": "cee904b029f168643cc5abae6153f70c42b85b6d1682d16c72436bd0e1de534e"
+      },
+      "durable_trial_committed": false,
+      "execution_authenticated": false,
+      "exposed_identities": 423,
+      "freeze_order_authenticated": false,
+      "history_schema": "trajectory-useful-learning/capacity-v3/finite-synthetic",
+      "independence_authenticated": false,
+      "last_attempt": {
+        "alpha": "1/160",
+        "mode": "uniform-without-replacement",
+        "observed_groups": 32,
+        "prefix": {
+          "arms": [
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": null,
+              "first_evidence": 7,
+              "first_impossible": 16,
+              "seen": 16,
+              "size": 16,
+              "sum_ppm": 0,
+              "target_sum_ppm": 0
+            },
+            {
+              "final_sum_bounds_ppm": [
+                0,
+                0
+              ],
+              "first_certified": null,
+              "first_evidence": 7,
+              "first_impossible": 16,
+              "seen": 16,
+              "size": 16,
+              "sum_ppm": 0,
+              "target_sum_ppm": 0
+            },
+            {
+              "final_sum_bounds_ppm": [
+                16000000,
+                16000000
+              ],
+              "first_certified": 8,
+              "first_evidence": 7,
+              "first_impossible": null,
+              "seen": 16,
+              "size": 16,
+              "sum_ppm": 16000000,
+              "target_sum_ppm": -800000
+            },
+            {
+              "final_sum_bounds_ppm": [
+                16000000,
+                16000000
+              ],
+              "first_certified": 8,
+              "first_evidence": 7,
+              "first_impossible": null,
+              "seen": 16,
+              "size": 16,
+              "sum_ppm": 16000000,
+              "target_sum_ppm": -800000
+            }
+          ],
+          "current": "ruled_out",
+          "first_decisive_group": 31,
+          "first_joint_group": 14,
+          "observed_groups": 32
+        },
+        "reserved_groups": 32,
+        "statistical_indication": false,
+        "status": "stopped",
+        "study": 1,
+        "trial": 1
+      },
+      "origin_registration": "0b71ead65e5fbfd49dfa566ba872822957b54790f301ff64dd620ccc90180f97",
+      "owner": "53364e0ecf51e2e1680c7fdf6b3028382154f660b2be704ceb4090a6a7f78961",
+      "owner_authenticated": false,
+      "owner_profile": "trajectory-useful-learning/finite-research-origin-owner-v1",
+      "pin": {
+        "count": 6,
+        "root": "8fd9f3c2725b9d70e055b569d396c805d06499f6d6b1be5c340a581670d355d8"
+      },
+      "production_activation": false,
+      "replay_only": true,
+      "reward_authorized": false,
+      "schema": "hepta-research-round2-public-inputs-v1",
+      "source_manifest": "c1372f7ae5689aeae4ce79c812f078456ba6a1b4fa43131f7f25a37c54481e8e",
+      "source_truth_authenticated": false,
+      "spent_attempts": 1,
+      "studies": 1,
+      "uniformity_authenticated": false
+    },
+    "steps": 6
+  }
+]
