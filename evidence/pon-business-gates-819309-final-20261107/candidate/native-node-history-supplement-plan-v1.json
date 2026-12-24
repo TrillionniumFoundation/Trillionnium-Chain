@@ -7,19 +7,19 @@
     "tree"
   ],
   "source_scope": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-node-history-scope-v1/scope.json",
+    "path": "/redacted/host-path-00005936",
     "bytes": 6409,
     "sha256": "646ebbeb99b82a3dc0792162b16a1ef95cd68aff9a224e18ab2f506b0c5452c1"
   },
   "original_sixteen_library_selector_plan_unchanged": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/targeted-validation-plan-v1.json",
+    "path": "/redacted/host-path-00006222",
     "bytes": 10750,
     "sha256": "de2a9acb3cf711c53d0bad85c958b2a0e844aefa906aed1f0ec16827a3c93054"
   },
   "selector": "test_full_transaction_pages_use_byte_limits_and_recover_all_native_state",
   "cargo_integration_target": "native_node",
   "command": [
-    "/home/qian-qi/.cargo/bin/cargo",
+    "/redacted/host-path-00000875",
     "+1.95.0",
     "test",
     "--locked",

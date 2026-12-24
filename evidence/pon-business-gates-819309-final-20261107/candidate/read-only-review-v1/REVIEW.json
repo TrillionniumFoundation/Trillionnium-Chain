@@ -38,12 +38,12 @@
     ],
     "production_patch": {
       "bytes": 8181,
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/proposal/production-v1.patch",
+      "path": "/redacted/host-path-00006210",
       "sha256": "8e93c923fd0379e37cd79fe430fb2e686cafcf9fc6d461697e211cc165ecb9a8"
     },
     "regression_patch": {
       "bytes": 11057,
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/proposal/regression-v1.patch",
+      "path": "/redacted/host-path-00006215",
       "sha256": "416a86230434742de34406220342a2eb56efbe9160262d39c5e9c02abc290a32"
     },
     "renamed_helper": {
@@ -72,13 +72,13 @@
       "bytes": 7117,
       "executed": false,
       "finding": "subprocess exceptions before normal return omitted attempted command record and partial stdout/stderr",
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/integration/run-reviewed-source-v1.py",
+      "path": "/redacted/host-path-00005933",
       "sha256": "f3e428c5e518da9286057013f1b20fe9a3351c265f27bbe4f456eef32e57c960"
     },
     "v2": {
       "bytes": 7979,
       "executed": false,
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/integration/run-reviewed-source-v2.py",
+      "path": "/redacted/host-path-00005934",
       "review": "attempt saved before launch; exclusive raw stdout/stderr retained on failure; timeout/launch/interrupted unknown has null exit; rethrow retained; configuration prefix and full operation tail byte-identical to v1",
       "sha256": "414df1fd34bd9e4dd9d0bfb73d05cc860ba426dc42ba35525fb17a8444435304"
     }
@@ -173,7 +173,7 @@
     "native_import_scopes": "Host is nested across W1/admission/CPU waits; commit and M06 root stages are also nested. caller CPU excludes any scoped workers; M06 root telemetry is not all persisted/historical root work.",
     "reports": [
       {
-        "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T185302Z-819309fd3122-28c8f400/fresh-artifact-read-v1/13586581750/fresh-service/fresh/report.json",
+        "path": "/redacted/host-path-00012294",
         "phases": [
           {
             "attacker_joined_threads_cpu_ns": 0,
@@ -227,7 +227,7 @@
         "sha256": "242c09c6196980e5e0552be822e93c00797486f17e18d70bedef1b060c7daa80"
       },
       {
-        "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T185919Z-819309fd3122-f4da8b5c/service-artifact-read-v1/13586194181/from-zero-native/confirmation/report.json",
+        "path": "/redacted/host-path-00012366",
         "phases": [
           {
             "attacker_joined_threads_cpu_ns": 0,
@@ -334,13 +334,13 @@
         959,
         965
       ],
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-native-validation-20261107/diagnostics/819309-full-large-parent-v1/large-parent-original.log",
+      "path": "/redacted/host-path-00006318",
       "sha256": "d03574f97eb45f800cbf964bc110248c8dc5568c3d318cc3a06bbcb428e47464"
     },
     "retained_manifest": {
       "bytes": 14873,
       "full_package_pending_at_capture": true,
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-native-validation-20261107/diagnostics/819309-full-large-parent-v1/manifest.json",
+      "path": "/redacted/host-path-00006321",
       "sha256": "47ad1096236f99d1bc3802d6dfdecf1a5376fca4e61d0771ecbc7482c5d66c0a"
     }
   },
@@ -359,7 +359,7 @@
     "per_file_sha256": "SOURCE_SHA256.json",
     "this_is_not_a_new_whole_tree_verifier": true,
     "tree": "f9d63abb9e2931fd78e26ccb87e3a7955068f267",
-    "worktree": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107"
+    "worktree": "/redacted/host-path-00009358"
   },
   "schema": "trnm-readonly-admission-fence-and-host-review-v1",
   "targeted_validation": {
@@ -372,7 +372,7 @@
     ],
     "plan": {
       "bytes": 10750,
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/targeted-validation-plan-v1.json",
+      "path": "/redacted/host-path-00006222",
       "sha256": "de2a9acb3cf711c53d0bad85c958b2a0e844aefa906aed1f0ec16827a3c93054"
     },
     "selectors": [
