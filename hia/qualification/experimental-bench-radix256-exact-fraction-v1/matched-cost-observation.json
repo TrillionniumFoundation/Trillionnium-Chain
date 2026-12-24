@@ -1,0 +1,70 @@
+{
+  "binary_sha256": "3dbbc71b901714bcbf442580e2ecfb74feda0ce337eabd4f93850aaa5c320405",
+  "calls_each_arm": 3144,
+  "candidate_artifact_sha256": "4b031629651bf0ef9210ed9236b11221265c132ad8d5189f3a3d6e7d538ee3a9",
+  "clock": "CLOCK_THREAD_CPUTIME_ID pinned permitted single CPU, one process, separate fresh initialized buffers per call, alternating AB/BA order, four calls per group",
+  "complete_output_and_scratch_equal_all_measured_calls": true,
+  "groups": 786,
+  "input_sha256": "38fe8efcdf5f0fcaea4dd81f1d9b8cbd81c0c191c18f6aeae67cc6b3969d83f6",
+  "prior_full_parity_sha256": "a90cf5e79b98fd5be91fcc131bd16511f14c12951752c7ae0a451b0b4b910860",
+  "production_activation": false,
+  "raw_sha256": "34ab904c621f14c1051fc701a30c4825023b214135726f6c784b4882a03516de",
+  "schema": "trnm.bench-radix256-exact-fraction-matched-cost.v1",
+  "scope": "pinned E3 x64 isolated BLOG f0 full 1024 private scratch; exact same finite non-one 262-case matched prior ln2 corpus; not BPRO or whole report",
+  "selected_cases": 262,
+  "source_sha256": "fbf33f957a0e0263d0b0481c494ab3112d241e5cb7dd87f67a4732cf8f47db18",
+  "stats": {
+    "128": {
+      "candidate_faster_groups": 769,
+      "groups": 783,
+      "ratio_max": 1.180324945790056,
+      "ratio_median": 0.9216716272587248,
+      "ratio_min": 0.7045801876547932,
+      "ratio_p90": 0.9656562781850256,
+      "total_cpu_candidate_ns": 1270461584,
+      "total_cpu_stock_ns": 1369163948
+    },
+    "256": {
+      "candidate_faster_groups": 3,
+      "groups": 3,
+      "ratio_max": 0.9891581499708726,
+      "ratio_median": 0.9786541134345235,
+      "ratio_min": 0.9676152643174321,
+      "ratio_p90": 0.9891581499708726,
+      "total_cpu_candidate_ns": 37081578,
+      "total_cpu_stock_ns": 37901808
+    },
+    "AB": {
+      "candidate_faster_groups": 385,
+      "groups": 393,
+      "ratio_max": 1.180324945790056,
+      "ratio_median": 0.9217554453092207,
+      "ratio_min": 0.7420053776635481,
+      "ratio_p90": 0.9693909597024074,
+      "total_cpu_candidate_ns": 648046728,
+      "total_cpu_stock_ns": 696637860
+    },
+    "BA": {
+      "candidate_faster_groups": 387,
+      "groups": 393,
+      "ratio_max": 1.0319150598979558,
+      "ratio_median": 0.9218902394564168,
+      "ratio_min": 0.7045801876547932,
+      "ratio_p90": 0.9655238379276554,
+      "total_cpu_candidate_ns": 659496434,
+      "total_cpu_stock_ns": 710427896
+    },
+    "all": {
+      "candidate_faster_groups": 772,
+      "groups": 786,
+      "ratio_max": 1.180324945790056,
+      "ratio_median": 0.9217881227046739,
+      "ratio_min": 0.7045801876547932,
+      "ratio_p90": 0.9661891590636998,
+      "total_cpu_candidate_ns": 1307543162,
+      "total_cpu_stock_ns": 1407065756
+    }
+  },
+  "stock_artifact_sha256": "d86c5f9f64bf8ef1396d8e223fc6de78ed7a6e6fd9629c7a0469362b24fb8293",
+  "whole_report_cost_closed": false
+}
