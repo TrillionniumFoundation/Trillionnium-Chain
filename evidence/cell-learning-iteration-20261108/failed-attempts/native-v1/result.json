@@ -8,18 +8,18 @@
       "device": 66306,
       "inode": 35670670,
       "mtime_ns": 1794140243364685741,
-      "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-evidence/native-v1/cache-copy.log",
+      "path": "/redacted/host-path-00028552",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "copy_wall_seconds": 41.795139567984734,
-    "private_target": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-target",
-    "seed_target": "/home/qian-qi/work/chain-hepta-native-1f3ba4601505/target",
+    "private_target": "/redacted/host-path-00028565",
+    "seed_target": "/redacted/host-path-00015754",
     "seed_was_read_only": true
   },
   "engineering_controls_only": true,
   "error": {
     "message": "native controls failed",
-    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-evidence/run_frozen_profile_controls.py\", line 186, in main\n    raise RuntimeError(\"native controls failed\")\nRuntimeError: native controls failed\n",
+    "traceback": "Traceback (most recent call last):\n  File \"/redacted/host-path-00028561\", line 186, in main\n    raise RuntimeError(\"native controls failed\")\nRuntimeError: native controls failed\n",
     "type": "RuntimeError"
   },
   "exit_code": 101,
@@ -92,7 +92,7 @@
           "device": 66306,
           "inode": 35673586,
           "mtime_ns": 1794130222213556964,
-          "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-target/debug/deps/codex_hepta_agentd-d5f7e3c8e45facf6",
+          "path": "/redacted/host-path-00028566",
           "sha256": "610ac6b3507bc9e072534ee12a567f8c48d5d8bbcef2988f3d94402b1e379a05"
         },
         {
@@ -100,7 +100,7 @@
           "device": 66306,
           "inode": 35673641,
           "mtime_ns": 1794131638181408742,
-          "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-target/debug/deps/codex_hepta_agentd-d6345fda85a765d4",
+          "path": "/redacted/host-path-00028567",
           "sha256": "63e43b26e05fad45010fb385f7ffba8caeb0c5340bf385a01d354e102eaaceb2"
         }
       ],
@@ -126,7 +126,7 @@
         "device": 66306,
         "inode": 35696835,
         "mtime_ns": 1794140416728187826,
-        "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-evidence/native-v1/native-controls.log",
+        "path": "/redacted/host-path-00028553",
         "sha256": "32f79dd4c227717b3bb4e80e9b0ee781311eb96423ca87816441afdd75c87ed3"
       },
       "resources_after": {

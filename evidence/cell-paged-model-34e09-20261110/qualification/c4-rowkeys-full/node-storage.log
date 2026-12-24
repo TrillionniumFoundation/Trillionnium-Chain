@@ -13,24 +13,24 @@
    Compiling digest v0.10.7
    Compiling rustix v1.1.4
    Compiling sha2 v0.10.9
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qq/work/chain-cell-paged-model-34e09-20261110/trillionnium/crates/trnm-crypto-primitives)
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qq/work/chain-cell-paged-model-34e09-20261110/trillionnium/crates/trnm-sqlite-io-boundary)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00042052)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00042472)
    Compiling nix v0.30.1
    Compiling getrandom v0.4.2
-   Compiling trnm-task-kernel v0.1.0 (/home/qq/work/chain-cell-paged-model-34e09-20261110/trillionnium/crates/trnm-task-kernel)
+   Compiling trnm-task-kernel v0.1.0 (/redacted/host-path-00042482)
    Compiling fs2 v0.4.3
    Compiling getrandom v0.2.17
-   Compiling trnm-verification-profiles v0.1.0 (/home/qq/work/chain-cell-paged-model-34e09-20261110/trillionnium/crates/trnm-verification-profiles)
+   Compiling trnm-verification-profiles v0.1.0 (/redacted/host-path-00042515)
    Compiling tempfile v3.27.0
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qq/work/chain-cell-paged-model-34e09-20261110/trillionnium/crates/trnm-mvcc-fee)
-   Compiling trnm-data-availability v0.1.0 (/home/qq/work/chain-cell-paged-model-34e09-20261110/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-service-settlement v0.1.0 (/home/qq/work/chain-cell-paged-model-34e09-20261110/trillionnium/crates/trnm-service-settlement)
-   Compiling trnm-release-bundle v0.1.0 (/home/qq/work/chain-cell-paged-model-34e09-20261110/trillionnium/crates/trnm-release-bundle)
-   Compiling trnm-mempool v0.1.0 (/home/qq/work/chain-cell-paged-model-34e09-20261110/trillionnium/crates/trnm-mempool)
-   Compiling trnm-transport v0.1.0 (/home/qq/work/chain-cell-paged-model-34e09-20261110/trillionnium/crates/trnm-transport)
-   Compiling trnm-pon-node v0.1.0 (/home/qq/work/chain-cell-paged-model-34e09-20261110/trillionnium/crates/trnm-pon-node)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/host-path-00042286)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00042084)
+   Compiling trnm-service-settlement v0.1.0 (/redacted/host-path-00042468)
+   Compiling trnm-release-bundle v0.1.0 (/redacted/host-path-00042459)
+   Compiling trnm-mempool v0.1.0 (/redacted/host-path-00042118)
+   Compiling trnm-transport v0.1.0 (/redacted/host-path-00042489)
+   Compiling trnm-pon-node v0.1.0 (/redacted/host-path-00042330)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 4m 30s
-     Running unittests src/lib.rs (/home/qq/work/chain-cell-paged-model-34e09-20261110-target/debug/deps/trnm_pon_node-003b0518496ba044)
+     Running unittests src/lib.rs (/redacted/host-path-00041973)
 
 running 44 tests
 test store::storage_service::tests::cache_quota::cache_deletion_and_cache_quota_failure_cannot_release_actual_paid_retention ... ok

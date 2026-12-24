@@ -13,13 +13,13 @@
       ],
       "diff": {
         "bytes": 0,
-        "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-evidence/maintenance-v1/scoped-fix-source-diff.patch",
+        "path": "/redacted/host-path-00028541",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "exit_code": 0,
       "log": {
         "bytes": 22250,
-        "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-evidence/maintenance-v1/scoped-fix.log",
+        "path": "/redacted/host-path-00028542",
         "sha256": "92ef48c3e2e02009b06656303ff5912b65edbee1753fa87e055cb0772751b4ef"
       },
       "name": "scoped-fix",
@@ -51,13 +51,13 @@
       ],
       "diff": {
         "bytes": 0,
-        "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-evidence/maintenance-v1/post-fmt-source-diff.patch",
+        "path": "/redacted/host-path-00028539",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "exit_code": 0,
       "log": {
         "bytes": 73,
-        "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-evidence/maintenance-v1/post-fmt.log",
+        "path": "/redacted/host-path-00028540",
         "sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752"
       },
       "name": "post-fmt",
@@ -98,13 +98,13 @@
       ],
       "diff": {
         "bytes": 0,
-        "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-evidence/maintenance-v1/strict-clippy-source-diff.patch",
+        "path": "/redacted/host-path-00028543",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "exit_code": 101,
       "log": {
         "bytes": 21795,
-        "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-evidence/maintenance-v1/strict-clippy.log",
+        "path": "/redacted/host-path-00028544",
         "sha256": "69d93c15e5d853c9203763d1ef94f9c25cd1f25c8a20f80abe95241b7c95dcaf"
       },
       "name": "strict-clippy",
@@ -133,7 +133,7 @@
   "engineering_controls_only": true,
   "error": {
     "message": "maintenance command failed: strict-clippy",
-    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-evidence/run_frozen_profile_maintenance.py\", line 106, in main\n    raise RuntimeError(\"maintenance command failed: \" + name)\nRuntimeError: maintenance command failed: strict-clippy\n",
+    "traceback": "Traceback (most recent call last):\n  File \"/redacted/host-path-00028562\", line 106, in main\n    raise RuntimeError(\"maintenance command failed: \" + name)\nRuntimeError: maintenance command failed: strict-clippy\n",
     "type": "RuntimeError"
   },
   "exit_code": 101,
@@ -179,12 +179,12 @@
   "test_results": [
     {
       "bytes": 17517,
-      "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-evidence/native-v3/result.json",
+      "path": "/redacted/host-path-00028559",
       "sha256": "7ed73680708e579af144d4c6b1b457bfc0cfc2f87905a70bb268826cc354a552"
     },
     {
       "bytes": 8252,
-      "path": "/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108-evidence/direct-v1/result.json",
+      "path": "/redacted/host-path-00028537",
       "sha256": "0d97b795871f5478aba50dca46c7f8ea02eebd7ff0bae35ff170f2190f662696"
     }
   ],

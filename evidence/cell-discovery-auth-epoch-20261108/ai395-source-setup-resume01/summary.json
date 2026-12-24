@@ -18,7 +18,7 @@
     {
       "label": "rustc",
       "command": [
-        "/home/qq/.cargo/bin/rustup",
+        "/redacted/host-path-00034068",
         "run",
         "1.95.0",
         "rustc",
@@ -32,7 +32,7 @@
     {
       "label": "cargo",
       "command": [
-        "/home/qq/.cargo/bin/rustup",
+        "/redacted/host-path-00034068",
         "run",
         "1.95.0",
         "cargo",
@@ -46,7 +46,7 @@
     {
       "label": "workspace-fetch",
       "command": [
-        "/home/qq/.cargo/bin/rustup",
+        "/redacted/host-path-00034068",
         "run",
         "1.95.0",
         "cargo",
@@ -63,7 +63,7 @@
     {
       "label": "fuzz-fetch",
       "command": [
-        "/home/qq/.cargo/bin/rustup",
+        "/redacted/host-path-00034068",
         "run",
         "1.95.0",
         "cargo",
@@ -79,14 +79,14 @@
     }
   ],
   "prior_failed_setup": {
-    "directory": "/home/qq/work/chain-cell-storage-discovery-f2568-setup",
+    "directory": "/redacted/host-path-00043466",
     "job_id": "1a1bc893328-138b0-320",
     "exit_code": 1,
     "cause": "systemd process PATH did not expose installed rustup; clone and preflight succeeded"
   },
   "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
   "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
-  "native_tmp": "/home/qq/work/chain-cell-storage-discovery-f2568-native-tmp",
+  "native_tmp": "/redacted/host-path-00043462",
   "native_mount": {
     "filesystems": [
       {

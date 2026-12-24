@@ -12,7 +12,7 @@
     "status_authoritative": false
   },
   "original_cleanup_status_readback": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a1bca6807a-138b0-3ce'",
-  "bootstrap_dependency_file_delete": "Successfully deleted ssh://desktop/home/qian-qi/work/chain-cell-storage-discovery-f2568-target/debug/deps/trnm_data_availability-2640c265b42f8e43.d",
+  "bootstrap_dependency_file_delete": "Successfully deleted ssh://desktop/redacted/host-path-00015557",
   "bounded_editor_binary_delete_refusal": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 45, in <module>\nValueError: file exceeds 1 MiB bounded file capability",
   "bootstrap_generated_binary_before": {
     "metadata": {
@@ -26,7 +26,7 @@
       "xattr_sha256": {}
     },
     "mode": 448,
-    "path": "/home/qian-qi/work/chain-cell-storage-discovery-f2568-target/debug/deps/trnm_data_availability-2640c265b42f8e43",
+    "path": "/redacted/host-path-00015556",
     "sha256": "35bd8ac9d6ab877fa40b37d4eefbe21657524ffc6e54d18811a612a3e1133d9a",
     "size": 91209464,
     "version": "2050:4465583:91209464:1794163560215019172:1794163560232018522"
