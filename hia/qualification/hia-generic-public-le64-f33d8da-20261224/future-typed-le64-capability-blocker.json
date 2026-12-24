@@ -1,0 +1,182 @@
+{
+  "schema": "trnm.hia.future-typed-le64-buffer-capability-blocker.v1",
+  "status": "HOLD_REQUIRES_SEPARATE_REVIEWED_CORE_AND_COMPILER_LINEAGE",
+  "scope": "ordinary public synthetic byte-to-u64/u64-to-byte numeric layout only",
+  "origin": {
+    "repository": "TrillionniumFoundation/Hepta",
+    "commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "current_native_compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "contract": {
+      "path": "docs/HIA_SELFHOST_CORE_SUPPORT.json",
+      "git_blob": "006f05833b7c17bdebab2ad66fd411e6a69d299f",
+      "bytes": 171295,
+      "sha256": "8cbf1595eeaef6280621120dd407066ae4f992ff9f9129f3404f8c36965a304c",
+      "claims": {
+        "compiler_correctness_formally_proved": false,
+        "native_execution_is_security_sandboxed": false,
+        "support_declaration_is_execution_evidence": false,
+        "whole_HIA_language_self_hosted": false
+      },
+      "abi_caller_obligations": [
+        "live private source allocation",
+        "live disjoint output and workspace allocations",
+        "no concurrent input modification",
+        "entry buffers do not escape"
+      ]
+    },
+    "source_identities": [
+      {
+        "path": "hepta/hia_schema.py",
+        "git_blob": "28a7de9d1317a720f09e066427631b957bfdf16b",
+        "sha256": "b6bd0864fbe2a90e8f2f705da1d81c8b1afae001d8608f54f8f1fca477cdf253",
+        "role": "Explicit closed v1–v8 schema/profile/feature registry; no plugin interface."
+      },
+      {
+        "path": "hepta/hia_opcodes.py",
+        "git_blob": "eb2d086258503e6e4e9b5aa16ccb059eebe1d4b3",
+        "sha256": "05d09dad1057b9a929389ac80de1fddf533652e63160434ace41818c22f0289b",
+        "role": "Exact u8 checked byte access, operand/effect/loan guards, versioned bulk."
+      },
+      {
+        "path": "hepta/hia_agent_assembly.py",
+        "git_blob": "aa4462d5ee8cd29df1a9cd9762e1edcb6dd00a3f",
+        "sha256": "e37095496bf159ad573a31214d4d73e916648b4f0664edb541014f54681fbc03",
+        "role": "Syntax frontend only, explicit v6/v7/v8 accepted; independent whole-program verifier remains authoritative."
+      },
+      {
+        "path": "hepta/hia_program.py",
+        "git_blob": "5d0027f4453759e4156a3496e64215c441a727e4",
+        "sha256": "76a222745e13fe29825a661be206243f137ada7b57292b07ab7513a40146fb92",
+        "role": "Schema-specific opcode_spec and complete verifier checks."
+      },
+      {
+        "path": "hepta/hia_program_runtime.py",
+        "git_blob": "dd24880949eef55aa7516ddafe9e023c09ec48d6",
+        "sha256": "ce39be78627f253447f1d4e4b3272ba6689c594c31b22e3be204b1fcfea2ca56",
+        "role": "Independent VM byte-only dispatch; no compiler fallback."
+      },
+      {
+        "path": "hepta/hia_program_native.py",
+        "git_blob": "892558f203f95ca8bd3e4eaf546c1a2556c66a2d",
+        "sha256": "84f0ac31384218c0e9f3f0adb41f5551ce3aa6cf84ebec3a5eb70416a021d81a",
+        "role": "Closed Direct x86 roster and checked byte access emission."
+      },
+      {
+        "path": "hepta/hia_program_llvm.py",
+        "git_blob": "3a86ba4757ca4af584671e90f686a20e00524370",
+        "sha256": "334776f8bf9623ffbb172393cda8a59d6950e66c9794f7c9d41d7f9bbd57667b",
+        "role": "Checked byte access and closed schema-to-version map."
+      },
+      {
+        "path": "hepta/hia_program_aarch64.py",
+        "git_blob": "1c20034ef3f54652ae48c93592aa5bde5d539686",
+        "sha256": "acf68a7164514dddc559830d15b27ced165ffc82820dcfa75599ebd0a2094192",
+        "role": "Explicit LLVM cross-target driver; not physical qualification."
+      },
+      {
+        "path": "examples/hia_bootstrap/selfhost.hepta",
+        "git_blob": "c4c6ca0c9db815cc862d824915489c51cb4e3570",
+        "sha256": "388b182e42675f11435867dd99520e9452a4ff48e23c0766a3952b662acc7627",
+        "role": "Checked-in fixed native compiler source: scanner, independent semantic checker, emitter."
+      },
+      {
+        "path": "tools/generate_hia_selfhost.py",
+        "git_blob": "5a509c2592420c6fcb869be2dc41da2e1630a419",
+        "sha256": "3c31aebb1114987142c14742cd10ee3efb6967fb25b74c7d1fdb5620947466a0",
+        "role": "Development-time authoring seam only; explicit v8 header/WORDS and instruction checks; B1 and later consume generated assembly themselves."
+      },
+      {
+        "path": "tools/generate_hia_core_json_frontend.py",
+        "git_blob": "63d0165e4d4e329f00ff00ab424c12f7bdd1d579",
+        "sha256": "a92ac5ee272f552018e193fbc549076f0aeadfb7a10dab9275db0cedd6071d5f",
+        "role": "Bounded JSON-to-assembly frontend is syntax/representation only, never semantic authorization."
+      },
+      {
+        "path": "hepta/hia_program_selfhost.py",
+        "git_blob": "36e3f0df9bf840b61aa5fd79f36f6fd80467d3d3",
+        "sha256": "18e881fdd56e1d8a8f391b2e16060cd29420805cab33970873d018a65e26dddf",
+        "role": "Explicit compiler selection and immutable source/image/report pins; no fallback."
+      },
+      {
+        "path": "tools/generate_hia_selfhost_contract.py",
+        "git_blob": "8697f63b20f2817b3cc6071c60946e5f9bb2fbc3",
+        "sha256": "fa752ad75b91575419f6a389049f17a171abbb3647e2a4a0ad0bd334dd7ba980",
+        "role": "Separate generated source/support identity report; support declaration not proof."
+      },
+      {
+        "path": "tools/hia_selfhost_bulk.py",
+        "git_blob": "4f5b524ef96859e13037362222b97ac7f589f51c",
+        "sha256": "076a2cd18fe0594957523343ff862a2a355a32cc417958eedca4f964ea23b661",
+        "role": "Existing independent ordinary bulk reference cases; not scalar capability."
+      }
+    ]
+  },
+  "current_capability": {
+    "closed_primitive_schema": "hepta.hia.program.v8",
+    "typed_le64_memory_operation_present": false,
+    "extension_hook_present": false,
+    "legitimate_versioning_seam": "schema/profile/features admit an explicitly new version; all v1-v8 identities and selection should remain unchanged",
+    "byte_contract": "buffer.load(view,usize)->u8; buffer.store(mutbuf,usize,u8)->(); bulk operations move/fill byte spans and cannot expose typed scalar values",
+    "implementation_feasibility": "Possible only as a separately reviewed compiler lineage with independently implemented admission and lowering. Not feasible as an additive plugin to the unchanged pinned compiler. Host pseudo-op expansion or assembly rewriting would not constitute new native Selfhost support.",
+    "existing_selfhost_authoring": "The generator is an actual development-time source-authoring seam, not a runtime extension hook; its checked-in assembly performs independent scanning/checking/emitting and subsequent generations consume it."
+  },
+  "prior_generic_actual_evidence": {
+    "public_observation": {
+      "bytes": 12147,
+      "sha256": "200906fe3ccb8c6b5f8ce3d58825f829a2f3f272e5e8d79293de7eff09f170fa"
+    },
+    "actual_result": {
+      "bytes": 8648,
+      "sha256": "04d8d40ce0d6959775aa44956ce5ff721c6b48b04952fa78aaec85ae049b5f74"
+    },
+    "cases": 220,
+    "positive_layouts_per_role": 36,
+    "ordinary_geometry_refusals_per_role": 8,
+    "values_per_timing_call": 32768,
+    "rotated_batches": 15,
+    "calls_per_batch": 10,
+    "p50_ms": {
+      "rust": 0.0455342,
+      "direct_loop": 13.471963,
+      "direct_unrolled": 2.5595847,
+      "selfhost_loop": 13.3557938,
+      "selfhost_unrolled": 2.4832203
+    },
+    "unrolled_speedup_against_loop": {
+      "direct": 5.263339400333186,
+      "selfhost": 5.3784168082066675
+    },
+    "residual_ratio_against_rust": {
+      "direct": 56.21235686582833,
+      "selfhost": 54.53527897712049
+    },
+    "scope_limit": "Generic diagnostic only; no chain/hash/compression cost attribution or production capability claim."
+  },
+  "future_semantic_contract": {
+    "load": "Value equals sum of eight unsigned bytes times 256^i, low to high; host endianness cannot change result.",
+    "store": "Write precisely eight low-to-high bytes of a u64; leave complete surrounding span and read-only inputs exact.",
+    "extent": "For unsigned offset and length require offset <= length and length-offset >= 8, avoiding overflow. Validate full interval before access and address formation; support every valid byte alignment.",
+    "refusals": "Retain existing live read-view and exclusive mutable-view admission, type/effect/lifetime/borrow and explicit trap/refusal categories; no broadened alias or default policy. Failed full extent must not access any byte or partially change destination. No assertion of cross-thread machine atomicity.",
+    "equivalence": "Normal valid load/store result matches plain original Rust from_le_bytes/to_le_bytes and existing byte composition under the complete validated geometry."
+  },
+  "required_independent_qualification": [
+    "New named profile and source/manifest identities, no default route; V1–V8 old inputs remain unchanged and old schemas reject the new operation.",
+    "Separate independent semantic verifier and VM with exact operand/result kinds, effects, ownership/loan proof and complete checked bounds; no type or guard relaxation.",
+    "Separate actual Direct x86 and LLVM lowering with unaligned-correct little-endian memory semantics and complete preflight before access; inspect emitted machine artifacts, no fallback.",
+    "Separately updated actual Selfhost scanner, independent type/effect/loan checks, emitter, exact bootstrap source/image identity and cold generation chain; no hosted pseudo-op standing in for native support.",
+    "Canonical source/frontend and explicit schema transport must preserve exact declared profile and refuse unknown versions; no guessed dispatch.",
+    "Independent public synthetic positive tests on every byte significance/byte value, carry, high bit, full-width max, arbitrary offset alignment0–7, zero and near-boundary capacity; compare exact Rust bytes and numeric values.",
+    "Ordinary negative tests: empty/short, one-short, extreme unsigned offsets, non-live/suspended read/write views and wrong type/effect/refusal, exact full surrounding output preservation, preflight before any write; keep all historical negative controls.",
+    "Actual distinct Direct and Selfhost artifacts, independent whole-buffer readback, no fallback, same public synthetic paired cost and source/manifest identity; if LLVM/AArch64 tested report target-specific scope and separate physical qualification.",
+    "Re-run complete relevant historical v1–v8 schema/verifier/VM/native/selfhost regression suites and cold bootstrap with unchanged old selections; no metadata repin standing in for execution."
+  ],
+  "actual_new_implementation": false,
+  "actual_new_opcode": false,
+  "actual_new_backend": false,
+  "compiler_or_guard_changed": false,
+  "pinned_compiler_replaced": false,
+  "upstream_branch_changed": false,
+  "production_activation": false,
+  "performance_acceptance": false,
+  "whole_chain_native": false
+}
