@@ -6340,6 +6340,28 @@ impl Node {
             Option<&trnm_sqlite_io_boundary::TransactionScope<'db>>,
         ) -> Result<Option<native_authenticated::PostWriteReadback<'db>>>,
     ) -> Result<()> {
+        // Retain the original wrapper's exact ReorgStep selection, including
+        // test-only callers. The fast append opts in separately below.
+        let reuse_legacy_pure_root =
+            matches!(commit_site, native_authenticated::SqlCommitSite::ReorgStep);
+        self.atomic_with_readback_with_root_reuse(
+            progress,
+            commit_site,
+            reuse_legacy_pure_root,
+            run,
+        )
+    }
+
+    fn atomic_with_readback_with_root_reuse<'db>(
+        &'db self,
+        progress: &mut dyn FnMut() -> Result<()>,
+        commit_site: native_authenticated::SqlCommitSite,
+        reuse_legacy_pure_root: bool,
+        run: impl FnOnce(
+            &mut dyn FnMut() -> Result<()>,
+            Option<&trnm_sqlite_io_boundary::TransactionScope<'db>>,
+        ) -> Result<Option<native_authenticated::PostWriteReadback<'db>>>,
+    ) -> Result<()> {
         progress()?;
         let tx = rusqlite::Transaction::new_unchecked(
             &self.db,
@@ -6362,7 +6384,12 @@ impl Node {
                             .observe(native_authenticated::HistoryStage::ReadActive)
                     });
                 let reorg = matches!(commit_site, native_authenticated::SqlCommitSite::ReorgStep);
-                let arithmetic = reorg
+                // The explicit append/reorg callers have already calculated
+                // checked State arithmetic. Reuse only the existing bounded
+                // pure relation: the tail still reads every fresh SQL row,
+                // validates continuity, compares the current record root and
+                // checks ancestry/generation at their original boundaries.
+                let arithmetic = reuse_legacy_pure_root
                     .then(|| self.legacy_persisted_root_arithmetic())
                     .flatten();
                 self.check_active_before_commit_with_root_role(
@@ -6535,9 +6562,10 @@ impl Node {
             let prior = self.cached_parent(old)?;
             progress()?;
             let mut staged = None;
-            self.atomic_with_readback(
+            self.atomic_with_readback_with_root_reuse(
                 progress,
                 native_authenticated::SqlCommitSite::Atomic,
+                true,
                 |progress, original_owner| {
                     self.apply_delta_with_progress(target, slot, false, progress)?;
                     let state = self.slot_state_with_progress(slot, progress)?;

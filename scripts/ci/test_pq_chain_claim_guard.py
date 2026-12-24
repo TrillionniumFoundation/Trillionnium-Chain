@@ -23,7 +23,8 @@ LIFETIME_SOURCE_LOCK = 'config/pon/pq128-source-lock-v1.json'
 LIFETIME_PREVIOUS_MAP = 'config/pon/pq128-source-correspondence-current-v2.json'
 LIFETIME_PRIOR_CURRENT_MAP = 'config/pon/pq128-source-correspondence-current-v3.json'
 LIFETIME_PREVIOUS_CURRENT_MAP = 'config/pon/pq128-source-correspondence-current-v4.json'
-LIFETIME_CURRENT_MAP = 'config/pon/pq128-source-correspondence-current-v5.json'
+LIFETIME_IMMEDIATE_PRIOR_MAP = 'config/pon/pq128-source-correspondence-current-v5.json'
+LIFETIME_CURRENT_MAP = 'config/pon/pq128-source-correspondence-current-v6.json'
 
 
 class DescriptorReaderControls:
@@ -300,7 +301,7 @@ class TestClaimGuard(unittest.TestCase):
         source_root = Path(__file__).resolve().parents[2]
         # Preserve exact frozen declarations and copy only the declared current
         # owner bytes. No historical code or native program is executed.
-        for path in (LIFETIME_BUDGET, LIFETIME_SOURCE_LOCK, LIFETIME_PREVIOUS_MAP, LIFETIME_PRIOR_CURRENT_MAP, LIFETIME_PREVIOUS_CURRENT_MAP, LIFETIME_CURRENT_MAP):
+        for path in (LIFETIME_BUDGET, LIFETIME_SOURCE_LOCK, LIFETIME_PREVIOUS_MAP, LIFETIME_PRIOR_CURRENT_MAP, LIFETIME_PREVIOUS_CURRENT_MAP, LIFETIME_IMMEDIATE_PRIOR_MAP, LIFETIME_CURRENT_MAP):
             self.put(path, (source_root / path).read_bytes())
         self.configs[LIFETIME_SOURCE_LOCK] = json.loads(
             (source_root / LIFETIME_SOURCE_LOCK).read_bytes())

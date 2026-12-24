@@ -1,0 +1,67 @@
+{
+  "schema": "trnm-pq128-source-correspondence-current-v6",
+  "status": "HOLD",
+  "frozen_model": {
+    "source_revision": "0f9b30549328e5be20f4d3e6e27bd132b42d90de",
+    "manifest_path": "config/pon/pq128-lifetime-budget-v1.json",
+    "manifest_sha256": "0315e07ca2988b3b209a6fd2980ca6d9aa22a5bb3aa98b5444a041852b2f0afd",
+    "source_lock_path": "config/pon/pq128-source-lock-v1.json",
+    "source_lock_sha256": "094dcae805f3872ee621d6554ab26a7a3a34c498e21be669740949ada424ccb2"
+  },
+  "previous_correspondence": {
+    "map_path": "config/pon/pq128-source-correspondence-current-v5.json",
+    "map_sha256": "16f41197154e0b0fe240d7cf84391f672313ec93ef45944953077e6ad3061bc8",
+    "source_snapshot_sha256": "7f1f02f690d323b6a00930ba2959b444311fbacdae88b3f1358b85ac0cba97b7"
+  },
+  "current_source_files_sha256": {
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": "4b81f82d9ca53c4e163d6f38409b15782950b946d4f1fb521485134b2874c24d",
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs": "536270dab4fd54a243a10c90eff2a4269911ad1537196dc937b6e3a33082929b",
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_profile_auth.rs": "e91a1c00a2b5e1cc598a8ca615a8f19adb51470f0575106140891e60b6d4ca37",
+    "trillionnium/crates/trnm-data-availability/src/cell.rs": "19b52fd2ef2e08cdfb461276965e3a22d8b1282780625a2cd147898644d2e3e1",
+    "trillionnium/crates/trnm-data-availability/src/cell/manifest.rs": "cf945af731b8172d6b093bded63d546ac3f3a15756524e739a50187dcdaebdc5",
+    "trillionnium/crates/trnm-data-availability/src/cell/model_root.rs": "6311b100634a1358e2d1aad2d9b71300e75f599326f9f5c61d4eff8149ac3915",
+    "trillionnium/crates/trnm-data-availability/src/cell/pq.rs": "b01d16b0cffcec095acb93db8aa4334584ae9b2bb57b86c0ef5e8d5f6f82e145",
+    "trillionnium/crates/trnm-data-availability/src/cell/retained.rs": "e9b4e6e1dde309ec644e0a80ed702eb098c3a5cb788f9153ffa1de0c78354128",
+    "trillionnium/crates/trnm-data-availability/src/cell/version.rs": "e0d11e7cddbb670af8411bed97612e738edf9a7c89b161e1ee4cdd9178cda832",
+    "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs": "4b1df7fd0500303667873e560c66f90a86ed7cae0ae7784cc46bcc49e69ef57c",
+    "trillionnium/crates/trnm-data-availability/src/cell/version_content_closure_v3.rs": "65bd7171aa9f70d8c2c426f9e024d47e0c98728d804896f3bd41c807e254227a",
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_executor/pq_accounts_v2/migration.rs": "c26d0f9838628a0a254e803f231dee8781c31899b2d5de6f7e9f8b18af3aec3d",
+    "trillionnium/crates/trnm-pon-node/src/consensus.rs": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d",
+    "trillionnium/crates/trnm-pon-node/src/ingress/pq_network.rs": "4feedfe11971aaccc40d1c2b094d543c61e8a7f12c885b7770aeaae2c637f60b",
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs": "826c7bb820388a5819769745924e5a58a5b14b0f1e1594d8d5b56603e52f80ab",
+    "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness.rs": "18684092d5a701e4a11587361b0181d2ce80e8ec194e3092b7e6276b9a81a561",
+    "trillionnium/crates/trnm-pon-node/src/store.rs": "46b7f87cd3e5e0dff021aaa48fa9f328ce8cda5c68e774e51c7099cfef156a85",
+    "trillionnium/crates/trnm-pon-node/src/store/funding/payment.rs": "14f10ec0fa8a4c6cd017b79f72f6fd2a2dafec6002ddfbffe34fd455bfdf3ab5",
+    "trillionnium/crates/trnm-release-bundle/src/pq_release.rs": "eb17390e1d16fe7fa82c773c0ed81004374687469f6081a2ad5ce9bd7d87ac9b",
+    "trillionnium/crates/trnm-research-protocol/src/hepta_handoff/pq.rs": "68381031cf7b4bd11605648ea787223c155df44431045fd84f822abd37285fd0",
+    "trillionnium/crates/trnm-service-settlement/src/native_budget.rs": "ca9cbdcf910d777d703793fcb0667426f3003c7c76b4c99feb750dc01815fe81"
+  },
+  "current_source_snapshot_sha256": "823d1b08435f8a623c2b0dab9d3498c9ebe4d5a85f32ecd9ddca862e65e4bc31",
+  "reviewed_source_transition": {
+    "changed_paths": {
+      "trillionnium/crates/trnm-pon-node/src/store.rs": {
+        "previous": {
+          "bytes": 403945,
+          "sha256": "ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb",
+          "git_blob": "efcc0e603583556eabb3879375307c9b2235afb7"
+        },
+        "current": {
+          "bytes": 405273,
+          "sha256": "46b7f87cd3e5e0dff021aaa48fa9f328ce8cda5c68e774e51c7099cfef156a85",
+          "git_blob": "f9717da87e7323b6be119c8a4886aaf43c9a6c46"
+        }
+      }
+    },
+    "unchanged_path_count": 20,
+    "prior_source_records_are_current_acceptance": false,
+    "source_revision_bound": false
+  },
+  "qualification": {
+    "actual_lifetime_failure_bound": null,
+    "whole_chain_pq_qualified": false,
+    "pq_128_qualified": false,
+    "production_activation": false,
+    "composition_coverage_proved": false,
+    "theorem_applicability_verified": false
+  }
+}

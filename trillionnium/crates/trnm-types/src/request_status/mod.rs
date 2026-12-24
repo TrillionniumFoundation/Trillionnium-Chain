@@ -1,5 +1,7 @@
 mod models;
 mod parsing;
+#[cfg(request_status_hia)]
+mod selected;
 mod transitions;
 
 pub use models::{RequestStateError, RequestStatus};

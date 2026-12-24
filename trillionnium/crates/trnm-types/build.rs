@@ -1,5 +1,10 @@
 //! Source-bound explicit native reputation profile. The feature alone keeps Rust.
 fn main() {
+    market_profile();
+    request_status_profile();
+}
+
+fn market_profile() {
     println!("cargo:rustc-check-cfg=cfg(market_reputation_hia)");
     println!("cargo:rerun-if-env-changed=TRNM_MARKET_REPUTATION_PROFILE");
     match std::env::var("TRNM_MARKET_REPUTATION_PROFILE") {
@@ -185,4 +190,22 @@ mod selected {
         println!("cargo:rustc-link-lib=static=trnm_market_reputation_selfhost");
         println!("cargo:rustc-cfg=market_reputation_hia");
     }
+}
+
+#[cfg(feature = "hia-request-status-native")]
+#[path = "build_request_status.rs"]
+mod request_status_selected;
+
+fn request_status_profile() {
+    println!("cargo:rustc-check-cfg=cfg(request_status_hia)");
+    println!("cargo:rerun-if-env-changed=TRNM_REQUEST_STATUS_PROFILE");
+    match std::env::var("TRNM_REQUEST_STATUS_PROFILE") {
+        Err(std::env::VarError::NotPresent) => return,
+        Ok(value) if value == "selfhost" => {}
+        _ => panic!("unqualified request status profile"),
+    }
+    #[cfg(feature = "hia-request-status-native")]
+    request_status_selected::link();
+    #[cfg(not(feature = "hia-request-status-native"))]
+    panic!("request status selfhost profile requires feature");
 }

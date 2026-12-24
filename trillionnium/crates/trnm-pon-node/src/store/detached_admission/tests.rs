@@ -860,6 +860,133 @@ fn authenticated_large_parent_original_schedule_supplementary_denominator() {
 }
 
 #[test]
+fn large_legacy_append_reuses_only_pure_root_and_rereads_after_active_write() {
+    let directory = tempfile::tempdir().unwrap();
+    let reference_directory = tempfile::tempdir().unwrap();
+    let mut settings = Settings::development(Some(1)).unwrap();
+    for index in 0..2100 {
+        settings.initial.insert(
+            format!("fixture-large-parent:{index:04}"),
+            json_value("x".repeat(4080)),
+        );
+    }
+    let initial_root = settings.state_root(&settings.initial).unwrap();
+    settings.genesis = hash(
+        b"genesis",
+        &[
+            &settings.network(),
+            &settings.parameters(),
+            &initial_root,
+            &settings.genesis_time().to_le_bytes(),
+        ],
+    );
+    let mut node = open(directory.path(), &settings, false);
+    let mut reference = open(reference_directory.path(), &settings, false);
+    let candidate = packet(&node, settings.genesis(), 1, 1, 1001, 0);
+    let target = node.admit(&candidate, 1000).unwrap();
+    assert_eq!(reference.admit(&candidate, 1000).unwrap(), target);
+    let before = node.read_active().unwrap();
+    assert!(
+        before
+            .2
+            .iter()
+            .map(|(key, value)| key.len() + canonical(value).unwrap().len())
+            .sum::<usize>()
+            > MAX_SNAPSHOT_PAYLOAD
+    );
+
+    // The complete independent root relation remains the reference, even
+    // though the bounded arithmetic sees identical large strings.
+    let mut control_calls = 0usize;
+    reference
+        .activate_observed_with_progress(target, 1000, &mut || {
+            control_calls += 1;
+            Ok(())
+        })
+        .unwrap();
+    let expected = reference.read_active().unwrap();
+    assert_eq!(
+        settings.state_root(&expected.2).unwrap(),
+        reference.record(target).unwrap().root
+    );
+    assert!(control_calls > 12);
+
+    // A callback denial at the original final pre-COMMIT cuts must not be
+    // swallowed by the optional pure arithmetic path.
+    for cut in [1, 4, control_calls - 1, control_calls] {
+        let mut calls = 0usize;
+        let err = node
+            .activate_observed_with_progress(target, 1000, &mut || {
+                calls += 1;
+                ensure(calls != cut, "original-large-append-cancel")
+            })
+            .unwrap_err();
+        assert_eq!(err.to_string(), "original-large-append-cancel");
+        assert_eq!(calls, cut);
+        assert_eq!(node.read_active().unwrap(), before);
+    }
+
+    // This write happens AFTER the first checked commitment, on the same
+    // original transaction, and must be observed by its fresh SQL tail.
+    // Equal length and a previously warm value cannot grant a root verdict.
+    let slot = node.slot().unwrap();
+    let replacement = hex::encode(canonical(&json_value("y".repeat(4080))).unwrap());
+    node.db
+        .execute_batch(&format!(
+            "CREATE TEMP TRIGGER damage_append_state AFTER UPDATE ON main.active
+         BEGIN UPDATE kv SET value=X'{replacement}' WHERE slot={slot}
+         AND key='fixture-large-parent:2099'; END;"
+        ))
+        .unwrap();
+    let corrupt = node.activate_observed(target, 1000).unwrap_err();
+    assert_eq!(corrupt.to_string(), "ROOT");
+    assert!(corrupt.requires_owner_stop());
+    assert_eq!(node.read_active().unwrap(), before);
+    node.db
+        .execute_batch("DROP TRIGGER damage_append_state")
+        .unwrap();
+
+    // Invalid current SQL value grammar is still checked before any cached
+    // arithmetic result. The same rollback must retain the original State.
+    node.db
+        .execute_batch(&format!(
+            "CREATE TEMP TRIGGER damage_append_state AFTER UPDATE ON main.active
+         BEGIN UPDATE kv SET value='null' WHERE slot={slot}
+         AND key='fixture-large-parent:2099'; END;"
+        ))
+        .unwrap();
+    assert!(node
+        .activate_observed(target, 1000)
+        .unwrap_err()
+        .requires_owner_stop());
+    assert_eq!(node.read_active().unwrap(), before);
+    node.db
+        .execute_batch("DROP TRIGGER damage_append_state")
+        .unwrap();
+
+    let mut actual_calls = 0usize;
+    node.activate_observed_with_progress(target, 1000, &mut || {
+        actual_calls += 1;
+        Ok(())
+    })
+    .unwrap();
+    assert_eq!(actual_calls, control_calls);
+    let observed = node.read_active().unwrap();
+    assert_eq!(observed, expected);
+    assert_eq!(
+        settings.state_root(&observed.2).unwrap(),
+        node.record(target).unwrap().root
+    );
+    drop(node);
+    assert_eq!(
+        open(directory.path(), &settings, false)
+            .read_active()
+            .unwrap(),
+        expected
+    );
+}
+
+#[test]
 fn large_parent_root_arithmetic_keeps_current_sql_and_original_read_checkpoints() {
     for authenticated in [false, true] {
         let directory = tempfile::tempdir().unwrap();

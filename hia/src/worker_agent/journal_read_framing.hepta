@@ -1,0 +1,28 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_journal_read_framing_v1
+fn f0(snapshot:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(snapshot:readbuf,output:mutbuf,scratch:mutbuf)
+  input_native:usize = buffer.len(snapshot)
+  input_size:u64 = int.cast(input_native) {"mode":"wrap"}
+  jump final_byte(snapshot,output,input_size)
+block final_byte(fi:readbuf,fo:mutbuf,fn:u64)
+  zero:u64 = const() {"value":0}
+  empty:bool = compare.eq(fn,zero)
+  branch empty measure(fi,fo,fn) terminated(fi,fo,fn)
+block terminated(ti:readbuf,to:mutbuf,tn:u64)
+  one:u64 = const() {"value":1}
+  last:u64 = int.sub.wrap(tn,one)
+  read_last:usize = int.cast(last) {"mode":"wrap"}
+  final:u8 = buffer.load(ti,read_last)
+  lf:u8 = const() {"value":10}
+  complete:bool = compare.eq(final,lf)
+  branch complete unicode(ti,to,tn) malformed()
+block measure(mi:readbuf,mo:mutbuf,mn:u64)
+  yes:u32 = const() {"value":1}
+  ret(yes)
+block unicode(ui:readbuf,uo:mutbuf,un:u64)
+  terminated_ok:u32 = const() {"value":1}
+  ret(terminated_ok)
+block malformed()
+  no:u32 = const() {"value":0}
+  ret(no)
+end

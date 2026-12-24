@@ -1,0 +1,3 @@
+# Worker journal raw read framing selection
+
+The exact retained empty-or-final-LF branch from journal_line_frame.hepta is exposed independently as a borrowed raw-byte predicate. It returns one for empty input or final LF and zero otherwise, never scans the interior, decodes UTF-8, validates JSON, writes a buffer, or accesses the filesystem. Rust retains metadata/read byte limits, the framing error text, the subsequent UTF-8 and record count checks, file locks, and all filesystem ownership. Invalid bytes are therefore allowed by the predicate but rejected at the original later validation. Default and feature-only remain the original Rust predicate; explicit selfhost x86_64 selection fails closed. No cross-target, whole-worker, authority or retirement claim.

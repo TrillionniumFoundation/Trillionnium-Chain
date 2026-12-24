@@ -555,6 +555,12 @@
       "hia/qualification/m05-m00-combined-preflight-20261224-dot/observation.json",
       "hia/qualification/m05-m00-combined-c6cc-v7-dot/report.json"
     ],
+    "types/request-status": [
+      "hia/platform/request_status_selected_v1/CONTRACT.md",
+      "hia/platform/request_status_selected_v1/build_static.py",
+      "hia/platform/request_status_selected_v1/qualification-ordinary-x64.json",
+      "hia/qualification/chain-m00-request-status-selected-20261224/README.md"
+    ],
     "mempool/lane_quota": [
       "hia/platform/mempool_qos_consumer_v1/CONTRACT.md",
       "hia/platform/mempool_qos_consumer_v1/consumer_publish.py",
@@ -3436,7 +3442,8 @@
         "hia/platform/worker_profiles_successor_v4/README.md",
         "hia/tests/test_worker_journal_original_v5.py",
         "hia/qualification/worker-journal-wave11-combined-3c6d-dot/report.json",
-        "hia/qualification/worker-journal-wave12-combined-c6cc-dot/report.json"
+        "hia/qualification/worker-journal-wave12-combined-c6cc-dot/report.json",
+        "hia/qualification/worker-journal-wave14-combined-b4d12-dot/report.json"
       ]
     },
     {
@@ -3529,7 +3536,8 @@
         "hia/tests/test_worker_audit_journal_extent_current_v3.py",
         "hia/qualification/worker-journal-byte-extent-37a69-20261224-dot/observation.json",
         "hia/qualification/worker-journal-wave11-combined-3c6d-dot/report.json",
-        "hia/qualification/worker-journal-wave12-combined-c6cc-dot/report.json"
+        "hia/qualification/worker-journal-wave12-combined-c6cc-dot/report.json",
+        "hia/qualification/worker-journal-wave14-combined-b4d12-dot/report.json"
       ]
     },
     {
@@ -3545,7 +3553,8 @@
         "hia/tests/test_worker_journal_append_line_break.py",
         "hia/platform/worker_journal_append_line_break/static_build.py",
         "hia/qualification/worker-journal-append-line-break-20261224-dot/observation.json",
-        "hia/qualification/worker-journal-wave12-combined-c6cc-dot/report.json"
+        "hia/qualification/worker-journal-wave12-combined-c6cc-dot/report.json",
+        "hia/qualification/worker-journal-wave14-combined-b4d12-dot/report.json"
       ]
     },
     {
@@ -3561,7 +3570,8 @@
         "hia/tests/test_worker_journal_blank_record.py",
         "hia/platform/worker_journal_blank_record/static_build.py",
         "hia/qualification/worker-journal-blank-record-joint-20261224-dot/observation.json",
-        "hia/qualification/worker-journal-wave12-combined-c6cc-dot/report.json"
+        "hia/qualification/worker-journal-wave12-combined-c6cc-dot/report.json",
+        "hia/qualification/worker-journal-wave14-combined-b4d12-dot/report.json"
       ]
     },
     {
@@ -3578,6 +3588,25 @@
         "hia/qualification/chain-v3-native-root-partition-projection-standalone-20261224/observation.json",
         "hia/qualification/chain-v3-native-root-partition-projection-standalone-20261224/normalized-observation.json"
       ]
+    },
+    {
+      "id": "platform/worker-journal-read-framing-v1",
+      "sources": [
+        "hia/src/worker_agent/journal_read_framing.hepta"
+      ],
+      "tests": [
+        "hia/src/worker_agent/journal_read_framing.md",
+        "hia/tests/test_worker_journal_read_framing.py",
+        "hia/platform/worker_journal_read_framing/static_build.py",
+        "hia/tests/test_worker_journal_original_v7.py",
+        "hia/platform/worker_profiles_successor_v6/README.md",
+        "hia/tests/test_worker_audit_journal_framing_current_v5.py",
+        "hia/qualification/worker-journal-read-framing-20261224-dot/observation.json",
+        "hia/qualification/worker-journal-wave14-combined-b4d12-dot/report.json"
+      ],
+      "scope": "Import-free exact ordinary raw journal empty-or-final-LF predicate from the retained HIA framing branch. Native optional selection precedes unchanged Rust UTF-8 and record-count checks, after unchanged metadata/read byte limits; typed JSON, locks, filesystem, ownership, error ordering and default/feature-only Rust remain unchanged. Actual ordinary and independent native corpus qualification only, no whole Worker/Node, cross-target, production or retirement acceptance.",
+      "node_integration_complete": false,
+      "retirement_accepted": false
     }
   ],
   "production_activation": false,

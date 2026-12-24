@@ -21535,3 +21535,19 @@ M00 现有 market_reputation 两个纯数值核和 M05 现有 lane_quota 的只�
 进一步三树元数据验证：隔离实际合体投影保留当前主线5,083个脱敏/新增路径、67个冲突全部取主线现版本，另外3个旧内容直接对象别名不应进入合体。仍有 feature-only 768 个历史 evidence 路径待内容安全验证，其中316需隔离审查（255个当前PQ必需、4个V6参与源绑定），另452个结构化或未知路径尚未获得发布清晰度。因此本批 V7 **只沿原 c6cc feature 父提交正常推进**；主线合体和 PR 原 Host 资格继续 HOLD，任何现有历史证据删除/脱敏衍生需单独确切权限与来源再绑定，不以旧哈希匹配冒充安全发布。新增本批报告是新实测的脱敏结果，不加入旧原始内容。
 
 原有 SRV1 大样本之外，新增纯 sorted leaf-tuple partition projection HIA 实际 E3/Direct 与原 Rust exact prefix/slice reference 同输出（真实大样本和边界），但 native 含封装约5–6ms，Rust原 projection 约0.15ms；当前 pinned buffer 只有逐字节读取及 bulk copy/fill，尚无已审查范围等价原语。此为独立原性能负结果和后续工具链研究边界，不选择普通 Node 消费者、不改变原 cache/根权威或资源预算。
+
+## 2026-12-24：V8 已验普通源合体、R3 持久根复用及当前版本迁移边界
+
+沿真实公开远端 b4d12adc（V7 65be4136 及两个只增脱敏实际证据的 child）推进。原非 Node 工作区 lib/bin/integration 默认实际回归3895通过/27失败/18忽略，精确同一实际二进制的27个失败逐项全部通过；原 DA 正式串行1003/1003、Peer Lease 90/90、跨进程8/8、Settlement 136通过/1原忽略均实际通过，组合3922通过/0失败/18原忽略，但不是一次默认全绿。原四线程诊断2项失败、原描述符限额1024、原两处正式测试 fixture 恢复和另两处保留证据未读取均保留真实来源，未删断言或提高原资源门。见[原工作区复验证据](../../hia/qualification/v7-original-nonnode-workspace-replay-20261224-dot/report.json)。
+
+原 Store R3 生产候选只在此前原有严格纯状态根复用域中复用已确定的纯根算术，原实际 SQL 读回、原写入/错误/取消及提交/重开权威未改变。独立原完整大状态 legacy/auth 实际成功、真实损坏/取消/重开控制、原 reorg 5项及严格检查通过；先前同环境原 History 全交易分页 CPU_UNAVAILABLE 的失败保留，候选用同环境原实现验收1/1实际通过，不声称解决所有 CPU 或 whole-Node。见[R3 原生产代码实测](../../hia/qualification/chain-v3-append-pure-root-reuse-r3-production-exact-20261224/observation.json)、[同环境 History 原复验](../../hia/qualification/chain-v3-append-r3-same-home-history-actual-20261224/observation.json)。V8 当前合体的 Node 机器、源和原实际目标仍须重新发射及执行。
+
+Worker 普通 raw journal 增加显式独立 empty-or-final-LF 原 HIA framing 判定，原 read/metadata/容量限制、UTF-8、记录数、JSON、文件所有权、权限锁和错误次序均保持。独立两后端 9,280 次原对照、普通默认430/选定431及严格检查真实执行。新 V6 历史 V5 及更早133文件保留，当前十一套原机器、line/blank 和 framing 源绑定分别真实 reemit；初轮 actual Rust adapter 拒绝旧 namespace 后精确四处版本修正，未放宽旧门。全 profile 与独立 generic line-break 真实链接范围分别核验，不为计数强制链接无普通调用符号。见[独立 framing 记录](../../hia/qualification/worker-journal-read-framing-20261224-dot/observation.json)、[当前 V8 合体记录](../../hia/qualification/worker-journal-wave14-combined-b4d12-dot/report.json)。
+
+M00 已有 RQS1 值核选定普通 RequestStatus::parse 的有限 UTF-8 叶路径（4096 字节以内），较长合法 Rust 字符串保留原无界解析入口，原 transition/terminal/Worker 身份和持久所有权不变。原 HIA Direct/selfhost 各6010次调用；实际原公共 API 的3111条完整记录与独立选定普通 API 输出逐字节一致；M00 默认/仅feature283、选定286、与 market 合体287及两 strict 通过，原 Worker 两个调用默认和显式依赖feature各真实通过；六项真实缺失/篡改/不支持目标均拒绝。新 profile 不转发 Worker/Node 生产特性；当前 V8 须重新真实发射两套 M00 源绑定静态归档，原机器摘要保持，独立记录不替代当前源门。见[普通 RQS 原记录](../../hia/platform/request_status_selected_v1/qualification-ordinary-x64.json)。
+
+V50 当前 graph 仅三处真实新增 Cargo feature 声明，当前 V8 锁保留 V7 的实际1dc203身份；旧 V49 active workflow 原101行、源/图/归档及历史实测完全保留为历史归档，不把旧图说成当前图。新 current-only V50 route 保持原 read-only PR auth、原 x64/ARM64 matrix、原不可变 head/base 及原读取预算，实际旧/当前两种 metadata graph 及精确 registry 归档验证无放宽；最终 current scope 按实际文件/锁重验。旧 W1 V4 的历史20路径通过 exact old Store、旧 lock、既有旧 crypto Cargo 历史材料重放，新 current V5 只显式版本化 R3 Store 和 V7 crypto Cargo 两处差异，现行锁不冒充变更；现行 event V6 单独绑定 R3 Store，root register V6 完整46路径若实际无差异保持不重新标记，相应 composition V7 只接入真实新 event 和原 exact root。
+
+安全升级的隔离实际 workspace 与 fuzz serde_json 从1.0.149→1.0.157后 RustSec 原三条公告均不再出现，原 Rust Oracle118、DA10、Worker31、protocol1及当前 DA arbitrary_precision 的两后端24个良性原 visitor 观测实际通过，fuzz compile-only 实际通过。但当前原 Worker native journal validator 的完整良性差分实际拒绝270子例（两后端各135），仅非法UTF-8 的原错误位置/列不同，原接受/类别/行相同；新 Rust 首个无效序列与旧 HIA 终端位置不一致。保留旧锁/旧 oracle/旧历史证据，另以 V9 版本化原生 validator 和相关实际 owner 原角色、当前 patched Rust oracle、当前 exact 锁及完整差分证明后再接入安全升级。此 V8 不宣称依赖安全修复通过或当前原生 patched parser 等价。物理 hosted Ack已验收的仅为原0d688de9特定实验；其余跨目标/whole-node/service Host 按真实各 scope 保持 OPEN。
+
+主线公开脱敏证据仍单独保护：5,000个当前主线脱敏 Git对象与34 manifest、29 separate hold 在隔离投影全部保持，另768 feature-only 待审，不在此 feature wave 恢复旧原始证据或做 main 合并。原26 Rust包、原九项整链门、生产和退休权威仍保留；当前证据仅对应明确物理与普通选定切片，未授权整链或退休。

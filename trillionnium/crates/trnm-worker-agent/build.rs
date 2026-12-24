@@ -128,6 +128,32 @@ fn main() {
         );
         println!("cargo::rustc-cfg=worker_journal_blank_record_hia");
     }
+    const JOURNAL_READ_FRAMING_PROFILE: &str = "TRNM_WORKER_JOURNAL_READ_FRAMING_PROFILE";
+    println!("cargo::rustc-check-cfg=cfg(worker_journal_read_framing_hia)");
+    println!("cargo::rerun-if-env-changed={JOURNAL_READ_FRAMING_PROFILE}");
+    if let Some(profile) = std::env::var_os(JOURNAL_READ_FRAMING_PROFILE) {
+        assert!(
+            std::env::var_os("CARGO_FEATURE_WORKER_JOURNAL_READ_FRAMING_CANDIDATE").is_some(),
+            "Worker journal read-framing profile requires --features worker-journal-read-framing-candidate"
+        );
+        assert_eq!(
+            profile,
+            std::ffi::OsStr::new("selfhost"),
+            "unsupported Worker journal read-framing profile"
+        );
+        assert!(
+            std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
+                && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
+            "native Worker journal read-framing requires x86_64-unknown-linux-gnu host and target"
+        );
+        assert_eq!(
+            std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_JOURNAL_READ_FRAMING")
+                .as_deref(),
+            Ok("selfhost"),
+            "verified native Worker journal read-framing metadata is missing"
+        );
+        println!("cargo::rustc-cfg=worker_journal_read_framing_hia");
+    }
     const DECISIONS_PROFILE: &str = "TRNM_WORKER_DECISIONS_PROFILE";
     println!("cargo::rustc-check-cfg=cfg(worker_decisions_hia)");
     println!("cargo::rerun-if-env-changed={DECISIONS_PROFILE}");

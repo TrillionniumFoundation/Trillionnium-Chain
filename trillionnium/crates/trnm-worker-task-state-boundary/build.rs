@@ -17,6 +17,7 @@ mod ingress_flush_update_build;
 mod journal_append_line_break_build;
 mod journal_blank_record_build;
 mod journal_byte_extent_build;
+mod journal_read_framing_build;
 mod journal_record_capacity_build;
 #[path = "log_append_current_build.rs"]
 mod log_append_build;
@@ -63,6 +64,7 @@ fn main() {
     journal_byte_extent_build::configure();
     journal_append_line_break_build::configure();
     journal_blank_record_build::configure();
+    journal_read_framing_build::configure();
     clock_build::configure(clock);
 }
 

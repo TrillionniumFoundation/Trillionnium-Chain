@@ -17,6 +17,9 @@ pub mod journal_append_line_break;
 #[cfg(worker_journal_blank_record_hia)]
 pub mod journal_blank_record;
 
+#[cfg(worker_journal_read_framing_hia)]
+pub mod journal_read_framing;
+
 #[cfg(worker_decisions_hia)]
 pub mod ack_flush_verdict;
 

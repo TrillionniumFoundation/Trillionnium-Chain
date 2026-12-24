@@ -1,0 +1,21 @@
+{
+  "schema": "trnm-pq128-v5-historical-event-source-fixture.v1",
+  "original_git_parent": "d0d9d686315dc8e34ecb1440b63794c990d36ac1",
+  "historical_only": true,
+  "prior_map_sha256": "16f41197154e0b0fe240d7cf84391f672313ec93ef45944953077e6ad3061bc8",
+  "sources": {
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "decoded_original": {
+        "bytes": 403945,
+        "sha256": "ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb",
+        "git_blob": "efcc0e603583556eabb3879375307c9b2235afb7"
+      },
+      "archive_path": "config/pon/pq128-v5-historical-event-source-fixture/store.rs.gz",
+      "archive": {
+        "bytes": 77675,
+        "sha256": "3be9baa6d038112587997f1cef1e31669b3819916d640c56322bd50ecef8d33d",
+        "git_blob": "343155fa6a8337ac962fea34cc733e0f6eac1e0d"
+      }
+    }
+  }
+}

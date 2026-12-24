@@ -78,24 +78,29 @@ jobs:
           # The whole-file pin covers the opt-in owner census, integrated
           # admission/readback refinements, retained legacy replay-prefix cache,
           # CMH2 module export, current-parent clock guard and Q4 renewal advice.
-          # CURRENT_STORE_SOURCE_TRANSITION_20261224_V2
+          # CURRENT_STORE_SOURCE_TRANSITION_20261224_V3
           # Original reviewed source and V1 current transition remain historical (not current evidence):
           # 7942a89b4395834183741df95a43872fa4db002c, 394623 bytes, SHA256 9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820.
           # V1: 77726fa5bcb0b260cbe67bce42c47a8459d191a8, 403675 bytes, SHA256 57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb.
-          # V2: exact reviewed local owner-lock entry fence source transition;
+          # V2 historical owner-lock entry-ready source: efcc0e603583556eabb3879375307c9b2235afb7, 403945 bytes, SHA256 ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb.
+          # V3: exact reviewed current retained root append/owner source transition;
           # retain original business/recent-batch controls and all other 19 pins.
           # The source-before/after receipts bind the actual fresh run, not prior results.
-          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store.rs)" = efcc0e603583556eabb3879375307c9b2235afb7
-          test "$(sha256sum trillionnium/crates/trnm-pon-node/src/store.rs | cut -d ' ' -f 1)" = ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb
-          printf '%s\n' 'schema=trnm.recent-batch-current-store-source-transition.v2' \
+          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store.rs)" = f9717da87e7323b6be119c8a4886aaf43c9a6c46
+          test "$(sha256sum trillionnium/crates/trnm-pon-node/src/store.rs | cut -d ' ' -f 1)" = 46b7f87cd3e5e0dff021aaa48fa9f328ce8cda5c68e774e51c7099cfef156a85
+          printf '%s\n' 'schema=trnm.recent-batch-current-store-source-transition.v3' \
             'historical_initial_git_blob=7942a89b4395834183741df95a43872fa4db002c' \
-            'prior_transition_schema=trnm.recent-batch-current-store-source-transition.v1' \
-            'prior_git_blob=77726fa5bcb0b260cbe67bce42c47a8459d191a8' \
-            'prior_sha256=57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb' \
-            'prior_bytes=403675' \
-            'current_git_blob=efcc0e603583556eabb3879375307c9b2235afb7' \
-            'current_sha256=ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb' \
-            'current_bytes=403945' \
+            'historical_v1_transition_schema=trnm.recent-batch-current-store-source-transition.v1' \
+            'prior_transition_schema=trnm.recent-batch-current-store-source-transition.v2' \
+            'historical_v1_git_blob=77726fa5bcb0b260cbe67bce42c47a8459d191a8' \
+            'prior_git_blob=efcc0e603583556eabb3879375307c9b2235afb7' \
+            'historical_v1_sha256=57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb' \
+            'prior_sha256=ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb' \
+            'historical_v1_bytes=403675' \
+            'prior_bytes=403945' \
+            'current_git_blob=f9717da87e7323b6be119c8a4886aaf43c9a6c46' \
+            'current_sha256=46b7f87cd3e5e0dff021aaa48fa9f328ce8cda5c68e774e51c7099cfef156a85' \
+            'current_bytes=405273' \
             'scope=source_admission_only_prior_results_not_requalified' > "$out/store-source-transition.txt"
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/history_page.rs)" = abb5f3193ee4d7f02633be4e3f6fdd3e1365a5e9
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs)" = c98c5333ab3609b30b11fd0a700917ce7f2a8999

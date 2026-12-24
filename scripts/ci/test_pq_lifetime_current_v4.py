@@ -18,6 +18,8 @@ class CurrentV4Tests(unittest.TestCase):
             from pq_lifetime_v4_historical_fixture import historical_if_exact
             expected=self.mapping["current_source_files_sha256"].get(path)
             historical=historical_if_exact(ROOT,path,expected) if expected else None
+            from pq_lifetime_v5_historical_fixture import historical_if_exact as v5_historical_if_exact
+            if historical is None and expected:historical=v5_historical_if_exact(ROOT,path,expected)
             if historical is not None:p.write_bytes(historical)
             else:shutil.copyfile(ROOT/path,p)
     def refuses(self):

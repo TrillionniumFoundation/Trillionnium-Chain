@@ -1,0 +1,254 @@
+{
+  "actual_normal_binary_verification": {
+    "default": {
+      "binary": {
+        "bytes": 5347760,
+        "sha256": "61fdff2ac3c2c6f26659dd65565ad2f880e9b3c28d2e4dd1dd52ac612a1661d9"
+      },
+      "complete_text": null,
+      "symbol_count": 0
+    },
+    "selfhost": {
+      "binary": {
+        "bytes": 5362160,
+        "sha256": "1410975552ff3268959119eee9d0015adbd756ae6d55eb06e6023da476232240"
+      },
+      "complete_text": {
+        "bytes": 1139,
+        "sha256": "2230548a409cdf178c717a64b2d514a0866a2f1ddc9058cc19724e3f3ba0871f"
+      },
+      "symbol_count": 1
+    }
+  },
+  "actual_scope": "independent next-wave effective V7 Worker source with separate opt-in selector (not final full V7 parent graph)",
+  "actual_standalone": {
+    "actual_log": {
+      "bytes": 101,
+      "sha256": "f3cde9aeb5f764e038a52b894379cea9c1cdbbf1b2e7a3bfe130772d1dc14bc5"
+    },
+    "both_backend_fixture_max_read_bytes": 1048576,
+    "both_backend_native_calls": 9280,
+    "calls_per_backend": 4640,
+    "pinned_rust_oracle": true
+  },
+  "actual_static": {
+    "archive": {
+      "bytes": 2020,
+      "sha256": "b9e3ddbb22524024100fe8f924c8860ff18ae44eda5ef04b31ea1db453403a9f"
+    },
+    "backend": "selfhost",
+    "code": {
+      "bytes": 1139,
+      "sha256": "2230548a409cdf178c717a64b2d514a0866a2f1ddc9058cc19724e3f3ba0871f"
+    },
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "fallback_used": false,
+    "object": {
+      "bytes": 1760,
+      "sha256": "0a99c1c6544335cc0609fe0e87661479c82c955c11c20ce26752c53715d0a4ec"
+    },
+    "schema": "trnm.worker-journal-read-framing-static.v1",
+    "self_hosted": true,
+    "sources": {
+      "hia/platform/worker_journal_read_framing/static_build.py": {
+        "bytes": 5505,
+        "sha256": "2a6e630d76207b5c858fe96030093a95c07d6a80f91522a9e58c0a4b3880a093"
+      },
+      "hia/src/worker_agent/journal_line_frame.hepta": {
+        "bytes": 5284,
+        "sha256": "f8cdc9694c0b039e6d7a0951a7c551b6c6e1e800cce4b67473435b0b061d5c5d"
+      },
+      "hia/src/worker_agent/journal_read_framing.hepta": {
+        "bytes": 1118,
+        "sha256": "8df55034b33c757ba7f446440a096399cf9f530efdd935d62f26c13840491aad"
+      },
+      "hia/src/worker_agent/journal_read_framing.md": {
+        "bytes": 767,
+        "sha256": "53fa3d46f3c7e6a3abd52dc96532ba2e4498cc0442c7817cbc68d488695f430f"
+      },
+      "hia/tests/test_worker_journal_read_framing.py": {
+        "bytes": 4518,
+        "sha256": "3de2871254346e4dca933530335ce5c01a8c3646f54ad08e806dd5287a9a39c0"
+      },
+      "hia/toolchain.lock.json": {
+        "bytes": 221,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "hia/tools/toolchain.py": {
+        "bytes": 14370,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+        "bytes": 1990,
+        "sha256": "a88551aa23d5cc11ee0f66c1c63940beae4e9f46a5e74406afc4bbdc53f6e154"
+      },
+      "trillionnium/crates/trnm-worker-agent/build.rs": {
+        "bytes": 17801,
+        "sha256": "b9ba4b9bd380c696ece05938a1fb34bf633d015bb1408ca0474aab0446112a77"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+        "bytes": 79113,
+        "sha256": "367f9330ab8e2459a712ef98f978bcb132fe12c4098d2f2768ffa4824b679ee3"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs": {
+        "bytes": 58857,
+        "sha256": "2295c6cc277365b04a67c67642097c532dd547b579a615fbe75f96c5c9bf7621"
+      },
+      "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml": {
+        "bytes": 528,
+        "sha256": "46e53b468c336b09e63c73dc29a41f676b6d953311d7b3c72b06447af31467f7"
+      },
+      "trillionnium/crates/trnm-worker-task-state-boundary/build.rs": {
+        "bytes": 9086,
+        "sha256": "8e92477dd6015649a699bbc821aec1ae7bd3668d12f32899dc35f52faf4ec372"
+      },
+      "trillionnium/crates/trnm-worker-task-state-boundary/journal_read_framing_build.rs": {
+        "bytes": 3503,
+        "sha256": "fe553a28c84a172d9bd686a6450e3253bba773e308446fb4f66647057026967d"
+      },
+      "trillionnium/crates/trnm-worker-task-state-boundary/src/journal_read_framing.rs": {
+        "bytes": 1480,
+        "sha256": "ef2458175aa594d0b326085cc17ecba6211e4456d1fe5d1615d346a3da72c58b"
+      },
+      "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs": {
+        "bytes": 5993,
+        "sha256": "877116457eca81032cd965928353622da005e3ae617e2c06ebf0bd479f5fb78b"
+      }
+    },
+    "symbol": "trnm_worker_journal_read_framing_hia_v1",
+    "target": "x86_64-unknown-linux-gnu",
+    "toolchain_commit": "f33d8da316de8fdf27b504371f1a5310997ff548"
+  },
+  "cross_target_qualification": false,
+  "direct_selected_boundary_calls": 3341,
+  "ordinary_worker": {
+    "default": {
+      "all_targets_tests_passed": 430,
+      "build": {
+        "log": {
+          "bytes": 417,
+          "sha256": "4377acbcfd3da3918dee30ccef801c8fc0a7aa315031a1d2845d1decebe79f9f"
+        },
+        "results": [],
+        "status": "PASS"
+      },
+      "clippy": {
+        "log": {
+          "bytes": 1815,
+          "sha256": "3b599a890864ac190e9c0a760f9af0065c8ccbf43c5b3028d0080b65f26656e2"
+        },
+        "results": [],
+        "status": "PASS"
+      },
+      "test": {
+        "log": {
+          "bytes": 48386,
+          "sha256": "56c03bcdb8b08a094fa1203662ad67dfa0a198cdbe1035de0aaf8b26ebf3585d"
+        },
+        "results": [
+          "test result: ok. 420 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.72s",
+          "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s",
+          "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s"
+        ],
+        "status": "PASS"
+      }
+    },
+    "selfhost": {
+      "all_targets_tests_passed": 431,
+      "build": {
+        "log": {
+          "bytes": 336,
+          "sha256": "59c6f6f1eaa4d392c2ddf00d0fd0ea8a4bcf0d34dce3c25a9b722f3853829ca8"
+        },
+        "results": [],
+        "status": "PASS"
+      },
+      "clippy": {
+        "log": {
+          "bytes": 362,
+          "sha256": "139e5da89a6f34521167150fadb8ee5377c7c6bf8d272683d6cf2cb42a4ac766"
+        },
+        "results": [],
+        "status": "PASS"
+      },
+      "test": {
+        "log": {
+          "bytes": 46865,
+          "sha256": "f389c1e1bee7e4e103f4813c69a7bd34e099460abda3701902b58dc38aed03be"
+        },
+        "results": [
+          "test result: ok. 421 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.96s",
+          "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s",
+          "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s"
+        ],
+        "status": "PASS"
+      }
+    }
+  },
+  "production_activation": false,
+  "profile_negatives": {
+    "feature-only-default": {
+      "exit": 0,
+      "expected_message": null,
+      "log": {
+        "bytes": 336,
+        "sha256": "a712054542fa5531b3174a96a5b341f681b759e77d4e2c2984c3ae00c40cba2b"
+      }
+    },
+    "negative-archive-tamper": {
+      "exit": 101,
+      "expected_message": null,
+      "log": {
+        "bytes": 7281,
+        "sha256": "3bf6e3fc64f176edefbd842f1eb776536e287087fda80d2f66aebdeb1a0e3d84"
+      }
+    },
+    "negative-missing-feature": {
+      "exit": 101,
+      "expected_message": "requires",
+      "log": {
+        "bytes": 1543,
+        "sha256": "dc6ffd8de0f8f9b4db0215eb337c217a87e3ca7912b2c26e9e65ad4ee802cced"
+      }
+    },
+    "negative-source-tamper": {
+      "exit": 101,
+      "expected_message": null,
+      "log": {
+        "bytes": 6018,
+        "sha256": "bbaf178a8b52be3bde88ac246631a343634478c89356e6c348c20e502454031a"
+      }
+    },
+    "negative-unsupported-profile": {
+      "exit": 101,
+      "expected_message": "unsupported Worker journal read-framing profile",
+      "log": {
+        "bytes": 5656,
+        "sha256": "5a01cc417fb5fd396f6a045b303d9aad7074918c6dee1f339f34fe04c5eac93e"
+      }
+    },
+    "restored-selected": {
+      "exit": 0,
+      "expected_message": null,
+      "log": {
+        "bytes": 336,
+        "sha256": "88fe4ba2b9d34ea1016cad0da6da86ef12ca017a83960d236b1c975c62ea7c43"
+      }
+    }
+  },
+  "retained_hia_branch": {
+    "sha256": "762a11b069559e13263bee9a94534eaf464704f170a1c3ab87c3086504902eef"
+  },
+  "retained_rust_expression": {
+    "sha256": "1bcc52a9878a3ea4292dade2f592269915bc2e9cbe58f553bfe2316442e29b47"
+  },
+  "retirement_accepted": false,
+  "schema": "trnm.worker-journal-read-framing-selected-qualification.v1",
+  "source_handoff": {
+    "bytes": 5935,
+    "sha256": "53c5f13a0f51ed66f60405026c21eced30e896592230c9f0929be1c1abc4f509"
+  },
+  "status": "PASS",
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

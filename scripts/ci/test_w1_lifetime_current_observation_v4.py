@@ -6,12 +6,16 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"scripts"))
 import w1_lifetime_current_observation_v4 as current
 import w1_lifetime_historical_store_fixture as historical_store
+import w1_lifetime_current_observation_v5 as v5_historical
 
 class CurrentV4LockTransitionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.v3,cls.v2=current.prior_reader(ROOT)
-        cls.prior,cls.legacy,cls.contract,cls.sources,cls.pins,cls.transition=current.load(ROOT)
+        cls.history_context=v5_historical.historical_v4_root(ROOT)
+        cls.historical_root=cls.history_context.__enter__()
+        cls.addClassCleanup(cls.history_context.__exit__,None,None,None)
+        cls.v3,cls.v2=current.prior_reader(cls.historical_root)
+        cls.prior,cls.legacy,cls.contract,cls.sources,cls.pins,cls.transition=current.load(cls.historical_root)
 
     def setUp(self):
         temporary=tempfile.TemporaryDirectory();self.addCleanup(temporary.cleanup)
@@ -19,7 +23,7 @@ class CurrentV4LockTransitionTests(unittest.TestCase):
         for relative in [current.PRIOR,current.TRANSITION,current.OLD,self.v3.PRIOR,self.v3.TRANSITION,self.v3.OLD,
                          self.v2.LEGACY,self.v2.CONTRACT,current.STORE_HELPER,historical_store.FIXTURE,historical_store.MANIFEST,*self.sources]:
             target=self.root/relative;target.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copyfile(ROOT/relative,target)
+            shutil.copyfile(self.historical_root/relative,target)
 
     def test_current_source_exact_all_twenty_prior_sources_and_hold(self):
         result=current.report(self.root)

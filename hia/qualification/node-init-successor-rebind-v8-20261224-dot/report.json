@@ -1,0 +1,515 @@
+{
+  "actual_installed_readback_verified": true,
+  "actual_parent": {
+    "commit": "b4d12adcfa597690113671e8f98801c07704645f",
+    "tree": "d9743d50be87aa06b8e4609e66c207fecc7deb04"
+  },
+  "actual_source_count": 3600,
+  "archive": {
+    "directory": {
+      "bytes": 27848,
+      "sha256": "e8b4436305432406932158d7934452f50ac3aad9f03df060f729420370289365"
+    },
+    "initialization": {
+      "bytes": 96904,
+      "sha256": "05d416499f77babc1d9c8e753cdd470f3ccf15b635a1da9eb0c572fd5db605a3"
+    }
+  },
+  "both_actual_bindings_equal": true,
+  "candidate_source_map_sha256": "44b3bc32af5988b17691b8af24a2613f9154760addc9fb2d235237485ea1e678",
+  "candidate_source_modes_sha256": "f2e172b674b05065fe63d553a321054933e5888ff5a6eead045abb0f93d47767",
+  "cargo_executed": false,
+  "current_full_ordinary_node_qualification": false,
+  "current_full_original_PQ_semantic_pending_separate": false,
+  "current_lifetime_controls": {
+    "budget": 58,
+    "claim_guard": 57,
+    "composition": 65,
+    "w1_historical_current": [
+      14,
+      7,
+      7,
+      7
+    ]
+  },
+  "current_original_w1_qrom_controls": {
+    "passed": 31,
+    "stderr": {
+      "bytes": 131,
+      "sha256": "da3d777e6af84dbc2f2df1d8cc2336fb609d3558aefd1d457417e5318fd70226"
+    }
+  },
+  "current_prepublication_reserve_raw_receipt": {
+    "bytes": 3546,
+    "sha256": "1cd2da841c192768dec2f58eb1ad372b8f6ead4749ab79262be24914e88a131f"
+  },
+  "current_root_registry_inventory": {
+    "hia_files": 1137,
+    "legacy_packages_retained": 26,
+    "legacy_packages_retired": 0,
+    "native_foundations": 279,
+    "original_native_source_units": 558,
+    "remaining_whole_migration_gates_open": 9,
+    "retained_compiler_nested_checks": 5049,
+    "retained_outer_checks": 11
+  },
+  "dynamic_evidence_locator_sha256": "cceb6eaa2a2416620e4f26771c79ae5876b00c0fd6fc5fd621cc510d09524757",
+  "exact_independent_m15_native_source_extension": [
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/reserve_growth_selfhost.hex",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/reserve_growth_selfhost.manifest"
+  ],
+  "historical_bytes_are_compilation_sources": false,
+  "historical_r3_selected_supplementary_failure": {
+    "actual_failed": 1,
+    "actual_passed": 0,
+    "current_v8_selected_auth_qualified": false,
+    "historical_observation_additive_publication_pending": true,
+    "original_test": "store::detached_admission::tests::authenticated_large_parent_original_schedule_supplementary_denominator",
+    "raw_result": {
+      "bytes": 611371,
+      "sha256": "f7042dbd295b77187d3368ab02e9e19ea96bf2cb0bbe28dafb22d73061a102a4"
+    },
+    "remaining_cpu_ns": -67382677,
+    "sanitized_observation": {
+      "bytes": 9387,
+      "path": "hia/qualification/chain-v3-r3-selected-auth-supplementary-failed-actual-20261224/observation.json",
+      "sha256": "cb4b081659b124775d9de3e9b6aed10f14d6f596ea988f3d6de137daf7fbf822"
+    },
+    "scope": "Independent exact historical V3+R3 selected TCP+M15 only; no current V8 runtime relabel",
+    "settled_cpu_ns": 2729275677,
+    "status": "UNRESOLVED_HISTORICAL_R3_SELECTED_SUPPLEMENTARY_CPU_BUDGET"
+  },
+  "historical_source_validation_view_only": true,
+  "historical_v7_schedule_binaries_reexecuted_or_rehashed": false,
+  "historical_validation_view_preserves_actual_manifest_bytes": true,
+  "independent_current_node_runtime": {
+    "copy_admission": {
+      "bytes": 4294,
+      "sha256": "57ccb149ae930d4e07821adfce4f0b07a55f93813f600d2a52b2df945c826929"
+    },
+    "copy_admission_status": "PASS_EXACT_INDEPENDENT_COPY",
+    "current_focused_and_full_ordinary_runtime_pending": true,
+    "original_preflight": {
+      "bytes": 439,
+      "sha256": "f430fb27340ce68535423085dce77dfefba1ac0a885e98577d2a9097b0b68ae0"
+    },
+    "original_preflight_exit": 0
+  },
+  "known_serde_security_advisory_fix_pending_separate": true,
+  "machine_archives_identical": true,
+  "main_merge_performed": false,
+  "main_privacy_review_scope_pending": true,
+  "native_entry_executed": false,
+  "node_executed": false,
+  "ordinary_boundary_profile_tests": [
+    {
+      "actual_count": 23,
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-sqlite-io-boundary",
+        "--lib"
+      ],
+      "expected_count": 23,
+      "mode": "default",
+      "profiles": {
+        "TRNM_NODE_INIT_IO_PROFILE": null,
+        "TRNM_SQLITE_RESERVE_GROWTH_PROFILE": null
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 1421,
+        "sha256": "5ae35d36c6d76d69c153d1e2f9546ae4be0ba1e6bd685ed9c7bc782d5d9c3d7b"
+      },
+      "stdout": {
+        "bytes": 2517,
+        "sha256": "60c0ffe2601297844b1557346e36771e5aadd74d0dab375bf84ab1f62ab037d9"
+      }
+    },
+    {
+      "actual_count": 37,
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-sqlite-io-boundary",
+        "--lib",
+        "--features",
+        "hia-node-init-io-native"
+      ],
+      "expected_count": 37,
+      "mode": "init-selected",
+      "profiles": {
+        "TRNM_NODE_INIT_IO_PROFILE": "selfhost",
+        "TRNM_SQLITE_RESERVE_GROWTH_PROFILE": null
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 339,
+        "sha256": "8e6e5f201416762dabf0faf5c712f8d1b29ed7dc5fdd280f286789482cbe39ce"
+      },
+      "stdout": {
+        "bytes": 4003,
+        "sha256": "8bb74af6ece08954e0b838e38526cbf9fa2d44935278c07111cc2e87a2a8746f"
+      }
+    },
+    {
+      "actual_count": 26,
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-sqlite-io-boundary",
+        "--lib",
+        "--features",
+        "hia-sqlite-reserve-growth-native"
+      ],
+      "expected_count": 26,
+      "mode": "reserve-selected",
+      "profiles": {
+        "TRNM_NODE_INIT_IO_PROFILE": null,
+        "TRNM_SQLITE_RESERVE_GROWTH_PROFILE": "selfhost"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 338,
+        "sha256": "be862fd9008e9ae6083848c8da0d88dc3fdfce743b8561cfe358384c94dd872e"
+      },
+      "stdout": {
+        "bytes": 2825,
+        "sha256": "b23c77dac6e09744a449aab427d1f39528cebfa291b77e445016067ca751b9c0"
+      }
+    },
+    {
+      "actual_count": 40,
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-sqlite-io-boundary",
+        "--lib",
+        "--features",
+        "hia-node-init-io-native,hia-sqlite-reserve-growth-native"
+      ],
+      "expected_count": 40,
+      "mode": "combined-selected",
+      "profiles": {
+        "TRNM_NODE_INIT_IO_PROFILE": "selfhost",
+        "TRNM_SQLITE_RESERVE_GROWTH_PROFILE": "selfhost"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 339,
+        "sha256": "eeb8fb5d4a3ca7daa8c0a13bd3b9528a081c2f3fcad28ccff055c557c6fd419f"
+      },
+      "stdout": {
+        "bytes": 4311,
+        "sha256": "a23c76778f5b3ab1ba9cf5d208dc3e7488ecbbb8c8f468acdca25997a92721b1"
+      }
+    }
+  ],
+  "ordinary_boundary_strict_clippy": [
+    {
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-sqlite-io-boundary",
+        "--lib",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "mode": "default",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 733,
+        "sha256": "be7120e40078417779ba916fea9f9693a02139fb3c5bc18ff34cfd638985b2ab"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-sqlite-io-boundary",
+        "--lib",
+        "--features",
+        "hia-node-init-io-native,hia-sqlite-reserve-growth-native",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "mode": "combined-selected",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 206,
+        "sha256": "df01ec6ecb67cea7bad226049d430ffae08fc3c556a663a0e1fa2e1d02c7b610"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "original_ci_current": {
+    "elapsed": 339.988444105722,
+    "physical_pins": 3835,
+    "returncode": 0,
+    "stderr": {
+      "bytes": 39630,
+      "sha256": "db334a9e5d3626588960ba1386cbc9517d3cd0c34a69c72f041116effcfd8ad3"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "original_pq_current_physical": [
+    {
+      "label": "source-corpus",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 558,
+        "sha256": "d0917da8663392a74819d31f67ae3ea92dbd95cba0c44283e00a9cd7be287b93"
+      }
+    },
+    {
+      "label": "whole-chain-claim-guard",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 22015,
+        "sha256": "7f28a7db3f4f55451edb4d63949eaf281ce8faa2172921dd43cb45f6953bad93"
+      }
+    },
+    {
+      "label": "lifetime-current",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 16671,
+        "sha256": "e4b8abff351138446cf1faf49d09a4fb703320ff6fdd20334815aab766a6a8a9"
+      }
+    },
+    {
+      "label": "root-current",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 9555,
+        "sha256": "b92f985e4c90d0d70b89651d0f71fd53cdb11f95dfb2df0b5f4e3be13b383579"
+      }
+    },
+    {
+      "label": "composition-current",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 27734,
+        "sha256": "63c6dcaca8419bf13f8227f27df81c7c5991a9bf0c6c6b26f893ac8d38a0cc48"
+      }
+    },
+    {
+      "label": "w1-current",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 48957,
+        "sha256": "9c34043bc4e3c660bd4373794fa871fe1136321102cf652372d34515cae74e5f"
+      }
+    }
+  ],
+  "original_pq_semantic_current": {
+    "elapsed": 1369.7212151740678,
+    "physical_pins": 3835,
+    "returncode": 0,
+    "stderr": {
+      "bytes": 222,
+      "sha256": "52313eb8106f3042d2d14295813d9475427039b5905452db89ce06a2cdaee6cc"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "prior_source_count": 3488,
+  "prior_source_map_sha256": "5f123089a31daef2f860409a6dacbba7e3cd19bee7328c17d5561b759e58d401",
+  "production_activation": false,
+  "public_manifest_absolute_locator_count": 0,
+  "publication": {
+    "node_directory_sync_binding.rs": {
+      "bytes": 657334,
+      "sha256": "9dffae24051be44dcc8d55dcbdb97c096245ccb966e0cfa87354310ca730c2dd"
+    },
+    "node_directory_sync_selfhost.hex": {
+      "bytes": 55697,
+      "sha256": "1b1b65eaf5433eb12bc1065d7e64c72137fa47f72c73867ee78d12c87ff1acfa"
+    },
+    "node_directory_sync_selfhost.manifest.json": {
+      "bytes": 682492,
+      "sha256": "e2a54145221fc3b69fd6a9b425181088dce8b93fcfda9a89673698ea3cef016c"
+    },
+    "node_init_io_binding.rs": {
+      "bytes": 657415,
+      "sha256": "5211aa4e374736e6cadc3e7e0ca77e803160aa21488a7cd11d39488888dfaca9"
+    },
+    "node_init_io_selfhost.hex": {
+      "bytes": 193809,
+      "sha256": "bd244df5ac7223c0012bec556a50fcab43e8744465b70657ef125ac0debe2e5b"
+    },
+    "node_init_io_selfhost.manifest.json": {
+      "bytes": 4626743,
+      "sha256": "2aa7e219c89c62a1f952a0cb133fb17a5f4f7feef6110753a0f6caeb8c77b492"
+    }
+  },
+  "raw_actual_result": {
+    "bytes": 1801095,
+    "sha256": "a6fb07c84328ae86866e93c5cbd541171c2578f7aba8eb227b130fc64fd87f7c"
+  },
+  "raw_public_receipt_projection_commitment": {
+    "bytes": 10334,
+    "sha256": "8915ce63eaee6bca621738478e51bcbd8681dde12a4c2755e79342edafcf24e0"
+  },
+  "retained_actual_role_count": 24,
+  "retained_prior_source_path_count": 244,
+  "retained_v7_role_source_bytes_reverified": true,
+  "retirement_accepted": false,
+  "review_archive": "hia/qualification/node-init-successor-rebind-v8-20261224-dot/review.json",
+  "review_sha256": "657ce3cd9087a18ed421cf83797cd2939540a3740ce12674c18ac00195a1da20",
+  "schema": "trnm.node-initialization.successor-rebind-observation.v8",
+  "scope": "Actual V8 source-bound static machine publication; current Worker framing and paired M00, exact retained V7 source roles, current reserve-only dynamic and four ordinary scoped boundary profiles. Retains historical prior schedule observations without physical old test executable rehash/rerun. No whole-node/chain, production, retirement, physical ARM, security upgrade or cryptographic acceptance.",
+  "scope_archive": "hia/platform/node_initialization_successor_v8/scope.json",
+  "scope_sha256": "1a33b86861f39b43aa36c06a4f4f7df561007f406613703c10457e9c8660c832",
+  "staged_preflight_before_public_report": {
+    "all_pq_pins": 3835,
+    "diff_check_returncode": 0,
+    "preflight_returncode": 0,
+    "required_paths": 3739,
+    "staged_paths": 171,
+    "staged_tree": "5e61410cc1caced1c6dbb49f2d19d29d74ec6f70",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 176,
+      "sha256": "4e34168bfb366498a5b7507ee975de2bdf05507ef76898d8f0e33c8872bf0f5a"
+    }
+  },
+  "status": "INSTALLED_NOT_EXECUTED",
+  "strict_successor_controls": {
+    "test_node_initialization_successor_v2.stderr": {
+      "actual_count": 3,
+      "stderr": {
+        "bytes": 101,
+        "sha256": "de2ea1f0133287936afa3889c6ae9e94ab05eaf2f102502d5ff3a1c80b7badf5"
+      }
+    },
+    "test_node_initialization_successor_v3.stderr": {
+      "actual_count": 9,
+      "stderr": {
+        "bytes": 107,
+        "sha256": "0102fca875d5e24b728a72bcbd514b764a8a2f2d177a5443dd4e2ff60168d68b"
+      }
+    },
+    "test_node_initialization_successor_v4.stderr": {
+      "actual_count": 7,
+      "stderr": {
+        "bytes": 105,
+        "sha256": "d2560999038a5a55e5555b1ab5b679a96f92f9f3092671fcd2dc197aa9996f22"
+      }
+    },
+    "test_node_initialization_successor_v5_machine_admission.stderr": {
+      "actual_count": 6,
+      "stderr": {
+        "bytes": 104,
+        "sha256": "5364bc59c974600f54aeb8e9a535c025995eb09740598b8b3426f0ac87bb813e"
+      }
+    },
+    "test_node_initialization_successor_v5_review.stderr": {
+      "actual_count": 5,
+      "stderr": {
+        "bytes": 103,
+        "sha256": "e19224391307e3dc38d5e2edec2c90d35c73407205ed250d790842488bf9d654"
+      }
+    },
+    "test_node_initialization_successor_v6.stderr": {
+      "actual_count": 9,
+      "stderr": {
+        "bytes": 107,
+        "sha256": "25e4a656871a9a10a79e9caba5749c6a22ee516d1906a2fb667ae35b023b46cd"
+      }
+    },
+    "test_node_initialization_successor_v7.stderr": {
+      "actual_count": 11,
+      "stderr": {
+        "bytes": 110,
+        "sha256": "bc155477ebb7a4e419ba76eb9051fbe6884da317fb7cc210ff960c3e2965b586"
+      }
+    },
+    "test_node_initialization_successor_v8.stderr": {
+      "actual_count": 10,
+      "stderr": {
+        "bytes": 109,
+        "sha256": "d6793e5c00e2f610dd8e5cc76a10d6c0351d64b2fc7643d75f4841ad9a3602e3"
+      }
+    }
+  },
+  "whole_chain_native": false,
+  "whole_node_qualified": false
+}

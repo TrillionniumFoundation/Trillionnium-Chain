@@ -124,8 +124,14 @@ fn read_locked(file: &mut File) -> Result<Vec<u8>> {
         bytes.len() as u64 <= MAX_LOG_BYTES,
         "worker journal byte capacity"
     );
+    #[cfg(not(worker_journal_read_framing_hia))]
     ensure!(
         bytes.is_empty() || bytes.ends_with(b"\n"),
+        "incomplete worker journal record"
+    );
+    #[cfg(worker_journal_read_framing_hia)]
+    ensure!(
+        trnm_worker_task_state_boundary::journal_read_framing::is_complete(&bytes)?,
         "incomplete worker journal record"
     );
     let raw = std::str::from_utf8(&bytes)?;
@@ -1496,6 +1502,78 @@ mod journal_blank_record_candidate_tests {
                 trnm_worker_task_state_boundary::journal_blank_record::is_blank(&line).unwrap(),
                 line.trim().is_empty()
             );
+        }
+    }
+}
+
+#[cfg(test)]
+mod journal_read_framing_candidate_tests {
+    use super::*;
+
+    #[test]
+    fn actual_read_keeps_capacity_framing_utf8_and_typed_json_order() {
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path().join("read-framing");
+        fs::write(&path, b"").unwrap();
+        assert!(read_raw(&path).unwrap().is_empty());
+        for data in [&b"x"[..], &b"x\r"[..], &b"x\nlast"[..], &b"\xff"[..]] {
+            fs::write(&path, data).unwrap();
+            assert_eq!(
+                read_raw(&path).unwrap_err().to_string(),
+                "incomplete worker journal record"
+            );
+            assert_eq!(fs::read(&path).unwrap(), data);
+        }
+        let invalid_utf8 = b"\xff\n";
+        fs::write(&path, invalid_utf8).unwrap();
+        let expected_utf8 = std::str::from_utf8(&fs::read(&path).unwrap())
+            .unwrap_err()
+            .to_string();
+        assert_eq!(read_raw(&path).unwrap_err().to_string(), expected_utf8);
+        fs::write(&path, b"not-json\n").unwrap();
+        assert_eq!(read_raw(&path).unwrap(), b"not-json\n");
+        assert_eq!(
+            read::<serde_json::Value>(&path).unwrap_err().to_string(),
+            "invalid worker journal record"
+        );
+        fs::write(&path, b"null\r\n").unwrap();
+        assert_eq!(
+            read::<serde_json::Value>(&path).unwrap(),
+            [serde_json::Value::Null]
+        );
+        let file = fs::File::create(&path).unwrap();
+        file.set_len(MAX_LOG_BYTES + 1).unwrap();
+        drop(file);
+        assert_eq!(
+            read_raw(&path).unwrap_err().to_string(),
+            "worker journal byte capacity"
+        );
+        assert_eq!(fs::metadata(&path).unwrap().len(), MAX_LOG_BYTES + 1);
+    }
+
+    #[cfg(worker_journal_read_framing_hia)]
+    #[test]
+    fn native_final_byte_predicate_matches_rust_across_raw_full_final_domain_and_capacity() {
+        use trnm_worker_task_state_boundary::journal_read_framing::is_complete;
+        assert!(is_complete(&[]).unwrap());
+        for n in [1, 2, 7, 15, 16, 31, 32, 63, 64, 255, 256, 4095, 4096] {
+            let mut raw = vec![0xff; n];
+            for last in 0..=255 {
+                raw[n - 1] = last;
+                assert_eq!(
+                    is_complete(&raw).unwrap(),
+                    raw.is_empty() || raw.ends_with(b"\n"),
+                    "length {n}, last {last}"
+                );
+            }
+        }
+        let cap = MAX_LOG_BYTES as usize;
+        let mut raw = vec![0xff; cap + 1];
+        for n in [65535, 65536, 65537, cap - 1, cap, cap + 1] {
+            raw[n - 1] = b'\n';
+            assert!(is_complete(&raw[..n]).unwrap());
+            raw[n - 1] = b'\r';
+            assert!(!is_complete(&raw[..n]).unwrap());
         }
     }
 }

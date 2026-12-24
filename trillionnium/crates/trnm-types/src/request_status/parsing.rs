@@ -16,6 +16,17 @@ impl RequestStatus {
     }
 
     pub fn parse(s: &str) -> Result<Self, RequestStateError> {
+        #[cfg(request_status_hia)]
+        if s.len() <= super::selected::MAX_BODY {
+            return super::selected::parse(s);
+        }
+        // Outside the explicitly selected bounded lexical domain the
+        // original unbounded Rust parser remains the owner. No native
+        // attempt is made; native failure is never a fallback condition.
+        Self::parse_original(s)
+    }
+
+    pub(super) fn parse_original(s: &str) -> Result<Self, RequestStateError> {
         let normalized = s.trim();
         // Accept common separator variants from external producers (hyphen/space)
         // while still requiring exact token identity.

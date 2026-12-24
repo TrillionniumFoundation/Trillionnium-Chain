@@ -267,24 +267,15 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
         self.assertIs(before['tests_executed_by_identity_check'], False)
         # Explicitly synthetic final-consumer inputs, not project evidence.
         (out / 'lifetime-current.json').write_text(json.dumps({
-            'schema': 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION4',
+            'schema': 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION5',
             'status': 'CURRENT_SELECTED_SOURCE_OBSERVED_SECURITY_HOLD',
-            'previous_store_transition': {'schema': 'TRNM-W1-LIFETIME-CURRENT-STORE-TRANSITION1',
-              'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
-              'previous_source_contract_sha256': '9631ea99f5685db8b7e2e586f6e0464c678bd41999bc10c7f6863a0bb9a6096a',
-              'previous': {'bytes': 394623,
-                           'sha256': '9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820',
-                           'git_blob': '7942a89b4395834183741df95a43872fa4db002c'},
-              'current': {'bytes': 403675,
-                          'sha256': '57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb',
-                          'git_blob': '77726fa5bcb0b260cbe67bce42c47a8459d191a8'},
-              'prior_observation_is_current_acceptance': False},
-            'current_source_transition': {'current': {'bytes': 403945,
+            'previous_store_transition': {'current': {'bytes': 403945,
                          'git_blob': 'efcc0e603583556eabb3879375307c9b2235afb7',
                          'sha256': 'ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb'},
              'exact_byte_edits': [{'after': '        {\n'
                                             '            #[cfg(any(\n'
-                                            '                feature = "hia-research-schedule-precheck-native",\n'
+                                            '                feature = '
+                                            '"hia-research-schedule-precheck-native",\n'
                                             '                feature = "hia-classical-auth-native"\n'
                                             '            ))]\n'
                                             '            let _spawn_fence = '
@@ -305,116 +296,361 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
                           'sha256': '57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb'},
              'prior_observation_is_current_acceptance': False,
              'schema': 'TRNM-W1-LIFETIME-CURRENT-STORE-TRANSITION2'},
-            'current_lock_transition': {'current': {'bytes': 42774,
-                         'git_blob': 'd48cfec61085e31989fe9198e8e013182d430e03',
-                         'previous_published_commit': 'c6cc005c9bb30a6051c1392f9c910ea6c5ea10e5',
-                         'scope': 'V7_CURRENT_LOCK_AND_STORE_SOURCE',
-                         'sha256': '1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2'},
-             'exact_added_packages': [{'index': 138,
-                                       'package': {'dependencies': ['sha2 0.10.9'],
-                                                   'name': 'trnm-pq-public-verify-bridge',
-                                                   'version': '0.1.0'}}],
-             'exact_byte_edits': [{'after': ' "rustix",\n'
-                                            ' "serde_json",\n'
-                                            ' "sha2 0.10.9",\n'
-                                            ' "trnm-pq-public-verify-bridge",\n'
-                                            ' "trnm-protocol",\n'
-                                            ' "trnm-w1-tile-bridge",\n',
-                                   'before': ' "rustix",\n'
-                                             ' "serde_json",\n'
-                                             ' "sha2 0.10.9",\n'
-                                             ' "trnm-protocol",\n'
-                                             ' "trnm-w1-tile-bridge",\n'},
-                                  {'after': 'name = "trnm-mempool"\n'
-                                            'version = "0.1.0"\n'
-                                            'dependencies = [\n'
-                                            ' "sha2 0.10.9",\n'
-                                            ']\n',
-                                   'before': 'name = "trnm-mempool"\nversion = "0.1.0"\n'},
-                                  {'after': '[[package]]\n'
-                                            'name = "trnm-pq-public-verify-bridge"\n'
-                                            'version = "0.1.0"\n'
-                                            'dependencies = [\n'
-                                            ' "sha2 0.10.9",\n'
-                                            ']\n'
+            'current_source_transition': {'current': {'bytes': 405273,
+                         'git_blob': 'f9717da87e7323b6be119c8a4886aaf43c9a6c46',
+                         'sha256': '46b7f87cd3e5e0dff021aaa48fa9f328ce8cda5c68e774e51c7099cfef156a85'},
+             'exact_byte_edits': [{'after': '            '
+                                            "Option<&trnm_sqlite_io_boundary::TransactionScope<'db>>,\n"
+                                            '        ) -> '
+                                            "Result<Option<native_authenticated::PostWriteReadback<'db>>>,\n"
+                                            '    ) -> Result<()> {\n'
+                                            "        // Retain the original wrapper's exact ReorgStep "
+                                            'selection, including\n'
+                                            '        // test-only callers. The fast append opts in separately '
+                                            'below.\n'
+                                            '        let reuse_legacy_pure_root =\n'
+                                            '            matches!(commit_site, '
+                                            'native_authenticated::SqlCommitSite::ReorgStep);\n'
+                                            '        self.atomic_with_readback_with_root_reuse(\n'
+                                            '            progress,\n'
+                                            '            commit_site,\n'
+                                            '            reuse_legacy_pure_root,\n'
+                                            '            run,\n'
+                                            '        )\n'
+                                            '    }\n'
                                             '\n'
-                                            '[[package]]\n'
-                                            'name = "trnm-protocol"\n'
-                                            'version = "0.1.0"\n',
-                                   'before': '[[package]]\nname = "trnm-protocol"\nversion = "0.1.0"\n'}],
-             'exact_dependency_edits': [{'current': ['anyhow',
-                                                     'ed25519-dalek',
-                                                     'hex',
-                                                     'ml-dsa',
-                                                     'openssl',
-                                                     'rustix',
-                                                     'serde_json',
-                                                     'sha2 0.10.9',
-                                                     'trnm-pq-public-verify-bridge',
-                                                     'trnm-protocol',
-                                                     'trnm-w1-tile-bridge',
-                                                     'zeroize'],
-                                         'package': 'trnm-crypto-primitives',
-                                         'previous': ['anyhow',
-                                                      'ed25519-dalek',
-                                                      'hex',
-                                                      'ml-dsa',
-                                                      'openssl',
-                                                      'rustix',
-                                                      'serde_json',
-                                                      'sha2 0.10.9',
-                                                      'trnm-protocol',
-                                                      'trnm-w1-tile-bridge',
-                                                      'zeroize'],
-                                         'version': '0.1.0'},
-                                        {'current': ['sha2 0.10.9'],
-                                         'package': 'trnm-mempool',
-                                         'previous': [],
-                                         'version': '0.1.0'}],
-             'path': 'trillionnium/Cargo.lock',
-             'previous': {'bytes': 42602,
-                          'first_reviewed_commit': '8edffc81ada275d16c6c0f118f63d83fa84e7daf',
-                          'fixture': 'tests/fixtures/w1-lifetime-current-v3-lock-8edffc81/Cargo.lock',
-                          'git_blob': '7dbb4377e74572c566ec9d58f9231aad21f4c3c9',
-                          'sha256': '478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119'},
-             'previous_lock_transition_sha256': '1e83c77fbfdfbc8332767734396f87212c81ac276166b54118844656b1ed78f6',
-             'previous_reader_sha256': '9b8f64306873ca90cc7fb04778df63a9037496f9a9e9f4aae4f716cfa398c1e9',
+                                            "    fn atomic_with_readback_with_root_reuse<'db>(\n"
+                                            "        &'db self,\n"
+                                            '        progress: &mut dyn FnMut() -> Result<()>,\n'
+                                            '        commit_site: native_authenticated::SqlCommitSite,\n'
+                                            '        reuse_legacy_pure_root: bool,\n'
+                                            '        run: impl FnOnce(\n'
+                                            '            &mut dyn FnMut() -> Result<()>,\n'
+                                            '            '
+                                            "Option<&trnm_sqlite_io_boundary::TransactionScope<'db>>,\n"
+                                            '        ) -> '
+                                            "Result<Option<native_authenticated::PostWriteReadback<'db>>>,\n"
+                                            '    ) -> Result<()> {\n'
+                                            '        progress()?;\n'
+                                            '        let tx = rusqlite::Transaction::new_unchecked(\n'
+                                            '            &self.db,\n',
+                                   'before': '            '
+                                             "Option<&trnm_sqlite_io_boundary::TransactionScope<'db>>,\n"
+                                             '        ) -> '
+                                             "Result<Option<native_authenticated::PostWriteReadback<'db>>>,\n"
+                                             '    ) -> Result<()> {\n'
+                                             '        progress()?;\n'
+                                             '        let tx = rusqlite::Transaction::new_unchecked(\n'
+                                             '            &self.db,\n'},
+                                  {'after': '                            '
+                                            '.observe(native_authenticated::HistoryStage::ReadActive)\n'
+                                            '                    });\n'
+                                            '                let reorg = matches!(commit_site, '
+                                            'native_authenticated::SqlCommitSite::ReorgStep);\n'
+                                            '                // The explicit append/reorg callers have already '
+                                            'calculated\n'
+                                            '                // checked State arithmetic. Reuse only the '
+                                            'existing bounded\n'
+                                            '                // pure relation: the tail still reads every '
+                                            'fresh SQL row,\n'
+                                            '                // validates continuity, compares the current '
+                                            'record root and\n'
+                                            '                // checks ancestry/generation at their original '
+                                            'boundaries.\n'
+                                            '                let arithmetic = reuse_legacy_pure_root\n'
+                                            '                    .then(|| '
+                                            'self.legacy_persisted_root_arithmetic())\n'
+                                            '                    .flatten();\n'
+                                            '                self.check_active_before_commit_with_root_role(\n',
+                                   'before': '                            '
+                                             '.observe(native_authenticated::HistoryStage::ReadActive)\n'
+                                             '                    });\n'
+                                             '                let reorg = matches!(commit_site, '
+                                             'native_authenticated::SqlCommitSite::ReorgStep);\n'
+                                             '                let arithmetic = reorg\n'
+                                             '                    .then(|| '
+                                             'self.legacy_persisted_root_arithmetic())\n'
+                                             '                    .flatten();\n'
+                                             '                '
+                                             'self.check_active_before_commit_with_root_role(\n'},
+                                  {'after': '            let prior = self.cached_parent(old)?;\n'
+                                            '            progress()?;\n'
+                                            '            let mut staged = None;\n'
+                                            '            self.atomic_with_readback_with_root_reuse(\n'
+                                            '                progress,\n'
+                                            '                native_authenticated::SqlCommitSite::Atomic,\n'
+                                            '                true,\n'
+                                            '                |progress, original_owner| {\n'
+                                            '                    self.apply_delta_with_progress(target, slot, '
+                                            'false, progress)?;\n'
+                                            '                    let state = '
+                                            'self.slot_state_with_progress(slot, progress)?;\n',
+                                   'before': '            let prior = self.cached_parent(old)?;\n'
+                                             '            progress()?;\n'
+                                             '            let mut staged = None;\n'
+                                             '            self.atomic_with_readback(\n'
+                                             '                progress,\n'
+                                             '                native_authenticated::SqlCommitSite::Atomic,\n'
+                                             '                |progress, original_owner| {\n'
+                                             '                    self.apply_delta_with_progress(target, slot, '
+                                             'false, progress)?;\n'
+                                             '                    let state = '
+                                             'self.slot_state_with_progress(slot, progress)?;\n'}],
+             'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
+             'previous': {'bytes': 403945,
+                          'fixture': 'config/pon/pq128-v5-historical-event-source-fixture/store.rs.gz',
+                          'git_blob': 'efcc0e603583556eabb3879375307c9b2235afb7',
+                          'manifest': 'config/pon/pq128-v5-historical-event-source-fixture/manifest.json',
+                          'manifest_sha256': '70ec6a0f2137b8b1dca79f1bca172b13b8ee6315cdf41ae3ff2afbbb56c4e38b',
+                          'sha256': 'ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb'},
              'prior_observation_is_current_acceptance': False,
-             'schema': 'TRNM-W1-LIFETIME-CURRENT-LOCK-TRANSITION4',
-             'store_transition': {'current': {'bytes': 403945,
-                                              'git_blob': 'efcc0e603583556eabb3879375307c9b2235afb7',
-                                              'sha256': 'ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb'},
-                                  'exact_byte_edits': [{'after': '        {\n'
-                                                                 '            #[cfg(any(\n'
-                                                                 '                feature = '
-                                                                 '"hia-research-schedule-precheck-native",\n'
-                                                                 '                feature = "hia-classical-auth-native"\n'
-                                                                 '            ))]\n'
-                                                                 '            let _spawn_fence = '
-                                                                 'crate::native_process_owner_fence::acquire()?;\n'
-                                                                 '            owner\n'
-                                                                 '                .try_lock_exclusive()\n'
-                                                                 '                .map_err(|_| '
-                                                                 'Error::from("WRITER_BUSY"))?;\n'
-                                                                 '        }\n',
-                                                        'before': '        owner\n'
-                                                                  '            .try_lock_exclusive()\n'
-                                                                  '            .map_err(|_| '
-                                                                  'Error::from("WRITER_BUSY"))?;\n'}],
+             'schema': 'TRNM-W1-LIFETIME-CURRENT-STORE-TRANSITION3'},
+            'current_crypto_cargo_transition': {'canonical_verifier_replaced': False,
+             'current': {'bytes': 1475,
+                         'git_blob': 'baa0c33724cd74ac86e7b3553f5ed57683d09753',
+                         'sha256': '4fca192b152328f744bb7292ec53d5e6f37b9298d291e0d56b3c9d5c96fa5c8b'},
+             'default_bridge_activation': False,
+             'exact_byte_edits': [{'after': '# Optional independent signing adapter and differential '
+                                            'verification source.\n'
+                                            '# The canonical verifier is always RustCrypto; this never enables '
+                                            'fallback.\n'
+                                            'pq-native-openssl = ["dep:openssl"]\n'
+                                            '# Explicit offline second verification; no change to the '
+                                            'canonical verifier.\n'
+                                            'hia-pq-public-verify-native = '
+                                            '["dep:trnm-pq-public-verify-bridge", '
+                                            '"trnm-pq-public-verify-bridge/selfhost-linux-x64-v1"]\n'
+                                            '\n'
+                                            '[dependencies]\n'
+                                            'trnm-pq-public-verify-bridge = { version = "=0.1.0", path = '
+                                            '"../trnm-pq-public-verify-bridge", optional = true }\n'
+                                            'trnm-w1-tile-bridge = { version = "=0.1.0", path = '
+                                            '"../trnm-w1-tile-bridge", optional = true }\n'
+                                            'anyhow = "1"\n'
+                                            'sha2 = "0.10"\n',
+                                   'before': '# Optional independent signing adapter and differential '
+                                             'verification source.\n'
+                                             '# The canonical verifier is always RustCrypto; this never '
+                                             'enables fallback.\n'
+                                             'pq-native-openssl = ["dep:openssl"]\n'
+                                             '\n'
+                                             '[dependencies]\n'
+                                             'trnm-w1-tile-bridge = { version = "=0.1.0", path = '
+                                             '"../trnm-w1-tile-bridge", optional = true }\n'
+                                             'anyhow = "1"\n'
+                                             'sha2 = "0.10"\n'}],
+             'path': 'trillionnium/crates/trnm-crypto-primitives/Cargo.toml',
+             'previous': {'bytes': 1164,
+                          'fixture': 'tests/fixtures/pq-root-register-current-v5-a85ac/crypto-primitives-Cargo.toml',
+                          'git_blob': '11414504f89edfe84eb0aab6a363bad9593cf5fe',
+                          'sha256': '9dfa9b531417acf49ba2ae8150f7d932c7bd1abf4b02137dab9fb45bbf301dd7'},
+             'prior_observation_is_current_acceptance': False,
+             'schema': 'TRNM-W1-LIFETIME-CURRENT-CRYPTO-CARGO-TRANSITION1'},
+            'current_lock_transition': {'crypto_cargo_transition': {'canonical_verifier_replaced': False,
+                                         'current': {'bytes': 1475,
+                                                     'git_blob': 'baa0c33724cd74ac86e7b3553f5ed57683d09753',
+                                                     'sha256': '4fca192b152328f744bb7292ec53d5e6f37b9298d291e0d56b3c9d5c96fa5c8b'},
+                                         'default_bridge_activation': False,
+                                         'exact_byte_edits': [{'after': '# Optional independent signing '
+                                                                        'adapter and differential verification '
+                                                                        'source.\n'
+                                                                        '# The canonical verifier is always '
+                                                                        'RustCrypto; this never enables '
+                                                                        'fallback.\n'
+                                                                        'pq-native-openssl = ["dep:openssl"]\n'
+                                                                        '# Explicit offline second '
+                                                                        'verification; no change to the '
+                                                                        'canonical verifier.\n'
+                                                                        'hia-pq-public-verify-native = '
+                                                                        '["dep:trnm-pq-public-verify-bridge", '
+                                                                        '"trnm-pq-public-verify-bridge/selfhost-linux-x64-v1"]\n'
+                                                                        '\n'
+                                                                        '[dependencies]\n'
+                                                                        'trnm-pq-public-verify-bridge = { '
+                                                                        'version = "=0.1.0", path = '
+                                                                        '"../trnm-pq-public-verify-bridge", '
+                                                                        'optional = true }\n'
+                                                                        'trnm-w1-tile-bridge = { version = '
+                                                                        '"=0.1.0", path = '
+                                                                        '"../trnm-w1-tile-bridge", optional = '
+                                                                        'true }\n'
+                                                                        'anyhow = "1"\n'
+                                                                        'sha2 = "0.10"\n',
+                                                               'before': '# Optional independent signing '
+                                                                         'adapter and differential '
+                                                                         'verification source.\n'
+                                                                         '# The canonical verifier is always '
+                                                                         'RustCrypto; this never enables '
+                                                                         'fallback.\n'
+                                                                         'pq-native-openssl = ["dep:openssl"]\n'
+                                                                         '\n'
+                                                                         '[dependencies]\n'
+                                                                         'trnm-w1-tile-bridge = { version = '
+                                                                         '"=0.1.0", path = '
+                                                                         '"../trnm-w1-tile-bridge", optional = '
+                                                                         'true }\n'
+                                                                         'anyhow = "1"\n'
+                                                                         'sha2 = "0.10"\n'}],
+                                         'path': 'trillionnium/crates/trnm-crypto-primitives/Cargo.toml',
+                                         'previous': {'bytes': 1164,
+                                                      'fixture': 'tests/fixtures/pq-root-register-current-v5-a85ac/crypto-primitives-Cargo.toml',
+                                                      'git_blob': '11414504f89edfe84eb0aab6a363bad9593cf5fe',
+                                                      'sha256': '9dfa9b531417acf49ba2ae8150f7d932c7bd1abf4b02137dab9fb45bbf301dd7'},
+                                         'prior_observation_is_current_acceptance': False,
+                                         'schema': 'TRNM-W1-LIFETIME-CURRENT-CRYPTO-CARGO-TRANSITION1'},
+             'current': {'bytes': 42774,
+                         'git_blob': 'd48cfec61085e31989fe9198e8e013182d430e03',
+                         'previous_published_commit': 'b4d12adcfa597690113671e8f98801c07704645f',
+                         'scope': 'V8_CURRENT_SELECTED_SOURCE_OBSERVATION_ONLY',
+                         'sha256': '1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2'},
+             'exact_byte_edits': [],
+             'exact_package_version_transition': None,
+             'path': 'trillionnium/Cargo.lock',
+             'previous': {'bytes': 42774,
+                          'fixture': 'tests/fixtures/w1-lifetime-current-v4-lock-d0d9/Cargo.lock',
+                          'git_blob': 'd48cfec61085e31989fe9198e8e013182d430e03',
+                          'historical_commit': 'd0d9d686315dc8e34ecb1440b63794c990d36ac1',
+                          'sha256': '1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2'},
+             'previous_lock_transition_sha256': '53ff8937241e02cddfcc31429b95f35cb86dd2d5dd68842985553a602a50e0db',
+             'previous_reader_sha256': '3a7d53175c0bcfa9df0fae54882c22b047c83e54e4a0d7a348256deb8c8d2b46',
+             'prior_observation_is_current_acceptance': False,
+             'schema': 'TRNM-W1-LIFETIME-CURRENT-LOCK-TRANSITION5',
+             'store_transition': {'current': {'bytes': 405273,
+                                              'git_blob': 'f9717da87e7323b6be119c8a4886aaf43c9a6c46',
+                                              'sha256': '46b7f87cd3e5e0dff021aaa48fa9f328ce8cda5c68e774e51c7099cfef156a85'},
+                                  'exact_byte_edits': [{'after': '            '
+                                                                 "Option<&trnm_sqlite_io_boundary::TransactionScope<'db>>,\n"
+                                                                 '        ) -> '
+                                                                 "Result<Option<native_authenticated::PostWriteReadback<'db>>>,\n"
+                                                                 '    ) -> Result<()> {\n'
+                                                                 "        // Retain the original wrapper's "
+                                                                 'exact ReorgStep selection, including\n'
+                                                                 '        // test-only callers. The fast '
+                                                                 'append opts in separately below.\n'
+                                                                 '        let reuse_legacy_pure_root =\n'
+                                                                 '            matches!(commit_site, '
+                                                                 'native_authenticated::SqlCommitSite::ReorgStep);\n'
+                                                                 '        '
+                                                                 'self.atomic_with_readback_with_root_reuse(\n'
+                                                                 '            progress,\n'
+                                                                 '            commit_site,\n'
+                                                                 '            reuse_legacy_pure_root,\n'
+                                                                 '            run,\n'
+                                                                 '        )\n'
+                                                                 '    }\n'
+                                                                 '\n'
+                                                                 '    fn '
+                                                                 "atomic_with_readback_with_root_reuse<'db>(\n"
+                                                                 "        &'db self,\n"
+                                                                 '        progress: &mut dyn FnMut() -> '
+                                                                 'Result<()>,\n'
+                                                                 '        commit_site: '
+                                                                 'native_authenticated::SqlCommitSite,\n'
+                                                                 '        reuse_legacy_pure_root: bool,\n'
+                                                                 '        run: impl FnOnce(\n'
+                                                                 '            &mut dyn FnMut() -> Result<()>,\n'
+                                                                 '            '
+                                                                 "Option<&trnm_sqlite_io_boundary::TransactionScope<'db>>,\n"
+                                                                 '        ) -> '
+                                                                 "Result<Option<native_authenticated::PostWriteReadback<'db>>>,\n"
+                                                                 '    ) -> Result<()> {\n'
+                                                                 '        progress()?;\n'
+                                                                 '        let tx = '
+                                                                 'rusqlite::Transaction::new_unchecked(\n'
+                                                                 '            &self.db,\n',
+                                                        'before': '            '
+                                                                  "Option<&trnm_sqlite_io_boundary::TransactionScope<'db>>,\n"
+                                                                  '        ) -> '
+                                                                  "Result<Option<native_authenticated::PostWriteReadback<'db>>>,\n"
+                                                                  '    ) -> Result<()> {\n'
+                                                                  '        progress()?;\n'
+                                                                  '        let tx = '
+                                                                  'rusqlite::Transaction::new_unchecked(\n'
+                                                                  '            &self.db,\n'},
+                                                       {'after': '                            '
+                                                                 '.observe(native_authenticated::HistoryStage::ReadActive)\n'
+                                                                 '                    });\n'
+                                                                 '                let reorg = '
+                                                                 'matches!(commit_site, '
+                                                                 'native_authenticated::SqlCommitSite::ReorgStep);\n'
+                                                                 '                // The explicit append/reorg '
+                                                                 'callers have already calculated\n'
+                                                                 '                // checked State arithmetic. '
+                                                                 'Reuse only the existing bounded\n'
+                                                                 '                // pure relation: the tail '
+                                                                 'still reads every fresh SQL row,\n'
+                                                                 '                // validates continuity, '
+                                                                 'compares the current record root and\n'
+                                                                 '                // checks '
+                                                                 'ancestry/generation at their original '
+                                                                 'boundaries.\n'
+                                                                 '                let arithmetic = '
+                                                                 'reuse_legacy_pure_root\n'
+                                                                 '                    .then(|| '
+                                                                 'self.legacy_persisted_root_arithmetic())\n'
+                                                                 '                    .flatten();\n'
+                                                                 '                '
+                                                                 'self.check_active_before_commit_with_root_role(\n',
+                                                        'before': '                            '
+                                                                  '.observe(native_authenticated::HistoryStage::ReadActive)\n'
+                                                                  '                    });\n'
+                                                                  '                let reorg = '
+                                                                  'matches!(commit_site, '
+                                                                  'native_authenticated::SqlCommitSite::ReorgStep);\n'
+                                                                  '                let arithmetic = reorg\n'
+                                                                  '                    .then(|| '
+                                                                  'self.legacy_persisted_root_arithmetic())\n'
+                                                                  '                    .flatten();\n'
+                                                                  '                '
+                                                                  'self.check_active_before_commit_with_root_role(\n'},
+                                                       {'after': '            let prior = '
+                                                                 'self.cached_parent(old)?;\n'
+                                                                 '            progress()?;\n'
+                                                                 '            let mut staged = None;\n'
+                                                                 '            '
+                                                                 'self.atomic_with_readback_with_root_reuse(\n'
+                                                                 '                progress,\n'
+                                                                 '                '
+                                                                 'native_authenticated::SqlCommitSite::Atomic,\n'
+                                                                 '                true,\n'
+                                                                 '                |progress, original_owner| '
+                                                                 '{\n'
+                                                                 '                    '
+                                                                 'self.apply_delta_with_progress(target, slot, '
+                                                                 'false, progress)?;\n'
+                                                                 '                    let state = '
+                                                                 'self.slot_state_with_progress(slot, '
+                                                                 'progress)?;\n',
+                                                        'before': '            let prior = '
+                                                                  'self.cached_parent(old)?;\n'
+                                                                  '            progress()?;\n'
+                                                                  '            let mut staged = None;\n'
+                                                                  '            self.atomic_with_readback(\n'
+                                                                  '                progress,\n'
+                                                                  '                '
+                                                                  'native_authenticated::SqlCommitSite::Atomic,\n'
+                                                                  '                |progress, original_owner| '
+                                                                  '{\n'
+                                                                  '                    '
+                                                                  'self.apply_delta_with_progress(target, '
+                                                                  'slot, false, progress)?;\n'
+                                                                  '                    let state = '
+                                                                  'self.slot_state_with_progress(slot, '
+                                                                  'progress)?;\n'}],
                                   'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
-                                  'previous': {'bytes': 403675,
-                                               'fixture': 'config/pon/pq128-v3-historical-event-source-fixture/store.rs.gz',
-                                               'git_blob': '77726fa5bcb0b260cbe67bce42c47a8459d191a8',
-                                               'manifest': 'config/pon/pq128-v3-historical-event-source-fixture/manifest.json',
-                                               'manifest_sha256': '83070f40b953bbeeeecd7738e248d75283039d927cb8a05d1dd025cdab9941e1',
-                                               'sha256': '57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb'},
+                                  'previous': {'bytes': 403945,
+                                               'fixture': 'config/pon/pq128-v5-historical-event-source-fixture/store.rs.gz',
+                                               'git_blob': 'efcc0e603583556eabb3879375307c9b2235afb7',
+                                               'manifest': 'config/pon/pq128-v5-historical-event-source-fixture/manifest.json',
+                                               'manifest_sha256': '70ec6a0f2137b8b1dca79f1bca172b13b8ee6315cdf41ae3ff2afbbb56c4e38b',
+                                               'sha256': 'ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb'},
                                   'prior_observation_is_current_acceptance': False,
-                                  'schema': 'TRNM-W1-LIFETIME-CURRENT-STORE-TRANSITION2'}},
-            'lock_transition_contract': {'path': 'config/pon/w1-lifetime-current-lock-transition-v4.json',
-                                         'sha256': '53ff8937241e02cddfcc31429b95f35cb86dd2d5dd68842985553a602a50e0db'},
+                                  'schema': 'TRNM-W1-LIFETIME-CURRENT-STORE-TRANSITION3'}},
+            'lock_transition_contract': {'path': 'config/pon/w1-lifetime-current-lock-transition-v5.json',
+                                         'sha256': '82714bf4ac6735397d0a6ddccfee01acd61f523a8118d330c61d0de5ccc82205'},
             'selected_source_survey': {'sources': [{'path': 'trillionnium/Cargo.lock', 'bytes': '42774',
                     'sha256': '1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2'}, {'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
-                    'bytes': '403945', 'sha256': 'ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb'}]},
+                    'bytes': '405273', 'sha256': '46b7f87cd3e5e0dff021aaa48fa9f328ce8cda5c68e774e51c7099cfef156a85'}, {'path': 'trillionnium/crates/trnm-crypto-primitives/Cargo.toml', 'bytes': '1475', 'sha256': '4fca192b152328f744bb7292ec53d5e6f37b9298d291e0d56b3c9d5c96fa5c8b'}]},
             'qualification': {'production_activation': False, 'consensus_admission': False,
                 'whole_chain_post_quantum_qualified': False, 'actual_lifetime_failure_bound': None,
                 'coverage_exhaustiveness_proved': False, 'composition_theorem_instantiated': False}}))
@@ -592,7 +828,7 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
         path.write_text(json.dumps(bad))
         self.assert_failed_completion(self.complete(fixture), fixture)
         self.clear_status(fixture)
-        for key in ('current_lock_transition', 'lock_transition_contract', 'previous_store_transition'):
+        for key in ('current_lock_transition', 'lock_transition_contract', 'previous_store_transition', 'current_crypto_cargo_transition'):
             bad = json.loads(json.dumps(value)); del bad[key]
             path.write_text(json.dumps(bad))
             self.assert_failed_completion(self.complete(fixture), fixture)
@@ -600,6 +836,7 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
         for bad in (
             dict(value, schema='TRNM-W1-LIFETIME-CURRENT-OBSERVATION2'),
             dict(value, schema='TRNM-W1-LIFETIME-CURRENT-OBSERVATION3'),
+            dict(value, schema='TRNM-W1-LIFETIME-CURRENT-OBSERVATION4'),
             dict(value, selected_source_survey={'sources': []}),
             dict(value, selected_source_survey={'sources': [value['selected_source_survey']['sources'][0],
                 {'path': 'trillionnium/crates/trnm-pon-node/src/store.rs', 'bytes': '403675', 'sha256': '57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb'}]}),
@@ -634,7 +871,8 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
         self.assertIn('scripts/ci/w1_qrom_closure_current_controls.py run', current)
         self.assertIn('python3 scripts/ci/test_w1_lifetime_current_observation_v3.py', current)
         self.assertIn('python3 scripts/ci/test_w1_lifetime_current_observation_v4.py', current)
-        self.assertIn('python3 scripts/w1_lifetime_current_observation_v4.py --input', current)
+        self.assertIn('python3 scripts/ci/test_w1_lifetime_current_observation_v5.py', current)
+        self.assertIn('python3 scripts/w1_lifetime_current_observation_v5.py --input', current)
         self.assertNotIn('python3 scripts/w1_lifetime_current_observation_v3.py --input', current)
         self.assertNotIn('python3 scripts/w1_lifetime_current_observation.py --input', current)
         self.assertIn('python3 tests/fixtures/w1-lifetime-historical-7150/ledger.py --root . --input', current)

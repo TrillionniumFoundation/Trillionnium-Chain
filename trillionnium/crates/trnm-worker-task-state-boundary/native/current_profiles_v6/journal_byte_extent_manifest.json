@@ -1,0 +1,92 @@
+{
+  "archive": {
+    "bytes": 2700,
+    "sha256": "96ad0bc6225acbc223ec2cb64b8c96f1733bac80c4a33f93618cfb7d7888ee9f"
+  },
+  "backend": "selfhost",
+  "code": {
+    "bytes": 1818,
+    "sha256": "9b57d3c203063f764e52c0a4b3abb0ba91b3fe94a3c781d51607a57cb56be1f1"
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "fallback_used": false,
+  "object": {
+    "bytes": 2440,
+    "sha256": "88a100e213c90fc608c76ab4bbebd0144a759a00b8930aa4a08caf121f5f4edb"
+  },
+  "schema": "trnm.worker-journal-byte-extent-static.v1",
+  "self_hosted": true,
+  "sources": {
+    "hia/platform/worker_journal_byte_extent/static_build.py": {
+      "bytes": 5437,
+      "sha256": "7485dc5b0b3050a8066561170820a5fbe407756467ded3acf7d9e017b62d871d"
+    },
+    "hia/platform/worker_profiles_successor_v5/byte_extent_producer.py": {
+      "bytes": 5510,
+      "sha256": "71fbca3d089b0d063a80926be1920d019376cf7c3e97b890b117b5b70171c18e"
+    },
+    "hia/platform/worker_profiles_successor_v6/byte_extent_producer.py": {
+      "bytes": 5583,
+      "sha256": "354508fcd58795cba97ab38c6c7b34d639335277bc7680de5dae71c65bf284f4"
+    },
+    "hia/src/worker_agent/journal_byte_extent.hepta": {
+      "bytes": 2234,
+      "sha256": "34a0e69d4091f894dde9bb8f1ecefbe934c898f7862bac04d4022b4281f83311"
+    },
+    "hia/src/worker_agent/journal_byte_extent.md": {
+      "bytes": 469,
+      "sha256": "290fb15b76b6dad60c004000fc555314c46f4a542c5a7fa02ac2655a1b3f3b37"
+    },
+    "hia/tests/test_worker_journal_byte_extent.py": {
+      "bytes": 6056,
+      "sha256": "53160cc1cec45a93d9d39ac16d9b8cdfe2cc6cf829dfa09244be533212e84db0"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 1990,
+      "sha256": "a88551aa23d5cc11ee0f66c1c63940beae4e9f46a5e74406afc4bbdc53f6e154"
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "bytes": 17801,
+      "sha256": "b9ba4b9bd380c696ece05938a1fb34bf633d015bb1408ca0474aab0446112a77"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+      "bytes": 79113,
+      "sha256": "367f9330ab8e2459a712ef98f978bcb132fe12c4098d2f2768ffa4824b679ee3"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs": {
+      "bytes": 58857,
+      "sha256": "2295c6cc277365b04a67c67642097c532dd547b579a615fbe75f96c5c9bf7621"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml": {
+      "bytes": 528,
+      "sha256": "46e53b468c336b09e63c73dc29a41f676b6d953311d7b3c72b06447af31467f7"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/build.rs": {
+      "bytes": 9086,
+      "sha256": "8e92477dd6015649a699bbc821aec1ae7bd3668d12f32899dc35f52faf4ec372"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/journal_byte_extent_build.rs": {
+      "bytes": 3540,
+      "sha256": "4378c65ed43eac97323e7176aa77070c0fd61b68d14ad2e9502272c8424b60c4"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/journal_byte_extent.rs": {
+      "bytes": 2017,
+      "sha256": "4d609f034a4ebd89da6fdab14a8a8ab87dcdd93139ce6a4b378b5dced31aac42"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs": {
+      "bytes": 5993,
+      "sha256": "877116457eca81032cd965928353622da005e3ae617e2c06ebf0bd479f5fb78b"
+    }
+  },
+  "symbol": "trnm_worker_journal_byte_extent_hia_v1",
+  "target": "x86_64-unknown-linux-gnu",
+  "toolchain_commit": "f33d8da316de8fdf27b504371f1a5310997ff548"
+}

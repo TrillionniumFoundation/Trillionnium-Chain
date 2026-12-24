@@ -110,11 +110,13 @@ class ReadyIngressSuccessorTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "inherited selected"):
                 q.compile("native", "current", ["--all-features"])
             called.assert_not_called()
-        q.env["TRNM_MARKET_REPUTATION_PROFILE"] = "stale"
-        with mock.patch.object(legacy.Qualification, "compile") as called:
-            with self.assertRaisesRegex(ValueError, "inherited selected"):
-                q.compile("native", "current", ["--all-features"])
-            called.assert_not_called()
+        for profile in ("TRNM_MARKET_REPUTATION_PROFILE", "TRNM_REQUEST_STATUS_PROFILE", "TRNM_WORKER_JOURNAL_READ_FRAMING_PROFILE"):
+            self.assertNotIn(profile, current.NATIVE_PROFILES)
+            q.env[profile] = "stale"
+            with mock.patch.object(legacy.Qualification, "compile") as called:
+                with self.assertRaisesRegex(ValueError, "inherited selected"):
+                    q.compile("native", "current", ["--all-features"])
+                called.assert_not_called()
 
     def test_compare_requires_three_actual_distinct_bundles_and_no_compile_target(self):
         with tempfile.TemporaryDirectory() as tmp:

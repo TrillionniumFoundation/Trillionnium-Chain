@@ -13,7 +13,12 @@ class CurrentV5Tests(unittest.TestCase):
     self.mapping=json.loads((ROOT/current.DEFAULT_MAP).read_bytes())
     paths=set(self.mapping["current_source_files_sha256"])|{current.DEFAULT_MAP,previous.DEFAULT_MAP,previous.predecessor.DEFAULT_MAP,previous.predecessor.predecessor.DEFAULT_MAP,legacy.DEFAULT_MANIFEST,legacy.DEFAULT_SOURCE_LOCK}
     for n in paths:
-        p=self.root/n;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/n,p)
+        p=self.root/n;p.parent.mkdir(parents=True,exist_ok=True)
+        from pq_lifetime_v5_historical_fixture import historical_if_exact as v5_historical_if_exact
+        expected=self.mapping["current_source_files_sha256"].get(n)
+        b=v5_historical_if_exact(ROOT,n,expected) if expected else None
+        if b is None:shutil.copyfile(ROOT/n,p)
+        else:p.write_bytes(b)
  def refuses(self):
     with self.assertRaises(current.CurrentBudgetError):current.inspect(self.root)
  def test_current_exact_21_and_reviewed_owner_source_transition(self):
