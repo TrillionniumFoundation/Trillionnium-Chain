@@ -62,8 +62,13 @@ use dispatch::dispatch_command;
 use proof_adapter::build_proof_adapter;
 use proof_adapter::ProofAdapter;
 use trnm_types::RequestStatus;
+mod command_runtime;
 mod command_runtime_exec;
-use command_runtime_exec::run_command_with_timeout;
+mod llm_runtime_exec;
+use command_runtime::{parse_command_spec, run_command_with_timeout};
+#[cfg(test)]
+use llm_runtime_exec::run_adapter_with_retry;
+pub(crate) use llm_runtime_exec::run_adapter_with_retry_bounded;
 
 const DEFAULT_TX_ADAPTER_MAX_RETRIES: u32 = 3;
 const DEFAULT_TX_ADAPTER_BACKOFF_MS: u64 = 200;
@@ -893,7 +898,25 @@ fn backoff_delay_ms_original(base_ms: u64, attempt: u32) -> u64 {
     base_ms.saturating_mul(multiplier)
 }
 
+#[cfg(any(not(worker_shell_program_hia), test))]
 fn is_forbidden_shell_program(program: &str) -> bool {
+    #[cfg(worker_decisions_hia)]
+    {
+        let leaf = Path::new(program)
+            .file_name()
+            .and_then(|v| v.to_str())
+            .unwrap_or(program);
+        trnm_worker_task_state_boundary::shell_program::is_forbidden(leaf)
+            .expect("selected native Worker shell classifier refused its typed request")
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        command_runtime::is_forbidden_shell_program(program)
+    }
+}
+
+#[cfg(test)]
+fn is_forbidden_shell_program_original(program: &str) -> bool {
     let leaf = Path::new(program)
         .file_name()
         .and_then(|v| v.to_str())
@@ -912,19 +935,6 @@ fn is_forbidden_shell_program(program: &str) -> bool {
             | "powershell"
             | "pwsh"
     )
-}
-
-fn parse_command_spec(spec: &str) -> Result<(String, Vec<String>)> {
-    let tokens = shlex::split(spec).ok_or_else(|| anyhow!("invalid command spec quoting"))?;
-    if tokens.is_empty() {
-        anyhow::bail!("empty command spec");
-    }
-    let program = tokens[0].clone();
-    if is_forbidden_shell_program(&program) {
-        anyhow::bail!("shell interpreter is forbidden in adapter command spec");
-    }
-    let args = tokens[1..].to_vec();
-    Ok((program, args))
 }
 
 #[cfg(not(worker_decisions_hia))]
@@ -1067,38 +1077,6 @@ where
         tx_hash: last_tx_hash,
         terminal: false,
     })
-}
-
-#[cfg(test)]
-fn run_adapter_with_retry(
-    adapter_cmd: &str,
-    action_args: &[String],
-    max_retries: u32,
-    backoff_ms: u64,
-) -> Result<AdapterExecResult> {
-    run_adapter_with_retry_bounded(
-        adapter_cmd,
-        action_args,
-        max_retries,
-        backoff_ms,
-        Duration::from_millis(resolve_tx_adapter_timeout_ms()),
-    )
-}
-
-pub(crate) fn run_adapter_with_retry_bounded(
-    adapter_cmd: &str,
-    action_args: &[String],
-    max_retries: u32,
-    backoff_ms: u64,
-    timeout: Duration,
-) -> Result<AdapterExecResult> {
-    let (program, base_args) = parse_command_spec(adapter_cmd)?;
-    run_adapter_with_retry_inner(
-        max_retries,
-        backoff_ms,
-        || run_command_with_timeout(&program, &base_args, action_args, timeout),
-        thread::sleep,
-    )
 }
 
 #[derive(Debug, Deserialize)]
@@ -2503,3 +2481,11 @@ fn main() -> Result<()> {
     let args = Args::parse();
     dispatch_command(args.cmd)
 }
+
+#[cfg(all(test, target_os = "linux", target_arch = "x86_64"))]
+#[path = "../../../../hia/tests/rust_worker_shell_path_composition.rs"]
+mod shell_path_composition;
+
+#[cfg(all(test, target_os = "linux", target_arch = "x86_64"))]
+#[path = "../../../../hia/tests/rust_worker_runtime_activation.rs"]
+mod runtime_activation;

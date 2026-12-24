@@ -416,7 +416,7 @@
     ".github/workflows/worker-current-graph-v11.yml": "6a8a0bb8afafdbb2c259b9bdc55ce268687a84b7",
     ".github/workflows/worker-persisted-v9-qualification.yml": "ac2437befedc72a886e27971afb4e2934a8539bc",
     "config/consensus-mainline.json": "b193c404177350c5e1443104f02bb0ac114f6aeb",
-    "config/hia-migration-additions-v2.json": "7551c6ab954926718e569054cd966a8e9b6ddf9b",
+    "config/hia-migration-additions-v2.json": "72f96745aab7679bf05ba7de50ca0ac29d0553d5",
     "config/pon/applicability-v1.json": "3a4eab9a7693c9e0553d7d43463772005ee061f3",
     "config/pon/binary-diverse60-training-v3.json": "4bad08228c9e85570a67a30f5a546b9cf418bd01",
     "config/pon/cpq1-content-commitments-v1.json": "d4a13b2a15338b3e7ab47bfa2565479c1a3bb969",
@@ -7799,6 +7799,33 @@
     "parity": "5c39176168476de17606d991446b4305493ae918",
     "roster": "02fac1a0f814600501036f0450d7876fd28cc59b",
     "witness": "f7b044f654b8865b41433dedeb2788f771aea572"
+  },
+  "worker_native_owner_source_projection_v1": {
+    "actual_parent_commit": "3abe0e31bfd8ec4e59f4533bcf03c056447bea00",
+    "actual_parent_tree": "b91a614c4c097ed955c9a9a982632d6183899fbf",
+    "all_prior_records_are_historical": true,
+    "cryptographic_acceptance": false,
+    "current_source_pin_changes": {
+      "config/hia-migration-additions-v2.json": {
+        "current": "72f96745aab7679bf05ba7de50ca0ac29d0553d5",
+        "current_bytes": 258146,
+        "current_sha256": "46b3f0220bc48050199d70d634034d3d67da637bea0a5ce0376cfa14572f1bdc",
+        "prior": "7551c6ab954926718e569054cd966a8e9b6ddf9b"
+      }
+    },
+    "fresh_cargo_binding_proof_required": true,
+    "native_object_identity_proof_required": true,
+    "production_activation": false,
+    "qualified_component_report": {
+      "bytes": 1021982,
+      "sha256": "a31dbdf019e696fa92e8da01da7318e0eca416b9d6744376d0834a348f2596e2"
+    },
+    "qualified_source_count": 6995,
+    "research_targets": [],
+    "schema": "trnm.worker-native-owner.publication-source-projection.v1",
+    "scope": "Measured Worker package/native inputs projected onto actual3abe; source metadata alone does not relabel the original176-test context.",
+    "whole_chain_native": false,
+    "whole_worker_qualified": false
   },
   "worker_process_io4fa_source_identity_transition_v1": {
     "components": [

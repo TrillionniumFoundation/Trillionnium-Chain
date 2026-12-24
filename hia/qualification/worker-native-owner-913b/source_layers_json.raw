@@ -1,0 +1,66 @@
+[
+  {
+    "commit": "3abe0e31bfd8ec4e59f4533bcf03c056447bea00",
+    "complete_tree": {
+      "bytes": 8158132,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/analysis-r1/actual-parent-complete-tree.stdout.raw",
+      "sha256": "a84ebd1952ee1dbc87717d5cbf73fdf21dfac0fb4a21b7b13bdf68a6a488e8dd"
+    },
+    "kind": "actual_git_parent",
+    "observed_parent_source_count": 6649,
+    "tree": "b91a614c4c097ed955c9a9a982632d6183899fbf"
+  },
+  {
+    "actual_unit_invocations": 176,
+    "declared_as_current_publication_qualification": false,
+    "handoff": {
+      "bytes": 35165,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/handoff-r1/handoff.json",
+      "sha256": "c80305aa52d29df2e878d1d651a7e12319e599d82c796c6f338f163b3bf52005"
+    },
+    "kind": "retained_actual_component_execution",
+    "ordinary_cli_scenarios": 23,
+    "report": {
+      "bytes": 1021982,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/production-four-profile-r2/result.json",
+      "sha256": "a31dbdf019e696fa92e8da01da7318e0eca416b9d6744376d0834a348f2596e2"
+    },
+    "source_count": 6995
+  },
+  {
+    "actual_local_packages": [
+      "trnm-worker-agent",
+      "trnm-worker-task-state-boundary",
+      "trnm-types"
+    ],
+    "full_package_source_equality": true,
+    "kind": "explicit_production_dependency_projection",
+    "preparation": {
+      "bytes": 52882,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/preparation-r2/result.json",
+      "sha256": "ece573b061a7b7229e320b1e81362bb12878d94e817c76934cb42f603ca68b41"
+    },
+    "source_inventory_registration_only": [
+      "worker-agent/shell-program",
+      "platform/worker-native-owner-composition-v1"
+    ]
+  },
+  {
+    "all_machine_artifacts_and_modes_equal_to_qualified": true,
+    "fresh_producers": 8,
+    "generated_metadata": 24,
+    "kind": "fresh_native_source_binding",
+    "old176_not_reexecuted": true,
+    "ordinary_and_unit_binding_compile_obligation": "separate current binding report required",
+    "report": {
+      "bytes": 105605,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/native-binding-r1/result.json",
+      "sha256": "42da10bd9c527d6bd4b8b071586549ddb08e1264efc2a3c4fdc6dcbde8f485dc"
+    }
+  }
+]

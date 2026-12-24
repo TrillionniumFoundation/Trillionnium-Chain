@@ -76,6 +76,8 @@ ENTRIES = (
      "trnm_worker_audit_query_offsets_hia_v1"),
     ("audit_path_format", "hia/src/worker_agent/audit_path_format.hepta",
      "trnm_worker_audit_path_format_hia_v1"),
+    ("shell_program", "hia/src/worker_agent/shell_program.hepta",
+     "trnm_worker_shell_program_hia_v1"),
 )
 TEST_ONLY_POLICY = "trnm_worker_adapter_retry_policy_hia_v1"
 ARTIFACT_ROLES = ("ordinary", "unit-test")
@@ -89,6 +91,12 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-agent/src/assigned.rs",
     "trillionnium/crates/trnm-worker-agent/src/flush_submission.rs",
     "trillionnium/crates/trnm-worker-agent/src/main.rs",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime.rs",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_parse.rs",
+    "trillionnium/crates/trnm-worker-agent/src/llm_runtime_exec.rs",
+    "hia/tests/rust_worker_runtime_activation.rs",
+    "hia/platform/worker_runtime_activation/CONTRACT.md",
+    "hia/platform/worker_shell_program/runtime_activation_parent_inverse.json",
     "trillionnium/crates/trnm-worker-agent/src/proof_adapter.rs",
     "trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs",
     "trillionnium/crates/trnm-worker-agent/src/audit.rs",
@@ -117,6 +125,18 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_lookup.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_query_offsets.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_path_format.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/shell_program.rs",
+    "trillionnium/crates/trnm-worker-agent/src/tests.rs",
+    "hia/src/worker_agent/shell_program.md",
+    "hia/platform/worker_shell_program_v1/source_inverse.json",
+    "hia/tests/worker_shell_program_original.py",
+    "hia/tests/worker_shell_program_selected.rs",
+    "hia/tests/rust_worker_shell_program_native.rs",
+    "hia/tests/rust_worker_shell_program_boundary.rs",
+    "hia/tests/worker_retry_main_original.py",
+    "hia/tests/worker_retry_main_original_before_shell_v1.py",
+    "hia/tests/worker_shell_program_integrated_original.py",
+    "hia/platform/worker_shell_program_v1/integration_source_inverse.json",
 )
 
 
@@ -134,7 +154,7 @@ def save(path, value):
 
 
 def source_map():
-    from hia.tests import worker_audit_original as audit_reference
+    from hia.tests import worker_shell_path_merge_original as audit_reference
     audit_reference.original_audit_binding(ROOT)
     from hia.tests import worker_journal_original_v3 as journal_reference
     require(Path(journal_reference.__file__).resolve() == ROOT / journal_reference.READER_PATH,
@@ -143,9 +163,11 @@ def source_map():
     require(binding["input"] == {"path": journal_reference.JOURNAL_PATH, **journal_reference.CANDIDATE}
             and binding["projection_applied"] is True
             and binding["ordinary_consumer_code_modified"] is True
+            and binding["functional_equivalence_claim"] is False
             and binding["complete_new_to_previous_to_original_source_inverses"] is True,
             "Current decisions publication requires the exact task identity lock repair revision")
     paths = {ROOT / name for name in CALLERS}
+    paths.update((ROOT / "hia/tests/worker_audit_original.py", ROOT / "hia/tests/worker_shell_path_merge_original.py", ROOT / "hia/platform/worker_shell_program/source_inverse.json"))
     paths.update((Path(audit_reference.__file__),
                   ROOT / "hia/tests/test_worker_audit_original.py",
                   ROOT / "hia/tests/test_worker_audit_export_preselection.py",

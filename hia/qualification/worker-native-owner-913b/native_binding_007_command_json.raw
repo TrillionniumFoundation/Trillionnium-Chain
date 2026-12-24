@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-B",
+    "hia/platform/worker_shell_program/static_build.py",
+    "--output",
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/native-binding-r1/raw-path"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/worktree-r2",
+  "environment": {
+    "CARGO_HOME": "/home/qian-qi/.cargo",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TMPDIR": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/native-binding-r1/tmp"
+  },
+  "exit_code": 0,
+  "name": "raw-path-real-selfhost",
+  "stderr": {
+    "bytes": 0,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/native-binding-r1/command-07.stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 4831,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/native-binding-r1/command-07.stdout.raw",
+    "sha256": "16e6ec94b0289dc1612c3312effb421a65d45a0385897cfd03678156b79f378a"
+  }
+}

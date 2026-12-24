@@ -11,6 +11,7 @@ const SOURCE: &str = "../../../hia/src/worker_agent/task_state_advance.hepta";
 #[path = "ack_append_current_build.rs"]
 mod ack_append_build;
 mod clock_build;
+mod shell_program_build;
 mod decisions_build;
 #[path = "ingress_flush_update_current_build.rs"]
 mod ingress_flush_update_build;
@@ -53,6 +54,7 @@ fn main() {
     ingress_flush_update_build::configure();
     private_owner_bridge_build::configure();
     decisions_build::configure();
+    shell_program_build::configure();
     clock_build::configure(clock);
 }
 

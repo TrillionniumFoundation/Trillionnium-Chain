@@ -302,3 +302,28 @@ fn native_group_signal_is_selected_once_in_actual_collector_cleanup() {
     assert_eq!(output.stderr, b"retained");
     assert_eq!(NATIVE_CALLS.load(Ordering::Relaxed) - before, 1);
 }
+
+#[test]
+fn actual_runtime_frontends_share_this_native_collector() {
+    let before = NATIVE_CALLS.load(Ordering::Relaxed);
+    let transaction = crate::run_adapter_with_retry_bounded(
+        "/usr/bin/python3.12 -c 'print(\"tx_hash=0123abcd\")'",
+        &[],
+        0,
+        0,
+        Duration::from_secs(4),
+    )
+    .unwrap();
+    assert!(transaction.ok);
+    assert_eq!(transaction.tx_hash.as_deref(), Some("0123abcd"));
+    assert_eq!(NATIVE_CALLS.load(Ordering::Relaxed) - before, 1);
+    let response = crate::run_llm_adapter_once(
+        "/usr/bin/python3.12 -c 'import json;print(json.dumps({\"output_text\":\"actual\"}))'",
+        "",
+        Duration::from_secs(4),
+        &crate::proof_adapter::StandardProofAdapter,
+    )
+    .unwrap();
+    assert_eq!(response.output_text, "actual");
+    assert_eq!(NATIVE_CALLS.load(Ordering::Relaxed) - before, 2);
+}

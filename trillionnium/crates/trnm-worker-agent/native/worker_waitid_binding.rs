@@ -1,9 +1,9 @@
 // Generated from the source-bound borrowed Worker waitid build.
 pub const ARCHIVE_BYTES: u64 = 11368;
 pub const ARCHIVE_SHA256: &str = "f5624e6f863a1a2c0abae340ff845ff7e36732b8ff58e8c7510d1a484e431bc9";
-pub const MANIFEST_BYTES: u64 = 19140;
+pub const MANIFEST_BYTES: u64 = 18882;
 pub const MANIFEST_SHA256: &str =
-    "40efd453277e34c10b2b6d4e11ae6164d8c2ee2498fe910dd1c729d2ab2152d9";
+    "5b31d8626f37a15d15762dbbb9e6ec9dae2cc728d9c841d237ef0abcd12b9026";
 pub const HEX_BYTES: u64 = 22737;
 pub const HEX_SHA256: &str = "4ac854b8848541a198e859bbd6d425ddcbce5e103fea32633b6c48ed4a48c45e";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
@@ -69,15 +69,15 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/Cargo.toml",
-        1209,
+        1387,
         420,
-        "cc3f51f52ae9a494d0d114a72c4ae39998320aea6394b7d7fc046263e74e11e6",
+        "f4f01f728c281a6bcbfdb9cdedf0d4974f0e28dc8433721125af4d6bfa38de36",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build.rs",
-        11703,
+        13356,
         420,
-        "c1d1a72949d42e1662cbde27cdb3ccd9fe1c18c02465e4f04d4fb779fed03044",
+        "94fc4e2f7fbd7ca060477f1dc1004a6aaa4e101d6b2f9d6ec81502d86a478aa9",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build_worker_waitid.rs",
@@ -87,15 +87,15 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
-        33861,
+        37423,
         420,
-        "51ab76c6762b5de90cab1bf60adc24879228e0a92a5443ce17f1e9cdb70777ff",
+        "1d2262f535607068d934328b61d86bec914ce7fb40ac633d86268c3da478d8da",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_waitid_hia.rs",
-        3598,
+        3810,
         420,
-        "ed73c86461ff184932124552b4f2b3a693a3d01fe5c0a302d958c3dbba40f24d",
+        "45a7c2ed05ba1c33a823cad6e8509b636bc9b24e3b3184a7460bc42d5e1a8138",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_waitid_hia_tests.rs",

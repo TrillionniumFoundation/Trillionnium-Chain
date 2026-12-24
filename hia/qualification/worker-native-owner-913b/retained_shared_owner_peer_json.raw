@@ -1,0 +1,145 @@
+{
+  "actual_execution_root_touched": false,
+  "actual_parent": null,
+  "all_reviewed_inputs_unchanged": true,
+  "candidate_sources_modified": false,
+  "findings": [
+    {
+      "conclusion": "The collector selects the native owner only with both feature and cfg. Default routing retains the Rust owner. The complete native owner replaces its own pidfd capability probe; the standalone pidfd pair remains only where needed, including direct tests.",
+      "topic": "selection"
+    },
+    {
+      "conclusion": "OnceLock retains a single process-lifetime Images value. Complete image hashes are checked before RW allocation/copy and RX protection. Shared code occupies 36864 bytes, its separate final page remains RW and non-executable, and reaper code is RX. No live image reset or unmap API exists; only failed pre-call protection setup unmaps its new allocation.",
+      "topic": "lifetime_and_pages"
+    },
+    {
+      "conclusion": "Both original native state allocations are 1114112 bytes, result offset768. Shared entry/release744/2024 and reap8368/8624 match retained contracts. Shared negative mmap errno is checked before State construction. Completed State is not Copy or Clone; success and error early returns release once. Returned record is copied before Drop. Reaper fatal allocation/release and shared non-retried unmap refusal remain original ABI behavior.",
+      "topic": "native_state_ownership"
+    },
+    {
+      "conclusion": "The bridge preserves distinct std::io/rustix errors, ParseIntError categories, TryFromIntError, original context strings, public wait status Debug fields, and exact retained UTF-8 bytes. It does not manufacture private Rust layouts or accept caller-supplied proc snapshots or child ownership.",
+      "topic": "typed_errors"
+    },
+    {
+      "conclusion": "The monotonic sample precedes Instant::now and adds only remaining duration. The original collector Instant still bounds leader wait and final expiry. Its ordering remains group cleanup, descendant reap, leader wait, error checks, original final deadline, then collected output. The original one-second cleanup budget and debug-profile restriction remain.",
+      "topic": "deadlines"
+    },
+    {
+      "conclusion": "This is a limited static review of frozen bridge, collector routing, producer, retained native source/ABI, and existing tests. No native or product execution, no test rerun, no actual-parent or whole-Worker qualification claim.",
+      "topic": "scope"
+    }
+  ],
+  "native_or_product_executions": 0,
+  "old_tests_repeated": 0,
+  "physical_modes": {
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/candidate-r2/trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": 420,
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/candidate-r3/hia/platform/worker_native_owner_composition_v1/CONTRACT.md": 420,
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/candidate-r3/hia/platform/worker_native_owner_composition_v1/static_build.py": 420,
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/candidate-r3/hia/tests/rust_worker_native_owner_composition.rs": 420,
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/candidate-r3/trillionnium/crates/trnm-worker-agent/src/command_runtime_native_owner.rs": 420,
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/production-preparation-r2/result.json": 384,
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/production-preparation-r2/source-overlay.json": 384,
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/production-preparation-r2/source.diff": 384,
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/worktree-r5/hia/platform/worker_descendant_reap/abi.json": 420,
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/worktree-r5/hia/platform/worker_descendant_reap/adapter_linux_x64.S": 420,
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/worktree-r5/hia/platform/worker_subreaper_shared/adapter_linux_x64.S": 420,
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/worktree-r5/hia/platform/worker_subreaper_shared/worker_subreaper_shared.h": 420
+  },
+  "qualification_or_publication_claimed": false,
+  "read_originals": {
+    "identity": {
+      "bytes": 175346,
+      "sha256": "446795e2c521b477ca1a4c623e62fde3c71b0b42657ba27522e9aaa2b614f94e"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-c-peer-r1/read-originals.json"
+  },
+  "research_targets": [],
+  "reviewed_inputs": {
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/candidate-r2/trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "identity": {
+        "bytes": 37423,
+        "sha256": "1d2262f535607068d934328b61d86bec914ce7fb40ac633d86268c3da478d8da"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/candidate-r2/trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs"
+    },
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/candidate-r3/hia/platform/worker_native_owner_composition_v1/CONTRACT.md": {
+      "identity": {
+        "bytes": 5843,
+        "sha256": "56ab25891eb92854494e127edeef34b3cc209a5487f4ba4c2dec699ddc0bada6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/candidate-r3/hia/platform/worker_native_owner_composition_v1/CONTRACT.md"
+    },
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/candidate-r3/hia/platform/worker_native_owner_composition_v1/static_build.py": {
+      "identity": {
+        "bytes": 14946,
+        "sha256": "2362c6343f074520415b166dde0577a2ec382c5e2f3db164705931a4e6095175"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/candidate-r3/hia/platform/worker_native_owner_composition_v1/static_build.py"
+    },
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/candidate-r3/hia/tests/rust_worker_native_owner_composition.rs": {
+      "identity": {
+        "bytes": 11798,
+        "sha256": "775686d83c909d6bb58bfdbcb51d29c9117195483d72b22fed9534e0884e6c73"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/candidate-r3/hia/tests/rust_worker_native_owner_composition.rs"
+    },
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/candidate-r3/trillionnium/crates/trnm-worker-agent/src/command_runtime_native_owner.rs": {
+      "identity": {
+        "bytes": 15665,
+        "sha256": "9b3b293222abf9404e5d4901f9cff410dc88fa5dfbe030b17ba0648a6c44f43e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/candidate-r3/trillionnium/crates/trnm-worker-agent/src/command_runtime_native_owner.rs"
+    },
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/production-preparation-r2/result.json": {
+      "identity": {
+        "bytes": 12460,
+        "sha256": "cfc0d3ebda6d6d7149d0b91d7e61571bab15c7a3d811aa49171466b5a8577865"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/production-preparation-r2/result.json"
+    },
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/production-preparation-r2/source-overlay.json": {
+      "identity": {
+        "bytes": 1687,
+        "sha256": "e68c018e523e3fad2e189cbcb1dd89741bc926adc61f5012987890df15d64314"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/production-preparation-r2/source-overlay.json"
+    },
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/production-preparation-r2/source.diff": {
+      "identity": {
+        "bytes": 29837,
+        "sha256": "9c6f75bd51bd9672668ec1fa2d95013a942d43ef622a975582dd65d4e5dfcbc5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/production-preparation-r2/source.diff"
+    },
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/worktree-r5/hia/platform/worker_descendant_reap/abi.json": {
+      "identity": {
+        "bytes": 2489,
+        "sha256": "5fb3722e071aaa061483a6fc8191f50bc2d2eac4f1c7b6813df785e72fe8c1d3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/worktree-r5/hia/platform/worker_descendant_reap/abi.json"
+    },
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/worktree-r5/hia/platform/worker_descendant_reap/adapter_linux_x64.S": {
+      "identity": {
+        "bytes": 15043,
+        "sha256": "3d0dc9d525aa105780541928ec0dbd1d6a60ee35b688a6eb5048080d1f708f8f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/worktree-r5/hia/platform/worker_descendant_reap/adapter_linux_x64.S"
+    },
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/worktree-r5/hia/platform/worker_subreaper_shared/adapter_linux_x64.S": {
+      "identity": {
+        "bytes": 6260,
+        "sha256": "c90e24a78e70510afa6f9c83359a6302b58515feb8e2a952265c780704b83988"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/worktree-r5/hia/platform/worker_subreaper_shared/adapter_linux_x64.S"
+    },
+    "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/worktree-r5/hia/platform/worker_subreaper_shared/worker_subreaper_shared.h": {
+      "identity": {
+        "bytes": 1714,
+        "sha256": "26c7fd31c9183ecbbe71ca41a8204f3addeefe9c39546a6d2b0339b66b1a05d9"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1/worktree-r5/hia/platform/worker_subreaper_shared/worker_subreaper_shared.h"
+    }
+  },
+  "schema": "trnm.worker-native-owner.limited-independent-source-review.v1",
+  "status": "PASS_LIMITED_SOURCE_REVIEW"
+}

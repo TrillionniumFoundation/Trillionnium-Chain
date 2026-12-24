@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Materialize the measured Worker dependency projection on the genuine 3abe source parent."""
+import hashlib,importlib.util,json,os,stat,subprocess,sys,traceback
+from pathlib import Path
+R=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1")
+OUT=R/"preparation-r1";WORK=R/"worktree-r1"
+Q=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1")
+COMMIT="3abe0e31bfd8ec4e59f4533bcf03c056447bea00";TREE="b91a614c4c097ed955c9a9a982632d6183899fbf"
+def need(v,m):
+ if not v:raise ValueError(m)
+def read(p):
+ p=Path(p);a=p.lstat();need(p.is_absolute() and p.resolve()==p and stat.S_ISREG(a.st_mode) and a.st_nlink==1,"regular unaliased file "+str(p))
+ b=p.read_bytes();z=p.lstat();need(all(getattr(a,k)==getattr(z,k) for k in ("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")),"read interval")
+ return b,{"path":str(p),"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"mode":stat.S_IMODE(z.st_mode)}
+def fixed(r):
+ b,p=read(r["path"]);e=r.get("identity",r);need(all(p[k]==e[k] for k in ("bytes","sha256")),"fixed identity "+r["path"])
+ if "mode" in e:need(p["mode"]==e["mode"],"fixed mode")
+ return b,p
+def doc(p):return json.loads(read(p)[0])
+def blob(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+def put(p,b,mode=0o600):
+ need(p.is_relative_to(R),"output scope");p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open("xb") as f:f.write(b)
+ p.chmod(mode);need(read(p)[0]==b,"write readback");return read(p)[1]
+def save(name,d):return put(OUT/name,(json.dumps(d,sort_keys=True,indent=2)+"\n").encode())
+def same(a,b):return all(a[k]==b[k] for k in ("bytes","sha256","mode"))
+def original_encoding(d,raw):
+ old=json.loads(raw)
+ for order in (True,False):
+  for ascii_only in (True,False):
+   if (json.dumps(old,sort_keys=order,ensure_ascii=ascii_only,indent=2)+"\n").encode()==raw:
+    return (json.dumps(d,sort_keys=order,ensure_ascii=ascii_only,indent=2)+"\n").encode()
+ raise ValueError("unknown original JSON formatting")
+os.umask(0o077);sys.dont_write_bytecode=True
+need(not OUT.exists() and not WORK.exists(),"fresh isolated output");OUT.mkdir(parents=True);WORK.mkdir()
+report={"schema":"trnm.worker-native-owner.minimal-publication-source.v1","status":"FAIL","research_targets":[],"actual_parent":{"commit":COMMIT,"tree":TREE},"whole_worker_qualified":False,"original176_reexecuted":False,"native_metadata_bootstrap_required":True,"publication_ready":False,"worktree":str(WORK),"qualified_source_worktree_modified":False}
+try:
+ boundary=doc(R/"analysis-r1/result.json")
+ need(boundary["actual_parent"]["commit"]==COMMIT and boundary["actual_parent"]["tree"]==TREE,"real source parent")
+ tree_raw=fixed(boundary["actual_parent"]["complete_tree"])[0];entries={}
+ for row in tree_raw.split(b"\0"):
+  if row:
+   header,name=row.split(b"\t",1);mode,kind,oid=header.decode().split(" ");entries[name.decode()]={"mode":mode,"kind":kind,"blob":oid}
+ handoff=doc(Q/"handoff-r1/handoff.json")
+ qualified=json.loads(fixed(handoff["complete_tested_source_after"])[0]);qualified_git=json.loads(fixed(handoff["complete_tested_git_source_map"])[0])
+ native=json.loads(fixed(handoff["actual_native_build"])[0])
+ active_generated={x["path"] for x in native["metadata_installations"]};need(len(active_generated)==24,"24 actual generated inputs")
+ projection=json.loads(fixed(boundary["potential_worker_projection"])[0]);wanted=set(projection["potential_source_paths"])
+ foreign=set(boundary["foreign_clock_audit_manifest_changes"]);need(foreign=={"trillionnium/crates/trnm-pon-node/Cargo.toml","trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml"},"exact foreign audit manifests")
+ inactive_prefix="trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/"
+ inactive={n for n in qualified if n.startswith(inactive_prefix)}
+ need(len([n for n in projection["potential_delta"] if n in inactive])==8,"eight unqualified changed metadata originals")
+ parent_ref={"path":"/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/component-validation-r1/source-before.json","bytes":2217371,"sha256":"60a6933bad54e084d7d3282bccc8192dffba92098eec150cc3c750e65a105649"}
+ parent=json.loads(fixed(parent_ref)[0]);need(len(parent)==6649,"published component source frame")
+ inputs={}
+ for n,row in sorted(parent.items()):
+  raw,p=fixed(row);need(n in entries and entries[n]["kind"]=="blob" and blob(raw)==entries[n]["blob"] and ("100755" if p["mode"]&0o111 else "100644")==entries[n]["mode"],"actual 3abe source blob/mode "+n)
+  inputs[n]={"source":p,"origin":"actual3abe","git":entries[n]}
+ selected=sorted(wanted-foreign-inactive-active_generated-{"config/hia-migration-additions-v2.json"})
+ for n in selected:
+  raw,p=fixed(qualified[n]);need(blob(raw)==qualified_git[n]["blob"],"qualified Git source")
+  if n in inputs and same(p,inputs[n]["source"]):continue
+  origin="unchanged_actual3abe_dependency" if n in entries and entries[n]["blob"]==blob(raw) and entries[n]["mode"]==qualified_git[n]["mode"] else "measured_worker_production_dependency"
+  inputs[n]={"source":p,"origin":origin,"git":entries.get(n)}
+ for n in wanted:
+  if n in foreign|inactive|active_generated or n=="config/hia-migration-additions-v2.json":continue
+  need(n in inputs,"unmaterialized runtime/native dependency "+n)
+ registry_path="config/hia-migration-additions-v2.json";parent_registry_raw=fixed(parent[registry_path])[0];parent_registry=json.loads(parent_registry_raw)
+ qreg=json.loads(fixed(qualified[registry_path])[0]);base_inventory=json.loads(fixed(parent["config/hia-migration-v1.json"])[0])
+ parent_hepta={n for n in parent if n.startswith("hia/") and n.endswith(".hepta")}
+ current_hepta={n for n in inputs if n.startswith("hia/") and n.endswith(".hepta")}
+ newly_declared=current_hepta-parent_hepta;need(len(newly_declared)>0,"new measured HIA units")
+ additions=[row for row in qreg["native_foundations"] if set(row["sources"])&newly_declared]
+ need(set().union(*(set(row["sources"]) for row in additions))==newly_declared,"complete exact new native source ownership")
+ original_ids={row["id"] for row in parent_registry["native_foundations"]}
+ need(not original_ids&{row["id"] for row in additions},"no registry owner replaced")
+ merged=json.loads(parent_registry_raw);merged["native_foundations"].extend(additions)
+ need(all(merged[k]==parent_registry[k] for k in merged if k!="native_foundations"),"all original registry fields")
+ inventory=base_inventory["components"]+base_inventory["native_foundations"]+merged["native_foundations"]
+ declared=[row["source"] for row in base_inventory["components"]]
+ for row in base_inventory["native_foundations"]+merged["native_foundations"]:declared.extend(row["sources"])
+ need(len(declared)==len(set(declared)) and set(declared)==current_hepta,"exact HIA source inventory")
+ registry_raw=original_encoding(merged,parent_registry_raw)
+ overrides={registry_path:registry_raw}
+ corpus_path="config/pon/pq-cross-branch-corpus-v1.json"
+ corpus_raw=fixed(parent[corpus_path])[0];corpus=json.loads(corpus_raw);oldpins=dict(corpus["pinned_blobs"])
+ pin_changes={}
+ for n in list(corpus["pinned_blobs"]):
+  if n==registry_path:newbytes=registry_raw
+  elif n in inputs:newbytes=fixed(inputs[n]["source"])[0]
+  else:continue
+  current_blob=blob(newbytes)
+  if current_blob==corpus["pinned_blobs"][n]:continue
+  need(n in entries and corpus["pinned_blobs"][n]==entries[n]["blob"],"corpus original source pin")
+  pin_changes[n]={"prior":corpus["pinned_blobs"][n],"current":current_blob,"current_bytes":len(newbytes),"current_sha256":hashlib.sha256(newbytes).hexdigest()}
+  corpus["pinned_blobs"][n]=current_blob
+ key="worker_native_owner_source_projection_v1";need(key not in corpus,"fresh source identity record")
+ corpus[key]={"schema":"trnm.worker-native-owner.publication-source-projection.v1","actual_parent_commit":COMMIT,"actual_parent_tree":TREE,"qualified_component_report":{"bytes":handoff["final_actual_validation"]["bytes"],"sha256":handoff["final_actual_validation"]["sha256"]},"qualified_source_count":6995,"scope":"Measured Worker package/native inputs projected onto actual3abe; source metadata alone does not relabel the original176-test context.","current_source_pin_changes":pin_changes,"all_prior_records_are_historical":True,"native_object_identity_proof_required":True,"fresh_cargo_binding_proof_required":True,"whole_worker_qualified":False,"whole_chain_native":False,"production_activation":False,"cryptographic_acceptance":False,"research_targets":[]}
+ overrides[corpus_path]=original_encoding(corpus,corpus_raw)
+ for n,row in sorted(inputs.items()):put(WORK/n,overrides.get(n,fixed(row["source"])[0]),row["source"]["mode"])
+ need(set(overrides)<=set(inputs),"metadata override inputs")
+ before_registry=json.loads(parent_registry_raw);back=json.loads(read(WORK/registry_path)[0]);back["native_foundations"]=back["native_foundations"][:-len(additions)]
+ need(original_encoding(back,parent_registry_raw)==parent_registry_raw,"complete registry old-source inverse")
+ for n in foreign|inactive:
+  if n in parent:need(read(WORK/n)[0]==fixed(parent[n])[0],"parent unrelated input retained "+n)
+ prod_paths={n for n in projection["package_source_paths"] if n not in active_generated and n not in inactive}
+ need(prod_paths<=set(inputs),"complete actual package source projection")
+ for n in prod_paths:
+  need(read(WORK/n)[0]==fixed(qualified[n])[0] and read(WORK/n)[1]["mode"]==qualified[n]["mode"],"actual compiled package source differs "+n)
+ checker=WORK/"hia/tools/check_migration.py"
+ need(read(checker)[0]==fixed(parent["hia/tools/check_migration.py"])[0],"published original full checker")
+ spec=importlib.util.spec_from_file_location("owner_publication_original_migration",checker);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+ inv=module.migration_inventory(WORK);inventory_result=module.source_inventory(inv,WORK)
+ commands=[]
+ env={"PATH":"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1","GIT_OPTIONAL_LOCKS":"0","GIT_NO_LAZY_FETCH":"1"}
+ for name,args in (
+ ("private-git",["/usr/bin/git","init","-b","feature/chain-hia-worker-native-owner-913b",str(WORK)]),
+ ("published-origin",["/usr/bin/git","-C",str(WORK),"remote","add","origin","https://github.com/TrillionniumFoundation/Trillionnium-Chain"]),
+ ("original-hooks",["/usr/bin/git","-C",str(WORK),"config","core.hooksPath",".githooks"]),
+ ("original-development-preflight",["/usr/bin/bash","scripts/project-preflight.sh","--dev"])):
+  p=subprocess.run(args,cwd=WORK,env=env,capture_output=True,timeout=120)
+  row={"name":name,"argv":args,"cwd":str(WORK),"environment":env,"exit_code":p.returncode,"stdout":put(OUT/(name+".stdout.raw"),p.stdout),"stderr":put(OUT/(name+".stderr.raw"),p.stderr)}
+  commands.append(row);need(p.returncode==0,(name,p.stderr[-4096:]))
+ current={n:read(WORK/n)[1] for n in sorted(inputs)}
+ diffs={n:{"before":parent.get(n),"current":current[n],"origin":inputs[n]["origin"]} for n in current if n not in parent or not same(parent[n],current[n])}
+ inverse=[]
+ for n,row in diffs.items():
+  a=fixed(row["before"])[0] if row["before"] else b"";b=read(WORK/n)[0]
+  inverse.append({"path":n,"before":row["before"],"after":row["current"],"prior_exists":row["before"] is not None,"before_hex":a.hex(),"after_hex":b.hex()})
+ report.update({"status":"ACTUAL3ABE_SOURCE_PROJECTION_PREPARED_NATIVE_BINDING_PENDING","actual_parent_source_frame":parent_ref,"qualified_component_handoff":read(Q/"handoff-r1/handoff.json")[1],"qualified_component_report":handoff["final_actual_validation"],"source_count":len(current),"parent_source_count":len(parent),"source_before":save("actual-parent-source-map.json",parent),"source_after":save("source-map.json",current),"source_origins":save("source-origins.json",inputs),"source_inverse":save("source-inverse.json",inverse),"changed_source_paths":sorted(diffs),"source_overlay":save("source-overlay.json",{n:current[n] for n in diffs}),"actual_package_source_paths":sorted(prod_paths),"all_actual_package_nongenerated_sources_equal_qualified":True,"retained_inactive_profile_metadata":sorted(inactive),"retained_foreign_clock_manifests":sorted(foreign),"active_metadata_paths":sorted(active_generated),"new_metadata_initially_absent":sorted(n for n in active_generated if n not in current),"registry":{"parent_foundations":len(parent_registry["native_foundations"]),"current_foundations":len(merged["native_foundations"]),"added_ids":[row["id"] for row in additions],"new_hepta":sorted(newly_declared),"all_parent_fields_and_rows_preserved":True},"corpus_source_identity_pin_changes":pin_changes,"original_source_inventory_result":inventory_result,"full_migration_gate_executed":False,"commands":commands,"private_git":{"unborn":not (WORK/".git/refs/heads/feature/chain-hia-worker-native-owner-913b").exists(),"index_exists":(WORK/".git/index").exists()}})
+except BaseException as e:
+ report["error"]={"type":type(e).__name__,"message":str(e),"traceback":traceback.format_exc()};raise
+finally:
+ ref=save("result.json",report);print(json.dumps({"result":ref,"status":report["status"],"source_count":report.get("source_count"),"registry":report.get("registry"),"changes":len(report.get("changed_source_paths",[]))},sort_keys=True))

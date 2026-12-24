@@ -295,6 +295,8 @@ fn native_pidfd_zero_is_owned_and_closed_once() {
 #[test]
 fn native_pidfd_is_selected_in_actual_collector_installation() {
     let before = NATIVE_CALLS.load(Ordering::Relaxed);
+    #[cfg(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))]
+    let owner_before = super::super::native_owner::INSTALL_CALLS.load(Ordering::Relaxed);
     let output = super::super::run_command_with_timeout(
         "/bin/sh",
         &[
@@ -308,5 +310,16 @@ fn native_pidfd_is_selected_in_actual_collector_installation() {
     assert_eq!(output.status.code(), Some(7));
     assert_eq!(output.stdout, b"pidfd");
     assert_eq!(output.stderr, b"retained");
+    #[cfg(not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia)))]
     assert!(NATIVE_CALLS.load(Ordering::Relaxed) > before);
+    #[cfg(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))]
+    {
+        // The complete native owner now performs its own exact self-pidfd
+        // capability probe. The standalone leaf must not add a second probe.
+        assert_eq!(NATIVE_CALLS.load(Ordering::Relaxed), before);
+        assert_eq!(
+            super::super::native_owner::INSTALL_CALLS.load(Ordering::Relaxed),
+            owner_before + 1
+        );
+    }
 }

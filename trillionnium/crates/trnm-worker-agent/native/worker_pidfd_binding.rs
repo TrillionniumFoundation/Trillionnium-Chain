@@ -1,9 +1,9 @@
 // Generated from the source-bound owned Worker pidfd build.
 pub const ARCHIVE_BYTES: u64 = 9090;
 pub const ARCHIVE_SHA256: &str = "6a97c92ae154050f5fb71cf4519f7150830da09d2a93f4f805459b8d814558b3";
-pub const MANIFEST_BYTES: u64 = 19070;
+pub const MANIFEST_BYTES: u64 = 18813;
 pub const MANIFEST_SHA256: &str =
-    "901f73747a329e3d1abfd2a7d721ed4e1cab14d4eec83a9f78f19ca8c6f276e7";
+    "6472e6176619d801ee9d59aa847e78dfa18048c5a53215b88bae65e4bc9b1b66";
 pub const HEX_BYTES: u64 = 18181;
 pub const HEX_SHA256: &str = "b7279f6f8625b9d7105dda8ef800053df09f99b299ca3c991a4e6c1791f798b7";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
@@ -69,15 +69,15 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/Cargo.toml",
-        1209,
+        1387,
         420,
-        "cc3f51f52ae9a494d0d114a72c4ae39998320aea6394b7d7fc046263e74e11e6",
+        "f4f01f728c281a6bcbfdb9cdedf0d4974f0e28dc8433721125af4d6bfa38de36",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build.rs",
-        11703,
+        13356,
         420,
-        "c1d1a72949d42e1662cbde27cdb3ccd9fe1c18c02465e4f04d4fb779fed03044",
+        "94fc4e2f7fbd7ca060477f1dc1004a6aaa4e101d6b2f9d6ec81502d86a478aa9",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build_worker_pidfd.rs",
@@ -87,9 +87,9 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
-        33861,
+        37423,
         420,
-        "51ab76c6762b5de90cab1bf60adc24879228e0a92a5443ce17f1e9cdb70777ff",
+        "1d2262f535607068d934328b61d86bec914ce7fb40ac633d86268c3da478d8da",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia.rs",
@@ -99,8 +99,8 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia_tests.rs",
-        9715,
+        10432,
         420,
-        "a1315e01bc9ab8142471359bb5f0f3779df9e511d91cd5a56a1bcc0a9337fb92",
+        "82be03166760c87b2fb150a552f33a777ee4cbebf2e6dcf568a13660086bf846",
     ),
 ];

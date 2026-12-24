@@ -56,6 +56,12 @@ pub mod decisions;
 pub mod numeric_config;
 
 #[cfg(worker_decisions_hia)]
+pub mod shell_program;
+
+#[cfg(worker_shell_program_hia)]
+pub mod shell_program_path;
+
+#[cfg(worker_decisions_hia)]
 pub mod terminal_control;
 
 #[cfg(worker_decisions_hia)]

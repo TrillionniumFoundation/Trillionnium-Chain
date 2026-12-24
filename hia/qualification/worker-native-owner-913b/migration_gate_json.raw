@@ -1,0 +1,148 @@
+{
+  "actual_parent": {
+    "commit": "3abe0e31bfd8ec4e59f4533bcf03c056447bea00",
+    "tree": "b91a614c4c097ed955c9a9a982632d6183899fbf"
+  },
+  "additional_unchanged_parent_inputs": {
+    "evidence/pon-learning-outcome-composition-20261111/CHECKOUT_VISIBILITY_ARCHIVE.json": {
+      "actual_parent_git": {
+        "blob": "7d2e8febc2baaa5069efce2f49e3fd81bfbf74b2",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "installed": {
+        "bytes": 190112,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/full-migration-gate-r1/source-fixture/evidence/pon-learning-outcome-composition-20261111/CHECKOUT_VISIBILITY_ARCHIVE.json",
+        "sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b"
+      },
+      "original": {
+        "identity": {
+          "bytes": 190112,
+          "sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-parent-gate-originals-r1/transport-from-mac-r1/checkout-visibility-archive.json"
+      }
+    },
+    "hia/qualification/compiler-cold-full.json.xz": {
+      "actual_parent_git": {
+        "blob": "dd31bdca24500605f9e105850c455911c6f2d88d",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "installed": {
+        "bytes": 838544,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/full-migration-gate-r1/source-fixture/hia/qualification/compiler-cold-full.json.xz",
+        "sha256": "da5be887e256d72f0c75f3cb4621392fb66239e8d647ea91f6abab50778ca5c9"
+      },
+      "original": {
+        "identity": {
+          "bytes": 838544,
+          "sha256": "da5be887e256d72f0c75f3cb4621392fb66239e8d647ea91f6abab50778ca5c9"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-parent-gate-originals-r1/transport-from-mac-r1/compiler-cold-full.json.xz"
+      }
+    },
+    "hia/qualification/compiler-cold.json": {
+      "actual_parent_git": {
+        "blob": "35c659b4cc881f913e7ab96457dce27d249e870f",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "installed": {
+        "bytes": 108675,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/full-migration-gate-r1/source-fixture/hia/qualification/compiler-cold.json",
+        "sha256": "1d5d1a0be1aa6773d67b5b125de3fdd34a111bbbf2fff604d013d5cf0924dbab"
+      },
+      "original": {
+        "identity": {
+          "bytes": 108675,
+          "sha256": "1d5d1a0be1aa6773d67b5b125de3fdd34a111bbbf2fff604d013d5cf0924dbab"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-parent-gate-originals-r1/transport-from-mac-r1/compiler-cold.json"
+      }
+    }
+  },
+  "command": {
+    "bytes": 1177,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/full-migration-gate-r1/command.json",
+    "sha256": "439bac7662fec14cce23404f0dd77be0e9caa9420f66ab22d84e43ba82afe5d0"
+  },
+  "complete_fixture_input_count": 6706,
+  "complete_source_interval_unchanged": true,
+  "component_source_count": 6703,
+  "component_sources": {
+    "bytes": 2349194,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/native-binding-r1/source-after.json",
+    "sha256": "cf9ee2df9dbc7b42103cf77b65842fe7dfac255025546d48c3f31ef01a25dfdc"
+  },
+  "component_worktree_written": false,
+  "fixture_source_after": {
+    "bytes": 2524569,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/full-migration-gate-r1/source-after.json",
+    "sha256": "cfdcd82e6784fb5eccd3f54bc01432788a179a949881713ea11652c3b63f2be9"
+  },
+  "fixture_source_before": {
+    "bytes": 2524569,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/full-migration-gate-r1/source-before.json",
+    "sha256": "cfdcd82e6784fb5eccd3f54bc01432788a179a949881713ea11652c3b63f2be9"
+  },
+  "old_history_gate_evidence": {
+    "bytes": 7622,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-gate-completion-r2/result.json",
+    "sha256": "ed80609e6bfde3993c6d81f219c75e79716e143d80bff225c311030d84a70f5b"
+  },
+  "original_gate_natural_exit_code": 0,
+  "original_source_checker": {
+    "bytes": 16914,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/worktree-r2/hia/tools/check_migration.py",
+    "sha256": "892b759f21e0899b6e0574626d3da7f6f5f79ff570e52de2a53ce8b7e2fbcdce"
+  },
+  "products_reexecuted": false,
+  "research_targets": [],
+  "result": {
+    "all_hia_source_files": 1129,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 271,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "schema": "trnm.worker-native-owner.projected-full-migration-gate.v1",
+  "source_native_binding": {
+    "bytes": 105605,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/native-binding-r1/result.json",
+    "sha256": "42da10bd9c527d6bd4b8b071586549ddb08e1264efc2a3c4fdc6dcbde8f485dc"
+  },
+  "status": "PASS_COMPLETE_ORIGINAL_MIGRATION_GATE",
+  "whole_chain_qualified": false,
+  "whole_worker_qualified": false
+}

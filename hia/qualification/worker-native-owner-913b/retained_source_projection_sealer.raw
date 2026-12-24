@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Seal the exact genuine-parent source projection without relabelling historical product execution."""
+import difflib,hashlib,json,os,stat,subprocess,sys,traceback
+from pathlib import Path
+R=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1");OUT=R/"source-definition-r1";WORK=R/"worktree-r2"
+Q=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1")
+BASE="3abe0e31bfd8ec4e59f4533bcf03c056447bea00";TREE="b91a614c4c097ed955c9a9a982632d6183899fbf"
+REPO=Path("/home/qian-qi/chain-hia-913b-worker-process-io-qualified-publication-r6")
+def need(v,m):
+ if not v:raise ValueError(m)
+def read(p):
+ p=Path(p);a=p.lstat();need(p.is_absolute() and p.resolve()==p and stat.S_ISREG(a.st_mode) and a.st_nlink==1,"regular unaliased source "+str(p))
+ raw=p.read_bytes();z=p.lstat();need(all(getattr(a,k)==getattr(z,k) for k in ("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")),"source read interval")
+ return raw,{"path":str(p),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"mode":stat.S_IMODE(z.st_mode)}
+def fixed(row):
+ raw,actual=read(row["path"]);wanted=row.get("identity",row)
+ need(all(actual[k]==wanted[k] for k in ("bytes","sha256")),"source identity "+row["path"])
+ if "mode" in wanted:need(actual["mode"]==wanted["mode"],"source mode")
+ return raw,actual
+def blob(raw):return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+def source(raw,mode):return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"mode":"100755" if mode&0o111 else "100644","blob":blob(raw),"posix_mode":mode}
+def put(p,raw,mode=0o600):
+ need(p.is_relative_to(OUT),"isolated output");p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open("xb") as f:f.write(raw)
+ p.chmod(mode);need(read(p)[0]==raw,"output readback");return read(p)[1]
+def save(name,data):return put(OUT/name,(json.dumps(data,sort_keys=True,indent=2)+"\n").encode())
+def docref(path):raw,pin=read(path);return json.loads(raw),pin
+def admin():
+ names=["HEAD","index","config","packed-refs"]
+ return {n:read(REPO/".git"/n)[1] for n in names if (REPO/".git"/n).exists()}
+def ns(root):
+ names=set()
+ for directory,dirs,files in os.walk(root,followlinks=False):
+  if Path(directory)==root:dirs[:]=[x for x in dirs if x!=".git"]
+  for name in dirs:need(not (Path(directory)/name).is_symlink(),"source directory symlink")
+  for name in files:
+   p=Path(directory)/name;need(not p.is_symlink(),"source symlink");names.add(p.relative_to(root).as_posix())
+ return names
+os.umask(0o077);sys.dont_write_bytecode=True;OUT.mkdir(parents=True,exist_ok=False)
+result={"schema":"trnm.worker-native-owner.actual3abe-source-definition.v1","status":"FAIL","base":BASE,"tree":TREE,"worktree":str(WORK),"research_targets":[],"actual_product_execution_relabelled":False,"whole_worker_qualified":False,"whole_chain_qualified":False,"publication_ready":False,"binding_compile_result_pending":True,"products_executed_by_this_control":False}
+try:
+ observed_admin=admin()
+ prep,prep_ref=docref(R/"preparation-r2/result.json");need(prep_ref["bytes"]==52882 and prep_ref["sha256"]=="ece573b061a7b7229e320b1e81362bb12878d94e817c76934cb42f603ca68b41","exact source preparation")
+ native,native_ref=docref(R/"native-binding-r1/result.json");need(native_ref["bytes"]==105605 and native_ref["sha256"]=="42da10bd9c527d6bd4b8b071586549ddb08e1264efc2a3c4fdc6dcbde8f485dc" and native["status"]=="PASS_FRESH_NATIVE_SOURCE_BINDING_CODE_EQUIVALENT","exact real fresh source binding")
+ boundary,boundary_ref=docref(R/"analysis-r1/result.json");need(boundary["actual_parent"]["commit"]==BASE and boundary["actual_parent"]["tree"]==TREE,"actual parent")
+ tree_raw,tree_ref=fixed(boundary["actual_parent"]["complete_tree"]);entries={}
+ for item in tree_raw.split(b"\0"):
+  if item:
+   header,name=item.split(b"\t",1);mode,kind,oid=header.decode().split();entries[name.decode()]={"mode":mode,"kind":kind,"blob":oid}
+ need(len(entries)==55816,"complete real3abe tree")
+ parent=json.loads(fixed(prep["source_before"])[0]);current=json.loads(fixed(native["source_after"])[0])
+ need(len(parent)==6649 and len(current)==native["source_count"] and set(parent)<=set(current),"complete source frames")
+ need(ns(WORK)==set(current),"exact projected source namespace")
+ rows={};all_before={};inherited_observations={};changed=[];inverse={};diff=[];git_commands=[]
+ for name,row in sorted(current.items()):
+  now,pin=fixed(row);need(Path(row["path"])==WORK/name,"one exact publication workspace")
+  rows[name]=source(now,pin["mode"]);old=entries.get(name)
+  if old is not None and old=={"kind":"blob","mode":rows[name]["mode"],"blob":rows[name]["blob"]}:
+   if name not in parent:inherited_observations[name]={"source":row,"actual_parent_git":old}
+   all_before[name]={"source":row,"identity":rows[name],"actual_parent_git":old}
+   continue
+  changed.append(name)
+  if old is None:
+   prior=None;oldraw=b"";oldmode=None
+  else:
+   need(old["kind"]=="blob" and old["mode"] in ("100644","100755"),"regular prior source")
+   if name in parent:oldraw,prior=fixed(parent[name])
+   else:
+    argv=["/usr/bin/git","--no-optional-locks","-C",str(REPO),"cat-file","blob",old["blob"]]
+    env={"PATH":"/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","GIT_OPTIONAL_LOCKS":"0","GIT_NO_LAZY_FETCH":"1","GIT_NO_REPLACE_OBJECTS":"1"}
+    p=subprocess.run(argv,env=env,capture_output=True,timeout=60)
+    command={"argv":argv,"environment":env,"exit_code":p.returncode,"stdout":put(OUT/"git-commands"/(str(len(git_commands))+".stdout.raw"),p.stdout),"stderr":put(OUT/"git-commands"/(str(len(git_commands))+".stderr.raw"),p.stderr)}
+    git_commands.append(command);need(p.returncode==0,"exact parent original Git object is unavailable: "+name)
+    oldraw=p.stdout;prior=put(OUT/"actual-parent-originals"/name,oldraw,0o755 if old["mode"]=="100755" else 0o644)
+   oldmode=prior["mode"];need(blob(oldraw)==old["blob"] and ("100755" if oldmode&0o111 else "100644")==old["mode"],"true actual parent inverse "+name)
+   all_before[name]={"source":prior,"identity":source(oldraw,oldmode),"actual_parent_git":old}
+  inverse[name]={"path":name,"before":prior,"after":row,"prior_exists":old is not None,"actual_parent_git":old,"before_hex":oldraw.hex(),"after_hex":now.hex(),"complete_forward_and_inverse_equal":True}
+  try:
+   diff.extend(difflib.unified_diff(oldraw.decode().splitlines(True),now.decode().splitlines(True),fromfile="actual3abe/"+name,tofile="projected/"+name))
+  except UnicodeDecodeError:diff.append("Binary source difference: "+name+"\n")
+ for name,row in parent.items():
+  raw,pin=fixed(row);need(source(raw,pin["mode"])["blob"]==entries[name]["blob"],"every inherited observed parent source")
+  need(name in rows,"published parent observed source omitted")
+ need(set(inverse)==set(changed),"complete actual source inverse")
+ qualified_handoff,qualified_handoff_ref=docref(Q/"handoff-r1/handoff.json")
+ need(qualified_handoff_ref["bytes"]==35165 and qualified_handoff_ref["sha256"]=="c80305aa52d29df2e878d1d651a7e12319e599d82c796c6f338f163b3bf52005","fixed qualified handoff")
+ qualified=json.loads(fixed(qualified_handoff["complete_tested_source_after"])[0])
+ runtime={}
+ for name in prep["actual_package_source_paths"]:
+  oldraw,oldref=fixed(qualified[name]);now,currentref=read(WORK/name)
+  need(now==oldraw and currentref["mode"]==oldref["mode"],"actual package source changed "+name)
+  runtime[name]={"qualified":oldref,"publication":currentref,"complete_bytes_and_modes_equal":True}
+ registry="config/hia-migration-additions-v2.json";oldreg=json.loads(fixed(parent[registry])[0]);newreg=json.loads(read(WORK/registry)[0])
+ need(len(oldreg["native_foundations"])==81 and len(newreg["native_foundations"])==83 and newreg["native_foundations"][:81]==oldreg["native_foundations"],"preserve all81 parent registrations")
+ need({k:v for k,v in oldreg.items() if k!="native_foundations"}=={k:v for k,v in newreg.items() if k!="native_foundations"},"registry other fields")
+ need([x["id"] for x in newreg["native_foundations"][81:]]==prep["registry"]["added_ids"],"two necessary actual HIA units")
+ corpus="config/pon/pq-cross-branch-corpus-v1.json";oldcorpus=json.loads(fixed(parent[corpus])[0]);newcorpus=json.loads(read(WORK/corpus)[0])
+ record=newcorpus.pop("worker_native_owner_source_projection_v1")
+ need(record["research_targets"]==[] and record["cryptographic_acceptance"] is False and record["production_activation"] is False,"source-only corpus record")
+ need(set(newcorpus)==set(oldcorpus),"preserve all original corpus field names")
+ pin_delta={n:{"before":oldcorpus["pinned_blobs"][n],"after":newcorpus["pinned_blobs"][n]} for n in oldcorpus["pinned_blobs"] if oldcorpus["pinned_blobs"][n]!=newcorpus["pinned_blobs"][n]}
+ need(set(pin_delta)=={registry} and pin_delta[registry]["after"]==rows[registry]["blob"],"single actual source registry identity")
+ newcorpus["pinned_blobs"][registry]=oldcorpus["pinned_blobs"][registry];need(newcorpus==oldcorpus,"all original corpus semantics and history preserved")
+ inactive={}
+ for name in prep["retained_inactive_profile_metadata"]+prep["retained_foreign_clock_manifests"]:
+  raw,p=fixed(parent[name]);need(read(WORK/name)[0]==raw and rows[name]["posix_mode"]==p["mode"],"unselected actual parent source retained")
+  inactive[name]={"parent":parent[name],"current":current[name],"all_bytes_and_modes_equal":True}
+ need(admin()==observed_admin,"published repository admin changed")
+ need(ns(WORK)==set(current),"end complete projected source namespace")
+ for name,row in current.items():fixed(row)
+ source_layers=[
+ {"kind":"actual_git_parent","commit":BASE,"tree":TREE,"complete_tree":tree_ref,"observed_parent_source_count":6649},
+ {"kind":"retained_actual_component_execution","handoff":qualified_handoff_ref,"report":qualified_handoff["final_actual_validation"],"source_count":6995,"actual_unit_invocations":176,"ordinary_cli_scenarios":23,"declared_as_current_publication_qualification":False},
+ {"kind":"explicit_production_dependency_projection","preparation":prep_ref,"actual_local_packages":["trnm-worker-agent","trnm-worker-task-state-boundary","trnm-types"],"full_package_source_equality":True,"source_inventory_registration_only":[x["id"] for x in newreg["native_foundations"][81:]]},
+ {"kind":"fresh_native_source_binding","report":native_ref,"fresh_producers":8,"generated_metadata":24,"all_machine_artifacts_and_modes_equal_to_qualified":True,"old176_not_reexecuted":True,"ordinary_and_unit_binding_compile_obligation":"separate current binding report required"}
+ ]
+ result.update({"status":"SOURCE_PROJECTED_AND_NATIVE_CODE_EQUIVALENT","source_count":len(rows),"source_map":save("complete-source-map.json",current),"normalized_source_map":save("complete-git-source-map.json",rows),"actual_parent_observed_sources":prep["source_before"],"actual_parent_sources_for_current_namespace":save("actual-parent-source-before.json",all_before),"source_overlay":save("source-overlay.json",{n:current[n] for n in changed}),"source_inverse":save("source-inverse.json",inverse),"source_diff":put(OUT/"source.diff","".join(diff).encode()),"changed_source_paths":changed,"modified_parent_files":sorted(n for n in changed if n in entries),"new_source_files":sorted(n for n in changed if n not in entries),"newly_observed_unchanged_parent_files":inherited_observations,"runtime_source_equality":save("runtime-source-equality.json",runtime),"source_layers":save("source-layers.json",source_layers),"qualified_handoff":qualified_handoff_ref,"qualified_component_report":qualified_handoff["final_actual_validation"],"source_preparation":prep_ref,"native_binding":native_ref,"retained_unselected_inputs":inactive,"native_metadata_paths":prep["active_metadata_paths"],"published_admin_before_after":observed_admin,"original_git_commands":git_commands,"registry_parent_count":81,"registry_current_count":83,"added_native_registrations":prep["registry"]["added_ids"],"corpus_pin_delta":pin_delta,"source_identity_record":record,"complete_forward_inverse_and_current_parent_provenance":True})
+except BaseException as e:result["error"]={"type":type(e).__name__,"message":str(e),"traceback":traceback.format_exc()};raise
+finally:print(json.dumps({"result":save("result.json",result),"status":result["status"],"source_count":result.get("source_count"),"actual_changed_paths":len(result.get("changed_source_paths",[])),"actual_new_paths":len(result.get("new_source_files",[]))},sort_keys=True))

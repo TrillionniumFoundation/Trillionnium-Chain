@@ -1,0 +1,179 @@
+{
+  "actual_execution_root_touched": false,
+  "actual_template_capture": {
+    "identity": {
+      "bytes": 2150330,
+      "sha256": "0433f7c4f987e9668f4de27a51ed9e18f1e5184790f629fe9e58e9ae19398197"
+    },
+    "path": "/data/chain-hia-913b-worker-process-io4fa-component-capture-r3/result.json"
+  },
+  "api": {
+    "arguments": [
+      "inputs_ref",
+      "capture_ref"
+    ],
+    "fresh_module_per_call": true,
+    "name": "validate_capture_for_publication",
+    "read_only": true,
+    "return": [
+      "complete_doc",
+      "exact_original_raw_bytes"
+    ],
+    "verification_order": [
+      "observe complete current original inputs",
+      "strict whole expected document equality",
+      "verify complete copied source and original report bytes/modes/namespace",
+      "original interval recheck"
+    ]
+  },
+  "candidate_files_modified": false,
+  "changed_sources_type": "sorted unique relative path list",
+  "current_roles_requiring_current_originals": [
+    "capture_inputs_json",
+    "capture_controller",
+    "component_controller",
+    "actual_component_result_json",
+    "source_definition_json",
+    "actual_parent_sources_json",
+    "pre_native_sources_json",
+    "component_source_before_json",
+    "source_manifest_json",
+    "source_overlay_json",
+    "complete_source_inverse_json",
+    "source_layers_json",
+    "complete_original_migration_gate_json",
+    "component_runtime_request_json",
+    "component_runtime_launch_json",
+    "component_runtime_terminal_json",
+    "component_runtime_streams_json",
+    "component_runtime_originals_json",
+    "migration_runtime_request_json",
+    "migration_runtime_launch_json",
+    "migration_runtime_terminal_json",
+    "migration_runtime_streams_json",
+    "migration_runtime_originals_json"
+  ],
+  "generated_role_shapes": [
+    "component_NNN_command_json",
+    "component_NNN_stdout",
+    "component_NNN_stderr",
+    "<actual producer>_native_NNN_command_json",
+    "<actual producer>_native_NNN_stdout",
+    "<actual producer>_native_NNN_stderr",
+    "<actual producer>_static_result_json",
+    "<actual producer>_metadata_NN"
+  ],
+  "generic_top_level_fields": [
+    "base",
+    "tree",
+    "worktree",
+    "inputs",
+    "captured_source_root",
+    "sources",
+    "changed_sources",
+    "source_count",
+    "original_reports",
+    "scope",
+    "component_result",
+    "source_definition",
+    "migration_gate",
+    "runtime_completion",
+    "source_administrative_state"
+  ],
+  "historical_role_rule": "Keep the complete 6995-source/176-test qualification as retained originals; bind current 3abe-derived projection and fresh products separately. Never rewrite the old qualification's source root, counts, runtime, or parent.",
+  "lineage_boundary": "The new actual Git parent is the real 3abe commit/tree. The retained 3abe publication capture truthfully has its own 4fa base; use its source-commit binding and actual parent tree, not an equality between the new base and the retained capture base.",
+  "must_specialize": [
+    "INPUT_SCHEMA/CAPTURE_SCHEMA and output/control filename/path prefixes",
+    "BASE/TREE and actual parent source map from 3abe's committed tree",
+    "complete_source_contract counts, inverses, original source interval and registration transition",
+    "native_artifacts producer/manifest/archive/objects/metadata rosters",
+    "product_evidence current four-profile compile and loaded-image contracts",
+    "runtime_evidence current exact H request/launch/terminal/whole streams and current result",
+    "migration_evidence current complete gate and any unchanged parent-only inputs",
+    "publication_metadata_evidence is an old unrelated single source-pin update contract and must not be reused as new owner evidence",
+    "observe scope and exact returned evidence fields"
+  ],
+  "old_component_only_values": {
+    "actual_parent_source_count": 6605,
+    "changed_source_files": 50,
+    "complete_original_migration_gate_passed": true,
+    "components": [
+      "borrowed_pipe",
+      "waitid",
+      "pidfd_acquisition",
+      "process_group_signal"
+    ],
+    "default_collector_tests": 15,
+    "default_native_symbols_absent_in_each_binary": 9,
+    "fresh_metadata_files": 12,
+    "fresh_native_archives": 4,
+    "fresh_native_objects": 8,
+    "full_worker_crate_unit_builds": 2,
+    "initial_component_source_count": 6637,
+    "locked_cargo_graphs": 2,
+    "modified_parent_files": 6,
+    "new_source_files": 44,
+    "ordinary_worker_binary_builds": 2,
+    "production_activation": false,
+    "qualified_source_count": 6649,
+    "retired_packages": 0,
+    "selected_collector_tests": 38,
+    "selected_ordinary_complete_rx_objects": 8,
+    "selected_unit_complete_rx_objects": 8,
+    "strict_clippy_commands": 2,
+    "whole_chain_qualified": false,
+    "whole_node_qualified": false,
+    "whole_worker_9_27_36_executed": false,
+    "whole_worker_qualified": false
+  },
+  "products_executed": 0,
+  "publisher_contract": "New schema and exact scope must be bound consistently by publisher, source-commit binding, transfer packet and Mac validator; preserve ordinary hooks, full Git tree/index/source blob/mode and complete original-report bytes.",
+  "read_originals": {
+    "identity": {
+      "bytes": 188149,
+      "sha256": "a487afa601aa985a7af0fc37e1861a8fd716b10d3498b90fb6b689b501812d78"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-worker-native-owner-capture-interface-c-review-r1/read-originals.json"
+  },
+  "report_filename_regex": "[a-z][a-z0-9_]*\\.raw",
+  "report_record_exact_keys": [
+    "filename",
+    "original",
+    "captured"
+  ],
+  "research_targets": [],
+  "schema": "trnm.worker-component.capture-api-interface-review.v1",
+  "scope_flags": {
+    "historical_reports_relabelled": false,
+    "open_global_gates": 9,
+    "research_targets": [],
+    "retired_packages": 0,
+    "source_bytes_and_modes_captured": true,
+    "source_index_modified": false,
+    "tests_reexecuted": false
+  },
+  "source_record_exact_keys": [
+    "bytes",
+    "sha256",
+    "mode",
+    "blob",
+    "posix_mode"
+  ],
+  "status": "READ_ONLY_INTERFACE_REVIEW_COMPLETE",
+  "templates": {
+    "/home/qian-qi/chain-hia-913b-worker-process-io-publication-controls-r3/publish-worker-process-io.py": {
+      "identity": {
+        "bytes": 33749,
+        "sha256": "b95ae555fe1b795149181dbc01879991693d2ff0cabb688b8ef40a3a45f9901c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-process-io-publication-controls-r3/publish-worker-process-io.py"
+    },
+    "/home/qian-qi/chain-hia-913b-worker-process-io4fa-capture-controls-r4/candidate-r1/capture-worker-process-io.py": {
+      "identity": {
+        "bytes": 55002,
+        "sha256": "c38537ae03f7998941d1ef1b515556abca3ead4e69763fcc8458ca12f3ed1669"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-process-io4fa-capture-controls-r4/candidate-r1/capture-worker-process-io.py"
+    }
+  }
+}

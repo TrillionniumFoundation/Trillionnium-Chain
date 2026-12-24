@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+import hashlib,json,os,stat,subprocess,sys,traceback
+from pathlib import Path
+R=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1");WORK=R/"worktree-r2";OUT=R/"native-binding-r1"
+Q=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1");OLD=Q/"production-native-r2"
+RUST=Path("/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin")
+COMPILER=Path("/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf")
+def need(v,m):
+ if not v:raise ValueError(m)
+def read(p):
+ p=Path(p);a=p.lstat();need(stat.S_ISREG(a.st_mode) and a.st_nlink==1 and p.resolve()==p,"source aliases")
+ b=p.read_bytes();z=p.lstat();need(all(getattr(a,k)==getattr(z,k) for k in ("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")),"source interval")
+ return b,{"path":str(p),"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"mode":stat.S_IMODE(a.st_mode)}
+def put(p,b,mode=0o600):
+ p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open("xb") as f:f.write(b)
+ p.chmod(mode);return read(p)[1]
+def save(p,d):return put(p,(json.dumps(d,sort_keys=True,indent=2)+"\n").encode())
+os.umask(0o077)
+OUT.mkdir(parents=True,exist_ok=False);(OUT/"tmp").mkdir()
+env={"PATH":str(RUST)+":/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1","GIT_OPTIONAL_LOCKS":"0","GIT_NO_LAZY_FETCH":"1","TMPDIR":str(OUT/"tmp"),"HIA_TOOLCHAIN_ROOT":"/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta","HIA_NATIVE_COMPILER":str(COMPILER),"HIA_NATIVE_COMPILER_SHA256":"87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54","CARGO_HOME":"/home/qian-qi/.cargo","RUSTC":str(RUST/"rustc"),"RUSTDOC":str(RUST/"rustdoc"),"LD_LIBRARY_PATH":str(RUST.parent/"lib")}
+commands=[]
+def run(name,argv,timeout=300):
+ row={"name":name,"argv":list(map(str,argv)),"cwd":str(WORK),"environment":env};commands.append(row);p=None
+ try:
+  p=subprocess.run(row["argv"],cwd=WORK,env=env,capture_output=True,timeout=timeout);row["exit_code"]=p.returncode
+ finally:
+  if p is not None:
+   for k in ("stdout","stderr"):row[k]=put(OUT/f"command-{len(commands)-1:02d}.{k}.raw",getattr(p,k))
+  row["record"]=save(OUT/f"command-{len(commands)-1:02d}.json",row)
+ need(p.returncode==0,(name,p.returncode,p.stderr[-4096:]));return p
+report={"schema":"trnm.worker-native-owner.publication-native-rebinding.v1","status":"FAIL","research_targets":[],"actual_parent":{"commit":"3abe0e31bfd8ec4e59f4533bcf03c056447bea00","tree":"b91a614c4c097ed955c9a9a982632d6183899fbf"},"whole_worker_qualified":False,"original176_reexecuted":False,"commands":commands}
+try:
+ source=json.loads(read(R/"preparation-r2/result.json")[0]);need(source["status"]=="ACTUAL3ABE_SOURCE_PROJECTION_PREPARED_NATIVE_BINDING_PENDING","source not ready")
+ report["source_definition"]=read(R/"preparation-r2/result.json")[1];before=json.loads(read(R/"preparation-r2/source-map.json")[0])
+ handoff=json.loads(read(Q/"handoff-r1/handoff.json")[0]);oldnative_raw,oldnative_ref=read(OLD/"result.json");need(oldnative_ref["bytes"]==69912 and oldnative_ref["sha256"]=="4777cb1a385d7432d6778b08fdd67db2974e0215108b5cd4cec7b0bb9fd092e7","fixed qualified native evidence");oldnative=json.loads(oldnative_raw)
+ report["original_qualified_native_build"]=oldnative_ref;report["original_qualified_component_report"]=handoff["final_actual_validation"]
+ for n,row in before.items():
+  got=read(WORK/n)[1];need(all(got[k]==row[k] for k in ("bytes","sha256","mode")),"initial source "+n)
+ run("original-development-preflight",["/usr/bin/bash","scripts/project-preflight.sh","--dev"])
+ run("complete-main-inverse-and-retained-original",["/usr/bin/python3.12","-B","-c","from hia.tests.worker_shell_path_merge_original import original_main_binding;import json;print(json.dumps(original_main_binding(),sort_keys=True))"])
+ io={}
+ prefix="trillionnium/crates/trnm-worker-agent/native/"
+ for group,platform in (("pipe_drain","worker_pipe_borrowed_v1"),("waitid","worker_waitid_v1"),("pidfd","worker_pidfd_v1"),("group_signal","worker_group_signal_v1")):
+  name="worker_"+group;prior=read(WORK/prefix/(name+"_manifest.json"))[1]
+  previous=json.loads(read(WORK/prefix/(name+"_manifest.json"))[0])
+  need(previous["status"]=="PASS_STATIC_BUILD" and previous["whole_worker_qualified"] is False,"retained component status")
+  output=OUT/group
+  run(group+"-fresh-source-bound-build",["/usr/bin/python3.12","-B",WORK/("hia/platform/"+platform+"/static_build.py"),"--source-root",WORK,"--output",output,"--compiler",COMPILER],600)
+  result=json.loads(read(output/"result.json")[0]);manifest=json.loads(read(output/(name+"_manifest.json"))[0])
+  need(result["status"]=="PASS" and manifest["status"]=="PASS_STATIC_BUILD" and result["whole_worker_qualified"] is False,"fresh IO static build")
+  need(result["emission"]["claims"]["self_hosted"] is True and result["emission"]["claims"]["fallback_used"] is False,"fresh genuine compiler")
+  need(set(result["objects"])==set(previous["objects"]) and manifest["members"]==previous["members"] and manifest["public_symbols"]==previous["public_symbols"],"fresh IO complete roster")
+  for member,row in result["objects"].items():
+   need(all(row[k]==previous["objects"][member][k] for k in ("bytes","sha256","mode")),"native IO object changed "+member)
+   need(all(read(row["path"])[1][k]==row[k] for k in ("bytes","sha256","mode")),"fresh native IO physical object")
+  need(all(result["archive"][k]==previous["archive"][k] for k in ("bytes","sha256","mode")),"complete retained IO archive changed")
+  for n,wanted in result["source_map"].items():
+   got=read(WORK/n)[1];need(all(got[k]==wanted[k] for k in ("bytes","sha256","mode")),"fresh IO source "+n)
+  io[group]={"static_result":read(output/"result.json")[1],"prior_manifest":prior,"manifest":read(output/(name+"_manifest.json"))[1],"objects":result["objects"],"public_symbols":manifest["public_symbols"],"metadata":result["metadata"],"whole_source_map_equal":True,"fresh_compiler_execution":True,"all_object_bytes_and_modes_unchanged":True}
+ owner_output=OUT/"native-owner"
+ run("shared-native-owner-fresh-source-bound-build",["/usr/bin/python3.12","-B",WORK/"hia/platform/worker_native_owner_composition_v1/static_build.py","--source-root",WORK,"--output",owner_output,"--compiler",COMPILER],1200)
+ owner=json.loads(read(owner_output/"result.json")[0])
+ need(owner["schema"]=="trnm.worker-native-owner.static-artifacts.v1" and owner["status"]=="PASS" and owner["whole_worker_qualified"] is False,"native owner static status")
+ need(set(owner["objects"])=={"worker-owner-shared-image.o","worker-owner-reap-image.o"},"two image object roster")
+ for n,wanted in owner["source_map"].items():
+  got=read(WORK/n)[1];need(all(got[k]==wanted[k] for k in ("bytes","sha256","mode")),"actual owner source "+n)
+ need(owner["images"]["shared"]["image_sha256"]=="7ef4070718aa007b761d2fab5297c69fa7ff63b84513f5fe43a670f32b890b73" and owner["images"]["reap"]["image_sha256"]=="fb38165163008fb98a7e7fb600a14d7503474ff783ed2ae77ad39d47fe905e57","actual selected complete image hashes")
+ report["native_owner"]={"static_result":read(owner_output/"result.json")[1],"images":owner["images"],"objects":owner["objects"],"metadata":owner["metadata"]}
+ report["fresh_io"]=io
+ report["group_signal_static_result"]=io["group_signal"]["static_result"]
+ run("raw-path-real-selfhost",["/usr/bin/python3.12","-B","hia/platform/worker_shell_program/static_build.py","--output",OUT/"raw-path"],600)
+ run("retained31-real-selfhost",["/usr/bin/python3.12","-B","-m","hia.platform.worker_decisions.static_build","--output",OUT/"decisions31"],1200)
+ run("retained-clock-real-selfhost",["/usr/bin/python3.12","-B","-m","hia.platform.worker_clock.static_build","--output",OUT/"clock2"],600)
+ groups=[("raw-path",("shell_program_archive.hex","shell_program_manifest.json","shell_program_binding.rs")),("decisions31",("worker_decisions_selfhost.hex","worker_decisions_source.json","worker_decisions_binding.rs")),("clock2",("worker_clock_source.json","worker_clock_binding.rs","worker_clock_selfhost.hex"))]
+ installs=[]
+ for group,names in groups:
+  for name in names:
+   p=WORK/"trillionnium/crates/trnm-worker-task-state-boundary/native"/name;raw,pin=read(OUT/group/name);prior=read(p)[1] if p.exists() else None
+   if prior:
+    put(OUT/"retained-metadata"/name,read(p)[0],prior["mode"]);p.unlink()
+   put(p,raw,0o644);installs.append({"path":str(p.relative_to(WORK)),"before":prior,"producer":pin,"after":read(p)[1]})
+ for group,information in io.items():
+  for relative,artifact in information["metadata"].items():
+   p=WORK/relative;raw,pin=read(artifact["path"]);prior=read(p)[1]
+   put(OUT/"retained-metadata"/p.name,read(p)[0],prior["mode"]);p.unlink();put(p,raw,0o644)
+   installs.append({"path":relative,"before":prior,"producer":pin,"after":read(p)[1]})
+  name="worker_"+group+"_archive.hex"
+  need(read(OUT/"retained-metadata"/name)[0]==read(WORK/prefix/name)[0],"complete IO archive changed "+group)
+ for relative,artifact in owner["metadata"].items():
+  p=WORK/relative;raw,pin=read(artifact["path"]);prior_raw,prior=read(p) if p.exists() else (None,None)
+  if prior is not None:
+   need(prior["mode"]==0o644,"retained owner metadata mode");put(OUT/"retained-metadata"/p.name,prior_raw,prior["mode"]);p.unlink()
+  if relative.endswith("_archive.hex"):need(read(OLD/"native-owner"/p.name)[0]==raw,"complete qualified native owner image archive changed")
+  put(p,raw,0o644)
+  installs.append({"path":relative,"before":prior,"producer":pin,"after":read(p)[1]})
+ for group,name in (("decisions31","worker_decisions_selfhost.hex"),("clock2","worker_clock_selfhost.hex")):
+  need(read(OLD/group/name)[0]==read(OUT/group/name)[0],"qualified complete native archive changed")
+ manifest=json.loads(read(OUT/"decisions31/worker_decisions_source.json")[0]);need(len(manifest["objects"])==31,"retained31 count")
+ oldleaf=[x for x in manifest["objects"] if x["symbol"]=="trnm_worker_shell_program_hia_v1"];need(len(oldleaf)==1,"retained leaf")
+ rawmanifest=json.loads(read(OUT/"raw-path/shell_program_manifest.json")[0]);need(rawmanifest["symbol"]=="trnm_worker_shell_program_path_hia_v1","raw symbol")
+
+ qualified=json.loads(read(handoff["complete_tested_source_after"]["path"])[0])
+ parent=json.loads(read(source["source_before"]["path"])[0])
+ permitted={"config/hia-migration-additions-v2.json","trillionnium/crates/trnm-pon-node/Cargo.toml","trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml"}
+ source_comparisons={}
+ def check_sources(label,old,current):
+  need(set(old)==set(current),label+" full source roster")
+  changes={}
+  for n,row in current.items():
+   raw,actual=read(WORK/n);prior_raw,prior=read(qualified[n]["path"])
+   need(all(actual[k]==row[k] for k in ("bytes","sha256")) and all(prior[k]==old[n][k] for k in ("bytes","sha256")),label+" full physical source identity "+n)
+   if "mode" in row:need(actual["mode"]==row["mode"],label+" physical mode")
+   need(actual["mode"]==prior["mode"],label+" source mode changed")
+   if raw!=prior_raw:
+    need(n in permitted,label+" unapproved native source input change "+n)
+    if n!="config/hia-migration-additions-v2.json":need(raw==read(parent[n]["path"])[0],"unrelated actual3abe manifest differs")
+    changes[n]={"qualified":prior,"current":actual,"before_hex":prior_raw.hex(),"after_hex":raw.hex()}
+  source_comparisons[label]={"input_count":len(current),"equal_inputs":len(current)-len(changes),"changes":changes}
+ def same_artifact(new,old,label):
+  nb,np=read(new);ob,op=read(old);need(nb==ob and np["mode"]==op["mode"],"complete native artifact differs "+label)
+  return {"current":np,"qualified":op,"all_bytes_and_mode_equal":True}
+ artifact_equalities=[]
+ for group,info in io.items():
+  now=json.loads(read(info["static_result"]["path"])[0]);old=json.loads(read(oldnative["fresh_io"][group]["static_result"]["path"])[0])
+  check_sources(group,old["source_map"],now["source_map"])
+  need(set(now["objects"])==set(old["objects"]),"qualified IO object roster")
+  for name in now["objects"]:artifact_equalities.append(same_artifact(now["objects"][name]["path"],old["objects"][name]["path"],group+"/"+name))
+  artifact_equalities.append(same_artifact(now["archive"]["path"],old["archive"]["path"],group+"/archive"))
+ oldowner=json.loads(read(oldnative["native_owner"]["static_result"]["path"])[0])
+ check_sources("owner",oldowner["source_map"],owner["source_map"])
+ for name in owner["objects"]:artifact_equalities.append(same_artifact(owner["objects"][name]["path"],oldowner["objects"][name]["path"],"owner/"+name))
+ artifact_equalities.append(same_artifact(owner["archive"]["path"],oldowner["archive"]["path"],"owner/archive"))
+ for group,manifest_name,object_names in (
+  ("raw-path","shell_program_manifest.json",["shell_program.o"]),
+  ("decisions31","worker_decisions_source.json",[row["object_name"] for row in manifest["objects"]]),
+  ("clock2","worker_clock_source.json",["adapter.o","conversion-renamed.o"])):
+  now=json.loads(read(OUT/group/manifest_name)[0]);old=json.loads(read(OLD/group/manifest_name)[0])
+  check_sources(group,old["sources"],now["sources"])
+  excluded={"sources"}|({"owner_build"} if group=="clock2" else set())
+  need({k:v for k,v in now.items() if k not in excluded}=={k:v for k,v in old.items() if k not in excluded},"native manifest code/ABI/roster differs "+group)
+  for name in object_names:artifact_equalities.append(same_artifact(OUT/group/name,OLD/group/name,group+"/"+name))
+  hexname={"raw-path":"shell_program_archive.hex","decisions31":"worker_decisions_selfhost.hex","clock2":"worker_clock_selfhost.hex"}[group]
+  artifact_equalities.append(same_artifact(OUT/group/hexname,OLD/group/hexname,group+"/complete-archive-hex"))
+ actual_deltas={n for row in source_comparisons.values() for n in row["changes"]}
+ need(actual_deltas==permitted,"exact three source identity projection differences")
+ for n in source["retained_inactive_profile_metadata"]:
+  need(read(WORK/n)[0]==read(parent[n]["path"])[0],"unselected native metadata changed "+n)
+ need(len(installs)==24 and {x["path"] for x in installs}==set(source["active_metadata_paths"]),"complete expected24 installation")
+ report["source_projection_equivalence"]=save(OUT/"source-projection-equivalence.json",source_comparisons)
+ report["native_artifact_equalities"]=artifact_equalities
+ report["qualified_machine_objects_all_bytes_and_modes_equal"]=True
+ report["retained_inactive_profile_metadata_unchanged"]=source["retained_inactive_profile_metadata"]
+ report["fresh_binding_compilation_required"]=True
+ current={n:read(WORK/n)[1] for n in sorted(set(before)|{x["path"] for x in installs})}
+ changed={x["path"] for x in installs}
+ for n,row in before.items():
+  if n not in changed:need(all(current[n][k]==row[k] for k in ("bytes","sha256","mode")),"non-generated source changed "+n)
+ report.update({"status":"PASS_FRESH_NATIVE_SOURCE_BINDING_CODE_EQUIVALENT","metadata_installations":installs,"source_before":save(OUT/"source-before.json",before),"source_after":save(OUT/"source-after.json",current),"source_count":len(current),"decisions_manifest":read(OUT/"decisions31/worker_decisions_source.json")[1],"raw_manifest":read(OUT/"raw-path/shell_program_manifest.json")[1],"clock_manifest":read(OUT/"clock2/worker_clock_source.json")[1],"retained31_archive_bytes_unchanged":True,"retained_clock_archive_bytes_unchanged":True,"retained_leaf_object":read(OUT/"decisions31"/oldleaf[0]["object_name"])[1],"raw_path_object":read(OUT/"raw-path/shell_program.o")[1],"new_metadata":24,"fresh_producer_count":8,"fresh_io_archive_count":4,"complete_native_owner_image_count":2})
+except BaseException as e:report.update({"error":repr(e),"traceback":traceback.format_exc()});raise
+finally:print(json.dumps({"result":save(OUT/"result.json",report),"status":report["status"]}))

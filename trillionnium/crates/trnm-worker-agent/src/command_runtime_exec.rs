@@ -10,13 +10,24 @@ mod native_pipe;
 #[path = "command_runtime_waitid_hia.rs"]
 mod native_wait;
 
-#[cfg(all(feature = "worker-pidfd-candidate", worker_pidfd_hia))]
+#[cfg(all(
+    feature = "worker-pidfd-candidate",
+    worker_pidfd_hia,
+    any(
+        test,
+        not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+    )
+))]
 #[path = "command_runtime_pidfd_hia.rs"]
 mod native_pidfd;
 
 #[cfg(all(feature = "worker-group-signal-candidate", worker_group_signal_hia))]
 #[path = "command_runtime_group_signal_hia.rs"]
 mod native_group_signal;
+
+#[cfg(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))]
+#[path = "command_runtime_native_owner.rs"]
+mod native_owner;
 
 /// Total captured stdout + stderr, not a chain-validity or model-token limit.
 #[cfg(unix)]
@@ -46,7 +57,13 @@ mod unix {
     #[cfg(all(feature = "worker-group-signal-candidate", worker_group_signal_hia))]
     use super::native_group_signal::kill_group as cleanup_group;
     #[cfg(all(feature = "worker-waitid-candidate", worker_waitid_hia))]
-    use super::native_wait::{observe_leader, reap_adopted};
+    use super::native_wait::observe_leader;
+    #[cfg(all(
+        feature = "worker-waitid-candidate",
+        worker_waitid_hia,
+        not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+    ))]
+    use super::native_wait::reap_adopted;
     use super::{CLEANUP_BUDGET, MAX_OUTPUT_BYTES};
     use anyhow::{Context, Result};
     #[cfg(not(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia)))]
@@ -74,32 +91,68 @@ mod unix {
 
     #[cfg(target_os = "linux")]
     mod descendant_owner {
-        #[cfg(all(feature = "worker-pidfd-candidate", worker_pidfd_hia))]
+        #[cfg(all(
+            feature = "worker-pidfd-candidate",
+            worker_pidfd_hia,
+            not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+        ))]
         use super::super::native_pidfd::open_owned as open_pidfd;
-        use anyhow::{Context, Result};
+        #[cfg(any(
+            test,
+            not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+        ))]
+        use anyhow::Context;
+        use anyhow::Result;
+        #[cfg(any(
+            test,
+            not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+        ))]
+        use rustix::process::getpid;
+        use rustix::process::Pid;
+        #[cfg(not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia)))]
         use rustix::process::{
-            child_subreaper, getpid, set_child_subreaper, waitid, Pid, WaitId, WaitIdOptions,
+            child_subreaper, set_child_subreaper, waitid, WaitId, WaitIdOptions,
         };
-        #[cfg(not(all(feature = "worker-pidfd-candidate", worker_pidfd_hia)))]
+        #[cfg(all(
+            not(all(feature = "worker-pidfd-candidate", worker_pidfd_hia)),
+            not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+        ))]
         use rustix::process::{pidfd_open, PidfdFlags};
+        use std::time::Instant;
+        #[cfg(not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia)))]
+        use std::{collections::BTreeSet, fs, sync::OnceLock};
+        #[cfg(any(
+            test,
+            not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+        ))]
         use std::{
-            collections::BTreeSet,
-            fs::{self, File},
+            fs::File,
             io::{ErrorKind, Read},
             path::Path,
-            sync::OnceLock,
             thread,
-            time::{Duration, Instant},
+            time::Duration,
         };
 
-        #[cfg(not(all(feature = "worker-pidfd-candidate", worker_pidfd_hia)))]
+        #[cfg(all(
+            not(all(feature = "worker-pidfd-candidate", worker_pidfd_hia)),
+            not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+        ))]
         fn open_pidfd(pid: Pid) -> rustix::io::Result<std::os::fd::OwnedFd> {
             pidfd_open(pid, PidfdFlags::empty())
         }
 
+        #[cfg(any(
+            test,
+            not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+        ))]
         const MAX_PROC_BYTES: u64 = 1024 * 1024;
+        #[cfg(not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia)))]
         static INSTALLED: OnceLock<std::result::Result<(), String>> = OnceLock::new();
 
+        #[cfg(any(
+            test,
+            not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+        ))]
         #[derive(Clone, Copy, Debug, PartialEq, Eq)]
         struct Identity {
             pid: u32,
@@ -108,6 +161,10 @@ mod unix {
             starttime: u64,
         }
 
+        #[cfg(any(
+            test,
+            not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+        ))]
         fn read_bounded(path: &Path) -> Result<Vec<u8>> {
             let mut bytes = Vec::new();
             File::open(path)?
@@ -120,6 +177,10 @@ mod unix {
             Ok(bytes)
         }
 
+        #[cfg(any(
+            test,
+            not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+        ))]
         fn parse_identity(bytes: &[u8]) -> Result<Identity> {
             let value = std::str::from_utf8(bytes)?;
             // comm may contain whitespace and ')'; the final ')' precedes state.
@@ -139,6 +200,10 @@ mod unix {
             })
         }
 
+        #[cfg(any(
+            test,
+            not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+        ))]
         fn identity(pid: u32) -> Result<Option<Identity>> {
             match read_bounded(Path::new(&format!("/proc/{pid}/stat"))) {
                 Ok(bytes) => Ok(Some(parse_identity(&bytes)?)),
@@ -157,12 +222,17 @@ mod unix {
         // identity read and pidfd_open. ESRCH is NOT an ownership proof: only
         // a second kernel procfs read confirming the old PID is absent lets
         // the caller repeat the COMPLETE scan; a live or recycled PID fails.
+        #[cfg(any(
+            test,
+            not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+        ))]
         fn vanished_after_pidfd_srch(expected: Identity) -> Result<bool> {
             Ok(identity(expected.pid)?.is_none())
         }
 
         // Linux adoption is process-wide. Install once, never temporarily toggle
         // it around a threaded call, and never consume another owner's wait.
+        #[cfg(not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia)))]
         pub(super) fn install() -> Result<()> {
             let result = INSTALLED.get_or_init(|| {
                 set_child_subreaper(Some(getpid())).map_err(|error| error.to_string())
@@ -186,8 +256,10 @@ mod unix {
             }
         }
 
+        #[cfg(not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia)))]
         use std::os::fd::AsFd;
 
+        #[cfg(not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia)))]
         fn child_ids(deadline: Instant) -> Result<(BTreeSet<u32>, bool)> {
             let mut children = BTreeSet::new();
             let mut changed_tasks = false;
@@ -229,6 +301,10 @@ mod unix {
         // vanished can also return std::io ESRCH on read. That is not an empty
         // ownership snapshot: only another COMPLETE scan can succeed. Typed
         // rustix wait/pidfd errors, permissions and identity failures still fail.
+        #[cfg(any(
+            test,
+            not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+        ))]
         fn retry_malformed_proc_numbers(
             deadline: Instant,
             mut scan: impl FnMut() -> Result<()>,
@@ -253,10 +329,12 @@ mod unix {
             }
         }
 
+        #[cfg(not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia)))]
         pub(super) fn reap(group: Pid, deadline: Instant) -> Result<()> {
             retry_malformed_proc_numbers(deadline, || reap_one_complete_scan(group, deadline))
         }
 
+        #[cfg(not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia)))]
         fn reap_one_complete_scan(group: Pid, deadline: Instant) -> Result<()> {
             let owner = getpid().as_raw_nonzero().get() as u32;
             let group_number = group.as_raw_nonzero().get() as u32;
@@ -333,6 +411,16 @@ mod unix {
                         .min(deadline.saturating_duration_since(Instant::now())),
                 );
             }
+        }
+
+        #[cfg(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))]
+        pub(super) fn install() -> Result<()> {
+            super::super::native_owner::install()
+        }
+
+        #[cfg(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))]
+        pub(super) fn reap(group: Pid, deadline: Instant) -> Result<()> {
+            super::super::native_owner::reap(group, deadline)
         }
 
         #[cfg(test)]
@@ -567,6 +655,7 @@ else:
 
     #[cfg(all(
         target_os = "linux",
+        not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia)),
         not(all(feature = "worker-waitid-candidate", worker_waitid_hia))
     ))]
     fn reap_adopted(descriptor: std::os::fd::BorrowedFd<'_>) -> rustix::io::Result<()> {

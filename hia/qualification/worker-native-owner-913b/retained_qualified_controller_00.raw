@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+import ast,difflib,hashlib,json,os,stat,subprocess,traceback
+from pathlib import Path
+R=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1")
+WORK=R/"worktree-r5";OUT=R/"production-preparation-r2";CANDIDATE=R/"candidate-r3"
+RUST=Path("/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin")
+os.umask(0o077)
+def need(v,m):
+ if not v:raise ValueError(m)
+def read(p):
+ p=Path(p);a=p.lstat();need(stat.S_ISREG(a.st_mode) and a.st_nlink==1 and p.resolve()==p,"source alias")
+ b=p.read_bytes();z=p.lstat();need(all(getattr(a,k)==getattr(z,k) for k in ("st_dev","st_ino","st_size","st_mode","st_mtime_ns","st_ctime_ns")),"source interval")
+ return b,{"path":str(p),"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"mode":stat.S_IMODE(a.st_mode)}
+def fixed(ref):
+ b,r=read(ref["path"]);need(all(r[k]==ref[k] for k in ("bytes","sha256","mode")),"source identity "+ref["path"]);return b
+def put(p,b,mode=0o600):
+ p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open("xb") as f:f.write(b)
+ p.chmod(mode);need(read(p)[0]==b,"readback");return read(p)[1]
+def save(p,v):return put(p,(json.dumps(v,sort_keys=True,indent=2)+"\n").encode())
+OUT.mkdir();WORK.mkdir();CANDIDATE.mkdir()
+env={"PATH":str(RUST)+":/usr/bin:/bin","LC_ALL":"C.UTF-8","LANG":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1","GIT_OPTIONAL_LOCKS":"0","GIT_NO_LAZY_FETCH":"1"}
+commands=[]
+def run(name,argv,timeout=120):
+ row={"name":name,"argv":list(map(str,argv)),"cwd":str(WORK),"environment":env};commands.append(row)
+ p=subprocess.run(row["argv"],cwd=WORK,env=env,capture_output=True,timeout=timeout);row["exit_code"]=p.returncode
+ for k in ("stdout","stderr"):row[k]=put(OUT/f"command-{len(commands)-1:02d}.{k}.raw",getattr(p,k))
+ row["record"]=save(OUT/f"command-{len(commands)-1:02d}.json",row)
+ need(p.returncode==0,(name,p.returncode,p.stderr[-4096:]));return p
+report={"schema":"trnm.worker-native-owner.production-source-definition.v1","status":"FAIL","research_targets":[],"actual_parent":None,"whole_worker_qualified":False,"commands":commands}
+try:
+ native_raw,native_ref=read(R/"production-native-r1/result.json")
+ need((len(native_raw),native_ref["sha256"])==(68986,"5af2c2a69082f34492d750cf3fc67d133a1a0b92141675eb73f821e548e9a739"),"prior native result")
+ native=json.loads(native_raw);need(native["status"]=="PASS_ACTUAL_NATIVE_BUILD_ONLY","prior native status")
+ diagnostic_raw,diagnostic_ref=read(R/"production-diagnostic-r1/result.json")
+ need((len(diagnostic_raw),diagnostic_ref["sha256"])==(81894,"4a13cc8eddd85889f263f29121fb0327081bc794770431b5dfb3d264d0d7ac96"),"diagnostic identity")
+ diagnostic=json.loads(diagnostic_raw);need(diagnostic["status"]=="DIAGNOSTIC_COMPLETE_WITH_FAILURES" and diagnostic["source_unchanged"] is True,"retained diagnosis")
+ before=json.loads(fixed(native["source_after"]));need(len(before)==6995,"whole prior source")
+ for name,ref in sorted(before.items()):put(WORK/name,fixed(ref),ref["mode"])
+ bridge="trillionnium/crates/trnm-worker-agent/src/command_runtime_native_owner.rs"
+ old_test="trillionnium/crates/trnm-worker-agent/src/command_runtime_native_owner_tests.rs"
+ new_test="hia/tests/rust_worker_native_owner_composition.rs"
+ producer="hia/platform/worker_native_owner_composition_v1/static_build.py"
+ contract="hia/platform/worker_native_owner_composition_v1/CONTRACT.md"
+ registry="config/hia-migration-additions-v2.json"
+ def change(name,old,new):
+  raw=read(WORK/name)[0];a=old.encode();b=new.encode();need(raw.count(a)==1,"exact single edit "+name)
+  (WORK/name).unlink();put(WORK/name,raw.replace(a,b),0o644)
+ change(bridge,"executable_bytes % 4096 == 0","executable_bytes.is_multiple_of(4096)")
+ change(bridge,'    Ok(limit\n        .try_into()\n        .context("worker native cleanup deadline range")?)','    limit\n        .try_into()\n        .context("worker native cleanup deadline range")')
+ change(bridge,'#[path = "command_runtime_native_owner_tests.rs"]','#[path = "../../../../hia/tests/rust_worker_native_owner_composition.rs"]')
+ test=read(WORK/old_test)[0].decode()
+ old='''            let name = b"owner\\xffcase\\0";
+            assert_eq!(
+                unsafe { prctl(15, name.as_ptr(), 0usize, 0usize, 0usize) },
+                0
+            );'''
+ new='''            // libtest runs this body on a worker thread. The retained owner
+            // observes /proc/<getpid>/stat, whose comm belongs to the thread
+            // group leader. Rename only that leader in this isolated child.
+            std::fs::write(
+                format!("/proc/self/task/{}/comm", std::process::id()),
+                b"owner\\xffcase",
+            )
+            .unwrap();'''
+ need(test.count(old)==1,"actual leader comm fixture");test=test.replace(old,new)
+ old='''    assert_eq!(u64_at(&first, 40), 1);
+    let threads: Vec<_> = (0..8)'''
+ new='''    assert_eq!(u64_at(&first, 40), 1);
+    // Offset 120 is the original Once futex-wait counter, not a waitid
+    // counter. This first completed install precedes the concurrent calls;
+    // they must not add a new Once wait or repeat SET.
+    let once_wait_attempts = u64_at(&first, 120);
+    let threads: Vec<_> = (0..8)'''
+ need(test.count(old)==1,"once fixture baseline");test=test.replace(old,new)
+ need(test.count("std::thread::spawn(|| {")==1,"thread move fixture");test=test.replace("std::thread::spawn(|| {","std::thread::spawn(move || {")
+ need(test.count("assert!(u64_at(&record, 120) >= 1);")==1,"once counter fixture");test=test.replace("assert!(u64_at(&record, 120) >= 1);","assert_eq!(u64_at(&record, 120), once_wait_attempts);")
+ put(WORK/new_test,test.encode(),0o644);(WORK/old_test).unlink()
+ change(producer,'"'+old_test+'"','"'+new_test+'"')
+ change(producer,'REQUIRED=tuple([\n','REQUIRED=tuple([\n "config/hia-migration-additions-v2.json",\n')
+ appendix="""
+
+## Final source and retained diagnostics
+
+The actual Rust boundary tests are compiled from
+hia/tests/rust_worker_native_owner_composition.rs and are included by the
+selected production bridge. The source-bound producer includes that exact
+file and the additive migration registry. A new registry row owns only the
+lossless reaper emitter; the original shared/reaper registration stays intact.
+
+The first source diagnostic retains two test-harness corrections: Linux
+PR_SET_NAME affected the libtest worker thread, whereas the owner reads the
+thread-group leader's stat; the isolated test now writes only its own leader's
+comm. Shared record byte offset 120 is the cumulative Once futex wait count,
+not a waitid count. Concurrent calls after one completed install must preserve
+that count and the single SET attempt. Neither correction changes native code,
+process-observation order, ownership or cleanup.
+
+The two Clippy findings are corrected without allowances: use the exact public
+is_multiple_of predicate and return the existing converted deadline Result.
+The original 150ms activation test and all original collector test bodies,
+names and deadlines are unchanged. Its first timeout and one exact successful
+replay remain separate evidence; no component test replaces the complete final
+four-configuration run.
+"""
+ raw=read(WORK/contract)[0];(WORK/contract).unlink();put(WORK/contract,raw+appendix.encode(),0o644)
+ registry_raw=read(WORK/registry)[0];document=json.loads(registry_raw)
+ need(len(document["native_foundations"])==101,"actual frozen registry count")
+ item={"id":"platform/worker-native-owner-composition-v1",
+       "sources":["hia/platform/worker_native_owner_composition_v1/reap_lossless_emitter.hepta"],
+       "tests":["hia/platform/worker_native_owner_composition_v1/CONTRACT.md",
+                "hia/platform/worker_native_owner_composition_v1/generate_lossless_emitter.py",
+                "hia/platform/worker_native_owner_composition_v1/reap_lossless_linux_x64.S",
+                "hia/platform/worker_native_owner_composition_v1/static_build.py",new_test],
+       "scope":"Explicit Linux x86-64 debug-profile Worker collector composition of the existing source-bound shared subreaper Once and complete descendant reaper. The added HIA emitter preserves exact failing UTF-8 snapshot bytes before the existing release; existing shared/reaper machine control flow, process observations, ownership checks, typed errors, retry and cleanup order remain. Rust owns process-lifetime W^X image mappings and completed native result handles, and transports public error types. This additive source registration is not whole-Worker 9/27/36 qualification, a published parent, cross-target activation or retirement.",
+       "node_integration_complete":False,"retirement_accepted":False}
+ need(all(x["id"]!=item["id"] for x in document["native_foundations"]),"unique additive owner")
+ text=registry_raw.decode();needle='"native_foundations":';need(text.count(needle)==1,"one registry array")
+ start=text.index("[",text.index(needle));values,consumed=json.JSONDecoder().raw_decode(text[start:]);end=start+consumed-1
+ need(text[end]=="]" and values==document["native_foundations"],"exact registry span")
+ position=len(text[:end].rstrip());added=",\n"+"\n".join("    "+x for x in json.dumps(item,sort_keys=True,indent=2).splitlines())
+ changed=(text[:position]+added+text[position:]).encode();parsed=json.loads(changed)
+ need(parsed["native_foundations"]==document["native_foundations"]+[item],"ordered additive registry")
+ recovered=dict(parsed);recovered["native_foundations"]=parsed["native_foundations"][:-1]
+ need(recovered==document,"all inherited registry fields")
+ position_bytes=len(text[:position].encode())
+ need(changed[:position_bytes]+changed[position_bytes+len(added.encode()):]==registry_raw,"complete registry inverse")
+ (WORK/registry).unlink();put(WORK/registry,changed,0o644)
+ names=sorted([bridge,new_test,producer,contract,registry])
+ for name in names:
+  if name.endswith(".rs"):run("rustfmt-"+Path(name).name,[RUST/"rustfmt","--edition","2021","--config","skip_children=true",WORK/name])
+  if name.endswith(".py"):ast.parse(read(WORK/name)[0],filename=name)
+ # Keep the original collector, activation tests, and both native assemblies
+ # exactly as measured in the preceding whole-source interval.
+ for name in ("trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+              "hia/tests/rust_worker_runtime_activation.rs",
+              "hia/platform/worker_subreaper_shared/adapter_linux_x64.S",
+              "hia/platform/worker_native_owner_composition_v1/reap_lossless_linux_x64.S"):
+  need(read(WORK/name)[0]==fixed(before[name]),"retained body "+name)
+ run("private-git",["/usr/bin/git","init","-b","feature/chain-hia-worker-native-owner-913b",WORK])
+ run("original-origin",["/usr/bin/git","-C",WORK,"remote","add","origin","https://github.com/TrillionniumFoundation/Trillionnium-Chain"])
+ run("original-hooks",["/usr/bin/git","-C",WORK,"config","core.hooksPath",".githooks"])
+ run("original-development-preflight",["/usr/bin/bash","scripts/project-preflight.sh","--dev"])
+ overlay={};inverse={};diff=[]
+ for name in sorted(set(names)|{old_test}):
+  old=fixed(before[name]) if name in before else b""
+  if name==old_test:raw=b"";current=None
+  else:
+   raw,current=read(WORK/name);overlay[name]=put(CANDIDATE/name,raw,current["mode"]);current=overlay[name]
+  inverse[name]={"before":before.get(name),"after":current,"before_hex":old.hex(),"after_hex":raw.hex()}
+  diff.extend(difflib.unified_diff(old.decode().splitlines(True),raw.decode().splitlines(True),fromfile="before/"+name,tofile="after/"+name))
+ current={name:read(WORK/name)[1] for name in sorted((set(before)|set(names))-{old_test})}
+ need(len(current)==6995,"final complete source count")
+ for name,ref in before.items():
+  fixed(ref)
+  if name not in set(names)|{old_test}:need(all(current[name][k]==ref[k] for k in ("bytes","sha256","mode")),"unexpected mutation "+name)
+ registry_receipt={"schema":"trnm.worker-native-owner.registry-addition.v1","prior":before[registry],"current":current[registry],"prior_count":101,"current_count":102,
+                   "inserted":item,"offset":position_bytes,"before_hex":"","after_hex":added.encode().hex(),
+                   "retained_registry_whole_bytes_recoverable":True,"actual_parent":None,
+                   "scope":"fixed source-parent increment only; do not overwrite a separately advanced canonical registry"}
+ report.update(status="SOURCE_PREPARED_NOT_QUALIFIED",source_parent=native_ref,retained_diagnostic=diagnostic_ref,
+               retained_failure=read(R/"production-four-profile-r1/result.json")[1],worktree=str(WORK),
+               source_before=save(OUT/"source-before.json",before),source_after=save(OUT/"source-after.json",current),
+               source_count=len(current),source_overlay=save(OUT/"source-overlay.json",overlay),
+               deleted_paths=[old_test],source_inverse=save(OUT/"source-inverse.json",inverse),
+               source_diff=put(OUT/"source.diff","".join(diff).encode()),registry_addition=save(OUT/"registry-addition.json",registry_receipt),
+               original_sources_unchanged=True,production_source_count=len(names),native_execution=False,
+               old_tests_and_deadlines_unchanged=True,full_four_profile_execution_required=True)
+except BaseException as e:report.update(error=repr(e),traceback=traceback.format_exc());raise
+finally:print(json.dumps({"result":save(OUT/"result.json",report),"status":report["status"]},sort_keys=True))

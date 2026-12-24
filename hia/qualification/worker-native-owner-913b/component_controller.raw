@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+import hashlib,json,os,re,shlex,stat,struct,subprocess,sys,time,traceback
+from pathlib import Path
+R=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1");WORK=R/"worktree-r2";OUT=R/"binding-four-profile-r1"
+Q=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-composition-r1");OLDWORK=Q/"worktree-r5"
+RUST=Path("/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin")
+def need(v,m):
+ if not v:raise ValueError(m)
+def read(p,links=False):
+ p=Path(p);a=p.lstat();need(stat.S_ISREG(a.st_mode) and (links or a.st_nlink==1) and p.resolve()==p,"file alias "+str(p))
+ raw=p.read_bytes();b=p.lstat();need(all(getattr(a,k)==getattr(b,k) for k in ("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")),"read interval")
+ return raw,{"path":str(p),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"mode":stat.S_IMODE(a.st_mode)}
+def put(p,b,mode=0o600):
+ p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open("xb") as f:f.write(b)
+ p.chmod(mode);return read(p)[1]
+def save(p,d):return put(p,(json.dumps(d,sort_keys=True,indent=2)+"\n").encode())
+OUT.mkdir(parents=True,exist_ok=False);(OUT/"tmp").mkdir()
+env={"PATH":str(RUST)+":/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1","GIT_OPTIONAL_LOCKS":"0","GIT_NO_LAZY_FETCH":"1","TMPDIR":str(OUT/"tmp"),"HIA_TOOLCHAIN_ROOT":"/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta","CARGO_HOME":"/home/qian-qi/.cargo","CARGO_BUILD_JOBS":"2","RUSTC":str(RUST/"rustc"),"RUSTDOC":str(RUST/"rustdoc"),"LD_LIBRARY_PATH":str(RUST.parent/"lib")}
+commands=[]
+def run(name,argv,extra=None,cwd=WORK/"trillionnium",timeout=1200,expected=0):
+ ee=dict(env);ee.update(extra or {});row={"name":name,"argv":list(map(str,argv)),"cwd":str(cwd),"environment":ee};commands.append(row);p=None
+ try:p=subprocess.run(row["argv"],cwd=cwd,env=ee,capture_output=True,timeout=timeout);row["exit_code"]=p.returncode
+ finally:
+  if p is not None:
+   for k in ("stdout","stderr"):row[k]=put(OUT/f"command-{len(commands)-1:02d}.{k}.raw",getattr(p,k))
+  row["record"]=save(OUT/f"command-{len(commands)-1:02d}.json",row)
+ need(p.returncode==expected,(name,p.returncode,p.stderr[-8192:]));return p,row
+def elf(raw):
+ assert raw[:6]==b"\x7fELF\x02\x01"
+ h=struct.unpack_from("<16sHHIQQQIHHHHHH",raw,0);assert h[2]==62
+ rows=[struct.unpack_from("<IIQQQQIIQQ",raw,h[6]+i*h[11]) for i in range(h[12])]
+ names=rows[h[13]];strings=raw[names[4]:names[4]+names[5]]
+ def name(table,at):return table[at:table.index(b"\0",at)].decode()
+ sections={name(strings,r[0]):r for r in rows};symbols={}
+ for r in rows:
+  if r[1]!=2:continue
+  t=rows[r[6]];tab=raw[t[4]:t[4]+t[5]]
+  for at in range(r[4],r[4]+r[5],r[9]):
+   n,info,other,ndx,value,size=struct.unpack_from("<IBBHQQ",raw,at)
+   if ndx and n:symbols.setdefault(name(tab,n),[]).append({"value":value,"size":size,"info":info,"visibility":other,"section":ndx})
+ loads=[struct.unpack_from("<IIQQQQQQ",raw,h[5]+i*h[9]) for i in range(h[10])]
+ return sections,symbols,loads
+def native_text(executable,obj,symbol):
+ eraw=read(executable)[0];oraw=read(obj)[0]
+ es,ey,loads=elf(eraw);ss,sy,_=elf(oraw)
+ assert len(ey.get(symbol,[]))==len(sy.get(symbol,[]))==1,symbol
+ section=ss[".text"];original=oraw[section[4]:section[4]+section[5]]
+ first=ey[symbol][0]["value"]-(sy[symbol][0]["value"]-section[3]);last=first+len(original)
+ matching=[p for p in loads if p[0]==1 and p[1]&5==5 and not p[1]&2 and p[3]<=first and last<=p[3]+p[5]]
+ assert len(matching)==1
+ p=matching[0];at=p[2]+first-p[3];actual=eraw[at:at+len(original)]
+ assert actual==original,(symbol,len(original))
+ return {"symbol":symbol,"object":read(obj)[1],"loaded_text_bytes":len(original),"loaded_text_sha256":hashlib.sha256(original).hexdigest(),"virtual_address":first,"visibility":ey[symbol][0]["visibility"],"binding":ey[symbol][0]["info"]>>4,"complete_rx_text_equal":True}
+
+
+def native_image_data(executable,record):
+ raw=read(executable)[0];_,symbols,loads=elf(raw);symbol=record["symbol"]
+ need(len(symbols.get(symbol,[]))==1,"single immutable native image object")
+ row=symbols[symbol][0];image=read(record["image"]["path"])[0]
+ need(row["size"]==len(image),"immutable image symbol size")
+ first=row["value"];last=first+len(image)
+ mapping=[p for p in loads if p[0]==1 and p[1]&4 and not p[1]&3 and p[3]<=first and last<=p[3]+p[5]]
+ need(len(mapping)==1,"immutable owner image must be read-only non-executable data")
+ p=mapping[0];offset=p[2]+first-p[3]
+ need(raw[offset:offset+len(image)]==image,"complete static owner image differs")
+ return {"symbol":symbol,"object":record["object"],"image":record["image"],"virtual_address":first,
+         "whole_image_read_only_equal":True,"runtime_execution_proof_is_separate":True}
+
+def verified_map(ref):
+ raw,pin=read(ref["path"]);need(all(pin[k]==ref[k] for k in ("bytes","sha256")),"source map identity")
+ data=json.loads(raw)
+ for name,row in data.items():
+  now=read(WORK/name)[1];need(all(now[k]==row[k] for k in ("bytes","sha256","mode")),"current source "+name)
+ return data
+def artifact_signature(raw,root):
+ rows=[]
+ def normalize(value):
+  if isinstance(value,str):return value.replace(str(root),"SOURCE_ROOT")
+  if isinstance(value,list):return [normalize(v) for v in value]
+  if isinstance(value,dict):return {k:normalize(v) for k,v in value.items()}
+  return value
+ for line in raw.splitlines():
+  if not line.startswith(b"{"):continue
+  row=json.loads(line)
+  if row.get("reason")!="compiler-artifact":continue
+  rows.append(normalize({k:row[k] for k in ("package_id","target","profile","features")}))
+ return sorted(rows,key=lambda x:json.dumps(x,sort_keys=True))
+report={"schema":"trnm.worker-native-owner.projected-binding-four-profile.v1","status":"FAIL","research_targets":[],"whole_worker_qualified":False,"original176_reexecuted":False,"actual_product_test_invocations":0,"commands":commands,"profiles":{},"actual_parent":{"commit":"3abe0e31bfd8ec4e59f4533bcf03c056447bea00","tree":"b91a614c4c097ed955c9a9a982632d6183899fbf"},"scope":{"unit_crate_builds":0,"ordinary_binary_builds":0,"native_leaf_tests_reexecuted":False,"whole_worker9_27_36_executed":False,"previous_behavioral_qualification_is_distinct":True}}
+try:
+ native=json.loads(read(R/"native-binding-r1/result.json")[0]);need(native["status"]=="PASS_FRESH_NATIVE_SOURCE_BINDING_CODE_EQUIVALENT","fresh native binding")
+ report["native_binding"]=read(R/"native-binding-r1/result.json")[1]
+ before=verified_map(native["source_after"]);report["source_before"]=save(OUT/"source-before.json",before)
+ oldraw,oldref=read(Q/"production-four-profile-r2/result.json")
+ need(oldref["bytes"]==1021982 and oldref["sha256"]=="a31dbdf019e696fa92e8da01da7318e0eca416b9d6744376d0834a348f2596e2","actual176 evidence")
+ old=json.loads(oldraw);need(old["status"]=="PASS_ACTUAL_FOUR_PROFILE_NATIVE_OWNER_COMPONENT","retained original qualified status")
+ report["qualified_component_report"]=oldref
+ oldcommands={row["name"]:row for row in old["commands"]}
+ oldsymbol="trnm_worker_shell_program_hia_v1";newsymbol="trnm_worker_shell_program_path_hia_v1"
+ oldobject=Path(native["retained_leaf_object"]["path"]);newobject=Path(native["raw_path_object"]["path"])
+ io=[];allsymbols=[]
+ steps={"pipe_drain":("worker-pipe-step.o","worker-pipe-transport.o","trnm_worker_pipe_step_hia_v1","trnm_worker_pipe_read_once_v1"),"waitid":("worker-waitid-step.o","worker-waitid-transport.o","trnm_worker_waitid_step_hia_v1","trnm_worker_waitid_once_v1"),"pidfd":("worker-pidfd-step.o","worker-pidfd-transport.o","trnm_worker_pidfd_step_hia_v1","trnm_worker_pidfd_open_once_v1"),"group_signal":("worker-group-signal-step.o","worker-group-signal-transport.o","trnm_worker_group_signal_step_hia_v1","trnm_worker_group_kill_once_v1")}
+ for group,(step,transport,ssym,tsym) in steps.items():
+  information=native["fresh_io"][group];objects=information["objects"]
+  io.extend([(objects[step],ssym),(objects[transport],tsym)]);allsymbols.extend(information["public_symbols"])
+ need(len(io)==8 and len(set(allsymbols))==9,"IO object/symbol roster")
+ owner=native["native_owner"];owner_symbols={row["symbol"] for row in owner["images"].values()}
+ need(len(owner_symbols)==2,"owner image roster")
+ pidfd_symbols={"trnm_worker_pidfd_step_hia_v1","trnm_worker_pidfd_open_once_v1"}
+ iofeatures=["worker-pipe-drain-candidate","worker-waitid-candidate","worker-pidfd-candidate","worker-group-signal-candidate","worker-native-owner-candidate"]
+ for profile,decision,shell in (("default",False,False),("decisions-only",True,False),("shell-only",False,True),("dual",True,True)):
+  features=[];selected={"CARGO_TARGET_DIR":str(OUT/(profile+"-target"))};ionative=profile!="default"
+  if ionative:
+   features.extend(iofeatures);selected.update({n:"selfhost" for n in ("TRNM_WORKER_PIPE_DRAIN_PROFILE","TRNM_WORKER_WAITID_PROFILE","TRNM_WORKER_PIDFD_PROFILE","TRNM_WORKER_GROUP_SIGNAL_PROFILE","TRNM_WORKER_NATIVE_OWNER_PROFILE")})
+  if decision:features.append("worker-decisions-candidate");selected["TRNM_WORKER_DECISIONS_PROFILE"]="selfhost"
+  if shell:features.append("worker-shell-program-candidate");selected["TRNM_WORKER_SHELL_PROFILE"]="selfhost"
+  need(features==old["profiles"][profile]["features"],"original exact feature order")
+  binaries={};artifact_proofs={}
+  for kind,subcommand,suffix in (("unit","test","complete-unit-crate"),("ordinary","build","ordinary-worker-binary")):
+   args=[str(RUST/"cargo"),subcommand,"--offline","--locked","-p","trnm-worker-agent","--bin","trnm-worker-agent","--no-default-features"]
+   if kind=="unit":args+=["--no-run"]
+   args+=["--message-format=json"]
+   if features:args+=["--features",",".join(features)]
+   result,row=run(profile+"-"+suffix,args,selected)
+   prior=oldcommands[profile+"-"+suffix]
+   need(row["argv"]==prior["argv"],"same real Cargo arguments")
+   oldout=read(prior["stdout"]["path"])[0]
+   signature=artifact_signature(result.stdout,WORK);oldsignature=artifact_signature(oldout,OLDWORK)
+   need(signature==oldsignature,(profile,kind,"actual Cargo package/features/profile dependency graph differs"))
+   records=[json.loads(line) for line in result.stdout.splitlines() if line.startswith(b"{")]
+   got=[x for x in records if x.get("reason")=="compiler-artifact" and x.get("target",{}).get("name")=="trnm-worker-agent" and bool(x.get("profile",{}).get("test"))==(kind=="unit") and x.get("executable")]
+   need(len(got)==1,"actual executable roster")
+   path=OUT/profile/(kind+".elf");ref=put(path,read(got[0]["executable"],links=True)[0],0o700);binaries[kind]={"path":path,"reference":ref}
+   artifact_proofs[kind]={"original_compile_command":prior["record"],"current_compile_command":row["record"],"complete_artifact_signature":save(OUT/profile/(kind+"-cargo-artifact-signature.json"),signature),"actual_dependency_feature_and_profile_roster_equal":True,"actual_packages":len({x["package_id"] for x in signature})}
+   report["scope"]["unit_crate_builds" if kind=="unit" else "ordinary_binary_builds"]+=1
+  listing,lrow=run(profile+"-unit-list",[binaries["unit"]["path"],"--list","--format","terse"],selected,timeout=60)
+  names={line.removesuffix(": test") for line in listing.stdout.decode().splitlines() if line.endswith(": test")}
+  need(names==set(old["profiles"][profile]["unit_full_roster"]),"complete retained unit roster")
+  proofs={}
+  for kind,entry in binaries.items():
+   path=entry["path"];sy=elf(read(path)[0])[1];expected_raw=shell;expected_leaf=decision and (kind=="unit" or not shell)
+   need((newsymbol in sy)==expected_raw and (oldsymbol in sy)==expected_leaf,(profile,kind,"shell selection"))
+   active_io=[(obj,symbol) for obj,symbol in io if not (kind=="ordinary" and symbol in pidfd_symbols)]
+   expected_symbols=set(allsymbols)-(pidfd_symbols if kind=="ordinary" else set());present=sorted(set(allsymbols)&set(sy))
+   need(present==(sorted(expected_symbols) if ionative else []),(profile,kind,"exact IO selection"))
+   need(owner_symbols&set(sy)==(owner_symbols if ionative else set()),"owner image selection")
+   proofs[kind]={"raw_path_present":expected_raw,"retained_leaf_present":expected_leaf,"raw_path":native_text(path,newobject,newsymbol) if expected_raw else None,"retained_leaf":native_text(path,oldobject,oldsymbol) if expected_leaf else None,"io_symbols_present":present,"io_complete_objects":[native_text(path,Path(obj["path"]),symbol) for obj,symbol in active_io] if ionative else [],"native_owner_read_only_images":[native_image_data(path,row) for row in owner["images"].values()] if ionative else [],"unused_standalone_pidfd_absent":ionative and kind=="ordinary","default_nine_symbols_absent":not ionative,"live_owner_execution_evidence_is_original_component_report":True}
+  report["profiles"][profile]={"features":features,"selected_environment":selected,"unit":binaries["unit"]["reference"],"ordinary":binaries["ordinary"]["reference"],"unit_full_roster":sorted(names),"unit_roster_equal_to_qualified":True,"unit_list_command":lrow["record"],"actual_tests":[],"artifact_binding":artifact_proofs,"native_rx_proofs":proofs,"actual_qualified_test_count":len(old["profiles"][profile]["actual_tests"]),"original_behavioral_evidence_not_reexecuted":True}
+  save(OUT/(profile+"-completed.json"),report["profiles"][profile])
+ after={n:read(WORK/n)[1] for n in before}
+ need(all(all(after[n][k]==before[n][k] for k in ("bytes","sha256","mode")) for n in before),"complete projected source changed")
+ report["source_after"]=save(OUT/"source-after.json",after);report["source_count"]=len(after);report["complete_source_unchanged"]=True
+ report["status"]="PASS_FOUR_PROFILE_BINDING_COMPILE_AND_ELF_ONLY"
+except BaseException as e:report.update({"error":repr(e),"traceback":traceback.format_exc()});raise
+finally:print(json.dumps({"result":save(OUT/"result.json",report),"status":report["status"]}))

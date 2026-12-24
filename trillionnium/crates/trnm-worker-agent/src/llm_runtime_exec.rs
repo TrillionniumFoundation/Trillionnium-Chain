@@ -1,14 +1,15 @@
-use crate::{is_deterministic_rejection, parse_tx_hash, AdapterExecResult, RC_OK};
-use anyhow::{anyhow, Result};
-use std::{
-    path::Path,
-    process::Command as ProcCommand,
-    thread,
-    };
+//! The production transaction adapter uses the same bounded collector as LLM calls.
+//! Retry decisions remain in the existing selected/original Worker state machine.
+pub(crate) use crate::command_runtime::{parse_command_spec, run_command_with_timeout};
+use crate::{run_adapter_with_retry_inner, AdapterExecResult};
+use anyhow::Result;
+#[cfg(test)]
+use std::path::Path;
+use std::{thread, time::Duration};
 
-use crate::llm_retry::backoff_delay_ms;
-
-fn is_forbidden_shell_program(program: &str) -> bool {
+// Retained exact lexical reference for the original-source witness.
+#[cfg(test)]
+pub(crate) fn is_forbidden_shell_program(program: &str) -> bool {
     let leaf = Path::new(program)
         .file_name()
         .and_then(|v| v.to_str())
@@ -29,73 +30,34 @@ fn is_forbidden_shell_program(program: &str) -> bool {
     )
 }
 
-pub(crate) fn parse_command_spec(spec: &str) -> Result<(String, Vec<String>)> {
-    let tokens = shlex::split(spec).ok_or_else(|| anyhow!("invalid command spec quoting"))?;
-    if tokens.is_empty() {
-        anyhow::bail!("empty command spec");
-    }
-    let program = tokens[0].clone();
-    if is_forbidden_shell_program(&program) {
-        anyhow::bail!("shell interpreter is forbidden in adapter command spec");
-    }
-    let args = tokens[1..].to_vec();
-    Ok((program, args))
-}
-
+#[cfg(test)]
 pub(crate) fn run_adapter_with_retry(
     adapter_cmd: &str,
     action_args: &[String],
     max_retries: u32,
     backoff_ms: u64,
 ) -> Result<AdapterExecResult> {
-    let (program, base_args) = parse_command_spec(adapter_cmd)?;
-    let mut last_rc = 1;
-    let mut last_tx_hash: Option<String> = None;
-
-    for attempt in 0..=max_retries {
-        let out = ProcCommand::new(&program)
-            .args(&base_args)
-            .args(action_args)
-            .output()?;
-        let rc = out.status.code().unwrap_or(1);
-        let stdout = String::from_utf8_lossy(&out.stdout);
-        let stderr = String::from_utf8_lossy(&out.stderr);
-        let tx_hash = parse_tx_hash(&stdout).or_else(|| parse_tx_hash(&stderr));
-
-        if out.status.success() {
-            return Ok(AdapterExecResult {
-                ok: true,
-                rc: RC_OK,
-                tx_hash,
-                terminal: true,
-            });
-        }
-
-        last_rc = rc;
-        if tx_hash.is_some() {
-            last_tx_hash = tx_hash;
-        }
-
-        if is_deterministic_rejection(rc) {
-            return Ok(AdapterExecResult {
-                ok: false,
-                rc,
-                tx_hash: last_tx_hash,
-                terminal: true,
-            });
-        }
-
-        if attempt < max_retries {
-            thread::sleep(Duration::from_millis(backoff_delay_ms(backoff_ms, attempt)));
-        }
-    }
-
-    Ok(AdapterExecResult {
-        ok: false,
-        rc: last_rc,
-        tx_hash: last_tx_hash,
-        terminal: false,
-    })
+    run_adapter_with_retry_bounded(
+        adapter_cmd,
+        action_args,
+        max_retries,
+        backoff_ms,
+        Duration::from_millis(crate::resolve_tx_adapter_timeout_ms()),
+    )
 }
 
-pub(crate) use crate::command_runtime_exec::run_command_with_timeout;
+pub(crate) fn run_adapter_with_retry_bounded(
+    adapter_cmd: &str,
+    action_args: &[String],
+    max_retries: u32,
+    backoff_ms: u64,
+    timeout: Duration,
+) -> Result<AdapterExecResult> {
+    let (program, base_args) = parse_command_spec(adapter_cmd)?;
+    run_adapter_with_retry_inner(
+        max_retries,
+        backoff_ms,
+        || run_command_with_timeout(&program, &base_args, action_args, timeout),
+        thread::sleep,
+    )
+}

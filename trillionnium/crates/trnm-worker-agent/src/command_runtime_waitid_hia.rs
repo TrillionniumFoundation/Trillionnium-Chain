@@ -1,5 +1,9 @@
 //! Selected borrowed Linux waitid calls. Rust keeps every Child and OwnedFd.
 use rustix::{io, process::Pid};
+#[cfg(any(
+    test,
+    not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+))]
 use std::os::fd::{AsRawFd, BorrowedFd};
 
 unsafe extern "C" {
@@ -92,6 +96,10 @@ pub(super) fn observe_leader(pid: Pid) -> io::Result<bool> {
 }
 
 /// Reap only the already-classified adopted child identified by this pidfd.
+#[cfg(any(
+    test,
+    not(all(feature = "worker-native-owner-candidate", worker_native_owner_hia))
+))]
 pub(super) fn reap_adopted(descriptor: BorrowedFd<'_>) -> io::Result<()> {
     wait_once(1, descriptor.as_raw_fd() as u32).map(|_| ())
 }

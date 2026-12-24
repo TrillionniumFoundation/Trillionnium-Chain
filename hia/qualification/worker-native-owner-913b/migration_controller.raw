@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Run the unchanged migration inventory gate on the precise projected source and real parent history."""
+import hashlib,json,os,stat,subprocess,sys,time,traceback
+from pathlib import Path
+R=Path("/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1")
+OUT=R/"full-migration-gate-r1";WORK=R/"worktree-r2";FIXTURE=OUT/"source-fixture"
+PARENT="3abe0e31bfd8ec4e59f4533bcf03c056447bea00";TREE="b91a614c4c097ed955c9a9a982632d6183899fbf"
+def need(v,m):
+ if not v:raise ValueError(m)
+def read(p):
+ p=Path(p);a=p.lstat();need(p.is_absolute() and p.resolve()==p and stat.S_ISREG(a.st_mode) and a.st_nlink==1,"regular unaliased input "+str(p))
+ raw=p.read_bytes();z=p.lstat();need(all(getattr(a,k)==getattr(z,k) for k in ("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")),"source interval")
+ return raw,{"path":str(p),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"mode":stat.S_IMODE(z.st_mode)}
+def fixed(row):
+ raw,p=read(row["path"]);want=row.get("identity",row)
+ need(all(p[k]==want[k] for k in ("bytes","sha256")),"source identity "+row["path"])
+ if "mode" in want:need(p["mode"]==want["mode"],"source mode")
+ return raw,p
+def put(p,raw,mode=0o600):
+ need(p.is_relative_to(OUT),"new gate output scope");p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open("xb") as f:f.write(raw)
+ p.chmod(mode);need(read(p)[0]==raw,"write readback");return read(p)[1]
+def save(name,data):return put(OUT/name,(json.dumps(data,sort_keys=True,indent=2)+"\n").encode())
+def blob(raw):return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+os.umask(0o077);sys.dont_write_bytecode=True;OUT.mkdir(parents=True,exist_ok=False)
+report={"schema":"trnm.worker-native-owner.projected-full-migration-gate.v1","status":"FAIL","research_targets":[],"actual_parent":{"commit":PARENT,"tree":TREE},"products_reexecuted":False,"component_worktree_written":False,"whole_worker_qualified":False,"whole_chain_qualified":False}
+try:
+ native_raw,native_ref=read(R/"native-binding-r1/result.json")
+ need(native_ref["bytes"]==105605 and native_ref["sha256"]=="42da10bd9c527d6bd4b8b071586549ddb08e1264efc2a3c4fdc6dcbde8f485dc","fresh native report")
+ native=json.loads(native_raw);need(native["status"]=="PASS_FRESH_NATIVE_SOURCE_BINDING_CODE_EQUIVALENT","fresh source binding incomplete")
+ current=json.loads(fixed(native["source_after"])[0]);need(len(current)==native["source_count"],"complete current map")
+ report["source_native_binding"]=native_ref;report["component_sources"]=native["source_after"]
+ before={}
+ for name,row in sorted(current.items()):
+  need(Path(name).as_posix()==name and not Path(name).is_absolute() and ".." not in Path(name).parts and Path(row["path"])==WORK/name,"exact projected source path")
+  raw,p=fixed(row);before[name]=put(FIXTURE/name,raw,p["mode"])
+ history_ref={"path":"/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-gate-completion-r2/result.json","bytes":7622,"sha256":"ed80609e6bfde3993c6d81f219c75e79716e143d80bff225c311030d84a70f5b"}
+ history=json.loads(fixed(history_ref)[0]);need(history["status"]=="PASS" and len(history["unchanged_parent_history_inputs"])==3,"three original parent history files")
+ boundary=json.loads(read(R/"analysis-r1/result.json")[0]);need(boundary["actual_parent"]["commit"]==PARENT and boundary["actual_parent"]["tree"]==TREE,"actual parent")
+ entries={}
+ for row in fixed(boundary["actual_parent"]["complete_tree"])[0].split(b"\0"):
+  if not row:continue
+  header,name=row.split(b"\t",1);mode,kind,oid=header.decode().split();entries[name.decode()]={"mode":mode,"kind":kind,"blob":oid}
+ extra={}
+ for name,row in sorted(history["unchanged_parent_history_inputs"].items()):
+  need(name not in before,"additional input already observed")
+  raw,p=fixed(row["original"]["source"]);entry=entries[name]
+  need(entry=={"mode":row["original"]["git_mode"],"kind":"blob","blob":row["original"]["git_blob"]} and blob(raw)==entry["blob"],"true3abe history Git blob")
+  mode=0o755 if entry["mode"]=="100755" else 0o644
+  installed=put(FIXTURE/name,raw,mode);extra[name]={"actual_parent_git":entry,"original":row["original"]["source"],"installed":installed}
+  before[name]=installed
+ need(len(before)==len(current)+3,"complete gate inputs")
+ report["fixture_source_before"]=save("source-before.json",before);report["additional_unchanged_parent_inputs"]=extra
+ checker="hia/tools/check_migration.py"
+ parent_sources=json.loads(read(R/"preparation-r2/actual-parent-source-map.json")[0])
+ need(read(FIXTURE/checker)[0]==fixed(parent_sources[checker])[0],"unchanged original checker source")
+ env={"PATH":"/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1","GIT_OPTIONAL_LOCKS":"0","GIT_NO_LAZY_FETCH":"1"}
+ args=["/usr/bin/python3.12","-B",str(FIXTURE/checker)]
+ command={"name":"complete-original-migration-gate","argv":args,"cwd":str(FIXTURE),"environment":env,"exit_code":None,"timed_out":False,"launch_error":None}
+ started=time.monotonic()
+ try:
+  process=subprocess.run(args,cwd=FIXTURE,env=env,capture_output=True,timeout=300)
+  command.update({"exit_code":process.returncode,"stdout":put(OUT/"stdout.raw",process.stdout),"stderr":put(OUT/"stderr.raw",process.stderr),"elapsed_seconds":time.monotonic()-started})
+ finally:report["command"]=save("command.json",command)
+ need(process.returncode==0,("original migration gate",process.returncode,process.stderr[-8192:]))
+ gate=json.loads(process.stdout);need(gate["result"]=="PASS" and len(gate["open_gates"])==9 and gate["retired_packages"]==0 and gate["whole_chain_native"] is False and gate["old_stack_can_be_removed"] is False,"original global gate scope")
+ after={name:read(FIXTURE/name)[1] for name in before}
+ for name,row in before.items():
+  need(all(after[name][k]==row[k] for k in ("bytes","sha256","mode")),"fixture source changed "+name)
+ for name,row in current.items():
+  raw,p=fixed(row);need(raw==read(FIXTURE/name)[0],"actual current publication source changed "+name)
+ report.update({"status":"PASS_COMPLETE_ORIGINAL_MIGRATION_GATE","result":gate,"fixture_source_after":save("source-after.json",after),"component_source_count":len(current),"complete_fixture_input_count":len(before),"original_source_checker":read(WORK/checker)[1],"complete_source_interval_unchanged":True,"old_history_gate_evidence":history_ref,"original_gate_natural_exit_code":0})
+except BaseException as e:report["error"]={"type":type(e).__name__,"message":str(e),"traceback":traceback.format_exc()};raise
+finally:print(json.dumps({"result":save("result.json",report),"status":report["status"]},sort_keys=True))

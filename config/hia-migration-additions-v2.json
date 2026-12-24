@@ -3282,6 +3282,58 @@
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_group_signal_hia.rs",
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_group_signal_hia_tests.rs"
       ]
+    },
+    {
+      "id": "worker-agent/shell-program",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Optional ordinary Worker shell-program classification over the complete UTF-8 leaf selected by the unchanged Path::file_name/to_str/fallback chain. HIA owns exact ASCII-insensitive membership of sh, bash, zsh, dash, ksh, csh, tcsh, fish, cmd, powershell and pwsh; Rust retains shlex parsing, original first-error order, path observation and the default predicate. The typed Selfhost bridge accepts only full-u32 zero or one and preserves every output and scratch guard byte. The strict integrated-source inverse restores the finite candidate and complete prior main before the retained retry/clock readers operate. The decision archive contains the original thirty complete members plus shell_program.o; ordinary and unit roles require thirty and thirty-one symbols respectively. Original parser tests, complete current-profile qualification, actual ELF text checks and source-bound publication remain distinct evidence gates. No whole-node or whole-chain completion, default activation or package retirement is asserted.",
+      "sources": [
+        "hia/src/worker_agent/shell_program.hepta"
+      ],
+      "tests": [
+        "hia/src/worker_agent/shell_program.md",
+        "hia/platform/worker_shell_program_v1/source_inverse.json",
+        "hia/tests/worker_shell_program_original.py",
+        "hia/tests/worker_shell_program_selected.rs",
+        "hia/tests/rust_worker_shell_program_native.rs",
+        "hia/tests/rust_worker_shell_program_boundary.rs",
+        "hia/platform/worker_decisions/static_build.py",
+        "hia/platform/worker_decisions/qualify.py",
+        "hia/platform/worker_decisions/check_profiles.py",
+        "hia/platform/worker_profiles_current_v1/qualification_common.py",
+        "hia/platform/worker_profiles_current_v1/check_profiles.py",
+        "hia/platform/worker_profiles_current_v1/qualify_remote_v16.py",
+        "hia/tests/worker_retry_main_original.py",
+        "hia/tests/worker_retry_main_original_before_shell_v1.py",
+        "hia/tests/worker_shell_program_integrated_original.py",
+        "hia/platform/worker_shell_program_v1/integration_source_inverse.json",
+        "hia/platform/worker_shell_program_v1/source_preservation.py",
+        "hia/platform/worker_shell_program_v1/parent_contract.json",
+        "hia/platform/worker_shell_program_v1/parent_current.py",
+        "hia/platform/worker_profiles_current_v1/qualify_shell_program.py",
+        "hia/platform/worker_clock/static_build.py",
+        "hia/platform/worker_profiles_current_v1/install_current_parent_v2.py",
+        "hia/platform/worker_profiles_current_v1/parent_current_v2.py",
+        "hia/platform/worker_profiles_current_v1/parent_remote_v16.py",
+        "hia/platform/worker_profiles_current_v1/qualify_current_parent_v2.py"
+      ]
+    },
+    {
+      "id": "platform/worker-native-owner-composition-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Explicit Linux x86-64 debug-profile Worker collector composition of the existing source-bound shared subreaper Once and complete descendant reaper. The added HIA emitter preserves exact failing UTF-8 snapshot bytes before the existing release; existing shared/reaper machine control flow, process observations, ownership checks, typed errors, retry and cleanup order remain. Rust owns process-lifetime W^X image mappings and completed native result handles, and transports public error types. This additive source registration is not whole-Worker 9/27/36 qualification, a published parent, cross-target activation or retirement.",
+      "sources": [
+        "hia/platform/worker_native_owner_composition_v1/reap_lossless_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_native_owner_composition_v1/CONTRACT.md",
+        "hia/platform/worker_native_owner_composition_v1/generate_lossless_emitter.py",
+        "hia/platform/worker_native_owner_composition_v1/reap_lossless_linux_x64.S",
+        "hia/platform/worker_native_owner_composition_v1/static_build.py",
+        "hia/tests/rust_worker_native_owner_composition.rs"
+      ]
     }
   ],
   "production_activation": false,

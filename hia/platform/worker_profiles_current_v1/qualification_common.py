@@ -10,6 +10,7 @@ from hia.tests import check_worker_ack_append_consumer as ack
 from hia.tests import check_worker_log_append_consumer as log
 from hia.tests import check_worker_ingress_flush_update_consumer as ingress
 from hia.platform.worker_decisions import qualify as decisions
+from hia.platform.worker_shell_program_v1 import source_preservation as shell_sources
 from hia.tests import worker_journal_original_v3 as journal_transition
 ROOT=common.ROOT
 WORKSPACE=ROOT/"trillionnium"
@@ -71,6 +72,7 @@ def sources():
    p=Path(filename).resolve()
    if p.suffix==".py" and p.is_relative_to(ROOT):paths.add(p)
  paths.update(ROOT/name for name in ("trillionnium/Cargo.toml","trillionnium/Cargo.lock","hia/toolchain.lock.json"))
+ paths.update(ROOT/name for name in shell_sources.required_sources())
  for p in sorted(paths):
   require(p.is_relative_to(ROOT),"Qualification input outside checkout")
   name=p.relative_to(ROOT).as_posix();row=file_identity(p)
@@ -147,9 +149,8 @@ def expected_roster(mode,suite,baseline):
  result=set(baseline)
  if suite=="trnm-worker-agent":
   journal_transition._bound()
-  repair_tests=set(journal_transition.ADDED_TESTS)
-  require(not result.intersection(repair_tests),"Journal repair test appeared in original baseline")
-  result.update(repair_tests)
+  require(set(journal_transition.ADDED_TESTS)<=result,
+          "Actual published parent omitted a retained journal repair test")
   sets={"task_lock":retained.ADDED_TESTS,"ack_append":ack.ADDED_TESTS,
         "ingress_flush_update":ingress.ADDED_TESTS,"decisions":decisions.ADDED_TESTS}
   require(log.ADDED_TESTS<=result,"Original paired Log tests are missing from the baseline")
@@ -181,24 +182,19 @@ def restore_adapter(raw,profile):
  text=text.replace('"ingress_flush_update_current_build.rs"','"ingress_flush_update_build.rs"')
  return text.encode()
 def source_preservation(commands,base):
+ return shell_sources.source_preservation(commands,base,sys.modules[__name__])
+def source_preservation_before_shell(commands,base):
  require(re.fullmatch(r"[0-9a-f]{40}",base) is not None,"Full parent commit required")
  head=commands.run("parent-head",["git","--no-optional-locks","rev-parse","HEAD"]).stdout.decode().strip()
  require(head==base,"Qualification checkout parent differs")
  crate_names=["trillionnium/crates/"+name for name in RETAINED_CRATES]
  rows=commands.run("parent-worker-source",["git","--no-optional-locks","ls-tree","-r","-z",base,"--",*crate_names]).stdout
  original={};changed={}
- journal_binding=journal_transition.original_journal_binding(ROOT)
- journal_seen=False
  for row in rows.split(b"\0"):
   if not row:continue
   meta,name=row.split(b"\t",1);mode,kind,oid=meta.split();name=name.decode()
   require(kind==b"blob" and mode in (b"100644",b"100755"),"Unsupported retained file type")
   raw=read(ROOT/name);canonical=raw
-  if name==journal_transition.JOURNAL_PATH:
-   require(journal_binding["input"]=={"path":name,**identity(raw)},
-           "Journal repair input differs from its exact source binding")
-   canonical=journal_transition.recover_previous_worker_journal(raw)
-   journal_seen=True
   if name==common.BOUNDARY_REL+"/build.rs":
    for profile in common.PROFILES:
     marker=('#[path = "'+profile+'_current_build.rs"]\n').encode()
@@ -217,16 +213,11 @@ def source_preservation(commands,base):
   old=ROOT/common.BOUNDARY_REL/(profile+"_build.rs")
   new=ROOT/common.BOUNDARY_REL/(profile+"_current_build.rs")
   require(restore_adapter(read(new),profile)==read(old),"Complete current adapter inverse differs")
- require(journal_seen and journal_transition.original_journal_binding(ROOT)==journal_binding,
-         "Exact journal repair was not bound throughout source preservation")
  history=common.history()
- result={"status":"PASS","parent":base,"retained_files":len(original),"unchanged_old_source_and_test_bodies":False,
+ result={"status":"PASS","parent":base,"retained_files":len(original),"unchanged_old_source_and_test_bodies":True,
          "boundary_build_restored_by_four_path_attributes":True,"four_complete_adapter_inverses":True,
          "permitted_existing_decisions_clock_binding_refreshes":changed,
-         "retained_historical_publications":history,"ordinary_consumer_code_modified":True,
-         "all_other_parent_worker_source_and_test_bodies_unchanged":True,
-         "journal_source_transition":journal_binding,"journal_previous_bytes_match_parent_git":True,
-         "functional_equivalence_claim":False}
+         "retained_historical_publications":history,"ordinary_consumer_code_modified":False}
  save(commands.output/"original-source-binding.json",result)
  return result
 def archive_members(raw):

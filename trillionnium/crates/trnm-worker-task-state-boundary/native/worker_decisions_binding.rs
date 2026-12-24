@@ -1,11 +1,11 @@
 // Generated from the pinned Selfhost build; reproduce before changing.
-pub const MANIFEST_SHA256: &str = "cdfc9ad525be1ffe26844a054e336ea1539934f9deeabf75ef4559d51a150a71";
-pub const MANIFEST_BYTES: usize = 50134;
+pub const MANIFEST_SHA256: &str = "1202bba2b16781d118c439a543c6bad7d24e7c64d882e6e472c4071124e47901";
+pub const MANIFEST_BYTES: usize = 54409;
 pub const COMPILER_SHA256: &str = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
 pub const TOOLCHAIN_COMMIT: &str = "f33d8da316de8fdf27b504371f1a5310997ff548";
-pub const ARCHIVE_BYTES: usize = 1078370;
-pub const ARCHIVE_HEX_BYTES: usize = 2179207;
-pub const ARCHIVE_SHA256: &str = "39cc8bec377c3c9bf5a6f9750313821c52ccbb05ee8a064b62f2ad105d8b6fba";
+pub const ARCHIVE_BYTES: usize = 1085498;
+pub const ARCHIVE_HEX_BYTES: usize = 2193611;
+pub const ARCHIVE_SHA256: &str = "81ba5e86327d3d74891d06ce7bcb7db13af4c6ddac58b503a298d91cdad55a13";
 pub const SOURCES: &[(&str, usize, &str)] = &[
     ("hia/components.json", 1100655, "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"),
     ("hia/platform/worker_decisions/audit_display_cli.py", 26144, "337a7e56a677d09c4521af36eec0e9d84cf0f30b081814790e4fee14a35caa94"),
@@ -17,8 +17,13 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("hia/platform/worker_decisions/audit_query_cli.py", 32272, "1772ba50c3230be690e25dc3bad4d2b71ac08b712556433fb5980bd54fd7efc3"),
     ("hia/platform/worker_decisions/audit_query_offsets_cli.py", 17101, "51b92814f263fa03d5fed49faea0a99ef4c5000bb4b7c74369e755f1cf14c089"),
     ("hia/platform/worker_decisions/audit_selection_cli.py", 24532, "aeab1b75590b57a4476cd264a9adeeed4dcc0d8abbd75ce860a80aeb2cba46a3"),
-    ("hia/platform/worker_decisions/static_build.py", 26752, "639f680c62f96eff241e5719cf1e0481b39292a9834454f4b3b1541f731c27ba"),
+    ("hia/platform/worker_decisions/static_build.py", 28222, "befe08853e5b09b819d5d4b40611e1c46e6f72431ee3e79203cef32e65ecfdc9"),
     ("hia/platform/worker_journal_write/contract.py", 10053, "bfbd49c1213bb2042da3f0c4aa8f78f4f64265e7ae1063fb868d4e85bbe83d0e"),
+    ("hia/platform/worker_runtime_activation/CONTRACT.md", 2220, "8f722c011b97eaee75f6724d09c8ca5eb5d3c6165a68d2894b812a3d49884d39"),
+    ("hia/platform/worker_shell_program/runtime_activation_parent_inverse.json", 344292, "d37002bea15a31c47cf3ac34c192f382fb14256752021e6ff0f586c705bec1c3"),
+    ("hia/platform/worker_shell_program/source_inverse.json", 351355, "8cb867323361b3922f10247df972b990b630ca12d271af4dd874a6ddf779222d"),
+    ("hia/platform/worker_shell_program_v1/integration_source_inverse.json", 1803, "34faecd6b03583782fa0dcf5a4af0886996a371de445b5a8e47908bdd2ba7064"),
+    ("hia/platform/worker_shell_program_v1/source_inverse.json", 13885, "cf575bd55bae59a586268a21e6607760797d7d0b326aa108a7c66c1387ed1287"),
     ("hia/src/codec/json_primitives.hepta", 8258, "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"),
     ("hia/src/control_plane/core.hepta", 109130, "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"),
     ("hia/src/crypto/sha256_stream.hepta", 115632, "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"),
@@ -74,6 +79,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("hia/src/worker_agent/llm_attempt_transition.hepta", 4684, "626bef95bcbd0189a59f20cd1c71b211b7735b1ec472afa0be6bfed9ba96aa6a"),
     ("hia/src/worker_agent/llm_attempt_transition.md", 3376, "d431874094f22485060f190f83480f01a615899cf281a4d424b5d636ad26b95e"),
     ("hia/src/worker_agent/model_output_verify.hepta", 5533, "ca4c332a8f892ce370daf719a9b9f6a24e43e9d780ef1ac7fffe9e658a1f414c"),
+    ("hia/src/worker_agent/shell_program.hepta", 9852, "f5922868394b3d7cdefa142c79b994583a360992d46e98c558f356f5cbbdc3a6"),
+    ("hia/src/worker_agent/shell_program.md", 5797, "c41c3535806d135bad6aa1c34408d6e8dbb7f1a75a806c8a3291c9ac72c22d61"),
     ("hia/src/worker_agent/workflow_templates.hepta", 22133, "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d"),
     ("hia/tests/rust_worker_audit_display_boundary.rs", 8888, "4310fa6a74305dad2a5fb4e0915d019a00937991ca7495c7497f634929b5dea7"),
     ("hia/tests/rust_worker_audit_index_boundary.rs", 21501, "61173dbfd1a9866596374717f851f63e749dc2c62327d9aae709a0746f2f1a44"),
@@ -84,6 +91,9 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("hia/tests/rust_worker_audit_provenance_boundary.rs", 42724, "bdab0a495bc2fcbb7073e56fc4cbc57fe67e4ba1b7d863053361e34d3c81ab10"),
     ("hia/tests/rust_worker_audit_query_boundary.rs", 26594, "faab15f241fa9215d126bcc20ced48487a1d8e39cc69953e5ac659434dc5dd45"),
     ("hia/tests/rust_worker_audit_query_offsets_boundary.rs", 9048, "fff7251cad13f5c9d7c0fd03465d50852ba08f01646743ef840afd3224752160"),
+    ("hia/tests/rust_worker_runtime_activation.rs", 17000, "d431fe242f51a3c0acd18d4a7b55bb1c30124cf7bd91c5701d905245a92d8925"),
+    ("hia/tests/rust_worker_shell_program_boundary.rs", 2337, "592eba03baac899bd0e7c5c912f14cede02cbbfa6e035e0e7d9d214101a8148a"),
+    ("hia/tests/rust_worker_shell_program_native.rs", 5826, "19c1b684a6e09f1bd9f6c7dc2c92537d3556cdf44f59bb59f94f07a637099e6d"),
     ("hia/tests/test_worker_audit_active_composition.py", 3974, "a3bc5929cb55230b4f98337809f9b4abaced55d67fb533d4e114f27ddb183af0"),
     ("hia/tests/test_worker_audit_active_scope.py", 5519, "1d016decedbcd8981b4a107fee495a359b958bab6f04da686500e6f0e46df3e3"),
     ("hia/tests/test_worker_audit_active_table_tokens.py", 7431, "40ac7f72a9968db33170347f7073a44d6c93eea6383c509e4b005b42e3862044"),
@@ -130,7 +140,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("hia/tests/worker_audit_index_wig2_large.py", 26675, "5a64c0fa26da4df1ba56c7b9f4cf18285db25142dde95e8f496b15abffefe821"),
     ("hia/tests/worker_audit_jsonl_line_large.py", 26320, "0c87f06371ee06bdd5ad56126b19da98939d1a41183234287af22a1a75154cc9"),
     ("hia/tests/worker_audit_ninth_parent_original.py", 46413, "1ddb5e8dc2cae3c8ec49bd413b79dfb111709bf6259115a1c694c7c0f0acd066"),
-    ("hia/tests/worker_audit_original.py", 92921, "ecf8f70cbbeaae04ed3b54fe74c180c650fb29231e672ebfd9ac0501e5794855"),
+    ("hia/tests/worker_audit_original.py", 94700, "94ecea842f3f20fb994e08d4195500095d47e20b3a6841a1a4d003c37df5be2d"),
     ("hia/tests/worker_audit_seventh_parent_original.py", 27571, "5c0b1b21ec2e5b65f7bb8d539709d72bcf20881857ffcd0dfd50f36bf19e2112"),
     ("hia/tests/worker_audit_sixth_parent_original.py", 19822, "6f366ea29847a050f525bd7622a8ff3113bec3389da358301b6b4f4619606176"),
     ("hia/tests/worker_audit_tenth_parent_original.py", 54735, "311b3658cd6aa0f74f8c0d2401240d4644f324bbf639c5a1d8c7d11d42bbc55e"),
@@ -146,19 +156,29 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("hia/tests/worker_audit_verified_twelfth_parent.py", 21604, "ddab7476e33a9a138ad0fba446e3453ef994a62882253e13bf52711272d57dd0"),
     ("hia/tests/worker_journal_original_v2.py", 5548, "ad1c489432e54c57377ec08892dc1952bda929bc211122512e3d01c3af84d24f"),
     ("hia/tests/worker_journal_original_v3.py", 18231, "08c06b056e3ac6072818b597641ba23356535a1b250c1c9abdad0a4cd2c95719"),
+    ("hia/tests/worker_retry_main_original.py", 15022, "bff55375f62a43982f37082f670dc1872a1809fcd32f3677c78137a1690eaf37"),
+    ("hia/tests/worker_retry_main_original_before_shell_v1.py", 13790, "ae78cbe709f200f4952b31b56310165ce34764f59f3e1b3419087bcbcb618e10"),
+    ("hia/tests/worker_shell_path_merge_original.py", 5434, "5b61470fe2481e9dfc3df74a72acb100c21150665cd064cb6501f44190049c10"),
+    ("hia/tests/worker_shell_program_integrated_original.py", 2409, "fb21b4462a63f39f6c4b6fb3fb8585825ec263422298472d0d20b4978c036849"),
+    ("hia/tests/worker_shell_program_original.py", 2272, "40165ffa7ba1237ee35a041031e52704f973683a9f4f2f787cffa1be09d93afd"),
+    ("hia/tests/worker_shell_program_selected.rs", 1289, "d17ddbd5f05adf7793a06da18560b9c7f6c5a38335e91dfdab658bd13e280e83"),
     ("hia/toolchain.lock.json", 221, "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"),
     ("hia/tools/toolchain.py", 14370, "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"),
-    ("trillionnium/crates/trnm-worker-agent/Cargo.toml", 1048, "985a30d130c0ba72c28f8d26d3e7d26bc3c6e1dc754d42d5c86d15dea1969077"),
-    ("trillionnium/crates/trnm-worker-agent/build.rs", 9836, "ca9b62f1478219a4a9c3ec0dc88a604de05f8bd8dc7f415acd19893925ff2b17"),
+    ("trillionnium/crates/trnm-worker-agent/Cargo.toml", 1387, "f4f01f728c281a6bcbfdb9cdedf0d4974f0e28dc8433721125af4d6bfa38de36"),
+    ("trillionnium/crates/trnm-worker-agent/build.rs", 13356, "94fc4e2f7fbd7ca060477f1dc1004a6aaa4e101d6b2f9d6ec81502d86a478aa9"),
     ("trillionnium/crates/trnm-worker-agent/src/assigned.rs", 13232, "4b7732cfa315a208a88038a4a23799a4ef1a5053b36b404484c5c0ccca0a9bd2"),
     ("trillionnium/crates/trnm-worker-agent/src/audit.rs", 158708, "271d82088fa1fd2f48fe6adb6258699311ea1d8f8d4b7a47007d252bdd5d5051"),
+    ("trillionnium/crates/trnm-worker-agent/src/command_runtime.rs", 411, "77db6ae130d82e875bf1735878d22a74986fd7f1ea4ef2868a9d48d0ad464a20"),
+    ("trillionnium/crates/trnm-worker-agent/src/command_runtime_parse.rs", 1404, "71fa91bb7847bcd74710dfcfb9b207a13473cb8e6cd65a02d9ea7307ed68fc6b"),
     ("trillionnium/crates/trnm-worker-agent/src/flush_submission.rs", 35731, "00f6176dcd8578cbcb4fffe732b421a78796173e6ec02c852b5c8744eadae416"),
-    ("trillionnium/crates/trnm-worker-agent/src/main.rs", 78851, "047fa77a03660bd33310ccff706a49ded4ad7c66d30d98cd620cecd0e538f27c"),
+    ("trillionnium/crates/trnm-worker-agent/src/llm_runtime_exec.rs", 1787, "d86092c04c4131aa43b039983edcfc0e1a6b6912044b8035416f2f7e5db37752"),
+    ("trillionnium/crates/trnm-worker-agent/src/main.rs", 78656, "e4df5d31bf4278136c15343ca42dbd1c3368e5a26bb624cff9c3266441c76a14"),
     ("trillionnium/crates/trnm-worker-agent/src/proof_adapter.rs", 64567, "43bdd773503c60fbcdc51a9cd595deea7894f214faa98457168b95424c7e65c2"),
+    ("trillionnium/crates/trnm-worker-agent/src/tests.rs", 215688, "aef3b81062ae91a50353b145fe9db0f7954e0f69b0332999ab67a4719940ecb8"),
     ("trillionnium/crates/trnm-worker-agent/src/worker_journal.rs", 42158, "d21b7835b49726447edbe40295663e40a314fb52ad967ad3f90b1fdf52814c15"),
     ("trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs", 10067, "5390e49c3c1979e8c997e841e452bc6005d7d7dcc9394f372208df0ea4fb6185"),
-    ("trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml", 312, "02577c2e29d6a9ccd14fe2cf912b0b6469dd44a61b36eee6a45ae495bffcee3f"),
-    ("trillionnium/crates/trnm-worker-task-state-boundary/build.rs", 8624, "c87969077119a184e1e8c276f554fb67247b5db32a73f932748749c0baf9718e"),
+    ("trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml", 341, "6d9c153da75e6338919cdb692799518c9b59e399d28f7d2b3e6d91e999b946a2"),
+    ("trillionnium/crates/trnm-worker-task-state-boundary/build.rs", 8687, "b7afd089178bd8738e26fb37b6e914297883015e950febc0550cd590a181d3c1"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/clock_build.rs", 8150, "7d6816c011ebc7e706cb5ef77ebf61ada587af1323759e9a10e5a8e858ab6488"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/decisions_build.rs", 5369, "d1151b6134c17e688de2cf0d64295b66be2bb7e5953bd5a1f5608b8af0fc6946"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/ack_flush_verdict.rs", 2473, "64b5754e0f408194a199f57364afc2cfaf0f4542530a2bb106cb75c0119ebae5"),
@@ -178,8 +198,9 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/clock.rs", 6072, "fdd55927fd7dceed97bfbff7b4d9e8327b92d6f7c524150845519d4757e22937"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/decisions.rs", 4958, "632a28e6dc3ada9c802f6c10b94e0f0279ec7d40f09c5409f4d72af3576538fa"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/error_truncate.rs", 3104, "52f9cf671210f81f27a5beab9b94b5ba04d8b3ebdefe9b6977665376ab43b568"),
-    ("trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs", 5567, "c1414e769a4c6d2be7d573d78fa4dba4c0915cad08c77ad71329a158364b63c1"),
+    ("trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs", 5682, "88c7dc9db92f88ac9df5b0ef9726cc1e9f54c60b58ac464787e164c7cd787aa0"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/numeric_config.rs", 2469, "77c3378298d226b494ff1ec5b15673ce533760fe5f31ed2774f0a2d53e553789"),
+    ("trillionnium/crates/trnm-worker-task-state-boundary/src/shell_program.rs", 1895, "f519494f6ddd19fe55f2ae8b3546c8f8b683107b2eb803779f04ba508dbc2348"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/terminal_control.rs", 2318, "f67d3dc49c02edcf0ba3c620c7b2e356781882a2943a03049a7d080d524e28cb"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/workflow_templates.rs", 4722, "5a0225af24b325173592ff7f2ea23c007f16a7a118dd5c3fffdbf99d8f57ea1c"),
 ];

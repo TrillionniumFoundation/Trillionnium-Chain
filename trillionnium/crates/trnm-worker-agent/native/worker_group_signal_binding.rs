@@ -1,9 +1,9 @@
 // Generated from the source-bound owned Worker group signal build.
 pub const ARCHIVE_BYTES: u64 = 9614;
 pub const ARCHIVE_SHA256: &str = "212824d7ccb44fff824d5a6c62d29e1a7bbf9fe1437baa658729157cc44e2337";
-pub const MANIFEST_BYTES: u64 = 19182;
+pub const MANIFEST_BYTES: u64 = 19304;
 pub const MANIFEST_SHA256: &str =
-    "075ce44969bdf9a1f2023be2839d41427a5fd6fea081cdba11db240f26e88a87";
+    "fc984b5943f00ae76e2df6bc8bf09865307bed618a2fc82012d136ae18e9ffb6";
 pub const HEX_BYTES: u64 = 19229;
 pub const HEX_SHA256: &str = "9b1ab5d01ac2fb2f88581243174b91801836e0209f8ece7e50a107f39434948e";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
@@ -69,15 +69,15 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/Cargo.toml",
-        1209,
+        1387,
         420,
-        "cc3f51f52ae9a494d0d114a72c4ae39998320aea6394b7d7fc046263e74e11e6",
+        "f4f01f728c281a6bcbfdb9cdedf0d4974f0e28dc8433721125af4d6bfa38de36",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build.rs",
-        11703,
+        13356,
         420,
-        "c1d1a72949d42e1662cbde27cdb3ccd9fe1c18c02465e4f04d4fb779fed03044",
+        "94fc4e2f7fbd7ca060477f1dc1004a6aaa4e101d6b2f9d6ec81502d86a478aa9",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build_worker_group_signal.rs",
@@ -87,9 +87,9 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
-        33861,
+        37423,
         420,
-        "51ab76c6762b5de90cab1bf60adc24879228e0a92a5443ce17f1e9cdb70777ff",
+        "1d2262f535607068d934328b61d86bec914ce7fb40ac633d86268c3da478d8da",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_group_signal_hia.rs",
@@ -99,8 +99,8 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_group_signal_hia_tests.rs",
-        9596,
+        10472,
         420,
-        "d99d3ea5098384e2b1cd514c299e2fbcf1ccfcc1a084f67df7e8c3ac230e2111",
+        "be08b0e9c6730d4fdb0f82eebbd63a8e57d8e036cdfc3782fa30b03bd49d0be4",
     ),
 ];

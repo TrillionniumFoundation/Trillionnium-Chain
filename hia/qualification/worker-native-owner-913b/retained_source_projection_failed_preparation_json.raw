@@ -1,0 +1,20 @@
+{
+  "actual_parent": {
+    "commit": "3abe0e31bfd8ec4e59f4533bcf03c056447bea00",
+    "tree": "b91a614c4c097ed955c9a9a982632d6183899fbf"
+  },
+  "error": {
+    "message": "Missing migration source/test: hia/platform/worker_shell_program_v1/source_preservation.py",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/prepare-source-projection-r1.py\", line 113, in <module>\n    inv=module.migration_inventory(WORK);inventory_result=module.source_inventory(inv,WORK)\n                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/worktree-r1/hia/tools/check_migration.py\", line 213, in source_inventory\n    raise ValueError(\"Missing migration source/test: \" + name)\nValueError: Missing migration source/test: hia/platform/worker_shell_program_v1/source_preservation.py\n",
+    "type": "ValueError"
+  },
+  "native_metadata_bootstrap_required": true,
+  "original176_reexecuted": false,
+  "publication_ready": false,
+  "qualified_source_worktree_modified": false,
+  "research_targets": [],
+  "schema": "trnm.worker-native-owner.minimal-publication-source.v1",
+  "status": "FAIL",
+  "whole_worker_qualified": false,
+  "worktree": "/home/qian-qi/chain-hia-913b-worker-native-owner-publication-source-r1/worktree-r1"
+}
