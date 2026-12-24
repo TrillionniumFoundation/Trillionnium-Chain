@@ -34,13 +34,13 @@
       "cwd": "/workspace/scratch/b333277443cf/Trillionnium-Chain",
       "environment": {
         "CARGO_BUILD_JOBS": "2",
-        "CARGO_HOME": "/home/agent/.cargo",
+        "CARGO_HOME": "/redacted/local-path-1",
         "CARGO_INCREMENTAL": "0",
         "CARGO_TARGET_DIR": "/workspace/scratch/b333277443cf/build-target",
-        "LD_LIBRARY_PATH": "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "LD_LIBRARY_PATH": "/redacted/local-path-2",
         "OPENSSL_DIR": null,
-        "PATH_prepend": "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin",
-        "RUSTC": "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "PATH_prepend": "/redacted/local-path-3",
+        "RUSTC": "/redacted/local-path-4",
         "RUST_TEST_THREADS": "1",
         "TRNM_PQ_OPENSSL": null
       },
@@ -88,13 +88,13 @@
       "cwd": "/workspace/scratch/b333277443cf/Trillionnium-Chain",
       "environment": {
         "CARGO_BUILD_JOBS": "1",
-        "CARGO_HOME": "/home/agent/.cargo",
+        "CARGO_HOME": "/redacted/local-path-1",
         "CARGO_INCREMENTAL": "0",
         "CARGO_TARGET_DIR": "/workspace/scratch/b333277443cf/build-target",
-        "LD_LIBRARY_PATH": "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "LD_LIBRARY_PATH": "/redacted/local-path-2",
         "OPENSSL_DIR": null,
-        "PATH_prepend": "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin",
-        "RUSTC": "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "PATH_prepend": "/redacted/local-path-3",
+        "RUSTC": "/redacted/local-path-4",
         "RUST_TEST_THREADS": "1",
         "TRNM_PQ_OPENSSL": null
       },
@@ -254,7 +254,7 @@
         "sha256": "3a5ab1e27a0b00e9a67e9beea016c3d714df9fc0f76e00a5f3ab82314bc924c0"
       }
     ],
-    "origin_checkout": "/home/qian-qi/chain-audit-rendezvous-diagnostic-20261115",
+    "origin_checkout": "/redacted/local-path-5",
     "origin_host": "rog",
     "origin_read_only": true,
     "semantics": "Reused the existing opt-in cfg(test,unix) v2 observer. Production macro expansion evaluates the original expression unchanged. Fixed 512-event buffers per thread, four thread records, explicit overflow, delayed emission after service joins. Original client200ms/server250ms deadlines, SQLite durability/revisions, signature checks, request counts and all assertions retained. No runtime fix implemented.",

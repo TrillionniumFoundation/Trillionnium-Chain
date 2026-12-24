@@ -2,7 +2,7 @@
   "schema": "trnm-native-receipts-pinned-filesystem-transfer-v1",
   "created_utc": "2026-11-14T04:39:43.340675+00:00",
   "source_host": "rog",
-  "source_directory": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2",
+  "source_directory": "/redacted/local-path-1",
   "source_native_job_id": "1a1d841ef46-392-d20",
   "native_job_terminal_status": "succeeded/exit0 as supplied by root; copied raw summary independently confirms every listed step exit0",
   "source_head": "e82419698aa3fd527c6f828da11cc8749dcb007b",
@@ -24,14 +24,14 @@
       "size": 6406,
       "sha256": "44a27c321a67d0737b6a273fe67ac463a39056da3b18cf61b0e617671fee4cf1",
       "source_version": "66306:34754899:6406:1794629840753118950:1794629840753118950",
-      "source_path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/summary.json",
+      "source_path": "/redacted/local-path-2",
       "chunks": [
         {
           "chunk_sha256": "44a27c321a67d0737b6a273fe67ac463a39056da3b18cf61b0e617671fee4cf1",
           "eof": true,
           "next_offset": 6406,
           "offset": 0,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/summary.json",
+          "path": "/redacted/local-path-2",
           "size": 6406,
           "version": "66306:34754899:6406:1794629840753118950:1794629840753118950"
         }
@@ -50,14 +50,14 @@
       "size": 5409,
       "sha256": "046fa31a8318aaea7c599eeab829c19f11cb86ba677b6d656426c867d507782f",
       "source_version": "66306:34754872:5409:1794629840162715058:1794629840162715058",
-      "source_path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/steps.json",
+      "source_path": "/redacted/local-path-3",
       "chunks": [
         {
           "chunk_sha256": "046fa31a8318aaea7c599eeab829c19f11cb86ba677b6d656426c867d507782f",
           "eof": true,
           "next_offset": 5409,
           "offset": 0,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/steps.json",
+          "path": "/redacted/local-path-3",
           "size": 5409,
           "version": "66306:34754872:5409:1794629840162715058:1794629840162715058"
         }
@@ -76,14 +76,14 @@
       "size": 315029,
       "sha256": "a6159214a8cda62c1dcc757bfdaa7ca3fb6c8908d172c6ed73f0cee0777ce276",
       "source_version": "66306:34754882:315029:1794629564548243254:1794629564548243254",
-      "source_path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/actual-source-manifest.json",
+      "source_path": "/redacted/local-path-4",
       "chunks": [
         {
           "chunk_sha256": "8a81f244f2cd24404477a82f94bb93251e91f0e846f6f01b09c1333235bd1e0d",
           "eof": false,
           "next_offset": 65536,
           "offset": 0,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/actual-source-manifest.json",
+          "path": "/redacted/local-path-4",
           "size": 315029,
           "version": "66306:34754882:315029:1794629564548243254:1794629564548243254"
         },
@@ -92,7 +92,7 @@
           "eof": false,
           "next_offset": 131072,
           "offset": 65536,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/actual-source-manifest.json",
+          "path": "/redacted/local-path-4",
           "size": 315029,
           "version": "66306:34754882:315029:1794629564548243254:1794629564548243254"
         },
@@ -101,7 +101,7 @@
           "eof": false,
           "next_offset": 196608,
           "offset": 131072,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/actual-source-manifest.json",
+          "path": "/redacted/local-path-4",
           "size": 315029,
           "version": "66306:34754882:315029:1794629564548243254:1794629564548243254"
         },
@@ -110,7 +110,7 @@
           "eof": false,
           "next_offset": 262144,
           "offset": 196608,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/actual-source-manifest.json",
+          "path": "/redacted/local-path-4",
           "size": 315029,
           "version": "66306:34754882:315029:1794629564548243254:1794629564548243254"
         },
@@ -119,7 +119,7 @@
           "eof": true,
           "next_offset": 315029,
           "offset": 262144,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/actual-source-manifest.json",
+          "path": "/redacted/local-path-4",
           "size": 315029,
           "version": "66306:34754882:315029:1794629564548243254:1794629564548243254"
         }
@@ -138,14 +138,14 @@
       "size": 175,
       "sha256": "29aaae57601cc357c22f2d3185d722d324b12d45289c05be50872b794b1a9640",
       "source_version": "66306:34754868:175:1794629563641869453:1794629563641869453",
-      "source_path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/pre-update-preflight.log",
+      "source_path": "/redacted/local-path-5",
       "chunks": [
         {
           "chunk_sha256": "29aaae57601cc357c22f2d3185d722d324b12d45289c05be50872b794b1a9640",
           "eof": true,
           "next_offset": 175,
           "offset": 0,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/pre-update-preflight.log",
+          "path": "/redacted/local-path-5",
           "size": 175,
           "version": "66306:34754868:175:1794629563641869453:1794629563641869453"
         }
@@ -164,14 +164,14 @@
       "size": 449,
       "sha256": "780df24417371000cde760b2bc16dfccc04d4423fde199e83b48d0aee0721cc4",
       "source_version": "66306:34754875:449:1794629563650856551:1794629563650856551",
-      "source_path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/bundle-verify.log",
+      "source_path": "/redacted/local-path-6",
       "chunks": [
         {
           "chunk_sha256": "780df24417371000cde760b2bc16dfccc04d4423fde199e83b48d0aee0721cc4",
           "eof": true,
           "next_offset": 449,
           "offset": 0,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/bundle-verify.log",
+          "path": "/redacted/local-path-6",
           "size": 449,
           "version": "66306:34754875:449:1794629563650856551:1794629563650856551"
         }
@@ -190,14 +190,14 @@
       "size": 132,
       "sha256": "ad64f9b5d914aa8de637f9e086ec20c30f579636d8263b75148c9843861a42d5",
       "source_version": "66306:34754877:132:1794629564078051272:1794629564078051272",
-      "source_path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/bundle-fetch.log",
+      "source_path": "/redacted/local-path-7",
       "chunks": [
         {
           "chunk_sha256": "ad64f9b5d914aa8de637f9e086ec20c30f579636d8263b75148c9843861a42d5",
           "eof": true,
           "next_offset": 132,
           "offset": 0,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/bundle-fetch.log",
+          "path": "/redacted/local-path-7",
           "size": 132,
           "version": "66306:34754877:132:1794629564078051272:1794629564078051272"
         }
@@ -216,14 +216,14 @@
       "size": 3317,
       "sha256": "f06f854b86c28418eab972aa62b8bfab5b173711a88a2580bac62c168aec3c67",
       "source_version": "66306:34754880:3317:1794629564154833084:1794629564154833084",
-      "source_path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/fast-forward.log",
+      "source_path": "/redacted/local-path-8",
       "chunks": [
         {
           "chunk_sha256": "f06f854b86c28418eab972aa62b8bfab5b173711a88a2580bac62c168aec3c67",
           "eof": true,
           "next_offset": 3317,
           "offset": 0,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/fast-forward.log",
+          "path": "/redacted/local-path-8",
           "size": 3317,
           "version": "66306:34754880:3317:1794629564154833084:1794629564154833084"
         }
@@ -242,14 +242,14 @@
       "size": 175,
       "sha256": "29aaae57601cc357c22f2d3185d722d324b12d45289c05be50872b794b1a9640",
       "source_version": "66306:34754886:175:1794629564583226329:1794629564583226329",
-      "source_path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/preflight.log",
+      "source_path": "/redacted/local-path-9",
       "chunks": [
         {
           "chunk_sha256": "29aaae57601cc357c22f2d3185d722d324b12d45289c05be50872b794b1a9640",
           "eof": true,
           "next_offset": 175,
           "offset": 0,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/preflight.log",
+          "path": "/redacted/local-path-9",
           "size": 175,
           "version": "66306:34754886:175:1794629564583226329:1794629564583226329"
         }
@@ -268,14 +268,14 @@
       "size": 828,
       "sha256": "bfd6a2264641603f19597a38425c1777455446c76e38d8a6fa22497716101eed",
       "source_version": "66306:34754887:828:1794629594583465990:1794629594583465990",
-      "source_path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/statement-boundaries.log",
+      "source_path": "/redacted/local-path-10",
       "chunks": [
         {
           "chunk_sha256": "bfd6a2264641603f19597a38425c1777455446c76e38d8a6fa22497716101eed",
           "eof": true,
           "next_offset": 828,
           "offset": 0,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/statement-boundaries.log",
+          "path": "/redacted/local-path-10",
           "size": 828,
           "version": "66306:34754887:828:1794629594583465990:1794629594583465990"
         }
@@ -294,14 +294,14 @@
       "size": 2145,
       "sha256": "806fd2d8d2277097e2542819c4bfc87dc4a219939828e527890cb652c467cab6",
       "source_version": "66306:34754891:2145:1794629623200181740:1794629623200181740",
-      "source_path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/m06-parallel-preparation.log",
+      "source_path": "/redacted/local-path-11",
       "chunks": [
         {
           "chunk_sha256": "806fd2d8d2277097e2542819c4bfc87dc4a219939828e527890cb652c467cab6",
           "eof": true,
           "next_offset": 2145,
           "offset": 0,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/m06-parallel-preparation.log",
+          "path": "/redacted/local-path-11",
           "size": 2145,
           "version": "66306:34754891:2145:1794629623200181740:1794629623200181740"
         }
@@ -320,14 +320,14 @@
       "size": 1155,
       "sha256": "6dee53a403c7176430dfe3a805c61a88a0190e3a77b3afa199501e84deed948e",
       "source_version": "66306:34754893:1155:1794629787904134687:1794629787904134687",
-      "source_path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/node-parallel-admission.log",
+      "source_path": "/redacted/local-path-12",
       "chunks": [
         {
           "chunk_sha256": "6dee53a403c7176430dfe3a805c61a88a0190e3a77b3afa199501e84deed948e",
           "eof": true,
           "next_offset": 1155,
           "offset": 0,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/node-parallel-admission.log",
+          "path": "/redacted/local-path-12",
           "size": 1155,
           "version": "66306:34754893:1155:1794629787904134687:1794629787904134687"
         }
@@ -346,14 +346,14 @@
       "size": 3797,
       "sha256": "f8b57cc389a492a9f90dfa09fe3bfaf17299ba161d94e2094bbd90775e65de77",
       "source_version": "66306:34754894:3797:1794629831823548810:1794629831823548810",
-      "source_path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/strict-clippy.log",
+      "source_path": "/redacted/local-path-13",
       "chunks": [
         {
           "chunk_sha256": "f8b57cc389a492a9f90dfa09fe3bfaf17299ba161d94e2094bbd90775e65de77",
           "eof": true,
           "next_offset": 3797,
           "offset": 0,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/strict-clippy.log",
+          "path": "/redacted/local-path-13",
           "size": 3797,
           "version": "66306:34754894:3797:1794629831823548810:1794629831823548810"
         }
@@ -372,14 +372,14 @@
       "size": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "source_version": "66306:34754898:0:1794629840161171741:1794629840161171741",
-      "source_path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/fmt.log",
+      "source_path": "/redacted/local-path-14",
       "chunks": [
         {
           "chunk_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "eof": true,
           "next_offset": 0,
           "offset": 0,
-          "path": "/home/qian-qi/chain-final-consolidation-20261114-root/native-statement-parallel-clippy-e824-v2/fmt.log",
+          "path": "/redacted/local-path-14",
           "size": 0,
           "version": "66306:34754898:0:1794629840161171741:1794629840161171741"
         }

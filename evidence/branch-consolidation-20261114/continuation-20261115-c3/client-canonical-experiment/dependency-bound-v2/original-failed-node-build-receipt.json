@@ -23,7 +23,7 @@
     {
       "label": "canonical-packet",
       "argv": [
-        "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/local-path-1",
         "test",
         "--locked",
         "--offline",

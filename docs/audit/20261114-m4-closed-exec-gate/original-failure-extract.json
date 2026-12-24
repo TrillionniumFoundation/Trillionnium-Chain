@@ -3,14 +3,14 @@
   "observed_at": "2026-11-14T08:36:17.968894+00:00",
   "files": [
     {
-      "path": "/home/qian-qi/chain-final-consolidation-20261114-root/final-repository-truth-offline-1a7afc-v1/summary.json",
+      "path": "/redacted/local-path-1",
       "bytes": 21435,
       "sha256": "61322d80d4bb3439f2115d62b50ff3c0be42e9b10bf17f82193d5d01935a71e6",
       "total_lines": 455,
       "windows": []
     },
     {
-      "path": "/home/qian-qi/chain-final-consolidation-20261114-root/final-repository-truth-offline-1a7afc-v1/repository-truth.stdout",
+      "path": "/redacted/local-path-2",
       "bytes": 357530,
       "sha256": "103863fcecd7456ed019a94de45fc5bc6e4e15a178db37e624a7f755b204daad",
       "total_lines": 6143,
@@ -44,7 +44,7 @@
             "FAIL: test_actual_post_fork_identity_failure_reaps_gated_root_without_exec (__main__.CollectorControls.test_actual_post_fork_identity_failure_reaps_gated_root_without_exec)",
             "----------------------------------------------------------------------",
             "Traceback (most recent call last):",
-            "  File \"/home/qian-qi/chain-final-consolidation-20261114-root/source/scripts/test_w1_owned_process_collector_v1.py\", line 304, in test_actual_post_fork_identity_failure_reaps_gated_root_without_exec",
+            "  File \"/redacted/local-path-3\", line 304, in test_actual_post_fork_identity_failure_reaps_gated_root_without_exec",
             "    self.assertEqual(result[\"result\"][\"root_returncode\"], 125)",
             "AssertionError: -15 != 125",
             "",
@@ -60,7 +60,7 @@
             "FAIL: test_actual_post_fork_identity_failure_reaps_gated_root_without_exec (__main__.CollectorControls.test_actual_post_fork_identity_failure_reaps_gated_root_without_exec)",
             "----------------------------------------------------------------------",
             "Traceback (most recent call last):",
-            "  File \"/home/qian-qi/chain-final-consolidation-20261114-root/source/scripts/test_w1_owned_process_collector_v1.py\", line 304, in test_actual_post_fork_identity_failure_reaps_gated_root_without_exec",
+            "  File \"/redacted/local-path-3\", line 304, in test_actual_post_fork_identity_failure_reaps_gated_root_without_exec",
             "    self.assertEqual(result[\"result\"][\"root_returncode\"], 125)",
             "AssertionError: -15 != 125",
             "",
@@ -75,7 +75,7 @@
           "lines": [
             "----------------------------------------------------------------------",
             "Traceback (most recent call last):",
-            "  File \"/home/qian-qi/chain-final-consolidation-20261114-root/source/scripts/test_w1_owned_process_collector_v1.py\", line 304, in test_actual_post_fork_identity_failure_reaps_gated_root_without_exec",
+            "  File \"/redacted/local-path-3\", line 304, in test_actual_post_fork_identity_failure_reaps_gated_root_without_exec",
             "    self.assertEqual(result[\"result\"][\"root_returncode\"], 125)",
             "AssertionError: -15 != 125",
             "",
@@ -88,7 +88,7 @@
       ]
     },
     {
-      "path": "/home/qian-qi/chain-final-consolidation-20261114-root/final-repository-truth-offline-1a7afc-v1/repository-truth.stderr",
+      "path": "/redacted/local-path-4",
       "bytes": 313662,
       "sha256": "8b7647848e125604935e9cdd7659e4c81cd7ad519cba149c0ce4cf2d4fc72edf",
       "total_lines": 2361,

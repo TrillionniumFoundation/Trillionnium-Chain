@@ -18,7 +18,7 @@
     {
       "name": "fmt",
       "argv": [
-        "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/local-path-1",
         "fmt",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -34,7 +34,7 @@
     {
       "name": "clippy",
       "argv": [
-        "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/local-path-1",
         "clippy",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -58,7 +58,7 @@
     {
       "name": "memory-tests",
       "argv": [
-        "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/local-path-1",
         "test",
         "--manifest-path",
         "trillionnium/Cargo.toml",
