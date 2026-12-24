@@ -1,0 +1,4146 @@
+{
+  "current_documents": {
+    "tests/fuzz/Cargo.lock": {
+      "bytes": 35547,
+      "git_blob": "75619594d0075273dd729af693800e43efec2bee",
+      "sha256": "00d729611b9d2314630863472321e69c5cb7c7cdde643e4c0901c036d4e25694"
+    },
+    "tests/fuzz/Cargo.toml": {
+      "bytes": 1122,
+      "git_blob": "bdc7f83e1f7ba64552522a49fc4c05303a7e9e30",
+      "sha256": "f79cc9c81e3e6d449a8288d4b676994b655e82eca842c71b5197e4f52423abe5"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2366,
+      "git_blob": "97489b8835be600182af1323349bf7778c5e2b03",
+      "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+    },
+    "trillionnium/crates/trnm-audit-events/Cargo.toml": {
+      "bytes": 273,
+      "git_blob": "0252a6a570ac9ac64745697706d994a255602a5a",
+      "sha256": "3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81"
+    },
+    "trillionnium/crates/trnm-bench/Cargo.toml": {
+      "bytes": 568,
+      "git_blob": "3e440e35c4c170933bbcd9e5bd2cbcb388ad78ac",
+      "sha256": "b3f083cc9dc160f20422a730947c3b0cf50862593389493293b4953e68cc1827"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/Cargo.toml": {
+      "bytes": 1076,
+      "git_blob": "55f5d41a3c6dcb329f7136b1e665ffe5d8f6d9b3",
+      "sha256": "be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c"
+    },
+    "trillionnium/crates/trnm-checkpoint-types/Cargo.toml": {
+      "bytes": 331,
+      "git_blob": "957d104fd3bab32bfdd69c9dd54a67d025eea8bd",
+      "sha256": "fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15"
+    },
+    "trillionnium/crates/trnm-control-plane/Cargo.toml": {
+      "bytes": 333,
+      "git_blob": "4b41ec5aa5901ba9fb330e0e6990af5e5fbafa47",
+      "sha256": "680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
+      "bytes": 1475,
+      "git_blob": "baa0c33724cd74ac86e7b3553f5ed57683d09753",
+      "sha256": "4fca192b152328f744bb7292ec53d5e6f37b9298d291e0d56b3c9d5c96fa5c8b"
+    },
+    "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+      "bytes": 1623,
+      "git_blob": "d86f6f2e506630a68adbec1ea1026d7b107faaff",
+      "sha256": "3827a0f22f91d12c7c1b4143a1a4258e5a09c69f504c17108095685f65968c96"
+    },
+    "trillionnium/crates/trnm-escrow-vault/Cargo.toml": {
+      "bytes": 347,
+      "git_blob": "6ff7598967a829c71b634264947e3871cd99c1bd",
+      "sha256": "d7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e"
+    },
+    "trillionnium/crates/trnm-executor/Cargo.toml": {
+      "bytes": 184,
+      "git_blob": "6ed0a58b6557204f2384bba131305d3634ef347e",
+      "sha256": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml": {
+      "bytes": 827,
+      "git_blob": "6b0255d298f64e4fe8c1a70461ec88cf629a2dd4",
+      "sha256": "980f113631642951d7ab0dfa0028ea7e8fbedd75de33179db382f881bc843e3b"
+    },
+    "trillionnium/crates/trnm-governance-guard/Cargo.toml": {
+      "bytes": 351,
+      "git_blob": "c2196efdc03ccc339c50c98017e3925d2ef3bf98",
+      "sha256": "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf"
+    },
+    "trillionnium/crates/trnm-mempool/Cargo.toml": {
+      "bytes": 290,
+      "git_blob": "5f8e00ae2c88d5cd971c7951fa3f6f3c963b1766",
+      "sha256": "bb428dc88e25ec394b366b7adc2d9decd5238ab85890358d4ec31315111655d0"
+    },
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
+      "bytes": 998,
+      "git_blob": "303c9cf5670099d7b544a4aa1a9507f9545f87ca",
+      "sha256": "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b"
+    },
+    "trillionnium/crates/trnm-oracle/Cargo.toml": {
+      "bytes": 251,
+      "git_blob": "7c04204d59971846729f5dd6133e1fee708cb251",
+      "sha256": "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004"
+    },
+    "trillionnium/crates/trnm-peer-lease/Cargo.toml": {
+      "bytes": 2011,
+      "git_blob": "73687c9dbc823eb90062efb8b21d5c878bb97f7c",
+      "sha256": "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 5038,
+      "git_blob": "c263399fa239735622802270181077497a1607f8",
+      "sha256": "33a3241bc927e096a1437a5ef56e9d5d3ceadb24706861e10e53292f7fa49328"
+    },
+    "trillionnium/crates/trnm-pq-public-verify-bridge/Cargo.toml": {
+      "bytes": 376,
+      "git_blob": "bfe283b816f3439a69c53020b1609bb2cb4fab6f",
+      "sha256": "3f84b7394847cc0d92b62371575b7602d921f43893413a0972c4e11f2f60babd"
+    },
+    "trillionnium/crates/trnm-protocol/Cargo.toml": {
+      "bytes": 684,
+      "git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
+      "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+    },
+    "trillionnium/crates/trnm-release-bundle/Cargo.toml": {
+      "bytes": 673,
+      "git_blob": "3bb6a071982b4c21be5a8a4481d0e46276f42a57",
+      "sha256": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e"
+    },
+    "trillionnium/crates/trnm-research-protocol/Cargo.toml": {
+      "bytes": 442,
+      "git_blob": "0cc1c71d4fee1bb88f5db32cf09ae9599109b2a9",
+      "sha256": "141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b"
+    },
+    "trillionnium/crates/trnm-service-settlement/Cargo.toml": {
+      "bytes": 1692,
+      "git_blob": "cd0baf750f0f17ad02f33400911579ea8bedfc8d",
+      "sha256": "d64fb69c78524143aef819b770755027c41b3bf0d63e4eefb80f7a15e46b6589"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": {
+      "bytes": 686,
+      "git_blob": "6e8d020b0604138535d196a4a289a91a30301789",
+      "sha256": "04db258a376c4aaafc80e06489ec767f42a1535126ce0245922e1be7b64a67b8"
+    },
+    "trillionnium/crates/trnm-state-import/Cargo.toml": {
+      "bytes": 408,
+      "git_blob": "4a30501a73aa419fd16e130f8b0c69e990fd631c",
+      "sha256": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04"
+    },
+    "trillionnium/crates/trnm-task-kernel/Cargo.toml": {
+      "bytes": 563,
+      "git_blob": "27b44911eaefd67ab18a8185b4237a6dd6e9325f",
+      "sha256": "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738"
+    },
+    "trillionnium/crates/trnm-transport/Cargo.toml": {
+      "bytes": 696,
+      "git_blob": "e3c68378771a42cc61b4cb30b728b69ef4f7f8f4",
+      "sha256": "405c72add7e079e07ee09f563d6176bf76bde6407e609459858534d043d24b00"
+    },
+    "trillionnium/crates/trnm-types/Cargo.toml": {
+      "bytes": 434,
+      "git_blob": "bffdd75110f20bd0fb1f89eaabfe92af0e316066",
+      "sha256": "6d50da1b6f871cdcbab96ff60e07f80aad7cba09a307c176717097bc72b640e0"
+    },
+    "trillionnium/crates/trnm-verification-profiles/Cargo.toml": {
+      "bytes": 336,
+      "git_blob": "40c52b49b2bb599e5e4d3fc77281b98b8f0ea24b",
+      "sha256": "a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155"
+    },
+    "trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml": {
+      "bytes": 298,
+      "git_blob": "f21ee07d02dc123c95570e3785deff2318f0164e",
+      "sha256": "a3942387f7cb4271a23fb96861cde1502c653143026c43221c7bdc64b8ab85e2"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 1990,
+      "git_blob": "3c9e7244253f6ca43b3bb6258590524fe2a159a2",
+      "sha256": "a88551aa23d5cc11ee0f66c1c63940beae4e9f46a5e74406afc4bbdc53f6e154"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml": {
+      "bytes": 528,
+      "git_blob": "8235819927859055b3b6a666de046f66d675fdbd",
+      "sha256": "46e53b468c336b09e63c73dc29a41f676b6d953311d7b3c72b06447af31467f7"
+    }
+  },
+  "graph_summaries": {
+    "current_fuzz_all": {
+      "active_registry_packages": 142,
+      "local_resolved_features": {
+        "trnm-crypto-primitives": [
+          "default"
+        ],
+        "trnm-data-availability": [
+          "default"
+        ],
+        "trnm-development-fuzz": [],
+        "trnm-mempool": [
+          "default"
+        ],
+        "trnm-mvcc-fee": [
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default"
+        ],
+        "trnm-protocol": [],
+        "trnm-release-bundle": [
+          "default"
+        ],
+        "trnm-service-settlement": [
+          "default"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default"
+        ],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default"
+        ],
+        "trnm-verification-profiles": []
+      },
+      "local_targets": 416,
+      "nodes": 155,
+      "packages": 155,
+      "sha256": "4ff4f8409adb53812b87756199a731f850e295b255567f088bdebd5154c717b8",
+      "workspace_members": 1
+    },
+    "current_fuzz_default": {
+      "active_registry_packages": 142,
+      "local_resolved_features": {
+        "trnm-crypto-primitives": [
+          "default"
+        ],
+        "trnm-data-availability": [
+          "default"
+        ],
+        "trnm-development-fuzz": [],
+        "trnm-mempool": [
+          "default"
+        ],
+        "trnm-mvcc-fee": [
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default"
+        ],
+        "trnm-protocol": [],
+        "trnm-release-bundle": [
+          "default"
+        ],
+        "trnm-service-settlement": [
+          "default"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default"
+        ],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default"
+        ],
+        "trnm-verification-profiles": []
+      },
+      "local_targets": 416,
+      "nodes": 155,
+      "packages": 155,
+      "sha256": "4ff4f8409adb53812b87756199a731f850e295b255567f088bdebd5154c717b8",
+      "workspace_members": 1
+    },
+    "current_workspace_all": {
+      "active_registry_packages": 162,
+      "local_resolved_features": {
+        "trnm-audit-events": [],
+        "trnm-bench": [
+          "default",
+          "hia-profile-epoch-text-native",
+          "hia-profile-report-native"
+        ],
+        "trnm-checkpoint-store": [],
+        "trnm-checkpoint-types": [],
+        "trnm-control-plane": [],
+        "trnm-crypto-primitives": [
+          "default",
+          "hia-pq-public-verify-native",
+          "pq-native-openssl",
+          "w1-selfhost-transcript"
+        ],
+        "trnm-data-availability": [
+          "default",
+          "hia-manifest-hash32-native",
+          "hia-pq-public-key-id-native",
+          "hia-pq-public-verify-native"
+        ],
+        "trnm-escrow-vault": [],
+        "trnm-executor": [],
+        "trnm-generation-prepare-boundary": [
+          "checked-bulk-fold",
+          "default",
+          "dispatch",
+          "local-mutation",
+          "native",
+          "payment",
+          "settlement",
+          "verify"
+        ],
+        "trnm-governance-guard": [],
+        "trnm-mempool": [
+          "default",
+          "hia-mempool-qos-native"
+        ],
+        "trnm-mvcc-fee": [
+          "default",
+          "pq-native-openssl"
+        ],
+        "trnm-oracle": [],
+        "trnm-peer-lease": [
+          "candidate-recovery-socket",
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default",
+          "hia-classical-auth-native",
+          "hia-generation-checked-bulk-fold-native",
+          "hia-generation-dispatch-native",
+          "hia-generation-local-mutation-native",
+          "hia-generation-payment-native",
+          "hia-generation-prepare-native",
+          "hia-generation-settlement-native",
+          "hia-generation-verify-native",
+          "hia-mempool-qos-native",
+          "hia-node-init-io-native",
+          "hia-research-schedule-precheck-native",
+          "hia-socket-nodelay-native",
+          "hia-socket-nonblocking-native",
+          "hia-socket-peer-addr-native",
+          "hia-socket-timeout-native",
+          "hia-sqlite-reserve-growth-native",
+          "hia-tcp-frame-native",
+          "pq-native-openssl",
+          "pq-root-v3"
+        ],
+        "trnm-pq-public-verify-bridge": [
+          "default",
+          "selfhost-linux-x64-v1"
+        ],
+        "trnm-protocol": [],
+        "trnm-release-bundle": [
+          "default",
+          "pq-root-v3"
+        ],
+        "trnm-research-protocol": [],
+        "trnm-service-settlement": [
+          "default",
+          "hia-generation-checked-bulk-fold-native",
+          "hia-generation-dispatch-native",
+          "hia-generation-local-mutation-native",
+          "hia-generation-payment-native",
+          "hia-generation-prepare-native",
+          "hia-generation-settlement-native",
+          "hia-generation-verify-native"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default",
+          "hia-node-init-io-native",
+          "hia-sqlite-reserve-growth-native"
+        ],
+        "trnm-state-import": [],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default",
+          "hia-socket-nodelay-native",
+          "hia-socket-nonblocking-native",
+          "hia-socket-peer-addr-native",
+          "hia-socket-timeout-native",
+          "hia-tcp-frame-native"
+        ],
+        "trnm-types": [
+          "default",
+          "hia-market-reputation-native",
+          "hia-request-status-native"
+        ],
+        "trnm-verification-profiles": [],
+        "trnm-w1-tile-bridge": [],
+        "trnm-worker-agent": [
+          "worker-decisions-candidate",
+          "worker-journal-append-line-break-candidate",
+          "worker-journal-blank-record-candidate",
+          "worker-journal-byte-extent-candidate",
+          "worker-journal-read-framing-candidate",
+          "worker-journal-record-capacity-candidate",
+          "worker-shell-program-candidate",
+          "worker-task-lock-candidate",
+          "worker-task-state-candidate"
+        ],
+        "trnm-worker-task-state-boundary": [
+          "decisions-candidate",
+          "journal-append-line-break-candidate",
+          "journal-blank-record-candidate",
+          "journal-byte-extent-candidate",
+          "journal-read-framing-candidate",
+          "journal-record-capacity-candidate",
+          "shell-program-candidate",
+          "task-lock-candidate"
+        ]
+      },
+      "local_targets": 479,
+      "nodes": 192,
+      "packages": 192,
+      "sha256": "2e89aec8ab5c334922566dfd6352b47c790c04b0936c884e570049b9b1f47c0c",
+      "workspace_members": 30
+    },
+    "current_workspace_default": {
+      "active_registry_packages": 157,
+      "local_resolved_features": {
+        "trnm-audit-events": [],
+        "trnm-bench": [
+          "default"
+        ],
+        "trnm-checkpoint-store": [],
+        "trnm-checkpoint-types": [],
+        "trnm-control-plane": [],
+        "trnm-crypto-primitives": [
+          "default"
+        ],
+        "trnm-data-availability": [
+          "default"
+        ],
+        "trnm-escrow-vault": [],
+        "trnm-executor": [],
+        "trnm-generation-prepare-boundary": [
+          "default"
+        ],
+        "trnm-governance-guard": [],
+        "trnm-mempool": [
+          "default"
+        ],
+        "trnm-mvcc-fee": [
+          "default"
+        ],
+        "trnm-oracle": [],
+        "trnm-peer-lease": [
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default"
+        ],
+        "trnm-pq-public-verify-bridge": [
+          "default"
+        ],
+        "trnm-protocol": [],
+        "trnm-release-bundle": [
+          "default"
+        ],
+        "trnm-research-protocol": [],
+        "trnm-service-settlement": [
+          "default"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default"
+        ],
+        "trnm-state-import": [],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default"
+        ],
+        "trnm-types": [
+          "default"
+        ],
+        "trnm-verification-profiles": [],
+        "trnm-w1-tile-bridge": [],
+        "trnm-worker-agent": [],
+        "trnm-worker-task-state-boundary": []
+      },
+      "local_targets": 479,
+      "nodes": 187,
+      "packages": 187,
+      "sha256": "8fbbc0ad88de588c857438d0b2f42681c932e0fef427fe073698d3d5cef1e65d",
+      "workspace_members": 30
+    },
+    "old_fuzz_all": {
+      "active_registry_packages": 142,
+      "local_resolved_features": {
+        "trnm-crypto-primitives": [
+          "default"
+        ],
+        "trnm-data-availability": [
+          "default"
+        ],
+        "trnm-development-fuzz": [],
+        "trnm-mempool": [
+          "default"
+        ],
+        "trnm-mvcc-fee": [
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default"
+        ],
+        "trnm-protocol": [],
+        "trnm-release-bundle": [
+          "default"
+        ],
+        "trnm-service-settlement": [
+          "default"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default"
+        ],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default"
+        ],
+        "trnm-verification-profiles": []
+      },
+      "local_targets": 416,
+      "nodes": 155,
+      "packages": 155,
+      "sha256": "4ff4f8409adb53812b87756199a731f850e295b255567f088bdebd5154c717b8",
+      "workspace_members": 1
+    },
+    "old_fuzz_default": {
+      "active_registry_packages": 142,
+      "local_resolved_features": {
+        "trnm-crypto-primitives": [
+          "default"
+        ],
+        "trnm-data-availability": [
+          "default"
+        ],
+        "trnm-development-fuzz": [],
+        "trnm-mempool": [
+          "default"
+        ],
+        "trnm-mvcc-fee": [
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default"
+        ],
+        "trnm-protocol": [],
+        "trnm-release-bundle": [
+          "default"
+        ],
+        "trnm-service-settlement": [
+          "default"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default"
+        ],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default"
+        ],
+        "trnm-verification-profiles": []
+      },
+      "local_targets": 416,
+      "nodes": 155,
+      "packages": 155,
+      "sha256": "4ff4f8409adb53812b87756199a731f850e295b255567f088bdebd5154c717b8",
+      "workspace_members": 1
+    },
+    "old_workspace_all": {
+      "active_registry_packages": 162,
+      "local_resolved_features": {
+        "trnm-audit-events": [],
+        "trnm-bench": [
+          "default",
+          "hia-profile-epoch-text-native",
+          "hia-profile-report-native"
+        ],
+        "trnm-checkpoint-store": [],
+        "trnm-checkpoint-types": [],
+        "trnm-control-plane": [],
+        "trnm-crypto-primitives": [
+          "default",
+          "hia-pq-public-verify-native",
+          "pq-native-openssl",
+          "w1-selfhost-transcript"
+        ],
+        "trnm-data-availability": [
+          "default",
+          "hia-manifest-hash32-native",
+          "hia-pq-public-key-id-native",
+          "hia-pq-public-verify-native"
+        ],
+        "trnm-escrow-vault": [],
+        "trnm-executor": [],
+        "trnm-generation-prepare-boundary": [
+          "checked-bulk-fold",
+          "default",
+          "dispatch",
+          "local-mutation",
+          "native",
+          "payment",
+          "settlement",
+          "verify"
+        ],
+        "trnm-governance-guard": [],
+        "trnm-mempool": [
+          "default",
+          "hia-mempool-qos-native"
+        ],
+        "trnm-mvcc-fee": [
+          "default",
+          "pq-native-openssl"
+        ],
+        "trnm-oracle": [],
+        "trnm-peer-lease": [
+          "candidate-recovery-socket",
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default",
+          "hia-classical-auth-native",
+          "hia-generation-checked-bulk-fold-native",
+          "hia-generation-dispatch-native",
+          "hia-generation-local-mutation-native",
+          "hia-generation-payment-native",
+          "hia-generation-prepare-native",
+          "hia-generation-settlement-native",
+          "hia-generation-verify-native",
+          "hia-mempool-qos-native",
+          "hia-node-init-io-native",
+          "hia-research-schedule-precheck-native",
+          "hia-socket-nodelay-native",
+          "hia-socket-nonblocking-native",
+          "hia-socket-peer-addr-native",
+          "hia-socket-timeout-native",
+          "hia-sqlite-reserve-growth-native",
+          "hia-tcp-frame-native",
+          "pq-native-openssl",
+          "pq-root-v3"
+        ],
+        "trnm-pq-public-verify-bridge": [
+          "default",
+          "selfhost-linux-x64-v1"
+        ],
+        "trnm-protocol": [],
+        "trnm-release-bundle": [
+          "default",
+          "pq-root-v3"
+        ],
+        "trnm-research-protocol": [],
+        "trnm-service-settlement": [
+          "default",
+          "hia-generation-checked-bulk-fold-native",
+          "hia-generation-dispatch-native",
+          "hia-generation-local-mutation-native",
+          "hia-generation-payment-native",
+          "hia-generation-prepare-native",
+          "hia-generation-settlement-native",
+          "hia-generation-verify-native"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default",
+          "hia-node-init-io-native",
+          "hia-sqlite-reserve-growth-native"
+        ],
+        "trnm-state-import": [],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default",
+          "hia-socket-nodelay-native",
+          "hia-socket-nonblocking-native",
+          "hia-socket-peer-addr-native",
+          "hia-socket-timeout-native",
+          "hia-tcp-frame-native"
+        ],
+        "trnm-types": [
+          "default",
+          "hia-market-reputation-native",
+          "hia-request-status-native"
+        ],
+        "trnm-verification-profiles": [],
+        "trnm-w1-tile-bridge": [],
+        "trnm-worker-agent": [
+          "worker-decisions-candidate",
+          "worker-journal-append-line-break-candidate",
+          "worker-journal-blank-record-candidate",
+          "worker-journal-byte-extent-candidate",
+          "worker-journal-read-framing-candidate",
+          "worker-journal-record-capacity-candidate",
+          "worker-shell-program-candidate",
+          "worker-task-lock-candidate",
+          "worker-task-state-candidate"
+        ],
+        "trnm-worker-task-state-boundary": [
+          "decisions-candidate",
+          "journal-append-line-break-candidate",
+          "journal-blank-record-candidate",
+          "journal-byte-extent-candidate",
+          "journal-read-framing-candidate",
+          "journal-record-capacity-candidate",
+          "shell-program-candidate",
+          "task-lock-candidate"
+        ]
+      },
+      "local_targets": 479,
+      "nodes": 192,
+      "packages": 192,
+      "sha256": "2e89aec8ab5c334922566dfd6352b47c790c04b0936c884e570049b9b1f47c0c",
+      "workspace_members": 30
+    },
+    "old_workspace_default": {
+      "active_registry_packages": 157,
+      "local_resolved_features": {
+        "trnm-audit-events": [],
+        "trnm-bench": [
+          "default"
+        ],
+        "trnm-checkpoint-store": [],
+        "trnm-checkpoint-types": [],
+        "trnm-control-plane": [],
+        "trnm-crypto-primitives": [
+          "default"
+        ],
+        "trnm-data-availability": [
+          "default"
+        ],
+        "trnm-escrow-vault": [],
+        "trnm-executor": [],
+        "trnm-generation-prepare-boundary": [
+          "default"
+        ],
+        "trnm-governance-guard": [],
+        "trnm-mempool": [
+          "default"
+        ],
+        "trnm-mvcc-fee": [
+          "default"
+        ],
+        "trnm-oracle": [],
+        "trnm-peer-lease": [
+          "default"
+        ],
+        "trnm-pon-node": [
+          "default"
+        ],
+        "trnm-pq-public-verify-bridge": [
+          "default"
+        ],
+        "trnm-protocol": [],
+        "trnm-release-bundle": [
+          "default"
+        ],
+        "trnm-research-protocol": [],
+        "trnm-service-settlement": [
+          "default"
+        ],
+        "trnm-sqlite-io-boundary": [
+          "default"
+        ],
+        "trnm-state-import": [],
+        "trnm-task-kernel": [
+          "default"
+        ],
+        "trnm-transport": [
+          "default"
+        ],
+        "trnm-types": [
+          "default"
+        ],
+        "trnm-verification-profiles": [],
+        "trnm-w1-tile-bridge": [],
+        "trnm-worker-agent": [],
+        "trnm-worker-task-state-boundary": []
+      },
+      "local_targets": 479,
+      "nodes": 187,
+      "packages": 187,
+      "sha256": "8fbbc0ad88de588c857438d0b2f42681c932e0fef427fe073698d3d5cef1e65d",
+      "workspace_members": 30
+    }
+  },
+  "graph_transition": {
+    "fuzz_all": {
+      "nodes": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      },
+      "packages": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      }
+    },
+    "fuzz_default": {
+      "nodes": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      },
+      "packages": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      }
+    },
+    "workspace_all": {
+      "nodes": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      },
+      "packages": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      }
+    },
+    "workspace_default": {
+      "nodes": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      },
+      "packages": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      }
+    }
+  },
+  "historical_commit": "31dc61364dcbf3e3be37467e4e0b9f43f72e21f9",
+  "historical_documents": {
+    "tests/fuzz/Cargo.lock": {
+      "bytes": 35547,
+      "git_blob": "75619594d0075273dd729af693800e43efec2bee",
+      "sha256": "00d729611b9d2314630863472321e69c5cb7c7cdde643e4c0901c036d4e25694"
+    },
+    "tests/fuzz/Cargo.toml": {
+      "bytes": 1122,
+      "git_blob": "bdc7f83e1f7ba64552522a49fc4c05303a7e9e30",
+      "sha256": "f79cc9c81e3e6d449a8288d4b676994b655e82eca842c71b5197e4f52423abe5"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2366,
+      "git_blob": "97489b8835be600182af1323349bf7778c5e2b03",
+      "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+    },
+    "trillionnium/crates/trnm-audit-events/Cargo.toml": {
+      "bytes": 273,
+      "git_blob": "0252a6a570ac9ac64745697706d994a255602a5a",
+      "sha256": "3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81"
+    },
+    "trillionnium/crates/trnm-bench/Cargo.toml": {
+      "bytes": 568,
+      "git_blob": "3e440e35c4c170933bbcd9e5bd2cbcb388ad78ac",
+      "sha256": "b3f083cc9dc160f20422a730947c3b0cf50862593389493293b4953e68cc1827"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/Cargo.toml": {
+      "bytes": 1076,
+      "git_blob": "55f5d41a3c6dcb329f7136b1e665ffe5d8f6d9b3",
+      "sha256": "be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c"
+    },
+    "trillionnium/crates/trnm-checkpoint-types/Cargo.toml": {
+      "bytes": 331,
+      "git_blob": "957d104fd3bab32bfdd69c9dd54a67d025eea8bd",
+      "sha256": "fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15"
+    },
+    "trillionnium/crates/trnm-control-plane/Cargo.toml": {
+      "bytes": 333,
+      "git_blob": "4b41ec5aa5901ba9fb330e0e6990af5e5fbafa47",
+      "sha256": "680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
+      "bytes": 1475,
+      "git_blob": "baa0c33724cd74ac86e7b3553f5ed57683d09753",
+      "sha256": "4fca192b152328f744bb7292ec53d5e6f37b9298d291e0d56b3c9d5c96fa5c8b"
+    },
+    "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+      "bytes": 1623,
+      "git_blob": "d86f6f2e506630a68adbec1ea1026d7b107faaff",
+      "sha256": "3827a0f22f91d12c7c1b4143a1a4258e5a09c69f504c17108095685f65968c96"
+    },
+    "trillionnium/crates/trnm-escrow-vault/Cargo.toml": {
+      "bytes": 347,
+      "git_blob": "6ff7598967a829c71b634264947e3871cd99c1bd",
+      "sha256": "d7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e"
+    },
+    "trillionnium/crates/trnm-executor/Cargo.toml": {
+      "bytes": 184,
+      "git_blob": "6ed0a58b6557204f2384bba131305d3634ef347e",
+      "sha256": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml": {
+      "bytes": 827,
+      "git_blob": "6b0255d298f64e4fe8c1a70461ec88cf629a2dd4",
+      "sha256": "980f113631642951d7ab0dfa0028ea7e8fbedd75de33179db382f881bc843e3b"
+    },
+    "trillionnium/crates/trnm-governance-guard/Cargo.toml": {
+      "bytes": 351,
+      "git_blob": "c2196efdc03ccc339c50c98017e3925d2ef3bf98",
+      "sha256": "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf"
+    },
+    "trillionnium/crates/trnm-mempool/Cargo.toml": {
+      "bytes": 290,
+      "git_blob": "5f8e00ae2c88d5cd971c7951fa3f6f3c963b1766",
+      "sha256": "bb428dc88e25ec394b366b7adc2d9decd5238ab85890358d4ec31315111655d0"
+    },
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
+      "bytes": 998,
+      "git_blob": "303c9cf5670099d7b544a4aa1a9507f9545f87ca",
+      "sha256": "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b"
+    },
+    "trillionnium/crates/trnm-oracle/Cargo.toml": {
+      "bytes": 251,
+      "git_blob": "7c04204d59971846729f5dd6133e1fee708cb251",
+      "sha256": "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004"
+    },
+    "trillionnium/crates/trnm-peer-lease/Cargo.toml": {
+      "bytes": 2011,
+      "git_blob": "73687c9dbc823eb90062efb8b21d5c878bb97f7c",
+      "sha256": "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 5038,
+      "git_blob": "c263399fa239735622802270181077497a1607f8",
+      "sha256": "33a3241bc927e096a1437a5ef56e9d5d3ceadb24706861e10e53292f7fa49328"
+    },
+    "trillionnium/crates/trnm-pq-public-verify-bridge/Cargo.toml": {
+      "bytes": 376,
+      "git_blob": "bfe283b816f3439a69c53020b1609bb2cb4fab6f",
+      "sha256": "3f84b7394847cc0d92b62371575b7602d921f43893413a0972c4e11f2f60babd"
+    },
+    "trillionnium/crates/trnm-protocol/Cargo.toml": {
+      "bytes": 684,
+      "git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
+      "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+    },
+    "trillionnium/crates/trnm-release-bundle/Cargo.toml": {
+      "bytes": 673,
+      "git_blob": "3bb6a071982b4c21be5a8a4481d0e46276f42a57",
+      "sha256": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e"
+    },
+    "trillionnium/crates/trnm-research-protocol/Cargo.toml": {
+      "bytes": 442,
+      "git_blob": "0cc1c71d4fee1bb88f5db32cf09ae9599109b2a9",
+      "sha256": "141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b"
+    },
+    "trillionnium/crates/trnm-service-settlement/Cargo.toml": {
+      "bytes": 1692,
+      "git_blob": "cd0baf750f0f17ad02f33400911579ea8bedfc8d",
+      "sha256": "d64fb69c78524143aef819b770755027c41b3bf0d63e4eefb80f7a15e46b6589"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": {
+      "bytes": 686,
+      "git_blob": "6e8d020b0604138535d196a4a289a91a30301789",
+      "sha256": "04db258a376c4aaafc80e06489ec767f42a1535126ce0245922e1be7b64a67b8"
+    },
+    "trillionnium/crates/trnm-state-import/Cargo.toml": {
+      "bytes": 408,
+      "git_blob": "4a30501a73aa419fd16e130f8b0c69e990fd631c",
+      "sha256": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04"
+    },
+    "trillionnium/crates/trnm-task-kernel/Cargo.toml": {
+      "bytes": 563,
+      "git_blob": "27b44911eaefd67ab18a8185b4237a6dd6e9325f",
+      "sha256": "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738"
+    },
+    "trillionnium/crates/trnm-transport/Cargo.toml": {
+      "bytes": 696,
+      "git_blob": "e3c68378771a42cc61b4cb30b728b69ef4f7f8f4",
+      "sha256": "405c72add7e079e07ee09f563d6176bf76bde6407e609459858534d043d24b00"
+    },
+    "trillionnium/crates/trnm-types/Cargo.toml": {
+      "bytes": 434,
+      "git_blob": "bffdd75110f20bd0fb1f89eaabfe92af0e316066",
+      "sha256": "6d50da1b6f871cdcbab96ff60e07f80aad7cba09a307c176717097bc72b640e0"
+    },
+    "trillionnium/crates/trnm-verification-profiles/Cargo.toml": {
+      "bytes": 336,
+      "git_blob": "40c52b49b2bb599e5e4d3fc77281b98b8f0ea24b",
+      "sha256": "a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155"
+    },
+    "trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml": {
+      "bytes": 298,
+      "git_blob": "f21ee07d02dc123c95570e3785deff2318f0164e",
+      "sha256": "a3942387f7cb4271a23fb96861cde1502c653143026c43221c7bdc64b8ab85e2"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 1990,
+      "git_blob": "3c9e7244253f6ca43b3bb6258590524fe2a159a2",
+      "sha256": "a88551aa23d5cc11ee0f66c1c63940beae4e9f46a5e74406afc4bbdc53f6e154"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml": {
+      "bytes": 528,
+      "git_blob": "8235819927859055b3b6a666de046f66d675fdbd",
+      "sha256": "46e53b468c336b09e63c73dc29a41f676b6d953311d7b3c72b06447af31467f7"
+    }
+  },
+  "historical_tree": "c2a658fde94263ba4b4362885e87d8a7949f6b75",
+  "historical_v42_v48_v49_v50_v51_v52_v53_v54_qualify_current": false,
+  "normalized_graph_archive": {
+    "bytes": 521753,
+    "sha256": "dc89e4e6f076b33485bf5dbe21fa00ea06cf7994f7d51570090d26abadef4c60"
+  },
+  "normalized_graph_payload": {
+    "bytes": 5993629,
+    "sha256": "513c338f56622f25d8b8740ca2361824bfb0dae09e3f629d1c36f92d6d72fe16"
+  },
+  "registry_archives": {
+    "current_fuzz": {
+      "anyhow-1.0.103.crate": {
+        "bytes": 48746,
+        "sha256": "2a4385e2e34eb35d6b3efe798b9eb88096925d87726c0798709bf56d9ed84af3"
+      },
+      "arbitrary-1.4.2.crate": {
+        "bytes": 38307,
+        "sha256": "c3d036a3c4ab069c7b410a2ce876bd74808d2d0888a82667669f8e783a898bf1"
+      },
+      "autocfg-1.5.1.crate": {
+        "bytes": 18911,
+        "sha256": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+      },
+      "base64ct-1.8.3.crate": {
+        "bytes": 32227,
+        "sha256": "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
+      },
+      "bitflags-2.11.0.crate": {
+        "bytes": 48906,
+        "sha256": "843867be96c8daad0d758b57df9392b6d8d271134fce549de6ce169ff98a92af"
+      },
+      "block-buffer-0.10.4.crate": {
+        "bytes": 10538,
+        "sha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+      },
+      "block-buffer-0.12.1.crate": {
+        "bytes": 15902,
+        "sha256": "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
+      },
+      "borsh-1.8.1.crate": {
+        "bytes": 85266,
+        "sha256": "553c5d846a6ba5150c65e3b1b8ec073bcf1abc20f9b7220de384a4443ea4e20a"
+      },
+      "borsh-derive-1.8.1.crate": {
+        "bytes": 33529,
+        "sha256": "12cdfe656708a01f89b451a7d36466e6fe6c414de0aa18fc54f864f6f9ca9f56"
+      },
+      "bumpalo-3.20.3.crate": {
+        "bytes": 98671,
+        "sha256": "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
+      },
+      "bytes-1.12.1.crate": {
+        "bytes": 75667,
+        "sha256": "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
+      },
+      "cc-1.2.59.crate": {
+        "bytes": 96779,
+        "sha256": "b7a4d3ec6524d28a329fc53654bbadc9bdd7b0431f5d65f1a56ffb28a1ee5283"
+      },
+      "cfg-if-1.0.4.crate": {
+        "bytes": 9360,
+        "sha256": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
+      },
+      "cfg_aliases-0.2.2.crate": {
+        "bytes": 6527,
+        "sha256": "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
+      },
+      "cmov-0.5.4.crate": {
+        "bytes": 27367,
+        "sha256": "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
+      },
+      "const-oid-0.10.2.crate": {
+        "bytes": 61449,
+        "sha256": "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
+      },
+      "cpufeatures-0.2.17.crate": {
+        "bytes": 13466,
+        "sha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
+      },
+      "cpufeatures-0.3.1.crate": {
+        "bytes": 14272,
+        "sha256": "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
+      },
+      "crypto-common-0.1.7.crate": {
+        "bytes": 9619,
+        "sha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
+      },
+      "crypto-common-0.2.2.crate": {
+        "bytes": 15449,
+        "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+      },
+      "ctutils-0.4.6.crate": {
+        "bytes": 35853,
+        "sha256": "fe3e9d21d39e6f39ff46e03d5b621424f88ee23d8a1672c6bfc9ccc7f2da4f6a"
+      },
+      "curve25519-dalek-5.1.0.crate": {
+        "bytes": 366637,
+        "sha256": "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
+      },
+      "curve25519-dalek-derive-0.1.1.crate": {
+        "bytes": 11723,
+        "sha256": "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3"
+      },
+      "der-0.8.3.crate": {
+        "bytes": 126204,
+        "sha256": "6a996a108feb8b427a6e12fcf6af4aa83409b79d72c15337d7741368131ee004"
+      },
+      "digest-0.10.7.crate": {
+        "bytes": 19557,
+        "sha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+      },
+      "digest-0.11.3.crate": {
+        "bytes": 28955,
+        "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+      },
+      "ed25519-3.0.0.crate": {
+        "bytes": 19256,
+        "sha256": "29fcf32e6c73d1079f83ab4d782de2d81620346a5f38c6237a86a22f8368980a"
+      },
+      "ed25519-dalek-3.0.0.crate": {
+        "bytes": 102545,
+        "sha256": "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de"
+      },
+      "equivalent-1.0.2.crate": {
+        "bytes": 7419,
+        "sha256": "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
+      },
+      "errno-0.3.14.crate": {
+        "bytes": 12002,
+        "sha256": "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+      },
+      "fallible-iterator-0.3.0.crate": {
+        "bytes": 19639,
+        "sha256": "2acce4a10f12dc2fb14a218589d4f1f62ef011b2d0cc4b3cb1bba8e94da14649"
+      },
+      "fallible-streaming-iterator-0.1.9.crate": {
+        "bytes": 9249,
+        "sha256": "7360491ce676a36bf9bb3c56c1aa791658183a54d2744120f27285738d90465a"
+      },
+      "fastrand-2.3.0.crate": {
+        "bytes": 15076,
+        "sha256": "37909eebbb50d72f9059c3b6d82c0463f2ff062c9e95845c43a6c9c0355411be"
+      },
+      "fiat-crypto-0.3.0.crate": {
+        "bytes": 600542,
+        "sha256": "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
+      },
+      "find-msvc-tools-0.1.9.crate": {
+        "bytes": 31493,
+        "sha256": "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
+      },
+      "foldhash-0.1.5.crate": {
+        "bytes": 21901,
+        "sha256": "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
+      },
+      "foldhash-0.2.0.crate": {
+        "bytes": 23329,
+        "sha256": "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+      },
+      "fs2-0.4.3.crate": {
+        "bytes": 13138,
+        "sha256": "9564fc758e15025b46aa6643b1b77d047d1a56a1aea6e01002ac0c7026876213"
+      },
+      "generic-array-0.14.7.crate": {
+        "bytes": 15950,
+        "sha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+      },
+      "getrandom-0.2.17.crate": {
+        "bytes": 40780,
+        "sha256": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0"
+      },
+      "getrandom-0.4.2.crate": {
+        "bytes": 53905,
+        "sha256": "0de51e6874e94e7bf76d726fc5d13ba782deca734ff60d5bb2fb2607c7406555"
+      },
+      "hashbrown-0.15.5.crate": {
+        "bytes": 140908,
+        "sha256": "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
+      },
+      "hashbrown-0.16.1.crate": {
+        "bytes": 147785,
+        "sha256": "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
+      },
+      "hashbrown-0.17.1.crate": {
+        "bytes": 155512,
+        "sha256": "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
+      },
+      "hashlink-0.12.2.crate": {
+        "bytes": 33361,
+        "sha256": "a596f1b20ed2cc5ecac41a164aaebc7258057060f06c0cf7a2ba3991ee7990fb"
+      },
+      "heck-0.5.0.crate": {
+        "bytes": 11517,
+        "sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+      },
+      "hex-0.4.3.crate": {
+        "bytes": 13299,
+        "sha256": "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+      },
+      "hybrid-array-0.4.15.crate": {
+        "bytes": 36801,
+        "sha256": "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
+      },
+      "id-arena-2.3.0.crate": {
+        "bytes": 12883,
+        "sha256": "3d3067d79b975e8844ca9eb072e16b31c3c1c36928edf9c6789548c524d0d954"
+      },
+      "indexmap-2.13.1.crate": {
+        "bytes": 104085,
+        "sha256": "45a8a2b9cb3e0b0c1803dbb0758ffac5de2f425b23c28f518faabd9d805342ff"
+      },
+      "itoa-1.0.18.crate": {
+        "bytes": 15935,
+        "sha256": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+      },
+      "jobserver-0.1.35.crate": {
+        "bytes": 28890,
+        "sha256": "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3"
+      },
+      "js-sys-0.3.106.crate": {
+        "bytes": 113772,
+        "sha256": "7883d941dae510fb2d978fc3fe018c71c9e2892fd38854de3e8b92c2e5ad9cc5"
+      },
+      "keccak-0.2.2.crate": {
+        "bytes": 16975,
+        "sha256": "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
+      },
+      "leb128fmt-0.1.0.crate": {
+        "bytes": 14138,
+        "sha256": "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2"
+      },
+      "libc-0.2.184.crate": {
+        "bytes": 820172,
+        "sha256": "48f5d2a454e16a5ea0f4ced81bd44e4cfc7bd3a507b61887c99fd3538b28e4af"
+      },
+      "libfuzzer-sys-0.4.10.crate": {
+        "bytes": 133968,
+        "sha256": "5037190e1f70cbeef565bd267599242926f724d3b8a9f510fd7e0b540cfa4404"
+      },
+      "libsqlite3-sys-0.39.1.crate": {
+        "bytes": 2759388,
+        "sha256": "14a5f01b87b92705d07b433c06f96cbc764637d81a0bffb5734ce17cf0f9a2b3"
+      },
+      "linux-raw-sys-0.12.1.crate": {
+        "bytes": 3006116,
+        "sha256": "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+      },
+      "log-0.4.29.crate": {
+        "bytes": 51515,
+        "sha256": "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
+      },
+      "memchr-2.8.0.crate": {
+        "bytes": 97780,
+        "sha256": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79"
+      },
+      "ml-dsa-0.1.1.crate": {
+        "bytes": 54905,
+        "sha256": "add6b9d92e496f16f4526d68ff29da1483aba4b119baeab8bed3b9e3544a6f3d"
+      },
+      "module-lattice-0.2.3.crate": {
+        "bytes": 21697,
+        "sha256": "0c61b87c9683ab7cb1c6871d261ad5479b6b10ceb52c4352aaca3b5d35a8febe"
+      },
+      "nix-0.30.1.crate": {
+        "bytes": 342015,
+        "sha256": "74523f3a35e05aba87a1d978330aef40f67b0304ac79c1c00b294c9830543db6"
+      },
+      "num-traits-0.2.19.crate": {
+        "bytes": 51631,
+        "sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+      },
+      "once_cell-1.21.4.crate": {
+        "bytes": 35010,
+        "sha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+      },
+      "pkcs8-0.11.0.crate": {
+        "bytes": 34863,
+        "sha256": "451913da69c775a56034ea8d9003d27ee8948e12443eae7c038ba100a4f21cb7"
+      },
+      "pkg-config-0.3.32.crate": {
+        "bytes": 21370,
+        "sha256": "7edddbd0b52d732b21ad9a5fab5c704c14cd949e5e9a1ec5929a24fded1b904c"
+      },
+      "prettyplease-0.2.37.crate": {
+        "bytes": 72033,
+        "sha256": "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
+      },
+      "proc-macro-crate-3.5.0.crate": {
+        "bytes": 12709,
+        "sha256": "e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f"
+      },
+      "proc-macro2-1.0.106.crate": {
+        "bytes": 59765,
+        "sha256": "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934"
+      },
+      "quote-1.0.45.crate": {
+        "bytes": 31564,
+        "sha256": "41f2619966050689382d2b44f664f4bc593e129785a36d6ee376ddf37259b924"
+      },
+      "r-efi-6.0.0.crate": {
+        "bytes": 65303,
+        "sha256": "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
+      },
+      "rsqlite-vfs-0.1.1.crate": {
+        "bytes": 20095,
+        "sha256": "c51c9ae4df8a7fba42103df5c621fa3c37eccf3a3c650879e90fc48b11cc192c"
+      },
+      "rusqlite-0.41.1.crate": {
+        "bytes": 181833,
+        "sha256": "da9bba6f3506135e120a6586df05be18b48d18896600646a4bec8f993d91a594"
+      },
+      "rustc_version-0.4.1.crate": {
+        "bytes": 12245,
+        "sha256": "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92"
+      },
+      "rustix-1.1.6.crate": {
+        "bytes": 426484,
+        "sha256": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
+      },
+      "rustversion-1.0.23.crate": {
+        "bytes": 21013,
+        "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+      },
+      "semver-1.0.27.crate": {
+        "bytes": 30081,
+        "sha256": "d767eb0aabc880b29956c35734170f26ed551a859dbd361d140cdbeca61ab1e2"
+      },
+      "serde-1.0.229.crate": {
+        "bytes": 83669,
+        "sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+      },
+      "serde_core-1.0.229.crate": {
+        "bytes": 63100,
+        "sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+      },
+      "serde_derive-1.0.229.crate": {
+        "bytes": 59864,
+        "sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+      },
+      "serde_json-1.0.157.crate": {
+        "bytes": 160492,
+        "sha256": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+      },
+      "sha2-0.10.9.crate": {
+        "bytes": 29271,
+        "sha256": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+      },
+      "sha2-0.11.1.crate": {
+        "bytes": 32748,
+        "sha256": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
+      },
+      "sha2-asm-0.6.4.crate": {
+        "bytes": 12581,
+        "sha256": "b845214d6175804686b2bd482bcffe96651bb2d1200742b712003504a2dac1ab"
+      },
+      "shake-0.1.0.crate": {
+        "bytes": 340673,
+        "sha256": "09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a"
+      },
+      "shlex-1.3.0.crate": {
+        "bytes": 18713,
+        "sha256": "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
+      },
+      "signature-3.0.0.crate": {
+        "bytes": 15027,
+        "sha256": "28d567dcbaf0049cb8ac2608a76cd95ff9e4412e1899d389ee400918ca7537f5"
+      },
+      "smallvec-1.15.1.crate": {
+        "bytes": 38116,
+        "sha256": "67b1b7a3b5fe4f1376887184045fcf45c69e92af734b7aaddc05fb777b6fbd03"
+      },
+      "spki-0.8.1.crate": {
+        "bytes": 20374,
+        "sha256": "7ef958a98b9d5da290cfc78946e9f3e61e1e62a18db0d92cac0b83cc161491a9"
+      },
+      "sponge-cursor-0.1.0.crate": {
+        "bytes": 11522,
+        "sha256": "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620"
+      },
+      "sqlite-wasm-rs-0.5.5.crate": {
+        "bytes": 5954429,
+        "sha256": "dc3efc0da82635d7e1ced0053bbbfa8c7ab9645d0bf36ceb4f7127bb85315d75"
+      },
+      "subtle-2.6.1.crate": {
+        "bytes": 14562,
+        "sha256": "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
+      },
+      "syn-2.0.117.crate": {
+        "bytes": 306011,
+        "sha256": "e665b8803e7b1d2a727f4023456bbbbe74da67099c585258af0ad9c5013b9b99"
+      },
+      "syn-3.0.9.crate": {
+        "bytes": 313970,
+        "sha256": "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
+      },
+      "tempfile-3.27.0.crate": {
+        "bytes": 44780,
+        "sha256": "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+      },
+      "thiserror-1.0.69.crate": {
+        "bytes": 22198,
+        "sha256": "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52"
+      },
+      "thiserror-2.0.21.crate": {
+        "bytes": 29021,
+        "sha256": "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+      },
+      "thiserror-impl-1.0.69.crate": {
+        "bytes": 18365,
+        "sha256": "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1"
+      },
+      "thiserror-impl-2.0.21.crate": {
+        "bytes": 21637,
+        "sha256": "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+      },
+      "toml_datetime-1.1.1+spec-1.1.0.crate": {
+        "bytes": 17982,
+        "sha256": "3165f65f62e28e0115a00b2ebdd37eb6f3b641855f9d636d3cd4103767159ad7"
+      },
+      "toml_edit-0.25.13+spec-1.1.0.crate": {
+        "bytes": 68589,
+        "sha256": "6975367e4d2ef766d86af01ffad14b622fecc8d4357a998fbc4deb6e9bacaf9b"
+      },
+      "toml_parser-1.1.3+spec-1.1.0.crate": {
+        "bytes": 35888,
+        "sha256": "1d38ac1cf9b95face32296c0a3ede1fdc270627c9d9c02a7274dd6d960dc4d56"
+      },
+      "typenum-1.20.1.crate": {
+        "bytes": 105479,
+        "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+      },
+      "unicode-ident-1.0.24.crate": {
+        "bytes": 49298,
+        "sha256": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
+      },
+      "unicode-xid-0.2.6.crate": {
+        "bytes": 15744,
+        "sha256": "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
+      },
+      "vcpkg-0.2.15.crate": {
+        "bytes": 228735,
+        "sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
+      },
+      "version_check-0.9.5.crate": {
+        "bytes": 15554,
+        "sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+      },
+      "wasi-0.11.1+wasi-snapshot-preview1.crate": {
+        "bytes": 28477,
+        "sha256": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
+      },
+      "wasip2-1.0.2+wasi-0.2.9.crate": {
+        "bytes": 129778,
+        "sha256": "9517f9239f02c069db75e65f174b3da828fe5f5b945c4dd26bd25d89c03ebcf5"
+      },
+      "wasip3-0.4.0+wasi-0.3.0-rc-2026-01-06.crate": {
+        "bytes": 123354,
+        "sha256": "5428f8bf88ea5ddc08faddef2ac4a67e390b88186c703ce6dbd955e1c145aca5"
+      },
+      "wasm-bindgen-0.2.129.crate": {
+        "bytes": 70859,
+        "sha256": "9bb54f33acc68fd454578d9820b0bde1a1a3d17aa17bb7b6595806d02886d409"
+      },
+      "wasm-bindgen-macro-0.2.129.crate": {
+        "bytes": 9612,
+        "sha256": "2e29d0c35b16e224a7eeb5cd2d25e3e1968fbd65604117b44d3b789d00ee8535"
+      },
+      "wasm-bindgen-macro-support-0.2.129.crate": {
+        "bytes": 120366,
+        "sha256": "6f501a8bc3719dba86ef8ae4728879c08001bea749eb1333ac5b91e040e2a6b7"
+      },
+      "wasm-bindgen-shared-0.2.129.crate": {
+        "bytes": 13023,
+        "sha256": "23f0c9c52aa7cd7d77769a4cfe2a9adb1b331f489a41d912ce14513d5ab995c6"
+      },
+      "wasm-encoder-0.244.0.crate": {
+        "bytes": 85804,
+        "sha256": "990065f2fe63003fe337b932cfb5e3b80e0b4d0f5ff650e6985b1048f62c8319"
+      },
+      "wasm-metadata-0.244.0.crate": {
+        "bytes": 21500,
+        "sha256": "bb0e353e6a2fbdc176932bbaab493762eb1255a7900fe0fea1a2f96c296cc909"
+      },
+      "wasmparser-0.244.0.crate": {
+        "bytes": 265607,
+        "sha256": "47b807c72e1bac69382b3a6fb3dbe8ea4c0ed87ff5629b8685ae6b9a611028fe"
+      },
+      "winapi-0.3.9.crate": {
+        "bytes": 1200382,
+        "sha256": "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419"
+      },
+      "winapi-i686-pc-windows-gnu-0.4.0.crate": {
+        "bytes": 2918815,
+        "sha256": "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
+      },
+      "winapi-x86_64-pc-windows-gnu-0.4.0.crate": {
+        "bytes": 2947998,
+        "sha256": "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
+      },
+      "windows-link-0.2.1.crate": {
+        "bytes": 6133,
+        "sha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+      },
+      "windows-sys-0.60.2.crate": {
+        "bytes": 2518479,
+        "sha256": "f2f500e4d28234f72040990ec9d39e3a6b950f9f22d3dba18416c35882612bcb"
+      },
+      "windows-targets-0.53.5.crate": {
+        "bytes": 7126,
+        "sha256": "4945f9f551b88e0d65f3db0bc25c33b8acea4d9e41163edf90dcd0b19f9069f3"
+      },
+      "windows_aarch64_gnullvm-0.53.1.crate": {
+        "bytes": 787748,
+        "sha256": "a9d8416fa8b42f5c947f8482c43e7d89e73a173cead56d044f6a56104a6d1b53"
+      },
+      "windows_aarch64_msvc-0.53.1.crate": {
+        "bytes": 838009,
+        "sha256": "b9d782e804c2f632e395708e99a94275910eb9100b2114651e04744e9b125006"
+      },
+      "windows_i686_gnu-0.53.1.crate": {
+        "bytes": 939775,
+        "sha256": "960e6da069d81e09becb0ca57a65220ddff016ff2d6af6a223cf372a506593a3"
+      },
+      "windows_i686_gnullvm-0.53.1.crate": {
+        "bytes": 857396,
+        "sha256": "fa7359d10048f68ab8b09fa71c3daccfb0e9b559aed648a8f95469c27057180c"
+      },
+      "windows_i686_msvc-0.53.1.crate": {
+        "bytes": 907688,
+        "sha256": "1e7ac75179f18232fe9c285163565a57ef8d3c89254a30685b57d83a38d326c2"
+      },
+      "windows_x86_64_gnu-0.53.1.crate": {
+        "bytes": 903712,
+        "sha256": "9c3842cdd74a865a8066ab39c8a7a473c0778a3f29370b5fd6b4b9aa7df4a499"
+      },
+      "windows_x86_64_gnullvm-0.53.1.crate": {
+        "bytes": 787739,
+        "sha256": "0ffa179e2d07eee8ad8f57493436566c7cc30ac536a3379fdf008f47f6bb7ae1"
+      },
+      "windows_x86_64_msvc-0.53.1.crate": {
+        "bytes": 837950,
+        "sha256": "d6bbff5f0aada427a1e5a6da5f1f98158182f26556f345ac9e04d36d0ebed650"
+      },
+      "winnow-1.0.4.crate": {
+        "bytes": 188513,
+        "sha256": "23b97319f7b8343df12cc98938e5c3eb436064524c8d2b4e30a1d3a36eecdf81"
+      },
+      "wit-bindgen-0.51.0.crate": {
+        "bytes": 68035,
+        "sha256": "d7249219f66ced02969388cf2bb044a09756a083d0fab1e566056b04d9fbcaa5"
+      },
+      "wit-bindgen-core-0.51.0.crate": {
+        "bytes": 35048,
+        "sha256": "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc"
+      },
+      "wit-bindgen-rust-0.51.0.crate": {
+        "bytes": 57051,
+        "sha256": "b7c566e0f4b284dd6561c786d9cb0142da491f46a9fbed79ea69cdad5db17f21"
+      },
+      "wit-bindgen-rust-macro-0.51.0.crate": {
+        "bytes": 14283,
+        "sha256": "0c0f9bfd77e6a48eccf51359e3ae77140a7f50b1e2ebfe62422d8afdaffab17a"
+      },
+      "wit-component-0.244.0.crate": {
+        "bytes": 256882,
+        "sha256": "9d66ea20e9553b30172b5e831994e35fbde2d165325bec84fc43dbf6f4eb9cb2"
+      },
+      "wit-parser-0.244.0.crate": {
+        "bytes": 159371,
+        "sha256": "ecc8ac4bc1dc3381b7f59c34f00b67e18f910c2c0f50015669dde7def656a736"
+      },
+      "zeroize-1.9.1.crate": {
+        "bytes": 25043,
+        "sha256": "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
+      },
+      "zmij-1.0.21.crate": {
+        "bytes": 26665,
+        "sha256": "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa"
+      }
+    },
+    "current_workspace": {
+      "anstream-1.0.0.crate": {
+        "bytes": 28916,
+        "sha256": "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
+      },
+      "anstyle-1.0.14.crate": {
+        "bytes": 17787,
+        "sha256": "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
+      },
+      "anstyle-parse-1.0.0.crate": {
+        "bytes": 22042,
+        "sha256": "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
+      },
+      "anstyle-query-1.1.5.crate": {
+        "bytes": 10264,
+        "sha256": "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
+      },
+      "anstyle-wincon-3.0.11.crate": {
+        "bytes": 12638,
+        "sha256": "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
+      },
+      "anyhow-1.0.103.crate": {
+        "bytes": 48746,
+        "sha256": "2a4385e2e34eb35d6b3efe798b9eb88096925d87726c0798709bf56d9ed84af3"
+      },
+      "autocfg-1.5.1.crate": {
+        "bytes": 18911,
+        "sha256": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+      },
+      "base64ct-1.8.3.crate": {
+        "bytes": 32227,
+        "sha256": "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
+      },
+      "bitflags-2.11.0.crate": {
+        "bytes": 48906,
+        "sha256": "843867be96c8daad0d758b57df9392b6d8d271134fce549de6ce169ff98a92af"
+      },
+      "block-buffer-0.10.4.crate": {
+        "bytes": 10538,
+        "sha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+      },
+      "block-buffer-0.12.1.crate": {
+        "bytes": 15902,
+        "sha256": "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
+      },
+      "borsh-1.8.1.crate": {
+        "bytes": 85266,
+        "sha256": "553c5d846a6ba5150c65e3b1b8ec073bcf1abc20f9b7220de384a4443ea4e20a"
+      },
+      "borsh-derive-1.8.1.crate": {
+        "bytes": 33529,
+        "sha256": "12cdfe656708a01f89b451a7d36466e6fe6c414de0aa18fc54f864f6f9ca9f56"
+      },
+      "bumpalo-3.20.3.crate": {
+        "bytes": 98671,
+        "sha256": "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
+      },
+      "bytes-1.12.1.crate": {
+        "bytes": 75667,
+        "sha256": "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
+      },
+      "cc-1.2.59.crate": {
+        "bytes": 96779,
+        "sha256": "b7a4d3ec6524d28a329fc53654bbadc9bdd7b0431f5d65f1a56ffb28a1ee5283"
+      },
+      "cfg-if-1.0.4.crate": {
+        "bytes": 9360,
+        "sha256": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
+      },
+      "cfg_aliases-0.2.2.crate": {
+        "bytes": 6527,
+        "sha256": "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
+      },
+      "clap-4.6.7.crate": {
+        "bytes": 65831,
+        "sha256": "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
+      },
+      "clap_builder-4.6.7.crate": {
+        "bytes": 171709,
+        "sha256": "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
+      },
+      "clap_derive-4.6.7.crate": {
+        "bytes": 33942,
+        "sha256": "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
+      },
+      "clap_lex-1.1.0.crate": {
+        "bytes": 13470,
+        "sha256": "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9"
+      },
+      "cmov-0.5.4.crate": {
+        "bytes": 27367,
+        "sha256": "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
+      },
+      "colorchoice-1.0.5.crate": {
+        "bytes": 8187,
+        "sha256": "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
+      },
+      "const-oid-0.10.2.crate": {
+        "bytes": 61449,
+        "sha256": "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
+      },
+      "cpufeatures-0.2.17.crate": {
+        "bytes": 13466,
+        "sha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
+      },
+      "cpufeatures-0.3.1.crate": {
+        "bytes": 14272,
+        "sha256": "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
+      },
+      "crypto-common-0.1.7.crate": {
+        "bytes": 9619,
+        "sha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
+      },
+      "crypto-common-0.2.2.crate": {
+        "bytes": 15449,
+        "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+      },
+      "ctutils-0.4.6.crate": {
+        "bytes": 35853,
+        "sha256": "fe3e9d21d39e6f39ff46e03d5b621424f88ee23d8a1672c6bfc9ccc7f2da4f6a"
+      },
+      "curve25519-dalek-5.1.0.crate": {
+        "bytes": 366637,
+        "sha256": "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
+      },
+      "curve25519-dalek-derive-0.1.1.crate": {
+        "bytes": 11723,
+        "sha256": "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3"
+      },
+      "der-0.8.3.crate": {
+        "bytes": 126204,
+        "sha256": "6a996a108feb8b427a6e12fcf6af4aa83409b79d72c15337d7741368131ee004"
+      },
+      "digest-0.10.7.crate": {
+        "bytes": 19557,
+        "sha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+      },
+      "digest-0.11.3.crate": {
+        "bytes": 28955,
+        "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+      },
+      "ed25519-3.0.0.crate": {
+        "bytes": 19256,
+        "sha256": "29fcf32e6c73d1079f83ab4d782de2d81620346a5f38c6237a86a22f8368980a"
+      },
+      "ed25519-dalek-3.0.0.crate": {
+        "bytes": 102545,
+        "sha256": "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de"
+      },
+      "equivalent-1.0.2.crate": {
+        "bytes": 7419,
+        "sha256": "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
+      },
+      "errno-0.3.14.crate": {
+        "bytes": 12002,
+        "sha256": "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+      },
+      "fallible-iterator-0.3.0.crate": {
+        "bytes": 19639,
+        "sha256": "2acce4a10f12dc2fb14a218589d4f1f62ef011b2d0cc4b3cb1bba8e94da14649"
+      },
+      "fallible-streaming-iterator-0.1.9.crate": {
+        "bytes": 9249,
+        "sha256": "7360491ce676a36bf9bb3c56c1aa791658183a54d2744120f27285738d90465a"
+      },
+      "fastrand-2.3.0.crate": {
+        "bytes": 15076,
+        "sha256": "37909eebbb50d72f9059c3b6d82c0463f2ff062c9e95845c43a6c9c0355411be"
+      },
+      "fiat-crypto-0.3.0.crate": {
+        "bytes": 600542,
+        "sha256": "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
+      },
+      "find-msvc-tools-0.1.9.crate": {
+        "bytes": 31493,
+        "sha256": "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
+      },
+      "foldhash-0.1.5.crate": {
+        "bytes": 21901,
+        "sha256": "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
+      },
+      "foldhash-0.2.0.crate": {
+        "bytes": 23329,
+        "sha256": "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+      },
+      "foreign-types-0.3.2.crate": {
+        "bytes": 7504,
+        "sha256": "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1"
+      },
+      "foreign-types-shared-0.1.1.crate": {
+        "bytes": 5672,
+        "sha256": "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b"
+      },
+      "fs2-0.4.3.crate": {
+        "bytes": 13138,
+        "sha256": "9564fc758e15025b46aa6643b1b77d047d1a56a1aea6e01002ac0c7026876213"
+      },
+      "generic-array-0.14.7.crate": {
+        "bytes": 15950,
+        "sha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+      },
+      "getrandom-0.2.17.crate": {
+        "bytes": 40780,
+        "sha256": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0"
+      },
+      "getrandom-0.4.2.crate": {
+        "bytes": 53905,
+        "sha256": "0de51e6874e94e7bf76d726fc5d13ba782deca734ff60d5bb2fb2607c7406555"
+      },
+      "hashbrown-0.15.5.crate": {
+        "bytes": 140908,
+        "sha256": "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
+      },
+      "hashbrown-0.16.1.crate": {
+        "bytes": 147785,
+        "sha256": "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
+      },
+      "hashbrown-0.17.1.crate": {
+        "bytes": 155512,
+        "sha256": "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
+      },
+      "hashlink-0.12.2.crate": {
+        "bytes": 33361,
+        "sha256": "a596f1b20ed2cc5ecac41a164aaebc7258057060f06c0cf7a2ba3991ee7990fb"
+      },
+      "heck-0.5.0.crate": {
+        "bytes": 11517,
+        "sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+      },
+      "hex-0.4.3.crate": {
+        "bytes": 13299,
+        "sha256": "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+      },
+      "hybrid-array-0.4.15.crate": {
+        "bytes": 36801,
+        "sha256": "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
+      },
+      "id-arena-2.3.0.crate": {
+        "bytes": 12883,
+        "sha256": "3d3067d79b975e8844ca9eb072e16b31c3c1c36928edf9c6789548c524d0d954"
+      },
+      "indexmap-2.13.1.crate": {
+        "bytes": 104085,
+        "sha256": "45a8a2b9cb3e0b0c1803dbb0758ffac5de2f425b23c28f518faabd9d805342ff"
+      },
+      "is_terminal_polyfill-1.70.2.crate": {
+        "bytes": 7548,
+        "sha256": "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
+      },
+      "itoa-1.0.18.crate": {
+        "bytes": 15935,
+        "sha256": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+      },
+      "js-sys-0.3.106.crate": {
+        "bytes": 113772,
+        "sha256": "7883d941dae510fb2d978fc3fe018c71c9e2892fd38854de3e8b92c2e5ad9cc5"
+      },
+      "keccak-0.2.2.crate": {
+        "bytes": 16975,
+        "sha256": "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
+      },
+      "leb128fmt-0.1.0.crate": {
+        "bytes": 14138,
+        "sha256": "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2"
+      },
+      "libc-0.2.184.crate": {
+        "bytes": 820172,
+        "sha256": "48f5d2a454e16a5ea0f4ced81bd44e4cfc7bd3a507b61887c99fd3538b28e4af"
+      },
+      "libsqlite3-sys-0.39.1.crate": {
+        "bytes": 2759388,
+        "sha256": "14a5f01b87b92705d07b433c06f96cbc764637d81a0bffb5734ce17cf0f9a2b3"
+      },
+      "linux-raw-sys-0.12.1.crate": {
+        "bytes": 3006116,
+        "sha256": "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+      },
+      "log-0.4.29.crate": {
+        "bytes": 51515,
+        "sha256": "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
+      },
+      "memchr-2.8.0.crate": {
+        "bytes": 97780,
+        "sha256": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79"
+      },
+      "ml-dsa-0.1.1.crate": {
+        "bytes": 54905,
+        "sha256": "add6b9d92e496f16f4526d68ff29da1483aba4b119baeab8bed3b9e3544a6f3d"
+      },
+      "module-lattice-0.2.3.crate": {
+        "bytes": 21697,
+        "sha256": "0c61b87c9683ab7cb1c6871d261ad5479b6b10ceb52c4352aaca3b5d35a8febe"
+      },
+      "nix-0.30.1.crate": {
+        "bytes": 342015,
+        "sha256": "74523f3a35e05aba87a1d978330aef40f67b0304ac79c1c00b294c9830543db6"
+      },
+      "num-traits-0.2.19.crate": {
+        "bytes": 51631,
+        "sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+      },
+      "once_cell-1.21.4.crate": {
+        "bytes": 35010,
+        "sha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+      },
+      "once_cell_polyfill-1.70.2.crate": {
+        "bytes": 7448,
+        "sha256": "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
+      },
+      "openssl-0.10.81.crate": {
+        "bytes": 311187,
+        "sha256": "77823a27f0babb03091cb9ed9ef80af3b39dbc82f97e8fa530374b7dafd87a45"
+      },
+      "openssl-macros-0.1.1.crate": {
+        "bytes": 5601,
+        "sha256": "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c"
+      },
+      "openssl-sys-0.9.117.crate": {
+        "bytes": 76045,
+        "sha256": "b47e7e6bb2c38cd930d25a23b40fa52e068c10e85f3e03a7f5ba5aaca5713695"
+      },
+      "pkcs8-0.11.0.crate": {
+        "bytes": 34863,
+        "sha256": "451913da69c775a56034ea8d9003d27ee8948e12443eae7c038ba100a4f21cb7"
+      },
+      "pkg-config-0.3.32.crate": {
+        "bytes": 21370,
+        "sha256": "7edddbd0b52d732b21ad9a5fab5c704c14cd949e5e9a1ec5929a24fded1b904c"
+      },
+      "prettyplease-0.2.37.crate": {
+        "bytes": 72033,
+        "sha256": "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
+      },
+      "proc-macro-crate-3.5.0.crate": {
+        "bytes": 12709,
+        "sha256": "e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f"
+      },
+      "proc-macro2-1.0.106.crate": {
+        "bytes": 59765,
+        "sha256": "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934"
+      },
+      "quote-1.0.45.crate": {
+        "bytes": 31564,
+        "sha256": "41f2619966050689382d2b44f664f4bc593e129785a36d6ee376ddf37259b924"
+      },
+      "r-efi-6.0.0.crate": {
+        "bytes": 65303,
+        "sha256": "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
+      },
+      "rand_core-0.10.1.crate": {
+        "bytes": 22833,
+        "sha256": "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
+      },
+      "rsqlite-vfs-0.1.1.crate": {
+        "bytes": 20095,
+        "sha256": "c51c9ae4df8a7fba42103df5c621fa3c37eccf3a3c650879e90fc48b11cc192c"
+      },
+      "rusqlite-0.41.1.crate": {
+        "bytes": 181833,
+        "sha256": "da9bba6f3506135e120a6586df05be18b48d18896600646a4bec8f993d91a594"
+      },
+      "rustc_version-0.4.1.crate": {
+        "bytes": 12245,
+        "sha256": "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92"
+      },
+      "rustix-1.1.6.crate": {
+        "bytes": 426484,
+        "sha256": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
+      },
+      "rustversion-1.0.23.crate": {
+        "bytes": 21013,
+        "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+      },
+      "semver-1.0.27.crate": {
+        "bytes": 30081,
+        "sha256": "d767eb0aabc880b29956c35734170f26ed551a859dbd361d140cdbeca61ab1e2"
+      },
+      "serde-1.0.229.crate": {
+        "bytes": 83669,
+        "sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+      },
+      "serde_core-1.0.229.crate": {
+        "bytes": 63100,
+        "sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+      },
+      "serde_derive-1.0.229.crate": {
+        "bytes": 59864,
+        "sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+      },
+      "serde_json-1.0.157.crate": {
+        "bytes": 160492,
+        "sha256": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+      },
+      "sha2-0.10.9.crate": {
+        "bytes": 29271,
+        "sha256": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+      },
+      "sha2-0.11.1.crate": {
+        "bytes": 32748,
+        "sha256": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
+      },
+      "sha2-asm-0.6.4.crate": {
+        "bytes": 12581,
+        "sha256": "b845214d6175804686b2bd482bcffe96651bb2d1200742b712003504a2dac1ab"
+      },
+      "shake-0.1.0.crate": {
+        "bytes": 340673,
+        "sha256": "09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a"
+      },
+      "shell-escape-0.1.5.crate": {
+        "bytes": 6847,
+        "sha256": "45bb67a18fa91266cc7807181f62f9178a6873bfad7dc788c42e6430db40184f"
+      },
+      "shlex-1.3.0.crate": {
+        "bytes": 18713,
+        "sha256": "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
+      },
+      "signature-3.0.0.crate": {
+        "bytes": 15027,
+        "sha256": "28d567dcbaf0049cb8ac2608a76cd95ff9e4412e1899d389ee400918ca7537f5"
+      },
+      "smallvec-1.15.1.crate": {
+        "bytes": 38116,
+        "sha256": "67b1b7a3b5fe4f1376887184045fcf45c69e92af734b7aaddc05fb777b6fbd03"
+      },
+      "socket2-0.6.1.crate": {
+        "bytes": 58486,
+        "sha256": "17129e116933cf371d018bb80ae557e889637989d8638274fb25622827b03881"
+      },
+      "spki-0.8.1.crate": {
+        "bytes": 20374,
+        "sha256": "7ef958a98b9d5da290cfc78946e9f3e61e1e62a18db0d92cac0b83cc161491a9"
+      },
+      "sponge-cursor-0.1.0.crate": {
+        "bytes": 11522,
+        "sha256": "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620"
+      },
+      "sqlite-wasm-rs-0.5.5.crate": {
+        "bytes": 5954429,
+        "sha256": "dc3efc0da82635d7e1ced0053bbbfa8c7ab9645d0bf36ceb4f7127bb85315d75"
+      },
+      "strsim-0.11.1.crate": {
+        "bytes": 14266,
+        "sha256": "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
+      },
+      "subtle-2.6.1.crate": {
+        "bytes": 14562,
+        "sha256": "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
+      },
+      "syn-2.0.117.crate": {
+        "bytes": 306011,
+        "sha256": "e665b8803e7b1d2a727f4023456bbbbe74da67099c585258af0ad9c5013b9b99"
+      },
+      "syn-3.0.9.crate": {
+        "bytes": 313970,
+        "sha256": "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
+      },
+      "tempfile-3.27.0.crate": {
+        "bytes": 44780,
+        "sha256": "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+      },
+      "thiserror-1.0.69.crate": {
+        "bytes": 22198,
+        "sha256": "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52"
+      },
+      "thiserror-2.0.21.crate": {
+        "bytes": 29021,
+        "sha256": "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+      },
+      "thiserror-impl-1.0.69.crate": {
+        "bytes": 18365,
+        "sha256": "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1"
+      },
+      "thiserror-impl-2.0.21.crate": {
+        "bytes": 21637,
+        "sha256": "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+      },
+      "toml_datetime-1.1.1+spec-1.1.0.crate": {
+        "bytes": 17982,
+        "sha256": "3165f65f62e28e0115a00b2ebdd37eb6f3b641855f9d636d3cd4103767159ad7"
+      },
+      "toml_edit-0.25.13+spec-1.1.0.crate": {
+        "bytes": 68589,
+        "sha256": "6975367e4d2ef766d86af01ffad14b622fecc8d4357a998fbc4deb6e9bacaf9b"
+      },
+      "toml_parser-1.1.3+spec-1.1.0.crate": {
+        "bytes": 35888,
+        "sha256": "1d38ac1cf9b95face32296c0a3ede1fdc270627c9d9c02a7274dd6d960dc4d56"
+      },
+      "typenum-1.20.1.crate": {
+        "bytes": 105479,
+        "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+      },
+      "unicode-ident-1.0.24.crate": {
+        "bytes": 49298,
+        "sha256": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
+      },
+      "unicode-xid-0.2.6.crate": {
+        "bytes": 15744,
+        "sha256": "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
+      },
+      "utf8parse-0.2.2.crate": {
+        "bytes": 13499,
+        "sha256": "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
+      },
+      "vcpkg-0.2.15.crate": {
+        "bytes": 228735,
+        "sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
+      },
+      "version_check-0.9.5.crate": {
+        "bytes": 15554,
+        "sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+      },
+      "wait-timeout-0.2.1.crate": {
+        "bytes": 11435,
+        "sha256": "09ac3b126d3914f9849036f826e054cbabdc8519970b8998ddaf3b5bd3c65f11"
+      },
+      "wasi-0.11.1+wasi-snapshot-preview1.crate": {
+        "bytes": 28477,
+        "sha256": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
+      },
+      "wasip2-1.0.2+wasi-0.2.9.crate": {
+        "bytes": 129778,
+        "sha256": "9517f9239f02c069db75e65f174b3da828fe5f5b945c4dd26bd25d89c03ebcf5"
+      },
+      "wasip3-0.4.0+wasi-0.3.0-rc-2026-01-06.crate": {
+        "bytes": 123354,
+        "sha256": "5428f8bf88ea5ddc08faddef2ac4a67e390b88186c703ce6dbd955e1c145aca5"
+      },
+      "wasm-bindgen-0.2.129.crate": {
+        "bytes": 70859,
+        "sha256": "9bb54f33acc68fd454578d9820b0bde1a1a3d17aa17bb7b6595806d02886d409"
+      },
+      "wasm-bindgen-macro-0.2.129.crate": {
+        "bytes": 9612,
+        "sha256": "2e29d0c35b16e224a7eeb5cd2d25e3e1968fbd65604117b44d3b789d00ee8535"
+      },
+      "wasm-bindgen-macro-support-0.2.129.crate": {
+        "bytes": 120366,
+        "sha256": "6f501a8bc3719dba86ef8ae4728879c08001bea749eb1333ac5b91e040e2a6b7"
+      },
+      "wasm-bindgen-shared-0.2.129.crate": {
+        "bytes": 13023,
+        "sha256": "23f0c9c52aa7cd7d77769a4cfe2a9adb1b331f489a41d912ce14513d5ab995c6"
+      },
+      "wasm-encoder-0.244.0.crate": {
+        "bytes": 85804,
+        "sha256": "990065f2fe63003fe337b932cfb5e3b80e0b4d0f5ff650e6985b1048f62c8319"
+      },
+      "wasm-metadata-0.244.0.crate": {
+        "bytes": 21500,
+        "sha256": "bb0e353e6a2fbdc176932bbaab493762eb1255a7900fe0fea1a2f96c296cc909"
+      },
+      "wasmparser-0.244.0.crate": {
+        "bytes": 265607,
+        "sha256": "47b807c72e1bac69382b3a6fb3dbe8ea4c0ed87ff5629b8685ae6b9a611028fe"
+      },
+      "winapi-0.3.9.crate": {
+        "bytes": 1200382,
+        "sha256": "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419"
+      },
+      "winapi-i686-pc-windows-gnu-0.4.0.crate": {
+        "bytes": 2918815,
+        "sha256": "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
+      },
+      "winapi-x86_64-pc-windows-gnu-0.4.0.crate": {
+        "bytes": 2947998,
+        "sha256": "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
+      },
+      "windows-link-0.2.1.crate": {
+        "bytes": 6133,
+        "sha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+      },
+      "windows-sys-0.60.2.crate": {
+        "bytes": 2518479,
+        "sha256": "f2f500e4d28234f72040990ec9d39e3a6b950f9f22d3dba18416c35882612bcb"
+      },
+      "windows-targets-0.53.5.crate": {
+        "bytes": 7126,
+        "sha256": "4945f9f551b88e0d65f3db0bc25c33b8acea4d9e41163edf90dcd0b19f9069f3"
+      },
+      "windows_aarch64_gnullvm-0.53.1.crate": {
+        "bytes": 787748,
+        "sha256": "a9d8416fa8b42f5c947f8482c43e7d89e73a173cead56d044f6a56104a6d1b53"
+      },
+      "windows_aarch64_msvc-0.53.1.crate": {
+        "bytes": 838009,
+        "sha256": "b9d782e804c2f632e395708e99a94275910eb9100b2114651e04744e9b125006"
+      },
+      "windows_i686_gnu-0.53.1.crate": {
+        "bytes": 939775,
+        "sha256": "960e6da069d81e09becb0ca57a65220ddff016ff2d6af6a223cf372a506593a3"
+      },
+      "windows_i686_gnullvm-0.53.1.crate": {
+        "bytes": 857396,
+        "sha256": "fa7359d10048f68ab8b09fa71c3daccfb0e9b559aed648a8f95469c27057180c"
+      },
+      "windows_i686_msvc-0.53.1.crate": {
+        "bytes": 907688,
+        "sha256": "1e7ac75179f18232fe9c285163565a57ef8d3c89254a30685b57d83a38d326c2"
+      },
+      "windows_x86_64_gnu-0.53.1.crate": {
+        "bytes": 903712,
+        "sha256": "9c3842cdd74a865a8066ab39c8a7a473c0778a3f29370b5fd6b4b9aa7df4a499"
+      },
+      "windows_x86_64_gnullvm-0.53.1.crate": {
+        "bytes": 787739,
+        "sha256": "0ffa179e2d07eee8ad8f57493436566c7cc30ac536a3379fdf008f47f6bb7ae1"
+      },
+      "windows_x86_64_msvc-0.53.1.crate": {
+        "bytes": 837950,
+        "sha256": "d6bbff5f0aada427a1e5a6da5f1f98158182f26556f345ac9e04d36d0ebed650"
+      },
+      "winnow-1.0.4.crate": {
+        "bytes": 188513,
+        "sha256": "23b97319f7b8343df12cc98938e5c3eb436064524c8d2b4e30a1d3a36eecdf81"
+      },
+      "wit-bindgen-0.51.0.crate": {
+        "bytes": 68035,
+        "sha256": "d7249219f66ced02969388cf2bb044a09756a083d0fab1e566056b04d9fbcaa5"
+      },
+      "wit-bindgen-core-0.51.0.crate": {
+        "bytes": 35048,
+        "sha256": "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc"
+      },
+      "wit-bindgen-rust-0.51.0.crate": {
+        "bytes": 57051,
+        "sha256": "b7c566e0f4b284dd6561c786d9cb0142da491f46a9fbed79ea69cdad5db17f21"
+      },
+      "wit-bindgen-rust-macro-0.51.0.crate": {
+        "bytes": 14283,
+        "sha256": "0c0f9bfd77e6a48eccf51359e3ae77140a7f50b1e2ebfe62422d8afdaffab17a"
+      },
+      "wit-component-0.244.0.crate": {
+        "bytes": 256882,
+        "sha256": "9d66ea20e9553b30172b5e831994e35fbde2d165325bec84fc43dbf6f4eb9cb2"
+      },
+      "wit-parser-0.244.0.crate": {
+        "bytes": 159371,
+        "sha256": "ecc8ac4bc1dc3381b7f59c34f00b67e18f910c2c0f50015669dde7def656a736"
+      },
+      "zeroize-1.9.1.crate": {
+        "bytes": 25043,
+        "sha256": "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
+      },
+      "zmij-1.0.21.crate": {
+        "bytes": 26665,
+        "sha256": "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa"
+      }
+    },
+    "old_fuzz": {
+      "anyhow-1.0.103.crate": {
+        "bytes": 48746,
+        "sha256": "2a4385e2e34eb35d6b3efe798b9eb88096925d87726c0798709bf56d9ed84af3"
+      },
+      "arbitrary-1.4.2.crate": {
+        "bytes": 38307,
+        "sha256": "c3d036a3c4ab069c7b410a2ce876bd74808d2d0888a82667669f8e783a898bf1"
+      },
+      "autocfg-1.5.1.crate": {
+        "bytes": 18911,
+        "sha256": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+      },
+      "base64ct-1.8.3.crate": {
+        "bytes": 32227,
+        "sha256": "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
+      },
+      "bitflags-2.11.0.crate": {
+        "bytes": 48906,
+        "sha256": "843867be96c8daad0d758b57df9392b6d8d271134fce549de6ce169ff98a92af"
+      },
+      "block-buffer-0.10.4.crate": {
+        "bytes": 10538,
+        "sha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+      },
+      "block-buffer-0.12.1.crate": {
+        "bytes": 15902,
+        "sha256": "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
+      },
+      "borsh-1.8.1.crate": {
+        "bytes": 85266,
+        "sha256": "553c5d846a6ba5150c65e3b1b8ec073bcf1abc20f9b7220de384a4443ea4e20a"
+      },
+      "borsh-derive-1.8.1.crate": {
+        "bytes": 33529,
+        "sha256": "12cdfe656708a01f89b451a7d36466e6fe6c414de0aa18fc54f864f6f9ca9f56"
+      },
+      "bumpalo-3.20.3.crate": {
+        "bytes": 98671,
+        "sha256": "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
+      },
+      "bytes-1.12.1.crate": {
+        "bytes": 75667,
+        "sha256": "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
+      },
+      "cc-1.2.59.crate": {
+        "bytes": 96779,
+        "sha256": "b7a4d3ec6524d28a329fc53654bbadc9bdd7b0431f5d65f1a56ffb28a1ee5283"
+      },
+      "cfg-if-1.0.4.crate": {
+        "bytes": 9360,
+        "sha256": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
+      },
+      "cfg_aliases-0.2.2.crate": {
+        "bytes": 6527,
+        "sha256": "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
+      },
+      "cmov-0.5.4.crate": {
+        "bytes": 27367,
+        "sha256": "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
+      },
+      "const-oid-0.10.2.crate": {
+        "bytes": 61449,
+        "sha256": "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
+      },
+      "cpufeatures-0.2.17.crate": {
+        "bytes": 13466,
+        "sha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
+      },
+      "cpufeatures-0.3.1.crate": {
+        "bytes": 14272,
+        "sha256": "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
+      },
+      "crypto-common-0.1.7.crate": {
+        "bytes": 9619,
+        "sha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
+      },
+      "crypto-common-0.2.2.crate": {
+        "bytes": 15449,
+        "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+      },
+      "ctutils-0.4.6.crate": {
+        "bytes": 35853,
+        "sha256": "fe3e9d21d39e6f39ff46e03d5b621424f88ee23d8a1672c6bfc9ccc7f2da4f6a"
+      },
+      "curve25519-dalek-5.1.0.crate": {
+        "bytes": 366637,
+        "sha256": "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
+      },
+      "curve25519-dalek-derive-0.1.1.crate": {
+        "bytes": 11723,
+        "sha256": "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3"
+      },
+      "der-0.8.3.crate": {
+        "bytes": 126204,
+        "sha256": "6a996a108feb8b427a6e12fcf6af4aa83409b79d72c15337d7741368131ee004"
+      },
+      "digest-0.10.7.crate": {
+        "bytes": 19557,
+        "sha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+      },
+      "digest-0.11.3.crate": {
+        "bytes": 28955,
+        "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+      },
+      "ed25519-3.0.0.crate": {
+        "bytes": 19256,
+        "sha256": "29fcf32e6c73d1079f83ab4d782de2d81620346a5f38c6237a86a22f8368980a"
+      },
+      "ed25519-dalek-3.0.0.crate": {
+        "bytes": 102545,
+        "sha256": "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de"
+      },
+      "equivalent-1.0.2.crate": {
+        "bytes": 7419,
+        "sha256": "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
+      },
+      "errno-0.3.14.crate": {
+        "bytes": 12002,
+        "sha256": "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+      },
+      "fallible-iterator-0.3.0.crate": {
+        "bytes": 19639,
+        "sha256": "2acce4a10f12dc2fb14a218589d4f1f62ef011b2d0cc4b3cb1bba8e94da14649"
+      },
+      "fallible-streaming-iterator-0.1.9.crate": {
+        "bytes": 9249,
+        "sha256": "7360491ce676a36bf9bb3c56c1aa791658183a54d2744120f27285738d90465a"
+      },
+      "fastrand-2.3.0.crate": {
+        "bytes": 15076,
+        "sha256": "37909eebbb50d72f9059c3b6d82c0463f2ff062c9e95845c43a6c9c0355411be"
+      },
+      "fiat-crypto-0.3.0.crate": {
+        "bytes": 600542,
+        "sha256": "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
+      },
+      "find-msvc-tools-0.1.9.crate": {
+        "bytes": 31493,
+        "sha256": "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
+      },
+      "foldhash-0.1.5.crate": {
+        "bytes": 21901,
+        "sha256": "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
+      },
+      "foldhash-0.2.0.crate": {
+        "bytes": 23329,
+        "sha256": "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+      },
+      "fs2-0.4.3.crate": {
+        "bytes": 13138,
+        "sha256": "9564fc758e15025b46aa6643b1b77d047d1a56a1aea6e01002ac0c7026876213"
+      },
+      "generic-array-0.14.7.crate": {
+        "bytes": 15950,
+        "sha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+      },
+      "getrandom-0.2.17.crate": {
+        "bytes": 40780,
+        "sha256": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0"
+      },
+      "getrandom-0.4.2.crate": {
+        "bytes": 53905,
+        "sha256": "0de51e6874e94e7bf76d726fc5d13ba782deca734ff60d5bb2fb2607c7406555"
+      },
+      "hashbrown-0.15.5.crate": {
+        "bytes": 140908,
+        "sha256": "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
+      },
+      "hashbrown-0.16.1.crate": {
+        "bytes": 147785,
+        "sha256": "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
+      },
+      "hashbrown-0.17.1.crate": {
+        "bytes": 155512,
+        "sha256": "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
+      },
+      "hashlink-0.12.2.crate": {
+        "bytes": 33361,
+        "sha256": "a596f1b20ed2cc5ecac41a164aaebc7258057060f06c0cf7a2ba3991ee7990fb"
+      },
+      "heck-0.5.0.crate": {
+        "bytes": 11517,
+        "sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+      },
+      "hex-0.4.3.crate": {
+        "bytes": 13299,
+        "sha256": "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+      },
+      "hybrid-array-0.4.15.crate": {
+        "bytes": 36801,
+        "sha256": "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
+      },
+      "id-arena-2.3.0.crate": {
+        "bytes": 12883,
+        "sha256": "3d3067d79b975e8844ca9eb072e16b31c3c1c36928edf9c6789548c524d0d954"
+      },
+      "indexmap-2.13.1.crate": {
+        "bytes": 104085,
+        "sha256": "45a8a2b9cb3e0b0c1803dbb0758ffac5de2f425b23c28f518faabd9d805342ff"
+      },
+      "itoa-1.0.18.crate": {
+        "bytes": 15935,
+        "sha256": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+      },
+      "jobserver-0.1.35.crate": {
+        "bytes": 28890,
+        "sha256": "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3"
+      },
+      "js-sys-0.3.106.crate": {
+        "bytes": 113772,
+        "sha256": "7883d941dae510fb2d978fc3fe018c71c9e2892fd38854de3e8b92c2e5ad9cc5"
+      },
+      "keccak-0.2.2.crate": {
+        "bytes": 16975,
+        "sha256": "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
+      },
+      "leb128fmt-0.1.0.crate": {
+        "bytes": 14138,
+        "sha256": "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2"
+      },
+      "libc-0.2.184.crate": {
+        "bytes": 820172,
+        "sha256": "48f5d2a454e16a5ea0f4ced81bd44e4cfc7bd3a507b61887c99fd3538b28e4af"
+      },
+      "libfuzzer-sys-0.4.10.crate": {
+        "bytes": 133968,
+        "sha256": "5037190e1f70cbeef565bd267599242926f724d3b8a9f510fd7e0b540cfa4404"
+      },
+      "libsqlite3-sys-0.39.1.crate": {
+        "bytes": 2759388,
+        "sha256": "14a5f01b87b92705d07b433c06f96cbc764637d81a0bffb5734ce17cf0f9a2b3"
+      },
+      "linux-raw-sys-0.12.1.crate": {
+        "bytes": 3006116,
+        "sha256": "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+      },
+      "log-0.4.29.crate": {
+        "bytes": 51515,
+        "sha256": "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
+      },
+      "memchr-2.8.0.crate": {
+        "bytes": 97780,
+        "sha256": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79"
+      },
+      "ml-dsa-0.1.1.crate": {
+        "bytes": 54905,
+        "sha256": "add6b9d92e496f16f4526d68ff29da1483aba4b119baeab8bed3b9e3544a6f3d"
+      },
+      "module-lattice-0.2.3.crate": {
+        "bytes": 21697,
+        "sha256": "0c61b87c9683ab7cb1c6871d261ad5479b6b10ceb52c4352aaca3b5d35a8febe"
+      },
+      "nix-0.30.1.crate": {
+        "bytes": 342015,
+        "sha256": "74523f3a35e05aba87a1d978330aef40f67b0304ac79c1c00b294c9830543db6"
+      },
+      "num-traits-0.2.19.crate": {
+        "bytes": 51631,
+        "sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+      },
+      "once_cell-1.21.4.crate": {
+        "bytes": 35010,
+        "sha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+      },
+      "pkcs8-0.11.0.crate": {
+        "bytes": 34863,
+        "sha256": "451913da69c775a56034ea8d9003d27ee8948e12443eae7c038ba100a4f21cb7"
+      },
+      "pkg-config-0.3.32.crate": {
+        "bytes": 21370,
+        "sha256": "7edddbd0b52d732b21ad9a5fab5c704c14cd949e5e9a1ec5929a24fded1b904c"
+      },
+      "prettyplease-0.2.37.crate": {
+        "bytes": 72033,
+        "sha256": "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
+      },
+      "proc-macro-crate-3.5.0.crate": {
+        "bytes": 12709,
+        "sha256": "e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f"
+      },
+      "proc-macro2-1.0.106.crate": {
+        "bytes": 59765,
+        "sha256": "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934"
+      },
+      "quote-1.0.45.crate": {
+        "bytes": 31564,
+        "sha256": "41f2619966050689382d2b44f664f4bc593e129785a36d6ee376ddf37259b924"
+      },
+      "r-efi-6.0.0.crate": {
+        "bytes": 65303,
+        "sha256": "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
+      },
+      "rsqlite-vfs-0.1.1.crate": {
+        "bytes": 20095,
+        "sha256": "c51c9ae4df8a7fba42103df5c621fa3c37eccf3a3c650879e90fc48b11cc192c"
+      },
+      "rusqlite-0.41.1.crate": {
+        "bytes": 181833,
+        "sha256": "da9bba6f3506135e120a6586df05be18b48d18896600646a4bec8f993d91a594"
+      },
+      "rustc_version-0.4.1.crate": {
+        "bytes": 12245,
+        "sha256": "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92"
+      },
+      "rustix-1.1.6.crate": {
+        "bytes": 426484,
+        "sha256": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
+      },
+      "rustversion-1.0.23.crate": {
+        "bytes": 21013,
+        "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+      },
+      "semver-1.0.27.crate": {
+        "bytes": 30081,
+        "sha256": "d767eb0aabc880b29956c35734170f26ed551a859dbd361d140cdbeca61ab1e2"
+      },
+      "serde-1.0.229.crate": {
+        "bytes": 83669,
+        "sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+      },
+      "serde_core-1.0.229.crate": {
+        "bytes": 63100,
+        "sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+      },
+      "serde_derive-1.0.229.crate": {
+        "bytes": 59864,
+        "sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+      },
+      "serde_json-1.0.157.crate": {
+        "bytes": 160492,
+        "sha256": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+      },
+      "sha2-0.10.9.crate": {
+        "bytes": 29271,
+        "sha256": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+      },
+      "sha2-0.11.1.crate": {
+        "bytes": 32748,
+        "sha256": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
+      },
+      "sha2-asm-0.6.4.crate": {
+        "bytes": 12581,
+        "sha256": "b845214d6175804686b2bd482bcffe96651bb2d1200742b712003504a2dac1ab"
+      },
+      "shake-0.1.0.crate": {
+        "bytes": 340673,
+        "sha256": "09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a"
+      },
+      "shlex-1.3.0.crate": {
+        "bytes": 18713,
+        "sha256": "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
+      },
+      "signature-3.0.0.crate": {
+        "bytes": 15027,
+        "sha256": "28d567dcbaf0049cb8ac2608a76cd95ff9e4412e1899d389ee400918ca7537f5"
+      },
+      "smallvec-1.15.1.crate": {
+        "bytes": 38116,
+        "sha256": "67b1b7a3b5fe4f1376887184045fcf45c69e92af734b7aaddc05fb777b6fbd03"
+      },
+      "spki-0.8.1.crate": {
+        "bytes": 20374,
+        "sha256": "7ef958a98b9d5da290cfc78946e9f3e61e1e62a18db0d92cac0b83cc161491a9"
+      },
+      "sponge-cursor-0.1.0.crate": {
+        "bytes": 11522,
+        "sha256": "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620"
+      },
+      "sqlite-wasm-rs-0.5.5.crate": {
+        "bytes": 5954429,
+        "sha256": "dc3efc0da82635d7e1ced0053bbbfa8c7ab9645d0bf36ceb4f7127bb85315d75"
+      },
+      "subtle-2.6.1.crate": {
+        "bytes": 14562,
+        "sha256": "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
+      },
+      "syn-2.0.117.crate": {
+        "bytes": 306011,
+        "sha256": "e665b8803e7b1d2a727f4023456bbbbe74da67099c585258af0ad9c5013b9b99"
+      },
+      "syn-3.0.9.crate": {
+        "bytes": 313970,
+        "sha256": "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
+      },
+      "tempfile-3.27.0.crate": {
+        "bytes": 44780,
+        "sha256": "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+      },
+      "thiserror-1.0.69.crate": {
+        "bytes": 22198,
+        "sha256": "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52"
+      },
+      "thiserror-2.0.21.crate": {
+        "bytes": 29021,
+        "sha256": "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+      },
+      "thiserror-impl-1.0.69.crate": {
+        "bytes": 18365,
+        "sha256": "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1"
+      },
+      "thiserror-impl-2.0.21.crate": {
+        "bytes": 21637,
+        "sha256": "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+      },
+      "toml_datetime-1.1.1+spec-1.1.0.crate": {
+        "bytes": 17982,
+        "sha256": "3165f65f62e28e0115a00b2ebdd37eb6f3b641855f9d636d3cd4103767159ad7"
+      },
+      "toml_edit-0.25.13+spec-1.1.0.crate": {
+        "bytes": 68589,
+        "sha256": "6975367e4d2ef766d86af01ffad14b622fecc8d4357a998fbc4deb6e9bacaf9b"
+      },
+      "toml_parser-1.1.3+spec-1.1.0.crate": {
+        "bytes": 35888,
+        "sha256": "1d38ac1cf9b95face32296c0a3ede1fdc270627c9d9c02a7274dd6d960dc4d56"
+      },
+      "typenum-1.20.1.crate": {
+        "bytes": 105479,
+        "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+      },
+      "unicode-ident-1.0.24.crate": {
+        "bytes": 49298,
+        "sha256": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
+      },
+      "unicode-xid-0.2.6.crate": {
+        "bytes": 15744,
+        "sha256": "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
+      },
+      "vcpkg-0.2.15.crate": {
+        "bytes": 228735,
+        "sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
+      },
+      "version_check-0.9.5.crate": {
+        "bytes": 15554,
+        "sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+      },
+      "wasi-0.11.1+wasi-snapshot-preview1.crate": {
+        "bytes": 28477,
+        "sha256": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
+      },
+      "wasip2-1.0.2+wasi-0.2.9.crate": {
+        "bytes": 129778,
+        "sha256": "9517f9239f02c069db75e65f174b3da828fe5f5b945c4dd26bd25d89c03ebcf5"
+      },
+      "wasip3-0.4.0+wasi-0.3.0-rc-2026-01-06.crate": {
+        "bytes": 123354,
+        "sha256": "5428f8bf88ea5ddc08faddef2ac4a67e390b88186c703ce6dbd955e1c145aca5"
+      },
+      "wasm-bindgen-0.2.129.crate": {
+        "bytes": 70859,
+        "sha256": "9bb54f33acc68fd454578d9820b0bde1a1a3d17aa17bb7b6595806d02886d409"
+      },
+      "wasm-bindgen-macro-0.2.129.crate": {
+        "bytes": 9612,
+        "sha256": "2e29d0c35b16e224a7eeb5cd2d25e3e1968fbd65604117b44d3b789d00ee8535"
+      },
+      "wasm-bindgen-macro-support-0.2.129.crate": {
+        "bytes": 120366,
+        "sha256": "6f501a8bc3719dba86ef8ae4728879c08001bea749eb1333ac5b91e040e2a6b7"
+      },
+      "wasm-bindgen-shared-0.2.129.crate": {
+        "bytes": 13023,
+        "sha256": "23f0c9c52aa7cd7d77769a4cfe2a9adb1b331f489a41d912ce14513d5ab995c6"
+      },
+      "wasm-encoder-0.244.0.crate": {
+        "bytes": 85804,
+        "sha256": "990065f2fe63003fe337b932cfb5e3b80e0b4d0f5ff650e6985b1048f62c8319"
+      },
+      "wasm-metadata-0.244.0.crate": {
+        "bytes": 21500,
+        "sha256": "bb0e353e6a2fbdc176932bbaab493762eb1255a7900fe0fea1a2f96c296cc909"
+      },
+      "wasmparser-0.244.0.crate": {
+        "bytes": 265607,
+        "sha256": "47b807c72e1bac69382b3a6fb3dbe8ea4c0ed87ff5629b8685ae6b9a611028fe"
+      },
+      "winapi-0.3.9.crate": {
+        "bytes": 1200382,
+        "sha256": "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419"
+      },
+      "winapi-i686-pc-windows-gnu-0.4.0.crate": {
+        "bytes": 2918815,
+        "sha256": "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
+      },
+      "winapi-x86_64-pc-windows-gnu-0.4.0.crate": {
+        "bytes": 2947998,
+        "sha256": "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
+      },
+      "windows-link-0.2.1.crate": {
+        "bytes": 6133,
+        "sha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+      },
+      "windows-sys-0.60.2.crate": {
+        "bytes": 2518479,
+        "sha256": "f2f500e4d28234f72040990ec9d39e3a6b950f9f22d3dba18416c35882612bcb"
+      },
+      "windows-targets-0.53.5.crate": {
+        "bytes": 7126,
+        "sha256": "4945f9f551b88e0d65f3db0bc25c33b8acea4d9e41163edf90dcd0b19f9069f3"
+      },
+      "windows_aarch64_gnullvm-0.53.1.crate": {
+        "bytes": 787748,
+        "sha256": "a9d8416fa8b42f5c947f8482c43e7d89e73a173cead56d044f6a56104a6d1b53"
+      },
+      "windows_aarch64_msvc-0.53.1.crate": {
+        "bytes": 838009,
+        "sha256": "b9d782e804c2f632e395708e99a94275910eb9100b2114651e04744e9b125006"
+      },
+      "windows_i686_gnu-0.53.1.crate": {
+        "bytes": 939775,
+        "sha256": "960e6da069d81e09becb0ca57a65220ddff016ff2d6af6a223cf372a506593a3"
+      },
+      "windows_i686_gnullvm-0.53.1.crate": {
+        "bytes": 857396,
+        "sha256": "fa7359d10048f68ab8b09fa71c3daccfb0e9b559aed648a8f95469c27057180c"
+      },
+      "windows_i686_msvc-0.53.1.crate": {
+        "bytes": 907688,
+        "sha256": "1e7ac75179f18232fe9c285163565a57ef8d3c89254a30685b57d83a38d326c2"
+      },
+      "windows_x86_64_gnu-0.53.1.crate": {
+        "bytes": 903712,
+        "sha256": "9c3842cdd74a865a8066ab39c8a7a473c0778a3f29370b5fd6b4b9aa7df4a499"
+      },
+      "windows_x86_64_gnullvm-0.53.1.crate": {
+        "bytes": 787739,
+        "sha256": "0ffa179e2d07eee8ad8f57493436566c7cc30ac536a3379fdf008f47f6bb7ae1"
+      },
+      "windows_x86_64_msvc-0.53.1.crate": {
+        "bytes": 837950,
+        "sha256": "d6bbff5f0aada427a1e5a6da5f1f98158182f26556f345ac9e04d36d0ebed650"
+      },
+      "winnow-1.0.4.crate": {
+        "bytes": 188513,
+        "sha256": "23b97319f7b8343df12cc98938e5c3eb436064524c8d2b4e30a1d3a36eecdf81"
+      },
+      "wit-bindgen-0.51.0.crate": {
+        "bytes": 68035,
+        "sha256": "d7249219f66ced02969388cf2bb044a09756a083d0fab1e566056b04d9fbcaa5"
+      },
+      "wit-bindgen-core-0.51.0.crate": {
+        "bytes": 35048,
+        "sha256": "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc"
+      },
+      "wit-bindgen-rust-0.51.0.crate": {
+        "bytes": 57051,
+        "sha256": "b7c566e0f4b284dd6561c786d9cb0142da491f46a9fbed79ea69cdad5db17f21"
+      },
+      "wit-bindgen-rust-macro-0.51.0.crate": {
+        "bytes": 14283,
+        "sha256": "0c0f9bfd77e6a48eccf51359e3ae77140a7f50b1e2ebfe62422d8afdaffab17a"
+      },
+      "wit-component-0.244.0.crate": {
+        "bytes": 256882,
+        "sha256": "9d66ea20e9553b30172b5e831994e35fbde2d165325bec84fc43dbf6f4eb9cb2"
+      },
+      "wit-parser-0.244.0.crate": {
+        "bytes": 159371,
+        "sha256": "ecc8ac4bc1dc3381b7f59c34f00b67e18f910c2c0f50015669dde7def656a736"
+      },
+      "zeroize-1.9.1.crate": {
+        "bytes": 25043,
+        "sha256": "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
+      },
+      "zmij-1.0.21.crate": {
+        "bytes": 26665,
+        "sha256": "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa"
+      }
+    },
+    "old_workspace": {
+      "anstream-1.0.0.crate": {
+        "bytes": 28916,
+        "sha256": "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
+      },
+      "anstyle-1.0.14.crate": {
+        "bytes": 17787,
+        "sha256": "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
+      },
+      "anstyle-parse-1.0.0.crate": {
+        "bytes": 22042,
+        "sha256": "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
+      },
+      "anstyle-query-1.1.5.crate": {
+        "bytes": 10264,
+        "sha256": "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
+      },
+      "anstyle-wincon-3.0.11.crate": {
+        "bytes": 12638,
+        "sha256": "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
+      },
+      "anyhow-1.0.103.crate": {
+        "bytes": 48746,
+        "sha256": "2a4385e2e34eb35d6b3efe798b9eb88096925d87726c0798709bf56d9ed84af3"
+      },
+      "autocfg-1.5.1.crate": {
+        "bytes": 18911,
+        "sha256": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+      },
+      "base64ct-1.8.3.crate": {
+        "bytes": 32227,
+        "sha256": "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
+      },
+      "bitflags-2.11.0.crate": {
+        "bytes": 48906,
+        "sha256": "843867be96c8daad0d758b57df9392b6d8d271134fce549de6ce169ff98a92af"
+      },
+      "block-buffer-0.10.4.crate": {
+        "bytes": 10538,
+        "sha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+      },
+      "block-buffer-0.12.1.crate": {
+        "bytes": 15902,
+        "sha256": "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
+      },
+      "borsh-1.8.1.crate": {
+        "bytes": 85266,
+        "sha256": "553c5d846a6ba5150c65e3b1b8ec073bcf1abc20f9b7220de384a4443ea4e20a"
+      },
+      "borsh-derive-1.8.1.crate": {
+        "bytes": 33529,
+        "sha256": "12cdfe656708a01f89b451a7d36466e6fe6c414de0aa18fc54f864f6f9ca9f56"
+      },
+      "bumpalo-3.20.3.crate": {
+        "bytes": 98671,
+        "sha256": "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
+      },
+      "bytes-1.12.1.crate": {
+        "bytes": 75667,
+        "sha256": "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
+      },
+      "cc-1.2.59.crate": {
+        "bytes": 96779,
+        "sha256": "b7a4d3ec6524d28a329fc53654bbadc9bdd7b0431f5d65f1a56ffb28a1ee5283"
+      },
+      "cfg-if-1.0.4.crate": {
+        "bytes": 9360,
+        "sha256": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
+      },
+      "cfg_aliases-0.2.2.crate": {
+        "bytes": 6527,
+        "sha256": "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
+      },
+      "clap-4.6.7.crate": {
+        "bytes": 65831,
+        "sha256": "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
+      },
+      "clap_builder-4.6.7.crate": {
+        "bytes": 171709,
+        "sha256": "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
+      },
+      "clap_derive-4.6.7.crate": {
+        "bytes": 33942,
+        "sha256": "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
+      },
+      "clap_lex-1.1.0.crate": {
+        "bytes": 13470,
+        "sha256": "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9"
+      },
+      "cmov-0.5.4.crate": {
+        "bytes": 27367,
+        "sha256": "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
+      },
+      "colorchoice-1.0.5.crate": {
+        "bytes": 8187,
+        "sha256": "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
+      },
+      "const-oid-0.10.2.crate": {
+        "bytes": 61449,
+        "sha256": "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
+      },
+      "cpufeatures-0.2.17.crate": {
+        "bytes": 13466,
+        "sha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
+      },
+      "cpufeatures-0.3.1.crate": {
+        "bytes": 14272,
+        "sha256": "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
+      },
+      "crypto-common-0.1.7.crate": {
+        "bytes": 9619,
+        "sha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
+      },
+      "crypto-common-0.2.2.crate": {
+        "bytes": 15449,
+        "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+      },
+      "ctutils-0.4.6.crate": {
+        "bytes": 35853,
+        "sha256": "fe3e9d21d39e6f39ff46e03d5b621424f88ee23d8a1672c6bfc9ccc7f2da4f6a"
+      },
+      "curve25519-dalek-5.1.0.crate": {
+        "bytes": 366637,
+        "sha256": "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
+      },
+      "curve25519-dalek-derive-0.1.1.crate": {
+        "bytes": 11723,
+        "sha256": "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3"
+      },
+      "der-0.8.3.crate": {
+        "bytes": 126204,
+        "sha256": "6a996a108feb8b427a6e12fcf6af4aa83409b79d72c15337d7741368131ee004"
+      },
+      "digest-0.10.7.crate": {
+        "bytes": 19557,
+        "sha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+      },
+      "digest-0.11.3.crate": {
+        "bytes": 28955,
+        "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+      },
+      "ed25519-3.0.0.crate": {
+        "bytes": 19256,
+        "sha256": "29fcf32e6c73d1079f83ab4d782de2d81620346a5f38c6237a86a22f8368980a"
+      },
+      "ed25519-dalek-3.0.0.crate": {
+        "bytes": 102545,
+        "sha256": "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de"
+      },
+      "equivalent-1.0.2.crate": {
+        "bytes": 7419,
+        "sha256": "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
+      },
+      "errno-0.3.14.crate": {
+        "bytes": 12002,
+        "sha256": "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+      },
+      "fallible-iterator-0.3.0.crate": {
+        "bytes": 19639,
+        "sha256": "2acce4a10f12dc2fb14a218589d4f1f62ef011b2d0cc4b3cb1bba8e94da14649"
+      },
+      "fallible-streaming-iterator-0.1.9.crate": {
+        "bytes": 9249,
+        "sha256": "7360491ce676a36bf9bb3c56c1aa791658183a54d2744120f27285738d90465a"
+      },
+      "fastrand-2.3.0.crate": {
+        "bytes": 15076,
+        "sha256": "37909eebbb50d72f9059c3b6d82c0463f2ff062c9e95845c43a6c9c0355411be"
+      },
+      "fiat-crypto-0.3.0.crate": {
+        "bytes": 600542,
+        "sha256": "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
+      },
+      "find-msvc-tools-0.1.9.crate": {
+        "bytes": 31493,
+        "sha256": "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
+      },
+      "foldhash-0.1.5.crate": {
+        "bytes": 21901,
+        "sha256": "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
+      },
+      "foldhash-0.2.0.crate": {
+        "bytes": 23329,
+        "sha256": "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+      },
+      "foreign-types-0.3.2.crate": {
+        "bytes": 7504,
+        "sha256": "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1"
+      },
+      "foreign-types-shared-0.1.1.crate": {
+        "bytes": 5672,
+        "sha256": "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b"
+      },
+      "fs2-0.4.3.crate": {
+        "bytes": 13138,
+        "sha256": "9564fc758e15025b46aa6643b1b77d047d1a56a1aea6e01002ac0c7026876213"
+      },
+      "generic-array-0.14.7.crate": {
+        "bytes": 15950,
+        "sha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+      },
+      "getrandom-0.2.17.crate": {
+        "bytes": 40780,
+        "sha256": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0"
+      },
+      "getrandom-0.4.2.crate": {
+        "bytes": 53905,
+        "sha256": "0de51e6874e94e7bf76d726fc5d13ba782deca734ff60d5bb2fb2607c7406555"
+      },
+      "hashbrown-0.15.5.crate": {
+        "bytes": 140908,
+        "sha256": "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
+      },
+      "hashbrown-0.16.1.crate": {
+        "bytes": 147785,
+        "sha256": "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
+      },
+      "hashbrown-0.17.1.crate": {
+        "bytes": 155512,
+        "sha256": "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
+      },
+      "hashlink-0.12.2.crate": {
+        "bytes": 33361,
+        "sha256": "a596f1b20ed2cc5ecac41a164aaebc7258057060f06c0cf7a2ba3991ee7990fb"
+      },
+      "heck-0.5.0.crate": {
+        "bytes": 11517,
+        "sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+      },
+      "hex-0.4.3.crate": {
+        "bytes": 13299,
+        "sha256": "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+      },
+      "hybrid-array-0.4.15.crate": {
+        "bytes": 36801,
+        "sha256": "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
+      },
+      "id-arena-2.3.0.crate": {
+        "bytes": 12883,
+        "sha256": "3d3067d79b975e8844ca9eb072e16b31c3c1c36928edf9c6789548c524d0d954"
+      },
+      "indexmap-2.13.1.crate": {
+        "bytes": 104085,
+        "sha256": "45a8a2b9cb3e0b0c1803dbb0758ffac5de2f425b23c28f518faabd9d805342ff"
+      },
+      "is_terminal_polyfill-1.70.2.crate": {
+        "bytes": 7548,
+        "sha256": "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
+      },
+      "itoa-1.0.18.crate": {
+        "bytes": 15935,
+        "sha256": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+      },
+      "js-sys-0.3.106.crate": {
+        "bytes": 113772,
+        "sha256": "7883d941dae510fb2d978fc3fe018c71c9e2892fd38854de3e8b92c2e5ad9cc5"
+      },
+      "keccak-0.2.2.crate": {
+        "bytes": 16975,
+        "sha256": "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
+      },
+      "leb128fmt-0.1.0.crate": {
+        "bytes": 14138,
+        "sha256": "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2"
+      },
+      "libc-0.2.184.crate": {
+        "bytes": 820172,
+        "sha256": "48f5d2a454e16a5ea0f4ced81bd44e4cfc7bd3a507b61887c99fd3538b28e4af"
+      },
+      "libsqlite3-sys-0.39.1.crate": {
+        "bytes": 2759388,
+        "sha256": "14a5f01b87b92705d07b433c06f96cbc764637d81a0bffb5734ce17cf0f9a2b3"
+      },
+      "linux-raw-sys-0.12.1.crate": {
+        "bytes": 3006116,
+        "sha256": "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+      },
+      "log-0.4.29.crate": {
+        "bytes": 51515,
+        "sha256": "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
+      },
+      "memchr-2.8.0.crate": {
+        "bytes": 97780,
+        "sha256": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79"
+      },
+      "ml-dsa-0.1.1.crate": {
+        "bytes": 54905,
+        "sha256": "add6b9d92e496f16f4526d68ff29da1483aba4b119baeab8bed3b9e3544a6f3d"
+      },
+      "module-lattice-0.2.3.crate": {
+        "bytes": 21697,
+        "sha256": "0c61b87c9683ab7cb1c6871d261ad5479b6b10ceb52c4352aaca3b5d35a8febe"
+      },
+      "nix-0.30.1.crate": {
+        "bytes": 342015,
+        "sha256": "74523f3a35e05aba87a1d978330aef40f67b0304ac79c1c00b294c9830543db6"
+      },
+      "num-traits-0.2.19.crate": {
+        "bytes": 51631,
+        "sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+      },
+      "once_cell-1.21.4.crate": {
+        "bytes": 35010,
+        "sha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+      },
+      "once_cell_polyfill-1.70.2.crate": {
+        "bytes": 7448,
+        "sha256": "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
+      },
+      "openssl-0.10.81.crate": {
+        "bytes": 311187,
+        "sha256": "77823a27f0babb03091cb9ed9ef80af3b39dbc82f97e8fa530374b7dafd87a45"
+      },
+      "openssl-macros-0.1.1.crate": {
+        "bytes": 5601,
+        "sha256": "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c"
+      },
+      "openssl-sys-0.9.117.crate": {
+        "bytes": 76045,
+        "sha256": "b47e7e6bb2c38cd930d25a23b40fa52e068c10e85f3e03a7f5ba5aaca5713695"
+      },
+      "pkcs8-0.11.0.crate": {
+        "bytes": 34863,
+        "sha256": "451913da69c775a56034ea8d9003d27ee8948e12443eae7c038ba100a4f21cb7"
+      },
+      "pkg-config-0.3.32.crate": {
+        "bytes": 21370,
+        "sha256": "7edddbd0b52d732b21ad9a5fab5c704c14cd949e5e9a1ec5929a24fded1b904c"
+      },
+      "prettyplease-0.2.37.crate": {
+        "bytes": 72033,
+        "sha256": "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
+      },
+      "proc-macro-crate-3.5.0.crate": {
+        "bytes": 12709,
+        "sha256": "e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f"
+      },
+      "proc-macro2-1.0.106.crate": {
+        "bytes": 59765,
+        "sha256": "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934"
+      },
+      "quote-1.0.45.crate": {
+        "bytes": 31564,
+        "sha256": "41f2619966050689382d2b44f664f4bc593e129785a36d6ee376ddf37259b924"
+      },
+      "r-efi-6.0.0.crate": {
+        "bytes": 65303,
+        "sha256": "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
+      },
+      "rand_core-0.10.1.crate": {
+        "bytes": 22833,
+        "sha256": "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
+      },
+      "rsqlite-vfs-0.1.1.crate": {
+        "bytes": 20095,
+        "sha256": "c51c9ae4df8a7fba42103df5c621fa3c37eccf3a3c650879e90fc48b11cc192c"
+      },
+      "rusqlite-0.41.1.crate": {
+        "bytes": 181833,
+        "sha256": "da9bba6f3506135e120a6586df05be18b48d18896600646a4bec8f993d91a594"
+      },
+      "rustc_version-0.4.1.crate": {
+        "bytes": 12245,
+        "sha256": "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92"
+      },
+      "rustix-1.1.6.crate": {
+        "bytes": 426484,
+        "sha256": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
+      },
+      "rustversion-1.0.23.crate": {
+        "bytes": 21013,
+        "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+      },
+      "semver-1.0.27.crate": {
+        "bytes": 30081,
+        "sha256": "d767eb0aabc880b29956c35734170f26ed551a859dbd361d140cdbeca61ab1e2"
+      },
+      "serde-1.0.229.crate": {
+        "bytes": 83669,
+        "sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+      },
+      "serde_core-1.0.229.crate": {
+        "bytes": 63100,
+        "sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+      },
+      "serde_derive-1.0.229.crate": {
+        "bytes": 59864,
+        "sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+      },
+      "serde_json-1.0.157.crate": {
+        "bytes": 160492,
+        "sha256": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+      },
+      "sha2-0.10.9.crate": {
+        "bytes": 29271,
+        "sha256": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+      },
+      "sha2-0.11.1.crate": {
+        "bytes": 32748,
+        "sha256": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
+      },
+      "sha2-asm-0.6.4.crate": {
+        "bytes": 12581,
+        "sha256": "b845214d6175804686b2bd482bcffe96651bb2d1200742b712003504a2dac1ab"
+      },
+      "shake-0.1.0.crate": {
+        "bytes": 340673,
+        "sha256": "09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a"
+      },
+      "shell-escape-0.1.5.crate": {
+        "bytes": 6847,
+        "sha256": "45bb67a18fa91266cc7807181f62f9178a6873bfad7dc788c42e6430db40184f"
+      },
+      "shlex-1.3.0.crate": {
+        "bytes": 18713,
+        "sha256": "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
+      },
+      "signature-3.0.0.crate": {
+        "bytes": 15027,
+        "sha256": "28d567dcbaf0049cb8ac2608a76cd95ff9e4412e1899d389ee400918ca7537f5"
+      },
+      "smallvec-1.15.1.crate": {
+        "bytes": 38116,
+        "sha256": "67b1b7a3b5fe4f1376887184045fcf45c69e92af734b7aaddc05fb777b6fbd03"
+      },
+      "socket2-0.6.1.crate": {
+        "bytes": 58486,
+        "sha256": "17129e116933cf371d018bb80ae557e889637989d8638274fb25622827b03881"
+      },
+      "spki-0.8.1.crate": {
+        "bytes": 20374,
+        "sha256": "7ef958a98b9d5da290cfc78946e9f3e61e1e62a18db0d92cac0b83cc161491a9"
+      },
+      "sponge-cursor-0.1.0.crate": {
+        "bytes": 11522,
+        "sha256": "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620"
+      },
+      "sqlite-wasm-rs-0.5.5.crate": {
+        "bytes": 5954429,
+        "sha256": "dc3efc0da82635d7e1ced0053bbbfa8c7ab9645d0bf36ceb4f7127bb85315d75"
+      },
+      "strsim-0.11.1.crate": {
+        "bytes": 14266,
+        "sha256": "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
+      },
+      "subtle-2.6.1.crate": {
+        "bytes": 14562,
+        "sha256": "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
+      },
+      "syn-2.0.117.crate": {
+        "bytes": 306011,
+        "sha256": "e665b8803e7b1d2a727f4023456bbbbe74da67099c585258af0ad9c5013b9b99"
+      },
+      "syn-3.0.9.crate": {
+        "bytes": 313970,
+        "sha256": "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
+      },
+      "tempfile-3.27.0.crate": {
+        "bytes": 44780,
+        "sha256": "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+      },
+      "thiserror-1.0.69.crate": {
+        "bytes": 22198,
+        "sha256": "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52"
+      },
+      "thiserror-2.0.21.crate": {
+        "bytes": 29021,
+        "sha256": "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+      },
+      "thiserror-impl-1.0.69.crate": {
+        "bytes": 18365,
+        "sha256": "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1"
+      },
+      "thiserror-impl-2.0.21.crate": {
+        "bytes": 21637,
+        "sha256": "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+      },
+      "toml_datetime-1.1.1+spec-1.1.0.crate": {
+        "bytes": 17982,
+        "sha256": "3165f65f62e28e0115a00b2ebdd37eb6f3b641855f9d636d3cd4103767159ad7"
+      },
+      "toml_edit-0.25.13+spec-1.1.0.crate": {
+        "bytes": 68589,
+        "sha256": "6975367e4d2ef766d86af01ffad14b622fecc8d4357a998fbc4deb6e9bacaf9b"
+      },
+      "toml_parser-1.1.3+spec-1.1.0.crate": {
+        "bytes": 35888,
+        "sha256": "1d38ac1cf9b95face32296c0a3ede1fdc270627c9d9c02a7274dd6d960dc4d56"
+      },
+      "typenum-1.20.1.crate": {
+        "bytes": 105479,
+        "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+      },
+      "unicode-ident-1.0.24.crate": {
+        "bytes": 49298,
+        "sha256": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
+      },
+      "unicode-xid-0.2.6.crate": {
+        "bytes": 15744,
+        "sha256": "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
+      },
+      "utf8parse-0.2.2.crate": {
+        "bytes": 13499,
+        "sha256": "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
+      },
+      "vcpkg-0.2.15.crate": {
+        "bytes": 228735,
+        "sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
+      },
+      "version_check-0.9.5.crate": {
+        "bytes": 15554,
+        "sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+      },
+      "wait-timeout-0.2.1.crate": {
+        "bytes": 11435,
+        "sha256": "09ac3b126d3914f9849036f826e054cbabdc8519970b8998ddaf3b5bd3c65f11"
+      },
+      "wasi-0.11.1+wasi-snapshot-preview1.crate": {
+        "bytes": 28477,
+        "sha256": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
+      },
+      "wasip2-1.0.2+wasi-0.2.9.crate": {
+        "bytes": 129778,
+        "sha256": "9517f9239f02c069db75e65f174b3da828fe5f5b945c4dd26bd25d89c03ebcf5"
+      },
+      "wasip3-0.4.0+wasi-0.3.0-rc-2026-01-06.crate": {
+        "bytes": 123354,
+        "sha256": "5428f8bf88ea5ddc08faddef2ac4a67e390b88186c703ce6dbd955e1c145aca5"
+      },
+      "wasm-bindgen-0.2.129.crate": {
+        "bytes": 70859,
+        "sha256": "9bb54f33acc68fd454578d9820b0bde1a1a3d17aa17bb7b6595806d02886d409"
+      },
+      "wasm-bindgen-macro-0.2.129.crate": {
+        "bytes": 9612,
+        "sha256": "2e29d0c35b16e224a7eeb5cd2d25e3e1968fbd65604117b44d3b789d00ee8535"
+      },
+      "wasm-bindgen-macro-support-0.2.129.crate": {
+        "bytes": 120366,
+        "sha256": "6f501a8bc3719dba86ef8ae4728879c08001bea749eb1333ac5b91e040e2a6b7"
+      },
+      "wasm-bindgen-shared-0.2.129.crate": {
+        "bytes": 13023,
+        "sha256": "23f0c9c52aa7cd7d77769a4cfe2a9adb1b331f489a41d912ce14513d5ab995c6"
+      },
+      "wasm-encoder-0.244.0.crate": {
+        "bytes": 85804,
+        "sha256": "990065f2fe63003fe337b932cfb5e3b80e0b4d0f5ff650e6985b1048f62c8319"
+      },
+      "wasm-metadata-0.244.0.crate": {
+        "bytes": 21500,
+        "sha256": "bb0e353e6a2fbdc176932bbaab493762eb1255a7900fe0fea1a2f96c296cc909"
+      },
+      "wasmparser-0.244.0.crate": {
+        "bytes": 265607,
+        "sha256": "47b807c72e1bac69382b3a6fb3dbe8ea4c0ed87ff5629b8685ae6b9a611028fe"
+      },
+      "winapi-0.3.9.crate": {
+        "bytes": 1200382,
+        "sha256": "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419"
+      },
+      "winapi-i686-pc-windows-gnu-0.4.0.crate": {
+        "bytes": 2918815,
+        "sha256": "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
+      },
+      "winapi-x86_64-pc-windows-gnu-0.4.0.crate": {
+        "bytes": 2947998,
+        "sha256": "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
+      },
+      "windows-link-0.2.1.crate": {
+        "bytes": 6133,
+        "sha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+      },
+      "windows-sys-0.60.2.crate": {
+        "bytes": 2518479,
+        "sha256": "f2f500e4d28234f72040990ec9d39e3a6b950f9f22d3dba18416c35882612bcb"
+      },
+      "windows-targets-0.53.5.crate": {
+        "bytes": 7126,
+        "sha256": "4945f9f551b88e0d65f3db0bc25c33b8acea4d9e41163edf90dcd0b19f9069f3"
+      },
+      "windows_aarch64_gnullvm-0.53.1.crate": {
+        "bytes": 787748,
+        "sha256": "a9d8416fa8b42f5c947f8482c43e7d89e73a173cead56d044f6a56104a6d1b53"
+      },
+      "windows_aarch64_msvc-0.53.1.crate": {
+        "bytes": 838009,
+        "sha256": "b9d782e804c2f632e395708e99a94275910eb9100b2114651e04744e9b125006"
+      },
+      "windows_i686_gnu-0.53.1.crate": {
+        "bytes": 939775,
+        "sha256": "960e6da069d81e09becb0ca57a65220ddff016ff2d6af6a223cf372a506593a3"
+      },
+      "windows_i686_gnullvm-0.53.1.crate": {
+        "bytes": 857396,
+        "sha256": "fa7359d10048f68ab8b09fa71c3daccfb0e9b559aed648a8f95469c27057180c"
+      },
+      "windows_i686_msvc-0.53.1.crate": {
+        "bytes": 907688,
+        "sha256": "1e7ac75179f18232fe9c285163565a57ef8d3c89254a30685b57d83a38d326c2"
+      },
+      "windows_x86_64_gnu-0.53.1.crate": {
+        "bytes": 903712,
+        "sha256": "9c3842cdd74a865a8066ab39c8a7a473c0778a3f29370b5fd6b4b9aa7df4a499"
+      },
+      "windows_x86_64_gnullvm-0.53.1.crate": {
+        "bytes": 787739,
+        "sha256": "0ffa179e2d07eee8ad8f57493436566c7cc30ac536a3379fdf008f47f6bb7ae1"
+      },
+      "windows_x86_64_msvc-0.53.1.crate": {
+        "bytes": 837950,
+        "sha256": "d6bbff5f0aada427a1e5a6da5f1f98158182f26556f345ac9e04d36d0ebed650"
+      },
+      "winnow-1.0.4.crate": {
+        "bytes": 188513,
+        "sha256": "23b97319f7b8343df12cc98938e5c3eb436064524c8d2b4e30a1d3a36eecdf81"
+      },
+      "wit-bindgen-0.51.0.crate": {
+        "bytes": 68035,
+        "sha256": "d7249219f66ced02969388cf2bb044a09756a083d0fab1e566056b04d9fbcaa5"
+      },
+      "wit-bindgen-core-0.51.0.crate": {
+        "bytes": 35048,
+        "sha256": "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc"
+      },
+      "wit-bindgen-rust-0.51.0.crate": {
+        "bytes": 57051,
+        "sha256": "b7c566e0f4b284dd6561c786d9cb0142da491f46a9fbed79ea69cdad5db17f21"
+      },
+      "wit-bindgen-rust-macro-0.51.0.crate": {
+        "bytes": 14283,
+        "sha256": "0c0f9bfd77e6a48eccf51359e3ae77140a7f50b1e2ebfe62422d8afdaffab17a"
+      },
+      "wit-component-0.244.0.crate": {
+        "bytes": 256882,
+        "sha256": "9d66ea20e9553b30172b5e831994e35fbde2d165325bec84fc43dbf6f4eb9cb2"
+      },
+      "wit-parser-0.244.0.crate": {
+        "bytes": 159371,
+        "sha256": "ecc8ac4bc1dc3381b7f59c34f00b67e18f910c2c0f50015669dde7def656a736"
+      },
+      "zeroize-1.9.1.crate": {
+        "bytes": 25043,
+        "sha256": "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
+      },
+      "zmij-1.0.21.crate": {
+        "bytes": 26665,
+        "sha256": "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa"
+      }
+    },
+    "union": {
+      "anstream-1.0.0.crate": {
+        "bytes": 28916,
+        "sha256": "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
+      },
+      "anstyle-1.0.14.crate": {
+        "bytes": 17787,
+        "sha256": "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
+      },
+      "anstyle-parse-1.0.0.crate": {
+        "bytes": 22042,
+        "sha256": "52ce7f38b242319f7cabaa6813055467063ecdc9d355bbb4ce0c68908cd8130e"
+      },
+      "anstyle-query-1.1.5.crate": {
+        "bytes": 10264,
+        "sha256": "40c48f72fd53cd289104fc64099abca73db4166ad86ea0b4341abe65af83dadc"
+      },
+      "anstyle-wincon-3.0.11.crate": {
+        "bytes": 12638,
+        "sha256": "291e6a250ff86cd4a820112fb8898808a366d8f9f58ce16d1f538353ad55747d"
+      },
+      "anyhow-1.0.103.crate": {
+        "bytes": 48746,
+        "sha256": "2a4385e2e34eb35d6b3efe798b9eb88096925d87726c0798709bf56d9ed84af3"
+      },
+      "arbitrary-1.4.2.crate": {
+        "bytes": 38307,
+        "sha256": "c3d036a3c4ab069c7b410a2ce876bd74808d2d0888a82667669f8e783a898bf1"
+      },
+      "autocfg-1.5.1.crate": {
+        "bytes": 18911,
+        "sha256": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+      },
+      "base64ct-1.8.3.crate": {
+        "bytes": 32227,
+        "sha256": "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
+      },
+      "bitflags-2.11.0.crate": {
+        "bytes": 48906,
+        "sha256": "843867be96c8daad0d758b57df9392b6d8d271134fce549de6ce169ff98a92af"
+      },
+      "block-buffer-0.10.4.crate": {
+        "bytes": 10538,
+        "sha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
+      },
+      "block-buffer-0.12.1.crate": {
+        "bytes": 15902,
+        "sha256": "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
+      },
+      "borsh-1.8.1.crate": {
+        "bytes": 85266,
+        "sha256": "553c5d846a6ba5150c65e3b1b8ec073bcf1abc20f9b7220de384a4443ea4e20a"
+      },
+      "borsh-derive-1.8.1.crate": {
+        "bytes": 33529,
+        "sha256": "12cdfe656708a01f89b451a7d36466e6fe6c414de0aa18fc54f864f6f9ca9f56"
+      },
+      "bumpalo-3.20.3.crate": {
+        "bytes": 98671,
+        "sha256": "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
+      },
+      "bytes-1.12.1.crate": {
+        "bytes": 75667,
+        "sha256": "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
+      },
+      "cc-1.2.59.crate": {
+        "bytes": 96779,
+        "sha256": "b7a4d3ec6524d28a329fc53654bbadc9bdd7b0431f5d65f1a56ffb28a1ee5283"
+      },
+      "cfg-if-1.0.4.crate": {
+        "bytes": 9360,
+        "sha256": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
+      },
+      "cfg_aliases-0.2.2.crate": {
+        "bytes": 6527,
+        "sha256": "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
+      },
+      "clap-4.6.7.crate": {
+        "bytes": 65831,
+        "sha256": "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
+      },
+      "clap_builder-4.6.7.crate": {
+        "bytes": 171709,
+        "sha256": "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
+      },
+      "clap_derive-4.6.7.crate": {
+        "bytes": 33942,
+        "sha256": "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
+      },
+      "clap_lex-1.1.0.crate": {
+        "bytes": 13470,
+        "sha256": "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9"
+      },
+      "cmov-0.5.4.crate": {
+        "bytes": 27367,
+        "sha256": "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
+      },
+      "colorchoice-1.0.5.crate": {
+        "bytes": 8187,
+        "sha256": "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
+      },
+      "const-oid-0.10.2.crate": {
+        "bytes": 61449,
+        "sha256": "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
+      },
+      "cpufeatures-0.2.17.crate": {
+        "bytes": 13466,
+        "sha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
+      },
+      "cpufeatures-0.3.1.crate": {
+        "bytes": 14272,
+        "sha256": "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
+      },
+      "crypto-common-0.1.7.crate": {
+        "bytes": 9619,
+        "sha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
+      },
+      "crypto-common-0.2.2.crate": {
+        "bytes": 15449,
+        "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+      },
+      "ctutils-0.4.6.crate": {
+        "bytes": 35853,
+        "sha256": "fe3e9d21d39e6f39ff46e03d5b621424f88ee23d8a1672c6bfc9ccc7f2da4f6a"
+      },
+      "curve25519-dalek-5.1.0.crate": {
+        "bytes": 366637,
+        "sha256": "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
+      },
+      "curve25519-dalek-derive-0.1.1.crate": {
+        "bytes": 11723,
+        "sha256": "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3"
+      },
+      "der-0.8.3.crate": {
+        "bytes": 126204,
+        "sha256": "6a996a108feb8b427a6e12fcf6af4aa83409b79d72c15337d7741368131ee004"
+      },
+      "digest-0.10.7.crate": {
+        "bytes": 19557,
+        "sha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+      },
+      "digest-0.11.3.crate": {
+        "bytes": 28955,
+        "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+      },
+      "ed25519-3.0.0.crate": {
+        "bytes": 19256,
+        "sha256": "29fcf32e6c73d1079f83ab4d782de2d81620346a5f38c6237a86a22f8368980a"
+      },
+      "ed25519-dalek-3.0.0.crate": {
+        "bytes": 102545,
+        "sha256": "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de"
+      },
+      "equivalent-1.0.2.crate": {
+        "bytes": 7419,
+        "sha256": "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
+      },
+      "errno-0.3.14.crate": {
+        "bytes": 12002,
+        "sha256": "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+      },
+      "fallible-iterator-0.3.0.crate": {
+        "bytes": 19639,
+        "sha256": "2acce4a10f12dc2fb14a218589d4f1f62ef011b2d0cc4b3cb1bba8e94da14649"
+      },
+      "fallible-streaming-iterator-0.1.9.crate": {
+        "bytes": 9249,
+        "sha256": "7360491ce676a36bf9bb3c56c1aa791658183a54d2744120f27285738d90465a"
+      },
+      "fastrand-2.3.0.crate": {
+        "bytes": 15076,
+        "sha256": "37909eebbb50d72f9059c3b6d82c0463f2ff062c9e95845c43a6c9c0355411be"
+      },
+      "fiat-crypto-0.3.0.crate": {
+        "bytes": 600542,
+        "sha256": "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24"
+      },
+      "find-msvc-tools-0.1.9.crate": {
+        "bytes": 31493,
+        "sha256": "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
+      },
+      "foldhash-0.1.5.crate": {
+        "bytes": 21901,
+        "sha256": "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
+      },
+      "foldhash-0.2.0.crate": {
+        "bytes": 23329,
+        "sha256": "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+      },
+      "foreign-types-0.3.2.crate": {
+        "bytes": 7504,
+        "sha256": "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1"
+      },
+      "foreign-types-shared-0.1.1.crate": {
+        "bytes": 5672,
+        "sha256": "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b"
+      },
+      "fs2-0.4.3.crate": {
+        "bytes": 13138,
+        "sha256": "9564fc758e15025b46aa6643b1b77d047d1a56a1aea6e01002ac0c7026876213"
+      },
+      "generic-array-0.14.7.crate": {
+        "bytes": 15950,
+        "sha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+      },
+      "getrandom-0.2.17.crate": {
+        "bytes": 40780,
+        "sha256": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0"
+      },
+      "getrandom-0.4.2.crate": {
+        "bytes": 53905,
+        "sha256": "0de51e6874e94e7bf76d726fc5d13ba782deca734ff60d5bb2fb2607c7406555"
+      },
+      "hashbrown-0.15.5.crate": {
+        "bytes": 140908,
+        "sha256": "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
+      },
+      "hashbrown-0.16.1.crate": {
+        "bytes": 147785,
+        "sha256": "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
+      },
+      "hashbrown-0.17.1.crate": {
+        "bytes": 155512,
+        "sha256": "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
+      },
+      "hashlink-0.12.2.crate": {
+        "bytes": 33361,
+        "sha256": "a596f1b20ed2cc5ecac41a164aaebc7258057060f06c0cf7a2ba3991ee7990fb"
+      },
+      "heck-0.5.0.crate": {
+        "bytes": 11517,
+        "sha256": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+      },
+      "hex-0.4.3.crate": {
+        "bytes": 13299,
+        "sha256": "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+      },
+      "hybrid-array-0.4.15.crate": {
+        "bytes": 36801,
+        "sha256": "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
+      },
+      "id-arena-2.3.0.crate": {
+        "bytes": 12883,
+        "sha256": "3d3067d79b975e8844ca9eb072e16b31c3c1c36928edf9c6789548c524d0d954"
+      },
+      "indexmap-2.13.1.crate": {
+        "bytes": 104085,
+        "sha256": "45a8a2b9cb3e0b0c1803dbb0758ffac5de2f425b23c28f518faabd9d805342ff"
+      },
+      "is_terminal_polyfill-1.70.2.crate": {
+        "bytes": 7548,
+        "sha256": "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
+      },
+      "itoa-1.0.18.crate": {
+        "bytes": 15935,
+        "sha256": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+      },
+      "jobserver-0.1.35.crate": {
+        "bytes": 28890,
+        "sha256": "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3"
+      },
+      "js-sys-0.3.106.crate": {
+        "bytes": 113772,
+        "sha256": "7883d941dae510fb2d978fc3fe018c71c9e2892fd38854de3e8b92c2e5ad9cc5"
+      },
+      "keccak-0.2.2.crate": {
+        "bytes": 16975,
+        "sha256": "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
+      },
+      "leb128fmt-0.1.0.crate": {
+        "bytes": 14138,
+        "sha256": "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2"
+      },
+      "libc-0.2.184.crate": {
+        "bytes": 820172,
+        "sha256": "48f5d2a454e16a5ea0f4ced81bd44e4cfc7bd3a507b61887c99fd3538b28e4af"
+      },
+      "libfuzzer-sys-0.4.10.crate": {
+        "bytes": 133968,
+        "sha256": "5037190e1f70cbeef565bd267599242926f724d3b8a9f510fd7e0b540cfa4404"
+      },
+      "libsqlite3-sys-0.39.1.crate": {
+        "bytes": 2759388,
+        "sha256": "14a5f01b87b92705d07b433c06f96cbc764637d81a0bffb5734ce17cf0f9a2b3"
+      },
+      "linux-raw-sys-0.12.1.crate": {
+        "bytes": 3006116,
+        "sha256": "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
+      },
+      "log-0.4.29.crate": {
+        "bytes": 51515,
+        "sha256": "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
+      },
+      "memchr-2.8.0.crate": {
+        "bytes": 97780,
+        "sha256": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79"
+      },
+      "ml-dsa-0.1.1.crate": {
+        "bytes": 54905,
+        "sha256": "add6b9d92e496f16f4526d68ff29da1483aba4b119baeab8bed3b9e3544a6f3d"
+      },
+      "module-lattice-0.2.3.crate": {
+        "bytes": 21697,
+        "sha256": "0c61b87c9683ab7cb1c6871d261ad5479b6b10ceb52c4352aaca3b5d35a8febe"
+      },
+      "nix-0.30.1.crate": {
+        "bytes": 342015,
+        "sha256": "74523f3a35e05aba87a1d978330aef40f67b0304ac79c1c00b294c9830543db6"
+      },
+      "num-traits-0.2.19.crate": {
+        "bytes": 51631,
+        "sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+      },
+      "once_cell-1.21.4.crate": {
+        "bytes": 35010,
+        "sha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+      },
+      "once_cell_polyfill-1.70.2.crate": {
+        "bytes": 7448,
+        "sha256": "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
+      },
+      "openssl-0.10.81.crate": {
+        "bytes": 311187,
+        "sha256": "77823a27f0babb03091cb9ed9ef80af3b39dbc82f97e8fa530374b7dafd87a45"
+      },
+      "openssl-macros-0.1.1.crate": {
+        "bytes": 5601,
+        "sha256": "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c"
+      },
+      "openssl-sys-0.9.117.crate": {
+        "bytes": 76045,
+        "sha256": "b47e7e6bb2c38cd930d25a23b40fa52e068c10e85f3e03a7f5ba5aaca5713695"
+      },
+      "pkcs8-0.11.0.crate": {
+        "bytes": 34863,
+        "sha256": "451913da69c775a56034ea8d9003d27ee8948e12443eae7c038ba100a4f21cb7"
+      },
+      "pkg-config-0.3.32.crate": {
+        "bytes": 21370,
+        "sha256": "7edddbd0b52d732b21ad9a5fab5c704c14cd949e5e9a1ec5929a24fded1b904c"
+      },
+      "prettyplease-0.2.37.crate": {
+        "bytes": 72033,
+        "sha256": "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
+      },
+      "proc-macro-crate-3.5.0.crate": {
+        "bytes": 12709,
+        "sha256": "e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f"
+      },
+      "proc-macro2-1.0.106.crate": {
+        "bytes": 59765,
+        "sha256": "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934"
+      },
+      "quote-1.0.45.crate": {
+        "bytes": 31564,
+        "sha256": "41f2619966050689382d2b44f664f4bc593e129785a36d6ee376ddf37259b924"
+      },
+      "r-efi-6.0.0.crate": {
+        "bytes": 65303,
+        "sha256": "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
+      },
+      "rand_core-0.10.1.crate": {
+        "bytes": 22833,
+        "sha256": "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
+      },
+      "rsqlite-vfs-0.1.1.crate": {
+        "bytes": 20095,
+        "sha256": "c51c9ae4df8a7fba42103df5c621fa3c37eccf3a3c650879e90fc48b11cc192c"
+      },
+      "rusqlite-0.41.1.crate": {
+        "bytes": 181833,
+        "sha256": "da9bba6f3506135e120a6586df05be18b48d18896600646a4bec8f993d91a594"
+      },
+      "rustc_version-0.4.1.crate": {
+        "bytes": 12245,
+        "sha256": "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92"
+      },
+      "rustix-1.1.6.crate": {
+        "bytes": 426484,
+        "sha256": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
+      },
+      "rustversion-1.0.23.crate": {
+        "bytes": 21013,
+        "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+      },
+      "semver-1.0.27.crate": {
+        "bytes": 30081,
+        "sha256": "d767eb0aabc880b29956c35734170f26ed551a859dbd361d140cdbeca61ab1e2"
+      },
+      "serde-1.0.229.crate": {
+        "bytes": 83669,
+        "sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+      },
+      "serde_core-1.0.229.crate": {
+        "bytes": 63100,
+        "sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+      },
+      "serde_derive-1.0.229.crate": {
+        "bytes": 59864,
+        "sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+      },
+      "serde_json-1.0.157.crate": {
+        "bytes": 160492,
+        "sha256": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+      },
+      "sha2-0.10.9.crate": {
+        "bytes": 29271,
+        "sha256": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+      },
+      "sha2-0.11.1.crate": {
+        "bytes": 32748,
+        "sha256": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
+      },
+      "sha2-asm-0.6.4.crate": {
+        "bytes": 12581,
+        "sha256": "b845214d6175804686b2bd482bcffe96651bb2d1200742b712003504a2dac1ab"
+      },
+      "shake-0.1.0.crate": {
+        "bytes": 340673,
+        "sha256": "09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a"
+      },
+      "shell-escape-0.1.5.crate": {
+        "bytes": 6847,
+        "sha256": "45bb67a18fa91266cc7807181f62f9178a6873bfad7dc788c42e6430db40184f"
+      },
+      "shlex-1.3.0.crate": {
+        "bytes": 18713,
+        "sha256": "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
+      },
+      "signature-3.0.0.crate": {
+        "bytes": 15027,
+        "sha256": "28d567dcbaf0049cb8ac2608a76cd95ff9e4412e1899d389ee400918ca7537f5"
+      },
+      "smallvec-1.15.1.crate": {
+        "bytes": 38116,
+        "sha256": "67b1b7a3b5fe4f1376887184045fcf45c69e92af734b7aaddc05fb777b6fbd03"
+      },
+      "socket2-0.6.1.crate": {
+        "bytes": 58486,
+        "sha256": "17129e116933cf371d018bb80ae557e889637989d8638274fb25622827b03881"
+      },
+      "spki-0.8.1.crate": {
+        "bytes": 20374,
+        "sha256": "7ef958a98b9d5da290cfc78946e9f3e61e1e62a18db0d92cac0b83cc161491a9"
+      },
+      "sponge-cursor-0.1.0.crate": {
+        "bytes": 11522,
+        "sha256": "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620"
+      },
+      "sqlite-wasm-rs-0.5.5.crate": {
+        "bytes": 5954429,
+        "sha256": "dc3efc0da82635d7e1ced0053bbbfa8c7ab9645d0bf36ceb4f7127bb85315d75"
+      },
+      "strsim-0.11.1.crate": {
+        "bytes": 14266,
+        "sha256": "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
+      },
+      "subtle-2.6.1.crate": {
+        "bytes": 14562,
+        "sha256": "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
+      },
+      "syn-2.0.117.crate": {
+        "bytes": 306011,
+        "sha256": "e665b8803e7b1d2a727f4023456bbbbe74da67099c585258af0ad9c5013b9b99"
+      },
+      "syn-3.0.9.crate": {
+        "bytes": 313970,
+        "sha256": "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
+      },
+      "tempfile-3.27.0.crate": {
+        "bytes": 44780,
+        "sha256": "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+      },
+      "thiserror-1.0.69.crate": {
+        "bytes": 22198,
+        "sha256": "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52"
+      },
+      "thiserror-2.0.21.crate": {
+        "bytes": 29021,
+        "sha256": "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+      },
+      "thiserror-impl-1.0.69.crate": {
+        "bytes": 18365,
+        "sha256": "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1"
+      },
+      "thiserror-impl-2.0.21.crate": {
+        "bytes": 21637,
+        "sha256": "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+      },
+      "toml_datetime-1.1.1+spec-1.1.0.crate": {
+        "bytes": 17982,
+        "sha256": "3165f65f62e28e0115a00b2ebdd37eb6f3b641855f9d636d3cd4103767159ad7"
+      },
+      "toml_edit-0.25.13+spec-1.1.0.crate": {
+        "bytes": 68589,
+        "sha256": "6975367e4d2ef766d86af01ffad14b622fecc8d4357a998fbc4deb6e9bacaf9b"
+      },
+      "toml_parser-1.1.3+spec-1.1.0.crate": {
+        "bytes": 35888,
+        "sha256": "1d38ac1cf9b95face32296c0a3ede1fdc270627c9d9c02a7274dd6d960dc4d56"
+      },
+      "typenum-1.20.1.crate": {
+        "bytes": 105479,
+        "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+      },
+      "unicode-ident-1.0.24.crate": {
+        "bytes": 49298,
+        "sha256": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
+      },
+      "unicode-xid-0.2.6.crate": {
+        "bytes": 15744,
+        "sha256": "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
+      },
+      "utf8parse-0.2.2.crate": {
+        "bytes": 13499,
+        "sha256": "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
+      },
+      "vcpkg-0.2.15.crate": {
+        "bytes": 228735,
+        "sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
+      },
+      "version_check-0.9.5.crate": {
+        "bytes": 15554,
+        "sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
+      },
+      "wait-timeout-0.2.1.crate": {
+        "bytes": 11435,
+        "sha256": "09ac3b126d3914f9849036f826e054cbabdc8519970b8998ddaf3b5bd3c65f11"
+      },
+      "wasi-0.11.1+wasi-snapshot-preview1.crate": {
+        "bytes": 28477,
+        "sha256": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
+      },
+      "wasip2-1.0.2+wasi-0.2.9.crate": {
+        "bytes": 129778,
+        "sha256": "9517f9239f02c069db75e65f174b3da828fe5f5b945c4dd26bd25d89c03ebcf5"
+      },
+      "wasip3-0.4.0+wasi-0.3.0-rc-2026-01-06.crate": {
+        "bytes": 123354,
+        "sha256": "5428f8bf88ea5ddc08faddef2ac4a67e390b88186c703ce6dbd955e1c145aca5"
+      },
+      "wasm-bindgen-0.2.129.crate": {
+        "bytes": 70859,
+        "sha256": "9bb54f33acc68fd454578d9820b0bde1a1a3d17aa17bb7b6595806d02886d409"
+      },
+      "wasm-bindgen-macro-0.2.129.crate": {
+        "bytes": 9612,
+        "sha256": "2e29d0c35b16e224a7eeb5cd2d25e3e1968fbd65604117b44d3b789d00ee8535"
+      },
+      "wasm-bindgen-macro-support-0.2.129.crate": {
+        "bytes": 120366,
+        "sha256": "6f501a8bc3719dba86ef8ae4728879c08001bea749eb1333ac5b91e040e2a6b7"
+      },
+      "wasm-bindgen-shared-0.2.129.crate": {
+        "bytes": 13023,
+        "sha256": "23f0c9c52aa7cd7d77769a4cfe2a9adb1b331f489a41d912ce14513d5ab995c6"
+      },
+      "wasm-encoder-0.244.0.crate": {
+        "bytes": 85804,
+        "sha256": "990065f2fe63003fe337b932cfb5e3b80e0b4d0f5ff650e6985b1048f62c8319"
+      },
+      "wasm-metadata-0.244.0.crate": {
+        "bytes": 21500,
+        "sha256": "bb0e353e6a2fbdc176932bbaab493762eb1255a7900fe0fea1a2f96c296cc909"
+      },
+      "wasmparser-0.244.0.crate": {
+        "bytes": 265607,
+        "sha256": "47b807c72e1bac69382b3a6fb3dbe8ea4c0ed87ff5629b8685ae6b9a611028fe"
+      },
+      "winapi-0.3.9.crate": {
+        "bytes": 1200382,
+        "sha256": "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419"
+      },
+      "winapi-i686-pc-windows-gnu-0.4.0.crate": {
+        "bytes": 2918815,
+        "sha256": "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6"
+      },
+      "winapi-x86_64-pc-windows-gnu-0.4.0.crate": {
+        "bytes": 2947998,
+        "sha256": "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
+      },
+      "windows-link-0.2.1.crate": {
+        "bytes": 6133,
+        "sha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+      },
+      "windows-sys-0.60.2.crate": {
+        "bytes": 2518479,
+        "sha256": "f2f500e4d28234f72040990ec9d39e3a6b950f9f22d3dba18416c35882612bcb"
+      },
+      "windows-targets-0.53.5.crate": {
+        "bytes": 7126,
+        "sha256": "4945f9f551b88e0d65f3db0bc25c33b8acea4d9e41163edf90dcd0b19f9069f3"
+      },
+      "windows_aarch64_gnullvm-0.53.1.crate": {
+        "bytes": 787748,
+        "sha256": "a9d8416fa8b42f5c947f8482c43e7d89e73a173cead56d044f6a56104a6d1b53"
+      },
+      "windows_aarch64_msvc-0.53.1.crate": {
+        "bytes": 838009,
+        "sha256": "b9d782e804c2f632e395708e99a94275910eb9100b2114651e04744e9b125006"
+      },
+      "windows_i686_gnu-0.53.1.crate": {
+        "bytes": 939775,
+        "sha256": "960e6da069d81e09becb0ca57a65220ddff016ff2d6af6a223cf372a506593a3"
+      },
+      "windows_i686_gnullvm-0.53.1.crate": {
+        "bytes": 857396,
+        "sha256": "fa7359d10048f68ab8b09fa71c3daccfb0e9b559aed648a8f95469c27057180c"
+      },
+      "windows_i686_msvc-0.53.1.crate": {
+        "bytes": 907688,
+        "sha256": "1e7ac75179f18232fe9c285163565a57ef8d3c89254a30685b57d83a38d326c2"
+      },
+      "windows_x86_64_gnu-0.53.1.crate": {
+        "bytes": 903712,
+        "sha256": "9c3842cdd74a865a8066ab39c8a7a473c0778a3f29370b5fd6b4b9aa7df4a499"
+      },
+      "windows_x86_64_gnullvm-0.53.1.crate": {
+        "bytes": 787739,
+        "sha256": "0ffa179e2d07eee8ad8f57493436566c7cc30ac536a3379fdf008f47f6bb7ae1"
+      },
+      "windows_x86_64_msvc-0.53.1.crate": {
+        "bytes": 837950,
+        "sha256": "d6bbff5f0aada427a1e5a6da5f1f98158182f26556f345ac9e04d36d0ebed650"
+      },
+      "winnow-1.0.4.crate": {
+        "bytes": 188513,
+        "sha256": "23b97319f7b8343df12cc98938e5c3eb436064524c8d2b4e30a1d3a36eecdf81"
+      },
+      "wit-bindgen-0.51.0.crate": {
+        "bytes": 68035,
+        "sha256": "d7249219f66ced02969388cf2bb044a09756a083d0fab1e566056b04d9fbcaa5"
+      },
+      "wit-bindgen-core-0.51.0.crate": {
+        "bytes": 35048,
+        "sha256": "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc"
+      },
+      "wit-bindgen-rust-0.51.0.crate": {
+        "bytes": 57051,
+        "sha256": "b7c566e0f4b284dd6561c786d9cb0142da491f46a9fbed79ea69cdad5db17f21"
+      },
+      "wit-bindgen-rust-macro-0.51.0.crate": {
+        "bytes": 14283,
+        "sha256": "0c0f9bfd77e6a48eccf51359e3ae77140a7f50b1e2ebfe62422d8afdaffab17a"
+      },
+      "wit-component-0.244.0.crate": {
+        "bytes": 256882,
+        "sha256": "9d66ea20e9553b30172b5e831994e35fbde2d165325bec84fc43dbf6f4eb9cb2"
+      },
+      "wit-parser-0.244.0.crate": {
+        "bytes": 159371,
+        "sha256": "ecc8ac4bc1dc3381b7f59c34f00b67e18f910c2c0f50015669dde7def656a736"
+      },
+      "zeroize-1.9.1.crate": {
+        "bytes": 25043,
+        "sha256": "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
+      },
+      "zmij-1.0.21.crate": {
+        "bytes": 26665,
+        "sha256": "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa"
+      }
+    }
+  },
+  "registry_transition": {
+    "fuzz": {
+      "lock": {
+        "bytes": 35547,
+        "sha256": "00d729611b9d2314630863472321e69c5cb7c7cdde643e4c0901c036d4e25694"
+      },
+      "registry_packages": 142,
+      "unchanged": true
+    },
+    "workspace": {
+      "lock": {
+        "bytes": 42774,
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      },
+      "registry_packages": 162,
+      "unchanged": true
+    }
+  },
+  "schema": "trnm.current-cargo-graph-authority.v55",
+  "target_transition": {
+    "trillionnium/crates/trnm-pon-node/tests/native_demand_evidence.rs": {
+      "current": {
+        "bytes": 19296,
+        "git_blob": "b9d04206c31f3a0d921b17d727b8b2cbe2c0919d",
+        "sha256": "e2d9441a635d5fc393d0051f53455d5c92a99c2573c1757bdfe94c46b4125ac3"
+      },
+      "old": {
+        "bytes": 16673,
+        "git_blob": "61ad67e3b20080b4d2fdaa7386ebbac4c5f57f0c",
+        "sha256": "35943ab69cd524bee84afb09527b9b5a020aa0bbdc172b87cbb845ba07913259"
+      }
+    }
+  }
+}

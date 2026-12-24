@@ -756,7 +756,10 @@
       "hia/qualification/chain-m00-request-status-selected-20261224/README.md",
       "hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/README.md",
       "hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/observation.json",
-      "hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/artifacts.tar.xz"
+      "hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/artifacts.tar.xz",
+      "hia/qualification/chain-m00-request-status-experimental-mixed-cross-target-20261224/README.md",
+      "hia/qualification/chain-m00-request-status-experimental-mixed-cross-target-20261224/observation.json",
+      "hia/qualification/chain-m00-request-status-experimental-mixed-cross-target-20261224/artifacts.tar.xz"
     ],
     "mempool/lane_quota": [
       "hia/platform/mempool_qos_consumer_v1/CONTRACT.md",
@@ -3898,9 +3901,10 @@
         "hia/qualification/m12-native-budget-payment-report-current-v1-20261224/observation.json",
         "hia/tests/rust_m12_development_payment_projection_v1_reference.rs",
         "hia/tests/test_m12_development_payment_projection_v1.py",
-        "hia/qualification/m12-development-payment-report-consumer-v1-20261224/observation.json"
+        "hia/qualification/m12-development-payment-report-consumer-v1-20261224/observation.json",
+        "hia/qualification/m12-node-development-payment-report-facade-current-v1-20261224/observation.json"
       ],
-      "scope": "Exact pure read-only seven-field historical payment report JSON serialization from original typed observation, current locked Rust original direct witness and 100 Direct/Selfhost comparisons. No inverse decoder, payment or authority, no actual owner/default selection, original checked journal and enclosing Node demand evidence report unchanged. Explicit development-only typed callback on an already validated immutable evidence value preserves original complete report and null absence; direct and selfhost selected byte projection is accepted only when exactly matching original compact serde JSON, with seven refusal controls and unchanged original report/evidence checkpoint. No fallback, Node outer/default switch, settlement mutation or new authority.",
+      "scope": "Exact pure read-only seven-field historical payment report JSON serialization from original typed observation, current locked Rust original direct witness and 100 Direct/Selfhost comparisons. No inverse decoder, payment or authority, no actual owner/default selection, original checked journal and enclosing Node demand evidence report unchanged. Explicit development-only typed callback on an already validated immutable evidence value preserves original complete report and null absence; direct and selfhost selected byte projection is accepted only when exactly matching original compact serde JSON, with seven refusal controls and unchanged original report/evidence checkpoint. Explicit original Node development-only outer report facade now preserves the original complete report and null absence through typed callback: actual locked original integration 2/2 across three existing synthetic backends, nine whole-report comparisons and twelve selected refusal checks. The actual oracle was V12 and the two exact source/test bytes are independently reviewed for V14; no ordinary default switch, fallback, settlement mutation, installed authority or whole Node qualification.",
       "node_integration_complete": false,
       "retirement_accepted": false
     },

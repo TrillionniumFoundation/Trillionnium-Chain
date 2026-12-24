@@ -544,6 +544,135 @@
     "unchanged_pinned_blob_count": 3866,
     "whole_chain_native_qualification": false
   },
+  "current_source_transition_20261224_v14": {
+    "added_pinned_blobs": {
+      ".github/workflows/hia-current-cargo-graph-v55.yml": {
+        "bytes": 7214,
+        "git_blob": "f1ad132f7e8c15b1b7831102f4c51609a83f3dcc",
+        "sha256": "78887c6fc443f4acd3aedf0a73633ce25a4bc17a62d988cc59772e2f829d9cae"
+      },
+      "config/pon/hia-current-cargo-graph-v55.json": {
+        "bytes": 154128,
+        "git_blob": "8e7c7a47d4156f07a3ccc4c5b22bbefec08e86e0",
+        "sha256": "59599fe9586697d1d432cc052af2fd061fb97a08ae317ac27ba3ae02b53ed4e0"
+      },
+      "hia/qualification/current-cargo-graph-v55/normalized-graphs.json.gz": {
+        "bytes": 521753,
+        "git_blob": "01b855cbfd169933e3f2cdd4fca380c725d8c251",
+        "sha256": "dc89e4e6f076b33485bf5dbe21fa00ea06cf7994f7d51570090d26abadef4c60"
+      },
+      "scripts/ci/hia_exact_ci_graph_v55.py": {
+        "bytes": 14157,
+        "git_blob": "aff9c952376dc6d9ef2fb0d630e78e74c60bf5ce",
+        "sha256": "3a2408bdb0bb38a31ff84c9fdaf38e25b5191f390b1c793d0a4bea5fec3fe587"
+      },
+      "scripts/ci/test_hia_exact_ci_graph_v55.py": {
+        "bytes": 11090,
+        "git_blob": "a515620e226740225860d47681ee4319e945cf1b",
+        "sha256": "2588e76036e78d3183f00ddc96bb7abef9f560ff5b7fe8bfaf4a118b4ee0ca5f"
+      }
+    },
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      "config/hia-migration-additions-v2.json": {
+        "current": {
+          "bytes": 307431,
+          "git_blob": "5033c57e04329eda63ccf377cb7b48a35c158b3c",
+          "sha256": "4cac1025813ce1b61a730761be89e4ab0f36793481aac04a2646ff736e0c4a14"
+        },
+        "previous": {
+          "bytes": 306580,
+          "git_blob": "037f72efa9d70f0e7b0c5952fc474fb0250e9d31",
+          "sha256": "05d0161edfc1cd1526e4e46921c19b6f98f506a4ddce9a14d7f2ad376605e3fa"
+        }
+      },
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "current": {
+          "bytes": 1920913,
+          "git_blob": "0103567b01eaf3eced49d44cb87a56969be59665",
+          "sha256": "7c4355693ada99be5ffe91592da6b841d6a896b1d442780845868d074e37cc0a"
+        },
+        "previous": {
+          "bytes": 1915561,
+          "git_blob": "1122f9dfad9cdbc05dd31adc68a3ca01e6411440",
+          "sha256": "a77de1e02efdbb08ddc6fd25de0e05f51e9f7d9b815422fe1dc4536c371cdbf1"
+        }
+      },
+      "scripts/ci/check_pq_research_integration.py": {
+        "current": {
+          "bytes": 127196,
+          "git_blob": "622bfbccaeb11f13609d7a607853219f7b251b2c",
+          "sha256": "dd00cc5911dbd48ec967bbc08899149147397bebb301412077ce2d53e4c35752"
+        },
+        "previous": {
+          "bytes": 126919,
+          "git_blob": "d8597314e515e5cdbac58abaf65f7805329a1ce2",
+          "sha256": "13c00b9a391eb5d2121c520c683de9484d95b360ce3f7b9bf53eadd9fa26dc8b"
+        }
+      },
+      "trillionnium/crates/trnm-pon-node/src/store/demand_evidence.rs": {
+        "current": {
+          "bytes": 29263,
+          "git_blob": "10dc1d4df1b2ceab223396d7ba2129f5d41cbf0c",
+          "sha256": "bbd22e2964ed8d5fc8f128e5c6b63d2883f50c62fd5f2ba0a6eff478fc5fb77b"
+        },
+        "previous": {
+          "bytes": 28456,
+          "git_blob": "0d05d7cb955092467e67f5dce368ee4ec73b9f87",
+          "sha256": "dcdb348bab08bc75f39cdf3c86ce9c0b5ab00530cddf09f572f5544d5e680a92"
+        }
+      },
+      "trillionnium/crates/trnm-pon-node/tests/native_demand_evidence.rs": {
+        "current": {
+          "bytes": 19296,
+          "git_blob": "b9d04206c31f3a0d921b17d727b8b2cbe2c0919d",
+          "sha256": "e2d9441a635d5fc393d0051f53455d5c92a99c2573c1757bdfe94c46b4125ac3"
+        },
+        "previous": {
+          "bytes": 16673,
+          "git_blob": "61ad67e3b20080b4d2fdaa7386ebbac4c5f57f0c",
+          "sha256": "35943ab69cd524bee84afb09527b9b5a020aa0bbdc172b87cbb845ba07913259"
+        }
+      }
+    },
+    "exact_required_path_relocation": {
+      "current": {
+        "bytes": 6902,
+        "git_blob": "473f03d1d898ef12f1da168fc94937083fbca213",
+        "sha256": "01e8bf5951dc4068ae73f5f5770741c7dfe76e8bf8c3eb7e89f571107b2f4289"
+      },
+      "destination": "hia/qualification/current-cargo-graph-v54/historical-workflow.yml",
+      "new_active_route": ".github/workflows/hia-current-cargo-graph-v55.yml",
+      "old_active_route_removed": true,
+      "previous": {
+        "bytes": 6902,
+        "git_blob": "473f03d1d898ef12f1da168fc94937083fbca213",
+        "sha256": "01e8bf5951dc4068ae73f5f5770741c7dfe76e8bf8c3eb7e89f571107b2f4289"
+      },
+      "previous_required_position": 3764,
+      "source": ".github/workflows/hia-current-cargo-graph-v54.yml"
+    },
+    "previous_corpus": {
+      "bytes": 942274,
+      "git_blob": "02f36ff5273f1da6682bc5531cc7430fd85327c6",
+      "sha256": "1b3754feebba30a5666d631dce3da51a62896928fdcb598999e90eb643705c99"
+    },
+    "previous_required_path_count": 3772,
+    "previous_source_commit": "46aa5dd51919a19669b0761db13c13f46d0df7ca",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_additions": [
+      ".github/workflows/hia-current-cargo-graph-v55.yml",
+      "config/pon/hia-current-cargo-graph-v55.json",
+      "hia/qualification/current-cargo-graph-v55/normalized-graphs.json.gz",
+      "scripts/ci/hia_exact_ci_graph_v55.py",
+      "scripts/ci/test_hia_exact_ci_graph_v55.py"
+    ],
+    "required_path_count": 3777,
+    "schema": "trnm-pq-reviewed-current-source-transition-v3",
+    "unchanged_pinned_blob_count": 3862,
+    "whole_chain_native_qualification": false
+  },
   "current_source_transition_20261224_v2": {
     "cryptographic_acceptance": false,
     "current_pinned_blob_changes": {
@@ -3748,7 +3877,7 @@
     ".github/workflows/generation-witness-owned-transport-v25.yml": "998af22c55e4792fb591bb9fd72571d6f986e395",
     ".github/workflows/generation-witness-request-v16.yml": "5788c29837345ac781444068f2a669ca7f13b979",
     ".github/workflows/hia-arm64-cache-capacity.yml": "cfba89ae35e1126ff5e51bb0e5b29ac79ecd3297",
-    ".github/workflows/hia-current-cargo-graph-v54.yml": "473f03d1d898ef12f1da168fc94937083fbca213",
+    ".github/workflows/hia-current-cargo-graph-v55.yml": "f1ad132f7e8c15b1b7831102f4c51609a83f3dcc",
     ".github/workflows/hia-current-profiles-v42.yml": "77ab46ef87df7fcd096bc5b7c8bfbe20d6b02a07",
     ".github/workflows/pon-branch-encoding-acceptance.yml": "1374661d5ee5059b10cb393576056937f35b3c44",
     ".github/workflows/pon-history-stage-diagnostic.yml": "88b0ed45d65aff17d5cf5e0e14f7516efee24746",
@@ -3771,7 +3900,7 @@
     ".github/workflows/worker-current-graph-v11.yml": "6a8a0bb8afafdbb2c259b9bdc55ce268687a84b7",
     ".github/workflows/worker-persisted-v9-qualification.yml": "ac2437befedc72a886e27971afb4e2934a8539bc",
     "config/consensus-mainline.json": "b193c404177350c5e1443104f02bb0ac114f6aeb",
-    "config/hia-migration-additions-v2.json": "037f72efa9d70f0e7b0c5952fc474fb0250e9d31",
+    "config/hia-migration-additions-v2.json": "5033c57e04329eda63ccf377cb7b48a35c158b3c",
     "config/pon/applicability-v1.json": "3a4eab9a7693c9e0553d7d43463772005ee061f3",
     "config/pon/binary-diverse60-training-v3.json": "4bad08228c9e85570a67a30f5a546b9cf418bd01",
     "config/pon/cpq1-content-commitments-v1.json": "d4a13b2a15338b3e7ab47bfa2565479c1a3bb969",
@@ -3788,6 +3917,7 @@
     "config/pon/hia-current-cargo-graph-v52.json": "61b9856944466ea16a88d5a13a0ab31a5be1a064",
     "config/pon/hia-current-cargo-graph-v53.json": "925400fef58b27d2fe0ff3671deb5eca283c4139",
     "config/pon/hia-current-cargo-graph-v54.json": "520d8071d780b33112b46a408b97e1fcc21ccb62",
+    "config/pon/hia-current-cargo-graph-v55.json": "8e7c7a47d4156f07a3ccc4c5b22bbefec08e86e0",
     "config/pon/integer-factor-candidate-v2.json": "3df91b309d3b0cb31f6bf2fef3a278b4c2f562b6",
     "config/pon/joint-consensus-current-source-v1.json": "729024f53819a1ac8fe1973540515b5b6e8a3951",
     "config/pon/joint-consensus-current-source-v2.json": "e86c9c721f33e3e75ce06b668d44b299b975266d",
@@ -3872,7 +4002,7 @@
     "docs/development/CURRENT_SNAPSHOT_V1.json": "8d763588f239ba41a58e2de4b4fc954109714930",
     "docs/development/INCENTIVE_LIABILITY_BOUNDARIES_20261112.md": "f35458d00efc7e373a395a0daadcd43fbee5394d",
     "docs/development/SOURCE_INCENTIVE_RESEARCH_CONTRACT_20261112.md": "402c845c07991a5111fc714c4491da9211279e50",
-    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "1122f9dfad9cdbc05dd31adc68a3ca01e6411440",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "0103567b01eaf3eced49d44cb87a56969be59665",
     "docs/development/TRNM_PUBLIC_CALLER_GRANTS_R20_20261114.md": "eed255c9a0160788699087c4ddb92c67dd1d55f4",
     "docs/development/specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261217.md": "897ca3bb800c1effe09720111e1d82f3e65a3515",
     "docs/development/specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261218_ZH.md": "6a611ae7e820bc839021570ea08ea38f41b1a5f8",
@@ -6185,7 +6315,9 @@
     "hia/qualification/current-cargo-graph-v52/normalized-graphs.json.gz": "9c97c0fbb196a337eb8df1eecec0318f599dfa06",
     "hia/qualification/current-cargo-graph-v53/historical-workflow.yml": "b6c99d560e140887a8ecce6028e60a08832c5ea8",
     "hia/qualification/current-cargo-graph-v53/normalized-graphs.json.gz": "01b855cbfd169933e3f2cdd4fca380c725d8c251",
+    "hia/qualification/current-cargo-graph-v54/historical-workflow.yml": "473f03d1d898ef12f1da168fc94937083fbca213",
     "hia/qualification/current-cargo-graph-v54/normalized-graphs.json.gz": "01b855cbfd169933e3f2cdd4fca380c725d8c251",
+    "hia/qualification/current-cargo-graph-v55/normalized-graphs.json.gz": "01b855cbfd169933e3f2cdd4fca380c725d8c251",
     "hia/tests/test_generation_payment_comparison_admission_v41.py": "8f2d5561425ef04b18f3437332b0582a83a6e4ad",
     "hia/tests/test_generation_reobserve_comparison_admission_v43.py": "243280b85f28462e69eef80bc424df5759cd820c",
     "hia/tests/test_generation_settlement_comparison_admission_v42.py": "44b7a61825238cac9e8b6e9938373bc53073a325",
@@ -6221,7 +6353,7 @@
     "scripts/ci/check_distributed_source_carrier_v3.sh": "f147107c2606cb2253f5425fc7dc23487d1c26e5",
     "scripts/ci/check_growth_scale_observation.py": "0a239b85ffd00bc3ce5609f7dd190fc2562c00b8",
     "scripts/ci/check_native_constants_roster.py": "22921da3bac06cde78319b5b9492a56751f4c6ae",
-    "scripts/ci/check_pq_research_integration.py": "d8597314e515e5cdbac58abaf65f7805329a1ce2",
+    "scripts/ci/check_pq_research_integration.py": "622bfbccaeb11f13609d7a607853219f7b251b2c",
     "scripts/ci/check_public_readiness_evidence.py": "bf35f8a1ca128b1e6d4cf315f37d0be02405110f",
     "scripts/ci/check_sqlite_build_requalification.py": "568f4b9a00235a69f48d63a517a0fb2910fe9653",
     "scripts/ci/check_w1_native_roster.py": "3dbbb1cd5475ef2f776848882eb069ea488d89d2",
@@ -6275,6 +6407,7 @@
     "scripts/ci/hia_exact_ci_graph_v52.py": "c211ac88eeed0056729e617d93640e31c591c020",
     "scripts/ci/hia_exact_ci_graph_v53.py": "2177816284a8babb682df2aeb40e1f16903e0856",
     "scripts/ci/hia_exact_ci_graph_v54.py": "a07c063ac3c631990220d5068d2470b0e3236938",
+    "scripts/ci/hia_exact_ci_graph_v55.py": "aff9c952376dc6d9ef2fb0d630e78e74c60bf5ce",
     "scripts/ci/hia_exact_ci_inputs_v40.py": "9e93e2d015907051f74924d8ca51dcfb2d20b6f5",
     "scripts/ci/hia_exact_ci_inputs_v41.py": "af529dd6b0bcf3720a28c5f578c985d36fa79581",
     "scripts/ci/hia_exact_ci_inputs_v42.py": "c1730bf4723b083a69260ee3dcc4f77a154ceab5",
@@ -6426,6 +6559,7 @@
     "scripts/ci/test_hia_exact_ci_graph_v52.py": "fb63552c60eba86cc124fca4d8150de7b31174d1",
     "scripts/ci/test_hia_exact_ci_graph_v53.py": "5bf97d3fa76384cb145c2584fb8bdb2553f4b775",
     "scripts/ci/test_hia_exact_ci_graph_v54.py": "4ed1e5629838ca77e4e43715e16c5d92fd1c4b9e",
+    "scripts/ci/test_hia_exact_ci_graph_v55.py": "a515620e226740225860d47681ee4319e945cf1b",
     "scripts/ci/test_hia_exact_ci_inputs_v40.py": "30bfdbb9178ac626407dd4e8b3a53579847fb088",
     "scripts/ci/test_hia_exact_ci_inputs_v41.py": "895e3f8237f98c499b16877a5f1b6fa36d9eca28",
     "scripts/ci/test_hia_exact_ci_inputs_v42.py": "0c7d1e2aff64de727dad0fb8c79faf7c98c9c0d5",
@@ -7291,7 +7425,7 @@
     "trillionnium/crates/trnm-pon-node/src/store/authenticated_pending_activation.rs": "93f14af5f15018c4cf05269ce63e369411b2f555",
     "trillionnium/crates/trnm-pon-node/src/store/canonical_row_reuse_tests.rs": "21af1126dcab93a88fd50dcb6d2a2649b018ec3b",
     "trillionnium/crates/trnm-pon-node/src/store/confirmation_chainwork_tests.rs": "3d29e295913bbaf89f448227d94e92d6bede0371",
-    "trillionnium/crates/trnm-pon-node/src/store/demand_evidence.rs": "0d05d7cb955092467e67f5dce368ee4ec73b9f87",
+    "trillionnium/crates/trnm-pon-node/src/store/demand_evidence.rs": "10dc1d4df1b2ceab223396d7ba2129f5d41cbf0c",
     "trillionnium/crates/trnm-pon-node/src/store/detached_admission.rs": "011987cec10513f1ad903559ee39cf92f79e68cc",
     "trillionnium/crates/trnm-pon-node/src/store/detached_admission/prepared_held_native_completion_tests.rs": "7c4c28220a1550e62a6bd3fdc391213d7aa795e9",
     "trillionnium/crates/trnm-pon-node/src/store/detached_admission/tests.rs": "00558812b5bcbcd77889587ae07e2a9a2f497baa",
@@ -7395,7 +7529,7 @@
     "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs": "f0559ed97458a3f5192de60793de8e847800e598",
     "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6/two_generations.rs": "5ef8090808bd5b2dda6c21c4f0cd6e73554a1ef6",
     "trillionnium/crates/trnm-pon-node/tests/native_active_anchor.rs": "4cf874fbfc4657f1db2d0852c16f914ab046e074",
-    "trillionnium/crates/trnm-pon-node/tests/native_demand_evidence.rs": "61ad67e3b20080b4d2fdaa7386ebbac4c5f57f0c",
+    "trillionnium/crates/trnm-pon-node/tests/native_demand_evidence.rs": "b9d04206c31f3a0d921b17d727b8b2cbe2c0919d",
     "trillionnium/crates/trnm-pon-node/tests/native_growth_cli.rs": "1b8f35c3ac54604332d53055723c3ba7e4e5cd61",
     "trillionnium/crates/trnm-pon-node/tests/native_node.rs": "5f2e347c372f0501cae6bad5aab4aabf98002cec",
     "trillionnium/crates/trnm-pon-node/tests/native_packet_observer.rs": "ed2ea64b410a0b347436f02384be13fc2a5a0080",
@@ -11321,14 +11455,19 @@
     "hia/qualification/current-cargo-graph-v53/normalized-graphs.json.gz",
     "scripts/ci/hia_exact_ci_graph_v53.py",
     "scripts/ci/test_hia_exact_ci_graph_v53.py",
-    ".github/workflows/hia-current-cargo-graph-v54.yml",
+    "hia/qualification/current-cargo-graph-v54/historical-workflow.yml",
     "config/pon/hia-current-cargo-graph-v54.json",
     "hia/qualification/current-cargo-graph-v54/normalized-graphs.json.gz",
     "scripts/ci/hia_exact_ci_graph_v54.py",
     "scripts/ci/test_hia_exact_ci_graph_v54.py",
     "scripts/fixtures/llm_runtime_pilot_13e4c11d.py.txt",
     "scripts/llm_runtime_registered_preflight.py",
-    "scripts/test_llm_runtime_pilot_source_history.py"
+    "scripts/test_llm_runtime_pilot_source_history.py",
+    ".github/workflows/hia-current-cargo-graph-v55.yml",
+    "config/pon/hia-current-cargo-graph-v55.json",
+    "hia/qualification/current-cargo-graph-v55/normalized-graphs.json.gz",
+    "scripts/ci/hia_exact_ci_graph_v55.py",
+    "scripts/ci/test_hia_exact_ci_graph_v55.py"
   ],
   "schema": "trnm-pq-cross-branch-corpus-v1",
   "source_composition": {

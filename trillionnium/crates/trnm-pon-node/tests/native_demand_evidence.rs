@@ -155,6 +155,67 @@ fn start_budget(
     store.begin_effect(owner, CLAIM, EFFECT, output).unwrap();
 }
 
+// This assertion consumes only the already validated original fixture
+// observation. It does not perform reconciliation, funding, or Node I/O.
+fn assert_development_payment_report_projection(evidence: &trnm_pon_node::NativeTaskEvidenceV1) {
+    let original = evidence.report().unwrap();
+    let original_bytes = serde_json::to_vec(&original).unwrap();
+    let identity = (
+        evidence.sequence(),
+        evidence.root(),
+        evidence.task(),
+        evidence.current_payment_confirmed(),
+    );
+    let nested = &original["m12"]["historical_payment"];
+    let selected = if nested.is_null() {
+        evidence
+            .report_development_payment_projection_v1(|_| panic!("absent payment projection"))
+            .unwrap()
+    } else {
+        let expected = serde_json::to_vec(nested).unwrap();
+        let mut calls = 0;
+        let selected = evidence
+            .report_development_payment_projection_v1(|typed| {
+                calls += 1;
+                assert_eq!(nested["height"], typed.anchor.height);
+                assert_eq!(nested["generation"], typed.anchor.generation);
+                assert_eq!(nested["gross_escrow_debit"], typed.gross_escrow_debit);
+                assert_eq!(nested["beneficiary_credit"], typed.beneficiary_credit);
+                assert_eq!(nested["block"], hex::encode(typed.anchor.block));
+                assert_eq!(nested["state_root"], hex::encode(typed.anchor.state_root));
+                assert_eq!(nested["operation"], hex::encode(typed.operation));
+                Ok(expected.clone())
+            })
+            .unwrap();
+        assert_eq!(calls, 1);
+        assert!(evidence
+            .report_development_payment_projection_v1(|_| {
+                Err(NativeBudgetErrorV1::Invalid(
+                    "DEVELOPMENT_NATIVE_SELECTED_REFUSED",
+                ))
+            })
+            .is_err());
+        let mut wrong = expected;
+        wrong.push(b' ');
+        assert!(evidence
+            .report_development_payment_projection_v1(|_| Ok(wrong))
+            .is_err());
+        selected
+    };
+    assert_eq!(selected, original);
+    assert_eq!(serde_json::to_vec(&selected).unwrap(), original_bytes);
+    assert_eq!(evidence.report().unwrap(), original);
+    assert_eq!(
+        (
+            evidence.sequence(),
+            evidence.root(),
+            evidence.task(),
+            evidence.current_payment_confirmed()
+        ),
+        identity
+    );
+}
+
 fn scenario(backend: Backend) {
     let directory = tempfile::tempdir().unwrap();
     let node_path = directory.path().join("node");
@@ -286,6 +347,7 @@ fn scenario(backend: Backend) {
         .reconcile_native_task_evidence_v1(&budgets, request(contract_digest, 1))
         .unwrap();
     assert_eq!(first.sequence(), 1);
+    assert_development_payment_report_projection(&first);
     assert!(!first.current_payment_confirmed());
     assert_eq!(
         first.report().unwrap()["complete_contract_bound"],
@@ -352,6 +414,7 @@ fn scenario(backend: Backend) {
         .unwrap();
     assert!(paid.current_payment_confirmed());
     assert_eq!(paid.sequence(), 2);
+    assert_development_payment_report_projection(&paid);
     let report = paid.report().unwrap();
     assert_eq!(report["historical_payment"]["beneficiary_credit"], AMOUNT);
     assert_eq!(report["current_delivery_matches_claim"], true);
@@ -418,6 +481,7 @@ fn scenario(backend: Backend) {
         .reconcile_native_task_evidence_v1(&budgets, request(contract_digest, 2))
         .unwrap();
     assert_eq!(reorganized.sequence(), 5);
+    assert_development_payment_report_projection(&reorganized);
     assert!(!reorganized.current_payment_confirmed());
     let report = reorganized.report().unwrap();
     assert_eq!(report["historical_payment_verified"], true);

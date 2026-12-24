@@ -1,0 +1,3 @@
+# Current Node static successor V14
+
+Exact V13 prior assembly retained. V14 explicitly binds the reviewed two-source development-only M12 facade and exact V55 current Cargo graph source identity, preserving V54 as historical. Earlier bounded model contribution, separate experimental compiler/RequestStatus proof, typed LE64 HOLD, and historical M06 named ordinary observation are source/evidence roles only. Prior original broad Rust contexts are not repeated or relabeled. No compiler replacement, default owner change, full model loop, Worker owner or CLI, whole Node, physical PQ, production or retirement qualification.

@@ -62,6 +62,25 @@ impl NativeTaskEvidenceV1 {
         report["m12"] = self.journal.report().map_err(budget_error)?;
         Ok(report)
     }
+
+    /// Explicit development-only rendering of this already validated immutable
+    /// observation. No reconciliation, new Node/store access or authority is
+    /// involved. The original outer report and M12's exact projection check
+    /// remain unchanged; selected failures are returned, never substituted.
+    pub fn report_development_payment_projection_v1(
+        &self,
+        project: impl FnOnce(
+            &NativePaymentObservationV1,
+        )
+            -> trnm_service_settlement::native_budget::NativeBudgetResultV1<Vec<u8>>,
+    ) -> Result<Value> {
+        let mut report = observation_report(&self.record);
+        report["m12"] = self
+            .journal
+            .report_development_payment_projection_v1(project)
+            .map_err(budget_error)?;
+        Ok(report)
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
