@@ -2,7 +2,7 @@
   "commands": [
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "/redacted/host-path-00034958",
         "-Vv"
       ],
       "elapsed_ns": 3385900785,
@@ -13,7 +13,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "-V"
       ],
       "elapsed_ns": 3384546677,
@@ -24,7 +24,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "metadata",
         "--locked",
         "--offline",
@@ -41,7 +41,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "metadata",
         "--locked",
         "--offline",
@@ -59,7 +59,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "fmt",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -75,7 +75,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--locked",
         "--offline",
@@ -96,7 +96,7 @@
     },
     {
       "argv": [
-        "/home/qq/chain-verification-validation-33ceda-20261112/candidate-a878-native-v1/trnm_pon_node-libtest",
+        "/redacted/host-path-00037278",
         "ingress::public_v3::output_reservation_tests::",
         "--list",
         "--format",
@@ -111,7 +111,7 @@
     },
     {
       "argv": [
-        "/home/qq/chain-verification-validation-33ceda-20261112/candidate-a878-native-v1/trnm_pon_node-libtest",
+        "/redacted/host-path-00037278",
         "ingress::public_v3::output_reservation_tests::",
         "--test-threads=1",
         "--nocapture",
