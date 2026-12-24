@@ -1,0 +1,209 @@
+{
+  "actual_jobs": {
+    "native_qualification": "1a2aa60447e-d253-21369",
+    "source_gates": "1a2aa6329d1-d253-213bd"
+  },
+  "actual_original_result_identity": {
+    "bytes": 139093,
+    "sha256": "20968e67565b16134ce6e39ca5678ea729215138282126a57c975c0ade652ec3"
+  },
+  "all_original_hia_programs_unchanged": true,
+  "artifact_archive": {
+    "identity": {
+      "bytes": 570740,
+      "sha256": "71dd23f7ed9596160ee4624164e7180b6a5fc9bac237720cb524f17680d0fcb0"
+    },
+    "members": 66,
+    "path": "artifacts.tar.xz"
+  },
+  "base": "453fdc4fd88f02f4cf61ea68dd5570372fa865b7",
+  "base_tree": "8a325d0ed9a9caae26da7adaee1a91c04ae73d71",
+  "complete_native_six_object_text_and_all_call26_bound": true,
+  "migration": {
+    "all_hia_source_files": 1140,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 282,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "old_x64_source_bytes_unchanged": true,
+  "original_source_gates_identity": {
+    "bytes": 13052,
+    "sha256": "221b4bf227bb430f182254adfca67f8c27f0f83145525924bc5ce6f0ac0fd6f9"
+  },
+  "product_sources": {
+    "hia/platform/node_init_aarch64_v1/CONTRACT.md": {
+      "blob": "80d2440010295d2a20c669a512ea64d59558c605",
+      "identity": {
+        "bytes": 2406,
+        "sha256": "992f7bb5533be89c697cd4b7c04a4fe54de423a306b69b4467b8cbb55560d58f"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_aarch64_v1/abi_check.c": {
+      "blob": "3ea726391f3d27c7ed66762e624bad05f41edc90",
+      "identity": {
+        "bytes": 1087,
+        "sha256": "17059651e28b6993c68c3d659befc5109dd8402321b33ea7125fd1ae5d6e4695"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_aarch64_v1/elf_binding.py": {
+      "blob": "a1bf5135e065e40dbfb9278ced0ada555b0792e5",
+      "identity": {
+        "bytes": 18364,
+        "sha256": "246b72e7e815468d41c248db1dcdf1613f8553e873e41d3a63cd11fd58679207"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_aarch64_v1/static_build.py": {
+      "blob": "ae1d2f9301f1199a243a48ef890bafd8d5b71dc3",
+      "identity": {
+        "bytes": 23361,
+        "sha256": "22321e6e43d6e011c765cc7624930e6165c7b54492f254235bab2ccb6cdb738c"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_cleanup_v1/borrowed_aarch64.S": {
+      "blob": "2192098c05cf52e717f1c5edbb40da0535934134",
+      "identity": {
+        "bytes": 2945,
+        "sha256": "7f1e87c748ce4d10c20a24ea08d98a999d3001ef1a752e3dac3799ba896b2dac"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_cleanup_v1/linux_aarch64.S": {
+      "blob": "468fdb79b01dd7da0c5a6cd8554a73c2f464824b",
+      "identity": {
+        "bytes": 2057,
+        "sha256": "8c5113211a9a7b6fa537def77b6475320c1e6997d31ed408a12362f6869fa793"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_cleanup_v1/rust_aarch64.rs": {
+      "blob": "cf30ce5a8038cb6562c2ee9f2e33579bdca7c10f",
+      "identity": {
+        "bytes": 7777,
+        "sha256": "1fef9012e26fd249b5ea23e9323b77504c577464119f1e5645abcbd8868eec21"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_io_v1/borrowed_linux_aarch64.S": {
+      "blob": "7667b1df1e6bef793489d5605701f0a1d67d860f",
+      "identity": {
+        "bytes": 2608,
+        "sha256": "cc5a2dc3f981dfef117d9af9c8c13b9e888a85c60c9371e8a768b7d1d3d809fd"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/node_init_io_v1/rust_aarch64.rs": {
+      "blob": "80d0356fc5a5146d008568d5b4e68360a56a39f0",
+      "identity": {
+        "bytes": 9632,
+        "sha256": "17a3ab3f8ca93bcca35e6b53061a34f9b70a053cb969651aa2877e03b893a22d"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_aarch64_archive.hex": {
+      "blob": "8e00f90359cd9f9abf15282cefcd1437b330bcb3",
+      "identity": {
+        "bytes": 119921,
+        "sha256": "bf5b7a6fa468740d81730b1bd99ead868c83ca5d5daea57253f174ee581250e8"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_aarch64_binding.rs": {
+      "blob": "ed516942155ff37a9ff02b57eb2280bca803d3f7",
+      "identity": {
+        "bytes": 5649,
+        "sha256": "d7278d1748866b2eae38d27f264170ef37c1348cc901663c5697329e8ebb0820"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_aarch64_manifest.json": {
+      "blob": "7c01194903adf90c9b398049d7e93feca34dc894",
+      "identity": {
+        "bytes": 166236,
+        "sha256": "0d043979c36fa8f122f2152a8f93a68755726f3cb7446a4edad64ca80b735aa7"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    }
+  },
+  "qualification_reexecuted_during_publication": false,
+  "research_targets": [],
+  "retained_earlier_harness_failures": [
+    {
+      "error": "Original preflight system Python lacked tomllib; failed before emission.",
+      "phase": "initial-direct-emission-r1",
+      "relabelled_as_pass": false
+    },
+    {
+      "error": "Qualified module import could not resolve the stock bare toolchain module; failed before emission.",
+      "phase": "initial-direct-emission-r2",
+      "relabelled_as_pass": false
+    }
+  ],
+  "runtime_identity": {
+    "bytes": 234344,
+    "sha256": "c7d6cc6180965f29fbddadace9d7ea006c1b6098d43eff4be7c076b310d2dc39"
+  },
+  "schema": "trnm.node-init.direct-arm64-qualification.v1",
+  "scope": {
+    "adjacent_ranges": 2,
+    "borrowed_geometry_rejections": 21,
+    "complete_six_object_call26": 104,
+    "complete_six_object_text_bytes": 50284,
+    "empty_ranges": 12,
+    "extra_seventeen_mib_vectors": 2,
+    "native_commands": 13,
+    "native_objects": 6,
+    "open_global_gates": 9,
+    "original_cleanup_vectors": 805,
+    "original_io_vectors": 133,
+    "original_parent_source_count": 10764,
+    "original_rust_tests": 29,
+    "product_changed_paths": 12,
+    "qualified_source_count": 10776,
+    "retired_packages": 0,
+    "self_hosted_arm64_compiler": false,
+    "standalone_original_bridge_roundtrip_executed": true,
+    "whole_chain_native": false,
+    "whole_node_qualified": false,
+    "whole_worker_qualified": false
+  },
+  "source_bytes_and_modes_unchanged": true,
+  "status": "ACTUAL_NATIVE_ARM64_IO_AND_CLEANUP_COMPONENTS_QUALIFIED"
+}

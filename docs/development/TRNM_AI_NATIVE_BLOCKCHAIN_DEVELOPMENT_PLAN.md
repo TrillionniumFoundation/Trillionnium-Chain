@@ -21572,3 +21572,35 @@ Actual native AArch64 validation completed 46 commands: 36 succeeded and ten del
 Independent native x86-64 validation completed 26 successful commands and 34 tests across its default and selected configurations, with both ordinary examples and both Clippy runs. The 10,757-file AArch64 cohort and 2,977-file x86-64 cohort remained unchanged through qualification. The seven shared changed Rust/build/manifest files were independently reconciled. The earlier incomplete x86-64 fixture failure remains recorded and was followed by a complete original-suite run.
 
 Evidence: `hia/qualification/m04-direct-aarch64-913b/`. This is a 15-product-path increment with seven evidence files and the sole-plan/corpus-pin update. The original migration checker passes while retaining nine open global gates and zero retired packages; this component result does not close full Node/Worker integration, global cross-target qualification, or full HIA retirement.
+
+## Native AArch64 initialization I/O and cleanup qualification (913b)
+
+The explicit `aarch64-direct-io-cleanup` profile binds the unchanged initialization
+I/O state machine, marker encoder and cleanup state machine to Linux AArch64.
+Three direct HIA objects and three ABI/syscall objects form the six-member archive.
+Cleanup uses a separate borrowed Rust-slice wrapper with full isize geometry;
+the original bounded wrapper remains in the object without serving that path.
+
+Actual native qualification completed 17 original I/O Rust tests and 12 original
+cleanup Rust tests, 133 original I/O vectors, 805 original cleanup vectors, two
+17 MiB + 257-byte extensions, and 21 refusal / 12 empty / two adjacent borrow
+cases. The original filesystem suites exercised wide data and paths, non-UTF-8
+names, error precedence and retained descriptor ownership. Both six-object
+images bind all 50,284 executable text bytes and all 104 CALL26 sites; the two
+original test images bind their respective three complete objects. All 13
+native commands completed with exit 0.
+
+The 10,776-file qualified cohort retains every original byte and mode from the
+10,764-file materialized parent at `453fdc4`. Only two target coordinates change
+in each Rust bridge; original test bodies and HIA programs remain unchanged.
+The stock direct API and toolchain locks stay bound. Exact reports, objects,
+Core, command streams, source maps, runtime terminals and prefix projections
+are recorded in
+[the component qualification](../../hia/qualification/node-init-io-aarch64-913b/README.md).
+
+This closes the component's ARM64 transport, full-size borrowed cleanup and
+actual filesystem qualification blockers. Aggregate Node Cargo selection
+requires the four pure initialization validators and directory-sync cohort;
+complete Node/Worker matrices remain separate gates. The original migration
+gate still records nine open global gates, 26 retained legacy packages and
+zero retired packages. No whole-chain or self-hosted ARM64 claim is added.

@@ -1,0 +1,845 @@
+{
+  "files": {
+    "arm64-qualified-report.json": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 75,
+          "prefix": "NODE_INIT_ROOT"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 139093,
+        "sha256": "20968e67565b16134ce6e39ca5678ea729215138282126a57c975c0ade652ec3"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 135718,
+        "sha256": "85b5130c2d0d0c53d7449b49e174b20d26422206f3180fd2e4f39e69ab7e86aa"
+      }
+    },
+    "artifacts/controls/check-original-source-and-migration-gates-r1.py": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 1,
+          "prefix": "MAC_HOME"
+        },
+        {
+          "occurrences": 1,
+          "prefix": "LINUX_HOME"
+        },
+        {
+          "occurrences": 1,
+          "prefix": "MAC_TARGET"
+        },
+        {
+          "occurrences": 1,
+          "prefix": "LINUX_TARGET"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 7337,
+        "sha256": "af131bb26110061509c0bac045a42ef3f163483737acc23ff9e00690fa843e24"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 7330,
+        "sha256": "1b7a00a172a700631e902c928a5d2438d50aa37888277c24d286a2cdc2712599"
+      }
+    },
+    "artifacts/controls/compile-original-target-sources-r1.py": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 1,
+          "prefix": "MAC_HOME"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 5872,
+        "sha256": "ad5d09637cdaae401189d56ee9882ae657785f4d7f43b7907edd768ea17d47c7"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 5868,
+        "sha256": "49dbc5a6e9e3a53586dd1f2b5d4d9a3514b648a2fd7625419eb494c0b1e5b978"
+      }
+    },
+    "artifacts/controls/define-and-build-original-components-r1.py": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 1,
+          "prefix": "MAC_HOME"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 7053,
+        "sha256": "54b236ee3acfc288119f8e5dd51bd41153b130c3820480861308d6cfa5ec7b24"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 7049,
+        "sha256": "293068c80d7549a078dec08258988b16e6b41bd7eb33d3047c634e6d1f075b5d"
+      }
+    },
+    "artifacts/controls/define-target-sources-r1.py": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 4957,
+        "sha256": "ab0e1bfbdb0a8b5aab55cc0fd63af993c3c9c5eb2f8e663b49c4f3be6d4f4003"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 4957,
+        "sha256": "ab0e1bfbdb0a8b5aab55cc0fd63af993c3c9c5eb2f8e663b49c4f3be6d4f4003"
+      }
+    },
+    "artifacts/controls/emit-initial-original-components-r3.py": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 3786,
+        "sha256": "c69fe469a19c4293b5157cefabd9877357e1227526b023857b92856cc6c94ecf"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 3786,
+        "sha256": "c69fe469a19c4293b5157cefabd9877357e1227526b023857b92856cc6c94ecf"
+      }
+    },
+    "artifacts/controls/prepare-original-parent-r1.py": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 1,
+          "prefix": "NODE_INIT_ROOT"
+        },
+        {
+          "occurrences": 2,
+          "prefix": "MAC_HOME"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 8715,
+        "sha256": "c043996695b397496961828443ec01aa0532d36797cd1b2eea554ee5c4be9c7e"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 8662,
+        "sha256": "cbc167fed86d7d65854e51a152a7c684d058dbc2b41fa9285f51b7d1aa1ec395"
+      }
+    },
+    "artifacts/controls/qualify-original-components-native-r1.py": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 18980,
+        "sha256": "4bdb6f33aa11686b8b2a855e8463a0ab7007a9f3da7e4db3c4c924b64e91619b"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 18980,
+        "sha256": "4bdb6f33aa11686b8b2a855e8463a0ab7007a9f3da7e4db3c4c924b64e91619b"
+      }
+    },
+    "artifacts/controls/qualify-original-components-supervisor-r1.py": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 1,
+          "prefix": "MAC_HOME"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 5108,
+        "sha256": "0fe22fa88c9c7482f6708ecb7cd2360620ce18abbe1d06b5a4f4f85091b5a802"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 5104,
+        "sha256": "6765c4ce2d3ff40f35199943417dcc9bbf4a608631a827ce675e1eab6c238658"
+      }
+    },
+    "artifacts/drivers/ordinary-original-bridges.rs": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 2,
+          "prefix": "NODE_INIT_ROOT"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 1484,
+        "sha256": "3414853903c3a6636573dfbb6787628d0e5ae0c4cc482e53b2a23049fe3c53a9"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 1394,
+        "sha256": "e537c91a1d8e577c652ea702878890146a5e3ee1ece2a145d196c968c8b38049"
+      }
+    },
+    "artifacts/drivers/original-cleanup-tests.rs": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 1,
+          "prefix": "NODE_INIT_ROOT"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 8498,
+        "sha256": "22c2b4f8721bdea651a799f86156f03a6364eaa75578ee15c7e3d60e3b1507f9"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 8453,
+        "sha256": "ad59739924c07a0fde0c3109db1f5b0e5959e76fc438f495b5376105f951f733"
+      }
+    },
+    "artifacts/drivers/original-io-tests.rs": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 1,
+          "prefix": "NODE_INIT_ROOT"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 14303,
+        "sha256": "01c2c6dbc23d577906a9eb79037ff45ec3e610caf524f4ce84432dd7a0f2c60d"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 14258,
+        "sha256": "fe7eb636fce2c3bf79fabb6bfd1b41408164c03a3a0af1b69d91c6f615985cec"
+      }
+    },
+    "artifacts/emission/cleanup_step/receipt.json": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 1,
+          "prefix": "NODE_INIT_ROOT"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 11305,
+        "sha256": "aa9d04e19dc5756ced2099e2fff33c133bac3d25d8bb7377d836247b6195157f"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 11260,
+        "sha256": "750d19ca7b88d8923c20c827b659817816ca98c28c76d212262a1684f38df00a"
+      }
+    },
+    "artifacts/emission/io_step/receipt.json": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 1,
+          "prefix": "NODE_INIT_ROOT"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 11061,
+        "sha256": "43bfbf387095941a80d4ddbaeb97d66e40f001de884f73f6db63f435df93e132"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 11016,
+        "sha256": "2e99fcfcf53123bbaaa730b214efbd0fc5ad56913bc88d994488340af17b9e8a"
+      }
+    },
+    "artifacts/emission/marker_encode/receipt.json": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 1,
+          "prefix": "NODE_INIT_ROOT"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 11027,
+        "sha256": "4f8ae3ee97bbaff5c094d779464b7bc029dfdbad80e195fd927337dcd2b8b219"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 10982,
+        "sha256": "dd346ad21e26a92c79782c0b2d571e020a17ab1819a8631d28bcbcabde33c6a1"
+      }
+    },
+    "artifacts/manifests/component-supervisor-result.json": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 23,
+          "prefix": "NODE_INIT_ROOT"
+        },
+        {
+          "occurrences": 2,
+          "prefix": "MAC_HOME"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 7147,
+        "sha256": "34fddb1ca1c7da3c4663c34367f2870584989f004d10b4d4c7ebfa3e4456f057"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 6104,
+        "sha256": "6da5406bb94028953e49fe971110af5968600f68d4fface20208efa7f2c14b32"
+      }
+    },
+    "artifacts/manifests/direct-emission-result.json": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 54,
+          "prefix": "NODE_INIT_ROOT"
+        },
+        {
+          "occurrences": 18,
+          "prefix": "UPSTREAM_ROOT"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 28253,
+        "sha256": "be34c384633dcc7eb22fbbce5d9d5f686ffcc0160c30bf4bd42e3db0dd494b83"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 24959,
+        "sha256": "c58b6e922ac84edc755f999a73cd24a8bd0342a029598cb1b31af29f10a5c48a"
+      }
+    },
+    "artifacts/manifests/native-static-result.json": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 42,
+          "prefix": "NODE_INIT_ROOT"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 178215,
+        "sha256": "d4678ce17ff6ff5c0c41b79af65594eed31edeaa745439964109a314a5b2871f"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 176325,
+        "sha256": "2424c5a6ea4e81e96bac49ee4ed75c26cb3acf5735aab3a1c9a9ec025b9c8513"
+      }
+    },
+    "artifacts/manifests/source-and-native-result.json": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 35,
+          "prefix": "NODE_INIT_ROOT"
+        },
+        {
+          "occurrences": 1,
+          "prefix": "UPSTREAM_ROOT"
+        },
+        {
+          "occurrences": 2,
+          "prefix": "MAC_HOME"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 15390,
+        "sha256": "d612cd9bf6dfe550741d90f413bcc0fa748a5738be7ed37dc238dfc974e286a7"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 13759,
+        "sha256": "ce67b718a0358a60eac06c007cd133d25057680462774df8700bc9e3be633db7"
+      }
+    },
+    "artifacts/manifests/source-gates.json": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 24,
+          "prefix": "NODE_INIT_ROOT"
+        },
+        {
+          "occurrences": 2,
+          "prefix": "MAC_HOME"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 13052,
+        "sha256": "221b4bf227bb430f182254adfca67f8c27f0f83145525924bc5ce6f0ac0fd6f9"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 11964,
+        "sha256": "552db2c49d62cbaf7221ac045f2ac6cce8ad5e7802475e58ffcfe0bfcd156ebc"
+      }
+    },
+    "artifacts/native-commands/000-native-cc-version.stderr": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts/native-commands/000-native-cc-version.stdout": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 253,
+        "sha256": "5cff681ee6fa3598c2114fe54268535ad5e1a1f92f82647fc89022c8f18c3183"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 253,
+        "sha256": "5cff681ee6fa3598c2114fe54268535ad5e1a1f92f82647fc89022c8f18c3183"
+      }
+    },
+    "artifacts/native-commands/001-native-rustc-host.stderr": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts/native-commands/001-native-rustc-host.stdout": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 197,
+        "sha256": "9e52f76a6e81c8cce82c76c2ee87a3c9999e56d92106b19142416460b9d2c727"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 197,
+        "sha256": "9e52f76a6e81c8cce82c76c2ee87a3c9999e56d92106b19142416460b9d2c727"
+      }
+    },
+    "artifacts/native-commands/002-native-uname.stderr": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts/native-commands/002-native-uname.stdout": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 90,
+        "sha256": "8419b85df7186436ae2b0eacb3c1efc5520cf3752313d95c0334a0258bcec124"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 90,
+        "sha256": "8419b85df7186436ae2b0eacb3c1efc5520cf3752313d95c0334a0258bcec124"
+      }
+    },
+    "artifacts/native-commands/003-link-shared-actual-components.stderr": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts/native-commands/003-link-shared-actual-components.stdout": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts/native-commands/004-compile-original-io-tests.stderr": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 157,
+        "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 157,
+        "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+      }
+    },
+    "artifacts/native-commands/004-compile-original-io-tests.stdout": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts/native-commands/005-list-original-io-tests.stderr": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts/native-commands/005-list-original-io-tests.stdout": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 1281,
+        "sha256": "5ccd4370ce4991d2707adaa660894baf4acfe44fa02ab574ec6cb4db5f403b3a"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 1281,
+        "sha256": "5ccd4370ce4991d2707adaa660894baf4acfe44fa02ab574ec6cb4db5f403b3a"
+      }
+    },
+    "artifacts/native-commands/006-run-original-io-tests.stderr": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts/native-commands/006-run-original-io-tests.stdout": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 1498,
+        "sha256": "a8d593ccebf9d9ee8c245ef70d07c5c1e77b3e8ee9ed415fe45bc7f37a759151"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 1498,
+        "sha256": "a8d593ccebf9d9ee8c245ef70d07c5c1e77b3e8ee9ed415fe45bc7f37a759151"
+      }
+    },
+    "artifacts/native-commands/007-compile-original-cleanup-tests.stderr": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 157,
+        "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 157,
+        "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+      }
+    },
+    "artifacts/native-commands/007-compile-original-cleanup-tests.stdout": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts/native-commands/008-list-original-cleanup-tests.stderr": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts/native-commands/008-list-original-cleanup-tests.stdout": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 958,
+        "sha256": "b61dc66981ab3733eb6471092befcc5cc52d9988a5d03e8e184c30da1057c9e5"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 958,
+        "sha256": "b61dc66981ab3733eb6471092befcc5cc52d9988a5d03e8e184c30da1057c9e5"
+      }
+    },
+    "artifacts/native-commands/009-run-original-cleanup-tests.stderr": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts/native-commands/009-run-original-cleanup-tests.stdout": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 1145,
+        "sha256": "0e2e0517ee6c614871604c9b8c8b073c49a39eed7f6405c6ad7d41a818c72c58"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 1145,
+        "sha256": "0e2e0517ee6c614871604c9b8c8b073c49a39eed7f6405c6ad7d41a818c72c58"
+      }
+    },
+    "artifacts/native-commands/010-compile-ordinary-original-bridges.stderr": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 157,
+        "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 157,
+        "sha256": "7ebd0827d0286054d2208a1a2e21ca7982daa14cd4d7d95f6caaa68e8894e272"
+      }
+    },
+    "artifacts/native-commands/010-compile-ordinary-original-bridges.stdout": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts/native-commands/011-run-ordinary-original-bridges.stderr": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts/native-commands/011-run-ordinary-original-bridges.stdout": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 89,
+        "sha256": "24229cf071d9272b12592b884bdeea80e49f5161230581397586ac43fcfd9faf"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 89,
+        "sha256": "24229cf071d9272b12592b884bdeea80e49f5161230581397586ac43fcfd9faf"
+      }
+    },
+    "artifacts/native-commands/012-retain-native-owned-fixtures.stderr": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts/native-commands/012-retain-native-owned-fixtures.stdout": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "artifacts/observations/borrowed-geometry-results.json": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 11950,
+        "sha256": "15c307c373d5fd423bf09f896b1e21a239ae6f09cc7062d1727449e4d61c1e56"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 11950,
+        "sha256": "15c307c373d5fd423bf09f896b1e21a239ae6f09cc7062d1727449e4d61c1e56"
+      }
+    },
+    "artifacts/observations/complete-original-vector-results.json": {
+      "coordinate_prefix_substitutions": [],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 1381396,
+        "sha256": "96b8be25c2055ba613a8e8252b6eca3da0912fbf6cc46ee292a87f4e72a98e43"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 1381396,
+        "sha256": "96b8be25c2055ba613a8e8252b6eca3da0912fbf6cc46ee292a87f4e72a98e43"
+      }
+    },
+    "artifacts/runtime/source-native-and-qualification-originals.json": {
+      "coordinate_prefix_substitutions": [
+        {
+          "occurrences": 89,
+          "prefix": "NODE_INIT_ROOT"
+        },
+        {
+          "occurrences": 2,
+          "prefix": "WORKER_ARM_ROOT"
+        },
+        {
+          "occurrences": 4,
+          "prefix": "UPSTREAM_ROOT"
+        },
+        {
+          "occurrences": 17,
+          "prefix": "MAC_HOME"
+        },
+        {
+          "occurrences": 9,
+          "prefix": "MAC_TARGET"
+        }
+      ],
+      "exact_inverse_equal": true,
+      "original_identity": {
+        "bytes": 234344,
+        "sha256": "c7d6cc6180965f29fbddadace9d7ea006c1b6098d43eff4be7c076b310d2dc39"
+      },
+      "other_bytes_unchanged": true,
+      "published_identity": {
+        "bytes": 229953,
+        "sha256": "ffff07a9c9f42f556e3c4be984ff4b203991872e331b7a21c165fc1b2155afbc"
+      }
+    }
+  },
+  "inverse_exact_for_every_file": true,
+  "originals_retained": true,
+  "prefixes": [
+    {
+      "label": "NODE_INIT_ROOT",
+      "original_prefix_identity": {
+        "bytes": 60,
+        "sha256": "7d3e0dac76657215dba45d720e6c9831f7ecff98e90cb6e8facba6252a233169"
+      },
+      "published_prefix": "$NODE_INIT_ROOT"
+    },
+    {
+      "label": "WORKER_ARM_ROOT",
+      "original_prefix_identity": {
+        "bytes": 61,
+        "sha256": "10b35ce2d9eb9806c463215a4d867e8f96f23ebb1798c9c579a137660c5764d2"
+      },
+      "published_prefix": "$WORKER_ARM_ROOT"
+    },
+    {
+      "label": "UPSTREAM_ROOT",
+      "original_prefix_identity": {
+        "bytes": 62,
+        "sha256": "c618ec45672d23e2e56d9f9a85cb13f79e743e77e967c6545762cc8172a8b161"
+      },
+      "published_prefix": "$UPSTREAM_ROOT"
+    },
+    {
+      "label": "MAC_HOME",
+      "original_prefix_identity": {
+        "bytes": 13,
+        "sha256": "e3157f65118efb74b3513c437aedcd6d3f2dd4ac758d82bcd71a7964c0e917d2"
+      },
+      "published_prefix": "$MAC_HOME"
+    },
+    {
+      "label": "LINUX_HOME",
+      "original_prefix_identity": {
+        "bytes": 13,
+        "sha256": "3b8c65abd8d86ce9b065fdd8ce0c567982fbb76b2fb68bdcccd7ec07d82282f1"
+      },
+      "published_prefix": "$LINUX_HOME"
+    },
+    {
+      "label": "MAC_TARGET",
+      "original_prefix_identity": {
+        "bytes": 15,
+        "sha256": "7bf832965e2249975f219ebb4b37419be2979eb43e5357089490b774ac149a05"
+      },
+      "published_prefix": "$MAC_TARGET"
+    },
+    {
+      "label": "LINUX_TARGET",
+      "original_prefix_identity": {
+        "bytes": 10,
+        "sha256": "8335400f1c0efb3c140e388fcc342c9dac2b076c15b1286cfcd2c3bff95b3bb7"
+      },
+      "published_prefix": "$LINUX_TARGET"
+    }
+  ],
+  "report_numeric_status_test_and_identity_values_unchanged": true,
+  "schema": "trnm.node-init.public-coordinate-projections.v1"
+}
