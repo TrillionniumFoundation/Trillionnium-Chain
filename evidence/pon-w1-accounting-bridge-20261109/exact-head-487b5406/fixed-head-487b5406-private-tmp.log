@@ -1,4 +1,4 @@
-{"temporary_root": "/home/qq/work/chain-w1-accounting-a1f04f22-20261110-tmp"}
+{"temporary_root": "/redacted/host-path-00044674"}
 {"running": ["python3", "-B", "formal/pon-nakamoto-v1/test_four_propositions_w1_v2.py", "-v"]}
 test_cli_round_trip_and_false_success_report_refusal (__main__.W1AccountingTests.test_cli_round_trip_and_false_success_report_refusal) ... ok
 test_different_inputs_with_coincident_product_keep_distinct_task_identity (__main__.W1AccountingTests.test_different_inputs_with_coincident_product_keep_distinct_task_identity) ... ok
@@ -270,10 +270,10 @@ test_valid_raw_files_modes_and_symlink (__main__.TrackedSourceTests.test_valid_r
 Ran 43 tests in 1.882s
 
 OK
-{"receipt": "/home/qq/work/chain-w1-accounting-a1f04f22-20261110-tmp/trnm-ci-raw-source-cfpzm052/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-w1-accounting-a1f04f22-20261110-tmp/trnm-ci-raw-source-o7vw46_z/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-w1-accounting-a1f04f22-20261110-tmp/trnm-ci-raw-source-gp5vuwwh/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-w1-accounting-a1f04f22-20261110-tmp/trnm-ci-raw-source-912689l5/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-w1-accounting-a1f04f22-20261110-tmp/trnm-ci-raw-source-1ru7scpk/.git/receipt-PASS", "result": "PASS"}
-{"receipt": "/home/qq/work/chain-w1-accounting-a1f04f22-20261110-tmp/trnm-ci-raw-source-1ru7scpk/.git/receipt-FAIL", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00044678", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00044680", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00044679", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00044677", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00044676", "result": "PASS"}
+{"receipt": "/redacted/host-path-00044675", "result": "FAIL"}
 {"command_results": [{"argv": ["python3", "-B", "formal/pon-nakamoto-v1/test_four_propositions_w1_v2.py", "-v"], "exit_code": 0}, {"argv": ["python3", "-B", "formal/pon-nakamoto-v1/test_four_propositions_v1.py", "-v"], "exit_code": 0}, {"argv": ["python3", "-B", "scripts/ci/test_ci_contract.py", "-v"], "exit_code": 0}, {"argv": ["python3", "-B", "scripts/ci/test_ci_source_integrity.py", "-v"], "exit_code": 0}], "production_activation": false}

@@ -1,0 +1,706 @@
+{
+  "schema": "public-evidence-redaction.v2",
+  "scope": "Verified raw evidence local paths. Redacted derivatives are not original hash-bound evidence.",
+  "source_ref": "821b87f24c26478a6a29614a90dbbebe47647d22",
+  "batch": 26,
+  "source_backup_sha256": "9551ec732a1362354cfd6511006e0792d7605e0a6dd9c2c5ebcd75eb578e8c6a",
+  "paths": [
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/economics.json",
+      "source_sha256": "8ec44e23e859e6cb985a13fa5915be3b2234c95bd7b6efe0b2940f5739619ef0",
+      "redacted_sha256": "72fe9085bdd0118c43d26e428bfb0fbdcb509e3da61c242ab0b0a6766d6a1805",
+      "redactions": 16
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero.json",
+      "source_sha256": "8d2f68e8eedac1affcdb4932edb85cecae38705872b540a5019a51c81090ce76",
+      "redacted_sha256": "a8803f8975fc95c1d96e00227af17cb9cd018234f90a513d7378a307fe4a225d",
+      "redactions": 48
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-00/job.json",
+      "source_sha256": "05d9b79519dd11491b3df2168b668d88d497860763ad79007c131d283b63a618",
+      "redacted_sha256": "fa53ff9d9d59bb29fb0a0351aeaf2ae6406b0ef729cb30a7c0ea42a8a9a77911",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-01/job.json",
+      "source_sha256": "3c770e800464bf4891e409d18c2f4d866d10734180a9584bb231449eec51f7d8",
+      "redacted_sha256": "8a6cee95d1b116cc037e55573f646cf36d5e8d1e243b413c00d49670c8527542",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-02/job.json",
+      "source_sha256": "2f6961ac11032665b7ec3b745aebe3f8e6c87bb602f9df82fa13842a0848deb2",
+      "redacted_sha256": "a2afa894404c38597d011cdf6625c1ac45227d683fec47140bab9142eea43526",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-03/job.json",
+      "source_sha256": "856cfc31d465b97d04d541f6f00463bd9504f9a4669a16d4e62926613d5a0c96",
+      "redacted_sha256": "c34a3923ee83dea48502602258330da11e66b6dc40fdf03f17c0890b52b08796",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-04/job.json",
+      "source_sha256": "e74c8b7bb0dcae0bd4fa1261b4b10abb35c0fb2165953c705bc2da678f3d66ba",
+      "redacted_sha256": "efb612ab0d248dcab90a99736664a39d3b8df57400050bd26ffc5c1f27cdc3b7",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-05/job.json",
+      "source_sha256": "fdf142579e08692ae86bdde97cf3d8a22af65687e6ee41b981124e821bbf4d80",
+      "redacted_sha256": "e6aa4a96b10399f14d43aa0c1215f5e4a901398a2d781273e9f146072418e1f3",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-06/job.json",
+      "source_sha256": "643e4d100a440e47cb78c1816d6a527bce95e50e88e64498b7eed1d439598bb9",
+      "redacted_sha256": "9fbe4f0b0d42767b71b191c5517289afc814f2035b1a3bfe3ba61c1a692439fa",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-07/job.json",
+      "source_sha256": "23a2ca632cbc1be2a18645bf60114c4b77dc86a0d750e8cdb1a94b868fec120d",
+      "redacted_sha256": "4cbbd3fbb42db2ead3d9c67842146e5fd61fc6e2aac2b65c40b5a12ec28ce216",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-08/job.json",
+      "source_sha256": "96502ed6130bd787738dd92383cd6e24857943baa0d8e75d231cd862ad8c6c20",
+      "redacted_sha256": "58e88d0e4be53c696cf5c41c3f28924186ded8687358cb5b792c1395bc632a8c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-09/job.json",
+      "source_sha256": "fbf9b7f940d06ca4e537b0d08b7cc4fbfa41d1be28280095ecaf5ca24f925f8b",
+      "redacted_sha256": "05854b6366c633d511331e7518cfe5ace7eab0173abddcc67788bcd773e13207",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-10/job.json",
+      "source_sha256": "ce967de39d58b4fbbae469c530aa4f40d56153be7e5d8b55497b4751b7d1e474",
+      "redacted_sha256": "2e29fbe283523aa61717690e1336e5c434f6cb5fd5f3d6abb66c31f0198f8ad9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-11/job.json",
+      "source_sha256": "f98922321268d5a54b7d58317f2096d4c02639d68bdfea3e826218bdf4e2fc96",
+      "redacted_sha256": "58647977a3497c8920a4449f201c8dd0a15b1ef24c4b9bb413440fb8c67796f3",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-12/job.json",
+      "source_sha256": "5b608ded1503d99d9115a1a84b67891986d7f30ddba7c62579748d16de371029",
+      "redacted_sha256": "beeb8a96395a65cd2106d349ef358d015658ca1562df16ef427abaf034e16ab3",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-13/job.json",
+      "source_sha256": "314708bdc2c2c4a4a8dfba74577135e8e62c4309167ac077586917ab03ee3b5f",
+      "redacted_sha256": "985deaf9b48a57566b629b5e8c87ce94a2d5d7c6200a272b7f90a499c4761a8d",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-14/job.json",
+      "source_sha256": "045275caa67dc0bbc9d634821890faa64c8af85fef6b9080b3dcb0adef77ba2e",
+      "redacted_sha256": "52c6b89ba8a1eaa260cc3ec86c4392e354b7ad3ff41fd0966da3e6c1ac791383",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-15/job.json",
+      "source_sha256": "0707d77d3319e6c2cfbec9c3a29679300ebeee67bae7872ebdf8e4c3f61f69c7",
+      "redacted_sha256": "ded32fde348c3a31bbf2785327e4817b0df39d7738ef92b71f6a5ddce80e7638",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-16/job.json",
+      "source_sha256": "c02b7ff82e1b6dacbcf2b013be7cbda929c981b5a3be1ef47614bab491d461fb",
+      "redacted_sha256": "ebd33abdf12ecff05b4d4ebf096d63d4ec560a77bb0a3d7af4851d0bf5e2fc05",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-17/job.json",
+      "source_sha256": "92595d4675a64869adeb4fda6388ad22c62aab6bedf78fce34e8c9d7478f9f06",
+      "redacted_sha256": "9cad3b9404e2c7d5d61d4004fd6350541cb7daf260e84404a96d5286267fa7f7",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-18/job.json",
+      "source_sha256": "90b49143366892daded34d2ac7bc3b364f3b9a5b0f921618c187e17e88f4e9aa",
+      "redacted_sha256": "efd65547959aa36756e9b1a6e0429d51d187ed67af53100559cf13b9d12aca8c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-19/job.json",
+      "source_sha256": "59df1cf47b6ec466c9014802be7b25a55ff1434070d5c8b72a8e157e645bb8cd",
+      "redacted_sha256": "825c0816c2b0544339576961dc9a43e4b76de5ddd06a413c474d6bd3b60a9091",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-20/job.json",
+      "source_sha256": "c25ce3f400fab8df18adfb580ca17466716081ad9c60ecce630f04662e1a849f",
+      "redacted_sha256": "97a9832818cd2b41d87c457ad326bc18381e1a51ce8ec771090e3ee4addca555",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-21/job.json",
+      "source_sha256": "b2a1c69b6533f67f9d9f63102770b9f0c51f9882a6acc58dd0c1cb06b5895caa",
+      "redacted_sha256": "f240691a2df0a952a227bcd6ce714467b9bd2505810333bbfb8bf5d30bfa4340",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-22/job.json",
+      "source_sha256": "f7ca1d5c1c55edb2427a12c9fbea5bd20a030f5cd2a1f953ae3afa06556fc563",
+      "redacted_sha256": "6421367a7f8be319b06cab55551b948fa7cc48995eb4d3f4c08c4d59cb2a7a2c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/from-zero/attacker-23/job.json",
+      "source_sha256": "1c800936470f5d0d3b9f83986fac8b0b8c91aac43cb33f37837f6224d73654e5",
+      "redacted_sha256": "98715d6e2f5d2bce4ade836167b03ade9c73e7d7abb66eb31ec57b107b70c54c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product.json",
+      "source_sha256": "61ee230c2210bd5cd4de9225dd4d6cd9262acf90e11715d26dd89c3680d64be6",
+      "redacted_sha256": "e5b6519f4d9b9cf2b97fa006de7baac0b2029b66fcbdacb290450887f26b087e",
+      "redactions": 48
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-00/job.json",
+      "source_sha256": "a9ce0cd097e1169d05bcee9abef67c90d05d43d5a4731ecf39b6de9a7d67527e",
+      "redacted_sha256": "418dd22b5f733ced7b621c669bdba051bf59fd3573f1f95c1a8739893476c04c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-01/job.json",
+      "source_sha256": "0fa9680b3c6d98d538d2b91a586ea83a6782c60f5b64e9c3d14f83fa51652d6a",
+      "redacted_sha256": "6192fb706bf908e1a5578886c665e575cbd2c04f150c8b1790439979448e259f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-02/job.json",
+      "source_sha256": "41996ae56562e9f601e1359fcfe8971bef75812caaa29fe409aadfb84f969e7a",
+      "redacted_sha256": "c853df5bd3d8000718bef99e53313f07d7f7a0a9da3c5ac947e8f391403fdc1b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-03/job.json",
+      "source_sha256": "8fb3b3355a780e2192ca276f19aba68ab50d162e63d30b5353604fe02859a1d8",
+      "redacted_sha256": "8328f9c13a4136ed9faaf4e3653841141856a1afbb4a7379711b21ed97523b86",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-04/job.json",
+      "source_sha256": "7fe0b68cfd4a61ffcdbcdffe5c4a4d918cae2718c6d5d25686f40535ba728791",
+      "redacted_sha256": "41931ee3a5590bd4bada0050094e7bd2ac8ea71feeb7f84f6a9856f163b5d8ed",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-05/job.json",
+      "source_sha256": "dfa0e4a8ece2da1649d5de08341c18bd1be1d6fb7ca5f658c7062ff780d39456",
+      "redacted_sha256": "416363be850f289146cc3813aac91db2183c205c190de528d2ff10c37e7e734f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-06/job.json",
+      "source_sha256": "75008a0f49e7304f87363e6ae76226308543d25817dd5c1c4ebe4e6b4eddde44",
+      "redacted_sha256": "b4e5a06e48929336ae7c0f059215772bea34dd21986105cddffe27a29452688f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-07/job.json",
+      "source_sha256": "b236075fcf7317ccb195ab8a5679ffe8ee10cf254e0ea895d2f09bf6aa158b65",
+      "redacted_sha256": "f10cbafef7caf2705d3667bc85909a54b58847234858b8b01ef2bc4ad939b98e",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-08/job.json",
+      "source_sha256": "509137b90c7718b166e2d76cf39f5e711b67f5b1c9f70b38e81338c4d397de32",
+      "redacted_sha256": "aecbc08a2bb5614bc0688cc683ee950e81521ec094bdc63b40bb0f55b7f306ce",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-09/job.json",
+      "source_sha256": "cb52a3d8d9c62f21f1f2c9066e4498e1e3c856b7a58dc512a7196362b947f3ca",
+      "redacted_sha256": "a12727ace3864de4f10c72a7cf74fe088bf6022971e6ee5420000be9192ecd70",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-10/job.json",
+      "source_sha256": "b75ff98e09d225cf2478fc32661b6ccc8ec75eb47205c78eeb5cbd2b6beb8cd7",
+      "redacted_sha256": "200d1adb45b741b7c770cd0ac532fb512e96e38adb69fc3ca4be55c39df82f48",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-11/job.json",
+      "source_sha256": "da4a8ecc497705ae212f30675f334871efffd0faab4eb17c70d44d513c57a3fd",
+      "redacted_sha256": "9e4c346443e0c7b706376b75986bd093bd5d8e26c0b6875cda3aa2149ee58672",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-12/job.json",
+      "source_sha256": "e7b8ee7e7fbf34c7b1691a472b80e90de046b74c64cdb8f0b9ff3d678fb3cd09",
+      "redacted_sha256": "95107c79f58c733c63e5407b7567d93605a0df4d697ecb76d969dbe010560593",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-13/job.json",
+      "source_sha256": "c6307d97a1c4a64235494e9132db953502d53e0449ccf459cb55724e033c1197",
+      "redacted_sha256": "088f7daf0d82b9f84499a1001314cbd4ecce394bd73e45138dc89a6c06799f28",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-14/job.json",
+      "source_sha256": "08eec207a962cc5604a0193e8af642aa67e75d47a1dc928e0bf2fd8380f96c77",
+      "redacted_sha256": "64c8e89715193268abdecc4a52e213bf015bbdbe6c5be2b27ac337abd280e766",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-15/job.json",
+      "source_sha256": "ab8870855ec5287f1eb03ec2199b33adb893c02f671e91ab8e64d085dc2b5b91",
+      "redacted_sha256": "7531c3713765e1c5e59af27e3bd750abedd0d235e2e58b8a13f1131077b68109",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-16/job.json",
+      "source_sha256": "582733f06b7eaa4f272f4f015f5b431d49aaceb7388a4ea916a1bdad3e5359b3",
+      "redacted_sha256": "4f5c38df57c8446059d9e49484fdb793231cd1ad8ccdb57682a2c8131ea26098",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-17/job.json",
+      "source_sha256": "e09c9c418ce07dc97ce74f14943a6e226c03d6d3712c70b319febb7d740dbda6",
+      "redacted_sha256": "2c1e5d6127736a57362b4009a1605adc59fe52676d2fe672f7660576ed138ebe",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-18/job.json",
+      "source_sha256": "d805b3f72164b0c0ed1bfba9ea13a1569a10f27e553b0d27d3ed0c34e3669cf5",
+      "redacted_sha256": "6facbdcfe876c1949a678c345f2005090c04b9b5292e6f37f4c82727e5657c46",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-19/job.json",
+      "source_sha256": "67fca0c6962a46ad66cd6306113915271bca74de501cbfa1144f03059c2f6d8e",
+      "redacted_sha256": "b087803d617bece81c415684f33ce89f01cc1a24c311d231465c23119327b6ec",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-20/job.json",
+      "source_sha256": "6ad775589b028f4eca58bcfefb88c99ef12d04e98618786df78e023582ead3d7",
+      "redacted_sha256": "9294f8b1b7a1864c7e5b8adf5147988b8c643f5d865cd4c17b845d06a52d40bc",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-21/job.json",
+      "source_sha256": "d9d19a21de83ea8e2f7df69ab20e6ae9b0635a88693fc9dfaed37c37c71882db",
+      "redacted_sha256": "54db1111b2384d543aeba403ae5244b32b3345eb9008b9d3cd0fcfa2218315db",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-22/job.json",
+      "source_sha256": "889d696a6d19e4e8598f346895a1e3ff994b0dd187b8cb945e2880e2faaabd27",
+      "redacted_sha256": "40c3714c2977f5bd30965d60ed40830e0d18a1cf0c8d977297486366eab70715",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/public-v3-multiprocess/late-product/attacker-23/job.json",
+      "source_sha256": "6dfb21f988d1f7c8eed26b2f220d407e08cb91180651d2139c3796486092d239",
+      "redacted_sha256": "662f841c73da3f5d25bd97c81d2056092a0f54fe9518e04fa0e396cf63e15340",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/results.json",
+      "source_sha256": "a1836633c5ad3f619bc424737a425f518d65eb55d6ba2696428be4f70b9a0166",
+      "redacted_sha256": "73db3c08b223ec6434c77448ff35d841525a78fe3f43624e293e091718098f66",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/submit-recovery.log",
+      "source_sha256": "10d75ef2049ca4046e13400023ce4f9bf1265df6656de84acebd0691d9ccb71b",
+      "redacted_sha256": "427355f699c030319154fb36faa3f3bc40efafc078cf0e7bcd3ed26ca552d2a5",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/task-fixture-prepare.log",
+      "source_sha256": "43f5d97da4dfe4b768d99b0ebc781025179413f39b3d78a78306f316df0f1e7a",
+      "redacted_sha256": "8856658c7377a0f8a208847d230d42af8159adf983b68fe9157aea16d817071f",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-390-operational/task-fixture/fixture.json",
+      "source_sha256": "0ec4bd777dcf9f7d6ae0ff0a12122fe21b1de6e982a3c23384c974ad78e58e5a",
+      "redacted_sha256": "f8143eb738b17d1a8ef52c85e9334a4d91a182b9dabd9866da183c2e8f235f64",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-494-final-native/derived-observations.json",
+      "source_sha256": "10e1a607bcb5a7e56cbb6817938aab2f42591234d1b915d3b5e75ea43ebd90c9",
+      "redacted_sha256": "53abace583ed97919fcdd9e30d56749d935d533629f92b4056b5e7bf81c11d17",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-494-final-native/expanded-results/chain-494-authenticated-multiprocess/results.json",
+      "source_sha256": "6fc55cab5155db7ef4abcaa3d829d90e390c623df6aeb2aed4a1390671c54b50",
+      "redacted_sha256": "9c63b570c39e07e01b434a9ab5717186fd1a52775a8208154a1c3f03fd06a478",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-494-final-native/expanded-results/chain-494-final-static/results.json",
+      "source_sha256": "0fdd70ed315ac2d9ba42cca0c98587e7c6265f54b7e61bd1f5ce189188aeec4c",
+      "redacted_sha256": "9916ec6a5aa311a6235c3d320a5973627cce0f95dc4ed64ac26364416eebbc5f",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-494-final-native/expanded-results/chain-a51-auth-comparison-v2/results.json",
+      "source_sha256": "202cab4621e465d96bdec750aa24093ec00626d098b3427c3be47c968cf02d9f",
+      "redacted_sha256": "33b23d360c72ff88818c9598dada1e43e34b41c644a38dcff63559b18d93e4c1",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-54-correct-clippy/clippy.log",
+      "source_sha256": "bb9b1a2a9a89f16cc4a34600839104fbc621e4feeafad8cbb620cbf7364d5006",
+      "redacted_sha256": "06d81ae3f75bdbbdbf56ca20621208355341ee0f12ff0bb030a10409d0107661",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-54/intake-native.log",
+      "source_sha256": "4ed113ea4c4787532448113451c57643eedb825505636f8c641ac32bde2253e7",
+      "redacted_sha256": "acd0e2f32996edf129aee30bf14b288652b98da5171c078127dab96e0cfc7414",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-54/model-evidence-native.log",
+      "source_sha256": "f81f943a51f93bfbc7972d8a7fe7f14fe61dc8bbdecdf3659745d2861148456c",
+      "redacted_sha256": "39db0f4a82c2338d5e3357326e8a7c00aba6c6e812151986efa4208a0fe975c3",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-54/public-evaluation-native.log",
+      "source_sha256": "9815fce9be3313a7dc2d5ea62602a034ac7d69b93ec771bc82582605c28de38a",
+      "redacted_sha256": "b9799c0ea16823523b3ac170779eb148fcca3d4eeb0a2baa4edf9fbede5c88bd",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-54/public-services-native.log",
+      "source_sha256": "05a1928827b09d1e1d6c7a866c43fd15b8efe73ec910032b95e26f0a29737ede",
+      "redacted_sha256": "4e8f16d507f22192417a7f0bfc74d398b803328bd0ddc999caacc73a03c69724",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-54/quorum-native.log",
+      "source_sha256": "191f31d9b382876e21bb5bfad04969f2d9e8663f9c31920434734b70a9f9e70d",
+      "redacted_sha256": "739d075b30f59e22548a7d3b3336ac4ce038244b23c5a76199a54ced39f3da13",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-54/results.json",
+      "source_sha256": "28d621cffb88a0c833b1e005b3ba3d0d5542f046aa56b6df525fd6a01eeb35d4",
+      "redacted_sha256": "138cd4b817940dd7f5495f656a29b949a389eb1eee32677a7521d8ebe2f53613",
+      "redactions": 17
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-54/two-generation-quorum.log",
+      "source_sha256": "a4c79fb802509c38ad92de14ad17c9273f643138cab8c32849ada2cb87476dcc",
+      "redacted_sha256": "c7731e66a11b55346cfbe5e2dd410f14e45261c1bb3d821e43a15dd3592f8563",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-54/unpaid-shared64-native.log",
+      "source_sha256": "3df119c34ed7f2722c177de444280c6c2fc9f71262b7c6211e1aa02b54f08165",
+      "redacted_sha256": "4f57c729babbeb24ebe15ce4f3db1248a923750860245631f066e5ea6793a6cb",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-54/w1-exhausted.stderr.log",
+      "source_sha256": "d183b4853a8500a6f0dd4c4c8eb2303c4ae4947674fabd4ae1bd130e80ca717c",
+      "redacted_sha256": "c02d9e76d397ef52ec4508dbf71165ed4ab16a6faf34993c38bd3d92195bbb69",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-54/w1-receiver-budget.stderr.log",
+      "source_sha256": "c239099de7bce85808efa0ea537ec5c06ba42bccb71cab64332ff5640081443a",
+      "redacted_sha256": "7a3d705474a5d9f1e70d2f957a000e7168ee27cfdc520b07d8fefb80f04cc55e",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-54/w1-seed1.stderr.log",
+      "source_sha256": "9d9d111e87f85ff203fe840d258cf28ff028c46e5a0182cd00dcd8c3df3a0c87",
+      "redacted_sha256": "51854d486d994cfe5eeacdfd633dda9032c65dd9b7900c828c3fe6bfed469c13",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-54/w1-seed2.stderr.log",
+      "source_sha256": "d4871b0717c002ca4cc3821a529267b4a8b18e25718d366d48e095b1cdd51df9",
+      "redacted_sha256": "2dd0ef707ca842d474f976028d4d372ff278c0e7c727afeb09a58d5ba1216191",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-a0/evaluation-native.log",
+      "source_sha256": "e5ac19eb68365750fe353e420d6ae0bc30374ad8e8ba2e1a95963fa3797d9fa5",
+      "redacted_sha256": "d340f77cca6b2e06a47550c9d0a8b4ef40b7613e6651e874eb15858157e94a4d",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-a0/quorum-native.log",
+      "source_sha256": "e5e547504a9f51b814f022c62182ab3269ea1345c0de9b28c41745c95b73478f",
+      "redacted_sha256": "903b40924ee48344ae8c490f417faa89c64740cc7734b2c22e1fc90a2dba194d",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-a0/results.json",
+      "source_sha256": "e973fbae3e0ff9cc1c1a8ba86b1e2cc4876a0e7a4cee28d7f06289adeb409027",
+      "redacted_sha256": "5d30be392a9b5454547d1aead992d2dba69be4aae9c84aa24137a0a7f89b4aba",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/host-child-groups-preparation-20261024/11-finite-sampling-summary.json",
+      "source_sha256": "a07dcfcef8c7b63563e4d759e5878df55e858306c29d90b26e91b654dcdfb2c4",
+      "redacted_sha256": "a2aba188fb96dcf31011ce93b8f332ba4b765420c9f74dca37b9bbe150e199e8",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/host-child-groups-preparation-20261024/candidate.json",
+      "source_sha256": "296e1ee577b6713d38a4f5d7728c839a9b0e50b2714fd8849389da0852d46c9d",
+      "redacted_sha256": "f702fe66420f9c1f5b36e655503aa7a2e552d17713e30767709c805725e29e3a",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/host-child-groups-preparation-20261024/go-decision.json",
+      "source_sha256": "c1b87cfbb589c0d68cf90ba665ce3273ab61dfd544e05a39b72364c300fa6e10",
+      "redacted_sha256": "b80edc486122724acc302c41b3e08bc0a95572245025dd631efb713794458595",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/host-namespace-pristine-failure-20261023/native-outcome.json",
+      "source_sha256": "d6321c1f568b9a77792997dfc7d5cc9aa0ef403d6444e2de67fb4377814963c5",
+      "redacted_sha256": "6e593521c8305cfe18cec355d97c0cc42c1bbec9e95ed853ac4523a902adb0cb",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/host-namespace-pristine-failure-20261023/provenance.json",
+      "source_sha256": "4b51d85f3408083b0cabf284c3d177df5dcd4eb9391cffb4c1d9ce577a045c17",
+      "redacted_sha256": "ad6856d4700c6bfade606552040224491160a36cb0cc46c1e8c6e1f0c977f4c5",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/pn-convergence-20261023/closure-receipts/pn1-root-final-prepare-result.json",
+      "source_sha256": "bcdeca115d2c9039f0af51d7fe3641ec6ba29af47473a49aca5875922d73f0a8",
+      "redacted_sha256": "0df963d3b7fb6e60d5e7c7f064b4d0bdbff92310a1ef6470bf2765b9ff44b6e4",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/pn-convergence-20261023/closure-receipts/pn1-root-final-prepare/build.step.json",
+      "source_sha256": "efa6f186e784b04f07d1d85c7c451c54eb4aba2a110be3afd7e35cbc7586224d",
+      "redacted_sha256": "2dd9cfcdb22b69d420e97b94615ec6c69d80a026a63d4992820f5d11b9b6f00b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/pn-convergence-20261023/closure-receipts/pn1-root-final-prepare/cargo-version.step.json",
+      "source_sha256": "9df93bf91fae0848db37cb4e4076f5257accf9c9df0d562d4496170c7509ce08",
+      "redacted_sha256": "91766a5129f01decd761b0005b62af7ad27799286564350d84e22317d1bcd20a",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/pn-convergence-20261023/closure-receipts/pn1-root-final-prepare/prepared.json",
+      "source_sha256": "ab3431b17dd630d8acf0da6feed4a1da2aa627a86b534b19591100cb0cf22ba3",
+      "redacted_sha256": "c85efd7fa3554724f5cd4e81610fffaaa0611804d49ab5fd256e542ccd16814f",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/native-rounds/pn-convergence-20261023/closure-receipts/pn1-root-final-prepare/rustc-version.step.json",
+      "source_sha256": "020422a7caa10e8cf7383b91ba74fe94863b43626210bb3cfff0adf091e8ff50",
+      "redacted_sha256": "2bb15a819cd452674276f52818bc1317bd81d9aaddedfa29ee3be7262284e546",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/root-native-d76/accepted-task.log",
+      "source_sha256": "757b00633b1a2f404c91037e5826f7efdb6b14ff8d968c909f15995adbe49c15",
+      "redacted_sha256": "1d2c0d0fb051b85342b00b0d720dc5c4b04e3c718dd539319153513694a051b9",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/root-native-d76/clippy.log",
+      "source_sha256": "3801b2982cf01607046d55beb12e366e139d3cf7f1997e07a96b7116ae94221f",
+      "redacted_sha256": "96df9077b8c612ca0bb959ba477651bafa460a7f0e4b7792d6e09d65cf53830a",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/root-native-d76/native-node.log",
+      "source_sha256": "9dd90963615ee699e4965f4bd69dc810adf2c099c5cf6c9dd29b2eef447d5d6a",
+      "redacted_sha256": "8c428ab5507af09b13f7a7f60d0b3bb064f668bffa7fa861583e32e99f8c67cd",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/root-native-d76/results.json",
+      "source_sha256": "97f458c3ee0b4048d40481390c86bb8fde856b3b015cdcb46cc54159ddf11c72",
+      "redacted_sha256": "6a94869b68ab1b959e7553dfb33522c07491e269d6c2b5235a62a28538351466",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/root-native-d76/worker.log",
+      "source_sha256": "a8f650915aa237d14d5b205db65a68e37da1ccbd34f6ac8a724b1eadd3dcb1d7",
+      "redacted_sha256": "d91c0b764d50677e26e55c43eb2e5a10ca3d35cd9d757e702dd791d8eaa575c1",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/state-buffer-native/accepted-task.log",
+      "source_sha256": "e4a4ba5b83cdf59142137d7933aad1d2bc9307641a34e7e8b3e26d803ba24551",
+      "redacted_sha256": "d656dede03d3b54bddf727e2082106b8a74d964e328caf1e757b96bfd1af3f05",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/state-buffer-native/clippy.log",
+      "source_sha256": "c80ca7154fc5e876c9f99038d9a4ece2aabdb7fe497ee2ae6ee9a6f6270056aa",
+      "redacted_sha256": "c1b83da9ba6ac462d3443bff82a2594dbe4204f771ba1f78c7689f56395a4ac3",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/state-buffer-native/live-state.log",
+      "source_sha256": "181cd9d4cedb93ce8dde58ef36f9dd1d74e09932d546dcb6ea6bd1406756e899",
+      "redacted_sha256": "475bcf63f9ca489adb46c0a691f22ce872ff4d45b0c5344a06b852c48f45f151",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/state-buffer-native/mvcc.log",
+      "source_sha256": "8638ed9b204f5bcd661a707c889ff7710ed1131199ad244bc6531de7e9ae109f",
+      "redacted_sha256": "c04c36e87fa948a9bd6da1cbf171f67cfffe257b3809b796803224706627e735",
+      "redactions": 14
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/state-buffer-native/results.json",
+      "source_sha256": "b4389ce4ffba5358156f372a45fd7a0e3b5a7097cde1ce9a4dbb7ca706034806",
+      "redacted_sha256": "c763ccdd689dd8a0afe77533efa0deefc96fd6260239cb2813f1e42dee09c2c6",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-upgrade-implementation-20261018/state-buffer-native/timing.log",
+      "source_sha256": "59aeb7af2a6f6e08ea278883bbf2ddd97d044596f9ee5cea4a261ab3983923a5",
+      "redacted_sha256": "ccb2b3bc808bc8793548f3730bdb1811cdad9be450c5f68e36eae90b41596658",
+      "redactions": 14
+    },
+    {
+      "path": "evidence/pon-v1/campaign-logs/native-probes.log",
+      "source_sha256": "4600fe78357404eeb4f5e99745d08a018325da8659904fbc5b0088e624f2dfa9",
+      "redacted_sha256": "458bb5232311b4778fc1110c09d00c0b4105fce83002f8b900b647aa22bf1134",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-v1/campaign.json",
+      "source_sha256": "47c03998567c814b9617b4ff9b248604e6f36686164fbec750a640a303c56521",
+      "redacted_sha256": "83bbe9521923707a0ec73fe7582170b9c7c7063e064df13823d8dd7d09a461d0",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-v1/native-logs/8b87fee77dde-5.log",
+      "source_sha256": "58d822b37f1d575c4c0456a99ec13232e430019eb30b20873c1f15b71b37c59f",
+      "redacted_sha256": "1b178ba2c0fadf0d9bb299fb24fcecfa2a7d04b32cff1ed103755ad6bc36b953",
+      "redactions": 249
+    },
+    {
+      "path": "evidence/pon-v1/native-logs/8b87fee77dde-6.log",
+      "source_sha256": "4a9e096c408b6aef4e70991820a9c02ec68a141bbb28eebc9ecc5da50f242064",
+      "redacted_sha256": "d979e7f0f72140e90aff0b2746c7e99af361cf9f7603368de5de10f16dc3ee86",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/pon-v1/native-logs/8b87fee77dde-7.log",
+      "source_sha256": "e0d608e5308162b87efe482b5eeb34976df6dcfb34a378ba7c06cf94a0361924",
+      "redacted_sha256": "006442aadfefca615203d57711db75c1feb5aa3478f466a6728ad4d7e6ca5cd6",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-v1/native-logs/8b87fee77dde-8.log",
+      "source_sha256": "e23587c46abb7d9ef5ad3a09c09bbee5a3ec4b75c490a59b8a1f4f9a35fecd21",
+      "redacted_sha256": "9ae6f1279c44beded084f5df2428da9007d4a4722fb743ceb8bdebf6b02f1a9b",
+      "redactions": 24
+    },
+    {
+      "path": "evidence/pon-v3/campaign-execution.json",
+      "source_sha256": "9da30875a14cc403ee569f0d1a1ee3e9a5b5ee848f819b7d0c96da9d86e21d94",
+      "redacted_sha256": "b727f01dded2dc53efcafa7e5882ecd7dc0c61554bf9820ab4413d2c9722cb16",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-v3/qualification/20.log",
+      "source_sha256": "892525020681b1c3c392b624b03214423cd21948c4aa2d5ca42b37aa2869fcf3",
+      "redacted_sha256": "7db9790f51051f09fecffe0e24eb34e0ec78f3f8910f3fcfdeabf4eb4922638d",
+      "redactions": 253
+    },
+    {
+      "path": "evidence/pon-v3/qualification/21.log",
+      "source_sha256": "c4b09835a577c5f522bf912ef9c7825ec998df615e09362a180a5365785d2d99",
+      "redacted_sha256": "720d6b892201841a0e80b206cff9d37420465d11bb7ec46b53f068e15827272a",
+      "redactions": 10
+    },
+    {
+      "path": "evidence/pon-v3/qualification/22.log",
+      "source_sha256": "77cef871162ab380de20e8aa02adb5cc22f1bddc722d3393d9fe934b2ab18365",
+      "redacted_sha256": "dd7bcdcbba64cadaa52293535df87b569d4b47a59f8b9f800858ee393e9f1d4d",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-v3/qualification/23.log",
+      "source_sha256": "9497325909c9e121602cb3196c9a70a016687395263816631a280a8123868fe4",
+      "redacted_sha256": "54e4e6991805b2f220f4182f7a847d00fcb41ac04b80264963698a718961c64d",
+      "redactions": 24
+    },
+    {
+      "path": "evidence/pon-v4/failures/wrong-cache-invocation.log",
+      "source_sha256": "23aceae38f22c5a94976e5187d3535f5fcc83403cfd3a3d8b81d1a9f7daae6aa",
+      "redacted_sha256": "521de6ac10f88f8e430f889e82d5879e9145894d98a3c7a483658e92e5b0661d",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-v4/qualification/1.log",
+      "source_sha256": "0862aed0dcf7ece796251c7f97ea8cd42a9059c4846d81b729a9e5d6bcd81516",
+      "redacted_sha256": "af3b6e02c8e65014b3e44805f2b24bba7d491b2ec1498da825ed7d1ade91064a",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-v4/qualification/23.log",
+      "source_sha256": "99cef4cba3f7590136da1a33d7266b9cf6bbe1d8350f702cc32eff3089a31d4b",
+      "redacted_sha256": "474766cf3eda3f0a002942d52b7240a61ec426b352dcd77385b7c06679e1316a",
+      "redactions": 253
+    },
+    {
+      "path": "evidence/pon-v4/qualification/24.log",
+      "source_sha256": "a2e6370fc1d0e154fcef658149bcbc0387ee5b26f1a587e7747b8e174c0fcb13",
+      "redacted_sha256": "ed09d0f00afe4f83147f2f8df3551e1c5dddb717c7870a57fde2323e15d383c8",
+      "redactions": 10
+    },
+    {
+      "path": "evidence/pon-v4/qualification/25.log",
+      "source_sha256": "44ee0c3ec63bd7477311a52cfe7cad6c242e67b3acd43665b966ec8631c0f18f",
+      "redacted_sha256": "3b850369e10f1fc2cf1a2079b02ef7758f79efe799812f231b2107008ec28eb1",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-v4/qualification/26.log",
+      "source_sha256": "aaf623d851929d350ed502e3133ed727b0b8e27078ec536b30838af37bee211d",
+      "redacted_sha256": "2db045ea3892522fb92a95dd07ea4f8b72249c77094030bc7e18510e81d8c6e1",
+      "redactions": 24
+    },
+    {
+      "path": "evidence/pon-w1-accounting-bridge-20261109/exact-head-487b5406/fixed-head-487b5406-private-tmp.json",
+      "source_sha256": "81d7df44a03031777df9ed4fbedce52e0cef1099269bae39da8d1107c6e63cd2",
+      "redacted_sha256": "b8319beac7c984801bfa57583a14ac4583a1c3b8b72b9faf54d0aea93f8ba936",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-w1-accounting-bridge-20261109/exact-head-487b5406/fixed-head-487b5406-private-tmp.log",
+      "source_sha256": "43fe24ad7c0ab2ed354fc3c6ddfa1d08876c9fdda7fe3f8bccab89f869a2e1ef",
+      "redacted_sha256": "144897ddcdd4518081f100d978bffc5c09c498375572bb1c451a3863cd19dc1c",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/pon-w1-accounting-bridge-20261109/exact-head-487b5406/fixed-head-487b5406.json",
+      "source_sha256": "029dc5af60978581bb5339953fa67e28a5f2246032f4fb12161d472ad528583e",
+      "redacted_sha256": "5bf6b281d5e70cf0dd6e2a78422303484c684adb8375eca51a6ec6c3800c439d",
+      "redactions": 1
+    }
+  ],
+  "held_active_exact_paths": 29
+}

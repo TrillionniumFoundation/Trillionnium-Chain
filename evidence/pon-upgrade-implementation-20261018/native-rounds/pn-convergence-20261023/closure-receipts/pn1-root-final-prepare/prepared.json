@@ -92,7 +92,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/.cargo/bin/rustup",
+        "/redacted/host-path-00000880",
         "run",
         "1.95.0",
         "rustc",
@@ -117,7 +117,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "-Vv"
       ],
@@ -140,7 +140,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--offline",
