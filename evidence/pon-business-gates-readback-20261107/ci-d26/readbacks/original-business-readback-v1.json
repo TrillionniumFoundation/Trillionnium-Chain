@@ -86,7 +86,7 @@
           "preparation_execution_binding": null
         }
       },
-      "report_path": "/home/qian-qi/throughput-ci-observation-20261107/20261107T151751Z-d26e047dedfc-35b656b0/service-artifact-read-v2/13579620050/from-zero-native/confirmation/report.json",
+      "report_path": "/redacted/host-path-00010750",
       "report_sha256": "5ae16b042fd6165d53012c592ac07ed1aec731fd753b5c76a13fa614278bd7f1",
       "strict_pure_error": "ValueError: CONFIRMATION_TARGET",
       "original_gate_validated": false,
@@ -199,7 +199,7 @@
           "preparation_execution_binding": null
         }
       },
-      "report_path": "/home/qian-qi/throughput-ci-observation-20261107/20261107T151751Z-d26e047dedfc-35b656b0/service-artifact-read-v2/13579291550/from-zero-native/confirmation/report.json",
+      "report_path": "/redacted/host-path-00010727",
       "report_sha256": "358dcd468342cff8d5c89ab12171c4a21cd8777370ff00eaaca7c4ef045a0789",
       "strict_pure_error": "ValueError: CONFIRMATION_TARGET",
       "original_gate_validated": false,
@@ -314,7 +314,7 @@
           "preparation_execution_binding": null
         }
       },
-      "report_path": "/home/qian-qi/throughput-ci-observation-20261107/20261107T151751Z-d26e047dedfc-35b656b0/service-arm-merge-artifact-read-v3/13578932781/from-zero-native/confirmation/report.json",
+      "report_path": "/redacted/host-path-00010680",
       "report_sha256": "263c83741e5deace1fc5044d9a691f065e37e36bb0de016b88437912476c19a9",
       "strict_pure_error": "ValueError: CONFIRMATION_TARGET",
       "original_gate_validated": false,
@@ -429,7 +429,7 @@
           "preparation_execution_binding": null
         }
       },
-      "report_path": "/home/qian-qi/throughput-ci-observation-20261107/20261107T151751Z-d26e047dedfc-35b656b0/service-artifact-read-v2/13578359852/from-zero-native/confirmation/report.json",
+      "report_path": "/redacted/host-path-00010703",
       "report_sha256": "cd10ebe4c1d4f39ba4809d1e5fd85c0c73a533ff1fcb23bbe1bee4683047b192",
       "strict_pure_error": "ValueError: CONFIRMATION_TARGET",
       "original_gate_validated": false,
@@ -594,7 +594,7 @@
       ],
       "cohorts": {
         "original": {
-          "report_path": "/home/qian-qi/throughput-ci-observation-20261107/20261107T145800Z-d26e047dedfc-3ca4a7ff/fresh-artifact-read-v1/13579195615/fresh-service/original/report.json",
+          "report_path": "/redacted/host-path-00010638",
           "sha256": "bfccb69f222d47c81f1993799de161d4332cbaaf79e04c8749586f4ca776eebb",
           "strict_report_error": "ValueError: CONFIRMATION_TARGET",
           "phases": [
@@ -631,7 +631,7 @@
           ]
         },
         "fresh": {
-          "report_path": "/home/qian-qi/throughput-ci-observation-20261107/20261107T145800Z-d26e047dedfc-3ca4a7ff/fresh-artifact-read-v1/13579195615/fresh-service/fresh/report.json",
+          "report_path": "/redacted/host-path-00010635",
           "sha256": "9e6ca962f1e1accefbe5814266f593c0352d156c46d63e015a19d054a2d4cc6f",
           "strict_report_error": "ValueError: FRESH_BUSINESS_TARGET",
           "cache_read": {
@@ -835,7 +835,7 @@
       ],
       "cohorts": {
         "original": {
-          "report_path": "/home/qian-qi/throughput-ci-observation-20261107/20261107T145800Z-d26e047dedfc-3ca4a7ff/fresh-artifact-read-v1/13578867108/fresh-service/original/report.json",
+          "report_path": "/redacted/host-path-00010626",
           "sha256": "fe9281dd293ad9497cc19a29ffc8947497e8a85c410d021966dc89725a5dcab8",
           "strict_report_error": "ValueError: CONFIRMATION_TARGET",
           "phases": [
@@ -870,7 +870,7 @@
           ]
         },
         "fresh": {
-          "report_path": "/home/qian-qi/throughput-ci-observation-20261107/20261107T145800Z-d26e047dedfc-3ca4a7ff/fresh-artifact-read-v1/13578867108/fresh-service/fresh/report.json",
+          "report_path": "/redacted/host-path-00010623",
           "sha256": "a73b842c90db8d29cca14a420979c49774588c5941dab7d286f4524d846f5bf3",
           "strict_report_error": "ValueError: FRESH_BUSINESS_TARGET",
           "cache_read": {
@@ -1033,7 +1033,7 @@
       ]
     }
   ],
-  "metadata_snapshot": "/home/qian-qi/throughput-ci-observation-20261107/20261107T152614Z-d26e047dedfc-ee385060",
+  "metadata_snapshot": "/redacted/host-path-00010915",
   "metadata_finished_utc": "2026-11-07T15:27:16.258226+00:00",
   "whole_job_denominator": 37,
   "whole_job_counts": {

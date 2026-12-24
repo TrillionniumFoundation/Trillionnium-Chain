@@ -12,7 +12,7 @@
       "started_unix_ns": 1794070455575467356,
       "ended_unix_ns": 1794070455683672002,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/component-205ae38/preflight.log",
+      "log": "/redacted/host-path-00008577",
       "log_bytes": 173,
       "log_sha256": "5b7f93acd60822d8dd80aefe71ae927306835ec4fa601e7e0072e7dc5ef29327"
     },
@@ -27,14 +27,14 @@
       "started_unix_ns": 1794070468473189969,
       "ended_unix_ns": 1794070468531847492,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/component-205ae38/process-sample-before.log",
+      "log": "/redacted/host-path-00008581",
       "log_bytes": 44900,
       "log_sha256": "8cc0e739216324a8d253436e14fc74f90738343a98abf830fbe937ae6ddc6787"
     },
     {
       "name": "component-abba",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
@@ -55,7 +55,7 @@
       "started_unix_ns": 1794070468532402748,
       "ended_unix_ns": 1794070470371313082,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/component-205ae38/component-abba.log",
+      "log": "/redacted/host-path-00008570",
       "log_bytes": 282402,
       "log_sha256": "a765a65ba449b7c356d4763a96fc471b9f902ab32dd88064b0d5720b894392b3"
     },
@@ -64,14 +64,14 @@
       "argv": [
         "python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/component-205ae38/component-abba.log",
+        "/redacted/host-path-00008570",
         "--test",
         "ingress::public_v3::canonical_packet::tests::body_packet_decode_component_abba_retains_every_trial"
       ],
       "started_unix_ns": 1794070470373024708,
       "ended_unix_ns": 1794070470424428369,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/component-205ae38/component-exact-denominator.log",
+      "log": "/redacted/host-path-00008572",
       "log_bytes": 191,
       "log_sha256": "b671cf3b3d4e9b8554a913835cb1f54a64bd2086311ae3131419dbb6d6d9e788"
     },
@@ -86,7 +86,7 @@
       "started_unix_ns": 1794070470461552301,
       "ended_unix_ns": 1794070470518173616,
       "exit_code": 0,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/component-205ae38/process-sample-after.log",
+      "log": "/redacted/host-path-00008579",
       "log_bytes": 44850,
       "log_sha256": "bec7fbee88a50206a9842dc0613497616a6aa6c5131522d6a7e053e42bb98e51"
     }

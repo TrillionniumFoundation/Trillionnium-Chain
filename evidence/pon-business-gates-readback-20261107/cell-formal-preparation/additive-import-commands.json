@@ -6,9 +6,9 @@
       "--no-optional-locks",
       "init",
       "--bare",
-      "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/original-objects-readonly-view.git"
+      "/redacted/host-path-00011242"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268561066290,
     "ended_ns": 1794071268565467340,
     "exit_code": 0,
@@ -29,7 +29,7 @@
       "--path-format=absolute",
       "--git-common-dir"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268566120997,
     "ended_ns": 1794071268568279518,
     "exit_code": 0,
@@ -49,7 +49,7 @@
       "cat-file",
       "--batch-check=%(objectname) %(objecttype) %(objectsize)"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/original-objects-readonly-view.git",
+    "cwd": "/redacted/host-path-00011242",
     "started_ns": 1794071268569161789,
     "ended_ns": 1794071268575390793,
     "exit_code": 0,
@@ -68,7 +68,7 @@
       "--no-optional-locks",
       "--version"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268580912663,
     "ended_ns": 1794071268582449195,
     "exit_code": 0,
@@ -86,7 +86,7 @@
       "bash",
       "scripts/project-preflight.sh"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268582896583,
     "ended_ns": 1794071268677607761,
     "exit_code": 0,
@@ -106,7 +106,7 @@
       "rev-parse",
       "HEAD"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268678384878,
     "ended_ns": 1794071268680912264,
     "exit_code": 0,
@@ -126,7 +126,7 @@
       "for-each-ref",
       "--format=%(refname) %(objectname)"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268681483938,
     "ended_ns": 1794071268683943742,
     "exit_code": 0,
@@ -147,7 +147,7 @@
       "--porcelain=v1",
       "--untracked-files=no"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268684562174,
     "ended_ns": 1794071268701595891,
     "exit_code": 0,
@@ -168,7 +168,7 @@
       "blob",
       "1589a526485ffb99980543082163f2c2a0e657df"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268702155083,
     "ended_ns": 1794071268706134093,
     "exit_code": 0,
@@ -192,7 +192,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268706545732,
     "ended_ns": 1794071268709276444,
     "exit_code": 0,
@@ -215,7 +215,7 @@
       "blob",
       "443998a11f439439805b9df68919901ac0013a0a"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268709913429,
     "ended_ns": 1794071268712636342,
     "exit_code": 0,
@@ -239,7 +239,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268713214064,
     "ended_ns": 1794071268716408742,
     "exit_code": 0,
@@ -262,7 +262,7 @@
       "blob",
       "4ea8e30cb15880c6e645b2f7950f6cf3d94cd9f9"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268717256630,
     "ended_ns": 1794071268719662884,
     "exit_code": 0,
@@ -286,7 +286,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268720185541,
     "ended_ns": 1794071268723308552,
     "exit_code": 0,
@@ -309,7 +309,7 @@
       "blob",
       "518b49ce93861966e8cf239c9651e5d02a1fd6c8"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268724075611,
     "ended_ns": 1794071268727196730,
     "exit_code": 0,
@@ -333,7 +333,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268727728579,
     "ended_ns": 1794071268730667475,
     "exit_code": 0,
@@ -356,7 +356,7 @@
       "blob",
       "523c91846a53e509a8d83d8d13db4444bc45036c"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268731455822,
     "ended_ns": 1794071268734252832,
     "exit_code": 0,
@@ -380,7 +380,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268734868388,
     "ended_ns": 1794071268737997074,
     "exit_code": 0,
@@ -403,7 +403,7 @@
       "blob",
       "52defb0c01c615c79cd9229e527f9fd65de352eb"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268738904942,
     "ended_ns": 1794071268741492256,
     "exit_code": 0,
@@ -427,7 +427,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268742116578,
     "ended_ns": 1794071268744869449,
     "exit_code": 0,
@@ -450,7 +450,7 @@
       "blob",
       "92b75fdb36219981cfbca130eaa10229bcbba3b9"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268745732736,
     "ended_ns": 1794071268748630105,
     "exit_code": 0,
@@ -474,7 +474,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268749253647,
     "ended_ns": 1794071268752007240,
     "exit_code": 0,
@@ -497,7 +497,7 @@
       "blob",
       "a262bb210150438afa83fe2dddd9fb1f9169284c"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268752844655,
     "ended_ns": 1794071268755636387,
     "exit_code": 0,
@@ -521,7 +521,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268756379655,
     "ended_ns": 1794071268759511657,
     "exit_code": 0,
@@ -544,7 +544,7 @@
       "blob",
       "ade501df57ff576cb1a6b71ff7444cfc794806f5"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268760616809,
     "ended_ns": 1794071268763423807,
     "exit_code": 0,
@@ -568,7 +568,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268764312017,
     "ended_ns": 1794071268769218837,
     "exit_code": 0,
@@ -591,7 +591,7 @@
       "blob",
       "bce4fcf5894150681b2a5ff27d251b753673fdfd"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268770436302,
     "ended_ns": 1794071268773717980,
     "exit_code": 0,
@@ -615,7 +615,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268774644893,
     "ended_ns": 1794071268778268656,
     "exit_code": 0,
@@ -638,7 +638,7 @@
       "blob",
       "cec078765580cd1f3008721ef9a0b9b96f3a7d6a"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268780010830,
     "ended_ns": 1794071268783775862,
     "exit_code": 0,
@@ -662,7 +662,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268784505499,
     "ended_ns": 1794071268788606899,
     "exit_code": 0,
@@ -685,7 +685,7 @@
       "blob",
       "d081f4381bf831aecd99130a5ddc50491f588e3b"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268789593823,
     "ended_ns": 1794071268792722978,
     "exit_code": 0,
@@ -709,7 +709,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268793502271,
     "ended_ns": 1794071268796220387,
     "exit_code": 0,
@@ -732,7 +732,7 @@
       "blob",
       "d5093abb169471997b5382137c589bba88a4bcb5"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268797264545,
     "ended_ns": 1794071268799759014,
     "exit_code": 0,
@@ -756,7 +756,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268800606400,
     "ended_ns": 1794071268803633860,
     "exit_code": 0,
@@ -779,7 +779,7 @@
       "blob",
       "d846deb176a4290658859efb369b5b0947f04356"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268805966825,
     "ended_ns": 1794071268808607075,
     "exit_code": 0,
@@ -803,7 +803,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268810278280,
     "ended_ns": 1794071268814258113,
     "exit_code": 0,
@@ -826,7 +826,7 @@
       "blob",
       "d879967334f98ac5c9130b797d4821dc3788926b"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268816464765,
     "ended_ns": 1794071268819958592,
     "exit_code": 0,
@@ -850,7 +850,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268820971222,
     "ended_ns": 1794071268823566657,
     "exit_code": 0,
@@ -873,7 +873,7 @@
       "blob",
       "e87d5db3e89f2e4b33cda8b03ad3073e3d15a06f"
     ],
-    "cwd": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-original-object-pack.git",
+    "cwd": "/redacted/host-path-00011240",
     "started_ns": 1794071268824755709,
     "ended_ns": 1794071268827588460,
     "exit_code": 0,
@@ -897,7 +897,7 @@
       "blob",
       "--stdin"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268828864320,
     "ended_ns": 1794071268833446238,
     "exit_code": 0,
@@ -919,7 +919,7 @@
       "cat-file",
       "--batch"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268835133274,
     "ended_ns": 1794071268858902261,
     "exit_code": 0,
@@ -939,7 +939,7 @@
       "show",
       "9fedf7ecbbe07177069c030592b4e03dcffebb81:config/portability-inventory-v1.json"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268893332464,
     "ended_ns": 1794071268897620648,
     "exit_code": 0,
@@ -961,7 +961,7 @@
       "--name-only",
       "9fedf7ecbbe07177069c030592b4e03dcffebb81"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268899068551,
     "ended_ns": 1794071268904770534,
     "exit_code": 0,
@@ -981,7 +981,7 @@
       "rev-parse",
       "HEAD"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268912119998,
     "ended_ns": 1794071268914181628,
     "exit_code": 0,
@@ -1001,7 +1001,7 @@
       "for-each-ref",
       "--format=%(refname) %(objectname)"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268915443653,
     "ended_ns": 1794071268917879673,
     "exit_code": 0,
@@ -1022,7 +1022,7 @@
       "--porcelain=v1",
       "--untracked-files=no"
     ],
-    "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107",
+    "cwd": "/redacted/host-path-00009358",
     "started_ns": 1794071268919221307,
     "ended_ns": 1794071268934808305,
     "exit_code": 0,
