@@ -1,5 +1,5 @@
 {
-  "cargo_entry": "/home/qian-qi/.cargo/bin/cargo",
+  "cargo_entry": "/redacted/host-path-00000875",
   "commands": [
     {
       "accepted": true,
@@ -7,7 +7,7 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.116219,
       "execution_error": null,
       "exit_code": 0,
@@ -54,9 +54,9 @@
         "--expected-head",
         "04f5b5515774aab6663bb80cf7831fe07367ba81",
         "--output",
-        "/home/qian-qi/work/chain-pon-outcome-7612-c2-gates-04f5b5515774-provider2/source-before.json"
+        "/redacted/host-path-00019970"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.266123,
       "execution_error": null,
       "exit_code": 1,
@@ -106,9 +106,9 @@
         "--expected-head",
         "04f5b5515774aab6663bb80cf7831fe07367ba81",
         "--output",
-        "/home/qian-qi/work/chain-pon-outcome-7612-c2-gates-04f5b5515774-provider2/source-after.json"
+        "/redacted/host-path-00019969"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.215724,
       "execution_error": null,
       "exit_code": 1,
@@ -149,11 +149,11 @@
     }
   ],
   "model_efficacy_certified": false,
-  "output_directory": "/home/qian-qi/work/chain-pon-outcome-7612-c2-gates-04f5b5515774-provider2",
+  "output_directory": "/redacted/host-path-00019968",
   "production_activation": false,
   "provider_environment_sha256": null,
   "schema": "pon-learning-outcome-c2-command-observation-v2",
   "source_head": "04f5b5515774aab6663bb80cf7831fe07367ba81",
-  "source_root": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
-  "target_directory": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target"
+  "source_root": "/redacted/host-path-00020163",
+  "target_directory": "/redacted/host-path-00020687"
 }

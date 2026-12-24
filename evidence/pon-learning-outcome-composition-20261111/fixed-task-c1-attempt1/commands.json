@@ -5,7 +5,7 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.115657,
       "exact_test_required": false,
       "exactly_one_test_passed": null,
@@ -37,9 +37,9 @@
         "--expected-head",
         "c2d67c5cf1ebb4caac525802362d5746b8fd957d",
         "--output",
-        "/home/qian-qi/work/chain-pon-outcome-7612-fixed-task-c1/source-before.json"
+        "/redacted/host-path-00020162"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 26.188155,
       "exact_test_required": false,
       "exactly_one_test_passed": null,
@@ -69,7 +69,7 @@
         "1.95.0",
         "cargo"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.01763,
       "exact_test_required": false,
       "exactly_one_test_passed": null,
@@ -99,7 +99,7 @@
         "1.95.0",
         "rustc"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.01672,
       "exact_test_required": false,
       "exactly_one_test_passed": null,
@@ -129,7 +129,7 @@
         "1.95.0",
         "rustdoc"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.016661,
       "exact_test_required": false,
       "exactly_one_test_passed": null,
@@ -153,10 +153,10 @@
     },
     {
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "/redacted/host-path-00002242",
         "-Vv"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.016821,
       "exact_test_required": false,
       "exactly_one_test_passed": null,
@@ -180,10 +180,10 @@
     },
     {
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "-Vv"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 0.033219,
       "exact_test_required": false,
       "exactly_one_test_passed": null,
@@ -207,7 +207,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "test",
         "--locked",
         "--offline",
@@ -223,7 +223,7 @@
         "--nocapture",
         "--test-threads=1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 33.30974,
       "exact_test_required": true,
       "exactly_one_test_passed": true,
@@ -253,7 +253,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "test",
         "--locked",
         "--offline",
@@ -269,7 +269,7 @@
         "--nocapture",
         "--test-threads=1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 37.872697,
       "exact_test_required": true,
       "exactly_one_test_passed": true,
@@ -299,7 +299,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "test",
         "--locked",
         "--offline",
@@ -314,7 +314,7 @@
         "--nocapture",
         "--test-threads=1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 76.08563,
       "exact_test_required": true,
       "exactly_one_test_passed": true,
@@ -352,9 +352,9 @@
         "--expected-head",
         "c2d67c5cf1ebb4caac525802362d5746b8fd957d",
         "--output",
-        "/home/qian-qi/work/chain-pon-outcome-7612-fixed-task-c1/source-after.json"
+        "/redacted/host-path-00020161"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "elapsed_seconds": 18.767491,
       "exact_test_required": false,
       "exactly_one_test_passed": null,
@@ -385,8 +385,8 @@
   "schema": "pon-fixed-task-command-observation-v1",
   "scope": "existing-native-arithmetic-and-output-accounting-controls",
   "source_head": "c2d67c5cf1ebb4caac525802362d5746b8fd957d",
-  "source_root": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+  "source_root": "/redacted/host-path-00020163",
   "started_utc": "2026-11-12T00:21:40.314077+00:00",
-  "target_directory": "/home/qian-qi/work/chain-pon-outcome-7612-qualified-target",
+  "target_directory": "/redacted/host-path-00020687",
   "updated_utc": "2026-11-12T00:24:52.772741+00:00"
 }
