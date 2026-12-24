@@ -1,0 +1,172 @@
+{
+  "actual_abort": {
+    "bytes": 1703,
+    "sha256": "cccdcafc8a32e2b7a5bb0e201d122b8f19c4b48a9f1345662acfac95ac9a7f9d"
+  },
+  "actual_freeze": {
+    "bytes": 782,
+    "sha256": "6b0d00b4000a58f57812c6ee515dbcdb026f12ac972e49e0084a93411430e2d5"
+  },
+  "actual_ledger_receipt": {
+    "actual_initialization_receipt": {
+      "bytes": 679,
+      "sha256": "7d84c705b4f8bf5931d7833334ed9a87c8683646af25066fa1b98204919ced9e"
+    },
+    "max_attempts": 1,
+    "policy_id": "b3d136536acf69f4a5c576f0713fffaf182adf6f60c84dbca02fc1e6939c0450",
+    "scope": "cooperative-local-public-pilot-no-global-custody-or-qualification",
+    "spent": 1,
+    "status": "aborted",
+    "terminal_checkpoint": "70919b834b30d92dc19176a741dc9fcd418cf8e36753c03be282971c8b550fd8"
+  },
+  "actual_loader_cost_events": {
+    "bytes": 814,
+    "sha256": "8f4320cb7b24844a649f5e53bab61283cb4574d1c6a03ce1f06cb129aeea9fe5"
+  },
+  "actual_loader_process_log": {
+    "bytes": 2994,
+    "sha256": "7bc762da1a963f115c7331b7eda6d6cec03db46709a8282c9cb13d36d530562c"
+  },
+  "actual_loader_receipt": {
+    "bytes": 1493,
+    "sha256": "111ca2c1817209a1567d1258102803fb122162c947a7f0b184ec95d1ce8d558a"
+  },
+  "actual_phase": {
+    "budget": {
+      "rss_bytes": 8589934592,
+      "wall_seconds": 600
+    },
+    "child_cpu_ns": 5146838000,
+    "child_spawned": true,
+    "cleanup_method": "wait4",
+    "cpu_scope": "Exact owned-child Linux wait4 user-plus-system CPU; includes inherited waited-descendant accounting",
+    "exit_code": 1,
+    "exit_observation_profile": {
+      "diagnostic_source_sha256": "d15f4ddc914475ecc8ab473a16f8916b7dd805d8b39d741e49a9d2f63d8fe320",
+      "maximum_drain_ns": 100000000,
+      "observer_source_sha256": "c1aa0ab8889e2cbe2efd8cc80ae4f9bbb52b464aebc756a51cc5bd872c3dd086",
+      "profile": "linux-owned-exit-cleanup-v2"
+    },
+    "memory_scope": "sampled_peak_rss_bytes is direct-child 50ms RSS; waited_child_peak_rss_bytes is exact owned-child Linux wait4 ru_maxrss in KiB times 1024, a maximum single-process high-water with inherited waited-descendant accounting; neither is simultaneous process-tree RSS",
+    "name": "loader-1thread",
+    "observed_wall_ns": 3876987822,
+    "observer_cpu_ns": 22565721,
+    "outcome": "failed",
+    "owned_child_echild_observed": false,
+    "owned_child_exit_observed": true,
+    "owned_child_reap_resolved": true,
+    "rss_observation_gaps": [],
+    "sample_interval_ms": 50,
+    "sampled_peak_rss_bytes": 587411456,
+    "stop_reason": null,
+    "terminal_reconciliation_profile": "explicit-linux-owned-exit-cleanup-v2",
+    "waited_child_observation_error": null,
+    "waited_child_peak_rss_bytes": 582311936,
+    "waited_child_reaped": true
+  },
+  "actual_phase_outcomes": {
+    "bytes": 1303,
+    "sha256": "a63db192059242b1a44965723c0ae985607277c6e80cc59b5ef779a7cf26685a"
+  },
+  "actual_plan": {
+    "bytes": 11719,
+    "sha256": "38cc85492380486c584067ef42839a124b04603d0a7547454be3130e976331ab"
+  },
+  "actual_terminal_checkpoint_receipt": {
+    "bytes": 524,
+    "sha256": "558098e2133ef4537fc7612edc3cc61d366d0ac5be3d3709121d9d748fad6297"
+  },
+  "adoption": false,
+  "cause": {
+    "class": "FileNotFoundError",
+    "classification": "isolation-source-hydration-omission; not model failure, not resource/supervisor timeout",
+    "failure_after_material_verification_and_runtime_import_before_model_load_completion": true,
+    "missing_public_source": "config/pon/ledger-v1.json",
+    "original_import": "formal/pon-nakamoto-v1/contract_wire.py:18"
+  },
+  "corrected_preflight": {
+    "architecture_shapes": 272,
+    "config_pon_files": 121,
+    "material_identity": "e04953cee0b571cc23ddcf2665e9e1d7ba03b7bd07d98c198a7f156957dfd317",
+    "model_forward_executed": false,
+    "model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "original_exit_observation_profile": {
+      "diagnostic_source_sha256": "d15f4ddc914475ecc8ab473a16f8916b7dd805d8b39d741e49a9d2f63d8fe320",
+      "maximum_drain_ns": 100000000,
+      "observer_source_sha256": "c1aa0ab8889e2cbe2efd8cc80ae4f9bbb52b464aebc756a51cc5bd872c3dd086",
+      "profile": "linux-owned-exit-cleanup-v2"
+    },
+    "original_plan_identity": "82a9e9b1dc20afa72c19bebd0f8ff1eab39fc408024547675baf5772f82d9e86",
+    "public_config_identities": {
+      "devnet-v1.json": {
+        "bytes": 1964,
+        "git_blob": "a60f403b2f0e7343aed61170ca2aef875a787790",
+        "sha256": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4"
+      },
+      "evaluation-round-v1.json": {
+        "bytes": 890,
+        "git_blob": "23b0861700b07067cdc54e02081e6d4487450f6b",
+        "sha256": "f65de29ae87bbcdb1cfb3a54bba22323e68d7decfd2976395468c1ba559f5d33"
+      },
+      "ledger-v1.json": {
+        "bytes": 7793,
+        "git_blob": "f7d8dba05cd0267b716834d76774a7ce94a1276b",
+        "sha256": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a"
+      },
+      "model-family-smollm2-135m-v1.json": {
+        "bytes": 5293,
+        "git_blob": "125fabd9e147a7e9057ca7960e87f519124a8b68",
+        "sha256": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52"
+      },
+      "model-family-v1.json": {
+        "bytes": 1383,
+        "git_blob": "9a931f21ca86563cf7e5c6415acd20a0ced7da68",
+        "sha256": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1"
+      },
+      "work-profile-v1.json": {
+        "bytes": 1596,
+        "git_blob": "54e43139d3691b62f76f9e8976e1d2a974e8524b",
+        "sha256": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880"
+      }
+    },
+    "registered_trial_created": false,
+    "runtime_packages": {
+      "accelerate": "1.15.0",
+      "numpy": "1.26.4",
+      "peft": "0.18.0",
+      "safetensors": "0.7.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.9.1+cpu",
+      "transformers": "4.57.3"
+    },
+    "scope": "source-import-contract-and-public-material-preflight-only-no-forward-no-training-no-new-trial",
+    "source_custody_sha256": "fd28b7114679b93ed026f8435d728c319fa975b4d85a1623e62e3d5fa9944215",
+    "source_files": 171,
+    "source_parent": "1b25848bf5db26fa990039872fc076c0617745c1",
+    "status": "PASS",
+    "training_executed": false
+  },
+  "corrected_preflight_receipt": {
+    "bytes": 2517,
+    "sha256": "e691a166da8cd99b9a341c81155e3a345d370f0dbe0cef65a8f5b8d54d58799b"
+  },
+  "corrected_source_scope_files": 171,
+  "evaluation_executed": false,
+  "frozen_five_artifacts": false,
+  "independent_accepted": false,
+  "initial_source_scope_files": 51,
+  "model_forward_executed": false,
+  "no_update": false,
+  "policy_readback": "Original initialize creates new local authority only, cannot recover existing/lost ledger; reserve requires exact expected checkpoint and policy; choosing another authority outside original safety guarantee. The same recipe cannot be retried by resetting/re-declaring this spent authority. No new ledger created.",
+  "production_qualification": false,
+  "registered_retry_or_reset": false,
+  "reward": false,
+  "schema": "trnm.current-registered-local-model-pilot-abort.v1",
+  "source_custody": {
+    "bytes": 52802,
+    "sha256": "e91254b1470d20d4b9c201fc3cb9179f3f4aaea6393a1693c33c63879722e8a5"
+  },
+  "source_parent": "1b25848bf5db26fa990039872fc076c0617745c1",
+  "status": "ABORTED",
+  "training_executed": false
+}
