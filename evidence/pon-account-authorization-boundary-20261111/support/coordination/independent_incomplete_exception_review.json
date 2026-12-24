@@ -161,8 +161,8 @@
     "finished_utc": null,
     "argv": [
       "env",
-      "CARGO_HOME=/home/qian-qi/chain-pq-a418-final-cargo-home",
-      "TRNM_CI_TOOL_ROOT=/home/qian-qi/chain-pq-a418-final-ci-tools",
+      "CARGO_HOME=/redacted/host-path-00004545",
+      "TRNM_CI_TOOL_ROOT=/redacted/host-path-00004547",
       "cargo",
       "test",
       "--locked",
