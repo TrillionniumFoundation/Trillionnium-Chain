@@ -1,0 +1,212 @@
+{
+  "concurrent": {
+    "final": {
+      "confirmed": 2,
+      "exports": 2,
+      "intents": 2,
+      "native_log_bytes": 2922
+    },
+    "routes": [
+      "already-confirmed",
+      "target-verified"
+    ]
+  },
+  "conflicts": {
+    "legacy_unknown_without_intent": "NativeRefusal",
+    "new_export_older_native": "ValueError",
+    "target_missing_event": "FileNotFoundError",
+    "unconfirmed_rollback": {
+      "actual_previous_cas_identifiable": false,
+      "route": "original-retried",
+      "same_target": true
+    },
+    "unregistered_same_height_fork": "NativeRefusal"
+  },
+  "consensus_work_admitted": false,
+  "costs": {
+    "ordinary": {
+      "elapsed_ns": [
+        1698355069,
+        1286052258,
+        1329739591
+      ],
+      "final_checkpoint": "371b79037b774ef51dbf83e29f18e51c8c1778de12182aa47760032922752f35",
+      "median_ns": 1329739591,
+      "native_calls": 21,
+      "processes": 7,
+      "range_ns": [
+        1286052258,
+        1698355069
+      ],
+      "retained_logical_bytes": {
+        "custody": 588,
+        "native": 10227,
+        "objects": 38360
+      },
+      "scratch_copied_bytes": 0
+    },
+    "witnessed": {
+      "elapsed_ns": [
+        1923218882,
+        1602571075,
+        1357460983
+      ],
+      "final_checkpoint": "371b79037b774ef51dbf83e29f18e51c8c1778de12182aa47760032922752f35",
+      "median_ns": 1602571075,
+      "native_calls": 28,
+      "processes": 7,
+      "range_ns": [
+        1357460983,
+        1923218882
+      ],
+      "retained_logical_bytes": {
+        "custody": 588,
+        "native": 10227,
+        "objects": 38360,
+        "witness": 51614
+      },
+      "scratch_copied_bytes": 31269
+    }
+  },
+  "credit_authorized": false,
+  "failures": {
+    "after-confirm": {
+      "after": {
+        "confirmed": 2,
+        "exports": 2,
+        "intents": 2,
+        "native_log_bytes": 2922
+      },
+      "before": {
+        "confirmed": 2,
+        "exports": 2,
+        "intents": 2,
+        "native_log_bytes": 2922
+      },
+      "exit": 85,
+      "recovery": "already-confirmed",
+      "recovery_native_calls": 1,
+      "rejected_alternatives": [
+        "CompareFailed",
+        "ValueError"
+      ],
+      "spent_attempts": 1
+    },
+    "after-intent": {
+      "after": {
+        "confirmed": 2,
+        "exports": 2,
+        "intents": 2,
+        "native_log_bytes": 2922
+      },
+      "before": {
+        "confirmed": 1,
+        "exports": 1,
+        "intents": 2,
+        "native_log_bytes": 1461
+      },
+      "exit": 84,
+      "recovery": "original-retried",
+      "recovery_native_calls": 4,
+      "rejected_alternatives": [
+        "ValueError",
+        "ValueError"
+      ],
+      "spent_attempts": 1
+    },
+    "before-intent": {
+      "after": {
+        "confirmed": 2,
+        "exports": 2,
+        "intents": 2,
+        "native_log_bytes": 2922
+      },
+      "alternate_if_first_to_register": "accepted",
+      "before": {
+        "confirmed": 1,
+        "exports": 1,
+        "intents": 1,
+        "native_log_bytes": 1461
+      },
+      "exit": 83,
+      "recovery": "new",
+      "recovery_native_calls": 4,
+      "rejected_alternatives": [],
+      "spent_attempts": 1
+    },
+    "exit-after-export": {
+      "after": {
+        "confirmed": 2,
+        "exports": 2,
+        "intents": 2,
+        "native_log_bytes": 2922
+      },
+      "before": {
+        "confirmed": 1,
+        "exports": 2,
+        "intents": 2,
+        "native_log_bytes": 2922
+      },
+      "exit": 82,
+      "recovery": "target-verified",
+      "recovery_native_calls": 1,
+      "rejected_alternatives": [
+        "ValueError",
+        "ValueError"
+      ],
+      "spent_attempts": 1
+    },
+    "exit-before-export": {
+      "after": {
+        "confirmed": 2,
+        "exports": 2,
+        "intents": 2,
+        "native_log_bytes": 2922
+      },
+      "before": {
+        "confirmed": 1,
+        "exports": 1,
+        "intents": 2,
+        "native_log_bytes": 2922
+      },
+      "exit": 81,
+      "recovery": "target-verified",
+      "recovery_native_calls": 1,
+      "rejected_alternatives": [
+        "ValueError",
+        "ValueError"
+      ],
+      "spent_attempts": 1
+    }
+  },
+  "independent_custody_verified": false,
+  "production_activation": false,
+  "protocol": "b99d795e5675dc88f8ef636d214bb47830b594a4ea1c8f8d492566ef098484ea",
+  "reward_authorized": false,
+  "rollback": {
+    "all_three": {
+      "different_candidate_accepted": true,
+      "prior_spend_after_rollback": 0,
+      "reused_id_allowed": true,
+      "warm_reader_refused": true
+    },
+    "only_unexecuted_intent_lost": {
+      "different_candidate_accepted": true
+    },
+    "ordinary_and_native": {
+      "alternative": "FileNotFoundError",
+      "original": "FileNotFoundError"
+    },
+    "witness": {
+      "alternative": "ValueError",
+      "original": "ValueError"
+    }
+  },
+  "schema": "trajectory-useful-learning/v3f-native-intent-synthetic-v1/process-results",
+  "source_sha256": {
+    "capacity_v3_intent.py": "10b4d2fb0a3a742fd99d6a33384d44dd04a63760a7e4384a829002709f34991c",
+    "capacity_v3_intent_experiment.py": "ab2bb3f1722c9d5013b5349d978664966af68bbf17ab1d17a173f9c8c51d1d03",
+    "capacity_v3_owner.py": "a6d69ff917aad7856a357afbfb0850a69d3880d236834b217e7c96fa34a71045",
+    "capacity_v3_owner_probe.rs": "7484648e91c7040c2b6c572e68e4f12a63a2ff7d1e0bff2877e2ab906a08707f"
+  }
+}
