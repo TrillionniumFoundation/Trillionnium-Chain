@@ -1,5 +1,7 @@
 # Trajectory learning: paired episode evidence
 
+See the [24 December evidence index](RESEARCH_ROUND3.md) for the current exclusion set, independent numerical checks, receipt experiments and open conditions.
+
 Research continuation of the [existing development plan](../../docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md).
 Audit date: 2026-12-14, America/New_York. Baseline:
 `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88`.
