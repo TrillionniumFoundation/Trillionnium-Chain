@@ -1,0 +1,65 @@
+{
+  "actual_per_arm": [
+    {
+      "actual_artifact": {
+        "bytes": 29544,
+        "sha256": "b7ef17174245ff51c46f8f2bdbb7c82f6a7f792227edff21fd8d6178ca48f5b5"
+      },
+      "atomic_refusals": 15,
+      "backend": "selfhost",
+      "calendar_cases": 365,
+      "integer_cases": 1896,
+      "role": "stock"
+    },
+    {
+      "actual_artifact": {
+        "bytes": 30424,
+        "sha256": "a25f4782c82640175212368533a704b5976e421864ca8710864c3cd3f1b56889"
+      },
+      "atomic_refusals": 15,
+      "backend": "direct",
+      "calendar_cases": 365,
+      "integer_cases": 1896,
+      "role": "stock"
+    },
+    {
+      "actual_artifact": {
+        "bytes": 29544,
+        "sha256": "e8b5b838a3c8c5fd7cff6ff2f5b5529165765b81e551ea9e519a9c31c71fc1c0"
+      },
+      "atomic_refusals": 15,
+      "backend": "selfhost",
+      "calendar_cases": 365,
+      "integer_cases": 1896,
+      "role": "candidate"
+    },
+    {
+      "actual_artifact": {
+        "bytes": 34520,
+        "sha256": "c363ab65ba0b05f729508f56e33febbdecd6777da49a348cb4552c02dbb6ca3b"
+      },
+      "atomic_refusals": 15,
+      "backend": "direct",
+      "calendar_cases": 365,
+      "integer_cases": 1896,
+      "role": "candidate"
+    }
+  ],
+  "calendar_count": 365,
+  "full_report_qualification": false,
+  "input": {
+    "bytes": 60081,
+    "sha256": "c3b32a0e21d21aba132a29cbf33113b5cb3984e47527ae101b347f29d134a56f"
+  },
+  "original_fixture_rows_unchanged": true,
+  "original_integer_count": 1896,
+  "original_rust_reference_pure_fragment_only": true,
+  "production_activation": false,
+  "refusal_count": 15,
+  "rust_reference_source": {
+    "bytes": 2114,
+    "sha256": "0bd24de6a9139b6d47b91deba5aff9ec6a9e976094b78bc7f66abef27e316e6c"
+  },
+  "schema": "trnm.m17.btxt-radix100-pair-pure-parity.v1",
+  "status": "PASS"
+}

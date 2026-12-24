@@ -1,0 +1,3 @@
+# Inert radix100 BTXT digit-pair experiment
+
+The independent alternate preserves original digit count and padding, all refusal and width rules and the full unsigned-128 implementation. Only unsigned-64 decimal emission pairs two right-to-left digits using quotient/remainder by 100; the low single-digit path uses the original body. The exact original public integer/calendar/refusal corpus and prior pure Rust reference transport are retained. The single balanced E3 pure stage comparison retains every group; no material median improvement and worsened tails justify HOLD. No active source, default, graph, whole report or authority changes.

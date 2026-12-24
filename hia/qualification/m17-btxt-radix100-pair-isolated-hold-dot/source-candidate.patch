@@ -1,0 +1,54 @@
+--- a/hia/src/bench/text.hepta
++++ b/hia/src/bench/text.hepta
+@@ -111,20 +111,46 @@
+   v30:u64 = int.add.wrap(v24,v29)
+   jump write(v23,v24,v29,v25,v30)
+ block write(v31:mutbuf,v32:u64,v33:u64,v34:u64,v35:u64)
++  pair_t:u64 = const() {"value":10}
++  pair_ok:bool = compare.ge(v34,pair_t)
++  branch pair_ok pair(v31,v32,v33,v34,v35) single(v31,v32,v33,v34,v35)
++block pair(p_o:mutbuf,p_base:u64,p_width:u64,p_n:u64,p_end:u64)
++  p_100:u64 = const() {"value":100}
++  p_q:u64 = int.div.checked(p_n,p_100)
++  p_r:u64 = int.rem.checked(p_n,p_100)
++  p_10:u64 = const() {"value":10}
++  p_tens:u64 = int.div.checked(p_r,p_10)
++  p_ones:u64 = int.rem.checked(p_r,p_10)
++  p_48:u64 = const() {"value":48}
++  p_ones_ascii:u64 = int.add.wrap(p_ones,p_48)
++  p_tens_ascii:u64 = int.add.wrap(p_tens,p_48)
++  p_ones_byte:u8 = int.cast(p_ones_ascii) {"mode":"wrap"}
++  p_tens_byte:u8 = int.cast(p_tens_ascii) {"mode":"wrap"}
++  p_one:u64 = const() {"value":1}
++  p_i1:u64 = int.sub.wrap(p_end,p_one)
++  p_s1:usize = int.cast(p_i1) {"mode":"wrap"}
++  _ = buffer.store(p_o,p_s1,p_ones_byte)
++  p_i2:u64 = int.sub.wrap(p_i1,p_one)
++  p_s2:usize = int.cast(p_i2) {"mode":"wrap"}
++  _ = buffer.store(p_o,p_s2,p_tens_byte)
++  p_zero:u64 = const() {"value":0}
++  p_more:bool = compare.ne(p_q,p_zero)
++  branch p_more write(p_o,p_base,p_width,p_q,p_i2) padding(p_o,p_base,p_width,p_i2)
++block single(s_31:mutbuf,s_32:u64,s_33:u64,s_34:u64,s_35:u64)
+   v36:u64 = const() {"value":1}
+-  v37:u64 = int.sub.wrap(v35,v36)
++  v37:u64 = int.sub.wrap(s_35,v36)
+   v38:u64 = const() {"value":10}
+-  v39:u64 = int.rem.checked(v34,v38)
++  v39:u64 = int.rem.checked(s_34,v38)
+   v40:u64 = const() {"value":48}
+   v41:u64 = int.add.wrap(v39,v40)
+   v42:u8 = int.cast(v41) {"mode":"wrap"}
+   v43:usize = int.cast(v37) {"mode":"wrap"}
+-  _ = buffer.store(v31,v43,v42)
++  _ = buffer.store(s_31,v43,v42)
+   v44:u64 = const() {"value":10}
+-  v45:u64 = int.div.checked(v34,v44)
++  v45:u64 = int.div.checked(s_34,v44)
+   v46:u64 = const() {"value":0}
+   v47:bool = compare.ne(v45,v46)
+-  branch v47 write(v31,v32,v33,v45,v37) padding(v31,v32,v33,v37)
++  branch v47 write(s_31,s_32,s_33,v45,v37) padding(s_31,s_32,s_33,v37)
+ block padding(v48:mutbuf,v49:u64,v50:u64,v51:u64)
+   v52:bool = compare.gt(v51,v49)
+   branch v52 zero(v48,v49,v50,v51) done(v50)

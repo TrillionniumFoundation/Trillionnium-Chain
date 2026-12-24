@@ -1,0 +1,9 @@
+{
+  "bounded_residual_controls": 506,
+  "identity": "For n>=10, n=100q+r, 0<=r<100. n%10=r%10, (n/10)%10=r/10, (n/10)/10=q (integer floor).",
+  "low_path": "n<10 original single-digit body retained verbatim except alpha-renamed local parameters and block label; count,width,padding and u128 body unchanged",
+  "no_lookup_or_fixture_specialization": true,
+  "same_whole_domain_semantics": true,
+  "schema": "trnm.m17.btxt-radix100-pair-exact-domain.v1",
+  "write_order": "Original stores least-significant digit at end-1 then next digit at end-2. Pair stores exactly same order; q>0 recursively emits remaining original prefix; q=0 implies tens>=1 for n>=10 and padding unchanged."
+}
