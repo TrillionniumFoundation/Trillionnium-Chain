@@ -5,11 +5,11 @@
         "python3",
         "scripts/w1_profile_source_map.py",
         "--cargo-home",
-        "/home/qq/.cargo",
+        "/redacted/host-path-00034065",
         "--repo-root",
-        "/home/qq/work/w1-source-snapshot-006e9a6c46c6/repo",
+        "/redacted/host-path-00045206",
         "--out",
-        "/home/qq/work/w1-source-snapshot-006e9a6c46c6/security-map.json"
+        "/redacted/host-path-00045209"
       ],
       "elapsed_seconds": 0.1356628789799288,
       "exit_code": 0,
@@ -21,11 +21,11 @@
         "python3",
         "scripts/w1_security_budget.py",
         "--crate-cache",
-        "/home/qq/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f",
+        "/redacted/host-path-00034072",
         "--lockfile",
-        "/home/qq/work/w1-source-snapshot-006e9a6c46c6/repo/formal/pon-nakamoto-v1/w1_hardened_verifier/Cargo.lock",
+        "/redacted/host-path-00045207",
         "--out",
-        "/home/qq/work/w1-source-snapshot-006e9a6c46c6/security-budget.json"
+        "/redacted/host-path-00045208"
       ],
       "elapsed_seconds": 0.03258117602672428,
       "exit_code": 2,

@@ -4,7 +4,7 @@
     "-B",
     "scripts/ci/test_ci_contract.py"
   ],
-  "cwd": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/repo",
+  "cwd": "/redacted/host-path-00021600",
   "elapsed_seconds": 38.57571971905418,
   "exit_code": 0,
   "finished_unix_seconds": 1794122000.0519366,
@@ -12,12 +12,12 @@
   "logs": {
     "ci-contract-negatives.stderr.log": {
       "bytes": 19035,
-      "path": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/committed-source-01/ci-contract-negatives.stderr.log",
+      "path": "/redacted/host-path-00022149",
       "sha256": "f9a7710ed4789f4b41c7c1db90efdd4d9bad926a71f96c7572c83e2c5bcaad59"
     },
     "ci-contract-negatives.stdout.log": {
       "bytes": 0,
-      "path": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/committed-source-01/ci-contract-negatives.stdout.log",
+      "path": "/redacted/host-path-00022150",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   },

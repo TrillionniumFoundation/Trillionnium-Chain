@@ -1586,7 +1586,7 @@
           "--expected-head",
           "165d286b687e0a73d7fe68148d2179274fc0c0b8",
           "--output",
-          "/home/qian-qi/work/w1-baseline-9082-validation-165d/checks-source-before-identity.json"
+          "/redacted/host-path-00031427"
         ],
         "exit_code": 0,
         "timed_out": false
@@ -1663,9 +1663,9 @@
           "--suite",
           "current",
           "--repo-root",
-          "/home/qian-qi/work/chain-w1-baseline-20261111-9082",
+          "/redacted/host-path-00023863",
           "--output-dir",
-          "/home/qian-qi/work/w1-baseline-9082-validation-165d/qrom-current"
+          "/redacted/host-path-00031428"
         ],
         "exit_code": 0,
         "timed_out": false
@@ -1676,9 +1676,9 @@
           "-B",
           "scripts/w1_qrom_current_implementation_audit.py",
           "--repo-root",
-          "/home/qian-qi/work/chain-w1-baseline-20261111-9082",
+          "/redacted/host-path-00023863",
           "--output",
-          "/home/qian-qi/work/w1-baseline-9082-validation-165d/qrom-current/implementation-current.json"
+          "/redacted/host-path-00031429"
         ],
         "exit_code": 0,
         "timed_out": false
@@ -1766,7 +1766,7 @@
           "--expected-head",
           "165d286b687e0a73d7fe68148d2179274fc0c0b8",
           "--output",
-          "/home/qian-qi/work/w1-baseline-9082-validation-165d/checks-source-after-identity.json"
+          "/redacted/host-path-00031426"
         ],
         "exit_code": 0,
         "timed_out": false

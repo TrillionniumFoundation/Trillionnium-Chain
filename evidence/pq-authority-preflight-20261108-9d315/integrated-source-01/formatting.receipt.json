@@ -1,6 +1,6 @@
 {
   "argv": [
-    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "/redacted/host-path-00002239",
     "fmt",
     "--manifest-path",
     "trillionnium/Cargo.toml",
@@ -8,7 +8,7 @@
     "--",
     "--check"
   ],
-  "cwd": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/repo",
+  "cwd": "/redacted/host-path-00021600",
   "elapsed_seconds": 20.069805395090953,
   "exit_code": 0,
   "finished_unix_seconds": 1794123710.0791388,
@@ -16,12 +16,12 @@
   "logs": {
     "formatting.stderr.log": {
       "bytes": 0,
-      "path": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/integrated-source-01/formatting.stderr.log",
+      "path": "/redacted/host-path-00022283",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "formatting.stdout.log": {
       "bytes": 0,
-      "path": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/integrated-source-01/formatting.stdout.log",
+      "path": "/redacted/host-path-00022284",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   },
