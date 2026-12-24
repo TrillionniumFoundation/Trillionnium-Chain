@@ -22,7 +22,11 @@
       "hia/tests/test_bench_profile_epoch_basename_differential.py",
       "hia/tests/fixtures/bench_report_fixed_point_successor_epoch_text_v1.json",
       "hia/artifacts/bench-profile-three-cost-v1/observation.json",
-      "hia/artifacts/bench-profile-three-cost-v1/cost.json"
+      "hia/artifacts/bench-profile-three-cost-v1/cost.json",
+      "hia/src/experimental/bench_profile_ln3_replay_v1.hepta",
+      "hia/platform/bench_profile_report_ln3_v2/build_static.py",
+      "hia/platform/bench_profile_report_ln3_v2/README.md",
+      "hia/qualification/m17-bprof-ln3-standalone-current80-dot/observation.json"
     ],
     "bench/report": [
       "hia/platform/bench_profile_report_v1/build_static.py",
