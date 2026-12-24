@@ -16,14 +16,15 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import resource
 import stat
 import sys
 import time
 
 from dev_clustered_usefulness import (
-    Interval, LocalEvidenceLedger, Measurement, MixtureEvidenceLedger, MixtureTerms,
-    Terms, canonical, fraction, pair, pin, require, unpair,
+    MAX_CLUSTERS, Interval, LocalEvidenceLedger, Measurement, MixtureEvidenceLedger, MixtureTerms,
+    Terms, canonical, pair, pin, require, unpair,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,6 +38,8 @@ ALLOCATION_SCHEMA = "trnm-local-declared-risk-allocation-v1"
 LOSS_RULE = "future-error-with-candidate-max-loss-on-retention-failure-v1"
 COST_RULE = "candidate-charged-complete-pipeline-including-joint-evaluation-v1"
 MAX_BYTES = 2_097_152
+MAX_EXTERNAL_INTEGER = 10**12
+MAX_EXTERNAL_HEX_DIGITS = len(format(MAX_EXTERNAL_INTEGER, "x"))
 SOURCES = ("scripts/dev_retained_panel_ledger.py", "scripts/dev_clustered_usefulness.py",
            "scripts/ci/ci_observation.py", "formal/pon-nakamoto-v1/bounded_process.py")
 
@@ -128,6 +131,31 @@ def source_pins():
     return {name: digest(read(ROOT / name)) for name in SOURCES}
 
 
+def external_fraction(value, *, code="JOIN_RATIONAL"):
+    """Admit one bounded canonical external pair before arbitrary-int parsing.
+
+    Internal persisted capital uses the original unrestricted exact encoding.
+    External terms/costs must instead have exactly two reduced signed-hex
+    fields whose individual integers satisfy the existing 10**12 input cap.
+    Bounding only the reduced Fraction would admit enormous cancelling inputs.
+    """
+    require(type(value) is list and len(value) == 2
+            and all(type(part) is str for part in value), code + "_PAIR")
+    numerator, denominator = value
+    require(0 < len(numerator) <= MAX_EXTERNAL_HEX_DIGITS + 1
+            and 0 < len(denominator) <= MAX_EXTERNAL_HEX_DIGITS,
+            code + "_BOUND")
+    require(re.fullmatch(r"-?(?:0|[1-9a-f][0-9a-f]*)", numerator) is not None
+            and re.fullmatch(r"[1-9a-f][0-9a-f]*", denominator) is not None,
+            code + "_ENCODING")
+    n, d = int(numerator, 16), int(denominator, 16)
+    require(abs(n) <= MAX_EXTERNAL_INTEGER and d <= MAX_EXTERNAL_INTEGER,
+            code + "_BOUND")
+    result = Fraction(n, d)
+    require(value == pair(result), code + "_CANONICAL")
+    return result
+
+
 def checked_allocation(value):
     """Bind an explicit local allocation; a digest does not grant global risk."""
     require(type(value) is dict and set(value) == {
@@ -135,7 +163,7 @@ def checked_allocation(value):
     } and value["schema"] == ALLOCATION_SCHEMA, "JOIN_RISK_ALLOCATION_FIELDS")
     pin(value["declared_owner_scope_sha256"])
     pin(value["allocation_id_sha256"])
-    alpha = fraction(unpair(value["alpha"]))
+    alpha = external_fraction(value["alpha"], code="JOIN_RISK_ALPHA")
     require(0 < alpha <= Fraction(1, 20) and value["alpha"] == pair(alpha),
             "JOIN_RISK_ALPHA")
     return alpha
@@ -219,7 +247,7 @@ def commitment_id(value):
 
 def interval(value, cap):
     require(type(value) is list and len(value) == 2, "JOIN_COST_INTERVAL")
-    result = Interval(fraction(unpair(value[0])), fraction(unpair(value[1])))
+    result = Interval(external_fraction(value[0]), external_fraction(value[1]))
     result.checked(cap)
     return result
 
@@ -316,8 +344,42 @@ def crash(requested, at):
         os._exit(77)
 
 
+def checked_spec(spec):
+    """Reject malformed external specifications before reads or dispatch."""
+    require(type(spec) is dict and set(spec) == {
+        "cost_cap", "cost_weight", "net_margin", "minimum_clusters", "maximum_clusters",
+        "sampling_rule_sha256", "complete_cost_rule_sha256", "members"
+    }, "JOIN_SPEC_FIELDS")
+    cap = external_fraction(spec["cost_cap"])
+    cost_weight = external_fraction(spec["cost_weight"])
+    net_margin = external_fraction(spec["net_margin"])
+    require(cap > 0 and cost_weight >= 0 and 0 <= net_margin < 1 + cost_weight * cap,
+            "CLUSTER_TERMS_DOMAIN")
+    minimum, maximum = spec["minimum_clusters"], spec["maximum_clusters"]
+    require(type(minimum) is int and type(maximum) is int
+            and 1 <= minimum <= maximum <= MAX_CLUSTERS, "CLUSTER_COUNT_DOMAIN")
+    pin(spec["sampling_rule_sha256"])
+    pin(spec["complete_cost_rule_sha256"])
+    require(type(spec["members"]) is list and 1 <= len(spec["members"]) <= 64,
+            "JOIN_MEMBERS_OR_CAP")
+    for row in spec["members"]:
+        require(type(row) is dict and set(row) == {"root", "external_complete_cost_bounds"},
+                "JOIN_MEMBER_FIELDS")
+        require(type(row["root"]) is str and "\0" not in row["root"]
+                and Path(row["root"]).is_absolute(), "JOIN_MEMBER_ROOT")
+        costs = row["external_complete_cost_bounds"]
+        if costs is not None:
+            require(type(costs) is dict and set(costs) == {"parent", "candidate", "declared_source_sha256"},
+                    "JOIN_COST_FIELDS")
+            pin(costs["declared_source_sha256"])
+            for arm in ("parent", "candidate"):
+                interval(costs[arm], cap)
+    return cap, cost_weight, net_margin
+
+
 def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None, *, mixture_root=None):
     require(sys.platform == "linux", "JOIN_LINUX_NATIVE_REQUIRED")
+    cap, cost_weight, net_margin = checked_spec(spec)
     risk = mixture_namespace(mixture_root) if mixture_root is not None else None
     profile = MIXTURE_PROFILE if risk is not None else PROFILE
     require(risk is None or str(ledger_path) == risk["ledger"], "JOIN_RISK_LEDGER_PATH")
@@ -326,9 +388,6 @@ def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None, *, mix
     require(run_root.is_absolute() and run_root.parent.resolve(strict=True) == run_root.parent,
             "JOIN_RUN_ROOT")
     require(ledger_path.resolve(strict=True) == ledger_path, "JOIN_LEDGER_PATH")
-    cap = fraction(unpair(spec["cost_cap"]))
-    require(cap > 0 and type(spec["members"]) is list and 1 <= len(spec["members"]) <= 64,
-            "JOIN_MEMBERS_OR_CAP")
     run_root.mkdir(mode=0o700)
     save(run_root / "LOCK", {})
     sync_dir(run_root.parent)
@@ -340,11 +399,6 @@ def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None, *, mix
                 and status["phase"] == "ready" and status["revoked"] is False
                 and status["historical_result_sha256"] is None, "JOIN_PANEL_NOT_FRESH")
         costs = row["external_complete_cost_bounds"]
-        if costs is not None:
-            require(set(costs) == {"parent", "candidate", "declared_source_sha256"}, "JOIN_COST_FIELDS")
-            pin(costs["declared_source_sha256"])
-            for arm in ("parent", "candidate"):
-                interval(costs[arm], cap)
         descriptor["external_complete_cost_bounds"] = costs
         members.append(descriptor)
     require(all(m["systems"] == members[0]["systems"] for m in members), "JOIN_MIXED_SYSTEMS")
@@ -355,8 +409,8 @@ def enroll(ledger_path, run_root, binary, binary_pin, spec, stop_at=None, *, mix
                   pin(spec["sampling_rule_sha256"]),
                   identity(dict(profile=profile, loss=LOSS_RULE, allocation=COST_RULE,
                                 unit="cpu_seconds", external_rule=pin(spec["complete_cost_rule_sha256"]))),
-                  cost_weight=fraction(unpair(spec["cost_weight"])), cost_cap=cap,
-                  net_margin=fraction(unpair(spec["net_margin"])),
+                  cost_weight=cost_weight, cost_cap=cap,
+                  net_margin=net_margin,
                   minimum_clusters=spec["minimum_clusters"], maximum_clusters=spec["maximum_clusters"])
     terms_wire = terms.wire()
     trial = identity(terms_wire)

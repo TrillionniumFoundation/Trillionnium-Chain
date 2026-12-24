@@ -1,0 +1,69 @@
+{
+  "schema": "chain-pouw-source-inventory-v1",
+  "versions": {
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88": {
+      "tracked_paths": 41834,
+      "trillionnium_paths": 1700,
+      "rust_paths": 1621,
+      "cargo_manifests": 27,
+      "top_level_counts": {
+        ".gitattributes": 1,
+        ".githooks": 2,
+        ".github": 39,
+        ".gitignore": 1,
+        "AGENTS.md": 1,
+        "LICENSE": 1,
+        "OPERATIONS.md": 1,
+        "PROJECT_BOUNDARY.json": 1,
+        "PROJECT_BOUNDARY.md": 1,
+        "PROJECT_ID": 1,
+        "README.md": 1,
+        "RELEASE_READINESS.md": 1,
+        "SECURITY.md": 1,
+        "config": 84,
+        "deny.toml": 1,
+        "docs": 363,
+        "evidence": 36222,
+        "formal": 2576,
+        "qualification": 226,
+        "rust-toolchain.toml": 1,
+        "scripts": 557,
+        "tests": 52,
+        "trillionnium": 1700
+      }
+    },
+    "97fac0fd3fc37bc971be6341bfebd8cd4b070847": {
+      "tracked_paths": 45294,
+      "trillionnium_paths": 1786,
+      "rust_paths": 1682,
+      "cargo_manifests": 27,
+      "top_level_counts": {
+        ".gitattributes": 1,
+        ".githooks": 2,
+        ".github": 44,
+        ".gitignore": 1,
+        "AGENTS.md": 1,
+        "LICENSE": 1,
+        "OPERATIONS.md": 1,
+        "PROJECT_BOUNDARY.json": 1,
+        "PROJECT_BOUNDARY.md": 1,
+        "PROJECT_ID": 1,
+        "README.md": 1,
+        "RELEASE_READINESS.md": 1,
+        "SECURITY.md": 1,
+        "config": 86,
+        "deny.toml": 1,
+        "docs": 395,
+        "evidence": 39495,
+        "formal": 2582,
+        "qualification": 226,
+        "rust-toolchain.toml": 1,
+        "scripts": 613,
+        "tests": 52,
+        "trillionnium": 1786
+      }
+    }
+  },
+  "branch_enumeration_count": 175,
+  "read_scope": "all branch names and all tracked path inventory; semantic review of the selected live mixture, panel, native ownership and settlement paths only"
+}
