@@ -21562,3 +21562,13 @@ The explicit direct target interface is now implemented in `hia/tools/direct_tar
 An actual nine-method functional run generated six component objects through the API and a seventh M04 object through the CLI. NDS1, M04, waitid, pidfd, process-group signal and borrowed-pipe objects all match the raw objects used by their separate native component observations. The new run checked 10,741 materialized source files and modes and both Git indexes before and after execution. Evidence is retained under `hia/qualification/direct-target-toolchain-913b`.
 
 The new target is explicitly locked to Hepta `62649f3b05e84ef1309837de52958ca6df8fb923`, Core v8 and the `aarch64-direct` Linux AArch64 borrowed-buffer profile. The API requires the existing clean compiler checkout and explicit `f0` export; it verifies compiler/source/artifact identity and rejects external execution during object emission. This API qualification does not execute target programs, qualify the full Worker/Node, or establish compiler self hosting. All nine global migration gates remain open; no legacy package is retired by this increment.
+
+### NDS1 Linux AArch64 borrowed-slice platform qualification
+
+The fixed published direct-target parent `2c5bb70f5b6f5eeacf8902cd44a0b8482e5689b6` now has an independently qualified NDS1 platform candidate. Six new source files and three actual native metadata artifacts provide the original directory-sync protocol through a Linux AArch64 transport and the explicit `trnm.node-directory-sync.direct-aarch64-borrowed-rust-slices.v1` ABI.
+
+The unchanged fixed Core and original HIA passed 8,951 original vectors, eight original Rust tests including the 17 MiB + 257-byte path, 128 unmodified-transport filesystem cases, 128 separate observer cases, seven original verifier negatives and the new ABI geometry controls. All 44 recorded commands completed naturally. Complete object bytes and all 74 product CALL26 relocations are bound to the actual Linux AArch64 executable images.
+
+The old 1 MiB wrapper and its prior qualification remain distinct; original HIA, test bodies, stock helper, both locks and existing Cargo routes remain unchanged. This is standalone platform qualification, not whole-Node, whole-chain, self-hosted or hosted-CI completion. The nine global gates remain open, retired packages remain zero, and all earlier failed observations are retained.
+
+Evidence: [NDS1 AArch64 qualification](../../hia/qualification/node-directory-sync-aarch64-913b/README.md).
