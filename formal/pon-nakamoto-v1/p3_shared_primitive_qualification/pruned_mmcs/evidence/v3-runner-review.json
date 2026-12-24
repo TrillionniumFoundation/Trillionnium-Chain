@@ -64,7 +64,7 @@
         "--expected-head",
         "e55f7f84fbaeda2a3a033edd294773db7be3a903",
         "--output",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/runner-review-v3/source-before.json"
+        "/redacted/host-path-00029080"
       ],
       "exit_code": 0,
       "wall_seconds": 2.9467735460493714,
@@ -78,7 +78,7 @@
         "+1.95.0",
         "metadata",
         "--manifest-path",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo-runner-v3/formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+        "/redacted/host-path-00029069",
         "--locked",
         "--offline",
         "--format-version",
@@ -96,9 +96,9 @@
         "-B",
         "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/pruned_mmcs/verify_upstream_source.py",
         "--repository",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo-runner-v3",
+        "/redacted/host-path-00029068",
         "--cargo-metadata",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/runner-review-v3/cargo-metadata.stdout.txt"
+        "/redacted/host-path-00029078"
       ],
       "exit_code": 0,
       "wall_seconds": 0.18293165788054466,
@@ -112,7 +112,7 @@
         "+1.95.0",
         "fmt",
         "--manifest-path",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo-runner-v3/formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+        "/redacted/host-path-00029069",
         "--",
         "--check"
       ],
@@ -128,14 +128,14 @@
         "+1.95.0",
         "clippy",
         "--manifest-path",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo-runner-v3/formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+        "/redacted/host-path-00029069",
         "--release",
         "--all-targets",
         "--all-features",
         "--locked",
         "--offline",
         "--target-dir",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/target-runner-v3",
+        "/redacted/host-path-00029084",
         "--",
         "-D",
         "warnings"
@@ -152,14 +152,14 @@
         "+1.95.0",
         "test",
         "--manifest-path",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo-runner-v3/formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+        "/redacted/host-path-00029069",
         "--release",
         "--all-targets",
         "--all-features",
         "--locked",
         "--offline",
         "--target-dir",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/target-runner-v3"
+        "/redacted/host-path-00029084"
       ],
       "exit_code": 0,
       "wall_seconds": 141.7921413341537,
@@ -173,12 +173,12 @@
         "+1.95.0",
         "run",
         "--manifest-path",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo-runner-v3/formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+        "/redacted/host-path-00029069",
         "--release",
         "--locked",
         "--offline",
         "--target-dir",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/target-runner-v3",
+        "/redacted/host-path-00029084",
         "--example",
         "tagged_sha3_mmcs_binding"
       ],
@@ -194,9 +194,9 @@
         "-B",
         "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/pruned_mmcs/verify_upstream_source.py",
         "--repository",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo-runner-v3",
+        "/redacted/host-path-00029068",
         "--cargo-metadata",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/runner-review-v3/cargo-metadata.stdout.txt"
+        "/redacted/host-path-00029078"
       ],
       "exit_code": 0,
       "wall_seconds": 0.1574129438959062,
@@ -214,7 +214,7 @@
         "--expected-head",
         "e55f7f84fbaeda2a3a033edd294773db7be3a903",
         "--output",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/runner-review-v3/source-after.json"
+        "/redacted/host-path-00029079"
       ],
       "exit_code": 0,
       "wall_seconds": 2.7120402050204575,

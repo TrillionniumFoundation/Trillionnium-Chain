@@ -42,55 +42,55 @@
     },
     "binaries": {
       "A": {
-        "path": "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/packed_carry_backend",
+        "path": "/redacted/host-path-00029188",
         "sha256": "7368cad1899b2c4e009a2d7337f33635b1c55076cc370dc7da88767be263ba8b"
       },
       "B": {
-        "path": "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_backend",
+        "path": "/redacted/host-path-00029189",
         "sha256": "603372ccc69a5eac569284378396bd7d2e1bca9c14760649f6536d08662dd9e7"
       }
     },
     "fixtures": {
       "retained": {
         "input": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.input.bin",
+          "path": "/redacted/host-path-00029169",
           "sha256": "67b74fa2f417c0240d974e5ecea410d2b68d97d6dde667603aeb4d7ce59036cb",
           "bytes": 49506
         },
         "prefix": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.prefix.bin",
+          "path": "/redacted/host-path-00029170",
           "sha256": "2d3876ae3aeaff654b373acf3ad71720428890fe4373a51ca93c9126b9fd5f96",
           "bytes": 131072
         },
         "expected-header": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.expected-header.bin",
+          "path": "/redacted/host-path-00029168",
           "sha256": "7b96038f228a1eedccf7b29ffc54802aba691be7259e33937846c6bf6126d78f",
           "bytes": 318
         },
         "artifacts": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.artifacts.bin",
+          "path": "/redacted/host-path-00029167",
           "sha256": "802adcdd951cfb4cd7271df22c3bca6af66fee9f40454c74f8b5ff2c98a1b683",
           "bytes": 64
         }
       },
       "dense": {
         "input": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.input.bin",
+          "path": "/redacted/host-path-00029165",
           "sha256": "1f6c92383d39d90ac5cfcfcee3871ada270cf8a05c32ef05eb955386e2aba971",
           "bytes": 49506
         },
         "prefix": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.prefix.bin",
+          "path": "/redacted/host-path-00029166",
           "sha256": "2af29f39eb7f1ad9f3e10511a374551ce8d801462ad17bad35bb4f8836ef7289",
           "bytes": 131072
         },
         "expected-header": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.expected-header.bin",
+          "path": "/redacted/host-path-00029164",
           "sha256": "0d8e0233fbbd7b8d96bf2f8ab27b534cd953929bcb1fb2e40a9b19f91f3489fa",
           "bytes": 318
         },
         "artifacts": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.artifacts.bin",
+          "path": "/redacted/host-path-00029163",
           "sha256": "e431f11e08196768fe6521d1e42b21cb337b3a33df3a1d7c83eeba18206813eb",
           "bytes": 64
         }
@@ -171,13 +171,13 @@
       "stages": {
         "prepare": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/packed_carry_backend",
+            "/redacted/host-path-00029188",
             "prepare",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.input.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.prefix.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/00-retained-A/prepared"
+            "/redacted/host-path-00029169",
+            "/redacted/host-path-00029170",
+            "/redacted/host-path-00029168",
+            "/redacted/host-path-00029167",
+            "/redacted/host-path-00029135"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -243,12 +243,12 @@
         },
         "prove": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/packed_carry_backend",
+            "/redacted/host-path-00029188",
             "prove",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/00-retained-A/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/00-retained-A/proof"
+            "/redacted/host-path-00029136",
+            "/redacted/host-path-00029168",
+            "/redacted/host-path-00029167",
+            "/redacted/host-path-00029137"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -575,12 +575,12 @@
         },
         "verify": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/packed_carry_backend",
+            "/redacted/host-path-00029188",
             "verify",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/00-retained-A/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/00-retained-A/proof"
+            "/redacted/host-path-00029136",
+            "/redacted/host-path-00029168",
+            "/redacted/host-path-00029167",
+            "/redacted/host-path-00029137"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -703,13 +703,13 @@
       "stages": {
         "prepare": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_backend",
+            "/redacted/host-path-00029189",
             "prepare",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.input.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.prefix.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/01-retained-B/prepared"
+            "/redacted/host-path-00029169",
+            "/redacted/host-path-00029170",
+            "/redacted/host-path-00029168",
+            "/redacted/host-path-00029167",
+            "/redacted/host-path-00029140"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -775,12 +775,12 @@
         },
         "prove": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_backend",
+            "/redacted/host-path-00029189",
             "prove",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/01-retained-B/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/01-retained-B/proof"
+            "/redacted/host-path-00029141",
+            "/redacted/host-path-00029168",
+            "/redacted/host-path-00029167",
+            "/redacted/host-path-00029142"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -932,12 +932,12 @@
         },
         "verify": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_backend",
+            "/redacted/host-path-00029189",
             "verify",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/01-retained-B/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/01-retained-B/proof"
+            "/redacted/host-path-00029141",
+            "/redacted/host-path-00029168",
+            "/redacted/host-path-00029167",
+            "/redacted/host-path-00029142"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -1111,13 +1111,13 @@
       "stages": {
         "prepare": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_backend",
+            "/redacted/host-path-00029189",
             "prepare",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.input.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.prefix.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/02-retained-B/prepared"
+            "/redacted/host-path-00029169",
+            "/redacted/host-path-00029170",
+            "/redacted/host-path-00029168",
+            "/redacted/host-path-00029167",
+            "/redacted/host-path-00029145"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -1183,12 +1183,12 @@
         },
         "prove": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_backend",
+            "/redacted/host-path-00029189",
             "prove",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/02-retained-B/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/02-retained-B/proof"
+            "/redacted/host-path-00029146",
+            "/redacted/host-path-00029168",
+            "/redacted/host-path-00029167",
+            "/redacted/host-path-00029147"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -1340,12 +1340,12 @@
         },
         "verify": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_backend",
+            "/redacted/host-path-00029189",
             "verify",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/02-retained-B/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/02-retained-B/proof"
+            "/redacted/host-path-00029146",
+            "/redacted/host-path-00029168",
+            "/redacted/host-path-00029167",
+            "/redacted/host-path-00029147"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -1519,13 +1519,13 @@
       "stages": {
         "prepare": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/packed_carry_backend",
+            "/redacted/host-path-00029188",
             "prepare",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.input.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.prefix.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/03-retained-A/prepared"
+            "/redacted/host-path-00029169",
+            "/redacted/host-path-00029170",
+            "/redacted/host-path-00029168",
+            "/redacted/host-path-00029167",
+            "/redacted/host-path-00029148"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -1591,12 +1591,12 @@
         },
         "prove": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/packed_carry_backend",
+            "/redacted/host-path-00029188",
             "prove",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/03-retained-A/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/03-retained-A/proof"
+            "/redacted/host-path-00029149",
+            "/redacted/host-path-00029168",
+            "/redacted/host-path-00029167",
+            "/redacted/host-path-00029150"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -1923,12 +1923,12 @@
         },
         "verify": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/packed_carry_backend",
+            "/redacted/host-path-00029188",
             "verify",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/03-retained-A/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/03-retained-A/proof"
+            "/redacted/host-path-00029149",
+            "/redacted/host-path-00029168",
+            "/redacted/host-path-00029167",
+            "/redacted/host-path-00029150"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -2051,13 +2051,13 @@
       "stages": {
         "prepare": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/packed_carry_backend",
+            "/redacted/host-path-00029188",
             "prepare",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.input.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.prefix.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/04-dense-A/prepared"
+            "/redacted/host-path-00029165",
+            "/redacted/host-path-00029166",
+            "/redacted/host-path-00029164",
+            "/redacted/host-path-00029163",
+            "/redacted/host-path-00029151"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -2123,12 +2123,12 @@
         },
         "prove": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/packed_carry_backend",
+            "/redacted/host-path-00029188",
             "prove",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/04-dense-A/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/04-dense-A/proof"
+            "/redacted/host-path-00029152",
+            "/redacted/host-path-00029164",
+            "/redacted/host-path-00029163",
+            "/redacted/host-path-00029153"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -2455,12 +2455,12 @@
         },
         "verify": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/packed_carry_backend",
+            "/redacted/host-path-00029188",
             "verify",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/04-dense-A/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/04-dense-A/proof"
+            "/redacted/host-path-00029152",
+            "/redacted/host-path-00029164",
+            "/redacted/host-path-00029163",
+            "/redacted/host-path-00029153"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -2583,13 +2583,13 @@
       "stages": {
         "prepare": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_backend",
+            "/redacted/host-path-00029189",
             "prepare",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.input.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.prefix.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/05-dense-B/prepared"
+            "/redacted/host-path-00029165",
+            "/redacted/host-path-00029166",
+            "/redacted/host-path-00029164",
+            "/redacted/host-path-00029163",
+            "/redacted/host-path-00029154"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -2655,12 +2655,12 @@
         },
         "prove": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_backend",
+            "/redacted/host-path-00029189",
             "prove",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/05-dense-B/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/05-dense-B/proof"
+            "/redacted/host-path-00029155",
+            "/redacted/host-path-00029164",
+            "/redacted/host-path-00029163",
+            "/redacted/host-path-00029156"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -2812,12 +2812,12 @@
         },
         "verify": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_backend",
+            "/redacted/host-path-00029189",
             "verify",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/05-dense-B/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/05-dense-B/proof"
+            "/redacted/host-path-00029155",
+            "/redacted/host-path-00029164",
+            "/redacted/host-path-00029163",
+            "/redacted/host-path-00029156"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -2991,13 +2991,13 @@
       "stages": {
         "prepare": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_backend",
+            "/redacted/host-path-00029189",
             "prepare",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.input.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.prefix.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/06-dense-B/prepared"
+            "/redacted/host-path-00029165",
+            "/redacted/host-path-00029166",
+            "/redacted/host-path-00029164",
+            "/redacted/host-path-00029163",
+            "/redacted/host-path-00029157"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -3063,12 +3063,12 @@
         },
         "prove": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_backend",
+            "/redacted/host-path-00029189",
             "prove",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/06-dense-B/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/06-dense-B/proof"
+            "/redacted/host-path-00029158",
+            "/redacted/host-path-00029164",
+            "/redacted/host-path-00029163",
+            "/redacted/host-path-00029159"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -3220,12 +3220,12 @@
         },
         "verify": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_backend",
+            "/redacted/host-path-00029189",
             "verify",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/06-dense-B/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/06-dense-B/proof"
+            "/redacted/host-path-00029158",
+            "/redacted/host-path-00029164",
+            "/redacted/host-path-00029163",
+            "/redacted/host-path-00029159"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -3399,13 +3399,13 @@
       "stages": {
         "prepare": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/packed_carry_backend",
+            "/redacted/host-path-00029188",
             "prepare",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.input.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.prefix.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/07-dense-A/prepared"
+            "/redacted/host-path-00029165",
+            "/redacted/host-path-00029166",
+            "/redacted/host-path-00029164",
+            "/redacted/host-path-00029163",
+            "/redacted/host-path-00029160"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -3471,12 +3471,12 @@
         },
         "prove": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/packed_carry_backend",
+            "/redacted/host-path-00029188",
             "prove",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/07-dense-A/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/07-dense-A/proof"
+            "/redacted/host-path-00029161",
+            "/redacted/host-path-00029164",
+            "/redacted/host-path-00029163",
+            "/redacted/host-path-00029162"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -3803,12 +3803,12 @@
         },
         "verify": {
           "argv": [
-            "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/packed_carry_backend",
+            "/redacted/host-path-00029188",
             "verify",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/07-dense-A/prepared/statement.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.expected-header.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.artifacts.bin",
-            "/home/qian-qi/work/p3-shared-profile-observations-3acf89/abba-v1/07-dense-A/proof"
+            "/redacted/host-path-00029161",
+            "/redacted/host-path-00029164",
+            "/redacted/host-path-00029163",
+            "/redacted/host-path-00029162"
           ],
           "exit_code": 0,
           "timeout": false,
@@ -3955,55 +3955,55 @@
     },
     "binaries": {
       "A": {
-        "path": "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/packed_carry_backend",
+        "path": "/redacted/host-path-00029188",
         "sha256": "7368cad1899b2c4e009a2d7337f33635b1c55076cc370dc7da88767be263ba8b"
       },
       "B": {
-        "path": "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_backend",
+        "path": "/redacted/host-path-00029189",
         "sha256": "603372ccc69a5eac569284378396bd7d2e1bca9c14760649f6536d08662dd9e7"
       }
     },
     "fixtures": {
       "retained": {
         "input": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.input.bin",
+          "path": "/redacted/host-path-00029169",
           "sha256": "67b74fa2f417c0240d974e5ecea410d2b68d97d6dde667603aeb4d7ce59036cb",
           "bytes": 49506
         },
         "prefix": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.prefix.bin",
+          "path": "/redacted/host-path-00029170",
           "sha256": "2d3876ae3aeaff654b373acf3ad71720428890fe4373a51ca93c9126b9fd5f96",
           "bytes": 131072
         },
         "expected-header": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.expected-header.bin",
+          "path": "/redacted/host-path-00029168",
           "sha256": "7b96038f228a1eedccf7b29ffc54802aba691be7259e33937846c6bf6126d78f",
           "bytes": 318
         },
         "artifacts": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/retained.artifacts.bin",
+          "path": "/redacted/host-path-00029167",
           "sha256": "802adcdd951cfb4cd7271df22c3bca6af66fee9f40454c74f8b5ff2c98a1b683",
           "bytes": 64
         }
       },
       "dense": {
         "input": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.input.bin",
+          "path": "/redacted/host-path-00029165",
           "sha256": "1f6c92383d39d90ac5cfcfcee3871ada270cf8a05c32ef05eb955386e2aba971",
           "bytes": 49506
         },
         "prefix": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.prefix.bin",
+          "path": "/redacted/host-path-00029166",
           "sha256": "2af29f39eb7f1ad9f3e10511a374551ce8d801462ad17bad35bb4f8836ef7289",
           "bytes": 131072
         },
         "expected-header": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.expected-header.bin",
+          "path": "/redacted/host-path-00029164",
           "sha256": "0d8e0233fbbd7b8d96bf2f8ab27b534cd953929bcb1fb2e40a9b19f91f3489fa",
           "bytes": 318
         },
         "artifacts": {
-          "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89/input-fixtures/dense.artifacts.bin",
+          "path": "/redacted/host-path-00029163",
           "sha256": "e431f11e08196768fe6521d1e42b21cb337b3a33df3a1d7c83eeba18206813eb",
           "bytes": 64
         }
