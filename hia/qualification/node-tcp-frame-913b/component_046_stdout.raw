@@ -1,0 +1,28 @@
+
+/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/canonical-node-tests.elf:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000af56f90 <_ZN13trnm_pon_node7ingress19read_exact_deadline17h55065f0c6e51ff76E>:
+ af56f90:	53                   	push   %rbx
+ af56f91:	48 89 fb             	mov    %rdi,%rbx
+ af56f94:	48 89 f7             	mov    %rsi,%rdi
+ af56f97:	48 89 d6             	mov    %rdx,%rsi
+ af56f9a:	48 89 ca             	mov    %rcx,%rdx
+ af56f9d:	4c 89 c1             	mov    %r8,%rcx
+ af56fa0:	45 89 c8             	mov    %r9d,%r8d
+ af56fa3:	ff 15 ef f0 f7 00    	call   *0xf7f0ef(%rip)        # bed6098 <_DYNAMIC+0x1070>
+ af56fa9:	48 83 f8 05          	cmp    $0x5,%rax
+ af56fad:	75 12                	jne    af56fc1 <_ZN13trnm_pon_node7ingress19read_exact_deadline17h55065f0c6e51ff76E+0x31>
+ af56faf:	48 b8 00 00 00 00 00 00 00 80 	movabs $0x8000000000000000,%rax
+ af56fb9:	48 89 03             	mov    %rax,(%rbx)
+ af56fbc:	48 89 d8             	mov    %rbx,%rax
+ af56fbf:	5b                   	pop    %rbx
+ af56fc0:	c3                   	ret
+ af56fc1:	48 89 df             	mov    %rbx,%rdi
+ af56fc4:	48 89 c6             	mov    %rax,%rsi
+ af56fc7:	e8 e4 f3 01 00       	call   af763b0 <_ZN13trnm_pon_node7ingress22map_native_frame_error17h812579fd5f0a8513E.llvm.6876544624206105492>
+ af56fcc:	48 89 d8             	mov    %rbx,%rax
+ af56fcf:	5b                   	pop    %rbx
+ af56fd0:	c3                   	ret

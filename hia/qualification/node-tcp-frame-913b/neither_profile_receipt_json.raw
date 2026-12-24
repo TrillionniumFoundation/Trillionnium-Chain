@@ -1,0 +1,168 @@
+{
+  "actual_parent": null,
+  "profile": "neither",
+  "result": {
+    "cargo_graph": {
+      "identity": {
+        "bytes": 2295,
+        "sha256": "f0ae9546ffbe02eebf612b68a9611b446156167ba5ab9b6d6e7aa93367b4d571"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/command-008.json",
+      "physical_mode": 384
+    },
+    "features": [],
+    "products": {
+      "ordinary": {
+        "binary": {
+          "identity": {
+            "bytes": 223923496,
+            "sha256": "f465c478dfc0c13141aa47db86aaff63fc95589ac762a65822693b50ba563580"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/neither-ordinary-node.elf",
+          "physical_mode": 448
+        },
+        "build": {
+          "identity": {
+            "bytes": 2372,
+            "sha256": "78bd7e734a9fdc9d24db714a3e4d10a09228bc1ab5460b18f6c9e5a846a90b20"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/command-014.json",
+          "physical_mode": 384
+        },
+        "default_has_no_native_imports_or_exports": true,
+        "native_objects_complete_rx": [],
+        "native_symbols": {},
+        "node_service_launched": false,
+        "original_cargo_artifact": {
+          "identity": {
+            "bytes": 223923496,
+            "sha256": "f465c478dfc0c13141aa47db86aaff63fc95589ac762a65822693b50ba563580"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target/debug/trnm-pon-node",
+          "physical_mode": 448
+        },
+        "provider_route_proof": {
+          "calls": [],
+          "demangle_record": {
+            "identity": {
+              "bytes": 2335,
+              "sha256": "15bede9e4857c6f84a1c0f4e2515a963ec0d5d579e0439a9402c6879c1bdbeff"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/command-017.json",
+            "physical_mode": 384
+          },
+          "framed_owner": "original-rust",
+          "public_client_owner": "original-rust"
+        }
+      },
+      "unit": {
+        "binary": {
+          "identity": {
+            "bytes": 657117072,
+            "sha256": "16dff4e0adc857c26bfd11036d11255649e5fdf518f5fc08aa592b336e726e42"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/neither-node-tests.elf",
+          "physical_mode": 448
+        },
+        "build": {
+          "identity": {
+            "bytes": 2361,
+            "sha256": "a523aa787f1f40cc25622d1542f83a394cabb485315822e55823cba4d2387eb3"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/command-009.json",
+          "physical_mode": 384
+        },
+        "default_has_no_native_imports_or_exports": true,
+        "native_objects_complete_rx": [],
+        "native_symbols": {},
+        "original_cargo_artifact": {
+          "identity": {
+            "bytes": 657117072,
+            "sha256": "16dff4e0adc857c26bfd11036d11255649e5fdf518f5fc08aa592b336e726e42"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target/debug/deps/trnm_pon_node-6d0a8798c52dae74",
+          "physical_mode": 448
+        },
+        "provider_route_proof": {
+          "calls": [],
+          "demangle_record": {
+            "identity": {
+              "bytes": 2333,
+              "sha256": "df0334d35ef31d9d632ebb619a0dd8098f16d1b834aa414153cf0988a3646508"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/command-016.json",
+            "physical_mode": 384
+          },
+          "framed_owner": "original-rust",
+          "public_client_owner": "original-rust"
+        }
+      }
+    },
+    "selectors": {},
+    "strict_clippy": {
+      "identity": {
+        "bytes": 2380,
+        "sha256": "65ef6656339b5ea287b51e70635ef442ace6117f8daf1e13cfe3e3cc6ffcfa7c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/command-015.json",
+      "physical_mode": 384
+    },
+    "test_roster": {
+      "actual_tests": 10,
+      "commands": [
+        {
+          "identity": {
+            "bytes": 2184,
+            "sha256": "b0043cba44b10cc93eae9b5cef95523eae98c16ee9859bf1e45714d90b1d284e"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/command-011.json",
+          "physical_mode": 384
+        },
+        {
+          "identity": {
+            "bytes": 2242,
+            "sha256": "362e52fdf416663f0b8165db69c671ffeae0ec8bb07b2825ee24349d70bf4731"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/command-012.json",
+          "physical_mode": 384
+        },
+        {
+          "identity": {
+            "bytes": 2185,
+            "sha256": "e8810753ed69cd1d3ab26e9c30c5de1f96ec1cd98ff6e51985e325b6d565f228"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/command-013.json",
+          "physical_mode": 384
+        }
+      ],
+      "composition": [
+        "ingress::tcp_frame_composition_tests::eof_and_frame_limits_keep_real_error_identity",
+        "ingress::tcp_frame_composition_tests::exact_read_preserves_partial_buffer_and_final_empty_check",
+        "ingress::tcp_frame_composition_tests::expired_deadline_and_invalid_write_keep_first_error_and_no_bytes",
+        "ingress::tcp_frame_composition_tests::maximum_frame_roundtrip_preserves_allocation_and_payload",
+        "ingress::tcp_frame_composition_tests::os_errors_remain_boxed_io_errors_and_do_not_become_deadline_codes",
+        "ingress::tcp_frame_composition_tests::prefix_body_progress_and_socket_borrow_are_preserved",
+        "ingress::tcp_frame_composition_tests::reference::original_wrappers_preserve_five_second_budget"
+      ],
+      "full_unrelated_roster_executed": false,
+      "listing": {
+        "identity": {
+          "bytes": 2118,
+          "sha256": "2cdd72d3d01761715c634d1cfe67593068cd53e3f270c220bcb02806d5dd4d95"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/command-010.json",
+        "physical_mode": 384
+      },
+      "original_slow_deadline": [
+        "ingress::tests::test_slow_partial_frame_cannot_extend_the_absolute_deadline"
+      ],
+      "public_client": [
+        "ingress::public_v2::client_write_route_tests::actual_public_client_write_preserves_uncapped_raw_wire_and_deadline",
+        "ingress::public_v3::client_write_route_tests::actual_public_client_write_preserves_uncapped_raw_wire_and_deadline"
+      ]
+    }
+  },
+  "schema": "trnm.node-tcp-frame-canonical-merge.actual-profile.v1",
+  "status": "PASS_ACTUAL_COMPONENT_PROFILE",
+  "whole_node_qualified": false
+}

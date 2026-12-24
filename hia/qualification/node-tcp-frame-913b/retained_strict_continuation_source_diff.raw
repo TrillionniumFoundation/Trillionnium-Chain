@@ -1,0 +1,261 @@
+--- /home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-controls-r1/validate-four-node-tcp-profiles.py
++++ /home/qian-qi/chain-hia-913b-node-tcp-frame-validation-resume-controls-r1/resume-four-node-tcp-profiles.py
+@@ -4,7 +4,7 @@
+ from concurrent.futures import ThreadPoolExecutor
+ import os,sys,stat,json,hashlib,struct,subprocess,time,traceback,re,shutil
+ d=json.loads(sys.stdin.read());os.umask(0o077);sys.dont_write_bytecode=True
+-ROOT=Path(d["root"]);WORK=ROOT/"worktree-r1";OUT=ROOT/"four-profile-validation-r1"
++ROOT=Path(d["root"]);WORK=ROOT/"worktree-r1";OUT=ROOT/"four-profile-validation-resume-r1"
+ RUST=Path("/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin")
+ COMPILER=Path("/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf")
+ LOCAL_SYMBOLS=("trnm_tcp_frame_io_step_hia_v1","trnm_tcp_frame_timeout_once_v1","trnm_tcp_frame_recv_once_v1","trnm_tcp_frame_send_once_v1")
+@@ -136,56 +136,105 @@
+   for version in ("public_v2","public_v3"):
+    edge("trnm_pon_node::ingress::"+version+"::client_write","trnm_pon_node::ingress::public_client_write_native",version+"-to-public-raw")
+  return {"demangle_record":demangle,"calls":checks,"framed_owner":"local" if local else ("canonical" if canonical else "original-rust"),"public_client_owner":"canonical" if canonical else "original-rust"}
+-report={"schema":"trnm.node-tcp-frame-canonical-merge.actual-component.v1","status":"FAIL","research_targets":[],"scope":{"profiles":["neither","local","canonical","both"],"whole_node_crate_test_builds":0,"ordinary_node_binary_builds":0,"full_node44":False,"full_node52":False,"full_worker9_27_36":False,"whole_chain_native":False,"retired_packages":0,"open_global_gates":9},"actual_parent":None,"worktree":str(WORK),"source_preparation":d["preparation"],"commands":commands,"artifacts":{}}
++
++def retained_attempt():
++ old=json.loads(fixed(d["retained_component_result"]))
++ need(old["schema"]=="trnm.node-tcp-frame-canonical-merge.actual-component.v1" and old["status"]=="FAIL"
++  and old["error"]["message"]=="actual command failed: canonical-ordinary-node-binary-build (exit 101)"
++  and old.get("final_guard_error") is None and old["source_interval_guard"] is True
++  and old["execution_git_index_created"] is False and old["worktree"]==str(WORK),"Exact unchanged-source cache failure required")
++ need(ref(Path(d["retained_controller"]["path"]))==d["retained_controller"]
++  and d["retained_controller"]["identity"]=={"bytes":27386,"sha256":"45c931fff817731d5bcf94c6f5b913ed8bfcae8f3481301c9eda01702532fc95"}
++  and old["controller"]==d["retained_controller"],"Retained actual component controller differs")
++ archive=json.loads(fixed(d["retained_runtime"]))
++ need(set(archive)=={"schema","original_request","original_launch_json","original_terminal_json","original_stream_json"}
++  and archive["schema"]=="trnm.node-tcp-frame.exact-runtime-originals.v1","Original failed runtime envelope differs")
++ launch=json.loads(archive["original_launch_json"]);terminal=json.loads(archive["original_terminal_json"]);request=archive["original_request"]
++ need(launch["job"]["id"]==terminal["job_id"]=="1a2a965a379-d253-1f583"
++  and terminal["launch_nonce"]=="8c20771e67c0a6038f4443d111fa6108" and terminal["state"]=="failed"
++  and terminal["exit_code"]==1 and terminal["output_complete"] is True and terminal["output_durable"] is True
++  and terminal["terminal_publication_confirmed"] is True,"Retained failure is not its complete actual terminal")
++ for key in ("cancelled","timed_out","automatic_retry"):need(terminal[key] is False,"Prior failure did not finish naturally")
++ need(launch["launch"]["ok"] is True and launch["reused"] is False and launch["job"]["launch_error"] is None
++  and launch["job"]["args"]==request["args"]==["-B",d["retained_controller"]["path"]]
++  and launch["job"]["executable"]==request["executable"]=="/usr/bin/python3.12"
++  and launch["job"]["cwd"]==request["cwd"]=="/home/qian-qi"
++  and launch["job"]["host"]==request["host"]=="desktop"
++  and launch["job"]["env_keys"]==sorted(request["env"]),"Original failed dispatch differs")
++ need(request["env"]=={"PATH":"/usr/bin:/bin","PYTHONDONTWRITEBYTECODE":"1","GIT_NO_LAZY_FETCH":"1","GIT_NO_REPLACE_OBJECTS":"1","GIT_OPTIONAL_LOCKS":"0","GIT_TERMINAL_PROMPT":"0"},"Original external environment differs")
++ payload=json.loads(request["stdin"]);need(payload["root"]==str(ROOT) and payload["preparation"]==d["preparation"] and payload["cargo_target"]==d["cargo_target"],"Prior component input differs")
++ streams={}
++ for stream in ("stdout","stderr"):
++  count=terminal["log_bytes"][stream]["seen"];need(count==terminal["log_bytes"][stream]["stored"] and terminal["log_errors"][stream] is None and terminal["log_truncated"][stream] is False and terminal["log_synced"][stream] is True,"Original failure stream is not complete")
++  output=bytearray(count);filled=bytearray(count);eof=False
++  for text in archive["original_stream_json"]:
++   block=json.loads(text);need(block["job_id"]==terminal["job_id"],"Prior stream owner differs")
++   chunk=block[stream];raw=bytes.fromhex(chunk["bytes_hex"]);start=chunk["offset"];end=chunk["next_offset"]
++   need(raw.decode()==chunk["text"] and 0<=start<=end<=chunk["size"]<=count and end-start==len(raw),"Prior stream interval differs")
++   for i,value in enumerate(raw,start):
++    need(not filled[i] or output[i]==value,"Prior repeated stream differs");output[i]=value;filled[i]=1
++   if chunk["eof"] and end==chunk["size"]==count:eof=True
++  need(eof and all(filled),"Prior stream has a gap");streams[stream]=bytes(output)
++ parsed=[json.loads(line) for line in streams["stdout"].splitlines()]
++ need(any(x.get("status")=="FAIL" and x.get("result")==d["retained_component_result"] for x in parsed),"Original terminal stdout does not bind the failure result")
++ rows=old["commands"];need(len(rows)==43 and all(x["returncode"]==0 for x in rows[:42]) and rows[42]["name"]=="canonical-ordinary-node-binary-build" and rows[42]["returncode"]==101,"Only the exact completed 42-command prefix is retained")
++ need(len({x["name"] for x in rows})==43 and all(x["timed_out"] is False and x["launch_error"] is None for x in rows),"Prior command roster is not exact")
++ previous=0
++ for row in rows:
++  need(json.loads(fixed(row["record"]))=={k:v for k,v in row.items() if k!="record"},"Original command record changed")
++  need(previous<=row["started_monotonic_ns"]<=row["finished_monotonic_ns"],"Prior command order differs");previous=row["finished_monotonic_ns"]
++  for key in ("stdout","stderr"):fixed(row[key])
++  if "stdin" in row:fixed(row["stdin"])
++ need(fixed(rows[42]["stdout"])==b"" and fixed(rows[42]["stderr"])==b"error: failed to download `anyhow v1.0.103`\n\nCaused by:\n  attempting to make an HTTP request, but --offline was specified\n","Prior cache rejection differs")
++ need(old["scope"]["whole_node_crate_test_builds"]==3 and old["scope"]["ordinary_node_binary_builds"]==2,"Prior completed build facts differ")
++ need(set(old["artifacts"])=={"neither","local","canonical"},"Prior completed/partial profile roster differs")
++ for name in ("neither","local"):
++  item=old["artifacts"][name];receipt=json.loads(fixed(item["profile_receipt"]))
++  need(receipt["status"]=="PASS_ACTUAL_COMPONENT_PROFILE" and receipt["result"]=={k:v for k,v in item.items() if k!="profile_receipt"},"Retained complete profile differs")
++ for name,item in old["artifacts"].items():
++  need(item["test_roster"]["actual_tests"]==10,"Retained real behavioral test count differs")
++  for product in item["products"].values():fixed(product["binary"])
++ need(set(old["artifacts"]["canonical"]["products"])=={"unit"} and "profile_receipt" not in old["artifacts"]["canonical"],"Unfinished canonical profile was relabelled")
++ return old,terminal
++report={"schema":"trnm.node-tcp-frame-canonical-merge.actual-component.v1","status":"FAIL","research_targets":[],"scope":{},"actual_parent":None,"worktree":str(WORK),"source_preparation":d["preparation"],"commands":commands,"artifacts":{}}
+ initial=final_sources=None
+ try:
+- report["controller"]=ref(Path(__file__).resolve())
+- prep=json.loads(fixed(d["preparation"]));need(prep["status"]=="SOURCE_PREPARED_NOT_COMPONENT_QUALIFIED" and prep["worktree"]==str(WORK),"source preparation differs")
+- initial=json.loads(fixed(prep["source_map"]));source_snapshot(initial)
+- need(len(initial)==6623 and prep["expected_final_source_count"]==6628 and prep["expected_final_changed_sources"]==31,"new exact TCP source domain differs")
+- need(d["cargo_target"]==prep["retained_cargo_target"]=="/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target","original retained build cache identity differs")
+- report["current_metadata_layer"]=prep["metadata_layer"];report["metadata_review"]=prep["metadata_review"]
+- report["metadata_compiler_dependency_evidence"]=prep["metadata_compiler_dependency_evidence"]
+- report["retained_component_handoff"]=prep["retained_component_handoff"]
+- report["retained_original_four_profile_result"]=prep["retained_actual_component_result"]
+- report["source_parent"]=prep["source_parent"];report["parent_source_map"]=prep["parent_source_map"]
+- report["parent_gate_originals"]=prep["parent_gate_originals"];report["parent_gate_inputs"]=prep["parent_gate_inputs"]
+- report["retained_original_pass_relabelled"]=False
+- report["retained_source_revision"]=prep["import_cfg_complete_inverse"]
+- report["retained_validation_failure"]=prep["retained_validation_failure"]
+- report["retained_validation_runtime"]=prep["retained_validation_runtime"]
+- report["all_four_profiles_executed_again_on_revised_source"]=True
+- report["retained_cargo_target_used_only_as_build_cache"]=True
+- compiler_ref=ref(COMPILER);need(compiler_ref["identity"]=={"bytes":673903,"sha256":"87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"},"fixed compiler differs")
+- report["compiler"]=compiler_ref
+- run("original-development-preflight",["/usr/bin/bash","scripts/project-preflight.sh","--dev"],cwd=WORK,timeout=120)
+- local_out=ROOT/"local-native-r1";canonical_out=ROOT/"canonical-native-r1"
+- _,local_command=run("fresh-local-native-source-build",["/usr/bin/python3.12","-B",WORK/"hia/platform/tcp_frame_composition_v1/static_build.py","--source-root",WORK,"--output",local_out,"--compiler",COMPILER],cwd=WORK,timeout=900)
+- local_report=json.loads(read(local_out/"result.json")[0]);need(local_report["status"]=="PASS" and len(local_report["objects"])==2,"fresh local static result differs")
+- for relative,original in local_report["metadata"].items():put(WORK/relative,fixed(original),0o644)
+- _,canonical_command=run("fresh-canonical-native-source-build",["/usr/bin/python3.12","-B",WORK/"hia/platform/tcp_frame_io_v1/consumer_publish.py","--compiler",COMPILER,"--out",canonical_out],cwd=WORK,timeout=900,umask=0o022)
+- canonical_receipt=json.loads(read(canonical_out/"receipt.json")[0]);need(canonical_receipt["status"]=="INSTALLED_NOT_EXECUTED","fresh canonical static status differs")
+- report["native_builds"]={"local":{"command":local_command["record"],"result":ref(local_out/"result.json")},"canonical":{"command":canonical_command["record"],"result":ref(canonical_out/"receipt.json")}}
+- objects={"local":[(ref(local_out/"tcp-frame-step.o"),LOCAL_SYMBOLS[0]),(ref(local_out/"tcp-frame-transport.o"),LOCAL_SYMBOLS[1])],"canonical":[(ref(canonical_out/"tcp_frame_step.o"),CANONICAL_SYMBOLS[0]),(ref(canonical_out/"tcp_frame_transport.o"),CANONICAL_SYMBOLS[1])]}
+- for provider,group in objects.items():
+-  for original,symbol in group:
+-   _,row=run("inspect-"+provider+"-"+symbol+"-relocations",["/usr/bin/x86_64-linux-gnu-readelf","-rW",original["path"]],timeout=60)
+-   need(b"There are no relocations" in fixed(row["stdout"]),"native object relocation appeared")
+- lraw=fixed(objects["local"][0][0]);craw=fixed(objects["canonical"][0][0]);li=elf(lraw)["sections"][".text"];ci=elf(craw)["sections"][".text"]
+- need(lraw[li[4]:li[4]+li[5]]==craw[ci[4]:ci[4]+ci[5]],"unchanged HIA source emitted different complete step text")
+- report["separate_step_objects_have_identical_original_hia_text"]=True
+- final_sources=dict(initial)
+- for relative in prep["expected_generated_metadata_paths"]:
+-  row=ref(WORK/relative);need(row["physical_mode"]==0o644,"fresh metadata mode differs");final_sources[relative]=row
+- need(len(final_sources)==len(initial)+5,"fresh generated roster differs")
+- source_snapshot(final_sources);report["source_before"]=save(OUT/"source-before.json",final_sources)
+- report["generated_metadata"]={rel:final_sources[rel] for rel in prep["expected_generated_metadata_paths"]}
+- report["static_objects"]=objects;report["static_archives"]={"local":ref(local_out/"libtrnm_tcp_frame_io.a"),"canonical":ref(canonical_out/"libtrnm_tcp_frame_selfhost.a")}
+- run("check-fresh-generated-binding-format",[RUST/"rustfmt","--edition","2021","--config","skip_children=true","--check",WORK/"trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_binding.rs"],cwd=WORK,timeout=120)
+-
+- profiles=(("neither",False,False),("local",True,False),("canonical",False,True),("both",True,True))
+- expected_composition=None;expected_public=None;initialization_feature="hia-node-init-io-native"
+- for profile,local,canonical in profiles:
++ retained,retained_terminal=retained_attempt()
++ report=json.loads(json.dumps(retained))
++ report.pop("error");report.pop("final_guard_error",None);report["status"]="FAIL";report["controller"]=ref(Path(__file__).resolve())
++ report["retained_failed_component_result"]=d["retained_component_result"];report["retained_failed_component_runtime"]=d["retained_runtime"]
++ report["retained_failed_component_controller"]=d["retained_controller"]
++ report["retained_failed_command"]=retained["commands"][42]["record"]
++ report["retained_completed_commands"]=[row["record"] for row in retained["commands"][:42]]
++ report["retained_prefix_job_id"]=retained_terminal["job_id"];report["retained_prefix_launch_nonce"]=retained_terminal["launch_nonce"]
++ report["prior_failed_job_relabelled"]=False;report["failed_command_relabelled"]=False
++ report["all_four_profiles_executed_in_one_job"]=False
++ commands.extend(retained["commands"][:42])
++ prep=json.loads(fixed(d["preparation"]));initial=json.loads(fixed(prep["source_map"]))
++ final_sources=json.loads(fixed(retained["source_before"]))
++ need(prep["worktree"]==str(WORK) and len(initial)==6623 and len(final_sources)==6628
++  and set(final_sources)-set(initial)==set(prep["expected_generated_metadata_paths"]),"Original exact source/generation domain differs")
++ for name,original in initial.items():
++  need(fixed(original)==fixed(final_sources[name]) and original["physical_mode"]==final_sources[name]["physical_mode"],"Unmodified admitted source differs: "+name)
++ source_snapshot(final_sources)
++ need(retained["generated_metadata"]=={name:final_sources[name] for name in prep["expected_generated_metadata_paths"]},"Retained actual metadata identities differ")
++ for original in retained["generated_metadata"].values():fixed(original)
++ need(d["cargo_target"]==prep["retained_cargo_target"],"Original Cargo cache path differs")
++ cache=json.loads(fixed(d["cache_repair"]))
++ need(cache["status"]=="LOCKED_ARCHIVES_RESTORED_NOT_PRODUCT_QUALIFIED"
++  and cache["complete_archives_equal_original_locked_checksums"] is True
++  and cache["source_tree_written"] is False and cache["lockfiles_written"] is False
++  and cache["products_executed"] is False and cache["prior_product_failure_relabelled"] is False,
++  "Only exact locked-archive environment repair is permitted")
++ report["cache_repair"]=d["cache_repair"]
++ report["continuation_source_before"]=save(OUT/"continuation-source-before.json",source_snapshot(final_sources))
++ compiler_ref=retained["compiler"];fixed(compiler_ref);objects=retained["static_objects"]
++ for group in objects.values():
++  for original,symbol in group:fixed(original)
++ for original in retained["static_archives"].values():fixed(original)
++ expected_composition=retained["artifacts"]["neither"]["test_roster"]["composition"]
++ expected_public=retained["artifacts"]["neither"]["test_roster"]["public_client"];initialization_feature="hia-node-init-io-native"
++ for profile,local,canonical in (("canonical",False,True),("both",True,True)):
+   features=[];extra={}
+   if local:features.append("hia-tcp-frame-io-native");extra["TRNM_TCP_FRAME_IO_PROFILE"]="selfhost"
+   if canonical:features.append("hia-tcp-frame-native");extra["TRNM_TCP_FRAME_PROFILE"]="selfhost"
+@@ -193,43 +242,47 @@
+   if features:flags+=["--features",",".join(features)]
+   metadata=[RUST/"cargo","metadata","--offline","--locked","--manifest-path",WORK/"trillionnium/Cargo.toml","--format-version=1","--no-default-features"]
+   if features:metadata+=["--features",",".join("trnm-pon-node/"+f for f in features)]
+-  graph,graph_command=run(profile+"-actual-cargo-graph",metadata,extra=extra,timeout=120)
+-  gd=json.loads(graph.stdout);packages={p["id"]:p for p in gd["packages"]};byname={p["name"]:p["id"] for p in gd["packages"] if p["name"] in ("trnm-pon-node","trnm-sqlite-io-boundary","trnm-transport")}
+-  need(len(byname)==3,"three actual Cargo packages missing")
+-  nodes={p["id"]:p for p in gd["resolve"]["nodes"]};node_features=set(nodes[byname["trnm-pon-node"]]["features"])
+-  need(node_features.intersection({"hia-tcp-frame-io-native","hia-tcp-frame-native"})==set(features) and initialization_feature not in node_features,"actual Node feature graph differs")
+-  need(("hia-tcp-frame-io-native" in nodes[byname["trnm-sqlite-io-boundary"]]["features"])==local,"actual boundary feature graph differs")
+-  need(("hia-tcp-frame-native" in nodes[byname["trnm-transport"]]["features"])==canonical,"actual transport feature graph differs")
+-  for name,pid in byname.items():need(Path(packages[pid]["manifest_path"])==WORK/"trillionnium/crates"/name/"Cargo.toml","Cargo package source escaped actual fixture")
+-  item={"features":features,"selectors":extra,"cargo_graph":graph_command["record"],"test_roster":{},"products":{}}
+-  report["artifacts"][profile]=item
+-  r,testbuild=run(profile+"-whole-node-unit-build",[RUST/"cargo","test",*flags,"--lib","--no-run","--message-format=json"],extra=extra,timeout=7200)
+-  need(b"trnm SQLite I/O boundary UNQUALIFIED" not in r.stderr,"original SQLite layout witness fence failed")
+-  rows=[json.loads(x) for x in r.stdout.decode().splitlines() if x.startswith("{")]
+-  selected=[row for row in rows if row.get("reason")=="compiler-artifact" and row.get("target",{}).get("name")=="trnm_pon_node" and row.get("profile",{}).get("test") and row.get("executable")]
+-  need(len(selected)==1,"single complete Node unit executable required")
+-  origin=Path(selected[0]["executable"]);raw,mode=read(origin,links=True);binary=OUT/(profile+"-node-tests.elf");unit_ref=put(binary,raw,0o700);origin_ref=ref(origin,links=True)
+-  need(origin_ref["identity"]==unit_ref["identity"],"Cargo original unit image differs")
+-  report["scope"]["whole_node_crate_test_builds"]+=1
+-  listing,list_command=run(profile+"-whole-node-unit-roster",[binary,"--list"],extra=extra,timeout=120)
+-  all_names=[line[:-6] for line in listing.stdout.decode().splitlines() if line.endswith(": test")]
+-  composition=sorted(n for n in all_names if n.startswith("ingress::tcp_frame_composition_tests::"))
+-  slow=[n for n in all_names if n=="ingress::tests::test_slow_partial_frame_cannot_extend_the_absolute_deadline"]
+-  public=sorted(n for n in all_names if re.fullmatch(r"ingress::public_v[23]::client_write_route_tests::actual_public_client_write_preserves_uncapped_raw_wire_and_deadline",n))
+-  need(len(composition)==7 and len(slow)==1 and len(public)==2,"required exact TCP test roster differs")
+-  if expected_composition is None:expected_composition=composition;expected_public=public
+-  else:need(composition==expected_composition and public==expected_public,"same-source test roster changed between features")
+-  test_records=[]
+-  for label,argv,count in (
+-   ("ordinary-framing",[binary,"ingress::tcp_frame_composition_tests::","--test-threads=1","--nocapture"],7),
+-   ("original-slow-deadline",[binary,slow[0],"--exact","--test-threads=1","--nocapture"],1),
+-   ("public-client-original-routes",[binary,"client_write_route_tests::","--test-threads=1","--nocapture"],2)):
+-   tr,tc=run(profile+"-"+label,argv,extra=extra,timeout=180)
+-   need(("test result: ok. "+str(count)+" passed; 0 failed;") in tr.stdout.decode(),"actual TCP behavioral tests did not pass")
+-   test_records.append(tc["record"])
+-  item["test_roster"]={"composition":composition,"original_slow_deadline":slow,"public_client":public,"full_unrelated_roster_executed":False,"actual_tests":10,"listing":list_command["record"],"commands":test_records}
+-  item["products"]["unit"]={"binary":unit_ref,"original_cargo_artifact":origin_ref,"build":testbuild["record"]}
+-  del raw
++  if profile=="both":
++   graph,graph_command=run(profile+"-actual-cargo-graph",metadata,extra=extra,timeout=120)
++   gd=json.loads(graph.stdout);packages={p["id"]:p for p in gd["packages"]};byname={p["name"]:p["id"] for p in gd["packages"] if p["name"] in ("trnm-pon-node","trnm-sqlite-io-boundary","trnm-transport")}
++   need(len(byname)==3,"three actual Cargo packages missing")
++   nodes={p["id"]:p for p in gd["resolve"]["nodes"]};node_features=set(nodes[byname["trnm-pon-node"]]["features"])
++   need(node_features.intersection({"hia-tcp-frame-io-native","hia-tcp-frame-native"})==set(features) and initialization_feature not in node_features,"actual Node feature graph differs")
++   need(("hia-tcp-frame-io-native" in nodes[byname["trnm-sqlite-io-boundary"]]["features"])==local,"actual boundary feature graph differs")
++   need(("hia-tcp-frame-native" in nodes[byname["trnm-transport"]]["features"])==canonical,"actual transport feature graph differs")
++   for name,pid in byname.items():need(Path(packages[pid]["manifest_path"])==WORK/"trillionnium/crates"/name/"Cargo.toml","Cargo package source escaped actual fixture")
++   item={"features":features,"selectors":extra,"cargo_graph":graph_command["record"],"test_roster":{},"products":{}}
++   report["artifacts"][profile]=item
++   r,testbuild=run(profile+"-whole-node-unit-build",[RUST/"cargo","test",*flags,"--lib","--no-run","--message-format=json"],extra=extra,timeout=7200)
++   need(b"trnm SQLite I/O boundary UNQUALIFIED" not in r.stderr,"original SQLite layout witness fence failed")
++   rows=[json.loads(x) for x in r.stdout.decode().splitlines() if x.startswith("{")]
++   selected=[row for row in rows if row.get("reason")=="compiler-artifact" and row.get("target",{}).get("name")=="trnm_pon_node" and row.get("profile",{}).get("test") and row.get("executable")]
++   need(len(selected)==1,"single complete Node unit executable required")
++   origin=Path(selected[0]["executable"]);raw,mode=read(origin,links=True);binary=OUT/(profile+"-node-tests.elf");unit_ref=put(binary,raw,0o700);origin_ref=ref(origin,links=True)
++   need(origin_ref["identity"]==unit_ref["identity"],"Cargo original unit image differs")
++   report["scope"]["whole_node_crate_test_builds"]+=1
++   listing,list_command=run(profile+"-whole-node-unit-roster",[binary,"--list"],extra=extra,timeout=120)
++   all_names=[line[:-6] for line in listing.stdout.decode().splitlines() if line.endswith(": test")]
++   composition=sorted(n for n in all_names if n.startswith("ingress::tcp_frame_composition_tests::"))
++   slow=[n for n in all_names if n=="ingress::tests::test_slow_partial_frame_cannot_extend_the_absolute_deadline"]
++   public=sorted(n for n in all_names if re.fullmatch(r"ingress::public_v[23]::client_write_route_tests::actual_public_client_write_preserves_uncapped_raw_wire_and_deadline",n))
++   need(len(composition)==7 and len(slow)==1 and len(public)==2,"required exact TCP test roster differs")
++   if expected_composition is None:expected_composition=composition;expected_public=public
++   else:need(composition==expected_composition and public==expected_public,"same-source test roster changed between features")
++   test_records=[]
++   for label,argv,count in (
++    ("ordinary-framing",[binary,"ingress::tcp_frame_composition_tests::","--test-threads=1","--nocapture"],7),
++    ("original-slow-deadline",[binary,slow[0],"--exact","--test-threads=1","--nocapture"],1),
++    ("public-client-original-routes",[binary,"client_write_route_tests::","--test-threads=1","--nocapture"],2)):
++    tr,tc=run(profile+"-"+label,argv,extra=extra,timeout=180)
++    need(("test result: ok. "+str(count)+" passed; 0 failed;") in tr.stdout.decode(),"actual TCP behavioral tests did not pass")
++    test_records.append(tc["record"])
++   item["test_roster"]={"composition":composition,"original_slow_deadline":slow,"public_client":public,"full_unrelated_roster_executed":False,"actual_tests":10,"listing":list_command["record"],"commands":test_records}
++   item["products"]["unit"]={"binary":unit_ref,"original_cargo_artifact":origin_ref,"build":testbuild["record"]}
++   del raw
++  else:
++   item=report["artifacts"]["canonical"]
++   need(item["features"]==features and item["selectors"]==extra and item["test_roster"]["composition"]==expected_composition and item["test_roster"]["public_client"]==expected_public,"Retained canonical unit facts differ")
+   ordinary,ordinary_build=run(profile+"-ordinary-node-binary-build",[RUST/"cargo","build",*flags,"--bin","trnm-pon-node","--message-format=json"],extra=extra,timeout=7200)
+   rows=[json.loads(x) for x in ordinary.stdout.decode().splitlines() if x.startswith("{")]
+   selected=[row for row in rows if row.get("reason")=="compiler-artifact" and row.get("target",{}).get("name")=="trnm-pon-node" and row.get("target",{}).get("kind")==["bin"] and not row.get("profile",{}).get("test") and row.get("executable")]
+@@ -271,6 +324,10 @@
+  report["full_migration_command"]=migration_command["record"];report["full_migration_result"]=migration_document
+  report["source_after"]=save(OUT/"source-after.json",source_snapshot(final_sources))
+  need(fixed(compiler_ref)==read(COMPILER)[0],"compiler changed during validation")
++ need(len(commands)==87 and commands[:42]==retained["commands"][:42] and len(commands[42:])==45,"Complete 42 plus 45 original success obligations differ")
++ report["resumed_commands"]=[row["record"] for row in commands[42:]]
++ report["command_execution_origins"]={row["name"]:{"execution_role":"retained_failed_component" if i<42 else "component","record":row["record"]} for i,row in enumerate(commands)}
++ report["all_four_profiles_completed_across_exact_original_and_continuation"]=True
+  report.update(status="PASS_ACTUAL_FOUR_NODE_TCP_PROFILES",source_interval_unchanged=True,initial_source_count=len(initial),final_source_count=len(final_sources),local_step_abi_unchanged=True,canonical_step_abi_unchanged=True,original_hia_decision_source_unchanged=True,source_identity_and_call_targets_verified=True,whole_node_qualified=False,actual_ready_created=False,actual_push_performed=False)
+ except BaseException as exc:report["error"]={"type":type(exc).__name__,"message":str(exc),"traceback":traceback.format_exc()}
+ finally:

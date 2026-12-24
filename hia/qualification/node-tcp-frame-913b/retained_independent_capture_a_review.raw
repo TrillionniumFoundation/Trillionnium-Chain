@@ -1,0 +1,247 @@
+{
+  "active_execution_roots_accessed": false,
+  "capture_executed": false,
+  "command_replay_does_not_launch_products": true,
+  "complete_inverse": {
+    "identity": {
+      "bytes": 250076,
+      "sha256": "0ad65dcaf96e168086cb9f3ea606060b0971432ee6d07b7726156825033c2229"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/definition-r1/source-inverse.json",
+    "physical_mode": 384
+  },
+  "controller": {
+    "identity": {
+      "bytes": 65891,
+      "sha256": "34dc1d1fdf8f68a174b892a7e72f21b812d3ac45665ca3d5aa7563a7d09e8896"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/capture-node-tcp-frame.py",
+    "physical_mode": 420
+  },
+  "current_component_result_used": false,
+  "generic_functions_byte_exact": [
+    "require",
+    "identity",
+    "strict_json",
+    "relative",
+    "pin",
+    "reference",
+    "read",
+    "fixed",
+    "document",
+    "recheck",
+    "git_blob",
+    "source_row",
+    "add_report",
+    "namespace",
+    "snapshot",
+    "report_json",
+    "command_rows",
+    "ar_members",
+    "api_documents",
+    "has_reference",
+    "administrative_state",
+    "write_new"
+  ],
+  "interface": {
+    "identity": {
+      "bytes": 3003,
+      "sha256": "944a090bb9aea154e89202354721644e0f0d3879212b435ff19813f7a41c7dbf"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/interface-r1.json"
+  },
+  "limits": [
+    "No current component capture was run; the new four-profile batch remains independently responsible for its original runtime, commands, exact generated objects and source interval.",
+    "Retained native receipts were read only to check the real producer field representation, never substituted for new producer results."
+  ],
+  "native_producer_representation_check": {
+    "canonical": {
+      "compiler_receipt_field": "build_receipt",
+      "original_field_spelling": "source_identites",
+      "output_scope": "retained representation only, not current product evidence",
+      "reference": {
+        "identity": {
+          "bytes": 120502,
+          "sha256": "50bf252d6c2774350d432fc285ca3208dfb1ae43fcad16b216e267ed0a019eae"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/canonical-native-r4/receipt.json",
+        "physical_mode": 420
+      },
+      "source_count": 25,
+      "status": "INSTALLED_NOT_EXECUTED"
+    },
+    "local": {
+      "compiler_receipt_field": "emission",
+      "nested_original_command_count": 9,
+      "output_scope": "retained representation only, not current product evidence",
+      "reference": {
+        "identity": {
+          "bytes": 18343,
+          "sha256": "ebf2f92b8dfa5b783ae914e2bba276d281cd6f49ec1997aa933d6917cef40266"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/local-native-r4/result.json",
+        "physical_mode": 420
+      },
+      "source_count": 18,
+      "status": "PASS"
+    }
+  },
+  "native_rx_and_route_functions_byte_exact": [
+    "elf",
+    "virtual",
+    "native_text",
+    "rust_symbols",
+    "call_edges",
+    "actual_route_proof"
+  ],
+  "observed_originals": [
+    {
+      "physical_mode": 420,
+      "reference": {
+        "identity": {
+          "bytes": 120502,
+          "sha256": "50bf252d6c2774350d432fc285ca3208dfb1ae43fcad16b216e267ed0a019eae"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/canonical-native-r4/receipt.json"
+      }
+    },
+    {
+      "physical_mode": 384,
+      "reference": {
+        "identity": {
+          "bytes": 344490,
+          "sha256": "0dbcc13c8db72ffb3cd5a45a9cedc808d2241eb082d3d4c62267993f668aba07"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r4/result.json"
+      }
+    },
+    {
+      "physical_mode": 420,
+      "reference": {
+        "identity": {
+          "bytes": 18343,
+          "sha256": "ebf2f92b8dfa5b783ae914e2bba276d281cd6f49ec1997aa933d6917cef40266"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/local-native-r4/result.json"
+      }
+    },
+    {
+      "physical_mode": 420,
+      "reference": {
+        "identity": {
+          "bytes": 65891,
+          "sha256": "34dc1d1fdf8f68a174b892a7e72f21b812d3ac45665ca3d5aa7563a7d09e8896"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/capture-node-tcp-frame.py"
+      }
+    },
+    {
+      "physical_mode": 384,
+      "reference": {
+        "identity": {
+          "bytes": 250076,
+          "sha256": "0ad65dcaf96e168086cb9f3ea606060b0971432ee6d07b7726156825033c2229"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/definition-r1/source-inverse.json"
+      }
+    },
+    {
+      "physical_mode": 384,
+      "reference": {
+        "identity": {
+          "bytes": 3003,
+          "sha256": "944a090bb9aea154e89202354721644e0f0d3879212b435ff19813f7a41c7dbf"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/interface-r1.json"
+      }
+    },
+    {
+      "physical_mode": 420,
+      "reference": {
+        "identity": {
+          "bytes": 58045,
+          "sha256": "8d613a5438cb1708085fd1e2d88aa40764741db6a5781199d9cd7adae280d5a9"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/originals/capture-worker-process-io.py"
+      }
+    },
+    {
+      "physical_mode": 420,
+      "reference": {
+        "identity": {
+          "bytes": 27386,
+          "sha256": "45c931fff817731d5bcf94c6f5b913ed8bfcae8f3481301c9eda01702532fc95"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/originals/validate-four-node-tcp-profiles.py"
+      }
+    },
+    {
+      "physical_mode": 420,
+      "reference": {
+        "identity": {
+          "bytes": 27386,
+          "sha256": "45c931fff817731d5bcf94c6f5b913ed8bfcae8f3481301c9eda01702532fc95"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-controls-r1/validate-four-node-tcp-profiles.py"
+      }
+    },
+    {
+      "physical_mode": 432,
+      "reference": {
+        "identity": {
+          "bytes": 58045,
+          "sha256": "8d613a5438cb1708085fd1e2d88aa40764741db6a5781199d9cd7adae280d5a9"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-b4d-capture-controls-r1/candidate-r4/capture-worker-process-io.py"
+      }
+    }
+  ],
+  "only_publication_api_subprocesses": "two read-only fixed-parent git cat-file/ls-tree calls",
+  "products_executed": false,
+  "research_targets": [],
+  "retained_source_count_kept_separate": 6625,
+  "runtime_original_gate_body_preserved_except_exact_schema_and_dispatch_environment": true,
+  "schema": "trnm.node-tcp-frame.capture-a-source-peer.v1",
+  "scope": {
+    "actual_cargo_graphs": 4,
+    "actual_tcp_tests": 40,
+    "full_node44": false,
+    "full_node52": false,
+    "full_worker9_27_36": false,
+    "generated_metadata_files": 5,
+    "native_object_groups": {
+      "canonical": 2,
+      "local": 2
+    },
+    "native_producer_executions": 2,
+    "open_global_gates": 9,
+    "ordinary_node_binary_builds": 4,
+    "profiles": [
+      "neither",
+      "local",
+      "canonical",
+      "both"
+    ],
+    "retired_packages": 0,
+    "strict_clippy_configurations": 4,
+    "whole_chain_native": false,
+    "whole_node_crate_test_builds": 4
+  },
+  "status": "READ_ONLY_SOURCE_INTERFACE_REVIEW_PASS",
+  "whole_before_after_bytes_and_original_copies_equal": true,
+  "original_executable_review": {
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-capture-peer-a-r1/actual-review-r1/review.json",
+    "identity": {
+      "bytes": 7922,
+      "sha256": "04a453b1fd78fba1a2e6c7abb3abdcf2d9ef30af1d1412c8b187f1220e94c8ab"
+    }
+  },
+  "source_requires_all_87_original_commands_replayed_in_order": true,
+  "source_requires_current_source_whole_inverse_verified_by_actual_capture": true,
+  "required_parent_tree_count": 55482,
+  "required_parent_source_count": 6608,
+  "required_initial_source_count": 6623,
+  "required_current_source_count": 6628,
+  "required_current_changed_source_count": 31,
+  "label_clarification": "The required counts and replay conditions are verified properties of the source code. This peer did not execute capture or replay the current 87-command result. The original executable peer report is retained unchanged."
+}

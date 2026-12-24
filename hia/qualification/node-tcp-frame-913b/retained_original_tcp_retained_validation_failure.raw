@@ -1,0 +1,2463 @@
+{
+  "actual_parent": null,
+  "artifacts": {
+    "local": {
+      "cargo_graph": {
+        "identity": {
+          "bytes": 2381,
+          "sha256": "b1b35d3273278a67314e830853fea5995602229b4cfad6a3216378657576c57c"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-002.json",
+        "physical_mode": 384
+      },
+      "features": [
+        "hia-tcp-frame-io-native"
+      ],
+      "products": {
+        "ordinary": {
+          "binary": {
+            "identity": {
+              "bytes": 224007224,
+              "sha256": "624ba462a10bc342bea5847f9fe6955a491dc5550f3a8e492591bfa6efa9ae96"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/local-ordinary-node.elf",
+            "physical_mode": 448
+          },
+          "build": {
+            "identity": {
+              "bytes": 2443,
+              "sha256": "66ccc168089a53010d9015bf17670b0fad8a8a5f58b84b1664d93c72adb86ea5"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-008.json",
+            "physical_mode": 384
+          },
+          "node_service_launched": false,
+          "original_cargo_artifact": {
+            "identity": {
+              "bytes": 224007224,
+              "sha256": "624ba462a10bc342bea5847f9fe6955a491dc5550f3a8e492591bfa6efa9ae96"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target/debug/trnm-pon-node",
+            "physical_mode": 448
+          }
+        },
+        "unit": {
+          "binary": {
+            "identity": {
+              "bytes": 660189488,
+              "sha256": "b65deac585e1e4e60b27e60061caeb615c0511b0c38dbeb1df618d732bf69ccd"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/local-node-tests.elf",
+            "physical_mode": 448
+          },
+          "build": {
+            "identity": {
+              "bytes": 2432,
+              "sha256": "ae4333de88c2abad820cf846c6537174e1bbb494c601cd3c5169c413d0d513f1"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-003.json",
+            "physical_mode": 384
+          },
+          "original_cargo_artifact": {
+            "identity": {
+              "bytes": 660189488,
+              "sha256": "b65deac585e1e4e60b27e60061caeb615c0511b0c38dbeb1df618d732bf69ccd"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target/debug/deps/trnm_pon_node-90a5d5f6f50d5298",
+            "physical_mode": 448
+          }
+        }
+      },
+      "selectors": {
+        "TRNM_TCP_FRAME_IO_PROFILE": "selfhost"
+      },
+      "test_roster": {
+        "actual_tests": 10,
+        "commands": [
+          {
+            "identity": {
+              "bytes": 2205,
+              "sha256": "b7d764979bb17e45a1358e9aca37ed3a32247567d4bfc5bd67ca35b529331b1d"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-005.json",
+            "physical_mode": 384
+          },
+          {
+            "identity": {
+              "bytes": 2263,
+              "sha256": "1e37a5d6ad888cbc499d723b21499d444b4682ec9d27e543a96acb41eda77a6d"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-006.json",
+            "physical_mode": 384
+          },
+          {
+            "identity": {
+              "bytes": 2206,
+              "sha256": "81cf6da7fd85d3026a2c82aa1fc9defed6f57c3be1f4dacd0e5b5421c5d7421d"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-007.json",
+            "physical_mode": 384
+          }
+        ],
+        "composition": [
+          "ingress::tcp_frame_composition_tests::eof_and_frame_limits_keep_real_error_identity",
+          "ingress::tcp_frame_composition_tests::exact_read_preserves_partial_buffer_and_final_empty_check",
+          "ingress::tcp_frame_composition_tests::expired_deadline_and_invalid_write_keep_first_error_and_no_bytes",
+          "ingress::tcp_frame_composition_tests::maximum_frame_roundtrip_preserves_allocation_and_payload",
+          "ingress::tcp_frame_composition_tests::os_errors_remain_boxed_io_errors_and_do_not_become_deadline_codes",
+          "ingress::tcp_frame_composition_tests::prefix_body_progress_and_socket_borrow_are_preserved",
+          "ingress::tcp_frame_composition_tests::reference::original_wrappers_preserve_five_second_budget"
+        ],
+        "full_unrelated_roster_executed": false,
+        "listing": {
+          "identity": {
+            "bytes": 2139,
+            "sha256": "12987ea31c405f3115b0adac6900bdc6d5c89d7fb3dfa2c8e70e31bf51ee0609"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-004.json",
+          "physical_mode": 384
+        },
+        "original_slow_deadline": [
+          "ingress::tests::test_slow_partial_frame_cannot_extend_the_absolute_deadline"
+        ],
+        "public_client": [
+          "ingress::public_v2::client_write_route_tests::actual_public_client_write_preserves_uncapped_raw_wire_and_deadline",
+          "ingress::public_v3::client_write_route_tests::actual_public_client_write_preserves_uncapped_raw_wire_and_deadline"
+        ]
+      }
+    },
+    "neither": {
+      "behavior_and_builds_retained_from_original_actual_commands": true,
+      "cargo_graph": {
+        "identity": {
+          "bytes": 2275,
+          "sha256": "74c880119c8910428e88a8883a9cfa6adeaec8180c751cec13767bbff71f5a33"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-008.json",
+        "physical_mode": 384
+      },
+      "features": [],
+      "products": {
+        "ordinary": {
+          "binary": {
+            "identity": {
+              "bytes": 223923488,
+              "sha256": "8774f86ea645290786dcb418c9eb8df37776c5544dc02d1ddcc6e2483c7cb5d3"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/neither-ordinary-node.elf",
+            "physical_mode": 448
+          },
+          "build": {
+            "identity": {
+              "bytes": 2352,
+              "sha256": "c0c891f4df3b2436d6ea2e797d692607e8dc6577cd48442ae69437deabc763e0"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-014.json",
+            "physical_mode": 384
+          },
+          "default_has_no_native_imports_or_exports": true,
+          "native_objects_complete_rx": [],
+          "native_symbols": {},
+          "node_service_launched": false,
+          "original_cargo_artifact": {
+            "identity": {
+              "bytes": 223923488,
+              "sha256": "8774f86ea645290786dcb418c9eb8df37776c5544dc02d1ddcc6e2483c7cb5d3"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target/debug/trnm-pon-node",
+            "physical_mode": 448
+          },
+          "provider_route_proof": {
+            "calls": [],
+            "demangle_record": {
+              "identity": {
+                "bytes": 2315,
+                "sha256": "60d4cdfe7fbb06ee6d89c31d848720b51d99af374ee972210fd0d7de99ba2610"
+              },
+              "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-000.json",
+              "physical_mode": 384
+            },
+            "framed_owner": "original-rust",
+            "public_client_owner": "original-rust"
+          }
+        },
+        "unit": {
+          "binary": {
+            "identity": {
+              "bytes": 657102104,
+              "sha256": "ab00d31737a63cc7784b6fb888df64d27ac4de8a25c33008df4e19292e4c6b6b"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/neither-node-tests.elf",
+            "physical_mode": 448
+          },
+          "build": {
+            "identity": {
+              "bytes": 2341,
+              "sha256": "a615722f15ce01ae3b144eb2f2b021e5229981f9d194a67ede0aa3d25ee5425c"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-009.json",
+            "physical_mode": 384
+          },
+          "default_has_no_native_imports_or_exports": true,
+          "native_objects_complete_rx": [],
+          "native_symbols": {},
+          "original_cargo_artifact": {
+            "identity": {
+              "bytes": 657102104,
+              "sha256": "ab00d31737a63cc7784b6fb888df64d27ac4de8a25c33008df4e19292e4c6b6b"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target/debug/deps/trnm_pon_node-6d0a8798c52dae74",
+            "physical_mode": 448
+          },
+          "provider_route_proof": {
+            "calls": [],
+            "demangle_record": {
+              "identity": {
+                "bytes": 2313,
+                "sha256": "cc8d531fa837514f11ff072e75ddfa4b0693cb8d7704856e610b3ae857ed1489"
+              },
+              "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-001.json",
+              "physical_mode": 384
+            },
+            "framed_owner": "original-rust",
+            "public_client_owner": "original-rust"
+          }
+        }
+      },
+      "profile_receipt": {
+        "identity": {
+          "bytes": 7558,
+          "sha256": "163b09be2f93481287b4bd16ac7d650633c4f7fa5ea332248477d8d422dea189"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/neither-profile-result.json",
+        "physical_mode": 384
+      },
+      "retained_profile_receipt": {
+        "identity": {
+          "bytes": 7146,
+          "sha256": "0b98ccf4efe0ffaca30aafef5a9e73611f725fc962cc5e156b512b1503d344fa"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/neither-profile-result.json",
+        "physical_mode": 384
+      },
+      "selectors": {},
+      "strict_clippy": {
+        "identity": {
+          "bytes": 2360,
+          "sha256": "7161a45db0f84a172a0c677484c4a9139d3763f0582e10c8fabe68db3ec9d295"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-015.json",
+        "physical_mode": 384
+      },
+      "test_roster": {
+        "actual_tests": 10,
+        "commands": [
+          {
+            "identity": {
+              "bytes": 2164,
+              "sha256": "3b5d71c72c661798bdb6d2c356741bdbfe82b3a9880149803b63cdb8c98a9f12"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-011.json",
+            "physical_mode": 384
+          },
+          {
+            "identity": {
+              "bytes": 2222,
+              "sha256": "c507265fafd2bb5dcbd3ebe781d6e8e823ba5293c0ac07980d93de01943111c1"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-012.json",
+            "physical_mode": 384
+          },
+          {
+            "identity": {
+              "bytes": 2165,
+              "sha256": "50cd14f070d3bffa7bab7c679f93a50f022bbf87ecc6bb06109afacf2742d87e"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-013.json",
+            "physical_mode": 384
+          }
+        ],
+        "composition": [
+          "ingress::tcp_frame_composition_tests::eof_and_frame_limits_keep_real_error_identity",
+          "ingress::tcp_frame_composition_tests::exact_read_preserves_partial_buffer_and_final_empty_check",
+          "ingress::tcp_frame_composition_tests::expired_deadline_and_invalid_write_keep_first_error_and_no_bytes",
+          "ingress::tcp_frame_composition_tests::maximum_frame_roundtrip_preserves_allocation_and_payload",
+          "ingress::tcp_frame_composition_tests::os_errors_remain_boxed_io_errors_and_do_not_become_deadline_codes",
+          "ingress::tcp_frame_composition_tests::prefix_body_progress_and_socket_borrow_are_preserved",
+          "ingress::tcp_frame_composition_tests::reference::original_wrappers_preserve_five_second_budget"
+        ],
+        "full_unrelated_roster_executed": false,
+        "listing": {
+          "identity": {
+            "bytes": 2098,
+            "sha256": "9061d20e7e854fe0e81879061349de66348812150535f503adcbbd3d57401df7"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-010.json",
+          "physical_mode": 384
+        },
+        "original_slow_deadline": [
+          "ingress::tests::test_slow_partial_frame_cannot_extend_the_absolute_deadline"
+        ],
+        "public_client": [
+          "ingress::public_v2::client_write_route_tests::actual_public_client_write_preserves_uncapped_raw_wire_and_deadline",
+          "ingress::public_v3::client_write_route_tests::actual_public_client_write_preserves_uncapped_raw_wire_and_deadline"
+        ]
+      }
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/c++filt",
+        "--format=rust"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/tmp"
+      },
+      "finished_monotonic_ns": 3477517060386142,
+      "launch_error": null,
+      "name": "neither-ordinary-demangle-provider-symbols",
+      "record": {
+        "identity": {
+          "bytes": 2315,
+          "sha256": "60d4cdfe7fbb06ee6d89c31d848720b51d99af374ee972210fd0d7de99ba2610"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-000.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3477517040665732,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-000.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 746,
+          "sha256": "0a52c3f09545eb05e3b961162645622fedbdce754785ee4efe1a3ad39413c776"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-000.stdin.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 637,
+          "sha256": "3e9061d78c3af29281ff9acb618d0f0611af20b49a9399e8629e94c6111ad2c5"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-000.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 60,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/usr/bin/c++filt",
+        "--format=rust"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/tmp"
+      },
+      "finished_monotonic_ns": 3477525284545096,
+      "launch_error": null,
+      "name": "neither-unit-demangle-provider-symbols",
+      "record": {
+        "identity": {
+          "bytes": 2313,
+          "sha256": "cc8d531fa837514f11ff072e75ddfa4b0693cb8d7704856e610b3ae857ed1489"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-001.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3477525277686956,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-001.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 3001,
+          "sha256": "4bd11e458df8e1912a1c9ef9c8ad68d6272d68395c06c216cae584d9840e9a37"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-001.stdin.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 2667,
+          "sha256": "700351f19d2c1884f8546466140c854d230cc9caf31506ebbb42ef5e26dc831a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-001.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 60,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/Cargo.toml",
+        "--format-version=1",
+        "--no-default-features",
+        "--features",
+        "trnm-pon-node/hia-tcp-frame-io-native"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/tmp",
+        "TRNM_TCP_FRAME_IO_PROFILE": "selfhost"
+      },
+      "finished_monotonic_ns": 3477526587759545,
+      "launch_error": null,
+      "name": "local-actual-cargo-graph",
+      "record": {
+        "identity": {
+          "bytes": 2381,
+          "sha256": "b1b35d3273278a67314e830853fea5995602229b4cfad6a3216378657576c57c"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-002.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3477525798697218,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-002.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 893996,
+          "sha256": "5ee1e463dd00fc46cba6e468d154cd3caf9234bd9c9937c61b172f2f6684b7f6"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-002.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 120,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--no-default-features",
+        "--features",
+        "hia-tcp-frame-io-native",
+        "--lib",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/tmp",
+        "TRNM_TCP_FRAME_IO_PROFILE": "selfhost"
+      },
+      "finished_monotonic_ns": 3478922593112298,
+      "launch_error": null,
+      "name": "local-whole-node-unit-build",
+      "record": {
+        "identity": {
+          "bytes": 2432,
+          "sha256": "ae4333de88c2abad820cf846c6537174e1bbb494c601cd3c5169c413d0d513f1"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-003.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3477526721994648,
+      "stderr": {
+        "identity": {
+          "bytes": 220,
+          "sha256": "180c4f57177035b9564fb5cb5c56c1e7708d6e7f977e43209ba8b249a63db507"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-003.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 123983,
+          "sha256": "01a2ea3b9a6a6ec076bea830fd148220d6b92082b6622000583085460af3b142"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-003.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 7200,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/local-node-tests.elf",
+        "--list"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/tmp",
+        "TRNM_TCP_FRAME_IO_PROFILE": "selfhost"
+      },
+      "finished_monotonic_ns": 3478951166797802,
+      "launch_error": null,
+      "name": "local-whole-node-unit-roster",
+      "record": {
+        "identity": {
+          "bytes": 2139,
+          "sha256": "12987ea31c405f3115b0adac6900bdc6d5c89d7fb3dfa2c8e70e31bf51ee0609"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-004.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3478951136931870,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-004.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 180698,
+          "sha256": "b511861b4158be811a4ec5b1d115fccf8e71f242ec803a1434da93034c079dc0"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-004.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 120,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/local-node-tests.elf",
+        "ingress::tcp_frame_composition_tests::",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/tmp",
+        "TRNM_TCP_FRAME_IO_PROFILE": "selfhost"
+      },
+      "finished_monotonic_ns": 3478951518102066,
+      "launch_error": null,
+      "name": "local-ordinary-framing",
+      "record": {
+        "identity": {
+          "bytes": 2205,
+          "sha256": "b7d764979bb17e45a1358e9aca37ed3a32247567d4bfc5bd67ca35b529331b1d"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-005.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3478951259900661,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-005.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 868,
+          "sha256": "e58ef3c67f4a793a73ce5638502679a06918fbd52d6dcab53c368a5560aef2a6"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-005.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 180,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/local-node-tests.elf",
+        "ingress::tests::test_slow_partial_frame_cannot_extend_the_absolute_deadline",
+        "--exact",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/tmp",
+        "TRNM_TCP_FRAME_IO_PROFILE": "selfhost"
+      },
+      "finished_monotonic_ns": 3478951705053513,
+      "launch_error": null,
+      "name": "local-original-slow-deadline",
+      "record": {
+        "identity": {
+          "bytes": 2263,
+          "sha256": "1e37a5d6ad888cbc499d723b21499d444b4682ec9d27e543a96acb41eda77a6d"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-006.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3478951571292652,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-006.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 203,
+          "sha256": "536a34a20f60207b001eeb0a7b5d66fd3d92f6fc1267bbc526eee11447e84d0f"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-006.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 180,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/local-node-tests.elf",
+        "client_write_route_tests::",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/tmp",
+        "TRNM_TCP_FRAME_IO_PROFILE": "selfhost"
+      },
+      "finished_monotonic_ns": 3478951828840495,
+      "launch_error": null,
+      "name": "local-public-client-original-routes",
+      "record": {
+        "identity": {
+          "bytes": 2206,
+          "sha256": "81cf6da7fd85d3026a2c82aa1fc9defed6f57c3be1f4dacd0e5b5421c5d7421d"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-007.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3478951757887838,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-007.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 368,
+          "sha256": "c53f1002bd5f157331dbc793499695c72f2fef42f2aaf6dae2edc2e1d7630971"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-007.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 180,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--no-default-features",
+        "--features",
+        "hia-tcp-frame-io-native",
+        "--bin",
+        "trnm-pon-node",
+        "--message-format=json"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/tmp",
+        "TRNM_TCP_FRAME_IO_PROFILE": "selfhost"
+      },
+      "finished_monotonic_ns": 3479105848367872,
+      "launch_error": null,
+      "name": "local-ordinary-node-binary-build",
+      "record": {
+        "identity": {
+          "bytes": 2443,
+          "sha256": "66ccc168089a53010d9015bf17670b0fad8a8a5f58b84b1664d93c72adb86ea5"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-008.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3478952071211512,
+      "stderr": {
+        "identity": {
+          "bytes": 383,
+          "sha256": "25a0ae985cfbedf08427500b1f57d9e1f7181f3027335be078055233ed992da0"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-008.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 127110,
+          "sha256": "8499cc569ec9b9374fbc81879ae2d18998b1914e77293a4ca4b4a823fbc2c840"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-008.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 7200,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--no-default-features",
+        "--features",
+        "hia-tcp-frame-io-native",
+        "--lib",
+        "--bin",
+        "trnm-pon-node",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/tmp",
+        "TRNM_TCP_FRAME_IO_PROFILE": "selfhost"
+      },
+      "finished_monotonic_ns": 3479167011560196,
+      "launch_error": null,
+      "name": "local-strict-node-clippy",
+      "record": {
+        "identity": {
+          "bytes": 2453,
+          "sha256": "8f4538a059f529179350dc7f9889e9d7cf10b130a2e3689e0143909411a21666"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-009.json",
+        "physical_mode": 384
+      },
+      "returncode": 101,
+      "started_monotonic_ns": 3479113476089936,
+      "stderr": {
+        "identity": {
+          "bytes": 651,
+          "sha256": "a0b116d25763b5523a3cf719e39069817dec2af47b3aae0e68a576bcd423c8a9"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-009.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-completion-r3/command-009.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 7200,
+      "umask": 63
+    }
+  ],
+  "compiler": {
+    "identity": {
+      "bytes": 673903,
+      "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "physical_mode": 320
+  },
+  "completion_reason": "Continue after the exact original local Cargo compile timeout. Only compile command budgets increase from 2400 to 7200 seconds; source, ABI, compiler parallelism, product test budgets and acceptance gates are unchanged. The separately retained source-only observer correction includes the three exact Node deadline function names.",
+  "controller": {
+    "identity": {
+      "bytes": 27870,
+      "sha256": "f2b8f40e5412a9f216fc8037bd61878e527c7ae209bc542d3d6603a55179f2bc"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-controls-r1/validation-completion-r3-r2/complete-four-node-tcp-profiles.py",
+    "physical_mode": 384
+  },
+  "error": {
+    "message": "actual command failed: local-strict-node-clippy (exit 101)",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-controls-r1/validation-completion-r3-r2/complete-four-node-tcp-profiles.py\", line 249, in <module>\n    _,clippy=run(profile+\"-strict-node-clippy\",[RUST/\"cargo\",\"clippy\",*flags,\"--lib\",\"--bin\",\"trnm-pon-node\",\"--\",\"-D\",\"warnings\"],extra=extra,timeout=7200)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-controls-r1/validation-completion-r3-r2/complete-four-node-tcp-profiles.py\", line 46, in run\n    need(p.returncode==0,\"actual command failed: \"+name+\" (exit \"+str(p.returncode)+\")\")\n  File \"/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-controls-r1/validation-completion-r3-r2/complete-four-node-tcp-profiles.py\", line 13, in need\n    if not ok:raise ValueError(message)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: actual command failed: local-strict-node-clippy (exit 101)\n",
+    "type": "ValueError"
+  },
+  "execution_git_index_created": false,
+  "generated_metadata": {
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_archive.hex": {
+      "identity": {
+        "bytes": 34377,
+        "sha256": "7212f3369a7f66bc3755d977ca775cc1227d16808debcb82ba60eba8c641a319"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_archive.hex",
+      "physical_mode": 420
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_binding.rs": {
+      "identity": {
+        "bytes": 3694,
+        "sha256": "ca0e294ca6c56c9ddd4559d397a8366a22e2eddaeacc42d310e08ea6767ea479"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_binding.rs",
+      "physical_mode": 420
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json": {
+      "identity": {
+        "bytes": 17215,
+        "sha256": "d1b612b10beb991e917cbe59bb00975003114078fadfa1355fa197e280397c6b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json",
+      "physical_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.hex": {
+      "identity": {
+        "bytes": 34364,
+        "sha256": "94e6bf01c8ae2cbfad86d258ee4d5e50003406564e0b7321dfd7af34852d1d47"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.hex",
+      "physical_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.manifest": {
+      "identity": {
+        "bytes": 3271,
+        "sha256": "3ce6b70df95db804f569145bed2ff9fb976835be4443c5b06e685e8e4f38eb3c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.manifest",
+      "physical_mode": 420
+    }
+  },
+  "native_builds": {
+    "canonical": {
+      "command": {
+        "identity": {
+          "bytes": 2324,
+          "sha256": "67e30d960cf7b7e3afc52af0da6123e530f6f6c334154736a0be4747ffb640db"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-002.json",
+        "physical_mode": 384
+      },
+      "result": {
+        "identity": {
+          "bytes": 120502,
+          "sha256": "5b9d40e9624381d8dfcc5d7a24deab932072afb772205ed050006eae85dffc1a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/canonical-native-r1/receipt.json",
+        "physical_mode": 420
+      }
+    },
+    "local": {
+      "command": {
+        "identity": {
+          "bytes": 2429,
+          "sha256": "6a361b1eaf44fb29803fa2439b46bbdba744848c220616749d389341b290bb15"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-001.json",
+        "physical_mode": 384
+      },
+      "result": {
+        "identity": {
+          "bytes": 18343,
+          "sha256": "e391efa6f3dd101ac3d7d4796dad7afc7dda787ad1e0e3b697e711dbde9ed081"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/local-native-r1/result.json",
+        "physical_mode": 420
+      }
+    }
+  },
+  "original_validation_runtime": {
+    "identity": {
+      "bytes": 14578,
+      "sha256": "20d9be138ad1b2536619abd01bd6b0b5d6c135e624f2b687d665078e3f1dd593"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-controls-r1/validation-completion-r3-r2/original-validation-runtime.json",
+    "physical_mode": 384
+  },
+  "research_targets": [],
+  "retained_actual_commands": [
+    {
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3473062673300731,
+      "launch_error": null,
+      "name": "original-development-preflight",
+      "record": {
+        "identity": {
+          "bytes": 2018,
+          "sha256": "f18757e12c747aec876fc8ea42193f8ce190cf6b52fd9986243059adcfc25e6d"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-000.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3473062571709882,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-000.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 163,
+          "sha256": "5fac4c6c1b7874317fd0affacd232e157a3218c98263946186e47e437d348986"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-000.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 120,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/hia/platform/tcp_frame_composition_v1/static_build.py",
+        "--source-root",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1",
+        "--output",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/local-native-r1",
+        "--compiler",
+        "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3473063133214866,
+      "launch_error": null,
+      "name": "fresh-local-native-source-build",
+      "record": {
+        "identity": {
+          "bytes": 2429,
+          "sha256": "6a361b1eaf44fb29803fa2439b46bbdba744848c220616749d389341b290bb15"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-001.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3473062732239183,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-001.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 1528,
+          "sha256": "0aa79b06a21ba8cc4abaa5ec5195a6c597b6b05ab403d64e22cd74b4a41081d8"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-001.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 900,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/hia/platform/tcp_frame_io_v1/consumer_publish.py",
+        "--compiler",
+        "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+        "--out",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/canonical-native-r1"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3473063698091964,
+      "launch_error": null,
+      "name": "fresh-canonical-native-source-build",
+      "record": {
+        "identity": {
+          "bytes": 2324,
+          "sha256": "67e30d960cf7b7e3afc52af0da6123e530f6f6c334154736a0be4747ffb640db"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-002.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3473063170482073,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-002.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 88,
+          "sha256": "24ef0c2f01d3403714f3b4741dead595366519d9f4fcaa1ca0539f07d1584401"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-002.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 900,
+      "umask": 18
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-readelf",
+        "-rW",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/local-native-r1/tcp-frame-step.o"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3473063721822170,
+      "launch_error": null,
+      "name": "inspect-local-trnm_tcp_frame_io_step_hia_v1-relocations",
+      "record": {
+        "identity": {
+          "bytes": 2139,
+          "sha256": "cbbd489df3fa587eebfdb00efe0c5a999be9c546b306ee32c8cd88fe96e0f219"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-003.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3473063719368454,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-003.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 40,
+          "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-003.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 60,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-readelf",
+        "-rW",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/local-native-r1/tcp-frame-transport.o"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3473063773892886,
+      "launch_error": null,
+      "name": "inspect-local-trnm_tcp_frame_timeout_once_v1-relocations",
+      "record": {
+        "identity": {
+          "bytes": 2145,
+          "sha256": "4fbf3f478a45d0c31d117695db51c99406d7ac30651eb08fadde2cf1b1fcbd92"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-004.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3473063770354676,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-004.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 40,
+          "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-004.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 60,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-readelf",
+        "-rW",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/canonical-native-r1/tcp_frame_step.o"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3473063798708708,
+      "launch_error": null,
+      "name": "inspect-canonical-trnm_tcp_frame_step_hia_v1-relocations",
+      "record": {
+        "identity": {
+          "bytes": 2144,
+          "sha256": "a6882ecc990086675984f3b58afd2ecdcea0bcd52afdc439b21ba5c90fa66c74"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-005.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3473063796048388,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-005.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 40,
+          "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-005.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 60,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-readelf",
+        "-rW",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/canonical-native-r1/tcp_frame_transport.o"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3473063852839184,
+      "launch_error": null,
+      "name": "inspect-canonical-trnm_tcp_frame_timeout_raw_v1-relocations",
+      "record": {
+        "identity": {
+          "bytes": 2152,
+          "sha256": "9313718a108fa718d52fd906ba4cb4091f8cec852f1998488939d3fe7eaf5dde"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-006.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3473063850389193,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-006.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 40,
+          "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-006.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 60,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+        "--edition",
+        "2021",
+        "--config",
+        "skip_children=true",
+        "--check",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_binding.rs"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3473074510580538,
+      "launch_error": null,
+      "name": "check-fresh-generated-binding-format",
+      "record": {
+        "identity": {
+          "bytes": 2279,
+          "sha256": "5acdf5362330a76856e6213a9c4e8834f2662b80c07811d19008a1e5c50b35c7"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-007.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3473074418690687,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-007.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-007.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 120,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/Cargo.toml",
+        "--format-version=1",
+        "--no-default-features"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3473075030959642,
+      "launch_error": null,
+      "name": "neither-actual-cargo-graph",
+      "record": {
+        "identity": {
+          "bytes": 2275,
+          "sha256": "74c880119c8910428e88a8883a9cfa6adeaec8180c751cec13767bbff71f5a33"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-008.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3473074532044531,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-008.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 893945,
+          "sha256": "e6e5e23f5ac8670cb5372586503fc6641896d2ee276634a5acef645d6158558f"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-008.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 120,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--no-default-features",
+        "--lib",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3473936986777160,
+      "launch_error": null,
+      "name": "neither-whole-node-unit-build",
+      "record": {
+        "identity": {
+          "bytes": 2341,
+          "sha256": "a615722f15ce01ae3b144eb2f2b021e5229981f9d194a67ede0aa3d25ee5425c"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-009.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3473075104993669,
+      "stderr": {
+        "identity": {
+          "bytes": 4572,
+          "sha256": "d11b8cb6a429296991b479cd646ad76fb00dbf27eebd3c57b64bb9950a6bef23"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-009.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 123814,
+          "sha256": "db6a23071b25a9fce9dd18f6f81e640496d7e1350654241d0319149de8385def"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-009.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 2400,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/neither-node-tests.elf",
+        "--list"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3473961603031057,
+      "launch_error": null,
+      "name": "neither-whole-node-unit-roster",
+      "record": {
+        "identity": {
+          "bytes": 2098,
+          "sha256": "9061d20e7e854fe0e81879061349de66348812150535f503adcbbd3d57401df7"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-010.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3473961559413914,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-010.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 180698,
+          "sha256": "b511861b4158be811a4ec5b1d115fccf8e71f242ec803a1434da93034c079dc0"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-010.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 120,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/neither-node-tests.elf",
+        "ingress::tcp_frame_composition_tests::",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3473961845277040,
+      "launch_error": null,
+      "name": "neither-ordinary-framing",
+      "record": {
+        "identity": {
+          "bytes": 2164,
+          "sha256": "3b5d71c72c661798bdb6d2c356741bdbfe82b3a9880149803b63cdb8c98a9f12"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-011.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3473961660937032,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-011.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 868,
+          "sha256": "f2881b10a199fb41a9ab7bb3986582e6069c5445685d81a03f322a311789247f"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-011.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 180,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/neither-node-tests.elf",
+        "ingress::tests::test_slow_partial_frame_cannot_extend_the_absolute_deadline",
+        "--exact",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3473962026841453,
+      "launch_error": null,
+      "name": "neither-original-slow-deadline",
+      "record": {
+        "identity": {
+          "bytes": 2222,
+          "sha256": "c507265fafd2bb5dcbd3ebe781d6e8e823ba5293c0ac07980d93de01943111c1"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-012.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3473961895080530,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-012.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 203,
+          "sha256": "536a34a20f60207b001eeb0a7b5d66fd3d92f6fc1267bbc526eee11447e84d0f"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-012.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 180,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/neither-node-tests.elf",
+        "client_write_route_tests::",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3473962097774578,
+      "launch_error": null,
+      "name": "neither-public-client-original-routes",
+      "record": {
+        "identity": {
+          "bytes": 2165,
+          "sha256": "50cd14f070d3bffa7bab7c679f93a50f022bbf87ecc6bb06109afacf2742d87e"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-013.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3473962077840410,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-013.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 368,
+          "sha256": "e2caaa652b19f9d85ba5ea7101b38ae984c616719db7092057f6c40263517624"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-013.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 180,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--no-default-features",
+        "--bin",
+        "trnm-pon-node",
+        "--message-format=json"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3474094938468109,
+      "launch_error": null,
+      "name": "neither-ordinary-node-binary-build",
+      "record": {
+        "identity": {
+          "bytes": 2352,
+          "sha256": "c0c891f4df3b2436d6ea2e797d692607e8dc6577cd48442ae69437deabc763e0"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-014.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3473962213636652,
+      "stderr": {
+        "identity": {
+          "bytes": 1796,
+          "sha256": "f08602b1d3d891e0dfef5e4a027f87169261fcb4f5770c4dafee77cc4b24f442"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-014.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 124702,
+          "sha256": "19f7abc1cd570aae0c55d67534220716136a7b80203eaf63378ae6fad6afacd1"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-014.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 2400,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--no-default-features",
+        "--lib",
+        "--bin",
+        "trnm-pon-node",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3474260653365594,
+      "launch_error": null,
+      "name": "neither-strict-node-clippy",
+      "record": {
+        "identity": {
+          "bytes": 2360,
+          "sha256": "7161a45db0f84a172a0c677484c4a9139d3763f0582e10c8fabe68db3ec9d295"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-015.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3474114054910837,
+      "stderr": {
+        "identity": {
+          "bytes": 3688,
+          "sha256": "69b175abf886242d4b02f6628e02efb6a39e2c12d5bd2b46ec880cf76b25a178"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-015.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-015.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 2400,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/usr/bin/c++filt",
+        "--format=rust"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3474269708140648,
+      "launch_error": null,
+      "name": "neither-unit-demangle-provider-symbols",
+      "record": {
+        "identity": {
+          "bytes": 2313,
+          "sha256": "a210e203477a0b44c2c487ec4bc5686b496c8494772e8d9c485a62dc7e21bf04"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-016.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3474269386996414,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-016.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 2796,
+          "sha256": "19dbdea8a62e59d94e2280c657a91f1188fc78095bcb48a69022232b6f50d84e"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-016.stdin.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 2477,
+          "sha256": "18aa6caeb05817b42a4ded47d4c22f70365ef44ae3dc1f7867d0521c7712c4bb"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-016.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 60,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/usr/bin/c++filt",
+        "--format=rust"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp"
+      },
+      "finished_monotonic_ns": 3474275248120418,
+      "launch_error": null,
+      "name": "neither-ordinary-demangle-provider-symbols",
+      "record": {
+        "identity": {
+          "bytes": 2315,
+          "sha256": "6ca56e8e19d086dfb57cd109e1e5f78b8d7dd93ee8d58b94b0de4ac95b6a8642"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-017.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3474275241423630,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-017.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 344,
+          "sha256": "fce7b1d111e9f0347b24cc156436a9dc6d8cb2d165880f9fa4d7f974402ac7c9"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-017.stdin.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 294,
+          "sha256": "0b95c84bcf5c9956dc24f5e0baa9290de02800b76b091ada6d308abdd646bfa0"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-017.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 60,
+      "umask": 63
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/Cargo.toml",
+        "--format-version=1",
+        "--no-default-features",
+        "--features",
+        "trnm-pon-node/hia-tcp-frame-io-native"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp",
+        "TRNM_TCP_FRAME_IO_PROFILE": "selfhost"
+      },
+      "finished_monotonic_ns": 3474276989891704,
+      "launch_error": null,
+      "name": "local-actual-cargo-graph",
+      "record": {
+        "identity": {
+          "bytes": 2381,
+          "sha256": "acaf7b1d7d34af1105f1e20b4697a517af57ed083972a6057ecc8cef4b32dbca"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-018.json",
+        "physical_mode": 384
+      },
+      "returncode": 0,
+      "started_monotonic_ns": 3474275795105919,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-018.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 893996,
+          "sha256": "5ee1e463dd00fc46cba6e468d154cd3caf9234bd9c9937c61b172f2f6684b7f6"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-018.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": false,
+      "timeout": 120,
+      "umask": 63
+    }
+  ],
+  "retained_controller": {
+    "identity": {
+      "bytes": 25313,
+      "sha256": "77015100f0f69584322a4ebfb76081da2b87e081ce1ac19ef5f02243280c0231"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-controls-r1/validation-r1/validate-four-node-tcp-profiles.py",
+    "physical_mode": 384
+  },
+  "retained_failed_commands": [
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--no-default-features",
+        "--features",
+        "hia-tcp-frame-io-native",
+        "--lib",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/.cargo",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/tmp",
+        "TRNM_TCP_FRAME_IO_PROFILE": "selfhost"
+      },
+      "finished_monotonic_ns": 3476677351262518,
+      "launch_error": {
+        "message": "Command '['/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo', 'test', '--offline', '--locked', '--manifest-path', '/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1/trillionnium/Cargo.toml', '-p', 'trnm-pon-node', '--no-default-features', '--features', 'hia-tcp-frame-io-native', '--lib', '--no-run', '--message-format=json']' timed out after 2400 seconds",
+        "type": "TimeoutExpired"
+      },
+      "name": "local-whole-node-unit-build",
+      "record": {
+        "identity": {
+          "bytes": 2889,
+          "sha256": "09f06d7f42a22e78d9a1da37952b5f59e182ae6d62a875f0d9b36adabb09f8eb"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-019.json",
+        "physical_mode": 384
+      },
+      "returncode": null,
+      "started_monotonic_ns": 3474277236532445,
+      "stderr": {
+        "identity": {
+          "bytes": 310,
+          "sha256": "e9919a82fdce9c938de9c637e94af249ce50affd4d73320e2a049f7db1ac48fe"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-019.stderr.raw",
+        "physical_mode": 384
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 122897,
+          "sha256": "5a90bea7e8ce6430c7d468b017834a095047ead6a2e7ce4eb65666001c6f2397"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-019.stdout.raw",
+        "physical_mode": 384
+      },
+      "timed_out": true,
+      "timeout": 2400,
+      "umask": 63
+    }
+  ],
+  "retained_failed_result": {
+    "identity": {
+      "bytes": 75010,
+      "sha256": "cf5cd8d0b359495ce9f3bd2257e85db58b2fa3ef3dc488106acec0255f77420c"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/result.json",
+    "physical_mode": 384
+  },
+  "retained_original_failure_not_relabelled": true,
+  "retained_partial_local_profile": {
+    "cargo_graph": {
+      "identity": {
+        "bytes": 2381,
+        "sha256": "acaf7b1d7d34af1105f1e20b4697a517af57ed083972a6057ecc8cef4b32dbca"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/command-018.json",
+      "physical_mode": 384
+    },
+    "features": [
+      "hia-tcp-frame-io-native"
+    ],
+    "products": {},
+    "selectors": {
+      "TRNM_TCP_FRAME_IO_PROFILE": "selfhost"
+    },
+    "test_roster": {}
+  },
+  "schema": "trnm.node-tcp-frame-canonical-merge.actual-component-completion.v1",
+  "scope": {
+    "full_node44": false,
+    "full_node52": false,
+    "full_worker9_27_36": false,
+    "open_global_gates": 9,
+    "ordinary_node_binary_builds": 2,
+    "profiles": [
+      "neither",
+      "local",
+      "canonical",
+      "both"
+    ],
+    "retired_packages": 0,
+    "whole_chain_native": false,
+    "whole_node_crate_test_builds": 2
+  },
+  "separate_step_objects_have_identical_original_hia_text": true,
+  "source_before": {
+    "identity": {
+      "bytes": 2514237,
+      "sha256": "116b65305836a0a780d180293a87b5814cf3661fb1ff08604651ee9406eb8dc6"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/source-before.json",
+    "physical_mode": 384
+  },
+  "source_interval_guard": true,
+  "source_preparation": {
+    "identity": {
+      "bytes": 15874,
+      "sha256": "71e2c5a39267bf621964b3e52087702075b5b49a32bb093cd1625bf57c9611c0"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/preparation-r1/result.json",
+    "physical_mode": 384
+  },
+  "static_archives": {
+    "canonical": {
+      "identity": {
+        "bytes": 17182,
+        "sha256": "b16f1edf019c8d53f203ceb0ba26bc57c62a64db973241ac5fe856eed641f676"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/canonical-native-r1/libtrnm_tcp_frame_selfhost.a",
+      "physical_mode": 420
+    },
+    "local": {
+      "identity": {
+        "bytes": 17188,
+        "sha256": "c837186c297f373a59b4d52b254da3285538c6d55056b9eb69596ebe3ec5854d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/local-native-r1/libtrnm_tcp_frame_io.a",
+      "physical_mode": 384
+    }
+  },
+  "static_objects": {
+    "canonical": [
+      [
+        {
+          "identity": {
+            "bytes": 15856,
+            "sha256": "8147ffc60b5f1544fe09adcdcea5b0c6405224f9b37b5214cd2c644e2a1a2226"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/canonical-native-r1/tcp_frame_step.o",
+          "physical_mode": 420
+        },
+        "trnm_tcp_frame_step_hia_v1"
+      ],
+      [
+        {
+          "identity": {
+            "bytes": 904,
+            "sha256": "d82914bfbd11d767abb5477c9d05ce72e57a6722f5acd26df86bacb85c59bc66"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/canonical-native-r1/tcp_frame_transport.o",
+          "physical_mode": 420
+        },
+        "trnm_tcp_frame_timeout_raw_v1"
+      ]
+    ],
+    "local": [
+      [
+        {
+          "identity": {
+            "bytes": 15856,
+            "sha256": "22a1ca8f5f731868895ab780b1f4d10af93cf2344a72d29a3fa28a958d66678e"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/local-native-r1/tcp-frame-step.o",
+          "physical_mode": 384
+        },
+        "trnm_tcp_frame_io_step_hia_v1"
+      ],
+      [
+        {
+          "identity": {
+            "bytes": 904,
+            "sha256": "b1cbfeabf289b2569163801fd9878f6278b6dc7836bd57c7ae94fbfc2247109c"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/local-native-r1/tcp-frame-transport.o",
+          "physical_mode": 384
+        },
+        "trnm_tcp_frame_timeout_once_v1"
+      ]
+    ]
+  },
+  "status": "FAIL",
+  "worktree": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/worktree-r1"
+}

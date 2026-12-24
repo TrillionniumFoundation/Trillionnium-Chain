@@ -1,0 +1,63 @@
+{
+  "budgets": {
+    "compiler": 7200,
+    "products": 180
+  },
+  "complete_success_obligations": 87,
+  "control": {
+    "identity": {
+      "bytes": 31651,
+      "sha256": "851c2c5bd3ed111c66c8a1b1398d082f7c7f0d8128f3e515cdd2962ade46063d"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-validation-resume-controls-r1/resume-four-node-tcp-profiles.py"
+  },
+  "diff": {
+    "identity": {
+      "bytes": 27147,
+      "sha256": "6ab628d38a0fd26ccd1e4faa11dbcfa8ec58be90f1d3d09450b04a8bbffb4b32"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-validation-resume-controls-r1/source.diff"
+  },
+  "inputs_template": {
+    "identity": {
+      "bytes": 1676,
+      "sha256": "969b0f331500847ba1a3bbf8f734fbf03328e80fae8e0186d4e96232f5a47ab6"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-validation-resume-controls-r1/inputs-source-defined.json"
+  },
+  "inverse": {
+    "identity": {
+      "bytes": 118798,
+      "sha256": "0ccac74f4c054dcdc5bbfcc41d67ec60e0bf8214f9b879c82f6f7c3803917e1e"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-validation-resume-controls-r1/source-inverse.json"
+  },
+  "new_functions": [
+    "retained_attempt"
+  ],
+  "new_success_obligations": 45,
+  "old_failed_command_relabelled": false,
+  "old_natural_exit": 1,
+  "original_functions_byte_equal": [
+    "actual_route_proof",
+    "call_edges",
+    "elf",
+    "fixed",
+    "ident",
+    "native_text",
+    "need",
+    "put",
+    "read",
+    "ref",
+    "run",
+    "rust_symbols",
+    "save",
+    "source_snapshot",
+    "virtual"
+  ],
+  "research_targets": [],
+  "retained_success_commands": 42,
+  "schema": "trnm.node-tcp-frame.validation-continuation-source-definition.v1",
+  "source_mutation": false,
+  "status": "SOURCE_DEFINED_NOT_EXECUTED"
+}

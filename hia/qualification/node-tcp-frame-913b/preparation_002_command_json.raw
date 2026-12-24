@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "init",
+    "--initial-branch=feature/chain-hia-node-tcp-frame-913b",
+    "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/worktree-r1"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "finished_monotonic_ns": 3488104235926187,
+  "launch_error": null,
+  "name": "initialize-new-component-git",
+  "returncode": 0,
+  "started_monotonic_ns": 3488104222686211,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/preparation-r1/command-002.stderr.raw",
+    "physical_mode": 384
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 121,
+      "sha256": "bcfec5687e3d61dcd7af7659c3799c59ce99761f93f61b3b3ec9b122b8c0d757"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/preparation-r1/command-002.stdout.raw",
+    "physical_mode": 384
+  },
+  "timed_out": false,
+  "timeout": 180
+}

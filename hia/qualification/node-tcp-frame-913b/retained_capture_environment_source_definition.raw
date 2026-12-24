@@ -1,0 +1,73 @@
+{
+  "actual_successful_command_environments_verified": 87,
+  "after": {
+    "identity": {
+      "bytes": 77749,
+      "sha256": "0605c2328b40dbe253b414456d66d7e2b62223340f778c41980253437cff8f1e"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r2/capture-node-tcp-frame.py"
+  },
+  "all_require_expressions_unchanged": true,
+  "before": {
+    "identity": {
+      "bytes": 77388,
+      "sha256": "a480862b57b361fd152aa6f32506f219a105d07cafb59e61cffc7001b7f5182e"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/capture-node-tcp-frame.py"
+  },
+  "changed_functions": [
+    "validate_command_environment"
+  ],
+  "complete_inverse": {
+    "identity": {
+      "bytes": 311819,
+      "sha256": "8e841898093f2819787cc591273a3f444d13e609a21ff8ff9f72335c48a3799f"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r2/source-inverse.json"
+  },
+  "component_result": {
+    "identity": {
+      "bytes": 423588,
+      "sha256": "96cc28555c314f815a528555bb9485e81d3f8664182bcc425c61df52caab8bef"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/result.json"
+  },
+  "negative_environment_mutations": [
+    {
+      "command": "local-unit-demangle-provider-symbols",
+      "field": "TRNM_TCP_FRAME_IO_PROFILE",
+      "rejected": "Actual command environment/selection differs: local-unit-demangle-provider-symbols"
+    },
+    {
+      "command": "local-whole-node-unit-build",
+      "field": "TRNM_TCP_FRAME_IO_PROFILE",
+      "rejected": "Actual command environment/selection differs: local-whole-node-unit-build"
+    },
+    {
+      "command": "both-whole-node-unit-build",
+      "field": "TMPDIR",
+      "rejected": "Actual command environment/selection differs: both-whole-node-unit-build"
+    }
+  ],
+  "original_failure_reproduced": "Actual command environment/selection differs: local-unit-demangle-provider-symbols",
+  "other_function_bodies_byte_equal": 47,
+  "product_sources_or_reports_written": false,
+  "products_reexecuted": false,
+  "research_targets": [],
+  "retained_actual_capture_failure": {
+    "identity": {
+      "bytes": 7496,
+      "sha256": "c8125450e43657973b1eb1563949c2fd9beb21fbcc7cfff3a0523ed2ab48845a"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r2/retained-capture-failure-runtime-originals.json"
+  },
+  "schema": "trnm.node-tcp-frame.capture-environment-source-repair.v1",
+  "source_diff": {
+    "identity": {
+      "bytes": 1336,
+      "sha256": "db445a973426c3bc31fe472912fcdf12f9e023d1d92c66c7d4fbf920f583b7d0"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r2/source.diff"
+  },
+  "status": "SOURCE_ONLY_ENVIRONMENT_REPAIR_VERIFIED"
+}

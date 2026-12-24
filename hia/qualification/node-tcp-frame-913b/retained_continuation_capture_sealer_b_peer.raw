@@ -1,0 +1,464 @@
+{
+  "active_worktree_read_or_written": false,
+  "actual_capture_executed": false,
+  "actual_component_completion_claimed": false,
+  "changed_function_identities": {
+    "capture": {
+      "continuation_evidence": {
+        "bytes": 5660,
+        "sha256": "21f5c400da8c4b75e528bc4f22715d0db2fc82de318e1e33c9637eab481f4d5a"
+      },
+      "observe": {
+        "bytes": 7125,
+        "sha256": "63805c6987dd658cb0aec5e0b0b73d3cb9ac67a9f36415a39006f87d3011912a"
+      },
+      "product_evidence": {
+        "bytes": 9821,
+        "sha256": "8c898d4a015f0518109bcf587f04621de4a142436e4f2688d20b5d6375d6dc9f"
+      },
+      "retained_failure_runtime_evidence": {
+        "bytes": 4573,
+        "sha256": "5a234997ebba1b38ce96eba886b9237cce554a443b0cfb9a65636575c230fb20"
+      },
+      "validate_command_environment": {
+        "bytes": 1494,
+        "sha256": "f0183e9bbecaa1c6dd3986bff908ea2f5d3b20d637f6031e55e7b18747a9e069"
+      }
+    },
+    "sealer": {}
+  },
+  "controller_imports_executed": false,
+  "controls": {
+    "capture": {
+      "after": {
+        "identity": {
+          "bytes": 77388,
+          "sha256": "a480862b57b361fd152aa6f32506f219a105d07cafb59e61cffc7001b7f5182e"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/capture-node-tcp-frame.py",
+        "physical_mode": 420
+      },
+      "all_declared_function_spans_equal": true,
+      "before": {
+        "identity": {
+          "bytes": 65891,
+          "sha256": "34dc1d1fdf8f68a174b892a7e72f21b812d3ac45665ca3d5aa7563a7d09e8896"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/capture-node-tcp-frame.py",
+        "physical_mode": 420
+      },
+      "changed_functions": [
+        "observe",
+        "product_evidence",
+        "validate_command_environment"
+      ],
+      "diff": {
+        "identity": {
+          "bytes": 19971,
+          "sha256": "410d511a422f4aa93d8b4b7a7d173eeba5c5d798de474d8f567d3ec57b00de05"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/capture.diff",
+        "physical_mode": 384
+      },
+      "inverse": {
+        "identity": {
+          "bytes": 380018,
+          "sha256": "1a7127384a629fd31875973f2d53512e36ab8a549c2df913e93186a4251300b4"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/capture-complete-inverse.json",
+        "physical_mode": 384
+      },
+      "new_functions": [
+        "continuation_evidence",
+        "retained_failure_runtime_evidence"
+      ],
+      "sequential_edits": [
+        {
+          "after": {
+            "bytes": 1494,
+            "sha256": "f0183e9bbecaa1c6dd3986bff908ea2f5d3b20d637f6031e55e7b18747a9e069"
+          },
+          "before": {
+            "bytes": 1215,
+            "sha256": "25a4851d23d9a99dc2d563943bcfb81d2e44a89e6d5e402d4d907a77c3910e1b"
+          },
+          "label": "exact original and continuation command environments",
+          "offset_in_intermediate": 30070
+        },
+        {
+          "after": {
+            "bytes": 9821,
+            "sha256": "8c898d4a015f0518109bcf587f04621de4a142436e4f2688d20b5d6375d6dc9f"
+          },
+          "before": {
+            "bytes": 9651,
+            "sha256": "000587e26b5ed6fb51990d4211dd5a5db8d4d991da9f055cc00e3015ada5f3c0"
+          },
+          "label": "five retained and three newly executed ELF provenance",
+          "offset_in_intermediate": 37087
+        },
+        {
+          "after": {
+            "bytes": 7125,
+            "sha256": "63805c6987dd658cb0aec5e0b0b73d3cb9ac67a9f36415a39006f87d3011912a"
+          },
+          "before": {
+            "bytes": 6312,
+            "sha256": "f18f7a6a41fc520a7ca59ca9dc0f0c09e2bbfcab34623466b4ee958de311a744"
+          },
+          "label": "bind three original H roles and actual continuation",
+          "offset_in_intermediate": 56303
+        },
+        {
+          "after": {
+            "bytes": 10259,
+            "sha256": "53db345d2110d3ebaac11867d4313232ae70cf3891d967548b6913da3a5a9137"
+          },
+          "before": {
+            "bytes": 24,
+            "sha256": "fa1cc460cc1703516239406f5a3a37960db41301cb071b53ff0fb6cd8da47d8e"
+          },
+          "label": "new strict failure and continuation evidence readers",
+          "offset_in_intermediate": 56303
+        }
+      ],
+      "unchanged_function_count": 43,
+      "unchanged_functions": [
+        "_validate_capture_for_publication",
+        "actual_route_proof",
+        "add_report",
+        "administrative_state",
+        "api_documents",
+        "ar_members",
+        "call_edges",
+        "command_by_reference",
+        "command_rows",
+        "current_source_contract",
+        "document",
+        "elf",
+        "fixed",
+        "fresh_module",
+        "git_blob",
+        "has_reference",
+        "identity",
+        "main",
+        "metadata_evidence",
+        "migration_evidence",
+        "namespace",
+        "native_artifacts",
+        "native_text",
+        "normalized_sources",
+        "parent_tree",
+        "pin",
+        "preparation_evidence",
+        "read",
+        "recheck",
+        "reference",
+        "relative",
+        "report_json",
+        "require",
+        "run",
+        "runtime_evidence",
+        "rust_symbols",
+        "snapshot",
+        "source_row",
+        "strict_json",
+        "validate_capture_for_publication",
+        "verify_captured_files",
+        "virtual",
+        "write_new"
+      ],
+      "whole_forward_and_reverse_equal": true
+    },
+    "sealer": {
+      "after": {
+        "identity": {
+          "bytes": 14882,
+          "sha256": "2805e75ea3c9f5fa8c75fa56148e43ccca4cf42af6d547fa9f898670a583951f"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/seal-current-tcp-handoff.py",
+        "physical_mode": 420
+      },
+      "all_declared_function_spans_equal": true,
+      "before": {
+        "identity": {
+          "bytes": 11969,
+          "sha256": "fc5636b4ac50b6e93c1d45b584d0a2285de7302b9d243d1e6fa9dc5e63e5619a"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-controls-r1/seal-current-tcp-handoff.py",
+        "physical_mode": 420
+      },
+      "changed_functions": [],
+      "diff": {
+        "identity": {
+          "bytes": 8764,
+          "sha256": "707e1c154a2b0d241e3645e17fc594c012b73be9992ecf5c94b9acf7a87009f1"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/sealer.diff",
+        "physical_mode": 384
+      },
+      "inverse": {
+        "identity": {
+          "bytes": 63387,
+          "sha256": "5d9c64f179e45d660f0b591d03a8bdbbdfdc584a554c40edeb790cb1de469db6"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/sealer-complete-inverse.json",
+        "physical_mode": 384
+      },
+      "new_functions": [],
+      "sequential_edits": [
+        {
+          "after": {
+            "bytes": 28,
+            "sha256": "690a6223dae57679570e9d66d676014212d3851bef1d4be5cffe2c3b364e66be"
+          },
+          "before": {
+            "bytes": 21,
+            "sha256": "eb3aa1798eb7c75bdfd74b83b60d06e9b8c060e5fc6d6ef74b29dfdf785aef71"
+          },
+          "label": "separate continuation handoff",
+          "offset_in_intermediate": 551
+        },
+        {
+          "after": {
+            "bytes": 1598,
+            "sha256": "e188efc6157f90cded464589336babe4edc1244113fd276d8a70770b572f30b2"
+          },
+          "before": {
+            "bytes": 45,
+            "sha256": "a719913fddb4997f4b88eefa638c423fdfa5ebb8241704e269b5a6ac7e190eca"
+          },
+          "label": "preserve failed original and exact 42 plus 45 successes",
+          "offset_in_intermediate": 4556
+        },
+        {
+          "after": {
+            "bytes": 319,
+            "sha256": "f1d38a75c14873cdd3e1a47df0b2f73c02abc08c5e680bd6c1f0a2f5f874aa12"
+          },
+          "before": {
+            "bytes": 84,
+            "sha256": "3df5ecd6648756f37db668c34f8b0912a4acfa3812da76dce4ba701f4b5bf49a"
+          },
+          "label": "three original runtime roles",
+          "offset_in_intermediate": 9152
+        },
+        {
+          "after": {
+            "bytes": 478,
+            "sha256": "66c26bf129434869fc0ab956fea1f5933aa5739286ef56b9cce3098825281790"
+          },
+          "before": {
+            "bytes": 247,
+            "sha256": "a918941277ec9f758dbb5ba43cb82f3a9572b8097b9c836b122e761869503afa"
+          },
+          "label": "validate natural failure separately from successful continuation",
+          "offset_in_intermediate": 9492
+        },
+        {
+          "after": {
+            "bytes": 793,
+            "sha256": "001f092d42cebf4179c3ec246d26abf68a2c79e9f8bef115cdb443b553143690"
+          },
+          "before": {
+            "bytes": 43,
+            "sha256": "6959b22aba6fd74d5131d29ed78f6f456899fb6856d22653770837709fe84da0"
+          },
+          "label": "complete evidence validation before handoff publication",
+          "offset_in_intermediate": 12181
+        },
+        {
+          "after": {
+            "bytes": 182,
+            "sha256": "ea22864124c2f26cc1425591c34a76fe7f8bb1279649377e23562a2921f913cf"
+          },
+          "before": {
+            "bytes": 45,
+            "sha256": "b0f980b33343160fc94f5521b6fba3bf6f8688b9ab5e9a7160adec9f647f7b44"
+          },
+          "label": "pass exact additional capture evidence",
+          "offset_in_intermediate": 13972
+        }
+      ],
+      "unchanged_function_count": 11,
+      "unchanged_functions": [
+        "document",
+        "fixed",
+        "ident",
+        "mode",
+        "need",
+        "norm",
+        "pin",
+        "put",
+        "read",
+        "row",
+        "save"
+      ],
+      "whole_forward_and_reverse_equal": true
+    }
+  },
+  "findings": [],
+  "observations": [
+    {
+      "boundary": "source identities and complete edits",
+      "result": "Both current files, retained originals, complete sequential forward/reverse edits, physical modes and unified diffs match."
+    },
+    {
+      "boundary": "retained capture gates",
+      "result": "Exactly 43 original capture functions and all non-function top-level statements are unchanged; only observe, product_evidence and validate_command_environment change, with two new continuation/runtime validators."
+    },
+    {
+      "boundary": "sealer helper boundary",
+      "result": "All 11 sealer helpers remain byte-identical. Only orchestration changes; the review parses source without importing or executing either controller."
+    },
+    {
+      "boundary": "three runtime roles",
+      "result": "Preparation and continuation require distinct natural complete durable exits of zero. The prior component requires its exact original natural exit one, including full stdout/stderr and job/nonce; it is not promoted to success."
+    },
+    {
+      "boundary": "87 successful obligations",
+      "result": "42 prior success rows and 45 new rows bind exact originals and execution roles. The prior failed command at offset 42 stays separately bound with exit 101 and its exact offline-cache stderr. Its new execution retains argv/cwd/budget/umask and all environment except the separate TMPDIR."
+    },
+    {
+      "boundary": "source and cache interval",
+      "result": "The complete source before/continuation-before/after equality, immutable controller references and original locked registry checksums remain required. Cache supplementation explicitly has no source/lockfile writes or product execution."
+    },
+    {
+      "boundary": "immutable ELF origin",
+      "result": "Neither/local unit and ordinary plus canonical unit resolve to the original five copies. Canonical ordinary and both copies resolve to the three continuation copies. Original full RX bytes, features, symbol rosters, actual routes and compiler-artifact comparisons remain required."
+    },
+    {
+      "boundary": "native producer destinations",
+      "result": "Native output destinations remain worktree.parent/local-native-r1 and canonical-native-r1, separate from both command-result directories; no erroneous continuation-directory relocation is introduced."
+    },
+    {
+      "boundary": "source scope and publication API",
+      "result": "Base 4fa, complete parent tree 55482, visible parent 6608, current 6628, delta 31 and unchanged component schema/scope are retained. The pure publication entry still recomputes expected capture and verifies captured files; it is not a write path."
+    },
+    {
+      "boundary": "original qualification and migration gates",
+      "result": "Existing complete source/Git/mode, preparation, native, product, migration, command replay order and final source/admin checks remain in the capture path. Whole Node44/52, Worker9/27/36 and whole-chain qualification remain false."
+    }
+  ],
+  "product_tests_executed": false,
+  "publication_executed": false,
+  "read_originals": [
+    {
+      "identity": {
+        "bytes": 65891,
+        "sha256": "34dc1d1fdf8f68a174b892a7e72f21b812d3ac45665ca3d5aa7563a7d09e8896"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/capture-before.py",
+      "physical_mode": 420
+    },
+    {
+      "identity": {
+        "bytes": 380018,
+        "sha256": "1a7127384a629fd31875973f2d53512e36ab8a549c2df913e93186a4251300b4"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/capture-complete-inverse.json",
+      "physical_mode": 384
+    },
+    {
+      "identity": {
+        "bytes": 77388,
+        "sha256": "a480862b57b361fd152aa6f32506f219a105d07cafb59e61cffc7001b7f5182e"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/capture-node-tcp-frame.py",
+      "physical_mode": 420
+    },
+    {
+      "identity": {
+        "bytes": 19971,
+        "sha256": "410d511a422f4aa93d8b4b7a7d173eeba5c5d798de474d8f567d3ec57b00de05"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/capture.diff",
+      "physical_mode": 384
+    },
+    {
+      "identity": {
+        "bytes": 14882,
+        "sha256": "2805e75ea3c9f5fa8c75fa56148e43ccca4cf42af6d547fa9f898670a583951f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/seal-current-tcp-handoff.py",
+      "physical_mode": 420
+    },
+    {
+      "identity": {
+        "bytes": 11969,
+        "sha256": "fc5636b4ac50b6e93c1d45b584d0a2285de7302b9d243d1e6fa9dc5e63e5619a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/sealer-before.py",
+      "physical_mode": 420
+    },
+    {
+      "identity": {
+        "bytes": 63387,
+        "sha256": "5d9c64f179e45d660f0b591d03a8bdbbdfdc584a554c40edeb790cb1de469db6"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/sealer-complete-inverse.json",
+      "physical_mode": 384
+    },
+    {
+      "identity": {
+        "bytes": 8764,
+        "sha256": "707e1c154a2b0d241e3645e17fc594c012b73be9992ecf5c94b9acf7a87009f1"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/sealer.diff",
+      "physical_mode": 384
+    },
+    {
+      "identity": {
+        "bytes": 4221,
+        "sha256": "74124e548bd3b14be65b5cd10e1967bdef31fe35dba3135a7ee7845ce710f38c"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/source-definition.json",
+      "physical_mode": 384
+    },
+    {
+      "identity": {
+        "bytes": 65891,
+        "sha256": "34dc1d1fdf8f68a174b892a7e72f21b812d3ac45665ca3d5aa7563a7d09e8896"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/capture-node-tcp-frame.py",
+      "physical_mode": 420
+    },
+    {
+      "identity": {
+        "bytes": 11969,
+        "sha256": "fc5636b4ac50b6e93c1d45b584d0a2285de7302b9d243d1e6fa9dc5e63e5619a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-controls-r1/seal-current-tcp-handoff.py",
+      "physical_mode": 420
+    }
+  ],
+  "research_targets": [],
+  "schema": "trnm.node-tcp-frame.continuation-independent-source-review.v1",
+  "scope": {
+    "capture_original_functions_equal": 43,
+    "new_immutable_elf_count": 3,
+    "new_successful_commands": 45,
+    "retained_failed_command_exit_code": 101,
+    "retained_immutable_elf_count": 5,
+    "retained_successful_commands": 42,
+    "runtime_natural_exit_codes": [
+      0,
+      1,
+      0
+    ],
+    "sealer_original_helpers_equal": 11,
+    "source_count": 6628,
+    "source_delta": 31,
+    "successful_obligations": 87
+  },
+  "source_definition": {
+    "identity": {
+      "bytes": 4221,
+      "sha256": "74124e548bd3b14be65b5cd10e1967bdef31fe35dba3135a7ee7845ce710f38c"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/source-definition.json"
+  },
+  "source_files_written": false,
+  "status": "SOURCE_ONLY_PEER_REVIEW_PASS",
+  "whole_node_qualified": false
+}

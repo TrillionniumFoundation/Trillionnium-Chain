@@ -1,0 +1,59 @@
+{
+  "argv": [
+    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "build",
+    "--offline",
+    "--locked",
+    "--manifest-path",
+    "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/worktree-r1/trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--no-default-features",
+    "--bin",
+    "trnm-pon-node",
+    "--message-format=json"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/worktree-r1/trillionnium",
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qian-qi/.cargo",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/tmp"
+  },
+  "finished_monotonic_ns": 3489481862432487,
+  "launch_error": null,
+  "name": "neither-ordinary-node-binary-build",
+  "returncode": 0,
+  "started_monotonic_ns": 3489363691802984,
+  "stderr": {
+    "identity": {
+      "bytes": 1836,
+      "sha256": "e6d18f68db41117f2b5b051f2b6d6574b1de28f90934f3dfaacc03d5a756866e"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/command-014.stderr.raw",
+    "physical_mode": 384
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 124890,
+      "sha256": "7d89bd09fc7dc64ae6db977964b2e04434b399379ca4af9da51c7de180422df1"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/command-014.stdout.raw",
+    "physical_mode": 384
+  },
+  "timed_out": false,
+  "timeout": 7200,
+  "umask": 63
+}

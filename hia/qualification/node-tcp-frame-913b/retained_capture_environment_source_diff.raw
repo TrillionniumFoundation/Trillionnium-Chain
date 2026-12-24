@@ -1,0 +1,16 @@
+--- /home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/capture-node-tcp-frame.py
++++ /home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r2/capture-node-tcp-frame.py
+@@ -443,8 +443,11 @@
+  for index,(name,row) in enumerate(COMMANDS.items()):
+   wanted=dict(base)
+   wanted["TMPDIR"]=str((retained_out if index<42 else out)/"tmp")
+-  if name.startswith(("local-","both-")):wanted["TRNM_TCP_FRAME_IO_PROFILE"]="selfhost"
+-  if name.startswith(("canonical-","both-")):wanted["TRNM_TCP_FRAME_PROFILE"]="selfhost"
++  selected_name=name in {profile+"-"+operation for profile in ("neither","local","canonical","both") for operation in (
++   "actual-cargo-graph","whole-node-unit-build","whole-node-unit-roster","ordinary-framing","original-slow-deadline",
++   "public-client-original-routes","ordinary-node-binary-build","strict-node-clippy")}
++  if selected_name and name.startswith(("local-","both-")):wanted["TRNM_TCP_FRAME_IO_PROFILE"]="selfhost"
++  if selected_name and name.startswith(("canonical-","both-")):wanted["TRNM_TCP_FRAME_PROFILE"]="selfhost"
+   require(row["environment"]==wanted,"Actual command environment/selection differs: "+name)
+  require(r["retained_cargo_target_used_only_as_build_cache"] is True,"Retained build cache was relabelled as a current product")
+  return out

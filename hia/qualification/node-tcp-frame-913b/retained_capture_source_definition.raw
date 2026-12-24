@@ -1,0 +1,51 @@
+{
+  "actual_parent": null,
+  "capture_executed": false,
+  "controller": {
+    "identity": {
+      "bytes": 65891,
+      "sha256": "34dc1d1fdf8f68a174b892a7e72f21b812d3ac45665ca3d5aa7563a7d09e8896"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/capture-node-tcp-frame.py",
+    "physical_mode": 420
+  },
+  "diff": {
+    "identity": {
+      "bytes": 102864,
+      "sha256": "ea9c0dd13eea850cf0db1d09727b9404c22bfc27da8807c1febb3f58086cb26c"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/definition-r1/source.diff",
+    "physical_mode": 384
+  },
+  "generic_function_count": 22,
+  "interface": {
+    "identity": {
+      "bytes": 3003,
+      "sha256": "944a090bb9aea154e89202354721644e0f0d3879212b435ff19813f7a41c7dbf"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/interface-r1.json",
+    "physical_mode": 384
+  },
+  "inverse": {
+    "identity": {
+      "bytes": 250076,
+      "sha256": "0ad65dcaf96e168086cb9f3ea606060b0971432ee6d07b7726156825033c2229"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/definition-r1/source-inverse.json",
+    "physical_mode": 384
+  },
+  "native_helper_count": 6,
+  "products_executed": false,
+  "research_targets": [],
+  "schema": "trnm.node-tcp-frame.capture-control-definition.v1",
+  "source_defined_input_example": {
+    "identity": {
+      "bytes": 1996,
+      "sha256": "553d8b3eb51ecdc396e84a2b47b6511e58748aceb7748a960918fb4235746d3f"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/definition-r1/inputs-source-defined.json",
+    "physical_mode": 384
+  },
+  "status": "SOURCE_DEFINED_NOT_EXECUTED",
+  "syntax": true
+}

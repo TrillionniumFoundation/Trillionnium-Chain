@@ -1,0 +1,12 @@
+
+running 7 tests
+test ingress::tcp_frame_composition_tests::eof_and_frame_limits_keep_real_error_identity ... ok
+test ingress::tcp_frame_composition_tests::exact_read_preserves_partial_buffer_and_final_empty_check ... ok
+test ingress::tcp_frame_composition_tests::expired_deadline_and_invalid_write_keep_first_error_and_no_bytes ... ok
+test ingress::tcp_frame_composition_tests::maximum_frame_roundtrip_preserves_allocation_and_payload ... ok
+test ingress::tcp_frame_composition_tests::os_errors_remain_boxed_io_errors_and_do_not_become_deadline_codes ... ok
+test ingress::tcp_frame_composition_tests::prefix_body_progress_and_socket_borrow_are_preserved ... ok
+test ingress::tcp_frame_composition_tests::reference::original_wrappers_preserve_five_second_budget ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 1581 filtered out; finished in 0.16s
+

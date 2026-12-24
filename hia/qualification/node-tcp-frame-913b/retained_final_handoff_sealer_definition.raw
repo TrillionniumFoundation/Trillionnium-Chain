@@ -1,0 +1,25 @@
+{
+  "actual_parent_created": false,
+  "capture_controller": {
+    "identity": {
+      "bytes": 65891,
+      "sha256": "34dc1d1fdf8f68a174b892a7e72f21b812d3ac45665ca3d5aa7563a7d09e8896"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/capture-node-tcp-frame.py"
+  },
+  "complete_source_inverse_paths": 31,
+  "controller": {
+    "identity": {
+      "bytes": 11969,
+      "sha256": "fc5636b4ac50b6e93c1d45b584d0a2285de7302b9d243d1e6fa9dc5e63e5619a"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-controls-r1/seal-current-tcp-handoff.py",
+    "physical_mode": 420
+  },
+  "current_sources": 6628,
+  "product_commands_executed": false,
+  "requires_completed_original_component_runtime": true,
+  "research_targets": [],
+  "schema": "trnm.node-tcp-frame.current-handoff-sealer-definition.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED"
+}

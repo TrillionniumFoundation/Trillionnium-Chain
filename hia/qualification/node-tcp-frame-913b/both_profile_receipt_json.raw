@@ -1,0 +1,868 @@
+{
+  "actual_parent": null,
+  "profile": "both",
+  "result": {
+    "cargo_graph": {
+      "identity": {
+        "bytes": 2498,
+        "sha256": "6f486fb50c9a4aefa597c6596a9b4db7f27a06e9f473862678cc3ce8e13a35ef"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-060.json",
+      "physical_mode": 384
+    },
+    "features": [
+      "hia-tcp-frame-io-native",
+      "hia-tcp-frame-native"
+    ],
+    "products": {
+      "ordinary": {
+        "binary": {
+          "identity": {
+            "bytes": 224141848,
+            "sha256": "3bd631afd14c2a2b91a093d2b0849c6d4704529b061d402efbdeababfc7503e5"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/both-ordinary-node.elf",
+          "physical_mode": 448
+        },
+        "build": {
+          "identity": {
+            "bytes": 2546,
+            "sha256": "87b9ab89ba8114ff7b5823d894803a8bbfa2be65d805f6350e6e09c400517992"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-066.json",
+          "physical_mode": 384
+        },
+        "default_has_no_native_imports_or_exports": false,
+        "native_objects_complete_rx": [
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "entry_address": 29060816,
+            "loaded_text": {
+              "bytes": 15254,
+              "sha256": "f77e43aab6a02aabd06af3b8e0de3a6e296befeb8908f0d186afde53f2838081"
+            },
+            "object": {
+              "identity": {
+                "bytes": 15856,
+                "sha256": "22a1ca8f5f731868895ab780b1f4d10af93cf2344a72d29a3fa28a958d66678e"
+              },
+              "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/tcp-frame-step.o",
+              "physical_mode": 384
+            },
+            "symbol": "trnm_tcp_frame_io_step_hia_v1",
+            "virtual_address": 29060816,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "entry_address": 29076070,
+            "loaded_text": {
+              "bytes": 74,
+              "sha256": "4b58e5a8939a7664269870060caa0de16032c3c452f6c030793f6a71feb7fdb6"
+            },
+            "object": {
+              "identity": {
+                "bytes": 904,
+                "sha256": "b1cbfeabf289b2569163801fd9878f6278b6dc7836bd57c7ae94fbfc2247109c"
+              },
+              "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/tcp-frame-transport.o",
+              "physical_mode": 384
+            },
+            "symbol": "trnm_tcp_frame_timeout_once_v1",
+            "virtual_address": 29076070,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "entry_address": 29257904,
+            "loaded_text": {
+              "bytes": 15254,
+              "sha256": "f77e43aab6a02aabd06af3b8e0de3a6e296befeb8908f0d186afde53f2838081"
+            },
+            "object": {
+              "identity": {
+                "bytes": 15856,
+                "sha256": "8147ffc60b5f1544fe09adcdcea5b0c6405224f9b37b5214cd2c644e2a1a2226"
+              },
+              "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/canonical-native-r1/tcp_frame_step.o",
+              "physical_mode": 420
+            },
+            "symbol": "trnm_tcp_frame_step_hia_v1",
+            "virtual_address": 29257904,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "entry_address": 29273158,
+            "loaded_text": {
+              "bytes": 74,
+              "sha256": "4b58e5a8939a7664269870060caa0de16032c3c452f6c030793f6a71feb7fdb6"
+            },
+            "object": {
+              "identity": {
+                "bytes": 904,
+                "sha256": "d82914bfbd11d767abb5477c9d05ce72e57a6722f5acd26df86bacb85c59bc66"
+              },
+              "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/canonical-native-r1/tcp_frame_transport.o",
+              "physical_mode": 420
+            },
+            "symbol": "trnm_tcp_frame_timeout_raw_v1",
+            "virtual_address": 29273158,
+            "visibility": 0
+          }
+        ],
+        "native_symbols": {
+          "trnm_tcp_frame_io_step_hia_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_io_step_hia_v1",
+              "section": 16,
+              "size": 78,
+              "value": 29060816,
+              "visibility": 0
+            }
+          ],
+          "trnm_tcp_frame_recv_once_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_recv_once_v1",
+              "section": 16,
+              "size": 17,
+              "value": 29076107,
+              "visibility": 0
+            }
+          ],
+          "trnm_tcp_frame_recv_raw_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_recv_raw_v1",
+              "section": 16,
+              "size": 17,
+              "value": 29273195,
+              "visibility": 0
+            }
+          ],
+          "trnm_tcp_frame_send_once_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_send_once_v1",
+              "section": 16,
+              "size": 20,
+              "value": 29076124,
+              "visibility": 0
+            }
+          ],
+          "trnm_tcp_frame_send_raw_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_send_raw_v1",
+              "section": 16,
+              "size": 20,
+              "value": 29273212,
+              "visibility": 0
+            }
+          ],
+          "trnm_tcp_frame_step_hia_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_step_hia_v1",
+              "section": 16,
+              "size": 78,
+              "value": 29257904,
+              "visibility": 0
+            }
+          ],
+          "trnm_tcp_frame_timeout_once_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_timeout_once_v1",
+              "section": 16,
+              "size": 37,
+              "value": 29076070,
+              "visibility": 0
+            }
+          ],
+          "trnm_tcp_frame_timeout_raw_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_timeout_raw_v1",
+              "section": 16,
+              "size": 37,
+              "value": 29273158,
+              "visibility": 0
+            }
+          ]
+        },
+        "node_service_launched": false,
+        "original_cargo_artifact": {
+          "identity": {
+            "bytes": 224141848,
+            "sha256": "3bd631afd14c2a2b91a093d2b0849c6d4704529b061d402efbdeababfc7503e5"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target/debug/trnm-pon-node",
+          "physical_mode": 448
+        },
+        "provider_route_proof": {
+          "calls": [
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 29037539,
+                  "instruction_hex": "ff15f7ff4c00",
+                  "target": 29060816,
+                  "via_got": 34083808
+                }
+              ],
+              "callee": "trnm_tcp_frame_io_step_hia_v1",
+              "callee_address": 29060816,
+              "caller": "trnm_sqlite_io_boundary::tcp_frame_io::step",
+              "caller_address": 29036720,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2275,
+                  "sha256": "1b6de8eb622c7480bbd51241b1073d92ad30b46d840417a75020f3c34c588b38"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-078.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            },
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 29214111,
+                  "instruction_hex": "ff15235a4a00",
+                  "target": 29257904,
+                  "via_got": 34086856
+                }
+              ],
+              "callee": "trnm_tcp_frame_step_hia_v1",
+              "callee_address": 29257904,
+              "caller": "trnm_transport::tcp_frame::raw_step",
+              "caller_address": 29213488,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2283,
+                  "sha256": "e0a08ef318887f065f602bc67b7912da372434f4dc043811c0066161a869a909"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-079.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            },
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 19071448,
+                  "instruction_hex": "ff15d2d8e200",
+                  "target": 29035360,
+                  "via_got": 33938096
+                }
+              ],
+              "callee": "trnm_sqlite_io_boundary::tcp_frame_io::read_exact_deadline",
+              "callee_address": 29035360,
+              "caller": "trnm_pon_node::ingress::read_exact_deadline",
+              "caller_address": 19071344,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2275,
+                  "sha256": "3bbd509edd6bd85447950dce01e4104e8b7d45cada77a626b8950fea680595e8"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-080.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            },
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 19071521,
+                  "instruction_hex": "ff1591d8e200",
+                  "target": 29035456,
+                  "via_got": 33938104
+                }
+              ],
+              "callee": "trnm_sqlite_io_boundary::tcp_frame_io::read_frame_deadline",
+              "callee_address": 29035456,
+              "caller": "trnm_pon_node::ingress::read_frame_deadline",
+              "caller_address": 19071488,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2275,
+                  "sha256": "01ceb271f4340bc8af2a344c98a82494c8a95b19c2504bff546914e6d2296a23"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-081.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            },
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 19176456,
+                  "instruction_hex": "ff15ea46e100",
+                  "target": 29036240,
+                  "via_got": 33940216
+                }
+              ],
+              "callee": "trnm_sqlite_io_boundary::tcp_frame_io::write_frame_deadline",
+              "callee_address": 29036240,
+              "caller": "trnm_pon_node::ingress::write_frame_deadline",
+              "caller_address": 19176352,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2276,
+                  "sha256": "533504394e6017f250772a5bfb2d89e63a654f5694cc524c97294d56d150f056"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-082.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            },
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 19195336,
+                  "instruction_hex": "ff1552fde000",
+                  "target": 29212928,
+                  "via_got": 33940256
+                }
+              ],
+              "callee": "trnm_transport::tcp_frame::write_exact_deadline",
+              "callee_address": 29212928,
+              "caller": "trnm_pon_node::ingress::public_client_write_native",
+              "caller_address": 19195232,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2274,
+                  "sha256": "29de273bde956f770431cafba104c0801d212a40e6fab19de5f982eb5db8cb19"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-083.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            },
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 10879685,
+                  "instruction_hex": "e896e27e00",
+                  "target": 19195232,
+                  "via_got": null
+                }
+              ],
+              "callee": "trnm_pon_node::ingress::public_client_write_native",
+              "callee_address": 19195232,
+              "caller": "trnm_pon_node::ingress::public_v2::client_write",
+              "caller_address": 10879648,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2273,
+                  "sha256": "ba4b94167b673d77e7e0d04e0bf92632c26c227f1985bc1aca955d87ebfeb8aa"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-084.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            },
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 17090181,
+                  "instruction_hex": "e8d61e2000",
+                  "target": 19195232,
+                  "via_got": null
+                }
+              ],
+              "callee": "trnm_pon_node::ingress::public_client_write_native",
+              "callee_address": 19195232,
+              "caller": "trnm_pon_node::ingress::public_v3::client_write",
+              "caller_address": 17090144,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2273,
+                  "sha256": "c9e9adf1909c68cce8ccf42a47d5e1772d1faa97bcd0dd1f5085fd339b1a105e"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-085.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            }
+          ],
+          "demangle_record": {
+            "identity": {
+              "bytes": 2362,
+              "sha256": "d7c2047913ae6c04deb8f15b973c538711014039ec304e1e5e55829e94ea9298"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-077.json",
+            "physical_mode": 384
+          },
+          "framed_owner": "local",
+          "public_client_owner": "canonical"
+        }
+      },
+      "unit": {
+        "binary": {
+          "identity": {
+            "bytes": 655835256,
+            "sha256": "81cc3d78ca0fd1a77445f3f59829a9ca1e9172cdb3980e8068eade88b3e55dfd"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/both-node-tests.elf",
+          "physical_mode": 448
+        },
+        "build": {
+          "identity": {
+            "bytes": 2535,
+            "sha256": "08668c6c342202428c787ea0685ddc9408facae01536dda7c5868599953029dc"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-061.json",
+          "physical_mode": 384
+        },
+        "default_has_no_native_imports_or_exports": false,
+        "native_objects_complete_rx": [
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "entry_address": 193433616,
+            "loaded_text": {
+              "bytes": 15254,
+              "sha256": "f77e43aab6a02aabd06af3b8e0de3a6e296befeb8908f0d186afde53f2838081"
+            },
+            "object": {
+              "identity": {
+                "bytes": 15856,
+                "sha256": "22a1ca8f5f731868895ab780b1f4d10af93cf2344a72d29a3fa28a958d66678e"
+              },
+              "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/tcp-frame-step.o",
+              "physical_mode": 384
+            },
+            "symbol": "trnm_tcp_frame_io_step_hia_v1",
+            "virtual_address": 193433616,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "entry_address": 193448870,
+            "loaded_text": {
+              "bytes": 74,
+              "sha256": "4b58e5a8939a7664269870060caa0de16032c3c452f6c030793f6a71feb7fdb6"
+            },
+            "object": {
+              "identity": {
+                "bytes": 904,
+                "sha256": "b1cbfeabf289b2569163801fd9878f6278b6dc7836bd57c7ae94fbfc2247109c"
+              },
+              "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/tcp-frame-transport.o",
+              "physical_mode": 384
+            },
+            "symbol": "trnm_tcp_frame_timeout_once_v1",
+            "virtual_address": 193448870,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "entry_address": 195460224,
+            "loaded_text": {
+              "bytes": 15254,
+              "sha256": "f77e43aab6a02aabd06af3b8e0de3a6e296befeb8908f0d186afde53f2838081"
+            },
+            "object": {
+              "identity": {
+                "bytes": 15856,
+                "sha256": "8147ffc60b5f1544fe09adcdcea5b0c6405224f9b37b5214cd2c644e2a1a2226"
+              },
+              "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/canonical-native-r1/tcp_frame_step.o",
+              "physical_mode": 420
+            },
+            "symbol": "trnm_tcp_frame_step_hia_v1",
+            "virtual_address": 195460224,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "entry_address": 195475478,
+            "loaded_text": {
+              "bytes": 74,
+              "sha256": "4b58e5a8939a7664269870060caa0de16032c3c452f6c030793f6a71feb7fdb6"
+            },
+            "object": {
+              "identity": {
+                "bytes": 904,
+                "sha256": "d82914bfbd11d767abb5477c9d05ce72e57a6722f5acd26df86bacb85c59bc66"
+              },
+              "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/canonical-native-r1/tcp_frame_transport.o",
+              "physical_mode": 420
+            },
+            "symbol": "trnm_tcp_frame_timeout_raw_v1",
+            "virtual_address": 195475478,
+            "visibility": 0
+          }
+        ],
+        "native_symbols": {
+          "trnm_tcp_frame_io_step_hia_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_io_step_hia_v1",
+              "section": 16,
+              "size": 78,
+              "value": 193433616,
+              "visibility": 0
+            }
+          ],
+          "trnm_tcp_frame_recv_once_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_recv_once_v1",
+              "section": 16,
+              "size": 17,
+              "value": 193448907,
+              "visibility": 0
+            }
+          ],
+          "trnm_tcp_frame_recv_raw_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_recv_raw_v1",
+              "section": 16,
+              "size": 17,
+              "value": 195475515,
+              "visibility": 0
+            }
+          ],
+          "trnm_tcp_frame_send_once_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_send_once_v1",
+              "section": 16,
+              "size": 20,
+              "value": 193448924,
+              "visibility": 0
+            }
+          ],
+          "trnm_tcp_frame_send_raw_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_send_raw_v1",
+              "section": 16,
+              "size": 20,
+              "value": 195475532,
+              "visibility": 0
+            }
+          ],
+          "trnm_tcp_frame_step_hia_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_step_hia_v1",
+              "section": 16,
+              "size": 78,
+              "value": 195460224,
+              "visibility": 0
+            }
+          ],
+          "trnm_tcp_frame_timeout_once_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_timeout_once_v1",
+              "section": 16,
+              "size": 37,
+              "value": 193448870,
+              "visibility": 0
+            }
+          ],
+          "trnm_tcp_frame_timeout_raw_v1": [
+            {
+              "info": 18,
+              "name": "trnm_tcp_frame_timeout_raw_v1",
+              "section": 16,
+              "size": 37,
+              "value": 195475478,
+              "visibility": 0
+            }
+          ]
+        },
+        "original_cargo_artifact": {
+          "identity": {
+            "bytes": 655835256,
+            "sha256": "81cc3d78ca0fd1a77445f3f59829a9ca1e9172cdb3980e8068eade88b3e55dfd"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target/debug/deps/trnm_pon_node-615601552f239f3e",
+          "physical_mode": 448
+        },
+        "provider_route_proof": {
+          "calls": [
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 193411299,
+                  "instruction_hex": "ff15eff36700",
+                  "target": 193433616,
+                  "via_got": 200223960
+                }
+              ],
+              "callee": "trnm_tcp_frame_io_step_hia_v1",
+              "callee_address": 193433616,
+              "caller": "trnm_sqlite_io_boundary::tcp_frame_io::step",
+              "caller_address": 193410480,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2270,
+                  "sha256": "3aeb549e10bcbbb5731b44cb68781bfddd024e4222c9587aac13f50a04f0ea88"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-069.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            },
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 195328671,
+                  "instruction_hex": "ff15a3f84a00",
+                  "target": 195460224,
+                  "via_got": 200241992
+                }
+              ],
+              "callee": "trnm_tcp_frame_step_hia_v1",
+              "callee_address": 195460224,
+              "caller": "trnm_transport::tcp_frame::raw_step",
+              "caller_address": 195328048,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2278,
+                  "sha256": "44b34e125cc7096583651d373b47468f55eee26fc3d2c27cddc5c62035929d4c"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-070.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            },
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 183863034,
+                  "instruction_hex": "ff15607af800",
+                  "target": 193409120,
+                  "via_got": 200147296
+                }
+              ],
+              "callee": "trnm_sqlite_io_boundary::tcp_frame_io::read_exact_deadline",
+              "callee_address": 193409120,
+              "caller": "trnm_pon_node::ingress::read_exact_deadline",
+              "caller_address": 183863008,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2271,
+                  "sha256": "b861be9f9cd726df8c119f4ba88856ca308dffd86169047322f73ce6262bb373"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-071.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            },
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 183863744,
+                  "instruction_hex": "ff15b277f800",
+                  "target": 193409216,
+                  "via_got": 200147320
+                }
+              ],
+              "callee": "trnm_sqlite_io_boundary::tcp_frame_io::read_frame_deadline",
+              "callee_address": 193409216,
+              "caller": "trnm_pon_node::ingress::read_frame_deadline",
+              "caller_address": 183863728,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2271,
+                  "sha256": "8c79c742ab811631508806db03f712aa0703e7145e5612ec8a1f0495058a3b04"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-072.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            },
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 183987802,
+                  "instruction_hex": "ff15e092f600",
+                  "target": 193410000,
+                  "via_got": 200147264
+                }
+              ],
+              "callee": "trnm_sqlite_io_boundary::tcp_frame_io::write_frame_deadline",
+              "callee_address": 193410000,
+              "caller": "trnm_pon_node::ingress::write_frame_deadline",
+              "caller_address": 183987776,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2272,
+                  "sha256": "ae5a9bb5e2de80841799c2b6f01fe59b259d0e49b5e7b916b06f4951c4594ad2"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-073.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            },
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 184011834,
+                  "instruction_hex": "ff154035f600",
+                  "target": 195327488,
+                  "via_got": 200147328
+                }
+              ],
+              "callee": "trnm_transport::tcp_frame::write_exact_deadline",
+              "callee_address": 195327488,
+              "caller": "trnm_pon_node::ingress::public_client_write_native",
+              "caller_address": 184011808,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2269,
+                  "sha256": "789a9b6a5b81797658081d019330f7917177551a0f5f1c4b92fc1c267494c678"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-074.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            },
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 172545648,
+                  "instruction_hex": "e9abf5ae00",
+                  "target": 184011808,
+                  "via_got": null
+                }
+              ],
+              "callee": "trnm_pon_node::ingress::public_client_write_native",
+              "callee_address": 184011808,
+              "caller": "trnm_pon_node::ingress::public_v2::client_write",
+              "caller_address": 172545648,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2268,
+                  "sha256": "7022985a5a8ce631afcdb3a72f4aa38dfa9fed86f5785ad5e3aa75092986b7a0"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-075.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            },
+            {
+              "actual_call_edges": [
+                {
+                  "instruction_address": 162483408,
+                  "instruction_hex": "e94b7f4801",
+                  "target": 184011808,
+                  "via_got": null
+                }
+              ],
+              "callee": "trnm_pon_node::ingress::public_client_write_native",
+              "callee_address": 184011808,
+              "caller": "trnm_pon_node::ingress::public_v3::client_write",
+              "caller_address": 162483408,
+              "instruction_record": {
+                "identity": {
+                  "bytes": 2268,
+                  "sha256": "8c29405cdf566081c24ebe7516176083a35512dd4aff6b70c17d6ae90c0afb3a"
+                },
+                "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-076.json",
+                "physical_mode": 384
+              },
+              "opposite_provider_rejected": true
+            }
+          ],
+          "demangle_record": {
+            "identity": {
+              "bytes": 2358,
+              "sha256": "1b251c8d8558ed333bab655e6016197c87bd965a376e449eaabb19d6a1c97777"
+            },
+            "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-068.json",
+            "physical_mode": 384
+          },
+          "framed_owner": "local",
+          "public_client_owner": "canonical"
+        }
+      }
+    },
+    "selectors": {
+      "TRNM_TCP_FRAME_IO_PROFILE": "selfhost",
+      "TRNM_TCP_FRAME_PROFILE": "selfhost"
+    },
+    "strict_clippy": {
+      "identity": {
+        "bytes": 2554,
+        "sha256": "35770ae23ab9c4d19715db155ddaafca97447ec97de01af2e67a46ac777bf750"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-067.json",
+      "physical_mode": 384
+    },
+    "test_roster": {
+      "actual_tests": 10,
+      "commands": [
+        {
+          "identity": {
+            "bytes": 2293,
+            "sha256": "be773ffa655e2661f0fa70e00908eba8408f7e70533e21070f4a8f3892b2194b"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-063.json",
+          "physical_mode": 384
+        },
+        {
+          "identity": {
+            "bytes": 2351,
+            "sha256": "482aedbb91c2ea30d763950131d0f4b2fe1858f23b594507b98ae0d53ed23556"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-064.json",
+          "physical_mode": 384
+        },
+        {
+          "identity": {
+            "bytes": 2294,
+            "sha256": "e172c93b4c0151fb744dcf6e2cfdd2ad7f46b7119f5334108f80dfd33c2b83c6"
+          },
+          "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-065.json",
+          "physical_mode": 384
+        }
+      ],
+      "composition": [
+        "ingress::tcp_frame_composition_tests::eof_and_frame_limits_keep_real_error_identity",
+        "ingress::tcp_frame_composition_tests::exact_read_preserves_partial_buffer_and_final_empty_check",
+        "ingress::tcp_frame_composition_tests::expired_deadline_and_invalid_write_keep_first_error_and_no_bytes",
+        "ingress::tcp_frame_composition_tests::maximum_frame_roundtrip_preserves_allocation_and_payload",
+        "ingress::tcp_frame_composition_tests::os_errors_remain_boxed_io_errors_and_do_not_become_deadline_codes",
+        "ingress::tcp_frame_composition_tests::prefix_body_progress_and_socket_borrow_are_preserved",
+        "ingress::tcp_frame_composition_tests::reference::original_wrappers_preserve_five_second_budget"
+      ],
+      "full_unrelated_roster_executed": false,
+      "listing": {
+        "identity": {
+          "bytes": 2227,
+          "sha256": "f6801fa31af868358a3345da3268b2731552a959928224d8bb1d9e521a040e10"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/command-062.json",
+        "physical_mode": 384
+      },
+      "original_slow_deadline": [
+        "ingress::tests::test_slow_partial_frame_cannot_extend_the_absolute_deadline"
+      ],
+      "public_client": [
+        "ingress::public_v2::client_write_route_tests::actual_public_client_write_preserves_uncapped_raw_wire_and_deadline",
+        "ingress::public_v3::client_write_route_tests::actual_public_client_write_preserves_uncapped_raw_wire_and_deadline"
+      ]
+    }
+  },
+  "schema": "trnm.node-tcp-frame-canonical-merge.actual-profile.v1",
+  "status": "PASS_ACTUAL_COMPONENT_PROFILE",
+  "whole_node_qualified": false
+}

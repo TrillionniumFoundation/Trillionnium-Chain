@@ -1,0 +1,26 @@
+[package]
+name = "trnm-transport"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[package.metadata.trnm]
+module = "M04"
+role = "portable-component"
+profile = "portable-local-v2"
+production_activation = false
+consensus_authority = false
+
+[features]
+default = []
+hia-tcp-frame-native = ["dep:sha2"]
+
+[dependencies]
+
+[build-dependencies]
+sha2 = { version = "=0.10.9", optional = true }
+
+
+[dev-dependencies]
+trnm-crypto-primitives = { version = "=0.1.0", path = "../trnm-crypto-primitives" }

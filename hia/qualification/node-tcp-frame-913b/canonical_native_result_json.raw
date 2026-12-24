@@ -1,0 +1,5022 @@
+{
+  "build_receipt": {
+    "schema": "trnm.hia.selfhost-build.v1",
+    "ok": true,
+    "status": "native_emitted_not_executed",
+    "output": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/canonical-native-r1/step.o",
+    "kind": "object",
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "compiler_wire_sha256": "a87fbc170c256c533a1668beee5746f29f31f0710d8e0c62c1e1938582a20050",
+    "object_sha256": "e167ddd02d1cbf0b493760daf6056f7dc12c0f14d6278668196a4a5fae0f321f",
+    "artifact_sha256": "e167ddd02d1cbf0b493760daf6056f7dc12c0f14d6278668196a4a5fae0f321f",
+    "artifact_bytes": 15832,
+    "exports": [
+      "f0"
+    ],
+    "borrowed_entry_profile": "legacy-f0-private-buffers",
+    "output_profile_selection": "selfhost_elf",
+    "claims": {
+      "direct_machine_code": true,
+      "self_hosted": true,
+      "python_emitter_used": false,
+      "fallback_used": false,
+      "external_linker_used": false,
+      "whole_native_delivery_qualified": false
+    },
+    "chain_migration": {
+      "toolchain_repository": "TrillionniumFoundation/Hepta",
+      "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+      "source_sha256": "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a",
+      "composed_source_sha256": "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a",
+      "core_sha256": "7b8a8d86a8cc180d72b3a8cd094824874ad33946517e0a95ca4894fc58654f86",
+      "inputs": [
+        {
+          "path": "platform/tcp_frame_io_v1/step.hepta",
+          "sha256": "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a"
+        },
+        {
+          "path": "components.json",
+          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+        }
+      ],
+      "backend": "selfhost",
+      "hosted_build_driver": true,
+      "whole_chain_native": false
+    }
+  },
+  "provenance": {
+    "functions": [
+      {
+        "blocks": [
+          {
+            "id": "entry",
+            "ops": [
+              {
+                "args": [
+                  "i"
+                ],
+                "attrs": {},
+                "op": "buffer.len",
+                "out": [
+                  {
+                    "name": "n",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 64
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "sz",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "n",
+                  "sz"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "yes",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "i",
+                "type": "readbuf"
+              },
+              {
+                "name": "o",
+                "type": "mutbuf"
+              },
+              {
+                "name": "s",
+                "type": "mutbuf"
+              }
+            ],
+            "term": {
+              "cond": "yes",
+              "else": {
+                "args": [],
+                "target": "invalid"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "i",
+                  "o"
+                ],
+                "target": "capacity"
+              }
+            }
+          },
+          {
+            "id": "capacity",
+            "ops": [
+              {
+                "args": [
+                  "co"
+                ],
+                "attrs": {},
+                "op": "buffer.len",
+                "out": [
+                  {
+                    "name": "on",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 32
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "osz",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "on",
+                  "osz"
+                ],
+                "attrs": {},
+                "op": "compare.ge",
+                "out": [
+                  {
+                    "name": "oyes",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "ci",
+                "type": "readbuf"
+              },
+              {
+                "name": "co",
+                "type": "mutbuf"
+              }
+            ],
+            "term": {
+              "cond": "oyes",
+              "else": {
+                "args": [],
+                "target": "short"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "ci",
+                  "co"
+                ],
+                "target": "decode"
+              }
+            }
+          },
+          {
+            "id": "decode",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "p0",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 8
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "width",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "di",
+                  "p0",
+                  "width"
+                ],
+                "attrs": {
+                  "function": "tf_read"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "op",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 8
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "p1",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "di",
+                  "p1",
+                  "width"
+                ],
+                "attrs": {
+                  "function": "tf_read"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "amount",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 16
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "p2",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "di",
+                  "p2",
+                  "width"
+                ],
+                "attrs": {
+                  "function": "tf_read"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "raw",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 24
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "p3",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "di",
+                  "p3",
+                  "width"
+                ],
+                "attrs": {
+                  "function": "tf_read"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "sec",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 32
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "p4",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "di",
+                  "p4",
+                  "width"
+                ],
+                "attrs": {
+                  "function": "tf_read"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "nanos",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 40
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "p5",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "di",
+                  "p5",
+                  "width"
+                ],
+                "attrs": {
+                  "function": "tf_read"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "final",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 48
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "p6",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "di",
+                  "p6",
+                  "width"
+                ],
+                "attrs": {
+                  "function": "tf_read"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "mode",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 56
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "p7",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "di",
+                  "p7",
+                  "width"
+                ],
+                "attrs": {
+                  "function": "tf_read"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "reserved",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 1
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "one",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "dzero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "mode",
+                  "one"
+                ],
+                "attrs": {},
+                "op": "compare.le",
+                "out": [
+                  {
+                    "name": "modeok",
+                    "type": "bool"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "final",
+                  "one"
+                ],
+                "attrs": {},
+                "op": "compare.le",
+                "out": [
+                  {
+                    "name": "finalok",
+                    "type": "bool"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "reserved",
+                  "dzero"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "resok",
+                    "type": "bool"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "modeok",
+                  "finalok"
+                ],
+                "attrs": {},
+                "op": "bool.and",
+                "out": [
+                  {
+                    "name": "both",
+                    "type": "bool"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "both",
+                  "resok"
+                ],
+                "attrs": {},
+                "op": "bool.and",
+                "out": [
+                  {
+                    "name": "valid",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "di",
+                "type": "readbuf"
+              },
+              {
+                "name": "do_",
+                "type": "mutbuf"
+              }
+            ],
+            "term": {
+              "cond": "valid",
+              "else": {
+                "args": [],
+                "target": "invalid"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "do_",
+                  "op",
+                  "amount",
+                  "raw",
+                  "sec",
+                  "nanos",
+                  "final",
+                  "mode"
+                ],
+                "target": "dispatch"
+              }
+            }
+          },
+          {
+            "id": "dispatch",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "opcode0",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "xop",
+                  "opcode0"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "match0",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "xo",
+                "type": "mutbuf"
+              },
+              {
+                "name": "xop",
+                "type": "u64"
+              },
+              {
+                "name": "xa",
+                "type": "u64"
+              },
+              {
+                "name": "xr",
+                "type": "u64"
+              },
+              {
+                "name": "xs",
+                "type": "u64"
+              },
+              {
+                "name": "xn",
+                "type": "u64"
+              },
+              {
+                "name": "xf",
+                "type": "u64"
+              },
+              {
+                "name": "xm",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "match0",
+              "else": {
+                "args": [
+                  "xo",
+                  "xop",
+                  "xa",
+                  "xr",
+                  "xs",
+                  "xn",
+                  "xf",
+                  "xm"
+                ],
+                "target": "dispatch1"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "xo",
+                  "xa"
+                ],
+                "target": "frame"
+              }
+            }
+          },
+          {
+            "id": "dispatch1",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 1
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "opcode1",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "xop1",
+                  "opcode1"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "match1",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "xo1",
+                "type": "mutbuf"
+              },
+              {
+                "name": "xop1",
+                "type": "u64"
+              },
+              {
+                "name": "xa1",
+                "type": "u64"
+              },
+              {
+                "name": "xr1",
+                "type": "u64"
+              },
+              {
+                "name": "xs1",
+                "type": "u64"
+              },
+              {
+                "name": "xn1",
+                "type": "u64"
+              },
+              {
+                "name": "xf1",
+                "type": "u64"
+              },
+              {
+                "name": "xm1",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "match1",
+              "else": {
+                "args": [
+                  "xo1",
+                  "xop1",
+                  "xa1",
+                  "xr1",
+                  "xs1",
+                  "xn1",
+                  "xf1",
+                  "xm1"
+                ],
+                "target": "dispatch2"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "xo1",
+                  "xa1",
+                  "xf1"
+                ],
+                "target": "initial"
+              }
+            }
+          },
+          {
+            "id": "dispatch2",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 2
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "opcode2",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "xop2",
+                  "opcode2"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "match2",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "xo2",
+                "type": "mutbuf"
+              },
+              {
+                "name": "xop2",
+                "type": "u64"
+              },
+              {
+                "name": "xa2",
+                "type": "u64"
+              },
+              {
+                "name": "xr2",
+                "type": "u64"
+              },
+              {
+                "name": "xs2",
+                "type": "u64"
+              },
+              {
+                "name": "xn2",
+                "type": "u64"
+              },
+              {
+                "name": "xf2",
+                "type": "u64"
+              },
+              {
+                "name": "xm2",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "match2",
+              "else": {
+                "args": [
+                  "xo2",
+                  "xop2",
+                  "xa2",
+                  "xr2",
+                  "xs2",
+                  "xn2",
+                  "xf2",
+                  "xm2"
+                ],
+                "target": "dispatch3"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "xo2",
+                  "xs2",
+                  "xn2",
+                  "xm2"
+                ],
+                "target": "clock"
+              }
+            }
+          },
+          {
+            "id": "dispatch3",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 3
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "opcode3",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "xop3",
+                  "opcode3"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "match3",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "xo3",
+                "type": "mutbuf"
+              },
+              {
+                "name": "xop3",
+                "type": "u64"
+              },
+              {
+                "name": "xa3",
+                "type": "u64"
+              },
+              {
+                "name": "xr3",
+                "type": "u64"
+              },
+              {
+                "name": "xs3",
+                "type": "u64"
+              },
+              {
+                "name": "xn3",
+                "type": "u64"
+              },
+              {
+                "name": "xf3",
+                "type": "u64"
+              },
+              {
+                "name": "xm3",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "match3",
+              "else": {
+                "args": [
+                  "xo3",
+                  "xop3",
+                  "xa3",
+                  "xr3",
+                  "xs3",
+                  "xn3",
+                  "xf3",
+                  "xm3"
+                ],
+                "target": "dispatch4"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "xo3",
+                  "xr3",
+                  "xm3"
+                ],
+                "target": "timeout"
+              }
+            }
+          },
+          {
+            "id": "dispatch4",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 4
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "opcode4",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "xop4",
+                  "opcode4"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "match4",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "xo4",
+                "type": "mutbuf"
+              },
+              {
+                "name": "xop4",
+                "type": "u64"
+              },
+              {
+                "name": "xa4",
+                "type": "u64"
+              },
+              {
+                "name": "xr4",
+                "type": "u64"
+              },
+              {
+                "name": "xs4",
+                "type": "u64"
+              },
+              {
+                "name": "xn4",
+                "type": "u64"
+              },
+              {
+                "name": "xf4",
+                "type": "u64"
+              },
+              {
+                "name": "xm4",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "match4",
+              "else": {
+                "args": [
+                  "xo4",
+                  "xop4",
+                  "xa4",
+                  "xr4",
+                  "xs4",
+                  "xn4",
+                  "xf4",
+                  "xm4"
+                ],
+                "target": "dispatch5"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "xo4",
+                  "xa4",
+                  "xr4"
+                ],
+                "target": "io"
+              }
+            }
+          },
+          {
+            "id": "dispatch5",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 5
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "opcode5",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "xop5",
+                  "opcode5"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "match5",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "xo5",
+                "type": "mutbuf"
+              },
+              {
+                "name": "xop5",
+                "type": "u64"
+              },
+              {
+                "name": "xa5",
+                "type": "u64"
+              },
+              {
+                "name": "xr5",
+                "type": "u64"
+              },
+              {
+                "name": "xs5",
+                "type": "u64"
+              },
+              {
+                "name": "xn5",
+                "type": "u64"
+              },
+              {
+                "name": "xf5",
+                "type": "u64"
+              },
+              {
+                "name": "xm5",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "match5",
+              "else": {
+                "args": [],
+                "target": "invalid"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "xo5",
+                  "xr5"
+                ],
+                "target": "finalize"
+              }
+            }
+          },
+          {
+            "id": "frame",
+            "ops": [
+              {
+                "args": [
+                  "fo",
+                  "fa"
+                ],
+                "attrs": {
+                  "function": "tf_frame"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "frame_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "fo",
+                "type": "mutbuf"
+              },
+              {
+                "name": "fa",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "frame_res"
+              ]
+            }
+          },
+          {
+            "id": "initial",
+            "ops": [
+              {
+                "args": [
+                  "io_",
+                  "ia",
+                  "if_"
+                ],
+                "attrs": {
+                  "function": "tf_initial"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "initial_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "io_",
+                "type": "mutbuf"
+              },
+              {
+                "name": "ia",
+                "type": "u64"
+              },
+              {
+                "name": "if_",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "initial_res"
+              ]
+            }
+          },
+          {
+            "id": "clock",
+            "ops": [
+              {
+                "args": [
+                  "clo",
+                  "cls",
+                  "cln",
+                  "clm"
+                ],
+                "attrs": {
+                  "function": "tf_clock"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "clock_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "clo",
+                "type": "mutbuf"
+              },
+              {
+                "name": "cls",
+                "type": "u64"
+              },
+              {
+                "name": "cln",
+                "type": "u64"
+              },
+              {
+                "name": "clm",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "clock_res"
+              ]
+            }
+          },
+          {
+            "id": "timeout",
+            "ops": [
+              {
+                "args": [
+                  "to",
+                  "tr",
+                  "tm"
+                ],
+                "attrs": {
+                  "function": "tf_timeout"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "timeout_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "to",
+                "type": "mutbuf"
+              },
+              {
+                "name": "tr",
+                "type": "u64"
+              },
+              {
+                "name": "tm",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "timeout_res"
+              ]
+            }
+          },
+          {
+            "id": "io",
+            "ops": [
+              {
+                "args": [
+                  "uo",
+                  "ua",
+                  "ur"
+                ],
+                "attrs": {
+                  "function": "tf_io"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "io_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "uo",
+                "type": "mutbuf"
+              },
+              {
+                "name": "ua",
+                "type": "u64"
+              },
+              {
+                "name": "ur",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "io_res"
+              ]
+            }
+          },
+          {
+            "id": "finalize",
+            "ops": [
+              {
+                "args": [
+                  "zo",
+                  "zr"
+                ],
+                "attrs": {
+                  "function": "tf_finalize"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "finalize_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "zo",
+                "type": "mutbuf"
+              },
+              {
+                "name": "zr",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "finalize_res"
+              ]
+            }
+          },
+          {
+            "id": "invalid",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 4294967295
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "bad",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [],
+            "term": {
+              "op": "ret",
+              "values": [
+                "bad"
+              ]
+            }
+          },
+          {
+            "id": "short",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 4294967294
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "small",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [],
+            "term": {
+              "op": "ret",
+              "values": [
+                "small"
+              ]
+            }
+          }
+        ],
+        "effects": [
+          "read",
+          "write",
+          "trap"
+        ],
+        "entry": "entry",
+        "name": "f0",
+        "params": [
+          {
+            "name": "i",
+            "type": "readbuf"
+          },
+          {
+            "name": "o",
+            "type": "mutbuf"
+          },
+          {
+            "name": "s",
+            "type": "mutbuf"
+          }
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "id": "entry",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 1
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "lo",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 2097152
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "hi",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "a",
+                  "lo"
+                ],
+                "attrs": {},
+                "op": "compare.ge",
+                "out": [
+                  {
+                    "name": "okl",
+                    "type": "bool"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "a",
+                  "hi"
+                ],
+                "attrs": {},
+                "op": "compare.le",
+                "out": [
+                  {
+                    "name": "okh",
+                    "type": "bool"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "okl",
+                  "okh"
+                ],
+                "attrs": {},
+                "op": "bool.and",
+                "out": [
+                  {
+                    "name": "ok",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "o",
+                "type": "mutbuf"
+              },
+              {
+                "name": "a",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "ok",
+              "else": {
+                "args": [
+                  "o"
+                ],
+                "target": "bad"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "o"
+                ],
+                "target": "good"
+              }
+            }
+          },
+          {
+            "id": "good",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 10
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "g_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "g_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "go",
+                  "g_act",
+                  "g_zero",
+                  "g_zero",
+                  "g_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "g_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "go",
+                "type": "mutbuf"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "g_res"
+              ]
+            }
+          },
+          {
+            "id": "bad",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 9
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "b_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "b_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "bo",
+                  "b_act",
+                  "b_zero",
+                  "b_zero",
+                  "b_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "b_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "bo",
+                "type": "mutbuf"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "b_res"
+              ]
+            }
+          }
+        ],
+        "effects": [
+          "write",
+          "trap"
+        ],
+        "entry": "entry",
+        "name": "tf_frame",
+        "params": [
+          {
+            "name": "o",
+            "type": "mutbuf"
+          },
+          {
+            "name": "a",
+            "type": "u64"
+          }
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "id": "entry",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "z",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "a",
+                  "z"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "empty",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "o",
+                "type": "mutbuf"
+              },
+              {
+                "name": "a",
+                "type": "u64"
+              },
+              {
+                "name": "f",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "empty",
+              "else": {
+                "args": [
+                  "o"
+                ],
+                "target": "clock"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "o",
+                  "f"
+                ],
+                "target": "check"
+              }
+            }
+          },
+          {
+            "id": "check",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 1
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "one",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "cf",
+                  "one"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "ok",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "co",
+                "type": "mutbuf"
+              },
+              {
+                "name": "cf",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "ok",
+              "else": {
+                "args": [
+                  "co"
+                ],
+                "target": "done"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "co"
+                ],
+                "target": "final"
+              }
+            }
+          },
+          {
+            "id": "clock",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 1
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "c_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "c_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "clo",
+                  "c_act",
+                  "c_zero",
+                  "c_zero",
+                  "c_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "c_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "clo",
+                "type": "mutbuf"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "c_res"
+              ]
+            }
+          },
+          {
+            "id": "final",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 11
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "f_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "f_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "fo",
+                  "f_act",
+                  "f_zero",
+                  "f_zero",
+                  "f_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "f_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "fo",
+                "type": "mutbuf"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "f_res"
+              ]
+            }
+          },
+          {
+            "id": "done",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 5
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "d_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "d_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "do_",
+                  "d_act",
+                  "d_zero",
+                  "d_zero",
+                  "d_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "d_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "do_",
+                "type": "mutbuf"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "d_res"
+              ]
+            }
+          }
+        ],
+        "effects": [
+          "write",
+          "trap"
+        ],
+        "entry": "entry",
+        "name": "tf_initial",
+        "params": [
+          {
+            "name": "o",
+            "type": "mutbuf"
+          },
+          {
+            "name": "a",
+            "type": "u64"
+          },
+          {
+            "name": "f",
+            "type": "u64"
+          }
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "id": "entry",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 999999999
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "maxn",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "n",
+                  "maxn"
+                ],
+                "attrs": {},
+                "op": "compare.le",
+                "out": [
+                  {
+                    "name": "ok",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "o",
+                "type": "mutbuf"
+              },
+              {
+                "name": "s",
+                "type": "u64"
+              },
+              {
+                "name": "n",
+                "type": "u64"
+              },
+              {
+                "name": "m",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "ok",
+              "else": {
+                "args": [],
+                "target": "invalid"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "o",
+                  "s",
+                  "n",
+                  "m"
+                ],
+                "target": "live"
+              }
+            }
+          },
+          {
+            "id": "live",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "z",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "ls",
+                  "z"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "sz",
+                    "type": "bool"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "ln",
+                  "z"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "nz",
+                    "type": "bool"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "sz",
+                  "nz"
+                ],
+                "attrs": {},
+                "op": "bool.and",
+                "out": [
+                  {
+                    "name": "dead",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "lo",
+                "type": "mutbuf"
+              },
+              {
+                "name": "ls",
+                "type": "u64"
+              },
+              {
+                "name": "ln",
+                "type": "u64"
+              },
+              {
+                "name": "lm",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "dead",
+              "else": {
+                "args": [
+                  "lo",
+                  "ls",
+                  "ln",
+                  "lm"
+                ],
+                "target": "clamp"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "lo"
+                ],
+                "target": "deadline"
+              }
+            }
+          },
+          {
+            "id": "clamp",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 9223372036854775807
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "mx",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "cs",
+                  "mx"
+                ],
+                "attrs": {},
+                "op": "compare.gt",
+                "out": [
+                  {
+                    "name": "too",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "co",
+                "type": "mutbuf"
+              },
+              {
+                "name": "cs",
+                "type": "u64"
+              },
+              {
+                "name": "cn",
+                "type": "u64"
+              },
+              {
+                "name": "cm",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "too",
+              "else": {
+                "args": [
+                  "co",
+                  "cs",
+                  "cn",
+                  "cm"
+                ],
+                "target": "micro"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "co",
+                  "mx",
+                  "cn",
+                  "cm"
+                ],
+                "target": "micro"
+              }
+            }
+          },
+          {
+            "id": "micro",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 1000
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "div",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "mn",
+                  "div"
+                ],
+                "attrs": {},
+                "op": "int.div.checked",
+                "out": [
+                  {
+                    "name": "us",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "mz",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "ms",
+                  "mz"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "sz2",
+                    "type": "bool"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "us",
+                  "mz"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "uz",
+                    "type": "bool"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "sz2",
+                  "uz"
+                ],
+                "attrs": {},
+                "op": "bool.and",
+                "out": [
+                  {
+                    "name": "tiny",
+                    "type": "bool"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 1
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "single",
+                    "type": "u64"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "mo",
+                "type": "mutbuf"
+              },
+              {
+                "name": "ms",
+                "type": "u64"
+              },
+              {
+                "name": "mn",
+                "type": "u64"
+              },
+              {
+                "name": "mm",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "tiny",
+              "else": {
+                "args": [
+                  "mo",
+                  "ms",
+                  "us",
+                  "mm"
+                ],
+                "target": "mode"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "mo",
+                  "ms",
+                  "single",
+                  "mm"
+                ],
+                "target": "mode"
+              }
+            }
+          },
+          {
+            "id": "mode",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "readmode",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "pm",
+                  "readmode"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "rd",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "po",
+                "type": "mutbuf"
+              },
+              {
+                "name": "ps",
+                "type": "u64"
+              },
+              {
+                "name": "pu",
+                "type": "u64"
+              },
+              {
+                "name": "pm",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "rd",
+              "else": {
+                "args": [
+                  "po",
+                  "ps",
+                  "pu"
+                ],
+                "target": "write"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "po",
+                  "ps",
+                  "pu"
+                ],
+                "target": "read"
+              }
+            }
+          },
+          {
+            "id": "read",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 2
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "r_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "r_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "ro",
+                  "r_act",
+                  "rs",
+                  "ru",
+                  "r_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "r_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "ro",
+                "type": "mutbuf"
+              },
+              {
+                "name": "rs",
+                "type": "u64"
+              },
+              {
+                "name": "ru",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "r_res"
+              ]
+            }
+          },
+          {
+            "id": "write",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 12
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "w_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "w_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "wo",
+                  "w_act",
+                  "ws",
+                  "wu",
+                  "w_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "w_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "wo",
+                "type": "mutbuf"
+              },
+              {
+                "name": "ws",
+                "type": "u64"
+              },
+              {
+                "name": "wu",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "w_res"
+              ]
+            }
+          },
+          {
+            "id": "deadline",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 7
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "d_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "d_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "do_",
+                  "d_act",
+                  "d_zero",
+                  "d_zero",
+                  "d_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "d_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "do_",
+                "type": "mutbuf"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "d_res"
+              ]
+            }
+          },
+          {
+            "id": "invalid",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 4294967295
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "bad",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [],
+            "term": {
+              "op": "ret",
+              "values": [
+                "bad"
+              ]
+            }
+          }
+        ],
+        "effects": [
+          "write",
+          "trap"
+        ],
+        "entry": "entry",
+        "name": "tf_clock",
+        "params": [
+          {
+            "name": "o",
+            "type": "mutbuf"
+          },
+          {
+            "name": "s",
+            "type": "u64"
+          },
+          {
+            "name": "n",
+            "type": "u64"
+          },
+          {
+            "name": "m",
+            "type": "u64"
+          }
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "id": "entry",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "z",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "r",
+                  "z"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "ok",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "o",
+                "type": "mutbuf"
+              },
+              {
+                "name": "r",
+                "type": "u64"
+              },
+              {
+                "name": "m",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "ok",
+              "else": {
+                "args": [
+                  "o",
+                  "r"
+                ],
+                "target": "errno"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "o",
+                  "m"
+                ],
+                "target": "mode"
+              }
+            }
+          },
+          {
+            "id": "mode",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "readmode",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "mm",
+                  "readmode"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "rd",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "mo",
+                "type": "mutbuf"
+              },
+              {
+                "name": "mm",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "rd",
+              "else": {
+                "args": [
+                  "mo"
+                ],
+                "target": "write"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "mo"
+                ],
+                "target": "read"
+              }
+            }
+          },
+          {
+            "id": "read",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 3
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "r_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "r_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "ro",
+                  "r_act",
+                  "r_zero",
+                  "r_zero",
+                  "r_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "r_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "ro",
+                "type": "mutbuf"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "r_res"
+              ]
+            }
+          },
+          {
+            "id": "write",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 13
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "w_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "w_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "wo",
+                  "w_act",
+                  "w_zero",
+                  "w_zero",
+                  "w_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "w_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "wo",
+                "type": "mutbuf"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "w_res"
+              ]
+            }
+          },
+          {
+            "id": "errno",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 18446744073709547521
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "min",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "er",
+                  "min"
+                ],
+                "attrs": {},
+                "op": "compare.ge",
+                "out": [
+                  {
+                    "name": "valid",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "eo",
+                "type": "mutbuf"
+              },
+              {
+                "name": "er",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "valid",
+              "else": {
+                "args": [],
+                "target": "invalid"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "eo",
+                  "er"
+                ],
+                "target": "error"
+              }
+            }
+          },
+          {
+            "id": "error",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "negzero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "negzero",
+                  "xr"
+                ],
+                "attrs": {},
+                "op": "int.sub.wrap",
+                "out": [
+                  {
+                    "name": "en",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 8
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "x_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "x_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "xo",
+                  "x_act",
+                  "en",
+                  "x_zero",
+                  "x_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "x_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "xo",
+                "type": "mutbuf"
+              },
+              {
+                "name": "xr",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "x_res"
+              ]
+            }
+          },
+          {
+            "id": "invalid",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 4294967295
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "bad",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [],
+            "term": {
+              "op": "ret",
+              "values": [
+                "bad"
+              ]
+            }
+          }
+        ],
+        "effects": [
+          "write",
+          "trap"
+        ],
+        "entry": "entry",
+        "name": "tf_timeout",
+        "params": [
+          {
+            "name": "o",
+            "type": "mutbuf"
+          },
+          {
+            "name": "r",
+            "type": "u64"
+          },
+          {
+            "name": "m",
+            "type": "u64"
+          }
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "id": "entry",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "z",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "r",
+                  "z"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "eof",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "o",
+                "type": "mutbuf"
+              },
+              {
+                "name": "a",
+                "type": "u64"
+              },
+              {
+                "name": "r",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "eof",
+              "else": {
+                "args": [
+                  "o",
+                  "a",
+                  "r"
+                ],
+                "target": "nonzero"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "o"
+                ],
+                "target": "endio"
+              }
+            }
+          },
+          {
+            "id": "nonzero",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 9223372036854775807
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "maxpos",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "nr",
+                  "maxpos"
+                ],
+                "attrs": {},
+                "op": "compare.le",
+                "out": [
+                  {
+                    "name": "pos",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "no",
+                "type": "mutbuf"
+              },
+              {
+                "name": "na",
+                "type": "u64"
+              },
+              {
+                "name": "nr",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "pos",
+              "else": {
+                "args": [
+                  "no",
+                  "nr"
+                ],
+                "target": "errno"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "no",
+                  "na",
+                  "nr"
+                ],
+                "target": "advance"
+              }
+            }
+          },
+          {
+            "id": "advance",
+            "ops": [
+              {
+                "args": [
+                  "ar",
+                  "aa"
+                ],
+                "attrs": {},
+                "op": "compare.le",
+                "out": [
+                  {
+                    "name": "fit",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "ao",
+                "type": "mutbuf"
+              },
+              {
+                "name": "aa",
+                "type": "u64"
+              },
+              {
+                "name": "ar",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "fit",
+              "else": {
+                "args": [],
+                "target": "invalid"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "ao",
+                  "ar"
+                ],
+                "target": "moved"
+              }
+            }
+          },
+          {
+            "id": "moved",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 4
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "m_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "m_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "mo",
+                  "m_act",
+                  "mr",
+                  "m_zero",
+                  "m_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "m_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "mo",
+                "type": "mutbuf"
+              },
+              {
+                "name": "mr",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "m_res"
+              ]
+            }
+          },
+          {
+            "id": "errno",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 18446744073709551612
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "eintr",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "er",
+                  "eintr"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "interrupted",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "eo",
+                "type": "mutbuf"
+              },
+              {
+                "name": "er",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "interrupted",
+              "else": {
+                "args": [
+                  "eo",
+                  "er"
+                ],
+                "target": "range"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "eo"
+                ],
+                "target": "clock"
+              }
+            }
+          },
+          {
+            "id": "range",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 18446744073709547521
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "min",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "rr",
+                  "min"
+                ],
+                "attrs": {},
+                "op": "compare.ge",
+                "out": [
+                  {
+                    "name": "valid",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "ro",
+                "type": "mutbuf"
+              },
+              {
+                "name": "rr",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "valid",
+              "else": {
+                "args": [],
+                "target": "invalid"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "ro",
+                  "rr"
+                ],
+                "target": "error"
+              }
+            }
+          },
+          {
+            "id": "error",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "negzero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "negzero",
+                  "xr"
+                ],
+                "attrs": {},
+                "op": "int.sub.wrap",
+                "out": [
+                  {
+                    "name": "en",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 8
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "x_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "x_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "xo",
+                  "x_act",
+                  "en",
+                  "x_zero",
+                  "x_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "x_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "xo",
+                "type": "mutbuf"
+              },
+              {
+                "name": "xr",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "x_res"
+              ]
+            }
+          },
+          {
+            "id": "clock",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 1
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "c_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "c_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "co",
+                  "c_act",
+                  "c_zero",
+                  "c_zero",
+                  "c_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "c_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "co",
+                "type": "mutbuf"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "c_res"
+              ]
+            }
+          },
+          {
+            "id": "endio",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 6
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "f_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "f_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "fo",
+                  "f_act",
+                  "f_zero",
+                  "f_zero",
+                  "f_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "f_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "fo",
+                "type": "mutbuf"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "f_res"
+              ]
+            }
+          },
+          {
+            "id": "invalid",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 4294967295
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "bad",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [],
+            "term": {
+              "op": "ret",
+              "values": [
+                "bad"
+              ]
+            }
+          }
+        ],
+        "effects": [
+          "write",
+          "trap"
+        ],
+        "entry": "entry",
+        "name": "tf_io",
+        "params": [
+          {
+            "name": "o",
+            "type": "mutbuf"
+          },
+          {
+            "name": "a",
+            "type": "u64"
+          },
+          {
+            "name": "r",
+            "type": "u64"
+          }
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "id": "entry",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 1
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "one",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "r",
+                  "one"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "ok",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "o",
+                "type": "mutbuf"
+              },
+              {
+                "name": "r",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "ok",
+              "else": {
+                "args": [
+                  "o",
+                  "r"
+                ],
+                "target": "check"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "o"
+                ],
+                "target": "good"
+              }
+            }
+          },
+          {
+            "id": "check",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "z",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "cr",
+                  "z"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "dead",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "co",
+                "type": "mutbuf"
+              },
+              {
+                "name": "cr",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "dead",
+              "else": {
+                "args": [],
+                "target": "invalid"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "co"
+                ],
+                "target": "deadline"
+              }
+            }
+          },
+          {
+            "id": "good",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 5
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "g_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "g_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "go",
+                  "g_act",
+                  "g_zero",
+                  "g_zero",
+                  "g_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "g_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "go",
+                "type": "mutbuf"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "g_res"
+              ]
+            }
+          },
+          {
+            "id": "deadline",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 7
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "d_act",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "d_zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "do_",
+                  "d_act",
+                  "d_zero",
+                  "d_zero",
+                  "d_zero"
+                ],
+                "attrs": {
+                  "function": "tf_emit"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "d_res",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "do_",
+                "type": "mutbuf"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "d_res"
+              ]
+            }
+          },
+          {
+            "id": "invalid",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 4294967295
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "bad",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [],
+            "term": {
+              "op": "ret",
+              "values": [
+                "bad"
+              ]
+            }
+          }
+        ],
+        "effects": [
+          "write",
+          "trap"
+        ],
+        "entry": "entry",
+        "name": "tf_finalize",
+        "params": [
+          {
+            "name": "o",
+            "type": "mutbuf"
+          },
+          {
+            "name": "r",
+            "type": "u64"
+          }
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "id": "entry",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "offset0",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "o",
+                  "offset0",
+                  "a"
+                ],
+                "attrs": {
+                  "function": "tf_write"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "tf_write_result0",
+                    "type": "u32"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 8
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "offset1",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "o",
+                  "offset1",
+                  "b"
+                ],
+                "attrs": {
+                  "function": "tf_write"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "tf_write_result1",
+                    "type": "u32"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 16
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "offset2",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "o",
+                  "offset2",
+                  "c"
+                ],
+                "attrs": {
+                  "function": "tf_write"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "tf_write_result2",
+                    "type": "u32"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 24
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "offset3",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "o",
+                  "offset3",
+                  "d"
+                ],
+                "attrs": {
+                  "function": "tf_write"
+                },
+                "op": "call",
+                "out": [
+                  {
+                    "name": "tf_write_result3",
+                    "type": "u32"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "ok",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "o",
+                "type": "mutbuf"
+              },
+              {
+                "name": "a",
+                "type": "u64"
+              },
+              {
+                "name": "b",
+                "type": "u64"
+              },
+              {
+                "name": "c",
+                "type": "u64"
+              },
+              {
+                "name": "d",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "ok"
+              ]
+            }
+          }
+        ],
+        "effects": [
+          "write",
+          "trap"
+        ],
+        "entry": "entry",
+        "name": "tf_emit",
+        "params": [
+          {
+            "name": "o",
+            "type": "mutbuf"
+          },
+          {
+            "name": "a",
+            "type": "u64"
+          },
+          {
+            "name": "b",
+            "type": "u64"
+          },
+          {
+            "name": "c",
+            "type": "u64"
+          },
+          {
+            "name": "d",
+            "type": "u64"
+          }
+        ],
+        "returns": [
+          "u32"
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "id": "entry",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "zero",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 1
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "one",
+                    "type": "u64"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "i",
+                "type": "readbuf"
+              },
+              {
+                "name": "at",
+                "type": "usize"
+              },
+              {
+                "name": "width",
+                "type": "usize"
+              }
+            ],
+            "term": {
+              "args": [
+                "i",
+                "at",
+                "width",
+                "zero",
+                "one"
+              ],
+              "op": "jump",
+              "target": "byte"
+            }
+          },
+          {
+            "id": "byte",
+            "ops": [
+              {
+                "args": [
+                  "byte__bi",
+                  "byte__ba"
+                ],
+                "attrs": {},
+                "op": "buffer.load",
+                "out": [
+                  {
+                    "name": "byte__octet",
+                    "type": "u8"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "byte__octet"
+                ],
+                "attrs": {
+                  "mode": "wrap"
+                },
+                "op": "int.cast",
+                "out": [
+                  {
+                    "name": "byte__value",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "byte__value",
+                  "byte__bm"
+                ],
+                "attrs": {},
+                "op": "int.mul.wrap",
+                "out": [
+                  {
+                    "name": "byte__part",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "byte__bv",
+                  "byte__part"
+                ],
+                "attrs": {},
+                "op": "int.add.wrap",
+                "out": [
+                  {
+                    "name": "byte__next",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 1
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "byte__single",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "byte__bw",
+                  "byte__single"
+                ],
+                "attrs": {},
+                "op": "int.sub.wrap",
+                "out": [
+                  {
+                    "name": "byte__remaining",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "byte__bw",
+                  "byte__single"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "byte__finished",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "byte__bi",
+                "type": "readbuf"
+              },
+              {
+                "name": "byte__ba",
+                "type": "usize"
+              },
+              {
+                "name": "byte__bw",
+                "type": "usize"
+              },
+              {
+                "name": "byte__bv",
+                "type": "u64"
+              },
+              {
+                "name": "byte__bm",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "cond": "byte__finished",
+              "else": {
+                "args": [
+                  "byte__bi",
+                  "byte__ba",
+                  "byte__remaining",
+                  "byte__next",
+                  "byte__bm"
+                ],
+                "target": "again"
+              },
+              "op": "branch",
+              "then": {
+                "args": [
+                  "byte__next"
+                ],
+                "target": "done"
+              }
+            }
+          },
+          {
+            "id": "again",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 1
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "again__step",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 256
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "again__base",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "again__aa",
+                  "again__step"
+                ],
+                "attrs": {},
+                "op": "int.add.wrap",
+                "out": [
+                  {
+                    "name": "again__after",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "again__am",
+                  "again__base"
+                ],
+                "attrs": {},
+                "op": "int.mul.wrap",
+                "out": [
+                  {
+                    "name": "again__multiplier",
+                    "type": "u64"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "again__ai",
+                "type": "readbuf"
+              },
+              {
+                "name": "again__aa",
+                "type": "usize"
+              },
+              {
+                "name": "again__aw",
+                "type": "usize"
+              },
+              {
+                "name": "again__av",
+                "type": "u64"
+              },
+              {
+                "name": "again__am",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "args": [
+                "again__ai",
+                "again__after",
+                "again__aw",
+                "again__av",
+                "again__multiplier"
+              ],
+              "op": "jump",
+              "target": "byte"
+            }
+          },
+          {
+            "id": "done",
+            "ops": [],
+            "params": [
+              {
+                "name": "done__result",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "op": "ret",
+              "values": [
+                "done__result"
+              ]
+            }
+          }
+        ],
+        "effects": [
+          "read",
+          "trap"
+        ],
+        "entry": "entry",
+        "name": "tf_read",
+        "params": [
+          {
+            "name": "i",
+            "type": "readbuf"
+          },
+          {
+            "name": "at",
+            "type": "usize"
+          },
+          {
+            "name": "width",
+            "type": "usize"
+          }
+        ],
+        "returns": [
+          "u64"
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "id": "entry",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 8
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "width",
+                    "type": "usize"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "o",
+                "type": "mutbuf"
+              },
+              {
+                "name": "at",
+                "type": "usize"
+              },
+              {
+                "name": "value",
+                "type": "u64"
+              }
+            ],
+            "term": {
+              "args": [
+                "o",
+                "at",
+                "value",
+                "width"
+              ],
+              "op": "jump",
+              "target": "byte"
+            }
+          },
+          {
+            "id": "byte",
+            "ops": [
+              {
+                "args": [
+                  "byte__bv"
+                ],
+                "attrs": {
+                  "mode": "wrap"
+                },
+                "op": "int.cast",
+                "out": [
+                  {
+                    "name": "byte__octet",
+                    "type": "u8"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "byte__bo",
+                  "byte__ba",
+                  "byte__octet"
+                ],
+                "attrs": {},
+                "op": "buffer.store",
+                "out": []
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 1
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "byte__single",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "byte__bw",
+                  "byte__single"
+                ],
+                "attrs": {},
+                "op": "compare.eq",
+                "out": [
+                  {
+                    "name": "byte__finished",
+                    "type": "bool"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "byte__bo",
+                "type": "mutbuf"
+              },
+              {
+                "name": "byte__ba",
+                "type": "usize"
+              },
+              {
+                "name": "byte__bv",
+                "type": "u64"
+              },
+              {
+                "name": "byte__bw",
+                "type": "usize"
+              }
+            ],
+            "term": {
+              "cond": "byte__finished",
+              "else": {
+                "args": [
+                  "byte__bo",
+                  "byte__ba",
+                  "byte__bv",
+                  "byte__bw"
+                ],
+                "target": "again"
+              },
+              "op": "branch",
+              "then": {
+                "args": [],
+                "target": "done"
+              }
+            }
+          },
+          {
+            "id": "again",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 1
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "again__one",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [],
+                "attrs": {
+                  "value": 256
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "again__base",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "again__aa",
+                  "again__one"
+                ],
+                "attrs": {},
+                "op": "int.add.wrap",
+                "out": [
+                  {
+                    "name": "again__after",
+                    "type": "usize"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "again__av",
+                  "again__base"
+                ],
+                "attrs": {},
+                "op": "int.div.checked",
+                "out": [
+                  {
+                    "name": "again__rest",
+                    "type": "u64"
+                  }
+                ]
+              },
+              {
+                "args": [
+                  "again__aw",
+                  "again__one"
+                ],
+                "attrs": {},
+                "op": "int.sub.wrap",
+                "out": [
+                  {
+                    "name": "again__remaining",
+                    "type": "usize"
+                  }
+                ]
+              }
+            ],
+            "params": [
+              {
+                "name": "again__ao",
+                "type": "mutbuf"
+              },
+              {
+                "name": "again__aa",
+                "type": "usize"
+              },
+              {
+                "name": "again__av",
+                "type": "u64"
+              },
+              {
+                "name": "again__aw",
+                "type": "usize"
+              }
+            ],
+            "term": {
+              "args": [
+                "again__ao",
+                "again__after",
+                "again__rest",
+                "again__remaining"
+              ],
+              "op": "jump",
+              "target": "byte"
+            }
+          },
+          {
+            "id": "done",
+            "ops": [
+              {
+                "args": [],
+                "attrs": {
+                  "value": 0
+                },
+                "op": "const",
+                "out": [
+                  {
+                    "name": "done__success",
+                    "type": "u32"
+                  }
+                ]
+              }
+            ],
+            "params": [],
+            "term": {
+              "op": "ret",
+              "values": [
+                "done__success"
+              ]
+            }
+          }
+        ],
+        "effects": [
+          "write",
+          "trap"
+        ],
+        "entry": "entry",
+        "name": "tf_write",
+        "params": [
+          {
+            "name": "o",
+            "type": "mutbuf"
+          },
+          {
+            "name": "at",
+            "type": "usize"
+          },
+          {
+            "name": "value",
+            "type": "u64"
+          }
+        ],
+        "returns": [
+          "u32"
+        ]
+      }
+    ],
+    "module": "trnm_tcp_frame_step_v1",
+    "schema": "hepta.hia.program.v8"
+  },
+  "source_identites": {
+    "hia/components.json": [
+      1100655,
+      "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    ],
+    "hia/platform/tcp_frame_io_v1/CONTRACT.md": [
+      3844,
+      "da52eb5568b723ede8a5e2f2c859e38fdd3e70df09012c5287101eb1c6d739aa"
+    ],
+    "hia/platform/tcp_frame_io_v1/PUBLIC_CLIENT_WRITE.md": [
+      2929,
+      "e0c7d81b07b330903b27ae0d9ef12ec9e55b1c502a7de621e6765b3b074bf6d5"
+    ],
+    "hia/platform/tcp_frame_io_v1/consumer_publish.py": [
+      4891,
+      "55d9a0c5b71827e6473db764f8162c145766d510c11ac758fd8088af3570a486"
+    ],
+    "hia/platform/tcp_frame_io_v1/frame_io.rs": [
+      16880,
+      "f04cae6df28a952c12b8bba993334669b6280d4556e2916ca79933fb599e5947"
+    ],
+    "hia/platform/tcp_frame_io_v1/ingress-original-exact.rs": [
+      2395,
+      "f8086a181a335b4c1b76ae9738d88b396367601a165150ed1378cfa3d6cc1275"
+    ],
+    "hia/platform/tcp_frame_io_v1/ingress-slow-original-exact.rs": [
+      777,
+      "23a6ed3b2fcd7f1f8e96f4db6fdb9b435cbe60f7c07e2f878f92648108ae1f5d"
+    ],
+    "hia/platform/tcp_frame_io_v1/linux_x64.S": [
+      693,
+      "fa6b60fafef17dd21b587b07906d5fae1b47b2e6deff43b4963b4336557044c0"
+    ],
+    "hia/platform/tcp_frame_io_v1/public-client-write-actual.rs": [
+      10392,
+      "bb140cc3864dbd2196af0e61a5811cc842b91361102180228bb89739f792f37d"
+    ],
+    "hia/platform/tcp_frame_io_v1/public_v2-client-write-original.rs": [
+      682,
+      "cfc87fc4e3b4beb9cf7260614b6523bebb5aa9a36cf691ff00d00d60a013c163"
+    ],
+    "hia/platform/tcp_frame_io_v1/public_v3-client-write-original.rs": [
+      682,
+      "cfc87fc4e3b4beb9cf7260614b6523bebb5aa9a36cf691ff00d00d60a013c163"
+    ],
+    "hia/platform/tcp_frame_io_v1/qualify.py": [
+      5624,
+      "cc30b3bd912e53d221ddc1142b00b2a33a7f9f41e3694bcb0ed7ac2586ce66ad"
+    ],
+    "hia/platform/tcp_frame_io_v1/qualify_public_client_write.py": [
+      5846,
+      "37536ff4c235837a81a2582685c7754c8383d47252bf1449589c56fbb4883a6f"
+    ],
+    "hia/platform/tcp_frame_io_v1/step.hepta": [
+      13463,
+      "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a"
+    ],
+    "hia/toolchain.lock.json": [
+      221,
+      "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    ],
+    "hia/tools/toolchain.py": [
+      14370,
+      "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    ],
+    "trillionnium/Cargo.lock": [
+      42602,
+      "478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119"
+    ],
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": [
+      4221,
+      "1eee95c3c918842ad61788fba19b11970ed1df189bdf01284600fc5c53c93d12"
+    ],
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs": [
+      235933,
+      "af583743dbd05cf807ea98981911ae035bc53b6430f232911ba11ec97302364d"
+    ],
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v2.rs": [
+      114075,
+      "505a4f5038a3b63268c1a620cc98957bea3c9b943a0af74bebc7c12618eac502"
+    ],
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs": [
+      446803,
+      "826c7bb820388a5819769745924e5a58a5b14b0f1e1594d8d5b56603e52f80ab"
+    ],
+    "trillionnium/crates/trnm-transport/Cargo.toml": [
+      526,
+      "84c7dd96e65b7c42ba4d17b0793d745a09c50f43190a3047295f8e6b5b0a42f3"
+    ],
+    "trillionnium/crates/trnm-transport/build.rs": [
+      5481,
+      "b85086e66696af5373cab0dae1ed45c690ce8925979a99ea30b97d2842ad3bfd"
+    ],
+    "trillionnium/crates/trnm-transport/src/lib.rs": [
+      20754,
+      "6566c3237143f3e2dc0a28df895239fdfd1ac97f38683e62d15b9844e2182d1f"
+    ],
+    "trillionnium/crates/trnm-transport/src/tcp_frame.rs": [
+      6491,
+      "86e28974e7e10ac468b54461491cd5252bba74370e74dc248a26943961180e04"
+    ]
+  },
+  "archive": [
+    17182,
+    "b16f1edf019c8d53f203ceb0ba26bc57c62a64db973241ac5fe856eed641f676"
+  ],
+  "status": "INSTALLED_NOT_EXECUTED",
+  "production_activation": false
+}

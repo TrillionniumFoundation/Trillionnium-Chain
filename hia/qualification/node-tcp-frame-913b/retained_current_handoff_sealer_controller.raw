@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Seal original four-profile TCP results and their complete current source inverse.
+This writer accepts a natural completed original runtime. It performs no product run.
+"""
+from pathlib import Path
+import copy,hashlib,importlib.util,json,os,stat,sys
+sys.dont_write_bytecode=True
+os.umask(0o077)
+d=json.loads(sys.stdin.read())
+BASE="4fa93f305488edd3adb7192d3d4683c93f53e6af"
+TREE="f7a3b2991627c06a563a83196b565ddb9feec0c3"
+ROOT=Path("/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1")
+WORK=ROOT/"worktree-r1"
+OUT=ROOT/"handoff-resume-r1"
+def need(v,m):
+ if not v:raise ValueError(m)
+def ident(raw):return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+def pin(row):
+ v=row.get("identity",row);return {k:v[k] for k in ("bytes","sha256")}
+observed={}
+def read(path,expected=None):
+ p=Path(path);a=p.lstat()
+ need(p.is_absolute() and p.resolve(strict=True)==p and stat.S_ISREG(a.st_mode) and a.st_nlink==1,"regular original evidence required")
+ raw=p.read_bytes();b=p.lstat();mode=stat.S_IMODE(b.st_mode)
+ need(all(getattr(a,k)==getattr(b,k) for k in ("st_dev","st_ino","st_nlink","st_mode","st_size","st_mtime_ns","st_ctime_ns")),"original evidence changed")
+ if expected is not None:
+  need(ident(raw)==pin(expected),"original evidence pin differs: "+str(p))
+  em=expected.get("physical_mode",expected.get("mode"))
+  need(em is None or em==mode,"original evidence mode differs: "+str(p))
+ row={"path":str(p),"identity":ident(raw),"physical_mode":mode}
+ need(str(p) not in observed or observed[str(p)]==row,"original read interval differs")
+ observed[str(p)]=row
+ return raw,row
+def fixed(row):return read(row["path"],row)[0]
+def document(row):return json.loads(fixed(row))
+def norm(row):return {"path":row["path"],"identity":pin(row)}
+def mode(row):
+ value=row.get("physical_mode",row.get("mode"));need(type(value) is int,"source physical mode is missing");return value
+def row(raw,physical):
+ return {**ident(raw),"mode":"100755" if physical&0o111 else "100644","blob":hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest(),"posix_mode":physical}
+def put(name,raw):
+ p=OUT/name
+ need(p.parent==OUT and not p.exists(),"new exact handoff output required")
+ with p.open("xb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
+ actual,ref=read(p);need(actual==raw and ref["physical_mode"]==0o600,"handoff exact readback differs")
+ return norm(ref)
+def save(name,value):return put(name,(json.dumps(value,indent=2,sort_keys=True)+"\n").encode())
+
+need(not OUT.exists() and d["root"]==str(ROOT) and d["research_targets"]==[],"new exact current handoff required")
+component=document(d["component_result"]);prep=document(d["source_preparation"])
+need(component["status"]=="PASS_ACTUAL_FOUR_NODE_TCP_PROFILES" and component["schema"]=="trnm.node-tcp-frame-canonical-merge.actual-component.v1","complete actual component report required")
+need(component["worktree"]==prep["worktree"]==str(WORK) and component["source_parent"]==prep["source_parent"]=={"commit":BASE,"tree":TREE},"actual source role differs")
+need(component["actual_parent"] is None and prep["actual_parent"] is None and component["research_targets"]==[],"unpublished source context relabelled")
+need(component["initial_source_count"]==6623 and component["final_source_count"]==6628 and component["source_interval_unchanged"] is True and component["source_interval_guard"] is True and "error" not in component and "final_guard_error" not in component,"current full source interval incomplete")
+need(component["whole_node_qualified"] is False and component["actual_ready_created"] is False and component["actual_push_performed"] is False and component["execution_git_index_created"] is False,"component scope overstated")
+need(norm(component["source_preparation"])==norm(d["source_preparation"]) and norm(component["controller"])==norm(d["component_controller"]),"actual controller or preparation changed")
+capture_source=fixed(d["capture_controller"])
+spec=importlib.util.spec_from_file_location("tcp_current_handoff_capture",d["capture_controller"]["path"]);capture=importlib.util.module_from_spec(spec);spec.loader.exec_module(capture)
+need(component["scope"]==capture.SCOPE and capture.BASE==BASE and capture.TREE==TREE,"current exact product scope differs")
+need(len(component["commands"])==87 and component["commands"][-1]["name"]=="original-full-migration-gate" and all(x.get("returncode")==0 and x.get("timed_out") is False and x.get("launch_error") is None for x in component["commands"]),"complete current commands required")
+need(component["prior_failed_job_relabelled"] is False and component["failed_command_relabelled"] is False and component["all_four_profiles_executed_in_one_job"] is False and component["all_four_profiles_completed_across_exact_original_and_continuation"] is True,"continuation scope or failure history differs")
+retained=document(component["retained_failed_component_result"])
+need(retained["status"]=="FAIL" and len(retained["commands"])==43 and component["commands"][:42]==retained["commands"][:42] and len(component["commands"][42:])==45,"exact retained and new command partition differs")
+need(component["retained_completed_commands"]==[x["record"] for x in retained["commands"][:42]] and component["resumed_commands"]==[x["record"] for x in component["commands"][42:]],"actual success command origins differ")
+need(norm(retained["controller"])==norm(component["retained_failed_component_controller"]) and norm(retained["source_preparation"])==norm(d["source_preparation"]),"original failed source/controller roles differ")
+failed_runtime=document(component["retained_failed_component_runtime"])
+need(failed_runtime["schema"]=="trnm.node-tcp-frame.exact-runtime-originals.v1","original failed runtime schema differs")
+failed_terminal=json.loads(failed_runtime["original_terminal_json"])
+need(failed_terminal["job_id"]==component["retained_prefix_job_id"] and failed_terminal["launch_nonce"]==component["retained_prefix_launch_nonce"] and failed_terminal["state"]=="failed" and failed_terminal["exit_code"]==1,"prior natural failure was relabelled")
+runtime=copy.deepcopy(d["component_runtime"])
+need(set(runtime)=={"schema","original_request","original_launch_json","original_terminal_json","original_stream_json"} and runtime["schema"]=="trnm.node-tcp-frame.exact-runtime-originals.v1","exact original runtime archive shape required")
+terminal=json.loads(runtime["original_terminal_json"])
+need(terminal["job_id"]==d["component_job"] and terminal["state"]=="succeeded" and terminal["exit_code"]==0 and terminal["cancelled"] is False and terminal["timed_out"] is False and terminal["automatic_retry"] is False and terminal["output_complete"] is True and terminal["output_durable"] is True,"actual natural successful runtime required")
+launch=json.loads(runtime["original_launch_json"])
+need(launch["job"]["id"]==d["component_job"] and launch["launch"]["ok"] is True,"original launch identity differs")
+before=document(component["source_before"]);after=document(component["source_after"]);initial=document(prep["source_map"]);parent=document(prep["parent_source_map"])
+need(before==after and len(after)==6628 and len(initial)==6623 and len(parent)==6608,"exact source domain differs")
+need(set(initial)<=set(after) and set(after)-set(initial)==set(capture.GENERATED),"fresh five generated paths differ")
+for name,ref in initial.items():
+ need(pin(ref)==pin(after[name]) and mode(ref)==mode(after[name]),"initial non-generated source changed")
+need(all(Path(ref["path"])==WORK/name for name,ref in after.items()),"actual current source root differs")
+changed=sorted(name for name,ref in after.items() if name not in parent or pin(ref)!=pin(parent[name]) or bool(mode(ref)&0o111)!=bool(mode(parent[name])&0o111))
+need(len(changed)==31 and sum(name in parent for name in changed)==11 and len(set(after)-set(parent))==20,"complete actual-parent source delta differs")
+for name,ref in parent.items():
+ if name not in changed:need(pin(ref)==pin(after[name]) and mode(ref)==mode(after[name]),"unchanged actual-parent source differs")
+changes={};overlay={}
+for name in changed:
+ raw,current=read(after[name]["path"],after[name]);after_row=row(raw,mode(after[name]))
+ previous=parent.get(name);old=fixed(previous) if previous else None
+ previous_row=row(old,mode(previous)) if previous else None
+ if previous:need(previous_row!=after_row,"changed source has identical complete endpoints")
+ overlay[name]=current
+ changes[name]={"before":previous_row,"after":after_row,"before_original":copy.deepcopy(previous),"after_original":copy.deepcopy(current),"before_hex":old.hex() if old is not None else None,"after_hex":raw.hex(),"complete_inverse_verified":True}
+need(not (WORK/".git/index").exists() and (WORK/".git/HEAD").read_bytes()==b"ref: refs/heads/feature/chain-hia-node-tcp-frame-913b\n","unborn source Git context differs")
+for original in d["additional_original_reports"].values():fixed(original)
+OUT.mkdir(mode=0o700)
+runtime_ref=save("component-runtime-originals.json",runtime)
+component_runtime={"job_id":d["component_job"],"launch_nonce":terminal["launch_nonce"],"original_apis":runtime_ref}
+retained_runtime={"job_id":component["retained_prefix_job_id"],"launch_nonce":component["retained_prefix_launch_nonce"],"original_apis":norm(component["retained_failed_component_runtime"])}
+runtime_roles={"preparation":d["preparation_runtime"],"retained_failed_component":retained_runtime,"component":component_runtime}
+verified_runtime={}
+for role,rr,controller in (("preparation",d["source_preparation"],d["preparation_controller"]),("retained_failed_component",component["retained_failed_component_result"],component["retained_failed_component_controller"]),("component",d["component_result"],d["component_controller"])):
+ validator=capture.retained_failure_runtime_evidence if role=="retained_failed_component" else capture.runtime_evidence
+ verified_runtime[role]=validator(role,runtime_roles[role],rr,controller)
+inverse_ref=save("source-inverse.json",{"schema":"trnm.node-tcp-frame.complete-current-source-inverse.v1","base":BASE,"tree":TREE,"source_changes":changes,"source_preparation":norm(d["source_preparation"]),"component_result":norm(d["component_result"]),"parent_source_map":norm(prep["parent_source_map"]),"current_source_map":norm(component["source_after"]),"complete_forward_and_inverse_verified":True,"research_targets":[]})
+overlay_ref=save("source-overlay.json",overlay)
+own_raw,own_ref=read(Path(__file__).resolve())
+handoff={"schema":"trnm.node-tcp-frame.current-component-handoff.v1","status":"ACTUAL_CURRENT_COMPONENT_QUALIFICATION_COMPLETE","base":BASE,"tree":TREE,"worktree":str(WORK),"actual_parent":None,"component_result":norm(d["component_result"]),"source_preparation":norm(d["source_preparation"]),"source_inverse":inverse_ref,"source_overlay":overlay_ref,"source_before":norm(component["source_before"]),"source_after":norm(component["source_after"]),"parent_source_map":norm(prep["parent_source_map"]),"initial_source_count":6623,"final_source_count":6628,"changed_source_count":31,"modified_parent_sources":11,"added_sources":20,"scope":component["scope"],"native_builds":component["native_builds"],"static_objects":component["static_objects"],"static_archives":component["static_archives"],"generated_metadata":component["generated_metadata"],"full_migration_command":component["full_migration_command"],"full_migration_result":component["full_migration_result"],"runtime":runtime_roles,"verified_natural_runtime":verified_runtime,"retained_component_handoff":prep["retained_component_handoff"],"retained_actual_component_result":prep["retained_actual_component_result"],"metadata_layer":prep["metadata_layer"],"metadata_review":prep["metadata_review"],"metadata_compiler_dependency_evidence":prep["metadata_compiler_dependency_evidence"],"source_layer_composition":prep["source_layer_composition"],"source_preparation_runtime_preserved":True,"prior_qualification_relabelled":False,"whole_node_qualified":False,"actual_ready_created":False,"actual_push_performed":False,"sealer_controller":norm(own_ref),"additional_original_reports":d["additional_original_reports"],"research_targets":[]}
+for key in ("retained_failed_component_result","retained_failed_component_controller","cache_repair"):
+ handoff[key]=norm(component[key])
+handoff["command_execution_origins"]=component["command_execution_origins"]
+handoff["all_four_profiles_executed_in_one_job"]=False
+handoff["prior_failed_job_relabelled"]=False
+handoff["all_four_profiles_completed_across_exact_original_and_continuation"]=True
+continuation_input={"worktree":str(WORK),"source_definition":norm(d["source_preparation"]),"runtime":runtime_roles,**{key:norm(component[key]) for key in ("retained_failed_component_result","retained_failed_component_controller","cache_repair")}}
+handoff["verified_continuation"]=capture.continuation_evidence(continuation_input,component,handoff,prep)
+handoff_ref=save("handoff-r1.json",handoff)
+extra=dict(d["additional_original_reports"]);extra["current_handoff_sealer_controller"]=norm(own_ref)
+for key in ("import_cfg_complete_inverse","retained_validation_failure","retained_validation_runtime"):
+ extra["original_tcp_"+key]=norm(prep[key])
+inputs={"schema":capture.INPUT_SCHEMA,"status":"READY_AFTER_ACTUAL_COMPONENT_VALIDATION","base":BASE,"tree":TREE,"worktree":str(WORK),"capture_root":d["capture_root"],"actual_parent_repository":str(capture.PARENT_REPOSITORY),"source_definition":norm(d["source_preparation"]),"preparation_controller":norm(d["preparation_controller"]),"component_controller":norm(d["component_controller"]),"component_result":norm(d["component_result"]),"current_component_handoff":handoff_ref,"source_overlay":overlay_ref,"source_inverse":inverse_ref,"migration_gate":norm(component["full_migration_command"]),"runtime":runtime_roles,"controls":{"capture-node-tcp-frame.py":norm(d["capture_controller"])},"additional_original_reports":extra,"research_targets":[]}
+for key in ("retained_failed_component_result","retained_failed_component_controller","cache_repair"):
+ inputs[key]=norm(component[key])
+inputs_ref=save("capture-inputs.json",inputs)
+for original in list(observed.values()):read(original["path"],original)
+capture.recheck()
+result=save("result.json",{"schema":"trnm.node-tcp-frame.current-component-handoff-sealing.v1","status":"SEALED_ACTUAL_CURRENT_COMPONENT_HANDOFF","handoff":handoff_ref,"capture_inputs":inputs_ref,"complete_current_source_inverse":inverse_ref,"source_overlay":overlay_ref,"component_runtime":runtime_ref,"scope":component["scope"],"source_count":6628,"changed_sources":31,"products_reexecuted":False,"source_files_written":False,"research_targets":[]})
+print(json.dumps({"status":"SEALED_ACTUAL_CURRENT_COMPONENT_HANDOFF","result":result,"handoff":handoff_ref,"capture_inputs":inputs_ref,"component_runtime":runtime_ref},sort_keys=True))

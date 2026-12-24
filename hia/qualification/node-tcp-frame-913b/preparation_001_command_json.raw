@@ -1,0 +1,44 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "--no-replace-objects",
+    "--git-dir",
+    "/data/chain-hia-913b-canonical4fa-reconciliation-r1/native-parent.git",
+    "rev-parse",
+    "4fa93f305488edd3adb7192d3d4683c93f53e6af^{tree}"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/preparation-r1",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "finished_monotonic_ns": 3488099981830797,
+  "launch_error": null,
+  "name": "read-actual-fixed4fa-tree-identity",
+  "returncode": 0,
+  "started_monotonic_ns": 3488099977617392,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/preparation-r1/command-001.stderr.raw",
+    "physical_mode": 384
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 41,
+      "sha256": "bd070b9eba68354dcb8b1c45f45e19ef09c084b20c51586c38c4baed7fba755b"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/preparation-r1/command-001.stdout.raw",
+    "physical_mode": 384
+  },
+  "timed_out": false,
+  "timeout": 180
+}

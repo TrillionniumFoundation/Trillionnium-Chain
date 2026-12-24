@@ -3263,7 +3263,7 @@
     "tests/fixtures/llm_material_runtime_bridge_v1/historical_target.json": "2f3c2aed7ff8e546c7cd2569f3b27bdeb9d30d30",
     "tests/fuzz/Cargo.lock": "a15bedeeb16c468aae3d4b0e8225395e787b2df1",
     "tests/fuzz/Cargo.toml": "a55d73741e6971601f1f3df6dec9b19a924d9a8e",
-    "trillionnium/Cargo.lock": "b13a73603073e6f97c5f5ec309d967b5e378db6a",
+    "trillionnium/Cargo.lock": "7dbb4377e74572c566ec9d58f9231aad21f4c3c9",
     "trillionnium/Cargo.toml": "9a0a5aa0c3fecdc0b1e0d373bfe7eb58f4679df6",
     "trillionnium/crates/trnm-checkpoint-store/Cargo.toml": "55f5d41a3c6dcb329f7136b1e665ffe5d8f6d9b3",
     "trillionnium/crates/trnm-checkpoint-store/examples/checkpoint_fault_domain_probe.rs": "bbdd8fd6aeeedd3bcd84c4619301c07f27d6d208",
@@ -3613,7 +3613,7 @@
     "trillionnium/crates/trnm-peer-lease/src/payload_recovery/part_02_owner.rs": "775597459251b4b1eff466e787138bf54ac8a02d",
     "trillionnium/crates/trnm-peer-lease/src/unix.rs": "737ef1ad60cf9bea816c8656c5f3e270e7aa3479",
     "trillionnium/crates/trnm-peer-lease/src/unix/connection_service.rs": "d01b7c0344e33d37d1ee4c1d9c96b4a33dd20b77",
-    "trillionnium/crates/trnm-pon-node/Cargo.toml": "eeef4400bc65a56015d6c941858d4612968b645f",
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": "e8c3d1046ca6713c726848ba0b8c713f73f45ab0",
     "trillionnium/crates/trnm-pon-node/examples/native_reorg_query_cost.rs": "f9648aa9ff95d30066326d7a362c5c03134bc466",
     "trillionnium/crates/trnm-pon-node/examples/pon_w1_cost_matrix_v2.rs": "e3a3c2a893eb1c7ee99dd93d2993e8b26ce2d2e3",
     "trillionnium/crates/trnm-pon-node/examples/pon_w1_lifecycle_cost_v4.rs": "e1870e82a3ddfb9e117d6c0e232acb23ca9c4008",
@@ -3644,7 +3644,7 @@
     "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs": "c70b9948f48d8349f63420b6c82d70ef9cf2afa6",
     "trillionnium/crates/trnm-pon-node/src/host_kernel_parent_relative_tests.rs": "8863dcf84a06a1157b50cd38dfe7faaf02327a72",
     "trillionnium/crates/trnm-pon-node/src/host_kernel_parent_resource_tests.rs": "77deace0b5f56d960ff3314909254a18bc4d100b",
-    "trillionnium/crates/trnm-pon-node/src/ingress.rs": "54c9187ccaef2582a924f3e862a98a9586f5235d",
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs": "6b4d7c8d4f033fbc2265e7274c9f4350a81be8d8",
     "trillionnium/crates/trnm-pon-node/src/ingress/account_scope_tests.rs": "8858c681dab4e555b8103ed1f003e83e59b1e0c3",
     "trillionnium/crates/trnm-pon-node/src/ingress/authenticated_recovery_tests.rs": "d7e8257f383a3d3e96d016b0f66274beeb943d8d",
     "trillionnium/crates/trnm-pon-node/src/ingress/execution_observation.rs": "791164ecbb7446f5105c9aa123139fb59863283a",
@@ -3679,8 +3679,8 @@
     "trillionnium/crates/trnm-pon-node/src/ingress/pq_network/tls/tests.rs": "d10b1fda832333d595539668cbae5a9d46d4ed4f",
     "trillionnium/crates/trnm-pon-node/src/ingress/pq_network/tls_endpoint.rs": "91a4cced81579c44769abe9b2b1244546c607250",
     "trillionnium/crates/trnm-pon-node/src/ingress/pq_network/tls_profile.rs": "3175a397a00274d15baa1e0a1dc4f01eb320b48a",
-    "trillionnium/crates/trnm-pon-node/src/ingress/public_v2.rs": "3a9fbe26283920a77ae4883a46153440abbe7e12",
-    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs": "00bcc318245ef6548054b3be352f7ee13eefe183",
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v2.rs": "546c8813123c497add5e5467c2ef55758b6d0348",
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs": "f15f8a3f6339d39bca9135b6aec1c9230f4fa317",
     "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/caller_grant_tests.rs": "d51558492a278d7ac97932f1c8af60eb34790f77",
     "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/canonical_packet.rs": "3dbb41869a8ddd936fde41fbd4683963242e1505",
     "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/canonical_packet/tests.rs": "89e683718dea3ffa1ed9c1d92a08a366447a4b9c",
@@ -4050,12 +4050,12 @@
     "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_settlement_v42.rs": "21d4064f402ae38db736672eedb4c32607e069b9",
     "trillionnium/crates/trnm-service-settlement/test-vectors/generate_fee_vectors.py": "57e61e3cf34b249d3f860567b95e505922ccae94",
     "trillionnium/crates/trnm-service-settlement/test-vectors/protocol_fee_u128.json": "52dd7813a3f378fc75d95d971495e17eb7b87ad7",
-    "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": "fd35a3da332d1d91756252d48b32cd8792a196f9",
-    "trillionnium/crates/trnm-sqlite-io-boundary/build.rs": "255fd40ffe7230bf9c3566d33c7f0ff32bf7d882",
+    "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": "4e803a5aa6fc5bf99a8137bf795b7daa7fe4c636",
+    "trillionnium/crates/trnm-sqlite-io-boundary/build.rs": "d5da6859e56beb91eb152ed8aac1541bb4b40e94",
     "trillionnium/crates/trnm-sqlite-io-boundary/build_loader_paths.rs": "f3909068ab58da8d147dfcaefdf69a3d44df41fa",
     "trillionnium/crates/trnm-sqlite-io-boundary/build_loader_paths_tests.rs": "5dbde738032978575d24384fececcae482fd9f4e",
     "trillionnium/crates/trnm-sqlite-io-boundary/src/ledger.rs": "63ce32294835663d8d4cad85f8f8ad51864459b2",
-    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs": "15f2e952dac12eaca18e3c1d35a3d1798b9bb420",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs": "449e344480dd1a269d160fd35b9f7f1492b05101",
     "trillionnium/crates/trnm-sqlite-io-boundary/src/owner.rs": "c18d0136648bbd68311d789d69e8ff59ec23e9d9",
     "trillionnium/crates/trnm-sqlite-io-boundary/src/reservation_v2_tests.rs": "ef3424afb6c77a391635a3d782a63f49bd4cda10",
     "trillionnium/crates/trnm-sqlite-io-boundary/src/sql.rs": "8914e65ed327051533b0163fa812c3689b0abcbf",
@@ -7799,5 +7799,126 @@
     "parity": "5c39176168476de17606d991446b4305493ae918",
     "roster": "02fac1a0f814600501036f0450d7876fd28cc59b",
     "witness": "f7b044f654b8865b41433dedeb2788f771aea572"
+  },
+  "node_tcp_frame_two_provider_source_identity_transition_v1": {
+    "actual_git_source_reference": {
+      "base": "4fa93f305488edd3adb7192d3d4683c93f53e6af",
+      "tree": "f7a3b2991627c06a563a83196b565ddb9feec0c3"
+    },
+    "canonical_provider_source_reference": {
+      "head": "a148b0c21cc5433bcb06a5e684516be0747b0261",
+      "tree": "55391edd990502b88705d61077e90422e8ec5b9a"
+    },
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      "trillionnium/Cargo.lock": {
+        "current_git_blob": "7dbb4377e74572c566ec9d58f9231aad21f4c3c9",
+        "current_identity": {
+          "bytes": 42602,
+          "sha256": "478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119"
+        },
+        "previous_git_blob": "b13a73603073e6f97c5f5ec309d967b5e378db6a"
+      },
+      "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+        "current_git_blob": "e8c3d1046ca6713c726848ba0b8c713f73f45ab0",
+        "current_identity": {
+          "bytes": 4221,
+          "sha256": "1eee95c3c918842ad61788fba19b11970ed1df189bdf01284600fc5c53c93d12"
+        },
+        "previous_git_blob": "eeef4400bc65a56015d6c941858d4612968b645f"
+      },
+      "trillionnium/crates/trnm-pon-node/src/ingress.rs": {
+        "current_git_blob": "6b4d7c8d4f033fbc2265e7274c9f4350a81be8d8",
+        "current_identity": {
+          "bytes": 235933,
+          "sha256": "af583743dbd05cf807ea98981911ae035bc53b6430f232911ba11ec97302364d"
+        },
+        "previous_git_blob": "54c9187ccaef2582a924f3e862a98a9586f5235d"
+      },
+      "trillionnium/crates/trnm-pon-node/src/ingress/public_v2.rs": {
+        "current_git_blob": "546c8813123c497add5e5467c2ef55758b6d0348",
+        "current_identity": {
+          "bytes": 114075,
+          "sha256": "505a4f5038a3b63268c1a620cc98957bea3c9b943a0af74bebc7c12618eac502"
+        },
+        "previous_git_blob": "3a9fbe26283920a77ae4883a46153440abbe7e12"
+      },
+      "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs": {
+        "current_git_blob": "f15f8a3f6339d39bca9135b6aec1c9230f4fa317",
+        "current_identity": {
+          "bytes": 446803,
+          "sha256": "826c7bb820388a5819769745924e5a58a5b14b0f1e1594d8d5b56603e52f80ab"
+        },
+        "previous_git_blob": "00bcc318245ef6548054b3be352f7ee13eefe183"
+      },
+      "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": {
+        "current_git_blob": "4e803a5aa6fc5bf99a8137bf795b7daa7fe4c636",
+        "current_identity": {
+          "bytes": 677,
+          "sha256": "57428156eeec3fb6fa4c0fc7f60f7704d5fc8d9cd3c93e3607f597d67bd897d3"
+        },
+        "previous_git_blob": "fd35a3da332d1d91756252d48b32cd8792a196f9"
+      },
+      "trillionnium/crates/trnm-sqlite-io-boundary/build.rs": {
+        "current_git_blob": "d5da6859e56beb91eb152ed8aac1541bb4b40e94",
+        "current_identity": {
+          "bytes": 21294,
+          "sha256": "c3b6046badc1a95314f3fe7bc3f5e1f0c651a011011e3af1afb233a9552ade55"
+        },
+        "previous_git_blob": "255fd40ffe7230bf9c3566d33c7f0ff32bf7d882"
+      },
+      "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs": {
+        "current_git_blob": "449e344480dd1a269d160fd35b9f7f1492b05101",
+        "current_identity": {
+          "bytes": 5555,
+          "sha256": "5758d3fcf6ceb9298a8c3c4151092d62dedef843331f23fad8c9e00f05c8dc78"
+        },
+        "previous_git_blob": "15f2e952dac12eaca18e3c1d35a3d1798b9bb420"
+      }
+    },
+    "metadata_binding_and_current_gates_pending": true,
+    "original_execution_git_parent": null,
+    "previous_corpus": {
+      "bytes": 777391,
+      "git_blob": "ac03df31927b9ed402eafb26a81abae7a72b02b7",
+      "sha256": "94997da4a67d8dc1397144fa68ae0f39e8007903c10bbfc425cad512661b6b85"
+    },
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_count": 3660,
+    "retained_actual_component": {
+      "actual_tests": 40,
+      "handoff": {
+        "identity": {
+          "bytes": 19095,
+          "sha256": "3f36ee01cd016b7b6d891f7b53497a085c4e03682eeb63565e9ef6acbe1cd190"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/handoff-r4/handoff-r1.json"
+      },
+      "ordinary_binary_builds": 4,
+      "result": {
+        "identity": {
+          "bytes": 344490,
+          "sha256": "0dbcc13c8db72ffb3cd5a45a9cedc808d2241eb082d3d4c62267993f668aba07"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r4/result.json",
+        "physical_mode": 384
+      },
+      "source_files": 6625,
+      "source_map": {
+        "identity": {
+          "bytes": 2514237,
+          "sha256": "13dbfe13f1bac7cdcc0178192e1c5adfb3af0a9446d9439d273b926d8be85934"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r4/source-after.json",
+        "physical_mode": 384
+      },
+      "strict_clippy_configurations": 4,
+      "unit_crate_builds": 4
+    },
+    "schema": "trnm.node-tcp-frame.two-provider-current-source-transition.v1",
+    "scope": "Current source identity metadata for the four-profile Node TCP provider component",
+    "unchanged_pinned_blob_count": 3748,
+    "whole_chain_native_qualification": false
   }
 }

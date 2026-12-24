@@ -1,0 +1,51 @@
+{
+  "argv": [
+    "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/neither-node-tests.elf",
+    "ingress::tcp_frame_composition_tests::",
+    "--test-threads=1",
+    "--nocapture"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/worktree-r1/trillionnium",
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qian-qi/.cargo",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TMPDIR": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/tmp"
+  },
+  "finished_monotonic_ns": 3489363316792801,
+  "launch_error": null,
+  "name": "neither-ordinary-framing",
+  "returncode": 0,
+  "started_monotonic_ns": 3489363152998315,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/command-011.stderr.raw",
+    "physical_mode": 384
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 868,
+      "sha256": "cac7c162ffdebd018b2d2b44579b956a925775b3a91c8dfd5a013da4e7ad8df6"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/command-011.stdout.raw",
+    "physical_mode": 384
+  },
+  "timed_out": false,
+  "timeout": 180,
+  "umask": 63
+}

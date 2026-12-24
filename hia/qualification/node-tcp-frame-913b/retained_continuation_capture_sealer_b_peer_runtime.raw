@@ -1,0 +1,62 @@
+{
+  "schema": "trnm.node-tcp-frame.independent-source-peer-runtime-originals.v1",
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-b-peer-controls-r1/review-source-r1.py"
+    ],
+    "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-b-peer-controls-r1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "chain-hia-913b-tcp-continuation-b-peer-source-r1",
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10
+  },
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-b-peer-controls-r1/review-source-r1.py\"\n    ],\n    \"created_unix_ms\": 1798143077562,\n    \"cwd\": \"/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-b-peer-controls-r1\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a9adecba-d253-1fd40\",\n    \"idempotency_key\": \"chain-hia-913b-tcp-continuation-b-peer-source-r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a9adecba-d253-1fd40\",\n    \"request_digest\": \"414df52869e8f4096e0e082049cc97a87632145b763c7c857cab814103584f39\",\n    \"request_fingerprint\": 4705686739596407817,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a9adecba-d253-1fd40\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a9adecba-d253-1fd40\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798143081722,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a9adecba-d253-1fd40\",\n  \"launch_nonce\": \"834406c25e4e1c6a98d33ac660d343dc\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 313,\n      \"stored\": 313\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "streams": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a9adecba-d253-1fd40\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2266696e64696e6773223a205b5d2c20226f726967696e616c735f72656164223a2031312c2022726576696577223a207b226964656e74697479223a207b226279746573223a2031373139372c2022736861323536223a202234643963386239343134303536336438363432306335666165336532356331343862363161656633386363366163643731333836646432663336316233313937227d2c202270617468223a20222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d6e6f64652d7463702d6672616d652d636f6e74696e756174696f6e2d622d706565722d72312f7265766965772e6a736f6e222c2022706879736963616c5f6d6f6465223a203338347d2c2022737461747573223a2022534f555243455f4f4e4c595f504545525f5245564945575f50415353227d0a\",\n    \"eof\": true,\n    \"next_offset\": 313,\n    \"offset\": 0,\n    \"size\": 313,\n    \"text\": \"{\\\"findings\\\": [], \\\"originals_read\\\": 11, \\\"review\\\": {\\\"identity\\\": {\\\"bytes\\\": 17197, \\\"sha256\\\": \\\"4d9c8b94140563d86420c5fae3e25c148b61aef38cc6acd71386dd2f361b3197\\\"}, \\\"path\\\": \\\"/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-b-peer-r1/review.json\\\", \\\"physical_mode\\\": 384}, \\\"status\\\": \\\"SOURCE_ONLY_PEER_REVIEW_PASS\\\"}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "source_create": {
+    "content": [
+      {
+        "type": "text",
+        "text": "File created successfully with 14260 bytes"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "products_executed": false,
+  "research_targets": []
+}

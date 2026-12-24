@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+"""Actual four-profile Node TCP provider composition; no whole-Node qualification."""
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+import os,sys,stat,json,hashlib,struct,subprocess,time,traceback,re,shutil
+d=json.loads(sys.stdin.read());os.umask(0o077);sys.dont_write_bytecode=True
+ROOT=Path(d["root"]);WORK=ROOT/"worktree-r1";OUT=ROOT/"four-profile-validation-r1"
+RUST=Path("/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin")
+COMPILER=Path("/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf")
+LOCAL_SYMBOLS=("trnm_tcp_frame_io_step_hia_v1","trnm_tcp_frame_timeout_once_v1","trnm_tcp_frame_recv_once_v1","trnm_tcp_frame_send_once_v1")
+CANONICAL_SYMBOLS=("trnm_tcp_frame_step_hia_v1","trnm_tcp_frame_timeout_raw_v1","trnm_tcp_frame_recv_raw_v1","trnm_tcp_frame_send_raw_v1")
+def need(ok,message):
+ if not ok:raise ValueError(message)
+def ident(raw):return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+def read(path,links=False):
+ p=Path(path);a=p.lstat();need(p.is_absolute() and p.resolve()==p and stat.S_ISREG(a.st_mode) and (links or a.st_nlink==1),"regular canonical input required: "+str(p))
+ raw=p.read_bytes();b=p.lstat();need(all(getattr(a,k)==getattr(b,k) for k in ("st_dev","st_ino","st_nlink","st_mode","st_size","st_mtime_ns","st_ctime_ns")),"read interval changed: "+str(p))
+ return raw,stat.S_IMODE(b.st_mode)
+def ref(path,links=False):
+ raw,mode=read(path,links);return {"path":str(path),"identity":ident(raw),"physical_mode":mode}
+def fixed(row,links=False):
+ raw,mode=read(row["path"],links);pin=row.get("identity",row);need(ident(raw)=={k:pin[k] for k in ("bytes","sha256")},"exact bytes differ: "+row["path"])
+ m=row.get("physical_mode",row.get("mode"));need(m is None or mode==m,"exact mode differs")
+ return raw
+def put(path,raw,mode=0o600):
+ need(path.is_relative_to(ROOT),"private output required");path.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
+ with path.open("xb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
+ path.chmod(mode);need(read(path)==(raw,mode),"output readback differs");return ref(path)
+def save(path,value):return put(path,(json.dumps(value,indent=2,sort_keys=True)+"\n").encode())
+need(not OUT.exists(),"new actual validation output required");OUT.mkdir(mode=0o700);(OUT/"tmp").mkdir()
+env={"PATH":str(RUST)+":/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1","GIT_OPTIONAL_LOCKS":"0","GIT_NO_LAZY_FETCH":"1","TMPDIR":str(OUT/"tmp"),"HIA_TOOLCHAIN_ROOT":"/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta","CARGO_HOME":"/home/qian-qi/.cargo","CARGO_TARGET_DIR":str(Path(d["cargo_target"])),"CARGO_NET_OFFLINE":"true","CARGO_BUILD_JOBS":"2","CARGO_INCREMENTAL":"0","RUSTC":str(RUST/"rustc"),"RUSTDOC":str(RUST/"rustdoc"),"LD_LIBRARY_PATH":str(RUST.parent/"lib")}
+commands=[]
+def run(name,argv,extra=None,cwd=None,timeout=1500,umask=0o077,input_bytes=None):
+ ee=dict(env);ee.update(extra or {});row={"name":name,"argv":[str(x) for x in argv],"cwd":str(cwd or WORK/"trillionnium"),"environment":ee,"timeout":timeout,"umask":umask,"timed_out":False,"launch_error":None,"started_monotonic_ns":time.monotonic_ns()};p=None;error=None
+ try:p=subprocess.run(row["argv"],cwd=row["cwd"],env=ee,input=input_bytes,capture_output=True,timeout=timeout,check=False,umask=umask);row["returncode"]=p.returncode
+ except BaseException as exc:error=exc;row["returncode"]=None;row["launch_error"]={"type":type(exc).__name__,"message":str(exc)};row["timed_out"]=isinstance(exc,subprocess.TimeoutExpired)
+ finally:
+  row["finished_monotonic_ns"]=time.monotonic_ns();i=len(commands)
+  for stream in ("stdout","stderr"):
+   raw=getattr(p if p is not None else error,stream,b"") or b""
+   if isinstance(raw,str):raw=raw.encode()
+   row[stream]=put(OUT/("command-%03d.%s.raw"%(i,stream)),raw)
+  if input_bytes is not None:row["stdin"]=put(OUT/("command-%03d.stdin.raw"%i),input_bytes)
+  row["record"]=save(OUT/("command-%03d.json"%i),row);commands.append(row)
+ if error:raise error
+ need(p.returncode==0,"actual command failed: "+name+" (exit "+str(p.returncode)+")")
+ return p,row
+def source_snapshot(expected):
+ def one(item):
+  rel,row=item;raw=fixed(row);need(read(WORK/rel)==(raw,row["physical_mode"]),"actual source differs: "+rel);return rel,ref(WORK/rel)
+ with ThreadPoolExecutor(max_workers=8) as pool:got=dict(pool.map(one,sorted(expected.items())))
+ names={p.relative_to(WORK).as_posix() for p in WORK.rglob("*") if p.is_file() and ".git" not in p.relative_to(WORK).parts}
+ need(names==set(expected),"complete source namespace differs");return got
+def elf(raw):
+ need(raw[:6]==b"\x7fELF\x02\x01","ELF64 little-endian required");h=struct.unpack_from("<16sHHIQQQIHHHHHH",raw,0);need(h[2]==62,"x86_64 ELF required")
+ rows=[struct.unpack_from("<IIQQQQIIQQ",raw,h[6]+i*h[11]) for i in range(h[12])];sn=rows[h[13]];names=raw[sn[4]:sn[4]+sn[5]]
+ def string(table,at):return table[at:table.index(b"\0",at)].decode()
+ sections={string(names,r[0]):r for r in rows};symbols={};dynsymbols={};relocations={}
+ for index,r in enumerate(rows):
+  if r[1] in (2,11):
+   table=rows[r[6]];strings=raw[table[4]:table[4]+table[5]]
+   for number,at in enumerate(range(r[4],r[4]+r[5],r[9])):
+    n,info,other,ndx,value,size=struct.unpack_from("<IBBHQQ",raw,at)
+    symbol={"name":string(strings,n) if n else "","value":value,"size":size,"info":info,"visibility":other,"section":ndx}
+    if r[1]==11:dynsymbols[number]=symbol
+    if r[1]==2 and ndx and n:symbols.setdefault(symbol["name"],[]).append(symbol)
+  if r[1]==4:
+   for at in range(r[4],r[4]+r[5],r[9]):
+    offset,info,addend=struct.unpack_from("<QQq",raw,at);relocations.setdefault(offset,[]).append({"type":info&0xffffffff,"symbol":info>>32,"addend":addend})
+ loads=[struct.unpack_from("<IIQQQQQQ",raw,h[5]+i*h[9]) for i in range(h[10])]
+ return {"sections":sections,"symbols":symbols,"loads":loads,"relocations":relocations,"dynsymbols":dynsymbols}
+def virtual(raw,info,address,size):
+ found=[p for p in info["loads"] if p[0]==1 and p[3]<=address and address+size<=p[3]+p[5]]
+ need(len(found)==1,"virtual bytes must map to exactly one complete load segment");p=found[0];start=p[2]+address-p[3];return raw[start:start+size],p
+def native_text(raw,info,obj,symbol):
+ original=fixed(obj);oi=elf(original);es=info["symbols"].get(symbol,[]);ss=oi["symbols"].get(symbol,[])
+ need(len(es)==len(ss)==1,"native symbol uniqueness differs: "+symbol)
+ sec=oi["sections"][".text"];text=original[sec[4]:sec[4]+sec[5]]
+ start=es[0]["value"]-(ss[0]["value"]-sec[3]);loaded,segment=virtual(raw,info,start,len(text))
+ need(segment[1]&5==5 and not segment[1]&2 and loaded==text,"complete native RX bytes differ: "+symbol)
+ return {"symbol":symbol,"object":obj,"complete_rx_text_equal":True,"loaded_text":ident(text),"virtual_address":start,"entry_address":es[0]["value"],"binding":es[0]["info"]>>4,"visibility":es[0]["visibility"]}
+
+def rust_symbols(info,profile,kind):
+ candidates=sorted(name for name in info["symbols"] if any(x in name for x in ("trnm_pon_node","trnm_sqlite_io_boundary","trnm_transport")) and any(x in name for x in ("raw_step","tcp_frame","client_write","read_exact_deadline","read_frame_deadline","write_frame_deadline")))
+ need(candidates,"actual Rust provider symbols missing")
+ p,row=run(profile+"-"+kind+"-demangle-provider-symbols",["/usr/bin/c++filt","--format=rust"],timeout=60,input_bytes=("\n".join(candidates)+"\n").encode())
+ lines=p.stdout.decode().splitlines();need(len(lines)==len(candidates),"demangle count differs")
+ mapped={}
+ for original,human in zip(candidates,lines):
+  human=re.sub(r"::h[0-9a-f]{16}$","",human)
+  mapped.setdefault(human,[]).extend(info["symbols"][original])
+ return mapped,row["record"]
+def call_edges(path,raw,info,symbol,profile,kind,label):
+ addr=symbol["value"];size=symbol["size"];need(size>0,"Rust caller size missing")
+ p,row=run(profile+"-"+kind+"-"+label+"-actual-calls",["/usr/bin/x86_64-linux-gnu-objdump","-d","-w","--start-address="+str(addr),"--stop-address="+str(addr+size),path],timeout=120)
+ edges=[]
+ for line in p.stdout.decode().splitlines():
+  match=re.match(r"^\s*([0-9a-f]+):\s*((?:[0-9a-f]{2}\s+)+)(.*)$",line)
+  if not match:continue
+  at=int(match[1],16);opcode=bytes.fromhex(match[2]);instruction=match[3].strip()
+  if not re.match(r"(?:callq?|jmpq?)\s",instruction):continue
+  actual,_=virtual(raw,info,at,len(opcode));need(actual==opcode,"disassembly raw bytes differ")
+  target=None;through=None
+  if len(opcode)==5 and opcode[0] in (0xe8,0xe9):target=at+5+struct.unpack_from("<i",opcode,1)[0]
+  elif len(opcode)==6 and opcode[:2] in (b"\xff\x15",b"\xff\x25"):
+   through=at+6+struct.unpack_from("<i",opcode,2)[0];content,_=virtual(raw,info,through,8);word=struct.unpack("<Q",content)[0]
+   rels=info["relocations"].get(through,[])
+   if not rels:target=word
+   elif len(rels)==1:
+    rel=rels[0]
+    if rel["type"]==8:target=rel["addend"];need(word in (0,target),"relative GOT file value differs")
+    elif rel["type"] in (6,7):
+     target=info["dynsymbols"][rel["symbol"]]["value"]+rel["addend"]
+     if target:need(word in (0,target),"symbol GOT file value differs")
+  if target is not None:edges.append({"instruction_address":at,"instruction_hex":opcode.hex(),"target":target,"via_got":through})
+ return edges,row["record"]
+def actual_route_proof(path,raw,info,profile,kind,local,canonical):
+ mapped,demangle=rust_symbols(info,profile,kind);checks=[]
+ def single(name):
+  values=mapped.get(name,[]);need(len(values)==1,"actual Rust function not unique: "+name);return values[0]
+ def edge(caller,callee,label,forbidden=()):
+  source=single(caller);target=single(callee) if "::" in callee else info["symbols"][callee][0]
+  edges,record=call_edges(path,raw,info,source,profile,kind,label);matching=[e for e in edges if e["target"]==target["value"]]
+  need(matching,"actual call does not resolve to required provider: "+label)
+  rejected={info["symbols"][s][0]["value"] for s in forbidden if s in info["symbols"]}
+  need(not any(e["target"] in rejected for e in edges),"opposite provider was called: "+label)
+  checks.append({"caller":caller,"callee":callee,"caller_address":source["value"],"callee_address":target["value"],"actual_call_edges":matching,"instruction_record":record,"opposite_provider_rejected":True})
+ if local:edge("trnm_sqlite_io_boundary::tcp_frame_io::step",LOCAL_SYMBOLS[0],"local-rust-to-local-hia",(CANONICAL_SYMBOLS[0],))
+ if canonical:edge("trnm_transport::tcp_frame::raw_step",CANONICAL_SYMBOLS[0],"canonical-rust-to-canonical-hia",(LOCAL_SYMBOLS[0],))
+ provider="trnm_sqlite_io_boundary::tcp_frame_io" if local else "trnm_transport::tcp_frame"
+ if local or canonical:
+  for name in ("read_exact_deadline","read_frame_deadline","write_frame_deadline"):
+   edge("trnm_pon_node::ingress::"+name,provider+"::"+name,"node-"+name)
+ if canonical:
+  edge("trnm_pon_node::ingress::public_client_write_native","trnm_transport::tcp_frame::write_exact_deadline","public-raw-to-canonical")
+  for version in ("public_v2","public_v3"):
+   edge("trnm_pon_node::ingress::"+version+"::client_write","trnm_pon_node::ingress::public_client_write_native",version+"-to-public-raw")
+ return {"demangle_record":demangle,"calls":checks,"framed_owner":"local" if local else ("canonical" if canonical else "original-rust"),"public_client_owner":"canonical" if canonical else "original-rust"}
+report={"schema":"trnm.node-tcp-frame-canonical-merge.actual-component.v1","status":"FAIL","research_targets":[],"scope":{"profiles":["neither","local","canonical","both"],"whole_node_crate_test_builds":0,"ordinary_node_binary_builds":0,"full_node44":False,"full_node52":False,"full_worker9_27_36":False,"whole_chain_native":False,"retired_packages":0,"open_global_gates":9},"actual_parent":None,"worktree":str(WORK),"source_preparation":d["preparation"],"commands":commands,"artifacts":{}}
+initial=final_sources=None
+try:
+ report["controller"]=ref(Path(__file__).resolve())
+ prep=json.loads(fixed(d["preparation"]));need(prep["status"]=="SOURCE_PREPARED_NOT_COMPONENT_QUALIFIED" and prep["worktree"]==str(WORK),"source preparation differs")
+ initial=json.loads(fixed(prep["source_map"]));source_snapshot(initial)
+ need(len(initial)==6623 and prep["expected_final_source_count"]==6628 and prep["expected_final_changed_sources"]==31,"new exact TCP source domain differs")
+ need(d["cargo_target"]==prep["retained_cargo_target"]=="/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target","original retained build cache identity differs")
+ report["current_metadata_layer"]=prep["metadata_layer"];report["metadata_review"]=prep["metadata_review"]
+ report["metadata_compiler_dependency_evidence"]=prep["metadata_compiler_dependency_evidence"]
+ report["retained_component_handoff"]=prep["retained_component_handoff"]
+ report["retained_original_four_profile_result"]=prep["retained_actual_component_result"]
+ report["source_parent"]=prep["source_parent"];report["parent_source_map"]=prep["parent_source_map"]
+ report["parent_gate_originals"]=prep["parent_gate_originals"];report["parent_gate_inputs"]=prep["parent_gate_inputs"]
+ report["retained_original_pass_relabelled"]=False
+ report["retained_source_revision"]=prep["import_cfg_complete_inverse"]
+ report["retained_validation_failure"]=prep["retained_validation_failure"]
+ report["retained_validation_runtime"]=prep["retained_validation_runtime"]
+ report["all_four_profiles_executed_again_on_revised_source"]=True
+ report["retained_cargo_target_used_only_as_build_cache"]=True
+ compiler_ref=ref(COMPILER);need(compiler_ref["identity"]=={"bytes":673903,"sha256":"87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"},"fixed compiler differs")
+ report["compiler"]=compiler_ref
+ run("original-development-preflight",["/usr/bin/bash","scripts/project-preflight.sh","--dev"],cwd=WORK,timeout=120)
+ local_out=ROOT/"local-native-r1";canonical_out=ROOT/"canonical-native-r1"
+ _,local_command=run("fresh-local-native-source-build",["/usr/bin/python3.12","-B",WORK/"hia/platform/tcp_frame_composition_v1/static_build.py","--source-root",WORK,"--output",local_out,"--compiler",COMPILER],cwd=WORK,timeout=900)
+ local_report=json.loads(read(local_out/"result.json")[0]);need(local_report["status"]=="PASS" and len(local_report["objects"])==2,"fresh local static result differs")
+ for relative,original in local_report["metadata"].items():put(WORK/relative,fixed(original),0o644)
+ _,canonical_command=run("fresh-canonical-native-source-build",["/usr/bin/python3.12","-B",WORK/"hia/platform/tcp_frame_io_v1/consumer_publish.py","--compiler",COMPILER,"--out",canonical_out],cwd=WORK,timeout=900,umask=0o022)
+ canonical_receipt=json.loads(read(canonical_out/"receipt.json")[0]);need(canonical_receipt["status"]=="INSTALLED_NOT_EXECUTED","fresh canonical static status differs")
+ report["native_builds"]={"local":{"command":local_command["record"],"result":ref(local_out/"result.json")},"canonical":{"command":canonical_command["record"],"result":ref(canonical_out/"receipt.json")}}
+ objects={"local":[(ref(local_out/"tcp-frame-step.o"),LOCAL_SYMBOLS[0]),(ref(local_out/"tcp-frame-transport.o"),LOCAL_SYMBOLS[1])],"canonical":[(ref(canonical_out/"tcp_frame_step.o"),CANONICAL_SYMBOLS[0]),(ref(canonical_out/"tcp_frame_transport.o"),CANONICAL_SYMBOLS[1])]}
+ for provider,group in objects.items():
+  for original,symbol in group:
+   _,row=run("inspect-"+provider+"-"+symbol+"-relocations",["/usr/bin/x86_64-linux-gnu-readelf","-rW",original["path"]],timeout=60)
+   need(b"There are no relocations" in fixed(row["stdout"]),"native object relocation appeared")
+ lraw=fixed(objects["local"][0][0]);craw=fixed(objects["canonical"][0][0]);li=elf(lraw)["sections"][".text"];ci=elf(craw)["sections"][".text"]
+ need(lraw[li[4]:li[4]+li[5]]==craw[ci[4]:ci[4]+ci[5]],"unchanged HIA source emitted different complete step text")
+ report["separate_step_objects_have_identical_original_hia_text"]=True
+ final_sources=dict(initial)
+ for relative in prep["expected_generated_metadata_paths"]:
+  row=ref(WORK/relative);need(row["physical_mode"]==0o644,"fresh metadata mode differs");final_sources[relative]=row
+ need(len(final_sources)==len(initial)+5,"fresh generated roster differs")
+ source_snapshot(final_sources);report["source_before"]=save(OUT/"source-before.json",final_sources)
+ report["generated_metadata"]={rel:final_sources[rel] for rel in prep["expected_generated_metadata_paths"]}
+ report["static_objects"]=objects;report["static_archives"]={"local":ref(local_out/"libtrnm_tcp_frame_io.a"),"canonical":ref(canonical_out/"libtrnm_tcp_frame_selfhost.a")}
+ run("check-fresh-generated-binding-format",[RUST/"rustfmt","--edition","2021","--config","skip_children=true","--check",WORK/"trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_binding.rs"],cwd=WORK,timeout=120)
+
+ profiles=(("neither",False,False),("local",True,False),("canonical",False,True),("both",True,True))
+ expected_composition=None;expected_public=None;initialization_feature="hia-node-init-io-native"
+ for profile,local,canonical in profiles:
+  features=[];extra={}
+  if local:features.append("hia-tcp-frame-io-native");extra["TRNM_TCP_FRAME_IO_PROFILE"]="selfhost"
+  if canonical:features.append("hia-tcp-frame-native");extra["TRNM_TCP_FRAME_PROFILE"]="selfhost"
+  flags=["--offline","--locked","--manifest-path",WORK/"trillionnium/Cargo.toml","-p","trnm-pon-node","--no-default-features"]
+  if features:flags+=["--features",",".join(features)]
+  metadata=[RUST/"cargo","metadata","--offline","--locked","--manifest-path",WORK/"trillionnium/Cargo.toml","--format-version=1","--no-default-features"]
+  if features:metadata+=["--features",",".join("trnm-pon-node/"+f for f in features)]
+  graph,graph_command=run(profile+"-actual-cargo-graph",metadata,extra=extra,timeout=120)
+  gd=json.loads(graph.stdout);packages={p["id"]:p for p in gd["packages"]};byname={p["name"]:p["id"] for p in gd["packages"] if p["name"] in ("trnm-pon-node","trnm-sqlite-io-boundary","trnm-transport")}
+  need(len(byname)==3,"three actual Cargo packages missing")
+  nodes={p["id"]:p for p in gd["resolve"]["nodes"]};node_features=set(nodes[byname["trnm-pon-node"]]["features"])
+  need(node_features.intersection({"hia-tcp-frame-io-native","hia-tcp-frame-native"})==set(features) and initialization_feature not in node_features,"actual Node feature graph differs")
+  need(("hia-tcp-frame-io-native" in nodes[byname["trnm-sqlite-io-boundary"]]["features"])==local,"actual boundary feature graph differs")
+  need(("hia-tcp-frame-native" in nodes[byname["trnm-transport"]]["features"])==canonical,"actual transport feature graph differs")
+  for name,pid in byname.items():need(Path(packages[pid]["manifest_path"])==WORK/"trillionnium/crates"/name/"Cargo.toml","Cargo package source escaped actual fixture")
+  item={"features":features,"selectors":extra,"cargo_graph":graph_command["record"],"test_roster":{},"products":{}}
+  report["artifacts"][profile]=item
+  r,testbuild=run(profile+"-whole-node-unit-build",[RUST/"cargo","test",*flags,"--lib","--no-run","--message-format=json"],extra=extra,timeout=7200)
+  need(b"trnm SQLite I/O boundary UNQUALIFIED" not in r.stderr,"original SQLite layout witness fence failed")
+  rows=[json.loads(x) for x in r.stdout.decode().splitlines() if x.startswith("{")]
+  selected=[row for row in rows if row.get("reason")=="compiler-artifact" and row.get("target",{}).get("name")=="trnm_pon_node" and row.get("profile",{}).get("test") and row.get("executable")]
+  need(len(selected)==1,"single complete Node unit executable required")
+  origin=Path(selected[0]["executable"]);raw,mode=read(origin,links=True);binary=OUT/(profile+"-node-tests.elf");unit_ref=put(binary,raw,0o700);origin_ref=ref(origin,links=True)
+  need(origin_ref["identity"]==unit_ref["identity"],"Cargo original unit image differs")
+  report["scope"]["whole_node_crate_test_builds"]+=1
+  listing,list_command=run(profile+"-whole-node-unit-roster",[binary,"--list"],extra=extra,timeout=120)
+  all_names=[line[:-6] for line in listing.stdout.decode().splitlines() if line.endswith(": test")]
+  composition=sorted(n for n in all_names if n.startswith("ingress::tcp_frame_composition_tests::"))
+  slow=[n for n in all_names if n=="ingress::tests::test_slow_partial_frame_cannot_extend_the_absolute_deadline"]
+  public=sorted(n for n in all_names if re.fullmatch(r"ingress::public_v[23]::client_write_route_tests::actual_public_client_write_preserves_uncapped_raw_wire_and_deadline",n))
+  need(len(composition)==7 and len(slow)==1 and len(public)==2,"required exact TCP test roster differs")
+  if expected_composition is None:expected_composition=composition;expected_public=public
+  else:need(composition==expected_composition and public==expected_public,"same-source test roster changed between features")
+  test_records=[]
+  for label,argv,count in (
+   ("ordinary-framing",[binary,"ingress::tcp_frame_composition_tests::","--test-threads=1","--nocapture"],7),
+   ("original-slow-deadline",[binary,slow[0],"--exact","--test-threads=1","--nocapture"],1),
+   ("public-client-original-routes",[binary,"client_write_route_tests::","--test-threads=1","--nocapture"],2)):
+   tr,tc=run(profile+"-"+label,argv,extra=extra,timeout=180)
+   need(("test result: ok. "+str(count)+" passed; 0 failed;") in tr.stdout.decode(),"actual TCP behavioral tests did not pass")
+   test_records.append(tc["record"])
+  item["test_roster"]={"composition":composition,"original_slow_deadline":slow,"public_client":public,"full_unrelated_roster_executed":False,"actual_tests":10,"listing":list_command["record"],"commands":test_records}
+  item["products"]["unit"]={"binary":unit_ref,"original_cargo_artifact":origin_ref,"build":testbuild["record"]}
+  del raw
+  ordinary,ordinary_build=run(profile+"-ordinary-node-binary-build",[RUST/"cargo","build",*flags,"--bin","trnm-pon-node","--message-format=json"],extra=extra,timeout=7200)
+  rows=[json.loads(x) for x in ordinary.stdout.decode().splitlines() if x.startswith("{")]
+  selected=[row for row in rows if row.get("reason")=="compiler-artifact" and row.get("target",{}).get("name")=="trnm-pon-node" and row.get("target",{}).get("kind")==["bin"] and not row.get("profile",{}).get("test") and row.get("executable")]
+  need(len(selected)==1,"single actual ordinary Node binary required")
+  origin=Path(selected[0]["executable"]);raw,mode=read(origin,links=True);binary=OUT/(profile+"-ordinary-node.elf");ordinary_ref=put(binary,raw,0o700);origin_ref=ref(origin,links=True)
+  need(origin_ref["identity"]==ordinary_ref["identity"],"Cargo original ordinary image differs")
+  report["scope"]["ordinary_node_binary_builds"]+=1
+  item["products"]["ordinary"]={"binary":ordinary_ref,"original_cargo_artifact":origin_ref,"build":ordinary_build["record"],"node_service_launched":False}
+  del raw
+  _,clippy=run(profile+"-strict-node-clippy",[RUST/"cargo","clippy",*flags,"--lib","--bin","trnm-pon-node","--","-D","warnings"],extra=extra,timeout=7200)
+  item["strict_clippy"]=clippy["record"]
+
+  for kind,artifact in item["products"].items():
+   path=Path(artifact["binary"]["path"]);raw=fixed(artifact["binary"]);info=elf(raw)
+   expected=set(LOCAL_SYMBOLS if local else ())|set(CANONICAL_SYMBOLS if canonical else ())
+   observed={name for name in info["symbols"] if name in set(LOCAL_SYMBOLS)|set(CANONICAL_SYMBOLS)}
+   need(observed==expected and all(len(info["symbols"][name])==1 for name in observed),"exact selected/default native export set differs")
+   if local and canonical:need(info["symbols"][LOCAL_SYMBOLS[0]][0]["value"]!=info["symbols"][CANONICAL_SYMBOLS[0]][0]["value"],"two independent step providers alias")
+   proofs=[]
+   for provider,selected_provider in (("local",local),("canonical",canonical)):
+    if selected_provider:proofs.extend(native_text(raw,info,original,symbol) for original,symbol in objects[provider])
+   artifact["native_symbols"]={name:info["symbols"][name] for name in sorted(observed)}
+   artifact["native_objects_complete_rx"]=proofs
+   artifact["provider_route_proof"]=actual_route_proof(path,raw,info,profile,kind,local,canonical)
+   artifact["default_has_no_native_imports_or_exports"]=(not local and not canonical and not observed)
+   del raw,info
+  item["profile_receipt"]=save(OUT/(profile+"-profile-result.json"),{"schema":"trnm.node-tcp-frame-canonical-merge.actual-profile.v1","status":"PASS_ACTUAL_COMPONENT_PROFILE","profile":profile,"actual_parent":None,"whole_node_qualified":False,"result":item})
+  print(json.dumps({"profile_completed":profile,"profile_receipt":item["profile_receipt"]},sort_keys=True),flush=True)
+ need(report["scope"]["whole_node_crate_test_builds"]==4 and report["scope"]["ordinary_node_binary_builds"]==4,"four actual build profiles incomplete")
+ report["scope"]["actual_tcp_tests"]=40
+ report["scope"]["strict_clippy_configurations"]=4
+ report["scope"]["actual_cargo_graphs"]=4
+ report["scope"]["native_object_groups"]={"local":2,"canonical":2}
+ report["scope"]["generated_metadata_files"]=5
+ report["scope"]["native_producer_executions"]=2
+ migration,migration_command=run("original-full-migration-gate",["/usr/bin/python3.12","-B","hia/tools/check_migration.py"],cwd=WORK,timeout=180)
+ migration_document=json.loads(migration.stdout)
+ need(migration_document["result"]=="PASS" and migration_document["retired_packages"]==0 and len(migration_document["open_gates"])==9 and migration_document["whole_chain_native"] is False and migration_document["old_stack_can_be_removed"] is False,"original full migration gate differs")
+ report["full_migration_command"]=migration_command["record"];report["full_migration_result"]=migration_document
+ report["source_after"]=save(OUT/"source-after.json",source_snapshot(final_sources))
+ need(fixed(compiler_ref)==read(COMPILER)[0],"compiler changed during validation")
+ report.update(status="PASS_ACTUAL_FOUR_NODE_TCP_PROFILES",source_interval_unchanged=True,initial_source_count=len(initial),final_source_count=len(final_sources),local_step_abi_unchanged=True,canonical_step_abi_unchanged=True,original_hia_decision_source_unchanged=True,source_identity_and_call_targets_verified=True,whole_node_qualified=False,actual_ready_created=False,actual_push_performed=False)
+except BaseException as exc:report["error"]={"type":type(exc).__name__,"message":str(exc),"traceback":traceback.format_exc()}
+finally:
+ try:
+  if final_sources:
+   source_snapshot(final_sources);report["source_interval_guard"]=True
+  elif initial:
+   def original_only(item):rel,row=item;need(fixed(row)==read(WORK/rel)[0],"initial non-generated source changed");return True
+   with ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(original_only,sorted(initial.items())))
+   report["initial_source_guard"]=True
+  need(not (WORK/".git/index").exists(),"private component unexpectedly gained Git index")
+  report["execution_git_index_created"]=False
+ except BaseException as exc:
+  report["status"]="FAIL";report["final_guard_error"]={"type":type(exc).__name__,"message":str(exc),"traceback":traceback.format_exc()}
+ report["commands"]=commands
+ result=save(OUT/"result.json",report)
+ print(json.dumps({"status":report["status"],"result":result,"scope":report["scope"],"error":report.get("error"),"final_guard_error":report.get("final_guard_error")},sort_keys=True),flush=True)
+sys.exit(0 if report["status"]=="PASS_ACTUAL_FOUR_NODE_TCP_PROFILES" else 1)

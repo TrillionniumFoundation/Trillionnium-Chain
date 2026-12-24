@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Prepare a new TCP source context with reviewed source identity metadata."""
+from pathlib import Path,PurePosixPath
+from concurrent.futures import ThreadPoolExecutor
+import hashlib,json,os,stat,subprocess,sys,time,traceback
+p=json.load(sys.stdin);sys.dont_write_bytecode=True;os.umask(0o077)
+ROOT=Path(p["root"]);WORK=ROOT/"worktree-r1";OUT=ROOT/"preparation-r1"
+BASE="4fa93f305488edd3adb7192d3d4683c93f53e6af";TREE="f7a3b2991627c06a563a83196b565ddb9feec0c3"
+CORPUS="config/pon/pq-cross-branch-corpus-v1.json"
+ENV={"PATH":"/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1","GIT_NO_LAZY_FETCH":"1","GIT_OPTIONAL_LOCKS":"0","GIT_NO_REPLACE_OBJECTS":"1","GIT_TERMINAL_PROMPT":"0"}
+def need(ok,message):
+ if not ok:raise ValueError(message)
+def identity(raw):return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+def blob(raw):return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+def frame(s):return (s.st_dev,s.st_ino,s.st_mode,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+def read(path):
+ path=Path(path);a=path.lstat();need(path.is_absolute() and path.resolve(strict=True)==path and stat.S_ISREG(a.st_mode) and a.st_nlink==1,"canonical single-link source required")
+ raw=path.read_bytes();need(frame(a)==frame(path.lstat()),"source changed while reading: "+str(path));return raw,stat.S_IMODE(a.st_mode)
+def reference(path):
+ raw,mode=read(path);return {"path":str(path),"identity":identity(raw),"physical_mode":mode}
+def fixed(row):
+ raw,mode=read(row["path"]);pin=row.get("identity",row);need(identity(raw)=={k:pin[k] for k in ("bytes","sha256")},"fixed source bytes differ")
+ expected=row.get("physical_mode",row.get("mode"));need(expected is None or expected==mode,"fixed source mode differs");return raw,mode
+def doc(row):return json.loads(fixed(row)[0])
+def relative(name):
+ q=PurePosixPath(name);need(type(name) is str and not q.is_absolute() and q.as_posix()==name and ".." not in q.parts and ".git" not in q.parts and not any(c in name for c in "\r\n\0"),"invalid exact source name");return name
+def write(path,raw,mode=0o600):
+ need(path.is_relative_to(ROOT),"private output required");path.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
+ with path.open("xb") as f:os.fchmod(f.fileno(),mode);f.write(raw);f.flush();os.fsync(f.fileno())
+ need(read(path)==(raw,mode),"written source bytes/mode differ");return reference(path)
+def save(path,value):return write(path,(json.dumps(value,sort_keys=True,indent=2)+"\n").encode())
+def admin(directory):
+ need(directory.is_dir() and not directory.is_symlink(),"original private Git directory missing")
+ return {q.relative_to(directory).as_posix():reference(q) for q in sorted(directory.rglob("*")) if q.is_file()}
+handoff=doc(p["retained_component_handoff"]);old_result=doc(handoff["actual_component_result"])
+old_sources=doc(handoff["source_map"]);parent_sources=doc(handoff["parent_source_map"]);old_prep=doc(handoff["source_preparation"])
+layer=doc(p["metadata_layer"]);inverse=doc(layer["inverse"]);candidate,candidate_mode=fixed(layer["candidate"])
+need(handoff["actual_git_source_reference"]=={"base":BASE,"tree":TREE} and handoff["actual_parent"] is None,"retained actual source reference differs")
+need(old_result["status"]=="PASS_ACTUAL_FOUR_NODE_TCP_PROFILES" and old_result["scope"]["actual_tcp_tests"]==40 and len(old_sources)==6625 and len(parent_sources)==6605,"original actual TCP context differs")
+need(layer["status"]=="SOURCE_ONLY_METADATA_CANDIDATE_PENDING_CURRENT_GATES" and layer["research_targets"]==[] and inverse["path"]==CORPUS,"reviewed metadata layer scope differs")
+before=bytes.fromhex(inverse["before_hex"]);after=bytes.fromhex(inverse["after_hex"])
+need(after==candidate and fixed(old_sources[CORPUS])[0]==before and candidate_mode==old_sources[CORPUS]["physical_mode"],"complete metadata inverse endpoints differ")
+old_doc=json.loads(before);new_doc=json.loads(after);field=inverse["appended_field"]
+need(field=="node_tcp_frame_two_provider_source_identity_transition_v1" and field not in old_doc and set(new_doc)==set(old_doc)|{field},"unexpected metadata field addition")
+changed=sorted(name for name in set(old_doc["pinned_blobs"])|set(new_doc["pinned_blobs"]) if old_doc["pinned_blobs"].get(name)!=new_doc["pinned_blobs"].get(name))
+need(changed==layer["modified_source_pin_paths"] and len(changed)==8 and len(old_doc["pinned_blobs"])==len(new_doc["pinned_blobs"])==3756,"current pin delta differs")
+recovered=json.loads(after);recovered.pop(field);recovered["pinned_blobs"]=old_doc["pinned_blobs"]
+need(recovered==old_doc and inverse["complete_forward_and_inverse_equal"] is True,"nonpin corpus fields changed")
+for name in changed:need(blob(fixed(old_sources[name])[0])==new_doc["pinned_blobs"][name],"reviewed pin differs from actual complete R4 source")
+generated=set(handoff["generated_metadata"]);need(len(generated)==5 and generated==set(old_prep["expected_generated_metadata_paths"]),"original five generated paths differ")
+need(all(name in old_sources and name not in parent_sources for name in generated),"fresh metadata must remain five newly generated source paths")
+need(not ROOT.exists(),"new isolated TCP publication context required")
+old_work=Path(old_result["worktree"]);old_git_before=admin(old_work/".git")
+need(not (old_work/".git/index").exists(),"original component unexpectedly has an index")
+ROOT.mkdir(mode=0o700);OUT.mkdir(mode=0o700);WORK.mkdir(mode=0o700)
+commands=[];result={"schema":"trnm.node-tcp-frame.current-source-preparation.v1","status":"FAIL","research_targets":[],"worktree":str(WORK),"base":BASE,"tree":TREE,"actual_parent":None,"products_executed":False,"prior_pass_relabelled":False,"old_source_worktree_written":False,"started_unix_ns":time.time_ns()}
+def command(name,argv,cwd,timeout=180,stdin=None):
+ started=time.monotonic_ns();row={"name":name,"argv":[str(x) for x in argv],"cwd":str(cwd),"environment":ENV,"timeout":timeout,"timed_out":False,"launch_error":None,"started_monotonic_ns":started};completed=None;error=None
+ try:completed=subprocess.run(row["argv"],cwd=cwd,env=ENV,input=stdin,capture_output=True,timeout=timeout,check=False);row["returncode"]=completed.returncode
+ except BaseException as exc:error=exc;row.update(returncode=None,timed_out=isinstance(exc,subprocess.TimeoutExpired),launch_error={"type":type(exc).__name__,"message":str(exc)})
+ finally:
+  row["finished_monotonic_ns"]=time.monotonic_ns();n=len(commands)
+  for stream in ("stdout","stderr"):
+   v=getattr(completed if completed is not None else error,stream,b"") or b""
+   if isinstance(v,str):v=v.encode()
+   row[stream]=write(OUT/("command-%03d.%s.raw"%(n,stream)),v)
+  if stdin is not None:row["stdin"]=write(OUT/("command-%03d.stdin.raw"%n),stdin)
+  row["record"]=save(OUT/("command-%03d.json"%n),row);commands.append(row)
+ if error:raise error
+ need(completed.returncode==0,"source preparation command failed: "+name)
+ return completed.stdout,row["record"]
+try:
+ dep_records={}
+ for profile in ("neither","local","canonical","both"):
+  product=old_result["artifacts"][profile]["products"]["unit"];origin=Path(product["original_cargo_artifact"]["path"]);dep=origin.with_suffix(".d")
+  raw,mode=read(dep);need(b"pq-cross-branch-corpus-v1.json" in raw,"actual selected unit dependency no longer binds the corpus")
+  need(dep.name==origin.name+".d","unit dependency is not tied to the exact original Cargo artifact")
+  copied=write(OUT/"retained-product-dependencies"/(profile+".d"),raw,mode)
+  dep_records[profile]={"retained_unit_elf":product["binary"],"original_cargo_artifact":product["original_cargo_artifact"],"original_dependency":reference(dep),"captured_dependency":copied,"corpus_is_actual_compiler_input":True}
+ deps=save(OUT/"metadata-product-dependency-binding.json",{"schema":"trnm.node-tcp-frame.metadata-product-dependency-binding.v1","status":"FRESH_FOUR_PROFILE_RECOMPILATION_REQUIRED","retained_component_result":handoff["actual_component_result"],"profiles":dep_records,"exemption_from_fresh_compilation_claimed":False,"research_targets":[]})
+ initial={};copy_sources={name:row for name,row in old_sources.items() if name not in generated};copy_sources[CORPUS]=layer["candidate"]
+ gate_originals=doc(p["parent_gate_originals"])
+ for name,row in p["parent_gate_inputs"].items():
+  relative(name);need(name not in old_sources and name not in parent_sources,"new gate input unexpectedly overlaps old source domain")
+  raw,transport_mode=fixed(row["source"]);need(blob(raw)==row["blob"] and row["mode"]=="100644" and row["physical_mode"]==0o644,"exact parent gate input differs")
+  copy_sources[name]={"path":row["source"]["path"],"identity":identity(raw),"physical_mode":transport_mode}
+ need(len(copy_sources)==6623 and len(p["parent_gate_inputs"])==3,"complete initial source roster differs")
+ def copy_one(item):
+  name,row=item;relative(name);raw,mode=fixed(row)
+  if name in p["parent_gate_inputs"]:mode=p["parent_gate_inputs"][name]["physical_mode"]
+  return name,write(WORK/name,raw,mode)
+ with ThreadPoolExecutor(max_workers=8) as pool:initial=dict(pool.map(copy_one,sorted(copy_sources.items())))
+ need(set(initial)==set(copy_sources),"complete copied source map differs")
+ tree,tree_cmd=command("read-actual-fixed4fa-tree",["/usr/bin/git","--no-replace-objects","--git-dir",p["actual_parent_repository"],"ls-tree","-r","-z",BASE],OUT)
+ entries={}
+ for line in tree.split(b"\0"):
+  if not line:continue
+  header,path=line.split(b"\t",1);mode,kind,oid=header.decode().split();name=path.decode();need(kind=="blob" and mode in ("100644","100755"),"unexpected parent tree entry")
+  need(name not in entries,"duplicate actual parent path");entries[name]={"mode":mode,"blob":oid}
+ need(len(entries)==55482,"complete actual parent tree count differs")
+ actual_tree,tree_oid_cmd=command("read-actual-fixed4fa-tree-identity",["/usr/bin/git","--no-replace-objects","--git-dir",p["actual_parent_repository"],"rev-parse",BASE+"^{tree}"],OUT)
+ need(actual_tree.decode().strip()==TREE,"actual parent commit tree differs")
+ def parent_one(item):
+  name,row=item;raw,mode=fixed(row);need(name in entries and entries[name]=={"mode":"100755" if mode&0o111 else "100644","blob":blob(raw)},"actual parent source byte/mode/blob mismatch: "+name)
+  return name,row
+ with ThreadPoolExecutor(max_workers=8) as pool:parents=dict(pool.map(parent_one,sorted(parent_sources.items())))
+ for name,row in p["parent_gate_inputs"].items():
+  current=initial[name];raw,_=fixed(current);need(entries[name]=={"mode":row["mode"],"blob":row["blob"]} and blob(raw)==row["blob"],"three retained gate inputs not actual fixed4fa")
+  parents[name]=current
+ need(len(parents)==6608,"complete actual parent source domain differs")
+ modified=[];added=[]
+ for name,row in initial.items():
+  old=parents.get(name)
+  if old is None:need(name not in entries,"unbound actual parent source");added.append(name)
+  elif old["identity"]!=row["identity"] or old["physical_mode"]!=row["physical_mode"]:modified.append(name)
+ need(len(modified)==11 and len(added)==15 and CORPUS in modified,"expected pre-generation exact source delta differs")
+ for name in generated:need(name not in initial and not (WORK/name).exists(),"prior generated metadata was copied into fresh initial context")
+ source_map=save(OUT/"source-map.json",initial);parent_map=save(OUT/"actual-parent-source-map.json",parents)
+ current_overlay={name:initial[name] for name in sorted(modified+added)}
+ overlay_ref=save(OUT/"source-overlay.json",current_overlay)
+ review=save(OUT/"metadata-layer-review.json",{"schema":"trnm.node-tcp-frame.current-metadata-review.v1","status":"COMPLETE_METADATA_INVERSE_AND_ACTUAL_SOURCE_PINS_VERIFIED","metadata_layer":p["metadata_layer"],"complete_metadata_inverse":layer["inverse"],"retained_actual_source_map":handoff["source_map"],"modified_source_pin_paths":changed,"unchanged_source_pins":3748,"all_previous_nonpin_fields_equal":True,"complete_before_after_bytes_verified":True,"metadata_is_actual_unit_compiler_input":True,"fresh_four_profiles_required":True,"products_relabelled":False,"research_targets":[]})
+ layer_ref=save(OUT/"source-layer-composition.json",{"schema":"trnm.node-tcp-frame.current-source-layer-composition.v1","status":"SOURCE_ONLY_PENDING_FRESH_PRODUCTS","source_parent":{"commit":BASE,"tree":TREE},"actual_parent_source_map":parent_map,"retained_source_parent_map":handoff["parent_source_map"],"retained_complete_source_inverse":handoff["complete_source_inverse"],"current_metadata_inverse":layer["inverse"],"unchanged_actual_parent_gate_inputs":p["parent_gate_inputs"],"initial_source_map":source_map,"initial_modified_parent_sources":sorted(modified),"initial_added_sources":sorted(added),"fresh_generated_paths":sorted(generated),"original_generated_metadata_retained_only_as_history":handoff["generated_metadata"],"intermediate_source_layers_are_not_git_ancestry":True,"research_targets":[]})
+ command("initialize-new-component-git",["/usr/bin/git","init","--initial-branch=feature/chain-hia-node-tcp-frame-913b",WORK],ROOT)
+ command("new-component-origin",["/usr/bin/git","remote","add","origin","git@github.com:TrillionniumFoundation/Trillionnium-Chain.git"],WORK)
+ command("new-component-original-hooks",["/usr/bin/git","config","core.hooksPath",".githooks"],WORK)
+ command("original-development-preflight",["/usr/bin/bash","scripts/project-preflight.sh","--dev"],WORK,180)
+ need(not (WORK/".git/index").exists(),"component source setup created a Git index")
+ with ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(lambda item:fixed(item[1]),sorted(old_sources.items())))
+ need(admin(old_work/".git")==old_git_before,"old component Git state changed")
+ names={q.relative_to(WORK).as_posix() for q in WORK.rglob("*") if q.is_file() and ".git" not in q.relative_to(WORK).parts}
+ need(names==set(initial),"new initial source namespace differs")
+ with ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(lambda item:fixed(item[1]),sorted(initial.items())))
+ result.update(status="SOURCE_PREPARED_NOT_COMPONENT_QUALIFIED",source_map=source_map,parent_source_map=parent_map,source_overlay=overlay_ref,source_layer_composition=layer_ref,source_parent={"commit":BASE,"tree":TREE},retained_component_handoff=p["retained_component_handoff"],retained_actual_component_result=handoff["actual_component_result"],metadata_layer=p["metadata_layer"],metadata_review=review,metadata_compiler_dependency_evidence=deps,parent_gate_originals=p["parent_gate_originals"],parent_gate_inputs=p["parent_gate_inputs"],source_count=6623,expected_final_source_count=6628,expected_final_changed_sources=31,expected_generated_metadata_paths=sorted(generated),import_cfg_complete_inverse=old_prep["import_cfg_complete_inverse"],retained_validation_failure=old_prep["retained_validation_failure"],retained_validation_runtime=old_prep["retained_validation_runtime"],retained_cargo_target=p["cargo_target"],original_full_6625_source_bytes_and_modes_unchanged=True,original_component_git_unchanged=True,complete_actual_parent_sources_verified=6608,complete_actual_parent_tree_count=55482,original_raw_api_and_failures_preserved=True,full_current_migration_gate_pending=True,all_four_current_profiles_pending=True,original_unrelated_source_ownership_unchanged=True)
+except BaseException as error:result["error"]={"type":type(error).__name__,"message":str(error),"traceback":traceback.format_exc()}
+finally:
+ result["finished_unix_ns"]=time.time_ns();result["commands"]=commands
+ result_ref=save(OUT/"result.json",result)
+ print(json.dumps({"status":result["status"],"result":result_ref,"error":result.get("error")},sort_keys=True),flush=True)
+sys.exit(0 if result["status"]=="SOURCE_PREPARED_NOT_COMPONENT_QUALIFIED" else 1)

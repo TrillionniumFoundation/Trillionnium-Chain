@@ -1,0 +1,143 @@
+{
+  "actual_ready_created": false,
+  "files": {
+    "capture": {
+      "changed_function_names": [
+        "observe",
+        "product_evidence",
+        "validate_command_environment"
+      ],
+      "complete_inverse": {
+        "identity": {
+          "bytes": 380018,
+          "sha256": "1a7127384a629fd31875973f2d53512e36ab8a549c2df913e93186a4251300b4"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/capture-complete-inverse.json",
+        "physical_mode": 384
+      },
+      "new_function_names": [
+        "continuation_evidence",
+        "retained_failure_runtime_evidence"
+      ],
+      "source": {
+        "identity": {
+          "bytes": 77388,
+          "sha256": "a480862b57b361fd152aa6f32506f219a105d07cafb59e61cffc7001b7f5182e"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/capture-node-tcp-frame.py",
+        "physical_mode": 420
+      },
+      "source_diff": {
+        "identity": {
+          "bytes": 19971,
+          "sha256": "410d511a422f4aa93d8b4b7a7d173eeba5c5d798de474d8f567d3ec57b00de05"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/capture.diff",
+        "physical_mode": 384
+      },
+      "unchanged_function_names": [
+        "_validate_capture_for_publication",
+        "actual_route_proof",
+        "add_report",
+        "administrative_state",
+        "api_documents",
+        "ar_members",
+        "call_edges",
+        "command_by_reference",
+        "command_rows",
+        "current_source_contract",
+        "document",
+        "elf",
+        "fixed",
+        "fresh_module",
+        "git_blob",
+        "has_reference",
+        "identity",
+        "main",
+        "metadata_evidence",
+        "migration_evidence",
+        "namespace",
+        "native_artifacts",
+        "native_text",
+        "normalized_sources",
+        "parent_tree",
+        "pin",
+        "preparation_evidence",
+        "read",
+        "recheck",
+        "reference",
+        "relative",
+        "report_json",
+        "require",
+        "run",
+        "runtime_evidence",
+        "rust_symbols",
+        "snapshot",
+        "source_row",
+        "strict_json",
+        "validate_capture_for_publication",
+        "verify_captured_files",
+        "virtual",
+        "write_new"
+      ]
+    },
+    "sealer": {
+      "changed_function_names": [],
+      "complete_inverse": {
+        "identity": {
+          "bytes": 63387,
+          "sha256": "5d9c64f179e45d660f0b591d03a8bdbbdfdc584a554c40edeb790cb1de469db6"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/sealer-complete-inverse.json",
+        "physical_mode": 384
+      },
+      "new_function_names": [],
+      "source": {
+        "identity": {
+          "bytes": 14882,
+          "sha256": "2805e75ea3c9f5fa8c75fa56148e43ccca4cf42af6d547fa9f898670a583951f"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/seal-current-tcp-handoff.py",
+        "physical_mode": 420
+      },
+      "source_diff": {
+        "identity": {
+          "bytes": 8764,
+          "sha256": "707e1c154a2b0d241e3645e17fc594c012b73be9992ecf5c94b9acf7a87009f1"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/sealer.diff",
+        "physical_mode": 384
+      },
+      "unchanged_function_names": [
+        "document",
+        "fixed",
+        "ident",
+        "mode",
+        "need",
+        "norm",
+        "pin",
+        "put",
+        "read",
+        "row",
+        "save"
+      ]
+    }
+  },
+  "new_successful_commands_required": 45,
+  "original_failed_job_relabelled": false,
+  "product_scope_unchanged": true,
+  "products_executed": false,
+  "research_targets": [],
+  "retained_successful_commands": 42,
+  "runtime_roles": [
+    "preparation",
+    "retained_failed_component",
+    "component"
+  ],
+  "schema": "trnm.node-tcp-frame.strict-continuation-capture-controls.v1",
+  "source_count": 6628,
+  "source_delta": 31,
+  "status": "SOURCE_DEFINED_NOT_EXECUTED",
+  "total_successful_obligations": 87,
+  "whole_node_qualified": false
+}

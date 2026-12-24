@@ -1,0 +1,273 @@
+
+/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/both-ordinary-node.elf:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000001bdc330 <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE>:
+ 1bdc330:	48 81 ec d8 05 00 00 	sub    $0x5d8,%rsp
+ 1bdc337:	48 89 74 24 58       	mov    %rsi,0x58(%rsp)
+ 1bdc33c:	48 89 7c 24 48       	mov    %rdi,0x48(%rsp)
+ 1bdc341:	48 89 7c 24 50       	mov    %rdi,0x50(%rsp)
+ 1bdc346:	48 8d 7c 24 60       	lea    0x60(%rsp),%rdi
+ 1bdc34b:	be a7 00 00 00       	mov    $0xa7,%esi
+ 1bdc350:	ba 60 00 00 00       	mov    $0x60,%edx
+ 1bdc355:	e8 86 c9 3a 00       	call   1f88ce0 <memset@plt>
+ 1bdc35a:	48 8d bc 24 c0 00 00 00 	lea    0xc0(%rsp),%rdi
+ 1bdc362:	be a7 00 00 00       	mov    $0xa7,%esi
+ 1bdc367:	ba 40 00 00 00       	mov    $0x40,%edx
+ 1bdc36c:	e8 6f c9 3a 00       	call   1f88ce0 <memset@plt>
+ 1bdc371:	48 8d bc 24 00 01 00 00 	lea    0x100(%rsp),%rdi
+ 1bdc379:	be a7 00 00 00       	mov    $0xa7,%esi
+ 1bdc37e:	ba 28 00 00 00       	mov    $0x28,%edx
+ 1bdc383:	e8 58 c9 3a 00       	call   1f88ce0 <memset@plt>
+ 1bdc388:	48 8d 7c 24 60       	lea    0x60(%rsp),%rdi
+ 1bdc38d:	be 10 00 00 00       	mov    $0x10,%esi
+ 1bdc392:	ba 50 00 00 00       	mov    $0x50,%edx
+ 1bdc397:	48 8d 0d 4a bb 42 00 	lea    0x42bb4a(%rip),%rcx        # 2007ee8 <__frame_dummy_init_array_entry+0x7df40>
+ 1bdc39e:	ff 15 e4 5b 4a 00    	call   *0x4a5be4(%rip)        # 2081f88 <_DYNAMIC+0x603b8>
+ 1bdc3a4:	48 89 c6             	mov    %rax,%rsi
+ 1bdc3a7:	48 8d bc 24 38 02 00 00 	lea    0x238(%rsp),%rdi
+ 1bdc3af:	b9 08 00 00 00       	mov    $0x8,%ecx
+ 1bdc3b4:	4c 8d 05 45 bb 42 00 	lea    0x42bb45(%rip),%r8        # 2007f00 <__frame_dummy_init_array_entry+0x7df58>
+ 1bdc3bb:	ff 15 cf 5b 4a 00    	call   *0x4a5bcf(%rip)        # 2081f90 <_DYNAMIC+0x603c0>
+ 1bdc3c1:	48 8b 74 24 58       	mov    0x58(%rsp),%rsi
+ 1bdc3c6:	48 8d bc 24 f8 04 00 00 	lea    0x4f8(%rsp),%rdi
+ 1bdc3ce:	ba 40 00 00 00       	mov    $0x40,%edx
+ 1bdc3d3:	e8 e8 c8 3a 00       	call   1f88cc0 <memcpy@plt>
+ 1bdc3d8:	48 8d bc 24 b0 01 00 00 	lea    0x1b0(%rsp),%rdi
+ 1bdc3e0:	48 8d b4 24 38 02 00 00 	lea    0x238(%rsp),%rsi
+ 1bdc3e8:	48 8d 94 24 f8 04 00 00 	lea    0x4f8(%rsp),%rdx
+ 1bdc3f0:	ff 15 a2 5b 4a 00    	call   *0x4a5ba2(%rip)        # 2081f98 <_DYNAMIC+0x603c8>
+ 1bdc3f6:	48 8d bc 24 28 01 00 00 	lea    0x128(%rsp),%rdi
+ 1bdc3fe:	48 8d b4 24 b0 01 00 00 	lea    0x1b0(%rsp),%rsi
+ 1bdc406:	ff 15 94 5b 4a 00    	call   *0x4a5b94(%rip)        # 2081fa0 <_DYNAMIC+0x603d0>
+ 1bdc40c:	48 8d bc 24 60 02 00 00 	lea    0x260(%rsp),%rdi
+ 1bdc414:	48 8d b4 24 28 01 00 00 	lea    0x128(%rsp),%rsi
+ 1bdc41c:	ba 88 00 00 00       	mov    $0x88,%edx
+ 1bdc421:	e8 9a c8 3a 00       	call   1f88cc0 <memcpy@plt>
+ 1bdc426:	48 8b 05 7b 5b 4a 00 	mov    0x4a5b7b(%rip),%rax        # 2081fa8 <_DYNAMIC+0x603d8>
+ 1bdc42d:	48 8d bc 24 e8 02 00 00 	lea    0x2e8(%rsp),%rdi
+ 1bdc435:	48 8d b4 24 60 02 00 00 	lea    0x260(%rsp),%rsi
+ 1bdc43d:	ff d0                	call   *%rax
+ 1bdc43f:	eb 2c                	jmp    1bdc46d <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x13d>
+ 1bdc441:	48 8b 05 68 5b 4a 00 	mov    0x4a5b68(%rip),%rax        # 2081fb0 <_DYNAMIC+0x603e0>
+ 1bdc448:	48 8d bc 24 60 02 00 00 	lea    0x260(%rsp),%rdi
+ 1bdc450:	ff d0                	call   *%rax
+ 1bdc452:	e9 f6 04 00 00       	jmp    1bdc94d <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x61d>
+ 1bdc457:	48 89 c1             	mov    %rax,%rcx
+ 1bdc45a:	89 d0                	mov    %edx,%eax
+ 1bdc45c:	48 89 8c 24 38 05 00 00 	mov    %rcx,0x538(%rsp)
+ 1bdc464:	89 84 24 40 05 00 00 	mov    %eax,0x540(%rsp)
+ 1bdc46b:	eb d4                	jmp    1bdc441 <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x111>
+ 1bdc46d:	48 8b 94 24 e8 02 00 00 	mov    0x2e8(%rsp),%rdx
+ 1bdc475:	b8 01 00 00 00       	mov    $0x1,%eax
+ 1bdc47a:	31 c9                	xor    %ecx,%ecx
+ 1bdc47c:	48 83 fa 00          	cmp    $0x0,%rdx
+ 1bdc480:	48 0f 44 c1          	cmove  %rcx,%rax
+ 1bdc484:	48 a9 01 00 00 00    	test   $0x1,%rax
+ 1bdc48a:	74 49                	je     1bdc4d5 <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x1a5>
+ 1bdc48c:	48 8b 8c 24 e8 02 00 00 	mov    0x2e8(%rsp),%rcx
+ 1bdc494:	48 89 4c 24 30       	mov    %rcx,0x30(%rsp)
+ 1bdc499:	48 8b 84 24 f0 02 00 00 	mov    0x2f0(%rsp),%rax
+ 1bdc4a1:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+ 1bdc4a6:	48 89 8c 24 88 05 00 00 	mov    %rcx,0x588(%rsp)
+ 1bdc4ae:	48 89 84 24 90 05 00 00 	mov    %rax,0x590(%rsp)
+ 1bdc4b6:	48 8b bc 24 f8 02 00 00 	mov    0x2f8(%rsp),%rdi
+ 1bdc4be:	48 89 bc 24 98 05 00 00 	mov    %rdi,0x598(%rsp)
+ 1bdc4c6:	e8 65 18 00 00       	call   1bddd30 <_ZN4core3num21_$LT$impl$u20$u64$GT$11to_le_bytes17h39c5bdf81e564ad6E>
+ 1bdc4cb:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+ 1bdc4d0:	e9 27 04 00 00       	jmp    1bdc8fc <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x5cc>
+ 1bdc4d5:	48 8d bc 24 60 02 00 00 	lea    0x260(%rsp),%rdi
+ 1bdc4dd:	ff 15 cd 5a 4a 00    	call   *0x4a5acd(%rip)        # 2081fb0 <_DYNAMIC+0x603e0>
+ 1bdc4e3:	48 8d bc 24 08 03 00 00 	lea    0x308(%rsp),%rdi
+ 1bdc4eb:	48 8d 74 24 60       	lea    0x60(%rsp),%rsi
+ 1bdc4f0:	ba 60 00 00 00       	mov    $0x60,%edx
+ 1bdc4f5:	e8 c6 c7 3a 00       	call   1f88cc0 <memcpy@plt>
+ 1bdc4fa:	48 8d 7c 24 60       	lea    0x60(%rsp),%rdi
+ 1bdc4ff:	be 10 00 00 00       	mov    $0x10,%esi
+ 1bdc504:	48 8d 15 0d ba 42 00 	lea    0x42ba0d(%rip),%rdx        # 2007f18 <__frame_dummy_init_array_entry+0x7df70>
+ 1bdc50b:	ff 15 a7 5a 4a 00    	call   *0x4a5aa7(%rip)        # 2081fb8 <_DYNAMIC+0x603e8>
+ 1bdc511:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+ 1bdc516:	48 89 84 24 c8 05 00 00 	mov    %rax,0x5c8(%rsp)
+ 1bdc51e:	48 89 94 24 d0 05 00 00 	mov    %rdx,0x5d0(%rsp)
+ 1bdc526:	48 8d bc 24 c0 00 00 00 	lea    0xc0(%rsp),%rdi
+ 1bdc52e:	be 10 00 00 00       	mov    $0x10,%esi
+ 1bdc533:	48 8d 15 f6 b9 42 00 	lea    0x42b9f6(%rip),%rdx        # 2007f30 <__frame_dummy_init_array_entry+0x7df88>
+ 1bdc53a:	ff 15 a0 96 47 00    	call   *0x4796a0(%rip)        # 2055be0 <_DYNAMIC+0x34010>
+ 1bdc540:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+ 1bdc545:	48 89 84 24 b8 05 00 00 	mov    %rax,0x5b8(%rsp)
+ 1bdc54d:	48 89 94 24 c0 05 00 00 	mov    %rdx,0x5c0(%rsp)
+ 1bdc555:	48 8d bc 24 00 01 00 00 	lea    0x100(%rsp),%rdi
+ 1bdc55d:	be 10 00 00 00       	mov    $0x10,%esi
+ 1bdc562:	48 8d 15 df b9 42 00 	lea    0x42b9df(%rip),%rdx        # 2007f48 <__frame_dummy_init_array_entry+0x7dfa0>
+ 1bdc569:	ff 15 51 5a 4a 00    	call   *0x4a5a51(%rip)        # 2081fc0 <_DYNAMIC+0x603f0>
+ 1bdc56f:	48 8b 7c 24 20       	mov    0x20(%rsp),%rdi
+ 1bdc574:	49 89 c0             	mov    %rax,%r8
+ 1bdc577:	48 89 d0             	mov    %rdx,%rax
+ 1bdc57a:	48 8b 54 24 28       	mov    0x28(%rsp),%rdx
+ 1bdc57f:	4c 89 84 24 a8 05 00 00 	mov    %r8,0x5a8(%rsp)
+ 1bdc587:	48 89 84 24 b0 05 00 00 	mov    %rax,0x5b0(%rsp)
+ 1bdc58f:	be 40 00 00 00       	mov    $0x40,%esi
+ 1bdc594:	b9 20 00 00 00       	mov    $0x20,%ecx
+ 1bdc599:	41 b9 08 00 00 00    	mov    $0x8,%r9d
+ 1bdc59f:	ff 15 23 5a 4a 00    	call   *0x4a5a23(%rip)        # 2081fc8 <_DYNAMIC+0x603f8>
+ 1bdc5a5:	48 89 84 24 48 05 00 00 	mov    %rax,0x548(%rsp)
+ 1bdc5ad:	48 83 f8 00          	cmp    $0x0,%rax
+ 1bdc5b1:	75 19                	jne    1bdc5cc <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x29c>
+ 1bdc5b3:	48 8d 7c 24 60       	lea    0x60(%rsp),%rdi
+ 1bdc5b8:	48 8d b4 24 08 03 00 00 	lea    0x308(%rsp),%rsi
+ 1bdc5c0:	ff 15 0a 5a 4a 00    	call   *0x4a5a0a(%rip)        # 2081fd0 <_DYNAMIC+0x60400>
+ 1bdc5c6:	a8 01                	test   $0x1,%al
+ 1bdc5c8:	75 02                	jne    1bdc5cc <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x29c>
+ 1bdc5ca:	eb 1d                	jmp    1bdc5e9 <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x2b9>
+ 1bdc5cc:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+ 1bdc5d1:	48 c7 40 08 04 00 00 00 	movq   $0x4,0x8(%rax)
+ 1bdc5d9:	48 89 48 10          	mov    %rcx,0x10(%rax)
+ 1bdc5dd:	48 c7 00 01 00 00 00 	movq   $0x1,(%rax)
+ 1bdc5e4:	e9 85 02 00 00       	jmp    1bdc86e <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x53e>
+ 1bdc5e9:	48 8d bc 24 00 01 00 00 	lea    0x100(%rsp),%rdi
+ 1bdc5f1:	48 8d 35 08 ab 83 fe 	lea    -0x17c54f8(%rip),%rsi        # 417100 <GCC_except_table0+0x945bc>
+ 1bdc5f8:	ff 15 da 59 4a 00    	call   *0x4a59da(%rip)        # 2081fd8 <_DYNAMIC+0x60408>
+ 1bdc5fe:	a8 01                	test   $0x1,%al
+ 1bdc600:	75 ca                	jne    1bdc5cc <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x29c>
+ 1bdc602:	48 8d bc 24 c0 00 00 00 	lea    0xc0(%rsp),%rdi
+ 1bdc60a:	be 10 00 00 00       	mov    $0x10,%esi
+ 1bdc60f:	48 8d 15 4a b9 42 00 	lea    0x42b94a(%rip),%rdx        # 2007f60 <__frame_dummy_init_array_entry+0x7dfb8>
+ 1bdc616:	ff 15 c4 59 4a 00    	call   *0x4a59c4(%rip)        # 2081fe0 <_DYNAMIC+0x60410>
+ 1bdc61c:	48 89 c7             	mov    %rax,%rdi
+ 1bdc61f:	48 89 d6             	mov    %rdx,%rsi
+ 1bdc622:	48 8d 15 d7 6f 7a fe 	lea    -0x1859029(%rip),%rdx        # 383600 <GCC_except_table0+0xabc>
+ 1bdc629:	ff 15 b9 59 4a 00    	call   *0x4a59b9(%rip)        # 2081fe8 <_DYNAMIC+0x60418>
+ 1bdc62f:	a8 01                	test   $0x1,%al
+ 1bdc631:	75 99                	jne    1bdc5cc <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x29c>
+ 1bdc633:	48 8d bc 24 c0 00 00 00 	lea    0xc0(%rsp),%rdi
+ 1bdc63b:	be 30 00 00 00       	mov    $0x30,%esi
+ 1bdc640:	48 8d 15 31 b9 42 00 	lea    0x42b931(%rip),%rdx        # 2007f78 <__frame_dummy_init_array_entry+0x7dfd0>
+ 1bdc647:	ff 15 a3 59 4a 00    	call   *0x4a59a3(%rip)        # 2081ff0 <_DYNAMIC+0x60420>
+ 1bdc64d:	48 89 c7             	mov    %rax,%rdi
+ 1bdc650:	48 89 d6             	mov    %rdx,%rsi
+ 1bdc653:	48 8d 15 a6 6f 7a fe 	lea    -0x185905a(%rip),%rdx        # 383600 <GCC_except_table0+0xabc>
+ 1bdc65a:	ff 15 88 59 4a 00    	call   *0x4a5988(%rip)        # 2081fe8 <_DYNAMIC+0x60418>
+ 1bdc660:	a8 01                	test   $0x1,%al
+ 1bdc662:	0f 85 64 ff ff ff    	jne    1bdc5cc <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x29c>
+ 1bdc668:	48 8d bc 24 68 03 00 00 	lea    0x368(%rsp),%rdi
+ 1bdc670:	31 f6                	xor    %esi,%esi
+ 1bdc672:	ba 20 00 00 00       	mov    $0x20,%edx
+ 1bdc677:	e8 64 c6 3a 00       	call   1f88ce0 <memset@plt>
+ 1bdc67c:	48 8d bc 24 68 03 00 00 	lea    0x368(%rsp),%rdi
+ 1bdc684:	be 04 00 00 00       	mov    $0x4,%esi
+ 1bdc689:	ff 15 69 59 4a 00    	call   *0x4a5969(%rip)        # 2081ff8 <_DYNAMIC+0x60428>
+ 1bdc68f:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+ 1bdc694:	48 89 54 24 18       	mov    %rdx,0x18(%rsp)
+ 1bdc699:	48 8d bc 24 c0 00 00 00 	lea    0xc0(%rsp),%rdi
+ 1bdc6a1:	be 10 00 00 00       	mov    $0x10,%esi
+ 1bdc6a6:	ba 30 00 00 00       	mov    $0x30,%edx
+ 1bdc6ab:	48 8d 0d de b8 42 00 	lea    0x42b8de(%rip),%rcx        # 2007f90 <__frame_dummy_init_array_entry+0x7dfe8>
+ 1bdc6b2:	ff 15 48 59 4a 00    	call   *0x4a5948(%rip)        # 2082000 <_DYNAMIC+0x60430>
+ 1bdc6b8:	48 89 c6             	mov    %rax,%rsi
+ 1bdc6bb:	48 8d bc 24 18 04 00 00 	lea    0x418(%rsp),%rdi
+ 1bdc6c3:	b9 08 00 00 00       	mov    $0x8,%ecx
+ 1bdc6c8:	4c 8d 05 d9 b8 42 00 	lea    0x42b8d9(%rip),%r8        # 2007fa8 <__frame_dummy_init_array_entry+0x7e000>
+ 1bdc6cf:	ff 15 33 59 4a 00    	call   *0x4a5933(%rip)        # 2082008 <_DYNAMIC+0x60438>
+ 1bdc6d5:	48 8b 74 24 10       	mov    0x10(%rsp),%rsi
+ 1bdc6da:	48 8b 54 24 18       	mov    0x18(%rsp),%rdx
+ 1bdc6df:	48 8d bc 24 d0 03 00 00 	lea    0x3d0(%rsp),%rdi
+ 1bdc6e7:	48 8d 8c 24 18 04 00 00 	lea    0x418(%rsp),%rcx
+ 1bdc6ef:	ff 15 1b 59 4a 00    	call   *0x4a591b(%rip)        # 2082010 <_DYNAMIC+0x60440>
+ 1bdc6f5:	48 8d bc 24 88 03 00 00 	lea    0x388(%rsp),%rdi
+ 1bdc6fd:	48 8d b4 24 d0 03 00 00 	lea    0x3d0(%rsp),%rsi
+ 1bdc705:	ff 15 0d 59 4a 00    	call   *0x4a590d(%rip)        # 2082018 <_DYNAMIC+0x60448>
+ 1bdc70b:	48 8d bc 24 40 04 00 00 	lea    0x440(%rsp),%rdi
+ 1bdc713:	48 8d b4 24 88 03 00 00 	lea    0x388(%rsp),%rsi
+ 1bdc71b:	ba 48 00 00 00       	mov    $0x48,%edx
+ 1bdc720:	e8 9b c5 3a 00       	call   1f88cc0 <memcpy@plt>
+ 1bdc725:	48 8d bc 24 88 04 00 00 	lea    0x488(%rsp),%rdi
+ 1bdc72d:	48 8d b4 24 40 04 00 00 	lea    0x440(%rsp),%rsi
+ 1bdc735:	ff 15 e5 58 4a 00    	call   *0x4a58e5(%rip)        # 2082020 <_DYNAMIC+0x60450>
+ 1bdc73b:	48 8b 94 24 88 04 00 00 	mov    0x488(%rsp),%rdx
+ 1bdc743:	b8 01 00 00 00       	mov    $0x1,%eax
+ 1bdc748:	31 c9                	xor    %ecx,%ecx
+ 1bdc74a:	48 83 fa 00          	cmp    $0x0,%rdx
+ 1bdc74e:	48 0f 44 c1          	cmove  %rcx,%rax
+ 1bdc752:	48 a9 01 00 00 00    	test   $0x1,%rax
+ 1bdc758:	0f 84 94 00 00 00    	je     1bdc7f2 <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x4c2>
+ 1bdc75e:	48 8b 84 24 88 04 00 00 	mov    0x488(%rsp),%rax
+ 1bdc766:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+ 1bdc76b:	48 89 84 24 50 05 00 00 	mov    %rax,0x550(%rsp)
+ 1bdc773:	48 8b b4 24 90 04 00 00 	mov    0x490(%rsp),%rsi
+ 1bdc77b:	48 8b 94 24 98 04 00 00 	mov    0x498(%rsp),%rdx
+ 1bdc783:	48 89 b4 24 58 05 00 00 	mov    %rsi,0x558(%rsp)
+ 1bdc78b:	48 89 94 24 60 05 00 00 	mov    %rdx,0x560(%rsp)
+ 1bdc793:	48 8d bc 24 c7 04 00 00 	lea    0x4c7(%rsp),%rdi
+ 1bdc79b:	ff 15 87 58 4a 00    	call   *0x4a5887(%rip)        # 2082028 <_DYNAMIC+0x60458>
+ 1bdc7a1:	48 8d bc 24 b0 04 00 00 	lea    0x4b0(%rsp),%rdi
+ 1bdc7a9:	48 8d b4 24 c7 04 00 00 	lea    0x4c7(%rsp),%rsi
+ 1bdc7b1:	ff 15 79 58 4a 00    	call   *0x4a5879(%rip)        # 2082030 <_DYNAMIC+0x60460>
+ 1bdc7b7:	48 8d bc 24 a0 04 00 00 	lea    0x4a0(%rsp),%rdi
+ 1bdc7bf:	48 8d b4 24 b0 04 00 00 	lea    0x4b0(%rsp),%rsi
+ 1bdc7c7:	ff 15 6b 58 4a 00    	call   *0x4a586b(%rip)        # 2082038 <_DYNAMIC+0x60468>
+ 1bdc7cd:	b8 01 00 00 00       	mov    $0x1,%eax
+ 1bdc7d2:	31 c9                	xor    %ecx,%ecx
+ 1bdc7d4:	48 83 bc 24 a0 04 00 00 05 	cmpq   $0x5,0x4a0(%rsp)
+ 1bdc7dd:	48 0f 44 c1          	cmove  %rcx,%rax
+ 1bdc7e1:	48 a9 01 00 00 00    	test   $0x1,%rax
+ 1bdc7e7:	0f 85 8e 00 00 00    	jne    1bdc87b <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x54b>
+ 1bdc7ed:	e9 bd 00 00 00       	jmp    1bdc8af <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x57f>
+ 1bdc7f2:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+ 1bdc7f7:	48 8b 8c 24 68 03 00 00 	mov    0x368(%rsp),%rcx
+ 1bdc7ff:	48 89 8c 24 d8 04 00 00 	mov    %rcx,0x4d8(%rsp)
+ 1bdc807:	48 8b 8c 24 70 03 00 00 	mov    0x370(%rsp),%rcx
+ 1bdc80f:	48 89 8c 24 e0 04 00 00 	mov    %rcx,0x4e0(%rsp)
+ 1bdc817:	48 8b 8c 24 78 03 00 00 	mov    0x378(%rsp),%rcx
+ 1bdc81f:	48 89 8c 24 e8 04 00 00 	mov    %rcx,0x4e8(%rsp)
+ 1bdc827:	48 8b 8c 24 80 03 00 00 	mov    0x380(%rsp),%rcx
+ 1bdc82f:	48 89 8c 24 f0 04 00 00 	mov    %rcx,0x4f0(%rsp)
+ 1bdc837:	48 8b 8c 24 d8 04 00 00 	mov    0x4d8(%rsp),%rcx
+ 1bdc83f:	48 89 48 08          	mov    %rcx,0x8(%rax)
+ 1bdc843:	48 8b 8c 24 e0 04 00 00 	mov    0x4e0(%rsp),%rcx
+ 1bdc84b:	48 89 48 10          	mov    %rcx,0x10(%rax)
+ 1bdc84f:	48 8b 8c 24 e8 04 00 00 	mov    0x4e8(%rsp),%rcx
+ 1bdc857:	48 89 48 18          	mov    %rcx,0x18(%rax)
+ 1bdc85b:	48 8b 8c 24 f0 04 00 00 	mov    0x4f0(%rsp),%rcx
+ 1bdc863:	48 89 48 20          	mov    %rcx,0x20(%rax)
+ 1bdc867:	48 c7 00 00 00 00 00 	movq   $0x0,(%rax)
+ 1bdc86e:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+ 1bdc873:	48 81 c4 d8 05 00 00 	add    $0x5d8,%rsp
+ 1bdc87a:	c3                   	ret
+ 1bdc87b:	48 8b 7c 24 48       	mov    0x48(%rsp),%rdi
+ 1bdc880:	48 8b b4 24 a0 04 00 00 	mov    0x4a0(%rsp),%rsi
+ 1bdc888:	48 8b 94 24 a8 04 00 00 	mov    0x4a8(%rsp),%rdx
+ 1bdc890:	48 89 b4 24 78 05 00 00 	mov    %rsi,0x578(%rsp)
+ 1bdc898:	48 89 94 24 80 05 00 00 	mov    %rdx,0x580(%rsp)
+ 1bdc8a0:	48 8d 0d 19 b7 42 00 	lea    0x42b719(%rip),%rcx        # 2007fc0 <__frame_dummy_init_array_entry+0x7e018>
+ 1bdc8a7:	ff 15 d3 56 4a 00    	call   *0x4a56d3(%rip)        # 2081f80 <_DYNAMIC+0x603b0>
+ 1bdc8ad:	eb bf                	jmp    1bdc86e <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x53e>
+ 1bdc8af:	48 8b 84 24 a8 04 00 00 	mov    0x4a8(%rsp),%rax
+ 1bdc8b7:	48 89 84 24 d0 04 00 00 	mov    %rax,0x4d0(%rsp)
+ 1bdc8bf:	48 8b 84 24 d0 04 00 00 	mov    0x4d0(%rsp),%rax
+ 1bdc8c7:	48 89 84 24 68 05 00 00 	mov    %rax,0x568(%rsp)
+ 1bdc8cf:	48 8b 84 24 68 05 00 00 	mov    0x568(%rsp),%rax
+ 1bdc8d7:	48 89 84 24 70 05 00 00 	mov    %rax,0x570(%rsp)
+ 1bdc8df:	48 8b bc 24 70 05 00 00 	mov    0x570(%rsp),%rdi
+ 1bdc8e7:	e8 54 14 00 00       	call   1bddd40 <_ZN4core3num21_$LT$impl$u20$u64$GT$13from_le_bytes17h829250518926a599E>
+ 1bdc8ec:	48 89 c1             	mov    %rax,%rcx
+ 1bdc8ef:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+ 1bdc8f4:	48 89 08             	mov    %rcx,(%rax)
+ 1bdc8f7:	e9 29 fe ff ff       	jmp    1bdc725 <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x3f5>
+ 1bdc8fc:	48 8b 74 24 38       	mov    0x38(%rsp),%rsi
+ 1bdc901:	48 8b 7c 24 30       	mov    0x30(%rsp),%rdi
+ 1bdc906:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+ 1bdc90b:	48 89 84 24 a0 05 00 00 	mov    %rax,0x5a0(%rsp)
+ 1bdc913:	48 8b 84 24 a0 05 00 00 	mov    0x5a0(%rsp),%rax
+ 1bdc91b:	48 89 84 24 00 03 00 00 	mov    %rax,0x300(%rsp)
+ 1bdc923:	4c 8d 05 ae b6 42 00 	lea    0x42b6ae(%rip),%r8        # 2007fd8 <__frame_dummy_init_array_entry+0x7e030>
+ 1bdc92a:	48 8b 05 0f 57 4a 00 	mov    0x4a570f(%rip),%rax        # 2082040 <_DYNAMIC+0x60470>
+ 1bdc931:	48 8d 94 24 00 03 00 00 	lea    0x300(%rsp),%rdx
+ 1bdc939:	b9 08 00 00 00       	mov    $0x8,%ecx
+ 1bdc93e:	ff d0                	call   *%rax
+ 1bdc940:	eb 00                	jmp    1bdc942 <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0x612>
+ 1bdc942:	e9 df fa ff ff       	jmp    1bdc426 <_ZN14trnm_transport9tcp_frame8raw_step17h2298bdefceab96ddE+0xf6>
+ 1bdc947:	ff 15 43 55 44 00    	call   *0x445543(%rip)        # 2021e90 <_DYNAMIC+0x2c0>
+ 1bdc94d:	48 8b bc 24 38 05 00 00 	mov    0x538(%rsp),%rdi
+ 1bdc955:	e8 76 c3 3a 00       	call   1f88cd0 <_Unwind_Resume@plt>

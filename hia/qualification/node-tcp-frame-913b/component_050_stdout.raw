@@ -1,0 +1,8 @@
+
+/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/canonical-node-tests.elf:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000a48c420 <_ZN13trnm_pon_node7ingress9public_v212client_write17h1e24c32aa470af0fE>:
+ a48c420:	e9 fb e8 ae 00       	jmp    af7ad20 <_ZN13trnm_pon_node7ingress26public_client_write_native17h382a3d400fd6e183E>

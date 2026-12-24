@@ -1564,6 +1564,7 @@ fn client_frame(stream: &mut TcpStream, maximum: usize, deadline: Instant) -> Re
     Ok(bytes)
 }
 
+#[cfg(not(feature = "hia-tcp-frame-native"))]
 fn client_write(stream: &mut TcpStream, mut bytes: &[u8], deadline: Instant) -> Result<()> {
     while !bytes.is_empty() {
         let remaining = deadline
@@ -1579,6 +1580,20 @@ fn client_write(stream: &mut TcpStream, mut bytes: &[u8], deadline: Instant) -> 
         }
     }
     ensure(Instant::now() < deadline, "PUBLIC_CLIENT_DEADLINE")
+}
+#[cfg(feature = "hia-tcp-frame-native")]
+fn client_write(stream: &mut TcpStream, bytes: &[u8], deadline: Instant) -> Result<()> {
+    super::public_client_write_native(stream, bytes, deadline)
+}
+
+#[cfg(test)]
+mod client_write_route_tests {
+    use super::*;
+
+    #[test]
+    fn actual_public_client_write_preserves_uncapped_raw_wire_and_deadline() {
+        super::super::test_public_client_write_route(client_write);
+    }
 }
 
 #[cfg(test)]

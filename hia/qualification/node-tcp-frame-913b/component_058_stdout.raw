@@ -1,0 +1,19 @@
+
+/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/canonical-ordinary-node.elf:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000010308b0 <_ZN13trnm_pon_node7ingress9public_v212client_write17h13019cfba309fffcE>:
+ 10308b0:	48 83 ec 38          	sub    $0x38,%rsp
+ 10308b4:	48 89 f8             	mov    %rdi,%rax
+ 10308b7:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+ 10308bc:	48 89 74 24 10       	mov    %rsi,0x10(%rsp)
+ 10308c1:	48 89 54 24 18       	mov    %rdx,0x18(%rsp)
+ 10308c6:	48 89 4c 24 20       	mov    %rcx,0x20(%rsp)
+ 10308cb:	4c 89 44 24 28       	mov    %r8,0x28(%rsp)
+ 10308d0:	44 89 4c 24 30       	mov    %r9d,0x30(%rsp)
+ 10308d5:	e8 f6 23 d0 ff       	call   d32cd0 <_ZN13trnm_pon_node7ingress26public_client_write_native17h7543a0113a01b0edE>
+ 10308da:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+ 10308df:	48 83 c4 38          	add    $0x38,%rsp
+ 10308e3:	c3                   	ret

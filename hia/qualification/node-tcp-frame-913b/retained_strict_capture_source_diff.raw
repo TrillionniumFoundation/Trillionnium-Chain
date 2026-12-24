@@ -1,0 +1,185 @@
+--- /home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/capture-node-tcp-frame.py
++++ /home/qian-qi/chain-hia-913b-node-tcp-frame-continuation-capture-controls-r1/capture-node-tcp-frame.py
+@@ -432,14 +432,17 @@
+ 
+ def validate_command_environment(c,r,s):
+  out=Path(c["component_result"]["path"]).parent;root=Path(c["worktree"])
+- require(out==root.parent/"four-profile-validation-r1","Current qualification output directory differs")
++ require(out==root.parent/"four-profile-validation-resume-r1","Current continuation output directory differs")
++ retained_out=Path(c["retained_failed_component_result"]["path"]).parent
++ require(retained_out==root.parent/"four-profile-validation-r1","Original failed qualification directory differs")
+  base={"PATH":str(RUST)+":/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1",
+   "GIT_OPTIONAL_LOCKS":"0","GIT_NO_LAZY_FETCH":"1","TMPDIR":str(out/"tmp"),
+   "HIA_TOOLCHAIN_ROOT":"/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta","CARGO_HOME":"/home/qian-qi/.cargo",
+   "CARGO_TARGET_DIR":s["retained_cargo_target"],"CARGO_NET_OFFLINE":"true","CARGO_BUILD_JOBS":"2","CARGO_INCREMENTAL":"0",
+   "RUSTC":str(RUST/"rustc"),"RUSTDOC":str(RUST/"rustdoc"),"LD_LIBRARY_PATH":str(RUST.parent/"lib")}
+- for name,row in COMMANDS.items():
++ for index,(name,row) in enumerate(COMMANDS.items()):
+   wanted=dict(base)
++  wanted["TMPDIR"]=str((retained_out if index<42 else out)/"tmp")
+   if name.startswith(("local-","both-")):wanted["TRNM_TCP_FRAME_IO_PROFILE"]="selfhost"
+   if name.startswith(("canonical-","both-")):wanted["TRNM_TCP_FRAME_PROFILE"]="selfhost"
+   require(row["environment"]==wanted,"Actual command environment/selection differs: "+name)
+@@ -554,7 +557,8 @@
+   artifact_proofs={}
+   for kind,artifact,response,build,test in (("unit",unit,unit_build,unit_row,True),("ordinary",ordinary,ordinary_build,ordinary_row,False)):
+    suffix="-node-tests.elf" if test else "-ordinary-node.elf"
+-   require(Path(artifact["binary"]["path"])==out/(profile+suffix) and reference(artifact["build"])==reference(build["record"]),"Actual independent ELF/build reference differs")
++   artifact_out=Path(c["retained_failed_component_result"]["path"]).parent if profile in ("neither","local") or (profile=="canonical" and kind=="unit") else out
++   require(Path(artifact["binary"]["path"])==artifact_out/(profile+suffix) and reference(artifact["build"])==reference(build["record"]),"Actual independent ELF/build reference differs")
+    raw=fixed(artifact["binary"]);info=elf(raw)
+    require(pin(artifact["original_cargo_artifact"])==identity(raw),"Original Cargo bytes differ from the independent immutable ELF")
+    messages=[strict_json(line) for line in response.stdout.splitlines() if line.startswith(b"{")]
+@@ -660,6 +664,103 @@
+  return {"component_sources":6628,"actual_parent_unchanged_inputs":3,"same_actual_component_workspace":True,"original_command":reference(row["record"]),"original_result":actual,"whole_chain_qualified":False}
+ 
+ 
++def retained_failure_runtime_evidence(role,item,result_ref,controller=None):
++ archive=report_json(role+"_runtime_originals_json",item["original_apis"])
++ require(archive["schema"]=="trnm.node-tcp-frame.exact-runtime-originals.v1" and set(archive)=={"schema","original_request","original_launch_json","original_terminal_json","original_stream_json"},"Original runtime index differs")
++ require(all(isinstance(archive[k],str) and archive[k] for k in ("original_launch_json","original_terminal_json")) and isinstance(archive["original_stream_json"],list) and archive["original_stream_json"] and all(isinstance(text,str) and text for text in archive["original_stream_json"]),"Exact original API text is missing")
++ docs=api_documents([archive]);job=item["job_id"];nonce=item["launch_nonce"]
++ launches=[v for v in docs if isinstance(v.get("job"),dict) and v["job"].get("id")==job and isinstance(v.get("launch"),dict)]
++ require(launches,"Original runtime launch is missing")
++ signatures={json.dumps(v["job"],sort_keys=True) for v in launches}
++ require(len(signatures)==1 and all(v["launch"].get("ok") is True for v in launches),"Runtime launch records disagree")
++ launch=launches[0];spec=launch["job"]
++ request=archive["original_request"]
++ require(request["host"]==spec["host"] and request["executable"]==spec["executable"] and request["args"]==spec["args"] and request["cwd"]==spec["cwd"] and request["idempotency_key"]==spec["idempotency_key"] and sorted(request["env"])==spec["env_keys"] and request["env"]=={"PATH":"/usr/bin:/bin","PYTHONDONTWRITEBYTECODE":"1","GIT_NO_LAZY_FETCH":"1","GIT_NO_REPLACE_OBJECTS":"1","GIT_OPTIONAL_LOCKS":"0","GIT_TERMINAL_PROMPT":"0"} and type(request["timeout_seconds"]) is int and request["timeout_seconds"]>0,"Original dispatch request differs from launch")
++ require(spec["host"]=="desktop" and spec["executable"]=="/usr/bin/python3.12" and spec.get("launch_error") is None and spec.get("idempotency_key"),"Actual runtime dispatch differs")
++ if controller is not None:
++  require(spec["args"]==["-B",controller["path"]],"Actual runtime did not execute the pinned component controller")
++ terminals=[v for v in docs if v.get("job_id")==job and "output_complete" in v and "exit_code" in v]
++ critical=("job_id","launch_nonce","state","exit_code","cancelled","timed_out","automatic_retry","output_complete","output_durable","log_bytes","log_truncated","log_errors")
++ require(terminals and len({json.dumps({k:v.get(k) for k in critical},sort_keys=True) for v in terminals})==1,"Original natural terminal is missing or ambiguous")
++ terminal=terminals[0]
++ require(terminal["state"]=="failed" and terminal["exit_code"]==1 and terminal["launch_nonce"]==nonce and terminal["cancelled"] is False and terminal["timed_out"] is False and terminal["automatic_retry"] is False and terminal["output_complete"] is True and terminal["output_durable"] is True,"Runtime completion is not natural and durable")
++ streams={}
++ for stream in ("stdout","stderr"):
++  chunks=[v[stream] for v in docs if v.get("job_id")==job and isinstance(v.get(stream),dict) and "offset" in v[stream]]
++  require(chunks,"Original complete runtime stream is missing")
++  seen=terminal["log_bytes"][stream]["seen"];require(seen==terminal["log_bytes"][stream]["stored"] and terminal["log_truncated"][stream] is False and terminal["log_errors"][stream] is None,"Runtime stream was truncated")
++  data=bytearray(seen);filled=bytearray(seen);eof=False
++  for chunk in chunks:
++   raw=bytes.fromhex(chunk["bytes_hex"]);require(raw.decode()==chunk["text"],"Original runtime text/bytes differ")
++   start=chunk["offset"];end=chunk["next_offset"]
++   require(end-start==len(raw) and 0<=start<=end<=seen and end<=chunk["size"]<=seen,"Original stream cursor differs")
++   for i,value in enumerate(raw,start):
++    require(not filled[i] or data[i]==value,"Overlapping runtime stream bytes disagree")
++    data[i]=value;filled[i]=1
++   if chunk["eof"] and end==chunk["size"]==seen:eof=True
++  require(eof and all(filled),"Complete original runtime stream has a gap")
++  streams[stream]=bytes(data)
++ stdout_json=[]
++ for line in streams["stdout"].splitlines():
++  try:stdout_json.append(strict_json(line))
++  except (ValueError,TypeError):pass
++ require(any(has_reference(v,result_ref) for v in stdout_json),"Natural runtime stdout does not bind the exact result report")
++ return {"job_id":job,"launch_nonce":nonce,"original_apis":reference(item["original_apis"]),"result":reference(result_ref),"natural_exit_code":1,"complete":True,"durable":True,"stdout":identity(streams["stdout"]),"stderr":identity(streams["stderr"])}
++
++def continuation_evidence(c,r,h,s):
++ old=report_json("retained_failed_component_qualification_json",c["retained_failed_component_result"])
++ add_report("retained_failed_component_controller",c["retained_failed_component_controller"])
++ require(pin(c["retained_failed_component_controller"])=={"bytes":27386,"sha256":"45c931fff817731d5bcf94c6f5b913ed8bfcae8f3481301c9eda01702532fc95"},"Original failed validator identity differs")
++ require(old["status"]=="FAIL" and old["schema"]=="trnm.node-tcp-frame-canonical-merge.actual-component.v1"
++  and old["error"]["message"]=="actual command failed: canonical-ordinary-node-binary-build (exit 101)"
++  and old.get("final_guard_error") is None and old["source_interval_guard"] is True and old["execution_git_index_created"] is False,
++  "Retained original failure or final source guard differs")
++ require(old["worktree"]==r["worktree"]==c["worktree"]
++  and reference(old["controller"])==reference(c["retained_failed_component_controller"])
++  and reference(old["source_preparation"])==reference(c["source_definition"])
++  and reference(old["source_before"])==reference(r["source_before"])
++  and document(r["continuation_source_before"])==document(r["source_before"])==document(r["source_after"]),
++  "Source continuity across the original and resumed jobs differs")
++ require(len(old["commands"])==43 and len(r["commands"])==87
++  and r["commands"][:42]==old["commands"][:42]
++  and r["retained_completed_commands"]==[x["record"] for x in old["commands"][:42]]
++  and r["resumed_commands"]==[x["record"] for x in r["commands"][42:]],"Exact 42 retained plus 45 new command identities differ")
++ command_rows(old["commands"][:42],"retained_successful_prefix")
++ failed=old["commands"][42];original=report_json("retained_failed_cache_command_json",failed["record"])
++ require(original=={k:v for k,v in failed.items() if k!="record"} and failed["name"]=="canonical-ordinary-node-binary-build"
++  and failed["returncode"]==101 and failed["timed_out"] is False and failed["launch_error"] is None
++  and failed["timeout"]==7200,"Original failed cache command differs")
++ stdout=add_report("retained_failed_cache_stdout",failed["stdout"]);stderr=add_report("retained_failed_cache_stderr",failed["stderr"])
++ require(stdout==b"" and stderr==b"error: failed to download `anyhow v1.0.103`\n\nCaused by:\n  attempting to make an HTTP request, but --offline was specified\n","Exact prior cache failure streams differ")
++ require(reference(r["retained_failed_command"])==reference(failed["record"]),"Original failure reference differs")
++ fresh=r["commands"][42]
++ require(fresh["name"]==failed["name"] and fresh["argv"]==failed["argv"] and fresh["cwd"]==failed["cwd"]
++  and fresh["timeout"]==failed["timeout"] and fresh["umask"]==failed["umask"]
++  and {k:v for k,v in fresh["environment"].items() if k!="TMPDIR"}=={k:v for k,v in failed["environment"].items() if k!="TMPDIR"}
++  and fresh["returncode"]==0 and failed["finished_monotonic_ns"]<fresh["started_monotonic_ns"],"The failed obligation was not completed anew with the same contract")
++ expected={row["name"]:{"execution_role":"retained_failed_component" if index<42 else "component","record":row["record"]} for index,row in enumerate(r["commands"])}
++ require(r["command_execution_origins"]==expected and h["command_execution_origins"]==expected,"Every successful command must retain its actual execution origin")
++ for key in ("prior_failed_job_relabelled","failed_command_relabelled","all_four_profiles_executed_in_one_job"):
++  require(r[key] is False,"Continuation relabelled a prior result or execution")
++ require(r["all_four_profiles_completed_across_exact_original_and_continuation"] is True,"Complete current continuation is missing")
++ for key in ("retained_failed_component_result","retained_failed_component_controller","cache_repair"):
++  require(reference(c[key])==reference(r[key])==reference(h[key]),"Continuation immutable evidence role differs")
++ require(reference(r["retained_failed_component_runtime"])==reference(c["runtime"]["retained_failed_component"]["original_apis"])
++  and r["retained_prefix_job_id"]==c["runtime"]["retained_failed_component"]["job_id"]=="1a2a965a379-d253-1f583"
++  and r["retained_prefix_launch_nonce"]==c["runtime"]["retained_failed_component"]["launch_nonce"]=="8c20771e67c0a6038f4443d111fa6108","Retained failed runtime identity differs")
++ cache=report_json("locked_registry_cache_repair_json",c["cache_repair"])
++ require(cache["status"]=="LOCKED_ARCHIVES_RESTORED_NOT_PRODUCT_QUALIFIED" and cache["packages"]==163 and cache["tcp_packages"]==162
++  and cache["complete_archives_equal_original_locked_checksums"] is True and cache["source_cache_bytes_and_modes_unchanged"] is True
++  and cache["source_tree_written"] is False and cache["lockfiles_written"] is False and cache["products_executed"] is False
++  and cache["prior_product_failure_relabelled"] is False and cache["research_targets"]==[],"Only exact archive cache supplementation is permitted")
++ inventory=report_json("locked_registry_inventory_json",cache["inventory"])
++ require(pin(inventory["lock"])==pin(document(r["source_before"])["trillionnium/Cargo.lock"]),"Cache supplement used another lockfile")
++ add_report("supplementary_original_registry_archive_json",cache["supplement"])
++ return {"retained_failed_result":reference(c["retained_failed_component_result"]),"retained_failed_command":reference(failed["record"]),
++  "cache_repair":reference(c["cache_repair"]),"retained_successful_commands":42,"new_successful_commands":45,
++  "complete_successful_obligations":87,"all_source_bytes_and_modes_unchanged":True,"original_failed_job_relabelled":False,
++  "command_execution_origins":expected}
++
+ def observe(inputs_ref):
+  global CURRENT_WORK,COMMANDS
+  require(sys.flags.optimize==0,"Assertion-preserving source validation required")
+@@ -678,7 +779,7 @@
+  h=report_json("current_component_handoff_json",c["current_component_handoff"])
+  require(h["schema"]=="trnm.node-tcp-frame.current-component-handoff.v1" and h["status"]=="ACTUAL_CURRENT_COMPONENT_QUALIFICATION_COMPLETE" and h["research_targets"]==[],"Current component handoff differs")
+  require(reference(h["component_result"])==reference(c["component_result"]) and reference(h["source_preparation"])==reference(c["source_definition"]) and reference(h["source_inverse"])==reference(c["source_inverse"]) and reference(h["source_overlay"])==reference(c["source_overlay"]),"Current complete handoff references differ")
+- require(reference(r["controller"])==reference(c["component_controller"]) and pin(c["component_controller"])=={"bytes":27386,"sha256":"45c931fff817731d5bcf94c6f5b913ed8bfcae8f3481301c9eda01702532fc95"} and pin(c["preparation_controller"])=={"bytes":15722,"sha256":"bee10ffe1e4349420f3b9260bea44c5dbbfaf0db9cf394fcacdede508742d77a"},"Actual immutable component controllers differ")
++ require(reference(r["controller"])==reference(c["component_controller"]) and pin(c["component_controller"])=={"bytes":31651,"sha256":"851c2c5bd3ed111c66c8a1b1398d082f7c7f0d8128f3e515cdd2962ade46063d"} and pin(c["preparation_controller"])=={"bytes":15722,"sha256":"bee10ffe1e4349420f3b9260bea44c5dbbfaf0db9cf394fcacdede508742d77a"},"Actual immutable component controllers differ")
+  tree=parent_tree()
+  root,sources,changed,parent,pre,final,old=current_source_contract(c,r,s,tree)
+  metadata=metadata_evidence(c,r,s,sources,parent,tree)
+@@ -689,20 +790,25 @@
+   require(type(row["started_monotonic_ns"]) is int and type(row["finished_monotonic_ns"]) is int and previous<=row["started_monotonic_ns"]<=row["finished_monotonic_ns"],"Original command temporal order differs")
+   previous=row["finished_monotonic_ns"]
+  validate_command_environment(c,r,s)
++ continuation=continuation_evidence(c,r,h,s)
+  preparation=preparation_evidence(c,s)
+  artifacts=native_artifacts(c,r,sources,pre)
+  products=product_evidence(c,r,sources,parent,artifacts,old)
+  migration=migration_evidence(c,r,s,sources,tree)
+  require(REPLAYED==list(COMMANDS),"A current product/inspection command was omitted, reordered or replayed")
+- require(set(c["runtime"])=={"preparation","component"} and h["runtime"]==c["runtime"],"Actual H runtime role roster differs")
++ require(set(c["runtime"])=={"preparation","retained_failed_component","component"} and h["runtime"]==c["runtime"],"Actual H runtime role roster differs")
+  runtime={}
+- for role,result_ref,controller in (("preparation",c["source_definition"],c["preparation_controller"]),("component",c["component_result"],c["component_controller"])):
+-  runtime[role]=runtime_evidence(role,c["runtime"][role],result_ref,controller)
++ for role,result_ref,controller in (("preparation",c["source_definition"],c["preparation_controller"]),("retained_failed_component",c["retained_failed_component_result"],c["retained_failed_component_controller"]),("component",c["component_result"],c["component_controller"])):
++  validator=retained_failure_runtime_evidence if role=="retained_failed_component" else runtime_evidence
++  runtime[role]=validator(role,c["runtime"][role],result_ref,controller)
+   api=document(c["runtime"][role]["original_apis"]);payload=strict_json(api["original_request"]["stdin"])
+   require(payload["root"]==str(root.parent),"Actual runtime input root differs")
+-  if role=="component":require(reference(payload["preparation"])==reference(c["source_definition"]) and payload["cargo_target"]==s["retained_cargo_target"],"Actual current component launch input differs")
++  if role in ("retained_failed_component","component"):
++   require(reference(payload["preparation"])==reference(c["source_definition"]) and payload["cargo_target"]==s["retained_cargo_target"],"Actual component launch input differs")
++   if role=="component":
++    require(reference(payload["retained_component_result"])==reference(c["retained_failed_component_result"]) and reference(payload["retained_runtime"])==reference(c["runtime"]["retained_failed_component"]["original_apis"]) and reference(payload["retained_controller"])==reference(c["retained_failed_component_controller"]) and reference(payload["cache_repair"])==reference(c["cache_repair"]),"Actual continuation launch evidence differs")
+   else:require(reference(payload["metadata_layer"])==reference(s["metadata_layer"]) and payload["actual_parent_repository"]==str(PARENT_REPOSITORY),"Actual source preparation input differs")
+- require(runtime["preparation"]["job_id"]!=runtime["component"]["job_id"],"Source preparation was relabelled as product qualification")
++ require(len({item["job_id"] for item in runtime.values()})==3,"Original preparation, failed job and continuation must remain distinct")
+  for role,row in sorted(c.get("additional_original_reports",{}).items()):add_report("retained_"+role,row)
+  require(administrative_state(root)==admin_before,"Source Git/index changed during capture validation")
+  require(snapshot(root,sources)==sources,"Actual source interval changed")
+@@ -714,7 +820,7 @@
+   "inputs":reference(inputs_ref),"captured_source_root":str(out/"source"),"sources":sources,"changed_sources":changed,"source_count":len(sources),
+   "original_reports":reports,"scope":SCOPE,"component_result":reference(c["component_result"]),"source_definition":reference(c["source_definition"]),
+   "current_component_handoff":reference(c["current_component_handoff"]),"source_inverse":reference(c["source_inverse"]),"migration_gate":reference(c["migration_gate"]),
+-  "runtime_completion":runtime,"actual_git_parent_evidence":{"actual_parent":BASE,"actual_parent_tree":TREE,"native_repository":str(PARENT_REPOSITORY),"complete_tree_entries":55482,"exact_parent_source_count":6608},
++  "runtime_completion":runtime,"execution_continuation":continuation,"actual_git_parent_evidence":{"actual_parent":BASE,"actual_parent_tree":TREE,"native_repository":str(PARENT_REPOSITORY),"complete_tree_entries":55482,"exact_parent_source_count":6608},
+   "source_preparation_evidence":preparation,"native_and_product_evidence":products,"original_migration_evidence":migration,"publication_metadata_evidence":metadata,
+   "source_administrative_state":admin_before,"source_index_modified":False,"source_bytes_and_modes_captured":True,
+   "historical_reports_relabelled":False,"tests_reexecuted":False,"open_global_gates":9,"retired_packages":0,"research_targets":[]}

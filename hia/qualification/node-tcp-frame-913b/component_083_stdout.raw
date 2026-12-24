@@ -1,0 +1,37 @@
+
+/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/both-ordinary-node.elf:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000124e560 <_ZN13trnm_pon_node7ingress26public_client_write_native17h336c89a85749ccacE>:
+ 124e560:	48 83 ec 68          	sub    $0x68,%rsp
+ 124e564:	44 89 4c 24 0c       	mov    %r9d,0xc(%rsp)
+ 124e569:	4c 89 c0             	mov    %r8,%rax
+ 124e56c:	44 8b 44 24 0c       	mov    0xc(%rsp),%r8d
+ 124e571:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+ 124e576:	48 89 c8             	mov    %rcx,%rax
+ 124e579:	48 8b 4c 24 10       	mov    0x10(%rsp),%rcx
+ 124e57e:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+ 124e583:	48 89 d0             	mov    %rdx,%rax
+ 124e586:	48 8b 54 24 18       	mov    0x18(%rsp),%rdx
+ 124e58b:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+ 124e590:	48 89 f0             	mov    %rsi,%rax
+ 124e593:	48 8b 74 24 20       	mov    0x20(%rsp),%rsi
+ 124e598:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+ 124e59d:	48 89 f8             	mov    %rdi,%rax
+ 124e5a0:	48 8b 7c 24 28       	mov    0x28(%rsp),%rdi
+ 124e5a5:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+ 124e5aa:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+ 124e5af:	48 89 7c 24 40       	mov    %rdi,0x40(%rsp)
+ 124e5b4:	48 89 74 24 48       	mov    %rsi,0x48(%rsp)
+ 124e5b9:	48 89 54 24 50       	mov    %rdx,0x50(%rsp)
+ 124e5be:	48 89 4c 24 58       	mov    %rcx,0x58(%rsp)
+ 124e5c3:	44 89 44 24 60       	mov    %r8d,0x60(%rsp)
+ 124e5c8:	ff 15 52 fd e0 00    	call   *0xe0fd52(%rip)        # 205e320 <_DYNAMIC+0x3c750>
+ 124e5ce:	48 8b 7c 24 30       	mov    0x30(%rsp),%rdi
+ 124e5d3:	48 89 c6             	mov    %rax,%rsi
+ 124e5d6:	ff 15 14 f3 de 00    	call   *0xdef314(%rip)        # 203d8f0 <_DYNAMIC+0x1bd20>
+ 124e5dc:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+ 124e5e1:	48 83 c4 68          	add    $0x68,%rsp
+ 124e5e5:	c3                   	ret

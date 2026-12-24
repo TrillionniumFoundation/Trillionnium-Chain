@@ -1,0 +1,435 @@
+{
+  "actual_parent": null,
+  "archive": {
+    "bytes": 17188,
+    "mode": 384,
+    "sha256": "c837186c297f373a59b4d52b254da3285538c6d55056b9eb69596ebe3ec5854d"
+  },
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/worktree-r1",
+      "record": {
+        "bytes": 755,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-00.json",
+        "sha256": "95befa11e51e65d6160e963cb8b14e28195ad300edcc074eaae8f0e2f8f0cb11"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-00.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-00.stdout.raw",
+        "sha256": "5fb4f3497f0e7c05a15064dda1f4d8c90369da070cb70bab040b7b9099c6780b"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=no"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/worktree-r1",
+      "record": {
+        "bytes": 789,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-01.json",
+        "sha256": "5ce25cfc69c26eded5d0fdb76f5189041e16947fd532b7ce64559a0891341db0"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-01.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-01.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/worktree-r1",
+      "record": {
+        "bytes": 917,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-02.json",
+        "sha256": "fcf554739f695236c8e78bb973f6370af2852806b8a3b6d73b9e7aa1a2bc9e1d"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-02.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 13453,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-02.stdin.raw",
+        "sha256": "a87fbc170c256c533a1668beee5746f29f31f0710d8e0c62c1e1938582a20050"
+      },
+      "stdout": {
+        "bytes": 15832,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-02.stdout.raw",
+        "sha256": "e167ddd02d1cbf0b493760daf6056f7dc12c0f14d6278668196a4a5fae0f321f"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_tcp_frame_io_step_hia_v1",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/tcp-frame-step-original.o",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/tcp-frame-step.o"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/worktree-r1",
+      "record": {
+        "bytes": 961,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-03.json",
+        "sha256": "702b4a082376856e30ed1a7b4822c2cbf8d1f0843528f43ba81f01fbbc021a01"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-03.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-03.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-as",
+        "--64",
+        "-o",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/tcp-frame-transport.o",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/worktree-r1/hia/platform/tcp_frame_composition_v1/linux_x64.S"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/worktree-r1",
+      "record": {
+        "bytes": 941,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-04.json",
+        "sha256": "6672d755177d1fdd53a229df599a31345858e43cf607ed9096838f0b814af8b4"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-04.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-04.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-readelf",
+        "-rW",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/tcp-frame-step.o"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/worktree-r1",
+      "record": {
+        "bytes": 795,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-05.json",
+        "sha256": "8719c5f19ea68b09b74d6939d7ea9d53af1c1baa45bc8359f58eccb486d6c88a"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-05.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 40,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-05.stdout.raw",
+        "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-readelf",
+        "-rW",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/tcp-frame-transport.o"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/worktree-r1",
+      "record": {
+        "bytes": 800,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-06.json",
+        "sha256": "7a418a44d0b4efb284050778d7c18654ce48da3230370dc3a977483ac8011b10"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-06.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 40,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-06.stdout.raw",
+        "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-ar",
+        "crsD",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/libtrnm_tcp_frame_io.a",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/tcp-frame-step.o",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/tcp-frame-transport.o"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/worktree-r1",
+      "record": {
+        "bytes": 1015,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-07.json",
+        "sha256": "df1da50b4bcafbcda283cb99d0e27b466220ab30bbd1e517dae0872b5cd5ef90"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-07.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-07.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-ar",
+        "t",
+        "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/libtrnm_tcp_frame_io.a"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/worktree-r1",
+      "record": {
+        "bytes": 794,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-08.json",
+        "sha256": "006e933ac396b6a275f13b68f9b42f2c99867d17dcac8851a4abbece0b801f5e"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-08.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 39,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/command-08.stdout.raw",
+        "sha256": "8058b35d7afa94b42d5d25d7cd7591d00d1ce9eb68085b19b9d15ce7d23597d3"
+      }
+    }
+  ],
+  "compiler": {
+    "bytes": 673903,
+    "mode": 320,
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "emission": {
+    "artifact_bytes": 15832,
+    "artifact_sha256": "e167ddd02d1cbf0b493760daf6056f7dc12c0f14d6278668196a4a5fae0f321f",
+    "borrowed_entry_profile": "legacy-f0-private-buffers",
+    "chain_migration": {
+      "backend": "selfhost",
+      "composed_source_sha256": "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a",
+      "core_sha256": "7b8a8d86a8cc180d72b3a8cd094824874ad33946517e0a95ca4894fc58654f86",
+      "hosted_build_driver": true,
+      "inputs": [
+        {
+          "path": "platform/tcp_frame_io_v1/step.hepta",
+          "sha256": "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a"
+        },
+        {
+          "path": "components.json",
+          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+        }
+      ],
+      "source_sha256": "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a",
+      "toolchain_repository": "TrillionniumFoundation/Hepta",
+      "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+      "whole_chain_native": false
+    },
+    "claims": {
+      "direct_machine_code": true,
+      "external_linker_used": false,
+      "fallback_used": false,
+      "python_emitter_used": false,
+      "self_hosted": true,
+      "whole_native_delivery_qualified": false
+    },
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "compiler_wire_sha256": "a87fbc170c256c533a1668beee5746f29f31f0710d8e0c62c1e1938582a20050",
+    "exports": [
+      "f0"
+    ],
+    "kind": "object",
+    "object_sha256": "e167ddd02d1cbf0b493760daf6056f7dc12c0f14d6278668196a4a5fae0f321f",
+    "ok": true,
+    "output": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/local-native-r1/tcp-frame-step-original.o",
+    "output_profile_selection": "selfhost_elf",
+    "schema": "trnm.hia.selfhost-build.v1",
+    "status": "native_emitted_not_executed"
+  },
+  "members": [
+    "tcp-frame-step.o",
+    "tcp-frame-transport.o"
+  ],
+  "objects": {
+    "tcp-frame-step.o": {
+      "bytes": 15856,
+      "mode": 384,
+      "sha256": "22a1ca8f5f731868895ab780b1f4d10af93cf2344a72d29a3fa28a958d66678e"
+    },
+    "tcp-frame-transport.o": {
+      "bytes": 904,
+      "mode": 384,
+      "sha256": "b1cbfeabf289b2569163801fd9878f6278b6dc7836bd57c7ae94fbfc2247109c"
+    }
+  },
+  "public_symbols": [
+    "trnm_tcp_frame_io_step_hia_v1",
+    "trnm_tcp_frame_timeout_once_v1",
+    "trnm_tcp_frame_recv_once_v1",
+    "trnm_tcp_frame_send_once_v1"
+  ],
+  "schema": "trnm.tcp-frame-composition.static-build.v1",
+  "source_map": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "mode": 420,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/tcp_frame_composition_v1/CONTRACT.md": {
+      "bytes": 2432,
+      "mode": 420,
+      "sha256": "8f5df3586d78f8b29ffadf1184d6c427edec68b806c81926a83fd08939ccc5d7"
+    },
+    "hia/platform/tcp_frame_composition_v1/linux_x64.S": {
+      "bytes": 933,
+      "mode": 420,
+      "sha256": "1279c96fb081c59edaee492ebf649bbbb275909d837a49eccbcb7ceee4daebbc"
+    },
+    "hia/platform/tcp_frame_composition_v1/static_build.py": {
+      "bytes": 8268,
+      "mode": 420,
+      "sha256": "0592d04bb4e32682cd4ce65ec5c63ba85b80a9bb1aee4d2212f5ca6fa073cf3e"
+    },
+    "hia/platform/tcp_frame_io_v1/CONTRACT.md": {
+      "bytes": 3844,
+      "mode": 420,
+      "sha256": "da52eb5568b723ede8a5e2f2c859e38fdd3e70df09012c5287101eb1c6d739aa"
+    },
+    "hia/platform/tcp_frame_io_v1/ingress-original-exact.rs": {
+      "bytes": 2395,
+      "mode": 420,
+      "sha256": "f8086a181a335b4c1b76ae9738d88b396367601a165150ed1378cfa3d6cc1275"
+    },
+    "hia/platform/tcp_frame_io_v1/step.hepta": {
+      "bytes": 13463,
+      "mode": 420,
+      "sha256": "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "mode": 420,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "mode": 420,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 4221,
+      "mode": 420,
+      "sha256": "1eee95c3c918842ad61788fba19b11970ed1df189bdf01284600fc5c53c93d12"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs": {
+      "bytes": 235933,
+      "mode": 420,
+      "sha256": "af583743dbd05cf807ea98981911ae035bc53b6430f232911ba11ec97302364d"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress_tcp_frame_original.rs": {
+      "bytes": 2395,
+      "mode": 420,
+      "sha256": "f8086a181a335b4c1b76ae9738d88b396367601a165150ed1378cfa3d6cc1275"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress_tcp_frame_tests.rs": {
+      "bytes": 9712,
+      "mode": 420,
+      "sha256": "5e6b669ca5a7d43195e674e75595f26438cb60220772ea5c1bd6c8cf697902d4"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": {
+      "bytes": 677,
+      "mode": 420,
+      "sha256": "57428156eeec3fb6fa4c0fc7f60f7704d5fc8d9cd3c93e3607f597d67bd897d3"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build.rs": {
+      "bytes": 21294,
+      "mode": 420,
+      "sha256": "c3b6046badc1a95314f3fe7bc3f5e1f0c651a011011e3af1afb233a9552ade55"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_tcp_frame.rs": {
+      "bytes": 4671,
+      "mode": 420,
+      "sha256": "fd35e12133deaaf035712246c88f87863d9569e77f990db6778cd5df4e5b429f"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs": {
+      "bytes": 5555,
+      "mode": 420,
+      "sha256": "5758d3fcf6ceb9298a8c3c4151092d62dedef843331f23fad8c9e00f05c8dc78"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/tcp_frame_io.rs": {
+      "bytes": 6949,
+      "mode": 420,
+      "sha256": "f93152ace6cc4c74ed90da9506c07182403b039c4b1d207832cbea740da3ac7d"
+    }
+  },
+  "status": "PASS_STATIC_BUILD",
+  "whole_node_qualified": false
+}

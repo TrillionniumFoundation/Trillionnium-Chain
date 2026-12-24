@@ -1,0 +1,131 @@
+{
+  "active_r9_execution_root_accessed": false,
+  "actual_current_validator": {
+    "identity": {
+      "bytes": 27386,
+      "sha256": "45c931fff817731d5bcf94c6f5b913ed8bfcae8f3481301c9eda01702532fc95"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-controls-r1/validate-four-node-tcp-profiles.py"
+  },
+  "actual_qualification_is_pending": true,
+  "before": {
+    "identity": {
+      "bytes": 58045,
+      "sha256": "8d613a5438cb1708085fd1e2d88aa40764741db6a5781199d9cd7adae280d5a9"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-b4d-capture-controls-r1/candidate-r4/capture-worker-process-io.py"
+  },
+  "complete_before_and_after_bytes_equal": true,
+  "complete_diff": {
+    "identity": {
+      "bytes": 102864,
+      "sha256": "ea9c0dd13eea850cf0db1d09727b9404c22bfc27da8807c1febb3f58086cb26c"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/definition-r1/source.diff",
+    "physical_mode": 384
+  },
+  "complete_diff_reproduced": true,
+  "complete_inverse": {
+    "identity": {
+      "bytes": 250076,
+      "sha256": "0ad65dcaf96e168086cb9f3ea606060b0971432ee6d07b7726156825033c2229"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/definition-r1/source-inverse.json",
+    "physical_mode": 384
+  },
+  "controller": {
+    "identity": {
+      "bytes": 65891,
+      "sha256": "34dc1d1fdf8f68a174b892a7e72f21b812d3ac45665ca3d5aa7563a7d09e8896"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/capture-node-tcp-frame.py",
+    "physical_mode": 420
+  },
+  "exact_scope": {
+    "actual_cargo_graphs": 4,
+    "actual_tcp_tests": 40,
+    "full_node44": false,
+    "full_node52": false,
+    "full_worker9_27_36": false,
+    "generated_metadata_files": 5,
+    "native_object_groups": {
+      "canonical": 2,
+      "local": 2
+    },
+    "native_producer_executions": 2,
+    "open_global_gates": 9,
+    "ordinary_node_binary_builds": 4,
+    "profiles": [
+      "neither",
+      "local",
+      "canonical",
+      "both"
+    ],
+    "retired_packages": 0,
+    "strict_clippy_configurations": 4,
+    "whole_chain_native": false,
+    "whole_node_crate_test_builds": 4
+  },
+  "inspection_run_replays_original_streams": true,
+  "interface": {
+    "identity": {
+      "bytes": 3003,
+      "sha256": "944a090bb9aea154e89202354721644e0f0d3879212b435ff19813f7a41c7dbf"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-capture-controls-r1/interface-r1.json"
+  },
+  "native_helper_origin": {
+    "identity": {
+      "bytes": 27386,
+      "sha256": "45c931fff817731d5bcf94c6f5b913ed8bfcae8f3481301c9eda01702532fc95"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-controls-r1/validate-four-node-tcp-profiles.py"
+  },
+  "native_rx_and_route_functions_equal_in_all_three_sources": [
+    "elf",
+    "virtual",
+    "native_text",
+    "rust_symbols",
+    "call_edges",
+    "actual_route_proof"
+  ],
+  "only_subprocess_call_is_read_only_fixed_parent_git": true,
+  "publication_api_uses_fresh_replay_state": true,
+  "research_targets": [],
+  "root_source_review_checks": [
+    "87 original command records are matched and replayed in exact sequence",
+    "4 current Cargo graphs, 4 unit builds, 4 ordinary builds and 4 strict Clippy calls retain exact flags and budgets",
+    "40 current behavioral tests use the retained exact 7+1+2 test roster in each profile",
+    "8 immutable ELF copies bind current build output, complete native RX text and actual provider call targets",
+    "current 6628 sources and actual-parent 31-path delta retain full source and metadata inverse",
+    "preparation and component runtime records retain distinct original requests, natural-zero terminals and complete byte streams",
+    "publication API validates current sources, captured files and original report bytes without executing products"
+  ],
+  "schema": "trnm.node-tcp-frame.capture-root-source-review.v1",
+  "source_or_product_execution_performed": false,
+  "status": "READ_ONLY_SOURCE_REVIEW_PASS",
+  "unchanged_generic_functions": [
+    "require",
+    "identity",
+    "strict_json",
+    "relative",
+    "pin",
+    "reference",
+    "read",
+    "fixed",
+    "document",
+    "recheck",
+    "git_blob",
+    "source_row",
+    "add_report",
+    "namespace",
+    "snapshot",
+    "report_json",
+    "command_rows",
+    "ar_members",
+    "api_documents",
+    "has_reference",
+    "administrative_state",
+    "write_new"
+  ]
+}

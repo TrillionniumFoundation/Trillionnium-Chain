@@ -1,0 +1,31 @@
+{
+  "inputs": {
+    "identity": {
+      "bytes": 1665,
+      "sha256": "88d1f41efcea3f80a815d61f65de914e293afd51d1e568b7bf73b0b1f188edf2"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-validation-resume-controls-r1/inputs-ready.json"
+  },
+  "original_launch_json": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/chain-hia-913b-node-tcp-frame-validation-resume-controls-r1/resume-four-node-tcp-profiles.py\"\n    ],\n    \"created_unix_ms\": 1798142667820,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [\n      \"GIT_NO_LAZY_FETCH\",\n      \"GIT_NO_REPLACE_OBJECTS\",\n      \"GIT_OPTIONAL_LOCKS\",\n      \"GIT_TERMINAL_PROMPT\",\n      \"PATH\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a9a7ac2c-d253-1fc70\",\n    \"idempotency_key\": \"tcp-current-four-profile-strict42-retained45-resume-r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a9a7ac2c-d253-1fc70\",\n    \"request_digest\": \"ae30a17bb51d26df850fd475ccc26cfc70449cda7d8524bdb3f5d01f4aa26c2b\",\n    \"request_fingerprint\": 12551709714173208287,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a9a7ac2c-d253-1fc70\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a9a7ac2c-d253-1fc70\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+  "original_request": {
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-hia-913b-node-tcp-frame-validation-resume-controls-r1/resume-four-node-tcp-profiles.py"
+    ],
+    "cwd": "/home/qian-qi",
+    "env": {
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_NO_REPLACE_OBJECTS": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "GIT_TERMINAL_PROMPT": "0",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3.12",
+    "host": "desktop",
+    "idempotency_key": "tcp-current-four-profile-strict42-retained45-resume-r1",
+    "stdin": "{\"root\":\"/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1\",\"preparation\":{\"identity\":{\"bytes\":18112,\"sha256\":\"7c19651de35032295099968ecb145495c27164d9e548a4937627d34fa2e36aac\"},\"path\":\"/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/preparation-r1/result.json\",\"physical_mode\":384},\"cargo_target\":\"/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r1/cargo-target\",\"retained_component_result\":{\"identity\":{\"bytes\":169677,\"sha256\":\"a28c88a316959bd856651ad84be64a209a7e4b8b733f1ccad1f94e25df819cd4\"},\"path\":\"/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/result.json\",\"physical_mode\":384},\"retained_runtime\":{\"identity\":{\"bytes\":14011,\"sha256\":\"dda912dcea6dc2d094a3c976e23f99cce4e39cda73253348698704c99edf32ae\"},\"path\":\"/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-controls-r1/actual-current-failure-runtime-originals.json\"},\"retained_controller\":{\"path\":\"/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-controls-r1/validate-four-node-tcp-profiles.py\",\"identity\":{\"bytes\":27386,\"sha256\":\"45c931fff817731d5bcf94c6f5b913ed8bfcae8f3481301c9eda01702532fc95\"},\"physical_mode\":420},\"cache_repair\":{\"identity\":{\"bytes\":64646,\"sha256\":\"2f73671db02ede33c843d442f6923ff1b5ba24f27867da0775a2b728b317884a\"},\"path\":\"/home/qian-qi/chain-hia-913b-node-tcp-frame-cargo-cache-repair-r1/result.json\"}}",
+    "timeout_seconds": 100800
+  },
+  "schema": "trnm.node-tcp-frame.exact-runtime-launch-originals.v1"
+}

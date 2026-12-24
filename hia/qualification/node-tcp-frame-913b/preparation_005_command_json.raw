@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "/usr/bin/bash",
+    "scripts/project-preflight.sh",
+    "--dev"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/worktree-r1",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "finished_monotonic_ns": 3488104431156582,
+  "launch_error": null,
+  "name": "original-development-preflight",
+  "returncode": 0,
+  "started_monotonic_ns": 3488104331162971,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/preparation-r1/command-005.stderr.raw",
+    "physical_mode": 384
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 168,
+      "sha256": "31dda1072dc68b7f90bb3f4af0bb1501d51d26ea9848b70d5aef5da40c77c932"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/preparation-r1/command-005.stdout.raw",
+    "physical_mode": 384
+  },
+  "timed_out": false,
+  "timeout": 180
+}

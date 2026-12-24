@@ -1,0 +1,139 @@
+
+/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-resume-r1/both-node-tests.elf:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000af7cc20 <_ZN13trnm_pon_node7ingress26public_client_write_native17h3192999e02ed2540E>:
+ af7cc20:	55                   	push   %rbp
+ af7cc21:	41 56                	push   %r14
+ af7cc23:	53                   	push   %rbx
+ af7cc24:	48 83 ec 30          	sub    $0x30,%rsp
+ af7cc28:	48 89 fb             	mov    %rdi,%rbx
+ af7cc2b:	48 89 f7             	mov    %rsi,%rdi
+ af7cc2e:	48 89 d6             	mov    %rdx,%rsi
+ af7cc31:	48 89 ca             	mov    %rcx,%rdx
+ af7cc34:	4c 89 c1             	mov    %r8,%rcx
+ af7cc37:	45 89 c8             	mov    %r9d,%r8d
+ af7cc3a:	ff 15 40 35 f6 00    	call   *0xf63540(%rip)        # bee0180 <_DYNAMIC+0x2398>
+ af7cc40:	48 83 f8 05          	cmp    $0x5,%rax
+ af7cc44:	75 12                	jne    af7cc58 <_ZN13trnm_pon_node7ingress26public_client_write_native17h3192999e02ed2540E+0x38>
+ af7cc46:	48 b8 00 00 00 00 00 00 00 80 	movabs $0x8000000000000000,%rax
+ af7cc50:	48 89 03             	mov    %rax,(%rbx)
+ af7cc53:	e9 ca 01 00 00       	jmp    af7ce22 <_ZN13trnm_pon_node7ingress26public_client_write_native17h3192999e02ed2540E+0x202>
+ af7cc58:	48 8d 0d 81 91 1c fb 	lea    -0x4e36e7f(%rip),%rcx        # 6145de0 <anon.6c9f3a5f04de640eff8eb306f1141b6f.598.llvm.8523260789137292518+0x931>
+ af7cc5f:	48 63 04 81          	movslq (%rcx,%rax,4),%rax
+ af7cc63:	48 01 c8             	add    %rcx,%rax
+ af7cc66:	ff e0                	jmp    *%rax
+ af7cc68:	48 8d 35 60 50 20 fb 	lea    -0x4dfafa0(%rip),%rsi        # 6181ccf <anon.fc4e145e9fd8a6a718e61fe95ff01fb4.9668.llvm.675995334897491505>
+ af7cc6f:	ba 1d 00 00 00       	mov    $0x1d,%edx
+ af7cc74:	bf 15 00 00 00       	mov    $0x15,%edi
+ af7cc79:	ff 15 e1 1f f6 00    	call   *0xf61fe1(%rip)        # bedec60 <_DYNAMIC+0xe78>
+ af7cc7f:	48 89 e7             	mov    %rsp,%rdi
+ af7cc82:	48 89 c6             	mov    %rax,%rsi
+ af7cc85:	eb 06                	jmp    af7cc8d <_ZN13trnm_pon_node7ingress26public_client_write_native17h3192999e02ed2540E+0x6d>
+ af7cc87:	48 89 e7             	mov    %rsp,%rdi
+ af7cc8a:	48 89 d6             	mov    %rdx,%rsi
+ af7cc8d:	e8 6e ca 41 ff       	call   a399700 <_ZN96_$LT$trnm_pon_node..error..Error$u20$as$u20$core..convert..From$LT$std..io..error..Error$GT$$GT$4from17hf1d0a27f3c45e587E>
+ af7cc92:	e9 35 01 00 00       	jmp    af7cdcc <_ZN13trnm_pon_node7ingress26public_client_write_native17h3192999e02ed2540E+0x1ac>
+ af7cc97:	ff 15 1b 14 f6 00    	call   *0xf6141b(%rip)        # bede0b8 <_DYNAMIC+0x2d0>
+ af7cc9d:	bf 16 00 00 00       	mov    $0x16,%edi
+ af7cca2:	be 01 00 00 00       	mov    $0x1,%esi
+ af7cca7:	ff 15 13 14 f6 00    	call   *0xf61413(%rip)        # bede0c0 <_DYNAMIC+0x2d8>
+ af7ccad:	48 85 c0             	test   %rax,%rax
+ af7ccb0:	0f 84 93 01 00 00    	je     af7ce49 <_ZN13trnm_pon_node7ingress26public_client_write_native17h3192999e02ed2540E+0x229>
+ af7ccb6:	49 89 c6             	mov    %rax,%r14
+ af7ccb9:	48 8d 05 72 4e 20 fb 	lea    -0x4dfb18e(%rip),%rax        # 6181b32 <anon.fc4e145e9fd8a6a718e61fe95ff01fb4.9643.llvm.675995334897491505>
+ af7ccc0:	4c 89 f1             	mov    %r14,%rcx
+ af7ccc3:	48 29 c1             	sub    %rax,%rcx
+ af7ccc6:	4c 29 f0             	sub    %r14,%rax
+ af7ccc9:	48 0f 42 c1          	cmovb  %rcx,%rax
+ af7cccd:	48 83 f8 15          	cmp    $0x15,%rax
+ af7ccd1:	0f 86 57 01 00 00    	jbe    af7ce2e <_ZN13trnm_pon_node7ingress26public_client_write_native17h3192999e02ed2540E+0x20e>
+ af7ccd7:	0f 10 05 54 4e 20 fb 	movups -0x4dfb1ac(%rip),%xmm0        # 6181b32 <anon.fc4e145e9fd8a6a718e61fe95ff01fb4.9643.llvm.675995334897491505>
+ af7ccde:	41 0f 11 06          	movups %xmm0,(%r14)
+ af7cce2:	48 b8 44 45 41 44 4c 49 4e 45 	movabs $0x454e494c44414544,%rax
+ af7ccec:	49 89 46 0e          	mov    %rax,0xe(%r14)
+ af7ccf0:	be 16 00 00 00       	mov    $0x16,%esi
+ af7ccf5:	4c 89 f7             	mov    %r14,%rdi
+ af7ccf8:	e8 23 9b 24 ff       	call   a1c6820 <_ZN13trnm_pon_node5error9ErrorCode5parse17h0a6e56c3d75a53d4E>
+ af7ccfd:	89 c5                	mov    %eax,%ebp
+ af7ccff:	b0 0b                	mov    $0xb,%al
+ af7cd01:	40 80 fd a6          	cmp    $0xa6,%bpl
+ af7cd05:	74 09                	je     af7cd10 <_ZN13trnm_pon_node7ingress26public_client_write_native17h3192999e02ed2540E+0xf0>
+ af7cd07:	40 0f b6 fd          	movzbl %bpl,%edi
+ af7cd0b:	e8 f0 9a 24 ff       	call   a1c6800 <_ZN13trnm_pon_node5error9ErrorCode4kind17h6d5b528715cd3919E.llvm.8044742879993763712>
+ af7cd10:	48 c7 04 24 16 00 00 00 	movq   $0x16,(%rsp)
+ af7cd18:	4c 89 74 24 08       	mov    %r14,0x8(%rsp)
+ af7cd1d:	48 c7 44 24 10 16 00 00 00 	movq   $0x16,0x10(%rsp)
+ af7cd26:	e9 8a 00 00 00       	jmp    af7cdb5 <_ZN13trnm_pon_node7ingress26public_client_write_native17h3192999e02ed2540E+0x195>
+ af7cd2b:	ff 15 87 13 f6 00    	call   *0xf61387(%rip)        # bede0b8 <_DYNAMIC+0x2d0>
+ af7cd31:	bf 0a 00 00 00       	mov    $0xa,%edi
+ af7cd36:	be 01 00 00 00       	mov    $0x1,%esi
+ af7cd3b:	ff 15 7f 13 f6 00    	call   *0xf6137f(%rip)        # bede0c0 <_DYNAMIC+0x2d8>
+ af7cd41:	48 85 c0             	test   %rax,%rax
+ af7cd44:	0f 84 0f 01 00 00    	je     af7ce59 <_ZN13trnm_pon_node7ingress26public_client_write_native17h3192999e02ed2540E+0x239>
+ af7cd4a:	49 89 c6             	mov    %rax,%r14
+ af7cd4d:	48 8d 05 71 4f 20 fb 	lea    -0x4dfb08f(%rip),%rax        # 6181cc5 <anon.fc4e145e9fd8a6a718e61fe95ff01fb4.9667.llvm.675995334897491505>
+ af7cd54:	4c 89 f1             	mov    %r14,%rcx
+ af7cd57:	48 29 c1             	sub    %rax,%rcx
+ af7cd5a:	4c 29 f0             	sub    %r14,%rax
+ af7cd5d:	48 0f 42 c1          	cmovb  %rcx,%rax
+ af7cd61:	48 83 f8 09          	cmp    $0x9,%rax
+ af7cd65:	0f 86 c3 00 00 00    	jbe    af7ce2e <_ZN13trnm_pon_node7ingress26public_client_write_native17h3192999e02ed2540E+0x20e>
+ af7cd6b:	48 b8 50 55 42 4c 49 43 5f 45 	movabs $0x455f43494c425550,%rax
+ af7cd75:	49 89 06             	mov    %rax,(%r14)
+ af7cd78:	66 41 c7 46 08 4f 46 	movw   $0x464f,0x8(%r14)
+ af7cd7f:	be 0a 00 00 00       	mov    $0xa,%esi
+ af7cd84:	4c 89 f7             	mov    %r14,%rdi
+ af7cd87:	e8 94 9a 24 ff       	call   a1c6820 <_ZN13trnm_pon_node5error9ErrorCode5parse17h0a6e56c3d75a53d4E>
+ af7cd8c:	89 c5                	mov    %eax,%ebp
+ af7cd8e:	b0 0b                	mov    $0xb,%al
+ af7cd90:	40 80 fd a6          	cmp    $0xa6,%bpl
+ af7cd94:	74 09                	je     af7cd9f <_ZN13trnm_pon_node7ingress26public_client_write_native17h3192999e02ed2540E+0x17f>
+ af7cd96:	40 0f b6 fd          	movzbl %bpl,%edi
+ af7cd9a:	e8 61 9a 24 ff       	call   a1c6800 <_ZN13trnm_pon_node5error9ErrorCode4kind17h6d5b528715cd3919E.llvm.8044742879993763712>
+ af7cd9f:	48 c7 04 24 0a 00 00 00 	movq   $0xa,(%rsp)
+ af7cda7:	4c 89 74 24 08       	mov    %r14,0x8(%rsp)
+ af7cdac:	48 c7 44 24 10 0a 00 00 00 	movq   $0xa,0x10(%rsp)
+ af7cdb5:	40 88 6c 24 2a       	mov    %bpl,0x2a(%rsp)
+ af7cdba:	88 44 24 29          	mov    %al,0x29(%rsp)
+ af7cdbe:	48 c7 44 24 18 00 00 00 00 	movq   $0x0,0x18(%rsp)
+ af7cdc7:	c6 44 24 28 00       	movb   $0x0,0x28(%rsp)
+ af7cdcc:	48 8b 04 24          	mov    (%rsp),%rax
+ af7cdd0:	48 8b 4c 24 08       	mov    0x8(%rsp),%rcx
+ af7cdd5:	48 8b 54 24 10       	mov    0x10(%rsp),%rdx
+ af7cdda:	48 8b 74 24 18       	mov    0x18(%rsp),%rsi
+ af7cddf:	48 8b 7c 24 20       	mov    0x20(%rsp),%rdi
+ af7cde4:	48 89 7b 20          	mov    %rdi,0x20(%rbx)
+ af7cde8:	0f b6 7c 24 28       	movzbl 0x28(%rsp),%edi
+ af7cded:	40 88 7b 28          	mov    %dil,0x28(%rbx)
+ af7cdf1:	0f b6 7c 24 29       	movzbl 0x29(%rsp),%edi
+ af7cdf6:	40 88 7b 29          	mov    %dil,0x29(%rbx)
+ af7cdfa:	0f b6 7c 24 2a       	movzbl 0x2a(%rsp),%edi
+ af7cdff:	40 88 7b 2a          	mov    %dil,0x2a(%rbx)
+ af7ce03:	8b 7c 24 2b          	mov    0x2b(%rsp),%edi
+ af7ce07:	89 7b 2b             	mov    %edi,0x2b(%rbx)
+ af7ce0a:	0f b6 7c 24 2f       	movzbl 0x2f(%rsp),%edi
+ af7ce0f:	40 88 7b 2f          	mov    %dil,0x2f(%rbx)
+ af7ce13:	48 89 53 10          	mov    %rdx,0x10(%rbx)
+ af7ce17:	48 89 73 18          	mov    %rsi,0x18(%rbx)
+ af7ce1b:	48 89 03             	mov    %rax,(%rbx)
+ af7ce1e:	48 89 4b 08          	mov    %rcx,0x8(%rbx)
+ af7ce22:	48 89 d8             	mov    %rbx,%rax
+ af7ce25:	48 83 c4 30          	add    $0x30,%rsp
+ af7ce29:	5b                   	pop    %rbx
+ af7ce2a:	41 5e                	pop    %r14
+ af7ce2c:	5d                   	pop    %rbp
+ af7ce2d:	c3                   	ret
+ af7ce2e:	48 8d 3d 94 7d 2c f8 	lea    -0x7d3826c(%rip),%rdi        # 3244bc9 <anon.071559f9489a23f600a712bdbb8b89bd.14.llvm.8044742879993763712>
+ af7ce35:	48 8d 0d 34 6e e3 00 	lea    0xe36e34(%rip),%rcx        # bdb3c70 <anon.071559f9489a23f600a712bdbb8b89bd.10117.llvm.8044742879993763712>
+ af7ce3c:	be 37 02 00 00       	mov    $0x237,%esi
+ af7ce41:	31 d2                	xor    %edx,%edx
+ af7ce43:	ff 15 87 12 f6 00    	call   *0xf61287(%rip)        # bede0d0 <_DYNAMIC+0x2e8>
+ af7ce49:	bf 01 00 00 00       	mov    $0x1,%edi
+ af7ce4e:	be 16 00 00 00       	mov    $0x16,%esi
+ af7ce53:	ff 15 7f 12 f6 00    	call   *0xf6127f(%rip)        # bede0d8 <_DYNAMIC+0x2f0>
+ af7ce59:	bf 01 00 00 00       	mov    $0x1,%edi
+ af7ce5e:	be 0a 00 00 00       	mov    $0xa,%esi
+ af7ce63:	ff 15 6f 12 f6 00    	call   *0xf6126f(%rip)        # bede0d8 <_DYNAMIC+0x2f0>

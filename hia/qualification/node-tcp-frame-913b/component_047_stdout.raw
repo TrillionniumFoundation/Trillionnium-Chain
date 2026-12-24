@@ -1,0 +1,33 @@
+
+/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/canonical-node-tests.elf:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000af56fe0 <_ZN13trnm_pon_node7ingress19read_frame_deadline17h559363bbf8a408b3E>:
+ af56fe0:	53                   	push   %rbx
+ af56fe1:	48 83 ec 20          	sub    $0x20,%rsp
+ af56fe5:	48 89 fb             	mov    %rdi,%rbx
+ af56fe8:	48 8d 7c 24 08       	lea    0x8(%rsp),%rdi
+ af56fed:	ff 15 4d f0 f7 00    	call   *0xf7f04d(%rip)        # bed6040 <_DYNAMIC+0x1018>
+ af56ff3:	31 c0                	xor    %eax,%eax
+ af56ff5:	48 3b 44 24 08       	cmp    0x8(%rsp),%rax
+ af56ffa:	71 1b                	jno    af57017 <_ZN13trnm_pon_node7ingress19read_frame_deadline17h559363bbf8a408b3E+0x37>
+ af56ffc:	48 8b 74 24 10       	mov    0x10(%rsp),%rsi
+ af57001:	48 8b 54 24 18       	mov    0x18(%rsp),%rdx
+ af57006:	48 89 df             	mov    %rbx,%rdi
+ af57009:	e8 a2 f3 01 00       	call   af763b0 <_ZN13trnm_pon_node7ingress22map_native_frame_error17h812579fd5f0a8513E.llvm.6876544624206105492>
+ af5700e:	48 89 d8             	mov    %rbx,%rax
+ af57011:	48 83 c4 20          	add    $0x20,%rsp
+ af57015:	5b                   	pop    %rbx
+ af57016:	c3                   	ret
+ af57017:	48 b8 00 00 00 00 00 00 00 80 	movabs $0x8000000000000000,%rax
+ af57021:	48 8b 4c 24 18       	mov    0x18(%rsp),%rcx
+ af57026:	48 89 4b 18          	mov    %rcx,0x18(%rbx)
+ af5702a:	0f 10 44 24 08       	movups 0x8(%rsp),%xmm0
+ af5702f:	0f 11 43 08          	movups %xmm0,0x8(%rbx)
+ af57033:	48 89 03             	mov    %rax,(%rbx)
+ af57036:	48 89 d8             	mov    %rbx,%rax
+ af57039:	48 83 c4 20          	add    $0x20,%rsp
+ af5703d:	5b                   	pop    %rbx
+ af5703e:	c3                   	ret

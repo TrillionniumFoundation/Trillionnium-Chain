@@ -1,0 +1,71 @@
+{
+  "actual_component_handoff": {
+    "identity": {
+      "bytes": 19095,
+      "sha256": "3f36ee01cd016b7b6d891f7b53497a085c4e03682eeb63565e9ef6acbe1cd190"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/handoff-r4/handoff-r1.json"
+  },
+  "actual_component_source_map": {
+    "identity": {
+      "bytes": 2514237,
+      "sha256": "13dbfe13f1bac7cdcc0178192e1c5adfb3af0a9446d9439d273b926d8be85934"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r4/source-after.json",
+    "physical_mode": 384
+  },
+  "actual_product_qualification_relabelled": false,
+  "all_previous_nonpin_fields_preserved": true,
+  "candidate": {
+    "identity": {
+      "bytes": 782643,
+      "sha256": "28329f51d1bb5f774ce0d60fe97842ef12180c38eb9261cc435e75efef35e390"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-source-r1/metadata-layer-r1/candidate/config/pon/pq-cross-branch-corpus-v1.json",
+    "physical_mode": 420
+  },
+  "complete_forward_and_inverse_equal": true,
+  "diff": {
+    "identity": {
+      "bytes": 11372,
+      "sha256": "6fbff524fbe112450c41f809fad712912991aeb1d87978383e6357fd7287cf69"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-source-r1/metadata-layer-r1/source.diff",
+    "physical_mode": 384
+  },
+  "input_review": {
+    "identity": {
+      "bytes": 5096,
+      "sha256": "60a05cf4b21e83a8739e02a808e4c4bd08f040a6eae22b19005b383694048212"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-source-r1/preflight-input-review-r1/result.json"
+  },
+  "inverse": {
+    "identity": {
+      "bytes": 3121509,
+      "sha256": "a3a88a3f7bfb41ee4772e6bca969216a0dd30e81c4daa54710374a78b7ddc186"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-source-r1/metadata-layer-r1/source-inverse.json",
+    "physical_mode": 384
+  },
+  "modified_source_pin_paths": [
+    "trillionnium/Cargo.lock",
+    "trillionnium/crates/trnm-pon-node/Cargo.toml",
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v2.rs",
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml",
+    "trillionnium/crates/trnm-sqlite-io-boundary/build.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs"
+  ],
+  "original_execution_worktree_written": false,
+  "product_sources_modified": false,
+  "product_tests_executed": false,
+  "required_path_count": 3660,
+  "research_targets": [],
+  "schema": "trnm.node-tcp-frame.publication-metadata-layer.v1",
+  "status": "SOURCE_ONLY_METADATA_CANDIDATE_PENDING_CURRENT_GATES",
+  "unchanged_source_pin_count": 3748,
+  "whole_chain_native": false,
+  "whole_node_qualified": false
+}

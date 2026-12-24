@@ -1,0 +1,44 @@
+{
+  "all_previous_nonpin_fields_equal": true,
+  "complete_before_after_bytes_verified": true,
+  "complete_metadata_inverse": {
+    "identity": {
+      "bytes": 3121509,
+      "sha256": "a3a88a3f7bfb41ee4772e6bca969216a0dd30e81c4daa54710374a78b7ddc186"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-source-r1/metadata-layer-r1/source-inverse.json",
+    "physical_mode": 384
+  },
+  "fresh_four_profiles_required": true,
+  "metadata_is_actual_unit_compiler_input": true,
+  "metadata_layer": {
+    "identity": {
+      "bytes": 2824,
+      "sha256": "765f25133fd3bcfd78f29b7bff86249d31597a69fa12fe0fbe5dca3a7cefc8b4"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-source-r1/metadata-layer-r1/result.json"
+  },
+  "modified_source_pin_paths": [
+    "trillionnium/Cargo.lock",
+    "trillionnium/crates/trnm-pon-node/Cargo.toml",
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v2.rs",
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml",
+    "trillionnium/crates/trnm-sqlite-io-boundary/build.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs"
+  ],
+  "products_relabelled": false,
+  "research_targets": [],
+  "retained_actual_source_map": {
+    "identity": {
+      "bytes": 2514237,
+      "sha256": "13dbfe13f1bac7cdcc0178192e1c5adfb3af0a9446d9439d273b926d8be85934"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-canonical-merge-r1/four-profile-validation-r4/source-after.json",
+    "physical_mode": 384
+  },
+  "schema": "trnm.node-tcp-frame.current-metadata-review.v1",
+  "status": "COMPLETE_METADATA_INVERSE_AND_ACTUAL_SOURCE_PINS_VERIFIED",
+  "unchanged_source_pins": 3748
+}

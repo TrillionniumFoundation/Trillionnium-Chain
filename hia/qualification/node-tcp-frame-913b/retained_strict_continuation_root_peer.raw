@@ -1,0 +1,138 @@
+{
+  "budgets_unchanged": {
+    "compiler": 7200,
+    "products": 180
+  },
+  "complete_success_obligations": 87,
+  "control": {
+    "identity": {
+      "bytes": 31651,
+      "sha256": "851c2c5bd3ed111c66c8a1b1398d082f7c7f0d8128f3e515cdd2962ade46063d"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-validation-resume-controls-r1/resume-four-node-tcp-profiles.py"
+  },
+  "diff": {
+    "identity": {
+      "bytes": 27147,
+      "sha256": "6ab628d38a0fd26ccd1e4faa11dbcfa8ec58be90f1d3d09450b04a8bbffb4b32"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-validation-resume-controls-r1/source.diff"
+  },
+  "diff_contexts": [
+    3
+  ],
+  "full_inverse_reproduced": true,
+  "full_unified_diff_reproduced": true,
+  "inverse": {
+    "identity": {
+      "bytes": 118798,
+      "sha256": "0ccac74f4c054dcdc5bbfcc41d67ec60e0bf8214f9b879c82f6f7c3803917e1e"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-validation-resume-controls-r1/source-inverse.json"
+  },
+  "new_native_qualification_claimed": false,
+  "old_failure_relabelled": false,
+  "old_or_new_product_commands_executed_by_peer": false,
+  "only_new_function": "retained_attempt",
+  "original_functions_byte_equal": {
+    "actual_route_proof": {
+      "bytes": 2064,
+      "sha256": "727999a713ce6cdb24f809b1d13786c0db2e158f737d10184e7f42ab7c405c53"
+    },
+    "call_edges": {
+      "bytes": 1572,
+      "sha256": "2b6f42b2f7189939801a32060bef47ec8090fdd6b8c9e12999b2902e7002e5cf"
+    },
+    "elf": {
+      "bytes": 1339,
+      "sha256": "580841f61102823d6c7a2221861b0e54eb23f39efd9db7fa24cb4ec88a239c85"
+    },
+    "fixed": {
+      "bytes": 286,
+      "sha256": "7d1df1bab05bcd498ec9cc69e4af6af8428872addefb0ac3c5a49d6bc461cd58"
+    },
+    "ident": {
+      "bytes": 82,
+      "sha256": "04c296c927982fab8acc6a190334d0b1cb45a0a8e87d7ff0bdf16187de65197c"
+    },
+    "native_text": {
+      "bytes": 687,
+      "sha256": "8d7d82894dcd45a6cad7fe7fac03761a889630f4077c2dec739011874ec94aa9"
+    },
+    "need": {
+      "bytes": 59,
+      "sha256": "5865550bc55820fe0588c32fbf4eb79986e507c93b6308c4c65a0c421090a7ce"
+    },
+    "put": {
+      "bytes": 307,
+      "sha256": "2523b0b60fbe3fdc8d908c0a6c824321aec6fc88fb5bc05f533e4ab26e7f54a1"
+    },
+    "read": {
+      "bytes": 423,
+      "sha256": "90ea91fdaa76e6a52eb33b57bba4a66147cb7ad9f4d0c3d262a20f5ba8d6697d"
+    },
+    "ref": {
+      "bytes": 123,
+      "sha256": "60946e776e7b1c9272d0474d2c3bbdd7424ec733d82eb7b6fcbfb83c74d60774"
+    },
+    "run": {
+      "bytes": 1280,
+      "sha256": "67ab16d9ca2579e921f6067897fed1f64c0242de7a1529d6f10ae181b25909bb"
+    },
+    "rust_symbols": {
+      "bytes": 818,
+      "sha256": "73149140d4849b3e54eb81648b1916c044fe0bdcaf93d5b0c1a637a9e375666f"
+    },
+    "save": {
+      "bytes": 96,
+      "sha256": "ba9e2923481ec68e39114bea6a01dc5397708e5c7f4f70508d10140685da69c6"
+    },
+    "source_snapshot": {
+      "bytes": 477,
+      "sha256": "2681ee7526a4f1e3efb29ef06f512da501c1a151454f07caaf7e3e3d5d32d968"
+    },
+    "virtual": {
+      "bytes": 276,
+      "sha256": "2dcbdd69e3f0aed1994daffcdd4513bac0d75a194dbf22524e03ba23dfcec4d3"
+    }
+  },
+  "product_source_modified": false,
+  "publication_capture_and_sealer_still_require_independent_review": true,
+  "remaining_execution_profiles": [
+    "canonical",
+    "both"
+  ],
+  "remaining_success_obligations": 45,
+  "research_targets": [],
+  "retained_actual_tcp_tests": 30,
+  "retained_canonical_products": [
+    "unit"
+  ],
+  "retained_commands": 42,
+  "retained_complete_profiles": [
+    "neither",
+    "local"
+  ],
+  "retained_failed_command": {
+    "identity": {
+      "bytes": 2458,
+      "sha256": "a9e98db6d734cb4d17a8719dac29b130950a735dc7d02d2b4855b705be1851c3"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-publication-current-r1/four-profile-validation-r1/command-042.json",
+    "physical_mode": 384
+  },
+  "retained_failure_is_exact_offline_anyhow_archive_rejection": true,
+  "retained_original_complete_and_durable": true,
+  "retained_original_job": "1a2a965a379-d253-1f583",
+  "retained_original_launch_nonce": "8c20771e67c0a6038f4443d111fa6108",
+  "retained_original_natural_exit": 1,
+  "schema": "trnm.node-tcp-frame.validation-continuation-independent-source-review.v1",
+  "source_definition": {
+    "identity": {
+      "bytes": 1781,
+      "sha256": "4a479dfc25657838465fec896589059f601b854a7728402b86dc0e1edecf4c40"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node-tcp-frame-validation-resume-controls-r1/source-definition.json"
+  },
+  "status": "PASS_SOURCE_AND_RETAINED_OBSERVATION_REVIEW"
+}
