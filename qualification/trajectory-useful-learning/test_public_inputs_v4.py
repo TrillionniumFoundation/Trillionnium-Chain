@@ -83,7 +83,7 @@ class DialogueProfiles(unittest.TestCase):
             v.count(dict(exposed_identities=free+1),(),())
 
 
-def execute(binary,mode):
+def exercise(binary,mode,v,prev,sample,base_count,manifest,denial):
     initial_events,batch,draws = fixture(mode)
     fake = [initial.Origin(root("dialogue source "+str(i)),k,(root("clean"),)) if i%2
             else initial.Origin(root("dialogue source "+str(i)),root("synthetic "+str(i)),(k,))
@@ -119,7 +119,7 @@ def execute(binary,mode):
                     changed = replace(event,groups=(group,*event.groups[1:]))
                     before = contents(directory)
                     refusal = call(_request(operation(i),previous,changed,None),expected=2)
-                    gate.require(refusal["detail"]=="exposed dialogue source","wrong denial")
+                    gate.require(refusal["detail"]==denial,"wrong denial")
                     gate.require(contents(directory)==before,"wrote before rejecting source")
             if i in (1,3):
                 stage,code,route = (("after-intent",84,"original-retried") if i==1 else
@@ -139,11 +139,15 @@ def execute(binary,mode):
                 prev.Owner(OWNER,client.client,client.objects,rows=rows,
                            registered=prev.inventory(OWNER,rows)).status()
             report = v.Owner(OWNER,client.client,client.objects,rows=rows,registered=pin).status()["report"]
-            gate.require(report["exposed_identities"]==488+len(v.extension()) and
-                         report["dialogue_manifest"]==v.LOCK and report["owner_profile"]==v.NS and
+            gate.require(report["exposed_identities"]==base_count+len(v.extension()) and
+                         report[manifest]==v.LOCK and report["owner_profile"]==v.NS and
                          client.client.count()==len(events) and not report["credit_authorized"],"scope")
             return dict(profile=v.NS,denied_without_writes=len(fake),prior_denied=True,recovery=checks,
                 operations=len(events),identities=report["exposed_identities"],credit=False)
+
+
+def execute(binary,mode):
+    return exercise(binary,mode,v,prev,sample,488,"dialogue_manifest","exposed dialogue source")
 
 
 if __name__=="__main__":
