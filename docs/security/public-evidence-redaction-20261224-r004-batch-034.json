@@ -1,0 +1,982 @@
+{
+  "schema": "public-evidence-redaction.v2",
+  "scope": "Verified raw evidence local paths. Redacted derivatives are not original hash-bound evidence.",
+  "source_ref": "821b87f24c26478a6a29614a90dbbebe47647d22",
+  "batch": 34,
+  "source_backup_sha256": "9551ec732a1362354cfd6511006e0792d7605e0a6dd9c2c5ebcd75eb578e8c6a",
+  "paths": [
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-last-input-row-short-2-0-baseline.observation.json",
+      "source_sha256": "35b09bd7e496e86bc5815421e3f0c8950a7aeaa83fe97ac265f65fa2dce2e006",
+      "redacted_sha256": "af8c66562d283054efd0e1e8540aab4c99daccfec94909d3b58dfbc300996649",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-last-input-row-short-2-0-baseline.time.txt",
+      "source_sha256": "3fea6230a6a57ea348f67ecbc1fb6a476f36a623980ac8ee50c76cfc5fce95eb",
+      "redacted_sha256": "d6904f2320ad678c3a354b432315a6735208730a6d214bbb61a08692134011c6",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-last-input-row-short-2-1-candidate.observation.json",
+      "source_sha256": "2631d13ec3f55e27cce7ec29df440ff81ffc46ec7ceba6d4a865d749563263db",
+      "redacted_sha256": "160fadfc93a46eaad3e115da1f98d77972e52758943596c96da28ebac54c4e2d",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-last-input-row-short-2-1-candidate.time.txt",
+      "source_sha256": "db3f5dfbe51acb2c3cea8ab5c06803a74d42c253349339dedb6129e86f4da098",
+      "redacted_sha256": "ea0c40d6e9ce085e4e8dbad11d7cd8a81b8899233469e3fcd40ad654ad432aab",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-last-input-row-short-2-2-candidate.observation.json",
+      "source_sha256": "9702a0b3821ed75d6d4715fdca743dd8b814b54dd52f0a2b7e3210a6c60a26fc",
+      "redacted_sha256": "7c9a2b5dd7211ae4d207ef4041e34460c9626ee82385358ae03238d221fde385",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-last-input-row-short-2-2-candidate.time.txt",
+      "source_sha256": "1b2feda14cda0b662afcb1b8187767b93dc38a227e9caef8c37b20f8a5afab9e",
+      "redacted_sha256": "6ecf7e27f835bfb0c37bbc98221a76a3d8ee2d855bcd859fe12cdb0073b05f86",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-last-input-row-short-2-3-baseline.observation.json",
+      "source_sha256": "7e9fae698fab547d9f561063fadfe02aa21e962bf4ae416dd699b962a5b1ebe2",
+      "redacted_sha256": "351ac44bc86943986ab7cf439c5a33494d444329f6cd0f321d4e65b8f12ec132",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-last-input-row-short-2-3-baseline.time.txt",
+      "source_sha256": "608e573306d3f2ea2e3eff2d0e3c82fd8bdd7f625fafe7c522d7fd6c87172470",
+      "redacted_sha256": "ed025f57509fa1faa4cf81c31ce47d3f76b66a8cae97829a073527beaf43c4f7",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-last-input-row-short.summary.json",
+      "source_sha256": "b82a44b4a2530eb85d218634c1a19a381ee23bb6e9dbb09350b99d437bdfea04",
+      "redacted_sha256": "5581a0fca3de34a8eab7c4e26f902586dafa145978e3b70aec23c9040b51b315",
+      "redactions": 126
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-0-0-baseline.observation.json",
+      "source_sha256": "3fddb54dc2c6e903ee40e7849dadcd93c84a5837f7a2a2bf433b989a8817a710",
+      "redacted_sha256": "561327d5b6dc511d261886285597a9b65e4780d248eef8b40c8862c141726018",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-0-0-baseline.time.txt",
+      "source_sha256": "eaf33bbe5b6e17e34cb354f8353fe1bf2589bf083bb1fe07b2e05029f97b4614",
+      "redacted_sha256": "37ce3dd2cfc95b0e84c2371fc3abdfb96005991684bbdc385b7d6e587d3da83c",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-0-1-candidate.observation.json",
+      "source_sha256": "fc40e3084a6ff258ea1f9bbcdbc575f7456d0c2d566b7897392fe91f7353f6ec",
+      "redacted_sha256": "71fe1f0c7ba92c592af1815624b99c1632f88fd7cc239d933d7db0f46fc2cfff",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-0-1-candidate.time.txt",
+      "source_sha256": "dd4b6f7f3fcbbe8c162d0f3eac0a3f48ce2f9eb13a51caa21b461e3b9b9a4268",
+      "redacted_sha256": "9581a4133a11865654cb4e8a7db62a99fd213754f38698007db2127604e2bcc1",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-0-2-candidate.observation.json",
+      "source_sha256": "b0569dff9d23d393453078b9eb6c0438a9378113468f6b3748dc2b77a9b876b4",
+      "redacted_sha256": "649a29320491f94b86afe368b3ed0f5dac4ece08f42e6128383a04a839951b73",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-0-2-candidate.time.txt",
+      "source_sha256": "d815b3096743a61aa0a951149a4800bca61c3b8285a5335be75c124afc02464a",
+      "redacted_sha256": "e5b6e185b5ceddf485ff6508184d5e052a51190ecd6666eca917390335fc97fb",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-0-3-baseline.observation.json",
+      "source_sha256": "180133ae4fd073786a24a8dd4bd7e44c14f7ab9b4a16ed57f122c23419e50196",
+      "redacted_sha256": "c284086a53d6c21a4c915b35065ea0c3773b28130de752555697362d7a929218",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-0-3-baseline.time.txt",
+      "source_sha256": "f952909a78bd27ceec62c6fadb9e487b9d5ddbcebee25e32733e222745885a5a",
+      "redacted_sha256": "92a7c5c385dbcc420985404fda47ddf613e9f292c392d7956e7edcc5c89f051f",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-1-0-baseline.observation.json",
+      "source_sha256": "ec739d3a18f059151573298cf2394f054dc6fe35bc494697bb5ad2eb8151e12a",
+      "redacted_sha256": "614ace8f889fbee46224634a0e882483a291199ea7ea6c5c4cf6508373abe660",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-1-0-baseline.time.txt",
+      "source_sha256": "4ad972b6a6ebfe2be121daa4a47c7d2336b96890f9704a8ba7522ae57b2e01b9",
+      "redacted_sha256": "2cb231d2ce6d898c38fc5409221d27245690c95e0d565ca58518f5b3781e6412",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-1-1-candidate.observation.json",
+      "source_sha256": "6bdf33bc644baeeff700399fde0ec3d46808ec80a3a44ba2d149c2414029bdbd",
+      "redacted_sha256": "3c0496aaf931b21dd31039aa97d1c8b0ebc4af629fd9f79de35f2b269e42b927",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-1-1-candidate.time.txt",
+      "source_sha256": "e0cbee76e4f73f6aebad3915dc968d2d971eef5bec4ab64405f3afe0dc73721b",
+      "redacted_sha256": "8668b452483c87a054585054ba3d8827f4ee32a7065707eb9e730c1d15c55fe3",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-1-2-candidate.observation.json",
+      "source_sha256": "29e958db353d495ab9fca29c245c02a3621693f11639760137af28194bae43b1",
+      "redacted_sha256": "2cadca3e5f449874afda073faed4426ebee20f3de63dc20c143b6613074460dc",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-1-2-candidate.time.txt",
+      "source_sha256": "0db9dd73b87d019d4cef2a4cdd169ee4d5a29d431101169394223e0d6248af6d",
+      "redacted_sha256": "4ca807824207e4ce9be41c4a2dd22e675c6edc0abb0939c2856020e13091eb62",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-1-3-baseline.observation.json",
+      "source_sha256": "93fb1349ab6edd07dac7f2b0e239c9c0a8d25dbf1499aa1ff44eb177294a1e46",
+      "redacted_sha256": "3205e43772ece4ca9f40c8811abdffaa3cf3b36d2024a8648a7c9fc374db7d67",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-1-3-baseline.time.txt",
+      "source_sha256": "34fd2dcbcad40716afc28f922874de2078f2ff9b40801c0deeb449d770309da0",
+      "redacted_sha256": "7df73384e338766bbbe7e01f78549fb5e999de5f72f59c5ffaaa62a04719be3d",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-2-0-baseline.observation.json",
+      "source_sha256": "c3b06029ffa45e85f7c29729612b24eeab7ef01f79f1e36b7dff114b6a22370f",
+      "redacted_sha256": "e189a949eee9683fe831d3535143e4968c5046195a1295be930d0307a3777d48",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-2-0-baseline.time.txt",
+      "source_sha256": "9938c9f16329dd9f61e4c3f04c746d5fef57c0c3b6415f8151e3218f1318cd67",
+      "redacted_sha256": "8786bfbda519c8c988d592caff7c3cd444e15894fc30c2e6570f91d4b8bbb152",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-2-1-candidate.observation.json",
+      "source_sha256": "a39d89ad10345478ac6b30dda88dd4392bdae64ed791c65391428d8d48b89f61",
+      "redacted_sha256": "98ce7379ef3195d061e21c9961ebcdaba5b29abca3c6b724066c5937b1af8ec2",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-2-1-candidate.time.txt",
+      "source_sha256": "7167b1fe87912808267d4b58aaac7925a7d9cb0053cdf9ede19a0b9544faf8c8",
+      "redacted_sha256": "df95c5717a462f7116569ea731dffdbbdac5b05b03601514455d894f4a598d04",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-2-2-candidate.observation.json",
+      "source_sha256": "5341cb425c5bd312a3179376864ce1f4ddf64553c9fbad1f627e06b49373287e",
+      "redacted_sha256": "5b8e0e6bfd5d6c4e9009b8a8e96df2c8183ca8994e49089858eb4d9b23379a17",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-2-2-candidate.time.txt",
+      "source_sha256": "3fb0551bef9fe89bc451f1801746569a017f9acb8a883d70942266a382f66c9d",
+      "redacted_sha256": "11ea065d687501dff76fc299982f81912e20f955ec4b5ef787a2328ef5788465",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-2-3-baseline.observation.json",
+      "source_sha256": "33351bc17565f12d6e07c3780f57d724b7a5697938b75cd79b7eac05591b1608",
+      "redacted_sha256": "1318fdec9cc38f1764532137bca484171ed2e6f6a165932c1fb74167bfe70711",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short-2-3-baseline.time.txt",
+      "source_sha256": "82780c6857e22908601cd52158cfb6020f73efe56e087ebeb5860e23f13ae04c",
+      "redacted_sha256": "9a9f9287a9aec381d9270a656a05d66780e51badd81b20512867bde5ee2b9e2d",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/arithmetic-trace-width-short.summary.json",
+      "source_sha256": "740f9b6ed403e5bca0e1f13bcd7a425d7a878fdc1d422005a52142fc63433830",
+      "redacted_sha256": "c5e4a2df27190144e51c1fdc930fd306a86e26e8e23a42c0604f23dcec6d66df",
+      "redactions": 126
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/candidate-valid-0.observation.json",
+      "source_sha256": "65d93d086b3c1cfab5217c696bf201e37fd6ed6cdd330ab8d89ffae53e6adde2",
+      "redacted_sha256": "3cd88ff33ad9efd2b98efb91c6e896dfa2dd75581b516b65d8adc632d081d0d3",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/candidate-valid-0.time.txt",
+      "source_sha256": "65e3e56424866219c87380cc0d5d5abe941cd0c1590123508d43860c676747b2",
+      "redacted_sha256": "115278a979c6562b503ba0e5aa3fbd3b58ffd585c1c7248370be005ba8592448",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/candidate-valid-1.observation.json",
+      "source_sha256": "a0587a29ea4a12f37f6f9533c8b22df8cd7a6a3394b7f0faf488f02630bd393e",
+      "redacted_sha256": "26676443adf96b3fb438552422eebb65b67735d48510b2159ef74410057a27d7",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/candidate-valid-1.time.txt",
+      "source_sha256": "d38c4f2b637a4810447e052619928f0a1fe9c5622eb6411e6cf6470f89aad8ba",
+      "redacted_sha256": "838b2bcc11b036f01799e6ae6ca7b74c6375acad4b0225f9f507e88aab62db5a",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/candidate-valid-2.observation.json",
+      "source_sha256": "1af1e6e1984b0eca235d7ca772053e98b3ee84dbb0b1d55ff04d46903ea90743",
+      "redacted_sha256": "244ce6b041b15f9bcb57d309275d5d7820f3ca8dc7864b145ca8d31041b213e1",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/candidate-valid-2.time.txt",
+      "source_sha256": "ab5db654fb20758a6e3ceb42068109480f35217fde29c9e90f2e4f6588e4f677",
+      "redacted_sha256": "3ada0b0bc0d4aab4456b95b36d0d6bde2de49d8a8a2879c60d48ca74328bd6ee",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-arithmetic-final-polynomial-extra.observation.json",
+      "source_sha256": "9f3e15d1d855fffaeeaf7adbbe6693c7ff61b275f23dc3838f4954a49fbddd19",
+      "redacted_sha256": "d6f6b813b61ae4d156ebd9e790bf25cd25a6775af5ae8bd6b23f7ebd4c59784d",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-arithmetic-final-polynomial-extra.time.txt",
+      "source_sha256": "a771172554ec550621b106d876df5d4dd0f8b10fd7fe28f1d3f9924f0fbd614d",
+      "redacted_sha256": "a1a622c405c2feb7ae530acce9abc5afd0e7b24de7884dd70537c6ed1e42d87e",
+      "redactions": 3
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-arithmetic-last-fold-extra-query.observation.json",
+      "source_sha256": "c1225e608ecd60fdbcc7e049b092486b00c8f6c26b37d150b24f6783e22ecf6f",
+      "redacted_sha256": "19fa03aa3fd335d1d9e9cc13a1922b786a3592dd7a720f2b3236f490079a252b",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-arithmetic-last-fold-extra-query.time.txt",
+      "source_sha256": "3e4de1ee0133a5f29e0cd9eb566a997e871dfe699acdefb1648d91ff0d4d3e5b",
+      "redacted_sha256": "e0bbd8b415ea035c3924ea6d310196d9858662608a90a4ece4e4a35a560ece3f",
+      "redactions": 3
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-arithmetic-last-input-row-short.observation.json",
+      "source_sha256": "19c5d7b63c2c7a8b536c8cdc80e53d834c3b532048ce77a7c5a0a087085c328b",
+      "redacted_sha256": "3fdd6332fb8a1cc9bbd4adf86108752cbb2719c65b8d16a2b61209749a81a64b",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-arithmetic-last-input-row-short.time.txt",
+      "source_sha256": "d857a222a9f9789367b1fc64cefb7d60b9b0ea4ddc555d3927c29613bfde0c45",
+      "redacted_sha256": "13df84cc164fdce920777887ce869d44ef172b5feed32dab12c0979dec9592fc",
+      "redactions": 3
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-arithmetic-trace-width-short.observation.json",
+      "source_sha256": "cbd7f524a094e04027233f0243605a60b2a47948bf19933d349a819017bf495e",
+      "redacted_sha256": "cbe133c5737e31989e143c263e27bd6e95e0d48d4c66be137ba0411dc420bf73",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-arithmetic-trace-width-short.time.txt",
+      "source_sha256": "9abd00a4cb5b81562968b6884f15deefb11e4d51f562366aa65141bdd8a50d3e",
+      "redacted_sha256": "d2265acb394ced207429226d2ae3afa0425ab61413ea024393a52a6e3eaf4128",
+      "redactions": 3
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-sha-final-polynomial-extra.observation.json",
+      "source_sha256": "415b1121b254e37f3740d38309e34f592692ef7cdeffa7c58933fb07773a5d03",
+      "redacted_sha256": "2d6f995b31302606ffba5374ce2f53c530f600d744c9487ac9ddb63a4d1f859c",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-sha-final-polynomial-extra.time.txt",
+      "source_sha256": "2399c1568d5781268684164483ab2327a18f670222490971a59902ef99f426b6",
+      "redacted_sha256": "a6895301f04839ecd2e747491cfd76fd9015ee68f8c05e45a708e1c71078aca5",
+      "redactions": 3
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-sha-last-fold-extra-query.observation.json",
+      "source_sha256": "90abf972e5b425a68f9b82d79d0dc1848e2148712a9e974d9693a23bb4bd66d9",
+      "redacted_sha256": "28b73f5f3bb9f3230c90563097682b218bf8b0965642cbaaa08ec7b4ebc75692",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-sha-last-fold-extra-query.time.txt",
+      "source_sha256": "87c22991d247b1048d3d0fa80d9bf45ebadfaa14efeff95d6105ac0a99816bc3",
+      "redacted_sha256": "83e3fe0ee2dd29268e67980bf72418cc4e647dc8557078b43cc6bd38c31abd66",
+      "redactions": 3
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-sha-last-input-row-short.observation.json",
+      "source_sha256": "3f438978abb07741421ea24f3ebd894be52c308e11719a06c8d6db5d3e185ebb",
+      "redacted_sha256": "a44cac39ad6306eb828769a237550047a1085d13c91bb5982149ddcb12ccaf02",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-sha-last-input-row-short.time.txt",
+      "source_sha256": "e7ae1aca5141a21afeb25389b4bbfb9898d405d6a68b9527b054273857ef46a8",
+      "redacted_sha256": "6fa7eb4b0847e435b8260c69ec8abae416f67c62bb38c815bd73c864d439d6ce",
+      "redactions": 3
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-sha-trace-width-short.observation.json",
+      "source_sha256": "8b367d6f6383b9c16c781b952ca2a875d63a5c43234a9e97408d2a8eaae3c75e",
+      "redacted_sha256": "599a89adfea3d6f95fe376c717761eae99ccbad6a2d78fa996111907ad77587d",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/mutate-sha-trace-width-short.time.txt",
+      "source_sha256": "5529bfde2d599526e8463c614894afcb196b342096ad749f40a12539285817e0",
+      "redacted_sha256": "052c21e01bb9fe46ebf70a604c3798b5fee0a380b214e3b9e9cdee6bfe98a5ab",
+      "redactions": 3
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-0-0-baseline.observation.json",
+      "source_sha256": "21ecf0e0cb6c70daf59e5fa7f62385279f3f5533742f2d70f948b5dc04ac6321",
+      "redacted_sha256": "2b1590427574c39b810ef7fa87b3dde4e866ec24fb2fd797e64c7a142595b68f",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-0-0-baseline.time.txt",
+      "source_sha256": "c05b0fb775f85a59076ad657d36686eda78ff944d0714b077f8e8d9eeb0443be",
+      "redacted_sha256": "efbd978552bcdd3aeb21fe4277826285f62cf3dc786f2fd243c2d6780c256a4b",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-0-1-candidate.observation.json",
+      "source_sha256": "074d58375883462e1a72916680745aef641326726ff4a78febb5767035977cb9",
+      "redacted_sha256": "72700fe508b31e78096ff1db7546ec7331d06d8e4405c44d0e39aef39fd1de13",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-0-1-candidate.time.txt",
+      "source_sha256": "17fa27209798d84dcd0d57a0d1d551775683b459b2d78795dbaaccb13586138d",
+      "redacted_sha256": "918b63d8578416208e050f346885ce70f265aec1c106dfa3d0dede01e07c4bb2",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-0-2-candidate.observation.json",
+      "source_sha256": "238a2637e05dab109d78854e5f92bd393e1215a0004e8ae24f7ac9fe57f54a87",
+      "redacted_sha256": "45fe3858e72957bc77330203bafc8c4200c0bccc98e4eb5a286f80dfd38515cc",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-0-2-candidate.time.txt",
+      "source_sha256": "a0f95ff4990abd274c9c7a6d7697196ba33f1675ace7041c5cd679855d0f29ac",
+      "redacted_sha256": "ea34982f9e8c53b611c042e7a1e2ad8326e8bc13809a711732f2045dfdbe8c63",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-0-3-baseline.observation.json",
+      "source_sha256": "ea229b44cbb67a42e5b998eef0bd461e533a728ed7bdcf3c94dd74892ea6ed8e",
+      "redacted_sha256": "11f2d08c3ca1bb6daf685fc1037f5cb7d8ebbf98c71a14214e9dfa4d6fa1d896",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-0-3-baseline.time.txt",
+      "source_sha256": "efd487a47658711cf974010684f45b4bd902ea74f4125361e716a046d26ce80b",
+      "redacted_sha256": "56ad6ad028e7e5bf8c056bff191588b3eb50ce3476d6f976c5c252452ce9eddb",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-1-0-baseline.observation.json",
+      "source_sha256": "29589b2326141a9254969792a9562c5b66821aa1bf2167e34b960f7eee48dd2a",
+      "redacted_sha256": "c5c0fcbf4acc2d03bc2835dc8a902e8f5cde9cc6157af65725390ca5e0f1c715",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-1-0-baseline.time.txt",
+      "source_sha256": "a01660725936391bbd4e2930d2eef6ddc1a3333636198bd50fffbe51d878c767",
+      "redacted_sha256": "d51de21283a3c5e33769ed9b149415ce5ea3e3e4788f65dc0241262327ddcf4b",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-1-1-candidate.observation.json",
+      "source_sha256": "888e064593f8a873f8ba3d2ad5a2068788e0fe2f12a2793b13eef28660d3e185",
+      "redacted_sha256": "174c2b6f2861de62c2033abf7e32272100661ca4ec345dd888eb171fe2ed4f5b",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-1-1-candidate.time.txt",
+      "source_sha256": "22f03566d5a6b47ee05bbafcf5bae9ae4862abe2b6fa0f777dbe83d4d6372baf",
+      "redacted_sha256": "c3855b0a91a2ebf35bd63626cceb4bcad0a62993fe9e4fe6bddc0469c399312f",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-1-2-candidate.observation.json",
+      "source_sha256": "fb36f716a57cb1ff2a7d0fa4a8064c7ed7c8c6d3a77a2f254e0c2a44535a70c6",
+      "redacted_sha256": "1d2b9e2023242706d6974ca70ddd4382165cc5522cd8352d978480c6a2154983",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-1-2-candidate.time.txt",
+      "source_sha256": "924a854d797a0d27f36abaaff2ef7e9614eea608144c88a1146fa67ae0d5cd3a",
+      "redacted_sha256": "21e6e042211a0563ad2f0e83ed0150b0fd57fbd0f7275c465252cd70f55f8daa",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-1-3-baseline.observation.json",
+      "source_sha256": "39fb3db0f09a41e5eff08d2b1484fb7c1770c345683b00fce2eb16f1b2e6fc19",
+      "redacted_sha256": "7d3a49b1c60a1d6a5fed90a9de910cdd2e6c774dbde0123cfb0937eaae543603",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-1-3-baseline.time.txt",
+      "source_sha256": "f700984cc9b1ac67c62c10a8597b4bb5fab779497310a528740342291d9c4259",
+      "redacted_sha256": "61af57d72616bc9eda87864d224b38443892bf37e3941a58ea4e5f482fa8739f",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-2-0-baseline.observation.json",
+      "source_sha256": "0f7d64d05141b6a8fa3847d900eac478a82c2b815fe5a0a78fef21d4418694fb",
+      "redacted_sha256": "a610a6d2a69e5dc92ed02542564994427e3031635859c45ea055bcb09ff95298",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-2-0-baseline.time.txt",
+      "source_sha256": "7a26eba942fc28bfbe902645f0307d124f81711da00fdc00ff83ae1c0b74431b",
+      "redacted_sha256": "ef5ca635836b3b7b7588efd30ccb36f0f6e346eb4a6fc9697eefedb0b6719ac2",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-2-1-candidate.observation.json",
+      "source_sha256": "f8a2657de7d65d1209e5d1fe30b94d7c3910b1aea0f08bd2b39a8fa33b98fe03",
+      "redacted_sha256": "d9338d87f02e707e31ad04d01b37f454569e5e5830678097f5557f61cc13c7f0",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-2-1-candidate.time.txt",
+      "source_sha256": "87de7233e142d387764d158827e9d81497f6b88d9c7a7690361d808e762ac613",
+      "redacted_sha256": "78e5cfa9fd36fadb933e455ff4af8f40d3935ee1bc47f220c7888b4eaa0673f2",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-2-2-candidate.observation.json",
+      "source_sha256": "a9745a14c5cdd5867bd75cc230046dff41242086e904ad4229ba26e506fe760e",
+      "redacted_sha256": "14e8f2c2a14e0e195a40e3a6c843b6a2b0c0b1797b7fea4a8fc1ddf1e1a781a4",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-2-2-candidate.time.txt",
+      "source_sha256": "732f4ed1d4745689a6081a4b9a490e92e1d408e1b6ff976a871e4c4b644a78f2",
+      "redacted_sha256": "9de1b6055e5ac4903745041c5fd34df43963334b533fc15f231f8fa028eb1071",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-2-3-baseline.observation.json",
+      "source_sha256": "ead2d7948225e95e145ab0f760b3dee6a7f593fee7fd2a0adba944acce9cad5d",
+      "redacted_sha256": "dfca7236f1d26616200fa57928bb66bdd05204bd6569c7122a31195138fc21e4",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra-2-3-baseline.time.txt",
+      "source_sha256": "c012290b3d7175a9dd458eb6b853473b39ad706f6d40c15f2e7093f13f0b1968",
+      "redacted_sha256": "e08bdb1c06fb490c0f644f90f9f7e765e3da6f4a5ae4f44213062257ff9ac854",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-final-polynomial-extra.summary.json",
+      "source_sha256": "63503c5267825815e6103112bfbf8cde9f0dc2be31fa01ff95ec79d7347a5ab8",
+      "redacted_sha256": "f7c6abb7dcb4dadf5f4d76d7ec20fa384f213ba187b933a0183759ce6538a420",
+      "redactions": 126
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-0-0-baseline.observation.json",
+      "source_sha256": "82d667617f25e55dda54c54747541f8c57a2a244001ed85adc16bd3cc893d40b",
+      "redacted_sha256": "10956c21710eb24e5c37881e158f4b80fe1cff2755f7048c46258ab74b9a73f0",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-0-0-baseline.time.txt",
+      "source_sha256": "6240c48d470033ef7f90483607430b7bafc9d458225566217314fa2113910559",
+      "redacted_sha256": "db8411462ecfa44a4ac751949b9a196e8f3edd2faffd8b74220f1a99a30bf61b",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-0-1-candidate.observation.json",
+      "source_sha256": "905a76535377ee7974fa45d3647ed28e2a5a21f24c7ac30ffcd9c26803698e80",
+      "redacted_sha256": "ceec5e6075fcedf98620779c78362bb3484ba35b9959e13bdaf563a40ee9ea68",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-0-1-candidate.time.txt",
+      "source_sha256": "b52a63e7c7f93420fd61f07774f3a1165fb5e90b2f601f0b47d343d5028f11c2",
+      "redacted_sha256": "8fb2951b2ddef8f9d17e76598b8f104162c4deba9b5536a79b0e27d41864a75c",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-0-2-candidate.observation.json",
+      "source_sha256": "cd6e3a6a1972a2a27f10427a14acf2c6508f0d0c18ccf998d3f943e3564f3083",
+      "redacted_sha256": "0ed83d6f16cb662d0c0829e9a53cb1e5656316f9d15ac098ff50355efa62886e",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-0-2-candidate.time.txt",
+      "source_sha256": "2ccb97f36cf75c015464490fc9d6ec19ffea91073828be064c40281112c7b8b3",
+      "redacted_sha256": "ae54b1b2442a12de274e936f27c741b2d69919b76ff5bbd594d0bb2254398964",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-0-3-baseline.observation.json",
+      "source_sha256": "9434fad53d9e0a7b90fbe857a2f1dc8e8a052f84de29e99c47653b83ab31a3dc",
+      "redacted_sha256": "1ab5e0773f73abb788c7880554f06e3d6ad93176c9ef3b2615d866958988bf1c",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-0-3-baseline.time.txt",
+      "source_sha256": "0140b6ede06fbadb2907d452c6e57ba95b72b75548b1e8da3dc8ad6d77ecdec4",
+      "redacted_sha256": "f1d2a79be662e1f44c9d51f81579fe0134048868f6710beb096d740469919644",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-1-0-baseline.observation.json",
+      "source_sha256": "482635ab0b94be8049f42e6ff884d536984d8db80ff6e18b58078581b6fb92a3",
+      "redacted_sha256": "5d0e2db37c6d036ec05cb1e66480b54c14792a0089bd8522c95f6c1b45271116",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-1-0-baseline.time.txt",
+      "source_sha256": "167b4713f63a81ff4ddccecc24d92054c687f7aeb705917f03475370cf0aea87",
+      "redacted_sha256": "c738661a78bdfa22113f5e25759758cf5aa0273e01f993f995e10612bdbc1383",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-1-1-candidate.observation.json",
+      "source_sha256": "3b7c3b0475aa5a6b7f6f0da71d68bc9385c7400dd5bf7afa6e46b56919291bc7",
+      "redacted_sha256": "8520537634d90426c8d6c08f4909f205d781f63870195c1510951f14aaf34e91",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-1-1-candidate.time.txt",
+      "source_sha256": "84915b5819ed43270338254497c767c9cf5b7291441bb7ca45daf089dc273abd",
+      "redacted_sha256": "9a19217c1e26e398cbc2c43ad6fddf07ff6cfde1a36be9d049525809f19986ee",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-1-2-candidate.observation.json",
+      "source_sha256": "0ac506187626eb330f16b1634f1f930164bfc25b2a0559e76c6d7795f05f4823",
+      "redacted_sha256": "b61d270c047b18064dd01f0c0eb9fd85b87a7d707f578c907b7860c867f3ca48",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-1-2-candidate.time.txt",
+      "source_sha256": "7aa968166cb6a506798c51c16958235082af1964c6b4652c8b365de6b9682523",
+      "redacted_sha256": "32594f49ffd266264ee287c5a5dcecaef0faaf0df1e83bf41c149fb806b00fde",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-1-3-baseline.observation.json",
+      "source_sha256": "be42c54b25df5d2778103e4e2b4ea11cb512635dbc04f134026c6824f3af3ca9",
+      "redacted_sha256": "d8a3caffffde06fe7767ef88bd9764022e48018fcd4ce073f133af9bd780237d",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-1-3-baseline.time.txt",
+      "source_sha256": "ae2a7272e6e4b59a125cd5df68ff33de70a1b775a259036b9e8cdcbca94281ca",
+      "redacted_sha256": "bd451f7dab79eabbca1baf81b84aabda959194e185468c043bf0b77945d51c9a",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-2-0-baseline.observation.json",
+      "source_sha256": "fbff1b5ec31c75e7b5f13d2d1f6d7377b3ab9477a0bfd9e3dbb3e5158dbee76d",
+      "redacted_sha256": "778ff16c66d19ab04d4d6d07bb5ec4c6007207f3c88b718bb70e656a23562b31",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-2-0-baseline.time.txt",
+      "source_sha256": "9cdbfcec9830e02d45ebb4af4389f5199d6ffdece969a75ad1ace28315cb9099",
+      "redacted_sha256": "5b03b6e49e99688e8d8e6489783d3466e8d6c700bccbdc67214d197219841e1f",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-2-1-candidate.observation.json",
+      "source_sha256": "889abb469dda6d53294e6c5444ed8e545685e3dcf500cf92032460e067be074c",
+      "redacted_sha256": "e75f5a7058fe1f2540f5f2d3c93e02ba2d2d9868fdc99ba6e8377a99e4f2b079",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-2-1-candidate.time.txt",
+      "source_sha256": "e9242a13bb34055da79ee28305cd7f336256f671f4eb2fb77c05b8c8f698f52d",
+      "redacted_sha256": "bfd8c535479b750b64a7dd33ecbdf28a7515d8ba68fac78dac64648c663756c3",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-2-2-candidate.observation.json",
+      "source_sha256": "00a80e79f2cade469e9733443ef5385ef05155df5b59b62c61b337f6d2f99569",
+      "redacted_sha256": "314eb1637cc560b68b04d9f8b92024443a035e929eba5d533ecadfb7407d5ebb",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-2-2-candidate.time.txt",
+      "source_sha256": "764a06c16e4712f5de1a7e4398a4c6512a5851027942022bab11f5d6f352a1ee",
+      "redacted_sha256": "2bd2b5ae3486f218f9644b8ba4941f53ebfaea15287d11db476ea678e6a243bf",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-2-3-baseline.observation.json",
+      "source_sha256": "fe046b5840c820576765abf3a0634f155649ad77669c38d8f03a2e74b8854a49",
+      "redacted_sha256": "2d78bcb8d3218fd43e7c8951cb893b6142238fc0cc8c85a6fb10b3d942fa95ad",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query-2-3-baseline.time.txt",
+      "source_sha256": "4657b28486f8c4738105f836fc07711a9ef249c74bfae1514778c13ab39efce4",
+      "redacted_sha256": "13156e94fe955d07f8efb7b5511f146692623866be8c26ac64aa1d199a9329fa",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-fold-extra-query.summary.json",
+      "source_sha256": "2b0c9f4efe225249e052a0ea4b02a203b894006719148c936b2d5fa40fdb6791",
+      "redacted_sha256": "ac5b793be423ffdad8a59ab1ebd6c20ba66295bc52ea1f6a525b5bad6d2231a7",
+      "redactions": 126
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-0-0-baseline.observation.json",
+      "source_sha256": "e831e98aa699275826b19717fcee5a896403ba92eeed0ac74dc599c9811d67cd",
+      "redacted_sha256": "885d656e37d3cffb315b77d9ff86e64616678e242780f079f8653b42a9e7be82",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-0-0-baseline.time.txt",
+      "source_sha256": "f416d1bd988010ea2f059be82b8d5f724a9061cabc4587f6cdcde473eb658cf2",
+      "redacted_sha256": "4846dd7e69326f792a83ef6e98c4ba99bdb9b451154af08d69ea1aa9c77783be",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-0-1-candidate.observation.json",
+      "source_sha256": "bcee84f05903007bd5b86331c40d180f334f1707378d33f2496a73b2b78a0ae8",
+      "redacted_sha256": "7017adcf231f3534038cd2403a69e5ef89359d301be20e1634e9290a32524b42",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-0-1-candidate.time.txt",
+      "source_sha256": "333ec99a52d8bf259d14a75590c79a38e1aad39cb3ee2c173882103e2b36c3f1",
+      "redacted_sha256": "3149e347d344299485cadcdcdabe3d441b8c82a80b7939a990655610881bd6d6",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-0-2-candidate.observation.json",
+      "source_sha256": "4c61dc9a0da7eed75fc7e2de0625a48e9d4aaa527921081e0f42d4c4e2387efc",
+      "redacted_sha256": "de1a8daed066dc5cfa34690e828d76af3ce107ad1f37fd883052a2b994f76b13",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-0-2-candidate.time.txt",
+      "source_sha256": "72ed6dbe9ed92abba48043ca2a0263c5f00be6c57ea894aa42512f9b08cef55e",
+      "redacted_sha256": "720c7f5c42f04def6bde5536f0b0c7bc23b35c4fdcfd35dbaf67791ca0d76b66",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-0-3-baseline.observation.json",
+      "source_sha256": "0fea9d8b2557a1caead5187ae0c6e2be12b711e08923aea4df89b374c1122c01",
+      "redacted_sha256": "87bfa8dbd458621eac577bd8db5f64312df6bca6710315156fd3504dbd04ca43",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-0-3-baseline.time.txt",
+      "source_sha256": "e2809e03160a8a1e3dd22cb184110259965a393c7e36ee35494ad0bebcffdbb1",
+      "redacted_sha256": "0b8836568ddbe418171767a9f6f61232746679fee38ffe591cbcfc6fde8c258c",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-1-0-baseline.observation.json",
+      "source_sha256": "4824e7045b06b140e30eb353171f96cccbe935e34313308b2f8d01c3b3f21dd5",
+      "redacted_sha256": "0bd236382aba10f3b9307d06c14fa605a6eda489d8309666bcaf59f2faecd520",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-1-0-baseline.time.txt",
+      "source_sha256": "6aff5bb94f3c9cd6febd92022591a4bdaf80d60efc2ddd8a34bb7ab066851746",
+      "redacted_sha256": "8861f87b4cff95608634c303f288f3f8be1485c8e38ccad1539468cbf79f1ae2",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-1-1-candidate.observation.json",
+      "source_sha256": "b620435227ea18b4be609f0a0b95a4f258a487004d1fb18bb9a93eaab8dec458",
+      "redacted_sha256": "60d55ec5e6919496dcb62e4e3fabecc33ca8ea0de2b974e9005b04f492472a7e",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-1-1-candidate.time.txt",
+      "source_sha256": "dc16772f8ec5a1eb9a18c4e217f149eb60d054aae230a5e2922c7e9c3aca0935",
+      "redacted_sha256": "495c1b79ec042cbb8a6899cc82d652dc6ffe389fa9e16f12021800c66c8323c4",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-1-2-candidate.observation.json",
+      "source_sha256": "1f46910cabd4871cee59ad62a7875f88f0d1a3b5b5bbbc4cb86be251b7d25add",
+      "redacted_sha256": "23f63d3ea234ba259d75ae3c67bfbb9f55847952302804726452ace4a01b7062",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-1-2-candidate.time.txt",
+      "source_sha256": "a2617209f5b9abf57c13cd6567af8fedb61201fd2397b9dfc28f57a25439980b",
+      "redacted_sha256": "81e3f88b00ef97e87de3f44986623a1f4b6b8e84fd47c866fd10ac70f2ead8f2",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-1-3-baseline.observation.json",
+      "source_sha256": "37c124cb756551fef89f3189e4d084ddc0b5e90b89086ad57f977eb75be45f2f",
+      "redacted_sha256": "685fb5f06a1202e50f6770fd16b063090c2646e9d26cb51e820f9cd0c116f3c3",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-1-3-baseline.time.txt",
+      "source_sha256": "78260104d31938744823e8a5c2e49157a5dc9c754fab1eb0b387c47f881de3d5",
+      "redacted_sha256": "8a61027bd59c0e7d91a05d3b2f381b460956163a83e2d05f282cedd8ce724c06",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-2-0-baseline.observation.json",
+      "source_sha256": "413b9eecd157a961f5a60178b2c5716b050c159de0a86c416df58b16ed75c528",
+      "redacted_sha256": "ce4849b8e80c1955250408f0c8044a49b2cce642f912c167348cb9487761a86b",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-2-0-baseline.time.txt",
+      "source_sha256": "71ad1892631a5e172f7cd593d89bbd562f6a27574d8d3abee0a98fc472083b22",
+      "redacted_sha256": "36450254431594d3dc2401bdd50b183825e5c81d12e6724642d59582164a558d",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-2-1-candidate.observation.json",
+      "source_sha256": "cc98b91d22549b53be186e7d8610f69f52ec8d1fc8b0f162b7cf77943f9d9aed",
+      "redacted_sha256": "c07e524472122359fe1916f9bb2c0d66ed473c4ec7eabf0f2e916f813c6c5409",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-2-1-candidate.time.txt",
+      "source_sha256": "7de95bead7e112f2c59ab59f2ebf224dcfbb7eb71080d0dc73cc4b9f9fb40329",
+      "redacted_sha256": "d99ea7835bda7c9fb026ad17ae7b0069376ad55939d46cc05b0ab929a3ba2f4e",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-2-2-candidate.observation.json",
+      "source_sha256": "841f3df2785a361d8edae2de5682c35a19d316ea8b8ce6818d49a4c17d05db45",
+      "redacted_sha256": "e1da51990ddfc74ddc33355fc0264d742174095fccd6e07f08cec21fa9110361",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-2-2-candidate.time.txt",
+      "source_sha256": "b8aec677a1902414098fd4404fe4f5de64675c57078eaa60ef48fda95a7dbe89",
+      "redacted_sha256": "99bfaa59a52711edfca93f0c5e49a6f9328f65afa70240c64421ee10408a13e0",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-2-3-baseline.observation.json",
+      "source_sha256": "f776d4d72d006911450f5f5ee0d986ea8f502be52f21ea50e0e41a7e56fb07cb",
+      "redacted_sha256": "b55576a1eb073de0af6e1d2c3daac9dc7b3efdb6a990b1c4dcc75e9d621a9811",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short-2-3-baseline.time.txt",
+      "source_sha256": "72f4aef1662af3120c3b04d326b2e6a3233dcdef922112c6bfc91b7192b7a452",
+      "redacted_sha256": "5ca5d7c8fb6df484d08ad9e03920b13d48f67be373d77c84cc18e4f236dd4b1c",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-last-input-row-short.summary.json",
+      "source_sha256": "b9fc8b6a3300f87674f9c2c347b02a65f1c6bf11e309b77fd832a11df10d3d84",
+      "redacted_sha256": "8db9cc91928c52e58d54b395680fa0a674e20156d745d61578dd740d81762f11",
+      "redactions": 126
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-0-0-baseline.observation.json",
+      "source_sha256": "b8c132fa0145e595de5f427702ff3bf1e228382f3aa4fdfdb0f84504e69118bc",
+      "redacted_sha256": "68556487149a7dfd9d02a1032d0bf197d729779098cba99d81ff8d9c37c5b95f",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-0-0-baseline.time.txt",
+      "source_sha256": "38c417305768a56986771d195fe6434f192ad857ff9a35ca07cc2b9d9195460f",
+      "redacted_sha256": "adacb487aa5cbc0c640a2ec075ecaee9fe9df04bd6467f629d73f9b8369eab02",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-0-1-candidate.observation.json",
+      "source_sha256": "7b84210532fd80125342f64c84ba1220def4177967c4a20b39fcd5a9b3e864ec",
+      "redacted_sha256": "b866d120e4195a67e9e0cb1ab82ba7f31a3aafec869ec3a1710f1272c792eb4c",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-0-1-candidate.time.txt",
+      "source_sha256": "fa3989881a0e6a100781f87c396807bf1482aadda6683d2cc51b0c27e6418d8f",
+      "redacted_sha256": "fbf538c2ecd9855ed3e5b471a38d5e9bec46b528bf556516f56cc290dc2aea9a",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-0-2-candidate.observation.json",
+      "source_sha256": "8c3c3d8d190968d606f1bac016e3f8ed1fd832ecb55d87d1e617784061232437",
+      "redacted_sha256": "41ed2b1d2d71b29695329bb7c022b00cce2c40cc02a261908ef2483e7fc4411d",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-0-2-candidate.time.txt",
+      "source_sha256": "7744bc897359667f609daf7370d2e5bbe200bc77f9da6d2905273b4f45b9608d",
+      "redacted_sha256": "72e08d959ff6a893a79d24b9a2a12e1641a2dfff9e4432b126a899a6592eb2df",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-0-3-baseline.observation.json",
+      "source_sha256": "a7578d845c26cbdac715d54868a70768e1dfc8d34b0e9be68f80927eae63c090",
+      "redacted_sha256": "e5533c383f67224a2f263042558b83fba01c0ae4cfa6524f262d85185c96656b",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-0-3-baseline.time.txt",
+      "source_sha256": "0c82fc8ac7755c398c15c9692cf5fc93c0438992f51de0ad30d1c7dceb5b5c80",
+      "redacted_sha256": "f623651149cd38169212b38b1d85979d42517236c709a9dd6fc0e7612faebf88",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-1-0-baseline.observation.json",
+      "source_sha256": "ee340feaeaed18290991adb525118da8a3ae2b686d1df52e7590f917c335efb9",
+      "redacted_sha256": "c46aea59b1f4de8d712ec4609621cee8ce153222c3ccb19c6d360c388cddf1d4",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-1-0-baseline.time.txt",
+      "source_sha256": "96139f0def2fee79c32121641c49048f359d925297ee4bbe334f0211fabc70be",
+      "redacted_sha256": "2beec1b41e9e7e64d0a33943fe34cb56dc426239b9e22552538ad28cc8bfce1e",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-1-1-candidate.observation.json",
+      "source_sha256": "156fbb1d0a5bc74ab61799e599fc30574beaf39e1d47aac4264f12cc8b587480",
+      "redacted_sha256": "7c27237c7be2d46929fe877f29822c4c6439e9cc22279324d30b235d0ff520a8",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-1-1-candidate.time.txt",
+      "source_sha256": "c35364fe813f7d1327f23056d39e530908aa860d1fa5c005b5e9e99c8efcb869",
+      "redacted_sha256": "15eeea0026e6ef8deafb48939433081cf00630639cba2d1ea1e5e137fe9f6e93",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-1-2-candidate.observation.json",
+      "source_sha256": "abc9abd70eb3079c3585d1e0f40f2be98397574a9b17330549467f05767f1cc5",
+      "redacted_sha256": "ac61adf1fb6ddf843c1bad0af4a834d15c72f3241c71eb471e7720f4a239dd32",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-1-2-candidate.time.txt",
+      "source_sha256": "c184265265871479c30ef25188f9a0a8e2fbde1f322fc3051097d0ff498c4fb6",
+      "redacted_sha256": "8be1a4e48d7ced77f5fec3b34a6cc0564b468a6d4c24d06e0f94093d3a8a8aef",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-1-3-baseline.observation.json",
+      "source_sha256": "227ae95f088f044c4d1f7a2cbae86dd0458598423557dcccf2fc2298ff480249",
+      "redacted_sha256": "e7692e5a27e519a8181b92de664383af927ab728f96ab93291dd427b7748cec3",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-1-3-baseline.time.txt",
+      "source_sha256": "52fd83d59adb10701ff2e6440a4ea6b9316d9e6452668ea5cd461fbcc1229e6f",
+      "redacted_sha256": "a00d8a27307808f28fb28358bde581d6556e6f0799b9d4dd4149e48c1998a84a",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-2-0-baseline.observation.json",
+      "source_sha256": "a868f7a15b616604272aa050d4b46a1360160944e3996c4e5c5e96920937eeee",
+      "redacted_sha256": "221793845ada62c38de2adfe354b09aa61f0a18aa0f21bf9c606d2dd3e0cb271",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-2-0-baseline.time.txt",
+      "source_sha256": "ad727247b4af25b91492d80333280e1f52893aeb36e1fca583bf238dd6e55c3b",
+      "redacted_sha256": "f7c41c7fe6ae987e92c55062d82983d63379a4843e0d2e773e50249589d08af3",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-2-1-candidate.observation.json",
+      "source_sha256": "d8e993f2ca507089434e9b6aec8ca5023027467fb271b385830ad566f40c907f",
+      "redacted_sha256": "e9752b9be56ab51d4bde7aa22f598cf9ac205367d17810439214767e10bfc833",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-2-1-candidate.time.txt",
+      "source_sha256": "5246dc1b07ebf4af116cc0d86abc19a9d91e3f18186569eaa518c4df7f727053",
+      "redacted_sha256": "148d7f0f01166382a1113f3085711509dd7798607969117337ea78484d3dc1f5",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-2-2-candidate.observation.json",
+      "source_sha256": "252c1d30cf05b8f248d6996ba60c9e4fa12ae8a8a1a8883b429e8ae60c017ec3",
+      "redacted_sha256": "1666d48b42974fc3a407b9ccb53c4ffe94d54082238b73872a28d827a8ef190a",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-2-2-candidate.time.txt",
+      "source_sha256": "1763af179c88448bae863a6ec409589d56360e13bcd61fa5d48d1bf816c5fc2d",
+      "redacted_sha256": "83e6d10b664b0682b7ae73424dae9e3527c87d56cf2813fffd28ec96f8ef33fb",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-2-3-baseline.observation.json",
+      "source_sha256": "521bbaebec812dc64b118f525f95b4f02ebe423b3535ffecb687c3a145dd9fd2",
+      "redacted_sha256": "2063b7cceadee0d65213d515846f53d61b0714ad53e55a18a43ca9d092c6dc72",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short-2-3-baseline.time.txt",
+      "source_sha256": "a2f6bc9f9ae45947767e201c3f5ea66fb3979b15659452f99c6447457f0b0535",
+      "redacted_sha256": "0614b3e720009f54c6bb370f146e0f3f35f8f84cde53d326b4e19812d5b23c4d",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/sha-trace-width-short.summary.json",
+      "source_sha256": "495a2712b1a8b6822c2b2386c4f6bceb681f4683b6d11c89077755f4967a3afd",
+      "redacted_sha256": "93fa251213db5bbc5e508ba1b6e750ecdbfe7e6655e0e7e332b911ebcf2f648c",
+      "redactions": 126
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/source-after.json",
+      "source_sha256": "bfb315cfc9163b6869dd01d83ced53ddac10df1c846b57b1387e27a0e7e989dc",
+      "redacted_sha256": "708e8b857d4cce430460c5c60d3424744a565140f18bc82d893b1c35ee5c021c",
+      "redactions": 21
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/source-before.json",
+      "source_sha256": "bfb315cfc9163b6869dd01d83ced53ddac10df1c846b57b1387e27a0e7e989dc",
+      "redacted_sha256": "708e8b857d4cce430460c5c60d3424744a565140f18bc82d893b1c35ee5c021c",
+      "redactions": 21
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-benchmark-v1/summary.json",
+      "source_sha256": "05eb630056ff835fc35ca189f84e6d36fd55ebf59860a4fc50aefac8b107e467",
+      "redacted_sha256": "124da0e59d51893e0fa59eb21f1c2f25117e84d9413a6bf8ef90d52de844cd07",
+      "redactions": 1038
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-delivery-attempt1/stage.status.json",
+      "source_sha256": "559ae629a37843796ab29d4e538516135d4433a6bc5fc3bc2416bc8a0d97e5f4",
+      "redacted_sha256": "d59565235270f789a93c0167c73c0ba4aa0845b7cf5ab98c9617ae11a138c773",
+      "redactions": 11
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-validation-v1/results.json",
+      "source_sha256": "427ef28d803b43f34eb02bdc05133e55e56c0e40f357e0ebdc74dc206bc16239",
+      "redacted_sha256": "58bc2c65b09960513dc889788d96935fa005d44affa153195e5963f281462740",
+      "redactions": 8
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/round3-wire/wire-validation-v2/results.json",
+      "source_sha256": "bfd0efd12ff8737183af270b80b81a697020b308e0e7a4489801fb966e9e3db7",
+      "redacted_sha256": "6c01288b0a632dc5df4c4bc4bf1e42cfd1daf136f34552a618edb79f2f1fa5cf",
+      "redactions": 8
+    }
+  ],
+  "held_active_exact_paths": 29
+}
