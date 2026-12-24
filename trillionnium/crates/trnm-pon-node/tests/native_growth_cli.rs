@@ -9,7 +9,7 @@ use std::{
 };
 use trnm_crypto_primitives::{sign_hex, signing_key_from_hex};
 use trnm_mvcc_fee::{continuity_v1, pon_executor::Config};
-use trnm_pon_node::{development_public, GrowthPacket, Settings};
+use trnm_pon_node::{development_public, GrowthPacket, Node, Settings};
 use trnm_protocol::pon_wire::{hash, Envelope};
 
 const NAMESPACE: &str = "native-growth-cli-v2";
@@ -351,6 +351,103 @@ fn growth_evaluation_cli_validates_before_store_io_and_never_recovers_source() {
     }
 }
 
+fn assert_development_capacity_status(store: &Path, original: &Value) {
+    // Original subprocess report and read-only existing observer agree on the
+    // exact snapshot; no extra mining, settlement or source-store opening.
+    let node = Node::open_growth_packet_observer(store, settings()).unwrap();
+    let capacity = &original["mandatory_owner_capacity"];
+    let mut native = [0u8; 93];
+    for (key, word) in [
+        "owner_limit",
+        "owners",
+        "escrow_owners",
+        "reward_owners",
+        "shared_owners",
+        "unused_owner_slots_in_snapshot",
+        "escrow_records",
+        "reward_records",
+        "next_height",
+        "escrow_records_due_by_next_height",
+        "reward_records_maturing_by_next_height",
+    ]
+    .into_iter()
+    .zip(native[..88].chunks_exact_mut(8))
+    {
+        word.copy_from_slice(&capacity[key].as_u64().unwrap().to_le_bytes());
+    }
+    native[88..].copy_from_slice(&[1, 1, 1, 1, 0]);
+    let selected = node
+        .development_growth_capacity_status_with(original, |frame| {
+            assert_eq!(&frame[..8], b"GMCRPT01");
+            assert_eq!(
+                u64::from_le_bytes(frame[8..16].try_into().unwrap()),
+                original["height"].as_u64().unwrap()
+            );
+            assert_eq!(
+                u64::from_le_bytes(frame[16..24].try_into().unwrap()),
+                capacity["owners"].as_u64().unwrap()
+            );
+            let n = usize::try_from(u64::from_le_bytes(frame[24..32].try_into().unwrap())).unwrap();
+            assert_eq!(
+                n as u64,
+                capacity["escrow_records"].as_u64().unwrap()
+                    + capacity["reward_records"].as_u64().unwrap()
+            );
+            assert_eq!(frame.len(), 32 + 10 * n);
+            Ok(native)
+        })
+        .unwrap();
+    assert_eq!(
+        serde_json::to_vec(&selected).unwrap(),
+        serde_json::to_vec(original).unwrap()
+    );
+    let mismatch = "GROWTH_DEVELOPMENT_CAPACITY_REPORT_MISMATCH";
+    let mut number = native;
+    number[0] ^= 1;
+    assert_eq!(
+        node.development_growth_capacity_status_with(original, |_| Ok(number))
+            .unwrap_err()
+            .to_string(),
+        mismatch
+    );
+    let mut authority = native;
+    authority[92] = 1;
+    assert_eq!(
+        node.development_growth_capacity_status_with(original, |_| Ok(authority))
+            .unwrap_err()
+            .to_string(),
+        mismatch
+    );
+    assert_eq!(
+        node.development_growth_capacity_status_with(original, |_| Err(
+            "DEVELOPMENT_CANDIDATE_REFUSED".into()
+        ))
+        .unwrap_err()
+        .to_string(),
+        "DEVELOPMENT_CANDIDATE_REFUSED"
+    );
+    let mut absent = original.clone();
+    absent["mandatory_owner_capacity"] = Value::Null;
+    assert_eq!(
+        node.development_growth_capacity_status_with(&absent, |_| panic!(
+            "absent report must not call candidate"
+        ))
+        .unwrap_err()
+        .to_string(),
+        mismatch
+    );
+    let mut stale = original.clone();
+    stale["height"] = json!(original["height"].as_u64().unwrap() + 1);
+    assert_eq!(
+        node.development_growth_capacity_status_with(&stale, |_| panic!(
+            "different original snapshot must not call candidate"
+        ))
+        .unwrap_err()
+        .to_string(),
+        mismatch
+    );
+}
+
 #[test]
 fn native_growth_v2_cli_signed_packet_remote_admission_and_cold_current_snapshot() {
     let dir = tempfile::tempdir().unwrap();
@@ -384,6 +481,7 @@ fn native_growth_v2_cli_signed_packet_remote_admission_and_cold_current_snapshot
     assert_eq!(initial_capacity["escrow_owners"], 0);
     assert_eq!(initial_capacity["reward_owners"], 1);
     assert_eq!(initial_capacity["unused_owner_slots_in_snapshot"], 31);
+    assert_development_capacity_status(&producer, &mined["result"]["state"]);
     assert_eq!(&std::fs::read(&packet).unwrap()[..4], b"PNP2");
     let received = accepted(
         command("growth-submit", &validator)
@@ -564,6 +662,7 @@ fn native_growth_v2_cli_signed_packet_remote_admission_and_cold_current_snapshot
     assert_eq!(capacity["same_block_execution_may_release_owners"], true);
     assert_eq!(capacity["snapshot_only"], true);
     assert_eq!(capacity["admission_authority"], false);
+    assert_development_capacity_status(&validator, &reserved["result"]["state"]);
 }
 
 #[test]

@@ -3930,9 +3930,10 @@
       "tests": [
         "hia/tests/rust_growth_mandatory_capacity_report_v1_reference.rs",
         "hia/tests/test_growth_mandatory_capacity_report_v1.py",
-        "hia/qualification/growth-mandatory-capacity-report-current-v1-20261224/observation.json"
+        "hia/qualification/growth-mandatory-capacity-report-current-v1-20261224/observation.json",
+        "hia/qualification/growth-mandatory-capacity-development-status-current-v1-20261224/observation.json"
       ],
-      "scope": "Pure read-only growth-status report counts/intersection/due-height projection from original guarded typed owner indexes and rows. Exact current original mandatory_capacity body with projected height/State type and actual original mandatory_owners; 65 original reports and 418 Direct/Selfhost observations, full typed extent synthetic. No actual Node CLI, checked snapshot, owner selection, custody, monetary operation, admission authority or default selection.",
+      "scope": "Pure read-only growth-status report counts/intersection/due-height projection from original guarded typed owner indexes and rows. Exact current original mandatory_capacity body with projected height/State type and actual original mandatory_owners; 65 original reports and 418 Direct/Selfhost observations, full typed extent synthetic. The original selected synthetic CLI status fixture supplies two already validated original complete reports via the unchanged read-only observer; an explicit development-only Node diagnostic callback compares the typed capacity projection against the exact complete original JSON bytes. Actual original retained fixture 1/1; two complete reports and ten comparison/callback/absence/stale refusal controls. The prior native artifact comparison and this original Rust diagnostic callback observation are distinct. No CLI/default reroute, new admission or owner selection, custody/monetary operation, installed authority or whole Node qualification.",
       "node_integration_complete": false,
       "retirement_accepted": false
     },
