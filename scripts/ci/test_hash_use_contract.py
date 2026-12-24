@@ -61,6 +61,19 @@ class HashUseContractTests(unittest.TestCase):
         self.assertFalse(result["whole_chain_hash_query_scope_closed"])
         self.assertFalse(result["whole_chain_pq_qualified"])
 
+    def test_previous_store_source_map_is_exact_and_refused(self):
+        data = self.data()
+        store = data["source_files"]["trillionnium/crates/trnm-pon-node/src/store.rs"]
+        self.assertEqual(store["bytes"], 397314)
+        self.assertEqual(store["sha256"],
+                         "c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6")
+        store.update(bytes=394623,
+                     sha256="9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820")
+        self.assertEqual(contract.sha(contract.canonical(data["source_files"])),
+                         "9e21875c94491c8b20deffd98db915dff9c72feeb983c0d1d024af4bbae5438c")
+        with self.assertRaisesRegex(contract.ContractError, "source map differs"):
+            contract.validate_manifest(data)
+
     def test_missing_or_added_use_cannot_narrow_or_expand_the_review(self):
         for key in ("model-legacy-root", "transaction-root", "history-block-anchor",
                     "signature-tpq1-payload", "storage-cell-chunks"):

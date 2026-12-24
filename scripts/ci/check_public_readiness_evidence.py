@@ -510,11 +510,11 @@ def native_durable_schema(root):
                 # require explicit review; no historical fallback is allowed.
                 reviewed_bodies = {
                     'growth_observation_only': '63905b7095fe69d6036775847e604eae33faedbbfca5d8997664a68a5f889671',
-                    # Reviewed E1 body keeps the M06 account-profile refusal and
-                    # requires the PQ TLS endpoint witness before namespace effects.
-                    # See evidence/public-readiness-selected-body-binding-20261114.
-                    # Deleting or bypassing either check is not a legacy fallback.
-                    'observation_only': 'f79b2baf4938ca8f410a26559118505fb36ba3b21b50efb3971bc9ba82845978',
+                    # The HIA marker encoding, sync and cleanup branches are
+                    # part of this one complete opener. Keep the M06 and TLS
+                    # witness refusals before all namespace effects. Do not
+                    # retry the pre-HIA body on mismatch.
+                    'observation_only': '3cf6d531bc2380ec154288496a6bd52ec8ba2956f07c3f1695b627f69d199e69',
                 }
                 require(sha(selected_body.encode()) == reviewed_bodies[observation_field],
                         'durable backend selected implementation')

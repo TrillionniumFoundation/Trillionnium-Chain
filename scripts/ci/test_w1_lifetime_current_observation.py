@@ -87,7 +87,7 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         self.assertEqual(lock['historical_sha256'], '05cce83ab22c3085ff18ba8107b28bed70349fa56176784eab033897c282216c')
         self.assertEqual(lock['current_sha256'], '994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87')
         self.assertEqual(self.contract['sources'][7]['current_sha256'],
-                         '9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820')
+                         'c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6')
         self.assertEqual(self.contract['sources'][7]['historical_sha256'],
                          'b712a86b9997a098df5e8257f309d22445b2c749c9aa474457e958a0f65f5153')
 
@@ -111,6 +111,17 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         # Reconstruct the preceding current map exactly. Its old source labels
         # must not become an accepted substitute for the reviewed current bytes.
         previous = deepcopy(self.contract)
+        store = previous['sources'][7]
+        self.assertEqual(store['path'], 'trillionnium/crates/trnm-pon-node/src/store.rs')
+        self.assertEqual(store['bytes'], 397314)
+        store.update(bytes=394623,
+                     current_sha256='9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820')
+        prior_store = (json.dumps(previous, indent=2, sort_keys=True) + '\n').encode()
+        self.assertEqual(hashlib.sha256(prior_store).hexdigest(),
+                         '9631ea99f5685db8b7e2e586f6e0464c678bd41999bc10c7f6863a0bb9a6096a')
+        (self.root / current.CONTRACT).write_bytes(prior_store)
+        with self.assertRaisesRegex(ValueError, 'unreviewed current source contract'):
+            current.load(self.root)
         lock = next(row for row in previous['sources'] if row['path'] == 'trillionnium/Cargo.lock')
         lock.update(bytes=42397,
                     current_sha256='6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f')
@@ -130,6 +141,13 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         raw['whole_chain_post_quantum_qualified'] = True
         with self.assertRaises(ValueError):
             current.report(self.root, raw)
+
+    def test_same_size_store_mutation_is_refused(self):
+        path = self.root / 'trillionnium/crates/trnm-pon-node/src/store.rs'
+        data = path.read_bytes()
+        path.write_bytes(data[:-1] + bytes([data[-1] ^ 1]))
+        with self.assertRaisesRegex(ValueError, 'current source identity mismatch'):
+            current.report(self.root)
 
     def test_store_source_mutation_is_refused(self):
         path = self.root / 'trillionnium/crates/trnm-pon-node/src/store.rs'

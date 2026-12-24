@@ -19,7 +19,9 @@ from types import FunctionType, ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = 'config/pon/w1-lifetime-current-source-v2.json'
-CONTRACT_SHA256 = "9631ea99f5685db8b7e2e586f6e0464c678bd41999bc10c7f6863a0bb9a6096a"
+# Only store.rs changed relative to the prior 20-file observation.
+# Preserve the historical reader and all unknown qualification fields.
+CONTRACT_SHA256 = "68ae23aa4dea53d5db28c00b5639f68e1292df776f34f318bfa1c682c9e59c07"
 # Exact offline evidence fixture from 1a14f7d4; its SOURCE_BASE stays 7150d96a.
 # scripts/w1_lifetime_ledger.py is the separate current successor, left unchanged.
 LEGACY = 'tests/fixtures/w1-lifetime-historical-7150/ledger.py'
