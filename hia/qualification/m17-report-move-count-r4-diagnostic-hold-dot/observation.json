@@ -1,0 +1,462 @@
+{
+  "actual_direct_matched": {
+    "actual_groups": 126,
+    "actual_processes": 378,
+    "all_stable_fields_equal": true,
+    "binary_identities": {
+      "R3": {
+        "bytes": 1792472,
+        "sha256": "b3e1bc0e59b506a4652fee62211d67b5d39802f4a2bb95a6e61c0fd56ebce461"
+      },
+      "R4": {
+        "bytes": 1796968,
+        "sha256": "6bfc2b3085efe30712b9e136ff18b035b5c88ddfb5c5724a992dc5d798d9b07f"
+      },
+      "original": {
+        "bytes": 1792472,
+        "sha256": "b3e1bc0e59b506a4652fee62211d67b5d39802f4a2bb95a6e61c0fd56ebce461"
+      }
+    },
+    "distinct_workloads": 42,
+    "no_significance_claim": true,
+    "paired_comparison": {
+      "R3_vs_original": {
+        "cpu_ns": {
+          "equal": 0,
+          "greater": 101,
+          "less": 25,
+          "paired_difference": {
+            "max": 2330000,
+            "min": -1335000,
+            "p50": 652500.0,
+            "p95": 2088000
+          },
+          "paired_ratio": {
+            "max": 2.3112305854241337,
+            "min": 0.7348560079443893,
+            "p50": 1.2444670010349494,
+            "p95": 2.034831460674157
+          }
+        },
+        "max_rss_kib": {
+          "equal": 126,
+          "greater": 0,
+          "less": 0,
+          "paired_difference": {
+            "max": 0,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0
+          },
+          "paired_ratio": {
+            "max": 1.0,
+            "min": 1.0,
+            "p50": 1.0,
+            "p95": 1.0
+          }
+        },
+        "wall_ns": {
+          "equal": 0,
+          "greater": 98,
+          "less": 28,
+          "paired_difference": {
+            "max": 2375053,
+            "min": -43085326,
+            "p50": 654384.5,
+            "p95": 2129396
+          },
+          "paired_ratio": {
+            "max": 2.1945036354141765,
+            "min": 0.08400266609865412,
+            "p50": 1.2155411044657443,
+            "p95": 1.8896664162210208
+          }
+        }
+      },
+      "R4_vs_R3": {
+        "cpu_ns": {
+          "equal": 0,
+          "greater": 59,
+          "less": 67,
+          "paired_difference": {
+            "max": 1984000,
+            "min": -1927000,
+            "p50": -59500.0,
+            "p95": 1427000
+          },
+          "paired_ratio": {
+            "max": 1.8663755458515283,
+            "min": 0.5965365727578186,
+            "p50": 0.9810606980150349,
+            "p95": 1.5314240254574383
+          }
+        },
+        "max_rss_kib": {
+          "equal": 126,
+          "greater": 0,
+          "less": 0,
+          "paired_difference": {
+            "max": 0,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0
+          },
+          "paired_ratio": {
+            "max": 1.0,
+            "min": 1.0,
+            "p50": 1.0,
+            "p95": 1.0
+          }
+        },
+        "wall_ns": {
+          "equal": 0,
+          "greater": 57,
+          "less": 69,
+          "paired_difference": {
+            "max": 2054077,
+            "min": -1945800,
+            "p50": -42482.5,
+            "p95": 1470198
+          },
+          "paired_ratio": {
+            "max": 1.8171355737815131,
+            "min": 0.6119767827467746,
+            "p50": 0.9876630795514004,
+            "p95": 1.5124938374629107
+          }
+        }
+      },
+      "R4_vs_original": {
+        "cpu_ns": {
+          "equal": 0,
+          "greater": 103,
+          "less": 23,
+          "paired_difference": {
+            "max": 2674000,
+            "min": -1491000,
+            "p50": 631000.0,
+            "p95": 2222000
+          },
+          "paired_ratio": {
+            "max": 2.470520231213873,
+            "min": 0.6838422391857506,
+            "p50": 1.2068223097076294,
+            "p95": 1.974251182343668
+          }
+        },
+        "max_rss_kib": {
+          "equal": 126,
+          "greater": 0,
+          "less": 0,
+          "paired_difference": {
+            "max": 0,
+            "min": 0,
+            "p50": 0.0,
+            "p95": 0
+          },
+          "paired_ratio": {
+            "max": 1.0,
+            "min": 1.0,
+            "p50": 1.0,
+            "p95": 1.0
+          }
+        },
+        "wall_ns": {
+          "equal": 0,
+          "greater": 103,
+          "less": 23,
+          "paired_difference": {
+            "max": 2641657,
+            "min": -43962289,
+            "p50": 627653.5,
+            "p95": 2194037
+          },
+          "paired_ratio": {
+            "max": 2.356623917733842,
+            "min": 0.06535836548618744,
+            "p50": 1.1951038794952493,
+            "p95": 1.9154567654619366
+          }
+        }
+      }
+    },
+    "raw_identity": {
+      "bytes": 193111,
+      "sha256": "bd47a6c6dc20bebc4a2c019eb6ee4123c89646fb43e5a96b9b2a6d4908c97006"
+    },
+    "same_existing_process_timing_and_persisted_fixedpoint_readback": true,
+    "schema": "trnm.m17.r3-r4-direct-matched-three-cell-ordinary-cli-cost.v1",
+    "selected_order_counts": {
+      "R3,R4,original": 21,
+      "R3,original,R4": 21,
+      "R4,R3,original": 21,
+      "R4,original,R3": 21,
+      "original,R3,R4": 21,
+      "original,R4,R3": 21
+    }
+  },
+  "actual_locked_release": {
+    "actual_archives": {
+      "libtrnm_bench_profile_epoch_text_hia.a": {
+        "bytes": 19448,
+        "sha256": "5276c2a7ac7faffa0178d33ace3bc601c5c373bd2bbabef80e748083164867a0"
+      },
+      "libtrnm_bench_profile_report_hia.a": {
+        "bytes": 381610,
+        "sha256": "d5c1cc4ba75eb83b10b89e43a3542595f9d074fddd96a5b88c35b2894d3974f7"
+      }
+    },
+    "binary": {
+      "bytes": 1796968,
+      "sha256": "6bfc2b3085efe30712b9e136ff18b035b5c88ddfb5c5724a992dc5d798d9b07f"
+    },
+    "build_output": {
+      "bytes": 4046,
+      "sha256": "48f7944f2d11dcfae9ffaf8deb5b6717d6479167d29bd94792fd796e808732f0"
+    },
+    "cargo_jsonl": {
+      "bytes": 62007,
+      "sha256": "456494dac0392b3dc198bd1a437a0a6cff1c1962ae1c61aadbba873c40ca94f8"
+    },
+    "ordered_rerun_paths": [
+      "hia/platform/bench_profile_epoch_text_v1/build_static.py",
+      "hia/components.json",
+      "hia/toolchain.lock.json",
+      "hia/tools/toolchain.py",
+      "hia/src/bench/text.hepta",
+      "hia/src/bench/workload.hepta",
+      "trillionnium/Cargo.lock",
+      "trillionnium/crates/trnm-bench/Cargo.toml",
+      "trillionnium/crates/trnm-bench/src/main.rs",
+      "trillionnium/crates/trnm-bench/src/profile_epoch_text_native/mod.rs",
+      "trillionnium/crates/trnm-bench/native/profile_epoch_text_selfhost.hex",
+      "hia/platform/bench_profile_report_v1/build_static.py",
+      "hia/toolchain.lock.json",
+      "hia/tools/toolchain.py",
+      "trillionnium/Cargo.lock",
+      "trillionnium/crates/trnm-bench/Cargo.toml",
+      "trillionnium/crates/trnm-bench/src/main.rs",
+      "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs",
+      "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex",
+      "trillionnium/crates/trnm-executor/src/lib.rs",
+      "hia/components.json",
+      "hia/src/bench/decimal.hepta",
+      "hia/src/bench/format_fixed.hepta",
+      "hia/src/bench/format_value.hepta",
+      "hia/src/bench/logarithm.hepta",
+      "hia/src/bench/profile.hepta",
+      "hia/src/bench/report.hepta",
+      "hia/src/bench/text.hepta",
+      "hia/src/bench/workload.hepta",
+      "hia/src/codec/json_primitives.hepta",
+      "hia/src/math/binary64.hepta"
+    ],
+    "stderr": {
+      "bytes": 1852,
+      "sha256": "dd19401664ed3ca717853e5d5df2d3e96802773ac7ae3d75a557ff89f5c5ae52"
+    },
+    "terminal_success": true
+  },
+  "actual_ordinary_packages": {
+    "default": {
+      "actual_tests_passed": 15,
+      "failed": 0,
+      "strict_exit": 0,
+      "strict_stderr": {
+        "bytes": 1483,
+        "sha256": "b55f481e83551dbf18b5a01ffd29f806e31ec7b5d9c1d1f4a84ba1c839ef194a"
+      },
+      "strict_stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "test_stderr": {
+        "bytes": 2310,
+        "sha256": "76d2f51e9a80c3d68845373d7b2879df63968b03ec952805d1974ffcff333b04"
+      },
+      "test_stdout": {
+        "bytes": 1578,
+        "sha256": "91562b2897906dfb931f8d6033d60bc7dca23b78833ffc5d89e2114bfe866831"
+      }
+    },
+    "epoch": {
+      "actual_tests_passed": 18,
+      "failed": 0,
+      "strict_exit": 0,
+      "strict_stderr": {
+        "bytes": 191,
+        "sha256": "6566b023cc1c5bb68619ff84d060d66c663aea00bad17d3758b8c9515a544f3e"
+      },
+      "strict_stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "test_stderr": {
+        "bytes": 639,
+        "sha256": "fe4a7386720f94f734b81789b1e5fa1d23ecac697efeb21cb8de5a3ac7e67a90"
+      },
+      "test_stdout": {
+        "bytes": 1875,
+        "sha256": "5e3b7a8a16a2efedc32caf6a80e56b32a7d3da6b9514b1ce2417113eb0d738dc"
+      }
+    },
+    "full": {
+      "actual_tests_passed": 19,
+      "failed": 0,
+      "strict_exit": 0,
+      "strict_stderr": {
+        "bytes": 191,
+        "sha256": "79d00763305b823499036f9c74a98861f9aea631cbfa04444990f3630fc0bc86"
+      },
+      "strict_stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "test_stderr": {
+        "bytes": 639,
+        "sha256": "c46a40a886d74b1a497674221bc3e4b00627d259949d0cbec501a6f7e19988bd"
+      },
+      "test_stdout": {
+        "bytes": 1967,
+        "sha256": "ba160b12444ec0682db5bc67b3d77e236acae1df04ce5c84f7b4a469b7c115fa"
+      }
+    }
+  },
+  "actual_original_fixedpoint_both_backends": {
+    "exit": 0,
+    "stderr": {
+      "bytes": 303,
+      "sha256": "849e75d49fa2c996c816fc6c5dd94ed347f0d33007d9b7afa3dcca40c5e6326e"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "actual_strict_static_reemit": {
+    "actual_second_archive_identical_first": true,
+    "artifacts": {
+      "libtrnm_bench_profile_report_hia.a": {
+        "current": {
+          "bytes": 381610,
+          "sha256": "d5c1cc4ba75eb83b10b89e43a3542595f9d074fddd96a5b88c35b2894d3974f7"
+        },
+        "prior": {
+          "bytes": 377154,
+          "sha256": "3bff00d8f941f32a2f3de60e79dd0eb0703e722ed1891531f1280d65d09b846f"
+        }
+      },
+      "profile.original.o": {
+        "current": {
+          "bytes": 93576,
+          "sha256": "758eeb1666f824fa4e444b6a080bc11f3693541d2545e0e0f5699b712c3b5748"
+        },
+        "prior": {
+          "bytes": 93576,
+          "sha256": "758eeb1666f824fa4e444b6a080bc11f3693541d2545e0e0f5699b712c3b5748"
+        }
+      },
+      "profile_profile_native.o": {
+        "current": {
+          "bytes": 93608,
+          "sha256": "1df29340e1f9b87687e4b3cdaf917e9888f082b6d22bc439c638ba2cae5ffe8d"
+        },
+        "prior": {
+          "bytes": 93608,
+          "sha256": "1df29340e1f9b87687e4b3cdaf917e9888f082b6d22bc439c638ba2cae5ffe8d"
+        }
+      },
+      "profile_report_native.o": {
+        "current": {
+          "bytes": 287616,
+          "sha256": "8288f69a80d8b5096861e84ebc362525422ac827dfd14f37971f005fed229a19"
+        },
+        "prior": {
+          "bytes": 283160,
+          "sha256": "557cc76fd4d06fded8eb747bd4d42d86a209d696edaa05c75ebab0cc6d2e561d"
+        }
+      },
+      "report.original.o": {
+        "current": {
+          "bytes": 287584,
+          "sha256": "70049fc7688e77a0a20820f456e8de0ee784d498fda101bff21bbb6d254e3e64"
+        },
+        "prior": {
+          "bytes": 283128,
+          "sha256": "cc22b2ae0f374fc8e9cd16c9bd7aa75e5ddf3fdc13217eebcf007a3c608f8c7f"
+        }
+      }
+    },
+    "receipt": {
+      "bytes": 4852,
+      "sha256": "d2f4777748b34fabe7b33fa7211e13fd470334653a397565837d6bc995a54bb7"
+    }
+  },
+  "authority": "HOLD",
+  "candidate_patch_identity": {
+    "bytes": 1528082,
+    "sha256": "d2b2ec3b35caec307cd346c11afd119fcc21036f37680e9fa64da93f5a344a44"
+  },
+  "decision": "Keep R3 selected candidate. R4 exact parity and tiny direct matched median benefit, but only 67/126 CPU wins and broad p95 R4/R3 1.5314; wall p95 1.5125. No robust promotion; original residual HOLD. No repeat without new measured reason.",
+  "default_activation_changed": false,
+  "exact_four_source_transition": {
+    "hia/platform/bench_profile_report_v1/build_static.py": {
+      "after": {
+        "bytes": 3623,
+        "sha256": "adf778512588254eb2d343139d29976480b28a82909f50b79fe370cd1b0e2398"
+      },
+      "before": {
+        "bytes": 3623,
+        "sha256": "f0c4eb9f415715bab323f87faa013fe21dfe68761928cde5ccc9065505ac5ef2"
+      }
+    },
+    "hia/src/bench/report.hepta": {
+      "after": {
+        "bytes": 206790,
+        "sha256": "88343de89adbd0084c5f23a1c27bbc0c565b0d389a96bbb8680ac5b5443ba339"
+      },
+      "before": {
+        "bytes": 200554,
+        "sha256": "f5716b3868209e8a47552f6dffaa35cb2603dd435c5d1b0a5c4044adc9521ae3"
+      }
+    },
+    "trillionnium/crates/trnm-bench/build.rs": {
+      "after": {
+        "bytes": 12542,
+        "sha256": "63832e17dbdc5717fb2848607fa735d14d283060b5b31a9f81df9cb60e8bf2a4"
+      },
+      "before": {
+        "bytes": 12542,
+        "sha256": "0d5adc70d3e673ef4879a61f58c95af14f981b4a1201b0c38721eb0887aaf089"
+      }
+    },
+    "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex": {
+      "after": {
+        "bytes": 763221,
+        "sha256": "0c011f7696794d733c615beed9c49dc38b9bf0501f4b5a9417eeaf65be78d6ac"
+      },
+      "before": {
+        "bytes": 754309,
+        "sha256": "0b238694fe9c1620940742c7f7175159f2ede8f2ca439a61b162b9d8568cb834"
+      }
+    }
+  },
+  "full_report_cost_blocker_closed": false,
+  "prior_r3_public_observation": {
+    "bytes": 22353,
+    "sha256": "9207913f44759b8b60f2b10c84432fe3dcffe7ca04db103339f29cb3c8754364"
+  },
+  "production_activation": false,
+  "pure_scope": {
+    "abstract_overlap_count_controls": 5760,
+    "count_actual_stored_byte": true,
+    "dedicated_file_move_and_newline_count_fused": true,
+    "old_other_move_and_line_count_functions_retained": true,
+    "original_comparison_guard_default_or_owner_changed": false,
+    "same_forward_sequential_load_store": true
+  },
+  "retirement_accepted": false,
+  "schema": "trnm.m17.r4.move-line-count-fusion-diagnostic-observation.v1",
+  "status": "PASS_BYTE_PARITY_PERFORMANCE_PROMOTION_NOT_JUSTIFIED",
+  "whole_chain_native": false
+}
