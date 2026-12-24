@@ -1,0 +1,365 @@
+{
+  "activation": null,
+  "actual_private_tuple_positive_contrast": {
+    "aarch64_qemu_rust": true,
+    "all_five_backends_equal": true,
+    "ordinary_result_stream": {
+      "bytes": 636804,
+      "sha256": "4c38747d7b53da9d49164cf068bc1c152681a9d3e51e83a41cb73e5b95ee5f51"
+    },
+    "pairs": 70756,
+    "public_pair_called": false,
+    "separately_exposed_single_result_functions": [
+      "consume_pair_flag",
+      "consume_pair_value"
+    ],
+    "stock_direct_x86_64": true,
+    "stock_scalar_llvm_aarch64_qemu": true,
+    "stock_scalar_llvm_x86_64": true,
+    "x86_64_rust": true
+  },
+  "actual_public_export_refusals": {
+    "controls": [
+      {
+        "label": "stock-direct-x86_64",
+        "message": "E_HIA_PROGRAM_ABI: explicit exports have signatures outside the native C ABI: pair"
+      },
+      {
+        "label": "stock-llvm-x86_64-unknown-linux-gnu",
+        "message": "E_HIA_PROGRAM_ABI: explicit exports have signatures outside the native C ABI: pair"
+      },
+      {
+        "label": "stock-llvm-aarch64-unknown-linux-gnu",
+        "message": "E_HIA_PROGRAM_ABI: explicit exports have signatures outside the native C ABI: pair"
+      }
+    ],
+    "private_tuple_semantics_exercised_via_single_result_public_wrappers": true,
+    "public_aggregate_export_supported": false
+  },
+  "actual_separate_single_result_mixed_refusals": [
+    {
+      "message": "E_HIA_LLVM_MIXED_PROBE: scalar contract not representable as one C result",
+      "target": "x86_64"
+    },
+    {
+      "message": "E_HIA_LLVM_MIXED_PROBE: scalar contract not representable as one C result",
+      "target": "aarch64"
+    }
+  ],
+  "archive": {
+    "bytes": 10764,
+    "member_count": 25,
+    "members": {
+      "aarch64-compile-safe.json": {
+        "bytes": 1045,
+        "sha256": "02903e08620f179aa4ea231fda8c5c7d12f77f252331678469db11464ba3b9b0"
+      },
+      "aarch64-unknown-linux-gnu.ll": {
+        "bytes": 5276,
+        "sha256": "bb21d9276305d79e3d08f97abcb5395b8ace51dd63e733e148635398c2fd07aa"
+      },
+      "aarch64-unknown-linux-gnu.o": {
+        "bytes": 696,
+        "sha256": "954ab4d5b3c492f30ae4ba2a0c228cabc2dea46262575d8ec8a24f59b86230de"
+      },
+      "aarch64/oracle.bin": {
+        "bytes": 636804,
+        "sha256": "4c38747d7b53da9d49164cf068bc1c152681a9d3e51e83a41cb73e5b95ee5f51"
+      },
+      "aarch64/replay.bin": {
+        "bytes": 636804,
+        "sha256": "4c38747d7b53da9d49164cf068bc1c152681a9d3e51e83a41cb73e5b95ee5f51"
+      },
+      "authority-source-identities.json": {
+        "bytes": 1623,
+        "sha256": "6bf0dbee6b67b4c53495666b1d275530788853f341bc8b72e734b64e4d69ac9d"
+      },
+      "controls.py": {
+        "bytes": 2492,
+        "sha256": "39d198f38277fb2fa9fa09fb86034504302430828948e97468fc199723bb0580"
+      },
+      "fixture.rs": {
+        "bytes": 461,
+        "sha256": "171c392dc6913cb732156a40cc2e1bd64db7d4d5d7e0262bd328f03ec10b6ae4"
+      },
+      "generic-mixed-pair-negative.hepta": {
+        "bytes": 1415,
+        "sha256": "1b2ebffec17543b414641ef8f46bc8421b233db8c407395f29935dcabe7aa867"
+      },
+      "mixed-refusals.json": {
+        "bytes": 252,
+        "sha256": "1640fd3a7ce5335e27549fd463c9b18d0d156db41463306a97368edb1138e268"
+      },
+      "oracle.rs": {
+        "bytes": 104,
+        "sha256": "4d63f3954a9053d232f545f80b7ba7c43dbc529091a0a962dba3976cc0888e03"
+      },
+      "private-tuple-explicit.core.json": {
+        "bytes": 1425,
+        "sha256": "a45083b9e242c3c9f94994750fd6d9f8db07c77df6b8406125be44fba286d862"
+      },
+      "public-aggregate-refusal.core.json": {
+        "bytes": 1432,
+        "sha256": "47dd0b138a810b4181bbeaa9b199964aa1773e65498c30b3d9da72aab03b93ad"
+      },
+      "replay.rs": {
+        "bytes": 203,
+        "sha256": "5f65d9c26fc97eb8abaa3fc103eddfcbc08be8592b642af1f0b930fa659f1acc"
+      },
+      "rustc-version.txt": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "stock-direct-compile-safe.json": {
+        "bytes": 1039,
+        "sha256": "cf2712f8934fac0e2277aafb8cda5c626fec4c653370acfa8bf15bb6e0adc6a6"
+      },
+      "stock-direct.o": {
+        "bytes": 1672,
+        "sha256": "ad4bac298e6daf20199d0d825171b7b92c1194cad28db9d3d4eaa586979d12d4"
+      },
+      "stock-direct/replay.bin": {
+        "bytes": 636804,
+        "sha256": "4c38747d7b53da9d49164cf068bc1c152681a9d3e51e83a41cb73e5b95ee5f51"
+      },
+      "stock-refusals.json": {
+        "bytes": 640,
+        "sha256": "b0cdcf2d22eeb8d88798607621e847525371da1fa320b5bcd8516a2fb3266db1"
+      },
+      "tuple-contrast.hepta": {
+        "bytes": 565,
+        "sha256": "b21c54d6331a1503734b537b5dd7f5232c993aea407ef55b6af2c5c25c969e23"
+      },
+      "x86_64-compile-safe.json": {
+        "bytes": 1036,
+        "sha256": "c84a4fe8d98dd3329fa9c1a00199cc0b975e4ed15d398b06c54dce715ae2cc66"
+      },
+      "x86_64-unknown-linux-gnu.ll": {
+        "bytes": 5283,
+        "sha256": "a264076ea4990af75dcae177506b320dc907ad35e5ffab4324fc8a3a8f58d48f"
+      },
+      "x86_64-unknown-linux-gnu.o": {
+        "bytes": 672,
+        "sha256": "f5cd050d7cf880e795f8c8327f9644565c2dc49a8de6ccb184d548755704da98"
+      },
+      "x86_64/oracle.bin": {
+        "bytes": 636804,
+        "sha256": "4c38747d7b53da9d49164cf068bc1c152681a9d3e51e83a41cb73e5b95ee5f51"
+      },
+      "x86_64/replay.bin": {
+        "bytes": 636804,
+        "sha256": "4c38747d7b53da9d49164cf068bc1c152681a9d3e51e83a41cb73e5b95ee5f51"
+      }
+    },
+    "sha256": "96f676f4030a4ab307da3fd649edd554d087d8a0431768da8a38b5b11b657775"
+  },
+  "authoritative_source_identities": {
+    "docs/HIA_PROGRAM.md": {
+      "bytes": 6318,
+      "git_blob": "131784c858d685e54e04dd85cc5c406acbb249c3",
+      "sha256": "edd21968a793f028e04d9f867638a89454a393cf8c0e43bec7970d4e9528de65"
+    },
+    "docs/HIA_SELFHOST_LANGUAGE_COVERAGE.json": {
+      "bytes": 176641,
+      "git_blob": "b787394c2782ab4e409bda5f83762d29ddc437ac",
+      "sha256": "2a5ba724439d27b1f8ad0a8c8b4664f08476cecdb7b3d2ec3682662656c4e23e"
+    },
+    "docs/HIA_SELF_HOSTING_CORE.md": {
+      "bytes": 94075,
+      "git_blob": "ba5b172205aa6a7a491bb3797ca20eec71c76ded",
+      "sha256": "b1d4114cb30e6923c4ae697e9e7b2c60801c3986a81a667b29673ee0238a4007"
+    },
+    "docs/HIA_TRANSLATION_VALIDATION.md": {
+      "bytes": 4608,
+      "git_blob": "c27d21b218073b3c6a449d07ea07cb0738f1d4c8",
+      "sha256": "65715cf9e78502e60eb6203e3756fd82fa3d361ea67096b4078a7a6816765a5e"
+    },
+    "hepta/hia_program.py": {
+      "bytes": 45247,
+      "git_blob": "5d0027f4453759e4156a3496e64215c441a727e4",
+      "sha256": "76a222745e13fe29825a661be206243f137ada7b57292b07ab7513a40146fb92"
+    },
+    "hepta/hia_program_llvm.py": {
+      "bytes": 59581,
+      "git_blob": "3a86ba4757ca4af584671e90f686a20e00524370",
+      "sha256": "334776f8bf9623ffbb172393cda8a59d6950e66c9794f7c9d41d7f9bbd57667b"
+    },
+    "hepta/hia_program_native.py": {
+      "bytes": 52188,
+      "git_blob": "892558f203f95ca8bd3e4eaf546c1a2556c66a2d",
+      "sha256": "84f0ac31384218c0e9f3f0adb41f5551ce3aa6cf84ebec3a5eb70416a021d81a"
+    },
+    "tools/hia_selfhost_multi_results.py": {
+      "bytes": 21747,
+      "git_blob": "1dac7fb2fb0985076288e9ca6a8fd62a8bc081dc",
+      "sha256": "59163d4a11bc7fdf21ce4cee3bda75ffce5c0de371ac58d1e65fa7f87673274f"
+    }
+  },
+  "authority": "HOLD",
+  "compilation": {
+    "aarch64": {
+      "artifact_bytes": 696,
+      "artifact_sha256": "954ab4d5b3c492f30ae4ba2a0c228cabc2dea46262575d8ec8a24f59b86230de",
+      "binary_inventory": {
+        "defined": [
+          "consume_pair_flag",
+          "consume_pair_value"
+        ],
+        "undefined": []
+      },
+      "core_sha256": "a45083b9e242c3c9f94994750fd6d9f8db07c77df6b8406125be44fba286d862",
+      "exports": [
+        "consume_pair_flag",
+        "consume_pair_value"
+      ],
+      "external_abi": "scalar-only C functions; resource and multiple-result functions are internal",
+      "implementation_sha256": "8208c16a0edf5521d1eac0e3cbc39adec8ad1c2c9f20f64e7bb80984e97d3655",
+      "input_sha256": "a45083b9e242c3c9f94994750fd6d9f8db07c77df6b8406125be44fba286d862",
+      "kind": "object",
+      "profile": "hepta.hia.program.llvm-linux-aarch64-parameter-loan-returns-object.v8",
+      "raw_receipt_identity": {
+        "bytes": 2859,
+        "sha256": "d09921f99492fee731b0338929b6c70a11e76b3320d6c0d77238259a736cd3a9"
+      },
+      "schema": "hepta.hia.program.native.v1",
+      "status": "native_compiled_not_executed",
+      "target": "aarch64-unknown-linux-gnu"
+    },
+    "stock-direct": {
+      "artifact_bytes": 1672,
+      "artifact_sha256": "ad4bac298e6daf20199d0d825171b7b92c1194cad28db9d3d4eaa586979d12d4",
+      "binary_inventory": {
+        "defined": [
+          "consume_pair_flag",
+          "consume_pair_value"
+        ],
+        "undefined": [
+          "abort"
+        ]
+      },
+      "core_sha256": "a45083b9e242c3c9f94994750fd6d9f8db07c77df6b8406125be44fba286d862",
+      "exports": [
+        "consume_pair_flag",
+        "consume_pair_value"
+      ],
+      "external_abi": "SysV AMD64 scalar C functions; resources and multiple results are internal",
+      "implementation_sha256": "ce622f4e903a9ec410c30d0dd49ff2c32dfc12226b6327c049afe4db60a41a80",
+      "input_sha256": "a45083b9e242c3c9f94994750fd6d9f8db07c77df6b8406125be44fba286d862",
+      "kind": "object",
+      "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+      "raw_receipt_identity": {
+        "bytes": 3942,
+        "sha256": "79e48bf56d269dfb79ba31d34d9d7a84c00b9e2f9d9a290944b07b7b10ddb8a1"
+      },
+      "schema": "hepta.hia.program.direct-native.v1",
+      "status": "native_emitted_not_executed",
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "x86_64": {
+      "artifact_bytes": 672,
+      "artifact_sha256": "f5cd050d7cf880e795f8c8327f9644565c2dc49a8de6ccb184d548755704da98",
+      "binary_inventory": {
+        "defined": [
+          "consume_pair_flag",
+          "consume_pair_value"
+        ],
+        "undefined": []
+      },
+      "core_sha256": "a45083b9e242c3c9f94994750fd6d9f8db07c77df6b8406125be44fba286d862",
+      "exports": [
+        "consume_pair_flag",
+        "consume_pair_value"
+      ],
+      "external_abi": "scalar-only C functions; resource and multiple-result functions are internal",
+      "implementation_sha256": "8208c16a0edf5521d1eac0e3cbc39adec8ad1c2c9f20f64e7bb80984e97d3655",
+      "input_sha256": "a45083b9e242c3c9f94994750fd6d9f8db07c77df6b8406125be44fba286d862",
+      "kind": "object",
+      "profile": "hepta.hia.program.llvm-linux-x86_64-parameter-loan-returns.v8",
+      "raw_receipt_identity": {
+        "bytes": 2849,
+        "sha256": "2e90c91be75754614efad9fc296bfea3089b4599ccd72ce4b84c8e6e9c91343e"
+      },
+      "schema": "hepta.hia.program.native.v1",
+      "status": "native_compiled_not_executed",
+      "target": "x86_64-unknown-linux-gnu"
+    }
+  },
+  "executables": {
+    "aarch64/oracle": {
+      "bytes": 4366896,
+      "elf_machine": 183,
+      "retained_in_archive": false,
+      "sha256": "ea2604c001d23efcb27e3fd9314c332cfce40e94e4c55c5d6dd60ea260d62c94"
+    },
+    "aarch64/replay": {
+      "bytes": 4367040,
+      "elf_machine": 183,
+      "retained_in_archive": false,
+      "sha256": "94ab3c521dbb4e3ca58136f4bffaa1c0344ca412a19bdebf6edc5bc69a80acc3"
+    },
+    "stock-direct/replay": {
+      "bytes": 4346464,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "21fe360f1c24159beccaec5fa7f93956750c3df2688602744c4bf4ab55df67fc"
+    },
+    "x86_64/oracle": {
+      "bytes": 4345448,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "2f93ac6f513fb3177c6757cac2e5614e003b89bff24445b4538ee495b2e5de15"
+    },
+    "x86_64/replay": {
+      "bytes": 4345712,
+      "elf_machine": 62,
+      "retained_in_archive": false,
+      "sha256": "585ba00df6864149f649febc7548be1234ca17e15d9604238ef20ef351e47684"
+    }
+  },
+  "future_required": "Specify and independently review public aggregate result representation, field widths/order/padding, C ABI target classification and ownership rules, then validate against independent cross-target caller and old single-result/borrowed failure controls. Internal tuple memory/register representation cannot stand in for this public ABI.",
+  "language_evidence": {
+    "core_ordered_tuple_semantics_supported": true,
+    "explicit_public_aggregate_result_requires_new_language_abi_design": true,
+    "private_selfhost_result_slots": {
+      "count": 3,
+      "is_public_abi": false,
+      "result_area_bytes": 64,
+      "slot_bytes": 16
+    },
+    "public_multi_result_c_abi_reviewed": false,
+    "public_scalar_c_abi_zero_or_one_scalar_or_unit_result_only": true,
+    "references": [
+      "docs/HIA_PROGRAM.md:34",
+      "docs/HIA_SELF_HOSTING_CORE.md:1434-1438",
+      "docs/HIA_SELFHOST_LANGUAGE_COVERAGE.json:27-31",
+      "tools/hia_selfhost_multi_results.py:1-6",
+      "hepta/hia_program_native.py:675-676",
+      "hepta/hia_program_llvm.py:775"
+    ],
+    "selfhost_general_multi_result_call_return_supported": false
+  },
+  "new_public_aggregate_convention_implemented": false,
+  "optimizer_qualified": false,
+  "physical_arm64_qualified": false,
+  "production_activation": false,
+  "schema": "TRNM-HIA-PUBLIC-MULTI-RESULT-ABI-HOLD-AND-PRIVATE-TUPLE-CONTRAST-v1",
+  "source_or_guard_changed": false,
+  "status": "HOLD_NO_REVIEWED_PUBLIC_AGGREGATE_RETURN_ABI",
+  "toolchain": {
+    "clang_sha256": "b15e7640bf3082f36ef14321711706b265df3058721e3c2caef3a4b83895d07d",
+    "existing_separate_mixed_source_sha256": "3757e57effc6d3733b1c986de25e7f950411bfc3a57efe8100ee34258d4e7ff1",
+    "qemu_aarch64_static_sha256": "e4f8d99e9ff69c3cefffab71cee358ce2af1ecba1282d04c3eeb44ef76f5a71e",
+    "rustc": [
+      "rustc 1.95.0 (59807616e 2026-04-14)",
+      "binary: rustc",
+      "commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860",
+      "commit-date: 2026-04-14",
+      "host: x86_64-unknown-linux-gnu",
+      "release: 1.95.0",
+      "LLVM version: 22.1.2"
+    ]
+  },
+  "upstream_base_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "upstream_base_tree": "378bc0dc613befc7006f1514bd2229357ae0d07c",
+  "whole_chain_qualified": false
+}
