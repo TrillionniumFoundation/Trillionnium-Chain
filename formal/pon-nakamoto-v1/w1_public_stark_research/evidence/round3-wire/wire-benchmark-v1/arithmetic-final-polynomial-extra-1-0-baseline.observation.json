@@ -1,12 +1,12 @@
 {
   "label": "arithmetic-final-polynomial-extra-1-0-baseline",
   "command": [
-    "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+    "/redacted/host-path-00028377",
     "verify",
-    "/home/qian-qi/work/w1-r3-evidence-f16ac5/wire-benchmark-v1/arithmetic-final-polynomial-extra/statement.bin",
-    "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-    "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-    "/home/qian-qi/work/w1-r3-evidence-f16ac5/wire-benchmark-v1/arithmetic-final-polynomial-extra"
+    "/redacted/host-path-00031471",
+    "/redacted/host-path-00028372",
+    "/redacted/host-path-00028371",
+    "/redacted/host-path-00031469"
   ],
   "exit_code": 1,
   "outer_wall_seconds": 0.880214795935899,
@@ -45,6 +45,6 @@
       "phase": "arith_stark_verify"
     }
   ],
-  "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/wire-benchmark-v1/arithmetic-final-polynomial-extra/statement.bin /home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/wire-benchmark-v1/arithmetic-final-polynomial-extra\"\n\tUser time (seconds): 4.38\n\tSystem time (seconds): 0.15\n\tPercent of CPU this job got: 517%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.87\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 131188\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35069\n\tVoluntary context switches: 347\n\tInvoluntary context switches: 12\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+  "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00028377 verify /redacted/host-path-00031471 /redacted/host-path-00028372 /redacted/host-path-00028371 /redacted/host-path-00031469\"\n\tUser time (seconds): 4.38\n\tSystem time (seconds): 0.15\n\tPercent of CPU this job got: 517%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.87\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 131188\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35069\n\tVoluntary context switches: 347\n\tInvoluntary context switches: 12\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
   "combined_log_sha256": "f4060e74a56c9899ef8987ead8ec4514e27c807a26500c21c6b617e3ca614916"
 }
