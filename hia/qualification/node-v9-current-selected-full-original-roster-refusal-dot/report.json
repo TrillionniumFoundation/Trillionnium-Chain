@@ -1,0 +1,158 @@
+{
+  "actual_focus_receipt": {
+    "bytes": 15474,
+    "sha256": "50cdfd8d4f3328f964404b61e737738a899a35aa433c52137eb8fb83222de824"
+  },
+  "actual_focus_status": "PASS_CURRENT_EXACT_SELECTED_AUTH_SUPPLEMENTARY",
+  "actual_full_artifact_commands": [
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--all-features",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "label": "strict-clippy",
+      "returncode": 0,
+      "seconds": 200.07773703383282,
+      "stderr": {
+        "bytes": 3841,
+        "sha256": "b9c05c3b557a4cec4a63f61d7c54248f84f97ddf0dd6a6e11baad22d3ecca1c7"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--all-features",
+        "--no-run",
+        "--message-format=json-render-diagnostics"
+      ],
+      "label": "complete-test-artifact-build",
+      "returncode": 0,
+      "seconds": 1217.8707714057527,
+      "stderr": {
+        "bytes": 207,
+        "sha256": "b69747b7ceacb5e224af5c5bd6bd27826c4ed2a7d9acf743b3017ec3a401efc3"
+      },
+      "stdout": {
+        "bytes": 346313,
+        "sha256": "68f600c262ea032ce862728ac779b18a9bfddea963b71c433654d1c3d1f3ba1c"
+      },
+      "timed_out": false
+    }
+  ],
+  "actual_full_artifact_progress_receipt": {
+    "bytes": 1534,
+    "sha256": "feacb2e89c8b3adbd4acba19ebd3664081506c42e92c6786f0a9480e20aac3b9"
+  },
+  "actual_full_selected_roster_failure": {
+    "current_selected_actual_features_include_pq_native_openssl": true,
+    "current_selected_actual_list_count": 0,
+    "current_selected_artifact_elf": {
+      "bytes": 6881744,
+      "sha256": "999ef5b0ab4066164fc40820f19becb135843c6d3bc10da56a5e777bc9cd2f9f"
+    },
+    "current_selected_declared_feature_count": 20,
+    "error": "original integration test names absent pq_application_local_feature_off",
+    "full_selected_tests_executed": false,
+    "original_default_roster": {
+      "count": 1,
+      "name_list_sha256": "96a309e169ac85b9dc32245edba6c67a33a8fe904b7b5235da7e85e2c78b7ba6",
+      "target": "pq_application_local_feature_off"
+    },
+    "source": {
+      "bytes": 909,
+      "path": "trillionnium/crates/trnm-pon-node/tests/pq_application_local_feature_off.rs",
+      "sha256": "8d5e22f9ea5db8cbe18ce24fadb7d49c7d12de56ee5468ed2344d0cf84a0cdf0",
+      "static_cfg": "#![cfg(not(all(target_os = \"linux\", feature = \"pq-native-openssl\")))]"
+    },
+    "target": "pq_application_local_feature_off"
+  },
+  "actual_terminal_receipt": {
+    "bytes": 15600,
+    "sha256": "4a0e962f5316aa6897afc83d8494193c754e6dae51e0a64a16325154ed6aee79"
+  },
+  "current_independent_source": {
+    "bytes": 290541890,
+    "canonical_map_sha256": "783faca6dde1b6cd002855757094702dd1ca3fcc2f284ff84b5719c02ff77746",
+    "files": 11570,
+    "mode_counts": {
+      "0600": 11379,
+      "0644": 180,
+      "0700": 11
+    }
+  },
+  "current_installed_receipt": {
+    "bytes": 1852692,
+    "sha256": "c772a0018294a6acc842e3894b08af17869a2a865b10d1c6f3fe90cc89d3eb19"
+  },
+  "current_source_map_sha256": "130c3d26f947d55573b60491ab3dd8ea7cd67d64155ba2c351221f6fc6a1510e",
+  "historical_independent_default_actual": {
+    "actual_raw_stdout": {
+      "bytes": 320704,
+      "sha256": "c50c7c0baaaba4870b73793a41d2cd056508020fd0bae9a7ce59a933e50536a1"
+    },
+    "exact_original_case_result": "test ordinary_npq6_explicit_configuration_has_no_feature_or_platform_fallback ... ok",
+    "features": [
+      "--no-default-features"
+    ],
+    "original_roster": {
+      "count": 1,
+      "name_list_sha256": "96a309e169ac85b9dc32245edba6c67a33a8fe904b7b5235da7e85e2c78b7ba6",
+      "target": "pq_application_local_feature_off"
+    },
+    "qualification_is_historical_not_current_v9": true
+  },
+  "production_activation": false,
+  "schema": "trnm.node.v9.current-selected-full-original-roster-refusal.v1",
+  "scope": "Actual full selected strict/build succeeded; source roster gate correctly refused because original test compiled only under feature-off condition. An explicit complementary current-source feature-lane qualification may be considered only with all original names retained by the union and actual exact default+selected execution. Original single-profile refusal is not relabeled or weakened. No security behavior investigated, no current broad selected or current exact default pass. Current targeted selected supplementary remains independent PASS.",
+  "status": "FAIL_CURRENT_SELECTED_ORIGINAL_ROSTER_RETENTION",
+  "v8_independent_default_current_historical_graph": {
+    "actual_list_roster": {
+      "count": 1,
+      "name_list_sha256": "96a309e169ac85b9dc32245edba6c67a33a8fe904b7b5235da7e85e2c78b7ba6",
+      "target": "pq_application_local_feature_off"
+    },
+    "actual_source_qualified_receipt": {
+      "bytes": 102865,
+      "sha256": "287907b8de1ff7f2522f827d2f84a8281cdb15870cb028e97d4c9d4eb1fff786"
+    },
+    "actual_test_artifact": {
+      "features": [],
+      "identity": {
+        "bytes": 10201408,
+        "sha256": "af28ecd3af474bd09b7fd18767f985d5e1182321c6e0edecad8d4eac5043721f"
+      },
+      "kind": [
+        "test"
+      ],
+      "target": "pq_application_local_feature_off",
+      "test": true
+    },
+    "current_broad_execution_pending": true,
+    "exact_same_test_source": true,
+    "features": [
+      "--no-default-features"
+    ],
+    "qualification_is_not_current_v9": true
+  },
+  "whole_chain_native": false,
+  "whole_node_qualified": false
+}
