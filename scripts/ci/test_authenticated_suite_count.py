@@ -327,15 +327,16 @@ WORKSPACE_FEATURE_WORKFLOWS = (
 WORKSPACE_EXPECTED_FEATURES = {
     # V32/V33/V37/V39/V40/V41/V42 explicitly added these inactive declarations and their
     # exact forwarding edges under the separate matching graph authorities.
-    # --all-features selects all seven; future additions still require review.
+    # Node initialization adds an explicit x64 Selfhost selection.
+    # --all-features selects every reviewed declaration; future additions still require review.
     'trnm-pon-node': ['default', 'hia-classical-auth-native',
                       'hia-generation-checked-bulk-fold-native',
                       'hia-generation-dispatch-native',
                       'hia-generation-local-mutation-native',
                       'hia-generation-payment-native',
                       'hia-generation-prepare-native', 'hia-generation-settlement-native',
-                      'hia-generation-verify-native',
-                      'pq-native-openssl', 'pq-root-v3'],
+                      'hia-generation-verify-native', 'hia-node-init-io-native',
+                      'hia-tcp-frame-native', 'pq-native-openssl', 'pq-root-v3'],
     'trnm-mvcc-fee': ['default', 'pq-native-openssl'],
 }
 

@@ -248,3 +248,28 @@ def original_main_binding(root=ROOT):
         from hia.tests import worker_numeric_config_original as numeric
         binding["numeric_inverse"] = numeric.binding(root)
     return binding
+
+
+# Strict shell inverse before the unchanged transaction/LLM/numeric readers.
+_recover_fourteenth_transition_worker_main = recover_transition_worker_main
+
+def recover_transition_worker_main(raw):
+    from hia.tests import worker_audit_shell_projection as shell
+    if b"worker_shell_program_hia" in raw:
+        raw = shell.inverse(MAIN, raw)
+    return _recover_fourteenth_transition_worker_main(raw)
+
+_fourteenth_main_binding = original_main_binding
+
+def original_main_binding(root=ROOT):
+    from hia.tests import worker_audit_shell_projection as shell
+    root = Path(root)
+    live, previous = shell.capture(root)
+    capsule = root / "hia/tests/worker_retry_main_fourteenth_parent_original.py"
+    shell.require(shell.identity(shell.read_regular(capsule)) == (13790, 'ae78cbe709f200f4952b31b56310165ce34764f59f3e1b3419087bcbcb618e10'),
+                  "fourteenth Worker retry reader capsule differs")
+    result = _fourteenth_main_binding(root)
+    shell.require(shell.capture(root) == (live, previous), "Worker shell source changed during main binding")
+    result["shell_program_projection_applied"] = True
+    result["shell_program_parent_main_sha256"] = shell.identity(previous[MAIN])[1]
+    return result

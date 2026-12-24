@@ -434,6 +434,29 @@ jobs:
         run: |
           set -euo pipefail
           cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml -p trnm-crypto-primitives --lib --tests -- -D warnings 2>&1 | tee "$OUT/factorial-kernel-clippy.log"
+          # The Node initialization feature explicitly selects native x86_64 GNU Selfhost.
+          # Limit selection to this all-features step; ARM remains unsupported.
+          if [ "$(uname -s)" = Linux ] && [ "$(uname -m)" = x86_64 ]; then
+            export TRNM_NODE_INIT_IO_PROFILE=selfhost
+            export TRNM_TCP_FRAME_PROFILE=selfhost
+            {
+              printf 'selection=requested_not_qualified\nprofile=%s\ntcp_profile=%s\n' "$TRNM_NODE_INIT_IO_PROFILE" "$TRNM_TCP_FRAME_PROFILE"
+              printf 'source='; git rev-parse HEAD
+              sha256sum trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json \
+                trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.hex \
+                trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json \
+                trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.hex \
+                trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.manifest \
+                trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.hex
+            } > "$OUT/node-init-profile.txt"
+          else
+            unset TRNM_NODE_INIT_IO_PROFILE TRNM_TCP_FRAME_PROFILE
+            {
+              printf 'selection=unsupported_not_selected\nprofile=unset\ntcp_profile=unset\n'
+              printf 'source='; git rev-parse HEAD
+              uname -sm
+            } > "$OUT/node-init-profile.txt"
+          fi
           cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --all-targets --all-features -- -D warnings 2>&1 | tee "$OUT/factorial-node-clippy.log"
       - name: Execute all thirty separate v3 shards under the original per-shard budget
         if: always() && steps.source.outcome == 'success'

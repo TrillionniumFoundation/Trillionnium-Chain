@@ -101,7 +101,7 @@ class ActualSourceScope(unittest.TestCase):
         updates = transition["updates"]
         self.assertEqual(set(updates), {"cargo_authority_sha256", "source_sha256"})
         self.assertEqual(set(updates["cargo_authority_sha256"]),
-                         {"trillionnium/crates/trnm-pon-node/Cargo.toml"})
+                         {"trillionnium/Cargo.lock", "trillionnium/crates/trnm-pon-node/Cargo.toml"})
         self.assertEqual(set(updates["source_sha256"]), {"hia/components.json"})
         for group, rows in updates.items():
             self.assertEqual(set(current[group]), set(historical[group]))
@@ -124,12 +124,16 @@ class ActualSourceScope(unittest.TestCase):
 
     def test_current_source_transition_refuses_unknown_or_unbound_authority(self):
         historical = scope.document()
+        with patch.object(scope, "CURRENT_SOURCE_TRANSITION", scope.PREVIOUS_SOURCE_TRANSITION):
+            with self.assertRaises(ValueError):
+                scope.current_source_authority(historical)
         original = scope.CURRENT_SOURCE_TRANSITION
         path = "trillionnium/crates/trnm-pon-node/Cargo.toml"
         cases = []
         for key, value in (
                 ("historical_execution_qualifies_current", True),
                 ("historical_authority_sha256", "0" * 64),
+                ("prior_transition_sha256", "0" * 64),
                 ("reviewed_predecessor", "0" * 40)):
             changed = copy.deepcopy(original)
             changed[key] = value
@@ -141,7 +145,7 @@ class ActualSourceScope(unittest.TestCase):
             changed["updates"]["cargo_authority_sha256"][path][key] = value
             cases.append(changed)
         changed = copy.deepcopy(original)
-        changed["updates"]["cargo_authority_sha256"]["trillionnium/Cargo.lock"] = (
+        changed["updates"]["cargo_authority_sha256"]["trillionnium/Cargo.toml"] = (
             changed["updates"]["cargo_authority_sha256"][path])
         cases.append(changed)
         changed = copy.deepcopy(original)

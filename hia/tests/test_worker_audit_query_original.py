@@ -439,9 +439,9 @@ class AuditQueryRecovery(unittest.TestCase):
 
 
 def load_tests(loader, standard_tests, pattern):
-    """Run the exact 9 query guards through the verified thirteenth parent."""
-    from hia.tests.worker_audit_verified_thirteenth_parent import verified_thirteenth_suite
-    return verified_thirteenth_suite(loader, Path(__file__), kind="query")
+    """Use the verified fourteenth parent for the exact 9 retained guards."""
+    from hia.tests.worker_audit_verified_fourteenth_parent import verified_fourteenth_suite
+    return verified_fourteenth_suite(loader, Path(__file__), kind="query")
 
 
 

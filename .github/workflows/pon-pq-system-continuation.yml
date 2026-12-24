@@ -440,6 +440,9 @@ jobs:
           if test "$SOURCE_KIND" = prospective-merge; then
             source_args+=(--base "$EXPECTED_BASE")
           fi
+          source scripts/ci/native_all_features_profiles.sh
+          trnm_ci_select_native_profiles "$@"
+          trnm_ci_native_profile_receipt "$PQ_OUT/$label.native-profile.txt"
           command_status=0
           python3 scripts/ci/record_pq_native_command.py "${source_args[@]}" --label "$label" --output "$PQ_OUT" -- "$@" || command_status=$?
           if test -f "$PQ_OUT/$label.log"; then

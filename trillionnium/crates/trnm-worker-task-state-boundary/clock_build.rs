@@ -2,12 +2,12 @@
 use std::{env, ffi::OsStr, fs, io::Write, path::Path, path::PathBuf};
 
 mod binding {
-    include!("native/worker_clock_binding.rs");
+    include!("native/current_profiles_v2/worker_clock_binding.rs");
 }
 
 const PROFILE: &str = "TRNM_WORKER_DECISIONS_PROFILE";
-const MANIFEST: &str = "native/worker_clock_source.json";
-const ARCHIVE: &str = "native/worker_clock_selfhost.hex";
+const MANIFEST: &str = "native/current_profiles_v2/worker_clock_source.json";
+const ARCHIVE: &str = "native/current_profiles_v2/worker_clock_selfhost.hex";
 
 fn closed_path(root: &Path, name: &str) -> PathBuf {
     assert!(
@@ -121,7 +121,7 @@ pub fn prepare() -> Option<Prepared> {
     println!("cargo::rerun-if-env-changed={PROFILE}");
     for name in [
         "clock_build.rs",
-        "native/worker_clock_binding.rs",
+        "native/current_profiles_v2/worker_clock_binding.rs",
         MANIFEST,
         ARCHIVE,
     ] {

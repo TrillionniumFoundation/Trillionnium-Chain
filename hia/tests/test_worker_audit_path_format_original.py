@@ -164,3 +164,9 @@ class AuditPathFormatRecovery(unittest.TestCase):
         self.assertEqual(handler, before)
         added = {name for name in qualify.ADDED_TESTS if "native_audit_path_format_tests" in name}
         self.assertEqual(len(added), 3)
+
+
+def load_tests(loader, standard_tests, pattern):
+    """Use the verified fourteenth parent for the exact 8 retained guards."""
+    from hia.tests.worker_audit_verified_fourteenth_parent import verified_fourteenth_suite
+    return verified_fourteenth_suite(loader, Path(__file__), kind="path_format")

@@ -1568,3 +1568,9 @@ def read_path_format_source(root, relative, length, identity, label):
     require(exact(raw, length, identity),
             "Selected audit path format " + label + " source identity differs")
     return raw
+
+
+# Active fifteen: shell-program selection changes only verified caller/lib sources.
+def original_audit_binding(root=ROOT):
+    from hia.tests.worker_audit_shell_projection import binding
+    return binding(root)

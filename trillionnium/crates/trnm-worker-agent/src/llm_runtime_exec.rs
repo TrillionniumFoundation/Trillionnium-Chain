@@ -8,6 +8,7 @@ use std::{
 
 use crate::llm_retry::backoff_delay_ms;
 
+#[cfg(any(not(worker_shell_program_hia), test))]
 fn is_forbidden_shell_program(program: &str) -> bool {
     let leaf = Path::new(program)
         .file_name()
@@ -35,7 +36,11 @@ pub(crate) fn parse_command_spec(spec: &str) -> Result<(String, Vec<String>)> {
         anyhow::bail!("empty command spec");
     }
     let program = tokens[0].clone();
-    if is_forbidden_shell_program(&program) {
+    #[cfg(not(worker_shell_program_hia))]
+    let forbidden = is_forbidden_shell_program(&program);
+    #[cfg(worker_shell_program_hia)]
+    let forbidden = trnm_worker_task_state_boundary::shell_program::is_forbidden(program.as_bytes())?;
+    if forbidden {
         anyhow::bail!("shell interpreter is forbidden in adapter command spec");
     }
     let args = tokens[1..].to_vec();

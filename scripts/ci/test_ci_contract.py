@@ -289,6 +289,7 @@ class RustBaselineReceiptRetentionTests(unittest.TestCase):
         prefix = lane.split('    (\n', 1)[1].split(
             '      unset TRNM_ZERO_PAIRED_PREFIX_OUTPUT\n', 1)[0]
         prelude = """set -euo pipefail
+source scripts/ci/native_all_features_profiles.sh
 cargo() {
   test "$1" = test
   command python3 - <<'PY_RECEIPT_CONTROL'
@@ -2464,10 +2465,12 @@ class CiContractTests(unittest.TestCase):
             root = Path(directory) / 'receipt with spaces'
             root.mkdir()
             env = {'PATH': '/usr/bin:/bin', 'TRNM_TEST_RECEIPT': str(root)}
-            prelude = 'set -euo pipefail\ntrnm_model_receipt_root="$TRNM_TEST_RECEIPT"\n'
+            prelude = ('set -euo pipefail\n'
+                       'source scripts/ci/native_all_features_profiles.sh\n'
+                       'trnm_model_receipt_root="$TRNM_TEST_RECEIPT"\n')
             failed = subprocess.run(['bash', '-c', prelude +
                 "cargo() { printf '%s\n' 'synthetic stdout'; printf '%s\n' 'synthetic stderr' >&2; return 7; }\n" +
-                block + 'touch "$TRNM_TEST_RECEIPT/incorrect-success"\n'], env=env,
+                block + 'touch "$TRNM_TEST_RECEIPT/incorrect-success"\n'], cwd=ROOT, env=env,
                 capture_output=True, text=True, timeout=10)
             self.assertEqual(failed.returncode, 7, failed.stderr)
             log = root / 'workspace-tests.log'
@@ -2477,14 +2480,14 @@ class CiContractTests(unittest.TestCase):
             before = log.read_bytes()
             stale = subprocess.run(['bash', '-c', prelude +
                 'cargo() { touch "$TRNM_TEST_RECEIPT/incorrect-start"; }\n' + block],
-                env=env, capture_output=True, text=True, timeout=10)
+                cwd=ROOT, env=env, capture_output=True, text=True, timeout=10)
             self.assertNotEqual(stale.returncode, 0)
             self.assertEqual(log.read_bytes(), before)
             self.assertFalse((root / 'incorrect-start').exists())
             log.unlink()
             sink_failure = subprocess.run(['bash', '-c', prelude +
                 'cargo() { return 0; }\ntee() { return 9; }\n' + block],
-                env=env, capture_output=True, text=True, timeout=10)
+                cwd=ROOT, env=env, capture_output=True, text=True, timeout=10)
             self.assertEqual(sink_failure.returncode, 9)
 
     def test_full_capacity_and_account_verification_execute_exact_release_tests_sequentially(self):
@@ -3186,6 +3189,7 @@ class MergedQualificationLaneTests(unittest.TestCase):
             '    python3 scripts/ci/test_run_pq_root_witness_v5.py\n',
             '    python3 scripts/ci/test_ci_observation_process.py\n',
             '    python3 scripts/ci/test_authenticated_suite_count.py\n',
+            '    python3 scripts/ci/test_native_all_features_profiles.py\n',
         ), '    python3 scripts/ci/test_pq_chain_claim_guard.py\n'),
         'native_observation_guards': ('repository-truth',
             '    python3 scripts/ci/test_run_legacy_reorg_root_abba.py\n', (

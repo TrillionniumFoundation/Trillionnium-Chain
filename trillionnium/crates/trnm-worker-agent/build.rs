@@ -1,4 +1,29 @@
 fn main() {
+    const SHELL_PROFILE: &str = "TRNM_WORKER_SHELL_PROFILE";
+    println!("cargo::rustc-check-cfg=cfg(worker_shell_program_hia)");
+    println!("cargo::rerun-if-env-changed={SHELL_PROFILE}");
+    if let Some(profile) = std::env::var_os(SHELL_PROFILE) {
+        assert!(
+            std::env::var_os("CARGO_FEATURE_WORKER_SHELL_PROGRAM_CANDIDATE").is_some(),
+            "Worker shell profile requires --features worker-shell-program-candidate"
+        );
+        assert_eq!(
+            profile,
+            std::ffi::OsStr::new("selfhost"),
+            "unsupported Worker shell profile"
+        );
+        assert!(
+            std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
+                && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
+            "native Worker shell requires x86_64-unknown-linux-gnu host and target"
+        );
+        assert_eq!(
+            std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_SHELL_PROGRAM").as_deref(),
+            Ok("selfhost"),
+            "verified native Worker shell metadata is missing"
+        );
+        println!("cargo::rustc-cfg=worker_shell_program_hia");
+    }
     const DECISIONS_PROFILE: &str = "TRNM_WORKER_DECISIONS_PROFILE";
     println!("cargo::rustc-check-cfg=cfg(worker_decisions_hia)");
     println!("cargo::rerun-if-env-changed={DECISIONS_PROFILE}");

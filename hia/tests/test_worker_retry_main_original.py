@@ -226,3 +226,9 @@ class WorkerRetryMainOriginalTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def load_tests(loader, standard_tests, pattern):
+    """Use the verified fourteenth parent for the exact 16 retained guards."""
+    from hia.tests.worker_audit_verified_fourteenth_parent import verified_fourteenth_suite
+    return verified_fourteenth_suite(loader, Path(__file__), kind="retry_main")

@@ -21451,3 +21451,16 @@ Worker 当前配置入口消费该真实远端提交的 v16 审计格式基线�
 同时明确 recent-batch 和 W1 lifetime 当前 Store 源身份的版本转换，保留旧源码与历史验证、原 2 MiB 上限、原名单和安全 HOLD；旧 receipt 不能满足当前 closure。
 
 当前增量基础新增两项；26 个旧 Rust 包仍保留，9 项全局门槛保持 OPEN。归档来源需在全部实际源输入冻结后重新生成。
+
+
+## 2026-12-24：普通 Worker、TCP、Cell 三个显式消费者来源合流
+
+沿实际远端 0d688de9 的原有整合分支，以真实合体 Cargo.lock 和 M04/M09/M15 manifest 为共同来源，保留原有六个 Worker active 归档及历史读取入口，新增 v2 六归档实际编译、原机器字节和完整链接段核验。Shell 分类进入三处原调用分支，仅显式 feature/profile 选择原生；默认及仅开启feature的原415测试注册保持，选定组合487测试均实际执行；原始 strict Clippy 全部保留。独立 CLI 资格锁由明确的前代锁和合体实际归档重新导出，拒绝历史helper或未经审核的源码变化，见[真实Worker组合](../../hia/qualification/worker-six-profile-successor-20261224-dot/report.json)与[独立实际审计CLI](../../hia/qualification/worker-audit-shell-current-combined-0d688-20261224-dot/report.json)。
+
+M04 普通 TCP 帧通过显式选择连接真实 Node ingress；保留原始绝对 deadline、非空/2MiB限制、系统错误、EINTR与借用文件描述符语义。实际合体 M04 default/selected 各13原测试以及两种strict Clippy通过；原一次 selected Clippy 拒绝因等价偶数判定拼写修复，重新实际生成相同 native archive 并验证来源。较早的真实独立 R2 Node TCP+初始化 selected ingress 58通过及1原有忽略、新2项帧测试与原慢读测试分别保留，不向未实际运行的当前整链转授。见[M04组合记录](../../hia/qualification/tcp-frame-combined-consumer-20261224-dot/report.json)。
+
+M09 trnm-cell manifest 的显式HIA hash32 profile只用于既有只读lookup/export；原Rust解析、认证、签名及私钥路径不变。实际合体默认CLI 1项、选定Rust原函数差分8845项与实际CLI交付，及两套strict Clippy通过。HIA静态链接仅在目标二进制出现，库与默认二进制无该原生符号。见[M09组合记录](../../hia/qualification/fixed-hash32-text-combined-consumer-20261224-dot/report.json)。
+
+工作流修复保留原严格执行、原失败、原HIA V48.1历史来源，并在V48.2明确绑定当前Cargo.lock和Node声明；x64仅在选定all-features命令内提供真实 profile，默认选择不变，不伪造ARM资格。旧预算三组对照使用精确同图历史driver 83c8c076；当前fixed为独立新图观察，同图historical-fixed单独执行，原预算、测试、失败分母、前置来源检查均不变。
+
+全局9项门槛及26个旧包退役均仍未接受；本轮只证明已真实执行的上述有限消费者、源/归档及运行边界，不激活默认生产。

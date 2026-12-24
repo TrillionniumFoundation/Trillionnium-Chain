@@ -3147,14 +3147,19 @@
       "id": "worker-agent/shell-program-classification",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Standalone import-free Linux lexical Worker shell-program classifier based on the exact three retained ordinary Rust decision bodies. Both real native Direct and pinned Selfhost compare all eleven names, Unicode UTF-8 and path lexical cases, full ASCII case permutations, repeated separators and trailing dot components. No ordinary consumer selection, process execution, cross-target, package retirement or production activation is asserted.",
+      "scope": "Standalone import-free Linux lexical Worker shell-program classifier based on the exact three retained ordinary Rust decision bodies. Both real native Direct and pinned Selfhost compare all eleven names, Unicode UTF-8 and path lexical cases, full ASCII case permutations, repeated separators and trailing dot components. No ordinary consumer selection, process execution, cross-target, package retirement or production activation is asserted. Subsequent explicitly selected ordinary Worker shell consumer uses the actual source-bound native archive only when requested. Current combined Worker execution, exact retained historical guards, linked machine text and separate actual audit CLI are recorded in the successor reports. Default and feature-unselected paths retain Rust; no service-budget, process authority, whole-Node, production or retirement acceptance is asserted.",
       "sources": [
         "hia/src/worker_agent/shell_program_classification.hepta"
       ],
       "tests": [
         "hia/tests/test_worker_shell_program.py",
         "hia/src/worker_agent/shell_program_classification.md",
-        "hia/qualification/worker-shell-program-20261224-dot/report.json"
+        "hia/qualification/worker-shell-program-20261224-dot/report.json",
+        "hia/platform/worker_shell_program/static_build.py",
+        "hia/tests/test_worker_audit_shell_projection.py",
+        "hia/platform/worker_profiles_successor_v2/README.md",
+        "hia/qualification/worker-six-profile-successor-20261224-dot/report.json",
+        "hia/qualification/worker-audit-shell-current-combined-0d688-20261224-dot/report.json"
       ]
     },
     {
@@ -3176,7 +3181,7 @@
       "id": "platform/tcp-frame-io-v1",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Standalone native Linux x86-64 TCP frame syscall progression and absolute-deadline boundary, with direct and pinned selfhost Rust localhost differential qualification. HIA decides frame limits, timeout conversion, recv/send progression, EINTR retry, EOF, exact errno and final deadline; Rust test harness holds borrowed TcpStream and observes the same original opaque Instant. No ordinary ingress consumer, producer publication, production activation, cross-target support, Node integration or retirement is asserted.",
+      "scope": "Standalone native Linux x86-64 TCP frame syscall progression and absolute-deadline boundary, with direct and pinned selfhost Rust localhost differential qualification. HIA decides frame limits, timeout conversion, recv/send progression, EINTR retry, EOF, exact errno and final deadline; Rust test harness holds borrowed TcpStream and observes the same original opaque Instant. No ordinary ingress consumer, producer publication, production activation, cross-target support, Node integration or retirement is asserted. Subsequent explicit Linux x86-64 TCP frame consumer selects the guarded M04 native archive through ordinary Node ingress without changing the default Rust path, the original absolute deadline, framing cap or original I/O error identity. Actual combined M04 crate tests and strict Clippy are recorded separately from the earlier independent selected Node ingress runtime; whole Node, system I/O, cross-target, retirement and production acceptance remain false.",
       "sources": [
         "hia/platform/tcp_frame_io_v1/step.hepta"
       ],
@@ -3187,14 +3192,16 @@
         "hia/platform/tcp_frame_io_v1/ingress-slow-original-exact.rs",
         "hia/platform/tcp_frame_io_v1/qualify.py",
         "hia/platform/tcp_frame_io_v1/CONTRACT.md",
-        "hia/qualification/tcp-frame-standalone-20261224-dot/report.json"
+        "hia/qualification/tcp-frame-standalone-20261224-dot/report.json",
+        "hia/platform/tcp_frame_io_v1/consumer_publish.py",
+        "hia/qualification/tcp-frame-combined-consumer-20261224-dot/report.json"
       ]
     },
     {
       "id": "crypto/fixed-hash32-text-v1",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Standalone import-free public hash-text decoding, preserving exact original Rust malformed/width/uppercase precedence and decoded 32 bytes. Direct and pinned Selfhost each pass 17,431 actual cases including 9,239 UTF-8 Rust oracle cases and 8,192 native-only malformed UTF-8 cases. No signing, hashing, key handling, ordinary consumer selection, authentication, cryptographic gate closure, production activation or retirement asserted.",
+      "scope": "Standalone import-free public hash-text decoding, preserving exact original Rust malformed/width/uppercase precedence and decoded 32 bytes. Direct and pinned Selfhost each pass 17,431 actual cases including 9,239 UTF-8 Rust oracle cases and 8,192 native-only malformed UTF-8 cases. No signing, hashing, key handling, ordinary consumer selection, authentication, cryptographic gate closure, production activation or retirement asserted. Subsequent explicit read-only trnm-cell manifest query can select the HIA hash32 decoder; real combined default and selected CLI tests, strict Clippy, native symbol and source-bound build-script readback are separately retained. All other private-key, signature, public-key, authenticated, and existing digest callers retain their original Rust behavior. No complete cryptography gate, production activation or retirement is asserted.",
       "sources": [
         "hia/src/crypto/fixed_hash32_text.hepta"
       ],
@@ -3202,7 +3209,11 @@
         "hia/src/crypto/FIXED_HASH32_TEXT.md",
         "hia/tests/test_crypto_fixed_hash32_text.py",
         "hia/qualification/fixed-hash32-text-20261224-dot/report.json",
-        "hia/qualification/fixed-hash32-text-20261224-dot/rust-original-extract.rs.txt"
+        "hia/qualification/fixed-hash32-text-20261224-dot/rust-original-extract.rs.txt",
+        "hia/platform/fixed_hash32_text_caller_v1/README.md",
+        "hia/platform/fixed_hash32_text_caller_v1/build_static.py",
+        "hia/platform/fixed_hash32_text_caller_v1/observation.json",
+        "hia/qualification/fixed-hash32-text-combined-consumer-20261224-dot/report.json"
       ]
     }
   ],

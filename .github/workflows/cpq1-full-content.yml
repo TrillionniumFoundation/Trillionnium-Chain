@@ -126,7 +126,12 @@ jobs:
           record() {
             label="$1"
             shift
-            python3 scripts/ci/record_pq_native_command.py --kind head --candidate "$EXPECTED_HEAD" --tested "$EXPECTED_HEAD" --label "$label" --output "$out" -- "$@"
+            (
+              source scripts/ci/native_all_features_profiles.sh
+              trnm_ci_select_native_profiles "$@"
+              trnm_ci_native_profile_receipt "$out/$label.native-profile.txt"
+              python3 scripts/ci/record_pq_native_command.py --kind head --candidate "$EXPECTED_HEAD" --tested "$EXPECTED_HEAD" --label "$label" --output "$out" -- "$@"
+            )
           }
           bash scripts/project-preflight.sh --audit
           record compiler rustc +1.95.0 -Vv

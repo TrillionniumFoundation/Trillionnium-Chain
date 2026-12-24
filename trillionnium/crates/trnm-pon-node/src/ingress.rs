@@ -7,9 +7,11 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+#[cfg(any(test, not(feature = "hia-tcp-frame-native")))]
+use std::io::Write;
 use std::{
     collections::BTreeSet,
-    io::{Read, Write},
+    io::Read,
     net::{SocketAddr, TcpListener, TcpStream},
     sync::{
         atomic::{AtomicBool, Ordering},
@@ -931,6 +933,7 @@ pub fn now() -> Result<u64> {
         .map_err(|_| Error::from("CLOCK"))?
         .as_secs())
 }
+#[cfg(not(feature = "hia-tcp-frame-native"))]
 fn read_exact_deadline(
     stream: &mut TcpStream,
     mut bytes: &mut [u8],
@@ -954,6 +957,7 @@ fn read_exact_deadline(
 fn read_frame_budget(stream: &mut TcpStream, budget: Duration) -> Result<Vec<u8>> {
     read_frame_deadline(stream, Instant::now() + budget)
 }
+#[cfg(not(feature = "hia-tcp-frame-native"))]
 fn read_frame_deadline(stream: &mut TcpStream, deadline: Instant) -> Result<Vec<u8>> {
     let mut prefix = [0; 4];
     read_exact_deadline(stream, &mut prefix, deadline)?;
@@ -969,6 +973,7 @@ fn read_frame(stream: &mut TcpStream) -> Result<Vec<u8>> {
 fn write_frame(stream: &mut TcpStream, bytes: &[u8]) -> Result<()> {
     write_frame_deadline(stream, bytes, Instant::now() + Duration::from_secs(5))
 }
+#[cfg(not(feature = "hia-tcp-frame-native"))]
 fn write_frame_deadline(stream: &mut TcpStream, bytes: &[u8], deadline: Instant) -> Result<()> {
     ensure((1..=MAX_FRAME).contains(&bytes.len()), "FRAME_LIMIT")?;
     let prefix = (bytes.len() as u32).to_be_bytes();
@@ -988,6 +993,33 @@ fn write_frame_deadline(stream: &mut TcpStream, bytes: &[u8], deadline: Instant)
         }
     }
     ensure(Instant::now() < deadline, "FRAME_DEADLINE")
+}
+#[cfg(feature = "hia-tcp-frame-native")]
+fn map_native_frame_error(error: trnm_transport::tcp_frame::FrameError) -> Error {
+    use trnm_transport::tcp_frame::FrameError;
+    match error {
+        FrameError::Deadline => "FRAME_DEADLINE".into(),
+        FrameError::Eof => "FRAME_EOF".into(),
+        FrameError::Limit => "FRAME_LIMIT".into(),
+        FrameError::Io(source) => source.into(),
+        FrameError::Contract => {
+            std::io::Error::new(std::io::ErrorKind::InvalidData, "FRAME_NATIVE_CONTRACT").into()
+        }
+    }
+}
+#[cfg(feature = "hia-tcp-frame-native")]
+fn read_exact_deadline(stream: &mut TcpStream, bytes: &mut [u8], deadline: Instant) -> Result<()> {
+    trnm_transport::tcp_frame::read_exact_deadline(stream, bytes, deadline)
+        .map_err(map_native_frame_error)
+}
+#[cfg(feature = "hia-tcp-frame-native")]
+fn read_frame_deadline(stream: &mut TcpStream, deadline: Instant) -> Result<Vec<u8>> {
+    trnm_transport::tcp_frame::read_frame_deadline(stream, deadline).map_err(map_native_frame_error)
+}
+#[cfg(feature = "hia-tcp-frame-native")]
+fn write_frame_deadline(stream: &mut TcpStream, bytes: &[u8], deadline: Instant) -> Result<()> {
+    trnm_transport::tcp_frame::write_frame_deadline(stream, bytes, deadline)
+        .map_err(map_native_frame_error)
 }
 fn write_untrusted_error(
     stream: &mut TcpStream,
@@ -4221,6 +4253,65 @@ mod tests {
             .to_string(),
             RESERVED_READ_ONLY_BUSY
         );
+    }
+
+    #[test]
+    fn tcp_frame_selected_and_default_preserve_wire_and_borrowed_socket() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let mut peer = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+        let (mut socket, _) = listener.accept().unwrap();
+        peer.write_all(&[0, 0, 0, 3, b'a', b'b', b'c']).unwrap();
+        assert_eq!(
+            read_frame_deadline(&mut socket, Instant::now() + Duration::from_secs(2)).unwrap(),
+            b"abc"
+        );
+        write_frame_deadline(&mut socket, b"xyz", Instant::now() + Duration::from_secs(2)).unwrap();
+        let mut reply = [0; 7];
+        peer.read_exact(&mut reply).unwrap();
+        assert_eq!(reply, [0, 0, 0, 3, b'x', b'y', b'z']);
+        peer.write_all(&[0, 0, 0, 0]).unwrap();
+        assert_eq!(
+            read_frame_deadline(&mut socket, Instant::now() + Duration::from_secs(2))
+                .unwrap_err()
+                .to_string(),
+            "FRAME_LIMIT"
+        );
+        assert_eq!(
+            write_frame_deadline(&mut socket, b"", Instant::now())
+                .unwrap_err()
+                .to_string(),
+            "FRAME_LIMIT"
+        );
+        assert_eq!(
+            read_exact_deadline(&mut socket, &mut [0; 1], Instant::now())
+                .unwrap_err()
+                .to_string(),
+            "FRAME_DEADLINE"
+        );
+        peer.shutdown(std::net::Shutdown::Write).unwrap();
+        assert_eq!(
+            read_frame_deadline(&mut socket, Instant::now() + Duration::from_secs(2))
+                .unwrap_err()
+                .to_string(),
+            "FRAME_EOF"
+        );
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn tcp_frame_selected_and_default_preserve_os_error_source() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let _peer = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+        let (mut socket, _) = listener.accept().unwrap();
+        socket.set_nonblocking(true).unwrap();
+        let err =
+            read_frame_deadline(&mut socket, Instant::now() + Duration::from_secs(2)).unwrap_err();
+        let source = std::error::Error::source(&err)
+            .unwrap()
+            .downcast_ref::<std::io::Error>()
+            .unwrap();
+        assert_eq!(source.raw_os_error(), Some(11));
+        assert_eq!(err.to_string(), format!("IO: {source}"));
     }
 
     #[test]

@@ -417,6 +417,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          source scripts/ci/native_all_features_profiles.sh
+          trnm_ci_select_native_profiles cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --all-targets --all-features -- -D warnings
+          trnm_ci_native_profile_receipt "$OUT/node-init-profile.txt"
           cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --all-targets --all-features -- -D warnings 2>&1 | tee "$OUT/clippy.log"
       - name: Retain reproducible source and native replay executable
         if: matrix.runner == 'ubuntu-24.04' && matrix.source == 'head'
