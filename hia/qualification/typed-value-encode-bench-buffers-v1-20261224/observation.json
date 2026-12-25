@@ -1,0 +1,186 @@
+{
+  "actual_current_rust_arbitrary_precision_positive_cases": 286,
+  "actual_current_rust_default_positive_cases": 286,
+  "actual_full_corpus_report_sha256": "746c310ac5471dd1ee638962fbf6f3474ce44f63d6ea9476532a884ec68ffd85",
+  "actual_native_build_replay_sha256": "f5f9f90a0282bac34fcf0e0b9972c645caaeab3505905e3e694557de6acc16a7",
+  "actual_native_build_report_sha256": "7df658eba918489d6faffdc62238298d79fb320cf1bf5330749dfdd455def8fc",
+  "actual_native_corpus_cases": 373,
+  "actual_native_elf_bytes": 113453,
+  "actual_native_elf_sha256": "23e0e7d750218cd73c5309490459e5fbbf80773343d7cbc1ea82d3fcf5bede3b",
+  "actual_native_existing_refusal_cases": 87,
+  "actual_native_positive_cases": 286,
+  "actual_positive_same_original_capacity_report": {
+    "bytes": 736,
+    "from_existing_synthetic_original_fixture": true,
+    "live_node_selected_callback": false,
+    "native_typed_input_bytes": 889,
+    "native_typed_input_sha256": "facc83756fe0468f9adf91e9be99d2ede25a9e361501ea33133361b37e0b5eba",
+    "new_node_or_state_action": false,
+    "sha256": "e7098bc13378538d90a2e25990c4e344f23db2f9c5c0e43040f950747d2bb818"
+  },
+  "actual_rust": {
+    "arbitrary_precision_binary": {
+      "bytes": 6396656,
+      "sha256": "c4378b5cc3abbfa6fc64c5159909903f994277ce2b06230355644acdee6416d5"
+    },
+    "both_locked_offline": true,
+    "default_binary": {
+      "bytes": 6317376,
+      "sha256": "97f0137b5e0f2ae0b2d47bbfb2a3599c26473f3fad6e7a2083316b500954b6f8"
+    },
+    "isolated_canonical_exact_lock_sha256": "33bf53a37f2a9630cbf495a6940ab8f9316eb8f268c53f8ee43e1ab0b60e4ee6",
+    "registry_packages": [
+      {
+        "checksum": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
+        "name": "itoa",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.18"
+      },
+      {
+        "checksum": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79",
+        "name": "memchr",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "2.8.0"
+      },
+      {
+        "checksum": "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934",
+        "name": "proc-macro2",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.106"
+      },
+      {
+        "checksum": "41f2619966050689382d2b44f664f4bc593e129785a36d6ee376ddf37259b924",
+        "name": "quote",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.45"
+      },
+      {
+        "checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+        "name": "serde",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.229"
+      },
+      {
+        "checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+        "name": "serde_core",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.229"
+      },
+      {
+        "checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+        "name": "serde_derive",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.229"
+      },
+      {
+        "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+        "name": "serde_json",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.157"
+      },
+      {
+        "checksum": "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b",
+        "name": "syn",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "3.0.9"
+      },
+      {
+        "checksum": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75",
+        "name": "unicode-ident",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.24"
+      },
+      {
+        "checksum": "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa",
+        "name": "zmij",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.21"
+      }
+    ],
+    "rust_toolchain": "1.95.0-x86_64-unknown-linux-gnu",
+    "serde_json": "1.0.157",
+    "workspace_original_lock_sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+  },
+  "actual_source_core": {
+    "blocks": 414,
+    "functions": 22,
+    "ops": 1537
+  },
+  "authority": {
+    "active_default_changed": false,
+    "capacity_prior_callback_source_promoted": false,
+    "changed_crypto_donor_read_or_reused": false,
+    "crypto_auth_security_tests_executed": false,
+    "independent_nonsecurity_public_byte_helpers_only": true,
+    "json_wire_decode_or_admission_tests_executed": false,
+    "native_selected_in_node": false,
+    "original_codec_or_component_manifest_changed": false,
+    "physical_arm64_qualified": false,
+    "production_activation": false,
+    "whole_chain_native": false
+  },
+  "retained_setup_refusals": {
+    "canonical_isolated_offline_metadata": "all 11 existing current registry package identities preserved; no package upgrade/downgrade or workspace lock modification",
+    "first_native_build_setup_refusal": "precompile identity assertion stopped first attempt; independent compiler readback confirmed exact approved binding and separate build replay passed",
+    "fresh_isolated_offline_lock_resolver_exit101": "already current-locked serde 1.0.229 is yanked; no fresh resolution accepted",
+    "historical_original_current_composition_hold": "preserved; not a repair or replacement of the previous crypto-dependent original composition",
+    "seeded_exact_registry_subset_locked_build_exit101": "isolated Cargo lock formatting/canonicalization required; exact existing registry identities retained"
+  },
+  "schema": "trnm.independent-pure-typed-value-encode-bench-buffers-standalone-current.v1",
+  "source_parent": "adb841fc05afe5278764bc86b3577d108a6e66bd",
+  "source_patch_sha256": "434ac0eba7dce1c521c386e76a7b10b7969efdecc4597ad2c50d6c6d02e01d9c",
+  "source_role_roster_sha256": "6040d03cd4551d661bb06a0b8a27a123e50b9bd776afd6c18e73453218b30995",
+  "source_roles": {
+    "hia/platform/typed_value_encode_bench_buffers_v1/README.md": {
+      "bytes": 1966,
+      "git_blob": "e769a06b65fa8f74f415ea71fbfb377bc296ee77",
+      "sha256": "0f95bc2a333c4beb752b5a1a3740171ebde016d168507102fd9ecdbec0bf39de"
+    },
+    "hia/platform/typed_value_encode_bench_buffers_v1/build_static.py": {
+      "bytes": 3667,
+      "git_blob": "b25ecdeb3fbed265083dae9983859ab32caf3eff",
+      "sha256": "fd941610aa785717c5a9db2d095199672ae3af1d302564a768ea080dfe37e28e"
+    },
+    "hia/platform/typed_value_encode_bench_buffers_v1/compose.py": {
+      "bytes": 4910,
+      "git_blob": "bf7dfc80723594f5fbd06b9915d7d4d58f47791d",
+      "sha256": "99523b2ad293c7fba2c70962b99ddb7fb9067aac22b9d50c5be4b59d1a670d9d"
+    },
+    "hia/platform/typed_value_encode_bench_buffers_v1/composition-manifest.json": {
+      "bytes": 7356,
+      "git_blob": "c71996faaf42eb57ac6c1dcc935327abb84ef55f",
+      "sha256": "411c8ba88309b9a033bb5a48ace665d2b3a2f184e7d57e7328079d1fe5a7d74d"
+    },
+    "hia/platform/typed_value_encode_bench_buffers_v1/qualify.py": {
+      "bytes": 7459,
+      "git_blob": "a329addf96287b8f6919fa8d91de94a1d0bf5359",
+      "sha256": "d67b3c2bb58a2d3daa088cec79e165365a0455211ca096db287e1074952b6ab4"
+    },
+    "hia/platform/typed_value_encode_bench_buffers_v1/rust-reference/Cargo.lock": {
+      "bytes": 2748,
+      "git_blob": "fa6366d7c913498a52d2113766f0cd6f02cd240c",
+      "sha256": "33bf53a37f2a9630cbf495a6940ab8f9316eb8f268c53f8ee43e1ab0b60e4ee6"
+    },
+    "hia/platform/typed_value_encode_bench_buffers_v1/rust-reference/Cargo.toml": {
+      "bytes": 202,
+      "git_blob": "e318c5da394b26758b9f7702849532ca96dc3e4f",
+      "sha256": "37661dab2e4c4a982e0a68565fd908d12bdbe88681d5913c4070938effed0c3a"
+    },
+    "hia/platform/typed_value_encode_bench_buffers_v1/rust-reference/src/main.rs": {
+      "bytes": 3392,
+      "git_blob": "fbb1421b846b50870bf21e35859d8380bb71e5c7",
+      "sha256": "ec669ff709541725890e29a96c4e415fddc41b7958e0484572978eaad454f00f"
+    },
+    "hia/platform/typed_value_encode_bench_buffers_v1/value_encode_selfhost.hex": {
+      "bytes": 226907,
+      "git_blob": "abf514b853641a27ed9e3360759dca308426af81",
+      "sha256": "c20ab74c396d02adda23ddedb67d4ed4e7beeb1f7010f60eb0e9f2b9c76e39c0"
+    },
+    "hia/src/experimental/json_typed_value_encode_bench_buffers_v1.hepta": {
+      "bytes": 93736,
+      "git_blob": "d82c48462e5b93c96b541396e3d93323cfa4991e",
+      "sha256": "558320e2e5548af14e14cd81b6d136cdce4822821a448c88df1d1fc670ba8a56"
+    }
+  },
+  "status": "ACTUAL_STANDALONE_PURE_TYPED_ENCODING_PASS"
+}

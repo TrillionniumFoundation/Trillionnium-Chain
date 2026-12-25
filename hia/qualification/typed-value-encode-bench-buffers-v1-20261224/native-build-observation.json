@@ -1,0 +1,21 @@
+{
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "core": {
+    "blocks": 414,
+    "functions": 22,
+    "ops": 1537
+  },
+  "existing_fixture_emitter_sha256": "65f34d1fe2c1ed8346f34a016f9ef7381debd5d694fa25d9e71b18ea7a45cc06",
+  "existing_fixture_profile": 0,
+  "native_elf_bytes": 113453,
+  "native_elf_sha256": "23e0e7d750218cd73c5309490459e5fbbf80773343d7cbc1ea82d3fcf5bede3b",
+  "native_image_bytes": 112850,
+  "native_image_sha256": "8a06f83cd7d884c960e500868e99e88527fea19d3a0d3e5693a3f146f89db0ec",
+  "no_crypto_donor_read_or_selected": true,
+  "production_activation": false,
+  "schema": "trnm.independent-pure-typed-value-native-build.v1",
+  "source_bytes": 93736,
+  "source_sha256": "558320e2e5548af14e14cd81b6d136cdce4822821a448c88df1d1fc670ba8a56",
+  "status": "PURE_VALUE_ONLY_NATIVE_BUILD_PASS",
+  "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548"
+}
