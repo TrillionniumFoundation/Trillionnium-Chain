@@ -74,16 +74,8 @@ pub(super) fn snapshot(
     {
         *value = u64::from_le_bytes(chunk.try_into().expect("M05 QoS native output word"));
     }
-    let [
-        normal_count,
-        critical_count,
-        total_count,
-        normal_headroom,
-        critical_headroom,
-        total_headroom,
-        allow_normal,
-        allow_critical,
-    ] = values;
+    let [normal_count, critical_count, total_count, normal_headroom, critical_headroom, total_headroom, allow_normal, allow_critical] =
+        values;
     assert_eq!(normal_count, inputs[2], "M05_QOS_NATIVE_NORMAL_IDENTITY");
     assert_eq!(
         critical_count, inputs[3],

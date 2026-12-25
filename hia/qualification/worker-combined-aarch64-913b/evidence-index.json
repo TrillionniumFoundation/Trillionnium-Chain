@@ -1,0 +1,909 @@
+{
+  "files": {
+    "README.md": {
+      "identity": {
+        "bytes": 7099,
+        "sha256": "661973c6d03d64990e1255d486ef05c5949cd5b653cc6d877b0f92829a8ea988"
+      },
+      "mode": 420
+    },
+    "arm64-qualification-originals.tar.gz": {
+      "identity": {
+        "bytes": 41432659,
+        "sha256": "96eec465ed1ff7aaf5da740905e7d7757c71d6ce8572a1a093beba64fc7d3377"
+      },
+      "mode": 420
+    },
+    "peer-reviews.json.gz": {
+      "identity": {
+        "bytes": 11240,
+        "sha256": "883a21da600a95a50469700c5ccbd2b5dedb61da1fe242ef26420b6fd37e973d"
+      },
+      "mode": 420
+    },
+    "qualification-summary.json": {
+      "identity": {
+        "bytes": 70368,
+        "sha256": "3a67a08f010464745c92c75e615fad5c3ab92cca7a25634adb25456fb8150b9d"
+      },
+      "mode": 420
+    },
+    "qualified-source-map.json.gz": {
+      "identity": {
+        "bytes": 561298,
+        "sha256": "7c4b5384aabc4d31aa52c6370e375d917e4f610612bc5b5748d29907ad454db0"
+      },
+      "mode": 420
+    },
+    "retained-failures-originals.tar.gz": {
+      "identity": {
+        "bytes": 26378029,
+        "sha256": "42c96d7ba23dcc29c0f6466ec3ff7b4edba1476060e2eeb973684883d6f919ad"
+      },
+      "mode": 420
+    },
+    "source-history-and-runtime-originals.tar.gz": {
+      "identity": {
+        "bytes": 8220606,
+        "sha256": "3cbaffae961c7fe0ac975c309202add33977f265e589a5ced74d0549208c9720"
+      },
+      "mode": 420
+    },
+    "x64-qualification-originals.tar.gz": {
+      "identity": {
+        "bytes": 50862229,
+        "sha256": "abc8edc3a67af00ecab0c367ba79e94d275059724aafd466fbca958a3114d3a6"
+      },
+      "mode": 420
+    }
+  },
+  "original_bytes_and_modes_preserved": true,
+  "original_record_count": 5776,
+  "original_report_locations": {
+    "arm_complete": "arm64-qualification-originals.tar.gz / native-worker-qualification-r3/products/proof/result.json",
+    "arm_fifty_controls": "arm64-qualification-originals.tar.gz / build-script-controls-r4/products/proof/result.json",
+    "arm_static_objects": "arm64-qualification-originals.tar.gz / native-static-r4/products/decisions/result.json",
+    "compiled_control_interfaces": "source-history-and-runtime-originals.tar.gz / qualification-definition-r9/result.json and qualification-definition-r10/result.json",
+    "failed_arm_and_controls": "retained-failures-originals.tar.gz",
+    "failed_x64": "x64-qualification-originals.tar.gz / retained-x64-qualification-r1 and retained-x64-qualification-r2",
+    "format_inverse": "source-history-and-runtime-originals.tar.gz / workspace-format-source-definition-r2/source-inverse.json",
+    "full_source_binding": "source-history-and-runtime-originals.tar.gz / final-source-binding-r3/result.json",
+    "x64_complete": "x64-qualification-originals.tar.gz / retained-x64-qualification-r3/result.json"
+  },
+  "package_exclusions": {
+    "arm": [
+      {
+        "bytes": 6983296,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/boundary-feature-unselected.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 8286304,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/boundary-selected.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 70720,
+        "mode": 493,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/ordinary-clock-fixture.so",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/default/target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "bytes": 9342320,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/default/flush_bounded_runtime.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 28564256,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/default/ordinary-for-integration.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 27425872,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/default/ordinary.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 10904624,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/default/private_submit_stdio.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 5062392,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/default/trnm-worker-agent-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 35943200,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/default/trnm-worker-agent.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/feature-unselected/target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "bytes": 9342320,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/feature-unselected/flush_bounded_runtime.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 28564216,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/feature-unselected/ordinary-for-integration.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 27425864,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/feature-unselected/ordinary.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 10904632,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/feature-unselected/private_submit_stdio.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 5062408,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/feature-unselected/trnm-worker-agent-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 35949448,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/feature-unselected/trnm-worker-agent.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 6055008,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/feature-unselected/trnm-worker-task-state-boundary-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/selected/target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "bytes": 9342320,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/selected/flush_bounded_runtime.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 31199856,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/selected/ordinary-for-integration.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 30056672,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/selected/ordinary.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 10904632,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/selected/private_submit_stdio.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 5062408,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/selected/trnm-worker-agent-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 43338480,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/selected/trnm-worker-agent.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 6055008,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r3/products/proof/selected/trnm-worker-task-state-boundary-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/build-script-controls-r4/products/proof/fixture-source",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/default/target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "bytes": 9342320,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/default/flush_bounded_runtime.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 28564256,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/default/ordinary-for-integration.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 27425872,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/default/ordinary.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 10904624,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/default/private_submit_stdio.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 5062392,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/default/trnm-worker-agent-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 35943176,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/default/trnm-worker-agent.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/feature-unselected/target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "bytes": 9342320,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/feature-unselected/flush_bounded_runtime.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 28564216,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/feature-unselected/ordinary-for-integration.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 27425864,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/feature-unselected/ordinary.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 10904632,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/feature-unselected/private_submit_stdio.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 5062408,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/feature-unselected/trnm-worker-agent-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 35949424,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/feature-unselected/trnm-worker-agent.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 6054960,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/feature-unselected/trnm-worker-task-state-boundary-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/selected/target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "bytes": 9342320,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/selected/flush_bounded_runtime.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 31199856,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/selected/ordinary-for-integration.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 30056672,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/selected/ordinary.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 10904632,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/selected/private_submit_stdio.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 5062408,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/selected/trnm-worker-agent-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 43338456,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/selected/trnm-worker-agent.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 6054960,
+        "mode": 448,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/native-worker-qualification-r1/products/proof/selected/trnm-worker-task-state-boundary-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/build-script-controls-r2/products/proof/fixture-source",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/build-script-controls-r3/products/proof/fixture-source",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      }
+    ],
+    "x64": [
+      {
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/boundary-selected-target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/boundary-feature-unselected-target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "bytes": 6883368,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/boundary-feature-unselected.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 8167224,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/boundary-selected.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 16168,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/ordinary-clock-fixture.so",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/selected/target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "bytes": 9273616,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/selected/flush_bounded_runtime.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 32226600,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/selected/ordinary-for-integration.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 30826368,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/selected/ordinary.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 11154344,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/selected/private_submit_stdio.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 5191096,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/selected/trnm-worker-agent-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 44502176,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/selected/trnm-worker-agent.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 6010856,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/selected/trnm-worker-task-state-boundary-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/default/target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "bytes": 9273600,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/default/flush_bounded_runtime.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 29784320,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/default/ordinary-for-integration.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 28406168,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/default/ordinary.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 11154312,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/default/private_submit_stdio.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 5191096,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/default/trnm-worker-agent-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 37220016,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r3/default/trnm-worker-agent.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/boundary-selected-target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/boundary-feature-unselected-target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "bytes": 6883368,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/boundary-feature-unselected.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 8167224,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/boundary-selected.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 16168,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/ordinary-clock-fixture.so",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/selected/target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "bytes": 9273616,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/selected/flush_bounded_runtime.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 32226600,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/selected/ordinary-for-integration.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 30826368,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/selected/ordinary.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 11154344,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/selected/private_submit_stdio.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 5191096,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/selected/trnm-worker-agent-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 44502152,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/selected/trnm-worker-agent.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 6010856,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/selected/trnm-worker-task-state-boundary-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/default/target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "bytes": 9273600,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/default/flush_bounded_runtime.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 29784320,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/default/ordinary-for-integration.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 28406168,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/default/ordinary.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 11154312,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/default/private_submit_stdio.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 5191096,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/default/trnm-worker-agent-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 37219992,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r2/default/trnm-worker-agent.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/boundary-feature-unselected-target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "bytes": 6883368,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/boundary-feature-unselected.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/selected/target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "bytes": 9273616,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/selected/flush_bounded_runtime.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 32226600,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/selected/ordinary-for-integration.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 30826368,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/selected/ordinary.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 11154344,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/selected/private_submit_stdio.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 5191096,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/selected/trnm-worker-agent-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 44502152,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/selected/trnm-worker-agent.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 6010648,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/selected/trnm-worker-task-state-boundary-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/default/target",
+        "reason": "explicit derived working directory",
+        "recursive": true
+      },
+      {
+        "bytes": 9273600,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/default/flush_bounded_runtime.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 29784320,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/default/ordinary-for-integration.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 28406168,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/default/ordinary.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 11154312,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/default/private_submit_stdio.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 5191096,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/default/trnm-worker-agent-build-script.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      },
+      {
+        "bytes": 37219992,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/retained-x64-qualification-r1/default/trnm-worker-agent.elf",
+        "reason": "derived linked binary retained at immutable original reference"
+      }
+    ]
+  },
+  "packages": {
+    "arm64-qualification-originals.tar.gz": {
+      "original_bytes": 227574070,
+      "original_files": 3083,
+      "original_index": {
+        "identity": {
+          "bytes": 1257400,
+          "sha256": "7db807f95a3501e3635ebc0fd072d8acd4bc533f0dd2efd37e2abc330d6af8ba"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/public-evidence-pack-r1/arm64-qualification-originals.tar.gz.index.json"
+      },
+      "original_roots": [
+        "native-worker-qualification-r3",
+        "build-script-controls-r4",
+        "native-static-r4",
+        "actual-slice-native-guards-r1",
+        "elf-native-controls-r2",
+        "direct-emission-r8"
+      ],
+      "public": {
+        "identity": {
+          "bytes": 41432659,
+          "sha256": "96eec465ed1ff7aaf5da740905e7d7757c71d6ce8572a1a093beba64fc7d3377"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-publication-r1/repository/hia/qualification/worker-combined-aarch64-913b/arm64-qualification-originals.tar.gz"
+      },
+      "source_archive": {
+        "identity": {
+          "bytes": 41432659,
+          "sha256": "96eec465ed1ff7aaf5da740905e7d7757c71d6ce8572a1a093beba64fc7d3377"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/public-evidence-pack-r1/arm64-qualification-originals.tar.gz"
+      }
+    },
+    "retained-failures-originals.tar.gz": {
+      "original_bytes": 124672663,
+      "original_files": 832,
+      "original_index": {
+        "identity": {
+          "bytes": 378146,
+          "sha256": "fb3b9d5116de5843f8627b4eaf72ad02b9764884da545e2e242ceec4f08d5e97"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/public-evidence-pack-r1/retained-failures-originals.tar.gz.index.json"
+      },
+      "original_roots": [
+        "native-worker-qualification-r1",
+        "native-worker-qualification-r2",
+        "build-script-controls-r2",
+        "build-script-controls-r3"
+      ],
+      "public": {
+        "identity": {
+          "bytes": 26378029,
+          "sha256": "42c96d7ba23dcc29c0f6466ec3ff7b4edba1476060e2eeb973684883d6f919ad"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-publication-r1/repository/hia/qualification/worker-combined-aarch64-913b/retained-failures-originals.tar.gz"
+      },
+      "source_archive": {
+        "identity": {
+          "bytes": 26378029,
+          "sha256": "42c96d7ba23dcc29c0f6466ec3ff7b4edba1476060e2eeb973684883d6f919ad"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/public-evidence-pack-r1/retained-failures-originals.tar.gz"
+      }
+    },
+    "source-history-and-runtime-originals.tar.gz": {
+      "original_bytes": 49105149,
+      "original_files": 570,
+      "original_index": {
+        "identity": {
+          "bytes": 239828,
+          "sha256": "944d086599db5044adea237381df0ca571b905f3a101f0160c487d61915b146a"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/public-evidence-pack-r1/source-history-and-runtime-originals.tar.gz.index.json"
+      },
+      "original_roots": [
+        "final-source-binding-r3",
+        "qualification-definition-r8",
+        "qualification-definition-r9",
+        "qualification-definition-r10",
+        "workspace-format-source-definition-r2",
+        "formatted-v5-final-transfer-r1",
+        "runtime-originals-through-format-r1",
+        "runtime-originals-final-r1",
+        "qualification-observation-r1",
+        "publication-source-footprint-r1"
+      ],
+      "public": {
+        "identity": {
+          "bytes": 8220606,
+          "sha256": "3cbaffae961c7fe0ac975c309202add33977f265e589a5ced74d0549208c9720"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-publication-r1/repository/hia/qualification/worker-combined-aarch64-913b/source-history-and-runtime-originals.tar.gz"
+      },
+      "source_archive": {
+        "identity": {
+          "bytes": 8220606,
+          "sha256": "3cbaffae961c7fe0ac975c309202add33977f265e589a5ced74d0549208c9720"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/public-evidence-pack-r1/source-history-and-runtime-originals.tar.gz"
+      }
+    },
+    "x64-qualification-originals.tar.gz": {
+      "original_bytes": 196398666,
+      "original_files": 1291,
+      "original_index": {
+        "identity": {
+          "bytes": 559133,
+          "sha256": "5013665141e297a7c271eff05607a9653db9495e85d4cf8e2c955287606eabd6"
+        },
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/public-evidence-pack-r1/x64-qualification-originals.tar.gz.index.json"
+      },
+      "original_roots": [
+        "retained-x64-qualification-r3",
+        "retained-x64-qualification-r2",
+        "retained-x64-qualification-r1",
+        "retained-x64-qualification-controls-r3",
+        "qualification-observation-r1",
+        "runtime-originals-final-r1",
+        "runtime-originals-through-format-r3"
+      ],
+      "public": {
+        "identity": {
+          "bytes": 50862229,
+          "sha256": "abc8edc3a67af00ecab0c367ba79e94d275059724aafd466fbca958a3114d3a6"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-publication-r1/repository/hia/qualification/worker-combined-aarch64-913b/x64-qualification-originals.tar.gz"
+      },
+      "source_archive": {
+        "identity": {
+          "bytes": 50862229,
+          "sha256": "abc8edc3a67af00ecab0c367ba79e94d275059724aafd466fbca958a3114d3a6"
+        },
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-combined-aarch64-x64-r1/public-evidence-pack-r1/x64-qualification-originals.tar.gz"
+      },
+      "transferred_archive": {
+        "identity": {
+          "bytes": 50862229,
+          "sha256": "abc8edc3a67af00ecab0c367ba79e94d275059724aafd466fbca958a3114d3a6"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/final-x64-evidence-transfer-r1/incoming/x64-qualification-originals.tar.gz"
+      },
+      "transferred_index": {
+        "identity": {
+          "bytes": 559133,
+          "sha256": "5013665141e297a7c271eff05607a9653db9495e85d4cf8e2c955287606eabd6"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-combined-aarch64-product-r1/final-x64-evidence-transfer-r1/incoming/x64-evidence-index.json"
+      }
+    }
+  },
+  "schema": "trnm.worker-combined.public-evidence-index.v1",
+  "scope": {
+    "actual_build_script_cases": 50,
+    "arm_complete_suites": 9,
+    "arm_strict_three_crate_clippy_runs": 3,
+    "arm_tests": 1362,
+    "clock_objects": 2,
+    "decision_objects": 30,
+    "explicit_worker_profiles": 6,
+    "native_objects": 40,
+    "native_target": "aarch64-unknown-linux-gnu",
+    "old_stack_can_be_removed": false,
+    "open_global_gates": 9,
+    "positive_cases": 10,
+    "process_io_objects": 8,
+    "production_activation": false,
+    "refusals": 40,
+    "remaining_owner_scope": [
+      "TaskLock",
+      "Ack",
+      "Log",
+      "Ingress"
+    ],
+    "retired_packages": 0,
+    "whole_chain_native": false,
+    "whole_worker_qualified": false,
+    "worker_full9_27_36_executed": false,
+    "x64_complete_suites": 6,
+    "x64_strict_three_crate_clippy_runs": 2,
+    "x64_tests": 933
+  }
+}

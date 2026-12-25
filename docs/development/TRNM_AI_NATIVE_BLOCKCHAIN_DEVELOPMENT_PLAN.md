@@ -21563,3 +21563,23 @@ The final 10,761-file source passed 145 native ARM64 commands with their specifi
 Actual x64 execution on the same final source passes 17 original compatibility commands. The four original selfhost process-I/O producers retain byte-identical archives with fresh source bindings. The original full migration gate passes. [Component evidence](../../hia/qualification/worker-clock-aarch64-component-913b/README.md) retains exact reports, original failures, source inverses, complete runtime records and immutable artifacts.
 
 The 24 product changes do not add a new HIA business program or retire a package. Original whole-Worker 9/27/36 qualification, whole-chain integration and all nine global gates continue independently. This result does not claim AArch64 compiler selfhosting, hosted CI or production activation.
+
+
+## Worker decisions: explicit ARM64 integration and remaining full-profile obligations
+
+The isolated successor of `57c29b66ab14d73fd86d348751b66be158fc6e8b` adds an explicit `aarch64-direct` decisions loader for the same thirty original HIA programs. Selection requires the existing decisions and clock features, both direct profiles, native Linux AArch64, and verified dependency metadata. Mixed direct/selfhost selection continues to reject. Original default Rust callers, x64 selfhost loaders, tests, owner semantics and deadlines are retained.
+
+The [direct decisions contract](../../hia/platform/worker_decisions_aarch64_v1/CONTRACT.md) specifies complete source/ELF binding and execution obligations. Fresh emission, native completion, Cargo execution, original test rosters, ordinary entry points, strict Clippy and refusal controls are separate gates; source definition alone certifies none of them. Their actual reports determine the accepted finite scope.
+
+The original nine-mode Worker matrix still includes TaskLock, Ack, Log and ingress owners. IO, clock and decisions coexistence cannot stand in for those missing ARM64 selections, the full 9/27/36 matrix or its service budgets. Whole Worker and whole chain qualification, all nine global gates, zero package retirements and production activation boundaries remain unchanged.
+
+
+### Worker process I/O + clock + decisions: qualified Linux AArch64 increment (913b)
+
+The ordinary Worker now has an explicitly selected Linux AArch64 integration of eight existing process-I/O objects, two clock objects and thirty decisions objects. The decisions entries use actual borrowed slice extents, with original Core, non-entry helpers, relocations and bounded-reference objects preserved. This closes the fixed-extent failure observed by the real complete Worker suite; it does not change the shared direct-target API.
+
+The frozen 10,780-file source snapshot completed all original default, feature-unselected and selected Worker suites on AArch64: 429, 429 and 504 tests, respectively, with three strict three-crate Clippy runs and workspace formatting. The retained x86-64 default and selfhost-selected configurations completed 429 and 504 tests, two strict Clippy runs and workspace formatting. Original clock and ordinary CLI pairs, complete boundary execution, selected object binding and unselected absence checks passed. Fifty actual compiled build-script cases passed with ten positive observations and forty refusals, preserving each component's original staging policy.
+
+Complete original reports, command outputs, source/format inverses, runtime records, finite peer reviews and prior natural failures are retained at hia/qualification/worker-combined-aarch64-913b/README.md. The qualified source-map SHA-256 is 3b651357784a51ad304be88eb714028768d2ecedea77f29dfa4336572e256b55. Publication changes after that snapshot are explicitly limited to this sole-plan append, seven existing corpus source-object pointers, and the new evidence directory; none belongs to the nine native/compatibility source domains.
+
+This increment does not close the whole Worker 9/27/36 matrix or service budgets. TaskLock, Ack, Log and Ingress owners remain outside this increment. Whole-chain qualification, package retirement and production activation remain unaccepted; the original migration inventory continues to report nine open global gates and zero retired packages.

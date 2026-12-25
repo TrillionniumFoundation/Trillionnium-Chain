@@ -138,10 +138,17 @@ pub fn prepare() -> Option<Prepared> {
         println!("cargo::rerun-if-changed={name}");
     }
     let profile = env::var_os(PROFILE)?;
-    assert!(
-        env::var_os("TRNM_WORKER_DECISIONS_PROFILE").is_none(),
-        "direct clock and the original selfhost decisions owner cannot be mixed"
-    );
+    if let Some(decisions) = env::var_os("TRNM_WORKER_DECISIONS_PROFILE") {
+        assert_eq!(
+            decisions,
+            OsStr::new("aarch64-direct"),
+            "direct clock and the original selfhost decisions owner cannot be mixed"
+        );
+        assert!(
+            env::var_os("CARGO_FEATURE_DECISIONS_CANDIDATE").is_some(),
+            "direct Worker decisions require the decisions-candidate boundary feature"
+        );
+    }
     assert!(
         env::var_os("CARGO_FEATURE_CLOCK_CANDIDATE").is_some(),
         "Worker clock profile requires the clock-candidate boundary feature"

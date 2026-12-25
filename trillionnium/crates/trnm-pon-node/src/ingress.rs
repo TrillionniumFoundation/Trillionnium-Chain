@@ -1916,7 +1916,10 @@ fn ordinary_reconnect_peer_addr(socket: &TcpStream) -> std::io::Result<SocketAdd
     }
 }
 
-fn ordinary_set_read_timeout(socket: &TcpStream, duration: Option<Duration>) -> std::io::Result<()> {
+fn ordinary_set_read_timeout(
+    socket: &TcpStream,
+    duration: Option<Duration>,
+) -> std::io::Result<()> {
     #[cfg(not(feature = "hia-socket-timeout-native"))]
     {
         socket.set_read_timeout(duration)
@@ -1927,7 +1930,10 @@ fn ordinary_set_read_timeout(socket: &TcpStream, duration: Option<Duration>) -> 
     }
 }
 
-fn ordinary_set_write_timeout(socket: &TcpStream, duration: Option<Duration>) -> std::io::Result<()> {
+fn ordinary_set_write_timeout(
+    socket: &TcpStream,
+    duration: Option<Duration>,
+) -> std::io::Result<()> {
     #[cfg(not(feature = "hia-socket-timeout-native"))]
     {
         socket.set_write_timeout(duration)
@@ -3325,7 +3331,8 @@ mod tests {
             assert_eq!(clone.read_timeout().unwrap(), Some(Duration::from_secs(5)));
             assert_eq!(clone.write_timeout().unwrap(), Some(Duration::from_secs(5)));
             let read_error = ordinary_set_read_timeout(&socket, Some(Duration::ZERO)).unwrap_err();
-            let write_error = ordinary_set_write_timeout(&socket, Some(Duration::ZERO)).unwrap_err();
+            let write_error =
+                ordinary_set_write_timeout(&socket, Some(Duration::ZERO)).unwrap_err();
             let original = socket.set_read_timeout(Some(Duration::ZERO)).unwrap_err();
             for error in [read_error, write_error] {
                 assert_eq!(error.kind(), original.kind());

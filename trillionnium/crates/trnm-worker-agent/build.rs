@@ -34,10 +34,13 @@ fn configure_direct_clock() {
         std::ffi::OsStr::new("aarch64-direct"),
         "unsupported Worker direct clock profile"
     );
-    assert!(
-        std::env::var_os("TRNM_WORKER_DECISIONS_PROFILE").is_none(),
-        "direct clock and the original decisions owner cannot be mixed"
-    );
+    if let Some(decisions) = std::env::var_os("TRNM_WORKER_DECISIONS_PROFILE") {
+        assert_eq!(
+            decisions,
+            std::ffi::OsStr::new("aarch64-direct"),
+            "direct clock and the original selfhost decisions owner cannot be mixed"
+        );
+    }
     assert!(
         std::env::var("HOST").as_deref() == Ok("aarch64-unknown-linux-gnu")
             && std::env::var("TARGET").as_deref() == Ok("aarch64-unknown-linux-gnu"),
@@ -51,8 +54,45 @@ fn configure_direct_clock() {
     println!("cargo::rustc-cfg=worker_clock_hia");
 }
 
+fn configure_direct_decisions() -> bool {
+    let Some(profile) = std::env::var_os("TRNM_WORKER_DECISIONS_PROFILE") else {
+        return false;
+    };
+    if profile != std::ffi::OsStr::new("aarch64-direct") {
+        return false;
+    }
+    assert!(
+        std::env::var_os("CARGO_FEATURE_WORKER_DECISIONS_CANDIDATE").is_some()
+            && std::env::var_os("CARGO_FEATURE_WORKER_CLOCK_CANDIDATE").is_some(),
+        "direct Worker decisions require both existing decisions and clock features"
+    );
+    assert!(
+        std::env::var("HOST").as_deref() == Ok("aarch64-unknown-linux-gnu")
+            && std::env::var("TARGET").as_deref() == Ok("aarch64-unknown-linux-gnu"),
+        "direct Worker decisions require a native Linux AArch64 host and target"
+    );
+    assert_eq!(
+        std::env::var_os("TRNM_WORKER_CLOCK_PROFILE").as_deref(),
+        Some(std::ffi::OsStr::new("aarch64-direct")),
+        "direct Worker decisions require the explicit direct clock owner"
+    );
+    assert_eq!(
+        std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_DECISIONS").as_deref(),
+        Ok("aarch64-direct"),
+        "verified direct Worker decisions metadata is missing"
+    );
+    assert_eq!(
+        std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_CLOCK").as_deref(),
+        Ok("aarch64-direct"),
+        "verified direct Worker clock metadata is missing"
+    );
+    println!("cargo::rustc-cfg=worker_decisions_hia");
+    true
+}
+
 fn main() {
     configure_direct_clock();
+    let direct_decisions = configure_direct_decisions();
     #[cfg(unix)]
     let direct_aarch64 = worker_process_aarch64::configure_if_selected();
     #[cfg(not(unix))]
@@ -239,7 +279,7 @@ fn main() {
     const DECISIONS_PROFILE: &str = "TRNM_WORKER_DECISIONS_PROFILE";
     println!("cargo::rustc-check-cfg=cfg(worker_decisions_hia)");
     println!("cargo::rerun-if-env-changed={DECISIONS_PROFILE}");
-    if let Some(profile) = std::env::var_os(DECISIONS_PROFILE) {
+    if let Some(profile) = std::env::var_os(DECISIONS_PROFILE).filter(|_| !direct_decisions) {
         assert!(
             std::env::var_os("CARGO_FEATURE_WORKER_DECISIONS_CANDIDATE").is_some(),
             "Worker decisions profile requires --features worker-decisions-candidate"

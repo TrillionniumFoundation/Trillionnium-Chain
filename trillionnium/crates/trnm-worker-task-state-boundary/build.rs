@@ -14,6 +14,8 @@ mod clock_build;
 #[cfg(unix)]
 mod clock_direct_build;
 mod decisions_build;
+#[cfg(unix)]
+mod decisions_direct_build;
 #[path = "ingress_flush_update_current_build.rs"]
 mod ingress_flush_update_build;
 mod journal_append_line_break_build;
@@ -52,13 +54,23 @@ fn main() {
         println!("cargo::rerun-if-changed={path}");
     }
     #[cfg(unix)]
+    let direct_decisions = decisions_direct_build::prepare();
+    #[cfg(unix)]
+    let direct_decisions_selected = direct_decisions.is_some();
+    #[cfg(not(unix))]
+    let direct_decisions_selected = false;
+    #[cfg(unix)]
     let direct_clock = clock_direct_build::prepare();
     #[cfg(not(unix))]
     assert!(
         env::var_os("TRNM_WORKER_CLOCK_PROFILE").is_none(),
         "direct Worker clock requires native Linux AArch64"
     );
-    let clock = clock_build::prepare();
+    let clock = if direct_decisions_selected {
+        None
+    } else {
+        clock_build::prepare()
+    };
     select_task_state();
     select_payload_digest();
     task_lock_build::configure();
@@ -66,7 +78,9 @@ fn main() {
     ack_append_build::configure();
     ingress_flush_update_build::configure();
     private_owner_bridge_build::configure();
-    decisions_build::configure();
+    if !direct_decisions_selected {
+        decisions_build::configure();
+    }
     shell_program_build::configure();
     journal_record_capacity_build::configure();
     journal_byte_extent_build::configure();
@@ -75,6 +89,8 @@ fn main() {
     clock_build::configure(clock);
     #[cfg(unix)]
     clock_direct_build::configure(direct_clock);
+    #[cfg(unix)]
+    decisions_direct_build::configure(direct_decisions);
 }
 
 fn select_task_state() {

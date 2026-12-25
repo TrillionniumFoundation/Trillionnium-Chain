@@ -63,7 +63,7 @@ pub use owner::{NativeIoLease, NativeIoOwner};
 pub use sql::OwnedConnection;
 pub use transaction_scope::TransactionScope;
 #[cfg(not(target_os = "linux"))]
-pub use unsupported::{NativeIoLease, NativeIoOwner, registered_receipt};
+pub use unsupported::{registered_receipt, NativeIoLease, NativeIoOwner};
 #[cfg(target_os = "linux")]
 pub use vfs::registered_receipt;
 
