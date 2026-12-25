@@ -1243,3 +1243,6 @@ fn current_paid_observation_rechecks_original_receipts_and_settlement_on_both_ba
 
 #[path = "native_task_operation_v2/learning_contract.rs"]
 mod learning_contract;
+
+#[path = "native_task_operation_v2/fresh_circuit_evaluation.rs"]
+mod fresh_circuit_evaluation;
