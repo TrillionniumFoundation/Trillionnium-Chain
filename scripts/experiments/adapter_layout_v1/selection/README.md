@@ -122,3 +122,126 @@ The [tests](test_allocation.py) also exhaust the two-draw history tree.
 Run the solver by absolute path in an empty working directory, then
 compare its result.json to the archived bytes or pass its path to
 dp_checker.py. The solver refuses to overwrite an earlier result.
+
+## Round cost
+
+For a fixed batch b and a per-round overhead h in units of the cost of
+one comparison, total cost is N(1 + h/b) on every path. The same rule
+is optimal at that b. The [exact intersections](frontier.py) use the
+rational expectations in the record. The table gives the winning batch
+until the next crossover. At the boundary both neighbors are optimal.
+
+| Minimum h, rounded | Batch |
+| ---: | ---: |
+| 0 | 1 |
+| 0.00986 | 2 |
+| 0.04110 | 4 |
+| 0.17840 | 8 |
+| 0.69784 | 16 |
+| 3.59453 | 32 |
+| 21.86910 | 64 |
+| 197.45226 | 128 |
+
+Batch 256 is dominated by 128 for linear cost. The comparison assumes the
+same overhead at every round, no overlap and one fixed grid per trial. It
+does not optimize variable batch sizes, parallel hardware or queueing.
+
+## A win can be a regression
+
+The [discovery replay](utility_replay.py) takes the exact 32 previously
+fitted [adapters](../README.md). Keep the fitted matrices frozen and
+generate 256 fresh rows per case. Score a win if the candidate squared
+error is strictly less than 95% of the parent's. Apply all three batch-8
+policies and integrate their exact mixture. No policy random draw is used.
+
+For each of the 16 shifted candidates also use a new distribution with
+an independent direction coefficient c equal to 1 with probability 4/5
+and −3 otherwise. With independent random signs x and e, teacher T and
+adapter M, the residual observation is y = cxT + e/16. The stationary
+case sets T to zero. The common base cancels. At reversal probability q
+the population mean squared errors per component are exactly
+
+```math
+P=(1+8q)\|T\|_F^2/d+1/256,
+\qquad C=P+(\|M\|_F^2-2(1-4q)\langle T,M\rangle_F)/d.
+```
+
+These formulas use the actual fitted FP32 factors interpreted as real
+numbers. The implementation computes in binary64. The [48 records](replay.json)
+are 32 original candidates and 16 additional conditions. They are a
+diagnostic comparison. They do not constitute a 48-test family at 5%.
+
+| Condition | Cases | Median wins of 256 | Win rule adopts | Capped rule adopts | Mean rule adopts | Meets 5% population goal | Median C/P |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shift | 16 | 256 | 16 | 16 | 16 | 16 | 0.1124 |
+| Stationary | 16 | 0 | 0 | 0 | 0 | 0 | 1.0294 |
+| Mixture | 16 | 202.5 | 16 | 13 | 0 | 0 | 1.2206 |
+
+For the capped rule, limit each loss to 0.25 separately. Divide the
+difference of 95% of the capped parent and the capped candidate by 0.25.
+For this score Z, average the five running products of 1 + rZ with rates
+0.25, 0.50, 0.75, 0.90 and 0.99, and adopt at the first batch end with
+average at least 640. Under a nonpositive conditional mean of Z this
+controls erroneous adoption for the *capped* metric. In the mixture
+628 of 4,096 rows exceed at least one cap. Capping changes the objective.
+The original two rules and all observations were preserved when adding
+the uncapped rule. This last rule was designed after seeing the failures.
+
+## Sequential evidence for raw mean loss
+
+Write G = 0.95 times parent loss minus candidate loss on one paired row.
+Suppose the conditional mean is nonpositive and the following envelope
+is available at every draw with predetermined a and b, both nonnegative.
+
+```math
+\mathbb{E}[G^2\mid\mathcal F] + b\mathbb{E}[G\mid\mathcal F] \le a.
+```
+
+For a predictable positive rate t with tb ≤ 4 use the factor
+
+```math
+F(G)=\frac{(1+tG/2)_+^2}{1+t^2a/4}.
+```
+
+The conditional expectation of the numerator is bounded by
+1 + t²a/4 + (t − t²b/4) E[G given the past]. Its last term is nonpositive.
+Starting from one, the product is a nonnegative supermartingale under
+this null. Stopping by the finite cap gives a probability of ever reaching
+640 of at most 1/640, including when checking only at batch ends.
+Failure to cross retains the parent. There is no miss guarantee for this
+rule. A marginal nonpositive average without the conditional hypotheses
+does not suffice.
+
+The [moment calculation](mean_guard.py) obtains the envelope from the
+known synthetic generator. Conditional on c put U = cT. The quadratic
+form for dG on the independent signs has diagonal blocks
+A = −0.05 UUᵀ + UMᵀ + MUᵀ − MMᵀ and −0.05 I/256, and off-diagonal block
+H = (M − 0.05 U)/16. Its mean is the trace. Only off-diagonal entries
+contribute to variance, since squared signs equal one and differing
+unordered coordinate pairs have zero covariance. Thus
+
+```math
+\mathrm{Var}(G\mid c)=
+2(\|A-\mathrm{diag}(A)\|_F^2+2\|H\|_F^2)/d^2.
+```
+
+Here diag(A) is the diagonal matrix. Fit the nonnegative slope b to the
+two conditional points in (mean, second moment) coordinates using the
+negative secant slope truncated at zero. For a, take the maximum second
+moment plus b times mean across those two points and zero. Convexity of
+mixtures preserves the inequality for every reversal probability. The
+rate and an extra 1e−12 numerical margin are fixed before reading rows.
+The margin has no formal floating-point error proof.
+
+Median rows used by the mean rule are 88, 256 and 256 in table order.
+The replay generates all 256 rows even after a decision, so these counts
+are stopping indices. The rule uses knowledge of both synthetic mechanisms
+including the teacher. Such an envelope has not been established for
+ordinary Hepta work. Independent task data, distribution changes, error
+budgets and retention still require their own checks.
+
+Run `PYTHONPATH=.. OPENBLAS_NUM_THREADS=1 python3 -OB test_utility.py`
+from this directory for the [regression tests](test_utility.py) with
+NumPy 2.3.5. Run frontier.py with Python 3.11 or later. A fresh utility
+replay writes replay.json into a new working directory with the adapter
+directory on PYTHONPATH. Existing output is refused.
