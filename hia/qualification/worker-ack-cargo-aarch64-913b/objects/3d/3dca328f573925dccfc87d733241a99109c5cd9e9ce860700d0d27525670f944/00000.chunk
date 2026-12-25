@@ -1,0 +1,4 @@
+
+thread 'main' (16) panicked at crates/trnm-worker-task-state-boundary/decisions_direct_build.rs:158:5:
+direct Worker decisions require the clock-candidate boundary feature
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

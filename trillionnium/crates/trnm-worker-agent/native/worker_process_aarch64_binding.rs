@@ -3,7 +3,7 @@ pub const TARGET: &str = "aarch64-unknown-linux-gnu";
 pub const PROFILE: &str = "aarch64-direct";
 pub const OBJECT_COUNT: usize = 8;
 pub const MANIFEST_BYTES: u64 = 98766;
-pub const MANIFEST_SHA256: &str = "ebaf5383e50a7528f72b40765d563d74b6cf29ae435e6463c19ab5bc94b246d3";
+pub const MANIFEST_SHA256: &str = "756efc5146260532d6f57c89e4fa0fc9e01369fdc110e7750dbf0da0f4a77d02";
 pub const HEX_BYTES: u64 = 122133;
 pub const HEX_SHA256: &str = "ebccb4d3c25315b022c80bfd1dff96432bb6e2aaba1e4fc18a6e8c700c903bc3";
 pub const ARCHIVE_BYTES: u64 = 61066;
@@ -42,7 +42,7 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ("trillionnium/Cargo.lock", 42774, 0o644, "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"),
     ("trillionnium/Cargo.toml", 2366, 0o644, "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"),
     ("trillionnium/crates/trnm-worker-agent/Cargo.toml", 2121, 0o644, "6cce2c72d451bc810113e218e66e684c641847dd4db23bd2a8b23a4a4f8dac37"),
-    ("trillionnium/crates/trnm-worker-agent/build.rs", 21601, 0o644, "9551680c50acaac7bb36e7570a91f08f4652ec1ba7145edc879f2b62a6c3da84"),
+    ("trillionnium/crates/trnm-worker-agent/build.rs", 21997, 0o644, "3ca04943094d10fe1781533aafc8e7e38c583f72e739a927d2789b76439b44db"),
     ("trillionnium/crates/trnm-worker-agent/build_worker_group_signal.rs", 4893, 0o644, "4aea71d0b0068774768ebfbe41ac664b6998bb809be990d147e94a60e23bb6d8"),
     ("trillionnium/crates/trnm-worker-agent/build_worker_pidfd.rs", 4669, 0o644, "2a87c5ebc1cbed82c167732706a54a8919a6b11598a263af62146898a8615e5a"),
     ("trillionnium/crates/trnm-worker-agent/build_worker_pipe.rs", 4743, 0o644, "85ca29325fb6d2667d634f6f9d30ea4343b62cb1e28f4a315f4103682ae3be35"),

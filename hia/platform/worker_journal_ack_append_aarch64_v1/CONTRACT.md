@@ -20,6 +20,15 @@ original WJASIMG1 tag plus that complete Reader image, preserves the original
 capacity/refusal order and copies only the two declared reader sections. All
 other object bytes must equal the actual native reference.
 
+The complete 2,936-byte append text is placed in its own RX section directly
+before the existing Reader sections. The final linker asserts the original ADR
+state displacement and all original Reader size and adjacency constraints.
+The source-owned script has a complete exact inverse to the original script;
+its changed placement requires the separately pinned 52-command native matrix
+and the actual two-MiB old/new link-and-execute fixture. Packaging rebinds all
+six objects in the thirteen retained static images. None of these layout gates
+replaces the full selected Worker Cargo qualification.
+
 The framed Ack entry preserves the 160-byte result, clock-before-allocation
 ordering, complete HIA encoding before filesystem effects, original JSON
 admission and 64 MiB/history limits, first-error precedence and owned cleanup.

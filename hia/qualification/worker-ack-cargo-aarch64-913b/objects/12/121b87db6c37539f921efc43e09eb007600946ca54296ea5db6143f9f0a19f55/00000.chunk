@@ -1,0 +1,6 @@
+
+thread 'main' (32) panicked at crates/trnm-worker-agent/build.rs:83:5:
+assertion `left == right` failed: verified direct Worker decisions metadata is missing
+  left: Err(NotPresent)
+ right: Ok("aarch64-direct")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

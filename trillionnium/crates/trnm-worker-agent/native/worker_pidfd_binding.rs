@@ -1,9 +1,9 @@
 // Generated from the source-bound owned Worker pidfd build.
 pub const ARCHIVE_BYTES: u64 = 9090;
 pub const ARCHIVE_SHA256: &str = "6a97c92ae154050f5fb71cf4519f7150830da09d2a93f4f805459b8d814558b3";
-pub const MANIFEST_BYTES: u64 = 18198;
+pub const MANIFEST_BYTES: u64 = 19480;
 pub const MANIFEST_SHA256: &str =
-    "a2a78bc51d4f4295d9b17f5d4e1aa2ba3e9021acdd4b673ee110eec6634eebc3";
+    "ae1a3ceeed8e8c8b47efac37e9ecc7f47876e1a92e5e06ec9a9eef97702fad01";
 pub const HEX_BYTES: u64 = 18181;
 pub const HEX_SHA256: &str = "b7279f6f8625b9d7105dda8ef800053df09f99b299ca3c991a4e6c1791f798b7";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
@@ -75,9 +75,9 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build.rs",
-        21601,
+        21997,
         420,
-        "9551680c50acaac7bb36e7570a91f08f4652ec1ba7145edc879f2b62a6c3da84",
+        "3ca04943094d10fe1781533aafc8e7e38c583f72e739a927d2789b76439b44db",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build_worker_pidfd.rs",

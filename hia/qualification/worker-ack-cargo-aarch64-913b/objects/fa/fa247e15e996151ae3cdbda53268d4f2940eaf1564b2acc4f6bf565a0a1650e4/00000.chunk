@@ -1,0 +1,4 @@
+
+thread 'main' (20) panicked at crates/trnm-worker-task-state-boundary/decisions_direct_build.rs:171:5:
+native Worker decisions requires aarch64-unknown-linux-gnu host and target
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

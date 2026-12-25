@@ -8,6 +8,8 @@ use std::{
 };
 
 const SOURCE: &str = "../../../hia/src/worker_agent/task_state_advance.hepta";
+#[cfg(unix)]
+mod ack_append_aarch64_build;
 #[path = "ack_append_current_build.rs"]
 mod ack_append_build;
 mod clock_build;
@@ -75,7 +77,13 @@ fn main() {
     select_payload_digest();
     task_lock_build::configure();
     log_append_build::configure();
-    ack_append_build::configure();
+    #[cfg(unix)]
+    let direct_ack = ack_append_aarch64_build::configure_if_selected();
+    #[cfg(not(unix))]
+    let direct_ack = false;
+    if !direct_ack {
+        ack_append_build::configure();
+    }
     ingress_flush_update_build::configure();
     private_owner_bridge_build::configure();
     if !direct_decisions_selected {

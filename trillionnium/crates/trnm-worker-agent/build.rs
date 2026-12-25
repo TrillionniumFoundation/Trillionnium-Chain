@@ -1,4 +1,8 @@
 #[cfg(unix)]
+#[path = "build_worker_ack_aarch64.rs"]
+mod worker_ack_aarch64;
+
+#[cfg(unix)]
 #[path = "build_worker_process_aarch64.rs"]
 mod worker_process_aarch64;
 
@@ -389,32 +393,41 @@ fn main() {
         println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-T,{script}");
         println!("cargo::rustc-cfg=worker_task_lock_hia");
     }
-    if let Some(profile) = std::env::var_os(ACK_APPEND_PROFILE) {
-        assert!(
-            std::env::var_os("CARGO_FEATURE_WORKER_TASK_STATE_CANDIDATE").is_some(),
-            "Worker Ack append profile requires --features worker-task-state-candidate"
-        );
-        assert_eq!(
-            profile,
-            std::ffi::OsStr::new("selfhost"),
-            "unsupported Worker Ack append profile"
-        );
-        assert!(
-            std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
-                && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
-            "native Worker Ack append requires x86_64-unknown-linux-gnu host and target"
-        );
-        let script = std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_ACK_APPEND_LINKER_SCRIPT")
-            .expect("verified native Worker Ack linker script metadata is missing");
-        assert!(
-            std::path::Path::new(&script).is_absolute()
-                && !script.contains([',', '\n', '\r', '\0']),
-            "invalid verified native Worker Ack linker script path"
-        );
-        println!("cargo::rerun-if-changed={script}");
-        println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-T,{script}");
-        println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-z,noexecstack,-z,relro,-z,now");
-        println!("cargo::rustc-cfg=worker_ack_append_hia");
+    #[cfg(unix)]
+    let direct_ack = worker_ack_aarch64::configure_if_selected();
+    #[cfg(not(unix))]
+    let direct_ack = false;
+    if !direct_ack {
+        if let Some(profile) = std::env::var_os(ACK_APPEND_PROFILE) {
+            assert!(
+                std::env::var_os("CARGO_FEATURE_WORKER_TASK_STATE_CANDIDATE").is_some(),
+                "Worker Ack append profile requires --features worker-task-state-candidate"
+            );
+            assert_eq!(
+                profile,
+                std::ffi::OsStr::new("selfhost"),
+                "unsupported Worker Ack append profile"
+            );
+            assert!(
+                std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
+                    && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
+                "native Worker Ack append requires x86_64-unknown-linux-gnu host and target"
+            );
+            let script =
+                std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_ACK_APPEND_LINKER_SCRIPT")
+                    .expect("verified native Worker Ack linker script metadata is missing");
+            assert!(
+                std::path::Path::new(&script).is_absolute()
+                    && !script.contains([',', '\n', '\r', '\0']),
+                "invalid verified native Worker Ack linker script path"
+            );
+            println!("cargo::rerun-if-changed={script}");
+            println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-T,{script}");
+            println!(
+                "cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-z,noexecstack,-z,relro,-z,now"
+            );
+            println!("cargo::rustc-cfg=worker_ack_append_hia");
+        }
     }
     if let Some(profile) = std::env::var_os(INGRESS_PROFILE) {
         assert!(

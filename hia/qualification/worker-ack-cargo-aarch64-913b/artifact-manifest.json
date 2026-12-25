@@ -1,0 +1,865 @@
+{
+  "admitted_file_count": 23375,
+  "all_deduplicated_originals_compared_byte_for_byte": true,
+  "all_original_files_reconstructed_equal": true,
+  "chunk_limit_bytes": 8388608,
+  "complete_arm_source_count": 10834,
+  "complete_current_finite_dependency_closure": true,
+  "complete_x64_source_count": 10833,
+  "current_native_capture_count": 10,
+  "current_qualification_reference_count": 14991,
+  "current_qualifications": {
+    "actual_build_script_control_product": {
+      "identity": {
+        "bytes": 354871,
+        "sha256": "db85bb8aa16826469df888deca536ca62e83ce23c4da23c787b7cbb09aaa1ebc"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-cargo-layout-product-r1/actual-build-script-controls-r1/products/proof/result.json"
+    },
+    "actual_build_script_controls": {
+      "identity": {
+        "bytes": 8689,
+        "sha256": "3607eb770ee298b128ea45dd39482433d853a45cebc4e2ceb8305f29f2581534"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-cargo-layout-product-r1/actual-build-script-controls-r1/result.json"
+    },
+    "native_worker": {
+      "identity": {
+        "bytes": 14652,
+        "sha256": "c9ac506b5eddf9f542803434fe3790ff600b08891ff1adda2762a4badb369f80"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-cargo-layout-product-r1/native-worker-qualification-r1/result.json"
+    },
+    "native_worker_product": {
+      "identity": {
+        "bytes": 8345585,
+        "sha256": "af170036497d3e946ada60aae4c18609f7f9f0728e853c721e9d68351cb546a9"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-cargo-layout-product-r1/native-worker-qualification-r1/products/proof/result.json"
+    },
+    "retained_x64": {
+      "identity": {
+        "bytes": 687891,
+        "sha256": "8ba35931958d3eecaaaf7a3e7192010c118a4cb13d0d7155c1c4d6e637d1ab8f"
+      },
+      "path": "/data/chain-hia-913b-worker-ack-x64-qualification-r3/products/result.json"
+    }
+  },
+  "encoded_unique_bytes": 1579657732,
+  "excluded_duplicate_or_build_cache_directories": [
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-cargo-arm64-publication-controls-b-r1/complete-artifact-collection-admission-r1",
+      "reason": "separately retained complete objects, operational Git checkout, current output, bytecode cache or original link topology"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-cargo-arm64-publication-controls-b-r1/x64-independent-reconstruction-r1/objects",
+      "reason": "separately retained complete objects, operational Git checkout, current output, bytecode cache or original link topology"
+    },
+    {
+      "identity": {
+        "bytes": 525929466,
+        "sha256": "4644128c5c787d90221ca3ef35d776a3b3b8c06b6613c7cadebe92b8010b72db"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-cargo-arm64-publication-controls-b-r1/x64-original-package-transfer-r1/incoming/originals.tar.gz",
+      "physical_mode": 384,
+      "reason": "duplicate transfer archive only; every contained product original independently reconstructed and retained, no archive-byte preservation claim"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-cargo-arm64-publication-controls-b-r1/x64-independent-reconstruction-r2/objects",
+      "reason": "separately retained complete objects, operational Git checkout, current output, bytecode cache or original link topology"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-cargo-arm64-publication-r1/repository",
+      "reason": "separately retained complete objects, operational Git checkout, current output, bytecode cache or original link topology"
+    }
+  ],
+  "failure_original_labels": [
+    {
+      "error": {
+        "message": "command returned nonzero: default-ordinary-build",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_directory_sync_v1/qualify_node.py\", line 145, in main\n    report[\"modes\"][mode] = futures[mode].result()\n                            ~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 450, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 395, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 86, in run\n    result = ctx.run(self.task)\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 73, in run\n    return fn(*args, **kwargs)\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualify.py\", line 178, in execute_mode\n    raw = commands.run(mode + \"-\" + actions[role], cargo_argv(root, settings[\"rust_bin\"], mode, actions[role]), build_env)\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualification_common.py\", line 708, in run\n    require(returncode == 0, \"command returned nonzero: \" + label)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/node_init_elf.py\", line 32, in require\n    raise ValueError(diagnostic)\nValueError: command returned nonzero: default-ordinary-build\n",
+        "type": "ValueError"
+      },
+      "label": "arm-qualified-sources/hia/qualification/node-directory-sync-20261223-c9ac/ordinary-r1-failure.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "selected build native archive path is missing or duplicated",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_directory_sync_v1/qualify_node.py\", line 145, in main\n    report[\"modes\"][mode] = futures[mode].result()\n                            ~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 443, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 395, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 86, in run\n    result = ctx.run(self.task)\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 73, in run\n    return fn(*args, **kwargs)\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualify.py\", line 188, in execute_mode\n    bindings.append(build_binding(rows, metadata, mode, Path(build_env[\"CARGO_TARGET_DIR\"]), archive, role_evidence))\n                    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualify.py\", line 95, in build_binding\n    require(len(candidates) == 1, \"selected build native archive path is missing or duplicated\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/node_init_elf.py\", line 32, in require\n    raise ValueError(diagnostic)\nValueError: selected build native archive path is missing or duplicated\n",
+        "type": "ValueError"
+      },
+      "label": "arm-qualified-sources/hia/qualification/node-directory-sync-20261223-c9ac/ordinary-r2-failure.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "arm-qualified-sources/hia/qualification/worker-audit-format-20261223-c9ac/failures/r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "AttributeError(\"module 'os' has no attribute 'getxattr'\")",
+      "label": "mac/qualified-initial-cargo/append-reader-layout-native-r1/envelope-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "KeyError('linux_library_mode')",
+      "label": "mac/qualified-initial-cargo/append-reader-layout-native-r1/envelope-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('original preflight failed')",
+      "label": "mac/qualified-initial-cargo/complete-current-x64-source-admission-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual command failed: selected-ordinary-worker-build",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/chain-hia-913b-worker-ack-aarch64-cargo-product-r1/worker-cargo-qualification-controls-r1/qualify-three-profile-worker-ack-native.py\", line 310, in <module>\n    ordinary_raw,ordinary_cmd=command(mode+\"-ordinary-worker-build\",[TOOLS/\"cargo\",\"build\",*common,\"--bin\",\"trnm-worker-agent\",\"--message-format=json\"],ee,ROOT/\"trillionnium\",timeout=1200)\n                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/chain-hia-913b-worker-ack-aarch64-cargo-product-r1/worker-cargo-qualification-controls-r1/qualify-three-profile-worker-ack-native.py\", line 63, in command\n    if expected_exit is not None:need(row[\"exit_code\"]==expected_exit and not row[\"timed_out\"],\"actual command failed: \"+name)\n                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/chain-hia-913b-worker-ack-aarch64-cargo-product-r1/worker-cargo-qualification-controls-r1/qualify-three-profile-worker-ack-native.py\", line 9, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: actual command failed: selected-ordinary-worker-build\n",
+        "type": "ValueError"
+      },
+      "label": "mac/qualified-initial-cargo/native-worker-qualification-r1/products/proof/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual command failed: native-three-profile-full-worker')",
+      "label": "mac/qualified-initial-cargo/native-worker-qualification-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('fourteenth private reader root differs')",
+      "label": "mac/qualified-initial-cargo/retained-arm-source-map-plan-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('exact original vendor boundary')",
+      "label": "mac/qualified-initial-cargo/retained-forty-source-admission-r1/products/proof/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "AssertionError()",
+      "label": "mac/qualified-initial-cargo/retained-forty-source-admission-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "AttributeError(\"'list' object has no attribute 'logged'\")",
+      "label": "mac/qualified-initial-cargo/retained-x64-ack-source-probe-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "label": "mac/qualified-initial-cargo/retained-x64-ack-source-probe-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('canonical original ownership bytes')",
+      "label": "mac/qualified-initial-cargo/static-cargo-source-definition-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('whole original v5 manifest except source table unchanged')",
+      "label": "mac/qualified-initial-cargo/x64-qualified-evidence-transfer-r1/extracted/desktop/qualified-original-x64-metadata-installation-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('only four actual linker output coordinates differ across full original proofs')",
+      "label": "mac/qualified-initial-cargo/x64-qualified-evidence-transfer-r1/extracted/desktop/qualified-original-x64-metadata-installation-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "RuntimeError('Direct target compiler revision or tree differs from its lock')",
+      "label": "mac/qualified-initial-cargo/x64-qualified-evidence-transfer-r1/extracted/desktop/retained-x64-ack-source-probe-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "KeyError('sources')",
+      "label": "mac/qualified-layout/qualified-layout-archive-and-source-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('normal parent/source command: complete-parent-leaf-roster')",
+      "label": "mac/qualified-layout/source-layout-admission-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('normal parent/source command: normal-complete-parent-write-tree')",
+      "label": "mac/qualified-layout/source-layout-admission-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "Error([('/tmp/trnm-ack-borrowed-ordinary-eoxlc5_u/case/fs/raw_\\udcff.jsonl', '/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-platform-authoring-r2/products/qualification/retained-borrowed-ordinary/fs/raw_\\udcff.jsonl', \"[Errno 1] Operation not permitted: '/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-platform-authoring-r2/products/qualification/retained-borrowed-ordinary/fs/raw_\\\\udcff.jsonl'\")])",
+      "label": "mac/referenced-current-or-history-originals/01edc0fd7a9737fea453332bef60e4ebd22af8170dff53227167513f1b57103f/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 54, in <module>\n    run('actual-native-callable-qualification',argv,900)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 17, in run\n    assert p.returncode==0,name\n           ^^^^^^^^^^^^^^^\nAssertionError: actual-native-callable-qualification\n",
+      "label": "mac/referenced-current-or-history-originals/75b30b5f6552377015a39a900a6d284867bdfef31b11d94fa80e9de9bc859290/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('original command: before-actual-original-root-hia-api')",
+      "label": "mac/referenced-current-or-history-originals/875317161f29ebdba85f6a027558e91cc8cc0d866bbc16a606ae3ed7cae5e474/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('exact member exported definitions')",
+      "label": "mac/referenced-current-or-history-originals/cb43240579ca2752d2a4e28cb1594d38b81e6ac5bb80baa10435838ba4414aae/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError(\"'/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/whitespace-projection-definition-r2/before/hia/platform/worker_journal_read_aarch64_v1/emitter.hepta' is not in the subpath of '/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/repository/hia'\")",
+      "label": "mac/referenced-current-or-history-originals/d5a75b3eccb415b9d254773bb94d4074e0d83cd5b914931908494c4c3fee95b1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('exact original whole identity and recorded mode')",
+      "label": "publication-controls/x64-independent-reconstruction-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('one stale qualified ownership registration and actual source blob')",
+      "label": "publication-originals/qualified-source-gates-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('original command failed: original-migration-source-gate')",
+      "label": "publication-originals/qualified-source-gates-r2/result.json",
+      "status": "FAIL"
+    }
+  ],
+  "files_count": 23405,
+  "files_shards": [
+    {
+      "identity": {
+        "bytes": 250343,
+        "sha256": "d7dd9caad1eb0b408a21416a68ec3c9257cc6f8d3a4497db30a4fe10017a25fc"
+      },
+      "path": "manifests/files-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 254608,
+        "sha256": "81645c7bb5803bb3b0618bfd069230bf84f8061ecaed97868ef9fc1f38125fa4"
+      },
+      "path": "manifests/files-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 254553,
+        "sha256": "cef380b12e9b489815f39488d9049fdbae41cdbc308f942a2a5779a6ff132b32"
+      },
+      "path": "manifests/files-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 252291,
+        "sha256": "51fa97937601e305d14684a3c7e152851faaa2782af71eee3827d825cfabc099"
+      },
+      "path": "manifests/files-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 252140,
+        "sha256": "9ee4399d42851f4e4a8e1bcb2c45613eb1b24dcc029d277c3dfed00cdad447da"
+      },
+      "path": "manifests/files-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 248657,
+        "sha256": "e3584b4269f23c9af958e525915536f7e1c1850f5dbad77412029d023acecd44"
+      },
+      "path": "manifests/files-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 249479,
+        "sha256": "d8b4dca817ab2129b494346da84901b7806d5e518781f90b3a81a734d248fa23"
+      },
+      "path": "manifests/files-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 252355,
+        "sha256": "625c58feba7b71343d0f3d129ad27b2ff839f51217464e13666f1d878f37a510"
+      },
+      "path": "manifests/files-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 260192,
+        "sha256": "6727cc987546565a32cb5681c510d72976cdd90c3efe7b6fa0289d4785d9a643"
+      },
+      "path": "manifests/files-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 266911,
+        "sha256": "320999dec2a5db03e123996cf23a7bc44f6ae64f678a9edfccefa18d964d929c"
+      },
+      "path": "manifests/files-00009.json"
+    },
+    {
+      "identity": {
+        "bytes": 265607,
+        "sha256": "2d41937f1a266aeb419c70622b536f480afee0b0d8c1b2f9124b8373d921fb02"
+      },
+      "path": "manifests/files-00010.json"
+    },
+    {
+      "identity": {
+        "bytes": 265979,
+        "sha256": "feef5c6f6c312a719b8613e433ca2de259f846de58f0aae94be5d70f33526b46"
+      },
+      "path": "manifests/files-00011.json"
+    },
+    {
+      "identity": {
+        "bytes": 247223,
+        "sha256": "b8398b559018fba00f5ced2699db497ef08df6a1dd1a77a4b68c00d34016f38e"
+      },
+      "path": "manifests/files-00012.json"
+    },
+    {
+      "identity": {
+        "bytes": 246018,
+        "sha256": "fb0d57b4767436df4f16a2b90cdbb950ae15f483b92fc7c128e7d40103d8245d"
+      },
+      "path": "manifests/files-00013.json"
+    },
+    {
+      "identity": {
+        "bytes": 248220,
+        "sha256": "d99107866f59999949fda62adad36ac0666e6ea83e334de7ddb9722575a42648"
+      },
+      "path": "manifests/files-00014.json"
+    },
+    {
+      "identity": {
+        "bytes": 245397,
+        "sha256": "dcbbec81c2b6eefed098f1e9731c489f5076ed950d0d297fc4f0fb02bae74ef1"
+      },
+      "path": "manifests/files-00015.json"
+    },
+    {
+      "identity": {
+        "bytes": 246961,
+        "sha256": "bfec9c7509873e7a74e5ec368f9824ac80e0f9276c4bca8df7754349b1aad942"
+      },
+      "path": "manifests/files-00016.json"
+    },
+    {
+      "identity": {
+        "bytes": 253499,
+        "sha256": "a09f690b532fced032b17c45539bdf29fc44b87b26296074964ba1a8d32f877e"
+      },
+      "path": "manifests/files-00017.json"
+    },
+    {
+      "identity": {
+        "bytes": 261459,
+        "sha256": "a5c64154bc312c6c7c7de663a99cf837a2d5a90ed4353a2f55af42e90cc798fe"
+      },
+      "path": "manifests/files-00018.json"
+    },
+    {
+      "identity": {
+        "bytes": 259742,
+        "sha256": "b7d8219c2ee7073e7ba6ec024bf3e709095cb2adb0577ee66002af10a33263b2"
+      },
+      "path": "manifests/files-00019.json"
+    },
+    {
+      "identity": {
+        "bytes": 258093,
+        "sha256": "08151e4253ce0e3e1b8313aceae309e0db74ba08aa31b4f344bbfa824459d7fd"
+      },
+      "path": "manifests/files-00020.json"
+    },
+    {
+      "identity": {
+        "bytes": 268774,
+        "sha256": "a44913f16458a102116c7b91284e718ae6ddc5fdfea9a20a898e31acbfe16490"
+      },
+      "path": "manifests/files-00021.json"
+    },
+    {
+      "identity": {
+        "bytes": 280991,
+        "sha256": "d284648fc5b7fb70fae504cd47e6fc9f8e0029db779d6494e11e7f19a7b3b301"
+      },
+      "path": "manifests/files-00022.json"
+    },
+    {
+      "identity": {
+        "bytes": 265506,
+        "sha256": "131990f3ddcdc5eb46309b716737133353c3c81c37115c51e464a7400f9d6b1c"
+      },
+      "path": "manifests/files-00023.json"
+    },
+    {
+      "identity": {
+        "bytes": 276706,
+        "sha256": "ec6d7f836ff9871c66d3cc397943b7bab5e4b9a4c491496f7cb40becb4ecbaf5"
+      },
+      "path": "manifests/files-00024.json"
+    },
+    {
+      "identity": {
+        "bytes": 297865,
+        "sha256": "61db2920bb7720b83b794201e38ed3a857cd68c90237ec9dbe3b5ff780e69396"
+      },
+      "path": "manifests/files-00025.json"
+    },
+    {
+      "identity": {
+        "bytes": 299961,
+        "sha256": "f10a6e745851ea445e1748be84b1eeb773a8cb7b38460aac87d1484bb2920174"
+      },
+      "path": "manifests/files-00026.json"
+    },
+    {
+      "identity": {
+        "bytes": 303288,
+        "sha256": "e35baaaa1e16d402b067af7a3ee5ec6027b9bdd42b32cb212233732f096e4f81"
+      },
+      "path": "manifests/files-00027.json"
+    },
+    {
+      "identity": {
+        "bytes": 290901,
+        "sha256": "bc6ece78debf5164070e36879cb2baaec95f1bae6a98d67254cbe749eff9ae4a"
+      },
+      "path": "manifests/files-00028.json"
+    },
+    {
+      "identity": {
+        "bytes": 290143,
+        "sha256": "cff4e4a88363a90deb05d85d6887e8fe88645077d1cd1ffaba9debbaa9947ecf"
+      },
+      "path": "manifests/files-00029.json"
+    },
+    {
+      "identity": {
+        "bytes": 276524,
+        "sha256": "0e360323ea441b82f609cfdb42e903704da4a8ef7c638dbc8419b7d5d303e341"
+      },
+      "path": "manifests/files-00030.json"
+    },
+    {
+      "identity": {
+        "bytes": 267150,
+        "sha256": "97a8043c148c4845af6d4faac3b89943b0010f3be472c34372290053e7ef6a77"
+      },
+      "path": "manifests/files-00031.json"
+    },
+    {
+      "identity": {
+        "bytes": 273523,
+        "sha256": "6630956b02e345b6f14230605090bc76c1322eeae9ae26f282ce3617f6913134"
+      },
+      "path": "manifests/files-00032.json"
+    },
+    {
+      "identity": {
+        "bytes": 269262,
+        "sha256": "b27982f898c0cf2b0d536492b2e4f2acb7ae0436ba40d3a82eea7aabc89d1d9b"
+      },
+      "path": "manifests/files-00033.json"
+    },
+    {
+      "identity": {
+        "bytes": 274055,
+        "sha256": "e7fb1bdcac2317b84d7eea80c910fb9bed8a9119aeb557cc96736351691a1ec0"
+      },
+      "path": "manifests/files-00034.json"
+    },
+    {
+      "identity": {
+        "bytes": 273735,
+        "sha256": "f655d745819bef13cb21aa135b09ccbb5e362dd82c6192643eda50ef503ce893"
+      },
+      "path": "manifests/files-00035.json"
+    },
+    {
+      "identity": {
+        "bytes": 271726,
+        "sha256": "026dddb3d001205b05703651010d49e3f2c3351475bdc798181a3669fd62cebd"
+      },
+      "path": "manifests/files-00036.json"
+    },
+    {
+      "identity": {
+        "bytes": 265690,
+        "sha256": "abe17642e8cc686d98afeeb6ee1de465cfd02553dfb058fba750949e9c6d8dba"
+      },
+      "path": "manifests/files-00037.json"
+    },
+    {
+      "identity": {
+        "bytes": 280093,
+        "sha256": "ca3efcfa253b3950aab693bc53daf6af16d839ab85ea3ce8c416ee18192eae5f"
+      },
+      "path": "manifests/files-00038.json"
+    },
+    {
+      "identity": {
+        "bytes": 288184,
+        "sha256": "9c33da7a36251be65a86d66b5f47878f3ff32d8a171797cae36e6b6d85ebfd3c"
+      },
+      "path": "manifests/files-00039.json"
+    },
+    {
+      "identity": {
+        "bytes": 257789,
+        "sha256": "9b093bd100be46ab707978ab3972b48896e4c821d26171fdb71f6d8f7781f8ab"
+      },
+      "path": "manifests/files-00040.json"
+    },
+    {
+      "identity": {
+        "bytes": 267000,
+        "sha256": "bcaf8b2a36c2d2f7563a12af5b02b7a396b36054016a29eb9588b20889bfef59"
+      },
+      "path": "manifests/files-00041.json"
+    },
+    {
+      "identity": {
+        "bytes": 274995,
+        "sha256": "aaaa4b6efdb32c40c6a6128a166451e65ad176edfb654cb15b2d2b45cde7d897"
+      },
+      "path": "manifests/files-00042.json"
+    },
+    {
+      "identity": {
+        "bytes": 271241,
+        "sha256": "16c943e6440211566864784a74f001ede5702f5ff660d873bb4fe7a03c227f39"
+      },
+      "path": "manifests/files-00043.json"
+    },
+    {
+      "identity": {
+        "bytes": 272492,
+        "sha256": "c94a4add27cfa0168d2c71bf8586be5d67367eb3e719c6f6d717d519a86432e3"
+      },
+      "path": "manifests/files-00044.json"
+    },
+    {
+      "identity": {
+        "bytes": 263331,
+        "sha256": "b26e3977fa79bfb4bcfd5dc500fdbd432c94abd38c4b121fa024b87bd4efadc3"
+      },
+      "path": "manifests/files-00045.json"
+    },
+    {
+      "identity": {
+        "bytes": 214470,
+        "sha256": "fa07d065813b79809c2ead5681a3b8ba76f7e18bb3911903dd8072fc642c2e70"
+      },
+      "path": "manifests/files-00046.json"
+    }
+  ],
+  "historical_binary_index_identity_only": [
+    {
+      "classification": "HISTORICAL_NATIVE_PUBLISHER_BINARY_INDEX_IDENTITY_ONLY_NOT_A_CURRENT_PRODUCT_INPUT",
+      "complete_binary_original_retained": false,
+      "declared_modes": [],
+      "declared_path_observation": {
+        "actual_identity": {
+          "bytes": 11987975,
+          "sha256": "7351d219438f61e050cfde4256cd06ab129e809b6adc361ab9b1be651fe7a4dd"
+        },
+        "physical_mode": 384
+      },
+      "identity": {
+        "bytes": 9454957,
+        "sha256": "68d83d94c85d6f43b8c89f4f254e228d27ce53ede4b804bb8376179cfb034990"
+      },
+      "logical_staged_lists_not_substituted_for_binary_index": true,
+      "original_observations": {
+        "declared_modes": [
+          384
+        ],
+        "declared_path_observation": {
+          "current_physical_identity_differs": {
+            "bytes": 11987975,
+            "sha256": "7351d219438f61e050cfde4256cd06ab129e809b6adc361ab9b1be651fe7a4dd"
+          },
+          "physical_mode": 384
+        },
+        "identity": {
+          "bytes": 9454957,
+          "sha256": "68d83d94c85d6f43b8c89f4f254e228d27ce53ede4b804bb8376179cfb034990"
+        },
+        "origins": [
+          {
+            "file": "qualified-initial-cargo/publication-source-alignment-r1/equivalence-originals/definition.json",
+            "json_path": [
+              "publication_index"
+            ]
+          },
+          {
+            "file": "qualified-initial-cargo/publication-source-alignment-r1/equivalence-originals/mac-equivalence.json",
+            "json_path": [
+              "publication_index"
+            ]
+          },
+          {
+            "file": "qualified-initial-cargo/publication-source-alignment-r1/equivalence-originals/native-equivalence.json",
+            "json_path": [
+              "publication_index"
+            ]
+          }
+        ],
+        "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-r1/repository/.git/index"
+      },
+      "origins": [
+        {
+          "file": "mac-inventory",
+          "json_path": [
+            "unresolved"
+          ]
+        },
+        {
+          "file": "publication-controls/qualified-evidence-inventory-mac-r1/complete-observed-reference-roster.json",
+          "json_path": [
+            "unresolved",
+            0
+          ]
+        },
+        {
+          "file": "publication-controls/qualified-evidence-inventory-mac-r1/result.json",
+          "json_path": [
+            "unresolved_summary",
+            0
+          ]
+        }
+      ],
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-r1/repository/.git/index"
+    }
+  ],
+  "historical_external_ancestor_reference_materialization_claimed": false,
+  "new_git_file_limit_bytes": 16777216,
+  "objects_count": 14425,
+  "objects_shards": [
+    {
+      "identity": {
+        "bytes": 363930,
+        "sha256": "5ec11b9658061feed4cca2f968d696872433516c653066619636696e17c2cc59"
+      },
+      "path": "manifests/objects-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 363640,
+        "sha256": "ae7155e43daaa3b262100f7fe68c662529ff2055095f44f769842fd478aef68d"
+      },
+      "path": "manifests/objects-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 363622,
+        "sha256": "bc7a0c90f2c9780c049f7c0cbae22711f1febf6933773671db9b87728c2dda8e"
+      },
+      "path": "manifests/objects-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 363630,
+        "sha256": "147c5548ebea651b264abc7a903a599b76d6eae9ffb6c7e5bf8492376bed1127"
+      },
+      "path": "manifests/objects-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 363517,
+        "sha256": "9f7c02271a28058389bbc8245a7b950ec91aac79dbaf4bebda9ebca62ec63439"
+      },
+      "path": "manifests/objects-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 363529,
+        "sha256": "babb3a598ce04e92759a466d048d778c873574acd6469cf924f0534965ef8d88"
+      },
+      "path": "manifests/objects-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 363666,
+        "sha256": "11f43ea6bd73de2155f4c4f5c08ef614f8121cac4c6c2fc4cebe77dd453dbefe"
+      },
+      "path": "manifests/objects-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 384796,
+        "sha256": "ecc50c108a1dfa0fa672a87532aa55103f4fc22a41fd2362c0e71a673d735d69"
+      },
+      "path": "manifests/objects-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 363595,
+        "sha256": "148a0e497202a6679530e12ade1b73b9fe6229fc6bfe4131085500f5451b9b55"
+      },
+      "path": "manifests/objects-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 363598,
+        "sha256": "feb48c1c48e548f34a4662ba0b56969c817372fbe5ebba749bef3b9897b21747"
+      },
+      "path": "manifests/objects-00009.json"
+    },
+    {
+      "identity": {
+        "bytes": 364530,
+        "sha256": "524c23eadad6586dd1e31c9cd59247e70853dfe876f2a9cd37b8d1445347c6b9"
+      },
+      "path": "manifests/objects-00010.json"
+    },
+    {
+      "identity": {
+        "bytes": 363896,
+        "sha256": "f14f67351342dbcdc612469b09cd8cab53a7f875c0269c49bd20f9edf1dddce0"
+      },
+      "path": "manifests/objects-00011.json"
+    },
+    {
+      "identity": {
+        "bytes": 365603,
+        "sha256": "dd3c481a42404e0afb38e067ad2b23a908862cf2f559d7fe694c1ec8a4c7f688"
+      },
+      "path": "manifests/objects-00012.json"
+    },
+    {
+      "identity": {
+        "bytes": 363592,
+        "sha256": "fae3a24a54e2a584aaa4fd43815c23f77b652b9df7d2078cc19b5d2d21f1e6ce"
+      },
+      "path": "manifests/objects-00013.json"
+    },
+    {
+      "identity": {
+        "bytes": 364181,
+        "sha256": "c93d2b60e8610f7f3f75d987bc1551845020f5aac5854178dc9299e3f325d499"
+      },
+      "path": "manifests/objects-00014.json"
+    },
+    {
+      "identity": {
+        "bytes": 363962,
+        "sha256": "ee99b559b471c2a768314622f3ccdcd5c042c0e680ae77e67fb72ee04b9b299c"
+      },
+      "path": "manifests/objects-00015.json"
+    },
+    {
+      "identity": {
+        "bytes": 365201,
+        "sha256": "54fd58562e91ae383a6effbdd33612f8e38e9ba41f636fa206f85cfbf720f21d"
+      },
+      "path": "manifests/objects-00016.json"
+    },
+    {
+      "identity": {
+        "bytes": 363958,
+        "sha256": "b643404adb6b10dcd9fb6c35b65eb3dc1fd07b8f4a99220cb7e75e96bf6d1a18"
+      },
+      "path": "manifests/objects-00017.json"
+    },
+    {
+      "identity": {
+        "bytes": 363790,
+        "sha256": "03cefccabaff4c125cbbe14fed1d4aad6cf242815fbab5a27f2cce612714e888"
+      },
+      "path": "manifests/objects-00018.json"
+    },
+    {
+      "identity": {
+        "bytes": 376848,
+        "sha256": "d5a104f3df1c911216b83450cb266359f0e066246599ea20c2206531d3a6e13b"
+      },
+      "path": "manifests/objects-00019.json"
+    },
+    {
+      "identity": {
+        "bytes": 363901,
+        "sha256": "bd02b643f0fc7da0ad6d642bcf41c70fe2a14e923a5b2f6687db92874ad08977"
+      },
+      "path": "manifests/objects-00020.json"
+    },
+    {
+      "identity": {
+        "bytes": 364328,
+        "sha256": "c64975bfad618a1ea1c1ddcce7f24252d4677af6bd81b38f5ee5a107cdfdabd3"
+      },
+      "path": "manifests/objects-00021.json"
+    },
+    {
+      "identity": {
+        "bytes": 363552,
+        "sha256": "ed7df60978ec04a5d332659d032a3ea8f4ca4f6108bcba814cff0f03ee08f0a7"
+      },
+      "path": "manifests/objects-00022.json"
+    },
+    {
+      "identity": {
+        "bytes": 363682,
+        "sha256": "af0b55070fbe27a10730d3f242ee178be2cc3ccdd4902c84ce1e0c3314f10567"
+      },
+      "path": "manifests/objects-00023.json"
+    },
+    {
+      "identity": {
+        "bytes": 363621,
+        "sha256": "e2ae82ec1848925c0baa8619d87ccb8b27dd1c9e0348b73ba938bb2126eb57e2"
+      },
+      "path": "manifests/objects-00024.json"
+    },
+    {
+      "identity": {
+        "bytes": 363565,
+        "sha256": "ebf783e7c5e00a0bef4990ed57704279a7e13a434c1fad79cd2dafbffc999fd8"
+      },
+      "path": "manifests/objects-00025.json"
+    },
+    {
+      "identity": {
+        "bytes": 363586,
+        "sha256": "6e330e873a8446e0ad5f5dd8655ac621796311e039e6ff709c5ac3b43bf1498e"
+      },
+      "path": "manifests/objects-00026.json"
+    },
+    {
+      "identity": {
+        "bytes": 363536,
+        "sha256": "3fd19edb45165cbfe7f8f41712147323577590d85b6a29f3bcb22295361da6ab"
+      },
+      "path": "manifests/objects-00027.json"
+    },
+    {
+      "identity": {
+        "bytes": 309075,
+        "sha256": "017b6d1dd3f01e22be5965c79a1be66bf90e4c840346931e379bfd54f54e95af"
+      },
+      "path": "manifests/objects-00028.json"
+    }
+  ],
+  "original_file_bytes": 5043996272,
+  "original_linux_host_and_retained_mode_views_recorded": true,
+  "publication_source_map_identity": {
+    "bytes": 4418004,
+    "sha256": "5959da50d3fa1fb2edd85b6868de5e588e4e2bb4d53acf2dd204ae4bb4552516"
+  },
+  "qualified_source_map_identity": {
+    "bytes": 2094277,
+    "sha256": "88384fc98c3d7217da13c6748a20fbe35979171fbe3dfc9fd8968ae799414dc1"
+  },
+  "raw_unique_bytes": 3106830244,
+  "research_targets": [],
+  "schema": "trnm.worker-ack.complete-original-artifacts.v1",
+  "whitespace_sensitive_plain_originals_losslessly_gzip_encoded": true
+}

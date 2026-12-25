@@ -3703,6 +3703,14 @@
       ]
     },
     {
+      "cargo_integration_sources": [
+        "trillionnium/crates/trnm-worker-agent/build_worker_ack_aarch64.rs",
+        "trillionnium/crates/trnm-worker-task-state-boundary/ack_append_aarch64_build.rs",
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_binding.rs",
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_direct.hex",
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_sections.ld",
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json"
+      ],
       "id": "platform/worker-journal-ack-append-aarch64-v1",
       "node_integration_complete": false,
       "retirement_accepted": false,
@@ -3721,7 +3729,11 @@
         "hia/platform/worker_journal_ack_append_aarch64_v1/directory_helpers.inc",
         "hia/platform/worker_journal_ack_append_aarch64_v1/directory_macros.inc",
         "hia/platform/worker_journal_ack_append_aarch64_v1/owner_sections.ld",
-        "hia/platform/worker_journal_ack_append_aarch64_v1/programs.py"
+        "hia/platform/worker_journal_ack_append_aarch64_v1/programs.py",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/qualified_linker_layout.py",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/qualified_source_history.py",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/static_binding.py",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/static_build.py"
       ]
     }
   ],

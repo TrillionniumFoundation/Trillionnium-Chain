@@ -1,0 +1,79 @@
+[
+  {
+    "classification": "HISTORICAL_NATIVE_PUBLISHER_BINARY_INDEX_IDENTITY_ONLY_NOT_A_CURRENT_PRODUCT_INPUT",
+    "complete_binary_original_retained": false,
+    "declared_modes": [],
+    "declared_path_observation": {
+      "actual_identity": {
+        "bytes": 11987975,
+        "sha256": "7351d219438f61e050cfde4256cd06ab129e809b6adc361ab9b1be651fe7a4dd"
+      },
+      "physical_mode": 384
+    },
+    "identity": {
+      "bytes": 9454957,
+      "sha256": "68d83d94c85d6f43b8c89f4f254e228d27ce53ede4b804bb8376179cfb034990"
+    },
+    "logical_staged_lists_not_substituted_for_binary_index": true,
+    "original_observations": {
+      "declared_modes": [
+        384
+      ],
+      "declared_path_observation": {
+        "current_physical_identity_differs": {
+          "bytes": 11987975,
+          "sha256": "7351d219438f61e050cfde4256cd06ab129e809b6adc361ab9b1be651fe7a4dd"
+        },
+        "physical_mode": 384
+      },
+      "identity": {
+        "bytes": 9454957,
+        "sha256": "68d83d94c85d6f43b8c89f4f254e228d27ce53ede4b804bb8376179cfb034990"
+      },
+      "origins": [
+        {
+          "file": "qualified-initial-cargo/publication-source-alignment-r1/equivalence-originals/definition.json",
+          "json_path": [
+            "publication_index"
+          ]
+        },
+        {
+          "file": "qualified-initial-cargo/publication-source-alignment-r1/equivalence-originals/mac-equivalence.json",
+          "json_path": [
+            "publication_index"
+          ]
+        },
+        {
+          "file": "qualified-initial-cargo/publication-source-alignment-r1/equivalence-originals/native-equivalence.json",
+          "json_path": [
+            "publication_index"
+          ]
+        }
+      ],
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-r1/repository/.git/index"
+    },
+    "origins": [
+      {
+        "file": "mac-inventory",
+        "json_path": [
+          "unresolved"
+        ]
+      },
+      {
+        "file": "publication-controls/qualified-evidence-inventory-mac-r1/complete-observed-reference-roster.json",
+        "json_path": [
+          "unresolved",
+          0
+        ]
+      },
+      {
+        "file": "publication-controls/qualified-evidence-inventory-mac-r1/result.json",
+        "json_path": [
+          "unresolved_summary",
+          0
+        ]
+      }
+    ],
+    "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-r1/repository/.git/index"
+  }
+]

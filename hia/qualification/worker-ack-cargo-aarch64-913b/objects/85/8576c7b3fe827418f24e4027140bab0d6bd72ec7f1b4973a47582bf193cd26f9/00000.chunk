@@ -1,0 +1,4 @@
+
+thread 'main' (74) panicked at crates/trnm-worker-agent/build.rs:411:13:
+native Worker Ack append requires x86_64-unknown-linux-gnu host and target
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

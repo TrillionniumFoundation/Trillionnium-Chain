@@ -1,0 +1,410 @@
+{
+  "actual_original_qualification_reports": {
+    "actual_build_script_control_product": {
+      "identity": {
+        "bytes": 354871,
+        "sha256": "db85bb8aa16826469df888deca536ca62e83ce23c4da23c787b7cbb09aaa1ebc"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-cargo-layout-product-r1/actual-build-script-controls-r1/products/proof/result.json"
+    },
+    "actual_build_script_controls": {
+      "identity": {
+        "bytes": 8689,
+        "sha256": "3607eb770ee298b128ea45dd39482433d853a45cebc4e2ceb8305f29f2581534"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-cargo-layout-product-r1/actual-build-script-controls-r1/result.json"
+    },
+    "native_worker": {
+      "identity": {
+        "bytes": 14652,
+        "sha256": "c9ac506b5eddf9f542803434fe3790ff600b08891ff1adda2762a4badb369f80"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-cargo-layout-product-r1/native-worker-qualification-r1/result.json"
+    },
+    "native_worker_product": {
+      "identity": {
+        "bytes": 8345585,
+        "sha256": "af170036497d3e946ada60aae4c18609f7f9f0728e853c721e9d68351cb546a9"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-cargo-layout-product-r1/native-worker-qualification-r1/products/proof/result.json"
+    },
+    "retained_x64": {
+      "identity": {
+        "bytes": 687891,
+        "sha256": "8ba35931958d3eecaaaf7a3e7192010c118a4cb13d0d7155c1c4d6e637d1ab8f"
+      },
+      "path": "/data/chain-hia-913b-worker-ack-x64-qualification-r3/products/result.json"
+    }
+  },
+  "admission_runtime": {
+    "identity": {
+      "bytes": 9365,
+      "sha256": "f2805ee1a20619993ca884ee356f08192906a01178699775eeee5554e0ce9b65"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ack-cargo-arm64-publication-controls-b-r1/runtime-originals-r4/current-artifact-admission-r1/result.json"
+  },
+  "all_original_files_reconstructed_equal": true,
+  "all_other_corpus_fields_and_bindings_unchanged": true,
+  "branch": "feature/chain-hia-worker-ack-cargo-arm64-913b",
+  "complete_current_original_artifact_closure": true,
+  "complete_metadata_inverses": {
+    "identity": {
+      "bytes": 22417,
+      "sha256": "ae8f2e730a03405d416b6a5004f8a2c25142075053b177dad0efb64169208562"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-ack-cargo-arm64-publication-r1/qualified-source-gates-r3/complete-publication-metadata-inverses.json"
+  },
+  "current_admission": {
+    "identity": {
+      "bytes": 7878,
+      "sha256": "34e609f17cdc261d081085fd49f199827dbd6fa7785bb7941abd57f9419e7cf1"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ack-cargo-arm64-publication-controls-b-r1/complete-artifact-collection-admission-r1/result.json"
+  },
+  "github_hosted_ci_pass_claimed": false,
+  "historical_binary_index_identity_only": [
+    {
+      "classification": "HISTORICAL_NATIVE_PUBLISHER_BINARY_INDEX_IDENTITY_ONLY_NOT_A_CURRENT_PRODUCT_INPUT",
+      "complete_binary_original_retained": false,
+      "declared_modes": [],
+      "declared_path_observation": {
+        "actual_identity": {
+          "bytes": 11987975,
+          "sha256": "7351d219438f61e050cfde4256cd06ab129e809b6adc361ab9b1be651fe7a4dd"
+        },
+        "physical_mode": 384
+      },
+      "identity": {
+        "bytes": 9454957,
+        "sha256": "68d83d94c85d6f43b8c89f4f254e228d27ce53ede4b804bb8376179cfb034990"
+      },
+      "logical_staged_lists_not_substituted_for_binary_index": true,
+      "original_observations": {
+        "declared_modes": [
+          384
+        ],
+        "declared_path_observation": {
+          "current_physical_identity_differs": {
+            "bytes": 11987975,
+            "sha256": "7351d219438f61e050cfde4256cd06ab129e809b6adc361ab9b1be651fe7a4dd"
+          },
+          "physical_mode": 384
+        },
+        "identity": {
+          "bytes": 9454957,
+          "sha256": "68d83d94c85d6f43b8c89f4f254e228d27ce53ede4b804bb8376179cfb034990"
+        },
+        "origins": [
+          {
+            "file": "qualified-initial-cargo/publication-source-alignment-r1/equivalence-originals/definition.json",
+            "json_path": [
+              "publication_index"
+            ]
+          },
+          {
+            "file": "qualified-initial-cargo/publication-source-alignment-r1/equivalence-originals/mac-equivalence.json",
+            "json_path": [
+              "publication_index"
+            ]
+          },
+          {
+            "file": "qualified-initial-cargo/publication-source-alignment-r1/equivalence-originals/native-equivalence.json",
+            "json_path": [
+              "publication_index"
+            ]
+          }
+        ],
+        "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-r1/repository/.git/index"
+      },
+      "origins": [
+        {
+          "file": "mac-inventory",
+          "json_path": [
+            "unresolved"
+          ]
+        },
+        {
+          "file": "publication-controls/qualified-evidence-inventory-mac-r1/complete-observed-reference-roster.json",
+          "json_path": [
+            "unresolved",
+            0
+          ]
+        },
+        {
+          "file": "publication-controls/qualified-evidence-inventory-mac-r1/result.json",
+          "json_path": [
+            "unresolved_summary",
+            0
+          ]
+        }
+      ],
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-r1/repository/.git/index"
+    }
+  ],
+  "historical_external_ancestor_reference_materialization_claimed": false,
+  "inherited_native_evidence_count": 8765,
+  "legacy_packages": 26,
+  "new_product_source_files": 10,
+  "open_gates": [
+    "system-io",
+    "persistent-node",
+    "cryptography",
+    "node-integration",
+    "service-budget",
+    "cross-target",
+    "model-loop",
+    "consensus-research",
+    "retirement"
+  ],
+  "original_plan_unchanged": true,
+  "parent": "74e9f0dbff721f79921ff39d0626f43d0eeb0ecf",
+  "parent_tree": "75dc97741aea3bc41b2677d652af999af324d47c",
+  "postqualification_code_changes": [],
+  "postqualification_logic_changes": [],
+  "postqualification_source_binding_changes": [
+    {
+      "actual_publication_preimage": {
+        "identity": {
+          "bytes": 295875,
+          "sha256": "1d8d84efccd343a8277fa393fd808e5be53a6e2569182cb1344a27681a07221a"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ack-cargo-arm64-publication-r1/qualified-source-gates-r3/actual-before-migration.json"
+      },
+      "additional_actual_hia_layout_caller": "hia/platform/worker_journal_ack_append_aarch64_v1/qualified_linker_layout.py",
+      "after": {
+        "identity": {
+          "bytes": 296008,
+          "sha256": "e06b84adb4d2c9ddbca6ed22e1e24afb6d831f181c42f56c93560e5f8bf5e52d"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ack-cargo-arm64-publication-controls-b-r1/ownership-classification-definition-r2/publication-migration.json"
+      },
+      "after_git_blob": "685392d72f0eff6409c1f30a316ceafad45eea5c",
+      "after_span_hex": "202020207b0a20202020202022636172676f5f696e746567726174696f6e5f736f7572636573223a205b0a2020202020202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d6167656e742f6275696c645f776f726b65725f61636b5f616172636836342e7273222c0a2020202020202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f61636b5f617070656e645f616172636836345f6275696c642e7273222c0a2020202020202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f61636b5f617070656e645f616172636836345f76312f61636b5f617070656e645f62696e64696e672e7273222c0a2020202020202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f61636b5f617070656e645f616172636836345f76312f61636b5f617070656e645f6469726563742e686578222c0a2020202020202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f61636b5f617070656e645f616172636836345f76312f61636b5f617070656e645f73656374696f6e732e6c64222c0a2020202020202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f61636b5f617070656e645f616172636836345f76312f61636b5f617070656e645f736f757263652e6a736f6e220a2020202020205d2c0a202020202020226964223a2022706c6174666f726d2f776f726b65722d6a6f75726e616c2d61636b2d617070656e642d616172636836342d7631222c0a202020202020226e6f64655f696e746567726174696f6e5f636f6d706c657465223a2066616c73652c0a202020202020227265746972656d656e745f6163636570746564223a2066616c73652c0a2020202020202273636f7065223a20224578706c69636974204c696e757820414172636836342063616c6c61626c652041636b20616e6420617070656e64206f776e65722061726f756e642074686520636f6d706c6574652061637475616c2041524d205265616465722f46696c6520696d6167652c206f726967696e616c20636c6f636b206163717569736974696f6e2f636f6e76657273696f6e2c20616e6420756e6368616e676564206f726967696e616c2048494120617070656e642d706f6c69637920616e642041636b20656e636f64657220436f72652e2041637475616c2d736c69636520656e7472792070726573657276657320696e646570656e64656e7420626f756e646564207265666572656e63657320616e64206576657279206e6f6e2d656e7472792066756e6374696f6e2e2046756c6c206f726967696e616c206672616d656420616e6420626f72726f776564204142492c206f72646572696e672c20636c65616e75702c204a534f4e2f63617061636974792072756c657320616e6420616c6c206f726967696e616c2073656d616e7469632f636f6e73756d65722f436172676f2067617465732072656d61696e2072657175697265642e20506c6174666f726d20495341206c69746572616c7320617265206e6f7420627573696e657373204849412e20536f7572636520646566696e6974696f6e20646f6573206e6f7420636c61696d20636f6e7374727563746f7220657865637574696f6e2c206f7264696e61727920737464696e207472616e73706f72742c2066756c6c206e61746976652041636b207175616c696669636174696f6e2c20436172676f2061646d697373696f6e2c2077686f6c6520576f726b65722f4e6f64652f636861696e20636f6d706c6574696f6e2c2070726f64756374696f6e2061637469766174696f6e2c2073656c662d686f737465642041524d20636f6d70696c65722c206f72207265746972656d656e742e222c0a20202020202022736f7572636573223a205b0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f617070656e645f7368617265645f656d69747465722e6865707461222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f656d69747465722e6865707461220a2020202020205d2c0a202020202020227465737473223a205b0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f434f4e54524143542e6d64222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f616461707465725f6c696e75785f616172636836342e53222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f617070656e645f616461707465725f6c696e75785f616172636836342e53222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f617574686f72696e672f67656e65726174655f617070656e645f7368617265642e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f617574686f72696e672f67656e65726174655f656d69747465722e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f626f72726f7765645f657874656e74732e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f6469726563746f72795f68656c706572732e696e63222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f6469726563746f72795f6d6163726f732e696e63222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f6f776e65725f73656374696f6e732e6c64222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f70726f6772616d732e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f7175616c69666965645f6c696e6b65725f6c61796f75742e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f7175616c69666965645f736f757263655f686973746f72792e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f7374617469635f62696e64696e672e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f7374617469635f6275696c642e7079220a2020202020205d0a202020207d",
+      "before": {
+        "identity": {
+          "bytes": 295875,
+          "sha256": "1d8d84efccd343a8277fa393fd808e5be53a6e2569182cb1344a27681a07221a"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ack-cargo-arm64-publication-controls-b-r1/ownership-classification-definition-r2/qualified-migration.json"
+      },
+      "before_git_blob": "1edddf4b5d4201e09cc7929f6aaa0e63ce41ecb8",
+      "before_span_hex": "202020207b0a202020202020226964223a2022706c6174666f726d2f776f726b65722d6a6f75726e616c2d61636b2d617070656e642d616172636836342d7631222c0a202020202020226e6f64655f696e746567726174696f6e5f636f6d706c657465223a2066616c73652c0a202020202020227265746972656d656e745f6163636570746564223a2066616c73652c0a2020202020202273636f7065223a20224578706c69636974204c696e757820414172636836342063616c6c61626c652041636b20616e6420617070656e64206f776e65722061726f756e642074686520636f6d706c6574652061637475616c2041524d205265616465722f46696c6520696d6167652c206f726967696e616c20636c6f636b206163717569736974696f6e2f636f6e76657273696f6e2c20616e6420756e6368616e676564206f726967696e616c2048494120617070656e642d706f6c69637920616e642041636b20656e636f64657220436f72652e2041637475616c2d736c69636520656e7472792070726573657276657320696e646570656e64656e7420626f756e646564207265666572656e63657320616e64206576657279206e6f6e2d656e7472792066756e6374696f6e2e2046756c6c206f726967696e616c206672616d656420616e6420626f72726f776564204142492c206f72646572696e672c20636c65616e75702c204a534f4e2f63617061636974792072756c657320616e6420616c6c206f726967696e616c2073656d616e7469632f636f6e73756d65722f436172676f2067617465732072656d61696e2072657175697265642e20506c6174666f726d20495341206c69746572616c7320617265206e6f7420627573696e657373204849412e20536f7572636520646566696e6974696f6e20646f6573206e6f7420636c61696d20636f6e7374727563746f7220657865637574696f6e2c206f7264696e61727920737464696e207472616e73706f72742c2066756c6c206e61746976652041636b207175616c696669636174696f6e2c20436172676f2061646d697373696f6e2c2077686f6c6520576f726b65722f4e6f64652f636861696e20636f6d706c6574696f6e2c2070726f64756374696f6e2061637469766174696f6e2c2073656c662d686f737465642041524d20636f6d70696c65722c206f72207265746972656d656e742e222c0a20202020202022736f7572636573223a205b0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f617070656e645f7368617265645f656d69747465722e6865707461222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f656d69747465722e6865707461220a2020202020205d2c0a202020202020227465737473223a205b0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f434f4e54524143542e6d64222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f616461707465725f6c696e75785f616172636836342e53222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f617070656e645f616461707465725f6c696e75785f616172636836342e53222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f617574686f72696e672f67656e65726174655f617070656e645f7368617265642e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f617574686f72696e672f67656e65726174655f656d69747465722e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f626f72726f7765645f657874656e74732e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f6469726563746f72795f68656c706572732e696e63222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f6469726563746f72795f6d6163726f732e696e63222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f6f776e65725f73656374696f6e732e6c64222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f70726f6772616d732e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f7175616c69666965645f736f757263655f686973746f72792e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f7374617469635f62696e64696e672e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f61636b5f617070656e645f616172636836345f76312f7374617469635f6275696c642e7079222c0a2020202020202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d6167656e742f6275696c645f776f726b65725f61636b5f616172636836342e7273222c0a2020202020202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f61636b5f617070656e645f616172636836345f6275696c642e7273222c0a2020202020202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f61636b5f617070656e645f616172636836345f76312f61636b5f617070656e645f62696e64696e672e7273222c0a2020202020202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f61636b5f617070656e645f616172636836345f76312f61636b5f617070656e645f6469726563742e686578222c0a2020202020202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f61636b5f617070656e645f616172636836345f76312f61636b5f617070656e645f73656374696f6e732e6c64222c0a2020202020202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f61636b5f617070656e645f616172636836345f76312f61636b5f617070656e645f736f757263652e6a736f6e220a2020202020205d0a202020207d",
+      "existing_hia_callers_preserved": [
+        "hia/platform/worker_journal_ack_append_aarch64_v1/CONTRACT.md",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/adapter_linux_aarch64.S",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/append_adapter_linux_aarch64.S",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/authoring/generate_append_shared.py",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/borrowed_extents.py",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/directory_helpers.inc",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/directory_macros.inc",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/owner_sections.ld",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/programs.py",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/qualified_source_history.py",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/static_binding.py",
+        "hia/platform/worker_journal_ack_append_aarch64_v1/static_build.py"
+      ],
+      "foundation_index": 96,
+      "kind": "CLASSIFY_EXACT_SIX_CARGO_BUILD_AND_GENERATED_INPUTS_SEPARATELY_FROM_REGISTERED_TEST_WITNESSES",
+      "new_complete_row": {
+        "cargo_integration_sources": [
+          "trillionnium/crates/trnm-worker-agent/build_worker_ack_aarch64.rs",
+          "trillionnium/crates/trnm-worker-task-state-boundary/ack_append_aarch64_build.rs",
+          "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_binding.rs",
+          "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_direct.hex",
+          "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_sections.ld",
+          "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json"
+        ],
+        "id": "platform/worker-journal-ack-append-aarch64-v1",
+        "node_integration_complete": false,
+        "retirement_accepted": false,
+        "scope": "Explicit Linux AArch64 callable Ack and append owner around the complete actual ARM Reader/File image, original clock acquisition/conversion, and unchanged original HIA append-policy and Ack encoder Core. Actual-slice entry preserves independent bounded references and every non-entry function. Full original framed and borrowed ABI, ordering, cleanup, JSON/capacity rules and all original semantic/consumer/Cargo gates remain required. Platform ISA literals are not business HIA. Source definition does not claim constructor execution, ordinary stdin transport, full native Ack qualification, Cargo admission, whole Worker/Node/chain completion, production activation, self-hosted ARM compiler, or retirement.",
+        "sources": [
+          "hia/platform/worker_journal_ack_append_aarch64_v1/append_shared_emitter.hepta",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/emitter.hepta"
+        ],
+        "tests": [
+          "hia/platform/worker_journal_ack_append_aarch64_v1/CONTRACT.md",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/adapter_linux_aarch64.S",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/append_adapter_linux_aarch64.S",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/authoring/generate_append_shared.py",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/authoring/generate_emitter.py",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/borrowed_extents.py",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/directory_helpers.inc",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/directory_macros.inc",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/owner_sections.ld",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/programs.py",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/qualified_linker_layout.py",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/qualified_source_history.py",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/static_binding.py",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/static_build.py"
+        ]
+      },
+      "old_complete_row": {
+        "id": "platform/worker-journal-ack-append-aarch64-v1",
+        "node_integration_complete": false,
+        "retirement_accepted": false,
+        "scope": "Explicit Linux AArch64 callable Ack and append owner around the complete actual ARM Reader/File image, original clock acquisition/conversion, and unchanged original HIA append-policy and Ack encoder Core. Actual-slice entry preserves independent bounded references and every non-entry function. Full original framed and borrowed ABI, ordering, cleanup, JSON/capacity rules and all original semantic/consumer/Cargo gates remain required. Platform ISA literals are not business HIA. Source definition does not claim constructor execution, ordinary stdin transport, full native Ack qualification, Cargo admission, whole Worker/Node/chain completion, production activation, self-hosted ARM compiler, or retirement.",
+        "sources": [
+          "hia/platform/worker_journal_ack_append_aarch64_v1/append_shared_emitter.hepta",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/emitter.hepta"
+        ],
+        "tests": [
+          "hia/platform/worker_journal_ack_append_aarch64_v1/CONTRACT.md",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/adapter_linux_aarch64.S",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/append_adapter_linux_aarch64.S",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/authoring/generate_append_shared.py",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/authoring/generate_emitter.py",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/borrowed_extents.py",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/directory_helpers.inc",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/directory_macros.inc",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/owner_sections.ld",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/programs.py",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/qualified_source_history.py",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/static_binding.py",
+          "hia/platform/worker_journal_ack_append_aarch64_v1/static_build.py",
+          "trillionnium/crates/trnm-worker-agent/build_worker_ack_aarch64.rs",
+          "trillionnium/crates/trnm-worker-task-state-boundary/ack_append_aarch64_build.rs",
+          "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_binding.rs",
+          "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_direct.hex",
+          "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_sections.ld",
+          "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json"
+        ]
+      },
+      "owner": "platform/worker-journal-ack-append-aarch64-v1",
+      "path": "config/hia-migration-additions-v2.json",
+      "six_exact_integration_sources": [
+        "trillionnium/crates/trnm-worker-agent/build_worker_ack_aarch64.rs",
+        "trillionnium/crates/trnm-worker-task-state-boundary/ack_append_aarch64_build.rs",
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_binding.rs",
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_direct.hex",
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_sections.ld",
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json"
+      ]
+    },
+    {
+      "actual_publication_preimage": {
+        "identity": {
+          "bytes": 881928,
+          "sha256": "3c87ba09055a3cd2e469163500f6061bd45848cc08176b28e7d7ba8a1c88ad43"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ack-cargo-arm64-publication-r1/qualified-source-gates-r3/actual-before-corpus.json"
+      },
+      "after": {
+        "identity": {
+          "bytes": 881928,
+          "sha256": "ed36d66e85b348b4fa46d59d3af780f5f9f5279fe5951aec1dc3541f5a530f92"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ack-cargo-arm64-publication-controls-b-r1/ownership-classification-definition-r2/publication-corpus.json"
+      },
+      "after_blob": "685392d72f0eff6409c1f30a316ceafad45eea5c",
+      "after_span_hex": "22636f6e6669672f6869612d6d6967726174696f6e2d6164646974696f6e732d76322e6a736f6e223a20223638353339326437326630656666363430396331663330613331366365616661643435656561356322",
+      "before": {
+        "identity": {
+          "bytes": 881928,
+          "sha256": "d7bbf3450cf82d13140bf03a4338cb0d3a7c4e732f37ebde9cec178a8fcb22bb"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ack-cargo-arm64-publication-controls-b-r1/ownership-classification-definition-r2/qualified-corpus.json"
+      },
+      "before_blob": "707118626be08cc6af7466feeb32fe4dbf2212f0",
+      "before_span_hex": "22636f6e6669672f6869612d6d6967726174696f6e2d6164646974696f6e732d76322e6a736f6e223a20223730373131383632366265303863633661663734363666656562333266653464626632323132663022",
+      "json_path": [
+        "pinned_blobs",
+        "config/hia-migration-additions-v2.json"
+      ],
+      "kind": "EXACT_CURRENT_OWNERSHIP_BLOB_REGISTRATION",
+      "old_hash_occurrences_after": 1,
+      "old_hash_occurrences_before": 2,
+      "path": "config/pon/pq-cross-branch-corpus-v1.json"
+    }
+  ],
+  "product_changed_paths": 36,
+  "product_qualification_reexecuted": false,
+  "publication_core_source_count": 10834,
+  "publication_core_source_map_identity": {
+    "bytes": 2094277,
+    "sha256": "0bff8512cf977348ee242cd54a3d50882a55c2a22bf346876adab8fb9148e358"
+  },
+  "publication_pre_evidence_physical_source_count": 19599,
+  "published_native_parent": {
+    "identity": {
+      "bytes": 27298,
+      "sha256": "5e506ddf0d38b56e7eac1b2d57e4d3bbc35e1d7dc44ffd76927b0414a0910a56"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-r1/final-handoff-r1/handoff.json"
+  },
+  "qualified_runtime_instructions_unchanged": true,
+  "qualified_source_count": 10834,
+  "qualified_source_map_identity": {
+    "bytes": 2094277,
+    "sha256": "88384fc98c3d7217da13c6748a20fbe35979171fbe3dfc9fd8968ae799414dc1"
+  },
+  "qualified_source_parent": "cec8cf560a2c4e4f3b90593f84a82670e425f4ab",
+  "qualified_source_root_unchanged": true,
+  "research_targets": [],
+  "retained_original_files": 23405,
+  "retained_unique_objects": 14425,
+  "retired_packages": 0,
+  "schema": "trnm.worker-ack.cargo-published-qualification.v1",
+  "scope": {
+    "actual_arm_linux": true,
+    "actual_flush_call_wired": false,
+    "allocation_failure_equivalence": false,
+    "cargo_selected_ack": true,
+    "compiled_build_script_controls": 92,
+    "complete_arm_worker_suites": 9,
+    "complete_arm_worker_test_builds": 3,
+    "complete_retained_x64_worker_suites": 6,
+    "constructor_calls": 18,
+    "cryptanalytic_work": false,
+    "expected_build_script_refusals": 75,
+    "legacy_packages": 26,
+    "native_foundation_only": false,
+    "open_global_gates": 9,
+    "ordinary_arm_worker_builds": 3,
+    "original_ack_cargo_test_count": 9,
+    "original_behavior_processes": 101,
+    "original_test_roster": [
+      "bridge_tests::invalid_clock_nanoseconds_preserve_the_original_panic_payload",
+      "bridge_tests::json_errors_keep_original_serde_type_fields_and_context",
+      "bridge_tests::ordinary_io_errors_keep_original_type_errno_and_text",
+      "bridge_tests::reader_utf8_errors_keep_the_original_standard_error_type",
+      "bridge_tests::real_clock_failures_preserve_panic_payload_and_unwind_original_lock",
+      "native_ack_append::error_tests::nul_path_error_preserves_all_original_standard_observations",
+      "native_ack_append::native_ack_json_error::tests::all_reachable_history_reasons_preserve_original_serde_and_anyhow_errors",
+      "native_ack_append::native_ack_json_error::tests::final_possible_history_column_uses_constant_prefix_storage_with_linear_work",
+      "native_ack_append::native_ack_json_error::tests::generic_public_factory_covers_the_other_four_reasons_without_admitting_them_to_ack",
+      "native_ack_append::native_ack_json_error::tests::invalid_reasons_categories_phases_and_positions_refuse_before_prefix_reads",
+      "native_ack_append::native_ack_json_error::tests::virtual_prefix_preserves_real_positions_including_multibyte_input_columns"
+    ],
+    "panic_source_location_equivalence": false,
+    "positive_build_script_invocations": 17,
+    "reader_ordinary_stdin_qualified": false,
+    "retained_x64_seven_component_closures_verified": true,
+    "retained_x64_source_count": 10833,
+    "retired_packages": 0,
+    "selected_unique_native_objects": 44,
+    "source_count": 10834,
+    "static_commands": 52,
+    "strict_arm_three_crate_clippy_runs": 3,
+    "strict_retained_x64_three_crate_clippy_runs": 2,
+    "task_lock_log_ingress_owners_remain_original_rust": true,
+    "typed_pair_processes": 84,
+    "typed_pairs": 42,
+    "typed_rust_tests": 11,
+    "whole_ack_qualified": false,
+    "whole_chain_qualified": false,
+    "whole_worker_qualified": false
+  },
+  "status": "QUALIFIED_ARM_ACK_CARGO_AND_RETAINED_X64_COMPATIBILITY_NOT_WHOLE_WORKER",
+  "whole_qualification_map_byte_identical_to_publication": false
+}

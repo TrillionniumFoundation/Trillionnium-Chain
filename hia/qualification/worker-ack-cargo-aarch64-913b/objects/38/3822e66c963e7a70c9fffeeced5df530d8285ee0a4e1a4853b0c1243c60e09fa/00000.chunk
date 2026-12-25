@@ -1,0 +1,4 @@
+from pathlib import Path
+import subprocess,sys
+p=Path(sys.argv[1]);data=p.read_bytes()
+raise SystemExit(subprocess.run(['/usr/bin/git','hash-object','-w','--stdin-paths'],input=data,check=False).returncode)
