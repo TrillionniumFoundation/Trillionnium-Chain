@@ -1,0 +1,151 @@
+{
+  "active_v56_bound_git_ids_unchanged_since_core101": true,
+  "active_v56_bound_git_path_count": 522,
+  "active_v56_document_count": 34,
+  "active_v56_postcore_and_source_delta_intersection": [],
+  "active_v56_target_count": 482,
+  "actual_tracked_source_delta_count": 3,
+  "authority": "HOLD_OTHER_OWNER_AND_GATE_REQUIREMENTS",
+  "base_registry_unchanged": true,
+  "exact_source_delta": {
+    "config/hia-migration-additions-v2.json": {
+      "current": {
+        "bytes": 310144,
+        "git_blob": "e28c9f0287858fa497bffe60c4d4b2d4e021c918",
+        "mode": "100644",
+        "sha256": "4e3d942d62e9b74898ee47b74565bf856c0f16b74dfc8006f5bd497c8f9dc815"
+      },
+      "previous": {
+        "bytes": 309883,
+        "git_blob": "ca3ae19000e3d72db13aae33109bf1439ce9f0c3",
+        "mode": "100644",
+        "sha256": "89fb7b04ea3de9976c7f0a6063d996f8bac3c06b2ce05977ab3189e08f47de03"
+      }
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "current": {
+        "bytes": 964107,
+        "git_blob": "ede3a426c543c74662dc01dee7c2ac52820ae4f0",
+        "mode": "100644",
+        "sha256": "8da46134d353e9c22d233ed702a67a5542f0f5f4b5a5d7b26ad41f303ec31429"
+      },
+      "previous": {
+        "bytes": 962280,
+        "git_blob": "142e0bd013c5280c5573ebcee5089fbd0e63b02c",
+        "mode": "100644",
+        "sha256": "6b89e2127e0e894252aedecbae2c66128cfd064e3a3ced2728dfc117734e54db"
+      }
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "current": {
+        "bytes": 1947834,
+        "git_blob": "cacfe18c9aaf7a0ad2716f35c90597bba7cfb4c1",
+        "mode": "100644",
+        "sha256": "76d10b5dcc035cd012abe490296e413c4ee9e52612853cdbdf146df061e08be9"
+      },
+      "previous": {
+        "bytes": 1944451,
+        "git_blob": "3f18e1e5e055dbb19acbb61870aadb469617a6f1",
+        "mode": "100644",
+        "sha256": "a3251c6ffa3ba0210da3e77d211d8c209d8f1e0c36c5b56d313e058562fbf540"
+      }
+    }
+  },
+  "existing_extension_append_only": {
+    "appended_paths": [
+      "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/report.json",
+      "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/source-continuity.json"
+    ],
+    "current_count": 9,
+    "id": "types/market-reputation",
+    "old_prefix_exact": true,
+    "previous_count": 7
+  },
+  "new_metadata_or_tests_executed": false,
+  "overall_open_gates": 9,
+  "parent110": "dcf115e3635672b5241d755637ea3bfc12136a3d",
+  "parent110_tree": "4ef0e1e46b4890acf32e4bd6d6e9cc23387a3eab",
+  "plan_append_bytes": 3383,
+  "plan_old_bytes_exact_prefix": true,
+  "post107_additive_count": 6,
+  "postcore106": "f28425fea66cf8a5c1ea1b0b58c134ebebdeb0c9",
+  "postcore106_eight_additive_path_identities": {
+    ".github/workflows/hia-m00-market-reputation-archived-object-physical-arm64-push-v1.yml": {
+      "git_blob": "5c136e336cfe2d462f1bf5c487bfd1b124eef52e",
+      "mode": "100644"
+    },
+    "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/report.json": {
+      "git_blob": "f05f25c277d561f5c3eeb640cc15b965373b6090",
+      "mode": "100644"
+    },
+    "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/source-continuity.json": {
+      "git_blob": "557717fb2fbf76020e5b7046be42cad81ea9c60b",
+      "mode": "100644"
+    },
+    "hia/qualification/market-reputation-archived-object-physical-arm64-push-dot/source-admission.json": {
+      "git_blob": "22a34af0b9a7a565888300af76a27e0c6cffeea6",
+      "mode": "100644"
+    },
+    "hia/qualification/node-init-successor-rebind-v19-20261224-dot/independent-source-freeze-observation.json": {
+      "git_blob": "32795ace8485ae823177c0a715e006fc10b750b4",
+      "mode": "100644"
+    },
+    "hia/qualification/node-init-successor-rebind-v19-20261224-dot/original-ci-contract-observation.json": {
+      "git_blob": "18e7e2ef4bbf6365baa8d2dc9adc68ede89ce402",
+      "mode": "100644"
+    },
+    "scripts/ci/hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": {
+      "git_blob": "de6aacef1219b1313c91823f075640444550c46c",
+      "mode": "100644"
+    },
+    "scripts/ci/test_hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": {
+      "git_blob": "e16fd10acc0bc820df74c293536a9696d7488223",
+      "mode": "100644"
+    }
+  },
+  "postcore106_tree": "aba78dba5358f9333cfee4bea542847096b19f15",
+  "pq_metadata_pinned_blobs_count": 3878,
+  "pq_metadata_required_roster_count": 3782,
+  "pq_new_transition_acceptance_flags_false": true,
+  "pq_new_versioned_metadata_transition_only": "current_source_transition_20261225_v20",
+  "pq_prior_metadata_other_than_exact_pins_unchanged": true,
+  "pq_two_existing_metadata_pin_transitions_only": {
+    "config/hia-migration-additions-v2.json": {
+      "current": {
+        "bytes": 310144,
+        "git_blob": "e28c9f0287858fa497bffe60c4d4b2d4e021c918",
+        "sha256": "4e3d942d62e9b74898ee47b74565bf856c0f16b74dfc8006f5bd497c8f9dc815"
+      },
+      "previous": {
+        "bytes": 309883,
+        "git_blob": "ca3ae19000e3d72db13aae33109bf1439ce9f0c3",
+        "sha256": "89fb7b04ea3de9976c7f0a6063d996f8bac3c06b2ce05977ab3189e08f47de03"
+      }
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "current": {
+        "bytes": 1947834,
+        "git_blob": "cacfe18c9aaf7a0ad2716f35c90597bba7cfb4c1",
+        "sha256": "76d10b5dcc035cd012abe490296e413c4ee9e52612853cdbdf146df061e08be9"
+      },
+      "previous": {
+        "bytes": 1944451,
+        "git_blob": "3f18e1e5e055dbb19acbb61870aadb469617a6f1",
+        "sha256": "a3251c6ffa3ba0210da3e77d211d8c209d8f1e0c36c5b56d313e058562fbf540"
+      }
+    }
+  },
+  "production_activation": null,
+  "registry_extension_key_count": 72,
+  "registry_foundation_count": 100,
+  "registry_foundations_and_flags_unchanged": true,
+  "root_mutation": false,
+  "schema": "trnm.v20.central_market_witness_source_freeze_independent.v1",
+  "security_source_or_raw_evidence_inspected": false,
+  "source_delta_manifest": {
+    "bytes": 1638,
+    "sha256": "22048a7252bc3561ed55b13b4b8f615d6856c635b1c257b6f16dcf73be57152e"
+  },
+  "status": "PASS_EXACT_CENTRAL_METADATA_ONLY",
+  "whole_chain_native": false
+}
