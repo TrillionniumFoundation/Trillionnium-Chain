@@ -20,7 +20,7 @@ trnm-protocol = { version = "=0.1.0", path = "../../trillionnium/crates/trnm-pro
 trnm-crypto-primitives = { version = "=0.1.0", path = "../../trillionnium/crates/trnm-crypto-primitives" }
 trnm-pon-node = { version = "=0.1.0", path = "../../trillionnium/crates/trnm-pon-node" }
 trnm-mvcc-fee = { version = "=0.1.0", path = "../../trillionnium/crates/trnm-mvcc-fee" }
-serde_json = "=1.0.149"
+serde_json = "=1.0.157"
 hex = "=0.4.3"
 
 [[bin]]
