@@ -94,3 +94,10 @@ numeric policy and dependencies before claiming reproducible outputs.
 
 A [bounded native TCP replay](tcp/README.md) measures delivery and cold
 readback of all 32 pairs using these saved factor bytes.
+
+## Evaluation cost
+
+The [sequential allocation study](selection/README.md) independently
+solves an idealized decision problem for binary paired outcomes. The
+loss-based decisions archived here are unchanged. Row win probability
+and average loss improvement answer different questions.
