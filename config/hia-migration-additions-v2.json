@@ -5,6 +5,31 @@
     "sha256": "143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34"
   },
   "caller_extensions": {
+    "mempool/lane_quota": [
+      "hia/platform/mempool_qos_consumer_v1/CONTRACT.md",
+      "hia/platform/mempool_qos_consumer_v1/consumer_publish.py",
+      "hia/platform/mempool_qos_consumer_v1/qualification-ordinary-x64.json",
+      "hia/qualification/chain-m05-qos-cross-target-20261224/README.md",
+      "hia/qualification/chain-m05-qos-cross-target-20261224/observation.json",
+      "hia/qualification/m05-m00-combined-preflight-20261224-dot/observation.json",
+      "hia/qualification/m05-m00-combined-c6cc-v7-dot/report.json"
+    ],
+    "platform/pq-public-authentication": [
+      "hia/platform/pq_spki_id_caller_v1/build_static.py",
+      "hia/platform/pq_public_verify_caller_v1/build_static.py",
+      "hia/tests/rust_pq_public_spki_id_reference.rs",
+      "hia/tests/test_pq_public_spki_id_differential.py",
+      "hia/tests/test_pq_public_signature_leaf_differential.py",
+      "hia/platform/pq_spki_id_caller_v1/README.md",
+      "hia/platform/pq_spki_id_caller_v1/qualification.json",
+      "hia/platform/pq_spki_id_caller_v1/manifest-source-rebinding-v2.json",
+      "hia/platform/pq_public_verify_caller_v1/README.md",
+      "hia/platform/pq_public_verify_caller_v1/qualification.json",
+      "hia/platform/pq_public_verify_caller_v1/manifest-source-rebinding.json",
+      "hia/platform/pq_combined_caller_v7/README.md",
+      "hia/platform/pq_combined_caller_v7/qualification.json",
+      "hia/qualification/da-pq-wave12-combined-c6cc-dot/report.json"
+    ],
     "platform/sqlite-node-init-marker-encode": [
       "hia/platform/node_init_io_v1/static_build.py",
       "hia/platform/node_init_io_v1/install_publication.py",
@@ -328,6 +353,15 @@
       "hia/platform/worker_ingress_consumer_v7/worker.py",
       "hia/tests/test_worker_ingress_consumer_v7.py"
     ],
+    "types/market-reputation": [
+      "hia/platform/market_reputation_selected_v1/CONTRACT.md",
+      "hia/platform/market_reputation_selected_v1/build_static.py",
+      "hia/qualification/m00-market-reputation-selected-3c6d-20261224-dot/observation.json",
+      "hia/qualification/chain-m00-market-reputation-cross-target-20261224/README.md",
+      "hia/qualification/chain-m00-market-reputation-cross-target-20261224/observation.json",
+      "hia/qualification/m05-m00-combined-preflight-20261224-dot/observation.json",
+      "hia/qualification/m05-m00-combined-c6cc-v7-dot/report.json"
+    ],
     "worker-agent/ack-flush-verdict": [
       "hia/platform/worker_decisions/ACK_FLUSH_VERDICT.md",
       "hia/platform/worker_decisions/qualify.py",
@@ -545,40 +579,6 @@
       "hia/platform/worker_decisions/check_profiles.py",
       "hia/tests/worker_workflow_original.py",
       "hia/tests/test_worker_workflow_original.py"
-    ],
-    "types/market-reputation": [
-      "hia/platform/market_reputation_selected_v1/CONTRACT.md",
-      "hia/platform/market_reputation_selected_v1/build_static.py",
-      "hia/qualification/m00-market-reputation-selected-3c6d-20261224-dot/observation.json",
-      "hia/qualification/chain-m00-market-reputation-cross-target-20261224/README.md",
-      "hia/qualification/chain-m00-market-reputation-cross-target-20261224/observation.json",
-      "hia/qualification/m05-m00-combined-preflight-20261224-dot/observation.json",
-      "hia/qualification/m05-m00-combined-c6cc-v7-dot/report.json"
-    ],
-    "mempool/lane_quota": [
-      "hia/platform/mempool_qos_consumer_v1/CONTRACT.md",
-      "hia/platform/mempool_qos_consumer_v1/consumer_publish.py",
-      "hia/platform/mempool_qos_consumer_v1/qualification-ordinary-x64.json",
-      "hia/qualification/chain-m05-qos-cross-target-20261224/README.md",
-      "hia/qualification/chain-m05-qos-cross-target-20261224/observation.json",
-      "hia/qualification/m05-m00-combined-preflight-20261224-dot/observation.json",
-      "hia/qualification/m05-m00-combined-c6cc-v7-dot/report.json"
-    ],
-    "platform/pq-public-authentication": [
-      "hia/platform/pq_spki_id_caller_v1/build_static.py",
-      "hia/platform/pq_public_verify_caller_v1/build_static.py",
-      "hia/tests/rust_pq_public_spki_id_reference.rs",
-      "hia/tests/test_pq_public_spki_id_differential.py",
-      "hia/tests/test_pq_public_signature_leaf_differential.py",
-      "hia/platform/pq_spki_id_caller_v1/README.md",
-      "hia/platform/pq_spki_id_caller_v1/qualification.json",
-      "hia/platform/pq_spki_id_caller_v1/manifest-source-rebinding-v2.json",
-      "hia/platform/pq_public_verify_caller_v1/README.md",
-      "hia/platform/pq_public_verify_caller_v1/qualification.json",
-      "hia/platform/pq_public_verify_caller_v1/manifest-source-rebinding.json",
-      "hia/platform/pq_combined_caller_v7/README.md",
-      "hia/platform/pq_combined_caller_v7/qualification.json",
-      "hia/qualification/da-pq-wave12-combined-c6cc-dot/report.json"
     ]
   },
   "native_foundations": [
@@ -3760,6 +3760,35 @@
         "hia/platform/worker_journal_file_stdio_aarch64_v1/protocol_validation.py",
         "hia/platform/worker_journal_file_stdio_aarch64_v1/verification.py",
         "hia/platform/worker_journal_file_stdio_aarch64_v1/worker_journal_file.h"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-ingress-snapshot-aarch64-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux AArch64 Ingress Snapshot v3 callable foundation. Two source-owned HIA constructors emit the complete reader image and relocatable owner. Five original HIA business Cores and all other functions remain unchanged; the existing explicit six-word actual-slice entry profile is independently qualified for these operations while the compiler/shared bounded API and original bounded references remain intact. Required qualification executes the original eight constructor cases plus two complete payload probes, all seven original Rust methods, sixteen ownership refusals, four C11/C++17 callers, full serde/UTF-8/owned-error lifetimes, and 105 entry refusals with 70 original Core comparisons and 15 wider-extent calls. This ownership record does not itself claim completed qualification, ordinary Ingress transport, Cargo selection, whole Worker/Node/chain integration, compiler self hosting, activation or retirement. Literal platform ISA is not counted as rewritten business HIA.",
+      "sources": [
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/emitter.hepta",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/reader_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_decisions_aarch64_v1/borrowed_extents.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/README.md",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/abi.json",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/adapter_linux_aarch64.S",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/authoring/generate.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/borrowed_operations.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/build.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/contract.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/elf_binding.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/entry_guards.c.in",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/owner_sections.ld",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/reader_adapter_linux_aarch64.S",
+        "hia/platform/worker_journal_ingress_snapshot_v3/caller.c",
+        "hia/platform/worker_journal_ingress_snapshot_v3/qualify.py",
+        "hia/platform/worker_journal_ingress_snapshot_v3/rust_boundary.rs",
+        "hia/platform/worker_journal_ingress_snapshot_v3/rust_regression_tests.rs",
+        "hia/platform/worker_journal_ingress_snapshot_v3/worker_journal_ingress_snapshot_v3.h"
       ]
     }
   ],

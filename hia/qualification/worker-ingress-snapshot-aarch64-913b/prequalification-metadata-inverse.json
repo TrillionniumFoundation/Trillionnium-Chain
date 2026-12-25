@@ -1,0 +1,114 @@
+{
+  "all_other_json_values_and_historical_fields_unchanged": true,
+  "changes": [
+    {
+      "after": {
+        "identity": {
+          "bytes": 301021,
+          "sha256": "e0a2acdd50953b780d2e4a18c67ad66542edfc180d4f412ac55875eccfc0d32f"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/source-definition-r2/metadata-originals/0.after"
+      },
+      "after_blob": "d50e44417aa6727b59ae09a86956fa00f9d4b963",
+      "before": {
+        "identity": {
+          "bytes": 298247,
+          "sha256": "d37aeab941132e51bc4f0365846bf89a4d358e061d9d04514293abbbac8619a6"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/source-definition-r2/metadata-originals/0.before"
+      },
+      "before_blob": "080b3ccd2bb2ee3e8903d4aebfffa393ae2f0589",
+      "path": "config/hia-migration-additions-v2.json"
+    },
+    {
+      "after": {
+        "identity": {
+          "bytes": 1899118,
+          "sha256": "61d000c4d43f3a9d763dfe217e3b4af68101500eaedd9942012c3e8fa9d2bf26"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/source-definition-r2/metadata-originals/1.after"
+      },
+      "after_blob": "53bf449b7f702cca2494fbe49ba75b1261e57a08",
+      "before": {
+        "identity": {
+          "bytes": 1897795,
+          "sha256": "9c30c8cc33e295327506324e8b47eebf780d25c44d6afbd4d50aad7ebeb9cb68"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/source-definition-r2/metadata-originals/1.before"
+      },
+      "before_blob": "9b92303bc5c8a802706f8c1b2ade16977bacde1f",
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    },
+    {
+      "after": {
+        "identity": {
+          "bytes": 881928,
+          "sha256": "f578014fcfd4579eaf7f56c6a4afbea2ece30ab05398ba86cb600f43ad5b6183"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/source-definition-r2/metadata-originals/2.after"
+      },
+      "after_blob": "5e0bbb7aa8944be680a95ace12cb66a6286e93ca",
+      "before": {
+        "identity": {
+          "bytes": 881928,
+          "sha256": "158f000f73ddb3930caa4a1d03642f4dd9542f00b00cb436c674c36738e2edd9"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/source-definition-r2/metadata-originals/2.before"
+      },
+      "before_blob": "fb7aa33caba085906e8025f89e3888cea6cdceec",
+      "path": "config/pon/pq-cross-branch-corpus-v1.json"
+    }
+  ],
+  "corpus_exact_current_tokens": [
+    {
+      "after": "d50e44417aa6727b59ae09a86956fa00f9d4b963",
+      "before": "080b3ccd2bb2ee3e8903d4aebfffa393ae2f0589",
+      "exact_after_token": "\"config/hia-migration-additions-v2.json\": \"d50e44417aa6727b59ae09a86956fa00f9d4b963\"",
+      "exact_before_token": "\"config/hia-migration-additions-v2.json\": \"080b3ccd2bb2ee3e8903d4aebfffa393ae2f0589\"",
+      "path": "config/hia-migration-additions-v2.json"
+    },
+    {
+      "after": "53bf449b7f702cca2494fbe49ba75b1261e57a08",
+      "before": "9b92303bc5c8a802706f8c1b2ade16977bacde1f",
+      "exact_after_token": "\"docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md\": \"53bf449b7f702cca2494fbe49ba75b1261e57a08\"",
+      "exact_before_token": "\"docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md\": \"9b92303bc5c8a802706f8c1b2ade16977bacde1f\"",
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    }
+  ],
+  "ownership_added_row": {
+    "id": "platform/worker-journal-ingress-snapshot-aarch64-v1",
+    "node_integration_complete": false,
+    "retirement_accepted": false,
+    "scope": "Linux AArch64 Ingress Snapshot v3 callable foundation. Two source-owned HIA constructors emit the complete reader image and relocatable owner. Five original HIA business Cores and all other functions remain unchanged; the existing explicit six-word actual-slice entry profile is independently qualified for these operations while the compiler/shared bounded API and original bounded references remain intact. Required qualification executes the original eight constructor cases plus two complete payload probes, all seven original Rust methods, sixteen ownership refusals, four C11/C++17 callers, full serde/UTF-8/owned-error lifetimes, and 105 entry refusals with 70 original Core comparisons and 15 wider-extent calls. This ownership record does not itself claim completed qualification, ordinary Ingress transport, Cargo selection, whole Worker/Node/chain integration, compiler self hosting, activation or retirement. Literal platform ISA is not counted as rewritten business HIA.",
+    "sources": [
+      "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/emitter.hepta",
+      "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/reader_emitter.hepta"
+    ],
+    "tests": [
+      "hia/platform/worker_decisions_aarch64_v1/borrowed_extents.py",
+      "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/README.md",
+      "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/abi.json",
+      "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/adapter_linux_aarch64.S",
+      "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/authoring/generate.py",
+      "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/borrowed_operations.py",
+      "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/build.py",
+      "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/contract.py",
+      "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/elf_binding.py",
+      "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/entry_guards.c.in",
+      "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/owner_sections.ld",
+      "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/reader_adapter_linux_aarch64.S",
+      "hia/platform/worker_journal_ingress_snapshot_v3/caller.c",
+      "hia/platform/worker_journal_ingress_snapshot_v3/qualify.py",
+      "hia/platform/worker_journal_ingress_snapshot_v3/rust_boundary.rs",
+      "hia/platform/worker_journal_ingress_snapshot_v3/rust_regression_tests.rs",
+      "hia/platform/worker_journal_ingress_snapshot_v3/worker_journal_ingress_snapshot_v3.h"
+    ]
+  },
+  "plan_exact_append": "\n\n### Linux AArch64 Ingress Snapshot v3 callable source definition\n\nAdd the `worker_journal_ingress_snapshot_aarch64_v1` callable platform while retaining the twelve original public entries and the existing Rust ownership/test interfaces. Two actual HIA constructors must produce the complete reader image and owner object. The five existing journal business programs retain their exact Core and helpers; only their explicitly versioned borrowed entry consumes the actual six pointer/length words, with the original bounded reference retained and the shared compiler/API unchanged. Preserve the 64 MiB raw-history and 100,000-record business limits.\n\nAcceptance requires actual constructor execution, complete linked instruction/relocation/RX-RW binding, all seven original Rust methods, sixteen ownership refusals, four original C/C++ callers, full serde/UTF-8/error-lifetime and parallel-read checks, and all 105 entry refusals with original Core and wider-extent comparisons. Preserve old failures, complete source intervals, exact test bodies, command streams and runtime witnesses. This definition is frozen before final product qualification and makes no ordinary transport, Cargo, whole Worker/Node/chain, self-hosting, activation or retirement claim; the nine global gates and twenty-six legacy owners remain open.\n"
+}

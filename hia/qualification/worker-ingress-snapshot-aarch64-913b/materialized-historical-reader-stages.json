@@ -1,0 +1,93 @@
+{
+  "functional_equivalence_claimed": false,
+  "original_binding": {
+    "complete_new_to_previous_to_original_source_inverses": true,
+    "functional_change": "optional-native-journal-line-break-and-blank-record",
+    "functional_equivalence_claim": false,
+    "input": {
+      "bytes": 55846,
+      "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "sha256": "70d4d00f92f3fed579a5a98a0d1ca9042eae0649088a98415c07c75f77366cc1"
+    },
+    "intermediate": {
+      "bytes": 52025,
+      "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "sha256": "3acc845529c1bbfa45bd7b18df27b31431c363a733f60a696cba02c3adb423b5"
+    },
+    "native_entries_executed_by_source_reader": false,
+    "ordinary_consumer_code_modified": true,
+    "original": {
+      "bytes": 11258,
+      "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "sha256": "7a9cb50d12fdfbffcf990cb8cbd896e4c1888d60226a64f9c0681bca47193d08"
+    },
+    "previous": {
+      "bytes": 49023,
+      "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "sha256": "06730bb3af941a3b87971c89e6c492ed1d2c76ea8c3d50caa2aa3d805a86b5fd"
+    },
+    "projection_applied": true,
+    "reader": {
+      "bytes": 5604,
+      "path": "hia/tests/worker_journal_original_v6.py",
+      "sha256": "4fe416395e84a66b86f405bcb24fbcbcbc652a11de18d5957f0a66cd7148c815"
+    },
+    "retained_reader": {
+      "bytes": 4461,
+      "path": "hia/tests/worker_journal_original_v5.py",
+      "sha256": "7975483389771302965b2be89c08e34e7b2ae13b7ff80166aa4e0fcbaeb21782"
+    },
+    "schema": "trnm.worker-journal-original-v6.v1"
+  },
+  "original_preparation": {
+    "identity": {
+      "bytes": 16346,
+      "sha256": "5208445f5d7fdbeef2b4eef52da726341595faf137430f5e08e4533026a2cf8f"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-controls-c-r1/original-rust-source-preparation-r1/result.json"
+  },
+  "source_or_product_changed": false,
+  "stages": [
+    {
+      "derived_through_unchanged_original_reader": true,
+      "not_a_historical_physical_file": true,
+      "original_reference": {
+        "identity": {
+          "bytes": 52025,
+          "sha256": "3acc845529c1bbfa45bd7b18df27b31431c363a733f60a696cba02c3adb423b5"
+        },
+        "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+      },
+      "retained": {
+        "identity": {
+          "bytes": 52025,
+          "sha256": "3acc845529c1bbfa45bd7b18df27b31431c363a733f60a696cba02c3adb423b5"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-arm64-publication-c-r1/evidence-inventory-r2/materialized-historical-reader-stages/intermediate.rs",
+        "physical_mode": 384
+      },
+      "stage": "intermediate"
+    },
+    {
+      "derived_through_unchanged_original_reader": true,
+      "not_a_historical_physical_file": true,
+      "original_reference": {
+        "identity": {
+          "bytes": 49023,
+          "sha256": "06730bb3af941a3b87971c89e6c492ed1d2c76ea8c3d50caa2aa3d805a86b5fd"
+        },
+        "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+      },
+      "retained": {
+        "identity": {
+          "bytes": 49023,
+          "sha256": "06730bb3af941a3b87971c89e6c492ed1d2c76ea8c3d50caa2aa3d805a86b5fd"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-arm64-publication-c-r1/evidence-inventory-r2/materialized-historical-reader-stages/previous.rs",
+        "physical_mode": 384
+      },
+      "stage": "previous"
+    }
+  ],
+  "status": "EXACT_ORIGINAL_READER_STAGES_MATERIALIZED"
+}

@@ -1,0 +1,275 @@
+{
+  "actual_assembly_controller": {
+    "identity": {
+      "bytes": 3111,
+      "sha256": "2eaffdea944a3899176132e98083283012c92f64cc6bd666750a27b111e44614"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-arm64-publication-c-r1/assembly-controls-r3/definition.json"
+  },
+  "actual_hia_constructor_calls": 10,
+  "actual_linked_image": {
+    "identity": {
+      "bytes": 1054456,
+      "sha256": "3e482ec7cb0bd8295eb14fe5fe3eb5538ee7e08d8e1df591da8f773274bc5986"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/public-native-build-r1/products/qualification/public-build/owner.so"
+  },
+  "actual_operation_emission": {
+    "identity": {
+      "bytes": 65644,
+      "sha256": "97d8398c3adda5b52aa01a833925749296c92fe902d2ec0edf55a7014d3634c9"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/public-operation-emission-r1/result.json"
+  },
+  "actual_original_runtime_jobs": {
+    "1a2ae5f9b5a-d253-28850": {
+      "complete_original_streams": true,
+      "exit_code": 1,
+      "launch_nonce": "760ccda1d604385f902a6291fd1e409b"
+    },
+    "1a2ae614ac4-d253-2887e": {
+      "complete_original_streams": true,
+      "exit_code": 0,
+      "launch_nonce": "34b27c82bf2d76457a9dad3058e052ae"
+    },
+    "1a2ae6c0e2b-d253-289e1": {
+      "complete_original_streams": true,
+      "exit_code": 1,
+      "launch_nonce": "5ed21bb6d12367e1130422dff3aa8075"
+    },
+    "1a2ae6f0ae6-d253-28a2c": {
+      "complete_original_streams": true,
+      "exit_code": 0,
+      "launch_nonce": "d1b4c378046b50212c2ad6326e6d580a"
+    },
+    "1a2ae6fd15d-d253-28a41": {
+      "complete_original_streams": true,
+      "exit_code": 0,
+      "launch_nonce": "6963fe21441bbc19b815e240eaf9ec8b"
+    },
+    "1a2ae7113a1-d253-28a61": {
+      "complete_original_streams": true,
+      "exit_code": 0,
+      "launch_nonce": "9a3ee281bf6e9b9c4bb1cffb8a206738"
+    },
+    "1a2ae72731e-d253-28a84": {
+      "complete_original_streams": true,
+      "exit_code": 0,
+      "launch_nonce": "488d3192e50266ef7c7935e4beea5537"
+    },
+    "1a2ae736d53-d253-28aa2": {
+      "complete_original_streams": true,
+      "exit_code": 0,
+      "launch_nonce": "c74b4f00d30815de3a7c5ec1f9eebdd0"
+    },
+    "1a2ae73ebac-d253-28ab0": {
+      "complete_original_streams": true,
+      "exit_code": 0,
+      "launch_nonce": "29a7b9bc22ddd0ddf7f946ca353eb027"
+    }
+  },
+  "actual_owner_payload": {
+    "identity": {
+      "bytes": 68952,
+      "sha256": "6f7b76222bd9d1dd9ef573ce24ededa3e89bfc9cbb981d0d3ec3774b0a424ce9"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/final-constructor-native-r1/products/qualification/actual-hia-owner.o"
+  },
+  "actual_reader_payload": {
+    "identity": {
+      "bytes": 61440,
+      "sha256": "fd8188e7e3ff1c70b32eb39a4aed9efe0073dabaf53ccf882438418ee7fc1e41"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/final-constructor-native-r1/products/qualification/actual-hia-reader-image.elf"
+  },
+  "all_current_direct_references_resolved": true,
+  "all_original_files_reconstructed_equal": true,
+  "branch": "feature/chain-hia-worker-ingress-snapshot-arm64-913b",
+  "current_direct_references": 2522,
+  "current_historical_stages_materialized": [
+    {
+      "derived_through_unchanged_original_reader": true,
+      "not_a_historical_physical_file": true,
+      "original_reference": {
+        "identity": {
+          "bytes": 52025,
+          "sha256": "3acc845529c1bbfa45bd7b18df27b31431c363a733f60a696cba02c3adb423b5"
+        },
+        "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+      },
+      "retained": {
+        "identity": {
+          "bytes": 52025,
+          "sha256": "3acc845529c1bbfa45bd7b18df27b31431c363a733f60a696cba02c3adb423b5"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-arm64-publication-c-r1/evidence-inventory-r2/materialized-historical-reader-stages/intermediate.rs",
+        "physical_mode": 384
+      },
+      "stage": "intermediate"
+    },
+    {
+      "derived_through_unchanged_original_reader": true,
+      "not_a_historical_physical_file": true,
+      "original_reference": {
+        "identity": {
+          "bytes": 49023,
+          "sha256": "06730bb3af941a3b87971c89e6c492ed1d2c76ea8c3d50caa2aa3d805a86b5fd"
+        },
+        "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+      },
+      "retained": {
+        "identity": {
+          "bytes": 49023,
+          "sha256": "06730bb3af941a3b87971c89e6c492ed1d2c76ea8c3d50caa2aa3d805a86b5fd"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-arm64-publication-c-r1/evidence-inventory-r2/materialized-historical-reader-stages/previous.rs",
+        "physical_mode": 384
+      },
+      "stage": "previous"
+    }
+  ],
+  "github_hosted_ci_pass_claimed": false,
+  "host_and_native_modes_retained_separately": true,
+  "inherited_historical_virtual_source_views": [
+    {
+      "complete_original_reader_chain_in_retained_published_File_evidence": true,
+      "kind": "historical_virtual_reader_stage",
+      "label": "original_oracle/original_journal_history/intermediate",
+      "not_a_physical_file": true,
+      "original_reference": {
+        "identity": {
+          "bytes": 52025,
+          "sha256": "3acc845529c1bbfa45bd7b18df27b31431c363a733f60a696cba02c3adb423b5"
+        },
+        "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+      }
+    },
+    {
+      "complete_original_reader_chain_in_retained_published_File_evidence": true,
+      "kind": "historical_virtual_reader_stage",
+      "label": "original_oracle/original_journal_history/previous",
+      "not_a_physical_file": true,
+      "original_reference": {
+        "identity": {
+          "bytes": 49023,
+          "sha256": "06730bb3af941a3b87971c89e6c492ed1d2c76ea8c3d50caa2aa3d805a86b5fd"
+        },
+        "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+      }
+    }
+  ],
+  "migration": {
+    "all_hia_source_files": 1147,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 287,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "modified_prequalification_metadata_paths": [
+    "config/hia-migration-additions-v2.json",
+    "config/pon/pq-cross-branch-corpus-v1.json",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+  ],
+  "new_source_files": 13,
+  "original_rust_methods": [
+    "regression::complete_original_serde_errors_from_live_native_failures",
+    "regression::genuine_errors_survive_source_removal_native_release_and_reuse",
+    "regression::safe_parallel_reads_share_the_native_cache_gate",
+    "regression::snapshot_borrows_and_copied_metadata_digest_survive_source_change",
+    "tests::actual_utf8_owner_survives_source_unlink_and_errors_survive_release_reuse",
+    "tests::admitted_maximum_raw_history_and_original_failure_precedence_remain_intact",
+    "tests::original_utf8_widths_offsets_and_chunk_boundaries_match_owned_errors"
+  ],
+  "original_test_budget_seconds": 60,
+  "parent": "119dbfb863d1a8c02f791fc336620bf3e2880f18",
+  "parent_tree": "bf3bccbc0b67aad5afcf08e72505e1453daa591b",
+  "postqualification_source_changes": [],
+  "qualification_reexecuted": false,
+  "qualified_source_count": 10866,
+  "qualified_sources_byte_and_mode_identical": true,
+  "raw_stream_verification": {
+    "all_actual_command_records_and_raw_streams_verified": true,
+    "complete_command_counts": {
+      "constructors_native": 16,
+      "emission": 60,
+      "guards_native": 15,
+      "public_build_native": 10,
+      "semantics_native": 32
+    },
+    "complete_commands_verified": 133,
+    "original_semantic_budget_seconds": 60,
+    "product_reexecuted": false,
+    "raw_output_streams_verified": 266
+  },
+  "research_targets": [],
+  "restored_existing_parent_input_files": 8,
+  "retained_failed_assembly_namespace": {
+    "identity": {
+      "bytes": 7597,
+      "sha256": "7dce8dfec2b9022899d1e351dbb539de32f04171a4fcd3246c860c89b866c96f"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-arm64-publication-c-r1/retained-second-assembly-r1/result.json"
+  },
+  "retained_failed_assembly_public_files": 22654,
+  "retained_original_files": 59436,
+  "retained_unique_objects": 41336,
+  "schema": "trnm.ingress-snapshot-v3.published-qualification.v1",
+  "scope": {
+    "actual_64mib_raw_utf8_history": true,
+    "actual_hia_constructor_calls": 10,
+    "actual_linked_image": {
+      "identity": {
+        "bytes": 1054456,
+        "sha256": "3e482ec7cb0bd8295eb14fe5fe3eb5538ee7e08d8e1df591da8f773274bc5986"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/public-native-build-r1/products/qualification/public-build/owner.so"
+    },
+    "actual_wide_extent_calls": 15,
+    "additional_payload_probes": 2,
+    "callable_entries": 12,
+    "cargo_integration_qualified": false,
+    "entry_refusals": 105,
+    "full_64mib_json_corpus_qualified": false,
+    "legacy_packages": 26,
+    "literal_platform_ISA_counted_as_business_HIA": false,
+    "old_bounded_wide_rejections": 15,
+    "open_global_gates": 9,
+    "ordinary_ingress_transport_qualified": false,
+    "original_c_cpp_callers": 4,
+    "original_core_comparisons": 70,
+    "original_hia_constructor_cases": 8,
+    "original_rust_methods": 7,
+    "original_success_pairs": 318,
+    "ownership_refusals": 16,
+    "retired_packages": 0,
+    "safe_parallel_reads": 64,
+    "self_hosted_compiler": false,
+    "serde_pairs": 3133,
+    "utf8_pairs": 816,
+    "whole_chain_qualified": false,
+    "whole_node_qualified": false,
+    "whole_worker_qualified": false
+  },
+  "status": "QUALIFIED_CALLABLE_INGRESS_SNAPSHOT_V3_AARCH64_FOUNDATION"
+}

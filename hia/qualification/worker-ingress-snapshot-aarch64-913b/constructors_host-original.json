@@ -1,0 +1,74 @@
+{
+  "actual_original_constructor_calls": 8,
+  "actual_payload_copy_probes": 2,
+  "actual_reader_payload_passed_to_owner": true,
+  "commands": [
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/qianqi/.docker/run/docker.sock",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--read-only",
+        "--user",
+        "501:20",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--cpus",
+        "1",
+        "--memory",
+        "1g",
+        "--pids-limit",
+        "128",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=128m",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/final-constructor-native-r1,target=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/final-constructor-native-r1,readonly",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/final-constructor-native-r1/products,target=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/final-constructor-native-r1/products",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1,target=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1,readonly",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "sha256:8cac439f94b48a43483ffcfb5cb724dddf762f7e22e1a8638d60d43a0357fdee",
+        "-B",
+        "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/final-constructor-native-r1/native-controller.py"
+      ],
+      "name": "actual-arm-two-hia-constructors-original-cases",
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/final-constructor-native-r1/native.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 369,
+          "sha256": "7eb34dd601432ed53c5c2872624c93f93d8642572de04b04dc6594140681fc14"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/final-constructor-native-r1/native.stdout.raw"
+      },
+      "timeout_seconds": 1200
+    }
+  ],
+  "final_guard_errors": [],
+  "fixed_sources_and_index_unchanged": true,
+  "native_result": {
+    "identity": {
+      "bytes": 376899,
+      "sha256": "eaa970e76490fe0478b73245190501609e1049a6642ffc99ab25575df42fa065"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/final-constructor-native-r1/products/qualification/result.json"
+  },
+  "product_qualified": false,
+  "repository_files_written": 0,
+  "schema": "trnm.ingress-v3.actual-two-hia-constructors-envelope.v1",
+  "status": "TWO_REAL_HIA_CONSTRUCTORS_ALL_ORIGINAL_CASES_AND_PAYLOAD_COPIES_PASSED"
+}

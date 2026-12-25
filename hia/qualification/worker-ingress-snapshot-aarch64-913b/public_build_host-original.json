@@ -1,0 +1,85 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/qianqi/.docker/run/docker.sock",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--read-only",
+        "--user",
+        "501:20",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--cpus",
+        "1",
+        "--memory",
+        "1g",
+        "--pids-limit",
+        "128",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=128m",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1,target=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1,readonly",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/public-native-build-r1,target=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/public-native-build-r1,readonly",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/public-native-build-r1/products,target=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/public-native-build-r1/products",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "sha256:8cac439f94b48a43483ffcfb5cb724dddf762f7e22e1a8638d60d43a0357fdee",
+        "-B",
+        "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/public-native-build-r1/native-controller.py"
+      ],
+      "name": "actual-arm-six-object-link-and-original-c11",
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/public-native-build-r1/native.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 354,
+          "sha256": "91dbfe049b7c8ee50774e86b41b81962c0339e5642f4d391e1023b0be366bba8"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/public-native-build-r1/native.stdout.raw"
+      },
+      "timeout_seconds": 300
+    }
+  ],
+  "final_guard_errors": [],
+  "fixed_sources_and_index_unchanged": true,
+  "native_result": {
+    "identity": {
+      "bytes": 506351,
+      "sha256": "6901e89c51c52ae6f4d289ebddf00e832e27373d067600f9680d9b8b98d50fae"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/public-native-build-r1/products/qualification/result.json"
+  },
+  "original_public_symbols": [
+    "trnm_worker_journal_ingress_snapshot_diagnostic_context_v3",
+    "trnm_worker_journal_ingress_snapshot_diagnostic_release_v3",
+    "trnm_worker_journal_ingress_snapshot_diagnostic_view_v3",
+    "trnm_worker_journal_ingress_snapshot_digest_v3",
+    "trnm_worker_journal_ingress_snapshot_metadata_v3",
+    "trnm_worker_journal_ingress_snapshot_read_v3",
+    "trnm_worker_journal_ingress_snapshot_record_v3",
+    "trnm_worker_journal_ingress_snapshot_release_v3",
+    "trnm_worker_journal_ingress_snapshot_utf8_context_v3",
+    "trnm_worker_journal_ingress_snapshot_utf8_release_v3",
+    "trnm_worker_journal_ingress_snapshot_utf8_view_v3",
+    "trnm_worker_journal_ingress_snapshot_view_v3"
+  ],
+  "product_qualified": false,
+  "repository_files_written": 0,
+  "schema": "trnm.ingress-v3.arm-six-object-link-envelope.v1",
+  "status": "FINAL_PUBLIC_HIA_OWNER_AND_FIVE_OPERATIONS_LINKED_C11_PASSED"
+}
