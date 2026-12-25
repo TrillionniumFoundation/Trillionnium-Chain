@@ -29,6 +29,8 @@ mod model_root;
 mod network;
 mod placement;
 pub mod pq;
+/// Opt-in research decoder with selected-guard verified encoded-byte memo.
+pub mod quantized_window_selected_memo_v1;
 mod recoverability;
 mod release;
 mod release_snapshot;
