@@ -1,0 +1,128 @@
+{
+  "actual_mapping_refusals": 42,
+  "commands": [
+    {
+      "argv": [
+        "/bin/bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/repository",
+      "name": "original-project-preflight",
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/actual-static-load-refusals-r1/project-preflight.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 181,
+          "sha256": "97335c21c843a325882d72d1584eba2cf86bf8adf477fef5c8623df88b17d6d2"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/actual-static-load-refusals-r1/project-preflight.stdout.raw"
+      },
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/qianqi/.docker/run/docker.sock",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--read-only",
+        "--user",
+        "501:20",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--cpus",
+        "1",
+        "--memory",
+        "1g",
+        "--pids-limit",
+        "128",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=128m",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1,target=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1,readonly",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/actual-static-load-refusals-r1/products,target=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/actual-static-load-refusals-r1/products",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "sha256:8cac439f94b48a43483ffcfb5cb724dddf762f7e22e1a8638d60d43a0357fdee",
+        "-B",
+        "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/actual-static-load-refusals-r1/native-controller.py"
+      ],
+      "name": "actual-arm-elf-load-mapping-and-complete-payload-refusals",
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/actual-static-load-refusals-r1/native.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 391,
+          "sha256": "991ba311ef0c8aaadc46016e75c7a22e2556e8342b8a6678658f9224acd488f1"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/actual-static-load-refusals-r1/native.stdout.raw"
+      },
+      "timeout_seconds": 600
+    }
+  ],
+  "final_guard_errors": [],
+  "fixed_sources_and_index_unchanged": true,
+  "native_business_executions": 0,
+  "native_result": {
+    "identity": {
+      "bytes": 1190535,
+      "sha256": "9b9a41cc0f867341876ab3e7526bb81bf79734098d60bc28a4a37396db9b4633"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/actual-static-load-refusals-r1/products/qualification/result.json"
+  },
+  "old_binding": {
+    "identity": {
+      "bytes": 5815,
+      "sha256": "e3dbc38eb555f420753d2ecb7f176db1005a6f8aff84ed1872483b3d6e91a12b"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/source-definition-r3/original/hia/platform/worker_journal_ingress_snapshot_aarch64_static_v1/elf_binding.py"
+  },
+  "old_literal_pure_helper_acceptances": 42,
+  "repository_files_written": 0,
+  "schema": "trnm.ingress-v3.aarch64-static-actual-load-refusals-envelope.v1",
+  "semantics": {
+    "identity": {
+      "bytes": 2925773,
+      "sha256": "2e1d35a7e94545d729716885970919607b2b05213a2272393f6b1933db7af3c2"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/complete-static-semantics-r3/products/qualification/result.json"
+  },
+  "semantics_outer": {
+    "identity": {
+      "bytes": 8378,
+      "sha256": "8ee4e7747aa3086d78726dc1b04e3cdf37bab1bca09663944edcf608d9d87602"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/complete-static-semantics-r3/result.json"
+  },
+  "source_count": 10870,
+  "source_definition": {
+    "identity": {
+      "bytes": 12435,
+      "sha256": "9c839a572a7f0454c09a2341a237a4b8cb3a19d02b5df723c7631b7fe0385e85"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/source-definition-r3/result.json"
+  },
+  "status": "ACTUAL_PT_LOAD_MAPPING_AND_COMPLETE_PAYLOAD_REFUSALS_PASSED",
+  "total_actual_mutants": 50,
+  "unchanged_instruction_refusals": 6,
+  "unchanged_reader_refusals": 2,
+  "whole_old_inspector_acceptance_claimed": false
+}

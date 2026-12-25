@@ -3766,7 +3766,7 @@
       "id": "platform/worker-journal-ingress-snapshot-aarch64-v1",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Linux AArch64 Ingress Snapshot v3 callable foundation. Two source-owned HIA constructors emit the complete reader image and relocatable owner. Five original HIA business Cores and all other functions remain unchanged; the existing explicit six-word actual-slice entry profile is independently qualified for these operations while the compiler/shared bounded API and original bounded references remain intact. Required qualification executes the original eight constructor cases plus two complete payload probes, all seven original Rust methods, sixteen ownership refusals, four C11/C++17 callers, full serde/UTF-8/owned-error lifetimes, and 105 entry refusals with 70 original Core comparisons and 15 wider-extent calls. This ownership record does not itself claim completed qualification, ordinary Ingress transport, Cargo selection, whole Worker/Node/chain integration, compiler self hosting, activation or retirement. Literal platform ISA is not counted as rewritten business HIA.",
+      "scope": "Linux AArch64 Ingress Snapshot v3 callable foundation. Two source-owned HIA constructors emit the complete reader image and relocatable owner. Five original HIA business Cores and all other functions remain unchanged; the existing explicit six-word actual-slice entry profile is independently qualified for these operations while the compiler/shared bounded API and original bounded references remain intact. Required qualification executes the original eight constructor cases plus two complete payload probes, all seven original Rust methods, sixteen ownership refusals, four C11/C++17 callers, full serde/UTF-8/owned-error lifetimes, and 105 entry refusals with 70 original Core comparisons and 15 wider-extent calls. This ownership record does not itself claim completed qualification, ordinary Ingress transport, Cargo selection, whole Worker/Node/chain integration, compiler self hosting, activation or retirement. Literal platform ISA is not counted as rewritten business HIA. The additive AArch64 static package binds these same six original objects to ordinary Rust and C/C++ consumers, with a deterministic archive, private internal names, complete relocation/text checks, exact original runtime imports, and unique file-backed RX mappings for all native text and platform PLT ranges. Its qualification preserves the complete original seven Rust methods, sixteen ownership refusals, four C11/C++17 consumers and original budgets, and adds actual ELF permission/mapping/payload refusal controls. Static callable consumer acceptance does not select an ordinary Worker or Cargo path.",
       "sources": [
         "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/emitter.hepta",
         "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/reader_emitter.hepta"
@@ -3788,7 +3788,11 @@
         "hia/platform/worker_journal_ingress_snapshot_v3/qualify.py",
         "hia/platform/worker_journal_ingress_snapshot_v3/rust_boundary.rs",
         "hia/platform/worker_journal_ingress_snapshot_v3/rust_regression_tests.rs",
-        "hia/platform/worker_journal_ingress_snapshot_v3/worker_journal_ingress_snapshot_v3.h"
+        "hia/platform/worker_journal_ingress_snapshot_v3/worker_journal_ingress_snapshot_v3.h",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_static_v1/README.md",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_static_v1/build.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_static_v1/elf_binding.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_static_v1/owner_sections.ld"
       ]
     }
   ],

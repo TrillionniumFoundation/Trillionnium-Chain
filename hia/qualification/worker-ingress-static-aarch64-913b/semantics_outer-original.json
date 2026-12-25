@@ -1,0 +1,165 @@
+{
+  "actual_original_serde_pairs": 3133,
+  "actual_original_utf8_pairs": 816,
+  "commands": [
+    {
+      "argv": [
+        "/bin/bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/repository",
+      "name": "original-project-preflight",
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/complete-static-semantics-r3/project-preflight.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 181,
+          "sha256": "97335c21c843a325882d72d1584eba2cf86bf8adf477fef5c8623df88b17d6d2"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/complete-static-semantics-r3/project-preflight.stdout.raw"
+      },
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/qianqi/.docker/run/docker.sock",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--read-only",
+        "--user",
+        "501:20",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--cpus",
+        "1",
+        "--memory",
+        "2g",
+        "--pids-limit",
+        "128",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=128m",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-controls-c-r1,target=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-controls-c-r1,readonly",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1,target=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1,readonly",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1,target=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1,readonly",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/complete-static-semantics-r3/products,target=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/complete-static-semantics-r3/products",
+        "--mount",
+        "type=bind,src=/Users/qianqi/chain-hia-913b-worker-clock-aarch64-product-r1/cpp-tool-extension-r1/extracted/usr/bin/aarch64-linux-gnu-g++-14,dst=/usr/bin/g++,readonly",
+        "--mount",
+        "type=bind,src=/Users/qianqi/chain-hia-913b-worker-clock-aarch64-product-r1/cpp-tool-extension-r1/extracted/usr/libexec/gcc/aarch64-linux-gnu/14/cc1plus,dst=/usr/libexec/gcc/aarch64-linux-gnu/14/cc1plus,readonly",
+        "--mount",
+        "type=bind,src=/Users/qianqi/chain-hia-913b-worker-clock-aarch64-product-r1/cpp-tool-extension-r1/extracted/usr/include/c++/14,dst=/usr/include/c++/14,readonly",
+        "--mount",
+        "type=bind,src=/Users/qianqi/chain-hia-913b-worker-clock-aarch64-product-r1/cpp-tool-extension-r1/extracted/usr/include/aarch64-linux-gnu/c++/14,dst=/usr/include/aarch64-linux-gnu/c++/14,readonly",
+        "--mount",
+        "type=bind,src=/Users/qianqi/chain-hia-913b-worker-clock-aarch64-product-r1/abi-validation-r2/original-image-libstdc++.so,dst=/usr/lib/gcc/aarch64-linux-gnu/14/libstdc++.so,readonly",
+        "--mount",
+        "type=bind,src=/Users/qianqi/chain-hia-913b-worker-clock-aarch64-product-r1/cpp-tool-extension-r1/extracted/usr/bin/aarch64-linux-gnu-g++-14,dst=/usr/bin/c++,readonly",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-io-aarch64-composition-r1/native-tool-extensions-r1/bin/cargo-clippy,target=/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo-clippy,readonly",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-io-aarch64-composition-r1/native-tool-extensions-r1/bin/cargo-fmt,target=/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo-fmt,readonly",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-io-aarch64-composition-r1/native-tool-extensions-r1/bin/clippy-driver,target=/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/clippy-driver,readonly",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-io-aarch64-composition-r1/native-tool-extensions-r1/bin/rustfmt,target=/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustfmt,readonly",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "sha256:8cac439f94b48a43483ffcfb5cb724dddf762f7e22e1a8638d60d43a0357fdee",
+        "-B",
+        "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/complete-static-semantics-r3/native-controller.py"
+      ],
+      "name": "complete-original-seven-methods-16-refusals-four-clients",
+      "returncode": 0,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/complete-static-semantics-r3/native.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 395,
+          "sha256": "d9ed2e1d7c9617a451c8c929c7bc55b8f28bd130a267482c32ac17f846c432cb"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/complete-static-semantics-r3/native.stdout.raw"
+      },
+      "timeout_seconds": 3000
+    }
+  ],
+  "final_guard_errors": [],
+  "final_source_definition": {
+    "identity": {
+      "bytes": 13112,
+      "sha256": "9bae903f80604ef4d7ec3494a6632f6705f1a8c2325e9d63cbf65f499092fcd0"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-product-c-r1/source-definition-r2/result.json"
+  },
+  "native_result": {
+    "identity": {
+      "bytes": 2925773,
+      "sha256": "2e1d35a7e94545d729716885970919607b2b05213a2272393f6b1933db7af3c2"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/complete-static-semantics-r3/products/qualification/result.json"
+  },
+  "official_rust_tool_extensions": {
+    "identity": {
+      "bytes": 16382,
+      "sha256": "cf6d4072056257cf7023b5573977f8c9751cab95da5b1e78f4ed56a125e6a8d5"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-io-aarch64-composition-r1/native-tool-extensions-r2/result.json"
+  },
+  "original_client_count": 4,
+  "original_test_bodies_and_budgets_unchanged": true,
+  "original_test_count": 7,
+  "ownership_refusal_count": 16,
+  "retained_first_failure": {
+    "identity": {
+      "bytes": 4182,
+      "sha256": "6ea7024009bc66ba0beefea97f01dc4c69ea2adca8cd49b5614fe8a76dc5db0b"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-controls-c-r1/complete-original-ownership-semantics-r1/result.json"
+  },
+  "retained_static_compiler_identity_failure": {
+    "identity": {
+      "bytes": 8294,
+      "sha256": "80977e88fa3f0c01ccc4b9d9da0d212efa622279f4234f24d47f950ec6fe93c6"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/complete-static-semantics-r2/result.json"
+  },
+  "retained_static_linker_failure": {
+    "identity": {
+      "bytes": 7987,
+      "sha256": "e4bbddc79c41763fa24e8fb3ceabb924ac45203c012765d6951e7b91b45563db"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/complete-static-semantics-r1/result.json"
+  },
+  "schema": "trnm.ingress-v3.original-complete-aarch64-static-semantics-envelope.v1",
+  "source_count": 10870,
+  "source_or_git_repository_written": false,
+  "static_source_definition": {
+    "identity": {
+      "bytes": 12435,
+      "sha256": "9c839a572a7f0454c09a2341a237a4b8cb3a19d02b5df723c7631b7fe0385e85"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-static-product-c-r1/source-definition-r3/result.json"
+  },
+  "status": "ALL_SEVEN_ORIGINAL_RUST_METHODS_SIXTEEN_REFUSALS_AND_FOUR_C_CALLERS_PASSED",
+  "whole_worker_qualified": false
+}

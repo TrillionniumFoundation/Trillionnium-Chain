@@ -1,0 +1,42 @@
+[
+  {
+    "derived_through_unchanged_original_reader": true,
+    "not_a_historical_physical_file": true,
+    "original_reference": {
+      "identity": {
+        "bytes": 52025,
+        "sha256": "3acc845529c1bbfa45bd7b18df27b31431c363a733f60a696cba02c3adb423b5"
+      },
+      "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+    },
+    "retained": {
+      "identity": {
+        "bytes": 52025,
+        "sha256": "3acc845529c1bbfa45bd7b18df27b31431c363a733f60a696cba02c3adb423b5"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-arm64-publication-c-r1/evidence-inventory-r2/materialized-historical-reader-stages/intermediate.rs",
+      "physical_mode": 384
+    },
+    "stage": "intermediate"
+  },
+  {
+    "derived_through_unchanged_original_reader": true,
+    "not_a_historical_physical_file": true,
+    "original_reference": {
+      "identity": {
+        "bytes": 49023,
+        "sha256": "06730bb3af941a3b87971c89e6c492ed1d2c76ea8c3d50caa2aa3d805a86b5fd"
+      },
+      "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+    },
+    "retained": {
+      "identity": {
+        "bytes": 49023,
+        "sha256": "06730bb3af941a3b87971c89e6c492ed1d2c76ea8c3d50caa2aa3d805a86b5fd"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-arm64-publication-c-r1/evidence-inventory-r2/materialized-historical-reader-stages/previous.rs",
+      "physical_mode": 384
+    },
+    "stage": "previous"
+  }
+]

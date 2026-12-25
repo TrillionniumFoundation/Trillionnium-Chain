@@ -1,0 +1,26 @@
+{
+  "rows": 555,
+  "schema": "trnm.complete-original-ordered-json-rows.v1",
+  "shards": [
+    {
+      "identity": {
+        "bytes": 407006,
+        "sha256": "9b4ce9325e41320fc7160a3f1b80cd5e63316ddc6f77d398a0ae46a95c7c48c0"
+      },
+      "path": "indexes/current-artifact-references-00000.json",
+      "rows": 500
+    },
+    {
+      "identity": {
+        "bytes": 41144,
+        "sha256": "5859f7404c1c2ed594d62e28853a934239c4e2319d98c9863a9f57aa9500d2c6"
+      },
+      "path": "indexes/current-artifact-references-00001.json",
+      "rows": 55
+    }
+  ],
+  "whole_json_identity": {
+    "bytes": 448147,
+    "sha256": "ad46d7eedfc3baa0374ba192ce419c11cc80ec1dc152cb40e499d2494cf4dae8"
+  }
+}
