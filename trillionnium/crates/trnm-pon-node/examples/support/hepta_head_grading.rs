@@ -599,3 +599,5 @@ pub fn grade_with_retained_labels(
         old_parent_successes_preserved: preserved,
     })
 }
+#[path = "hepta_head_process_entry.rs"]
+pub mod process_entry;
