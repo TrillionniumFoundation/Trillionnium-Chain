@@ -1,0 +1,177 @@
+[
+  {
+    "complete_original_label": "retained-native-inputs/usr/bin/aarch64-linux-gnu-ar",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 68704,
+      "sha256": "ab710af51185b923aad18061b0659ae20d21b262b13e1539b92c82207b40824b"
+    },
+    "occurrences": [
+      "static-native-qualification-r4/products/qualification/result.json/archiver"
+    ],
+    "path": "/usr/bin/aarch64-linux-gnu-ar",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 68704,
+        "sha256": "ab710af51185b923aad18061b0659ae20d21b262b13e1539b92c82207b40824b"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/whitespace-native-equivalence-r1/native-result/native-tools/usr/bin/aarch64-linux-gnu-ar"
+    }
+  },
+  {
+    "complete_original_label": "retained-native-inputs/usr/bin/aarch64-linux-gnu-gcc-14",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 1121152,
+      "sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41"
+    },
+    "occurrences": [
+      "original-complete-semantics-native-r1/products/qualification/result.json/consumers/0/compiler",
+      "original-complete-semantics-native-r1/products/qualification/result.json/consumers/1/compiler",
+      "original-complete-semantics-native-r1/products/qualification/result.json/cpp_compiler_inputs//usr/bin/cc",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-c11-O0.json/borrowed/0/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-c11-O0.json/borrowed/1/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-c11-O0.json/framed/0/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-c11-O2.json/borrowed/0/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-c11-O2.json/borrowed/1/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-c11-O2.json/borrowed/2/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-c11-O2.json/borrowed/3/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-c11-O2.json/framed/0/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-c11-O2.json/framed/1/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O0.json/borrowed/0/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O0.json/borrowed/1/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O0.json/borrowed/2/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O0.json/borrowed/3/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O0.json/framed/0/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O0.json/framed/1/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O2.json/borrowed/0/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O2.json/borrowed/1/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O2.json/borrowed/2/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O2.json/borrowed/3/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O2.json/framed/0/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O2.json/framed/1/compiler",
+      "static-native-qualification-r4/products/qualification/result.json/compiler_inputs//usr/bin/gcc",
+      "static-native-qualification-r4/products/qualification/result.json/original_borrowed_consumers/0/compiler",
+      "static-native-qualification-r4/products/qualification/result.json/original_borrowed_consumers/1/compiler",
+      "static-native-qualification-r4/products/qualification/result.json/original_borrowed_consumers/2/compiler",
+      "static-native-qualification-r4/products/qualification/result.json/original_borrowed_consumers/3/compiler",
+      "static-native-qualification-r4/products/qualification/result.json/original_framed_consumers/0/compiler",
+      "static-native-qualification-r4/products/qualification/result.json/original_framed_consumers/1/compiler"
+    ],
+    "path": "/usr/bin/aarch64-linux-gnu-gcc-14",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 1121152,
+        "sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41"
+      },
+      "mode": 448,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/append-platform-authoring-r1/products/qualification/cc-retained"
+    }
+  },
+  {
+    "complete_original_label": "retained-native-inputs/usr/bin/g++",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 1121152,
+      "sha256": "ac4f48ec03aa3988b0c087fd8a0ae681c2922354b321065ff49911b8ab20db73"
+    },
+    "occurrences": [
+      "original-complete-semantics-native-r1/products/qualification/result.json/consumers/2/compiler",
+      "original-complete-semantics-native-r1/products/qualification/result.json/consumers/3/compiler",
+      "original-complete-semantics-native-r1/products/qualification/result.json/cpp_compiler_inputs//usr/bin/g++",
+      "original-complete-semantics-native-r1/products/qualification/result.json/cpp_compiler_inputs//usr/bin/g++",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O0.json/borrowed/4/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O0.json/borrowed/5/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O0.json/framed/2/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O2.json/borrowed/4/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O2.json/borrowed/5/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O2.json/borrowed/6/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O2.json/borrowed/7/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O2.json/framed/2/compiler",
+      "static-native-qualification-r4/products/qualification/completed-original-consumers-cpp17-O2.json/framed/3/compiler",
+      "static-native-qualification-r4/products/qualification/result.json/compiler_inputs//usr/bin/g++",
+      "static-native-qualification-r4/products/qualification/result.json/compiler_inputs//usr/bin/g++",
+      "static-native-qualification-r4/products/qualification/result.json/original_borrowed_consumers/4/compiler",
+      "static-native-qualification-r4/products/qualification/result.json/original_borrowed_consumers/5/compiler",
+      "static-native-qualification-r4/products/qualification/result.json/original_borrowed_consumers/6/compiler",
+      "static-native-qualification-r4/products/qualification/result.json/original_borrowed_consumers/7/compiler",
+      "static-native-qualification-r4/products/qualification/result.json/original_framed_consumers/2/compiler",
+      "static-native-qualification-r4/products/qualification/result.json/original_framed_consumers/3/compiler"
+    ],
+    "path": "/usr/bin/g++",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 1121152,
+        "sha256": "ac4f48ec03aa3988b0c087fd8a0ae681c2922354b321065ff49911b8ab20db73"
+      },
+      "mode": 448,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/reader-callable-validation-r1/products/qualification/c++17/compiler-retained"
+    }
+  },
+  {
+    "complete_original_label": "retained-native-inputs/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo",
+    "current_path_observation": null,
+    "declared_modes": [],
+    "identity": {
+      "bytes": 40615904,
+      "sha256": "959e627e4d7b8d8b618d32ae7af795ce9f1544656822eb9d407b4fd76a4f53b0"
+    },
+    "occurrences": [
+      "original-rust-oracle-r1/products/qualification/original-log/append/original-build.json/tools/cargo",
+      "original-rust-oracle-r1/products/qualification/original-log/original-build.json/append_original/tools/cargo"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 40615904,
+        "sha256": "959e627e4d7b8d8b618d32ae7af795ce9f1544656822eb9d407b4fd76a4f53b0"
+      },
+      "mode": 511,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-original-oracle-r2/products/qualification/original-ack/append/cargo-retained"
+    }
+  },
+  {
+    "complete_original_label": "retained-native-inputs/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+    "current_path_observation": null,
+    "declared_modes": [
+      511
+    ],
+    "identity": {
+      "bytes": 2333568,
+      "sha256": "db0c9200524653ed0ff20a2950b49402879887ad4932c4de18606df9de5cf3d9"
+    },
+    "occurrences": [
+      "original-rust-oracle-r1/products/qualification/original-log/append/original-build.json/tools/rustc",
+      "original-rust-oracle-r1/products/qualification/original-log/original-build.json/append_original/tools/rustc",
+      "original-typed-rust-bridge-native-r4/products/qualification/artifact-inputs-after.json//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+      "original-typed-rust-bridge-native-r4/products/qualification/artifact-inputs-after.json//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+      "original-typed-rust-bridge-native-r4/products/qualification/artifact-inputs-before.json//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+      "original-typed-rust-bridge-native-r4/products/qualification/artifact-inputs-before.json//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+      "original-typed-rust-bridge-native-r4/products/qualification/result.json/original_rust_compiler"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 2333568,
+        "sha256": "db0c9200524653ed0ff20a2950b49402879887ad4932c4de18606df9de5cf3d9"
+      },
+      "mode": 511,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-original-oracle-r2/products/qualification/original-ack/append/rustc-retained"
+    }
+  }
+]

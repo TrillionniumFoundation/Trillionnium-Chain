@@ -1,0 +1,89 @@
+{
+  "entries": {
+    "ffe4d615f7b866d6cdc3c36102b1b2a44b457e60febbe35b98790b15db344781": {
+      "encoded_identity": {
+        "bytes": 216,
+        "sha256": "ffe4d615f7b866d6cdc3c36102b1b2a44b457e60febbe35b98790b15db344781"
+      },
+      "encoding": "identity",
+      "original_identity": {
+        "bytes": 216,
+        "sha256": "ffe4d615f7b866d6cdc3c36102b1b2a44b457e60febbe35b98790b15db344781"
+      },
+      "parts": [
+        {
+          "identity": {
+            "bytes": 216,
+            "sha256": "ffe4d615f7b866d6cdc3c36102b1b2a44b457e60febbe35b98790b15db344781"
+          },
+          "offset": 0,
+          "path": "objects/ff/ffe4d615f7b866d6cdc3c36102b1b2a44b457e60febbe35b98790b15db344781/00000.chunk"
+        }
+      ]
+    },
+    "ffe9cbd653489553a8c42dffc904e2cebfa3f339a63614326195b1ac46e8b476": {
+      "encoded_identity": {
+        "bytes": 292,
+        "sha256": "980cb165d8ff1f60f1eba35080cd45d08f644cec1350f7225b5d00b714b947b9"
+      },
+      "encoding": "gzip",
+      "original_identity": {
+        "bytes": 607,
+        "sha256": "ffe9cbd653489553a8c42dffc904e2cebfa3f339a63614326195b1ac46e8b476"
+      },
+      "parts": [
+        {
+          "identity": {
+            "bytes": 292,
+            "sha256": "980cb165d8ff1f60f1eba35080cd45d08f644cec1350f7225b5d00b714b947b9"
+          },
+          "offset": 0,
+          "path": "objects/ff/ffe9cbd653489553a8c42dffc904e2cebfa3f339a63614326195b1ac46e8b476/00000.chunk"
+        }
+      ]
+    },
+    "ffef09a7e9b478036b7288f5e1511fa6efdc4489bd129483b22a68cb74a37569": {
+      "encoded_identity": {
+        "bytes": 94,
+        "sha256": "ffef09a7e9b478036b7288f5e1511fa6efdc4489bd129483b22a68cb74a37569"
+      },
+      "encoding": "identity",
+      "original_identity": {
+        "bytes": 94,
+        "sha256": "ffef09a7e9b478036b7288f5e1511fa6efdc4489bd129483b22a68cb74a37569"
+      },
+      "parts": [
+        {
+          "identity": {
+            "bytes": 94,
+            "sha256": "ffef09a7e9b478036b7288f5e1511fa6efdc4489bd129483b22a68cb74a37569"
+          },
+          "offset": 0,
+          "path": "objects/ff/ffef09a7e9b478036b7288f5e1511fa6efdc4489bd129483b22a68cb74a37569/00000.chunk"
+        }
+      ]
+    },
+    "fff1f0050a33ddf29c44634c7639ac16e2573a61e3daab4fcc4c007b432ccf19": {
+      "encoded_identity": {
+        "bytes": 816858,
+        "sha256": "8dc3eb620cf944e364e0bd8356b8fae44abb6069915345789201964782721c32"
+      },
+      "encoding": "gzip",
+      "original_identity": {
+        "bytes": 2502136,
+        "sha256": "fff1f0050a33ddf29c44634c7639ac16e2573a61e3daab4fcc4c007b432ccf19"
+      },
+      "parts": [
+        {
+          "identity": {
+            "bytes": 816858,
+            "sha256": "8dc3eb620cf944e364e0bd8356b8fae44abb6069915345789201964782721c32"
+          },
+          "offset": 0,
+          "path": "objects/ff/fff1f0050a33ddf29c44634c7639ac16e2573a61e3daab4fcc4c007b432ccf19/00000.chunk"
+        }
+      ]
+    }
+  },
+  "schema": "trnm.worker-log.artifact-objects.v1"
+}

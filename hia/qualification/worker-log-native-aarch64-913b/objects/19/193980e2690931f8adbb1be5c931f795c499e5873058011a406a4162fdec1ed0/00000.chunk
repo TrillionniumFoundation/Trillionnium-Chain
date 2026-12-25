@@ -1,0 +1,4 @@
+def projected_lock():
+    return project_original_lock((ROOT / 'trillionnium/Cargo.lock').read_bytes(), LOCK_SHA256,
+        'trnm-worker-journal-next-task-oracle-deps', PACKAGES,
+        inactive_edges=(('hashbrown 0.16.1', 'foldhash 0.2.0'),))

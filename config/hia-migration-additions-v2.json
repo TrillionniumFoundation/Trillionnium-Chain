@@ -3735,6 +3735,22 @@
         "hia/platform/worker_journal_ack_append_aarch64_v1/static_binding.py",
         "hia/platform/worker_journal_ack_append_aarch64_v1/static_build.py"
       ]
+    },
+    {
+      "id": "platform/worker-journal-log-append-aarch64-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux AArch64 callable Log append foundation. The original log-record HIA program is emitted with actual borrowed extents while its bounded reference and every non-entry function remain retained. Three original public operations share the unchanged qualified six-object Ack/append/clock carrier and the complete ARM Reader/File image. Supplied u128 timestamps, event/progress encoding, original 64 MiB file limits, status ordering, alias refusals, descriptor ownership and first-error cleanup remain bound by full native and original Rust comparisons. The literal ISA adapter is platform code and is not counted as rewritten business HIA. This publication adds only the explicit native owner and its evidence; it does not claim ordinary Worker Cargo selection, full Log/Worker/Node/chain qualification, production activation, a self-hosted ARM compiler, or retirement. Ownership registration occurs after the measured source freeze and preserves the complete original qualification bytes.",
+      "sources": [
+        "hia/platform/worker_journal_log_append_aarch64_v1/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_log_append_aarch64_v1/CONTRACT.md",
+        "hia/platform/worker_journal_log_append_aarch64_v1/adapter_linux_aarch64.S",
+        "hia/platform/worker_journal_log_append_aarch64_v1/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_log_append_aarch64_v1/borrowed_extents.py",
+        "hia/platform/worker_journal_log_append_aarch64_v1/programs.py"
+      ]
     }
   ],
   "production_activation": false,
