@@ -1,15 +1,18 @@
-"""Read-only original funded owned evaluation policy, wire and cost observations.
+"""Owned wait-domain accounting inside the actual funded paired execution.
 
-This source-only integration deliberately excludes freeze/measure dispatch.
-It checks retained identities and actual owned readback; it grants no execution
-or monetary authority. Fresh tests never reuse original research captures.
+The new admission fixes execution policy before the existing native reservation
+commits its bytes. Existing monetary rules and CPU allowances are unchanged.
+This is local accounting and retained contract identity, never authentication
+of a source, signature, current chain, model benefit, payment or full cost.
 """
 from __future__ import annotations
 
 import math
 import os
 from pathlib import Path
+import shutil
 import sys
+import time
 
 import dev_owned_evaluation as owned
 
@@ -85,6 +88,15 @@ require, canonical, sha, digest = owned.require, owned.canonical, owned.sha, own
 read_bytes, read_json = owned.read_bytes, owned.read_json
 
 
+def write_new(path, value):
+    raw = canonical(value) + b"\n"
+    with Path(path).open("xb") as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    return sha(raw)
+
+
 def absolute(value):
     require(type(value) is str and Path(value).is_absolute()
             and ".." not in Path(value).parts and "\x00" not in value, "absolute funded path required")
@@ -102,6 +114,56 @@ def executable_pin(path):
     fd, raw = owned.opened(path, 512 * 1024 * 1024, executable=True)
     os.close(fd)
     return sha(raw)
+
+
+def freeze_admission(job, materials, request_path, admission, timeout_seconds, *, wall_limit_ns=None):
+    """Commit a new policy before reservation; never upgrade old retained bytes."""
+    require(admission["schema"] in UPGRADES, "unsupported fresh funded admission")
+    require(type(timeout_seconds) in (int, float) and math.isfinite(timeout_seconds)
+            and 0 < timeout_seconds <= 86400, "finite original arm timeout required")
+    job, materials, request_path = (Path(p).resolve(strict=True) for p in (job, materials, request_path))
+    python = str(Path(sys.executable).absolute())
+    python_elf = str(Path(python).resolve(strict=True))
+    pyvenv = Path(python).parent.parent / "pyvenv.cfg"
+    launcher = shutil.which("unshare")
+    require(launcher is not None, "the original unshare isolation is required")
+    launcher = str(Path(launcher).resolve(strict=True))
+    if wall_limit_ns is None:
+        # Each original arm keeps its own cap. The new total wall envelope adds
+        # a fixed 30-second outer-runner allowance, explicitly signed in policy.
+        wall_limit_ns = 2 * math.ceil(timeout_seconds * 1_000_000_000) + 30_000_000_000
+    require(owned.integer(wall_limit_ns, 1, 86400_000_000_000), "bounded funded wall envelope required")
+    caller_wait4_abi = owned.raw_wait4_module().runtime_abi()
+    source_dir = job / SOURCES
+    source_dir.mkdir(exist_ok=False)
+    pins = {}
+    for name in SOURCE_NAMES:
+        raw = read_bytes(Path(__file__).with_name(name), 4 * 1024 * 1024)
+        with (source_dir / name).open("xb") as stream:
+            stream.write(raw)
+        pins[name] = sha(raw)
+    pyvenv_pin = None
+    if pyvenv.is_file():
+        raw = read_bytes(pyvenv, 1024 * 1024)
+        with (source_dir / "payload-pyvenv.cfg").open("xb") as stream:
+            stream.write(raw)
+        pyvenv_pin = sha(raw)
+    policy = dict(schema=POLICY, cwd=str(job), materials=str(materials), request_path=str(request_path),
+                  python_executable=python, python_elf=python_elf, pyvenv_config_sha256=pyvenv_pin,
+                  payload_interpreter_binding="invocation path and ELF revalidated; secondary exec is not descriptor-bound",
+                  unshare_executable=launcher,
+                  wall_limit_ns=wall_limit_ns, cleanup_grace_ms=3000, max_processes=256,
+                  max_log_bytes=16 * 1024 * 1024, source_sha256=pins,
+                  executable_sha256=executable_pin(launcher),
+                  supervisor_executable_sha256=executable_pin(python_elf),
+                  original_per_arm_timeout_seconds=timeout_seconds, caller_wait4_abi=caller_wait4_abi)
+    result = dict(admission)
+    result["schema"], result["output_schema"] = UPGRADES[admission["schema"]]
+    policy["command"] = command_for(policy, result)
+    result["owned_execution_policy"] = policy
+    result["owned_execution_policy_sha256"] = digest(policy)
+    validate_policy(job, result, live=True)
+    return result
 
 
 def validate_policy(job, admission, *, live=False):
@@ -244,6 +306,56 @@ def measurement_profile(policy, binding):
         profile.update(caller_wait4_abi=policy["caller_wait4_abi"],
                        caller_wait4_source_sha256=policy["source_sha256"][owned.RAW_WAIT4])
     return profile
+
+
+def measure_funded(job, materials, request_path, admission):
+    """Actual funded execute uses this once, with no legacy meter fallback."""
+    job = Path(job)
+    policy = validate_policy(job, admission, live=True)
+    require(str(Path(materials).resolve(strict=True)) == policy["materials"]
+            and str(Path(request_path).resolve(strict=True)) == policy["request_path"],
+            "funded live input paths differ")
+    binding = contract_binding(job, admission)
+    profile = measurement_profile(policy, binding)
+    profile_pin = digest(profile)
+    intent = dict(schema=INTENT, contract=binding, policy_sha256=admission["owned_execution_policy_sha256"],
+                  measurement_profile=profile, measurement_profile_sha256=profile_pin, **FALSE_FLAGS)
+    # This exclusive file, before any launch, owns both the invocation and its
+    # terminal record. A colliding caller cannot record or signal this job.
+    intent_pin = write_new(job / INTENT_FILE, intent)
+    measured, error = None, None
+    try:
+        measured = owned.measure_owned(job / DIRECTORY, policy["command"], job, profile, profile_pin)
+    except BaseException as failure:
+        error = failure
+    result_path = job / DIRECTORY / "MEASUREMENT_RESULT.json"
+    result_pin = sha(read_bytes(result_path)) if result_path.is_file() else None
+    stable = False
+    try:
+        stable = (contract_binding(job, admission) == binding
+                  and validate_policy(job, admission, live=True) == policy
+                  and sha(read_bytes(job / INTENT_FILE)) == intent_pin)
+    except (OSError, ValueError, TypeError, KeyError):
+        pass
+    cpu = measured.get("cpu_ns") if measured is not None else None
+    wall = measured.get("wall_ns") if measured is not None else None
+    complete = (measured is not None and measured["command_success"]
+                and measured["collector_wait_domain_reaped"] and measured["caller_handoff_within_wall_cap"])
+    within_cpu = owned.integer(cpu, 1, admission["cpu_limit_ns"])
+    state = ("COMPLETED" if complete and within_cpu and stable and error is None else
+             "CPU_BUDGET_EXCEEDED" if complete and not within_cpu and stable and error is None else
+             "FAILED" if measured is not None and measured["status"] == "FAILED" and stable and error is None else "UNKNOWN")
+    attempt = dict(schema=ATTEMPT, intent_sha256=intent_pin, contract=binding,
+        measurement_profile_sha256=profile_pin, measurement_result_sha256=result_pin,
+        status=state, error_type=None if error is None else type(error).__name__,
+        cpu_ns=cpu, wall_ns=wall, cpu_scope=owned.CPU_SCOPE, live_handoff_observed=bool(complete),
+        collector_wait_domain_reaped=bool(measured is not None and measured["collector_wait_domain_reaped"]),
+        original_cpu_cap_satisfied=bool(within_cpu), input_and_source_stable=stable, **FALSE_FLAGS)
+    write_new(job / ATTEMPT_FILE, attempt)
+    if error is not None:
+        raise error
+    require(state == "COMPLETED", "funded owned execution refused: " + state)
+    return cpu, wall
 
 
 def cost_fields(job):

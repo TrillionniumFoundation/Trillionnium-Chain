@@ -7,6 +7,7 @@ from pathlib import Path
 import resource
 import secrets
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -91,6 +92,9 @@ def prepare(job, materials, source, pins):
 
 def execute(job, materials):
     terms = read(job / "ADMISSION.json")
+    require(terms.get("schema") == "trnm-isolated-circuit-evaluation-request-v1"
+            and terms.get("output_schema") == "trnm-isolated-circuit-evaluation-delivery-v1",
+            "legacy Circuit execute requires v1 admission; use the explicit owned epoch")
     reservation = read(job / "RESERVATION.json")
     require(reservation["request"] == sha((job / "ADMISSION.json").read_bytes()), "reservation request mismatch")
     request = check_inputs(materials, terms["pins"])
@@ -117,9 +121,12 @@ def execute(job, materials):
             and result["external_teacher_calls_by_runner"] == 0 and result["request_sha256"] == terms["pins"]["request"],
             "wrong cold result")
     receipts = result["cold_receipts"]
-    require([r["arm"] for r in receipts] == ["parent", "candidate"] and receipts[0]["pid"] != receipts[1]["pid"]
+    require([r["arm"] for r in receipts] == ["parent", "candidate"]
+            and all(type(r["pid"]) is int and r["pid"] > 0 for r in receipts)
+            and receipts[0]["pid"] != receipts[1]["pid"]
             and [r["model_digest"] for r in receipts] == [terms["parent"], terms["pins"]["candidate"]]
-            and all(r["request_sha256"] == terms["pins"]["request"] for r in receipts),
+            and all(r["request_sha256"] == terms["pins"]["request"] and
+                    type(r["row_hashes"]) is list for r in receipts),
             "wrong reloaded model or request")
     evaluated = sum(len(r["row_hashes"]) for r in receipts)
     require(evaluated == terms["evaluated_examples"], "incomplete paired rows")
@@ -180,13 +187,219 @@ def verify(job):
                 checked_evaluation_files=len(files))
 
 
+# Explicit new epoch: the v1 prepare/execute/verify API remains compatible.
+OWNED_CIRCUIT_ADMISSION = "trnm-isolated-circuit-evaluation-request-v3"
+OWNED_CIRCUIT_DELIVERY = "trnm-isolated-circuit-evaluation-delivery-v3"
+OWNED_CIRCUIT_COST = "trnm-isolated-circuit-evaluation-cost-v5"
+
+
+def check_owned_circuit_inputs(job, pins, *, request_path, frozen_path):
+    """Exact retained paired input relation, not a source or purpose attestation."""
+    frozen = read(frozen_path)
+    request = read(request_path)
+    require(frozen["schema"] == "hepta.paired-cold.freeze.v1" and
+            request["schema"] == "hepta.paired-cold.request.v1", "incorrect evaluation schema")
+    for key in ("candidate", "parent", "retention", "timeout_seconds"):
+        require(frozen[key] == request[key], "frozen evaluation fields changed")
+    require(dict(freeze=digest(frozen), request=digest(request),
+                 candidate=digest(request["candidate"])) == pins, "evaluation admission pins differ")
+    require(all(request[arm]["schema"] == "hepta.frozen-circuit-bundle.v1"
+                for arm in ("parent", "candidate")) and
+            isinstance(request["future"], list) and request["future"] and
+            isinstance(request["retention"], list) and request["retention"],
+            "unsupported model or empty evaluation")
+    require(type(request["timeout_seconds"]) in (int, float) and
+            0 < request["timeout_seconds"] <= 86400, "finite original arm timeout required")
+    return request
+
+
+def prepare_owned_circuit_v3(job, materials, source, pins):
+    """Explicit fresh Circuit-only policy epoch; no dispatch or reservation."""
+    import dev_funded_owned_evaluation as funded
+    job, materials, source = (Path(path).resolve(strict=True) for path in (job, materials, source))
+    require(job.is_dir() and job.stat().st_mode & 0o077 == 0 and not any(job.iterdir()),
+            "new private owned Circuit job required")
+    request_path, frozen_path = materials / "paired.json", materials / "FROZEN.json"
+    request = check_owned_circuit_inputs(job, pins, request_path=request_path, frozen_path=frozen_path)
+    # Preserve the original request/freeze bytes, not a reserialized substitute.
+    for name, path in (("PAIRED_INPUT.json", request_path), ("FROZEN.json", frozen_path)):
+        with (job / name).open("xb") as handle:
+            handle.write(funded.read_bytes(path))
+    request_path = job / "PAIRED_INPUT.json"
+    require(check_owned_circuit_inputs(job, pins, request_path=request_path,
+                                       frozen_path=job / "FROZEN.json") == request,
+            "retained input changed during staging")
+    original = source / "scripts" / "cell_experiments"
+    entries = source_files(original)
+    snapshot = job / "runtime" / "cell_experiments"
+    for entry in entries:
+        target = snapshot / entry["path"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("xb") as stream:
+            stream.write(funded.read_bytes(original / entry["path"], 4 * 1024 * 1024))
+    require(entries == source_files(snapshot), "source snapshot changed while copying")
+    source_hash = record(job / "SOURCE.json", entries)
+    terms = dict(schema="trnm-isolated-circuit-evaluation-request-v1", job_id=secrets.token_hex(16),
+                 pins=pins, parent=digest(request["parent"]), source_listing_sha256=source_hash,
+                 freeze_file_sha256=sha((job / "FROZEN.json").read_bytes()),
+                 request_file_sha256=sha(request_path.read_bytes()),
+                 runtime=dict(python=sys.version.split()[0],
+                              packages={n: importlib.metadata.version(n)
+                                        for n in ("torch", "transformers", "peft")}),
+                 cpu_limit_ns=1_000_000_000_000,
+                 evaluated_examples=2 * (len(request["future"]) + len(request["retention"])),
+                 output_schema="trnm-isolated-circuit-evaluation-delivery-v1")
+    terms = funded.freeze_admission(job, materials, request_path, terms, request["timeout_seconds"])
+    require(terms["schema"] == OWNED_CIRCUIT_ADMISSION and
+            terms["output_schema"] == OWNED_CIRCUIT_DELIVERY, "wrong fresh owned Circuit epoch")
+    record(job / "ADMISSION.json", terms)
+
+
+def owned_circuit_result(terms, result):
+    require(result["schema"] == "hepta.paired-cold.result.v1" and result["circuit_loaded"] is True
+            and type(result["external_teacher_calls_by_runner"]) is int
+            and result["external_teacher_calls_by_runner"] == 0
+            and result["request_sha256"] == terms["pins"]["request"], "wrong cold result")
+    receipts = result["cold_receipts"]
+    require([r["arm"] for r in receipts] == ["parent", "candidate"]
+            and all(type(r["pid"]) is int and r["pid"] > 0 for r in receipts)
+            and receipts[0]["pid"] != receipts[1]["pid"]
+            and [r["model_digest"] for r in receipts] == [terms["parent"], terms["pins"]["candidate"]]
+            and all(r["request_sha256"] == terms["pins"]["request"] and
+                    type(r["row_hashes"]) is list for r in receipts),
+            "wrong reloaded model or request")
+    evaluated = sum(len(r["row_hashes"]) for r in receipts)
+    require(evaluated == terms["evaluated_examples"], "incomplete paired rows")
+    return evaluated
+
+
+def owned_evaluation_files(output):
+    """Bound the original output inventory; empty logs remain valid."""
+    require(output.is_dir() and not output.is_symlink(), "invalid owned output root")
+    files, directories, total = {}, {}, 0
+    identity = lambda m: (m.st_dev, m.st_ino, m.st_mode, m.st_nlink, m.st_size,
+                          m.st_mtime_ns, m.st_ctime_ns)
+    directories[output] = identity(output.lstat())
+    for path in sorted(output.rglob("*")):
+        before = path.lstat()
+        require(not stat.S_ISLNK(before.st_mode), "symlinked owned output")
+        if stat.S_ISDIR(before.st_mode):
+            directories[path] = identity(before)
+            continue
+        require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
+                and 0 <= before.st_size <= 16 * 1024 * 1024
+                and total + before.st_size <= 128 * 1024 * 1024
+                and len(files) < 4096, "bounded regular owned output required")
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+        with os.fdopen(fd, "rb") as stream:
+            require(identity(os.fstat(stream.fileno())) == identity(before), "owned output changed before read")
+            raw = stream.read(before.st_size + 1)
+            require(len(raw) == before.st_size and
+                    identity(os.fstat(stream.fileno())) == identity(before), "owned output changed during read")
+        require(identity(path.lstat()) == identity(before), "owned output path changed")
+        files[path.relative_to(output).as_posix()] = sha(raw)
+        total += len(raw)
+    require(all(identity(path.lstat()) == expected for path, expected in directories.items()),
+            "owned output directory changed")
+    return files
+
+
+def execute_owned_circuit_v3(job, materials):
+    """Explicit new owned Circuit epoch, no fallback and no payment authorization."""
+    import dev_funded_owned_evaluation as funded
+    job, materials = (Path(path).resolve(strict=True) for path in (job, materials))
+    terms = read(job / "ADMISSION.json")
+    require(terms["schema"] == OWNED_CIRCUIT_ADMISSION and
+            terms["output_schema"] == OWNED_CIRCUIT_DELIVERY,
+            "fresh owned Circuit v3 admission required")
+    funded.validate_policy(job, terms, live=True)
+    reservation = read(job / "RESERVATION.json")
+    funded.contract_binding(job, terms)
+    request_path = job / "PAIRED_INPUT.json"
+    request = check_owned_circuit_inputs(job, terms["pins"], request_path=request_path,
+                                        frozen_path=job / "FROZEN.json")
+    snapshot = job / "runtime" / "cell_experiments"
+    before = source_files(snapshot)
+    listing = read(job / "SOURCE.json")
+    require(sha((job / "SOURCE.json").read_bytes()) == terms["source_listing_sha256"]
+            and before == listing, "evaluator snapshot mismatch")
+    output = job / "evaluation"
+    require(not output.exists(), "evaluation output exists")
+    cpu_ns, wall_ns = funded.measure_funded(job, materials, request_path, terms)
+    require(0 < cpu_ns <= terms["cpu_limit_ns"] and source_files(snapshot) == before,
+            "CPU cap or evaluator changed")
+    require(check_owned_circuit_inputs(job, terms["pins"], request_path=request_path,
+                                       frozen_path=job / "FROZEN.json") == request,
+            "input changed after execution")
+    result = read(output / "RESULT.json")
+    evaluated = owned_circuit_result(terms, result)
+    cost = dict(schema=OWNED_CIRCUIT_COST, evaluated_examples=evaluated,
+                cpu_ns=cpu_ns, wall_ns=wall_ns, circuit_work=result["measured_circuit_work"],
+                **funded.cost_fields(job))
+    cost_hash = record(job / "COST.json", cost)
+    files = owned_evaluation_files(output)
+    record(job / "DELIVERY.json", dict(schema=terms["output_schema"], request=reservation["request"],
+        task=reservation["task"], reservation_sha256=sha((job / "RESERVATION.json").read_bytes()),
+        model=terms["pins"]["candidate"], paired_request=terms["pins"]["request"],
+        result_sha256=files["RESULT.json"], cost_sha256=cost_hash, raw_evaluation_files=files))
+
+
+def verify_owned_circuit_v3(job):
+    """Recheck the fresh owned process and byte relationships, not native payment."""
+    import dev_funded_owned_evaluation as funded
+    job = Path(job).resolve(strict=True)
+    terms, reservation, cost, delivery = (read(job / (name + ".json"))
+        for name in ("ADMISSION", "RESERVATION", "COST", "DELIVERY"))
+    require(terms["schema"] == OWNED_CIRCUIT_ADMISSION and
+            delivery["schema"] == terms["output_schema"] == OWNED_CIRCUIT_DELIVERY and
+            cost["schema"] == OWNED_CIRCUIT_COST, "wrong fresh owned Circuit epoch")
+    require(set(cost) == {"schema", "evaluated_examples", "cpu_ns", "wall_ns", "circuit_work",
+                         "evaluation_attempt_sha256", "cpu_scope", "cost_completeness_verified"}
+            and set(delivery) == {"schema", "request", "task", "reservation_sha256", "model",
+                                 "paired_request", "result_sha256", "cost_sha256", "raw_evaluation_files"},
+            "unexpected owned cost or delivery fields")
+    scope = funded.verify_cost(job, cost, terms)
+    require(source_files(job / "runtime" / "cell_experiments") == read(job / "SOURCE.json"),
+            "retained evaluator source differs")
+    output = job / "evaluation"
+    result = read(output / "RESULT.json")
+    retained = check_owned_circuit_inputs(job, terms["pins"],
+        request_path=job / "PAIRED_INPUT.json", frozen_path=job / "FROZEN.json")
+    require(read(output / "REQUEST.json") == retained, "evaluation request differs")
+    require(cost["evaluated_examples"] == owned_circuit_result(terms, result) and
+            cost["circuit_work"] == result["measured_circuit_work"], "evaluation cost or work differs")
+    files = owned_evaluation_files(output)
+    require(files == delivery["raw_evaluation_files"] and
+            files["RESULT.json"] == delivery["result_sha256"] and
+            sha((job / "COST.json").read_bytes()) == delivery["cost_sha256"] and
+            sha((job / "RESERVATION.json").read_bytes()) == delivery["reservation_sha256"] and
+            delivery["task"] == reservation["task"] and
+            delivery["request"] == reservation["request"] == sha((job / "ADMISSION.json").read_bytes()) and
+            delivery["model"] == terms["pins"]["candidate"] and
+            delivery["paired_request"] == terms["pins"]["request"], "owned delivery bytes differ")
+    return dict(schema="trnm-owned-circuit-v3-fresh-readback-v1",
+                status="CONSISTENT_OWNED_DEVELOPMENT_STATEMENTS",
+                checked_evaluation_files=len(files), evaluated_examples=cost["evaluated_examples"],
+                cost_scope=scope, native_payment_verified=False, settlement_authorized=False,
+                production_activation=False)
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "verify-owned-v3":
+        print(json.dumps(verify_owned_circuit_v3(Path(sys.argv[2])), sort_keys=True))
+        sys.exit(0)
     if len(sys.argv) == 3 and sys.argv[1] == "verify":
         print(json.dumps(verify(Path(sys.argv[2]).resolve(strict=True)), sort_keys=True))
         sys.exit(0)
     mode, job_path, material_path, *extra = sys.argv[1:]
     job, materials = Path(job_path).resolve(strict=True), Path(material_path).resolve(strict=True)
-    if mode == "prepare":
+    if mode == "prepare-owned-v3":
+        source, freeze, request, candidate = extra
+        prepare_owned_circuit_v3(job, materials, Path(source).resolve(strict=True),
+                                 dict(freeze=freeze, request=request, candidate=candidate))
+    elif mode == "execute-owned-v3" and not extra:
+        execute_owned_circuit_v3(job, materials)
+    elif mode == "prepare":
         source, freeze, request, candidate = extra
         prepare(job, materials, Path(source).resolve(strict=True), dict(freeze=freeze, request=request, candidate=candidate))
     elif mode == "execute" and not extra:

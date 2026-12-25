@@ -350,3 +350,233 @@ fn verify_and_reopen_evaluation(root: &Path) {
         .observe_current_native_task_operation_v3(&store, &bind, &wrong, 23)
         .is_err());
 }
+
+/// Real fresh owned local development Circuit evaluation and original native
+/// Reserve/Begin, deliberately no costs, completion, delivery or payment.
+/// The v1 paid development fixture above remains unchanged.
+#[cfg(target_os = "linux")]
+#[test]
+#[ignore = "requires independently authored local Hepta materials, Linux namespaces, and real offline Python venv"]
+fn fresh_owned_circuit_v3_reopens_unsettled_native_operation() {
+    use std::os::unix::fs::DirBuilderExt;
+
+    let requested = PathBuf::from(var("TRNM_DEV_EVAL_JOB"));
+    assert!(
+        requested.is_absolute(),
+        "supply a new absolute private output"
+    );
+    let parent = fs::canonicalize(requested.parent().unwrap()).unwrap();
+    let repository =
+        fs::canonicalize(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..")).unwrap();
+    assert!(
+        !parent.starts_with(&repository),
+        "fresh output outside repository required"
+    );
+    let job = parent.join(requested.file_name().unwrap());
+    fs::DirBuilder::new().mode(0o700).create(&job).unwrap();
+    let materials = fs::canonicalize(var("TRNM_DEV_HEPTA_MATERIALS")).unwrap();
+    execute_service(
+        "prepare-owned-v3",
+        &job,
+        &materials,
+        &[
+            var("TRNM_DEV_HEPTA_SOURCE"),
+            var("TRNM_DEV_FREEZE_SHA256"),
+            var("TRNM_DEV_PAIRED_REQUEST_SHA256"),
+            var("TRNM_DEV_CIRCUIT_SHA256"),
+        ],
+    );
+    let admission_path = job.join("ADMISSION.json");
+    let admission = read(&admission_path);
+    assert_eq!(
+        admission["schema"],
+        "trnm-isolated-circuit-evaluation-request-v3"
+    );
+    assert_eq!(
+        admission["output_schema"],
+        "trnm-isolated-circuit-evaluation-delivery-v3"
+    );
+    assert_eq!(
+        admission["owned_execution_policy"]["source_sha256"]
+            .as_object()
+            .unwrap()
+            .len(),
+        11
+    );
+    let request = file_digest(&admission_path);
+    let cfg = settings();
+    let terms = FundedServiceContractV1 {
+        request,
+        model: digest(&admission["pins"]["candidate"]),
+        input: digest(&admission["pins"]["request"]),
+        output_spec: hash(
+            b"dev-circuit-owned-timeval-v1-output-spec",
+            &[admission["output_schema"].as_str().unwrap().as_bytes()],
+        ),
+        qualified_work: hash(
+            b"dev-circuit-owned-timeval-v1-service",
+            &[b"paired offline inference"],
+        ),
+        evaluation_protocol: digest(&admission["source_listing_sha256"]),
+        fee_schedule: hash(
+            b"dev-circuit-owned-timeval-v1-flat-fee",
+            &[&AMOUNT.to_le_bytes()],
+        ),
+        dispute_policy: hash(
+            b"dev-circuit-owned-timeval-v1-verdict",
+            &[b"local development only"],
+        ),
+        ..contract(1).0
+    };
+    let task = terms.task_id(cfg.network(), cfg.parameters(), public(0), 1);
+    let claim = hash(b"dev-circuit-owned-timeval-v1-claim", &[&task]);
+    let operation = hash(
+        b"dev-circuit-owned-timeval-v1-operation",
+        &[&task, &request],
+    );
+    let cpu_cap = admission["cpu_limit_ns"].as_u64().unwrap();
+    let examples = admission["evaluated_examples"].as_u64().unwrap();
+    let bind = NativeTaskOperationBindingV2 {
+        claim,
+        task,
+        operation,
+        contract_digest: terms.digest(cfg.network(), cfg.parameters(), public(0)),
+        beneficiary: public(1),
+        target_scope: terms.evaluation_protocol,
+        resource_cap: NativeBudgetResourcesV1::Evaluation {
+            evaluation_cpu_ns: cpu_cap,
+            evaluated_examples: examples,
+        },
+    };
+    let node_path = job.join("node");
+    let journal = job.join("operation.sqlite");
+    let mut node = open(&node_path, Backend::Authenticated).unwrap();
+    let mut store = NativeTaskOperationStoreV2::open(&journal, configuration(&cfg)).unwrap();
+    let reserve = signed(
+        &cfg,
+        0,
+        1,
+        2,
+        FundedServiceReservationV1 {
+            task,
+            contract: terms.clone(),
+        }
+        .encode()
+        .unwrap(),
+    );
+    let reservation_block = mine(&mut node, cfg.genesis(), vec![reserve.clone()]);
+    store.reserve(&mut node, bind.clone()).unwrap();
+    let reserved = store.snapshot(claim).unwrap().reserved;
+    assert_eq!(reserved.output, None);
+    assert_eq!(reserved.remaining, AMOUNT);
+    assert_eq!(
+        store.begin(&mut node, claim).unwrap(),
+        NativeBudgetReplayV1::New
+    );
+    let checkpoint = store.checkpoint().unwrap();
+    write(
+        &job.join("RESERVATION.json"),
+        json!({
+            "schema":"trnm-isolated-circuit-evaluation-reservation-v3",
+            "request":hex::encode(request),"task":hex::encode(task),"claim":hex::encode(claim),
+            "operation":hex::encode(operation),"terms":terms,
+            "reserved_units":reserved.remaining,"reservation_block":hex::encode(reservation_block),
+            "signed_reservation":hex::encode(reserve),
+            "m12_after_begin":{"sequence":checkpoint.sequence,"root":hex::encode(checkpoint.root)}
+        }),
+    );
+    let tool =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../scripts/dev_circuit_evaluation.py");
+    // The old v1 route must not dispatch a fresh v3 admission even though the
+    // original local reservation is valid.
+    let crossed = Command::new(var("TRNM_DEV_HEPTA_PYTHON"))
+        .arg("-B")
+        .arg(&tool)
+        .arg("execute")
+        .arg(&job)
+        .arg(&materials)
+        .output()
+        .unwrap();
+    assert!(!crossed.status.success());
+    assert!(String::from_utf8_lossy(&crossed.stderr)
+        .contains("legacy Circuit execute requires v1 admission"));
+    assert!(!job.join("EVALUATION_STARTED.json").exists());
+    assert!(!job.join("evaluation").exists());
+    execute_service("execute-owned-v3", &job, &materials, &[]);
+    let delivered = read(&job.join("DELIVERY.json"));
+    let cost = read(&job.join("COST.json"));
+    assert_eq!(
+        delivered["schema"],
+        "trnm-isolated-circuit-evaluation-delivery-v3"
+    );
+    assert_eq!(cost["schema"], "trnm-isolated-circuit-evaluation-cost-v5");
+    assert!((1..=cpu_cap).contains(&cost["cpu_ns"].as_u64().unwrap()));
+    assert_eq!(cost["evaluated_examples"], examples);
+    assert_eq!(
+        digest(&delivered["result_sha256"]),
+        file_digest(&job.join("evaluation/RESULT.json"))
+    );
+    assert_eq!(
+        digest(&delivered["cost_sha256"]),
+        file_digest(&job.join("COST.json"))
+    );
+    assert_eq!(digest(&delivered["request"]), request);
+    assert_eq!(digest(&delivered["task"]), task);
+    let verified = Command::new(var("TRNM_DEV_HEPTA_PYTHON"))
+        .arg("-B")
+        .arg(&tool)
+        .arg("verify-owned-v3")
+        .arg(&job)
+        .output()
+        .unwrap();
+    assert!(
+        verified.status.success(),
+        "{}",
+        String::from_utf8_lossy(&verified.stderr)
+    );
+    let summary: Value = serde_json::from_slice(&verified.stdout).unwrap();
+    assert_eq!(summary["status"], "CONSISTENT_OWNED_DEVELOPMENT_STATEMENTS");
+    assert_eq!(
+        summary["cost_scope"]["caller_wait4_integer_math_verified"],
+        true
+    );
+    assert_eq!(summary["native_payment_verified"], false);
+    assert_eq!(summary["settlement_authorized"], false);
+    assert_eq!(summary["production_activation"], false);
+    let snapshot = store.snapshot(claim).unwrap();
+    assert!(
+        snapshot.begun.is_some()
+            && snapshot.costs.is_none()
+            && snapshot.completion.is_none()
+            && snapshot.delivery.is_none()
+            && snapshot.payment.is_none()
+    );
+    assert_eq!(snapshot.reserved.remaining, AMOUNT);
+    assert!(snapshot.reserved.output.is_none());
+    assert_eq!(store.checkpoint().unwrap(), checkpoint);
+    let result_pin = file_digest(&job.join("evaluation/RESULT.json"));
+    let repeated = Command::new(var("TRNM_DEV_HEPTA_PYTHON"))
+        .arg("-B")
+        .arg(&tool)
+        .arg("execute-owned-v3")
+        .arg(&job)
+        .arg(&materials)
+        .output()
+        .unwrap();
+    assert!(!repeated.status.success());
+    assert_eq!(file_digest(&job.join("evaluation/RESULT.json")), result_pin);
+    drop(store);
+    drop(node);
+    let mut node = open(&node_path, Backend::Authenticated).unwrap();
+    let mut store = NativeTaskOperationStoreV2::open(&journal, configuration(&cfg)).unwrap();
+    assert_eq!(store.snapshot(claim).unwrap(), snapshot);
+    assert_eq!(
+        store.begin(&mut node, claim).unwrap(),
+        NativeBudgetReplayV1::Pending
+    );
+    assert_eq!(store.checkpoint().unwrap(), checkpoint);
+    assert!(!job.join("CURRENT.json").exists());
+    assert!(!job.join("SIGNED_EFFECTS.json").exists());
+    eprintln!("fresh owned native v3: {} actual evaluated rows, CPU {}ns, wall {}ns, M12 remains UNSETTLED",
+              examples,cost["cpu_ns"],cost["wall_ns"]);
+}
