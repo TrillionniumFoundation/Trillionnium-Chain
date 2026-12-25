@@ -358,7 +358,45 @@ fn verify_and_reopen_evaluation(root: &Path) {
 #[test]
 #[ignore = "requires independently authored local Hepta materials, Linux namespaces, and real offline Python venv"]
 fn fresh_owned_circuit_v3_reopens_unsettled_native_operation() {
+    run_fresh_owned_circuit_v3(GuardPath::UnsettledLocalObservation);
+}
+
+/// The exact original independent guard requires the kernel task-children
+/// discovery surface. Do not accept its bounded proc-stat fallback here.
+#[cfg(target_os = "linux")]
+#[test]
+#[ignore = "strict original COST guard requires a real /proc task-children host and fresh local materials"]
+fn fresh_owned_circuit_v3_strict_original_funded_guard() {
+    run_fresh_owned_circuit_v3(GuardPath::StrictOriginalFundedGuard);
+}
+
+/// This separate negative control is only meaningful on a host without the
+/// original kernel task-children discovery surface. No guard is weakened.
+#[cfg(target_os = "linux")]
+#[test]
+#[ignore = "requires actual bounded-proc-stat-index fallback host and fresh local materials"]
+fn fresh_owned_circuit_v3_fallback_discovery_refused_before_native_charge() {
+    run_fresh_owned_circuit_v3(GuardPath::FallbackRefusal);
+}
+
+#[cfg(target_os = "linux")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum GuardPath {
+    UnsettledLocalObservation,
+    StrictOriginalFundedGuard,
+    FallbackRefusal,
+}
+
+#[cfg(target_os = "linux")]
+fn run_fresh_owned_circuit_v3(guard_path: GuardPath) {
     use std::os::unix::fs::DirBuilderExt;
+    if guard_path == GuardPath::FallbackRefusal {
+        let task_children = format!("/proc/self/task/{}/children", std::process::id());
+        assert!(
+            !Path::new(&task_children).is_file(),
+            "negative control requires actual missing task-children interface"
+        );
+    }
 
     let requested = PathBuf::from(var("TRNM_DEV_EVAL_JOB"));
     assert!(
@@ -502,7 +540,48 @@ fn fresh_owned_circuit_v3_reopens_unsettled_native_operation() {
         .contains("legacy Circuit execute requires v1 admission"));
     assert!(!job.join("EVALUATION_STARTED.json").exists());
     assert!(!job.join("evaluation").exists());
-    execute_service("execute-owned-v3", &job, &materials, &[]);
+    let mut evaluator = Command::new(var("TRNM_DEV_HEPTA_PYTHON"))
+        .arg("-B")
+        .arg(&tool)
+        .arg("execute-owned-v3")
+        .arg(&job)
+        .arg(&materials)
+        .spawn()
+        .unwrap();
+    let evaluator_pid = evaluator.id();
+    assert!(
+        evaluator.wait().unwrap().success(),
+        "owned Circuit evaluator failed"
+    );
+    // Independent Rust guard before any cost recording. The original evaluator
+    // PID comes from the actual child process handle, not the claimed receipt.
+    let guarded = match guard_path {
+        GuardPath::UnsettledLocalObservation => None,
+        GuardPath::StrictOriginalFundedGuard => Some(
+            funded_owned_cost::validate(&job, &admission, &terms, &bind, evaluator_pid)
+                .unwrap_or_else(|error| panic!("independent funded COST guard: {error}")),
+        ),
+        GuardPath::FallbackRefusal => {
+            let collector = read(&job.join("owned-evaluation/collector/result.json"));
+            let intent = read(&job.join("owned-evaluation/collector/intent.json"));
+            assert_eq!(
+                collector["process_discovery_mode"],
+                "bounded-proc-stat-index"
+            );
+            assert_eq!(intent["process_discovery_mode"], "bounded-proc-stat-index");
+            let reason =
+                match funded_owned_cost::validate(&job, &admission, &terms, &bind, evaluator_pid) {
+                    Ok(_) => panic!("strict original COST guard accepted fallback discovery"),
+                    Err(reason) => reason,
+                };
+            assert_eq!(reason, "OWNED_COST_COLLECTOR_SCOPE");
+            assert!(!job.join("RUST_COST_VALIDATION.json").exists());
+            assert_eq!(store.checkpoint().unwrap(), checkpoint);
+            eprintln!("strict original COST guard refused actual fallback: {reason}");
+            None
+        }
+    };
+
     let delivered = read(&job.join("DELIVERY.json"));
     let cost = read(&job.join("COST.json"));
     assert_eq!(
@@ -512,6 +591,24 @@ fn fresh_owned_circuit_v3_reopens_unsettled_native_operation() {
     assert_eq!(cost["schema"], "trnm-isolated-circuit-evaluation-cost-v5");
     assert!((1..=cpu_cap).contains(&cost["cpu_ns"].as_u64().unwrap()));
     assert_eq!(cost["evaluated_examples"], examples);
+    if let Some(guarded) = guarded {
+        assert_eq!(guarded.cpu_ns, cost["cpu_ns"].as_u64().unwrap());
+        assert_eq!(
+            guarded.receipt["cpu_math_reconstructed_from_supplied_wait4_bytes"],
+            true
+        );
+        assert_eq!(guarded.receipt["raw_wait4_provenance_authenticated"], false);
+        assert_eq!(
+            guarded.receipt["guard_receipt_embedded_in_native_ledger"],
+            false
+        );
+        assert_eq!(
+            guarded.receipt["payment_signatures_verified_by_this_reader"],
+            false
+        );
+        assert_eq!(guarded.receipt["production_activation"], false);
+    }
+
     assert_eq!(
         digest(&delivered["result_sha256"]),
         file_digest(&job.join("evaluation/RESULT.json"))
@@ -577,6 +674,6 @@ fn fresh_owned_circuit_v3_reopens_unsettled_native_operation() {
     assert_eq!(store.checkpoint().unwrap(), checkpoint);
     assert!(!job.join("CURRENT.json").exists());
     assert!(!job.join("SIGNED_EFFECTS.json").exists());
-    eprintln!("fresh owned native v3: {} actual evaluated rows, CPU {}ns, wall {}ns, M12 remains UNSETTLED",
-              examples,cost["cpu_ns"],cost["wall_ns"]);
+    eprintln!("fresh owned native v3 {:?}: {} actual evaluated rows, CPU {}ns, wall {}ns, M12 remains UNSETTLED",
+              guard_path,examples,cost["cpu_ns"],cost["wall_ns"]);
 }
