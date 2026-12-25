@@ -4,7 +4,8 @@ mod hepta_cell_head_v1;
 #[path = "../examples/support/hepta_head_grading.rs"]
 mod hepta_head_grading;
 use hepta_head_grading::{
-    admit_panel_identity, evaluate_panel, grade_with_retained_labels, validate_retained_labels,
+    admit_panel_identity, admit_panel_request, evaluate_panel, grade_with_retained_labels,
+    validate_retained_labels,
 };
 use serde_json::Value;
 use sha2::{Digest, Sha256};
@@ -68,6 +69,31 @@ fn grade(
     grade_with_retained_labels(p, &c.plan, c.plan_pin, &c.exposure, c.exposure_pin)
 }
 fn positive(name: &str, c: &Case) {
+    let admission = admit_panel_request(&c.worker, c.worker_pin).unwrap();
+    assert_eq!(
+        admission.uses_unique_maximum(),
+        c.expected["unique"].as_bool().unwrap()
+    );
+    assert_eq!(
+        admission.row_count(),
+        c.expected["identity_rows"].as_array().unwrap().len()
+    );
+    let replay =
+        hepta_cell_head_v1::replay_pair(&c.contract, sha(&c.contract), &c.parent, &c.candidate)
+            .unwrap();
+    let replay = serde_json::to_value(replay).unwrap();
+    assert_eq!(
+        replay["rows"].as_array().unwrap().len(),
+        c.expected["prediction_rows"].as_array().unwrap().len()
+    );
+    for (row, expected) in replay["rows"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .zip(c.expected["prediction_rows"].as_array().unwrap())
+    {
+        assert_eq!(row["request_id"], expected["request_id"]);
+    }
     let id = admit_panel_identity(
         &c.worker,
         c.worker_pin,
@@ -93,7 +119,19 @@ fn positive(name: &str, c: &Case) {
     let observed = serde_json::to_value(&p).unwrap();
     assert_eq!(observed["rows"], c.expected["prediction_rows"]);
     assert_eq!(observed["action_rule"], c.expected["action_rule"]);
-    let g = serde_json::to_value(grade(c, &p).unwrap()).unwrap();
+    let grade_observation = grade(c, &p).unwrap();
+    let g = serde_json::to_value(&grade_observation).unwrap();
+    let retained = serde_json::to_value(grade_observation.retained_counts()).unwrap();
+    for k in [
+        "future",
+        "retention",
+        "future_success_count_delta",
+        "old_parent_successes_preserved",
+    ] {
+        assert_eq!(retained[k], c.expected[k], "{name} retained {k}");
+    }
+    assert_eq!(retained.as_object().unwrap().len(), 4);
+    assert!(retained.get("action_rule").is_none());
     for k in [
         "future",
         "retention",
@@ -242,4 +280,56 @@ fn refuses_wrong_exposure_retained_pin() {
         grade_with_retained_labels(&p, &c.plan, c.plan_pin, &c.exposure, [0; 32]),
         "DENSE_EVAL_RETAINED_BYTES",
     );
+}
+
+// Only refusal before kernel limit installation is tested in the parent.
+// Actual successful ceiling installation is covered by disposable workers.
+#[test]
+fn refuses_process_shape_before_budget_installation() {
+    refusal(hepta_head_grading::process_entry::run(&[]), "usage:");
+    let invalid = [
+        "0",
+        "does-not-exist",
+        "invalid-pin",
+        "pair",
+        "parent",
+        "candidate",
+    ]
+    .map(String::from);
+    refusal(
+        hepta_head_grading::process_entry::run(&invalid),
+        "HEAD_PROCESS_CPU_BUDGET",
+    );
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn owner_envelope_bound_and_observation_wire_type() {
+    use hepta_head_grading::{ProcessLimits, ProcessObservation};
+    let lower = ProcessLimits::new(1, 1_000_000_000).unwrap();
+    let upper = ProcessLimits::new(30, 120_000_000_000).unwrap();
+    assert_eq!(
+        serde_json::to_value(lower).unwrap(),
+        serde_json::json!({"cpu_seconds":1,"wall_ns":1_000_000_000u64})
+    );
+    assert_eq!(
+        serde_json::to_value(upper).unwrap(),
+        serde_json::json!({"cpu_seconds":30,"wall_ns":120_000_000_000u64})
+    );
+    for (cpu, wall) in [
+        (0, 1_000_000_000),
+        (31, 1_000_000_000),
+        (1, 999_999_999),
+        (30, 120_000_000_001),
+    ] {
+        refusal(ProcessLimits::new(cpu, wall), "HEAD_LIVE_LIMITS");
+    }
+    assert!(serde_json::from_value::<ProcessLimits>(
+        serde_json::json!({"cpu_seconds":1,"wall_ns":1_000_000_000u64,"authority":true})
+    )
+    .is_err());
+    // The concrete fresh-owner harness serializes actual observations; here
+    // preserve the public readback type's serialization contract.
+    fn assert_observation_wire<T: serde::Serialize>() {}
+    assert_observation_wire::<ProcessObservation>();
 }
