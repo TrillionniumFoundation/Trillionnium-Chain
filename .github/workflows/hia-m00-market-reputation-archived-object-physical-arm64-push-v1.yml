@@ -1,0 +1,88 @@
+name: Experimental HIA M00 market reputation archived-object native ARM64 push replay
+on:
+  push:
+    branches: [feature/chain-hia-native]
+    paths:
+      - .github/workflows/hia-m00-market-reputation-archived-object-physical-arm64-push-v1.yml
+permissions:
+  contents: read
+concurrency:
+  group: m00-market-reputation-archived-object-arm64-push-v1-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  archived-object-native-arm64-experimental-replay:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event_name == 'push' && github.ref == 'refs/heads/feature/chain-hia-native'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HIA_DIAGNOSTIC_HEAD: ${{ github.sha }}
+      EXPECTED_RUNNER_ARCH: ARM64
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/hia-m00-market-reputation-archived-object-physical-arm64-push-v1.yml
+            /scripts/ci/hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py
+            /scripts/ci/test_hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py
+            /.github/workflows/hia-m00-market-reputation-native-replay.yml
+            /scripts/ci/hia_m00_market_reputation_native_replay.py
+            /scripts/ci/test_hia_m00_market_reputation_native_replay.py
+            /scripts/ci/hia_nds1_m04_native_replay.py
+            /hia/qualification/chain-m00-market-reputation-cross-target-20261224/observation.json
+            /hia/qualification/chain-m00-market-reputation-cross-target-20261224/artifacts.tar.xz
+            /hia/src/types/market_reputation.hepta
+            /hia/tests/test_market_reputation.py
+            /hia/toolchain.lock.json
+            /hia/tools/toolchain.py
+            /hia/components.json
+            /config/hia-migration-v1.json
+            /rust-toolchain.toml
+          persist-credentials: false
+      - name: Verify native runner and exact original source history
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Linux aarch64"
+          test "$RUNNER_OS/$RUNNER_ARCH" = "Linux/ARM64"
+          test "$RUNNER_ENVIRONMENT" = "github-hosted"
+          test "$(git rev-parse HEAD)" = "$HIA_DIAGNOSTIC_HEAD"
+          export GIT_TERMINAL_PROMPT=0
+          pin=3c6d6da586a1bad0d72612fc9495b2b8ea934548
+          git -c credential.helper= -c http.extraHeader= fetch --no-tags --depth=1 --filter=blob:none origin "$pin"
+          test "$(git rev-parse FETCH_HEAD)" = "$pin"
+          test "$(git rev-parse "$pin^{tree}")" = 9aa96d5d7575ac029ba9f8744b9bf9090a01b99c
+          paths=(trillionnium/crates/trnm-types/src/market_reputation.rs hia/src/types/market_reputation.hepta hia/tests/test_market_reputation.py hia/toolchain.lock.json hia/tools/toolchain.py hia/components.json rust-toolchain.toml)
+          for path in "${paths[@]}"; do
+            git -c credential.helper= -c http.extraHeader= show "$pin:$path" >/dev/null
+          done
+          python3 -B scripts/ci/test_hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py -v
+          python3 -B scripts/ci/test_hia_m00_market_reputation_native_replay.py -v
+      - name: Independent native ARM64 archived-object original local replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/hia-m00-market-archived-object-arm64-push-v1"
+          mkdir -p "$out"
+          python3 -B scripts/ci/hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py --head "$HIA_DIAGNOSTIC_HEAD" --output "$out/report.json"
+      - name: Retain only bounded public summary
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/hia-m00-market-archived-object-arm64-push-v1"
+          mkdir -p "$out"
+          if test ! -f "$out/report.json"; then
+            printf '%s\n' '{"schema":"trnm.hia.experimental.m00-market-reputation-archived-object-native-arm64-push.v1","status":"FAIL_SETUP_OR_CONTROLS","archived_object_native_arm64_qualified":false,"original_hosted_pr_gate_qualified":false,"physical_bare_metal_asserted":false,"fresh_native_recompile":false,"whole_m00_qualified":false,"whole_chain_qualified":false,"selected_ordinary_consumer_qualified":false,"stock_cross_target_gate_qualified":false,"production_activation":false}' > "$out/report.json"
+          fi
+          test "$(stat -c %s "$out/report.json")" -lt 16384
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hia-m00-market-archived-object-arm64-push-v1-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-m00-market-archived-object-arm64-push-v1/report.json
+          if-no-files-found: error
+          retention-days: 7
