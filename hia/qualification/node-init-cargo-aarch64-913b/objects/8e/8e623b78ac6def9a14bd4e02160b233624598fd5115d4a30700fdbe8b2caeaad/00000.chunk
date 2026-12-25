@@ -1,0 +1,6 @@
+
+thread 'main' (1979257) panicked at crates/trnm-sqlite-io-boundary/build_node_init_io.rs:183:5:
+assertion `left == right` failed: unsupported Node initialization I/O profile
+  left: "unreviewed"
+ right: "selfhost"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

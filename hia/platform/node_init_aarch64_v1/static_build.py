@@ -161,6 +161,7 @@ TARGET_SOURCE_PINS={
 }
 REQUIRED=[
     "hia/components.json",
+    "hia/platform/node_init_aarch64_v1/CARGO_PROFILE.md",
     "hia/platform/node_init_aarch64_v1/CONTRACT.md",
     "hia/platform/node_init_aarch64_v1/abi_check.c",
     "hia/platform/node_init_aarch64_v1/elf_binding.py",
@@ -193,7 +194,9 @@ REQUIRED=[
     "trillionnium/crates/trnm-pon-node/src/store.rs",
     "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml",
     "trillionnium/crates/trnm-sqlite-io-boundary/build.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_node_init_aarch64.rs",
     "trillionnium/crates/trnm-sqlite-io-boundary/build_node_init_io.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/examples/node_init_roundtrip.rs",
     "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs",
     "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_cleanup.rs",
     "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_io.rs"

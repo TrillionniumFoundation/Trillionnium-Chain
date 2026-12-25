@@ -1,0 +1,4 @@
+
+thread 'main' (1979305) panicked at crates/trnm-sqlite-io-boundary/build_node_init_io.rs:188:5:
+native Node initialization I/O requires native Linux x86_64 GNU
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

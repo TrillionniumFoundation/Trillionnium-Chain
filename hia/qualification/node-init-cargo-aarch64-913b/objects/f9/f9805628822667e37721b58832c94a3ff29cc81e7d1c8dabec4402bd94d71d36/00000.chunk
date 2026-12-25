@@ -1,0 +1,9 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+	hooksPath = .githooks
+[remote "origin"]
+	url = https://github.com/TrillionniumFoundation/Trillionnium-Chain.git
+	fetch = +refs/heads/*:refs/remotes/origin/*

@@ -2,18 +2,19 @@
 pub const TARGET: &str = "aarch64-unknown-linux-gnu";
 pub const PROFILE: &str = "aarch64-direct-io-cleanup";
 pub const OBJECT_COUNT: usize = 6;
-pub const MANIFEST_BYTES: u64 = 166236;
-pub const MANIFEST_SHA256: &str = "0d043979c36fa8f122f2152a8f93a68755726f3cb7446a4edad64ca80b735aa7";
+pub const MANIFEST_BYTES: u64 = 166852;
+pub const MANIFEST_SHA256: &str = "02f47d89ee61ff82e841067931229178223fbe25fc2d7d44525cb07933e94bad";
 pub const HEX_BYTES: u64 = 119921;
 pub const HEX_SHA256: &str = "bf5b7a6fa468740d81730b1bd99ead868c83ca5d5daea57253f174ee581250e8";
 pub const ARCHIVE_BYTES: u64 = 59960;
 pub const ARCHIVE_SHA256: &str = "ab4efeabb0f15c2b1a50a12a81e28302759b4e5494dfc4acada91a9a0b2eed62";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ("hia/components.json", 1100655, 0o644, "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"),
+    ("hia/platform/node_init_aarch64_v1/CARGO_PROFILE.md", 2789, 0o644, "0da32ed1fa796c84fab356ed29fe84882bb85a565593f67f7c092d5fc1fd7f35"),
     ("hia/platform/node_init_aarch64_v1/CONTRACT.md", 2406, 0o644, "992f7bb5533be89c697cd4b7c04a4fe54de423a306b69b4467b8cbb55560d58f"),
     ("hia/platform/node_init_aarch64_v1/abi_check.c", 1087, 0o644, "17059651e28b6993c68c3d659befc5109dd8402321b33ea7125fd1ae5d6e4695"),
     ("hia/platform/node_init_aarch64_v1/elf_binding.py", 18364, 0o644, "246b72e7e815468d41c248db1dcdf1613f8553e873e41d3a63cd11fd58679207"),
-    ("hia/platform/node_init_aarch64_v1/static_build.py", 23361, 0o644, "22321e6e43d6e011c765cc7624930e6165c7b54492f254235bab2ccb6cdb738c"),
+    ("hia/platform/node_init_aarch64_v1/static_build.py", 23580, 0o644, "89c57bf300a0c4cdddd75f34f91a90876414671188c4f1e8f7da2975e39066ce"),
     ("hia/platform/node_init_cleanup_v1/CONTRACT.md", 6686, 0o644, "f5a5377a518e6e2e53e23ff87eda6f444c6fb53982f5d6369e5eec00846c38c8"),
     ("hia/platform/node_init_cleanup_v1/borrowed_aarch64.S", 2945, 0o644, "7f1e87c748ce4d10c20a24ea08d98a999d3001ef1a752e3dac3799ba896b2dac"),
     ("hia/platform/node_init_cleanup_v1/linux_aarch64.S", 2057, 0o644, "8c5113211a9a7b6fa537def77b6475320c1e6997d31ed408a12362f6869fa793"),
@@ -42,8 +43,10 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ("trillionnium/crates/trnm-pon-node/src/store.rs", 403945, 0o644, "ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb"),
     ("trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml", 686, 0o644, "04db258a376c4aaafc80e06489ec767f42a1535126ce0245922e1be7b64a67b8"),
     ("trillionnium/crates/trnm-sqlite-io-boundary/build.rs", 21333, 0o644, "b029eea08f5e062c09e1e257dc1773e8e7ed95098919a7f6c5e46bb149c098ce"),
-    ("trillionnium/crates/trnm-sqlite-io-boundary/build_node_init_io.rs", 9195, 0o644, "0d7f8f238cbbb6a42bfc533855b064cab75fe01558a1a82693bf3be6a1dd907c"),
-    ("trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs", 3884, 0o644, "5edf4911a0dc902c166376c649654e390f5aa6c0d357e242d4d02c5b6a1b96ae"),
+    ("trillionnium/crates/trnm-sqlite-io-boundary/build_node_init_aarch64.rs", 9890, 0o644, "2fd21622045a8ab7e04fa5c366715b4c60a055c4b45a91f19e21fc46ba2df9c8"),
+    ("trillionnium/crates/trnm-sqlite-io-boundary/build_node_init_io.rs", 9464, 0o644, "68e6d839164c7c620a7939aa5ded989a58802b2b8d02294787bea63730974f0f"),
+    ("trillionnium/crates/trnm-sqlite-io-boundary/examples/node_init_roundtrip.rs", 4127, 0o644, "70824d83593e48f03635b3324b6dab26ecdca6f7612df4907bcf213f00d7c44d"),
+    ("trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs", 4757, 0o644, "81eda643399a6d1920c8f8944327dc6b13c168eca2a7ea1584925ddecd5dfd91"),
     ("trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_cleanup.rs", 7775, 0o644, "edca47f7156716703a56202ef3fa44b09fd09e3c4bb34ee20eb7238338c72bb2"),
     ("trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_io.rs", 9630, 0o644, "1fbfa6eb3aa8d0f65b554b2f575a07ed237cd5bee099671c83404c65a378c0fa"),
 ];

@@ -1,0 +1,131 @@
+{
+  "actual_jobs": {
+    "arm64": "1a2aaf0fa31-d253-2231c",
+    "x64": "1a2aac25d2e-d253-21efa"
+  },
+  "all_original_files_reconstructed_equal": true,
+  "arm64": {
+    "call26": 335,
+    "command_count": 98,
+    "expected_rejections": 26,
+    "finite_children_per_profile": 14,
+    "objects": 17,
+    "ordinary_products": 2,
+    "original_report_identity": {
+      "bytes": 519161,
+      "sha256": "933d6553f3eb0756e0b6ee6ee6b4d9c1de3a7a142a25c924e1b510a0ee2d3e8b"
+    },
+    "strict_clippy_profiles": 2,
+    "successful_commands": 72,
+    "text_bytes": 136208,
+    "unique_original_tests": 75
+  },
+  "branch": "feature/chain-hia-node-init-cargo-arm64-913b",
+  "current_qualification_artifact_references_complete": true,
+  "frozen_plan_and_corpus_unchanged": true,
+  "github_hosted_ci_pass_claimed": false,
+  "historical_missing_originals": [
+    {
+      "attempt": "component-validation-r1",
+      "historical_original_relabelled_as_preserved": false,
+      "original_report": {
+        "identity": {
+          "bytes": 266720,
+          "sha256": "6243b7b57dd7e8b09bf4e04c3c0e696bdafb73a9429531d9843f5091146d6060"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-node-init-cargo-aarch64-product-r1/component-validation-r1/products/qualification/result.json",
+        "physical_mode": 384
+      },
+      "original_report_status_unchanged": "FAIL",
+      "physical_original_currently_missing": true,
+      "recorded_original_rlib": {
+        "identity": {
+          "bytes": 9057204,
+          "sha256": "a491ad184d4aad5114f12ac20afe9826b08a4b4ec0a1752953e01aa4d64ee68e"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-node-init-cargo-aarch64-product-r1/component-validation-r1/products/qualification/selected/target/debug/deps/libtrnm_sqlite_io_boundary-65cd019fb0a72c50.rlib"
+      },
+      "replacement_native_run": "1a2aaf0fa31-d253-2231c"
+    },
+    {
+      "attempt": "component-validation-r2",
+      "historical_original_relabelled_as_preserved": false,
+      "original_report": {
+        "identity": {
+          "bytes": 518717,
+          "sha256": "e2fcabe6ee9db9ed68a0a7269783d45a83015c4f37243f3a7dbcae273e9c57e5"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-node-init-cargo-aarch64-product-r1/component-validation-r2/products/qualification/result.json",
+        "physical_mode": 384
+      },
+      "original_report_status_unchanged": "SEVEN_MODULE_NATIVE_CARGO_QUALIFIED_NOT_WHOLE_NODE",
+      "physical_original_currently_missing": true,
+      "recorded_original_rlib": {
+        "identity": {
+          "bytes": 9057204,
+          "sha256": "1ce46f7ed827071e960eff10b9cea739c9b7df0b5fa6dce97ad8d23a23692779"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-node-init-cargo-aarch64-product-r1/component-validation-r2/products/qualification/selected/target/debug/deps/libtrnm_sqlite_io_boundary-65cd019fb0a72c50.rlib"
+      },
+      "replacement_native_run": "1a2aaf0fa31-d253-2231c"
+    }
+  ],
+  "new_product_paths": 27,
+  "open_gates": [
+    "system-io",
+    "persistent-node",
+    "cryptography",
+    "node-integration",
+    "service-budget",
+    "cross-target",
+    "model-loop",
+    "consensus-research",
+    "retirement"
+  ],
+  "parent": "a7dfe25aa5fd7d473932dbb336f2954d5990ab41",
+  "parent_tree": "4f1111462b3dbed1a856a5a9b06f4ea62322629a",
+  "postqualification_source_changes": [],
+  "product_changes": 38,
+  "qualifications_reexecuted_during_assembly": false,
+  "research_targets": [],
+  "retained_compiler_qualification": {
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "nested_checks": 5049,
+    "outer_checks": 11,
+    "wall_seconds": 154.807339324
+  },
+  "retained_original_files": 3503,
+  "retained_unique_objects": 1691,
+  "schema": "trnm.node-init-cargo.published-qualification.v1",
+  "scope": {
+    "legacy_packages": 26,
+    "open_global_gates": 9,
+    "retired_packages": 0,
+    "whole_chain_native": false,
+    "whole_node_qualified": false
+  },
+  "source_count": 10824,
+  "source_map_identity": {
+    "bytes": 2091413,
+    "sha256": "555c81dc7c4d09ab42c5c7aae7bf89fa27f96a0ddf83bdaedb5ac5776b4d28a2"
+  },
+  "status": "QUALIFIED_SEVEN_MODULE_CARGO_ARM64_AND_X64_COMPONENT_ONLY",
+  "x64": {
+    "command_count": 77,
+    "expected_rejections": 20,
+    "finite_children_per_profile": 14,
+    "objects": 11,
+    "ordinary_products": 2,
+    "original_report_identity": {
+      "bytes": 244118,
+      "sha256": "620fa52abee368533ca6a027bf83690af6f318547c28da2129cafdde89fd411a"
+    },
+    "relocations": 3,
+    "strict_clippy_profiles": 2,
+    "successful_commands": 57,
+    "text_bytes": 115326,
+    "unique_original_tests": 75
+  }
+}

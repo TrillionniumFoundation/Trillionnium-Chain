@@ -14,20 +14,48 @@
 #![deny(unsafe_op_in_unsafe_fn)]
 
 #[cfg(all(feature = "hia-node-init-io-native", not(node_init_io_hia)))]
-compile_error!("Node initialization HIA I/O requires the source-qualified selfhost build profile");
+compile_error!("Node initialization HIA I/O requires an explicit source-qualified build profile");
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+#[cfg_attr(
+    node_init_io_aarch64_hia,
+    path = "../../../../hia/platform/node_directory_sync_v1/rust_aarch64.rs"
+)]
 pub mod node_directory_sync;
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+#[cfg_attr(
+    node_init_io_aarch64_hia,
+    path = "../../../../hia/platform/node_init_cleanup_v1/rust_aarch64.rs"
+)]
 pub mod node_init_cleanup;
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+#[cfg_attr(
+    node_init_io_aarch64_hia,
+    path = "../../../../hia/platform/node_init_guard_validation_v1/rust_aarch64.rs"
+)]
 pub mod node_init_guard_validation;
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+#[cfg_attr(
+    node_init_io_aarch64_hia,
+    path = "../../../../hia/platform/node_init_io_v1/rust_aarch64.rs"
+)]
 pub mod node_init_io;
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+#[cfg_attr(
+    node_init_io_aarch64_hia,
+    path = "../../../../hia/platform/node_init_marker_validation_v1/rust_aarch64.rs"
+)]
 pub mod node_init_marker_validation;
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+#[cfg_attr(
+    node_init_io_aarch64_hia,
+    path = "../../../../hia/platform/node_init_path_validation_v1/rust_aarch64.rs"
+)]
 pub mod node_init_path_validation;
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+#[cfg_attr(
+    node_init_io_aarch64_hia,
+    path = "../../../../hia/platform/node_init_schema_validation_v1/rust_aarch64.rs"
+)]
 pub mod node_init_schema_validation;
 
 #[cfg(all(
@@ -63,7 +91,7 @@ pub use owner::{NativeIoLease, NativeIoOwner};
 pub use sql::OwnedConnection;
 pub use transaction_scope::TransactionScope;
 #[cfg(not(target_os = "linux"))]
-pub use unsupported::{NativeIoLease, NativeIoOwner, registered_receipt};
+pub use unsupported::{registered_receipt, NativeIoLease, NativeIoOwner};
 #[cfg(target_os = "linux")]
 pub use vfs::registered_receipt;
 

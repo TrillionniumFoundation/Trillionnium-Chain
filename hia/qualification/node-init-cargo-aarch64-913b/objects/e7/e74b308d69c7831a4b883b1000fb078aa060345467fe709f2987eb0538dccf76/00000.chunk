@@ -1,0 +1,4 @@
+
+thread 'main' (5080) panicked at crates/trnm-sqlite-io-boundary/build_node_init_io.rs:176:27:
+hia-node-init-io-native requires TRNM_NODE_INIT_IO_PROFILE=selfhost or aarch64-direct
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

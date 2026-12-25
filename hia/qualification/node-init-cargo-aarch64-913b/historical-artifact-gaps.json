@@ -1,0 +1,55 @@
+{
+  "current_native_run": "1a2aaf0fa31-d253-2231c",
+  "current_qualification_artifact_references_complete": true,
+  "historical_missing_originals": [
+    {
+      "attempt": "component-validation-r1",
+      "historical_original_relabelled_as_preserved": false,
+      "original_report": {
+        "identity": {
+          "bytes": 266720,
+          "sha256": "6243b7b57dd7e8b09bf4e04c3c0e696bdafb73a9429531d9843f5091146d6060"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-node-init-cargo-aarch64-product-r1/component-validation-r1/products/qualification/result.json",
+        "physical_mode": 384
+      },
+      "original_report_status_unchanged": "FAIL",
+      "physical_original_currently_missing": true,
+      "recorded_original_rlib": {
+        "identity": {
+          "bytes": 9057204,
+          "sha256": "a491ad184d4aad5114f12ac20afe9826b08a4b4ec0a1752953e01aa4d64ee68e"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-node-init-cargo-aarch64-product-r1/component-validation-r1/products/qualification/selected/target/debug/deps/libtrnm_sqlite_io_boundary-65cd019fb0a72c50.rlib"
+      },
+      "replacement_native_run": "1a2aaf0fa31-d253-2231c"
+    },
+    {
+      "attempt": "component-validation-r2",
+      "historical_original_relabelled_as_preserved": false,
+      "original_report": {
+        "identity": {
+          "bytes": 518717,
+          "sha256": "e2fcabe6ee9db9ed68a0a7269783d45a83015c4f37243f3a7dbcae273e9c57e5"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-node-init-cargo-aarch64-product-r1/component-validation-r2/products/qualification/result.json",
+        "physical_mode": 384
+      },
+      "original_report_status_unchanged": "SEVEN_MODULE_NATIVE_CARGO_QUALIFIED_NOT_WHOLE_NODE",
+      "physical_original_currently_missing": true,
+      "recorded_original_rlib": {
+        "identity": {
+          "bytes": 9057204,
+          "sha256": "1ce46f7ed827071e960eff10b9cea739c9b7df0b5fa6dce97ad8d23a23692779"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-node-init-cargo-aarch64-product-r1/component-validation-r2/products/qualification/selected/target/debug/deps/libtrnm_sqlite_io_boundary-65cd019fb0a72c50.rlib"
+      },
+      "replacement_native_run": "1a2aaf0fa31-d253-2231c"
+    }
+  ],
+  "old_R2_publication_retention_failed": true,
+  "original_R2_test_success_unchanged": true,
+  "schema": "trnm.node-init-cargo.historical-artifact-retention-gaps.v1"
+}

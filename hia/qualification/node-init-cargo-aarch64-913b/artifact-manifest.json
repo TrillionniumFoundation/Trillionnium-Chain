@@ -1,0 +1,209 @@
+{
+  "all_deduplicated_originals_compared_byte_for_byte": true,
+  "all_original_files_reconstructed_equal": true,
+  "chunk_limit_bytes": 8388608,
+  "current_qualification_artifact_references_complete": true,
+  "current_qualifications": {
+    "arm64": {
+      "bytes": 519161,
+      "sha256": "933d6553f3eb0756e0b6ee6ee6b4d9c1de3a7a142a25c924e1b510a0ee2d3e8b"
+    },
+    "x64": {
+      "bytes": 244118,
+      "sha256": "620fa52abee368533ca6a027bf83690af6f318547c28da2129cafdde89fd411a"
+    }
+  },
+  "encoded_unique_bytes": 800594942,
+  "excluded_build_cache_directories": [
+    {
+      "label": "arm64-originals/component-validation-r3/products/qualification/cargo-home",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/component-validation-r3/products/qualification/default/target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/component-validation-r3/products/qualification/selected/target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/component-validation-r2/products/qualification/cargo-home",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/component-validation-r2/products/qualification/default/target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/component-validation-r2/products/qualification/selected/target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/component-validation-r1/products/qualification/cargo-home",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/component-validation-r1/products/qualification/default/target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/component-validation-r1/products/qualification/selected/target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    }
+  ],
+  "failure_original_labels": [
+    "arm64-originals/component-validation-r1/failure.json",
+    "arm64-originals/first-native-runtime-originals-r1.json",
+    "arm64-originals/source-definition-r1/failure.json",
+    "arm64-originals/source-definition-r2/failure.json",
+    "publication/artifact-assembly-r1/failure.json"
+  ],
+  "files_count": 3503,
+  "files_shards": [
+    {
+      "identity": {
+        "bytes": 218903,
+        "sha256": "f3f7e104c9210a973376f44f93cf085a14960c51ed8a5dbff6505059faaebfd1"
+      },
+      "path": "manifests/files-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 210516,
+        "sha256": "1b180c2a72b2ecf278195fac4de22a16d1e4377789391df14947895573a0e536"
+      },
+      "path": "manifests/files-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 193503,
+        "sha256": "61beb45bb3bbe31e170b4e61a67be0c6bd66908b4eae89a12e7487bb9e4207c7"
+      },
+      "path": "manifests/files-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 200409,
+        "sha256": "cef9ccc477aea6a1a1aa450aa3e9dcc41fd6c13dfa03e4bbfd320f1f97763dc7"
+      },
+      "path": "manifests/files-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 217450,
+        "sha256": "c6dadf91f86a8fcbb29dc1d5c63803ff19d3966b06e07a2d8665977b1bb03076"
+      },
+      "path": "manifests/files-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 224741,
+        "sha256": "c2f398160279d0b9d9f175c7d7a4acb6ffec52ae97b2f07631d6a4f325f08245"
+      },
+      "path": "manifests/files-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 223347,
+        "sha256": "9710d8d2c81a7d49ad257ae21906f7248f78ce5116cadf1da4bac742e0b0be38"
+      },
+      "path": "manifests/files-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 1193,
+        "sha256": "b8fb393d692223f231b46231a9d9390e1d689edc2fc8d78d9fba23ae660a86bd"
+      },
+      "path": "manifests/files-00007.json"
+    }
+  ],
+  "historical_missing_originals": [
+    {
+      "attempt": "component-validation-r1",
+      "historical_original_relabelled_as_preserved": false,
+      "original_report": {
+        "identity": {
+          "bytes": 266720,
+          "sha256": "6243b7b57dd7e8b09bf4e04c3c0e696bdafb73a9429531d9843f5091146d6060"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-node-init-cargo-aarch64-product-r1/component-validation-r1/products/qualification/result.json",
+        "physical_mode": 384
+      },
+      "original_report_status_unchanged": "FAIL",
+      "physical_original_currently_missing": true,
+      "recorded_original_rlib": {
+        "identity": {
+          "bytes": 9057204,
+          "sha256": "a491ad184d4aad5114f12ac20afe9826b08a4b4ec0a1752953e01aa4d64ee68e"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-node-init-cargo-aarch64-product-r1/component-validation-r1/products/qualification/selected/target/debug/deps/libtrnm_sqlite_io_boundary-65cd019fb0a72c50.rlib"
+      },
+      "replacement_native_run": "1a2aaf0fa31-d253-2231c"
+    },
+    {
+      "attempt": "component-validation-r2",
+      "historical_original_relabelled_as_preserved": false,
+      "original_report": {
+        "identity": {
+          "bytes": 518717,
+          "sha256": "e2fcabe6ee9db9ed68a0a7269783d45a83015c4f37243f3a7dbcae273e9c57e5"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-node-init-cargo-aarch64-product-r1/component-validation-r2/products/qualification/result.json",
+        "physical_mode": 384
+      },
+      "original_report_status_unchanged": "SEVEN_MODULE_NATIVE_CARGO_QUALIFIED_NOT_WHOLE_NODE",
+      "physical_original_currently_missing": true,
+      "recorded_original_rlib": {
+        "identity": {
+          "bytes": 9057204,
+          "sha256": "1ce46f7ed827071e960eff10b9cea739c9b7df0b5fa6dce97ad8d23a23692779"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-node-init-cargo-aarch64-product-r1/component-validation-r2/products/qualification/selected/target/debug/deps/libtrnm_sqlite_io_boundary-65cd019fb0a72c50.rlib"
+      },
+      "replacement_native_run": "1a2aaf0fa31-d253-2231c"
+    }
+  ],
+  "new_git_file_limit_bytes": 16777216,
+  "objects_count": 1691,
+  "objects_shards": [
+    {
+      "identity": {
+        "bytes": 377107,
+        "sha256": "d9e854c302aebb597c508a74a372ce5f52aa2dfb1438cab54f3979dc84ef9f8a"
+      },
+      "path": "manifests/objects-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 363814,
+        "sha256": "1aa4b12fc35dae3f63c2e9249e71314f92a3b5be22eca89e806c3bec30b18c3c"
+      },
+      "path": "manifests/objects-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 368006,
+        "sha256": "ca6727275d0bd4d5c32f277a39aa412b85f33bbc7aa332f34e026abd731c2d20"
+      },
+      "path": "manifests/objects-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 140317,
+        "sha256": "616931a8f9882e625c8a1915129ff4f0b0025ad3e9dee4efab7fc1c3bc3616cf"
+      },
+      "path": "manifests/objects-00003.json"
+    }
+  ],
+  "original_file_bytes": 3063780885,
+  "raw_unique_bytes": 1370785304,
+  "research_targets": [],
+  "schema": "trnm.node-init-cargo.complete-original-artifacts.v1",
+  "source_map_identity": {
+    "bytes": 2091413,
+    "sha256": "555c81dc7c4d09ab42c5c7aae7bf89fa27f96a0ddf83bdaedb5ac5776b4d28a2"
+  }
+}

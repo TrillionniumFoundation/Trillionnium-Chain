@@ -21604,3 +21604,52 @@ requires the four pure initialization validators and directory-sync cohort;
 complete Node/Worker matrices remain separate gates. The original migration
 gate still records nine open global gates, 26 retained legacy packages and
 zero retired packages. No whole-chain or self-hosted ARM64 claim is added.
+
+
+## Seven-module Node initialization Cargo integration (913b)
+
+The public `trnm-sqlite-io-boundary` crate now selects the explicit
+`TRNM_NODE_INIT_IO_PROFILE=aarch64-direct` profile through its existing
+`hia-node-init-io-native` feature. Its module dispatch connects I/O, cleanup,
+directory synchronization, pathname validation, guard validation, marker
+validation and schema validation to their native AArch64 implementations.
+The ordinary `node_init_roundtrip` example drives these public interfaces
+through actual marker creation, observed metadata, bounded reads, context
+comparison, schema comparison, directory synchronization and cleanup.
+
+The aggregate loader composes the six I/O/cleanup objects, eight pure-validator
+objects and three directory-sync objects from the separately qualified source
+increments. Their combined executable text is 136,208 bytes with 335 CALL26
+relocations. The loader checks the explicit native host/target, profile names,
+object counts, complete source rosters, bytes, modes and digests, then stages
+three content-addressed archives and rechecks source and metadata bindings.
+Its cfg selects the seven target Rust interfaces only after those checks.
+The original x86-64 `selfhost` route and its complete caller roster remain
+part of the same source contract.
+
+The source profile is documented in
+`hia/platform/node_init_aarch64_v1/CARGO_PROFILE.md`. Acceptance for this
+composition requires both real Cargo configurations, both ordinary examples,
+strict all-target Clippy, the original 23 boundary unit tests, all 75 unique
+initialization tests (61 original top-level tests and 14 original module unit
+tests), and both existing finite native filesystem controllers with their
+original child processes and limits. The original component test bodies are
+preserved when importing the actual Cargo rlib. The selected ordinary image
+must retain all 17 complete object bodies and every original CALL26 binding;
+default images must omit the selected initialization symbols. Original loader
+rejection cases and the independent x86-64 compatibility run are required.
+
+The resulting execution observations belong to
+`hia/qualification/node-init-cargo-aarch64-913b/`; that evidence records actual
+outcomes separately from this source contract. The sole development plan, its existing corpus blob pin and the public
+module-dispatch blob pin are finalized before regenerating the two legacy
+archives' source-bound metadata, so qualification and publication use the same
+plan/corpus bytes. The 14 previously unmaterialized caller files are restored
+from the fixed Git parent without executing their targets or narrowing either
+legacy manifest's source set.
+
+This increment defines the aggregate initialization entry point and its
+acceptance obligations. Complete Node/Worker matrices, original service
+budgets, compiler self hosting and all nine global migration gates retain
+their existing requirements. All 26 legacy packages remain retained and the
+retired-package count remains zero.

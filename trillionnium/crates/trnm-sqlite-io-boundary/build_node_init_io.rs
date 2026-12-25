@@ -7,6 +7,9 @@ use std::{
     io::{Read, Write},
     path::{Path, PathBuf},
 };
+mod direct_aarch64 {
+    include!("build_node_init_aarch64.rs");
+}
 mod directory_sync {
     include!("build_node_directory_sync.rs");
 }
@@ -150,6 +153,7 @@ fn decode_hex(encoded: &[u8]) -> Vec<u8> {
 }
 pub fn configure() {
     println!("cargo:rustc-check-cfg=cfg(node_init_io_hia)");
+    println!("cargo:rustc-check-cfg=cfg(node_init_io_aarch64_hia)");
     println!("cargo:rerun-if-env-changed={PROFILE}");
     println!("cargo:rerun-if-env-changed={FEATURE}");
     for path in [
@@ -169,8 +173,13 @@ pub fn configure() {
         selected,
         "Node initialization profile requires hia-node-init-io-native"
     );
-    let profile =
-        profile.expect("hia-node-init-io-native requires TRNM_NODE_INIT_IO_PROFILE=selfhost");
+    let profile = profile.expect(
+        "hia-node-init-io-native requires TRNM_NODE_INIT_IO_PROFILE=selfhost or aarch64-direct",
+    );
+    if profile == OsStr::new("aarch64-direct") {
+        direct_aarch64::configure();
+        return;
+    }
     assert_eq!(
         profile,
         OsStr::new("selfhost"),
