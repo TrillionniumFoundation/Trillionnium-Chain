@@ -36,8 +36,16 @@ pub(crate) mod operator_pq_auth;
 pub mod operator_pq_startup;
 pub mod operator_task_policy;
 pub mod peer_polling;
+#[cfg(test)]
+mod pft_fresh_current_tests;
+/// Pinned research JSON loader; no execution or settlement authority.
+pub mod pft_native_loader_v1;
 /// Independent binary64 research preparation; no adoption or execution authority.
 pub mod pft_readout_f64_v1;
+/// Original selected-owner metadata guard, separate from executable readout.
+pub mod pft_selected_inspection_v1;
+/// Bounded research readout under the real selected-owner fence.
+pub mod pft_selected_readout_v1;
 pub mod pq_application_v6;
 pub mod pq_rollback_witness;
 /// Absolute kernel CPU ceiling for an explicitly disposable process only.

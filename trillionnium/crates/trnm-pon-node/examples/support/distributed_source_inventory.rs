@@ -6504,6 +6504,27 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/src/pft_fresh_current_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_fresh_current_tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/json.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/json.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/src/pft_readout_f64_v1.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -6515,6 +6536,27 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-pon-node/src/pft_readout_f64_v1/tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1/binding.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1/binding.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1.rs"
         )),
     ),
     (
@@ -8349,6 +8391,62 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-pon-node/tests/evolution_cli.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-candidate.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-candidate.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-first-expected.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-first-expected.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-first.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-first.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-inspection-wire.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-inspection-wire.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-readout-wire.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-readout-wire.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-second-expected.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-second-expected.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-second.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-second.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-successor-wire.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-successor-wire.json"
         )),
     ),
     (
