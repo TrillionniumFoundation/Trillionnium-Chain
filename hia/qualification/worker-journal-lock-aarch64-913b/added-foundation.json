@@ -1,0 +1,22 @@
+{
+  "id": "platform/worker-journal-lock-aarch64-v1",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "Linux AArch64 callable JournalLock foundation. The actual HIA constructor emits a bounded 20,480-byte image with four callable entries and an unchanged embedded File image. Nine actual constructor cases, original C11/C++17 callers, and all 66 retained original Rust/native JournalLock scenarios passed in 132 observer processes, including two independent-owner scenarios, raw Unix paths, directory modes and umask, original constructor error ordering, kernel metadata and flock refusals, and the original 0.5-second lock deadline. All seven original Rust operation bodies, exact locked dependency inputs, and five original Rust standard-library source files are retained; the standard library was not recompiled. The complete 129,020-byte constructor text and 690 CALL26 bindings were checked. Literal ISA bytes belong to the platform constructor and are not counted as rewritten business HIA. This callable qualification does not accept ordinary stdin transport, TaskLock composition, complete Worker/Node/chain integration, a self-hosted ARM compiler, production activation or retirement. The frozen qualification source root and executed artifacts remain unchanged. Nine published JournalLock source files remain byte-identical; verification.py differs only by one removed final LF byte, with a complete byte inverse and the same Python AST including all source locations. Publication inherits the separately recorded File EOF projection and adds this ownership row with only the corresponding existing source-identity registration.",
+  "sources": [
+    "hia/platform/worker_journal_lock_aarch64_v1/emitter.hepta"
+  ],
+  "tests": [
+    "hia/platform/worker_journal_lock/observe.py",
+    "hia/platform/worker_journal_lock/verification.py",
+    "hia/platform/worker_journal_lock_aarch64_v1/README.md",
+    "hia/platform/worker_journal_lock_aarch64_v1/abi.json",
+    "hia/platform/worker_journal_lock_aarch64_v1/abi_check.c",
+    "hia/platform/worker_journal_lock_aarch64_v1/adapter_linux_aarch64.S",
+    "hia/platform/worker_journal_lock_aarch64_v1/authoring/generate_emitter.py",
+    "hia/platform/worker_journal_lock_aarch64_v1/contract.py",
+    "hia/platform/worker_journal_lock_aarch64_v1/observe.py",
+    "hia/platform/worker_journal_lock_aarch64_v1/verification.py",
+    "hia/platform/worker_journal_lock_aarch64_v1/worker_journal_lock.h"
+  ]
+}

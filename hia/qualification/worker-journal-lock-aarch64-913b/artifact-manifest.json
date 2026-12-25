@@ -1,0 +1,191 @@
+{
+  "all_deduplicated_originals_compared_byte_for_byte": true,
+  "all_original_files_reconstructed_equal": true,
+  "chunk_limit_bytes": 8388608,
+  "current_qualifications": {
+    "callable": {
+      "bytes": 127745,
+      "sha256": "b0743053a78663ac1330e5a33bcc98b60fbac93b51ec9046c6ba2db281ea9127"
+    },
+    "original_oracle": {
+      "bytes": 19625,
+      "sha256": "4f2a7ef3085d81b81fab991a89dba6784f420c6d7f97a3f9bfa33cfee46bed2c"
+    },
+    "paired_semantics": {
+      "bytes": 183498,
+      "sha256": "52f62e2832510712054b5afb7dda6b4729c9cd9bb200187e14bb0a3a6d652d82"
+    }
+  },
+  "encoded_unique_bytes": 36754676,
+  "excluded_build_cache_directories": [
+    {
+      "label": "arm64-originals/journal-lock-original-oracle-r1/products/qualification/cargo-home",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/journal-lock-original-oracle-r2/products/qualification/cargo-home",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/journal-lock-original-oracle-r3/products/qualification/cargo-home",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/journal-lock-original-oracle-r3/products/qualification/dependency-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    }
+  ],
+  "failure_original_labels": [
+    "arm64-originals/journal-lock-original-oracle-r1/actual-native-original-oracle.stderr.raw",
+    "arm64-originals/journal-lock-original-oracle-r1/actual-native-original-oracle.stdout.raw",
+    "arm64-originals/journal-lock-original-oracle-r1/native-controller.py",
+    "arm64-originals/journal-lock-original-oracle-r1/original-preflight.stderr.raw",
+    "arm64-originals/journal-lock-original-oracle-r1/original-preflight.stdout.raw",
+    "arm64-originals/journal-lock-original-oracle-r1/products/qualification/cargo-retained",
+    "arm64-originals/journal-lock-original-oracle-r1/products/qualification/journal-lock-reference.rs",
+    "arm64-originals/journal-lock-original-oracle-r1/products/qualification/recovered-original-worker_journal.rs",
+    "arm64-originals/journal-lock-original-oracle-r1/products/qualification/result.json",
+    "arm64-originals/journal-lock-original-oracle-r1/products/qualification/retained-source-readers/worker_journal_original_v2.py",
+    "arm64-originals/journal-lock-original-oracle-r1/products/qualification/retained-source-readers/worker_journal_original_v3.py",
+    "arm64-originals/journal-lock-original-oracle-r1/products/qualification/retained-source-readers/worker_journal_original_v4.py",
+    "arm64-originals/journal-lock-original-oracle-r1/products/qualification/retained-source-readers/worker_journal_original_v5.py",
+    "arm64-originals/journal-lock-original-oracle-r1/products/qualification/retained-source-readers/worker_journal_original_v6.py",
+    "arm64-originals/journal-lock-original-oracle-r1/products/qualification/rustc-retained",
+    "arm64-originals/journal-lock-original-oracle-r1/products/qualification/rustc-version.command.json",
+    "arm64-originals/journal-lock-original-oracle-r1/products/qualification/rustc-version.stderr.raw",
+    "arm64-originals/journal-lock-original-oracle-r1/products/qualification/rustc-version.stdin.raw",
+    "arm64-originals/journal-lock-original-oracle-r1/products/qualification/rustc-version.stdout.raw",
+    "arm64-originals/journal-lock-original-oracle-r1/result.json",
+    "arm64-originals/journal-lock-original-oracle-r2/actual-native-original-oracle.stderr.raw",
+    "arm64-originals/journal-lock-original-oracle-r2/actual-native-original-oracle.stdout.raw",
+    "arm64-originals/journal-lock-original-oracle-r2/native-controller.py",
+    "arm64-originals/journal-lock-original-oracle-r2/original-preflight.stderr.raw",
+    "arm64-originals/journal-lock-original-oracle-r2/original-preflight.stdout.raw",
+    "arm64-originals/journal-lock-original-oracle-r2/products/qualification/cargo-retained",
+    "arm64-originals/journal-lock-original-oracle-r2/products/qualification/journal-lock-reference.rs",
+    "arm64-originals/journal-lock-original-oracle-r2/products/qualification/recovered-original-worker_journal.rs",
+    "arm64-originals/journal-lock-original-oracle-r2/products/qualification/result.json",
+    "arm64-originals/journal-lock-original-oracle-r2/products/qualification/retained-source-readers/worker_journal_original_v2.py",
+    "arm64-originals/journal-lock-original-oracle-r2/products/qualification/retained-source-readers/worker_journal_original_v3.py",
+    "arm64-originals/journal-lock-original-oracle-r2/products/qualification/retained-source-readers/worker_journal_original_v4.py",
+    "arm64-originals/journal-lock-original-oracle-r2/products/qualification/retained-source-readers/worker_journal_original_v5.py",
+    "arm64-originals/journal-lock-original-oracle-r2/products/qualification/retained-source-readers/worker_journal_original_v6.py",
+    "arm64-originals/journal-lock-original-oracle-r2/products/qualification/rustc-retained",
+    "arm64-originals/journal-lock-original-oracle-r2/products/qualification/rustc-version.command.json",
+    "arm64-originals/journal-lock-original-oracle-r2/products/qualification/rustc-version.stderr.raw",
+    "arm64-originals/journal-lock-original-oracle-r2/products/qualification/rustc-version.stdin.raw",
+    "arm64-originals/journal-lock-original-oracle-r2/products/qualification/rustc-version.stdout.raw",
+    "arm64-originals/journal-lock-original-oracle-r2/result.json",
+    "native-authoring-originals/journal-lock-authoring-r1/host-controller.py",
+    "native-authoring-originals/journal-lock-authoring-r1/native-authoring.stderr.raw",
+    "native-authoring-originals/journal-lock-authoring-r1/native-authoring.stdout.raw",
+    "native-authoring-originals/journal-lock-authoring-r1/native-controller.py",
+    "native-authoring-originals/journal-lock-authoring-r1/original-preflight.stderr.raw",
+    "native-authoring-originals/journal-lock-authoring-r1/original-preflight.stdout.raw",
+    "native-authoring-originals/journal-lock-authoring-r1/products/file-image.bin",
+    "native-authoring-originals/journal-lock-authoring-r1/products/kernel-abi.command.json",
+    "native-authoring-originals/journal-lock-authoring-r1/products/kernel-abi.stderr.raw",
+    "native-authoring-originals/journal-lock-authoring-r1/products/kernel-abi.stdout.raw",
+    "native-authoring-originals/journal-lock-authoring-r1/products/result.json",
+    "native-authoring-originals/journal-lock-authoring-r1/result.json",
+    "native-authoring-originals/journal-lock-authoring-r2/host-controller.py",
+    "native-authoring-originals/journal-lock-authoring-r2/native-authoring.stderr.raw",
+    "native-authoring-originals/journal-lock-authoring-r2/native-authoring.stdout.raw",
+    "native-authoring-originals/journal-lock-authoring-r2/native-controller.py",
+    "native-authoring-originals/journal-lock-authoring-r2/original-preflight.stderr.raw",
+    "native-authoring-originals/journal-lock-authoring-r2/original-preflight.stdout.raw",
+    "native-authoring-originals/journal-lock-authoring-r2/products/file-image.bin",
+    "native-authoring-originals/journal-lock-authoring-r2/products/kernel-abi.command.json",
+    "native-authoring-originals/journal-lock-authoring-r2/products/kernel-abi.stderr.raw",
+    "native-authoring-originals/journal-lock-authoring-r2/products/kernel-abi.stdout.raw",
+    "native-authoring-originals/journal-lock-authoring-r2/products/result.json",
+    "native-authoring-originals/journal-lock-authoring-r2/result.json"
+  ],
+  "files_count": 1641,
+  "files_shards": [
+    {
+      "identity": {
+        "bytes": 215834,
+        "sha256": "6db1f5d84b497531677758e50cb5a7b34480db0f5ad46ec404a1e0ccb89846be"
+      },
+      "path": "manifests/files-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 216702,
+        "sha256": "034f79fee943a28471ced8efb90ce4dedae805c8625f0ad945e7776be76deb92"
+      },
+      "path": "manifests/files-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 196874,
+        "sha256": "cff9d5c7670a942686e5e00d4b19c99a7142b3433255c0d2b3a426ba032107e2"
+      },
+      "path": "manifests/files-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 54612,
+        "sha256": "699a687c13afe9d80a422654f401ea7df361ab8768cae833816aeae674295c11"
+      },
+      "path": "manifests/files-00003.json"
+    }
+  ],
+  "historical_source_views": [
+    {
+      "complete_original_reader_chain_retained": true,
+      "current_physical_file_claimed": false,
+      "identity": {
+        "bytes": 52025,
+        "sha256": "3acc845529c1bbfa45bd7b18df27b31431c363a733f60a696cba02c3adb423b5"
+      },
+      "label": "original_arm_rust_oracle/original_journal_history/intermediate",
+      "original_logical_path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "original_report_retained": true,
+      "role": "historical intermediate source view identified by the original source-reader chain"
+    },
+    {
+      "complete_original_reader_chain_retained": true,
+      "current_physical_file_claimed": false,
+      "identity": {
+        "bytes": 49023,
+        "sha256": "06730bb3af941a3b87971c89e6c492ed1d2c76ea8c3d50caa2aa3d805a86b5fd"
+      },
+      "label": "original_arm_rust_oracle/original_journal_history/previous",
+      "original_logical_path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "original_report_retained": true,
+      "role": "historical intermediate source view identified by the original source-reader chain"
+    }
+  ],
+  "new_git_file_limit_bytes": 16777216,
+  "objects_count": 825,
+  "objects_shards": [
+    {
+      "identity": {
+        "bytes": 363315,
+        "sha256": "4619ed9d3636e13bf5cd875e80ac7b4df23422385e2e5a43c21d92aa3e3a95f9"
+      },
+      "path": "manifests/objects-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 235894,
+        "sha256": "8d9ed064a2300a2a3267993f4725657018690b14273d275b98dd1363037a4bce"
+      },
+      "path": "manifests/objects-00001.json"
+    }
+  ],
+  "original_file_bytes": 369207361,
+  "publication_source_map_identity": {
+    "bytes": 2649189,
+    "sha256": "79fc575be83fe52311fc03c86723ef44a0f9d2ebc4ee8dac2f55186f967e85f6"
+  },
+  "qualified_source_map_identity": {
+    "bytes": 2085089,
+    "sha256": "0f7a4f7ff20719d19d53d255ea19912f647f5b62c977788697ea35e55263b67b"
+  },
+  "raw_unique_bytes": 128299101,
+  "research_targets": [],
+  "schema": "trnm.worker-journal-lock.complete-original-artifacts.v1"
+}

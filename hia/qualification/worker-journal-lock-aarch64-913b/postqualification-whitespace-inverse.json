@@ -1,0 +1,32 @@
+{
+  "after": {
+    "identity": {
+      "bytes": 14023,
+      "sha256": "9622c506c34d5684e82f38f56c04c4d4ad7039934b611d2ef1f0c08a58abfe42"
+    },
+    "mode": 420,
+    "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-arm64-publication-r1/qualified-source-gates-r1/verification-published.py"
+  },
+  "ast": {
+    "identity": {
+      "bytes": 156395,
+      "sha256": "8480683955833970d694d6bf7be5cb6ec968dee75f15258a48e6de351454cbbe"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-arm64-publication-r1/qualified-source-gates-r1/located-python-ast.txt"
+  },
+  "before": {
+    "identity": {
+      "bytes": 14024,
+      "sha256": "3e9d9099fa2bc6b2fbd2ec820b5020599cf3ec530cf44f8f01513bad0140140e"
+    },
+    "mode": 420,
+    "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-arm64-publication-r1/qualified-source-gates-r1/verification-qualified.py"
+  },
+  "exact_inverse": true,
+  "logic_changed": false,
+  "original_qualification_reexecuted": false,
+  "path": "hia/platform/worker_journal_lock_aarch64_v1/verification.py",
+  "python_ast_including_every_location_identical": true,
+  "removed_bytes_hex": "0a"
+}

@@ -1,0 +1,1274 @@
+{
+  "entries": {
+    "referenced-artifacts/original_arm_rust_oracle/source_before": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2085089,
+        "sha256": "0f7a4f7ff20719d19d53d255ea19912f647f5b62c977788697ea35e55263b67b"
+      },
+      "object": "0f7a4f7ff20719d19d53d255ea19912f647f5b62c977788697ea35e55263b67b",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/original_arm_rust_oracle/source_definition": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 8319,
+        "sha256": "efe93ea0501048428e26734278fd09ab724a1fc2bd28a125f73cc4e0228e048d"
+      },
+      "object": "efe93ea0501048428e26734278fd09ab724a1fc2bd28a125f73cc4e0228e048d",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/original_arm_rust_oracle/tools/cargo": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 40615904,
+        "sha256": "959e627e4d7b8d8b618d32ae7af795ce9f1544656822eb9d407b4fd76a4f53b0"
+      },
+      "object": "959e627e4d7b8d8b618d32ae7af795ce9f1544656822eb9d407b4fd76a4f53b0",
+      "physical_mode": 448
+    },
+    "referenced-artifacts/original_arm_rust_oracle/tools/rustc": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2333568,
+        "sha256": "db0c9200524653ed0ff20a2950b49402879887ad4932c4de18606df9de5cf3d9"
+      },
+      "object": "db0c9200524653ed0ff20a2950b49402879887ad4932c4de18606df9de5cf3d9",
+      "physical_mode": 448
+    },
+    "referenced-artifacts/original_arm_rust_oracle_host/commands/0/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/original_arm_rust_oracle_host/commands/0/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 174,
+        "sha256": "3fac746359b6c256cb159ccce4983a382a2782c2eaa7bb8747c79d1be7934d50"
+      },
+      "object": "3fac746359b6c256cb159ccce4983a382a2782c2eaa7bb8747c79d1be7934d50",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/original_arm_rust_oracle_host/commands/1/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/original_arm_rust_oracle_host/commands/1/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 944,
+        "sha256": "5162f326c325f3c022076b4a3f02f75eaeb767cf83dcd175834665f901dd7536"
+      },
+      "object": "5162f326c325f3c022076b4a3f02f75eaeb767cf83dcd175834665f901dd7536",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/original_arm_rust_oracle_host/native_controller": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 9832,
+        "sha256": "42e3bf91345ab4ab63d47c7997f469140de96c8b2c215b9dcc041950cbb97b94"
+      },
+      "object": "42e3bf91345ab4ab63d47c7997f469140de96c8b2c215b9dcc041950cbb97b94",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/original_arm_rust_oracle_host/native_report": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 19625,
+        "sha256": "4f2a7ef3085d81b81fab991a89dba6784f420c6d7f97a3f9bfa33cfee46bed2c"
+      },
+      "object": "4f2a7ef3085d81b81fab991a89dba6784f420c6d7f97a3f9bfa33cfee46bed2c",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/original_arm_rust_oracle_host/original_rust_std_source_transfer": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7872,
+        "sha256": "7ba35153e35418379dbb0732c408f913ab8e7dc1f0e5766a2d95a3a2c9a4ac54"
+      },
+      "object": "7ba35153e35418379dbb0732c408f913ab8e7dc1f0e5766a2d95a3a2c9a4ac54",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/actual_original_cargo_output_aliases/0": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 3816,
+        "sha256": "feea675baf7a7f9f19874784fcfedb3d17db3bc501abca5eb8bd9f2b4f2a206d"
+      },
+      "object": "feea675baf7a7f9f19874784fcfedb3d17db3bc501abca5eb8bd9f2b4f2a206d",
+      "physical_mode": 420
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/0/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 6089,
+        "sha256": "7dfedc58da838b97d22c3b8b880647043aba7f982b0f0fe8d46a9137eeae548f"
+      },
+      "object": "7dfedc58da838b97d22c3b8b880647043aba7f982b0f0fe8d46a9137eeae548f",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/1/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7508,
+        "sha256": "6f7a8248bf8414eddbcd44f4ef495e74106ec8d3d2c3c1f11b1dbcec9872eff2"
+      },
+      "object": "6f7a8248bf8414eddbcd44f4ef495e74106ec8d3d2c3c1f11b1dbcec9872eff2",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/10/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2825,
+        "sha256": "a72df30b701b97dfea9f5111d18b9dc466179b0d72c005d96add59cacc9cb3ac"
+      },
+      "object": "a72df30b701b97dfea9f5111d18b9dc466179b0d72c005d96add59cacc9cb3ac",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/11/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2848,
+        "sha256": "d5f1438df941b04bb3978491dead2000f746a0a65ee02b1d75634606ea2918c7"
+      },
+      "object": "d5f1438df941b04bb3978491dead2000f746a0a65ee02b1d75634606ea2918c7",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/12/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 3541,
+        "sha256": "40b048b4f93200e1132274dc28ec167724aae9165ffc1f75246800ce38c54421"
+      },
+      "object": "40b048b4f93200e1132274dc28ec167724aae9165ffc1f75246800ce38c54421",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/13/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2975,
+        "sha256": "a6d3bc0f8d49497ad4da9835884d759f0cad52630c3cd25f75d57f610ed07722"
+      },
+      "object": "a6d3bc0f8d49497ad4da9835884d759f0cad52630c3cd25f75d57f610ed07722",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/14/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2994,
+        "sha256": "b2e51aca7fa4a4dd71364a47520dc55f2a7732a29e5f2aa1d46d0a9f844a3239"
+      },
+      "object": "b2e51aca7fa4a4dd71364a47520dc55f2a7732a29e5f2aa1d46d0a9f844a3239",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/15/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 4833,
+        "sha256": "c20372184c570705daab63ed0e03fbd3d825a247890b768a2c645e4d7ccf0dce"
+      },
+      "object": "c20372184c570705daab63ed0e03fbd3d825a247890b768a2c645e4d7ccf0dce",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/16/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 4953,
+        "sha256": "543cc3daebcd1a61291de5b58ad77e08957397e6fe00d675e9e3162506d899f7"
+      },
+      "object": "543cc3daebcd1a61291de5b58ad77e08957397e6fe00d675e9e3162506d899f7",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/17/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 9048,
+        "sha256": "fc0a4ba2b902bf20bfa57aac24a9fb5b7836ab096bf2b8f3345e164239044cd4"
+      },
+      "object": "fc0a4ba2b902bf20bfa57aac24a9fb5b7836ab096bf2b8f3345e164239044cd4",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/18/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 9855,
+        "sha256": "55dba3b28ac861551912184d6f538390629f29e0f733ec7844a13356fefdf878"
+      },
+      "object": "55dba3b28ac861551912184d6f538390629f29e0f733ec7844a13356fefdf878",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/19/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 6336,
+        "sha256": "4fdffed2d182f880824a79b924508ef6572a7c4ce374c078ef697ff7382523e3"
+      },
+      "object": "4fdffed2d182f880824a79b924508ef6572a7c4ce374c078ef697ff7382523e3",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/2/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7214,
+        "sha256": "c79dcafbeb18b3a91b0ef3ac3f4a448b5943b21d9d2baf78869d690a189a93b3"
+      },
+      "object": "c79dcafbeb18b3a91b0ef3ac3f4a448b5943b21d9d2baf78869d690a189a93b3",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/20/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 4581,
+        "sha256": "175068ce718ec17cb26f707f95f79e1837ec9ab16259b727ae4b93a81475fbd2"
+      },
+      "object": "175068ce718ec17cb26f707f95f79e1837ec9ab16259b727ae4b93a81475fbd2",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/21/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 4433,
+        "sha256": "22e2e628aec38c5774eb38dbb464e2754413cd1921ec12968a5b061f4a5c0bd0"
+      },
+      "object": "22e2e628aec38c5774eb38dbb464e2754413cd1921ec12968a5b061f4a5c0bd0",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/22/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 4104,
+        "sha256": "1979a3fa3e50cdf9780104c5d069ca7e64dfc8789fc43b5e6883847c69b29356"
+      },
+      "object": "1979a3fa3e50cdf9780104c5d069ca7e64dfc8789fc43b5e6883847c69b29356",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/23/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 6238,
+        "sha256": "8c8939393854d4f4fc056b927267d7c6611c5dc861027661a2048a49805b9977"
+      },
+      "object": "8c8939393854d4f4fc056b927267d7c6611c5dc861027661a2048a49805b9977",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/24/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 6607,
+        "sha256": "a9449cae43916b8ac2c1e641289e087019c9f03430306d9ba79fbcfbce2f53d2"
+      },
+      "object": "a9449cae43916b8ac2c1e641289e087019c9f03430306d9ba79fbcfbce2f53d2",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/25/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 4759,
+        "sha256": "e1202755bfab94a64ef682ccf14ccb6dfc3d0ad34476f5106e21982ec82964b5"
+      },
+      "object": "e1202755bfab94a64ef682ccf14ccb6dfc3d0ad34476f5106e21982ec82964b5",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/26/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 5603,
+        "sha256": "bc954dd10ddfdf2a7de1c6519e5f444211231f801ebcdfcca9a4809fcd8412c0"
+      },
+      "object": "bc954dd10ddfdf2a7de1c6519e5f444211231f801ebcdfcca9a4809fcd8412c0",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/27/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7529,
+        "sha256": "88f43398599781cfc49f041e69630a2196e4772e7f0956c06090a7535446ccf0"
+      },
+      "object": "88f43398599781cfc49f041e69630a2196e4772e7f0956c06090a7535446ccf0",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/28/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7525,
+        "sha256": "e5bea62267f67b3a4324dc702a6d1e695f785b1efaefb4ac97ee3fc56f64a776"
+      },
+      "object": "e5bea62267f67b3a4324dc702a6d1e695f785b1efaefb4ac97ee3fc56f64a776",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/29/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7799,
+        "sha256": "e965df4a3050506ea21be41799c6836f1df2aa8bca21db06bfb31fbd87f7cafd"
+      },
+      "object": "e965df4a3050506ea21be41799c6836f1df2aa8bca21db06bfb31fbd87f7cafd",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/3/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 6903,
+        "sha256": "62446d9933928f8e5ef07573decd33d876391c7ddd9270c6c776222585aa563b"
+      },
+      "object": "62446d9933928f8e5ef07573decd33d876391c7ddd9270c6c776222585aa563b",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/30/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 6484,
+        "sha256": "3a946061c1ea71d4772babf80d279056944ae7dbbea0d0f9668b82ef0158f1e8"
+      },
+      "object": "3a946061c1ea71d4772babf80d279056944ae7dbbea0d0f9668b82ef0158f1e8",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/31/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7899,
+        "sha256": "8c412fb8e754a1db731e2407ddf165a2954db86403e97f90deaf7ef3fb45c5ac"
+      },
+      "object": "8c412fb8e754a1db731e2407ddf165a2954db86403e97f90deaf7ef3fb45c5ac",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/32/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 9535,
+        "sha256": "d5a76274033af228cad0a8459c05127542bd305163c2d59b9d69f546cf315059"
+      },
+      "object": "d5a76274033af228cad0a8459c05127542bd305163c2d59b9d69f546cf315059",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/33/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7296,
+        "sha256": "1584c37711c6f8e2c23e63e2db7fe8f9bdeac352fa0e5a56fd5b4238fdbec354"
+      },
+      "object": "1584c37711c6f8e2c23e63e2db7fe8f9bdeac352fa0e5a56fd5b4238fdbec354",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/34/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7325,
+        "sha256": "89299f840b697cbdbf7417680c6dea096710cdb0da5d41be95ac99fc754202a7"
+      },
+      "object": "89299f840b697cbdbf7417680c6dea096710cdb0da5d41be95ac99fc754202a7",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/35/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7797,
+        "sha256": "29768b4fb697d0f0be9f2441603d9f83f703e2b3e658bb1b67fed85aa174e579"
+      },
+      "object": "29768b4fb697d0f0be9f2441603d9f83f703e2b3e658bb1b67fed85aa174e579",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/36/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7178,
+        "sha256": "42607ffb91035255c83a4b97540c2b40caa6b7f21ca7054f6efb74ad0a8cd131"
+      },
+      "object": "42607ffb91035255c83a4b97540c2b40caa6b7f21ca7054f6efb74ad0a8cd131",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/37/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 6547,
+        "sha256": "d5478be8bf7a2c48acd2340cc439c80a1ef238f1381738ba202357335e88b2d4"
+      },
+      "object": "d5478be8bf7a2c48acd2340cc439c80a1ef238f1381738ba202357335e88b2d4",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/38/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 6545,
+        "sha256": "65559c165605036f97ea6e09d9cb8e1c48780c93b71f37c53e4e8519aba26379"
+      },
+      "object": "65559c165605036f97ea6e09d9cb8e1c48780c93b71f37c53e4e8519aba26379",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/39/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2875,
+        "sha256": "929839c6ef8e6319d256ac7405754e435949c7cd5d0f656c704095591696280a"
+      },
+      "object": "929839c6ef8e6319d256ac7405754e435949c7cd5d0f656c704095591696280a",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/4/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 6936,
+        "sha256": "aece0fe8ec3cacc53b98b2fefee38941775505bd6ed33b84e0c29a531af0eaf6"
+      },
+      "object": "aece0fe8ec3cacc53b98b2fefee38941775505bd6ed33b84e0c29a531af0eaf6",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/40/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2873,
+        "sha256": "9719db8ba362c94e00f540c2eb5d9d9bd49f5c1faa209fa286017edbb415dfe7"
+      },
+      "object": "9719db8ba362c94e00f540c2eb5d9d9bd49f5c1faa209fa286017edbb415dfe7",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/41/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2896,
+        "sha256": "792954cab609d99d86eb4274ba345758a557c083f3a37b99aef7811b0c4ebb4e"
+      },
+      "object": "792954cab609d99d86eb4274ba345758a557c083f3a37b99aef7811b0c4ebb4e",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/42/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 3595,
+        "sha256": "51c919ac2303cd30e17bc756a95111bad785beea633bc550e986c98b577f16d6"
+      },
+      "object": "51c919ac2303cd30e17bc756a95111bad785beea633bc550e986c98b577f16d6",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/43/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 3028,
+        "sha256": "3cb9c4eb3f5cfd9ac281a1402983e23b783d2434a836da95c98fd896de8f2da1"
+      },
+      "object": "3cb9c4eb3f5cfd9ac281a1402983e23b783d2434a836da95c98fd896de8f2da1",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/44/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 3039,
+        "sha256": "2ae459fa6e393f0f1e3be2ece4c6e829c08689694d0f52d92db1346c97c621b1"
+      },
+      "object": "2ae459fa6e393f0f1e3be2ece4c6e829c08689694d0f52d92db1346c97c621b1",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/45/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 4886,
+        "sha256": "483be3209e12ba6d7eac093805cc58e4721c58ab8fa98d87740e87854f0fe700"
+      },
+      "object": "483be3209e12ba6d7eac093805cc58e4721c58ab8fa98d87740e87854f0fe700",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/46/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 5006,
+        "sha256": "3395c8dfb8d8d44d2d4eb61bc3a97ee0562c3a7490281d62190bd6ca87c2f73a"
+      },
+      "object": "3395c8dfb8d8d44d2d4eb61bc3a97ee0562c3a7490281d62190bd6ca87c2f73a",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/47/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 9433,
+        "sha256": "6766b4a394f12a90237312c8911c3bb553015e2ba245a9d88c710b80cec6fcbe"
+      },
+      "object": "6766b4a394f12a90237312c8911c3bb553015e2ba245a9d88c710b80cec6fcbe",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/48/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 10236,
+        "sha256": "7cae027d27d31c58ddf93d4dc99fcdb6e377281ba14c70fc7cb7f98c68aa19ff"
+      },
+      "object": "7cae027d27d31c58ddf93d4dc99fcdb6e377281ba14c70fc7cb7f98c68aa19ff",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/49/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 6390,
+        "sha256": "f58d0d1300fef257bda442056ab195872f472f28383362f5f5d761ff30376642"
+      },
+      "object": "f58d0d1300fef257bda442056ab195872f472f28383362f5f5d761ff30376642",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/5/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7408,
+        "sha256": "492f8e577bcb389a9def603d1315cdbc899d52d08b787bb4f3ee1caba42a919d"
+      },
+      "object": "492f8e577bcb389a9def603d1315cdbc899d52d08b787bb4f3ee1caba42a919d",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/50/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 4634,
+        "sha256": "dade5779f30d8b295473a182a6dcbe83f0231fb796f8ccb77ebfe742ae59a9fd"
+      },
+      "object": "dade5779f30d8b295473a182a6dcbe83f0231fb796f8ccb77ebfe742ae59a9fd",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/51/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 4486,
+        "sha256": "099b432068299e1ca5445d5246a626c85a2e12a882aa6929cdcfe2ba3a1c6153"
+      },
+      "object": "099b432068299e1ca5445d5246a626c85a2e12a882aa6929cdcfe2ba3a1c6153",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/52/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 4413,
+        "sha256": "cb1e641d32a8d09c87788a47e67db0a1ae94537b4ec51308b06afccd62fd2e87"
+      },
+      "object": "cb1e641d32a8d09c87788a47e67db0a1ae94537b4ec51308b06afccd62fd2e87",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/53/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 6547,
+        "sha256": "eed69c0b0132bcdbc49d9b93706ae55c854fa0fa2b958c39430bacd84d460059"
+      },
+      "object": "eed69c0b0132bcdbc49d9b93706ae55c854fa0fa2b958c39430bacd84d460059",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/54/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 6916,
+        "sha256": "cdb305e14a321fa0d15aaa9b384648cc940e3b3c405006a769665530f476944a"
+      },
+      "object": "cdb305e14a321fa0d15aaa9b384648cc940e3b3c405006a769665530f476944a",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/55/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 5068,
+        "sha256": "5c473228edc1fe2061b62474e221017550439569cbb08c716c726f2e478d4193"
+      },
+      "object": "5c473228edc1fe2061b62474e221017550439569cbb08c716c726f2e478d4193",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/56/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 5528,
+        "sha256": "f05de936b987f6d48899ca4eda9999711d20d4110e013c6b60bcf7f379912499"
+      },
+      "object": "f05de936b987f6d48899ca4eda9999711d20d4110e013c6b60bcf7f379912499",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/57/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7914,
+        "sha256": "c48916f5460559b8f78c7fa7fb660630a42a3fe76c603bc3f32b617b1684d6ee"
+      },
+      "object": "c48916f5460559b8f78c7fa7fb660630a42a3fe76c603bc3f32b617b1684d6ee",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/58/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7912,
+        "sha256": "60e2e02c4733fbdbd91bbb785b7f2060a5ff7c83217129450f0f3a09c3a77557"
+      },
+      "object": "60e2e02c4733fbdbd91bbb785b7f2060a5ff7c83217129450f0f3a09c3a77557",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/59/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 8184,
+        "sha256": "7d7031b6fbaa687878b5dc35f4e293d30fc658cecd180b6b283fc32969d5bd12"
+      },
+      "object": "7d7031b6fbaa687878b5dc35f4e293d30fc658cecd180b6b283fc32969d5bd12",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/6/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 6789,
+        "sha256": "baa12ed1bbcef3507c19a9761589011a0cc4c0be2da8556b0fb5c5fd2cc3d26f"
+      },
+      "object": "baa12ed1bbcef3507c19a9761589011a0cc4c0be2da8556b0fb5c5fd2cc3d26f",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/60/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 10814,
+        "sha256": "d9ad07d3a5caa06705c10e80acb5f28e774666d0d20ecbca007f0cee9dbc04d3"
+      },
+      "object": "d9ad07d3a5caa06705c10e80acb5f28e774666d0d20ecbca007f0cee9dbc04d3",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/61/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 11596,
+        "sha256": "d9553534522a21c12f7d829615df2fcbc26999bcd48d68753eb9e8816794c8f0"
+      },
+      "object": "d9553534522a21c12f7d829615df2fcbc26999bcd48d68753eb9e8816794c8f0",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/62/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7770,
+        "sha256": "87ba6ce01f5b3670952c96bacbc13028d3f73ba54fe8cb86600f873454b34339"
+      },
+      "object": "87ba6ce01f5b3670952c96bacbc13028d3f73ba54fe8cb86600f873454b34339",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/63/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 9936,
+        "sha256": "a76879a4e53a64214b1eda5e6c03a622e0d8e6fe783ff833327fa04efb7939d2"
+      },
+      "object": "a76879a4e53a64214b1eda5e6c03a622e0d8e6fe783ff833327fa04efb7939d2",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/64/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 10706,
+        "sha256": "1dad2797850755d7c957c72c605dfbcd71acb5822d0cc4a7fbd9859bb3044077"
+      },
+      "object": "1dad2797850755d7c957c72c605dfbcd71acb5822d0cc4a7fbd9859bb3044077",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/65/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 11460,
+        "sha256": "b628b3e3d77112dd1c430e6da92e5be7fc165ce19837e03115aeaccf4c4363d7"
+      },
+      "object": "b628b3e3d77112dd1c430e6da92e5be7fc165ce19837e03115aeaccf4c4363d7",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/7/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2912,
+        "sha256": "a19aba4bcb66d6353c3642a8ca33bc728a72d24b5f3dbaaf801b1001b9fd33b1"
+      },
+      "object": "a19aba4bcb66d6353c3642a8ca33bc728a72d24b5f3dbaaf801b1001b9fd33b1",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/8/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2910,
+        "sha256": "a462dfa13f6edba7cb9c57657474ee574302f15f1c330866aac723269d2dcee3"
+      },
+      "object": "a462dfa13f6edba7cb9c57657474ee574302f15f1c330866aac723269d2dcee3",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/cases/9/full_comparison": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2827,
+        "sha256": "15ba52451ae21bcf70564d58ff4f965dfb787566602d8158c0054e6d3b622656"
+      },
+      "object": "15ba52451ae21bcf70564d58ff4f965dfb787566602d8158c0054e6d3b622656",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/original_oracle": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 19625,
+        "sha256": "4f2a7ef3085d81b81fab991a89dba6784f420c6d7f97a3f9bfa33cfee46bed2c"
+      },
+      "object": "4f2a7ef3085d81b81fab991a89dba6784f420c6d7f97a3f9bfa33cfee46bed2c",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/qualified_c_callers": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 127745,
+        "sha256": "b0743053a78663ac1330e5a33bcc98b60fbac93b51ec9046c6ba2db281ea9127"
+      },
+      "object": "b0743053a78663ac1330e5a33bcc98b60fbac93b51ec9046c6ba2db281ea9127",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/qualified_hia_image": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 20480,
+        "sha256": "a6067e5a2165f8cc3ec4540861a7338b1ff631fef9ec7ab097e3b4faa6fa9d28"
+      },
+      "object": "a6067e5a2165f8cc3ec4540861a7338b1ff631fef9ec7ab097e3b4faa6fa9d28",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/source_after": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2085089,
+        "sha256": "0f7a4f7ff20719d19d53d255ea19912f647f5b62c977788697ea35e55263b67b"
+      },
+      "object": "0f7a4f7ff20719d19d53d255ea19912f647f5b62c977788697ea35e55263b67b",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/source_before": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2085089,
+        "sha256": "0f7a4f7ff20719d19d53d255ea19912f647f5b62c977788697ea35e55263b67b"
+      },
+      "object": "0f7a4f7ff20719d19d53d255ea19912f647f5b62c977788697ea35e55263b67b",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics/source_definition": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 8319,
+        "sha256": "efe93ea0501048428e26734278fd09ab724a1fc2bd28a125f73cc4e0228e048d"
+      },
+      "object": "efe93ea0501048428e26734278fd09ab724a1fc2bd28a125f73cc4e0228e048d",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics_host/commands/0/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics_host/commands/0/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 174,
+        "sha256": "3fac746359b6c256cb159ccce4983a382a2782c2eaa7bb8747c79d1be7934d50"
+      },
+      "object": "3fac746359b6c256cb159ccce4983a382a2782c2eaa7bb8747c79d1be7934d50",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics_host/commands/1/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics_host/commands/1/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 7564,
+        "sha256": "f9f85eb3899c747bbf61a3038b32731606c9a6c3005a74a194e1d0be593cb0f3"
+      },
+      "object": "f9f85eb3899c747bbf61a3038b32731606c9a6c3005a74a194e1d0be593cb0f3",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics_host/native_controller": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 9543,
+        "sha256": "fd38d9871d2bb5ef70cbd05e8ae14bb230708b49427d5b94523e563431bb5878"
+      },
+      "object": "fd38d9871d2bb5ef70cbd05e8ae14bb230708b49427d5b94523e563431bb5878",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/paired_journal_semantics_host/native_report": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 183498,
+        "sha256": "52f62e2832510712054b5afb7dda6b4729c9cd9bb200187e14bb0a3a6d652d82"
+      },
+      "object": "52f62e2832510712054b5afb7dda6b4729c9cd9bb200187e14bb0a3a6d652d82",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/rust_std_source_transfer/files/fs.rs/target": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 123250,
+        "sha256": "bac06d50380e9bc8e7a95a89d209cd9aabe0970e4ec589e5d265ccc44a70f9c4"
+      },
+      "object": "bac06d50380e9bc8e7a95a89d209cd9aabe0970e4ec589e5d265ccc44a70f9c4",
+      "physical_mode": 420
+    },
+    "referenced-artifacts/rust_std_source_transfer/files/path.rs/target": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 134544,
+        "sha256": "2c41294523392663a73fa3da08864427a05bdd8ff0fff0bd157c0236680593bf"
+      },
+      "object": "2c41294523392663a73fa3da08864427a05bdd8ff0fff0bd157c0236680593bf",
+      "physical_mode": 420
+    },
+    "referenced-artifacts/rust_std_source_transfer/files/sys/fs/unix.rs/target": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 88655,
+        "sha256": "77c6419ee048c348d9ed4bef226ce6ceb735d6077d0eb9f6bcac0ef46fa7b86d"
+      },
+      "object": "77c6419ee048c348d9ed4bef226ce6ceb735d6077d0eb9f6bcac0ef46fa7b86d",
+      "physical_mode": 420
+    },
+    "referenced-artifacts/rust_std_source_transfer/files/sys/helpers/small_c_string.rs/target": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 1937,
+        "sha256": "6f8b59e7841fcd20e24809e2f182b7120e4c2edff2917877e6de2a5cf5436a73"
+      },
+      "object": "6f8b59e7841fcd20e24809e2f182b7120e4c2edff2917877e6de2a5cf5436a73",
+      "physical_mode": 420
+    },
+    "referenced-artifacts/rust_std_source_transfer/files/sys/io/error/unix.rs/target": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 5604,
+        "sha256": "3007a63d24d2730a86de4e811c88d4cfd4dce37d5400057578b642786c5657a2"
+      },
+      "object": "3007a63d24d2730a86de4e811c88d4cfd4dce37d5400057578b642786c5657a2",
+      "physical_mode": 420
+    },
+    "referenced-artifacts/rust_std_source_transfer/preflight/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/rust_std_source_transfer/preflight/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 174,
+        "sha256": "3fac746359b6c256cb159ccce4983a382a2782c2eaa7bb8747c79d1be7934d50"
+      },
+      "object": "3fac746359b6c256cb159ccce4983a382a2782c2eaa7bb8747c79d1be7934d50",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/rust_std_source_transfer/source_inspection": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2031,
+        "sha256": "68bcd197e2566ead7a7b53d4209cf906f8e9bee7df7f1ff7c929cebe7df824ff"
+      },
+      "object": "68bcd197e2566ead7a7b53d4209cf906f8e9bee7df7f1ff7c929cebe7df824ff",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_definition/actual_native_authoring": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 12575,
+        "sha256": "752d12fa81dc349d730454a1e4c4008341c6cea57ce65bcd668b7942f575c65c"
+      },
+      "object": "752d12fa81dc349d730454a1e4c4008341c6cea57ce65bcd668b7942f575c65c",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_definition/commands/0/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_definition/commands/0/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 174,
+        "sha256": "3fac746359b6c256cb159ccce4983a382a2782c2eaa7bb8747c79d1be7934d50"
+      },
+      "object": "3fac746359b6c256cb159ccce4983a382a2782c2eaa7bb8747c79d1be7934d50",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_definition/observer_original": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 18011,
+        "sha256": "5a49124706823a20043233af10fcf67e1a0aa291fd45f9fbf2f9e3e3467b8d4a"
+      },
+      "object": "5a49124706823a20043233af10fcf67e1a0aa291fd45f9fbf2f9e3e3467b8d4a",
+      "physical_mode": 420
+    },
+    "referenced-artifacts/source_definition/reviewed_image": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 20480,
+        "sha256": "a6067e5a2165f8cc3ec4540861a7338b1ff631fef9ec7ab097e3b4faa6fa9d28"
+      },
+      "object": "a6067e5a2165f8cc3ec4540861a7338b1ff631fef9ec7ab097e3b4faa6fa9d28",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_definition/source_after": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2085089,
+        "sha256": "0f7a4f7ff20719d19d53d255ea19912f647f5b62c977788697ea35e55263b67b"
+      },
+      "object": "0f7a4f7ff20719d19d53d255ea19912f647f5b62c977788697ea35e55263b67b",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_definition/source_before": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2083194,
+        "sha256": "fefd812debf9bde30b7b8e46b72318824291a1592f51ab750c32d3eeeac90b5f"
+      },
+      "object": "fefd812debf9bde30b7b8e46b72318824291a1592f51ab750c32d3eeeac90b5f",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_definition/source_preparation": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 18438,
+        "sha256": "147f64c7e681ff7dc9300d47c1968f651b4a4f098e14edeef880ab6d56e852b4"
+      },
+      "object": "147f64c7e681ff7dc9300d47c1968f651b4a4f098e14edeef880ab6d56e852b4",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_definition/verification_original": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 29536,
+        "sha256": "6f8016541b68a605aa80fc84a3b2ddd7470b4c8133823b66c318a18857a02af8"
+      },
+      "object": "6f8016541b68a605aa80fc84a3b2ddd7470b4c8133823b66c318a18857a02af8",
+      "physical_mode": 420
+    },
+    "referenced-artifacts/source_preparation/commands/0/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/0/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 176,
+        "sha256": "64b9ebc61a4953fcb321e85ce95c2cc4988465efdb3d36ae3707d8c7cf69a8a7"
+      },
+      "object": "64b9ebc61a4953fcb321e85ce95c2cc4988465efdb3d36ae3707d8c7cf69a8a7",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/1/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/1/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 41,
+        "sha256": "8f9126511e09d28ed92dfd438feee104c8c4ae15ccb8a2cfaf7bd95717331c97"
+      },
+      "object": "8f9126511e09d28ed92dfd438feee104c8c4ae15ccb8a2cfaf7bd95717331c97",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/10/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/10/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/11/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/11/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 41,
+        "sha256": "8f9126511e09d28ed92dfd438feee104c8c4ae15ccb8a2cfaf7bd95717331c97"
+      },
+      "object": "8f9126511e09d28ed92dfd438feee104c8c4ae15ccb8a2cfaf7bd95717331c97",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/12/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/12/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 41,
+        "sha256": "408d093c20838d173f3ff565a8d81aca359e17988c9dfce8d73808fa910a3192"
+      },
+      "object": "408d093c20838d173f3ff565a8d81aca359e17988c9dfce8d73808fa910a3192",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/13/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/13/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 8382065,
+        "sha256": "3a3b712163b5ca4229a6d76f192272a682c18f66c4d5179391c65e859a0c3b7c"
+      },
+      "object": "3a3b712163b5ca4229a6d76f192272a682c18f66c4d5179391c65e859a0c3b7c",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/14/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/14/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 174,
+        "sha256": "3fac746359b6c256cb159ccce4983a382a2782c2eaa7bb8747c79d1be7934d50"
+      },
+      "object": "3fac746359b6c256cb159ccce4983a382a2782c2eaa7bb8747c79d1be7934d50",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/2/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/2/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 41,
+        "sha256": "408d093c20838d173f3ff565a8d81aca359e17988c9dfce8d73808fa910a3192"
+      },
+      "object": "408d093c20838d173f3ff565a8d81aca359e17988c9dfce8d73808fa910a3192",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/3/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 103,
+        "sha256": "3b32ad73e925084e9cb6f30489ae30a936773cc5b430fbcc09d800449b049746"
+      },
+      "object": "3b32ad73e925084e9cb6f30489ae30a936773cc5b430fbcc09d800449b049746",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/3/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/4/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/4/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/5/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/5/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/6/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/6/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/7/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/7/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/8/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/8/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/9/stderr": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/commands/9/stdout": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/source_after": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2083194,
+        "sha256": "fefd812debf9bde30b7b8e46b72318824291a1592f51ab750c32d3eeeac90b5f"
+      },
+      "object": "fefd812debf9bde30b7b8e46b72318824291a1592f51ab750c32d3eeeac90b5f",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/source_before": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2083194,
+        "sha256": "fefd812debf9bde30b7b8e46b72318824291a1592f51ab750c32d3eeeac90b5f"
+      },
+      "object": "fefd812debf9bde30b7b8e46b72318824291a1592f51ab750c32d3eeeac90b5f",
+      "physical_mode": 384
+    },
+    "referenced-artifacts/source_preparation/source_final": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2083194,
+        "sha256": "fefd812debf9bde30b7b8e46b72318824291a1592f51ab750c32d3eeeac90b5f"
+      },
+      "object": "fefd812debf9bde30b7b8e46b72318824291a1592f51ab750c32d3eeeac90b5f",
+      "physical_mode": 384
+    },
+    "reused-native-cpp-tools-original-report.json": {
+      "complete_original_reconstruction_verified": true,
+      "identity": {
+        "bytes": 2780,
+        "sha256": "b71a579356b7e195f542d5fef702c75f99746ec3dc56e5c0f017021ff81c46c8"
+      },
+      "object": "b71a579356b7e195f542d5fef702c75f99746ec3dc56e5c0f017021ff81c46c8",
+      "physical_mode": 384
+    }
+  },
+  "schema": "trnm.worker-journal-lock.artifact-files.v1"
+}

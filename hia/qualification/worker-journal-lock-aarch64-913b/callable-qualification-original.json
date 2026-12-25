@@ -1,0 +1,4718 @@
+{
+  "actual_expanded_caller": {
+    "identity": {
+      "bytes": 8201,
+      "sha256": "d03b782e804317aa97bb1514e73679120b44ef9519a7d94688c9c3e2238eb001"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/original-caller.c"
+  },
+  "actual_hia_image": {
+    "identity": {
+      "bytes": 20480,
+      "sha256": "a6067e5a2165f8cc3ec4540861a7338b1ff631fef9ec7ab097e3b4faa6fa9d28"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin"
+  },
+  "callers": [
+    {
+      "actual_fixture_tree": {
+        "identity": {
+          "bytes": 581,
+          "sha256": "64939c601ba49fd194e08ceea3e257a239e75585e696ec0e1aed8078ec2f43f5"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/actual-c-fixture.json"
+      },
+      "actual_linux_working_directory": "/tmp/trnm-arm-journal-lock-c-mpvdqlwq",
+      "binary": {
+        "identity": {
+          "bytes": 71432,
+          "sha256": "d7177ab9443c1bae4f2e5a121746bbd0ece4e26d9f9277bc5c20480ca9f0ceb9"
+        },
+        "mode": 493,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/original-c-caller"
+      },
+      "language": "c11",
+      "observed": {
+        "abi_layout": true,
+        "busy_output_untouched": true,
+        "fd_closed": true,
+        "invalid_abi_refused": true,
+        "memory_write_fault_probe": false,
+        "parent_umask": true,
+        "raw_path_copy": true,
+        "real_metadata": true,
+        "retained_bytes": true,
+        "snapshot_deadline": true,
+        "snapshot_sidecar": true,
+        "stable_inode": true
+      },
+      "original_caller_body_unchanged_except_entry_offsets": true,
+      "policy": {
+        "executable": {
+          "bytes": 71432,
+          "sha256": "d7177ab9443c1bae4f2e5a121746bbd0ece4e26d9f9277bc5c20480ca9f0ceb9"
+        },
+        "gnu_stack_flags": 6,
+        "load_segments": [
+          {
+            "address": 0,
+            "file_bytes": 7300,
+            "flags": 5,
+            "memory_bytes": 7300,
+            "offset": 0
+          },
+          {
+            "address": 130496,
+            "file_bytes": 760,
+            "flags": 6,
+            "memory_bytes": 768,
+            "offset": 64960
+          }
+        ],
+        "writable_executable_loads": 0
+      }
+    },
+    {
+      "actual_fixture_tree": {
+        "identity": {
+          "bytes": 581,
+          "sha256": "64939c601ba49fd194e08ceea3e257a239e75585e696ec0e1aed8078ec2f43f5"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/actual-c++-fixture.json"
+      },
+      "actual_linux_working_directory": "/tmp/trnm-arm-journal-lock-c++-3y3z7wuk",
+      "binary": {
+        "identity": {
+          "bytes": 71576,
+          "sha256": "9403c9a0db81a2240ae2889c9921a2cb6f0ce10a871a3ff2749b3c5656205c1d"
+        },
+        "mode": 493,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/original-c++-caller"
+      },
+      "language": "c++17",
+      "observed": {
+        "abi_layout": true,
+        "busy_output_untouched": true,
+        "fd_closed": true,
+        "invalid_abi_refused": true,
+        "memory_write_fault_probe": false,
+        "parent_umask": true,
+        "raw_path_copy": true,
+        "real_metadata": true,
+        "retained_bytes": true,
+        "snapshot_deadline": true,
+        "snapshot_sidecar": true,
+        "stable_inode": true
+      },
+      "original_caller_body_unchanged_except_entry_offsets": true,
+      "policy": {
+        "executable": {
+          "bytes": 71576,
+          "sha256": "9403c9a0db81a2240ae2889c9921a2cb6f0ce10a871a3ff2749b3c5656205c1d"
+        },
+        "gnu_stack_flags": 6,
+        "load_segments": [
+          {
+            "address": 0,
+            "file_bytes": 7300,
+            "flags": 5,
+            "memory_bytes": 7300,
+            "offset": 0
+          },
+          {
+            "address": 130496,
+            "file_bytes": 760,
+            "flags": 6,
+            "memory_bytes": 768,
+            "offset": 64960
+          }
+        ],
+        "writable_executable_loads": 0
+      }
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-c",
+        "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/repository/hia/platform/worker_journal_lock_aarch64_v1/abi_check.c",
+        "-o",
+        "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/abi-check.o"
+      ],
+      "cwd": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification",
+      "exit_code": 0,
+      "finished_monotonic_ns": 574522958553,
+      "name": "actual-abi-check",
+      "started_monotonic_ns": 574516480928,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/commands/000-actual-abi-check/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/commands/000-actual-abi-check/stdout.raw"
+      },
+      "timeout_seconds": 90
+    },
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "-shared",
+        "-Wl,-z,defs,-z,noexecstack,-z,relro,-z,now,--build-id=none,-Bsymbolic-functions",
+        "-Wl,--version-script=/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/constructor.map",
+        "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-direct-emission-r1/journal-image-constructor/program.o",
+        "-o",
+        "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/constructor.so"
+      ],
+      "cwd": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification",
+      "exit_code": 0,
+      "finished_monotonic_ns": 574538479387,
+      "name": "native-hia-constructor-link",
+      "started_monotonic_ns": 574524646345,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/commands/001-native-hia-constructor-link/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/commands/001-native-hia-constructor-link/stdout.raw"
+      },
+      "timeout_seconds": 90
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/constructor.so"
+      ],
+      "cwd": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification",
+      "exit_code": 0,
+      "finished_monotonic_ns": 574543842637,
+      "name": "actual-full-text-plt",
+      "started_monotonic_ns": 574539935470,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/commands/002-actual-full-text-plt/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 1062,
+          "sha256": "d0050292149dc8508c4de99a6beb417a4f487718a32dbf49fc89bd44f4a67837"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/commands/002-actual-full-text-plt/stdout.raw"
+      },
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "-x",
+        "c",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification",
+        "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/original-caller.c",
+        "-o",
+        "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/original-c-caller"
+      ],
+      "cwd": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification",
+      "exit_code": 0,
+      "finished_monotonic_ns": 574640487637,
+      "name": "compile-original-c",
+      "started_monotonic_ns": 574572575387,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/commands/003-compile-original-c/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/commands/003-compile-original-c/stdout.raw"
+      },
+      "timeout_seconds": 90
+    },
+    {
+      "argv": [
+        "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/original-c-caller",
+        "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin"
+      ],
+      "cwd": "/tmp/trnm-arm-journal-lock-c-mpvdqlwq",
+      "exit_code": 0,
+      "finished_monotonic_ns": 575143968804,
+      "name": "run-original-c",
+      "started_monotonic_ns": 574641598012,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/commands/004-run-original-c/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 279,
+          "sha256": "e2ddec2c6f8101304650a76b3afae122ee79bc7ecd85310768467019f4cfc5a4"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/commands/004-run-original-c/stdout.raw"
+      },
+      "timeout_seconds": 15
+    },
+    {
+      "argv": [
+        "/usr/bin/g++",
+        "-x",
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification",
+        "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/original-caller.c",
+        "-o",
+        "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/original-c++-caller"
+      ],
+      "cwd": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification",
+      "exit_code": 0,
+      "finished_monotonic_ns": 575249308679,
+      "name": "compile-original-c++",
+      "started_monotonic_ns": 575151164637,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/commands/005-compile-original-c++/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/commands/005-compile-original-c++/stdout.raw"
+      },
+      "timeout_seconds": 90
+    },
+    {
+      "argv": [
+        "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/original-c++-caller",
+        "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin"
+      ],
+      "cwd": "/tmp/trnm-arm-journal-lock-c++-3y3z7wuk",
+      "exit_code": 0,
+      "finished_monotonic_ns": 575754038137,
+      "name": "run-original-c++",
+      "started_monotonic_ns": 575250683095,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/commands/006-run-original-c++/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 279,
+          "sha256": "e2ddec2c6f8101304650a76b3afae122ee79bc7ecd85310768467019f4cfc5a4"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/commands/006-run-original-c++/stdout.raw"
+      },
+      "timeout_seconds": 15
+    }
+  ],
+  "constructor_calls": [
+    {
+      "input_and_scratch_unchanged": true,
+      "name": "exact",
+      "output_or_refusal_exact": true,
+      "redzones_unchanged": true,
+      "return_value": 20480
+    },
+    {
+      "input_and_scratch_unchanged": true,
+      "name": "extra-capacity",
+      "output_or_refusal_exact": true,
+      "redzones_unchanged": true,
+      "return_value": 20480
+    },
+    {
+      "input_and_scratch_unchanged": true,
+      "name": "empty",
+      "output_or_refusal_exact": true,
+      "redzones_unchanged": true,
+      "return_value": 4294967294
+    },
+    {
+      "input_and_scratch_unchanged": true,
+      "name": "short",
+      "output_or_refusal_exact": true,
+      "redzones_unchanged": true,
+      "return_value": 4294967294
+    },
+    {
+      "input_and_scratch_unchanged": true,
+      "name": "long",
+      "output_or_refusal_exact": true,
+      "redzones_unchanged": true,
+      "return_value": 4294967294
+    },
+    {
+      "input_and_scratch_unchanged": true,
+      "name": "wrong",
+      "output_or_refusal_exact": true,
+      "redzones_unchanged": true,
+      "return_value": 4294967294
+    },
+    {
+      "input_and_scratch_unchanged": true,
+      "name": "empty-output",
+      "output_or_refusal_exact": true,
+      "redzones_unchanged": true,
+      "return_value": 4294967294
+    },
+    {
+      "input_and_scratch_unchanged": true,
+      "name": "short-output",
+      "output_or_refusal_exact": true,
+      "redzones_unchanged": true,
+      "return_value": 4294967294
+    },
+    {
+      "input_and_scratch_unchanged": true,
+      "name": "invalid-before-capacity",
+      "output_or_refusal_exact": true,
+      "redzones_unchanged": true,
+      "return_value": 4294967294
+    }
+  ],
+  "constructor_complete_text": {
+    "abort_route": "abort@plt",
+    "all_other_text_bytes_equal": true,
+    "complete_pt_load_rx": true,
+    "full_text_after_relocations": {
+      "bytes": 129020,
+      "sha256": "156585345c73ada71da072cd394d51cc283d1e5e3e4f752882b9757e98595da8"
+    },
+    "full_text_bytes": 129020,
+    "functions": [
+      {
+        "binding": 0,
+        "bytes": 912,
+        "linked_address": 1424,
+        "name": "__hia_aarch64_fn_0",
+        "object_offset": 0
+      },
+      {
+        "binding": 0,
+        "bytes": 1000,
+        "linked_address": 2336,
+        "name": "__hia_aarch64_fn_1",
+        "object_offset": 912
+      },
+      {
+        "binding": 0,
+        "bytes": 972,
+        "linked_address": 3336,
+        "name": "__hia_aarch64_fn_2",
+        "object_offset": 1912
+      },
+      {
+        "binding": 0,
+        "bytes": 125400,
+        "linked_address": 4308,
+        "name": "__hia_aarch64_fn_3",
+        "object_offset": 2884
+      },
+      {
+        "binding": 1,
+        "bytes": 736,
+        "linked_address": 129708,
+        "name": "f0",
+        "object_offset": 128284
+      }
+    ],
+    "object": {
+      "bytes": 146464,
+      "sha256": "81a3cf1bfc65f6f12edb0cffec832868722e53d1c285e07b9b9b0ed544098f27"
+    },
+    "public_entry": "f0",
+    "relocations": [
+      {
+        "instruction": 2483028093,
+        "linked_target": 2336,
+        "object_offset": 412,
+        "symbol": "__hia_aarch64_fn_1"
+      },
+      {
+        "instruction": 2483028493,
+        "linked_target": 4308,
+        "object_offset": 784,
+        "symbol": "__hia_aarch64_fn_3"
+      },
+      {
+        "instruction": 2550136543,
+        "linked_target": 1168,
+        "object_offset": 900,
+        "symbol": "abort"
+      },
+      {
+        "instruction": 2550136293,
+        "linked_target": 1168,
+        "object_offset": 1900,
+        "symbol": "abort"
+      },
+      {
+        "instruction": 2550136050,
+        "linked_target": 1168,
+        "object_offset": 2872,
+        "symbol": "abort"
+      },
+      {
+        "instruction": 2550136369,
+        "linked_target": 3336,
+        "object_offset": 3764,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550136328,
+        "linked_target": 3336,
+        "object_offset": 3928,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550136289,
+        "linked_target": 3336,
+        "object_offset": 4084,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550136248,
+        "linked_target": 3336,
+        "object_offset": 4248,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550136209,
+        "linked_target": 3336,
+        "object_offset": 4404,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550136169,
+        "linked_target": 3336,
+        "object_offset": 4564,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550136130,
+        "linked_target": 3336,
+        "object_offset": 4720,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550136091,
+        "linked_target": 3336,
+        "object_offset": 4876,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550136052,
+        "linked_target": 3336,
+        "object_offset": 5032,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550136012,
+        "linked_target": 3336,
+        "object_offset": 5192,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135973,
+        "linked_target": 3336,
+        "object_offset": 5348,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135934,
+        "linked_target": 3336,
+        "object_offset": 5504,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135895,
+        "linked_target": 3336,
+        "object_offset": 5660,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135856,
+        "linked_target": 3336,
+        "object_offset": 5816,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135817,
+        "linked_target": 3336,
+        "object_offset": 5972,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135778,
+        "linked_target": 3336,
+        "object_offset": 6128,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135737,
+        "linked_target": 3336,
+        "object_offset": 6292,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135698,
+        "linked_target": 3336,
+        "object_offset": 6448,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135656,
+        "linked_target": 3336,
+        "object_offset": 6616,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135614,
+        "linked_target": 3336,
+        "object_offset": 6784,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135572,
+        "linked_target": 3336,
+        "object_offset": 6952,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135530,
+        "linked_target": 3336,
+        "object_offset": 7120,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135488,
+        "linked_target": 3336,
+        "object_offset": 7288,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135446,
+        "linked_target": 3336,
+        "object_offset": 7456,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135404,
+        "linked_target": 3336,
+        "object_offset": 7624,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135362,
+        "linked_target": 3336,
+        "object_offset": 7792,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135320,
+        "linked_target": 3336,
+        "object_offset": 7960,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135278,
+        "linked_target": 3336,
+        "object_offset": 8128,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135236,
+        "linked_target": 3336,
+        "object_offset": 8296,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135194,
+        "linked_target": 3336,
+        "object_offset": 8464,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135152,
+        "linked_target": 3336,
+        "object_offset": 8632,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135110,
+        "linked_target": 3336,
+        "object_offset": 8800,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135068,
+        "linked_target": 3336,
+        "object_offset": 8968,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550135026,
+        "linked_target": 3336,
+        "object_offset": 9136,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134984,
+        "linked_target": 3336,
+        "object_offset": 9304,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134942,
+        "linked_target": 3336,
+        "object_offset": 9472,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134900,
+        "linked_target": 3336,
+        "object_offset": 9640,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134858,
+        "linked_target": 3336,
+        "object_offset": 9808,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134816,
+        "linked_target": 3336,
+        "object_offset": 9976,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134774,
+        "linked_target": 3336,
+        "object_offset": 10144,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134732,
+        "linked_target": 3336,
+        "object_offset": 10312,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134690,
+        "linked_target": 3336,
+        "object_offset": 10480,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134648,
+        "linked_target": 3336,
+        "object_offset": 10648,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134607,
+        "linked_target": 3336,
+        "object_offset": 10812,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134565,
+        "linked_target": 3336,
+        "object_offset": 10980,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134523,
+        "linked_target": 3336,
+        "object_offset": 11148,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134481,
+        "linked_target": 3336,
+        "object_offset": 11316,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134439,
+        "linked_target": 3336,
+        "object_offset": 11484,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134397,
+        "linked_target": 3336,
+        "object_offset": 11652,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134355,
+        "linked_target": 3336,
+        "object_offset": 11820,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134315,
+        "linked_target": 3336,
+        "object_offset": 11980,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134273,
+        "linked_target": 3336,
+        "object_offset": 12148,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134231,
+        "linked_target": 3336,
+        "object_offset": 12316,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134189,
+        "linked_target": 3336,
+        "object_offset": 12484,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134147,
+        "linked_target": 3336,
+        "object_offset": 12652,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134105,
+        "linked_target": 3336,
+        "object_offset": 12820,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134063,
+        "linked_target": 3336,
+        "object_offset": 12988,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550134021,
+        "linked_target": 3336,
+        "object_offset": 13156,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133979,
+        "linked_target": 3336,
+        "object_offset": 13324,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133937,
+        "linked_target": 3336,
+        "object_offset": 13492,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133895,
+        "linked_target": 3336,
+        "object_offset": 13660,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133853,
+        "linked_target": 3336,
+        "object_offset": 13828,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133811,
+        "linked_target": 3336,
+        "object_offset": 13996,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133769,
+        "linked_target": 3336,
+        "object_offset": 14164,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133727,
+        "linked_target": 3336,
+        "object_offset": 14332,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133685,
+        "linked_target": 3336,
+        "object_offset": 14500,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133643,
+        "linked_target": 3336,
+        "object_offset": 14668,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133601,
+        "linked_target": 3336,
+        "object_offset": 14836,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133559,
+        "linked_target": 3336,
+        "object_offset": 15004,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133518,
+        "linked_target": 3336,
+        "object_offset": 15168,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133476,
+        "linked_target": 3336,
+        "object_offset": 15336,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133434,
+        "linked_target": 3336,
+        "object_offset": 15504,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133392,
+        "linked_target": 3336,
+        "object_offset": 15672,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133350,
+        "linked_target": 3336,
+        "object_offset": 15840,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133308,
+        "linked_target": 3336,
+        "object_offset": 16008,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133266,
+        "linked_target": 3336,
+        "object_offset": 16176,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133224,
+        "linked_target": 3336,
+        "object_offset": 16344,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133182,
+        "linked_target": 3336,
+        "object_offset": 16512,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133140,
+        "linked_target": 3336,
+        "object_offset": 16680,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133098,
+        "linked_target": 3336,
+        "object_offset": 16848,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133056,
+        "linked_target": 3336,
+        "object_offset": 17016,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550133014,
+        "linked_target": 3336,
+        "object_offset": 17184,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132972,
+        "linked_target": 3336,
+        "object_offset": 17352,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132930,
+        "linked_target": 3336,
+        "object_offset": 17520,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132888,
+        "linked_target": 3336,
+        "object_offset": 17688,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132846,
+        "linked_target": 3336,
+        "object_offset": 17856,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132804,
+        "linked_target": 3336,
+        "object_offset": 18024,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132762,
+        "linked_target": 3336,
+        "object_offset": 18192,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132720,
+        "linked_target": 3336,
+        "object_offset": 18360,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132678,
+        "linked_target": 3336,
+        "object_offset": 18528,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132636,
+        "linked_target": 3336,
+        "object_offset": 18696,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132594,
+        "linked_target": 3336,
+        "object_offset": 18864,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132552,
+        "linked_target": 3336,
+        "object_offset": 19032,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132510,
+        "linked_target": 3336,
+        "object_offset": 19200,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132468,
+        "linked_target": 3336,
+        "object_offset": 19368,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132426,
+        "linked_target": 3336,
+        "object_offset": 19536,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132384,
+        "linked_target": 3336,
+        "object_offset": 19704,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132342,
+        "linked_target": 3336,
+        "object_offset": 19872,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132300,
+        "linked_target": 3336,
+        "object_offset": 20040,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132258,
+        "linked_target": 3336,
+        "object_offset": 20208,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132216,
+        "linked_target": 3336,
+        "object_offset": 20376,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132174,
+        "linked_target": 3336,
+        "object_offset": 20544,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132132,
+        "linked_target": 3336,
+        "object_offset": 20712,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132090,
+        "linked_target": 3336,
+        "object_offset": 20880,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132048,
+        "linked_target": 3336,
+        "object_offset": 21048,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550132006,
+        "linked_target": 3336,
+        "object_offset": 21216,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131964,
+        "linked_target": 3336,
+        "object_offset": 21384,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131922,
+        "linked_target": 3336,
+        "object_offset": 21552,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131880,
+        "linked_target": 3336,
+        "object_offset": 21720,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131838,
+        "linked_target": 3336,
+        "object_offset": 21888,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131796,
+        "linked_target": 3336,
+        "object_offset": 22056,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131754,
+        "linked_target": 3336,
+        "object_offset": 22224,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131712,
+        "linked_target": 3336,
+        "object_offset": 22392,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131670,
+        "linked_target": 3336,
+        "object_offset": 22560,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131628,
+        "linked_target": 3336,
+        "object_offset": 22728,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131586,
+        "linked_target": 3336,
+        "object_offset": 22896,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131544,
+        "linked_target": 3336,
+        "object_offset": 23064,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131504,
+        "linked_target": 3336,
+        "object_offset": 23224,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131462,
+        "linked_target": 3336,
+        "object_offset": 23392,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131420,
+        "linked_target": 3336,
+        "object_offset": 23560,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131378,
+        "linked_target": 3336,
+        "object_offset": 23728,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131336,
+        "linked_target": 3336,
+        "object_offset": 23896,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131294,
+        "linked_target": 3336,
+        "object_offset": 24064,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131252,
+        "linked_target": 3336,
+        "object_offset": 24232,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131210,
+        "linked_target": 3336,
+        "object_offset": 24400,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131168,
+        "linked_target": 3336,
+        "object_offset": 24568,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131126,
+        "linked_target": 3336,
+        "object_offset": 24736,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131084,
+        "linked_target": 3336,
+        "object_offset": 24904,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131042,
+        "linked_target": 3336,
+        "object_offset": 25072,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550131001,
+        "linked_target": 3336,
+        "object_offset": 25236,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130959,
+        "linked_target": 3336,
+        "object_offset": 25404,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130917,
+        "linked_target": 3336,
+        "object_offset": 25572,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130875,
+        "linked_target": 3336,
+        "object_offset": 25740,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130833,
+        "linked_target": 3336,
+        "object_offset": 25908,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130791,
+        "linked_target": 3336,
+        "object_offset": 26076,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130749,
+        "linked_target": 3336,
+        "object_offset": 26244,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130707,
+        "linked_target": 3336,
+        "object_offset": 26412,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130665,
+        "linked_target": 3336,
+        "object_offset": 26580,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130623,
+        "linked_target": 3336,
+        "object_offset": 26748,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130581,
+        "linked_target": 3336,
+        "object_offset": 26916,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130539,
+        "linked_target": 3336,
+        "object_offset": 27084,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130497,
+        "linked_target": 3336,
+        "object_offset": 27252,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130455,
+        "linked_target": 3336,
+        "object_offset": 27420,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130413,
+        "linked_target": 3336,
+        "object_offset": 27588,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130371,
+        "linked_target": 3336,
+        "object_offset": 27756,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130329,
+        "linked_target": 3336,
+        "object_offset": 27924,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130287,
+        "linked_target": 3336,
+        "object_offset": 28092,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130245,
+        "linked_target": 3336,
+        "object_offset": 28260,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130205,
+        "linked_target": 3336,
+        "object_offset": 28420,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130165,
+        "linked_target": 3336,
+        "object_offset": 28580,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130123,
+        "linked_target": 3336,
+        "object_offset": 28748,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130081,
+        "linked_target": 3336,
+        "object_offset": 28916,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550130039,
+        "linked_target": 3336,
+        "object_offset": 29084,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129997,
+        "linked_target": 3336,
+        "object_offset": 29252,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129955,
+        "linked_target": 3336,
+        "object_offset": 29420,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129913,
+        "linked_target": 3336,
+        "object_offset": 29588,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129871,
+        "linked_target": 3336,
+        "object_offset": 29756,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129829,
+        "linked_target": 3336,
+        "object_offset": 29924,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129787,
+        "linked_target": 3336,
+        "object_offset": 30092,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129745,
+        "linked_target": 3336,
+        "object_offset": 30260,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129703,
+        "linked_target": 3336,
+        "object_offset": 30428,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129661,
+        "linked_target": 3336,
+        "object_offset": 30596,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129619,
+        "linked_target": 3336,
+        "object_offset": 30764,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129577,
+        "linked_target": 3336,
+        "object_offset": 30932,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129533,
+        "linked_target": 3336,
+        "object_offset": 31108,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129486,
+        "linked_target": 3336,
+        "object_offset": 31296,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129439,
+        "linked_target": 3336,
+        "object_offset": 31484,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129392,
+        "linked_target": 3336,
+        "object_offset": 31672,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129345,
+        "linked_target": 3336,
+        "object_offset": 31860,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129298,
+        "linked_target": 3336,
+        "object_offset": 32048,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129251,
+        "linked_target": 3336,
+        "object_offset": 32236,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129204,
+        "linked_target": 3336,
+        "object_offset": 32424,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129157,
+        "linked_target": 3336,
+        "object_offset": 32612,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129110,
+        "linked_target": 3336,
+        "object_offset": 32800,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129063,
+        "linked_target": 3336,
+        "object_offset": 32988,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550129016,
+        "linked_target": 3336,
+        "object_offset": 33176,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128969,
+        "linked_target": 3336,
+        "object_offset": 33364,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128922,
+        "linked_target": 3336,
+        "object_offset": 33552,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128875,
+        "linked_target": 3336,
+        "object_offset": 33740,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128828,
+        "linked_target": 3336,
+        "object_offset": 33928,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128781,
+        "linked_target": 3336,
+        "object_offset": 34116,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128734,
+        "linked_target": 3336,
+        "object_offset": 34304,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128687,
+        "linked_target": 3336,
+        "object_offset": 34492,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128640,
+        "linked_target": 3336,
+        "object_offset": 34680,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128593,
+        "linked_target": 3336,
+        "object_offset": 34868,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128546,
+        "linked_target": 3336,
+        "object_offset": 35056,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128499,
+        "linked_target": 3336,
+        "object_offset": 35244,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128452,
+        "linked_target": 3336,
+        "object_offset": 35432,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128405,
+        "linked_target": 3336,
+        "object_offset": 35620,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128358,
+        "linked_target": 3336,
+        "object_offset": 35808,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128311,
+        "linked_target": 3336,
+        "object_offset": 35996,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128264,
+        "linked_target": 3336,
+        "object_offset": 36184,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128219,
+        "linked_target": 3336,
+        "object_offset": 36364,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128172,
+        "linked_target": 3336,
+        "object_offset": 36552,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128125,
+        "linked_target": 3336,
+        "object_offset": 36740,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128078,
+        "linked_target": 3336,
+        "object_offset": 36928,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550128031,
+        "linked_target": 3336,
+        "object_offset": 37116,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127984,
+        "linked_target": 3336,
+        "object_offset": 37304,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127937,
+        "linked_target": 3336,
+        "object_offset": 37492,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127890,
+        "linked_target": 3336,
+        "object_offset": 37680,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127843,
+        "linked_target": 3336,
+        "object_offset": 37868,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127798,
+        "linked_target": 3336,
+        "object_offset": 38048,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127751,
+        "linked_target": 3336,
+        "object_offset": 38236,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127704,
+        "linked_target": 3336,
+        "object_offset": 38424,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127657,
+        "linked_target": 3336,
+        "object_offset": 38612,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127610,
+        "linked_target": 3336,
+        "object_offset": 38800,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127563,
+        "linked_target": 3336,
+        "object_offset": 38988,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127516,
+        "linked_target": 3336,
+        "object_offset": 39176,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127469,
+        "linked_target": 3336,
+        "object_offset": 39364,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127422,
+        "linked_target": 3336,
+        "object_offset": 39552,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127375,
+        "linked_target": 3336,
+        "object_offset": 39740,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127328,
+        "linked_target": 3336,
+        "object_offset": 39928,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127281,
+        "linked_target": 3336,
+        "object_offset": 40116,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127234,
+        "linked_target": 3336,
+        "object_offset": 40304,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127187,
+        "linked_target": 3336,
+        "object_offset": 40492,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127140,
+        "linked_target": 3336,
+        "object_offset": 40680,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127093,
+        "linked_target": 3336,
+        "object_offset": 40868,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550127046,
+        "linked_target": 3336,
+        "object_offset": 41056,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126999,
+        "linked_target": 3336,
+        "object_offset": 41244,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126952,
+        "linked_target": 3336,
+        "object_offset": 41432,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126905,
+        "linked_target": 3336,
+        "object_offset": 41620,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126858,
+        "linked_target": 3336,
+        "object_offset": 41808,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126811,
+        "linked_target": 3336,
+        "object_offset": 41996,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126764,
+        "linked_target": 3336,
+        "object_offset": 42184,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126717,
+        "linked_target": 3336,
+        "object_offset": 42372,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126670,
+        "linked_target": 3336,
+        "object_offset": 42560,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126623,
+        "linked_target": 3336,
+        "object_offset": 42748,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126576,
+        "linked_target": 3336,
+        "object_offset": 42936,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126529,
+        "linked_target": 3336,
+        "object_offset": 43124,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126482,
+        "linked_target": 3336,
+        "object_offset": 43312,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126435,
+        "linked_target": 3336,
+        "object_offset": 43500,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126388,
+        "linked_target": 3336,
+        "object_offset": 43688,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126341,
+        "linked_target": 3336,
+        "object_offset": 43876,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126294,
+        "linked_target": 3336,
+        "object_offset": 44064,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126247,
+        "linked_target": 3336,
+        "object_offset": 44252,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126200,
+        "linked_target": 3336,
+        "object_offset": 44440,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126153,
+        "linked_target": 3336,
+        "object_offset": 44628,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126106,
+        "linked_target": 3336,
+        "object_offset": 44816,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126059,
+        "linked_target": 3336,
+        "object_offset": 45004,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550126012,
+        "linked_target": 3336,
+        "object_offset": 45192,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125965,
+        "linked_target": 3336,
+        "object_offset": 45380,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125919,
+        "linked_target": 3336,
+        "object_offset": 45564,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125872,
+        "linked_target": 3336,
+        "object_offset": 45752,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125825,
+        "linked_target": 3336,
+        "object_offset": 45940,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125778,
+        "linked_target": 3336,
+        "object_offset": 46128,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125731,
+        "linked_target": 3336,
+        "object_offset": 46316,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125684,
+        "linked_target": 3336,
+        "object_offset": 46504,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125637,
+        "linked_target": 3336,
+        "object_offset": 46692,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125590,
+        "linked_target": 3336,
+        "object_offset": 46880,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125543,
+        "linked_target": 3336,
+        "object_offset": 47068,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125496,
+        "linked_target": 3336,
+        "object_offset": 47256,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125449,
+        "linked_target": 3336,
+        "object_offset": 47444,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125402,
+        "linked_target": 3336,
+        "object_offset": 47632,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125355,
+        "linked_target": 3336,
+        "object_offset": 47820,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125308,
+        "linked_target": 3336,
+        "object_offset": 48008,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125261,
+        "linked_target": 3336,
+        "object_offset": 48196,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125214,
+        "linked_target": 3336,
+        "object_offset": 48384,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125167,
+        "linked_target": 3336,
+        "object_offset": 48572,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125120,
+        "linked_target": 3336,
+        "object_offset": 48760,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125073,
+        "linked_target": 3336,
+        "object_offset": 48948,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550125026,
+        "linked_target": 3336,
+        "object_offset": 49136,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124980,
+        "linked_target": 3336,
+        "object_offset": 49320,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124933,
+        "linked_target": 3336,
+        "object_offset": 49508,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124886,
+        "linked_target": 3336,
+        "object_offset": 49696,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124839,
+        "linked_target": 3336,
+        "object_offset": 49884,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124792,
+        "linked_target": 3336,
+        "object_offset": 50072,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124745,
+        "linked_target": 3336,
+        "object_offset": 50260,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124698,
+        "linked_target": 3336,
+        "object_offset": 50448,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124651,
+        "linked_target": 3336,
+        "object_offset": 50636,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124604,
+        "linked_target": 3336,
+        "object_offset": 50824,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124557,
+        "linked_target": 3336,
+        "object_offset": 51012,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124510,
+        "linked_target": 3336,
+        "object_offset": 51200,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124463,
+        "linked_target": 3336,
+        "object_offset": 51388,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124416,
+        "linked_target": 3336,
+        "object_offset": 51576,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124369,
+        "linked_target": 3336,
+        "object_offset": 51764,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124322,
+        "linked_target": 3336,
+        "object_offset": 51952,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124275,
+        "linked_target": 3336,
+        "object_offset": 52140,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124228,
+        "linked_target": 3336,
+        "object_offset": 52328,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124181,
+        "linked_target": 3336,
+        "object_offset": 52516,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124134,
+        "linked_target": 3336,
+        "object_offset": 52704,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124087,
+        "linked_target": 3336,
+        "object_offset": 52892,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550124041,
+        "linked_target": 3336,
+        "object_offset": 53076,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123995,
+        "linked_target": 3336,
+        "object_offset": 53260,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123948,
+        "linked_target": 3336,
+        "object_offset": 53448,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123901,
+        "linked_target": 3336,
+        "object_offset": 53636,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123854,
+        "linked_target": 3336,
+        "object_offset": 53824,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123807,
+        "linked_target": 3336,
+        "object_offset": 54012,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123760,
+        "linked_target": 3336,
+        "object_offset": 54200,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123713,
+        "linked_target": 3336,
+        "object_offset": 54388,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123666,
+        "linked_target": 3336,
+        "object_offset": 54576,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123619,
+        "linked_target": 3336,
+        "object_offset": 54764,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123572,
+        "linked_target": 3336,
+        "object_offset": 54952,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123525,
+        "linked_target": 3336,
+        "object_offset": 55140,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123478,
+        "linked_target": 3336,
+        "object_offset": 55328,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123431,
+        "linked_target": 3336,
+        "object_offset": 55516,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123384,
+        "linked_target": 3336,
+        "object_offset": 55704,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123337,
+        "linked_target": 3336,
+        "object_offset": 55892,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123290,
+        "linked_target": 3336,
+        "object_offset": 56080,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123243,
+        "linked_target": 3336,
+        "object_offset": 56268,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123196,
+        "linked_target": 3336,
+        "object_offset": 56456,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123149,
+        "linked_target": 3336,
+        "object_offset": 56644,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123102,
+        "linked_target": 3336,
+        "object_offset": 56832,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123055,
+        "linked_target": 3336,
+        "object_offset": 57020,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550123009,
+        "linked_target": 3336,
+        "object_offset": 57204,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122962,
+        "linked_target": 3336,
+        "object_offset": 57392,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122915,
+        "linked_target": 3336,
+        "object_offset": 57580,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122868,
+        "linked_target": 3336,
+        "object_offset": 57768,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122821,
+        "linked_target": 3336,
+        "object_offset": 57956,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122774,
+        "linked_target": 3336,
+        "object_offset": 58144,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122727,
+        "linked_target": 3336,
+        "object_offset": 58332,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122680,
+        "linked_target": 3336,
+        "object_offset": 58520,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122633,
+        "linked_target": 3336,
+        "object_offset": 58708,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122586,
+        "linked_target": 3336,
+        "object_offset": 58896,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122539,
+        "linked_target": 3336,
+        "object_offset": 59084,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122492,
+        "linked_target": 3336,
+        "object_offset": 59272,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122445,
+        "linked_target": 3336,
+        "object_offset": 59460,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122399,
+        "linked_target": 3336,
+        "object_offset": 59644,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122352,
+        "linked_target": 3336,
+        "object_offset": 59832,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122305,
+        "linked_target": 3336,
+        "object_offset": 60020,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122258,
+        "linked_target": 3336,
+        "object_offset": 60208,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122211,
+        "linked_target": 3336,
+        "object_offset": 60396,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122165,
+        "linked_target": 3336,
+        "object_offset": 60580,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122119,
+        "linked_target": 3336,
+        "object_offset": 60764,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122072,
+        "linked_target": 3336,
+        "object_offset": 60952,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550122025,
+        "linked_target": 3336,
+        "object_offset": 61140,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121980,
+        "linked_target": 3336,
+        "object_offset": 61320,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121933,
+        "linked_target": 3336,
+        "object_offset": 61508,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121887,
+        "linked_target": 3336,
+        "object_offset": 61692,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121843,
+        "linked_target": 3336,
+        "object_offset": 61868,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121797,
+        "linked_target": 3336,
+        "object_offset": 62052,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121753,
+        "linked_target": 3336,
+        "object_offset": 62228,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121708,
+        "linked_target": 3336,
+        "object_offset": 62408,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121664,
+        "linked_target": 3336,
+        "object_offset": 62584,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121620,
+        "linked_target": 3336,
+        "object_offset": 62760,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121576,
+        "linked_target": 3336,
+        "object_offset": 62936,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121531,
+        "linked_target": 3336,
+        "object_offset": 63116,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121487,
+        "linked_target": 3336,
+        "object_offset": 63292,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121443,
+        "linked_target": 3336,
+        "object_offset": 63468,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121399,
+        "linked_target": 3336,
+        "object_offset": 63644,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121355,
+        "linked_target": 3336,
+        "object_offset": 63820,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121311,
+        "linked_target": 3336,
+        "object_offset": 63996,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121267,
+        "linked_target": 3336,
+        "object_offset": 64172,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121221,
+        "linked_target": 3336,
+        "object_offset": 64356,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121177,
+        "linked_target": 3336,
+        "object_offset": 64532,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121130,
+        "linked_target": 3336,
+        "object_offset": 64720,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121083,
+        "linked_target": 3336,
+        "object_offset": 64908,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550121036,
+        "linked_target": 3336,
+        "object_offset": 65096,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120989,
+        "linked_target": 3336,
+        "object_offset": 65284,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120942,
+        "linked_target": 3336,
+        "object_offset": 65472,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120895,
+        "linked_target": 3336,
+        "object_offset": 65660,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120848,
+        "linked_target": 3336,
+        "object_offset": 65848,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120801,
+        "linked_target": 3336,
+        "object_offset": 66036,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120754,
+        "linked_target": 3336,
+        "object_offset": 66224,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120707,
+        "linked_target": 3336,
+        "object_offset": 66412,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120660,
+        "linked_target": 3336,
+        "object_offset": 66600,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120613,
+        "linked_target": 3336,
+        "object_offset": 66788,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120566,
+        "linked_target": 3336,
+        "object_offset": 66976,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120519,
+        "linked_target": 3336,
+        "object_offset": 67164,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120472,
+        "linked_target": 3336,
+        "object_offset": 67352,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120425,
+        "linked_target": 3336,
+        "object_offset": 67540,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120379,
+        "linked_target": 3336,
+        "object_offset": 67724,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120332,
+        "linked_target": 3336,
+        "object_offset": 67912,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120285,
+        "linked_target": 3336,
+        "object_offset": 68100,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120238,
+        "linked_target": 3336,
+        "object_offset": 68288,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120191,
+        "linked_target": 3336,
+        "object_offset": 68476,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120144,
+        "linked_target": 3336,
+        "object_offset": 68664,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120097,
+        "linked_target": 3336,
+        "object_offset": 68852,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120050,
+        "linked_target": 3336,
+        "object_offset": 69040,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550120003,
+        "linked_target": 3336,
+        "object_offset": 69228,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119956,
+        "linked_target": 3336,
+        "object_offset": 69416,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119909,
+        "linked_target": 3336,
+        "object_offset": 69604,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119862,
+        "linked_target": 3336,
+        "object_offset": 69792,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119815,
+        "linked_target": 3336,
+        "object_offset": 69980,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119768,
+        "linked_target": 3336,
+        "object_offset": 70168,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119721,
+        "linked_target": 3336,
+        "object_offset": 70356,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119674,
+        "linked_target": 3336,
+        "object_offset": 70544,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119627,
+        "linked_target": 3336,
+        "object_offset": 70732,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119580,
+        "linked_target": 3336,
+        "object_offset": 70920,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119533,
+        "linked_target": 3336,
+        "object_offset": 71108,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119486,
+        "linked_target": 3336,
+        "object_offset": 71296,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119439,
+        "linked_target": 3336,
+        "object_offset": 71484,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119392,
+        "linked_target": 3336,
+        "object_offset": 71672,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119345,
+        "linked_target": 3336,
+        "object_offset": 71860,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119298,
+        "linked_target": 3336,
+        "object_offset": 72048,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119251,
+        "linked_target": 3336,
+        "object_offset": 72236,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119204,
+        "linked_target": 3336,
+        "object_offset": 72424,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119157,
+        "linked_target": 3336,
+        "object_offset": 72612,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119110,
+        "linked_target": 3336,
+        "object_offset": 72800,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119063,
+        "linked_target": 3336,
+        "object_offset": 72988,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550119016,
+        "linked_target": 3336,
+        "object_offset": 73176,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118969,
+        "linked_target": 3336,
+        "object_offset": 73364,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118922,
+        "linked_target": 3336,
+        "object_offset": 73552,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118875,
+        "linked_target": 3336,
+        "object_offset": 73740,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118828,
+        "linked_target": 3336,
+        "object_offset": 73928,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118781,
+        "linked_target": 3336,
+        "object_offset": 74116,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118734,
+        "linked_target": 3336,
+        "object_offset": 74304,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118687,
+        "linked_target": 3336,
+        "object_offset": 74492,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118640,
+        "linked_target": 3336,
+        "object_offset": 74680,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118593,
+        "linked_target": 3336,
+        "object_offset": 74868,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118546,
+        "linked_target": 3336,
+        "object_offset": 75056,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118499,
+        "linked_target": 3336,
+        "object_offset": 75244,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118452,
+        "linked_target": 3336,
+        "object_offset": 75432,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118405,
+        "linked_target": 3336,
+        "object_offset": 75620,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118359,
+        "linked_target": 3336,
+        "object_offset": 75804,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118313,
+        "linked_target": 3336,
+        "object_offset": 75988,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118266,
+        "linked_target": 3336,
+        "object_offset": 76176,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118219,
+        "linked_target": 3336,
+        "object_offset": 76364,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118172,
+        "linked_target": 3336,
+        "object_offset": 76552,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118125,
+        "linked_target": 3336,
+        "object_offset": 76740,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118078,
+        "linked_target": 3336,
+        "object_offset": 76928,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550118031,
+        "linked_target": 3336,
+        "object_offset": 77116,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117984,
+        "linked_target": 3336,
+        "object_offset": 77304,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117937,
+        "linked_target": 3336,
+        "object_offset": 77492,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117890,
+        "linked_target": 3336,
+        "object_offset": 77680,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117843,
+        "linked_target": 3336,
+        "object_offset": 77868,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117796,
+        "linked_target": 3336,
+        "object_offset": 78056,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117750,
+        "linked_target": 3336,
+        "object_offset": 78240,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117703,
+        "linked_target": 3336,
+        "object_offset": 78428,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117656,
+        "linked_target": 3336,
+        "object_offset": 78616,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117609,
+        "linked_target": 3336,
+        "object_offset": 78804,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117562,
+        "linked_target": 3336,
+        "object_offset": 78992,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117516,
+        "linked_target": 3336,
+        "object_offset": 79176,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117470,
+        "linked_target": 3336,
+        "object_offset": 79360,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117423,
+        "linked_target": 3336,
+        "object_offset": 79548,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117376,
+        "linked_target": 3336,
+        "object_offset": 79736,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117329,
+        "linked_target": 3336,
+        "object_offset": 79924,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117282,
+        "linked_target": 3336,
+        "object_offset": 80112,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117235,
+        "linked_target": 3336,
+        "object_offset": 80300,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117188,
+        "linked_target": 3336,
+        "object_offset": 80488,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117141,
+        "linked_target": 3336,
+        "object_offset": 80676,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117094,
+        "linked_target": 3336,
+        "object_offset": 80864,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117047,
+        "linked_target": 3336,
+        "object_offset": 81052,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550117000,
+        "linked_target": 3336,
+        "object_offset": 81240,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116953,
+        "linked_target": 3336,
+        "object_offset": 81428,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116906,
+        "linked_target": 3336,
+        "object_offset": 81616,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116859,
+        "linked_target": 3336,
+        "object_offset": 81804,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116812,
+        "linked_target": 3336,
+        "object_offset": 81992,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116765,
+        "linked_target": 3336,
+        "object_offset": 82180,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116718,
+        "linked_target": 3336,
+        "object_offset": 82368,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116671,
+        "linked_target": 3336,
+        "object_offset": 82556,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116624,
+        "linked_target": 3336,
+        "object_offset": 82744,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116577,
+        "linked_target": 3336,
+        "object_offset": 82932,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116530,
+        "linked_target": 3336,
+        "object_offset": 83120,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116483,
+        "linked_target": 3336,
+        "object_offset": 83308,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116436,
+        "linked_target": 3336,
+        "object_offset": 83496,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116389,
+        "linked_target": 3336,
+        "object_offset": 83684,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116342,
+        "linked_target": 3336,
+        "object_offset": 83872,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116296,
+        "linked_target": 3336,
+        "object_offset": 84056,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116249,
+        "linked_target": 3336,
+        "object_offset": 84244,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116203,
+        "linked_target": 3336,
+        "object_offset": 84428,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116156,
+        "linked_target": 3336,
+        "object_offset": 84616,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116109,
+        "linked_target": 3336,
+        "object_offset": 84804,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116062,
+        "linked_target": 3336,
+        "object_offset": 84992,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550116015,
+        "linked_target": 3336,
+        "object_offset": 85180,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115968,
+        "linked_target": 3336,
+        "object_offset": 85368,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115921,
+        "linked_target": 3336,
+        "object_offset": 85556,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115874,
+        "linked_target": 3336,
+        "object_offset": 85744,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115827,
+        "linked_target": 3336,
+        "object_offset": 85932,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115780,
+        "linked_target": 3336,
+        "object_offset": 86120,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115733,
+        "linked_target": 3336,
+        "object_offset": 86308,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115686,
+        "linked_target": 3336,
+        "object_offset": 86496,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115639,
+        "linked_target": 3336,
+        "object_offset": 86684,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115592,
+        "linked_target": 3336,
+        "object_offset": 86872,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115545,
+        "linked_target": 3336,
+        "object_offset": 87060,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115498,
+        "linked_target": 3336,
+        "object_offset": 87248,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115451,
+        "linked_target": 3336,
+        "object_offset": 87436,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115404,
+        "linked_target": 3336,
+        "object_offset": 87624,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115357,
+        "linked_target": 3336,
+        "object_offset": 87812,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115310,
+        "linked_target": 3336,
+        "object_offset": 88000,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115263,
+        "linked_target": 3336,
+        "object_offset": 88188,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115216,
+        "linked_target": 3336,
+        "object_offset": 88376,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115169,
+        "linked_target": 3336,
+        "object_offset": 88564,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115122,
+        "linked_target": 3336,
+        "object_offset": 88752,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115075,
+        "linked_target": 3336,
+        "object_offset": 88940,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550115028,
+        "linked_target": 3336,
+        "object_offset": 89128,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114981,
+        "linked_target": 3336,
+        "object_offset": 89316,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114934,
+        "linked_target": 3336,
+        "object_offset": 89504,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114887,
+        "linked_target": 3336,
+        "object_offset": 89692,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114840,
+        "linked_target": 3336,
+        "object_offset": 89880,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114793,
+        "linked_target": 3336,
+        "object_offset": 90068,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114746,
+        "linked_target": 3336,
+        "object_offset": 90256,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114699,
+        "linked_target": 3336,
+        "object_offset": 90444,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114652,
+        "linked_target": 3336,
+        "object_offset": 90632,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114605,
+        "linked_target": 3336,
+        "object_offset": 90820,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114558,
+        "linked_target": 3336,
+        "object_offset": 91008,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114511,
+        "linked_target": 3336,
+        "object_offset": 91196,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114464,
+        "linked_target": 3336,
+        "object_offset": 91384,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114417,
+        "linked_target": 3336,
+        "object_offset": 91572,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114370,
+        "linked_target": 3336,
+        "object_offset": 91760,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114323,
+        "linked_target": 3336,
+        "object_offset": 91948,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114276,
+        "linked_target": 3336,
+        "object_offset": 92136,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114229,
+        "linked_target": 3336,
+        "object_offset": 92324,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114182,
+        "linked_target": 3336,
+        "object_offset": 92512,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114135,
+        "linked_target": 3336,
+        "object_offset": 92700,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114088,
+        "linked_target": 3336,
+        "object_offset": 92888,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550114041,
+        "linked_target": 3336,
+        "object_offset": 93076,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113994,
+        "linked_target": 3336,
+        "object_offset": 93264,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113947,
+        "linked_target": 3336,
+        "object_offset": 93452,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113900,
+        "linked_target": 3336,
+        "object_offset": 93640,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113853,
+        "linked_target": 3336,
+        "object_offset": 93828,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113806,
+        "linked_target": 3336,
+        "object_offset": 94016,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113759,
+        "linked_target": 3336,
+        "object_offset": 94204,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113712,
+        "linked_target": 3336,
+        "object_offset": 94392,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113665,
+        "linked_target": 3336,
+        "object_offset": 94580,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113618,
+        "linked_target": 3336,
+        "object_offset": 94768,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113571,
+        "linked_target": 3336,
+        "object_offset": 94956,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113524,
+        "linked_target": 3336,
+        "object_offset": 95144,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113477,
+        "linked_target": 3336,
+        "object_offset": 95332,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113430,
+        "linked_target": 3336,
+        "object_offset": 95520,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113383,
+        "linked_target": 3336,
+        "object_offset": 95708,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113336,
+        "linked_target": 3336,
+        "object_offset": 95896,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113289,
+        "linked_target": 3336,
+        "object_offset": 96084,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113242,
+        "linked_target": 3336,
+        "object_offset": 96272,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113195,
+        "linked_target": 3336,
+        "object_offset": 96460,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113148,
+        "linked_target": 3336,
+        "object_offset": 96648,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113101,
+        "linked_target": 3336,
+        "object_offset": 96836,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113054,
+        "linked_target": 3336,
+        "object_offset": 97024,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550113007,
+        "linked_target": 3336,
+        "object_offset": 97212,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112960,
+        "linked_target": 3336,
+        "object_offset": 97400,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112913,
+        "linked_target": 3336,
+        "object_offset": 97588,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112866,
+        "linked_target": 3336,
+        "object_offset": 97776,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112819,
+        "linked_target": 3336,
+        "object_offset": 97964,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112772,
+        "linked_target": 3336,
+        "object_offset": 98152,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112725,
+        "linked_target": 3336,
+        "object_offset": 98340,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112678,
+        "linked_target": 3336,
+        "object_offset": 98528,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112632,
+        "linked_target": 3336,
+        "object_offset": 98712,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112585,
+        "linked_target": 3336,
+        "object_offset": 98900,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112539,
+        "linked_target": 3336,
+        "object_offset": 99084,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112492,
+        "linked_target": 3336,
+        "object_offset": 99272,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112445,
+        "linked_target": 3336,
+        "object_offset": 99460,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112398,
+        "linked_target": 3336,
+        "object_offset": 99648,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112352,
+        "linked_target": 3336,
+        "object_offset": 99832,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112306,
+        "linked_target": 3336,
+        "object_offset": 100016,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112259,
+        "linked_target": 3336,
+        "object_offset": 100204,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112212,
+        "linked_target": 3336,
+        "object_offset": 100392,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112165,
+        "linked_target": 3336,
+        "object_offset": 100580,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112118,
+        "linked_target": 3336,
+        "object_offset": 100768,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112071,
+        "linked_target": 3336,
+        "object_offset": 100956,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550112024,
+        "linked_target": 3336,
+        "object_offset": 101144,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111977,
+        "linked_target": 3336,
+        "object_offset": 101332,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111930,
+        "linked_target": 3336,
+        "object_offset": 101520,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111883,
+        "linked_target": 3336,
+        "object_offset": 101708,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111836,
+        "linked_target": 3336,
+        "object_offset": 101896,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111789,
+        "linked_target": 3336,
+        "object_offset": 102084,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111743,
+        "linked_target": 3336,
+        "object_offset": 102268,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111696,
+        "linked_target": 3336,
+        "object_offset": 102456,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111649,
+        "linked_target": 3336,
+        "object_offset": 102644,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111602,
+        "linked_target": 3336,
+        "object_offset": 102832,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111555,
+        "linked_target": 3336,
+        "object_offset": 103020,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111508,
+        "linked_target": 3336,
+        "object_offset": 103208,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111461,
+        "linked_target": 3336,
+        "object_offset": 103396,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111414,
+        "linked_target": 3336,
+        "object_offset": 103584,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111367,
+        "linked_target": 3336,
+        "object_offset": 103772,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111320,
+        "linked_target": 3336,
+        "object_offset": 103960,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111273,
+        "linked_target": 3336,
+        "object_offset": 104148,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111226,
+        "linked_target": 3336,
+        "object_offset": 104336,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111179,
+        "linked_target": 3336,
+        "object_offset": 104524,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111132,
+        "linked_target": 3336,
+        "object_offset": 104712,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111085,
+        "linked_target": 3336,
+        "object_offset": 104900,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550111039,
+        "linked_target": 3336,
+        "object_offset": 105084,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110992,
+        "linked_target": 3336,
+        "object_offset": 105272,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110946,
+        "linked_target": 3336,
+        "object_offset": 105456,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110899,
+        "linked_target": 3336,
+        "object_offset": 105644,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110852,
+        "linked_target": 3336,
+        "object_offset": 105832,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110805,
+        "linked_target": 3336,
+        "object_offset": 106020,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110758,
+        "linked_target": 3336,
+        "object_offset": 106208,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110711,
+        "linked_target": 3336,
+        "object_offset": 106396,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110664,
+        "linked_target": 3336,
+        "object_offset": 106584,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110617,
+        "linked_target": 3336,
+        "object_offset": 106772,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110570,
+        "linked_target": 3336,
+        "object_offset": 106960,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110523,
+        "linked_target": 3336,
+        "object_offset": 107148,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110476,
+        "linked_target": 3336,
+        "object_offset": 107336,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110429,
+        "linked_target": 3336,
+        "object_offset": 107524,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110382,
+        "linked_target": 3336,
+        "object_offset": 107712,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110335,
+        "linked_target": 3336,
+        "object_offset": 107900,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110288,
+        "linked_target": 3336,
+        "object_offset": 108088,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110241,
+        "linked_target": 3336,
+        "object_offset": 108276,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110194,
+        "linked_target": 3336,
+        "object_offset": 108464,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110147,
+        "linked_target": 3336,
+        "object_offset": 108652,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110100,
+        "linked_target": 3336,
+        "object_offset": 108840,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110053,
+        "linked_target": 3336,
+        "object_offset": 109028,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550110006,
+        "linked_target": 3336,
+        "object_offset": 109216,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109959,
+        "linked_target": 3336,
+        "object_offset": 109404,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109912,
+        "linked_target": 3336,
+        "object_offset": 109592,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109865,
+        "linked_target": 3336,
+        "object_offset": 109780,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109818,
+        "linked_target": 3336,
+        "object_offset": 109968,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109771,
+        "linked_target": 3336,
+        "object_offset": 110156,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109724,
+        "linked_target": 3336,
+        "object_offset": 110344,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109677,
+        "linked_target": 3336,
+        "object_offset": 110532,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109630,
+        "linked_target": 3336,
+        "object_offset": 110720,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109583,
+        "linked_target": 3336,
+        "object_offset": 110908,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109536,
+        "linked_target": 3336,
+        "object_offset": 111096,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109489,
+        "linked_target": 3336,
+        "object_offset": 111284,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109442,
+        "linked_target": 3336,
+        "object_offset": 111472,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109395,
+        "linked_target": 3336,
+        "object_offset": 111660,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109348,
+        "linked_target": 3336,
+        "object_offset": 111848,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109301,
+        "linked_target": 3336,
+        "object_offset": 112036,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109254,
+        "linked_target": 3336,
+        "object_offset": 112224,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109207,
+        "linked_target": 3336,
+        "object_offset": 112412,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109160,
+        "linked_target": 3336,
+        "object_offset": 112600,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109113,
+        "linked_target": 3336,
+        "object_offset": 112788,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109066,
+        "linked_target": 3336,
+        "object_offset": 112976,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550109019,
+        "linked_target": 3336,
+        "object_offset": 113164,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108972,
+        "linked_target": 3336,
+        "object_offset": 113352,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108925,
+        "linked_target": 3336,
+        "object_offset": 113540,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108878,
+        "linked_target": 3336,
+        "object_offset": 113728,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108831,
+        "linked_target": 3336,
+        "object_offset": 113916,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108784,
+        "linked_target": 3336,
+        "object_offset": 114104,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108737,
+        "linked_target": 3336,
+        "object_offset": 114292,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108690,
+        "linked_target": 3336,
+        "object_offset": 114480,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108643,
+        "linked_target": 3336,
+        "object_offset": 114668,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108596,
+        "linked_target": 3336,
+        "object_offset": 114856,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108549,
+        "linked_target": 3336,
+        "object_offset": 115044,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108502,
+        "linked_target": 3336,
+        "object_offset": 115232,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108455,
+        "linked_target": 3336,
+        "object_offset": 115420,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108408,
+        "linked_target": 3336,
+        "object_offset": 115608,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108361,
+        "linked_target": 3336,
+        "object_offset": 115796,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108314,
+        "linked_target": 3336,
+        "object_offset": 115984,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108267,
+        "linked_target": 3336,
+        "object_offset": 116172,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108220,
+        "linked_target": 3336,
+        "object_offset": 116360,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108173,
+        "linked_target": 3336,
+        "object_offset": 116548,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108126,
+        "linked_target": 3336,
+        "object_offset": 116736,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108079,
+        "linked_target": 3336,
+        "object_offset": 116924,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550108032,
+        "linked_target": 3336,
+        "object_offset": 117112,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107985,
+        "linked_target": 3336,
+        "object_offset": 117300,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107938,
+        "linked_target": 3336,
+        "object_offset": 117488,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107891,
+        "linked_target": 3336,
+        "object_offset": 117676,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107844,
+        "linked_target": 3336,
+        "object_offset": 117864,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107797,
+        "linked_target": 3336,
+        "object_offset": 118052,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107750,
+        "linked_target": 3336,
+        "object_offset": 118240,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107703,
+        "linked_target": 3336,
+        "object_offset": 118428,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107657,
+        "linked_target": 3336,
+        "object_offset": 118612,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107610,
+        "linked_target": 3336,
+        "object_offset": 118800,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107563,
+        "linked_target": 3336,
+        "object_offset": 118988,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107516,
+        "linked_target": 3336,
+        "object_offset": 119176,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107469,
+        "linked_target": 3336,
+        "object_offset": 119364,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107422,
+        "linked_target": 3336,
+        "object_offset": 119552,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107375,
+        "linked_target": 3336,
+        "object_offset": 119740,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107328,
+        "linked_target": 3336,
+        "object_offset": 119928,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107281,
+        "linked_target": 3336,
+        "object_offset": 120116,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107234,
+        "linked_target": 3336,
+        "object_offset": 120304,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107187,
+        "linked_target": 3336,
+        "object_offset": 120492,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107140,
+        "linked_target": 3336,
+        "object_offset": 120680,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107093,
+        "linked_target": 3336,
+        "object_offset": 120868,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550107046,
+        "linked_target": 3336,
+        "object_offset": 121056,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106999,
+        "linked_target": 3336,
+        "object_offset": 121244,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106952,
+        "linked_target": 3336,
+        "object_offset": 121432,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106905,
+        "linked_target": 3336,
+        "object_offset": 121620,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106858,
+        "linked_target": 3336,
+        "object_offset": 121808,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106811,
+        "linked_target": 3336,
+        "object_offset": 121996,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106764,
+        "linked_target": 3336,
+        "object_offset": 122184,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106717,
+        "linked_target": 3336,
+        "object_offset": 122372,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106670,
+        "linked_target": 3336,
+        "object_offset": 122560,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106623,
+        "linked_target": 3336,
+        "object_offset": 122748,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106576,
+        "linked_target": 3336,
+        "object_offset": 122936,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106529,
+        "linked_target": 3336,
+        "object_offset": 123124,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106483,
+        "linked_target": 3336,
+        "object_offset": 123308,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106436,
+        "linked_target": 3336,
+        "object_offset": 123496,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106389,
+        "linked_target": 3336,
+        "object_offset": 123684,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106342,
+        "linked_target": 3336,
+        "object_offset": 123872,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106295,
+        "linked_target": 3336,
+        "object_offset": 124060,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106248,
+        "linked_target": 3336,
+        "object_offset": 124248,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106201,
+        "linked_target": 3336,
+        "object_offset": 124436,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106154,
+        "linked_target": 3336,
+        "object_offset": 124624,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106107,
+        "linked_target": 3336,
+        "object_offset": 124812,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106060,
+        "linked_target": 3336,
+        "object_offset": 125000,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550106013,
+        "linked_target": 3336,
+        "object_offset": 125188,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105966,
+        "linked_target": 3336,
+        "object_offset": 125376,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105919,
+        "linked_target": 3336,
+        "object_offset": 125564,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105872,
+        "linked_target": 3336,
+        "object_offset": 125752,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105825,
+        "linked_target": 3336,
+        "object_offset": 125940,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105778,
+        "linked_target": 3336,
+        "object_offset": 126128,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105731,
+        "linked_target": 3336,
+        "object_offset": 126316,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105684,
+        "linked_target": 3336,
+        "object_offset": 126504,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105637,
+        "linked_target": 3336,
+        "object_offset": 126692,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105590,
+        "linked_target": 3336,
+        "object_offset": 126880,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105543,
+        "linked_target": 3336,
+        "object_offset": 127068,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105496,
+        "linked_target": 3336,
+        "object_offset": 127256,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105449,
+        "linked_target": 3336,
+        "object_offset": 127444,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105402,
+        "linked_target": 3336,
+        "object_offset": 127632,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105355,
+        "linked_target": 3336,
+        "object_offset": 127820,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105308,
+        "linked_target": 3336,
+        "object_offset": 128008,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550105263,
+        "linked_target": 3336,
+        "object_offset": 128188,
+        "symbol": "__hia_aarch64_fn_2"
+      },
+      {
+        "instruction": 2550104700,
+        "linked_target": 1168,
+        "object_offset": 128272,
+        "symbol": "abort"
+      },
+      {
+        "instruction": 2550104606,
+        "linked_target": 1424,
+        "object_offset": 128904,
+        "symbol": "__hia_aarch64_fn_0"
+      }
+    ]
+  },
+  "constructor_policy": {
+    "executable": {
+      "bytes": 200480,
+      "sha256": "8ebf3e067bb3d332db512ff4bf97b1016aef98979c3f5ed16d7bd7f688d34210"
+    },
+    "gnu_stack_flags": 6,
+    "load_segments": [
+      {
+        "address": 0,
+        "file_bytes": 130636,
+        "flags": 5,
+        "memory_bytes": 130636,
+        "offset": 0
+      },
+      {
+        "address": 196024,
+        "file_bytes": 592,
+        "flags": 6,
+        "memory_bytes": 600,
+        "offset": 196024
+      }
+    ],
+    "writable_executable_loads": 0
+  },
+  "emission": {
+    "identity": {
+      "bytes": 9744,
+      "sha256": "9d500c9eb60d2d47a577f2b426ae32f68a1ae176ce84eb8429d335a37dfbf6db"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-direct-emission-r1/result.json"
+  },
+  "emitted_literals_are_business_hia": false,
+  "index_unchanged": true,
+  "ordinary_protocol_qualified": false,
+  "original_base_libstdcpp_native_mode_and_bytes": {
+    "identity": {
+      "bytes": 2502136,
+      "sha256": "fff1f0050a33ddf29c44634c7639ac16e2573a61e3daab4fcc4c007b432ccf19"
+    },
+    "mode": 292,
+    "path": "/usr/lib/gcc/aarch64-linux-gnu/14/libstdc++.so"
+  },
+  "original_caller_source": {
+    "identity": {
+      "bytes": 43145,
+      "sha256": "ce98f06f189349bb0f78d135f1c0ecbaf73ca40b4db6d9d829357f9d31d58d54"
+    },
+    "mode": 420,
+    "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/repository/hia/platform/worker_journal_lock/qualify.py"
+  },
+  "original_header_abi_preserved": true,
+  "research_targets": [],
+  "schema": "trnm.worker-journal-lock-arm64.callable-native.v1",
+  "self_hosted_compiler": false,
+  "source_after": {
+    "identity": {
+      "bytes": 2085089,
+      "sha256": "0f7a4f7ff20719d19d53d255ea19912f647f5b62c977788697ea35e55263b67b"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/source-after.json"
+  },
+  "source_before": {
+    "identity": {
+      "bytes": 2085089,
+      "sha256": "0f7a4f7ff20719d19d53d255ea19912f647f5b62c977788697ea35e55263b67b"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-callable-validation-r1/products/qualification/source-before.json"
+  },
+  "source_count": 10789,
+  "source_definition": {
+    "identity": {
+      "bytes": 8319,
+      "sha256": "efe93ea0501048428e26734278fd09ab724a1fc2bd28a125f73cc4e0228e048d"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/journal-lock-source-definition-r1/result.json"
+  },
+  "source_interval_unchanged": true,
+  "status": "CALLABLE_ARM_JOURNAL_LOCK_HIA_IMAGE_AND_ORIGINAL_C_CALLERS_PASSED_NOT_TASK_LOCK",
+  "whole_task_lock_qualified": false,
+  "whole_worker_qualified": false
+}
