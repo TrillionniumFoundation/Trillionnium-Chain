@@ -1,0 +1,120 @@
+{
+  "backends": {
+    "direct": {
+      "actual_sha256": "36e4d080d1c851f4788c2ed38684696839017ce3c4de43b3b9764badc2d04d5d",
+      "artifact_bytes": 39288,
+      "artifact_sha256": "64417bddf681d9dd8b938ddabd6f7482f97b13f9e9d30e2ad537a9faf493ddaa",
+      "completed_rows": 223734,
+      "export_names": [
+        "fp64_add",
+        "fp64_div",
+        "fp64_exponent",
+        "fp64_from_u64",
+        "fp64_jam",
+        "fp64_mantissa",
+        "fp64_mul",
+        "fp64_pack",
+        "fp64_product_high",
+        "fp64_product_low",
+        "fp64_ratio",
+        "fp64_valid"
+      ],
+      "mismatches": [],
+      "per_export": {
+        "fp64_exponent": 18668,
+        "fp64_jam": 31360,
+        "fp64_mantissa": 18668,
+        "fp64_pack": 105022,
+        "fp64_product_high": 3984,
+        "fp64_product_low": 3984,
+        "fp64_ratio": 8256,
+        "fp64_valid": 33792
+      },
+      "status": "PASS"
+    },
+    "selfhost": {
+      "completed_rows": 0,
+      "failure_type": "ValueError",
+      "mismatches": [],
+      "per_export": {},
+      "status": "REFUSED_OR_FAILED"
+    }
+  },
+  "corpus_sha256": "36e4d080d1c851f4788c2ed38684696839017ce3c4de43b3b9764badc2d04d5d",
+  "domain": {
+    "exponent": "admitted nonzero finite; normalized exponent encoded with bias 5119",
+    "jam": "u64 value and shift; quotient with discarded-remainder sticky bit",
+    "mantissa": "admitted nonzero finite; normalized 53-bit integer",
+    "outside": "malformed pack, negative/nonfinite decoders, zero divisor, full signed IEEE, public f0 and physical ARM64 not qualified",
+    "pack": "sign 0 or 2^63, normalized 2^55<=S<2^56, reachable encoded exponent 2971..7217; RN-even of S*2^(E-5174)",
+    "product_high": "all u64 pairs, exact unsigned product divided by 2^64",
+    "product_low": "all u64 pairs, exact unsigned product modulo 2^64",
+    "ratio": "u64 numerator, strictly positive u64 denominator; independently round each operand to binary64, then RN-even of their exact quotient",
+    "valid": "all u64 encodings; +finite including zero and -0 admitted only"
+  },
+  "original_public_f0_rerun": false,
+  "per_export": {
+    "fp64_exponent": 18668,
+    "fp64_jam": 31360,
+    "fp64_mantissa": 18668,
+    "fp64_pack": 105022,
+    "fp64_product_high": 3984,
+    "fp64_product_low": 3984,
+    "fp64_ratio": 8256,
+    "fp64_valid": 33792
+  },
+  "physical_arm64_qualified": false,
+  "pins": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+      "physical": true,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/src/math/README.md": {
+      "bytes": 2050,
+      "git_blob": "e0789d73eff5e1ecd4d887bd63cfea4215825936",
+      "physical": false,
+      "sha256": "8e6c8ee829f45b943f55cef92bb3e683054640c96225c870b4a25a2ccda13d9c"
+    },
+    "hia/src/math/binary64.hepta": {
+      "bytes": 21416,
+      "git_blob": "41c31d06178483a4181f07b95426b88b6dc3b43d",
+      "physical": true,
+      "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
+    },
+    "hia/tests/native_support.py": {
+      "bytes": 11826,
+      "git_blob": "bcb626e1705c99db0ce98c0f19d1cb9fb0b158e0",
+      "physical": true,
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "hia/tests/test_binary64.py": {
+      "bytes": 5053,
+      "git_blob": "6c53d5700fcead1cd0a4fa10e8b8873f7cb2aa4a",
+      "physical": true,
+      "sha256": "6f0caf0efcec8086e42b07e03cd2664913ffe898cb95b92b4f940eee214ba382"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+      "physical": true,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+      "physical": true,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    }
+  },
+  "production_activation": false,
+  "ratio_distinct_from_exact_a_over_b": 1883,
+  "reference_kind": "independent exact Python integer/Fraction equations, not original Rust",
+  "schema": "trnm.binary64.internal-mathematical-spec-differential.v1",
+  "source_commit": "a3933ffdcace0a35006150ecd823acf4f1070801",
+  "status": "HOLD",
+  "total_rows": 223734,
+  "valid_negative_controls": 16889,
+  "whole_chain_native": false
+}
