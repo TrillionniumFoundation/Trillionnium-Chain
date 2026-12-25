@@ -1,0 +1,174 @@
+{
+  "additive_foundations": 100,
+  "audit_events": "Only direct builder assignments/optional fields, governance/vault audit context; not a material independent ordinary encoding or arithmetic leaf.",
+  "base_components": 558,
+  "base_native_foundations": 188,
+  "caller_extensions": 71,
+  "coverage": {
+    "checkpoint": [
+      {
+        "exists": true,
+        "id": "checkpoint/value_v2"
+      }
+    ],
+    "generic_typed_value": [
+      {
+        "exists": true,
+        "id": "codec/json-value-encode"
+      },
+      {
+        "exists": false,
+        "id": "codec/json-typed-value-encode-bench-buffers-v1",
+        "source_patch_sha256": "434ac0eba7dce1c521c386e76a7b10b7969efdecc4597ad2c50d6c6d02e01d9c",
+        "status": "independently actually qualified previously in isolated source; queued standalone promotion, not a new candidate at immutable parent100"
+      }
+    ],
+    "model": [
+      {
+        "exists": true,
+        "id": "state/integer-model-codec"
+      },
+      {
+        "exists": true,
+        "id": "state/integer-model-material"
+      },
+      {
+        "exists": true,
+        "id": "state/integer-training-backward"
+      },
+      {
+        "exists": true,
+        "id": "state/integer-training-fused"
+      },
+      {
+        "exists": true,
+        "id": "state/integer-training-batch-update"
+      },
+      {
+        "exists": true,
+        "id": "checkpoint/tile_assemble"
+      },
+      {
+        "exists": true,
+        "id": "checkpoint/tile_quantize"
+      },
+      {
+        "exists": true,
+        "id": "model/cell-training-coordinate"
+      },
+      {
+        "exists": true,
+        "id": "model/cell-source-snippet-value"
+      },
+      {
+        "exists": true,
+        "id": "model/paired-evaluation-score"
+      },
+      {
+        "exists": true,
+        "id": "model/calibrated-paired-evaluation"
+      }
+    ],
+    "oracle": [
+      {
+        "exists": true,
+        "id": "oracle/values"
+      },
+      {
+        "exists": true,
+        "id": "oracle/serde-json"
+      }
+    ],
+    "research": [
+      {
+        "exists": true,
+        "id": "research-protocol/external-key"
+      },
+      {
+        "exists": true,
+        "id": "research-protocol/payload"
+      },
+      {
+        "exists": true,
+        "id": "research-protocol/state-values"
+      },
+      {
+        "exists": true,
+        "id": "research-protocol/state-query"
+      }
+    ],
+    "tensor": [
+      {
+        "exists": true,
+        "id": "data-availability/cell-tensor-contract"
+      },
+      {
+        "exists": true,
+        "id": "data-availability/cell-tensor-declared-spec-lookup"
+      },
+      {
+        "exists": true,
+        "id": "data-availability/cell-tensor-reader-readback-f32"
+      },
+      {
+        "exists": true,
+        "id": "data-availability/cell-tensor-reader-readback-layout"
+      },
+      {
+        "exists": true,
+        "id": "data-availability/cell-tensor-reader-readback-metadata"
+      },
+      {
+        "exists": true,
+        "id": "data-availability/cell-tensor-reader-readback-selected"
+      }
+    ],
+    "types/status/metadata": [
+      {
+        "exists": true,
+        "id": "types/market-reputation"
+      },
+      {
+        "exists": true,
+        "id": "types/request-status"
+      },
+      {
+        "exists": true,
+        "id": "types/task-metadata-compatibility-report-v1"
+      }
+    ]
+  },
+  "crate_count": 30,
+  "excluded": [
+    "benchmark delegated to separate worker",
+    "crypto/auth/security-sensitive parser/authorization",
+    "resource/worker/process/network/wallet/consensus",
+    "previous failed/held diagnostics",
+    "active model owners and existing qualified generic leaves"
+  ],
+  "hold_raw_accessed": false,
+  "ordinary_source_identities": {
+    "trillionnium/crates/trnm-audit-events/src/lib.rs": "30643634f23aa38bbfc07f325478af98f371ab79",
+    "trillionnium/crates/trnm-checkpoint-types/src/record.rs": "c0676685842b962cf3b301d1f9aec9292f0422ed",
+    "trillionnium/crates/trnm-data-availability/src/cell/residency/tensor.rs": "647bb10042e24d0d3076f0537fd0dfc44c860dd2",
+    "trillionnium/crates/trnm-data-availability/src/cell/tensor.rs": "0b2c451b15782c196973c8627cdfb5eeb9c71d3c",
+    "trillionnium/crates/trnm-data-availability/src/cell/tensor_reader.rs": "80a303b71f572a5a871bcc8f65496137ba7df076",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v4.rs": "37f4e871ef6b8d0e79c84f90748219f217921a64",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs": "5a94337d98f0428a43b01856c4926e6598cab6e4",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_evolution_v5.rs": "7bebea6cb8890313168832c66129b8286908a546",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs": "bbb71082655df1405d65a54909da921b616314ac",
+    "trillionnium/crates/trnm-oracle/src/lib.rs": "f39fa745870b57ba87b4c4a26ac6dd5566c28dc1",
+    "trillionnium/crates/trnm-research-protocol/src/state.rs": "a4219d5cecc9d1c7c20376cb43003fbc9f6b8472",
+    "trillionnium/crates/trnm-research-protocol/src/types.rs": "4c334e54b73a0a6127f44840c59506ca7911546b",
+    "trillionnium/crates/trnm-types/src/lib.rs": "4cab95896e3851222a81f02afab2c8bfbbfe0ddd",
+    "trillionnium/crates/trnm-types/src/market_reputation.rs": "5579dde5b81e177d597df8d3d78dcc332539a091",
+    "trillionnium/crates/trnm-types/src/request_status/parsing.rs": "104240f0a5bbfb1d915ff368abd124cd6420035b"
+  },
+  "parent": "0a9f2ec09b2d5b43afc2a5f955fe6176bcf84078",
+  "schema": "trnm.parent100-ordinary-nonbenchmark-pure-leaf-readonly-census.v1",
+  "source_changed": false,
+  "status": "NO_DISTINCT_SAFE_NONBENCHMARK_PURE_LEAF_IDENTIFIED",
+  "tests_executed": false,
+  "tracked_rust_src_path_count": 1274,
+  "tree": "df29f92134cc5cacfda051548800ca36ba2efce5"
+}

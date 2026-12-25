@@ -1,0 +1,79 @@
+{
+  "actual_intervals": {
+    "final_r2": {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/ci",
+        "-p",
+        "test_ci_contract.py"
+      ],
+      "elapsed_seconds": 196.12573510594666,
+      "input_source_count": 4333,
+      "output": {
+        "stderr.txt": {
+          "bytes": 330,
+          "sha256": "ecddf7509c4f33e51d59f41e9800df314976636f570f501cf200c0a4880ec049"
+        },
+        "stdout.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "parent": "0a9f2ec09b2d5b43afc2a5f955fe6176bcf84078",
+      "returncode": 0,
+      "source_map_sha256": "3560d9383328b3eba3ba3c5d9a6584b70ad176c9ee88812690ec70e06d7b2035",
+      "source_modes_sha256": "b0d8eac232e2c0cef1362d2d5dc94e71df71143d355099649f519c56e7345e73",
+      "source_unchanged": true,
+      "tests_passed": 228,
+      "tests_run": 228,
+      "worktree_delta_unchanged": true
+    },
+    "setup_r1": {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/ci",
+        "-p",
+        "test_ci_contract.py"
+      ],
+      "elapsed_seconds": 195.39483497617766,
+      "input_source_count": 4333,
+      "output": {
+        "stderr.txt": {
+          "bytes": 330,
+          "sha256": "9f28dce78ef8620f857bb2d681fad5db4cf6499b14ccad595e3135801372a14f"
+        },
+        "stdout.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "parent": "0a9f2ec09b2d5b43afc2a5f955fe6176bcf84078",
+      "returncode": 0,
+      "source_map_sha256": "2db01bf7cbeaef24254cbdcf2b3178d9cb5b2412f6bd0652d2c8408ac2b17986",
+      "source_modes_sha256": "b0d8eac232e2c0cef1362d2d5dc94e71df71143d355099649f519c56e7345e73",
+      "source_unchanged": true,
+      "tests_passed": 228,
+      "tests_run": 228,
+      "worktree_delta_unchanged": true
+    }
+  },
+  "final_r2_correction": "removed one trailing LF and repinned exact plan in current corpus; same 4333 paths and modes, only two source identities changed",
+  "final_r2_original_ci_pass": true,
+  "live_node_execution": false,
+  "production_activation": false,
+  "schema": "trnm-hia-node-v18-original-ci-contract-observation-v1",
+  "setup_r1_stage_refused": "cached diff check new blank line at end of development plan; no bypass",
+  "source_commit": "1b95a08fbf10134af7358c19409734aa052885ac",
+  "source_tree": "ae9ad99a1694ac5ab6294784dcdc199ae95a9535",
+  "whole_chain_native_qualification": false
+}

@@ -1,0 +1,612 @@
+{
+  "authority": "HOLD",
+  "held_raw_or_process_diagnostic_inspected": false,
+  "metadata_identities": {
+    "config/hia-migration-additions-v2.json": {
+      "bytes": 308646,
+      "git_blob": "27e17c0000335b2c9c35a96492603cf4c0764f38",
+      "sha256": "add4b84f01905360ab0bf7f147f98d9e5c71a430f6ae89453e4fec1390cffefb"
+    },
+    "config/hia-migration-v1.json": {
+      "bytes": 613313,
+      "git_blob": "8a71d5b73355efccfb16680f8c5e6597d211e59f",
+      "sha256": "143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "bytes": 1938104,
+      "git_blob": "2c581045c357cf3dc48509d2b58a74268306912a",
+      "sha256": "39a20d519bdfafcd178ecea850dc8ca0263d30827e99f37d80259625f45fb439"
+    },
+    "hia/AUDIT.md": {
+      "bytes": 123646,
+      "git_blob": "ab4769e1f786ba395d2e9662ad6997f4f7db551d",
+      "sha256": "75514af64baf5e74458ff446aaa12cd1bdfcd78434031b185c09ed5b4c4bd73b"
+    },
+    "hia/README.md": {
+      "bytes": 97662,
+      "git_blob": "66c104b5f937c8c33afb890c39fe5d6e5da79196",
+      "sha256": "1b3cb5bf4ff10053c5b48c325d2cdd5146f6876c38c1fae8c31dda35bcb43b6e"
+    }
+  },
+  "new_tests_executed": false,
+  "old_stack_can_be_removed": false,
+  "ordinary_public_witnesses": [
+    {
+      "identity": {
+        "bytes": 14907,
+        "git_blob": "9a57c4b1b77365ea3459872dbaadd1aa058ce5c7",
+        "sha256": "9a132d4bd5151fe641617db16e0beea55b8f2c8a8eaf60d4878dfde2f765f46a"
+      },
+      "path": "hia/qualification/chain-m00-market-reputation-cross-target-20261224/observation.json",
+      "proved_bounded_scope_and_nonclaim": "Finite scalar original public value witness: 71178 rows per backend, x64/QEMU, not physical ARM or whole package.",
+      "published_status": "PASS_FINITE_M00_SCALAR_PUBLIC_VALUE_REPLAY_HOLD_PRODUCTION",
+      "role": "M00",
+      "schema": "trnm-hia-m00-market-reputation-cross-target-observation-v1"
+    },
+    {
+      "identity": {
+        "bytes": 72065,
+        "git_blob": "bd8be79e05a89da5c46ec2440bb0ffebdac58b56",
+        "sha256": "c29b0d5ed8bc7dafc9b66445f81f460b4b98a4d68a735a7d1c54237449bc2468"
+      },
+      "path": "hia/qualification/chain-m00-request-status-experimental-mixed-cross-target-20261224/observation.json",
+      "proved_bounded_scope_and_nonclaim": "Experimental complete mixed-source value parity: 6010 rows/backends; not the pinned compiler or selected ordinary whole consumer.",
+      "published_status": "PASS_SEPARATE_EXPERIMENTAL_MIXED_REQUEST_STATUS_FULL_ORIGINAL_PUBLIC_CORPUS",
+      "role": "M00",
+      "schema": "TRNM-HIA-EXPERIMENTAL-MIXED-REQUEST-STATUS-FULL-CROSS-TARGET-OBSERVATION-v1"
+    },
+    {
+      "identity": {
+        "bytes": 23282,
+        "git_blob": "6b7aed5c1cf0a1c267391c13fe50ea3bad25e8d9",
+        "sha256": "d42973e990e91e55eb4ac4da18174244e3b30e2cda939644584b796a2a423809"
+      },
+      "path": "hia/qualification/m00-m05-current-serde157-v9-dot/observation.json",
+      "proved_bounded_scope_and_nonclaim": "Actual current selected static artifacts and locked Cargo build role; not whole runtime or authority.",
+      "published_status": null,
+      "role": "M00/M05",
+      "schema": "trnm.m05-m00-current-serde157-v9-qualification.v1"
+    },
+    {
+      "identity": {
+        "bytes": 10743,
+        "git_blob": "b1026967d1aaa6c1bfcb673ca9398bc11545c0a9",
+        "sha256": "e7daf65827c708653b5024ec2f2a4d2922bcac364ad0e2655e8b83c4e1af1b43"
+      },
+      "path": "hia/qualification/m05-local-policy-current-serde157-v9-dot/observation.json",
+      "proved_bounded_scope_and_nonclaim": "Bounded current pure local policy parity, 164 original rows and 349 guarded rows each; not complete persistent ownership.",
+      "published_status": "ACTUAL_CURRENT_M05_LOCAL_POLICY_PARITY_PASS",
+      "role": "M05",
+      "schema": "trnm.hia.m05-local-policy.current-serde157-public-observation.v2"
+    },
+    {
+      "identity": {
+        "bytes": 16081,
+        "git_blob": "c538095311d6d60469d425436d442948553d5607",
+        "sha256": "4e4c81f7439a53a7a9464fed2e18cc3aa172b583dc6319030f2363691e9168a0"
+      },
+      "path": "hia/qualification/chain-m05-qos-cross-target-20261224/observation.json",
+      "proved_bounded_scope_and_nonclaim": "Finite standalone public QoS oracle, x64/QEMU; not the ordinary Node or complete mempool.",
+      "published_status": "PASS_FINITE_STANDALONE_M05_QOS_PUBLIC_VALUE_ORACLE_HOLD_PRODUCTION",
+      "role": "M05",
+      "schema": "trnm-hia-m05-qos-cross-target-observation-v1"
+    },
+    {
+      "identity": {
+        "bytes": 47183,
+        "git_blob": "8e4894eeeb2553ea39edf201e7d16323b77614cc",
+        "sha256": "fefade7b73462756c4167358001eb9a2b1a99a163b27a737326d64f3f3746d78"
+      },
+      "path": "hia/qualification/m06-model-current-serde157-v9-dot/observation.json",
+      "proved_bounded_scope_and_nonclaim": "16 bounded native tests, no runtime model execution. Current ordinary numeric/data role only.",
+      "published_status": "PASS_LOCAL_BOUNDED_NATIVE_TESTS",
+      "role": "M06/model",
+      "schema": "TRNM-M06-MODEL-CURRENT-LOCK-OBSERVATION-v1"
+    },
+    {
+      "identity": {
+        "bytes": 27814,
+        "git_blob": "a3a6d504592f212b282cc725a4b2a8df45796c48",
+        "sha256": "8b369d697502e4d30a9627a37f5f78cdabe022194864d517f2c23b438b7345fb"
+      },
+      "path": "hia/qualification/chain-v10-m06-named-model-readback-serde157-20261224/observation.json",
+      "proved_bounded_scope_and_nonclaim": "Four named ordinary immutable model readback tests; not production model loop.",
+      "published_status": "PASS_FOUR_ORDINARY_NAMED_TESTS",
+      "role": "M06/model",
+      "schema": "trnm.m06.current-named-immutable-model-readback-observation.v1"
+    },
+    {
+      "identity": {
+        "bytes": 8107,
+        "git_blob": "b5fd2ac5299951ddc63fc00b13226c65f03c433a",
+        "sha256": "3faea49eee68bc81579c7fe4135e835391610279406d59177b8fbb87f44edc71"
+      },
+      "path": "hia/qualification/chain-m09-tensor-stream-batched-v1-484ebf/observation.json",
+      "proved_bounded_scope_and_nonclaim": "Standalone functional tensor stream staging; performance and full owner HOLD.",
+      "published_status": "STANDALONE_FUNCTIONAL_PASS_PERFORMANCE_HOLD",
+      "role": "M09",
+      "schema": "trnm.hia.m09.tensor-stream-batched-staging-qualification.v1"
+    },
+    {
+      "identity": {
+        "bytes": 10265,
+        "git_blob": "acae3787f35440704c36920a8188ad5b6b0a8959",
+        "sha256": "791bd0c8c69bbcde60b956a1d31cf3a188d178188e74168d6b8a0cd68a812831"
+      },
+      "path": "hia/qualification/chain-m09-tensor-stream-bulk-v2-484ebf/observation.json",
+      "proved_bounded_scope_and_nonclaim": "Standalone bulk tensor functional parity; performance and full owner HOLD.",
+      "published_status": "STANDALONE_FUNCTIONAL_PASS_PERFORMANCE_HOLD",
+      "role": "M09",
+      "schema": "trnm.hia.m09.tensor-stream-bulk-v2-standalone-qualification.v1"
+    },
+    {
+      "identity": {
+        "bytes": 14528,
+        "git_blob": "19441b0fab28f71ddba8320c7c1e004dee53de4f",
+        "sha256": "e197328f77277f9e0a177e0653558672928b8b42fe1422ba06351de30dd018b1"
+      },
+      "path": "hia/qualification/checkpoint-tile-assemble-cross-target-20261224/observation.json",
+      "proved_bounded_scope_and_nonclaim": "Finite original tile assembly value parity x64/QEMU; not persistence owner or physical ARM.",
+      "published_status": "PASS_EXACT_ORIGINAL_FINITE_TILE_ASSEMBLY_AND_GUARDS",
+      "role": "M03",
+      "schema": "TRNM-HIA-CHECKPOINT-TILE-ASSEMBLY-CROSS-TARGET-OBSERVATION-v1"
+    },
+    {
+      "identity": {
+        "bytes": 13763,
+        "git_blob": "0fd39419216fd39915d6d3d20559d53792b6ea93",
+        "sha256": "25d914d36c7eabcea77c802cdfa780af68a545d8730d4b29124553f0b130f660"
+      },
+      "path": "hia/qualification/checkpoint-tile-quantize-cross-target-20261224/observation.json",
+      "proved_bounded_scope_and_nonclaim": "Bounded BF16/F32 quantization value witness; not original material owner or physical ARM.",
+      "published_status": "PASS_BOUNDED_BF16_F32_ORIGINAL_VALUE_CROSS_TARGET_ONLY",
+      "role": "M03",
+      "schema": "TRNM-CHECKPOINT-TILE-QUANTIZE-CROSS-TARGET-OBSERVATION-v1"
+    },
+    {
+      "identity": {
+        "bytes": 29374,
+        "git_blob": "c3de4705348b575d5d1334a651d09ed4bedbe733",
+        "sha256": "a9fe7921d93affa3367b0ea7d26689137747405324e40f401807f760788354bc"
+      },
+      "path": "hia/qualification/cell-integer-training-backward-historical-cross-target-20261224/observation.json",
+      "proved_bounded_scope_and_nonclaim": "Immutable historical numerical Cell backward reference, not current deployed training/owner.",
+      "published_status": "PASS_EXACT_HISTORICAL_CELL_TRAINING_BACKWARD_NUMERICAL_PROJECTION_CROSS_TARGET",
+      "role": "M06/model",
+      "schema": "TRNM-HIA-HISTORICAL-CELL-INTEGER-TRAINING-BACKWARD-CROSS-TARGET-OBSERVATION-v1"
+    },
+    {
+      "identity": {
+        "bytes": 17013,
+        "git_blob": "f6d978c7023b77af478a0446d38849e151f1e86e",
+        "sha256": "91d5d95cb5773229d1f848d9523e659e202bd41fc6ba08ab821ffa374161c5bb"
+      },
+      "path": "hia/qualification/oracle-current-serde157-v9-dot/observation.json",
+      "proved_bounded_scope_and_nonclaim": "Current bounded Oracle differential: 10259 native comparisons, 472 retained original tests across profiles,19 native tests; no whole package or authority.",
+      "published_status": "ACTUAL_CURRENT_ORACLE_NATIVE_PARITY_PASS",
+      "role": "M11",
+      "schema": "trnm.hia.oracle.current-serde157-public-observation.v2"
+    },
+    {
+      "identity": {
+        "bytes": 1849,
+        "git_blob": "fa69365e5fcb38772085f965f8d34edf9d5582ca",
+        "sha256": "532f8600686053111fa915d1ad11c49041da67719c38dfe6eb19fbae8d6acdce"
+      },
+      "path": "hia/qualification/experimental-bench-ln2-radix256-combined-v1/observation.json",
+      "proved_bounded_scope_and_nonclaim": "Independent BLOG full scratch parity and bounded matched cost only; not active selected BPRO or whole report.",
+      "published_status": null,
+      "role": "M17",
+      "schema": "trnm.bench-ln2-radix256-combined-inert-evidence.v1"
+    },
+    {
+      "identity": {
+        "bytes": 15865,
+        "git_blob": "8be00e84131acbc48b6c2cab7a9858c82ee20cec",
+        "sha256": "8605f0c7c87739a874544f3ed2f39c6e7012ec25ddd23c8cc2d0b4799785f779"
+      },
+      "path": "hia/qualification/m17-report-structural-lf-standalone-current97-dot/observation.json",
+      "proved_bounded_scope_and_nonclaim": "Standalone structural and isolated full selected trial correctness; 42 workloads/126 triplets, full performance HOLD, default unchanged.",
+      "published_status": "PASS_STANDALONE_STRUCTURAL_LF_EXACT_FULL_SELECTED_PERFORMANCE_HOLD",
+      "role": "M17",
+      "schema": "trnm.m17.report-structural-lf-standalone-current97.v1"
+    },
+    {
+      "identity": {
+        "bytes": 155564,
+        "git_blob": "57cdadaa67c51a47d54e0cb0dad28993f96f9f74",
+        "sha256": "11d061dc71d695fa48e3d4e49a64e8f1325461ded7b9d99f5340660f4edd7f67"
+      },
+      "path": "hia/qualification/current-cargo-graph-v56/observation.json",
+      "proved_bounded_scope_and_nonclaim": "Locked workspace/fuzz metadata only; not native execution or physical ARM.",
+      "published_status": "CURRENT_V56_WORKSPACE_AND_FUZZ_LOCKED_METADATA_PASS_NOT_NATIVE_QUALIFICATION",
+      "role": "cross-target/metadata",
+      "schema": "trnm.current-cargo-graph-observation.v56"
+    }
+  ],
+  "ordinary_scope_only": true,
+  "overall_gates": [
+    {
+      "high_level_remaining_obligation": "Complete ordinary native I/O ownership not established by bounded component or local caller evidence.",
+      "id": "system-io",
+      "state": "OPEN"
+    },
+    {
+      "high_level_remaining_obligation": "Current metadata and scoped tests do not establish complete persistent Node ownership; historical terminal negative remains separate.",
+      "id": "persistent-node",
+      "state": "OPEN"
+    },
+    {
+      "high_level_remaining_obligation": "Registry stays OPEN; security-specific source or evidence not reviewed here.",
+      "id": "cryptography",
+      "state": "OPEN"
+    },
+    {
+      "high_level_remaining_obligation": "No complete whole-node integration flag accepted across component/foundation rosters.",
+      "id": "node-integration",
+      "state": "OPEN"
+    },
+    {
+      "high_level_remaining_obligation": "No complete accepted service budget/output ownership from ordinary numeric witnesses.",
+      "id": "service-budget",
+      "state": "OPEN"
+    },
+    {
+      "high_level_remaining_obligation": "Finite x64 and QEMU replay evidence is narrow; physical ARM and complete target selection are not established by this inventory.",
+      "id": "cross-target",
+      "state": "OPEN"
+    },
+    {
+      "high_level_remaining_obligation": "Bounded immutable model/readback and historical numerical Cell training evidence do not establish current end-to-end model execution.",
+      "id": "model-loop",
+      "state": "OPEN"
+    },
+    {
+      "high_level_remaining_obligation": "Registry stays OPEN; no whole protocol/consensus/research qualification inferred from numerical slices.",
+      "id": "consensus-research",
+      "state": "OPEN"
+    },
+    {
+      "high_level_remaining_obligation": "26 legacy owners are still partial; old Rust stack removal not accepted.",
+      "id": "retirement",
+      "state": "OPEN"
+    }
+  ],
+  "package_ownership": [
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 7
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M00",
+      "ordinary_nonsecurity_scope_reconciliation": "Pure market reputation and bounded RequestStatus value semantics; remaining ordinary typed value behavior is not package retirement.",
+      "package": "trnm-types",
+      "registered_component_rows": 7,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 4
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M06",
+      "ordinary_nonsecurity_scope_reconciliation": "Ordinary scheduling, numerical grouping/profile and typed arithmetic helpers; complete ordinary execution owner remains mixed.",
+      "package": "trnm-executor",
+      "registered_component_rows": 4,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 15
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M17",
+      "ordinary_nonsecurity_scope_reconciliation": "Pure formatting/rendering/numerical diagnostic ownership; whole report performance and ordinary CLI owner remain unresolved.",
+      "package": "trnm-bench",
+      "registered_component_rows": 15,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-candidate-awaiting-qualification": 1,
+        "native-kernel-implemented": 1
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M05",
+      "ordinary_nonsecurity_scope_reconciliation": "Pure local lane quota/configuration/value projection only; do not infer general admission or persistent owner.",
+      "package": "trnm-mempool",
+      "registered_component_rows": 2,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 47
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M10",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-worker-agent",
+      "registered_component_rows": 47,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 2
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M11",
+      "ordinary_nonsecurity_scope_reconciliation": "Ordinary value/JSON parsing projection; current bounded differential is not whole package ownership or production route.",
+      "package": "trnm-oracle",
+      "registered_component_rows": 2,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 11
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M10",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-research-protocol",
+      "registered_component_rows": 11,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 12
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M00",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-protocol",
+      "registered_component_rows": 12,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 2
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M04",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-peer-lease",
+      "registered_component_rows": 2,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 76
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M09",
+      "ordinary_nonsecurity_scope_reconciliation": "Ordinary tensor byte/layout and numeric data materialization only; full streaming performance/owner not established.",
+      "package": "trnm-data-availability",
+      "registered_component_rows": 76,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 13
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M10",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-task-kernel",
+      "registered_component_rows": 13,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 14
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M06",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-mvcc-fee",
+      "registered_component_rows": 14,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 25
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M12",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-service-settlement",
+      "registered_component_rows": 25,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 3
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M16",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-control-plane",
+      "registered_component_rows": 3,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 26
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M13",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-state-import",
+      "registered_component_rows": 26,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 23
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M15",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-release-bundle",
+      "registered_component_rows": 23,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 1
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M03",
+      "ordinary_nonsecurity_scope_reconciliation": "Ordinary checkpoint data representation and immutable value slices only; complete store owner not proved.",
+      "package": "trnm-checkpoint-store",
+      "registered_component_rows": 1,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 1
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M03",
+      "ordinary_nonsecurity_scope_reconciliation": "Pure checkpoint tile value semantics and typed layout conversion; complete original caller/owner remains.",
+      "package": "trnm-checkpoint-types",
+      "registered_component_rows": 1,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 31
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M01",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-crypto-primitives",
+      "registered_component_rows": 31,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 8
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M11",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-verification-profiles",
+      "registered_component_rows": 8,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 2
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M04",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-transport",
+      "registered_component_rows": 2,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 1
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M17",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-audit-events",
+      "registered_component_rows": 1,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 1
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M01",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-governance-guard",
+      "registered_component_rows": 1,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 1
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M12",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-escrow-vault",
+      "registered_component_rows": 1,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 82
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M15",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-pon-node",
+      "registered_component_rows": 82,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    },
+    {
+      "component_state_counts": {
+        "native-kernel-implemented": 20
+      },
+      "legacy_ownership_state": "partially-ported",
+      "module": "M15",
+      "ordinary_nonsecurity_scope_reconciliation": "High-level ownership only on this review; no additional source-specific ordinary scope established by selected approved witnesses.",
+      "package": "trnm-sqlite-io-boundary",
+      "registered_component_rows": 20,
+      "retirement_accepted": false,
+      "whole_node_integration_flags_true": 0
+    }
+  ],
+  "parent": "0a9f2ec09b2d5b43afc2a5f955fe6176bcf84078",
+  "production_activation": null,
+  "registry_counts": {
+    "additional_foundations": 100,
+    "additive_foundation_node_integrations_true": 0,
+    "base_foundation_node_integrations_true": 0,
+    "base_foundations": 188,
+    "caller_extensions": 71,
+    "legacy_packages": 26,
+    "legacy_retirement_accepted": 0,
+    "overall_gates_open": 9,
+    "registered_component_state_counts": {
+      "native-candidate-awaiting-qualification": 1,
+      "native-kernel-implemented": 557
+    },
+    "registered_components": 558,
+    "whole_node_component_integrations_true": 0
+  },
+  "schema": "trnm.v18.high_level_ownership_blocker_reconciliation.v1",
+  "security_specific_source_inspected": false,
+  "tree": "df29f92134cc5cacfda051548800ca36ba2efce5",
+  "whole_chain_native": false
+}

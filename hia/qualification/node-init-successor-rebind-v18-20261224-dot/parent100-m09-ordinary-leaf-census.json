@@ -1,0 +1,287 @@
+{
+  "authority": "HOLD_NO_DISTINCT_NEW_ORDINARY_LEAF",
+  "new_genuine_missing_pure_numerical_leaf_identified": false,
+  "new_performance_study": false,
+  "new_tests_or_compiler_execution": false,
+  "ordinary_leaf_roles": [
+    {
+      "decision": "ALREADY_PRESENT_IN_DECLARED_TENSOR_METADATA_CONTRACT",
+      "existing_hia": [
+        "hia/src/data_availability/cell_tensor_contract.hepta",
+        "hia/src/data_availability/CELL_TENSOR_CONTRACT.md"
+      ],
+      "existing_original_reference": [
+        "hia/tests/rust_cell_tensor_contract_reference.rs",
+        "hia/tests/test_cell_tensor_contract.py"
+      ],
+      "leaf": "dtype tags, element widths/names and declared scalar/rank/dimension/checked byte length",
+      "original_file": "trillionnium/crates/trnm-data-availability/src/cell/tensor.rs",
+      "original_pure_functions": [
+        "CellTensorDTypeV1::decode",
+        "CellTensorDTypeV1::bytes",
+        "CellTensorDTypeV1::name",
+        "CellTensorSpecV1::byte_length"
+      ]
+    },
+    {
+      "decision": "ALREADY_PRESENT_IN_HEADER_AND_ABSOLUTE_LAYOUT_PROJECTIONS",
+      "existing_hia": [
+        "hia/src/data_availability/cell_tensor_header_metadata.hepta",
+        "hia/src/data_availability/CELL_TENSOR_HEADER_METADATA.md",
+        "hia/src/data_availability/cell_tensor_header_spans.hepta",
+        "hia/src/data_availability/CELL_TENSOR_HEADER_SPANS.md",
+        "hia/src/data_availability/cell_tensor_reader_readback_layout.hepta",
+        "hia/src/data_availability/CELL_TENSOR_READER_READBACK_LAYOUT.md"
+      ],
+      "existing_original_reference": [
+        "hia/tests/test_da_cell_tensor_header_metadata.py",
+        "hia/tests/test_da_cell_tensor_header_spans.py",
+        "hia/tests/rust_da_cell_tensor_reader_layout_fixture.rs",
+        "hia/tests/test_da_cell_tensor_reader_readback_layout.py"
+      ],
+      "leaf": "parsed tensor shape/dtype and numerical layout ranges",
+      "original_file": "trillionnium/crates/trnm-data-availability/src/cell/tensor.rs"
+    },
+    {
+      "decision": "ALREADY_PRESENT_IN_IMMUTABLE_VALUE_AND_F32_LAYOUT_PROJECTIONS",
+      "existing_hia": [
+        "hia/src/data_availability/cell_tensor_view_bytes.hepta",
+        "hia/src/data_availability/CELL_TENSOR_VIEW_BYTES.md",
+        "hia/src/data_availability/cell_tensor_reader_readback_f32.hepta",
+        "hia/src/data_availability/CELL_TENSOR_READER_READBACK_F32.md"
+      ],
+      "existing_original_reference": [
+        "hia/tests/rust_cell_tensor_view_bytes_reference.rs",
+        "hia/tests/test_da_cell_tensor_view_bytes.py",
+        "hia/tests/rust_da_cell_tensor_reader_f32_fixture.rs",
+        "hia/tests/test_da_cell_tensor_reader_readback_f32.py"
+      ],
+      "leaf": "immutable tensor dtype/shape/length view, segmented bytes and exact F32 reading",
+      "original_file": "trillionnium/crates/trnm-data-availability/src/cell/residency/tensor.rs",
+      "original_pure_functions": [
+        "CellResidentTensorV1::dtype",
+        "CellResidentTensorV1::shape",
+        "CellResidentTensorV1::byte_length",
+        "CellResidentTensorV1::segments",
+        "CellResidentTensorV1::copy_bytes",
+        "CellResidentTensorV1::read_f32"
+      ]
+    },
+    {
+      "decision": "NO_ORIGINAL_CONVERSION_API_TO_REWRITE",
+      "existing_hia": [
+        "hia/src/data_availability/CELL_TENSOR_VIEW_BYTES.md"
+      ],
+      "existing_original_reference": [
+        "hia/tests/rust_cell_tensor_view_bytes_reference.rs"
+      ],
+      "leaf": "F16/BF16 numerical conversion from original resident-tensor API",
+      "original_file": "trillionnium/crates/trnm-data-availability/src/cell/residency/tensor.rs",
+      "reason": "Original read_f32 explicitly accepts F32 only; F16/BF16 expose exact dense bytes. Introducing conversion semantics would add functionality, not port an existing missing pure leaf."
+    }
+  ],
+  "parent": "0a9f2ec09b2d5b43afc2a5f955fe6176bcf84078",
+  "prior_stream_role_summary_identities": [
+    {
+      "complete_owner_qualified_by_this_review": false,
+      "identity": {
+        "bytes": 8107,
+        "git_blob": "b5fd2ac5299951ddc63fc00b13226c65f03c433a",
+        "mode": "100644",
+        "sha256": "3faea49eee68bc81579c7fe4135e835391610279406d59177b8fbb87f44edc71"
+      },
+      "path": "hia/qualification/chain-m09-tensor-stream-batched-v1-484ebf/observation.json",
+      "published_status": "STANDALONE_FUNCTIONAL_PASS_PERFORMANCE_HOLD",
+      "schema": "trnm.hia.m09.tensor-stream-batched-staging-qualification.v1"
+    },
+    {
+      "complete_owner_qualified_by_this_review": false,
+      "identity": {
+        "bytes": 10265,
+        "git_blob": "acae3787f35440704c36920a8188ad5b6b0a8959",
+        "mode": "100644",
+        "sha256": "791bd0c8c69bbcde60b956a1d31cf3a188d178188e74168d6b8a0cd68a812831"
+      },
+      "path": "hia/qualification/chain-m09-tensor-stream-bulk-v2-484ebf/observation.json",
+      "published_status": "STANDALONE_FUNCTIONAL_PASS_PERFORMANCE_HOLD",
+      "schema": "trnm.hia.m09.tensor-stream-bulk-v2-standalone-qualification.v1"
+    },
+    {
+      "complete_owner_qualified_by_this_review": false,
+      "identity": {
+        "bytes": 8838,
+        "git_blob": "5771877f691b2ef8c5ec8f592de3f2694f6b4785",
+        "mode": "100644",
+        "sha256": "512cec6399910a9475efa1f38862531d453dadcfdaffb0880371566bd0c93c98"
+      },
+      "path": "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/observation.json",
+      "published_status": null,
+      "schema": "trnm.hia.m09.tensor-stream-standalone-composition-v2-current-observation.v1"
+    }
+  ],
+  "production_activation": null,
+  "public_source_contract_reference_file_identities": {
+    "hia/src/data_availability/CELL_TENSOR_CONTRACT.md": {
+      "bytes": 2132,
+      "git_blob": "90507ae88a60d4224a5cd96d386c9290a927f1fe",
+      "mode": "100644",
+      "sha256": "a3b0e0494bceb6d9ac4b1de5b87a1dabdea5df8aa12b05ede59c8f03894ceea2"
+    },
+    "hia/src/data_availability/CELL_TENSOR_HEADER_METADATA.md": {
+      "bytes": 2248,
+      "git_blob": "b26cba91817cc5784b22b3a6ec8157c3c37624ef",
+      "mode": "100644",
+      "sha256": "380d4c600dafda568028d2e413d59ade6aba4376a9bea0070cdc34b086859ad9"
+    },
+    "hia/src/data_availability/CELL_TENSOR_HEADER_SPANS.md": {
+      "bytes": 2671,
+      "git_blob": "41f0baf594f2e867a14e79cbd11620c85f9fa31d",
+      "mode": "100644",
+      "sha256": "a93b8dbbd9ebdee4749326275d66ad6f7f667cda19a3e03d2c569dd0ddfa6ac0"
+    },
+    "hia/src/data_availability/CELL_TENSOR_READER_READBACK_F32.md": {
+      "bytes": 2594,
+      "git_blob": "f472329caf0fa000f99fb44467e896d2fab3dd26",
+      "mode": "100644",
+      "sha256": "f68f5a9ee5c73530dd18a07458cd9bcd6e5abffc75b642d4491c364b30da85a7"
+    },
+    "hia/src/data_availability/CELL_TENSOR_READER_READBACK_LAYOUT.md": {
+      "bytes": 2198,
+      "git_blob": "cdc74089730c03f62811388b42e2282f00ce1c92",
+      "mode": "100644",
+      "sha256": "3c52f617cef6096fcafb79319cd6f02e839482bc7d0b9ded96ab124465734c8e"
+    },
+    "hia/src/data_availability/CELL_TENSOR_VIEW_BYTES.md": {
+      "bytes": 2219,
+      "git_blob": "3a45a8436c8e92d1b56229251190a3d3b7eada7d",
+      "mode": "100644",
+      "sha256": "632fa4b34ed2911524420aa11338308efdfa2bea82ab046db2fcf121f1dd321f"
+    },
+    "hia/src/data_availability/cell_tensor_contract.hepta": {
+      "bytes": 23882,
+      "git_blob": "e64e254692960335c7cf6f111473113bc05afe91",
+      "mode": "100644",
+      "sha256": "fe1e05fc249a105e0e47637f1c1504ebd8773ec4670df42423b532dba373d2d2"
+    },
+    "hia/src/data_availability/cell_tensor_header_metadata.hepta": {
+      "bytes": 35646,
+      "git_blob": "fbf9aabaea5e6c81a31a43598c650b7e254ad71f",
+      "mode": "100644",
+      "sha256": "943ad993247294bd73ddbe6a9b49f694aaf0e64448352bdc6abc0ebd15b47a41"
+    },
+    "hia/src/data_availability/cell_tensor_header_spans.hepta": {
+      "bytes": 19315,
+      "git_blob": "c1d72e85e079b97aa62da0ad4740d6a80a231028",
+      "mode": "100644",
+      "sha256": "e855b603237b450887904eac8e7b8cd32d7ae3d1e6fbe03098ab671e5e91a86a"
+    },
+    "hia/src/data_availability/cell_tensor_reader_readback_f32.hepta": {
+      "bytes": 56232,
+      "git_blob": "5ac72c2b153710aed62880aa270d4cd2027b193c",
+      "mode": "100644",
+      "sha256": "05744aa2057cfbd4fe368a4e99bf7e530df206ca8e001f063d83f9db2a3aaa2a"
+    },
+    "hia/src/data_availability/cell_tensor_reader_readback_layout.hepta": {
+      "bytes": 49063,
+      "git_blob": "3e7c41155068487d69bb7effc80e7a0e2ae4c184",
+      "mode": "100644",
+      "sha256": "738fac64422f57046b7de49778ccf62d0a8b0fe32b343bd500b4ac5d4957d5f4"
+    },
+    "hia/src/data_availability/cell_tensor_view_bytes.hepta": {
+      "bytes": 8476,
+      "git_blob": "ffcfdf13eec7c12523cf662b9d677526012eaf92",
+      "mode": "100644",
+      "sha256": "7a6e1ddfdc9d432050a0c5584f417f3a68df09055a226b4b311bb0e4e03462f4"
+    },
+    "hia/tests/rust_cell_tensor_contract_reference.rs": {
+      "bytes": 2382,
+      "git_blob": "c357a01dfb3f05a5f12f14d82a3627ebbd112c17",
+      "mode": "100644",
+      "sha256": "f76082500165c1b8eea0b9ad0ebcee62814a6e8107c39fc481384dfd2508877f"
+    },
+    "hia/tests/rust_cell_tensor_view_bytes_reference.rs": {
+      "bytes": 8448,
+      "git_blob": "2c5f7f44f40155a717dd27d8cddac8e39be147fa",
+      "mode": "100644",
+      "sha256": "a1116927a3be100cca2a61b34f0300e6e4c26d498e197680c60b611377c657d2"
+    },
+    "hia/tests/rust_da_cell_tensor_reader_f32_fixture.rs": {
+      "bytes": 4034,
+      "git_blob": "e43c308c3f9a2907f95456ade76ab27ec3261061",
+      "mode": "100644",
+      "sha256": "91c287674ad9cec7d1a85c6333440a6efbd28d8af7713427eeda98a87d6be7fe"
+    },
+    "hia/tests/rust_da_cell_tensor_reader_layout_fixture.rs": {
+      "bytes": 2975,
+      "git_blob": "a5ac5aeeae70daff7ff4a10e2d94991be0056677",
+      "mode": "100644",
+      "sha256": "3033da1288e3461ebe4a8fdf18062c2cbbe92f01cef003d51226f955c7c17988"
+    },
+    "hia/tests/test_cell_tensor_contract.py": {
+      "bytes": 6951,
+      "git_blob": "536a5943982189663ad5e219c0f1b4cb1a7a6017",
+      "mode": "100644",
+      "sha256": "db917df7affa8ca66e617426dce143d744940e06c29249c32939e1be70c520fb"
+    },
+    "hia/tests/test_da_cell_tensor_header_metadata.py": {
+      "bytes": 5571,
+      "git_blob": "7557b090bd4bb925102d2b7e146f48d6a72cfe88",
+      "mode": "100644",
+      "sha256": "f5f0f5991a116aa0e718e4643e34ca095238625fa34475e96c8be90e811ffc58"
+    },
+    "hia/tests/test_da_cell_tensor_header_spans.py": {
+      "bytes": 6734,
+      "git_blob": "430097a039a31e2e335d25792d1f9cd8f413f5bf",
+      "mode": "100644",
+      "sha256": "df0f23deb2832f66c51f8c2dc9228daf2ab932754b24e639161d7187114a561b"
+    },
+    "hia/tests/test_da_cell_tensor_reader_readback_f32.py": {
+      "bytes": 6804,
+      "git_blob": "c12da470d4ff82ee0664a0280a8bceb83ac5641f",
+      "mode": "100644",
+      "sha256": "35ed17dbc46e895bfc7279a98becab660b080e6ce9745c169c6d3670e92589f5"
+    },
+    "hia/tests/test_da_cell_tensor_reader_readback_layout.py": {
+      "bytes": 5940,
+      "git_blob": "64e779aa70ef12ac43c4e03eed6d3a0a1eee2b2d",
+      "mode": "100644",
+      "sha256": "3040362d3a7e0842713c0203d7e12fe28f75a2694ea6f9f98a721243c773d777"
+    },
+    "hia/tests/test_da_cell_tensor_view_bytes.py": {
+      "bytes": 7177,
+      "git_blob": "e0d03535f7ed2dfdc7bbc1e1e04a286cd0746753",
+      "mode": "100644",
+      "sha256": "e2bd10a2fec3778f91a66b208cc226aa25d5c5385aab397ccbc314da5cf17298"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/residency/tensor.rs": {
+      "bytes": 11848,
+      "git_blob": "647bb10042e24d0d3076f0537fd0dfc44c860dd2",
+      "mode": "100644",
+      "sha256": "183097dee2b18671da09bc9dce4079139e14aa240fb9c80cab9f36c0d781ec60"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/tensor.rs": {
+      "bytes": 27789,
+      "git_blob": "0b2c451b15782c196973c8627cdfb5eeb9c71d3c",
+      "mode": "100644",
+      "sha256": "73499faf43769355947c598040ddedf9139341bb1a1745924425cd5f11f6c5e8"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/tensor_reader.rs": {
+      "bytes": 3430,
+      "git_blob": "80a303b71f572a5a871bcc8f65496137ba7df076",
+      "mode": "100644",
+      "sha256": "da6a97dfcaaec98ae3cac0afec3e33c86f48d6bc36b0249070a1505fac817ca3"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/tensor_tests.rs": {
+      "bytes": 18387,
+      "git_blob": "7002b249e4eb94adaf0f28121ff1c5f20b6cd25b",
+      "mode": "100644",
+      "sha256": "948066bcfc65e0e0b92b6342644873076504dcb0378304732c4712f5bf67ec2b"
+    }
+  },
+  "remaining_high_level": "Standalone tensor value and layout implementation witnesses are already present; broader current caller/owner qualification and stream performance remain separate open issues. This census does not prove complete package ownership or full qualification.",
+  "root_mutation": false,
+  "schema": "trnm.v18.m09.ordinary_numerical_layout_leaf_census.v1",
+  "scope_limited_to_approved_ordinary_numeric_and_layout_methods": true,
+  "security_network_storage_resource_or_held_raw_review": false,
+  "tree": "df29f92134cc5cacfda051548800ca36ba2efce5"
+}
