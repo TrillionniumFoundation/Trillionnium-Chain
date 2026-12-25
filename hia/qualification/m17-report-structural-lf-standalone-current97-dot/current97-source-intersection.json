@@ -1,0 +1,68 @@
+{
+  "all_actual_source_and_retained_fixture_pins_readback": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/src/bench/decimal.hepta": {
+      "bytes": 30272,
+      "sha256": "61b35f2fa696d7910577a9e16f4849eca4c6d32327a07069c9cb2dcca6ce9c23"
+    },
+    "hia/src/bench/format_fixed.hepta": {
+      "bytes": 14338,
+      "sha256": "e02f1ec0b328c6c9f38154f405d51e524f8312df3fc66bcd0f26904daa3dbd99"
+    },
+    "hia/src/bench/format_value.hepta": {
+      "bytes": 4024,
+      "sha256": "e5465ba1869d2e80c258af7b14d665fe34d69eaaba30d0c6b7ea82ac5ac64b07"
+    },
+    "hia/src/bench/report.hepta": {
+      "bytes": 200554,
+      "sha256": "f5716b3868209e8a47552f6dffaa35cb2603dd435c5d1b0a5c4044adc9521ae3"
+    },
+    "hia/src/bench/text.hepta": {
+      "bytes": 15039,
+      "sha256": "70ece596e813feb515afe8c3abd08122fe6c44ef85bc80f47d17bc071ec5350d"
+    },
+    "hia/src/bench/workload.hepta": {
+      "bytes": 20555,
+      "sha256": "8f5a2b5c819521a4e4a53336e547f6648f278d95a561cef68470b387083f76a3"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/math/binary64.hepta": {
+      "bytes": 21416,
+      "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
+    },
+    "hia/tests/fixtures/bench_report_fixed_point_v1.json": {
+      "bytes": 14587,
+      "sha256": "b87fa673a5f888700d74e62a4f5ecbfba81c93ad45e0c7ab1371647f59a190c3"
+    },
+    "hia/tests/fixtures/bench_report_original_main_b15def.rs.txt": {
+      "bytes": 46481,
+      "sha256": "b15def027a740d4148c4348abaa6271c1c1ff0ce7d21ac368597b4bdd5dd071a"
+    },
+    "hia/tests/test_bench_report_fixed_point.py": {
+      "bytes": 14963,
+      "sha256": "0a9be0e9db4c1b1da23971d4b67a8ae40dc59d724cf2e263b084e0944c167891"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/crates/trnm-bench/src/main.rs": {
+      "bytes": 54918,
+      "sha256": "1e9673b90d90c06b4ec72860961f63a65b07000847017946dfd205fa68ec4cf7"
+    },
+    "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs": {
+      "bytes": 12332,
+      "sha256": "233b2413d0f26d79b47b1fe1ce474b88566067f5b12e125de623224a6f3219f3"
+    }
+  },
+  "drift": 0,
+  "pure_parent": "0a8a71c6ca83ae9622876da42326723b3413ad00",
+  "schema": "trnm.m17.structural-lf91-to97-current-source-intersection.v1",
+  "selected_trial_parent": "adb841fc05afe5278764bc86b3577d108a6e66bd"
+}

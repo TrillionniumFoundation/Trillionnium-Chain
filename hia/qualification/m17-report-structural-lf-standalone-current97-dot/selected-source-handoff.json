@@ -1,0 +1,39 @@
+{
+  "build_rs_direct_target_changed_isolated_only": true,
+  "candidate_not_promoted": true,
+  "exact_parent": "adb841fc05afe5278764bc86b3577d108a6e66bd",
+  "patch": {
+    "bytes": 1027623,
+    "git_blob": "bc6894372dda00e02ce0d6a3dbcf80b5e3ae6e65",
+    "sha256": "3374932d7079efcc8f46912bc30d223c9a16cf31c70ea5c9d686dca47c348825"
+  },
+  "paths": {
+    "hia/platform/bench_profile_report_structural_lf_v4/README.md": {
+      "bytes": 830,
+      "git_blob": "620b196fae6d59e81802b93d64542cd6cd3d9eb5",
+      "sha256": "7b553cfbf34bf18babc9bed4d1b4a731c9b34e28d13e783accbc03d7df666877"
+    },
+    "hia/platform/bench_profile_report_structural_lf_v4/build_static.py": {
+      "bytes": 3759,
+      "git_blob": "56f346a943cbe04cebdab3a55f6ab9bde9ff09a1",
+      "sha256": "ba0048ec6ebc2dd175e5a0983e5f0d40b6233cf4fad04403a2c8f37af690ca74"
+    },
+    "hia/src/experimental/bench_report_structural_lf_v1.hepta": {
+      "bytes": 257787,
+      "git_blob": "8984e8c63423749d21f5036367c98313a5d85996",
+      "sha256": "825a83b3ce221080814810e75373dd105f6897e8c50c4e9ad9073826af527da3"
+    },
+    "trillionnium/crates/trnm-bench/build.rs": {
+      "bytes": 13116,
+      "git_blob": "73d294c2d99dbbfe406ce6469f8d8f6ff7a20cd2",
+      "sha256": "4776401ce4aca4489abd2d0ebc5e6e68aec7994b4c0fd9f1a59287b22f1169c3"
+    },
+    "trillionnium/crates/trnm-bench/native/profile_report_structural_lf_v4_selfhost.hex": {
+      "bytes": 756373,
+      "git_blob": "b0cb507423ee754b1816c42fbf8a73e8b3bf3735",
+      "sha256": "f14d507bece8377bf813e6cff52066d6604ddeab833b70bf3e0796f90023dea1"
+    }
+  },
+  "prior_R3_V16_V17_alternates_retained": true,
+  "schema": "trnm.m17.structural-lf97-selected-source-fixture.v1"
+}

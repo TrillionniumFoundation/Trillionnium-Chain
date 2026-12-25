@@ -1,0 +1,459 @@
+{
+  "active_default_changed": false,
+  "active_registry_selection_changed": false,
+  "active_rust_build_rs_changed": false,
+  "actual_static_producer": {
+    "active_old_build_rs_unchanged": true,
+    "actual_independent_standalone_matches_isolated_selected_static_bytes": true,
+    "artifact_pins": {
+      "libtrnm_bench_profile_report_hia.a": [
+        378186,
+        "c63cc7cb9fd523fa22cbb070b1c6cce07ea1781361a164e943955ae621909639"
+      ],
+      "profile.original.o": [
+        93576,
+        "758eeb1666f824fa4e444b6a080bc11f3693541d2545e0e0f5699b712c3b5748"
+      ],
+      "profile_profile_native.o": [
+        93608,
+        "1df29340e1f9b87687e4b3cdaf917e9888f082b6d22bc439c638ba2cae5ffe8d"
+      ],
+      "profile_report_native.o": [
+        284192,
+        "b8b9281f21f179685d8f219f9cf729ede61bd9fbe0460b12ec0a9821126a8ff7"
+      ],
+      "report.original.o": [
+        284160,
+        "a5fec8d67d8cd7add94e5f874fb1f46716ef7fe4d1a10eaf678f6e6230d78ff5"
+      ]
+    },
+    "new_archive_selected_by_current_owner": false,
+    "prior_R3_profile_member_byte_identical": true,
+    "receipt": {
+      "bytes": 3753,
+      "sha256": "f2636232cee9beabae91df20f18693e0d67822b797ddf803fc46781a80f82c7c"
+    },
+    "source_map": {
+      "hia/components.json": {
+        "bytes": 1100655,
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      "hia/src/bench/logarithm.hepta": {
+        "bytes": 24593,
+        "sha256": "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c"
+      },
+      "hia/src/bench/profile.hepta": {
+        "bytes": 41715,
+        "sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f"
+      },
+      "hia/src/bench/workload.hepta": {
+        "bytes": 20555,
+        "sha256": "8f5a2b5c819521a4e4a53336e547f6648f278d95a561cef68470b387083f76a3"
+      },
+      "hia/src/experimental/bench_report_structural_lf_v1.hepta": {
+        "bytes": 257787,
+        "sha256": "825a83b3ce221080814810e75373dd105f6897e8c50c4e9ad9073826af527da3"
+      },
+      "hia/src/math/binary64.hepta": {
+        "bytes": 21416,
+        "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
+      }
+    },
+    "strict_project_preflight_pass": true
+  },
+  "files": {
+    "actual-release-results.json": {
+      "bytes": 1498,
+      "sha256": "19e0c8cd4c8f858f0293908701aa91f2d9954ea4468df17fe280684fac11be0b"
+    },
+    "current97-source-intersection.json": {
+      "bytes": 2650,
+      "sha256": "b301158a575c4ceec6c569def94e23d8b3e18bce531c9ea046f35b42cd042677"
+    },
+    "full-report-matched-original-r3-structural-lf.json": {
+      "bytes": 358615,
+      "sha256": "af954111ac54218c407c04b1ba47c20a4ff561d1ffa5b5cc4dd60ec9533d90c0"
+    },
+    "full_report_matched_structural_lf.py": {
+      "bytes": 6944,
+      "sha256": "187abdc798e5d5da2b636b6e9de61a9b4e5c6ad982483369a161eeb103600c05"
+    },
+    "selected-ordinary-cargo-results.json": {
+      "bytes": 2868,
+      "sha256": "675b3deb7f3b26738c5cb909727af6ffea48e26e701097007814e4168a64bd7a"
+    },
+    "selected-source-handoff.json": {
+      "bytes": 1690,
+      "sha256": "723dbf3771a71bedd42228bb3ee86ca64719f28cfd64adf8cea82b67a3fe3d46"
+    },
+    "standalone-four-source-handoff.json": {
+      "bytes": 4943,
+      "sha256": "c8bb8586abeb087646c08a3d381b645022bcef78ab6188f60d8567fbdc001eb4"
+    },
+    "standalone-static-receipt.json": {
+      "bytes": 3753,
+      "sha256": "f2636232cee9beabae91df20f18693e0d67822b797ddf803fc46781a80f82c7c"
+    }
+  },
+  "independent_structural_renderer_stage": {
+    "atomic_refusals_each_backend": 45,
+    "calls_per_arm": 808,
+    "complete_input_output_scratch_rows_per_backend": 318,
+    "exact_historical_frame_output_parity": true,
+    "report": {
+      "bytes": 8939,
+      "sha256": "3b08aa62ee5364b286c23a5cf18f089773d6b0037bb17e71ac6f87583cd368dd"
+    },
+    "report_path": "hia/qualification/m17-report-structural-lf-isolated-dot/observation.json",
+    "retained_original_Rust_persisted_candidates": 28,
+    "retained_original_fixedpoint_both_versions_cases": 32,
+    "same_work_pairs": 101,
+    "stage_cpu_paired_median_ratio": 0.8419244855038288,
+    "stage_cpu_paired_p95_ratio": 0.9246750013394724,
+    "stage_cpu_paired_p99_ratio": 1.3803780516550204
+  },
+  "isolated_selected_trial_ordinary_packages": {
+    "all_three_strict_clippy_exit_zero": true,
+    "candidate_selected_only_inside_isolated_proof": true,
+    "default": 15,
+    "epoch_only": 18,
+    "full_selected": 19
+  },
+  "production_activation": false,
+  "pure_candidate_source_parent": "0a8a71c6ca83ae9622876da42326723b3413ad00",
+  "pure_to_current_source_pin_count": 15,
+  "pure_to_current_source_pin_drift": 0,
+  "retirement_accepted": false,
+  "schema": "trnm.m17.report-structural-lf-standalone-current97.v1",
+  "source_parent": "adb841fc05afe5278764bc86b3577d108a6e66bd",
+  "source_parent_tree": "d3a2cd389a256d614a075d0393520a67d2fcecc1",
+  "standalone_candidate_only": true,
+  "standalone_paths": {
+    "hia/platform/bench_profile_report_structural_lf_v4/README.md": {
+      "bytes": 1034,
+      "git_blob": "9ddecfdc81374d2193e812632a1669e593ddedaa",
+      "sha256": "636a7c24440ee8bff594e1806fdc2512aa9516f4ba15ae9c0f5e3755f41fcf4a"
+    },
+    "hia/platform/bench_profile_report_structural_lf_v4/build_static.py": {
+      "bytes": 3759,
+      "git_blob": "56f346a943cbe04cebdab3a55f6ab9bde9ff09a1",
+      "sha256": "ba0048ec6ebc2dd175e5a0983e5f0d40b6233cf4fad04403a2c8f37af690ca74"
+    },
+    "hia/src/experimental/bench_report_structural_lf_v1.hepta": {
+      "bytes": 257787,
+      "git_blob": "8984e8c63423749d21f5036367c98313a5d85996",
+      "sha256": "825a83b3ce221080814810e75373dd105f6897e8c50c4e9ad9073826af527da3"
+    },
+    "trillionnium/crates/trnm-bench/native/profile_report_structural_lf_v4_selfhost.hex": {
+      "bytes": 756373,
+      "git_blob": "b0cb507423ee754b1816c42fbf8a73e8b3bf3735",
+      "sha256": "f14d507bece8377bf813e6cff52066d6604ddeab833b70bf3e0796f90023dea1"
+    }
+  },
+  "standalone_source_patch": {
+    "bytes": 1025997,
+    "git_blob": "0f9fba437ecf40f219db0350e15354bd5beeacdb",
+    "sha256": "0019316fba3c6226bf7018b835f41d6e5b482b99fae7a0f3590cd1aa220aaea1"
+  },
+  "status": "PASS_STANDALONE_STRUCTURAL_LF_EXACT_FULL_SELECTED_PERFORMANCE_HOLD",
+  "unchanged_current_active_and_V16_V17_roles": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/bench_profile_report_combined_blog_v3/build_static.py": {
+      "bytes": 3767,
+      "git_blob": "9e3eb3dd6ae413da1bee8f603073c61141e51351",
+      "sha256": "b3e51d5a8b902badc637c7f5001e222544c5bbf612ed2b742481356ac072c1b8"
+    },
+    "hia/platform/bench_profile_report_ln3_v2/build_static.py": {
+      "bytes": 3749,
+      "git_blob": "a22a1bd1a0d91813a00edcd66ce40875b8ca2a8a",
+      "sha256": "2168715cb0ac4964844d86c64fcd7ab912ea5e8b637755fcc091fec33666a4f7"
+    },
+    "hia/platform/bench_profile_report_v1/build_static.py": {
+      "bytes": 3623,
+      "git_blob": "bdae0e4ef2ac18c8771ab6c0845cf61f4914d67c",
+      "sha256": "f0c4eb9f415715bab323f87faa013fe21dfe68761928cde5ccc9065505ac5ef2"
+    },
+    "hia/src/bench/logarithm.hepta": {
+      "bytes": 24593,
+      "git_blob": "c2bf61101aa111379f5cf4384fe3fdbee1622434",
+      "sha256": "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c"
+    },
+    "hia/src/bench/profile.hepta": {
+      "bytes": 41715,
+      "git_blob": "d698bc2a2f01b4250d137f8510af5e3190b5b317",
+      "sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f"
+    },
+    "hia/src/bench/report.hepta": {
+      "bytes": 200554,
+      "git_blob": "14c4538b00ca6a4540e3242da35fd30fd4c6d94e",
+      "sha256": "f5716b3868209e8a47552f6dffaa35cb2603dd435c5d1b0a5c4044adc9521ae3"
+    },
+    "hia/src/experimental/bench_profile_ln3_combined_blog_v1.hepta": {
+      "bytes": 99028,
+      "git_blob": "955eee873d529cdf981d4ae9989db58e89331bb7",
+      "sha256": "a6c50659ca60e898b20fbbfcb084b188576627e3a4d192837fa239e93110702c"
+    },
+    "hia/src/experimental/bench_profile_ln3_replay_v1.hepta": {
+      "bytes": 96456,
+      "git_blob": "c7c919ff6bfd73dfbeea8b073687fea922dc1a1d",
+      "sha256": "1f0a46532f4177f6dfcc67ec862a520905f276224ef9010871ec09e74439fb02"
+    },
+    "trillionnium/crates/trnm-bench/Cargo.toml": {
+      "bytes": 568,
+      "git_blob": "3e440e35c4c170933bbcd9e5bd2cbcb388ad78ac",
+      "sha256": "b3f083cc9dc160f20422a730947c3b0cf50862593389493293b4953e68cc1827"
+    },
+    "trillionnium/crates/trnm-bench/build.rs": {
+      "bytes": 12542,
+      "git_blob": "9ec0127f35af42e75d233df087ae6e34b4f2ba8b",
+      "sha256": "0d5adc70d3e673ef4879a61f58c95af14f981b4a1201b0c38721eb0887aaf089"
+    },
+    "trillionnium/crates/trnm-bench/native/profile_report_combined_blog_v3_selfhost.hex": {
+      "bytes": 775717,
+      "git_blob": "dee1d2c61a83fc7cafcfb44ae5264f131da75a60",
+      "sha256": "ed96ba32f1c14e1c950bb719fa3b2a018efafdd6cac1acd8bdb170e9c1260f4e"
+    },
+    "trillionnium/crates/trnm-bench/native/profile_report_ln3_v2_selfhost.hex": {
+      "bytes": 770917,
+      "git_blob": "58394041f6b0039110959e25b8ce5dfab62844c6",
+      "sha256": "86d7d1c507906047110929ee7594468b28d19e25112f2130a412f8ed10d5b5c1"
+    },
+    "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex": {
+      "bytes": 754309,
+      "git_blob": "dc76ad4a378fd909aa34be7e60da11c523ea0937",
+      "sha256": "0b238694fe9c1620940742c7f7175159f2ede8f2ca439a61b162b9d8568cb834"
+    },
+    "trillionnium/crates/trnm-bench/src/main.rs": {
+      "bytes": 54918,
+      "git_blob": "eaa94cbe664605e8ed31d02e535b5c8917a42985",
+      "sha256": "1e9673b90d90c06b4ec72860961f63a65b07000847017946dfd205fa68ec4cf7"
+    }
+  },
+  "whole_chain_native": false,
+  "whole_report": {
+    "actual_processes": 378,
+    "actual_stage_weight_strata": {
+      "0": {
+        "candidate_vs_R3": {
+          "cpu_ns": {
+            "baseline": {
+              "max": 4898000,
+              "min": 2024000,
+              "p50": 2686000.0,
+              "p95": 4481500.0,
+              "p99": 4872500.0
+            },
+            "candidate": {
+              "max": 4829000,
+              "min": 1949000,
+              "p50": 2694500.0,
+              "p95": 4299000.0,
+              "p99": 4683750.0
+            },
+            "candidate_over_baseline": {
+              "max": 1.124020285846012,
+              "min": 0.7469455373783392,
+              "p50": 0.9704636091724825,
+              "p95": 1.0412396533256887,
+              "p99": 1.075301180760911
+            },
+            "equal": 0,
+            "paired_delta": {
+              "max": 277000,
+              "min": -1222000,
+              "p50": -81500.0,
+              "p95": 104500.0,
+              "p99": 244500.0
+            },
+            "slower": 27
+          },
+          "wall_ns": {
+            "baseline": {
+              "max": 10976837,
+              "min": 3583238,
+              "p50": 4340556.5,
+              "p95": 6046065.25,
+              "p99": 6532753.0
+            },
+            "candidate": {
+              "max": 6499856,
+              "min": 3493728,
+              "p50": 4431366.0,
+              "p95": 5925779.5,
+              "p99": 6388918.5
+            },
+            "candidate_over_baseline": {
+              "max": 1.1080523287939066,
+              "min": 0.49874358159823273,
+              "p50": 0.9845099423272883,
+              "p95": 1.0452208787553205,
+              "p99": 1.0832120445041418
+            },
+            "equal": 0,
+            "paired_delta": {
+              "max": 406747,
+              "min": -5502210,
+              "p50": -73824.0,
+              "p95": 181367.25,
+              "p99": 380020.75
+            },
+            "slower": 39
+          }
+        },
+        "triplets": 126
+      }
+    },
+    "actual_triplets": 126,
+    "all_126_actual_stage_weights_zero": true,
+    "all_original_persisted_fixedpoints_exact": true,
+    "all_stable_fields_equal": true,
+    "all_zero_exit_empty_stderr": true,
+    "candidate_vs_R3": {
+      "cpu_ns": {
+        "baseline": {
+          "max": 4898000,
+          "min": 2024000,
+          "p50": 2686000.0,
+          "p95": 4481500.0,
+          "p99": 4872500.0
+        },
+        "candidate": {
+          "max": 4829000,
+          "min": 1949000,
+          "p50": 2694500.0,
+          "p95": 4299000.0,
+          "p99": 4683750.0
+        },
+        "candidate_over_baseline": {
+          "max": 1.124020285846012,
+          "min": 0.7469455373783392,
+          "p50": 0.9704636091724825,
+          "p95": 1.0412396533256887,
+          "p99": 1.075301180760911
+        },
+        "equal": 0,
+        "paired_delta": {
+          "max": 277000,
+          "min": -1222000,
+          "p50": -81500.0,
+          "p95": 104500.0,
+          "p99": 244500.0
+        },
+        "slower": 27
+      },
+      "wall_ns": {
+        "baseline": {
+          "max": 10976837,
+          "min": 3583238,
+          "p50": 4340556.5,
+          "p95": 6046065.25,
+          "p99": 6532753.0
+        },
+        "candidate": {
+          "max": 6499856,
+          "min": 3493728,
+          "p50": 4431366.0,
+          "p95": 5925779.5,
+          "p99": 6388918.5
+        },
+        "candidate_over_baseline": {
+          "max": 1.1080523287939066,
+          "min": 0.49874358159823273,
+          "p50": 0.9845099423272883,
+          "p95": 1.0452208787553205,
+          "p99": 1.0832120445041418
+        },
+        "equal": 0,
+        "paired_delta": {
+          "max": 406747,
+          "min": -5502210,
+          "p50": -73824.0,
+          "p95": 181367.25,
+          "p99": 380020.75
+        },
+        "slower": 39
+      }
+    },
+    "candidate_vs_original": {
+      "cpu_ns": {
+        "baseline": {
+          "max": 4288000,
+          "min": 1464000,
+          "p50": 2347000.0,
+          "p95": 3820250.0,
+          "p99": 4107750.0
+        },
+        "candidate": {
+          "max": 4829000,
+          "min": 1949000,
+          "p50": 2694500.0,
+          "p95": 4299000.0,
+          "p99": 4683750.0
+        },
+        "candidate_over_baseline": {
+          "max": 1.4820668693009118,
+          "min": 0.7519812151452892,
+          "p50": 1.2471104721154238,
+          "p95": 1.3869087122028299,
+          "p99": 1.4551536935115505
+        },
+        "equal": 0,
+        "paired_delta": {
+          "max": 793000,
+          "min": -845000,
+          "p50": 530500.0,
+          "p95": 652000.0,
+          "p99": 720250.0
+        },
+        "slower": 125
+      },
+      "wall_ns": {
+        "baseline": {
+          "max": 15330173,
+          "min": 3028685,
+          "p50": 3929229.5,
+          "p95": 5497866.25,
+          "p99": 7274596.25
+        },
+        "candidate": {
+          "max": 6499856,
+          "min": 3493728,
+          "p50": 4431366.0,
+          "p95": 5925779.5,
+          "p99": 6388918.5
+        },
+        "candidate_over_baseline": {
+          "max": 1.296134342332309,
+          "min": 0.30582701186738076,
+          "p50": 1.131500755150109,
+          "p95": 1.2050271341897163,
+          "p99": 1.2477842362041391
+        },
+        "equal": 0,
+        "paired_delta": {
+          "max": 952992,
+          "min": -10641792,
+          "p50": 508373.0,
+          "p95": 733316.5,
+          "p99": 801123.5
+        },
+        "slower": 123
+      }
+    },
+    "decision": "HOLD_KEEP_ACTIVE_R3",
+    "full_report_performance_blocker_closed": false,
+    "no_repeated_timing": true,
+    "no_significance_or_generalization_claim": true,
+    "report": {
+      "bytes": 358615,
+      "sha256": "af954111ac54218c407c04b1ba47c20a4ff561d1ffa5b5cc4dd60ec9533d90c0"
+    },
+    "same_root_path_byte_extent": true,
+    "structural_LF_change_exercised_for_persisted_file_independent_of_attribution": true,
+    "workloads": 42
+  }
+}
