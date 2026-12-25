@@ -1,0 +1,158 @@
+{
+  "active_source_changed": false,
+  "added_function": {
+    "br_file_line_count_structural": {
+      "bytes": 1233,
+      "sha256": "fc3f2152ea161ad39ee6f0a9b748622f44e3adbadde5d9ee4ef4fc62a75f37b1"
+    }
+  },
+  "candidate": {
+    "bytes": 257787,
+    "sha256": "825a83b3ce221080814810e75373dd105f6897e8c50c4e9ad9073826af527da3"
+  },
+  "changed_functions": {
+    "br_report": {
+      "after": {
+        "bytes": 4014,
+        "sha256": "338f87ab61cb3012405126d870c100cdf270fe72e50042b947065fba7df31c87"
+      },
+      "before": {
+        "bytes": 4001,
+        "sha256": "fe0e429e0ebb3f7002db61cfae12e39c83f93ebe5bfdb6b8ada06d5f2f3459fc"
+      }
+    }
+  },
+  "composed_original": {
+    "bytes": 256533,
+    "sha256": "a274a7d49065a18e96eff7ac540b794403c7257c1ab53f8d02c129d9b60fbf30"
+  },
+  "contract_sources": {
+    "hia/src/bench/FORMATTING.md": {
+      "bytes": 2431,
+      "sha256": "7a7646a1d276f71601febc05fcdbc15a68b42fdafa4b231bd09293c0a25aa599"
+    },
+    "hia/src/bench/REPORT.md": {
+      "bytes": 8452,
+      "sha256": "0980f2ca69a34b9d3f81e40229df50ea18a87d50e8d52dcdc5abd247b59dbf93"
+    },
+    "hia/src/bench/TEXT.md": {
+      "bytes": 2264,
+      "sha256": "64d477e1c5113bcfa8c76f3da5d6a8aeb4c7b86928c7117caf26bc08e88def1b"
+    },
+    "hia/src/bench/decimal.hepta": {
+      "bytes": 30272,
+      "sha256": "61b35f2fa696d7910577a9e16f4849eca4c6d32327a07069c9cb2dcca6ce9c23"
+    },
+    "hia/src/bench/format_fixed.hepta": {
+      "bytes": 14338,
+      "sha256": "e02f1ec0b328c6c9f38154f405d51e524f8312df3fc66bcd0f26904daa3dbd99"
+    },
+    "hia/src/bench/format_value.hepta": {
+      "bytes": 4024,
+      "sha256": "e5465ba1869d2e80c258af7b14d665fe34d69eaaba30d0c6b7ea82ac5ac64b07"
+    },
+    "hia/src/bench/text.hepta": {
+      "bytes": 15039,
+      "sha256": "70ece596e813feb515afe8c3abd08122fe6c44ef85bc80f47d17bc071ec5350d"
+    }
+  },
+  "core_functions": 51,
+  "enum_literal_ids": [
+    0,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141
+  ],
+  "error_row_after_file": 119,
+  "line_map_count": 122,
+  "literal_bytes": 2637,
+  "literal_count": 151,
+  "metadata_rows": [
+    120,
+    121
+  ],
+  "production_activation": false,
+  "report_source": {
+    "bytes": 200554,
+    "sha256": "f5716b3868209e8a47552f6dffaa35cb2603dd435c5d1b0a5c4044adc9521ae3"
+  },
+  "schema": "trnm.m17.report-structural-lf-source-proof.v1",
+  "semantic_stamp": "schedule_semantics=reader-high-water-v1\n",
+  "signature_literal_ids": [
+    143,
+    144,
+    145,
+    146,
+    147
+  ],
+  "sole_literal_LF_id": 148,
+  "sole_literal_LF_scope": "repeat-limit error bypasses br_report",
+  "source_inputs": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/src/bench/decimal.hepta": {
+      "bytes": 30272,
+      "sha256": "61b35f2fa696d7910577a9e16f4849eca4c6d32327a07069c9cb2dcca6ce9c23"
+    },
+    "hia/src/bench/format_fixed.hepta": {
+      "bytes": 14338,
+      "sha256": "e02f1ec0b328c6c9f38154f405d51e524f8312df3fc66bcd0f26904daa3dbd99"
+    },
+    "hia/src/bench/format_value.hepta": {
+      "bytes": 4024,
+      "sha256": "e5465ba1869d2e80c258af7b14d665fe34d69eaaba30d0c6b7ea82ac5ac64b07"
+    },
+    "hia/src/bench/report.hepta": {
+      "bytes": 200554,
+      "sha256": "f5716b3868209e8a47552f6dffaa35cb2603dd435c5d1b0a5c4044adc9521ae3"
+    },
+    "hia/src/bench/text.hepta": {
+      "bytes": 15039,
+      "sha256": "70ece596e813feb515afe8c3abd08122fe6c44ef85bc80f47d17bc071ec5350d"
+    },
+    "hia/src/bench/workload.hepta": {
+      "bytes": 20555,
+      "sha256": "8f5a2b5c819521a4e4a53336e547f6648f278d95a561cef68470b387083f76a3"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/math/binary64.hepta": {
+      "bytes": 21416,
+      "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
+    }
+  },
+  "source_parent": "0a8a71c6ca83ae9622876da42326723b3413ad00",
+  "string_basename_row": 118,
+  "string_rows": 117,
+  "structural_count_invariant": [
+    "Normal br_report invokes br_line exactly base 16/107/117 times, each br_line emits exactly one terminal LF; only rows117/118/119 copy arbitrary display strings. All reachable literal, enum, signature, integer/date, float and textual hexadecimal emissions are LF-free.",
+    "BRPT0002 normal semantics stamp emits exactly one additional LF; replay errors bypass br_report entirely.",
+    "For file state2/3, path and basename each add one record LF plus their actual embedded LF byte counts; error row119 is rendered only after file fixedpoint in state3 and excluded.",
+    "Input copy lies at scratch8192; display path/name contiguous at9040 with lengths9016/9024, unchanged original preflight validates total UTF8 extent and output staging starts after complete input. No renderer writes overlap copied input.",
+    "Return same premetadata LF count from structural body count + optional stamp +2 + exact original br_lines over path/name bytes only. Existing metadata +2, fixedpoint iterations, br_move/copy, all admission and guards remain literal unchanged. All accepted path/basename bytes including LF and CRLF are counted."
+  ]
+}

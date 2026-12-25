@@ -1,0 +1,59 @@
+{
+  "active_R3_report_object": {
+    "bytes": 283160,
+    "sha256": "557cc76fd4d06fded8eb747bd4d42d86a209d696edaa05c75ebab0cc6d2e561d"
+  },
+  "binary": {
+    "bytes": 5028128,
+    "sha256": "e288e8b35adbd020cf6c936fbff3e92d8e90ff46499c37f2de295de676c9d3bb"
+  },
+  "bridge_fixture": {
+    "bytes": 11109,
+    "sha256": "19b0bd055037f83135a0f1dab7096c9221007d42bf8757169b9ae79f9d8dbd7b"
+  },
+  "candidate_measurement_not_run": true,
+  "candidate_named_object": {
+    "bytes": 284200,
+    "sha256": "8e014886a5c80f5ab08786fbf9449232ac3ae933c25273df55ed0de6bd6c5907"
+  },
+  "candidate_original_object": {
+    "bytes": 284160,
+    "sha256": "a5fec8d67d8cd7add94e5f874fb1f46716ef7fe4d1a10eaf678f6e6230d78ff5"
+  },
+  "compile_stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "current_original_dependency_identities": {
+    "clap": {
+      "bytes": 14186,
+      "sha256": "5bf72390470619cc78dbd5e98a50fe155293a8d1f3f44c489bc89d8267fa8d38"
+    },
+    "sha2": {
+      "bytes": 708224,
+      "sha256": "5f7cbdf6a5b07271f02ad7d263a94a9ad4b64a48b5eec67ab381517df945f830"
+    },
+    "trnm_executor": {
+      "bytes": 449106,
+      "sha256": "5ca0caa346d077d5ef71314716c531188a9086bd65e4efe7f369485c2d870717"
+    },
+    "trnm_types": {
+      "bytes": 2988838,
+      "sha256": "0453ebc9d93ffb75b189890284e16befef4678705e23008e7578455d3d93c78e"
+    }
+  },
+  "fixture_glue": {
+    "bytes": 24516,
+    "sha256": "9b7d5dc17a9b1c84b322fe25343a85c510d34dac575b8b3f2e184c439c29c1d9"
+  },
+  "harness": {
+    "bytes": 1923,
+    "sha256": "01bbe32efffa2ab63753dea05b1fe15ae8219e5598674a9e39fcd663d2867b8c"
+  },
+  "same_exact_historical_fixture": true,
+  "schema": "trnm.m17.structural-lf-matched-native-renderer-build.v1",
+  "source": {
+    "bytes": 257787,
+    "sha256": "825a83b3ce221080814810e75373dd105f6897e8c50c4e9ad9073826af527da3"
+  }
+}

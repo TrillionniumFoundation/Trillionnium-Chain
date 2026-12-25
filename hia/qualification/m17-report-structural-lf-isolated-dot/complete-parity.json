@@ -1,0 +1,43 @@
+{
+  "active_source": {
+    "bytes": 200554,
+    "sha256": "f5716b3868209e8a47552f6dffaa35cb2603dd435c5d1b0a5c4044adc9521ae3"
+  },
+  "all_valid_rows": 318,
+  "candidate": {
+    "bytes": 257787,
+    "sha256": "825a83b3ce221080814810e75373dd105f6897e8c50c4e9ad9073826af527da3"
+  },
+  "complete_input_output_scratch_exact": true,
+  "existing_fixture": {
+    "bytes": 14587,
+    "sha256": "b87fa673a5f888700d74e62a4f5ecbfba81c93ad45e0c7ab1371647f59a190c3"
+  },
+  "groups": {
+    "general_states": 210,
+    "numeric_domain": 14,
+    "profile_disabled": 42,
+    "replay_controls": 20,
+    "retained": 32
+  },
+  "production_activation": false,
+  "refusals": 45,
+  "roles": {
+    "direct": {
+      "active_artifact_sha256": "1d134c9f98d5352d0a5b677b549c60c866cfc28e44521a60743aa4d638029228",
+      "atomic_refusals": 45,
+      "candidate_artifact_sha256": "6eb823493a59217cb21547578d4fbdaa99eb19aa93463c726d076bf3156723c5",
+      "complete_buffer_rows": 318,
+      "complete_input_output_scratch_sha256": "b04ca3180ea999b310b48201b036a9bc5df4d5f24e9eee5571158df5655e0ee9"
+    },
+    "selfhost": {
+      "active_artifact_sha256": "cc69e89e1a72a7d31f23fc862f9691233a7a19d9628da7151668761ce5d81caf",
+      "atomic_refusals": 45,
+      "candidate_artifact_sha256": "af31cefe3d45df03d4b1690d31b330562115c2a450af42e9753314b4d78fe5ff",
+      "complete_buffer_rows": 318,
+      "complete_input_output_scratch_sha256": "b04ca3180ea999b310b48201b036a9bc5df4d5f24e9eee5571158df5655e0ee9"
+    }
+  },
+  "schema": "trnm.m17.structural-lf-report-complete-buffer-parity.v1",
+  "status": "PASS_EXACT_BOTH_VERSIONS_STATES_AND_ATOMIC_REFUSALS"
+}

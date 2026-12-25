@@ -1,0 +1,24 @@
+{
+  "actual_stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "all_three_original_active_candidate_equal": true,
+  "literal_same_prior_verified_frame": true,
+  "measurement_not_run": true,
+  "original_full_persisted_file": {
+    "bytes": 4382,
+    "sha256": "63905b67d2339da4961ba3e4bb40429035d746d06c0c2148404d71e16d15d29e"
+  },
+  "original_full_stdout": {
+    "bytes": 4312,
+    "sha256": "e44c4ab68bbdc882d94bcc54b64a8806a657aa0c9e15f43a4b1166beb6a75614"
+  },
+  "prior_verification_stdout": {
+    "bytes": 8775,
+    "sha256": "3137a2363d5a85db1d2e42162cebf809f431354de960185e3cc0640f4153dc5f"
+  },
+  "production_activation": false,
+  "schema": "trnm.m17.structural-lf-same-historical-frame-parity.v1",
+  "status": "PASS_EXACT_ORIGINAL_R3_AND_CANDIDATE_COMPLETE_OUTPUT"
+}
