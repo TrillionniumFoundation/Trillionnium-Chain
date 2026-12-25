@@ -197,12 +197,18 @@ pub fn configure_if_selected() -> bool {
     );
     assert_eq!(
         binding::SCHEMA,
-        "trnm.worker-task-lock-aarch64-static-binding.v1"
+        "trnm.worker-task-lock-aarch64-static-binding.v2"
     );
     assert_eq!(binding::TARGET, TARGET);
     assert_eq!(binding::TOOLCHAIN_REVISION, TOOLCHAIN);
     assert_eq!(binding::DIRECT_ENTRY_SHA256, DIRECT_ENTRY);
     assert_eq!(binding::PROFILE, "aarch64-direct");
+    assert_eq!(
+        binding::PATH_ENTRY_PROFILE,
+        "trnm.worker-task-lock.aarch64-rust-slice-extent.v1"
+    );
+    const { assert!(!binding::PATH_HAS_FIXED_BUSINESS_CAPACITY) };
+    assert_eq!(binding::PATH_LENGTH_REPRESENTATION_MAX, isize::MAX as usize);
     assert_eq!(binding::KERNEL_PAGE_BYTES, 4096);
     assert_eq!(kernel_page_bytes(), binding::KERNEL_PAGE_BYTES);
     assert_eq!(
@@ -234,6 +240,11 @@ pub fn configure_if_selected() -> bool {
         "hia/platform/worker_task_lock_aarch64_v1/elf_binding.py",
         "hia/platform/worker_task_lock_aarch64_v1/static_binding.py",
         "hia/platform/worker_task_lock_aarch64_v1/static_build.py",
+        "hia/platform/worker_task_lock_aarch64_v1/borrowed_extents.py",
+        "hia/platform/worker_task_lock_aarch64_v1/wide_path_binding.py",
+        "hia/platform/worker_clock_aarch64_v1/static_build.py",
+        "hia/tools/direct_target.py",
+        "hia/toolchain-targets.lock.json",
         "hia/platform/worker_journal_lock_aarch64_v1/contract.py",
         "hia/platform/worker_journal_file_aarch64_v1/contract.py",
         "hia/toolchain.lock.json",

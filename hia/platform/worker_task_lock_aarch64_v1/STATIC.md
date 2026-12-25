@@ -10,7 +10,8 @@ object constructor.
 ## Source and link contract
 
 [static_build.py](static_build.py) accepts the exact qualified platform object,
-the exact direct HIA path object and the qualified Journal image. It runs
+the exact direct HIA path object, its complete current and bounded receipts,
+the unchanged Core and the qualified Journal image. It runs
 ordinary relocatable composition, then makes the four private helper symbols
 local before packaging one deterministic archive member. No compiler supplies
 replacement TaskLock machine instructions.
@@ -42,9 +43,21 @@ bytes and applies the layout to the final executable. Merely enabling the
 feature does not select an architecture-specific implementation. The existing
 selfhost selector remains unchanged and is reached for its original profile.
 
-The profile uses a 4096-byte Linux kernel page contract. The currently inherited
-direct path object uses the fixed upstream 1 MiB foreign-buffer capacity;
-arbitrary larger borrowed input is an explicit remaining qualification domain.
+The profile uses a 4096-byte Linux kernel page contract. Its explicit
+[actual-slice entry](borrowed_extents.py) consumes each synchronous Rust slice's
+pointer and actual extent. It rejects nonempty null, address wrap, overlapping
+mutable ranges and extents beyond Rust's isize::MAX representation boundary
+before touching caller memory. There is no fixed business-input capacity.
+The caller must supply live allocations and valid exclusive mutable borrows;
+this entry does not establish pointer provenance or allocation liveness.
+
+[wide_path_binding.py](wide_path_binding.py) fixes the complete original bounded
+receipt except its external output pathname, derives the entire current receipt,
+and checks unchanged Core bytes, every nonentry function and all relocations.
+The upstream bounded API is preserved as an independent comparison artifact.
+The Cargo manifest and typed table explicitly bind this entry profile and the
+absence of a fixed business-input capacity. Native wide-path comparisons and
+all ordinary Worker suites remain separate actual qualification steps.
 The original path corpus, filesystem cases, original Rust comparisons and
 fork/descriptor lifecycle remain separately retained by the callable
 TaskExecutionLock foundation. The static and Cargo reports identify the

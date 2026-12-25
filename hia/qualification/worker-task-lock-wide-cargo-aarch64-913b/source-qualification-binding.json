@@ -1,0 +1,165 @@
+{
+  "all_original_qualification_source_roots_unchanged": true,
+  "all_qualified_source_files_byte_and_mode_identical": true,
+  "arm_and_x64_whole_source_identity_equal": true,
+  "complete_source_inverse": {
+    "identity": {
+      "bytes": 9844,
+      "sha256": "b2eb9b1042de4b09d11405c8bb1b1adc32e2b9e0efb81ee97396fa9c10d607a5"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-arm64-publication-b-r1/qualified-source-gates-r1/complete-source-inverse.json"
+  },
+  "postqualification_code_changes": [],
+  "postqualification_metadata_changes": {},
+  "product_changes": {
+    "config/hia-migration-additions-v2.json": {
+      "blob": "7ad47d4133e32bd9f9b2ac19203994ebfb59f6a6",
+      "identity": {
+        "bytes": 297094,
+        "sha256": "16c0a87e50d850b42e6a687b75a68b120cd4a12ca250b2dc3243b3cad8b7b66a"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "blob": "bc2439720512fe3072f3a8e6a184705a25a1dd44",
+      "identity": {
+        "bytes": 881928,
+        "sha256": "f7beee7d5d218951ea79886d6bf050a8dd67c8e0c3f7f993fe92afd4d6c0ff52"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_task_lock_aarch64_v1/STATIC.md": {
+      "blob": "12237e0f143406383c654714ee2930207d595eb0",
+      "identity": {
+        "bytes": 4080,
+        "sha256": "cef561de98202efb460cc111bea3e361363b56639696665476f1b0873ac67b8f"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_task_lock_aarch64_v1/borrowed_extents.py": {
+      "blob": "02632c61c6b37b79bd6ea6159f65ba64d27a679e",
+      "identity": {
+        "bytes": 20093,
+        "sha256": "b832ab843455b4efcf208c60874866eb1f2a3a53b8e6b9098f71ef02088a5e43"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_task_lock_aarch64_v1/static_build.py": {
+      "blob": "a473ae4a03aeed34bb3c70b1a450eb88711e7a54",
+      "identity": {
+        "bytes": 16340,
+        "sha256": "8f56dd7355f53ab3be84cebff5a8e221d6408367383db8f93a0c90f70ee06b8b"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_task_lock_aarch64_v1/wide_path_binding.py": {
+      "blob": "5475cb6991e5395077868a6a16f602a9d1708902",
+      "identity": {
+        "bytes": 8539,
+        "sha256": "935173659a67d463a8e7932f2221935116668915a7481a1ac6f891fc88bbc8ac"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/task_lock_binding.rs": {
+      "blob": "96cbd803fa30f0f619c79d1ef4958e2566e95e45",
+      "identity": {
+        "bytes": 65858,
+        "sha256": "5a9295403bbe2d56bcb2d4de476fdb624b90e90b8bcf0280ddb3154b42c4ab49"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/task_lock_source.json": {
+      "blob": "5bdd89014b93692834a5f3d7a21d70209407720d",
+      "identity": {
+        "bytes": 82030,
+        "sha256": "0f6389e170322b23649e8f6008a8a94981496a79d78978563376fa48b90970d9"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_binding.rs": {
+      "blob": "afe87e938df527752c3ae6a6e4f79d8c567bb8c8",
+      "identity": {
+        "bytes": 8801,
+        "sha256": "c6861f36515ab69e484c6cf537dac9688bbe2c6d14c8453c5d76bee81b847e87"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_direct.hex": {
+      "blob": "857d5382f645ecbd3b349e5f3ce46971fe4cf8d2",
+      "identity": {
+        "bytes": 115115,
+        "sha256": "4ca58b159f992df6b5636fd1f8aa97971fe2bb56943d36114b630f4170cf8243"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_source.json": {
+      "blob": "70801fdd46b67ea1d0823b5ee3051680e4836fd1",
+      "identity": {
+        "bytes": 31514,
+        "sha256": "1fc23c0ed4b49a96bd719a698c053c8abab181d74af5a4bdb168b660b880c9b0"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/task_lock_aarch64_build.rs": {
+      "blob": "c741216fd64767fae8fd95de99c99367f8b4b580",
+      "identity": {
+        "bytes": 12198,
+        "sha256": "52e4b9b65048454389ad026e32d227c866ad9edb50eda2150f437aedc816a3c6"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    }
+  },
+  "publication_source_map": {
+    "identity": {
+      "bytes": 2089773,
+      "sha256": "6c9928db6df7f05c5be125bc1be0a19c99bdc5e26e5f28f95dc0736b31cab5a2"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-arm64-publication-b-r1/qualified-source-gates-r1/publication-source-map.json"
+  },
+  "qualified_runtime_instructions_unchanged": true,
+  "qualified_source_map": {
+    "identity": {
+      "bytes": 2089773,
+      "sha256": "6c9928db6df7f05c5be125bc1be0a19c99bdc5e26e5f28f95dc0736b31cab5a2"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r2/products/proof/source-after.json"
+  },
+  "requalification_claimed": false,
+  "schema": "trnm.worker-task-wide.exact-qualification-to-publication-sources.v1",
+  "source_count": 10813,
+  "source_gate": {
+    "identity": {
+      "bytes": 34453,
+      "sha256": "dbc1c26ab30e0566f364c9cd8d8a78e708c8e5957c0fdeece60fc19b4ed58d78"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-arm64-publication-b-r1/qualified-source-gates-r1/result.json"
+  },
+  "whole_source_map_byte_identical": true
+}

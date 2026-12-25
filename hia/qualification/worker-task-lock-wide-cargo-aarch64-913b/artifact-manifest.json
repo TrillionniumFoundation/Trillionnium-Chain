@@ -1,0 +1,749 @@
+{
+  "admitted_file_count": 20795,
+  "all_deduplicated_originals_compared_byte_for_byte": true,
+  "all_original_files_reconstructed_equal": true,
+  "chunk_limit_bytes": 8388608,
+  "complete_current_finite_dependency_closure": true,
+  "complete_original_qualification_and_failure_catalog": {
+    "identity": {
+      "bytes": 166133,
+      "sha256": "67e13cd35f4d966e021ab645fc1abca426e28deece525a2da7c84180f9b6e6bd"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/qualified-cargo-handoff-r2/complete-result-and-controller-catalog.json"
+  },
+  "current_native_reference_count": 257,
+  "current_qualification_reference_count": 1638,
+  "current_qualifications": {
+    "arm": {
+      "identity": {
+        "bytes": 14451,
+        "sha256": "b79e7141ad1500375b996326b03636bd083b847212f7626eaa5f3c071cc3c2ea"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r2/result.json"
+    },
+    "x64": {
+      "identity": {
+        "bytes": 377243,
+        "sha256": "f65f2d7cd19195e72e88c846b39f93f2c0c13ceaeb77dd0ac355bcbe6da81794"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/incoming-complete-x64-originals-r1/objects/f65f2d7cd19195e72e88c846b39f93f2c0c13ceaeb77dd0ac355bcbe6da81794"
+    },
+    "x64_originals": {
+      "identity": {
+        "bytes": 8110,
+        "sha256": "cc247e53010688236c292b28edcebde94a39959de6568d778c95d05c1a0e6a11"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/incoming-complete-x64-originals-r1/result.json"
+    }
+  },
+  "encoded_unique_bytes": 783177160,
+  "excluded_duplicate_or_build_cache_directories": [
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/repository",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/incoming-complete-x64-originals-r1/objects",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/incoming-complete-x64-originals-r1/incoming/originals.tar.gz",
+      "reason": "Exact transport archive is preserved privately; every one of its 16,555 original members is independently retained and all 10,521 whole objects were fully reconstructed. The compressed transport container itself is not republished."
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r2/products/proof/refuse-unknown-profile-target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r2/products/proof/boundary-feature-unselected-target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r2/products/proof/cargo-home",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r2/products/proof/refuse-missing-feature-target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r2/products/proof/boundary-selected-target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r2/products/proof/boundary-default-target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r2/products/proof/default/target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r2/products/proof/feature-unselected/target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r2/products/proof/selected/target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r1/products/proof/refuse-unknown-profile-target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r1/products/proof/boundary-feature-unselected-target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r1/products/proof/cargo-home",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r1/products/proof/refuse-missing-feature-target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r1/products/proof/boundary-selected-target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r1/products/proof/boundary-default-target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r1/products/proof/default/target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r1/products/proof/feature-unselected/target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r1/products/proof/selected/target",
+      "reason": "complete source map or build cache; every directly referenced input resolves individually"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/complete-artifact-collection-admission-r2",
+      "reason": "current finite admission outputs appended to final assembly after this plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-arm64-publication-b-r1/repository",
+      "reason": "complete core inherited from exact parent plus exact twelve-source delta; current referenced source originals retained individually"
+    }
+  ],
+  "explicit_original_owner_and_test_source_files": 298,
+  "files_count": 20940,
+  "files_shards": [
+    {
+      "identity": {
+        "bytes": 184131,
+        "sha256": "0832f0189a9efa3bf651078cfc5807edd925201fe959c85adc545ef3fdc9607d"
+      },
+      "path": "manifests/files-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 187588,
+        "sha256": "ce689562023a806f7e2a82a6d16d9e51694878890ccca871f95a585dd62505a5"
+      },
+      "path": "manifests/files-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 215363,
+        "sha256": "17256a2e1fe55af3bb1be291e33ade70379102222ba6da13ed2be2dde55d3d55"
+      },
+      "path": "manifests/files-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 206267,
+        "sha256": "71d8d57b355dd9b00bcb7f99e1cd1cae380929d7e863a6204b1025d8d8babf5c"
+      },
+      "path": "manifests/files-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 211852,
+        "sha256": "4a751763e8d63e884f47d9ace4375d5388c6151d935d352cc6d0bd02e6ccdc3d"
+      },
+      "path": "manifests/files-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 225230,
+        "sha256": "0026798286251b89459da67b964b1dce4981259c1c9b10c790eabb542f144930"
+      },
+      "path": "manifests/files-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 232005,
+        "sha256": "85a6e6d552600dfa46c7d9813dbbc1a30b2c1566f21dca2ec180d43be1dd3559"
+      },
+      "path": "manifests/files-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 216644,
+        "sha256": "1a28fc3fd1114e1fd7b1b405b4dc773ae5f9409f0f582c27f83c8bd20699dfc6"
+      },
+      "path": "manifests/files-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 217374,
+        "sha256": "c2e7f9c879753eb77770a201484aea3b2f3a1f25e73be3bc3084843129d7ed6e"
+      },
+      "path": "manifests/files-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 237910,
+        "sha256": "b4f538b368c02211a6d39289e0619d8c732bb6a5d3ad7a7260aaf554c9e7fb1b"
+      },
+      "path": "manifests/files-00009.json"
+    },
+    {
+      "identity": {
+        "bytes": 241643,
+        "sha256": "6dee56e413309b7f3588e3f7bdfe3cbbacd23ffd717a21f8e35433be31ca91b3"
+      },
+      "path": "manifests/files-00010.json"
+    },
+    {
+      "identity": {
+        "bytes": 239840,
+        "sha256": "10a20411f34fecf88d76ab6cc4a9d2eea94e6e8382d793ce73361c50fd3048b1"
+      },
+      "path": "manifests/files-00011.json"
+    },
+    {
+      "identity": {
+        "bytes": 240343,
+        "sha256": "d6bb7e89b6a240d13fb964a0834be48243dea4d71e170203d66d9118ec9da650"
+      },
+      "path": "manifests/files-00012.json"
+    },
+    {
+      "identity": {
+        "bytes": 237451,
+        "sha256": "d972a0f219f13423e794fdf059424696f05772360a59f7767d7025fd1afff51a"
+      },
+      "path": "manifests/files-00013.json"
+    },
+    {
+      "identity": {
+        "bytes": 235204,
+        "sha256": "7d2e6147b7c99b0a6030d6f3ce917ce28e4737a6eb89719a93799c567947e1aa"
+      },
+      "path": "manifests/files-00014.json"
+    },
+    {
+      "identity": {
+        "bytes": 236422,
+        "sha256": "0ae4e4cd21ddfadf431aac05717f8220f3c007ed584ab7d7bcf00c255704d6e5"
+      },
+      "path": "manifests/files-00015.json"
+    },
+    {
+      "identity": {
+        "bytes": 238726,
+        "sha256": "ee07a3bc3ea8cff2f1bb9083b84f16c216226f1ad649f3892bb8ae44fd68ed8f"
+      },
+      "path": "manifests/files-00016.json"
+    },
+    {
+      "identity": {
+        "bytes": 248630,
+        "sha256": "8007d6a7ff985c7b800f9efa58dc59b4b44535cadf1c441dbb735abe214ab3f0"
+      },
+      "path": "manifests/files-00017.json"
+    },
+    {
+      "identity": {
+        "bytes": 252752,
+        "sha256": "cdd94c69cac25e07617ffc4135b8be4e83cc5b518b704cf3cd5246bd4b434656"
+      },
+      "path": "manifests/files-00018.json"
+    },
+    {
+      "identity": {
+        "bytes": 253400,
+        "sha256": "95d1a335121bd7cd298a993f5a0dc6e9232ae0b15656c14b96615796a59eb1eb"
+      },
+      "path": "manifests/files-00019.json"
+    },
+    {
+      "identity": {
+        "bytes": 248687,
+        "sha256": "7d80be74a449c411f949efdadc7050510c508dc1471e940adb2cc99e3ada5f33"
+      },
+      "path": "manifests/files-00020.json"
+    },
+    {
+      "identity": {
+        "bytes": 233628,
+        "sha256": "7052b031a8ffe3f7ebac8baff8ff8a4260c0e2dcd94163cf3c654cbea5b94b50"
+      },
+      "path": "manifests/files-00021.json"
+    },
+    {
+      "identity": {
+        "bytes": 232619,
+        "sha256": "8406405e06d4902202cb1424032da464cf71e34a97cfb45234f8e5c28282ac17"
+      },
+      "path": "manifests/files-00022.json"
+    },
+    {
+      "identity": {
+        "bytes": 234907,
+        "sha256": "60bcf97881fb667fceca21442bd542712aebc5166cb29a8f3d3637dcf0813919"
+      },
+      "path": "manifests/files-00023.json"
+    },
+    {
+      "identity": {
+        "bytes": 231723,
+        "sha256": "580553326aa061ec6ec2f1b79064bc342dcbcf2020db1f7c4ea17230562619d7"
+      },
+      "path": "manifests/files-00024.json"
+    },
+    {
+      "identity": {
+        "bytes": 233180,
+        "sha256": "9ad72f6ac35e245c84c639c174f8c3aa330b930858a4e6b55f4fcb0892f9a902"
+      },
+      "path": "manifests/files-00025.json"
+    },
+    {
+      "identity": {
+        "bytes": 242837,
+        "sha256": "5d9bab0329326f1b12402744d64ece0b1224e8790f1424df43df96a787204e33"
+      },
+      "path": "manifests/files-00026.json"
+    },
+    {
+      "identity": {
+        "bytes": 247893,
+        "sha256": "06b9555f0952c9839f21fcce6242c352584112f2f57180db92702cb3c6c0f9f6"
+      },
+      "path": "manifests/files-00027.json"
+    },
+    {
+      "identity": {
+        "bytes": 245755,
+        "sha256": "8a320e2ec9b90cac9ddde143a8c4965656f046dd4817d563b6b93ab5fcaafa76"
+      },
+      "path": "manifests/files-00028.json"
+    },
+    {
+      "identity": {
+        "bytes": 246085,
+        "sha256": "915aa6a032fa33b0c607572a864fde1d17a85026128adf4c0d51884f411a2cd8"
+      },
+      "path": "manifests/files-00029.json"
+    },
+    {
+      "identity": {
+        "bytes": 256872,
+        "sha256": "3db5973f480a8029e40f71c589438bdd781381392adaf045b58edb8a7d9ecf3f"
+      },
+      "path": "manifests/files-00030.json"
+    },
+    {
+      "identity": {
+        "bytes": 268569,
+        "sha256": "953dffe931c82812e0f3dd34071b4c0f25fa12f0489887a64bbffcaf756a5af8"
+      },
+      "path": "manifests/files-00031.json"
+    },
+    {
+      "identity": {
+        "bytes": 271174,
+        "sha256": "0b40d9c36f9f60e0d4830fa48460b77ba24c4c2bb207278ec98f1c22aed91e85"
+      },
+      "path": "manifests/files-00032.json"
+    },
+    {
+      "identity": {
+        "bytes": 270198,
+        "sha256": "6d8c7ce32723d497e80188de3f9c5784aa7b619f8a03dd1fae03c32d0555f758"
+      },
+      "path": "manifests/files-00033.json"
+    },
+    {
+      "identity": {
+        "bytes": 251153,
+        "sha256": "fc025ae1d43b3010d1619c96523ddee54bcb0ffbb5d8fe329a6fbd7b337d7aa2"
+      },
+      "path": "manifests/files-00034.json"
+    },
+    {
+      "identity": {
+        "bytes": 268591,
+        "sha256": "f6289f0e4da313f2a688ae090d7445829bbcdaf0b8361f15745469d627661f2d"
+      },
+      "path": "manifests/files-00035.json"
+    },
+    {
+      "identity": {
+        "bytes": 268478,
+        "sha256": "cacc0a800856863afedcb60a5e1adc3878400272eec88529c1c6d90fb9bb38f6"
+      },
+      "path": "manifests/files-00036.json"
+    },
+    {
+      "identity": {
+        "bytes": 268570,
+        "sha256": "f2bb8b8677eee5a49031ccfbc38a5dd931da6b439791993f943cc11b1fbea0c1"
+      },
+      "path": "manifests/files-00037.json"
+    },
+    {
+      "identity": {
+        "bytes": 252277,
+        "sha256": "3d6e44ad4a1930ddb2322cd4aa75923f6fe2709906f14205dade2c485dd02221"
+      },
+      "path": "manifests/files-00038.json"
+    },
+    {
+      "identity": {
+        "bytes": 240574,
+        "sha256": "6840a074ff7114ffe8e93b20eed86e65a940116d4334b3301ea90826299dcfd4"
+      },
+      "path": "manifests/files-00039.json"
+    },
+    {
+      "identity": {
+        "bytes": 240658,
+        "sha256": "5938b9ca0c17ca5f941e62687ebcdec026ddb508470bd08baa7b6cf47d4bb8ab"
+      },
+      "path": "manifests/files-00040.json"
+    },
+    {
+      "identity": {
+        "bytes": 202978,
+        "sha256": "caa58377f86e437342a112e81f2b41279ffd2fbbb2c336d32378f1d971dcd0d6"
+      },
+      "path": "manifests/files-00041.json"
+    }
+  ],
+  "frozen_original_evidence_file_count": 1948,
+  "historical_external_ancestor_reference_materialization_claimed": false,
+  "new_git_file_limit_bytes": 16777216,
+  "objects_count": 12805,
+  "objects_shards": [
+    {
+      "identity": {
+        "bytes": 363678,
+        "sha256": "94662a507892a92ab8a4abb45f7371ce8f5df0555bc6b92f22cb4227ad8d1d4f"
+      },
+      "path": "manifests/objects-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 363705,
+        "sha256": "d8192328c5a5634ae798208dc170dedd2decf55d44bbf75ff89e8e59ecd21efd"
+      },
+      "path": "manifests/objects-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 363723,
+        "sha256": "e7ec5e12f1f32e4b9b9650c50ed4c39dadf733c3c7c93f3b91f51267bc3d9342"
+      },
+      "path": "manifests/objects-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 363664,
+        "sha256": "4e93ab940b217fa0fcee370d428770e2de1fb7f6136e40f654f5d6a1deb2c2dd"
+      },
+      "path": "manifests/objects-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 363570,
+        "sha256": "c908e86ea224c5643210e86024565baf86692a69b643ec432bac9c29c2040a5c"
+      },
+      "path": "manifests/objects-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 364045,
+        "sha256": "d6aac7fa9a630db628c5609af818914a4d0327135be4e4bba00ba577eb8d6d8e"
+      },
+      "path": "manifests/objects-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 363964,
+        "sha256": "9643d0c14e99acfca3983675997b31144cce68593e5c4cf48696735319e154ca"
+      },
+      "path": "manifests/objects-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 363620,
+        "sha256": "676c745c4fb6633d097e614dfc93191e1399cec7fc6c604222a540db54feb545"
+      },
+      "path": "manifests/objects-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 363651,
+        "sha256": "8244e89223f7c124a08dbc5014477ebcfbf4609bedf2d0a253a0d5dd8296990a"
+      },
+      "path": "manifests/objects-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 365558,
+        "sha256": "aee1c42443bf066620f6fc9d385d052fae6cbabcc133508d921a7583bff21f0d"
+      },
+      "path": "manifests/objects-00009.json"
+    },
+    {
+      "identity": {
+        "bytes": 363615,
+        "sha256": "fd67ce5de79e59c669261ac42e6672a6b48166fcc68b722b645cfedabd5985da"
+      },
+      "path": "manifests/objects-00010.json"
+    },
+    {
+      "identity": {
+        "bytes": 364033,
+        "sha256": "993eb3c9e19896fc505ed5f640da9ab287641c3a9c1f521da938f5b2f87bedfd"
+      },
+      "path": "manifests/objects-00011.json"
+    },
+    {
+      "identity": {
+        "bytes": 363978,
+        "sha256": "6d2a91afe4291af301faf04f1587b0b2ee337a67b277186a4ac76eb7f09090f8"
+      },
+      "path": "manifests/objects-00012.json"
+    },
+    {
+      "identity": {
+        "bytes": 364615,
+        "sha256": "aad48e8a548bc13de38b47e32b9a90c03d2787f64a6cb0631627732b0f87f05c"
+      },
+      "path": "manifests/objects-00013.json"
+    },
+    {
+      "identity": {
+        "bytes": 364026,
+        "sha256": "5671185630b3bd002d24c2658ce0829c4215207fb88949091e69f9d3fc4ea1af"
+      },
+      "path": "manifests/objects-00014.json"
+    },
+    {
+      "identity": {
+        "bytes": 363663,
+        "sha256": "c3d264341143952613c37555676a387dc422fbf3a869c422963e28ab294b6ce0"
+      },
+      "path": "manifests/objects-00015.json"
+    },
+    {
+      "identity": {
+        "bytes": 363574,
+        "sha256": "39c5958295e9f4fd3fd35a04acd67c835b74106bef9c765d676567cea0113ccc"
+      },
+      "path": "manifests/objects-00016.json"
+    },
+    {
+      "identity": {
+        "bytes": 363689,
+        "sha256": "b856c6a4727514a77a92dd5c5a62d7fd2ad77ccc4dc71ff78652a4b1e8a4ec06"
+      },
+      "path": "manifests/objects-00017.json"
+    },
+    {
+      "identity": {
+        "bytes": 363653,
+        "sha256": "be3eec93384f4aea48db6a85fc8de22f55b4409ca36c2784f6b1ed267cf05da7"
+      },
+      "path": "manifests/objects-00018.json"
+    },
+    {
+      "identity": {
+        "bytes": 363638,
+        "sha256": "38e62f56732a31a90ba78dc5c47af72573e976fcf82e3d4b8c5d82b94b75b97d"
+      },
+      "path": "manifests/objects-00019.json"
+    },
+    {
+      "identity": {
+        "bytes": 363701,
+        "sha256": "7dd441b9026e2d8e012080439600b3154011fb640bdbb8f4197f556c7d7f1f12"
+      },
+      "path": "manifests/objects-00020.json"
+    },
+    {
+      "identity": {
+        "bytes": 370300,
+        "sha256": "802e2fb70ebfff49d20ac43b344795da25f1604dc3c37270d89298645c53ed1e"
+      },
+      "path": "manifests/objects-00021.json"
+    },
+    {
+      "identity": {
+        "bytes": 363608,
+        "sha256": "75066278ef9e59198f2c6520ac7cd6545297f21fe36abc432c2dfea8587ef828"
+      },
+      "path": "manifests/objects-00022.json"
+    },
+    {
+      "identity": {
+        "bytes": 363751,
+        "sha256": "7565207c9307afbf00a09a208f1126d26119e5707795ec02c03b98b492976f59"
+      },
+      "path": "manifests/objects-00023.json"
+    },
+    {
+      "identity": {
+        "bytes": 363675,
+        "sha256": "a98c2d5ea1b6aa17fdc2088e6a6b57edf42260b6121723bce2aa2cbeddedce3c"
+      },
+      "path": "manifests/objects-00024.json"
+    },
+    {
+      "identity": {
+        "bytes": 221935,
+        "sha256": "994e2c676f9ecf783f96a0701fc9f2e1e267cd580bf4042debdef4e3d9314a3d"
+      },
+      "path": "manifests/objects-00025.json"
+    }
+  ],
+  "original_deb_archives_preserve_package_symlink_topology": true,
+  "original_file_bytes": 5316599892,
+  "original_linux_and_host_mode_views_retained": true,
+  "publication_source_map_identity": {
+    "bytes": 2089773,
+    "sha256": "6c9928db6df7f05c5be125bc1be0a19c99bdc5e26e5f28f95dc0736b31cab5a2"
+  },
+  "qualified_root_failure_original_labels": [
+    {
+      "error": "ValueError('all original functions and 36 CALL26 sites')",
+      "label": "qualified-originals/actual-slice-guards-native-r1/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual Task guard command actual-task-wide-guards-and-original-rust')",
+      "label": "qualified-originals/actual-slice-guards-native-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete admitted source and original index/ref interval')",
+      "label": "qualified-originals/actual-slice-source-admission-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual six guard commands and original report links')",
+      "label": "qualified-originals/cargo-artifact-materialization-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "qualified-originals/cargo-worker-qualification-r1/products/proof/default/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "qualified-originals/cargo-worker-qualification-r1/products/proof/feature-unselected/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "original complete Worker suite/Clippy failed",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r1/native-controller.py\", line 328, in <module>\n    need(all(profile[\"status\"]==\"PASS\" for profile in profiles.values()),\"original complete Worker suite/Clippy failed\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r1/native-controller.py\", line 11, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: original complete Worker suite/Clippy failed\n",
+        "type": "ValueError"
+      },
+      "label": "qualified-originals/cargo-worker-qualification-r1/products/proof/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "qualified-originals/cargo-worker-qualification-r1/products/proof/selected/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual native command failed: native-three-profile-full-worker",
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 68, in <module>\n    command(\"native-three-profile-full-worker\",argv,18000)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 34, in command\n    need(row[\"exit_code\"]==0 and not row[\"timed_out\"],\"actual native command failed: \"+name)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 7, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: actual native command failed: native-three-profile-full-worker\n",
+        "type": "ValueError"
+      },
+      "label": "qualified-originals/cargo-worker-qualification-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "original complete Worker suite/Clippy failed",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r1/native-controller.py\", line 328, in <module>\n    need(all(profile[\"status\"]==\"PASS\" for profile in profiles.values()),\"original complete Worker suite/Clippy failed\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r1/native-controller.py\", line 11, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: original complete Worker suite/Clippy failed\n",
+        "type": "ValueError"
+      },
+      "label": "qualified-originals/constant-assertion-source-admission-r1/retained-originals/inner-result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual native command failed: native-three-profile-full-worker",
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 68, in <module>\n    command(\"native-three-profile-full-worker\",argv,18000)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 34, in command\n    need(row[\"exit_code\"]==0 and not row[\"timed_out\"],\"actual native command failed: \"+name)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 7, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: actual native command failed: native-three-profile-full-worker\n",
+        "type": "ValueError"
+      },
+      "label": "qualified-originals/constant-assertion-source-admission-r1/retained-originals/outer-result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "original complete Worker suite/Clippy failed",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r1/native-controller.py\", line 328, in <module>\n    need(all(profile[\"status\"]==\"PASS\" for profile in profiles.values()),\"original complete Worker suite/Clippy failed\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r1/native-controller.py\", line 11, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: original complete Worker suite/Clippy failed\n",
+        "type": "ValueError"
+      },
+      "label": "qualified-originals/constant-source-x64-transfer-r1/files/original-arm-failure-inner.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual native command failed: native-three-profile-full-worker",
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 68, in <module>\n    command(\"native-three-profile-full-worker\",argv,18000)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 34, in command\n    need(row[\"exit_code\"]==0 and not row[\"timed_out\"],\"actual native command failed: \"+name)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 7, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: actual native command failed: native-three-profile-full-worker\n",
+        "type": "ValueError"
+      },
+      "label": "qualified-originals/constant-source-x64-transfer-r1/files/original-arm-failure-outer.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('original x64 archive and script whole bytes/modes')",
+      "label": "qualified-originals/incoming-x64-metadata-r1/originals/retained-mode-r2-failure.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('Current generated source closure is stale')",
+      "label": "qualified-originals/incoming-x64-metadata-r1/originals/retained-producer-r1-failure.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('original x64 archive and script whole bytes/modes')",
+      "label": "qualified-originals/incoming-x64-metadata-r2/originals/retained-mode-r2-failure.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('Current generated source closure is stale')",
+      "label": "qualified-originals/incoming-x64-metadata-r2/originals/retained-producer-r1-failure.json",
+      "status": "FAIL"
+    }
+  ],
+  "qualified_source_map_identity": {
+    "bytes": 2089773,
+    "sha256": "6c9928db6df7f05c5be125bc1be0a19c99bdc5e26e5f28f95dc0736b31cab5a2"
+  },
+  "raw_unique_bytes": 2148578438,
+  "research_targets": [],
+  "schema": "trnm.worker-task-wide.complete-original-artifacts.v1",
+  "x64_current_reference_count": 809,
+  "x64_original_file_count": 16555
+}

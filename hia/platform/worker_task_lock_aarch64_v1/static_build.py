@@ -16,16 +16,17 @@ import traceback
 from . import contract
 from . import elf_binding
 from . import static_binding
+from . import wide_path_binding
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-SCHEMA = "trnm.worker-task-lock-aarch64-static-binding.v1"
+SCHEMA = "trnm.worker-task-lock-aarch64-static-binding.v2"
 TARGET = "aarch64-unknown-linux-gnu"
 PROFILE = "aarch64-direct"
 TOOLCHAIN_REVISION = "62649f3b05e84ef1309837de52958ca6df8fb923"
 DIRECT_ENTRY_SHA256 = "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8"
-PATH_BYTES = 33832
-PATH_SHA256 = "0e65b3f3c2c3003af16f08efdc4b1d55b26a843eb92adc74ff96a3f1217d0298"
+PATH_BYTES = 33856
+PATH_SHA256 = "591c5b039a3968f7b79d72d33cdfb1aeccdbabb5487a23b4a599f15cad47d346"
 BOUNDARY = "trillionnium/crates/trnm-worker-task-state-boundary"
 NATIVE = BOUNDARY + "/native/task_lock_aarch64_v1"
 MEMBER = "task-lock.o"
@@ -92,6 +93,7 @@ def sources():
         "trillionnium/crates/trnm-worker-agent/build_worker_task_lock_aarch64.rs",
         "trillionnium/crates/trnm-worker-agent/Cargo.toml",
     ))
+    names.update(wide_path_binding.source_names())
     require(32 <= len(names) <= 512, "complete bounded static source closure required")
     return {name: digest(read(ROOT / name)) for name in sorted(names)}
 
@@ -105,6 +107,7 @@ def rust_binding(manifest, raw):
     strings = {
         "SCHEMA": manifest["schema"], "TARGET": manifest["target"],
         "PROFILE": manifest["profile"], "TOOLCHAIN_REVISION": manifest["toolchain_revision"],
+        "PATH_ENTRY_PROFILE": manifest["path_entry_profile"],
         "DIRECT_ENTRY_SHA256": manifest["direct_entry_sha256"],
         "MANIFEST_SHA256": hashlib.sha256(raw).hexdigest(),
         "ARCHIVE_SHA256": manifest["archive"]["sha256"],
@@ -118,6 +121,10 @@ def rust_binding(manifest, raw):
                         ("KERNEL_PAGE_BYTES", manifest["kernel_page_bytes"])):
         require(type(value) is int and value >= 0, "binding extent")
         lines.append(f"pub const {name}: usize = {value};")
+    require(manifest["path_foreign_buffer_capacity_bytes"] is None,
+            "actual slice entries must not declare a fixed business capacity")
+    lines.append("pub const PATH_HAS_FIXED_BUSINESS_CAPACITY: bool = false;")
+    lines.append("pub const PATH_LENGTH_REPRESENTATION_MAX: usize = 9223372036854775807;")
     for name, values in (("EXPORTS", manifest["exports"]),
                          ("RUNTIME_IMPORTS", manifest["runtime_imports"])):
         lines.extend(["#[rustfmt::skip]", f"pub const {name}: &[&str] = &["])
@@ -130,7 +137,8 @@ def rust_binding(manifest, raw):
     return ("\n".join(lines) + "\n").encode()
 
 
-def package(output, platform_object, path_object, journal_image):
+def package(output, platform_object, path_object, journal_image, *, path_receipt,
+            path_core, bounded_path_object, bounded_path_receipt):
     """Execute all four original static consumers and retain every actual command."""
     require(os.uname().sysname == "Linux" and os.uname().machine == "aarch64"
             and os.sysconf("SC_PAGE_SIZE") == contract.KERNEL_PAGE_BYTES == 4096,
@@ -172,6 +180,10 @@ def package(output, platform_object, path_object, journal_image):
         return stdout
     try:
         platform_raw, original_path_raw, image = map(read, (platform_object, path_object, journal_image))
+        path_evidence = wide_path_binding.verify(
+            original_path_raw, read(path_receipt), read(path_core),
+            read(bounded_path_object), read(bounded_path_receipt))
+        result["path_entry_evidence"] = path_evidence
         contract.image_holes(platform_raw)
         contract.lock_image(image)
         require(digest(original_path_raw) == {"bytes": PATH_BYTES, "sha256": PATH_SHA256},
@@ -254,7 +266,10 @@ def package(output, platform_object, path_object, journal_image):
             "runtime_imports": [], "qualified_platform_object": digest(platform_raw),
             "qualified_path_object": digest(original_path_raw), "qualified_journal_image": digest(image),
             "genuine_hia_path": True, "platform_isa_boundary": True,
-            "path_foreign_buffer_capacity_bytes": 1048576,
+            "path_foreign_buffer_capacity_bytes": None,
+            "path_entry_profile": wide_path_binding.entry.PROFILE,
+            "path_entry_contract": wide_path_binding.entry.entry_contract(),
+            "qualified_path_evidence": path_evidence,
             "whole_worker_native": False, "production_activation": False,
             "source_owned_final_link_options": list(LINK_OPTIONS),
         }

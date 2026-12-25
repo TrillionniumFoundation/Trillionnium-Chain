@@ -1,0 +1,249 @@
+{
+  "actual_admission_runtime": {
+    "1a2af052d90-d253-2996c": {
+      "complete": true,
+      "durable": true,
+      "job_id": "1a2af052d90-d253-2996c",
+      "launch_nonce": "dc70bf19fe7bc108c9525a75b75ba94a",
+      "natural_exit_code": 0,
+      "subject": {
+        "identity": {
+          "bytes": 43234,
+          "sha256": "0de783ec3540666638e3b0fdd6d53ac16d792b8e32c9f25ba50890ecbbdf6255"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/complete-artifact-collection-admission-r2/result.json"
+      }
+    }
+  },
+  "actual_original_qualification_reports": {
+    "arm": {
+      "identity": {
+        "bytes": 14451,
+        "sha256": "b79e7141ad1500375b996326b03636bd083b847212f7626eaa5f3c071cc3c2ea"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/cargo-worker-qualification-r2/result.json"
+    },
+    "x64": {
+      "identity": {
+        "bytes": 377243,
+        "sha256": "f65f2d7cd19195e72e88c846b39f93f2c0c13ceaeb77dd0ac355bcbe6da81794"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/incoming-complete-x64-originals-r1/objects/f65f2d7cd19195e72e88c846b39f93f2c0c13ceaeb77dd0ac355bcbe6da81794"
+    },
+    "x64_originals": {
+      "identity": {
+        "bytes": 8110,
+        "sha256": "cc247e53010688236c292b28edcebde94a39959de6568d778c95d05c1a0e6a11"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-product-b-r1/incoming-complete-x64-originals-r1/result.json"
+    }
+  },
+  "actual_original_runtime_parts": [
+    {
+      "identity": {
+        "bytes": 17359,
+        "sha256": "1a734d436f6aa4013303105d3d1e009c38adba5bc10f509d7c0a9df944641ca5"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 43250,
+        "sha256": "023316147b2c6bd825905b07590fd3b48352f4c807e02efba8a0e1a00f5674a1"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r10/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 34167,
+        "sha256": "b1d54ff15009499680c47248b4d14f5dfdfd88f18e17374f4e88fe6afdc530ef"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r11/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 34289,
+        "sha256": "3099c9b47ab4f97463735022bd932804b058a71d2608d7c5c697b3fe19af43f4"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r12/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 9171,
+        "sha256": "5d042d98b12126358778766c3d8091c39ac80cc10afc71a37b26f76a30460203"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r13/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 17890,
+        "sha256": "4f5f4796c43a38dc24bf8a76503f7502b4f737b878f68fa3e202291ae268bad0"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r14/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 26298,
+        "sha256": "0f49cc092ddfdc72defce1368ef5634ba4d4f8ab9e78d0b138252d81c7e03ea2"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r15/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 9244,
+        "sha256": "7c8430c989450df461e98662c318d6f4ec718cc5484e4d3f1814069e53398e5e"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r16/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 8933,
+        "sha256": "08d1dd134f9dd2d014f4fa8d5e964da7ecda576ec4dacc3ebf7da808560a2f1d"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r2/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 25368,
+        "sha256": "ccb00561beca2f92b783d43dbd9e80d62431584c0b23446add00d30c1bace5bc"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r3/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 57983,
+        "sha256": "495edc09bc846b0753584cb3739c5037aa7581895322da0f9b06f1d0142e6763"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r4/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 25727,
+        "sha256": "14e81970bfd9f93b5285e53d4a7d7b30b9ffcec507d740b6f709b712d41c2748"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r5/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 17585,
+        "sha256": "920e7157ea79dd39bbc7705d8cfb2fff21bd844bb609683f265224a368182cc1"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r6/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 25725,
+        "sha256": "b205ee758c64cbca15a55ee06c34526d4bf0db324e6d871f1996b271020c9ccf"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r7/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 26080,
+        "sha256": "4de59d56691b7d23f5de9c843209c6e7229054e6deb8e12e2ba420a5ee388651"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r8/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 17583,
+        "sha256": "1d953d6e7b6e748699f0d8554287ecae31898a51891441628b6b0bc8ee3aa087"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r9/result.json"
+    }
+  ],
+  "all_original_files_reconstructed_equal": true,
+  "arm_and_x64_whole_source_identity_equal": true,
+  "branch": "feature/chain-hia-worker-task-lock-wide-cargo-arm64-913b",
+  "complete_current_original_artifact_closure": true,
+  "github_hosted_ci_pass_claimed": false,
+  "historical_external_ancestor_reference_materialization_claimed": false,
+  "legacy_packages": 26,
+  "new_qualified_source_files": 2,
+  "open_gates": [
+    "system-io",
+    "persistent-node",
+    "cryptography",
+    "node-integration",
+    "service-budget",
+    "cross-target",
+    "model-loop",
+    "consensus-research",
+    "retirement"
+  ],
+  "original_plan_unchanged": true,
+  "parent": "d386a8c216b707c839871249a5dd94cb9aae5956",
+  "parent_tree": "64fba62ae667d9c1536fe5cee5cea20ae49422f3",
+  "postqualification_code_changes": [],
+  "postqualification_metadata_changes": {},
+  "product_changed_paths": 12,
+  "product_qualification_reexecuted": false,
+  "publication_actual_runtime_parts": [
+    {
+      "identity": {
+        "bytes": 8967,
+        "sha256": "7d9499d62d0e74eac23cd864ab597b7cc3a212289c245f8b58fee5c68e629730"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-wide-cargo-controls-b-r1/runtime-originals-r17/result.json"
+    }
+  ],
+  "publication_core_source_count": 10813,
+  "publication_source_map_identity": {
+    "bytes": 2089773,
+    "sha256": "6c9928db6df7f05c5be125bc1be0a19c99bdc5e26e5f28f95dc0736b31cab5a2"
+  },
+  "qualified_runtime_instructions_unchanged": true,
+  "qualified_source_count": 10813,
+  "qualified_source_map_identity": {
+    "bytes": 2089773,
+    "sha256": "6c9928db6df7f05c5be125bc1be0a19c99bdc5e26e5f28f95dc0736b31cab5a2"
+  },
+  "qualified_source_root_unchanged": true,
+  "research_targets": [],
+  "retained_original_files": 20940,
+  "retained_unique_objects": 12805,
+  "retired_packages": 0,
+  "schema": "trnm.worker-task-wide.cargo-published-qualification.v1",
+  "scope": {
+    "actual_arm_commands": 72,
+    "actual_slice_entry_qualified": true,
+    "actual_x64_commands": 66,
+    "all_five_original_task_lock_tests_selected": true,
+    "arm_complete_worker_suites": 9,
+    "arm_rust_tests": 1292,
+    "arm_strict_three_crate_clippy_runs": 3,
+    "fixed_business_capacity_removed_only_for_selected_task_path": true,
+    "legacy_packages": 26,
+    "native_foundation_only": false,
+    "open_global_gates": 9,
+    "ordinary_worker_cargo_selected_task_wide": true,
+    "original_configuration_refusals_per_architecture": 6,
+    "production_activation": false,
+    "retired_packages": 0,
+    "whole_chain_qualified": false,
+    "whole_worker_qualified": false,
+    "x64_complete_worker_suites": 9,
+    "x64_rust_tests": 1292,
+    "x64_strict_three_crate_clippy_runs": 3
+  },
+  "status": "QUALIFIED_TASK_WIDE_CARGO_AARCH64_WITH_RETAINED_X64_COMPATIBILITY",
+  "unchanged_new_qualified_code_files": 2,
+  "whole_source_map_byte_identical": true
+}
