@@ -386,6 +386,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/private-original-recovery-metadata-v1.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/private-original-recovery-metadata-v1.json"
+        )),
+    ),
+    (
         "config/pon/public-evaluation-model-evolution-v5.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
