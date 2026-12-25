@@ -375,8 +375,14 @@ pub struct CellBep52FetchReportV1 {
     pub info_hash: CellDigestV1,
     pub payload_sha256: CellDigestV1,
     pub payload_bytes: u64,
+    /// Original manifest references already cached and verified at entry.
+    /// Repeated references to the same cached object each count once here.
     pub cached_chunks: usize,
+    /// Distinct chunk objects actually received, verified and written by this
+    /// fetch. Repeated manifest references do not create extra downloads.
     pub downloaded_chunks: usize,
+    /// Verified payload bytes written by this fetch, excluding wire overhead.
+    /// Failed/partial wire bytes remain charged in the same session's usage.
     pub downloaded_bytes: u64,
     pub supplying_peers: BTreeSet<SocketAddr>,
 }
@@ -575,7 +581,6 @@ fn fetch_pinned(
     require(missing.is_empty(), "BEP52 pinned chunks unavailable")?;
     plan.verify_complete(store, session)?;
     session.check(session.limits.deadline)?;
-    report.downloaded_chunks = manifest.chunks().len() - report.cached_chunks;
     session.usage.completed_fetches += 1;
     Ok(report)
 }
@@ -678,6 +683,7 @@ fn fetch_peer(
                 session.check(deadline)?;
                 store.put_chunk_with_deadline(chunk, &body[9..], Some(session.limits.deadline))?;
                 missing.remove(&chunk.sha256);
+                report.downloaded_chunks += 1;
                 report.downloaded_bytes += chunk.size as u64;
                 report.supplying_peers.insert(peer);
                 break;
