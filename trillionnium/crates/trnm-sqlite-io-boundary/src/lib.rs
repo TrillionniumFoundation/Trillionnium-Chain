@@ -16,7 +16,29 @@
 #[cfg(all(feature = "hia-node-init-io-native", not(node_init_io_hia)))]
 compile_error!("Node initialization HIA I/O requires the source-qualified selfhost build profile");
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_canonicalize;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_canonicalize_suffix;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_db_metadata_statx;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_directory_create_all;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_directory_metadata_statx;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_directory_names;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_directory_permissions;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
 pub mod node_directory_sync;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_effective_access;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_existing_owner_lock;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_getcwd;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_getcwd_fallback;
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
 pub mod node_init_cleanup;
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
@@ -29,6 +51,27 @@ pub mod node_init_marker_validation;
 pub mod node_init_path_validation;
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
 pub mod node_init_schema_validation;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_marker_create;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_marker_metadata_statx;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_marker_open;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_owner_lock;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_owner_metadata_statx;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_path_exists;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_path_metadata_statx;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_readlink;
+
+#[cfg(all(feature = "hia-tcp-frame-io-native", not(tcp_frame_io_hia)))]
+compile_error!("TCP frame HIA I/O requires the source-qualified selfhost build profile");
+#[cfg(all(feature = "hia-tcp-frame-io-native", tcp_frame_io_hia))]
+pub mod tcp_frame_io;
 
 mod ledger;
 #[cfg(target_os = "linux")]

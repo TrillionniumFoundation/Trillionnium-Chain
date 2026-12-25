@@ -18,8 +18,8 @@ def record(owner, tests):
 class ExternalNodeWitnessPaths(unittest.TestCase):
     def test_exact_existing_owner_path_roster(self):
         rows = [record(owner, sorted(paths)) for owner, paths in _NODE_TEST_WITNESSES.items()]
-        self.assertEqual(sum(len(row["tests"]) for row in rows), 26)
-        self.assertEqual(len(external_test_witnesses(rows)), 5)
+        self.assertEqual(sum(len(row["tests"]) for row in rows), 31)
+        self.assertEqual(len(external_test_witnesses(rows)), 10)
         self.assertIn(WITNESS, external_test_witnesses(rows))
         self.assertEqual(external_test_witnesses([record("isolated", ["hia/tests/t.py"])]),
                          frozenset())
@@ -62,3 +62,15 @@ class ExternalNodeWitnessPaths(unittest.TestCase):
                 source_inventory(inv, root)
             w.write_text("retained witness\n")
             self.assertEqual(source_inventory(inv, root), (0, 1, 1))
+
+    def test_new_combined_callers_remain_exact_and_owner_bound(self):
+        expected = {'platform/node-directory-create-all-v1': ('trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_create_all.rs',), 'platform/node-directory-metadata-statx-v1': ('trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_metadata_statx.rs',), 'platform/node-directory-names-v1': ('trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_names.rs',), 'platform/node-directory-permissions-v1': ('trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_permissions.rs',), 'platform/node-path-exists-v1': ('trillionnium/crates/trnm-sqlite-io-boundary/src/node_path_exists.rs',)}
+        retained = set(_NODE_TEST_WITNESSES) - set(expected)
+        self.assertEqual(sum(len(_NODE_TEST_WITNESSES[k]) for k in retained), 26)
+        for owner, paths in expected.items():
+            with self.subTest(owner=owner):
+                wanted = frozenset(paths)
+                self.assertEqual(_NODE_TEST_WITNESSES[owner], wanted)
+                self.assertEqual(external_test_witnesses([record(owner, paths)]), wanted)
+                with self.assertRaisesRegex(ValueError, "Unregistered"):
+                    external_test_witnesses([record("unregistered-combined-owner", paths)])

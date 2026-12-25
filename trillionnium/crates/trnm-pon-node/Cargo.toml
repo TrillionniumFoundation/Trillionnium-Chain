@@ -14,6 +14,8 @@ consensus_authority = false
 
 [features]
 default = []
+# Explicit borrowed TCP frame HIA state machine; original Rust profile remains default.
+hia-tcp-frame-io-native = ["trnm-sqlite-io-boundary/hia-tcp-frame-io-native"]
 # Explicit native ordinary initialization marker and file-I/O owner.
 hia-node-init-io-native = ["trnm-sqlite-io-boundary/hia-node-init-io-native"]
 # Compile-time ordinary M12 prepare consumer; preserves the existing V3 owner.

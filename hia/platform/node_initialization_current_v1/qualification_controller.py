@@ -7,13 +7,17 @@ import re
 import sys
 from node_init_elf import identity, require, validate_archive
 from directory_archive import validate_directory_archive
+import db_metadata_archive as database
+import owner_metadata_archive as ownermetadata
+import path_primitives_archive as pathprimitives
+import existing_owner_archive as existingowner
 from qualification_common import (DIRECTORY_HEX, DIRECTORY_MANIFEST, SOURCE_SCHEMA,
-                                  current_binding, mode_snapshot,
+                                  current_binding, metadata_consumer_binding, open_consumer_binding, path_metadata_consumer_binding, owner_lock_consumer_binding, create_consumer_binding, exists_consumer_binding, directory_permissions_consumer_binding, directory_create_all_consumer_binding, directory_metadata_consumer_binding, directory_names_consumer_binding, db_metadata_consumer_binding, owner_metadata_consumer_binding, path_primitives_consumer_binding, existing_owner_consumer_binding, existing_io_consumer_binding, mode_snapshot,
                                   HEX, INTEGRATION, MANIFEST, PLATFORM, RUSTFMT_PATHS,
                                   UNIT_ACTIVE, UNIT_CHILD, UNIT_PREFIX, Commands,
                                   actual_parent_binding, cargo_argv, environment, regular, save, snapshot,
-                                  source_census, source_path, validate_source_contract)
-from qualify import CLI_BACKENDS, cargo_environment, cli_argv, git_snapshot, qualify, tool_snapshot
+                                  source_census, source_path, validate_source_contract, validate_fresh_tcp_inputs)
+from qualify import CLI_BACKENDS, TCP_BEHAVIOR_TESTS, cargo_environment, cli_argv, git_snapshot, qualify, tool_snapshot
 
 DESKTOP_SETTINGS = {
     "home": "/home/qian-qi",
@@ -24,10 +28,10 @@ DESKTOP_SETTINGS = {
 }
 
 def execution_plan(root, output, settings):
-    result = {"schema": "trnm.node-initialization-current.execution-plan.v1", "checkout": str(root),
+    result = {"schema": "trnm.fixed4fa.node-execution-plan.v1", "checkout": str(root),
               "output": str(output), "whole_node_qualified": False,
-              "scope": "original initialization/cold-recovery with cleanup, marker, pathname, guard, schema validation and directory sync",
-              "actual_command_count": 44, "archive_members": {"initialization": 9, "directory_sync": 2},
+              "scope": "original initialization/cold-recovery with existing-only boundary, database, namespace, read and schema routing, existing-only owner acquisition and ordinary canonicalize including generic long-cwd fallback, borrowed owner metadata, directory name enumeration, permissions, recursive creation, no-follow directory metadata, follow-symlink path existence, exclusive marker creation, owner open/flock, no-follow pathname metadata, marker open, descriptor metadata and separate directory sync",
+              "actual_command_count": 44, "archive_members": {"initialization": 29, "directory_sync": 2, "database_metadata": 2, "owner_metadata": 2, "path_primitives": 12, "existing_owner_lock": 2},
               "profiles": {}, "cli": []}
     for mode in ("default", "selected"):
         unit = output / mode / "unit.elf"
@@ -68,10 +72,16 @@ def execution_plan(root, output, settings):
                                         "hia.tests.test_node_directory_sync_qualification",
                                         "hia.tests.test_node_initialization_current_qualification"],
     }
+    result["additional_tcp_scope"] = {
+        "commands": 20, "tests_per_mode": list(TCP_BEHAVIOR_TESTS),
+        "profiles": ["default", "selected"], "new_native_objects": 2,
+        "uses_current_original_scope_unit_artifacts": True,
+        "original_44_command_scope_changed": False,
+    }
     require(len(result["cli"]) == 8, "execution-plan CLI roster differs")
     return result
 
-def prepare(root, plan_dir, run_output, settings):
+def prepare(root, plan_dir, run_output, settings, *, fresh_native_refs):
     root, plan_dir, run_output = Path(root), Path(plan_dir), Path(run_output)
     require(root.is_absolute() and root.resolve() == root, "checkout path is not canonical")
     for path in (plan_dir, run_output):
@@ -83,20 +93,63 @@ def prepare(root, plan_dir, run_output, settings):
             "controller must be the bound checkout source")
     plan_dir.mkdir(mode=0o700)
     commands = Commands(root, plan_dir)
-    report = {"schema": "trnm.node-initialization-current.prepared-plan.v1", "status": "FAIL",
+    report = {"schema": "trnm.fixed4fa.node-prepared-plan.v1", "status": "FAIL",
               "cargo_builds": 0, "node_processes": 0, "commands": commands.records}
     try:
         native_manifest = json.loads(source_path(root, MANIFEST).read_bytes())
         validate_archive(source_path(root, HEX).read_bytes(), native_manifest)
         directory_manifest = json.loads(source_path(root, DIRECTORY_MANIFEST).read_bytes())
         validate_directory_archive(source_path(root, DIRECTORY_HEX).read_bytes(), directory_manifest)
+        db_manifest_raw = source_path(root, database.DB_MANIFEST_PATH).read_bytes()
+        db_manifest = json.loads(db_manifest_raw)
+        database.validate_db_archive(source_path(root, database.DB_HEX_PATH).read_bytes(), db_manifest)
+        require(source_path(root, database.DB_BINDING_PATH).read_bytes()
+                == database.render_binding(db_manifest_raw),
+                "database metadata generated Rust binding differs")
+        owner_manifest_raw = source_path(root, ownermetadata.OWNER_MANIFEST_PATH).read_bytes()
+        owner_manifest = json.loads(owner_manifest_raw)
+        ownermetadata.validate_owner_archive(source_path(root, ownermetadata.OWNER_HEX_PATH).read_bytes(), owner_manifest)
+        require(source_path(root, ownermetadata.OWNER_BINDING_PATH).read_bytes()
+                == ownermetadata.render_binding(owner_manifest_raw),
+                "owner metadata generated Rust binding differs")
+        path_manifest_raw = source_path(root, pathprimitives.PATH_MANIFEST_PATH).read_bytes()
+        path_manifest = json.loads(path_manifest_raw)
+        pathprimitives.validate_path_archive(source_path(root, pathprimitives.PATH_HEX_PATH).read_bytes(), path_manifest)
+        require(source_path(root, pathprimitives.PATH_BINDING_PATH).read_bytes()
+                == pathprimitives.render_binding(path_manifest_raw),
+                "path primitives generated Rust binding differs")
+        existing_manifest_raw = source_path(root, existingowner.EXISTING_OWNER_MANIFEST_PATH).read_bytes()
+        existing_manifest = json.loads(existing_manifest_raw)
+        existingowner.validate_existing_owner_archive(
+            source_path(root, existingowner.EXISTING_OWNER_HEX_PATH).read_bytes(), existing_manifest)
+        require(source_path(root, existingowner.EXISTING_OWNER_BINDING_PATH).read_bytes()
+                == existingowner.render_binding(existing_manifest_raw),
+                "existing owner generated Rust binding differs")
         files = snapshot(root, source_census(root))
         binding = current_binding(root)
-        contract = {"schema": SOURCE_SCHEMA,
+        validate_fresh_tcp_inputs(root, fresh_native_refs)
+        contract = {"schema": SOURCE_SCHEMA, "fresh_native_refs": fresh_native_refs,
                     "files": files, "source_modes": mode_snapshot(root, files),
                     "environment": settings, "tools": tool_snapshot(settings),
-                    "actual_parent": binding["actual_parent"], "merged_source_binding": binding}
-        validate_source_contract(root, contract, native_manifest, directory_manifest)
+                    "actual_parent": binding["actual_parent"], "merged_source_binding": binding,
+                    "metadata_consumer_binding": metadata_consumer_binding(root),
+                    "open_consumer_binding": open_consumer_binding(root),
+                    "path_metadata_consumer_binding": path_metadata_consumer_binding(root),
+                    "owner_lock_consumer_binding": owner_lock_consumer_binding(root),
+                    "create_consumer_binding": create_consumer_binding(root),
+                    "exists_consumer_binding": exists_consumer_binding(root),
+                    "directory_permissions_consumer_binding": directory_permissions_consumer_binding(root),
+                    "directory_create_all_consumer_binding": directory_create_all_consumer_binding(root),
+                    "directory_metadata_consumer_binding": directory_metadata_consumer_binding(root),
+                    "directory_names_consumer_binding": directory_names_consumer_binding(root),
+                    "db_metadata_consumer_binding": db_metadata_consumer_binding(root),
+                    "owner_metadata_consumer_binding": owner_metadata_consumer_binding(root),
+                    "path_primitives_consumer_binding": path_primitives_consumer_binding(root),
+                    "existing_owner_consumer_binding": existing_owner_consumer_binding(root),
+                    "existing_io_consumer_binding": existing_io_consumer_binding(root),
+                    }
+        validate_source_contract(root, contract, native_manifest, directory_manifest,
+                                 db_manifest, owner_manifest, path_manifest, existing_manifest)
         env = environment(settings, plan_dir, "default")
         Path(env["TMPDIR"]).mkdir(parents=True, mode=0o700)
         contract["git"] = git_snapshot(root, commands, env, "prepare-before")
@@ -138,6 +191,10 @@ def main():
     prep.add_argument("--plan-dir", required=True, type=Path)
     prep.add_argument("--run-output", required=True, type=Path)
     prep.add_argument("--environment-json", type=Path)
+    prep.add_argument("--source-admission", required=True, type=Path)
+    prep.add_argument("--source-admission-sha256", required=True)
+    prep.add_argument("--tcp-frame-static-result", required=True, type=Path)
+    prep.add_argument("--tcp-frame-static-result-sha256", required=True)
     run = sub.add_parser("run")
     run.add_argument("--root", required=True, type=Path)
     run.add_argument("--output", required=True, type=Path)
@@ -146,7 +203,18 @@ def main():
     args = parser.parse_args()
     if args.operation == "prepare":
         settings = json.loads(regular(args.environment_json).read_bytes()) if args.environment_json else DESKTOP_SETTINGS
-        result = prepare(args.root, args.plan_dir, args.run_output, settings)
+        def reference(path, expected_sha256):
+            raw = regular(path).read_bytes()
+            require(re.fullmatch(r"[0-9a-f]{64}", expected_sha256) is not None
+                    and identity(raw)["sha256"] == expected_sha256,
+                    "fresh native/admission original digest differs")
+            return {"path": str(path), "identity": identity(raw)}
+        fresh = {
+            "schema": "trnm.final-product-selection.native-inputs.v1", "component": "tcp_frame",
+            "source_admission": reference(args.source_admission, args.source_admission_sha256),
+            "static_result": reference(args.tcp_frame_static_result, args.tcp_frame_static_result_sha256),
+        }
+        result = prepare(args.root, args.plan_dir, args.run_output, settings, fresh_native_refs=fresh)
     else:
         require(re.fullmatch(r"[0-9a-f]{64}", args.source_contract_sha256) is not None, "invalid source contract digest")
         result = qualify(args.root, args.output, args.source_contract, args.source_contract_sha256)

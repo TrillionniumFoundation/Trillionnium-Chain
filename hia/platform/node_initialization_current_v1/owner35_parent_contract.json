@@ -1,0 +1,70 @@
+{
+  "actual_parent": null,
+  "current_archive_members": {
+    "database_metadata": 2,
+    "directory_sync": 2,
+    "initialization": 29,
+    "owner_metadata": 2
+  },
+  "generated_publications": [
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.hex",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.hex",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_db_metadata_statx_selfhost.hex",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_db_metadata_statx_selfhost.manifest.json",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_db_metadata_statx_binding.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_owner_metadata_statx_selfhost.hex",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_owner_metadata_statx_selfhost.manifest.json",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_owner_metadata_statx_binding.rs"
+  ],
+  "old_qualification_used_as_current": false,
+  "original_binding_tests": 52,
+  "original_node_commands": 44,
+  "parent_archive_members": {
+    "database_metadata": 2,
+    "directory_sync": 2,
+    "initialization": 29
+  },
+  "required_callers": [
+    "config/pon/pq-cross-branch-corpus-v1.json",
+    "hia/platform/node_initialization_current_v1/install_publication.py",
+    "hia/platform/node_initialization_current_v1/owner35_parent_contract.json",
+    "hia/platform/node_initialization_current_v1/owner35_projection.py",
+    "hia/platform/node_initialization_current_v1/owner_metadata_archive.py",
+    "hia/platform/node_initialization_current_v1/owner_metadata_source.py",
+    "hia/platform/node_initialization_current_v1/owner_metadata_source_contract.json",
+    "hia/platform/node_initialization_current_v1/qualification_common.py",
+    "hia/platform/node_initialization_current_v1/qualification_controller.py",
+    "hia/platform/node_initialization_current_v1/qualification_test_fixtures.py",
+    "hia/platform/node_initialization_current_v1/qualify.py",
+    "hia/platform/node_initialization_current_v1/source_census.py",
+    "hia/platform/node_owner_metadata_statx_v1/CONTRACT.md",
+    "hia/platform/node_owner_metadata_statx_v1/linux_x64.S",
+    "hia/platform/node_owner_metadata_statx_v1/static_build.py",
+    "hia/platform/node_owner_metadata_statx_v1/step.hepta",
+    "hia/platform/worker_profiles_current_v1/install_inherited_parent_v5.py",
+    "hia/platform/worker_profiles_current_v1/parent_inherited_v5.py",
+    "hia/platform/worker_profiles_current_v1/qualification_common_inherited_v5.py",
+    "hia/platform/worker_profiles_current_v1/qualify_inherited_v5.py",
+    "hia/platform/worker_profiles_current_v1/source_preservation_inherited_v5.py",
+    "hia/tests/rust_node_owner_metadata_statx_filesystem.rs",
+    "hia/tests/rust_node_owner_metadata_statx_step.rs",
+    "hia/tests/test_node_initialization_current_qualification.py",
+    "trillionnium/crates/trnm-pon-node/src/store.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_node_init_io.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_node_owner_metadata_statx.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_owner_metadata_statx.rs"
+  ],
+  "schema": "trnm.node-owner35.actual-names29-parent-contract.v1",
+  "source_changes": null,
+  "whole_node_qualified": false,
+  "worker_scope": {
+    "actual_images": 36,
+    "complete_suites": 27,
+    "profiles": 9
+  }
+}

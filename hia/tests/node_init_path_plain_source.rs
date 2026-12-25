@@ -21,11 +21,11 @@ fn initialization_plain(path: &Path, ordinary: bool) -> Result<()> {
     use trnm_sqlite_io_boundary::node_init_path_validation::{
         classify, PathObservation, PathVerdict,
     };
-    let observed = fs::symlink_metadata(path);
+    let observed = trnm_sqlite_io_boundary::node_path_metadata_statx::observe(path);
     let facts = match &observed {
         Ok(metadata) => PathObservation::Metadata {
             regular: metadata.is_file(),
-            symlink: metadata.file_type().is_symlink(),
+            symlink: metadata.is_symlink(),
             links: metadata.nlink(),
         },
         Err(error) => PathObservation::IoError {

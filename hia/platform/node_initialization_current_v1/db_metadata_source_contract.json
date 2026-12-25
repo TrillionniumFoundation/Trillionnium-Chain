@@ -1,0 +1,231 @@
+{
+  "actual_parent": null,
+  "added_and_retained_inputs": {
+    "hia/platform/node_db_metadata_statx_v1/CONTRACT.md": {
+      "bytes": 4432,
+      "mode": 420,
+      "sha256": "501639e7dee34679d75d25b4e4a308b6ae99b739197ed1b9cc66cb49563f8bd3"
+    },
+    "hia/platform/node_db_metadata_statx_v1/linux_x64.S": {
+      "bytes": 5103,
+      "mode": 420,
+      "sha256": "106da76b96a3f5e375d3676d896b3c330eaab26d8fab53a45fb80b0828a5fbde"
+    },
+    "hia/platform/node_db_metadata_statx_v1/static_build.py": {
+      "bytes": 10781,
+      "mode": 420,
+      "sha256": "14e457d506e7028d6cdbab51398edddce4b776f6847b2c1ee5e72de25e505933"
+    },
+    "hia/platform/node_db_metadata_statx_v1/step.hepta": {
+      "bytes": 21709,
+      "mode": 420,
+      "sha256": "b75903daed34d7085ef8e0ea6a694025d4791618ed47b2f611bf710e81d0c1cb"
+    },
+    "hia/platform/node_init_io_v1/static_build.py": {
+      "bytes": 12457,
+      "mode": 420,
+      "sha256": "aa20692246eb5b688b1b0edfd81cfd4759c23b4548a36d5f0dfe2497991554d7"
+    },
+    "hia/tests/rust_node_db_metadata_statx_filesystem.rs": {
+      "bytes": 13266,
+      "mode": 420,
+      "sha256": "2d8891ed76e737f6614933c954104216795fa28095347a5773aeff4ea54ec87c"
+    },
+    "hia/tests/rust_node_db_metadata_statx_step.rs": {
+      "bytes": 14008,
+      "mode": 420,
+      "sha256": "d26135fa68027b0b98f91e62e6b7690b3c709651f87381699acdc071651e02e1"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "mode": 420,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "mode": 420,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build.rs": {
+      "bytes": 21239,
+      "mode": 420,
+      "sha256": "66b43780a04ec90c28dbc12ba280dabff5c923d90f444ba0b8cc7ac6e649912d"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_node_db_metadata_statx.rs": {
+      "bytes": 3501,
+      "mode": 420,
+      "sha256": "6e0de6dd800a160179477fe06fad13497fbbb9266d2668c8256e4f66c1c3f20f"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_db_metadata_statx.rs": {
+      "bytes": 6366,
+      "mode": 420,
+      "sha256": "e618d6a373e76db3cd0bd2573ce22570bd75d0a12dacfda44216477f8d72db4d"
+    }
+  },
+  "changed_files": {
+    "hia/platform/node_initialization_current_v1/source_census.py": {
+      "after": {
+        "bytes": 7759,
+        "sha256": "43b80db2d80d3b72e51d6150d0032730357cac9abfed1441f05c1b3dbed39b75"
+      },
+      "before": {
+        "bytes": 7550,
+        "sha256": "4e6a7bdd56859b6e0797c9e19a06e1bf2235c2e78eb9ab8e268e257842411327"
+      },
+      "edits": [
+        {
+          "after_hex": "20202020226869612f706c6174666f726d2f6e6f64655f64625f6d657461646174615f73746174785f7631222c0a",
+          "after_offset": 1248,
+          "before_hex": "",
+          "before_offset": 1248
+        },
+        {
+          "after_hex": "20202020202020202020202020202020202020226e6f64655f6469726563746f72795f73796e635f62696e64696e672e7273222c0a20202020202020202020202020202020202020226e6f64655f64625f6d657461646174615f73746174785f73656c66686f73742e686578222c20226e6f64655f64625f6d657461646174615f73746174785f73656c66686f73742e6d616e69666573742e6a736f6e222c0a20202020202020202020202020202020202020226e6f64655f64625f6d657461646174615f73746174785f62696e64696e672e7273222929",
+          "after_offset": 2260,
+          "before_hex": "20202020202020202020202020202020202020226e6f64655f6469726563746f72795f73796e635f62696e64696e672e7273222929",
+          "before_offset": 2214
+        }
+      ],
+      "mode": 420
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "after": {
+        "bytes": 408984,
+        "sha256": "03ac758fafa26e6e7167cb8524e5d779f80db19e49baeea28ff1d6eed507249e"
+      },
+      "before": {
+        "bytes": 408002,
+        "sha256": "972e428154f0751d310f202c95c87e13a01c0333c0b382088d9792ac224ffe7f"
+      },
+      "edits": [
+        {
+          "after_hex": "73747275637420496e697469616c697a6174696f6e44617461626173654964656e74697479207b0a202020206465766963653a207536342c0a20202020696e6f64653a207536342c0a7d0a0a696d706c20496e697469616c697a6174696f6e44617461626173654964656e74697479207b0a20202020666e20646576282673656c6629202d3e20753634207b0a202020202020202073656c662e6465766963650a202020207d0a0a20202020666e20696e6f282673656c6629202d3e20753634207b0a202020202020202073656c662e696e6f64650a202020207d0a7d0a0a666e20696e697469616c697a6174696f6e5f64617461626173655f6964656e74697479280a20202020706174683a2026506174682c0a202020206f7264696e6172793a20626f6f6c2c0a29202d3e207374643a3a696f3a3a526573756c743c496e697469616c697a6174696f6e44617461626173654964656e746974793e207b0a20202020235b6366672866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e617469766522295d0a202020206966206f7264696e617279207b0a20202020202020206c6574206d65746164617461203d2074726e6d5f73716c6974655f696f5f626f756e646172793a3a6e6f64655f64625f6d657461646174615f73746174783a3a6f6273657276652870617468293f3b0a202020202020202072657475726e204f6b28496e697469616c697a6174696f6e44617461626173654964656e74697479207b0a2020202020202020202020206465766963653a206d657461646174612e64657628292c0a202020202020202020202020696e6f64653a206d657461646174612e696e6f28292c0a20202020202020207d293b0a202020207d0a20202020235b636667286e6f742866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e61746976652229295d0a202020206c6574205f203d206f7264696e6172793b0a202020206c6574206d65746164617461203d2066733a3a6d657461646174612870617468293f3b0a202020204f6b28496e697469616c697a6174696f6e44617461626173654964656e74697479207b0a20202020202020206465766963653a206d657461646174612e64657628292c0a2020202020202020696e6f64653a206d657461646174612e696e6f28292c0a202020207d290a7d0a0a",
+          "after_offset": 27333,
+          "before_hex": "",
+          "before_offset": 27333
+        },
+        {
+          "after_hex": "2020202020202020202020206c6574206d203d20696e697469616c697a6174696f6e5f64617461626173655f6964656e7469747928266462706174682c206f7264696e6172795f696e697469616c697a6174696f6e5f707265636865636b293f3b0a",
+          "after_offset": 97354,
+          "before_hex": "2020202020202020202020206c6574206d203d2066733a3a6d657461646174612826646270617468293f3b0a",
+          "before_offset": 96480
+        },
+        {
+          "after_hex": "20202020202020206c657420646d203d20696e697469616c697a6174696f6e5f64617461626173655f6964656e7469747928266462706174682c206f7264696e6172795f696e697469616c697a6174696f6e5f707265636865636b293f3b0a",
+          "after_offset": 102778,
+          "before_hex": "20202020202020206c657420646d203d2066733a3a6d657461646174612826646270617468293f3b0a",
+          "before_offset": 101850
+        }
+      ],
+      "mode": 420
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/authenticated_migration/growth_rehearsal.rs": {
+      "after": {
+        "bytes": 36687,
+        "sha256": "be118acc6415ade00ab7686c5a8adc4ab40afe0474b53561176e7e5de5a14f9b"
+      },
+      "before": {
+        "bytes": 36649,
+        "sha256": "bfe30e5879350b274f2d2791bf6f15adf721ac882e7944797019de77a36f668e"
+      },
+      "edits": [
+        {
+          "after_hex": "20202020202020206f7264696e6172795f6e616d6573706163655f696f3a2066616c73652c0a",
+          "after_offset": 12670,
+          "before_hex": "",
+          "before_offset": 12670
+        }
+      ],
+      "mode": 420,
+      "source_layer": "namespace_constructor"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_node_init_io.rs": {
+      "after": {
+        "bytes": 9331,
+        "sha256": "550ab5c60c52902b73881c2bc00d166730b41b2086ab97900d13907a2164cfbd"
+      },
+      "before": {
+        "bytes": 9195,
+        "sha256": "0d7f8f238cbbb6a42bfc533855b064cab75fe01558a1a82693bf3be6a1dd907c"
+      },
+      "edits": [
+        {
+          "after_hex": "6d6f642064625f6d657461646174615f7374617478207b0a20202020696e636c7564652128226275696c645f6e6f64655f64625f6d657461646174615f73746174782e727322293b0a7d0a",
+          "after_offset": 300,
+          "before_hex": "",
+          "before_offset": 300
+        },
+        {
+          "after_hex": "2020202064625f6d657461646174615f73746174783a3a636f6e66696775726528726f6f742c20266469726563746f72792c20266f7574707574293b0a",
+          "after_offset": 9164,
+          "before_hex": "",
+          "before_offset": 9089
+        }
+      ],
+      "mode": 420
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs": {
+      "after": {
+        "bytes": 4532,
+        "sha256": "cbbcde1a771c779c36a7c1de3d28cdb14c27eccca938872c29066b617796248d"
+      },
+      "before": {
+        "bytes": 4433,
+        "sha256": "2bd86f4611b2f2f847db8a9477c9456f1f6deb477c04b52d83c917844232a749"
+      },
+      "edits": [
+        {
+          "after_hex": "235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f64625f6d657461646174615f73746174783b0a",
+          "after_offset": 1139,
+          "before_hex": "",
+          "before_offset": 1139
+        }
+      ],
+      "mode": 420
+    }
+  },
+  "global_gates_open": 9,
+  "namespace_constructor_path": "trillionnium/crates/trnm-pon-node/src/store/authenticated_migration/growth_rehearsal.rs",
+  "namespace_layer": {
+    "after": {
+      "bytes": 409208,
+      "sha256": "fa190edea5f62fe70659a97df3b969f50e3015060ea411c7be3a0ca3897af726"
+    },
+    "before": {
+      "bytes": 408984,
+      "sha256": "03ac758fafa26e6e7167cb8524e5d779f80db19e49baeea28ff1d6eed507249e"
+    },
+    "edits": [
+      {
+        "after_hex": "2020202064617461626173655f69643a20287536342c20753634292c0a202020202f2f2052657461696e2074686520636f6e7374727563746f722773206f7264696e61727920492f4f2073656c656374696f6e20666f72206e616d657370616365207265636865636b732e0a202020206f7264696e6172795f6e616d6573706163655f696f3a20626f6f6c2c0a",
+        "after_offset": 65692,
+        "before_hex": "2020202064617461626173655f69643a20287536342c20753634292c0a",
+        "before_offset": 65692
+      },
+      {
+        "after_hex": "20202020202020202020202064617461626173655f69643a2028646d2e64657628292c20646d2e696e6f2829292c0a2020202020202020202020206f7264696e6172795f6e616d6573706163655f696f3a206f7264696e6172795f696e697469616c697a6174696f6e5f707265636865636b2c0a",
+        "after_offset": 107205,
+        "before_hex": "20202020202020202020202064617461626173655f69643a2028646d2e64657628292c20646d2e696e6f2829292c0a",
+        "before_offset": 107093
+      },
+      {
+        "after_hex": "202020202020202020202020696e697469616c697a6174696f6e5f706c61696e282673656c662e6469726563746f72792e6a6f696e286e616d65292c2073656c662e6f7264696e6172795f6e616d6573706163655f696f293f3b0a",
+        "after_offset": 137909,
+        "before_hex": "202020202020202020202020706c61696e282673656c662e6469726563746f72792e6a6f696e286e616d6529293f3b0a",
+        "before_offset": 137728
+      }
+    ],
+    "mode": 420,
+    "path": "trillionnium/crates/trnm-pon-node/src/store.rs"
+  },
+  "namespace_source_inverse": {
+    "bytes": 1654,
+    "path": "/home/qian-qi/chain-hia-913b-node-namespace-plain-caller-r1/source-inverse.json",
+    "sha256": "b3977920aa43ec753c3403d38dd37c78da41f60a5b51b2d0fcf8a0dca0a5b1ff"
+  },
+  "retired": 0,
+  "schema": "trnm.node-db-metadata.consumer-source-transition.v1",
+  "source_view": "complete Names29 consumer bytes recovered by full inverse",
+  "source_view_is_git_parent": false,
+  "status": "SOURCE_ONLY_NOT_QUALIFIED"
+}

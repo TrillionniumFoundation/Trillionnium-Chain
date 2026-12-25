@@ -1,0 +1,380 @@
+{
+  "base_commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "candidate_entries": [
+    [
+      "model_output",
+      "hia/src/worker_agent/model_output_verify.hepta",
+      "trnm_worker_model_output_hia_v1"
+    ],
+    [
+      "assigned_eligibility",
+      "hia/src/worker_agent/assigned_eligibility.hepta",
+      "trnm_worker_assigned_eligibility_hia_v1"
+    ],
+    [
+      "adapter_retry_policy",
+      "hia/src/worker_agent/adapter_retry_policy.hepta",
+      "trnm_worker_adapter_retry_policy_hia_v1"
+    ],
+    [
+      "workflow_templates",
+      "hia/src/worker_agent/workflow_templates.hepta",
+      "trnm_worker_workflow_templates_hia_v1"
+    ],
+    [
+      "adapter_error_truncate_v2",
+      "hia/src/worker_agent/adapter_error_truncate_v2.hepta",
+      "trnm_worker_adapter_error_truncate_hia_v2"
+    ],
+    [
+      "ack_flush_verdict",
+      "hia/src/worker_agent/ack_flush_verdict.hepta",
+      "trnm_worker_ack_flush_verdict_hia_v1"
+    ],
+    [
+      "adapter_terminal_strip",
+      "hia/src/worker_agent/adapter_terminal_strip.hepta",
+      "trnm_worker_adapter_terminal_strip_hia_v1"
+    ],
+    [
+      "adapter_retry_config_v2",
+      "hia/src/worker_agent/adapter_retry_config_v2.hepta",
+      "trnm_worker_adapter_retry_config_hia_v2"
+    ],
+    [
+      "adapter_attempt_transition",
+      "hia/src/worker_agent/adapter_attempt_transition.hepta",
+      "trnm_worker_adapter_attempt_transition_hia_v1"
+    ],
+    [
+      "audit_reputation_projection",
+      "hia/src/worker_agent/audit_reputation_projection.hepta",
+      "trnm_worker_audit_reputation_hia_v1"
+    ],
+    [
+      "llm_attempt_transition",
+      "hia/src/worker_agent/llm_attempt_transition.hepta",
+      "trnm_worker_llm_attempt_transition_hia_v1"
+    ],
+    [
+      "audit_active_table_tokens",
+      "hia/src/worker_agent/audit_active_table_tokens.hepta",
+      "trnm_worker_audit_table_tokens_hia_v1"
+    ],
+    [
+      "audit_cell_fragment",
+      "hia/src/worker_agent/audit_cell_fragment.hepta",
+      "trnm_worker_audit_cell_fragment_hia_v1"
+    ],
+    [
+      "audit_reputation_fragment",
+      "hia/src/worker_agent/audit_reputation_fragment.hepta",
+      "trnm_worker_audit_reputation_fragment_hia_v1"
+    ],
+    [
+      "audit_select",
+      "hia/src/worker_agent/audit_select.hepta",
+      "trnm_worker_audit_select_hia_v1"
+    ],
+    [
+      "audit_display_labels",
+      "hia/src/worker_agent/audit_display_labels.hepta",
+      "trnm_worker_audit_display_labels_hia_v1"
+    ],
+    [
+      "audit_index_group_wig2",
+      "hia/src/worker_agent/audit_index_group_wig2.hepta",
+      "trnm_worker_audit_index_group_wig2_hia_v1"
+    ],
+    [
+      "audit_index_wire_measure",
+      "hia/src/worker_agent/audit_index_wire_measure.hepta",
+      "trnm_worker_audit_index_wire_measure_hia_v1"
+    ],
+    [
+      "audit_index_wire",
+      "hia/src/worker_agent/audit_index_wire.hepta",
+      "trnm_worker_audit_index_wire_hia_v1"
+    ],
+    [
+      "audit_jsonl_line_measure",
+      "hia/src/worker_agent/audit_jsonl_line_measure.hepta",
+      "trnm_worker_audit_jsonl_line_measure_hia_v1"
+    ],
+    [
+      "audit_jsonl_line",
+      "hia/src/worker_agent/audit_jsonl_line.hepta",
+      "trnm_worker_audit_jsonl_line_hia_v1"
+    ],
+    [
+      "audit_provenance",
+      "hia/src/worker_agent/audit_provenance.hepta",
+      "trnm_worker_audit_provenance_hia_v1"
+    ],
+    [
+      "audit_query_row_measure",
+      "hia/src/worker_agent/audit_query_row_measure.hepta",
+      "trnm_worker_audit_query_row_measure_hia_v1"
+    ],
+    [
+      "audit_query_row",
+      "hia/src/worker_agent/audit_query_row.hepta",
+      "trnm_worker_audit_query_row_hia_v1"
+    ],
+    [
+      "audit_query_layout_measure",
+      "hia/src/worker_agent/audit_query_layout_measure.hepta",
+      "trnm_worker_audit_query_layout_measure_hia_v1"
+    ],
+    [
+      "audit_query_layout",
+      "hia/src/worker_agent/audit_query_layout.hepta",
+      "trnm_worker_audit_query_layout_hia_v1"
+    ],
+    [
+      "audit_index_validation",
+      "hia/src/worker_agent/audit_index_validation.hepta",
+      "trnm_worker_audit_index_validate_hia_v1"
+    ],
+    [
+      "audit_lookup",
+      "hia/src/worker_agent/audit_lookup.hepta",
+      "trnm_worker_audit_lookup_hia_v1"
+    ],
+    [
+      "audit_query_offsets",
+      "hia/src/worker_agent/audit_query_offsets.hepta",
+      "trnm_worker_audit_query_offsets_hia_v1"
+    ],
+    [
+      "audit_path_format",
+      "hia/src/worker_agent/audit_path_format.hepta",
+      "trnm_worker_audit_path_format_hia_v1"
+    ],
+    [
+      "shell_program",
+      "hia/src/worker_agent/shell_program.hepta",
+      "trnm_worker_shell_program_hia_v1"
+    ]
+  ],
+  "default_profile_unchanged": true,
+  "detached_duplicates_unchanged": true,
+  "original_entries": [
+    [
+      "model_output",
+      "hia/src/worker_agent/model_output_verify.hepta",
+      "trnm_worker_model_output_hia_v1"
+    ],
+    [
+      "assigned_eligibility",
+      "hia/src/worker_agent/assigned_eligibility.hepta",
+      "trnm_worker_assigned_eligibility_hia_v1"
+    ],
+    [
+      "adapter_retry_policy",
+      "hia/src/worker_agent/adapter_retry_policy.hepta",
+      "trnm_worker_adapter_retry_policy_hia_v1"
+    ],
+    [
+      "workflow_templates",
+      "hia/src/worker_agent/workflow_templates.hepta",
+      "trnm_worker_workflow_templates_hia_v1"
+    ],
+    [
+      "adapter_error_truncate_v2",
+      "hia/src/worker_agent/adapter_error_truncate_v2.hepta",
+      "trnm_worker_adapter_error_truncate_hia_v2"
+    ],
+    [
+      "ack_flush_verdict",
+      "hia/src/worker_agent/ack_flush_verdict.hepta",
+      "trnm_worker_ack_flush_verdict_hia_v1"
+    ],
+    [
+      "adapter_terminal_strip",
+      "hia/src/worker_agent/adapter_terminal_strip.hepta",
+      "trnm_worker_adapter_terminal_strip_hia_v1"
+    ],
+    [
+      "adapter_retry_config_v2",
+      "hia/src/worker_agent/adapter_retry_config_v2.hepta",
+      "trnm_worker_adapter_retry_config_hia_v2"
+    ],
+    [
+      "adapter_attempt_transition",
+      "hia/src/worker_agent/adapter_attempt_transition.hepta",
+      "trnm_worker_adapter_attempt_transition_hia_v1"
+    ],
+    [
+      "audit_reputation_projection",
+      "hia/src/worker_agent/audit_reputation_projection.hepta",
+      "trnm_worker_audit_reputation_hia_v1"
+    ],
+    [
+      "llm_attempt_transition",
+      "hia/src/worker_agent/llm_attempt_transition.hepta",
+      "trnm_worker_llm_attempt_transition_hia_v1"
+    ],
+    [
+      "audit_active_table_tokens",
+      "hia/src/worker_agent/audit_active_table_tokens.hepta",
+      "trnm_worker_audit_table_tokens_hia_v1"
+    ],
+    [
+      "audit_cell_fragment",
+      "hia/src/worker_agent/audit_cell_fragment.hepta",
+      "trnm_worker_audit_cell_fragment_hia_v1"
+    ],
+    [
+      "audit_reputation_fragment",
+      "hia/src/worker_agent/audit_reputation_fragment.hepta",
+      "trnm_worker_audit_reputation_fragment_hia_v1"
+    ],
+    [
+      "audit_select",
+      "hia/src/worker_agent/audit_select.hepta",
+      "trnm_worker_audit_select_hia_v1"
+    ],
+    [
+      "audit_display_labels",
+      "hia/src/worker_agent/audit_display_labels.hepta",
+      "trnm_worker_audit_display_labels_hia_v1"
+    ],
+    [
+      "audit_index_group_wig2",
+      "hia/src/worker_agent/audit_index_group_wig2.hepta",
+      "trnm_worker_audit_index_group_wig2_hia_v1"
+    ],
+    [
+      "audit_index_wire_measure",
+      "hia/src/worker_agent/audit_index_wire_measure.hepta",
+      "trnm_worker_audit_index_wire_measure_hia_v1"
+    ],
+    [
+      "audit_index_wire",
+      "hia/src/worker_agent/audit_index_wire.hepta",
+      "trnm_worker_audit_index_wire_hia_v1"
+    ],
+    [
+      "audit_jsonl_line_measure",
+      "hia/src/worker_agent/audit_jsonl_line_measure.hepta",
+      "trnm_worker_audit_jsonl_line_measure_hia_v1"
+    ],
+    [
+      "audit_jsonl_line",
+      "hia/src/worker_agent/audit_jsonl_line.hepta",
+      "trnm_worker_audit_jsonl_line_hia_v1"
+    ],
+    [
+      "audit_provenance",
+      "hia/src/worker_agent/audit_provenance.hepta",
+      "trnm_worker_audit_provenance_hia_v1"
+    ],
+    [
+      "audit_query_row_measure",
+      "hia/src/worker_agent/audit_query_row_measure.hepta",
+      "trnm_worker_audit_query_row_measure_hia_v1"
+    ],
+    [
+      "audit_query_row",
+      "hia/src/worker_agent/audit_query_row.hepta",
+      "trnm_worker_audit_query_row_hia_v1"
+    ],
+    [
+      "audit_query_layout_measure",
+      "hia/src/worker_agent/audit_query_layout_measure.hepta",
+      "trnm_worker_audit_query_layout_measure_hia_v1"
+    ],
+    [
+      "audit_query_layout",
+      "hia/src/worker_agent/audit_query_layout.hepta",
+      "trnm_worker_audit_query_layout_hia_v1"
+    ],
+    [
+      "audit_index_validation",
+      "hia/src/worker_agent/audit_index_validation.hepta",
+      "trnm_worker_audit_index_validate_hia_v1"
+    ],
+    [
+      "audit_lookup",
+      "hia/src/worker_agent/audit_lookup.hepta",
+      "trnm_worker_audit_lookup_hia_v1"
+    ],
+    [
+      "audit_query_offsets",
+      "hia/src/worker_agent/audit_query_offsets.hepta",
+      "trnm_worker_audit_query_offsets_hia_v1"
+    ],
+    [
+      "audit_path_format",
+      "hia/src/worker_agent/audit_path_format.hepta",
+      "trnm_worker_audit_path_format_hia_v1"
+    ]
+  ],
+  "original_tests": {
+    "bytes": 215688,
+    "ids": [
+      "tests::parse_command_spec_rejects_invalid_quote",
+      "tests::parse_command_spec_rejects_shell_interpreter_programs",
+      "tests::parse_command_spec_accepts_non_shell_binary"
+    ],
+    "path": "trillionnium/crates/trnm-worker-agent/src/tests.rs",
+    "sha256": "aef3b81062ae91a50353b145fe9db0f7954e0f69b0332999ab67a4719940ecb8"
+  },
+  "schema": "trnm.worker-shell-program.source-inverse.v1",
+  "scope": "SOURCE_CANDIDATE_NOT_CURRENT_COHORT",
+  "sources": {
+    "hia/platform/worker_decisions/static_build.py": {
+      "candidate": {
+        "bytes": 27098,
+        "sha256": "f50d5197aa25b5d8043c202996bc0e40c654a8ea8fe1f26801a5de19ffeab426"
+      },
+      "parent": {
+        "bytes": 26535,
+        "sha256": "b7c84f4d6a0df74f40583324eea5cbeb3850de9c3b7ec5ea6d28f6676902607d"
+      },
+      "regions": [
+        {
+          "candidate": "    (\"audit_path_format\", \"hia/src/worker_agent/audit_path_format.hepta\",\n     \"trnm_worker_audit_path_format_hia_v1\"),\n    (\"shell_program\", \"hia/src/worker_agent/shell_program.hepta\",\n     \"trnm_worker_shell_program_hia_v1\"),\n",
+          "parent": "    (\"audit_path_format\", \"hia/src/worker_agent/audit_path_format.hepta\",\n     \"trnm_worker_audit_path_format_hia_v1\"),\n"
+        },
+        {
+          "candidate": "    \"trillionnium/crates/trnm-worker-task-state-boundary/src/audit_path_format.rs\",\n    \"trillionnium/crates/trnm-worker-task-state-boundary/src/shell_program.rs\",\n    \"trillionnium/crates/trnm-worker-agent/src/tests.rs\",\n    \"hia/src/worker_agent/shell_program.md\",\n    \"hia/platform/worker_shell_program_v1/source_inverse.json\",\n    \"hia/tests/worker_shell_program_original.py\",\n    \"hia/tests/worker_shell_program_selected.rs\",\n    \"hia/tests/rust_worker_shell_program_native.rs\",\n    \"hia/tests/rust_worker_shell_program_boundary.rs\",\n",
+          "parent": "    \"trillionnium/crates/trnm-worker-task-state-boundary/src/audit_path_format.rs\",\n"
+        }
+      ]
+    },
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+      "candidate": {
+        "bytes": 79409,
+        "sha256": "fd774007e577643ee508c8a8596d45094031492d9bf6b7bf8a6e60c2acf762ac"
+      },
+      "parent": {
+        "bytes": 78851,
+        "sha256": "047fa77a03660bd33310ccff706a49ded4ad7c66d30d98cd620cecd0e538f27c"
+      },
+      "regions": [
+        {
+          "candidate": "fn is_forbidden_shell_program(program: &str) -> bool {\n    #[cfg(worker_decisions_hia)]\n    {\n        let leaf = Path::new(program)\n            .file_name()\n            .and_then(|v| v.to_str())\n            .unwrap_or(program);\n        trnm_worker_task_state_boundary::shell_program::is_forbidden(leaf)\n            .expect(\"selected native Worker shell classifier refused its typed request\")\n    }\n    #[cfg(not(worker_decisions_hia))]\n    {\n        is_forbidden_shell_program_original(program)\n    }\n}\n\n#[cfg(any(not(worker_decisions_hia), test))]\nfn is_forbidden_shell_program_original(program: &str) -> bool {\n    let leaf = Path::new(program)\n        .file_name()\n        .and_then(|v| v.to_str())\n        .unwrap_or(program)\n        .to_ascii_lowercase();\n    matches!(\n        leaf.as_str(),\n        \"sh\" | \"bash\"\n            | \"zsh\"\n            | \"dash\"\n            | \"ksh\"\n            | \"csh\"\n            | \"tcsh\"\n            | \"fish\"\n            | \"cmd\"\n            | \"powershell\"\n            | \"pwsh\"\n    )\n}\n",
+          "parent": "fn is_forbidden_shell_program(program: &str) -> bool {\n    let leaf = Path::new(program)\n        .file_name()\n        .and_then(|v| v.to_str())\n        .unwrap_or(program)\n        .to_ascii_lowercase();\n    matches!(\n        leaf.as_str(),\n        \"sh\" | \"bash\"\n            | \"zsh\"\n            | \"dash\"\n            | \"ksh\"\n            | \"csh\"\n            | \"tcsh\"\n            | \"fish\"\n            | \"cmd\"\n            | \"powershell\"\n            | \"pwsh\"\n    )\n}\n"
+        }
+      ]
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs": {
+      "candidate": {
+        "bytes": 5620,
+        "sha256": "ff33b4655a9f2a75816536d6ae5e65e438e9106257ce9749d3607cb53d9291d8"
+      },
+      "parent": {
+        "bytes": 5567,
+        "sha256": "c1414e769a4c6d2be7d573d78fa4dba4c0915cad08c77ad71329a158364b63c1"
+      },
+      "regions": [
+        {
+          "candidate": "#[cfg(worker_decisions_hia)]\npub mod shell_program;\n\n#[cfg(worker_decisions_hia)]\npub mod terminal_control;\n",
+          "parent": "#[cfg(worker_decisions_hia)]\npub mod terminal_control;\n"
+        }
+      ]
+    }
+  }
+}

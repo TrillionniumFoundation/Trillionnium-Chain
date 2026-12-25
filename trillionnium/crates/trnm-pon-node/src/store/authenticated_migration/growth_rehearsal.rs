@@ -334,6 +334,7 @@ fn read_only_archive(directory: &Path, settings: Settings, backend: StateBackend
         directory,
         directory_id: (metadata.dev(), metadata.ino()),
         database_id: (dm.dev(), dm.ino()),
+        ordinary_namespace_io: false,
         settings,
         workers: 1,
         state_backend: backend,

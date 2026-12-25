@@ -3204,6 +3204,625 @@
         "hia/qualification/fixed-hash32-text-20261224-dot/report.json",
         "hia/qualification/fixed-hash32-text-20261224-dot/rust-original-extract.rs.txt"
       ]
+    },
+    {
+      "id": "worker-agent/shell-program",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Optional ordinary Worker shell-program classification over the complete UTF-8 leaf selected by the unchanged Path::file_name/to_str/fallback chain. HIA owns exact ASCII-insensitive membership of sh, bash, zsh, dash, ksh, csh, tcsh, fish, cmd, powershell and pwsh; Rust retains shlex parsing, original first-error order, path observation and the default predicate. The typed Selfhost bridge accepts only full-u32 zero or one and preserves every output and scratch guard byte. The strict integrated-source inverse restores the finite candidate and complete prior main before the retained retry/clock readers operate. The decision archive contains the original thirty complete members plus shell_program.o; ordinary and unit roles require thirty and thirty-one symbols respectively. Original parser tests, complete current-profile qualification, actual ELF text checks and source-bound publication remain distinct evidence gates. No whole-node or whole-chain completion, default activation or package retirement is asserted.",
+      "sources": [
+        "hia/src/worker_agent/shell_program.hepta"
+      ],
+      "tests": [
+        "hia/src/worker_agent/shell_program.md",
+        "hia/platform/worker_shell_program_v1/source_inverse.json",
+        "hia/tests/worker_shell_program_original.py",
+        "hia/tests/worker_shell_program_selected.rs",
+        "hia/tests/rust_worker_shell_program_native.rs",
+        "hia/tests/rust_worker_shell_program_boundary.rs",
+        "hia/platform/worker_decisions/static_build.py",
+        "hia/platform/worker_decisions/qualify.py",
+        "hia/platform/worker_decisions/check_profiles.py",
+        "hia/platform/worker_profiles_current_v1/qualification_common.py",
+        "hia/platform/worker_profiles_current_v1/check_profiles.py",
+        "hia/platform/worker_profiles_current_v1/qualify_remote_v16.py",
+        "hia/tests/worker_retry_main_original.py",
+        "hia/tests/worker_retry_main_original_before_shell_v1.py",
+        "hia/tests/worker_shell_program_integrated_original.py",
+        "hia/platform/worker_shell_program_v1/integration_source_inverse.json",
+        "hia/platform/worker_shell_program_v1/source_preservation.py",
+        "hia/platform/worker_shell_program_v1/parent_contract.json",
+        "hia/platform/worker_shell_program_v1/parent_current.py",
+        "hia/platform/worker_profiles_current_v1/qualify_shell_program.py",
+        "hia/platform/worker_clock/static_build.py",
+        "hia/platform/worker_profiles_current_v1/install_current_parent_v2.py",
+        "hia/platform/worker_profiles_current_v1/parent_current_v2.py",
+        "hia/platform/worker_profiles_current_v1/parent_remote_v16.py",
+        "hia/platform/worker_profiles_current_v1/qualify_current_parent_v2.py"
+      ]
+    },
+    {
+      "id": "platform/node-marker-metadata-statx-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Optional ordinary Node initialization-marker descriptor metadata under hia-node-init-io-native and TRNM_NODE_INIT_IO_PROFILE=selfhost on Linux x86-64. The HIA step owns the statx success/missing-mask/refusal transitions, private availability state, probe/fstat decisions and full-width mode/link observations. The borrowed-fd assembly performs only the declared system operations and one declared private HIA call edge, preserving the descriptor ownership boundary. Rust keeps the original open flags, original io::Error propagation, existing marker read planning and explicit close-before-context-comparison order. The complete initialization archive retains its original nine members and adds the metadata step and transport; the independent two-member directory-sync archive remains unchanged. Standalone boundary/layout checks, source preparation, fresh eleven-member emission and the original 44-command Node qualification have separate identities. No SQLIO profile, physical power-loss, whole-node/chain completion, default activation or package retirement is asserted.",
+      "sources": [
+        "hia/platform/node_marker_metadata_statx_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_initialization_current_v1/QUALIFICATION.md",
+        "hia/platform/node_initialization_current_v1/node_init_elf.py",
+        "hia/platform/node_initialization_current_v1/qualification_common.py",
+        "hia/platform/node_initialization_current_v1/qualification_controller.py",
+        "hia/platform/node_initialization_current_v1/qualification_test_fixtures.py",
+        "hia/platform/node_initialization_current_v1/qualify.py",
+        "hia/platform/node_marker_metadata_statx_v1/CONTRACT.md",
+        "hia/platform/node_marker_metadata_statx_v1/linux_x64.S",
+        "hia/platform/node_marker_metadata_statx_v1/static_build.py",
+        "hia/tests/node_marker_metadata_statx_layout.c",
+        "hia/tests/rust_node_marker_metadata_statx_filesystem.rs",
+        "hia/tests/rust_node_marker_metadata_statx_mock.rs",
+        "hia/tests/rust_node_marker_metadata_statx_step.rs",
+        "hia/tests/test_node_initialization_current_qualification.py",
+        "hia/platform/node_initialization_current_v1/merged_projection.py",
+        "hia/platform/node_initialization_current_v1/projection_contract.json",
+        "hia/platform/node_initialization_current_v1/merged_projection_before_shell_metadata_v1.py",
+        "hia/platform/node_initialization_current_v1/projection_contract_before_shell_metadata_v1.json",
+        "hia/platform/node_initialization_current_v1/source_census.py",
+        "hia/platform/node_initialization_current_v1/install_publication.py",
+        "hia/platform/node_initialization_current_v1/PUBLICATION.md"
+      ]
+    },
+    {
+      "id": "platform/node-marker-open-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Optional ordinary Node initialization-marker pathname opening under hia-node-init-io-native and TRNM_NODE_INIT_IO_PROFILE=selfhost on Linux x86-64. HIA validates the complete pathname request, owns the read-only openat constants, full-width result and EINTR-only retry decisions. The assembly owns only its actual opened descriptor, closes it on an inconsistent post-open completion, and transfers one checked File owner to Rust. Original flags, errno/NUL mapping and metadata/prepare/drop/finish order remain explicit. The complete thirteen-member initialization archive preserves all eleven preceding objects and appends the open step and transport; the independent two-member directory-sync archive remains separate. Standalone nine Rust cases plus the C witness, reference composition, source definitions, fresh emission and the original 44-command Node qualification have separate identities. Mock/fault objects are never production members. No libc interposition, pthread cancellation, SQLIO profile, whole-node/chain completion, production activation or package retirement is asserted.",
+      "sources": [
+        "hia/platform/node_marker_open_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_initialization_current_v1/PUBLICATION.md",
+        "hia/platform/node_initialization_current_v1/QUALIFICATION.md",
+        "hia/platform/node_initialization_current_v1/install_publication.py",
+        "hia/platform/node_initialization_current_v1/merged_projection.py",
+        "hia/platform/node_initialization_current_v1/merged_projection_before_shell_metadata_v1.py",
+        "hia/platform/node_initialization_current_v1/node_init_elf.py",
+        "hia/platform/node_initialization_current_v1/projection_contract.json",
+        "hia/platform/node_initialization_current_v1/projection_contract_before_shell_metadata_v1.json",
+        "hia/platform/node_initialization_current_v1/qualification_common.py",
+        "hia/platform/node_initialization_current_v1/qualification_controller.py",
+        "hia/platform/node_initialization_current_v1/qualification_test_fixtures.py",
+        "hia/platform/node_initialization_current_v1/qualify.py",
+        "hia/platform/node_initialization_current_v1/source_census.py",
+        "hia/platform/node_marker_metadata_statx_v1/node_init_elf.py",
+        "hia/platform/node_marker_open_v1/CONTRACT.md",
+        "hia/platform/node_marker_open_v1/linux_x64.S",
+        "hia/platform/node_marker_open_v1/static_build.py",
+        "hia/tests/node_marker_open_layout.c",
+        "hia/tests/rust_node_marker_open_filesystem.rs",
+        "hia/tests/rust_node_marker_open_mock.rs",
+        "hia/tests/rust_node_marker_open_step.rs",
+        "hia/tests/rust_node_marker_open_transport_faults.rs",
+        "hia/tests/test_node_initialization_current_qualification.py"
+      ]
+    },
+    {
+      "id": "platform/node-path-metadata-statx-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Optional ordinary Node no-follow pathname metadata under hia-node-init-io-native and TRNM_NODE_INIT_IO_PROFILE=selfhost on Linux x86-64. HIA validates complete raw pathname frames and owns statx availability, probe/fallback and errno selection, full-width link-count extraction and file-type classification; the existing path validator retains the namespace verdict and error order. The transport performs the requested statx/newfstatat operations without acquiring a descriptor. Rust retains the original path bytes and decodes checked results. The separate availability cache does not claim the Rust standard library's process-wide error history. The complete fifteen-member initialization stage preserves all thirteen predecessors, and the seventeen-member owner-lock stage preserves these pathname objects. Finite HIA/FS/mock/layout checks, reference archive composition, fresh source-bound emission and the full 44-command Node qualification are separate evidence. Mock and fault objects cannot be production members. No libc-interposition, other ABI, SQLIO, whole-node/chain, production activation or package-retirement claim is made.",
+      "sources": [
+        "hia/platform/node_path_metadata_statx_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_initialization_current_v1/PUBLICATION.md",
+        "hia/platform/node_initialization_current_v1/QUALIFICATION.md",
+        "hia/platform/node_initialization_current_v1/install_publication.py",
+        "hia/platform/node_initialization_current_v1/merged_projection.py",
+        "hia/platform/node_initialization_current_v1/merged_projection_before_shell_metadata_v1.py",
+        "hia/platform/node_initialization_current_v1/node_init_elf.py",
+        "hia/platform/node_initialization_current_v1/projection_contract.json",
+        "hia/platform/node_initialization_current_v1/projection_contract_before_shell_metadata_v1.json",
+        "hia/platform/node_initialization_current_v1/qualification_common.py",
+        "hia/platform/node_initialization_current_v1/qualification_controller.py",
+        "hia/platform/node_initialization_current_v1/qualification_test_fixtures.py",
+        "hia/platform/node_initialization_current_v1/qualify.py",
+        "hia/platform/node_initialization_current_v1/source_census.py",
+        "hia/platform/node_marker_metadata_statx_v1/node_init_elf.py",
+        "hia/platform/node_marker_open_v1/node_init_elf.py",
+        "hia/platform/node_path_metadata_statx_v1/CONTRACT.md",
+        "hia/platform/node_path_metadata_statx_v1/linux_x64.S",
+        "hia/platform/node_path_metadata_statx_v1/node_init_elf.py",
+        "hia/platform/node_path_metadata_statx_v1/static_build.py",
+        "hia/tests/node_init_path_plain_source.rs",
+        "hia/tests/node_path_metadata_statx_layout.c",
+        "hia/tests/rust_node_init_path_validation_boundary.rs",
+        "hia/tests/rust_node_path_metadata_statx_filesystem.rs",
+        "hia/tests/rust_node_path_metadata_statx_mock.rs",
+        "hia/tests/rust_node_path_metadata_statx_step.rs",
+        "hia/tests/test_node_initialization_current_qualification.py"
+      ]
+    },
+    {
+      "id": "platform/node-owner-lock-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Optional ordinary Legacy/AuthenticatedV1 Node initialization owner.lock open and exclusive nonblocking flock under hia-node-init-io-native and TRNM_NODE_INIT_IO_PROFILE=selfhost on Linux x86-64. Original namespace checks and ordinary/observation/existing-owner selection remain outside this leaf. HIA owns complete pathname validation, original read/write/create/no-truncate flags and creation mode, EINTR-only open retry, single flock decision and the Io/Busy split. The transport owns only its actual opened descriptor, never retries flock or close, closes its own descriptor on failure and transfers one checked File on success. Rust retains original I/O and WRITER_BUSY error mapping, db-before-owner field/drop order and nonordinary fallback. All fifteen preceding archive objects are retained before the owner step and transport; directory sync remains an independent two-member publication. Finite leaf, child, mock and actual-header evidence, source/reference composition and complete 44-command Node qualification are separate. Mock/fault objects are excluded from production. No libc-interposition, pthread-cancellation, SQLIO, whole-node/chain, production activation or package-retirement claim is made.",
+      "sources": [
+        "hia/platform/node_owner_lock_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_initialization_current_v1/PUBLICATION.md",
+        "hia/platform/node_initialization_current_v1/QUALIFICATION.md",
+        "hia/platform/node_initialization_current_v1/install_publication.py",
+        "hia/platform/node_initialization_current_v1/merged_projection.py",
+        "hia/platform/node_initialization_current_v1/merged_projection_before_shell_metadata_v1.py",
+        "hia/platform/node_initialization_current_v1/node_init_elf.py",
+        "hia/platform/node_initialization_current_v1/projection_contract.json",
+        "hia/platform/node_initialization_current_v1/projection_contract_before_shell_metadata_v1.json",
+        "hia/platform/node_initialization_current_v1/qualification_common.py",
+        "hia/platform/node_initialization_current_v1/qualification_controller.py",
+        "hia/platform/node_initialization_current_v1/qualification_test_fixtures.py",
+        "hia/platform/node_initialization_current_v1/qualify.py",
+        "hia/platform/node_initialization_current_v1/source_census.py",
+        "hia/platform/node_marker_metadata_statx_v1/node_init_elf.py",
+        "hia/platform/node_marker_open_v1/node_init_elf.py",
+        "hia/platform/node_owner_lock_v1/CONTRACT.md",
+        "hia/platform/node_owner_lock_v1/linux_x64.S",
+        "hia/platform/node_owner_lock_v1/static_build.py",
+        "hia/platform/node_path_metadata_statx_v1/node_init_elf.py",
+        "hia/tests/node_owner_lock_layout.c",
+        "hia/tests/rust_node_owner_lock_filesystem.rs",
+        "hia/tests/rust_node_owner_lock_mock.rs",
+        "hia/tests/rust_node_owner_lock_step.rs",
+        "hia/tests/rust_node_owner_lock_transport_faults.rs",
+        "hia/tests/test_node_initialization_current_qualification.py"
+      ]
+    },
+    {
+      "id": "platform/node-marker-create-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "ordinary initialization marker creation; nineteen-member initialization archive with a separate two-member directory archive, actual published joint17 parent required",
+      "sources": [
+        "hia/platform/node_marker_create_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_initialization_current_v1/PUBLICATION.md",
+        "hia/platform/node_initialization_current_v1/QUALIFICATION.md",
+        "hia/platform/node_initialization_current_v1/install_publication.py",
+        "hia/platform/node_initialization_current_v1/merged_projection.py",
+        "hia/platform/node_initialization_current_v1/merged_projection_before_marker_create_v1.py",
+        "hia/platform/node_initialization_current_v1/node_init_elf.py",
+        "hia/platform/node_initialization_current_v1/projection_contract.json",
+        "hia/platform/node_initialization_current_v1/projection_contract_before_marker_create_v1.json",
+        "hia/platform/node_initialization_current_v1/qualification_common.py",
+        "hia/platform/node_initialization_current_v1/qualification_controller.py",
+        "hia/platform/node_initialization_current_v1/qualification_test_fixtures.py",
+        "hia/platform/node_initialization_current_v1/qualify.py",
+        "hia/platform/node_initialization_current_v1/source_census.py",
+        "hia/platform/node_initialization_current_v1/source_census_before_marker_create_v1.py",
+        "hia/platform/node_initialization_current_v1/worker_parent_contract_before_marker_create_v1.json",
+        "hia/platform/node_marker_create_v1/CONTRACT.md",
+        "hia/platform/node_marker_create_v1/linux_x64.S",
+        "hia/platform/node_marker_create_v1/static_build.py",
+        "hia/platform/node_owner_lock_v1/node_init_elf.py",
+        "hia/platform/worker_profiles_current_v1/install_inherited_parent_v1.py",
+        "hia/platform/worker_profiles_current_v1/parent_inherited_v1.py",
+        "hia/platform/worker_profiles_current_v1/qualification_common_inherited_v1.py",
+        "hia/platform/worker_profiles_current_v1/qualify_inherited_v1.py",
+        "hia/platform/worker_profiles_current_v1/source_preservation_inherited_v1.py",
+        "hia/tests/node_marker_create_layout.c",
+        "hia/tests/rust_node_marker_create_filesystem.rs",
+        "hia/tests/rust_node_marker_create_mock.rs",
+        "hia/tests/rust_node_marker_create_step.rs",
+        "hia/tests/rust_node_marker_create_transport_faults.rs",
+        "hia/tests/test_node_initialization_current_qualification.py"
+      ]
+    },
+    {
+      "id": "platform/node-path-exists-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "ordinary initialization follow-symlink Path::exists; twenty-one-member initialization archive and separate two-member directory archive; actual published Marker19 parent required",
+      "sources": [
+        "hia/platform/node_path_exists_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_initialization_current_v1/PUBLICATION.md",
+        "hia/platform/node_initialization_current_v1/install_publication.py",
+        "hia/platform/node_initialization_current_v1/merged_projection_before_path_exists_v1.py",
+        "hia/platform/node_initialization_current_v1/node_init_elf.py",
+        "hia/platform/node_initialization_current_v1/projection_contract_before_path_exists_v1.json",
+        "hia/platform/node_initialization_current_v1/qualification_common.py",
+        "hia/platform/node_initialization_current_v1/qualification_test_fixtures.py",
+        "hia/platform/node_initialization_current_v1/source_census.py",
+        "hia/platform/node_initialization_current_v1/source_census_before_path_exists_v1.py",
+        "hia/platform/node_marker_create_v1/node_init_elf.py",
+        "hia/platform/node_path_exists_v1/CONTRACT.md",
+        "hia/platform/node_path_exists_v1/linux_x64.S",
+        "hia/platform/node_path_exists_v1/merged_projection.py",
+        "hia/platform/node_path_exists_v1/projection_contract.json",
+        "hia/platform/node_path_exists_v1/static_build.py",
+        "hia/platform/worker_profiles_current_v1/install_inherited_parent_v2.py",
+        "hia/platform/worker_profiles_current_v1/parent_inherited_v2.py",
+        "hia/platform/worker_profiles_current_v1/qualification_common_inherited_v2.py",
+        "hia/platform/worker_profiles_current_v1/qualify_inherited_v2.py",
+        "hia/platform/worker_profiles_current_v1/source_preservation_inherited_v2.py",
+        "hia/tests/node_path_exists_layout.c",
+        "hia/tests/rust_node_path_exists_filesystem.rs",
+        "hia/tests/rust_node_path_exists_mock.rs",
+        "hia/tests/rust_node_path_exists_step.rs",
+        "hia/tests/test_node_initialization_current_qualification.py",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_path_exists.rs"
+      ]
+    },
+    {
+      "id": "platform/node-directory-permissions-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "ordinary selected directory mode 0700; HIA pathname and chmod decision; one actual published PathExists21 parent, 27-member initialization archive and separate two-member directory-sync archive; source definition is not product qualification",
+      "sources": [
+        "hia/platform/node_directory_permissions_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_directory_joint27_v1/merged_projection.py",
+        "hia/platform/node_directory_joint27_v1/projection_contract.json",
+        "hia/platform/node_directory_permissions_v1/CONTRACT.md",
+        "hia/platform/node_directory_permissions_v1/INHERITANCE.md",
+        "hia/platform/node_directory_permissions_v1/consumer_delta_v2.json",
+        "hia/platform/node_directory_permissions_v1/consumer_delta_v2.py",
+        "hia/platform/node_directory_permissions_v1/linux_x64.S",
+        "hia/platform/node_initialization_current_v1/PUBLICATION.md",
+        "hia/platform/node_initialization_current_v1/QUALIFICATION.md",
+        "hia/platform/node_initialization_current_v1/directory_joint27_contract.json",
+        "hia/platform/node_initialization_current_v1/directory_joint27_qualification.py",
+        "hia/platform/node_initialization_current_v1/directory_joint27_source.py",
+        "hia/platform/node_initialization_current_v1/install_publication.py",
+        "hia/platform/node_initialization_current_v1/merged_projection_before_directory_joint27_v1.py",
+        "hia/platform/node_initialization_current_v1/node_init_elf.py",
+        "hia/platform/node_initialization_current_v1/projection_contract_before_directory_joint27_v1.json",
+        "hia/platform/node_initialization_current_v1/qualification_common.py",
+        "hia/platform/node_initialization_current_v1/qualification_controller.py",
+        "hia/platform/node_initialization_current_v1/qualification_test_fixtures.py",
+        "hia/platform/node_initialization_current_v1/qualify.py",
+        "hia/platform/node_initialization_current_v1/source_census.py",
+        "hia/platform/node_initialization_current_v1/source_census_before_directory_joint27_v1.py",
+        "hia/platform/worker_profiles_current_v1/install_inherited_parent_v3.py",
+        "hia/platform/worker_profiles_current_v1/parent_inherited_v3.py",
+        "hia/platform/worker_profiles_current_v1/qualification_common_inherited_v3.py",
+        "hia/platform/worker_profiles_current_v1/qualify_inherited_v3.py",
+        "hia/platform/worker_profiles_current_v1/source_preservation_inherited_v3.py",
+        "hia/tests/node_directory_permissions_constants.c",
+        "hia/tests/rust_node_directory_permissions_filesystem.rs",
+        "hia/tests/rust_node_directory_permissions_mock.rs",
+        "hia/tests/rust_node_directory_permissions_step.rs",
+        "hia/tests/rust_node_directory_permissions_transport_mock.rs",
+        "hia/tests/test_node_initialization_current_qualification.py",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_permissions.rs"
+      ]
+    },
+    {
+      "id": "platform/node-directory-create-all-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "ordinary selected recursive directory creation; HIA component and mkdir decision; one actual published PathExists21 parent, 27-member initialization archive and separate two-member directory-sync archive; source definition is not product qualification",
+      "sources": [
+        "hia/platform/node_directory_create_all_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_directory_create_all_v1/CONTRACT.md",
+        "hia/platform/node_directory_create_all_v1/INHERITANCE.md",
+        "hia/platform/node_directory_create_all_v1/consumer_delta_v2.json",
+        "hia/platform/node_directory_create_all_v1/consumer_delta_v2.py",
+        "hia/platform/node_directory_create_all_v1/linux_x64.S",
+        "hia/platform/node_directory_joint27_v1/merged_projection.py",
+        "hia/platform/node_directory_joint27_v1/projection_contract.json",
+        "hia/platform/node_initialization_current_v1/PUBLICATION.md",
+        "hia/platform/node_initialization_current_v1/QUALIFICATION.md",
+        "hia/platform/node_initialization_current_v1/directory_joint27_contract.json",
+        "hia/platform/node_initialization_current_v1/directory_joint27_qualification.py",
+        "hia/platform/node_initialization_current_v1/directory_joint27_source.py",
+        "hia/platform/node_initialization_current_v1/install_publication.py",
+        "hia/platform/node_initialization_current_v1/merged_projection_before_directory_joint27_v1.py",
+        "hia/platform/node_initialization_current_v1/node_init_elf.py",
+        "hia/platform/node_initialization_current_v1/projection_contract_before_directory_joint27_v1.json",
+        "hia/platform/node_initialization_current_v1/qualification_common.py",
+        "hia/platform/node_initialization_current_v1/qualification_controller.py",
+        "hia/platform/node_initialization_current_v1/qualification_test_fixtures.py",
+        "hia/platform/node_initialization_current_v1/qualify.py",
+        "hia/platform/node_initialization_current_v1/source_census.py",
+        "hia/platform/node_initialization_current_v1/source_census_before_directory_joint27_v1.py",
+        "hia/platform/worker_profiles_current_v1/install_inherited_parent_v3.py",
+        "hia/platform/worker_profiles_current_v1/parent_inherited_v3.py",
+        "hia/platform/worker_profiles_current_v1/qualification_common_inherited_v3.py",
+        "hia/platform/worker_profiles_current_v1/qualify_inherited_v3.py",
+        "hia/platform/worker_profiles_current_v1/source_preservation_inherited_v3.py",
+        "hia/tests/node_directory_create_all_layout.c",
+        "hia/tests/rust_node_directory_create_all_filesystem.rs",
+        "hia/tests/rust_node_directory_create_all_mock.rs",
+        "hia/tests/rust_node_directory_create_all_step.rs",
+        "hia/tests/rust_node_directory_create_all_transport_mock.rs",
+        "hia/tests/test_node_initialization_current_qualification.py",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_create_all.rs"
+      ]
+    },
+    {
+      "id": "platform/node-directory-metadata-statx-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "ordinary selected no-follow directory metadata; HIA statx, fallback and type decision; one actual published PathExists21 parent, 27-member initialization archive and separate two-member directory-sync archive; source definition is not product qualification",
+      "sources": [
+        "hia/platform/node_directory_metadata_statx_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_directory_joint27_v1/merged_projection.py",
+        "hia/platform/node_directory_joint27_v1/projection_contract.json",
+        "hia/platform/node_directory_metadata_statx_v1/CONTRACT.md",
+        "hia/platform/node_directory_metadata_statx_v1/consumer_inverse.json",
+        "hia/platform/node_directory_metadata_statx_v1/consumer_original.py",
+        "hia/platform/node_directory_metadata_statx_v1/linux_x64.S",
+        "hia/platform/node_initialization_current_v1/PUBLICATION.md",
+        "hia/platform/node_initialization_current_v1/QUALIFICATION.md",
+        "hia/platform/node_initialization_current_v1/directory_joint27_contract.json",
+        "hia/platform/node_initialization_current_v1/directory_joint27_qualification.py",
+        "hia/platform/node_initialization_current_v1/directory_joint27_source.py",
+        "hia/platform/node_initialization_current_v1/install_publication.py",
+        "hia/platform/node_initialization_current_v1/merged_projection_before_directory_joint27_v1.py",
+        "hia/platform/node_initialization_current_v1/node_init_elf.py",
+        "hia/platform/node_initialization_current_v1/projection_contract_before_directory_joint27_v1.json",
+        "hia/platform/node_initialization_current_v1/qualification_common.py",
+        "hia/platform/node_initialization_current_v1/qualification_controller.py",
+        "hia/platform/node_initialization_current_v1/qualification_test_fixtures.py",
+        "hia/platform/node_initialization_current_v1/qualify.py",
+        "hia/platform/node_initialization_current_v1/source_census.py",
+        "hia/platform/node_initialization_current_v1/source_census_before_directory_joint27_v1.py",
+        "hia/platform/worker_profiles_current_v1/install_inherited_parent_v3.py",
+        "hia/platform/worker_profiles_current_v1/parent_inherited_v3.py",
+        "hia/platform/worker_profiles_current_v1/qualification_common_inherited_v3.py",
+        "hia/platform/worker_profiles_current_v1/qualify_inherited_v3.py",
+        "hia/platform/worker_profiles_current_v1/source_preservation_inherited_v3.py",
+        "hia/tests/node_directory_metadata_statx_layout.c",
+        "hia/tests/rust_node_directory_metadata_statx_filesystem.rs",
+        "hia/tests/rust_node_directory_metadata_statx_mock.rs",
+        "hia/tests/rust_node_directory_metadata_statx_step.rs",
+        "hia/tests/rust_node_directory_metadata_statx_transport_mock.rs",
+        "hia/tests/test_node_initialization_current_qualification.py",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_metadata_statx.rs"
+      ]
+    },
+    {
+      "id": "platform/node-directory-names-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "ordinary selected streaming directory names; exact raw bytes, original entry guard, owned iterator and error propagation; one actual published DirectoryJoint27 parent, 29-member initialization archive and separate two-member directory-sync archive; source definition is not product qualification",
+      "sources": [
+        "hia/platform/node_directory_names_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_directory_joint27_v1/node_init_elf.py",
+        "hia/platform/node_directory_names29_v1/merged_projection.py",
+        "hia/platform/node_directory_names29_v1/projection_contract.json",
+        "hia/platform/node_directory_names29_v1/static_build.py",
+        "hia/platform/node_directory_names_v1/CONTRACT.md",
+        "hia/platform/node_directory_names_v1/INHERITANCE.md",
+        "hia/platform/node_directory_names_v1/consumer_source.py",
+        "hia/platform/node_directory_names_v1/linux_x64.S",
+        "hia/platform/node_initialization_current_v1/DIRECTORY_NAMES29.md",
+        "hia/platform/node_initialization_current_v1/PUBLICATION.md",
+        "hia/platform/node_initialization_current_v1/QUALIFICATION.md",
+        "hia/platform/node_initialization_current_v1/directory_names29_contract.json",
+        "hia/platform/node_initialization_current_v1/directory_names29_qualification.py",
+        "hia/platform/node_initialization_current_v1/directory_names29_source.py",
+        "hia/platform/node_initialization_current_v1/install_publication.py",
+        "hia/platform/node_initialization_current_v1/merged_projection_before_directory_names29_v1.py",
+        "hia/platform/node_initialization_current_v1/node_init_elf.py",
+        "hia/platform/node_initialization_current_v1/projection_contract_before_directory_names29_v1.json",
+        "hia/platform/node_initialization_current_v1/qualification_common.py",
+        "hia/platform/node_initialization_current_v1/qualification_controller.py",
+        "hia/platform/node_initialization_current_v1/qualification_test_fixtures.py",
+        "hia/platform/node_initialization_current_v1/qualify.py",
+        "hia/platform/node_initialization_current_v1/source_census.py",
+        "hia/platform/node_initialization_current_v1/source_census_before_directory_names29_v1.py",
+        "hia/platform/worker_profiles_current_v1/install_inherited_parent_v4.py",
+        "hia/platform/worker_profiles_current_v1/parent_inherited_v4.py",
+        "hia/platform/worker_profiles_current_v1/qualification_common_inherited_v4.py",
+        "hia/platform/worker_profiles_current_v1/qualify_inherited_v4.py",
+        "hia/platform/worker_profiles_current_v1/source_preservation_inherited_v4.py",
+        "hia/tests/node_directory_names_native.rs",
+        "hia/tests/node_directory_names_step.c",
+        "hia/tests/node_directory_names_transport.c",
+        "hia/tests/node_directory_names_wrapper.rs",
+        "hia/tests/rust_node_directory_names_consumer.rs",
+        "hia/tests/test_node_initialization_current_qualification.py",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_names.rs"
+      ]
+    },
+    {
+      "id": "platform/node-db-metadata-statx-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux x86-64 pathname metadata for the selected ordinary database identity caller. HIA owns statx availability, exact fallback and errno selection, full-width device/inode extraction and facts without a new type or link-count policy. Both statx and newfstatat use flags zero and follow the final symlink. Rust retains the original one-observation order and I/O error mapping. Registration records the existing source, standalone tests and build interfaces; fresh combined Node/Worker qualification, publication and default activation are not asserted.",
+      "sources": [
+        "hia/platform/node_db_metadata_statx_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_db_metadata_statx_v1/CONTRACT.md",
+        "hia/platform/node_db_metadata_statx_v1/linux_x64.S",
+        "hia/platform/node_db_metadata_statx_v1/static_build.py",
+        "hia/tests/rust_node_db_metadata_statx_filesystem.rs",
+        "hia/tests/rust_node_db_metadata_statx_step.rs"
+      ]
+    },
+    {
+      "id": "platform/node-owner-metadata-statx-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux x86-64 metadata of the borrowed owner File for selected namespace identity checks. HIA retains the statx AT_EMPTY_PATH/fstat availability and error decisions and returns complete device/inode values. The transport does not open, duplicate, close, seek or lock the borrowed descriptor. Original independent observations and named-path versus held-descriptor identity remain separate. This is a source registration with existing leaf and caller tests; fresh combined qualification and publication remain separate obligations.",
+      "sources": [
+        "hia/platform/node_owner_metadata_statx_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_owner_metadata_statx_v1/CONTRACT.md",
+        "hia/platform/node_owner_metadata_statx_v1/linux_x64.S",
+        "hia/platform/node_owner_metadata_statx_v1/static_build.py",
+        "hia/tests/rust_node_owner_metadata_statx_filesystem.rs",
+        "hia/tests/rust_node_owner_metadata_statx_step.rs"
+      ]
+    },
+    {
+      "id": "platform/node-readlink-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "One Linux x86-64 raw readlink observation over original Unix path bytes and a borrowed output span. HIA validates the request, chooses syscall 89 once and interprets the result without EINTR retry, allocation, descriptor ownership or path normalization. The count excludes NUL and capacity saturation can mean truncation. The existing resolver owns repeated observation and growth. This registration does not relabel primitive, composition or caller evidence as fresh full Node qualification.",
+      "sources": [
+        "hia/platform/node_readlink_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_path_primitives_v1/CONTRACT.md",
+        "hia/platform/node_path_primitives_v1/static_build.py",
+        "hia/platform/node_readlink_v1/CONTRACT.md",
+        "hia/platform/node_readlink_v1/linux_x64.S",
+        "hia/tests/rust_node_readlink_filesystem.rs",
+        "hia/tests/rust_node_readlink_step.rs"
+      ]
+    },
+    {
+      "id": "platform/node-getcwd-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "One Linux x86-64 raw getcwd observation through syscall 79. Success returns original bytes and the count including the terminating NUL; HIA preserves capacity and kernel errno semantics without allocation, retry, cwd mutation or generic traversal. Raw ENAMETOOLONG and nonabsolute success are distinct from the separate generic fallback. Existing primitive tests and source-bound integration are registered without asserting fresh combined product qualification.",
+      "sources": [
+        "hia/platform/node_getcwd_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_getcwd_v1/CONTRACT.md",
+        "hia/platform/node_getcwd_v1/linux_x64.S",
+        "hia/platform/node_path_primitives_v1/CONTRACT.md",
+        "hia/platform/node_path_primitives_v1/static_build.py",
+        "hia/tests/rust_node_getcwd_filesystem.rs",
+        "hia/tests/rust_node_getcwd_step.rs"
+      ]
+    },
+    {
+      "id": "platform/node-effective-access-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "The pinned Linux x86-64 glibc 2.39 F_OK/AT_EACCESS directory-suffix observation. HIA requests faccessat2 once and only ENOSYS selects the startup AT_SECURE-dependent faccessat or newfstatat fallback. Errno, following semantics and absence of EINTR retry remain exact. Rust only supplies the observed startup scalar and transports guarded memory. The caller still owns when this observation is required; fresh combined qualification and publication are not asserted.",
+      "sources": [
+        "hia/platform/node_effective_access_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_effective_access_v1/CONTRACT.md",
+        "hia/platform/node_effective_access_v1/linux_x64.S",
+        "hia/platform/node_path_primitives_v1/CONTRACT.md",
+        "hia/platform/node_path_primitives_v1/static_build.py",
+        "hia/tests/rust_node_effective_access_filesystem.rs",
+        "hia/tests/rust_node_effective_access_step.rs"
+      ]
+    },
+    {
+      "id": "platform/node-canonicalize-suffix-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Pure HIA ownership of the pinned glibc 2.39 suffix_requires_dir_check decision over complete raw NUL-terminated suffix bytes. It preserves slash, dot and dot-dot lookahead and does not observe the filesystem. The resolver owns errno and dispatches the separate effective-access leaf. Existing exact C-oracle and ABI tests remain distinct from fresh combined Node qualification.",
+      "sources": [
+        "hia/platform/node_canonicalize_suffix_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_canonicalize_suffix_v1/CONTRACT.md",
+        "hia/platform/node_path_primitives_v1/CONTRACT.md",
+        "hia/platform/node_path_primitives_v1/static_build.py",
+        "hia/tests/c_node_canonicalize_suffix_oracle.c",
+        "hia/tests/rust_node_canonicalize_suffix.rs"
+      ]
+    },
+    {
+      "id": "platform/node-canonicalize-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "HIA ownership of the Linux x86-64 GNU component resolver, symlink expansion and limits, directory-suffix decisions, logical buffer growth and errno precedence. Rust owns bounded allocation and dispatches the existing readlink, raw cwd, effective-access and explicit generic-cwd HIA backends. The production caller and complete fallback sources are separately bound in the combined source admission. This registration does not claim any intermediate cohort was published or that fresh full Node/Worker qualification has completed.",
+      "sources": [
+        "hia/platform/node_canonicalize_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_canonicalize_v1/CONTRACT.md",
+        "hia/platform/node_path_primitives_v1/CONTRACT.md",
+        "hia/platform/node_path_primitives_v1/static_build.py",
+        "hia/tests/rust_node_canonicalize_filesystem.rs",
+        "hia/tests/rust_node_canonicalize_step.rs"
+      ]
+    },
+    {
+      "id": "platform/node-getcwd-fallback-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Fixed-buffer generic cwd traversal for the pinned Linux x86-64 glibc 2.39 contract. HIA owns parent traversal, independent metadata observations, directory scanning and rewind, exact name/identity decisions, capacity errors and primary-error-preserving cleanup. Rust owns guarded memory and the two-descriptor registry and dispatches fixed native operations. Success includes terminal NUL; no libc getcwd/realpath, cwd mutation or /proc implementation substitute is used. The private entries HIA is registered separately. Existing bounded real-OS/oracle and caller evidence is retained without asserting fresh combined qualification.",
+      "sources": [
+        "hia/platform/node_getcwd_fallback_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_getcwd_fallback_v1/CONTRACT.md",
+        "hia/platform/node_getcwd_fallback_v1/linux_x64.S",
+        "hia/platform/node_path_primitives_v1/CONTRACT.md",
+        "hia/platform/node_path_primitives_v1/static_build.py",
+        "hia/tests/rust_node_getcwd_fallback_filesystem.rs",
+        "hia/tests/rust_node_getcwd_fallback_step.rs"
+      ]
+    },
+    {
+      "id": "platform/node-getcwd-entries-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Private NDN1 directory-entry HIA used by the generic cwd traversal. It preserves bounded Linux dirent parsing and original record bytes while exposing dot and dot-dot records to the outer HIA owner, which owns filtering and rewind/EOF errno lifetime. Its private transport and shared generic-cwd tests are distinct from the ordinary directory-names leaf. This is source registration only; fresh archive, Node/Worker qualification and publication remain required.",
+      "sources": [
+        "hia/platform/node_getcwd_entries_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_getcwd_entries_v1/linux_x64.S",
+        "hia/platform/node_getcwd_fallback_v1/CONTRACT.md",
+        "hia/platform/node_path_primitives_v1/CONTRACT.md",
+        "hia/platform/node_path_primitives_v1/static_build.py",
+        "hia/tests/rust_node_getcwd_fallback_filesystem.rs",
+        "hia/tests/rust_node_getcwd_fallback_step.rs"
+      ]
+    },
+    {
+      "id": "platform/node-existing-owner-lock-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Existing-only initialization owner.lock acquisition under hia-node-init-io-native and the source-qualified selfhost profile on Linux x86-64. HIA owns complete pathname validation, O_RDWR|O_NOFOLLOW|O_CLOEXEC without O_CREAT or truncation, EINTR-only open retry, one nonblocking exclusive flock decision, and the original Io/Busy split. The transport closes only its own descriptor once on failure and transfers one guarded File on success. The production caller preserves the existing ordinary priority: creating acquisition when ordinary or not existing_owner_only, otherwise this leaf. Rust retains the original error mapping and default branch. The two objects form a separate sixth source-bound archive after the retained path47 stage; all prior object and archive identities remain unchanged. Leaf, filesystem, child, ABI, transport-fault, exact-caller and actual Cargo/link evidence are distinct from the later full Node/Worker qualification.",
+      "sources": [
+        "hia/platform/node_existing_owner_lock_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_existing_owner_lock_v1/CONTRACT.md",
+        "hia/platform/node_existing_owner_lock_v1/linux_x64.S",
+        "hia/platform/node_existing_owner_lock_v1/static_build.py",
+        "hia/platform/node_initialization_current_v1/existing_owner_archive.py",
+        "hia/platform/node_initialization_current_v1/source_census.py",
+        "hia/tests/node_existing_owner_lock_layout.c",
+        "hia/tests/rust_node_existing_owner_lock_filesystem.rs",
+        "hia/tests/rust_node_existing_owner_lock_mock.rs",
+        "hia/tests/rust_node_existing_owner_lock_step.rs",
+        "hia/tests/rust_node_existing_owner_lock_transport_faults.rs"
+      ]
+    },
+    {
+      "id": "platform/worker-pipe-borrowed-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Ordinary Worker borrowed ChildStdout/ChildStderr collection. HIA owns the per-stream eight-attempt loop, shared output-budget decisions, progress, EOF, EINTR/EAGAIN and errno classification, plus F_GETFL/F_SETFL selection. The adapter contains fixed syscalls and no collection or retry policy. Rust retains exact Vec append order, original Option owner drop and its original error families; no eager allocation or descriptor ownership transfer is introduced. Existing pure-step, caller and source-bound build evidence does not assert fresh full Worker qualification or publication.",
+      "sources": [
+        "hia/platform/worker_pipe_borrowed_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_pipe_borrowed_v1/CONTRACT.md",
+        "hia/platform/worker_pipe_borrowed_v1/linux_x64.S",
+        "hia/platform/worker_pipe_borrowed_v1/static_build.py",
+        "hia/tests/rust_worker_pipe_borrowed_step.rs"
+      ]
     }
   ],
   "production_activation": false,

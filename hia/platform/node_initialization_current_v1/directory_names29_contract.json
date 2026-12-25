@@ -1,0 +1,357 @@
+{
+  "actual_published_parent": null,
+  "current_consumers": null,
+  "derived_stages": [
+    {
+      "consumers": {
+        "library": {
+          "edits": [
+            {
+              "after_hex": "235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6469726563746f72795f6e616d65733b0a235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6469726563746f72795f7065726d697373696f6e733b0a",
+              "before_hex": "235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6469726563746f72795f7065726d697373696f6e733b0a",
+              "current_offset": null,
+              "prior_offset": null
+            }
+          ],
+          "mode": 420,
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs"
+        },
+        "store": {
+          "edits": [
+            {
+              "after_hex": "666e20696e697469616c697a6174696f6e5f656e747269657328706174683a2026506174682c2072657175697265643a20626f6f6c2c206f7264696e6172793a20626f6f6c29202d3e20526573756c743c28293e207b0a20202020235b6366672866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e617469766522295d0a202020206966206f7264696e617279207b0a2020202020202020666f72206e616d6520696e2074726e6d5f73716c6974655f696f5f626f756e646172793a3a6e6f64655f6469726563746f72795f6e616d65733a3a6f70656e2870617468293f207b0a2020202020202020202020206c6574206e616d65203d206e616d653f3b0a202020202020202020202020696e697469616c697a6174696f6e5f656e74727928266e616d652c2072657175697265642c206f7264696e617279293f3b0a20202020202020207d0a202020202020202072657475726e204f6b282829293b0a202020207d0a20202020666f7220656e74727920696e2066733a3a726561645f6469722870617468293f207b0a20202020202020206c6574206e616d65203d20656e7472793f2e66696c655f6e616d6528293b0a2020202020202020696e697469616c697a6174696f6e5f656e74727928266e616d652c2072657175697265642c206f7264696e617279293f3b0a202020207d0a202020204f6b282829290a7d0a0a666e20696e697469616c697a6174696f6e5f656e747279286e616d653a20267374643a3a6666693a3a4f735374722c2072657175697265643a20626f6f6c2c206f7264696e6172793a20626f6f6c29202d3e20526573756c743c28293e207b",
+              "before_hex": "666e20696e697469616c697a6174696f6e5f656e747279286e616d653a20267374643a3a6666693a3a4f735374722c2072657175697265643a20626f6f6c2c206f7264696e6172793a20626f6f6c29202d3e20526573756c743c28293e207b",
+              "current_offset": null,
+              "prior_offset": null
+            },
+            {
+              "after_hex": "202020202020202020202020696e697469616c697a6174696f6e5f656e7472696573280a20202020202020202020202020202020266469726563746f72792c0a2020202020202020202020202020202072657175697265645f6f776e65725f6d61726b65722e69735f736f6d6528292c0a202020202020202020202020202020206f7264696e6172795f696e697469616c697a6174696f6e5f707265636865636b2c0a202020202020202020202020293f3b0a",
+              "before_hex": "202020202020202020202020666f7220656e74727920696e2066733a3a726561645f64697228266469726563746f7279293f207b0a202020202020202020202020202020206c6574206e616d65203d20656e7472793f2e66696c655f6e616d6528293b0a20202020202020202020202020202020696e697469616c697a6174696f6e5f656e747279280a2020202020202020202020202020202020202020266e616d652c0a202020202020202020202020202020202020202072657175697265645f6f776e65725f6d61726b65722e69735f736f6d6528292c0a20202020202020202020202020202020202020206f7264696e6172795f696e697469616c697a6174696f6e5f707265636865636b2c0a20202020202020202020202020202020293f3b0a2020202020202020202020207d0a",
+              "current_offset": null,
+              "prior_offset": null
+            }
+          ],
+          "mode": 420,
+          "path": "trillionnium/crates/trnm-pon-node/src/store.rs"
+        }
+      },
+      "input_sources": null,
+      "is_git_parent": false,
+      "leaf_namespace": "node_directory_names_v1",
+      "name": "names",
+      "output_sources": null
+    }
+  ],
+  "document_relative_path": "hia/platform/node_initialization_current_v1/DIRECTORY_NAMES29.md",
+  "historical_intermediate_sources_are_not_published_parents": true,
+  "historical_leaf_evidence": {
+    "metadata": {
+      "core": {
+        "bytes": 10367,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-metadata-statx-design-r1/source-admission-r1/result.json",
+        "sha256": "40d153b6a2a4079d368de949a4f6f073462d42292fa49b39ce391472f1e631d4"
+      },
+      "core_runtime": {
+        "bytes": 8951,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-metadata-statx-design-r1/source-admission-r1/runtime-originals.json",
+        "sha256": "ce5a4fe1d770a0406b774e922a9406edb112a3f1000c0201133246bb2e27e0ec"
+      },
+      "finite": {
+        "bytes": 128878,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-metadata-statx-design-r1/bounded-validation-r1/result.json",
+        "sha256": "abc596d65e8ca6688e22eb6e65a35190741a18823603196160ade8d534286ff5"
+      },
+      "finite_runtime": {
+        "bytes": 4903,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-metadata-statx-design-r1/bounded-validation-r1/runtime-originals.json",
+        "sha256": "9216e0096496e1ae01e69f99d0884d2aab98117025afa8b25a74318572ed37d5"
+      },
+      "source_manifest": {
+        "bytes": 2455,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-metadata-statx-design-r1/preparation-r1/candidate-files.json",
+        "sha256": "416ea84108e62eb08b722551ac141894171ac38619dcf361403b0e063a522b00"
+      }
+    },
+    "mkdir": {
+      "core": {
+        "bytes": 10406,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-create-all-design-r1/source-admission-r1/result.json",
+        "sha256": "bc8f07b2dcf58d4878219e5d7aeeac7c0b296261a1de1f826f1c9f592270836e"
+      },
+      "core_runtime": {
+        "bytes": 9484,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-create-all-design-r1/source-admission-r1/runtime-originals.json",
+        "sha256": "1c810178206b0cbed2a597e234ce8369be7d72a7e602c7e8c9cb4537b2883f14"
+      },
+      "finite": {
+        "bytes": 124410,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-create-all-design-r1/bounded-validation-r1/result.json",
+        "sha256": "7931cdfd43fcf6d777227a015b56dc9ee8bbdbcdbed1a3d314dedc0e073674cd"
+      },
+      "finite_runtime": {
+        "bytes": 5536,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-create-all-design-r1/bounded-validation-r1/runtime-originals.json",
+        "sha256": "c765c75744753c16d3f1b858e56697547590d8b3d0ccb5933e184c180b9e5a3e"
+      },
+      "source_manifest": {
+        "bytes": 2409,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-create-all-design-r1/preparation-r2/candidate-files.json",
+        "sha256": "5fdd58949f28ef4315852ac263c3a0550dcbe08a9322fc1bf4e3df7b96580c73"
+      }
+    },
+    "names": {
+      "bounded_result": {
+        "identity": {
+          "bytes": 117229,
+          "sha256": "27a28dbc2bab3f09ed82b868264370299e18b4493fb38ea8e68c498bcd6f555f"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-names-design-r1/bounded-validation-r3/result.json"
+      },
+      "core": {
+        "identity": {
+          "bytes": 303369,
+          "sha256": "7a0a9ec8ebfafe56842ea70eac502b9f54009695d975f7a3a327b9b87bcba41f"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-names-design-r1/source-admission-r2/admitted-core.json"
+      },
+      "handoff": {
+        "identity": {
+          "bytes": 15513,
+          "sha256": "8a175c61faf086266ee8dab433ec5b652d0f2c2c8b4cbfe77eb216ab8d748bc6"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-names-design-r1/validation-handoff-r2/handoff.json"
+      },
+      "retention_result": {
+        "identity": {
+          "bytes": 74097,
+          "sha256": "23289a2b41a83a6d52ac73bcfef4af10caeae2a503bbb3cd8d4007a50dedaa87"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-names-design-r1/validation-handoff-r2/retention-result.json"
+      },
+      "runtime_originals": {
+        "identity": {
+          "bytes": 59311,
+          "sha256": "edb49fa18ba61b994ac8b1152c21c9d6be74e9459dba2231b8bd67d37f589af4"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-names-design-r1/validation-handoff-r2/runtime-originals.json"
+      },
+      "semantic_sha256": "14b997226d8d2cccc533f64d1935bdf13fbcbf3a7295600ce63f351aff2aa4d0"
+    },
+    "permissions": {
+      "core": {
+        "bytes": 10441,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-permissions-design-r1/source-admission-r1/result.json",
+        "sha256": "a93920789ff518054090c7dcee6b565769c682aea570e48f69d508b6263fb0ea"
+      },
+      "core_runtime": {
+        "bytes": 10605,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-permissions-design-r1/source-admission-r1/runtime-originals.json",
+        "sha256": "d2dcff074a409dc782fe384e38ae6b9078292d024584464e660596193bcc7ce2"
+      },
+      "finite": {
+        "bytes": 98759,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-permissions-design-r1/bounded-validation-r1/result.json",
+        "sha256": "6210c55024831f037437906bb7a2c4847d514435fc831ddfc2319484a8e078fb"
+      },
+      "finite_runtime": {
+        "bytes": 6592,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-permissions-design-r1/bounded-validation-r1/runtime-originals.json",
+        "sha256": "348e2cfa73bdcfa76d691a61c0f6ac36e62593e8b5359509db80f49837baa71c"
+      },
+      "source_manifest": {
+        "bytes": 2421,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-permissions-design-r1/preparation-r1/candidate-files.json",
+        "sha256": "1ae9c648f619b34c4b424feeb47a941cae60a13da303576ac275e0ede014fbdc"
+      }
+    }
+  },
+  "inherited_directory_stages": [
+    "permissions",
+    "mkdir",
+    "metadata"
+  ],
+  "leaf_modes": {
+    "hia/platform/node_directory_names_v1/CONTRACT.md": 420,
+    "hia/platform/node_directory_names_v1/linux_x64.S": 420,
+    "hia/platform/node_directory_names_v1/step.hepta": 420,
+    "hia/tests/node_directory_names_native.rs": 420,
+    "hia/tests/node_directory_names_step.c": 420,
+    "hia/tests/node_directory_names_transport.c": 420,
+    "hia/tests/node_directory_names_wrapper.rs": 420,
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_names.rs": 420
+  },
+  "leaf_sources": {
+    "hia/platform/node_directory_names_v1/CONTRACT.md": {
+      "bytes": 1739,
+      "sha256": "604776f13df788bf4bbf79c2719731b5923b1e3e512eb3c1c0ebc110070d4e5b"
+    },
+    "hia/platform/node_directory_names_v1/linux_x64.S": {
+      "bytes": 10341,
+      "sha256": "a3bdea7b0dbfdcfc367952f1b41de19d4846b637d786fa9a33c5ad54fa246d62"
+    },
+    "hia/platform/node_directory_names_v1/step.hepta": {
+      "bytes": 47479,
+      "sha256": "d17a885d7504e85d5dc5b7432c22f1c90be87843f6d1fd08b337f4e0727cd7c4"
+    },
+    "hia/tests/node_directory_names_native.rs": {
+      "bytes": 9402,
+      "sha256": "64704df2a4cf6f6dee8f5e4c4e06f8016866fcb03582314721e362d5771849a4"
+    },
+    "hia/tests/node_directory_names_step.c": {
+      "bytes": 9859,
+      "sha256": "681aa630c356259385cfe60b1c8240b4542c594c24e1dc56266902bd1a0c35e8"
+    },
+    "hia/tests/node_directory_names_transport.c": {
+      "bytes": 4293,
+      "sha256": "abad5598bda7d333c33b1db5b7304a57bf54ca440e515a88c9f9007cad58a02d"
+    },
+    "hia/tests/node_directory_names_wrapper.rs": {
+      "bytes": 4878,
+      "sha256": "8a2ed6e3cdced0534dc53a08dc8107d79e8964b9dfd67b1a9b1696598d93e32a"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_names.rs": {
+      "bytes": 9821,
+      "sha256": "06708a4110be096add18f5f190d8de44427e861c88e532f26123c750c6987714"
+    }
+  },
+  "migration_scope": {
+    "open_global_gates": 9,
+    "production_activation": false,
+    "retirement_claims_added": 0,
+    "retirement_scope_items": 26,
+    "whole_chain_native": false
+  },
+  "original_parent_worker_sources_and_journal_must_be_inherited": true,
+  "parent_consumers": null,
+  "parent_qualification_evidence": null,
+  "pending_fields": [
+    "actual_published_parent",
+    "parent_qualification_evidence",
+    "parent_consumers",
+    "current_consumers",
+    "retained_parent_sources",
+    "derived_stages[0].input_sources",
+    "derived_stages[0].output_sources",
+    "derived_stages[0].consumers.library.edits[0].prior_offset",
+    "derived_stages[0].consumers.library.edits[0].current_offset",
+    "derived_stages[0].consumers.store.edits[0].prior_offset",
+    "derived_stages[0].consumers.store.edits[0].current_offset",
+    "derived_stages[0].consumers.store.edits[1].prior_offset",
+    "derived_stages[0].consumers.store.edits[1].current_offset"
+  ],
+  "prepared_directory_joint27_definition": {
+    "composition": {
+      "identity": {
+        "bytes": 71939,
+        "sha256": "4be5fbe159343e9f7c3c5d1b7019dece5e80c1b99d18a55039fc9b58171ecf0b"
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-node-directory-joint27-publication-design-r1/definition-r2/source-composition.json"
+    },
+    "interface": {
+      "identity": {
+        "bytes": 10128,
+        "sha256": "add2f99f1ecb7e27d52c8cc57235fb76a491ef5a69731bb4f8ff8eb93f62cb91"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-node-directory-joint27-publication-design-r1/definition-r2/interface.json"
+    },
+    "is_actual_published_parent": false
+  },
+  "product_scope": {
+    "node": {
+      "cargo_elf": 6,
+      "cli": 8,
+      "commands": 44,
+      "original_tests_per_profile": 5
+    },
+    "worker": {
+      "cargo_elf": 36,
+      "configurations": 9,
+      "product_suites": 27
+    }
+  },
+  "publication_scope": {
+    "added_initialization_members": 2,
+    "current_initialization_members": 29,
+    "parent_initialization_members": 27,
+    "product_qualification_performed": false,
+    "separate_directory_members": 2
+  },
+  "required_parent_stage": "actual published DirectoryJoint27",
+  "retained_parent_source_paths": [
+    "hia/platform/node_directory_create_all_v1/CONTRACT.md",
+    "hia/platform/node_directory_create_all_v1/INHERITANCE.md",
+    "hia/platform/node_directory_create_all_v1/consumer_delta_v2.json",
+    "hia/platform/node_directory_create_all_v1/consumer_delta_v2.py",
+    "hia/platform/node_directory_create_all_v1/linux_x64.S",
+    "hia/platform/node_directory_create_all_v1/step.hepta",
+    "hia/platform/node_directory_metadata_statx_v1/CONTRACT.md",
+    "hia/platform/node_directory_metadata_statx_v1/consumer_inverse.json",
+    "hia/platform/node_directory_metadata_statx_v1/consumer_original.py",
+    "hia/platform/node_directory_metadata_statx_v1/linux_x64.S",
+    "hia/platform/node_directory_metadata_statx_v1/step.hepta",
+    "hia/platform/node_directory_permissions_v1/CONTRACT.md",
+    "hia/platform/node_directory_permissions_v1/INHERITANCE.md",
+    "hia/platform/node_directory_permissions_v1/consumer_delta_v2.json",
+    "hia/platform/node_directory_permissions_v1/consumer_delta_v2.py",
+    "hia/platform/node_directory_permissions_v1/linux_x64.S",
+    "hia/platform/node_directory_permissions_v1/step.hepta",
+    "hia/platform/node_initialization_current_v1/DIRECTORY_JOINT27.md",
+    "hia/platform/node_initialization_current_v1/directory_joint27_contract.json",
+    "hia/platform/node_initialization_current_v1/directory_joint27_source.py",
+    "hia/tests/node_directory_create_all_layout.c",
+    "hia/tests/node_directory_metadata_statx_layout.c",
+    "hia/tests/node_directory_permissions_constants.c",
+    "hia/tests/rust_node_directory_create_all_filesystem.rs",
+    "hia/tests/rust_node_directory_create_all_mock.rs",
+    "hia/tests/rust_node_directory_create_all_step.rs",
+    "hia/tests/rust_node_directory_create_all_transport_mock.rs",
+    "hia/tests/rust_node_directory_metadata_statx_filesystem.rs",
+    "hia/tests/rust_node_directory_metadata_statx_mock.rs",
+    "hia/tests/rust_node_directory_metadata_statx_step.rs",
+    "hia/tests/rust_node_directory_metadata_statx_transport_mock.rs",
+    "hia/tests/rust_node_directory_permissions_filesystem.rs",
+    "hia/tests/rust_node_directory_permissions_mock.rs",
+    "hia/tests/rust_node_directory_permissions_step.rs",
+    "hia/tests/rust_node_directory_permissions_transport_mock.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_create_all.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_metadata_statx.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_permissions.rs"
+  ],
+  "retained_parent_sources": null,
+  "retained_support_sources": {
+    "hia/platform/node_directory_names_v1/INHERITANCE.md": {
+      "bytes": 1293,
+      "sha256": "ff31dc8e906e997002bfccd08b091cf56fd4b6c7ce7a926d3abe8f41b9560355"
+    },
+    "hia/platform/node_directory_names_v1/consumer_source.py": {
+      "bytes": 5336,
+      "sha256": "d1dc5a50cd85738f86658895ddea4d62fd5d6ef47ce38172c0bb873eb2c8f1d5"
+    },
+    "hia/platform/node_initialization_current_v1/DIRECTORY_NAMES29.md": {
+      "bytes": 2016,
+      "sha256": "1925c38216a6bc051d8526276fc03e969a25333971947c3edecf993b53bdac88"
+    },
+    "hia/tests/rust_node_directory_names_consumer.rs": {
+      "bytes": 11950,
+      "sha256": "3a28d6eb363123f9a9cd6ed29ef3ed7e690a42b173cb0ff9533c1198c2630520"
+    }
+  },
+  "schema": "trnm.node-directory-names29.source-contract.v1",
+  "status": "PENDING_ACTUAL_PUBLISHED_DIRECTORYJOINT27"
+}

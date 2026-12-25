@@ -1,0 +1,272 @@
+"""Three directory leaves derived from one independently admitted PathExists21 parent.
+
+The only Git parent is actual_published_parent. Permission, mkdir and metadata
+stages are derived source views, never commits or substitute qualifications.
+No file writes, process execution, Git admission or native publication occurs.
+"""
+from __future__ import annotations
+import hashlib
+import json
+from pathlib import Path
+import re
+import stat
+
+ROOT = Path(__file__).resolve().parents[3]
+CONTRACT_PATH = "hia/platform/node_initialization_current_v1/directory_joint27_contract.json"
+HELPER_PATH = "hia/platform/node_initialization_current_v1/directory_joint27_source.py"
+CONTRACT_IDENTITY = {'bytes': 26140, 'sha256': 'ba89a5a2c08afaa66a8e7609003714b86bb9af50f7d966651343408044295a0e'}
+ROLE_PATHS = {
+    "store": "trillionnium/crates/trnm-pon-node/src/store.rs",
+    "library": "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs",
+}
+STAGES = (
+    ("permissions", "node_directory_permissions_v1"),
+    ("mkdir", "node_directory_create_all_v1"),
+    ("metadata", "node_directory_metadata_statx_v1"),
+)
+
+def identity(raw):
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+def regular(path, mode=0o644):
+    path = Path(path)
+    require(path.is_absolute() and path.resolve(strict=True) == path, "canonical source path required")
+    before = path.lstat()
+    require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
+            and stat.S_IMODE(before.st_mode) == mode, "single regular source and exact mode required")
+    raw = path.read_bytes()
+    after = path.lstat()
+    fields = ("st_dev", "st_ino", "st_mode", "st_nlink", "st_size", "st_mtime_ns", "st_ctime_ns")
+    require(all(getattr(before, key) == getattr(after, key) for key in fields),
+            "source changed during immutable read")
+    return raw
+
+def _source_map(value):
+    require(isinstance(value, dict) and set(value) == set(ROLE_PATHS.values()),
+            "complete store/library source map required")
+    for pin in value.values():
+        require(isinstance(pin, dict) and set(pin) == {"bytes", "sha256", "mode"}
+                and type(pin["bytes"]) is int and pin["bytes"] > 0
+                and pin["mode"] == 0o644 and isinstance(pin["sha256"], str)
+                and re.fullmatch(r"[0-9a-f]{64}", pin["sha256"]),
+                "complete source identity/mode is absent")
+    return value
+
+def _relative(value):
+    require(isinstance(value, str) and value and not Path(value).is_absolute()
+            and Path(value).as_posix() == value and ".." not in Path(value).parts,
+            "canonical repository-relative source required")
+    return value
+
+def bound_contract(root=ROOT):
+    raw = regular(Path(root) / CONTRACT_PATH)
+    require(identity(raw) == CONTRACT_IDENTITY, "joint directory source contract differs")
+    value = json.loads(raw)
+    require(value["schema"] == "trnm.node-directory-joint27.source-contract.v1"
+            and value["required_parent_stage"] == "actual published PathExists21",
+            "joint directory parent scope differs")
+    require(value["status"] == "BOUND_TO_ACTUAL_PUBLISHED_PATHEXISTS21"
+            and value["pending_fields"] == [],
+            "actual published PathExists21 parent is not bound")
+    parent = value["actual_published_parent"]
+    require(isinstance(parent, dict) and isinstance(parent.get("commit"), str)
+            and re.fullmatch(r"[0-9a-f]{40}", parent["commit"])
+            and isinstance(parent.get("tree"), str)
+            and re.fullmatch(r"[0-9a-f]{40}", parent["tree"]),
+            "one actual parent commit/tree must be explicit")
+    require(isinstance(value["parent_qualification_evidence"], dict)
+            and value["parent_qualification_evidence"],
+            "independent actual parent qualification evidence is absent")
+    require(value["publication_scope"] == {
+        "parent_initialization_members": 21, "added_initialization_members": 6,
+        "current_initialization_members": 27, "separate_directory_members": 2,
+        "product_qualification_performed": False},
+        "joint directory member scope differs")
+    require(value["product_scope"] == {
+        "node": {"commands": 44, "cargo_elf": 6, "cli": 8, "original_tests_per_profile": 5},
+        "worker": {"product_suites": 27, "cargo_elf": 36, "configurations": 9}},
+        "original product qualification scope differs")
+    prior = _source_map(value["parent_consumers"])
+    require(len(value["derived_stages"]) == len(STAGES), "derived stage count differs")
+    for stage, (name, namespace) in zip(value["derived_stages"], STAGES):
+        require(set(stage) == {"name", "leaf_namespace", "is_git_parent",
+                              "input_sources", "output_sources", "consumers"}
+                and stage["name"] == name and stage["leaf_namespace"] == namespace
+                and stage["is_git_parent"] is False,
+                "intermediate stage cannot be a Git parent")
+        require(_source_map(stage["input_sources"]) == prior,
+                "derived stage does not follow the previous complete source")
+        output = _source_map(stage["output_sources"])
+        require(set(stage["consumers"]) == set(ROLE_PATHS), "derived consumer roles differ")
+        for role, row in stage["consumers"].items():
+            require(set(row) == {"path", "mode", "edits"}
+                    and row["path"] == ROLE_PATHS[role] and row["mode"] == 0o644
+                    and len(row["edits"]) == (2 if name == "metadata" and role == "store" else 1),
+                    "reviewed derived edit scope differs")
+            old_pin, new_pin = prior[row["path"]], output[row["path"]]
+            old_end = new_end = growth = 0
+            for edit in row["edits"]:
+                require(set(edit) == {"prior_offset", "current_offset", "before_hex", "after_hex"}
+                        and type(edit["prior_offset"]) is int and type(edit["current_offset"]) is int
+                        and edit["prior_offset"] >= old_end and edit["current_offset"] >= new_end
+                        and edit["current_offset"] == edit["prior_offset"] + growth,
+                        "derived source coordinates overlap or differ")
+                old = bytes.fromhex(edit["before_hex"])
+                new = bytes.fromhex(edit["after_hex"])
+                require(old and new and old != new, "empty or unchanged derived edit")
+                old_end = edit["prior_offset"] + len(old)
+                new_end = edit["current_offset"] + len(new)
+                require(old_end <= old_pin["bytes"] and new_end <= new_pin["bytes"],
+                        "derived edit exceeds the complete source")
+                growth += len(new) - len(old)
+            require(old_pin["bytes"] + growth == new_pin["bytes"], "derived source growth differs")
+        prior = output
+    require(prior == _source_map(value["current_consumers"]), "final derived source map differs")
+    require(len(value["leaf_sources"]) == 27
+            and set(value["leaf_sources"]) == set(value["leaf_modes"])
+            and len(value["retained_support_sources"]) == 9
+            and value["document_relative_path"] in value["retained_support_sources"]
+            and not (set(value["leaf_sources"]) & set(value["retained_support_sources"])),
+            "fixed leaf/support source closure differs")
+    for group in (value["leaf_sources"], value["retained_support_sources"]):
+        for relative, pin in group.items():
+            _relative(relative)
+            require(relative not in (*ROLE_PATHS.values(), CONTRACT_PATH, HELPER_PATH)
+                    and isinstance(pin, dict) and set(pin) == {"bytes", "sha256"}
+                    and type(pin["bytes"]) is int and pin["bytes"] > 0
+                    and isinstance(pin["sha256"], str)
+                    and re.fullmatch(r"[0-9a-f]{64}", pin["sha256"]),
+                    "fixed leaf/support identity differs")
+    require(all(mode == 0o644 for mode in value["leaf_modes"].values()),
+            "leaf source modes differ")
+    return value
+
+def _splice(raw, row, before_pin, after_pin, direction):
+    require(type(raw) is bytes and direction in ("forward", "inverse"),
+            "complete source bytes and known direction required")
+    forward = direction == "forward"
+    from_pin, to_pin = (before_pin, after_pin) if forward else (after_pin, before_pin)
+    from_key, to_key = ("prior_offset", "current_offset") if forward else ("current_offset", "prior_offset")
+    require(identity(raw) == {k: from_pin[k] for k in ("bytes", "sha256")},
+            "complete derived input identity differs")
+    pieces = []; undo = []
+    cursor = target_cursor = 0
+    for edit in row["edits"]:
+        old = bytes.fromhex(edit["before_hex"])
+        new = bytes.fromhex(edit["after_hex"])
+        before, after = (old, new) if forward else (new, old)
+        at = edit[from_key]
+        require(type(at) is int and at >= cursor
+                and raw.count(before) == 1 and raw[at:at + len(before)] == before,
+                "exact unique derived edit range differs")
+        gap = raw[cursor:at]
+        pieces.append(gap)
+        target_cursor += len(gap)
+        require(target_cursor == edit[to_key], "unchanged inter-edit bytes differ")
+        pieces.append(after)
+        undo.append((target_cursor, after, before))
+        target_cursor += len(after)
+        cursor = at + len(before)
+    pieces.append(raw[cursor:])
+    result = b"".join(pieces)
+    require(identity(result) == {k: to_pin[k] for k in ("bytes", "sha256")},
+            "complete derived output identity differs")
+    restored = result
+    for at, after, before in reversed(undo):
+        require(result.count(after) == 1 and restored[at:at + len(after)] == after,
+                "derived inverse range is absent or ambiguous")
+        restored = restored[:at] + before + restored[at + len(after):]
+    require(restored == raw, "full derived source inverse differs")
+    return result
+
+def _source_bytes(sources, wanted):
+    require(isinstance(sources, dict) and set(sources) == set(ROLE_PATHS.values()),
+            "both complete source byte strings required")
+    for path, raw in sources.items():
+        require(type(raw) is bytes and identity(raw) == {
+            k: wanted[path][k] for k in ("bytes", "sha256")},
+            "complete source-stage bytes differ")
+    return sources
+
+def _stages(sources, value, direction):
+    require(direction in ("forward", "inverse"), "unknown stage direction")
+    forward = direction == "forward"
+    current = dict(_source_bytes(sources, value["parent_consumers"] if forward else value["current_consumers"]))
+    traces = []
+    sequence = value["derived_stages"] if forward else reversed(value["derived_stages"])
+    for stage in sequence:
+        before = stage["input_sources"] if forward else stage["output_sources"]
+        after = stage["output_sources"] if forward else stage["input_sources"]
+        _source_bytes(current, before)
+        result = {}
+        for row in stage["consumers"].values():
+            path = row["path"]
+            result[path] = _splice(current[path], row, stage["input_sources"][path],
+                                   stage["output_sources"][path], direction)
+        _source_bytes(result, after)
+        traces.append({"name": stage["name"], "direction": direction, "is_git_parent": False,
+                       "input_sources": before, "output_sources": after,
+                       "full_source_inverse_verified": True})
+        current = result
+    return current, traces
+
+def from_actual_parent(parent_sources, *, root=ROOT):
+    value = bound_contract(root)
+    return _stages(parent_sources, value, "forward")[0]
+
+def recover_actual_parent(current_sources, *, root=ROOT):
+    value = bound_contract(root)
+    return _stages(current_sources, value, "inverse")[0]
+
+def source_binding(root=ROOT):
+    root = Path(root)
+    require(root.is_absolute() and root.resolve(strict=True) == root, "canonical actual source root required")
+    value = bound_contract(root)
+    current = {path: regular(root / path, pin["mode"])
+               for path, pin in value["current_consumers"].items()}
+    parent, inverse = _stages(current, value, "inverse")
+    repeated, forward = _stages(parent, value, "forward")
+    require(repeated == current, "complete three-stage source roundtrip differs")
+    sources = {path: identity(raw) for path, raw in current.items()}
+    modes = {path: pin["mode"] for path, pin in value["current_consumers"].items()}
+    for group in (value["leaf_sources"], value["retained_support_sources"]):
+        for relative, pin in group.items():
+            raw = regular(root / relative)
+            require(identity(raw) == pin, "actual leaf/support source differs: " + relative)
+            sources[relative] = identity(raw)
+            modes[relative] = 0o644
+    contract_raw = regular(root / CONTRACT_PATH)
+    require(identity(contract_raw) == CONTRACT_IDENTITY, "joint contract changed during source binding")
+    helper_raw = regular(root / HELPER_PATH)
+    require(helper_raw == regular(Path(__file__).resolve()), "loaded source helper differs from actual source")
+    for relative, raw in ((CONTRACT_PATH, contract_raw), (HELPER_PATH, helper_raw)):
+        sources[relative] = identity(raw)
+        modes[relative] = 0o644
+    for relative, expected in sources.items():
+        require(identity(regular(root / relative, modes[relative])) == expected,
+                "bound source bytes/mode changed during read interval: " + relative)
+    return {
+        "schema": "trnm.node-directory-joint27.source-binding.v1",
+        "sources": sources, "source_modes": modes,
+        "actual_published_parent": value["actual_published_parent"],
+        "parent_qualification_evidence": value["parent_qualification_evidence"],
+        "recovered_parent_consumers": {
+            path: {**identity(raw), "mode": value["parent_consumers"][path]["mode"]}
+            for path, raw in parent.items()},
+        "derived_source_stages": forward, "inverse_source_stages": inverse,
+        "contract": {"path": CONTRACT_PATH, "identity": CONTRACT_IDENTITY},
+        "publication_scope": value["publication_scope"], "product_scope": value["product_scope"],
+        "historical_leaf_evidence": value["historical_leaf_evidence"],
+        "one_actual_git_parent_only": True,
+        "complete_source_gaps_and_roundtrip_verified": True,
+        "current_inputs_are_actual_source_bytes": True,
+        "bound_source_bytes_and_modes_unchanged": True,
+        "independent_published_parent_admission_required": True,
+        "git_capture_post_parent_admission_performed_here": False,
+        "complete_parent_tree_binding_performed_here": False,
+        "product_qualification_claim": False,
+    }

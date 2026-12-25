@@ -55,6 +55,28 @@ def require(value, message):
         raise ValueError(message)
 
 
+def _recover_shell_worker_main(raw):
+    """Project only the exact integrated shell increment before old recovery."""
+    if b"fn is_forbidden_shell_program_original(" not in raw:
+        return raw
+    path = ROOT / "hia/tests/worker_shell_program_integrated_original.py"
+    require(path.is_file() and path.stat().st_nlink == 1
+            and not any(part.is_symlink() for part in (path, *path.parents)),
+            "Integrated shell recovery helper is missing or aliased")
+    before = path.stat()
+    body = path.read_bytes()
+    after = path.stat()
+    fields = ("st_dev", "st_ino", "st_mode", "st_nlink", "st_size", "st_mtime_ns", "st_ctime_ns")
+    require(all(getattr(before, key) == getattr(after, key) for key in fields)
+            and len(body) == 2409
+            and sha256(body).hexdigest() == "fb21b4462a63f39f6c4b6fb3fb8585825ec263422298472d0d20b4978c036849",
+            "Integrated shell recovery helper differs")
+    from hia.tests import worker_shell_program_integrated_original as shell
+    require(Path(shell.__file__).resolve() == path,
+            "Integrated shell recovery helper belongs to another checkout")
+    return shell.recover_source(ROOT, MAIN, raw)
+
+
 def recover_llm_transition_worker_main(raw):
     """Undo only the complete LLM transition and recover the frozen prior main.
 
@@ -62,6 +84,7 @@ def recover_llm_transition_worker_main(raw):
     frozen original, then verify both the old region and complete predecessor.
     All older readers and their historical source identities remain unchanged.
     """
+    raw = _recover_shell_worker_main(raw)
     if LLM_TRANSITION_PREFIX not in raw:
         require(LLM_TRANSITION_CALL not in raw,
                 "Worker LLM transition selection region differs")

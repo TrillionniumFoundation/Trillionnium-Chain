@@ -1,4 +1,19 @@
+#[cfg(unix)]
+#[path = "build_worker_pipe.rs"]
+mod worker_pipe;
+
 fn main() {
+    #[cfg(not(unix))]
+    {
+        println!("cargo::rustc-check-cfg=cfg(worker_pipe_drain_hia)");
+        println!("cargo::rerun-if-env-changed=TRNM_WORKER_PIPE_DRAIN_PROFILE");
+        assert!(
+            std::env::var_os("TRNM_WORKER_PIPE_DRAIN_PROFILE").is_none(),
+            "native Worker pipe profile requires Linux x86-64"
+        );
+    }
+    #[cfg(unix)]
+    worker_pipe::configure();
     const DECISIONS_PROFILE: &str = "TRNM_WORKER_DECISIONS_PROFILE";
     println!("cargo::rustc-check-cfg=cfg(worker_decisions_hia)");
     println!("cargo::rerun-if-env-changed={DECISIONS_PROFILE}");

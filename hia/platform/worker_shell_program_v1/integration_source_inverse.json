@@ -1,0 +1,45 @@
+{
+  "actual_parent": null,
+  "cargo_or_clippy_executed": false,
+  "finite_candidate_or_pass_rewritten": false,
+  "finite_harness_sources": {
+    "hia/tests/rust_worker_shell_program_native.rs": {
+      "bytes": 5391,
+      "sha256": "a37cc6a4adf7b70aa1c1bada74e7babbbe3757304889ccf9fa1cde3f6c04d9ab"
+    },
+    "hia/tests/worker_shell_program_selected.rs": {
+      "bytes": 1242,
+      "sha256": "7135390087a5e59de402c3d61e7bf6b0bc00fad1fa19a164161c37f4b4f5d06b"
+    }
+  },
+  "frozen_inverse": {
+    "identity": {
+      "bytes": 13885,
+      "sha256": "cf575bd55bae59a586268a21e6607760797d7d0b326aa108a7c66c1387ed1287"
+    },
+    "path": "hia/platform/worker_shell_program_v1/source_inverse.json"
+  },
+  "main": {
+    "current": {
+      "bytes": 79398,
+      "sha256": "cce2969cfe4a149b706e551f57a740dd553b442aa6dfe4b5688a746596ebe990"
+    },
+    "original_parent": {
+      "bytes": 78851,
+      "sha256": "047fa77a03660bd33310ccff706a49ded4ad7c66d30d98cd620cecd0e538f27c"
+    },
+    "path": "trillionnium/crates/trnm-worker-agent/src/main.rs",
+    "region": {
+      "current": "#[cfg(not(worker_decisions_hia))]\nfn is_forbidden_shell_program_original(program: &str) -> bool {",
+      "standalone": "#[cfg(any(not(worker_decisions_hia), test))]\nfn is_forbidden_shell_program_original(program: &str) -> bool {"
+    },
+    "standalone": {
+      "bytes": 79409,
+      "sha256": "fd774007e577643ee508c8a8596d45094031492d9bf6b7bf8a6e60c2acf762ac"
+    }
+  },
+  "reason": "The ordinary selected test crate has no call to the private fallback. The independent finite harness retains its own exact oracle source.",
+  "schema": "trnm.worker-shell-program.integration-source-inverse.v1",
+  "selected_classifier_and_original_fallback_bodies_unchanged": true,
+  "status": "SOURCE_PREPARED_NOT_PRODUCT_QUALIFIED"
+}

@@ -1,0 +1,639 @@
+{
+  "actual_parent": null,
+  "bound_inputs": [
+    "config/pon/pq-cross-branch-corpus-v1.json",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "hia/platform/node_initialization_current_v1/install_publication.py",
+    "hia/platform/node_initialization_current_v1/merged_projection.py",
+    "hia/platform/node_initialization_current_v1/projection_contract.json",
+    "hia/platform/worker_clock/static_build.py",
+    "hia/platform/worker_decisions/qualify.py",
+    "hia/platform/worker_decisions/static_build.py",
+    "hia/platform/worker_profiles_current_v1/install_current_parent_v2.py",
+    "hia/platform/worker_profiles_current_v1/install_inherited_parent_v1.py",
+    "hia/platform/worker_profiles_current_v1/parent_current_v2.py",
+    "hia/platform/worker_profiles_current_v1/parent_inherited_v1.py",
+    "hia/platform/worker_profiles_current_v1/parent_remote_v16.py",
+    "hia/platform/worker_profiles_current_v1/qualification_common.py",
+    "hia/platform/worker_profiles_current_v1/qualification_common_inherited_v1.py",
+    "hia/platform/worker_profiles_current_v1/qualify_current_parent_v2.py",
+    "hia/platform/worker_profiles_current_v1/qualify_inherited_v1.py",
+    "hia/platform/worker_profiles_current_v1/qualify_shell_program.py",
+    "hia/platform/worker_profiles_current_v1/source_preservation_inherited_v1.py",
+    "hia/platform/worker_shell_program_v1/integration_source_inverse.json",
+    "hia/platform/worker_shell_program_v1/parent_contract.json",
+    "hia/platform/worker_shell_program_v1/parent_current.py",
+    "hia/platform/worker_shell_program_v1/source_inverse.json",
+    "hia/platform/worker_shell_program_v1/source_preservation.py",
+    "hia/src/worker_agent/shell_program.hepta",
+    "hia/src/worker_agent/shell_program.md",
+    "hia/tests/rust_worker_shell_program_boundary.rs",
+    "hia/tests/rust_worker_shell_program_native.rs",
+    "hia/tests/worker_retry_main_original.py",
+    "hia/tests/worker_retry_main_original_before_shell_v1.py",
+    "hia/tests/worker_shell_program_integrated_original.py",
+    "hia/tests/worker_shell_program_original.py",
+    "hia/tests/worker_shell_program_selected.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_path_metadata_statx.rs",
+    "trillionnium/crates/trnm-worker-agent/src/main.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/shell_program.rs"
+  ],
+  "files": {
+    "config/hia-migration-additions-v2.json": {
+      "current": {
+        "bytes": 261198,
+        "sha256": "49cb992c14143c502d0235f26d3675b2cf3437448724052b56ab2fe95e539b58"
+      },
+      "git_mode": "100644",
+      "prepared_joint17_projection": {
+        "source": {
+          "bytes": 261198,
+          "sha256": "49cb992c14143c502d0235f26d3675b2cf3437448724052b56ab2fe95e539b58"
+        },
+        "stages": [
+          {
+            "edits": [
+              {
+                "insert_hex": "",
+                "offset": 258409,
+                "remove_hex": "202020207d2c0a202020207b0a202020202020226964223a2022706c6174666f726d2f6e6f64652d6d61726b65722d6372656174652d7631222c0a202020202020226e6f64655f696e746567726174696f6e5f636f6d706c657465223a2066616c73652c0a202020202020227265746972656d656e745f6163636570746564223a2066616c73652c0a2020202020202273636f7065223a20226f7264696e61727920696e697469616c697a6174696f6e206d61726b6572206372656174696f6e3b206e696e657465656e2d6d656d62657220696e697469616c697a6174696f6e2061726368697665207769746820612073657061726174652074776f2d6d656d626572206469726563746f727920617263686976652c2061637475616c207075626c6973686564206a6f696e74313720706172656e74207265717569726564222c0a20202020202022736f7572636573223a205b0a2020202020202020226869612f706c6174666f726d2f6e6f64655f6d61726b65725f6372656174655f76312f737465702e6865707461220a2020202020205d2c0a202020202020227465737473223a205b0a2020202020202020226869612f706c6174666f726d2f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f76312f5055424c49434154494f4e2e6d64222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f76312f5155414c494649434154494f4e2e6d64222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f76312f696e7374616c6c5f7075626c69636174696f6e2e7079222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f76312f6d65726765645f70726f6a656374696f6e2e7079222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f76312f6d65726765645f70726f6a656374696f6e5f6265666f72655f6d61726b65725f6372656174655f76312e7079222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f76312f6e6f64655f696e69745f656c662e7079222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f76312f70726f6a656374696f6e5f636f6e74726163742e6a736f6e222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f76312f70726f6a656374696f6e5f636f6e74726163745f6265666f72655f6d61726b65725f6372656174655f76312e6a736f6e222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f76312f7175616c696669636174696f6e5f636f6d6d6f6e2e7079222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f76312f7175616c696669636174696f6e5f636f6e74726f6c6c65722e7079222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f76312f7175616c696669636174696f6e5f746573745f66697874757265732e7079222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f76312f7175616c6966792e7079222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f76312f736f757263655f63656e7375732e7079222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f76312f736f757263655f63656e7375735f6265666f72655f6d61726b65725f6372656174655f76312e7079222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f76312f776f726b65725f706172656e745f636f6e74726163745f6265666f72655f6d61726b65725f6372656174655f76312e6a736f6e222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f6d61726b65725f6372656174655f76312f434f4e54524143542e6d64222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f6d61726b65725f6372656174655f76312f6c696e75785f7836342e53222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f6d61726b65725f6372656174655f76312f7374617469635f6275696c642e7079222c0a2020202020202020226869612f706c6174666f726d2f6e6f64655f6f776e65725f6c6f636b5f76312f6e6f64655f696e69745f656c662e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f70726f66696c65735f63757272656e745f76312f696e7374616c6c5f696e686572697465645f706172656e745f76312e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f70726f66696c65735f63757272656e745f76312f706172656e745f696e686572697465645f76312e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f70726f66696c65735f63757272656e745f76312f7175616c696669636174696f6e5f636f6d6d6f6e5f696e686572697465645f76312e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f70726f66696c65735f63757272656e745f76312f7175616c6966795f696e686572697465645f76312e7079222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f70726f66696c65735f63757272656e745f76312f736f757263655f707265736572766174696f6e5f696e686572697465645f76312e7079222c0a2020202020202020226869612f74657374732f6e6f64655f6d61726b65725f6372656174655f6c61796f75742e63222c0a2020202020202020226869612f74657374732f727573745f6e6f64655f6d61726b65725f6372656174655f66696c6573797374656d2e7273222c0a2020202020202020226869612f74657374732f727573745f6e6f64655f6d61726b65725f6372656174655f6d6f636b2e7273222c0a2020202020202020226869612f74657374732f727573745f6e6f64655f6d61726b65725f6372656174655f737465702e7273222c0a2020202020202020226869612f74657374732f727573745f6e6f64655f6d61726b65725f6372656174655f7472616e73706f72745f6661756c74732e7273222c0a2020202020202020226869612f74657374732f746573745f6e6f64655f696e697469616c697a6174696f6e5f63757272656e745f7175616c696669636174696f6e2e7079220a2020202020205d0a"
+              }
+            ],
+            "source": {
+              "bytes": 261198,
+              "sha256": "49cb992c14143c502d0235f26d3675b2cf3437448724052b56ab2fe95e539b58"
+            },
+            "target": {
+              "bytes": 258533,
+              "sha256": "ec43758d8c5954804faf609e31c83272c1366ee14bc872f7d67cbdfa13a52dba"
+            },
+            "unchanged": [
+              {
+                "bytes": 258409,
+                "offset": 0,
+                "sha256": "30a0027a673bacfabe02cf6ede0cfac0f55e6470381521415f6d9b9f6e0e88f7"
+              },
+              {
+                "bytes": 124,
+                "offset": 261074,
+                "sha256": "4658f308017a11dde1f3a28df8dd78edc94d543f2e3c8d84946f6325c8e50c1b"
+              }
+            ]
+          }
+        ],
+        "target": {
+          "bytes": 258533,
+          "sha256": "ec43758d8c5954804faf609e31c83272c1366ee14bc872f7d67cbdfa13a52dba"
+        }
+      },
+      "published_parent_projection": null
+    },
+    "hia/components.json": {
+      "current": {
+        "bytes": 1100655,
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      "git_mode": "100644",
+      "prepared_joint17_projection": {
+        "source": {
+          "bytes": 1100655,
+          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+        },
+        "stages": [
+          {
+            "edits": [],
+            "source": {
+              "bytes": 1100655,
+              "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+            },
+            "target": {
+              "bytes": 1100655,
+              "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+            },
+            "unchanged": [
+              {
+                "bytes": 1100655,
+                "offset": 0,
+                "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+              }
+            ]
+          }
+        ],
+        "target": {
+          "bytes": 1100655,
+          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+        }
+      },
+      "published_parent_projection": null
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "current": {
+        "bytes": 404987,
+        "sha256": "c0afac115e3cfa338386bf0a2bd47442b1fe70899b6e703c4eae936b6e6c736b"
+      },
+      "git_mode": "100644",
+      "prepared_joint17_projection": {
+        "source": {
+          "bytes": 404987,
+          "sha256": "c0afac115e3cfa338386bf0a2bd47442b1fe70899b6e703c4eae936b6e6c736b"
+        },
+        "stages": [
+          {
+            "edits": [
+              {
+                "insert_hex": "",
+                "offset": 28568,
+                "remove_hex": "7d0a0a235b6366672866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e617469766522295d0a666e20696e697469616c697a6174696f6e5f6372656174655f6d61726b6572286d61726b65723a20265061746829202d3e207374643a3a696f3a3a526573756c743c46696c653e207b0a2020202074726e6d5f73716c6974655f696f5f626f756e646172793a3a6e6f64655f6d61726b65725f6372656174653a3a637265617465286d61726b6572290a"
+              },
+              {
+                "insert_hex": "",
+                "offset": 91808,
+                "remove_hex": "202020202020202020202020235b6366672866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e617469766522295d0a2020202020202020202020206c6574206d757420696e74656e74203d206966206f7264696e6172795f696e697469616c697a6174696f6e5f707265636865636b207b0a20202020202020202020202020202020696e697469616c697a6174696f6e5f6372656174655f6d61726b657228266d61726b6572293f0a2020202020202020202020207d20656c7365207b0a202020202020202020202020202020204f70656e4f7074696f6e733a3a6e657728290a20202020202020202020202020202020202020202e77726974652874727565290a20202020202020202020202020202020202020202e6372656174655f6e65772874727565290a20202020202020202020202020202020202020202e6d6f646528306f363030290a20202020202020202020202020202020202020202e637573746f6d5f666c616773286c6962633a3a4f5f4e4f464f4c4c4f57207c206c6962633a3a4f5f434c4f45584543290a20202020202020202020202020202020202020202e6f70656e28266d61726b6572293f0a2020202020202020202020207d3b0a202020202020202020202020235b636667286e6f742866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e61746976652229295d0a"
+              }
+            ],
+            "source": {
+              "bytes": 404987,
+              "sha256": "c0afac115e3cfa338386bf0a2bd47442b1fe70899b6e703c4eae936b6e6c736b"
+            },
+            "target": {
+              "bytes": 404282,
+              "sha256": "060c7bc29262dff8dd67f964f13503cc602a346ca749e5fed096a48a1b2ca8cd"
+            },
+            "unchanged": [
+              {
+                "bytes": 28568,
+                "offset": 0,
+                "sha256": "fbb7e3d921cb843f7de32f2c33f0df722c720d50cefcea226f982de02618998d"
+              },
+              {
+                "bytes": 63055,
+                "offset": 28753,
+                "sha256": "9f5cac74379f48d4de0520cb21b540253afd27b2838e1b22a95e8b3ea2025d0c"
+              },
+              {
+                "bytes": 312659,
+                "offset": 92328,
+                "sha256": "4db4e65de62b5a1555ac529a95ff80138d50d5d3d306aa1047621f49a004558b"
+              }
+            ]
+          }
+        ],
+        "target": {
+          "bytes": 404282,
+          "sha256": "060c7bc29262dff8dd67f964f13503cc602a346ca749e5fed096a48a1b2ca8cd"
+        }
+      },
+      "published_parent_projection": null
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_node_init_io.rs": {
+      "current": {
+        "bytes": 9195,
+        "sha256": "0d7f8f238cbbb6a42bfc533855b064cab75fe01558a1a82693bf3be6a1dd907c"
+      },
+      "git_mode": "100644",
+      "prepared_joint17_projection": {
+        "source": {
+          "bytes": 9195,
+          "sha256": "0d7f8f238cbbb6a42bfc533855b064cab75fe01558a1a82693bf3be6a1dd907c"
+        },
+        "stages": [
+          {
+            "edits": [],
+            "source": {
+              "bytes": 9195,
+              "sha256": "0d7f8f238cbbb6a42bfc533855b064cab75fe01558a1a82693bf3be6a1dd907c"
+            },
+            "target": {
+              "bytes": 9195,
+              "sha256": "0d7f8f238cbbb6a42bfc533855b064cab75fe01558a1a82693bf3be6a1dd907c"
+            },
+            "unchanged": [
+              {
+                "bytes": 9195,
+                "offset": 0,
+                "sha256": "0d7f8f238cbbb6a42bfc533855b064cab75fe01558a1a82693bf3be6a1dd907c"
+              }
+            ]
+          }
+        ],
+        "target": {
+          "bytes": 9195,
+          "sha256": "0d7f8f238cbbb6a42bfc533855b064cab75fe01558a1a82693bf3be6a1dd907c"
+        }
+      },
+      "published_parent_projection": null
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs": {
+      "current": {
+        "bytes": 3932,
+        "sha256": "20cedd6046fb79f017b8877b54aa326b3b7d0a9099ce5e1ba0b35f3473dd8cf1"
+      },
+      "git_mode": "100644",
+      "prepared_joint17_projection": {
+        "source": {
+          "bytes": 3932,
+          "sha256": "20cedd6046fb79f017b8877b54aa326b3b7d0a9099ce5e1ba0b35f3473dd8cf1"
+        },
+        "stages": [
+          {
+            "edits": [
+              {
+                "insert_hex": "",
+                "offset": 1831,
+                "remove_hex": "235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6d61726b65725f6372656174653b0a"
+              }
+            ],
+            "source": {
+              "bytes": 3932,
+              "sha256": "20cedd6046fb79f017b8877b54aa326b3b7d0a9099ce5e1ba0b35f3473dd8cf1"
+            },
+            "target": {
+              "bytes": 3837,
+              "sha256": "8677a3aadc23dc8db29a1e1146523a6aad22381d57926d138f35648f7d89cfc4"
+            },
+            "unchanged": [
+              {
+                "bytes": 1831,
+                "offset": 0,
+                "sha256": "6e9bbd315e83a4cf25637688f9a99b7f1ad7fc10902547360aaa388e2d1bd52f"
+              },
+              {
+                "bytes": 2006,
+                "offset": 1926,
+                "sha256": "d652ca080e843dda0119a6314f630d62897dbcd054a35e375ab708d69f64b55a"
+              }
+            ]
+          }
+        ],
+        "target": {
+          "bytes": 3837,
+          "sha256": "8677a3aadc23dc8db29a1e1146523a6aad22381d57926d138f35648f7d89cfc4"
+        }
+      },
+      "published_parent_projection": null
+    }
+  },
+  "generated_publications": [
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.hex",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.hex",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs"
+  ],
+  "historical_bytes_are_compilation_sources": false,
+  "historical_incoming_commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "inherited_worker_qualification": {
+    "entry_module": "hia.platform.worker_profiles_current_v1.qualify_inherited_v1",
+    "existing_worker_support_sources_modified": false,
+    "historical_installer_retained_unchanged": true,
+    "installation_module": "hia.platform.worker_profiles_current_v1.install_inherited_parent_v1",
+    "installation_parent_proof_schema": "trnm.worker-current-inherited-shell.published-parent-binding.v1",
+    "installation_preserved_native_or_linker_files": 6,
+    "installation_refreshable_metadata_files": 8,
+    "installation_schema": "trnm.worker-four-profiles-inherited-parent-refresh.v1",
+    "installation_support_path": "hia/platform/worker_profiles_current_v1/install_inherited_parent_v1.py",
+    "journal_cases_inherited_once": 7,
+    "new_support_paths": [
+      "hia/platform/worker_profiles_current_v1/install_inherited_parent_v1.py",
+      "hia/platform/worker_profiles_current_v1/parent_inherited_v1.py",
+      "hia/platform/worker_profiles_current_v1/qualification_common_inherited_v1.py",
+      "hia/platform/worker_profiles_current_v1/qualify_inherited_v1.py",
+      "hia/platform/worker_profiles_current_v1/source_preservation_inherited_v1.py"
+    ],
+    "old_thirty_to_thirty_one_entry_invoked": false,
+    "old_thirty_to_thirty_one_entry_retained": true,
+    "ordinary_required_symbols": 30,
+    "parent_clock_archive_members": 2,
+    "parent_decision_archive_members": 31,
+    "published_parent_kind": "ACTUAL_PUBLISHED_JOINT17",
+    "report_schema": "trnm.worker-current-inherited-shell-program-consumer.v1",
+    "schema": "trnm.node-marker-create.inherited-worker-entry.v1",
+    "unit_required_symbols": 31,
+    "whole_parent_overlay_replay_permitted": false,
+    "worker_actual_images": 36,
+    "worker_complete_suites": 27,
+    "worker_profiles": 9
+  },
+  "original_tests": {
+    "bytes": 17519,
+    "sha256": "bd964d320f797adab4cc1cf8adbbdf2be13d98053c9bc7013ce57f799c94eb2b"
+  },
+  "parent_scope": {
+    "directory_archive_members": 2,
+    "inherited_journal_repair_cases": 7,
+    "initialization_archive_members": 17,
+    "node_actual_cargo_artifacts": 6,
+    "node_cli_invocations": 8,
+    "node_commands": 44,
+    "node_original_tests_per_profile": 5,
+    "worker_actual_images": 36,
+    "worker_clock_archive_members": 2,
+    "worker_complete_suites": 27,
+    "worker_decision_archive_members": 31,
+    "worker_profiles": 9
+  },
+  "pending_actual_parent_fields": [
+    "actual_parent.commit/tree/previous_commit",
+    "actual_parent.publications",
+    "actual_parent.reports",
+    "actual_parent.source_commit_binding",
+    "actual_parent.source_git_blobs",
+    "current registry inherited from the actually published corrected joint17 registry",
+    "files.*.published_parent_projection",
+    "new inherited Worker entry current-source pins and captured original reports",
+    "shared_metadata_parent_projections"
+  ],
+  "prepared_joint17_capsules": {
+    "hia/platform/node_initialization_current_v1/merged_projection_before_marker_create_v1.py": {
+      "bytes": 17213,
+      "sha256": "0173fb29f0f3106370cc0f3bfbe6bc50de218c36be8c5b0dcf5191e59fd2903e"
+    },
+    "hia/platform/node_initialization_current_v1/projection_contract_before_marker_create_v1.json": {
+      "bytes": 1136146,
+      "sha256": "8925f485ce76e78f23d7f7a7427c91c5ed6d28fc4fae37981dfd47e2bbfd90d9"
+    },
+    "hia/platform/node_initialization_current_v1/source_census_before_marker_create_v1.py": {
+      "bytes": 7196,
+      "sha256": "dbea409beaf58a95f8e99a1a61b7281b46601e8db02675722f590c14999e82d8"
+    },
+    "hia/platform/node_initialization_current_v1/worker_parent_contract_before_marker_create_v1.json": {
+      "bytes": 6009,
+      "sha256": "c8d75267b28d7ef9da0c6e39d7ed5021e8c46437f67b5d4e24af7e939172d22e"
+    }
+  },
+  "registration": {
+    "actual_parent_registry_must_be_inherited_before_new_row": true,
+    "components_unchanged": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "foundation": "platform/node-marker-create-v1",
+    "foundation_count": 79,
+    "new_row_test_inventory_valid": true,
+    "prepared_inherited_records_retained_as_history": true,
+    "previous_foundation_count": 78,
+    "single_foundation_append": true,
+    "sole_plan_append": true
+  },
+  "required_callers": [
+    "AGENTS.md",
+    "config/hia-migration-additions-v2.json",
+    "config/hia-migration-v1.json",
+    "config/portability-inventory-v1.json",
+    "hia/components.json",
+    "hia/platform/node_directory_sync_v1/CONTRACT.md",
+    "hia/platform/node_directory_sync_v1/install_publication.py",
+    "hia/platform/node_directory_sync_v1/linux_x64.S",
+    "hia/platform/node_directory_sync_v1/node_directory_sync.h",
+    "hia/platform/node_directory_sync_v1/qualify.py",
+    "hia/platform/node_directory_sync_v1/qualify_node.py",
+    "hia/platform/node_directory_sync_v1/refresh_predecessor.py",
+    "hia/platform/node_directory_sync_v1/static_build.py",
+    "hia/platform/node_directory_sync_v1/step.hepta",
+    "hia/platform/node_directory_sync_v1/store_inverse.json",
+    "hia/platform/node_directory_sync_v1/store_original.py",
+    "hia/platform/node_init_cleanup_v1/CONTRACT.md",
+    "hia/platform/node_init_cleanup_v1/PUBLICATION.md",
+    "hia/platform/node_init_cleanup_v1/QUALIFICATION.md",
+    "hia/platform/node_init_cleanup_v1/install_publication.py",
+    "hia/platform/node_init_cleanup_v1/linux_x64.S",
+    "hia/platform/node_init_cleanup_v1/node_init_cleanup.h",
+    "hia/platform/node_init_cleanup_v1/node_init_elf.py",
+    "hia/platform/node_init_cleanup_v1/qualification_common.py",
+    "hia/platform/node_init_cleanup_v1/qualification_controller.py",
+    "hia/platform/node_init_cleanup_v1/qualify.py",
+    "hia/platform/node_init_cleanup_v1/static_build.py",
+    "hia/platform/node_init_cleanup_v1/step.hepta",
+    "hia/platform/node_init_cleanup_v1/store_inverse.json",
+    "hia/platform/node_init_cleanup_v1/store_original.py",
+    "hia/platform/node_init_guard_validation_v1/CONTRACT.md",
+    "hia/platform/node_init_guard_validation_v1/PUBLICATION.md",
+    "hia/platform/node_init_guard_validation_v1/QUALIFICATION.md",
+    "hia/platform/node_init_guard_validation_v1/install_publication.py",
+    "hia/platform/node_init_guard_validation_v1/node_init_elf.py",
+    "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+    "hia/platform/node_init_guard_validation_v1/qualification_controller.py",
+    "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_init_guard_validation_v1/qualify.py",
+    "hia/platform/node_init_guard_validation_v1/source_census.py",
+    "hia/platform/node_init_guard_validation_v1/static_build.py",
+    "hia/platform/node_init_guard_validation_v1/store_chain.py",
+    "hia/platform/node_init_guard_validation_v1/store_inverse.json",
+    "hia/platform/node_init_guard_validation_v1/store_original.py",
+    "hia/platform/node_init_guard_validation_v1/validate.hepta",
+    "hia/platform/node_init_io_v1/CONTRACT.md",
+    "hia/platform/node_init_io_v1/PUBLICATION.md",
+    "hia/platform/node_init_io_v1/QUALIFICATION.md",
+    "hia/platform/node_init_io_v1/TEST_FIXTURES.md",
+    "hia/platform/node_init_io_v1/borrowed_linux_x64.S",
+    "hia/platform/node_init_io_v1/install_publication.py",
+    "hia/platform/node_init_io_v1/node_init_elf.py",
+    "hia/platform/node_init_io_v1/node_init_io.h",
+    "hia/platform/node_init_io_v1/qualification_common.py",
+    "hia/platform/node_init_io_v1/qualification_controller.py",
+    "hia/platform/node_init_io_v1/qualify.py",
+    "hia/platform/node_init_io_v1/static_build.py",
+    "hia/platform/node_init_io_v1/step.hepta",
+    "hia/platform/node_init_io_v1/store_inverse.json",
+    "hia/platform/node_init_marker_validation_v1/CONTRACT.md",
+    "hia/platform/node_init_marker_validation_v1/PUBLICATION.md",
+    "hia/platform/node_init_marker_validation_v1/QUALIFICATION.md",
+    "hia/platform/node_init_marker_validation_v1/install_publication.py",
+    "hia/platform/node_init_marker_validation_v1/node_init_elf.py",
+    "hia/platform/node_init_marker_validation_v1/qualification_common.py",
+    "hia/platform/node_init_marker_validation_v1/qualification_controller.py",
+    "hia/platform/node_init_marker_validation_v1/qualify.py",
+    "hia/platform/node_init_marker_validation_v1/static_build.py",
+    "hia/platform/node_init_marker_validation_v1/store_chain.py",
+    "hia/platform/node_init_marker_validation_v1/store_inverse.json",
+    "hia/platform/node_init_marker_validation_v1/store_original.py",
+    "hia/platform/node_init_marker_validation_v1/validate.hepta",
+    "hia/platform/node_init_path_validation_v1/CONTRACT.md",
+    "hia/platform/node_init_path_validation_v1/PUBLICATION.md",
+    "hia/platform/node_init_path_validation_v1/QUALIFICATION.md",
+    "hia/platform/node_init_path_validation_v1/install_publication.py",
+    "hia/platform/node_init_path_validation_v1/node_init_elf.py",
+    "hia/platform/node_init_path_validation_v1/qualification_common.py",
+    "hia/platform/node_init_path_validation_v1/qualification_controller.py",
+    "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_init_path_validation_v1/qualify.py",
+    "hia/platform/node_init_path_validation_v1/source_census.py",
+    "hia/platform/node_init_path_validation_v1/static_build.py",
+    "hia/platform/node_init_path_validation_v1/store_chain.py",
+    "hia/platform/node_init_path_validation_v1/store_inverse.json",
+    "hia/platform/node_init_path_validation_v1/store_original.py",
+    "hia/platform/node_init_path_validation_v1/validate.hepta",
+    "hia/platform/node_init_schema_validation_v1/CONTRACT.md",
+    "hia/platform/node_init_schema_validation_v1/PUBLICATION.md",
+    "hia/platform/node_init_schema_validation_v1/QUALIFICATION.md",
+    "hia/platform/node_init_schema_validation_v1/install_publication.py",
+    "hia/platform/node_init_schema_validation_v1/node_init_elf.py",
+    "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+    "hia/platform/node_init_schema_validation_v1/qualification_controller.py",
+    "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_init_schema_validation_v1/qualify.py",
+    "hia/platform/node_init_schema_validation_v1/source_census.py",
+    "hia/platform/node_init_schema_validation_v1/static_build.py",
+    "hia/platform/node_init_schema_validation_v1/store_chain.py",
+    "hia/platform/node_init_schema_validation_v1/store_inverse.json",
+    "hia/platform/node_init_schema_validation_v1/store_original.py",
+    "hia/platform/node_init_schema_validation_v1/validate.hepta",
+    "hia/platform/node_initialization_current_v1/PUBLICATION.md",
+    "hia/platform/node_initialization_current_v1/QUALIFICATION.md",
+    "hia/platform/node_initialization_current_v1/directory_archive.py",
+    "hia/platform/node_initialization_current_v1/install_publication.py",
+    "hia/platform/node_initialization_current_v1/merged_projection.py",
+    "hia/platform/node_initialization_current_v1/merged_projection_before_marker_create_v1.py",
+    "hia/platform/node_initialization_current_v1/merged_projection_before_shell_metadata_v1.py",
+    "hia/platform/node_initialization_current_v1/node_init_elf.py",
+    "hia/platform/node_initialization_current_v1/projection_contract.json",
+    "hia/platform/node_initialization_current_v1/projection_contract_before_marker_create_v1.json",
+    "hia/platform/node_initialization_current_v1/projection_contract_before_shell_metadata_v1.json",
+    "hia/platform/node_initialization_current_v1/qualification_common.py",
+    "hia/platform/node_initialization_current_v1/qualification_controller.py",
+    "hia/platform/node_initialization_current_v1/qualification_test_fixtures.py",
+    "hia/platform/node_initialization_current_v1/qualify.py",
+    "hia/platform/node_initialization_current_v1/source_census.py",
+    "hia/platform/node_initialization_current_v1/source_census_before_marker_create_v1.py",
+    "hia/platform/node_initialization_current_v1/worker_parent_contract_before_marker_create_v1.json",
+    "hia/platform/node_marker_create_v1/CONTRACT.md",
+    "hia/platform/node_marker_create_v1/linux_x64.S",
+    "hia/platform/node_marker_create_v1/static_build.py",
+    "hia/platform/node_marker_create_v1/step.hepta",
+    "hia/platform/node_marker_metadata_statx_v1/CONTRACT.md",
+    "hia/platform/node_marker_metadata_statx_v1/linux_x64.S",
+    "hia/platform/node_marker_metadata_statx_v1/node_init_elf.py",
+    "hia/platform/node_marker_metadata_statx_v1/static_build.py",
+    "hia/platform/node_marker_metadata_statx_v1/step.hepta",
+    "hia/platform/node_marker_open_v1/CONTRACT.md",
+    "hia/platform/node_marker_open_v1/linux_x64.S",
+    "hia/platform/node_marker_open_v1/node_init_elf.py",
+    "hia/platform/node_marker_open_v1/static_build.py",
+    "hia/platform/node_marker_open_v1/step.hepta",
+    "hia/platform/node_owner_lock_v1/CONTRACT.md",
+    "hia/platform/node_owner_lock_v1/linux_x64.S",
+    "hia/platform/node_owner_lock_v1/node_init_elf.py",
+    "hia/platform/node_owner_lock_v1/static_build.py",
+    "hia/platform/node_owner_lock_v1/step.hepta",
+    "hia/platform/node_path_metadata_statx_v1/CONTRACT.md",
+    "hia/platform/node_path_metadata_statx_v1/linux_x64.S",
+    "hia/platform/node_path_metadata_statx_v1/node_init_elf.py",
+    "hia/platform/node_path_metadata_statx_v1/static_build.py",
+    "hia/platform/node_path_metadata_statx_v1/step.hepta",
+    "hia/platform/sqlite_node_init_marker_encode/encode.hepta",
+    "hia/platform/worker_profiles_current_v1/install_inherited_parent_v1.py",
+    "hia/platform/worker_profiles_current_v1/parent_inherited_v1.py",
+    "hia/platform/worker_profiles_current_v1/qualification_common_inherited_v1.py",
+    "hia/platform/worker_profiles_current_v1/qualify_inherited_v1.py",
+    "hia/platform/worker_profiles_current_v1/source_preservation_inherited_v1.py",
+    "hia/tests/node_directory_sync_vectors.py",
+    "hia/tests/node_init_cleanup_original_v15.py",
+    "hia/tests/node_init_cleanup_publication_original.py",
+    "hia/tests/node_init_cleanup_qualification_original.py",
+    "hia/tests/node_init_cleanup_qualify_original_v15.py",
+    "hia/tests/node_init_cleanup_vectors.py",
+    "hia/tests/node_init_guard_source.rs",
+    "hia/tests/node_init_io_publication_original.py",
+    "hia/tests/node_init_io_qualification_original.py",
+    "hia/tests/node_init_io_step_vectors.py",
+    "hia/tests/node_init_path_plain_source.rs",
+    "hia/tests/node_init_schema_source.rs",
+    "hia/tests/node_init_test_fixtures.py",
+    "hia/tests/node_marker_create_layout.c",
+    "hia/tests/node_marker_metadata_statx_layout.c",
+    "hia/tests/node_marker_open_layout.c",
+    "hia/tests/node_owner_lock_layout.c",
+    "hia/tests/node_path_metadata_statx_layout.c",
+    "hia/tests/rust_node_directory_sync_boundary.rs",
+    "hia/tests/rust_node_init_cleanup_boundary.rs",
+    "hia/tests/rust_node_init_guard_validation_boundary.rs",
+    "hia/tests/rust_node_init_io_boundary.rs",
+    "hia/tests/rust_node_init_marker_validation_boundary.rs",
+    "hia/tests/rust_node_init_path_validation_boundary.rs",
+    "hia/tests/rust_node_init_schema_validation_boundary.rs",
+    "hia/tests/rust_node_marker_create_filesystem.rs",
+    "hia/tests/rust_node_marker_create_mock.rs",
+    "hia/tests/rust_node_marker_create_step.rs",
+    "hia/tests/rust_node_marker_create_transport_faults.rs",
+    "hia/tests/rust_node_marker_metadata_statx_filesystem.rs",
+    "hia/tests/rust_node_marker_metadata_statx_mock.rs",
+    "hia/tests/rust_node_marker_metadata_statx_step.rs",
+    "hia/tests/rust_node_marker_open_filesystem.rs",
+    "hia/tests/rust_node_marker_open_mock.rs",
+    "hia/tests/rust_node_marker_open_step.rs",
+    "hia/tests/rust_node_marker_open_transport_faults.rs",
+    "hia/tests/rust_node_owner_lock_filesystem.rs",
+    "hia/tests/rust_node_owner_lock_mock.rs",
+    "hia/tests/rust_node_owner_lock_step.rs",
+    "hia/tests/rust_node_owner_lock_transport_faults.rs",
+    "hia/tests/rust_node_path_metadata_statx_filesystem.rs",
+    "hia/tests/rust_node_path_metadata_statx_mock.rs",
+    "hia/tests/rust_node_path_metadata_statx_step.rs",
+    "hia/tests/test_node_directory_sync_original.py",
+    "hia/tests/test_node_directory_sync_qualification.py",
+    "hia/tests/test_node_directory_sync_step.py",
+    "hia/tests/test_node_init_cleanup_original.py",
+    "hia/tests/test_node_init_cleanup_publication.py",
+    "hia/tests/test_node_init_cleanup_qualification.py",
+    "hia/tests/test_node_init_cleanup_step.py",
+    "hia/tests/test_node_init_guard_validation_publication.py",
+    "hia/tests/test_node_init_guard_validation_qualification.py",
+    "hia/tests/test_node_init_io_publication.py",
+    "hia/tests/test_node_init_io_qualification.py",
+    "hia/tests/test_node_init_io_step.py",
+    "hia/tests/test_node_init_marker_validation_original.py",
+    "hia/tests/test_node_init_marker_validation_publication.py",
+    "hia/tests/test_node_init_marker_validation_qualification.py",
+    "hia/tests/test_node_init_path_validation_publication.py",
+    "hia/tests/test_node_init_path_validation_qualification.py",
+    "hia/tests/test_node_init_schema_validation_publication.py",
+    "hia/tests/test_node_init_schema_validation_qualification.py",
+    "hia/tests/test_node_init_source_includes.py",
+    "hia/tests/test_node_init_test_fixtures.py",
+    "hia/tests/test_node_initialization_current_qualification.py",
+    "hia/toolchain.lock.json",
+    "hia/tools/check_migration.py",
+    "hia/tools/toolchain.py",
+    "scripts/ci/project_boundary.py",
+    "scripts/project-preflight.sh",
+    "trillionnium/Cargo.lock",
+    "trillionnium/Cargo.toml",
+    "trillionnium/crates/trnm-pon-node/Cargo.toml",
+    "trillionnium/crates/trnm-pon-node/src/lib.rs",
+    "trillionnium/crates/trnm-pon-node/src/main.rs",
+    "trillionnium/crates/trnm-pon-node/src/store.rs",
+    "trillionnium/crates/trnm-pon-node/tests/native_node.rs",
+    "trillionnium/crates/trnm-pon-node/tests/support/current_elf_host.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml",
+    "trillionnium/crates/trnm-sqlite-io-boundary/build.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_node_directory_sync.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_node_init_io.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_sync.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_cleanup.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_io.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_marker_validation.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_marker_create.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_marker_metadata_statx.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_marker_open.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_owner_lock.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_path_metadata_statx.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c"
+  ],
+  "schema": "trnm.node-initialization-current.exact-projection.v3",
+  "shared_metadata_parent_projections": null,
+  "source_only_scope": {
+    "compiler_execution": false,
+    "direct_parent_kind": "ACTUAL_PUBLISHED_JOINT17",
+    "predecessor": "actual published journal-repair Node9/Worker30 cohort",
+    "prepared_joint17_is_published_parent": false,
+    "product_execution": false,
+    "production_activation": false,
+    "whole_node_qualified": false
+  }
+}
