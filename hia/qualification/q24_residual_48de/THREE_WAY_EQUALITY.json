@@ -1,0 +1,16 @@
+{
+  "schema": "q24-three-way-residual-equality-v2",
+  "count": 971,
+  "native_version": "native-v3",
+  "native_source_sha256": "119ad27b202b264a6ff0cc2c236219e77bed7246e11b3db910f7c3d080837fba",
+  "python_expected_abs_sha256": "e514e5cd5adf52f39cf8e0e3ff5c382604ecf0985cfcbec95397297e5c7b8241",
+  "native_observed_signed_sha256": "8167a3521d712b953da78106d0bc794cbab9a7061ac3ead2bfceff9e3e4ade76",
+  "native_observed_abs_sha256": "e514e5cd5adf52f39cf8e0e3ff5c382604ecf0985cfcbec95397297e5c7b8241",
+  "rust_observed_abs_sha256": "e514e5cd5adf52f39cf8e0e3ff5c382604ecf0985cfcbec95397297e5c7b8241",
+  "all_three_equal": true,
+  "native_v1_v2_v3_valid_input_stream_identical": true,
+  "native_v1_v2_v3_signed_results_identical": true,
+  "native_output_source": "Observed output-buffer bytes after equality/canary checks",
+  "rust_reexecuted_for_v3": false,
+  "rust_scope": "Exact original checked residual block plus standalone input adapters; source binding and gap normalization excluded"
+}

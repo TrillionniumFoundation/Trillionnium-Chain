@@ -1,0 +1,43 @@
+{
+  "schema": "q24-native-version-history-v1",
+  "v1_harness_snapshot": "qualifier_v1.py",
+  "v1_harness_sha256": "aea8d440eaa819c140a24059ff3e2a50071540aa611d637a247ba96e2b7e50f9",
+  "v1_v2_source_snapshot": "q24_residual_native_v2.hepta",
+  "v1_v2_source_sha256": "fb16e32912a2059790a12bef330c2faf9c8915bcbe3adf69354a725770e9ce9a",
+  "v3_source_sha256": "119ad27b202b264a6ff0cc2c236219e77bed7246e11b3db910f7c3d080837fba",
+  "v2_to_v3_only_source_change": "Rename qr_mul_hi to qr_mul_hi_b28 at declaration and two call sites; explicit bounded helper identity",
+  "v1_v2_v3_machine_text_identical": true,
+  "machine_text_sha256": "1aa485f8e37162fe10b5aef1ec1f8b48d8328367f205651f8dab21b39bc374ca",
+  "v1_v2_v3_bytes_equal": {
+    "RUST_INPUT.bin": true,
+    "EXPECTED_ABS.bin": true,
+    "NATIVE_RESULT.signed-residuals.bin": true
+  },
+  "v2_harness_sha256": "bfb8eca8bde66907eb5cc06340f6cd476f21635bc26913c02e96c75dbf7d9215",
+  "v3_harness_sha256": "bfb8eca8bde66907eb5cc06340f6cd476f21635bc26913c02e96c75dbf7d9215",
+  "v2_v3_same_harness": true,
+  "version_artifacts": [
+    {
+      "qualification_source_sha256": "fb16e32912a2059790a12bef330c2faf9c8915bcbe3adf69354a725770e9ce9a",
+      "core_sha256": "68006110ba93b70b1b317a5ce8dc8ec818f6c1c738d0200fe14fe637e67d3ea7",
+      "object_sha256": "4735ed635ac26c45f445529413d4fce129e2f4e4db51f35cb28ddc9919ad68be",
+      "artifact_sha256": "d8061133c87c87c4bd3bd4029e909fa7ef26c08ba0893d3341c014527e2399a3",
+      "artifact_bytes": 22184
+    },
+    {
+      "qualification_source_sha256": "fb16e32912a2059790a12bef330c2faf9c8915bcbe3adf69354a725770e9ce9a",
+      "core_sha256": "68006110ba93b70b1b317a5ce8dc8ec818f6c1c738d0200fe14fe637e67d3ea7",
+      "object_sha256": "4735ed635ac26c45f445529413d4fce129e2f4e4db51f35cb28ddc9919ad68be",
+      "artifact_sha256": "d8061133c87c87c4bd3bd4029e909fa7ef26c08ba0893d3341c014527e2399a3",
+      "artifact_bytes": 22184
+    },
+    {
+      "qualification_source_sha256": "119ad27b202b264a6ff0cc2c236219e77bed7246e11b3db910f7c3d080837fba",
+      "core_sha256": "d4555d279bf8d19701d0565616d7fa384fa2e85e0712dce77cfedecc9973a77a",
+      "object_sha256": "39fbe39e0c8f11cde48fc4bff8b8b31b55ead814cf87fe55d6883cec8a360d7c",
+      "artifact_sha256": "b016020195dd0d1f9279c1f7b32d8dd50e1790e3fb7ce49c669d5c4fe97e7205",
+      "artifact_bytes": 22184
+    }
+  ],
+  "rust_scope": "One independent Rust execution of identical valid input stream; all three native outputs compared to its preserved output"
+}

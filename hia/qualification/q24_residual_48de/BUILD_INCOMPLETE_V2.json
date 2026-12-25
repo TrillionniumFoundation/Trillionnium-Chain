@@ -1,0 +1,11 @@
+{
+  "schema": "hia-q24-build-attempt-v1",
+  "source_sha256": "fb16e32912a2059790a12bef330c2faf9c8915bcbe3adf69354a725770e9ce9a",
+  "core_sha256": "68006110ba93b70b1b317a5ce8dc8ec818f6c1c738d0200fe14fe637e67d3ea7",
+  "compiler_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "status": "blocked_incomplete_compiler_source_layout",
+  "error": "FileNotFoundError: hepta/_data/docs/HIA_CORE_LOWERING_ABI.json",
+  "core_admitted": true,
+  "native_emitted": false,
+  "native_executed": false
+}

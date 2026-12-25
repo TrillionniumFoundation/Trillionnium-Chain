@@ -1,0 +1,33 @@
+{
+  "schema": "q24-ridge-coordinate-profile-v1",
+  "magic": "QRR1",
+  "input_bytes": 96,
+  "output_bytes_written_on_success": 16,
+  "coefficient_count": 4,
+  "coordinate_min": 0,
+  "coordinate_max": 3,
+  "scale": 16777216,
+  "weight_abs_bound": 134217728,
+  "gram_rhs_abs_bound": 4611686018427387904,
+  "ridge_raw_min": 1,
+  "ridge_raw_max": 16777216000000,
+  "signed_integer_encoding": "little-endian two-complement",
+  "residual_sign_convention": "w*S + Q*(L*(w_i-prior_i)-T_i)",
+  "return_core_status": {
+    "success": 0,
+    "frame": 100,
+    "numeric_bound": 101,
+    "output_capacity": 102,
+    "claim_mismatch": 103
+  },
+  "foreign_buffer_max_extent": 96,
+  "authority": {
+    "training": false,
+    "model_usefulness": false,
+    "adoption": false,
+    "consensus": false,
+    "reward": false
+  },
+  "selfhost_qualified": false,
+  "whole_chain_native": false
+}
