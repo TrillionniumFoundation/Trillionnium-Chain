@@ -1,0 +1,126 @@
+{
+  "production_activation": false,
+  "receipts": [
+    {
+      "actual_archive_identity": {
+        "bytes": 726,
+        "sha256": "9ab5116c85c1fcf5667a9fecbb60f0d32319ca48fa9c3c955d5db8aa606a2fea"
+      },
+      "actual_report_json_member_identity": {
+        "bytes": 1031,
+        "sha256": "69cff348d724625416e3c0cb14819314384d4701a02559107e7a334c4308b9eb"
+      },
+      "component": "tile",
+      "entire_synthetic_receipt_path_free": true,
+      "exact_receipt_fields_verified": true,
+      "github_artifact_id": 17814325273,
+      "github_job_id": 159668763404,
+      "github_run_id": 51654603485,
+      "public_synthetic_receipt": {
+        "actual": {
+          "actual_guarded_batches": 18,
+          "actual_original_refusals": 6,
+          "native_executable": {
+            "bytes": 4439656,
+            "sha256": "8fcc9d3d3ae244b066bec8e36f61b3f050751fd5d8d8a33ae78b8d9da19f9d78"
+          },
+          "original_bf16_rows": 65536,
+          "original_executable": {
+            "bytes": 4367472,
+            "sha256": "c1c452ca84f447f806e73b17fb2c942bd46cdfdb5b85b9eef718d3bef305025d"
+          },
+          "original_f32_rows": 4364,
+          "output": {
+            "bytes": 1118400,
+            "sha256": "07b936b388eb7601f57fc20cf5782abe6c94ab85cf2c7259cf0ff455789ca65f"
+          }
+        },
+        "artifact_sha256": "26f610001abaec0bf96c7e418e3bfd9f336584712a918c92c4ef5ff4984bb4bf",
+        "head": "ee302efa5fccda8679ec3a568a7c018359f234af",
+        "hosted_physical_arm64_qualified": true,
+        "native_compiler_reemitted": false,
+        "production_activation": false,
+        "schema": "TRNM-CHECKPOINT-TILE-QUANTIZE-HOSTED-ARM64-OBSERVATION-v1",
+        "scope": "finite original pure math only",
+        "status": "PASS_NATIVE_ARM64_FINITE_VALUE_REPLAY",
+        "whole_chain_qualified": false
+      },
+      "verified_exact_head_sha": "ee302efa5fccda8679ec3a568a7c018359f234af"
+    },
+    {
+      "actual_archive_identity": {
+        "bytes": 1074,
+        "sha256": "03f9a8a1022430e3cdc9e5479e21ec044245632ed4170650af5477d63190857a"
+      },
+      "actual_report_json_member_identity": {
+        "bytes": 1969,
+        "sha256": "98b0ec75338f3de3dc4959c95345c68d28492fcdbe0ad935fc6ae2f81ce4c7a5"
+      },
+      "component": "request_status",
+      "entire_synthetic_receipt_path_free": true,
+      "exact_receipt_fields_verified": true,
+      "github_artifact_id": 17814345155,
+      "github_job_id": 159669076759,
+      "github_run_id": 51654698461,
+      "public_synthetic_receipt": {
+        "actual": {
+          "actual_original_cargo_json": {
+            "bytes": 37536,
+            "sha256": "7147275cfef78d09e7b11a8d5d1d8386f29e3042d04d3a34ca241dfb0d782599"
+          },
+          "actual_original_rust_test_stdout": {
+            "bytes": 641,
+            "sha256": "996f67e40de54b0a886672922f9fb0114cb91b2ef3a85d15572f4d966eca05bc"
+          },
+          "actual_original_serde_json_linked": false,
+          "actual_original_serde_version": "1.0.229",
+          "boundary_records": {
+            "bytes": 2230272,
+            "sha256": "51e66951d47e527c40511cc2e0324c2793235646517e77c32df50a6c0b75f186"
+          },
+          "invalid_domain_controls_not_original_enum": 69647,
+          "original_allowed_pairs": 14,
+          "original_executable": {
+            "bytes": 4460160,
+            "sha256": "380e0678dc731e878ad22406dfa67794be3cb2de222ebebbb9b4b3f0d6afd006"
+          },
+          "original_public_pairs": 49,
+          "original_public_states": 7,
+          "original_records": {
+            "bytes": 15617,
+            "sha256": "4ae90a93f35cb57879c06e9ca2db0d147a203112dd80118fc3e0b8ad5295b69d"
+          },
+          "original_rust_tests": 7,
+          "scalar_boundary_pairs": 69696,
+          "scalar_executable": {
+            "bytes": 4369088,
+            "sha256": "301e05a6159ea2db79a04bde0c9581eb8e35d965e55ef877434c148fa9715466"
+          },
+          "valid_records": {
+            "bytes": 1568,
+            "sha256": "c918cba975f98400bf60a07a942ed98e254656583990799c541ec12e36da7e77"
+          },
+          "workspace_lock_serde_json_version": "1.0.157"
+        },
+        "artifact_sha256": "7b735d9ef03ae2b7b25a9b05b85e813384c183d1c4260f30de6c10361b18c54e",
+        "full_mixed_byte_f0_qualified": false,
+        "head": "f70efe56d682672c5aeea23a68221278679d889f",
+        "historical_original_head": "1b25848bf5db26fa990039872fc076c0617745c1",
+        "hosted_physical_arm64_qualified": true,
+        "native_compiler_reemitted": false,
+        "production_activation": false,
+        "schema": "TRNM-REQUEST-STATUS-SCALAR-HOSTED-ARM64-OBSERVATION-v1",
+        "scope": "finite scalar fragment only",
+        "status": "PASS_NATIVE_ARM64_FINITE_REQUEST_STATUS_SCALARS",
+        "whole_chain_qualified": false
+      },
+      "verified_exact_head_sha": "f70efe56d682672c5aeea23a68221278679d889f"
+    }
+  ],
+  "schema": "trnm.hosted.physical-arm64-tile-requeststatus-exact-archive-content-verification.v1",
+  "scope": "Only exact approved tiny physical synthetic component receipts, no Host artifacts or execution; archive/member bytes and expected fields checked, no source reemission or whole chain/production qualification.",
+  "status": "PASS_TWO_EXACT_GITHUB_ARCHIVE_DIGESTS_AND_COMPONENT_RECEIPTS",
+  "whole_chain_qualified": false,
+  "original_desktop_api_download_refusal": "Existing direct authenticated CLI GET returned rate-limit/permission refusal for both approved archives; authorized GitHub connector materialized exactly these two files, then read-only bounded archive bytes matched official SHA256 and parsed data only.",
+  "host_failure_artifacts_downloaded": false
+}
