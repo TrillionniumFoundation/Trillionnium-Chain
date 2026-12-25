@@ -1,8 +1,8 @@
 use std::collections::{HashSet, VecDeque};
 
-mod typed_admission;
 #[cfg(feature = "hia-mempool-qos-native")]
 mod qos_native;
+mod typed_admission;
 #[cfg(all(feature = "hia-mempool-qos-native", not(mempool_qos_hia)))]
 compile_error!("M05 QoS HIA requires the source-qualified selfhost profile");
 #[cfg(all(test, feature = "hia-mempool-qos-native"))]

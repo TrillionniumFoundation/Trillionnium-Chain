@@ -1,0 +1,179 @@
+{
+  "config/hia-migration-additions-v2.json": {
+    "byte_insertion_offset": 288748,
+    "full_inverse": true,
+    "inserted_exact_bytes": {
+      "identity": {
+        "bytes": 7671,
+        "sha256": "b48aaf11d4c5dfeae000a989bb556d655d3207cdddf2dcb1905c17d4a45efd09"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-static-arm64-publication-r1/qualified-source-gates-r1/inherited-ownership-fragment.bin"
+    },
+    "inserted_parent_rows": [
+      {
+        "id": "platform/worker-journal-file-aarch64-v1",
+        "node_integration_complete": false,
+        "retirement_accepted": false,
+        "scope": "Linux AArch64 callable File foundation. The actual HIA constructor emits a bounded 12,288-byte image with seven callable entries. Seven constructor cases, original C11/C++17 callers, and 63 retained original Rust/native File scenarios passed in 126 observer processes, including eight independent owners, raw Unix paths, original open/error ordering, descriptor release, kernel metadata and flock refusals, delayed release, and the original 0.5-second deadline. The four original Rust operation bodies and exact dependency graph remain retained. Literal ISA bytes belong to the platform constructor and are not counted as rewritten business HIA. This callable qualification does not accept ordinary stdin transport, TaskLock composition, complete Worker/Node/chain integration, a self-hosted ARM compiler, production activation or retirement. Publication adds this ownership record after the measured code freeze. The frozen qualification source root and executed artifacts are unchanged. Nine published File source files remain byte-identical; verification.py differs only by one removed final LF byte, with an exact byte inverse and the same Python AST including all source locations.",
+        "sources": [
+          "hia/platform/worker_journal_file_aarch64_v1/emitter.hepta"
+        ],
+        "tests": [
+          "hia/platform/worker_journal_file/observe.py",
+          "hia/platform/worker_journal_file/verification.py",
+          "hia/platform/worker_journal_file_aarch64_v1/README.md",
+          "hia/platform/worker_journal_file_aarch64_v1/abi.json",
+          "hia/platform/worker_journal_file_aarch64_v1/abi_check.c",
+          "hia/platform/worker_journal_file_aarch64_v1/adapter_linux_aarch64.S",
+          "hia/platform/worker_journal_file_aarch64_v1/authoring/generate_emitter.py",
+          "hia/platform/worker_journal_file_aarch64_v1/contract.py",
+          "hia/platform/worker_journal_file_aarch64_v1/observe.py",
+          "hia/platform/worker_journal_file_aarch64_v1/verification.py",
+          "hia/platform/worker_journal_file_aarch64_v1/worker_journal_file.h"
+        ]
+      },
+      {
+        "id": "platform/worker-journal-lock-aarch64-v1",
+        "node_integration_complete": false,
+        "retirement_accepted": false,
+        "scope": "Linux AArch64 callable JournalLock foundation. The actual HIA constructor emits a bounded 20,480-byte image with four callable entries and an unchanged embedded File image. Nine actual constructor cases, original C11/C++17 callers, and all 66 retained original Rust/native JournalLock scenarios passed in 132 observer processes, including two independent-owner scenarios, raw Unix paths, directory modes and umask, original constructor error ordering, kernel metadata and flock refusals, and the original 0.5-second lock deadline. All seven original Rust operation bodies, exact locked dependency inputs, and five original Rust standard-library source files are retained; the standard library was not recompiled. The complete 129,020-byte constructor text and 690 CALL26 bindings were checked. Literal ISA bytes belong to the platform constructor and are not counted as rewritten business HIA. This callable qualification does not accept ordinary stdin transport, TaskLock composition, complete Worker/Node/chain integration, a self-hosted ARM compiler, production activation or retirement. The frozen qualification source root and executed artifacts remain unchanged. Nine published JournalLock source files remain byte-identical; verification.py differs only by one removed final LF byte, with a complete byte inverse and the same Python AST including all source locations. Publication inherits the separately recorded File EOF projection and adds this ownership row with only the corresponding existing source-identity registration.",
+        "sources": [
+          "hia/platform/worker_journal_lock_aarch64_v1/emitter.hepta"
+        ],
+        "tests": [
+          "hia/platform/worker_journal_lock/observe.py",
+          "hia/platform/worker_journal_lock/verification.py",
+          "hia/platform/worker_journal_lock_aarch64_v1/README.md",
+          "hia/platform/worker_journal_lock_aarch64_v1/abi.json",
+          "hia/platform/worker_journal_lock_aarch64_v1/abi_check.c",
+          "hia/platform/worker_journal_lock_aarch64_v1/adapter_linux_aarch64.S",
+          "hia/platform/worker_journal_lock_aarch64_v1/authoring/generate_emitter.py",
+          "hia/platform/worker_journal_lock_aarch64_v1/contract.py",
+          "hia/platform/worker_journal_lock_aarch64_v1/observe.py",
+          "hia/platform/worker_journal_lock_aarch64_v1/verification.py",
+          "hia/platform/worker_journal_lock_aarch64_v1/worker_journal_lock.h"
+        ]
+      },
+      {
+        "id": "platform/worker-task-lock-aarch64-v1",
+        "node_integration_complete": false,
+        "retirement_accepted": false,
+        "scope": "Linux AArch64 callable TaskExecutionLock foundation on a 4096-byte kernel page. The actual HIA constructor emits the 23,496-byte platform object. Nine real constructor cases, complete 616-byte platform text with five intersection branches, and the genuine 31,668-byte HIA task-path text with 36 CALL26 bindings passed. The ordinary shared ELF exposes acquire, release and snapshot with no dynamic runtime imports or needed libraries, one shared File statx cache, RELRO and no writable executable LOAD. All 9,086 original path values, seven path refusals, 38 original Rust/native filesystem pairs in 76 processes, C11/C++17 at O0/O2 with 32 repeated owners per process, and an actual fork lifetime pair passed. All nine original Rust declarations including Drop, exact original compilers and dependency inputs, 14 real ELF mutations and seven original report mutations are retained. Constructor text is 45,540 bytes with 301 bindings; literal platform instructions are not counted as business HIA. This callable foundation does not qualify whole Worker/Node/chain integration, ordinary service protocol, a self-hosted AArch64 compiler, allocator panic/unwind equivalence, a 64 KiB kernel-page target, production activation or retirement. All twelve published Task product files are byte-identical to the frozen qualified sources. Publication inherits the separately recorded File and Journal one-LF projections, appends this ownership row, and updates only its existing current-source identity registration.",
+        "sources": [
+          "hia/platform/worker_task_lock_aarch64_v1/emitter.hepta"
+        ],
+        "tests": [
+          "hia/platform/worker_task_lock/cases.py",
+          "hia/platform/worker_task_lock/observe.py",
+          "hia/platform/worker_task_lock/original.py",
+          "hia/platform/worker_task_lock/qualification/reuse_client.c",
+          "hia/platform/worker_task_lock/qualify.py",
+          "hia/platform/worker_task_lock/value_qualification.py",
+          "hia/platform/worker_task_lock_aarch64_v1/README.md",
+          "hia/platform/worker_task_lock_aarch64_v1/abi.json",
+          "hia/platform/worker_task_lock_aarch64_v1/abi_check.c",
+          "hia/platform/worker_task_lock_aarch64_v1/adapter_linux_aarch64.S",
+          "hia/platform/worker_task_lock_aarch64_v1/authoring/generate_emitter.py",
+          "hia/platform/worker_task_lock_aarch64_v1/contract.py",
+          "hia/platform/worker_task_lock_aarch64_v1/elf_binding.py",
+          "hia/platform/worker_task_lock_aarch64_v1/observe.py",
+          "hia/platform/worker_task_lock_aarch64_v1/owned.map",
+          "hia/platform/worker_task_lock_aarch64_v1/owner_sections.ld",
+          "hia/platform/worker_task_lock_aarch64_v1/worker_task_lock.h"
+        ]
+      }
+    ],
+    "published": {
+      "identity": {
+        "bytes": 296538,
+        "sha256": "42c3fa642f13cf9052f0c0baf3b869be34b9abbc380e603108f7052861474ee5"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-static-arm64-publication-r1/qualified-source-gates-r1/inherited-published-ownership.json"
+    },
+    "published_parent_byte_identical": true,
+    "qualified": {
+      "identity": {
+        "bytes": 288867,
+        "sha256": "def35a96af99e2e5cef13c826a1fe98d14aa96320bec7893611355abaf86b7d2"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-static-arm64-publication-r1/qualified-source-gates-r1/qualified-ownership.json"
+    }
+  },
+  "config/pon/pq-cross-branch-corpus-v1.json": {
+    "all_other_fields_and_history_unchanged": true,
+    "existing_source_identity_tokens": [
+      {
+        "after": "ab22f978c82ca95c0592ac5cc4528bbb1883f146",
+        "before": "d58175efe8c20a12ad5daca33016826f478d936f",
+        "new_token_hex": "20202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d706f6e2d6e6f64652f7372632f696e67726573732e7273223a20226162323266393738633832636139356330353932616335636334353238626262313838336631343622",
+        "old_token_hex": "20202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d706f6e2d6e6f64652f7372632f696e67726573732e7273223a20226435383137356566653863323061313261643564616361333330313638323666343738643933366622",
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress.rs"
+      },
+      {
+        "after": "d6547af80adffaff968ac60b4fbe9af88ca68dd7",
+        "before": "e719e473412a64dec2f04a4f725818841538597b",
+        "new_token_hex": "20202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d706f6e2d6e6f64652f7372632f6c69622e7273223a20226436353437616638306164666661666639363861633630623466626539616638386361363864643722",
+        "old_token_hex": "20202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d706f6e2d6e6f64652f7372632f6c69622e7273223a20226537313965343733343132613634646563326630346134663732353831383834313533383539376222",
+        "path": "trillionnium/crates/trnm-pon-node/src/lib.rs"
+      },
+      {
+        "after": "a75118c227af432ff4c80aa5ec0e19fc613b8c14",
+        "before": "249479f05f1d000e2d73304040cf4d5f40472de3",
+        "new_token_hex": "20202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d73716c6974652d696f2d626f756e646172792f6275696c642e7273223a20226137353131386332323761663433326666346338306161356563306531396663363133623863313422",
+        "old_token_hex": "20202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d73716c6974652d696f2d626f756e646172792f6275696c642e7273223a20223234393437396630356631643030306532643733333034303430636634643566343034373264653322",
+        "path": "trillionnium/crates/trnm-sqlite-io-boundary/build.rs"
+      },
+      {
+        "after": "1204f9ce201dda4646cc95c4d2166fee2d4e8731",
+        "before": "45fed3ad242011fd2d9ae1baa5e49715853b9da8",
+        "new_token_hex": "20202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d73716c6974652d696f2d626f756e646172792f7372632f6c69622e7273223a20223132303466396365323031646461343634366363393563346432313636666565326434653837333122",
+        "old_token_hex": "20202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d73716c6974652d696f2d626f756e646172792f7372632f6c69622e7273223a20223435666564336164323432303131666432643961653162616135653439373135383533623964613822",
+        "path": "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs"
+      },
+      {
+        "after": "f6399901f20c7e5e076618c560fdb0119490bbf3",
+        "before": "a0ae8b8800e936c86c1a10726b1b8923910dbb42",
+        "new_token_hex": "20202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d73716c6974652d696f2d626f756e646172792f7372632f7666732e7273223a20226636333939393031663230633765356530373636313863353630666462303131393439306262663322",
+        "old_token_hex": "20202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d73716c6974652d696f2d626f756e646172792f7372632f7666732e7273223a20226130616538623838303065393336633836633161313037323662316238393233393130646262343222",
+        "path": "trillionnium/crates/trnm-sqlite-io-boundary/src/vfs.rs"
+      },
+      {
+        "after": "88f66c642119985fb4d68ae772434ce9d72f501e",
+        "before": "a2e6b7810f20544e2ca20817942df1aa61e7e8b0",
+        "new_token_hex": "20202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d6167656e742f7372632f74657374732e7273223a20223838663636633634323131393938356662346436386165373732343334636539643732663530316522",
+        "old_token_hex": "20202020227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d6167656e742f7372632f74657374732e7273223a20226132653662373831306632303534346532636132303831373934326466316161363165376538623022",
+        "path": "trillionnium/crates/trnm-worker-agent/src/tests.rs"
+      }
+    ],
+    "full_parent_inverse": true,
+    "parent_metadata_pin": "0706fbd4d640c0214c46f9e552bc7107df3a4a6c",
+    "published": {
+      "identity": {
+        "bytes": 881928,
+        "sha256": "0b2a2ac768d59eb9c5943e7aa8fb47c845f3af806d7b7a9375856b3ea2b35ca3"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-static-arm64-publication-r1/qualified-source-gates-r1/published-corpus.json"
+    },
+    "published_parent": {
+      "identity": {
+        "bytes": 881928,
+        "sha256": "8aa2d8289eb806be7c7655032897eae6dafc104b8f3c90ef17381ea80736cc71"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-static-arm64-publication-r1/qualified-source-gates-r1/parent-corpus.json"
+    },
+    "qualified": {
+      "identity": {
+        "bytes": 881928,
+        "sha256": "bd937bcf81874cce5e48cfe3f81e8a32f7d2bf065049b5eea172f105f77d68f7"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-static-arm64-publication-r1/qualified-source-gates-r1/qualified-corpus.json"
+    },
+    "qualified_metadata_pin": "707118626be08cc6af7466feeb32fe4dbf2212f0"
+  }
+}

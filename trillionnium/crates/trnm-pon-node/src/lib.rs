@@ -25,6 +25,11 @@ mod operator_continuous_lease;
 pub use operator_continuous_lease::{
     forecast_q4_renewal_window, Q4RenewalForecast, Q4RenewalPhase,
 };
+#[cfg(any(
+    feature = "hia-research-schedule-precheck-native",
+    feature = "hia-classical-auth-native"
+))]
+mod native_process_owner_fence;
 pub mod operator_continuous_policy;
 pub mod operator_continuous_pool;
 mod operator_continuous_recipient;
@@ -48,11 +53,6 @@ pub mod research_work_schedule;
 pub mod resource_owner_v1;
 #[cfg(all(target_os = "linux", feature = "pq-root-v3"))]
 pub mod root_recovery_v3;
-#[cfg(any(
-    feature = "hia-research-schedule-precheck-native",
-    feature = "hia-classical-auth-native"
-))]
-mod native_process_owner_fence;
 mod store;
 pub use error::{Error, ErrorCode, ErrorKind};
 use serde_json::{json, Value};

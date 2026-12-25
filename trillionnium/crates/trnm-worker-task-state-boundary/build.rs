@@ -24,6 +24,7 @@ mod journal_record_capacity_build;
 mod log_append_build;
 mod private_owner_bridge_build;
 mod shell_program_build;
+mod task_lock_aarch64_build;
 #[path = "task_lock_current_build.rs"]
 mod task_lock_build;
 const SOURCE_SHA: &str = "c2d98be27ead133f92716cbab7ecb4cc00626e2cc4b3143e5d4423500b38fbd9";
@@ -61,7 +62,9 @@ fn main() {
     let clock = clock_build::prepare();
     select_task_state();
     select_payload_digest();
-    task_lock_build::configure();
+    if !task_lock_aarch64_build::configure_if_selected() {
+        task_lock_build::configure();
+    }
     log_append_build::configure();
     ack_append_build::configure();
     ingress_flush_update_build::configure();

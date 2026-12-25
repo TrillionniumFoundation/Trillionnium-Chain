@@ -1,5 +1,5 @@
 use super::*;
-use std::panic::{AssertUnwindSafe, catch_unwind};
+use std::panic::{catch_unwind, AssertUnwindSafe};
 
 #[derive(Clone, Copy)]
 struct Scenario {

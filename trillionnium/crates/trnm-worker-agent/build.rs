@@ -1,3 +1,6 @@
+#[path = "build_worker_task_lock_aarch64.rs"]
+mod worker_task_lock_aarch64;
+
 #[cfg(unix)]
 #[path = "build_worker_process_aarch64.rs"]
 mod worker_process_aarch64;
@@ -52,6 +55,7 @@ fn configure_direct_clock() {
 }
 
 fn main() {
+    let direct_task_lock = worker_task_lock_aarch64::configure_if_selected();
     configure_direct_clock();
     #[cfg(unix)]
     let direct_aarch64 = worker_process_aarch64::configure_if_selected();
@@ -319,7 +323,7 @@ fn main() {
         );
         println!("cargo::rustc-cfg=worker_payload_digest_hia");
     }
-    if let Some(profile) = std::env::var_os(TASK_LOCK_PROFILE) {
+    if let Some(profile) = std::env::var_os(TASK_LOCK_PROFILE).filter(|_| !direct_task_lock) {
         assert!(
             std::env::var_os("CARGO_FEATURE_WORKER_TASK_LOCK_CANDIDATE").is_some(),
             "Worker task-lock build profile requires --features worker-task-lock-candidate"

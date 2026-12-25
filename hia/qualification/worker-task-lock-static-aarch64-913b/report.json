@@ -1,0 +1,156 @@
+{
+  "actual_artifact_references": 1145,
+  "actual_command_streams": {
+    "arm": {
+      "actual_test_executions": 1292,
+      "all_actual_raw_streams_complete": true,
+      "negative_controls": 6,
+      "original_commands": 72,
+      "strict_clippy": 3,
+      "suite_executions": 9
+    },
+    "x64": {
+      "actual_test_executions": 1292,
+      "all_actual_raw_streams_complete": true,
+      "negative_controls": 6,
+      "original_commands": 66,
+      "strict_clippy": 3,
+      "suite_executions": 9
+    }
+  },
+  "actual_jobs": {
+    "arm": "1a2abbb97ae-d253-23813",
+    "x64": "1a2abbaf80e-d253-237fe"
+  },
+  "actual_original_test_body_files": 715,
+  "all_current_qualification_references_retained": true,
+  "all_original_binary_payloads_unchanged": true,
+  "all_original_files_reconstructed_equal": true,
+  "branch": "feature/chain-hia-worker-task-lock-static-arm64-913b",
+  "exact_qualified_product_paths": [
+    "hia/platform/worker_task_lock_aarch64_v1/STATIC.md",
+    "hia/platform/worker_task_lock_aarch64_v1/static_binding.py",
+    "hia/platform/worker_task_lock_aarch64_v1/static_build.py",
+    "hia/platform/worker_task_lock_x64_compat_v1/publication.py",
+    "trillionnium/crates/trnm-mempool/src/lib.rs",
+    "trillionnium/crates/trnm-mempool/src/qos_native.rs",
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+    "trillionnium/crates/trnm-pon-node/src/lib.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/build.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/ledger_selected_tests.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/vfs.rs",
+    "trillionnium/crates/trnm-worker-agent/build.rs",
+    "trillionnium/crates/trnm-worker-agent/build_worker_task_lock_aarch64.rs",
+    "trillionnium/crates/trnm-worker-agent/src/tests.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/task_lock_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/task_lock_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_direct.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_sections.ld",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/task_lock_aarch64_build.rs"
+  ],
+  "existing_corpus_source_tokens_changed": [
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+    "trillionnium/crates/trnm-pon-node/src/lib.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/build.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/vfs.rs",
+    "trillionnium/crates/trnm-worker-agent/src/tests.rs"
+  ],
+  "github_hosted_ci_pass_claimed": false,
+  "global_migration_gates": [
+    "system-io",
+    "persistent-node",
+    "cryptography",
+    "node-integration",
+    "service-budget",
+    "cross-target",
+    "model-loop",
+    "consensus-research",
+    "retirement"
+  ],
+  "inherited_foundation_evidence_paths_count": 3911,
+  "matrix": {
+    "arm": {
+      "actual_tests": 1292,
+      "configuration_and_binding_refusals": 6,
+      "original_deadline_seconds": 240,
+      "passed_by_profile": [
+        429,
+        429,
+        434
+      ],
+      "profiles": 3,
+      "strict_three_crate_clippy": 3,
+      "suites": 9
+    },
+    "x64": {
+      "actual_tests": 1292,
+      "configuration_and_binding_refusals": 6,
+      "original_deadline_seconds": 240,
+      "passed_by_profile": [
+        429,
+        429,
+        434
+      ],
+      "profiles": 3,
+      "strict_three_crate_clippy": 3,
+      "suites": 9
+    }
+  },
+  "new_product_paths": [
+    "hia/platform/worker_task_lock_aarch64_v1/STATIC.md",
+    "hia/platform/worker_task_lock_aarch64_v1/static_binding.py",
+    "hia/platform/worker_task_lock_aarch64_v1/static_build.py",
+    "hia/platform/worker_task_lock_x64_compat_v1/publication.py",
+    "trillionnium/crates/trnm-worker-agent/build_worker_task_lock_aarch64.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_direct.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_sections.ld",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/task_lock_aarch64_build.rs"
+  ],
+  "original_failure_runs_preserved": true,
+  "parent": "4686142cd6e482d9d397927aa21db425a922deb7",
+  "parent_tree": "c402078c64d225994f1c9d2cc1fd796dcff4505d",
+  "postqualification_code_changes": [],
+  "postqualification_logic_changes": [],
+  "publication_core_source_count": 10811,
+  "publication_core_source_map_identity": {
+    "bytes": 2089390,
+    "sha256": "1e00e7cabe3a01cc83bb92915425596ff4542be18876cb5d164e1f1e8b98c30f"
+  },
+  "qualified_source_count": 10811,
+  "qualified_source_map_identity": {
+    "bytes": 2089390,
+    "sha256": "82e895f7deb1a6884d2f874f7f8d7cf6a1c473173f7ead9b9b28beaf0038d447"
+  },
+  "research_targets": [],
+  "schema": "trnm.worker-task-lock-static.published-qualification.v1",
+  "scope": {
+    "bounded_arm_path_capacity_bytes": 1048576,
+    "explicit_arm_profile": "aarch64-direct",
+    "full_worker_suites_per_architecture": 9,
+    "legacy_packages": 26,
+    "open_global_gates": 9,
+    "production_activation": false,
+    "retained_x64_profile": "selfhost",
+    "retired_packages": 0,
+    "unbounded_paths_qualified": false,
+    "whole_chain_qualified": false,
+    "whole_worker_qualified": false,
+    "worker_profiles_per_architecture": 3
+  },
+  "source_identity_projection": {
+    "identity": {
+      "bytes": 14326,
+      "sha256": "49f1575ab0c5b344884939a6401e745bd9f74aa46774c53bb28a58cb71d36c23"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-static-arm64-publication-r1/qualified-source-gates-r1/exact-metadata-projection-and-source-identity-inverse.json"
+  },
+  "status": "QUALIFIED_TASK_STATIC_CARGO_ARM64_AND_X64_THREE_PROFILE_COMPATIBILITY"
+}

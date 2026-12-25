@@ -1,0 +1,871 @@
+{
+  "all_deduplicated_originals_compared_byte_for_byte": true,
+  "all_original_files_reconstructed_equal": true,
+  "chunk_limit_bytes": 8388608,
+  "current_qualifications": {
+    "arm": {
+      "bytes": 500690,
+      "sha256": "46ae849d7cfd8b070e814802b68fc5952a98e5d9a3bdc4ba6df25cb88218c66d"
+    },
+    "x64": {
+      "bytes": 349851,
+      "sha256": "7692aab27804a00383aee66804d4628773c0a160578a53f7ac5e0ae0700102ba"
+    }
+  },
+  "encoded_unique_bytes": 1833228324,
+  "excluded_build_cache_directories": [
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r1/products/proof/refuse-unknown-profile-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r1/products/proof/boundary-feature-unselected-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r1/products/proof/cargo-home",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r1/products/proof/refuse-missing-feature-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r1/products/proof/boundary-selected-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r1/products/proof/boundary-default-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r1/products/proof/default/target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r1/products/proof/feature-unselected/target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r1/products/proof/selected/target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r2/products/proof/refuse-unknown-profile-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r2/products/proof/boundary-feature-unselected-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r2/products/proof/cargo-home",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r2/products/proof/refuse-missing-feature-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r2/products/proof/boundary-selected-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r2/products/proof/boundary-default-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r2/products/proof/default/target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r2/products/proof/feature-unselected/target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r2/products/proof/selected/target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r3/products/proof/refuse-unknown-profile-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r3/products/proof/boundary-feature-unselected-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r3/products/proof/cargo-home",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r3/products/proof/refuse-missing-feature-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r3/products/proof/boundary-selected-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r3/products/proof/boundary-default-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r3/products/proof/default/target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r3/products/proof/feature-unselected/target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/cargo-worker-qualification-r3/products/proof/selected/target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "control-originals/dependency-inputs-r1/vendor",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    }
+  ],
+  "files_count": 11463,
+  "files_shards": [
+    {
+      "identity": {
+        "bytes": 228530,
+        "sha256": "8781e5c62159ce1a8179d3dea1ce60e0e42ba0a3f741681872d9ac726f652c0c"
+      },
+      "path": "manifests/files-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 228792,
+        "sha256": "03ba2f43e8b5d7c6d641f5faed3d4b9d867fc3d7403c0424318c88c605765604"
+      },
+      "path": "manifests/files-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 228828,
+        "sha256": "92370f2e446dc419c1331d8c7f7a516205ce2d79c6ed001f68e110445f7ba0da"
+      },
+      "path": "manifests/files-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 208172,
+        "sha256": "407eed007ad5e3fc06428c4b5c99a5aa13df03e057a7cbd9f836291a1fd31e24"
+      },
+      "path": "manifests/files-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 226974,
+        "sha256": "cf151bae8b659eb0dd3cfc93f9ca42caff7d922e11eb9902db15732313c1636d"
+      },
+      "path": "manifests/files-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 234941,
+        "sha256": "a156162317ae5e03eddf40551f267b1df179a97e7a2e0d94b0b75d4d6b9489f9"
+      },
+      "path": "manifests/files-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 234971,
+        "sha256": "8e28f4527f8c47adf16015d22b2000b9f63876509a49070cd90710d752ad5ae7"
+      },
+      "path": "manifests/files-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 235101,
+        "sha256": "c5c3dd111abb2c3ff2d47095be5fb5eb62ca649efa0b7c31a6a158dc35d20407"
+      },
+      "path": "manifests/files-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 234068,
+        "sha256": "eecafccb75652e25d697added8f1c03bf8a8fbae862ad2df7e0b92ee0c3b394a"
+      },
+      "path": "manifests/files-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 235064,
+        "sha256": "c9be395fb6696fac657802d4bb8a02cf3eb65577caa1fd08b9bbb0206cf21543"
+      },
+      "path": "manifests/files-00009.json"
+    },
+    {
+      "identity": {
+        "bytes": 234972,
+        "sha256": "33e2df3ab23fba7e4be0eba0ad20faf1cdd6f9b1ae6bd7216d4c7b3f40e28968"
+      },
+      "path": "manifests/files-00010.json"
+    },
+    {
+      "identity": {
+        "bytes": 234996,
+        "sha256": "381efe7b5cd767e37a4cdff49f8b06b4ef51b570a974987d926870cc1a05fd48"
+      },
+      "path": "manifests/files-00011.json"
+    },
+    {
+      "identity": {
+        "bytes": 235037,
+        "sha256": "aabbab32380be59afb53f3ed105f5328271539f646b5c90a6faf92b7d1c7361d"
+      },
+      "path": "manifests/files-00012.json"
+    },
+    {
+      "identity": {
+        "bytes": 234976,
+        "sha256": "0d40cf2e6fd7e70f5723b94465c0b79c86c668f6a4f3ff0866d70a56eb653327"
+      },
+      "path": "manifests/files-00013.json"
+    },
+    {
+      "identity": {
+        "bytes": 235113,
+        "sha256": "0367fc92476c545cdef7fa1de6490802980d4c7f301e6ceb0c7a14b212094d1f"
+      },
+      "path": "manifests/files-00014.json"
+    },
+    {
+      "identity": {
+        "bytes": 223908,
+        "sha256": "68a2395f88c5ea728621bf0a38589723858e035d7c798b1275648887b00de229"
+      },
+      "path": "manifests/files-00015.json"
+    },
+    {
+      "identity": {
+        "bytes": 229823,
+        "sha256": "a2322498ff3347df5447ee6b3d4770675c97c9bf0021f4c90931a7d1083aa029"
+      },
+      "path": "manifests/files-00016.json"
+    },
+    {
+      "identity": {
+        "bytes": 228932,
+        "sha256": "915e56b0956bd1f2749a582d1158e637ba77bfa41aa998ac0f67f33465f94418"
+      },
+      "path": "manifests/files-00017.json"
+    },
+    {
+      "identity": {
+        "bytes": 219500,
+        "sha256": "f8b8e0fcbb02fa077963211e6f72fa7dc26c9629be66791161d51257ac5d814f"
+      },
+      "path": "manifests/files-00018.json"
+    },
+    {
+      "identity": {
+        "bytes": 211826,
+        "sha256": "ff4dadb59ecf35a14d5ebd1ae3049227b8288f68406b757773482dfe5fce5484"
+      },
+      "path": "manifests/files-00019.json"
+    },
+    {
+      "identity": {
+        "bytes": 199574,
+        "sha256": "e0a1e98802a4bd1fbdb0b800f8c57390bc530d3c6e9fe59a6a6f47b264dabf20"
+      },
+      "path": "manifests/files-00020.json"
+    },
+    {
+      "identity": {
+        "bytes": 199916,
+        "sha256": "b369158b2d22cd5c90ef2564e85dab62feb5fd97fabc771bdda9aaf02f3a3e98"
+      },
+      "path": "manifests/files-00021.json"
+    },
+    {
+      "identity": {
+        "bytes": 185859,
+        "sha256": "e57aaf335db893f5debf8ad18bfd4d97459c5d098531eaf6edec50ec94068cc8"
+      },
+      "path": "manifests/files-00022.json"
+    }
+  ],
+  "new_git_file_limit_bytes": 16777216,
+  "objects_count": 4040,
+  "objects_shards": [
+    {
+      "identity": {
+        "bytes": 364843,
+        "sha256": "da6c884fe8d03e31fcbc48723f697cd099c9c362a11aa4f6c510d8c5e6f88ef1"
+      },
+      "path": "manifests/objects-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 365440,
+        "sha256": "770f776ecaa188fc073656540a54a14ae15f3cb75b91ad9e9b105a4e16c27287"
+      },
+      "path": "manifests/objects-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 364716,
+        "sha256": "95ff0f9c73101a4048402cccf93ad4d4a599ac67d296fa0cc10299b6c6165c27"
+      },
+      "path": "manifests/objects-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 364778,
+        "sha256": "7506b3b4a955896df550b7a9ebdf3c6a751324cc68ef4d2f02a33d39bd85392d"
+      },
+      "path": "manifests/objects-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 365479,
+        "sha256": "1310883ecdfe993d0e668251980fde2c42f1386b2ff3ba03b9777344566dc3f7"
+      },
+      "path": "manifests/objects-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 365486,
+        "sha256": "58bee5c3121f2708742b3986c90fd6893ec6b69022365d326ecfb8b02e7d9e1b"
+      },
+      "path": "manifests/objects-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 372269,
+        "sha256": "508145767bbb7954350f796a044fd7801408d4df7feb14c356e23be007acc176"
+      },
+      "path": "manifests/objects-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 370317,
+        "sha256": "3227e0fe59064a208ed4cb6e498377006f1d374e0f89a8ef95a2261447da700c"
+      },
+      "path": "manifests/objects-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 29206,
+        "sha256": "f101c3f46461011e861c181699b9458f7fbd066dea7b3535fec2fe1a5c383a22"
+      },
+      "path": "manifests/objects-00008.json"
+    }
+  ],
+  "original_file_bytes": 8349979943,
+  "publication_source_map_identity": {
+    "bytes": 3108081,
+    "sha256": "d887b5f6b846075152ec97c5067794a556b82502ce26c6539f99695735c7274e"
+  },
+  "qualified_source_map_identity": {
+    "bytes": 2089390,
+    "sha256": "82e895f7deb1a6884d2f874f7f8d7cf6a1c473173f7ead9b9b28beaf0038d447"
+  },
+  "raw_unique_bytes": 2882934911,
+  "research_targets": [],
+  "retained_failure_originals": [
+    "arm64-originals/cargo-worker-qualification-r1/fixed-native-image.command.json",
+    "arm64-originals/cargo-worker-qualification-r1/fixed-native-image.stderr",
+    "arm64-originals/cargo-worker-qualification-r1/fixed-native-image.stdout",
+    "arm64-originals/cargo-worker-qualification-r1/inputs.json",
+    "arm64-originals/cargo-worker-qualification-r1/native-controller.py",
+    "arm64-originals/cargo-worker-qualification-r1/native-three-profile-full-worker.command.json",
+    "arm64-originals/cargo-worker-qualification-r1/native-three-profile-full-worker.stderr",
+    "arm64-originals/cargo-worker-qualification-r1/native-three-profile-full-worker.stdout",
+    "arm64-originals/cargo-worker-qualification-r1/original-host-preflight.command.json",
+    "arm64-originals/cargo-worker-qualification-r1/original-host-preflight.stderr",
+    "arm64-originals/cargo-worker-qualification-r1/original-host-preflight.stdout",
+    "arm64-originals/cargo-worker-qualification-r1/original-peer-controller-0.py",
+    "arm64-originals/cargo-worker-qualification-r1/original-peer-controller-1.py",
+    "arm64-originals/cargo-worker-qualification-r1/result.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/actual-images-after-controls.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/boundary-default.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/boundary-feature-unselected.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/boundary-profiles.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/boundary-selected.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/result.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/source-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/source-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/default/flush_bounded_runtime-suite.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/default/flush_bounded_runtime.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/default/ordinary-for-integration.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/default/ordinary.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/default/private_submit_stdio-suite.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/default/private_submit_stdio.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/default/result.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/default/trnm-worker-agent-build-script.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/default/trnm-worker-agent-suite.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/default/trnm-worker-agent.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/feature-unselected/flush_bounded_runtime-suite.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/feature-unselected/flush_bounded_runtime.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/feature-unselected/ordinary-for-integration.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/feature-unselected/ordinary.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/feature-unselected/private_submit_stdio-suite.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/feature-unselected/private_submit_stdio.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/feature-unselected/result.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/feature-unselected/trnm-worker-agent-build-script.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/feature-unselected/trnm-worker-agent-suite.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/feature-unselected/trnm-worker-agent.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/feature-unselected/trnm-worker-task-state-boundary-build-script.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/selected/flush_bounded_runtime-suite.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/selected/flush_bounded_runtime.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/selected/ordinary-for-integration.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/selected/ordinary.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/selected/private_submit_stdio-suite.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/selected/private_submit_stdio.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/selected/result.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/selected/trnm-worker-agent-build-script.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/selected/trnm-worker-agent-suite.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/selected/trnm-worker-agent.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/selected/trnm-worker-task-state-boundary-build-script.elf",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/11-default-private_submit_stdio-list-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/11-default-private_submit_stdio-list-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/11-default-private_submit_stdio-list-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/12-default-private_submit_stdio-run-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/12-default-private_submit_stdio-run-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/12-default-private_submit_stdio-run-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/19-feature-unselected-trnm-worker-agent-list-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/19-feature-unselected-trnm-worker-agent-list-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/19-feature-unselected-trnm-worker-agent-list-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/20-feature-unselected-trnm-worker-agent-run-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/20-feature-unselected-trnm-worker-agent-run-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/20-feature-unselected-trnm-worker-agent-run-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/22-feature-unselected-flush_bounded_runtime-list-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/22-feature-unselected-flush_bounded_runtime-list-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/22-feature-unselected-flush_bounded_runtime-list-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/23-feature-unselected-flush_bounded_runtime-run-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/23-feature-unselected-flush_bounded_runtime-run-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/23-feature-unselected-flush_bounded_runtime-run-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/25-feature-unselected-private_submit_stdio-list-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/25-feature-unselected-private_submit_stdio-list-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/25-feature-unselected-private_submit_stdio-list-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/26-feature-unselected-private_submit_stdio-run-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/26-feature-unselected-private_submit_stdio-run-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/26-feature-unselected-private_submit_stdio-run-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/33-selected-trnm-worker-agent-list-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/33-selected-trnm-worker-agent-list-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/33-selected-trnm-worker-agent-list-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/34-selected-trnm-worker-agent-run-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/34-selected-trnm-worker-agent-run-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/34-selected-trnm-worker-agent-run-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/36-selected-flush_bounded_runtime-list-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/36-selected-flush_bounded_runtime-list-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/36-selected-flush_bounded_runtime-list-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/37-selected-flush_bounded_runtime-run-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/37-selected-flush_bounded_runtime-run-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/37-selected-flush_bounded_runtime-run-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/39-selected-private_submit_stdio-list-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/39-selected-private_submit_stdio-list-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/39-selected-private_submit_stdio-list-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/40-selected-private_submit_stdio-run-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/40-selected-private_submit_stdio-run-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/40-selected-private_submit_stdio-run-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/5-default-trnm-worker-agent-list-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/5-default-trnm-worker-agent-list-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/5-default-trnm-worker-agent-list-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/6-default-trnm-worker-agent-run-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/6-default-trnm-worker-agent-run-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/6-default-trnm-worker-agent-run-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/8-default-flush_bounded_runtime-list-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/8-default-flush_bounded_runtime-list-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/8-default-flush_bounded_runtime-list-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/9-default-flush_bounded_runtime-run-after.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/9-default-flush_bounded_runtime-run-before.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/original-source-intervals/9-default-flush_bounded_runtime-run-command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/toolchain.lock.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_lock_aarch64_v1/abi.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_lock_aarch64_v1/abi_check.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_lock_aarch64_v1/adapter_linux_aarch64.S",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_lock_aarch64_v1/contract.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_lock_aarch64_v1/emitter.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_lock_aarch64_v1/observe.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_lock_aarch64_v1/verification.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_lock_aarch64_v1/worker_journal_lock.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_lock_aarch64_v1/authoring/generate_emitter.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_process_aarch64_v1/elf_binding.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_task_lock/worker_task_lock.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_task_lock/qualification/reuse_client.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_task_lock_aarch64_v1/abi.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_task_lock_aarch64_v1/abi_check.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_task_lock_aarch64_v1/adapter_linux_aarch64.S",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_task_lock_aarch64_v1/contract.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_task_lock_aarch64_v1/elf_binding.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_task_lock_aarch64_v1/emitter.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_task_lock_aarch64_v1/observe.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_task_lock_aarch64_v1/owned.map",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_task_lock_aarch64_v1/owner_sections.ld",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_task_lock_aarch64_v1/static_binding.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_task_lock_aarch64_v1/static_build.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_task_lock_aarch64_v1/worker_task_lock.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_task_lock_aarch64_v1/authoring/generate_emitter.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_file_aarch64_v1/abi.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_file_aarch64_v1/abi_check.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_file_aarch64_v1/adapter_linux_aarch64.S",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_file_aarch64_v1/contract.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_file_aarch64_v1/emitter.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_file_aarch64_v1/observe.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_file_aarch64_v1/verification.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_file_aarch64_v1/worker_journal_file.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/platform/worker_journal_file_aarch64_v1/authoring/generate_emitter.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/hia/src/worker_agent/task_lock_path.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/trillionnium/crates/trnm-worker-task-state-boundary/task_lock_aarch64_build.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_binding.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_direct.hex",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_sections.ld",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_source.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/trillionnium/crates/trnm-worker-task-state-boundary/src/task_lock.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/trillionnium/crates/trnm-worker-agent/Cargo.toml",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/trillionnium/crates/trnm-worker-agent/build.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-source/repository/trillionnium/crates/trnm-worker-agent/build_worker_task_lock_aarch64.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/toolchain.lock.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_lock_aarch64_v1/abi.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_lock_aarch64_v1/abi_check.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_lock_aarch64_v1/adapter_linux_aarch64.S",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_lock_aarch64_v1/contract.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_lock_aarch64_v1/emitter.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_lock_aarch64_v1/observe.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_lock_aarch64_v1/verification.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_lock_aarch64_v1/worker_journal_lock.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_lock_aarch64_v1/authoring/generate_emitter.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_process_aarch64_v1/elf_binding.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_task_lock/worker_task_lock.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_task_lock/qualification/reuse_client.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_task_lock_aarch64_v1/abi.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_task_lock_aarch64_v1/abi_check.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_task_lock_aarch64_v1/adapter_linux_aarch64.S",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_task_lock_aarch64_v1/contract.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_task_lock_aarch64_v1/elf_binding.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_task_lock_aarch64_v1/emitter.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_task_lock_aarch64_v1/observe.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_task_lock_aarch64_v1/owned.map",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_task_lock_aarch64_v1/owner_sections.ld",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_task_lock_aarch64_v1/static_binding.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_task_lock_aarch64_v1/static_build.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_task_lock_aarch64_v1/worker_task_lock.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_task_lock_aarch64_v1/authoring/generate_emitter.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_file_aarch64_v1/abi.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_file_aarch64_v1/abi_check.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_file_aarch64_v1/adapter_linux_aarch64.S",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_file_aarch64_v1/contract.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_file_aarch64_v1/emitter.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_file_aarch64_v1/observe.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_file_aarch64_v1/verification.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_file_aarch64_v1/worker_journal_file.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/platform/worker_journal_file_aarch64_v1/authoring/generate_emitter.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/hia/src/worker_agent/task_lock_path.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/trillionnium/crates/trnm-worker-task-state-boundary/task_lock_aarch64_build.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_binding.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_direct.hex",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_sections.ld",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_source.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/trillionnium/crates/trnm-worker-task-state-boundary/src/task_lock.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/trillionnium/crates/trnm-worker-agent/Cargo.toml",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/trillionnium/crates/trnm-worker-agent/build.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-linker-script/repository/trillionnium/crates/trnm-worker-agent/build_worker_task_lock_aarch64.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/toolchain.lock.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_lock_aarch64_v1/abi.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_lock_aarch64_v1/abi_check.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_lock_aarch64_v1/adapter_linux_aarch64.S",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_lock_aarch64_v1/contract.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_lock_aarch64_v1/emitter.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_lock_aarch64_v1/observe.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_lock_aarch64_v1/verification.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_lock_aarch64_v1/worker_journal_lock.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_lock_aarch64_v1/authoring/generate_emitter.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_process_aarch64_v1/elf_binding.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_task_lock/worker_task_lock.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_task_lock/qualification/reuse_client.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_task_lock_aarch64_v1/abi.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_task_lock_aarch64_v1/abi_check.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_task_lock_aarch64_v1/adapter_linux_aarch64.S",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_task_lock_aarch64_v1/contract.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_task_lock_aarch64_v1/elf_binding.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_task_lock_aarch64_v1/emitter.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_task_lock_aarch64_v1/observe.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_task_lock_aarch64_v1/owned.map",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_task_lock_aarch64_v1/owner_sections.ld",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_task_lock_aarch64_v1/static_binding.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_task_lock_aarch64_v1/static_build.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_task_lock_aarch64_v1/worker_task_lock.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_task_lock_aarch64_v1/authoring/generate_emitter.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_file_aarch64_v1/abi.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_file_aarch64_v1/abi_check.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_file_aarch64_v1/adapter_linux_aarch64.S",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_file_aarch64_v1/contract.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_file_aarch64_v1/emitter.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_file_aarch64_v1/observe.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_file_aarch64_v1/verification.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_file_aarch64_v1/worker_journal_file.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/platform/worker_journal_file_aarch64_v1/authoring/generate_emitter.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/hia/src/worker_agent/task_lock_path.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/trillionnium/crates/trnm-worker-task-state-boundary/task_lock_aarch64_build.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_binding.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_direct.hex",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_sections.ld",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_source.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/trillionnium/crates/trnm-worker-task-state-boundary/src/task_lock.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/trillionnium/crates/trnm-worker-agent/Cargo.toml",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/trillionnium/crates/trnm-worker-agent/build.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-manifest/repository/trillionnium/crates/trnm-worker-agent/build_worker_task_lock_aarch64.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/toolchain.lock.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_lock_aarch64_v1/abi.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_lock_aarch64_v1/abi_check.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_lock_aarch64_v1/adapter_linux_aarch64.S",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_lock_aarch64_v1/contract.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_lock_aarch64_v1/emitter.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_lock_aarch64_v1/observe.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_lock_aarch64_v1/verification.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_lock_aarch64_v1/worker_journal_lock.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_lock_aarch64_v1/authoring/generate_emitter.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_process_aarch64_v1/elf_binding.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_task_lock/worker_task_lock.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_task_lock/qualification/reuse_client.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_task_lock_aarch64_v1/abi.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_task_lock_aarch64_v1/abi_check.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_task_lock_aarch64_v1/adapter_linux_aarch64.S",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_task_lock_aarch64_v1/contract.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_task_lock_aarch64_v1/elf_binding.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_task_lock_aarch64_v1/emitter.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_task_lock_aarch64_v1/observe.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_task_lock_aarch64_v1/owned.map",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_task_lock_aarch64_v1/owner_sections.ld",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_task_lock_aarch64_v1/static_binding.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_task_lock_aarch64_v1/static_build.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_task_lock_aarch64_v1/worker_task_lock.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_task_lock_aarch64_v1/authoring/generate_emitter.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_file_aarch64_v1/abi.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_file_aarch64_v1/abi_check.c",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_file_aarch64_v1/adapter_linux_aarch64.S",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_file_aarch64_v1/contract.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_file_aarch64_v1/emitter.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_file_aarch64_v1/observe.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_file_aarch64_v1/verification.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_file_aarch64_v1/worker_journal_file.h",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/platform/worker_journal_file_aarch64_v1/authoring/generate_emitter.py",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/hia/src/worker_agent/task_lock_path.hepta",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/trillionnium/crates/trnm-worker-task-state-boundary/task_lock_aarch64_build.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_binding.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_direct.hex",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_sections.ld",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_source.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/trillionnium/crates/trnm-worker-task-state-boundary/src/task_lock.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/trillionnium/crates/trnm-worker-agent/Cargo.toml",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/trillionnium/crates/trnm-worker-agent/build.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/binding-refusals/stale-archive/repository/trillionnium/crates/trnm-worker-agent/build_worker_task_lock_aarch64.rs",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/015-default-cargo-test-ordinary-dynamic-dependencies/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/015-default-cargo-test-ordinary-dynamic-dependencies/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/015-default-cargo-test-ordinary-dynamic-dependencies/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/058-binding-stale-archive/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/058-binding-stale-archive/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/058-binding-stale-archive/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/010-default-flush_bounded_runtime-dynamic-dependencies/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/010-default-flush_bounded_runtime-dynamic-dependencies/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/010-default-flush_bounded_runtime-dynamic-dependencies/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/031-selected-ordinary-worker-build/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/031-selected-ordinary-worker-build/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/031-selected-ordinary-worker-build/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/041-selected-private_submit_stdio-dynamic-dependencies/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/041-selected-private_submit_stdio-dynamic-dependencies/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/041-selected-private_submit_stdio-dynamic-dependencies/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/020-feature-unselected-trnm-worker-agent-run/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/020-feature-unselected-trnm-worker-agent-run/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/020-feature-unselected-trnm-worker-agent-run/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/060-all-four-handwritten-rust-format/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/060-all-four-handwritten-rust-format/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/060-all-four-handwritten-rust-format/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/037-selected-flush_bounded_runtime-run/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/037-selected-flush_bounded_runtime-run/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/037-selected-flush_bounded_runtime-run/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/019-feature-unselected-trnm-worker-agent-list/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/019-feature-unselected-trnm-worker-agent-list/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/019-feature-unselected-trnm-worker-agent-list/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/011-default-private_submit_stdio-list/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/011-default-private_submit_stdio-list/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/011-default-private_submit_stdio-list/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/002-original-project-preflight/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/002-original-project-preflight/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/002-original-project-preflight/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/051-boundary-selected-complete-build/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/051-boundary-selected-complete-build/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/051-boundary-selected-complete-build/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/022-feature-unselected-flush_bounded_runtime-list/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/022-feature-unselected-flush_bounded_runtime-list/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/022-feature-unselected-flush_bounded_runtime-list/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/008-default-flush_bounded_runtime-list/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/008-default-flush_bounded_runtime-list/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/008-default-flush_bounded_runtime-list/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/036-selected-flush_bounded_runtime-list/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/036-selected-flush_bounded_runtime-list/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/036-selected-flush_bounded_runtime-list/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/038-selected-flush_bounded_runtime-dynamic-dependencies/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/038-selected-flush_bounded_runtime-dynamic-dependencies/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/038-selected-flush_bounded_runtime-dynamic-dependencies/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/044-selected-strict-three-crate-clippy/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/044-selected-strict-three-crate-clippy/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/044-selected-strict-three-crate-clippy/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/040-selected-private_submit_stdio-run/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/040-selected-private_submit_stdio-run/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/040-selected-private_submit_stdio-run/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/014-default-ordinary-dynamic-dependencies/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/014-default-ordinary-dynamic-dependencies/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/014-default-ordinary-dynamic-dependencies/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/004-default-complete-worker-test-build/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/004-default-complete-worker-test-build/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/004-default-complete-worker-test-build/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/050-boundary-feature-unselected-complete-run/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/050-boundary-feature-unselected-complete-run/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/050-boundary-feature-unselected-complete-run/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/035-selected-trnm-worker-agent-dynamic-dependencies/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/035-selected-trnm-worker-agent-dynamic-dependencies/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/035-selected-trnm-worker-agent-dynamic-dependencies/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/007-default-trnm-worker-agent-dynamic-dependencies/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/007-default-trnm-worker-agent-dynamic-dependencies/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/007-default-trnm-worker-agent-dynamic-dependencies/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/047-boundary-default-complete-run/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/047-boundary-default-complete-run/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/047-boundary-default-complete-run/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/061-original-workspace-rustfmt/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/061-original-workspace-rustfmt/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/061-original-workspace-rustfmt/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/033-selected-trnm-worker-agent-list/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/033-selected-trnm-worker-agent-list/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/033-selected-trnm-worker-agent-list/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/048-boundary-feature-unselected-complete-build/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/048-boundary-feature-unselected-complete-build/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/048-boundary-feature-unselected-complete-build/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/005-default-trnm-worker-agent-list/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/005-default-trnm-worker-agent-list/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/005-default-trnm-worker-agent-list/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/023-feature-unselected-flush_bounded_runtime-run/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/023-feature-unselected-flush_bounded_runtime-run/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/023-feature-unselected-flush_bounded_runtime-run/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/013-default-private_submit_stdio-dynamic-dependencies/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/013-default-private_submit_stdio-dynamic-dependencies/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/013-default-private_submit_stdio-dynamic-dependencies/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/042-selected-ordinary-dynamic-dependencies/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/042-selected-ordinary-dynamic-dependencies/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/042-selected-ordinary-dynamic-dependencies/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/018-feature-unselected-complete-worker-test-build/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/018-feature-unselected-complete-worker-test-build/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/018-feature-unselected-complete-worker-test-build/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/003-default-ordinary-worker-build/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/003-default-ordinary-worker-build/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/003-default-ordinary-worker-build/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/045-boundary-default-complete-build/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/045-boundary-default-complete-build/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/045-boundary-default-complete-build/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/021-feature-unselected-trnm-worker-agent-dynamic-dependencies/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/021-feature-unselected-trnm-worker-agent-dynamic-dependencies/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/021-feature-unselected-trnm-worker-agent-dynamic-dependencies/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/030-feature-unselected-strict-three-crate-clippy/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/030-feature-unselected-strict-three-crate-clippy/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/030-feature-unselected-strict-three-crate-clippy/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/057-binding-stale-manifest/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/057-binding-stale-manifest/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/057-binding-stale-manifest/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/049-boundary-feature-unselected-list/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/049-boundary-feature-unselected-list/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/049-boundary-feature-unselected-list/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/056-binding-stale-source/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/056-binding-stale-source/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/056-binding-stale-source/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/052-boundary-selected-list/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/052-boundary-selected-list/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/052-boundary-selected-list/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/024-feature-unselected-flush_bounded_runtime-dynamic-dependencies/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/024-feature-unselected-flush_bounded_runtime-dynamic-dependencies/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/024-feature-unselected-flush_bounded_runtime-dynamic-dependencies/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/026-feature-unselected-private_submit_stdio-run/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/026-feature-unselected-private_submit_stdio-run/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/026-feature-unselected-private_submit_stdio-run/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/059-binding-stale-linker-script/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/059-binding-stale-linker-script/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/059-binding-stale-linker-script/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/032-selected-complete-worker-test-build/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/032-selected-complete-worker-test-build/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/032-selected-complete-worker-test-build/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/046-boundary-default-list/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/046-boundary-default-list/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/046-boundary-default-list/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/034-selected-trnm-worker-agent-run/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/034-selected-trnm-worker-agent-run/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/034-selected-trnm-worker-agent-run/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/027-feature-unselected-private_submit_stdio-dynamic-dependencies/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/027-feature-unselected-private_submit_stdio-dynamic-dependencies/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/027-feature-unselected-private_submit_stdio-dynamic-dependencies/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/025-feature-unselected-private_submit_stdio-list/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/025-feature-unselected-private_submit_stdio-list/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/025-feature-unselected-private_submit_stdio-list/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/001-native-cargo-version/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/001-native-cargo-version/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/001-native-cargo-version/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/054-configuration-missing-feature/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/054-configuration-missing-feature/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/054-configuration-missing-feature/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/016-default-strict-three-crate-clippy/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/016-default-strict-three-crate-clippy/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/016-default-strict-three-crate-clippy/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/053-boundary-selected-complete-run/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/053-boundary-selected-complete-run/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/053-boundary-selected-complete-run/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/028-feature-unselected-ordinary-dynamic-dependencies/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/028-feature-unselected-ordinary-dynamic-dependencies/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/028-feature-unselected-ordinary-dynamic-dependencies/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/009-default-flush_bounded_runtime-run/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/009-default-flush_bounded_runtime-run/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/009-default-flush_bounded_runtime-run/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/012-default-private_submit_stdio-run/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/012-default-private_submit_stdio-run/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/012-default-private_submit_stdio-run/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/017-feature-unselected-ordinary-worker-build/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/017-feature-unselected-ordinary-worker-build/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/017-feature-unselected-ordinary-worker-build/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/055-configuration-unknown-profile/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/055-configuration-unknown-profile/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/055-configuration-unknown-profile/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/029-feature-unselected-cargo-test-ordinary-dynamic-dependencies/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/029-feature-unselected-cargo-test-ordinary-dynamic-dependencies/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/029-feature-unselected-cargo-test-ordinary-dynamic-dependencies/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/000-native-rustc-version/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/000-native-rustc-version/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/000-native-rustc-version/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/006-default-trnm-worker-agent-run/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/006-default-trnm-worker-agent-run/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/006-default-trnm-worker-agent-run/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/043-selected-cargo-test-ordinary-dynamic-dependencies/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/043-selected-cargo-test-ordinary-dynamic-dependencies/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/043-selected-cargo-test-ordinary-dynamic-dependencies/stdout.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/039-selected-private_submit_stdio-list/command.json",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/039-selected-private_submit_stdio-list/stderr.raw",
+    "arm64-originals/cargo-worker-qualification-r1/products/proof/commands/039-selected-private_submit_stdio-list/stdout.raw",
+    "arm64-originals/legacy-x64-source-definition-r1/control.py",
+    "arm64-originals/legacy-x64-source-definition-r1/inputs-original.json",
+    "arm64-originals/legacy-x64-source-definition-r1/original-preflight-before.stderr.raw",
+    "arm64-originals/legacy-x64-source-definition-r1/original-preflight-before.stdout.raw",
+    "arm64-originals/legacy-x64-source-definition-r1/result.json",
+    "arm64-originals/legacy-x64-source-definition-r2/control.py",
+    "arm64-originals/legacy-x64-source-definition-r2/inputs-original.json",
+    "arm64-originals/legacy-x64-source-definition-r2/original-preflight-before.stderr.raw",
+    "arm64-originals/legacy-x64-source-definition-r2/original-preflight-before.stdout.raw",
+    "arm64-originals/legacy-x64-source-definition-r2/result.json",
+    "arm64-originals/legacy-x64-source-definition-r2/originals/task_lock_binding.rs",
+    "arm64-originals/legacy-x64-source-definition-r2/originals/task_lock_source.json",
+    "control-originals/artifact-assembly-r1/failure.json",
+    "control-originals/artifact-assembly-r2/failure.json"
+  ],
+  "schema": "trnm.worker-task-lock-static.complete-original-artifacts.v1"
+}
