@@ -296,3 +296,30 @@ after configuration loading, before the actual exec call can be reached.
 The empty-value control first reproduces the real glibc trace-only exit-zero
 behavior with a harmless ELF probe, then verifies that this setting cannot reach
 the handoff's exec call.
+
+### Separate native receiver control
+
+For a Linux development checkout, build both native executables from known
+sources. Use a nonroot caller, an absolute `TRNM_CELL_BIN` and independently
+recorded SHA-256 digests of both binaries. The existing probe fixture expects
+an ordinary single-link ELF echo on PATH and whitespace-free temporary paths.
+
+```sh
+python3 -B scripts/ci/check_llm_cell_receiver_cli.py \
+  --receiver "$HEPTA_RECEIVER_BIN" --receiver-sha256 "$HEPTA_RECEIVER_SHA256" \
+  --cell-sha256 "$TRNM_CELL_SHA256"
+```
+
+This control runs the full synthetic TCP transfer into the sealed echo
+probe, checks the argument vector and pending handoff record, then invokes
+a separately compiled native receiver with the same files and arguments.
+It requires the exact missing-input errors for neither file, only trust
+and only frontier. Both flags must reach the deliberate invalid-generation
+stop after the receiver decodes the host and opens its pinned artifacts.
+Help must list both required flags. The original helper entry must still
+report its argument count error. The control fails on a generic I/O error.
+
+The invalid generation is restricted to these separate receiver calls.
+No successful receiver launch, protected v3 installation, recovery admission,
+training, adoption or FinalUse is established by this control. The installed
+fixture suite and original owners remain required for their own claims.
