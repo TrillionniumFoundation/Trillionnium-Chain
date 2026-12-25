@@ -1,0 +1,385 @@
+{
+  "current_commit": "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab",
+  "current_reexecution": false,
+  "current_tree": "801cc63dcd0b845b9b15fdee5f61b5c9d6668b3c",
+  "direct_child": true,
+  "historical_commit": "3c6d6da586a1bad0d72612fc9495b2b8ea934548",
+  "historical_ordinary_source_roles_exact": 7,
+  "historical_ordinary_sources": [
+    {
+      "exact_tree_items": {
+        "3c6d6da586a1bad0d72612fc9495b2b8ea934548": {
+          "git_blob": "f4e66a89d635f202a324d5a3218afec1d20f8620",
+          "mode": "100644"
+        },
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "f4e66a89d635f202a324d5a3218afec1d20f8620",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "f4e66a89d635f202a324d5a3218afec1d20f8620",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "f4e66a89d635f202a324d5a3218afec1d20f8620",
+      "path": "hia/src/types/market_reputation.hepta"
+    },
+    {
+      "exact_tree_items": {
+        "3c6d6da586a1bad0d72612fc9495b2b8ea934548": {
+          "git_blob": "1588d7df65ebbf8b837fed8d9f71148a5417eb6e",
+          "mode": "100644"
+        },
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "1588d7df65ebbf8b837fed8d9f71148a5417eb6e",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "1588d7df65ebbf8b837fed8d9f71148a5417eb6e",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "1588d7df65ebbf8b837fed8d9f71148a5417eb6e",
+      "path": "hia/tests/test_market_reputation.py"
+    },
+    {
+      "exact_tree_items": {
+        "3c6d6da586a1bad0d72612fc9495b2b8ea934548": {
+          "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+          "mode": "100644"
+        },
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+      "path": "hia/toolchain.lock.json"
+    },
+    {
+      "exact_tree_items": {
+        "3c6d6da586a1bad0d72612fc9495b2b8ea934548": {
+          "git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+          "mode": "100644"
+        },
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+      "path": "hia/tools/toolchain.py"
+    },
+    {
+      "exact_tree_items": {
+        "3c6d6da586a1bad0d72612fc9495b2b8ea934548": {
+          "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+          "mode": "100644"
+        },
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+      "path": "hia/components.json"
+    },
+    {
+      "exact_tree_items": {
+        "3c6d6da586a1bad0d72612fc9495b2b8ea934548": {
+          "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+          "mode": "100644"
+        },
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+      "path": "rust-toolchain.toml"
+    },
+    {
+      "exact_tree_items": {
+        "3c6d6da586a1bad0d72612fc9495b2b8ea934548": {
+          "git_blob": "5579dde5b81e177d597df8d3d78dcc332539a091",
+          "mode": "100644"
+        },
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "5579dde5b81e177d597df8d3d78dcc332539a091",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "5579dde5b81e177d597df8d3d78dcc332539a091",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "5579dde5b81e177d597df8d3d78dcc332539a091",
+      "path": "trillionnium/crates/trnm-types/src/market_reputation.rs"
+    }
+  ],
+  "historical_tree": "9aa96d5d7575ac029ba9f8744b9bf9090a01b99c",
+  "hosted_result_independently_verified_here": false,
+  "new_experiment_roles": [
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "5c136e336cfe2d462f1bf5c487bfd1b124eef52e",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "5c136e336cfe2d462f1bf5c487bfd1b124eef52e",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "5c136e336cfe2d462f1bf5c487bfd1b124eef52e",
+      "path": ".github/workflows/hia-m00-market-reputation-archived-object-physical-arm64-push-v1.yml"
+    },
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "de6aacef1219b1313c91823f075640444550c46c",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "de6aacef1219b1313c91823f075640444550c46c",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "de6aacef1219b1313c91823f075640444550c46c",
+      "path": "scripts/ci/hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py"
+    },
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "e16fd10acc0bc820df74c293536a9696d7488223",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "e16fd10acc0bc820df74c293536a9696d7488223",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "e16fd10acc0bc820df74c293536a9696d7488223",
+      "path": "scripts/ci/test_hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py"
+    }
+  ],
+  "new_experiment_roles_exact": 3,
+  "original_hosted_pr_gate_qualified": false,
+  "physical_bare_metal_asserted": false,
+  "post_test_delta": [
+    "A\thia/qualification/market-reputation-archived-object-physical-arm64-push-dot/source-admission.json"
+  ],
+  "production_activation": false,
+  "reported_hosted_job": 159854259270,
+  "reported_hosted_run": 51710805308,
+  "reviewed_old_roles": [
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "9a21f317e2f852ebecc10c03b35cd08ed9dc63a0",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "9a21f317e2f852ebecc10c03b35cd08ed9dc63a0",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "9a21f317e2f852ebecc10c03b35cd08ed9dc63a0",
+      "path": ".github/workflows/hia-m00-market-reputation-native-replay.yml"
+    },
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "8a71d5b73355efccfb16680f8c5e6597d211e59f",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "8a71d5b73355efccfb16680f8c5e6597d211e59f",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "8a71d5b73355efccfb16680f8c5e6597d211e59f",
+      "path": "config/hia-migration-v1.json"
+    },
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+      "path": "hia/components.json"
+    },
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "dfdfd7e14293b4d75f12ea151b274a16fca4b997",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "dfdfd7e14293b4d75f12ea151b274a16fca4b997",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "dfdfd7e14293b4d75f12ea151b274a16fca4b997",
+      "path": "hia/qualification/chain-m00-market-reputation-cross-target-20261224/artifacts.tar.xz"
+    },
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "9a57c4b1b77365ea3459872dbaadd1aa058ce5c7",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "9a57c4b1b77365ea3459872dbaadd1aa058ce5c7",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "9a57c4b1b77365ea3459872dbaadd1aa058ce5c7",
+      "path": "hia/qualification/chain-m00-market-reputation-cross-target-20261224/observation.json"
+    },
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "f4e66a89d635f202a324d5a3218afec1d20f8620",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "f4e66a89d635f202a324d5a3218afec1d20f8620",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "f4e66a89d635f202a324d5a3218afec1d20f8620",
+      "path": "hia/src/types/market_reputation.hepta"
+    },
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "1588d7df65ebbf8b837fed8d9f71148a5417eb6e",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "1588d7df65ebbf8b837fed8d9f71148a5417eb6e",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "1588d7df65ebbf8b837fed8d9f71148a5417eb6e",
+      "path": "hia/tests/test_market_reputation.py"
+    },
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+      "path": "hia/toolchain.lock.json"
+    },
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+      "path": "hia/tools/toolchain.py"
+    },
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+      "path": "rust-toolchain.toml"
+    },
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "96bd7787d7cbe1580cff6132b89db4a1e24ceb2a",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "96bd7787d7cbe1580cff6132b89db4a1e24ceb2a",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "96bd7787d7cbe1580cff6132b89db4a1e24ceb2a",
+      "path": "scripts/ci/hia_m00_market_reputation_native_replay.py"
+    },
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "21b932b661b11cf96809a91f72520f5fec2ecd01",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "21b932b661b11cf96809a91f72520f5fec2ecd01",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "21b932b661b11cf96809a91f72520f5fec2ecd01",
+      "path": "scripts/ci/hia_nds1_m04_native_replay.py"
+    },
+    {
+      "exact_tree_items": {
+        "93c9570cd3ec5405994ddd2ee00f3a8f613c31ab": {
+          "git_blob": "5dc5bda53875fc6ebdc673514cf990e51dbcabfa",
+          "mode": "100644"
+        },
+        "a9f79a3d2f605984684eb171ef43d33b1ccef7ae": {
+          "git_blob": "5dc5bda53875fc6ebdc673514cf990e51dbcabfa",
+          "mode": "100644"
+        }
+      },
+      "expected_git_blob": "5dc5bda53875fc6ebdc673514cf990e51dbcabfa",
+      "path": "scripts/ci/test_hia_m00_market_reputation_native_replay.py"
+    }
+  ],
+  "reviewed_old_roles_exact": 13,
+  "schema": "trnm.hia.experimental.m00-market-reputation-archived-object-source-continuity.v1",
+  "scope": "Git tree identities only; runtime result separate; no archive content read",
+  "selected_ordinary_consumer_qualified": false,
+  "status": "PASS_EXACT_GIT_TREE_SOURCE_CONTINUITY_ONLY",
+  "stock_cross_target_gate_qualified": false,
+  "tested_commit": "a9f79a3d2f605984684eb171ef43d33b1ccef7ae",
+  "tested_tree": "4a0cacb1a491886375b5e6352f90e341e8f8e508",
+  "whole_chain_qualified": false,
+  "whole_m00_qualified": false
+}

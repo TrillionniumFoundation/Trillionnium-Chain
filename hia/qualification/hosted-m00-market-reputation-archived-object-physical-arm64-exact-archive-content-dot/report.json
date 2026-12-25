@@ -1,0 +1,187 @@
+{
+  "archive_readback": {
+    "archive_digest_matches_github_metadata": true,
+    "bytes": 2112,
+    "content_parsed_without_execution": true,
+    "member": "report.json",
+    "member_bytes": 4831,
+    "member_count": 1,
+    "member_sha256": "07a6981fa3a6dbbd6aa8eb0c77e145027970a38bda4873e439a9b9cab363648d",
+    "regular_member_only": true,
+    "sha256": "ff60cff007038bb8c9e67ca7205add88c671e617821c8c7df2e6679b88a27559",
+    "uncompressed_bounded": true
+  },
+  "archived_public_report": {
+    "actual": {
+      "corpus": {
+        "cartesian_score_rows": 3584,
+        "explicit_score_rows": 10,
+        "rows": 71178,
+        "score_rows": 5642,
+        "seeded_score_rows": 2048,
+        "tier_counts": [
+          2001,
+          3000,
+          60535
+        ],
+        "tier_rows": 65536
+      },
+      "native_artifact": {
+        "bytes": 4439184,
+        "elf_type": 3,
+        "machine": 183,
+        "sha256": "2badae25718aeb464cf735ea27bcd34293318fc620bc4af8314ad5552d2d517f"
+      },
+      "original_artifacts": {
+        "original": {
+          "bytes": 4452440,
+          "elf_type": 3,
+          "machine": 183,
+          "sha256": "22beaf2253134a449067f3d9803c42f5b5559c583b4bc698e5d7d2d427a2dc24"
+        },
+        "original-tests": {
+          "bytes": 6984232,
+          "elf_type": 3,
+          "machine": 183,
+          "sha256": "e208c347d3a329721ea8af4fbb0af5c7e56d6567776fd2506ac4e21e16122455"
+        }
+      },
+      "original_inline_rust_tests": [
+        "tests::reputation_score_clamps_input_rates_above_bps_ceiling",
+        "tests::reputation_score_is_clamped_to_zero",
+        "tests::reputation_score_never_exceeds_bps_ceiling",
+        "tests::reputation_score_penalty_events_reduce_score_monotonically",
+        "tests::reputation_tier_thresholds_are_stable"
+      ],
+      "original_output": {
+        "bytes": 142643,
+        "sha256": "80f40ec3cf7263ffe5d17c614f3aab4b4d55b33308489a2dad7891026084bf9a"
+      },
+      "runtime_dependencies": 3,
+      "runtime_matches_previous_sysroot_bytes": false
+    },
+    "archived_object_native_arm64_qualified": true,
+    "fresh_native_recompile": false,
+    "original_hosted_pr_gate_qualified": false,
+    "physical_bare_metal_asserted": false,
+    "production_activation": false,
+    "push_binding": {
+      "before": "a3933ffdcace0a35006150ecd823acf4f1070801",
+      "event": "push",
+      "head": "a9f79a3d2f605984684eb171ef43d33b1ccef7ae",
+      "ref": "refs/heads/feature/chain-hia-native",
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "run_attempt": "1",
+      "run_id": "51710805308",
+      "runner_architecture": "ARM64",
+      "runner_environment": "github-hosted",
+      "runner_os": "Linux",
+      "workflow": ".github/workflows/hia-m00-market-reputation-archived-object-physical-arm64-push-v1.yml"
+    },
+    "schema": "trnm.hia.experimental.m00-market-reputation-archived-object-native-arm64-push.v1",
+    "selected_ordinary_consumer_qualified": false,
+    "source_binding": {
+      "head": "a9f79a3d2f605984684eb171ef43d33b1ccef7ae",
+      "historical_commit": "3c6d6da586a1bad0d72612fc9495b2b8ea934548",
+      "historical_tree": "9aa96d5d7575ac029ba9f8744b9bf9090a01b99c",
+      "original_rust_blob": "5579dde5b81e177d597df8d3d78dcc332539a091",
+      "source_blobs": {
+        ".github/workflows/hia-m00-market-reputation-archived-object-physical-arm64-push-v1.yml": "5c136e336cfe2d462f1bf5c487bfd1b124eef52e",
+        ".github/workflows/hia-m00-market-reputation-native-replay.yml": "9a21f317e2f852ebecc10c03b35cd08ed9dc63a0",
+        "config/hia-migration-v1.json": "8a71d5b73355efccfb16680f8c5e6597d211e59f",
+        "hia/components.json": "c90fc158da92ac97bf57b749a66a949882e62005",
+        "hia/qualification/chain-m00-market-reputation-cross-target-20261224/artifacts.tar.xz": "dfdfd7e14293b4d75f12ea151b274a16fca4b997",
+        "hia/qualification/chain-m00-market-reputation-cross-target-20261224/observation.json": "9a57c4b1b77365ea3459872dbaadd1aa058ce5c7",
+        "hia/src/types/market_reputation.hepta": "f4e66a89d635f202a324d5a3218afec1d20f8620",
+        "hia/tests/test_market_reputation.py": "1588d7df65ebbf8b837fed8d9f71148a5417eb6e",
+        "hia/toolchain.lock.json": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+        "hia/tools/toolchain.py": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+        "rust-toolchain.toml": "8770b1d875864c5356dc4abad904b69ec484817f",
+        "scripts/ci/hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": "de6aacef1219b1313c91823f075640444550c46c",
+        "scripts/ci/hia_m00_market_reputation_native_replay.py": "96bd7787d7cbe1580cff6132b89db4a1e24ceb2a",
+        "scripts/ci/hia_nds1_m04_native_replay.py": "21b932b661b11cf96809a91f72520f5fec2ecd01",
+        "scripts/ci/test_hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": "e16fd10acc0bc820df74c293536a9696d7488223",
+        "scripts/ci/test_hia_m00_market_reputation_native_replay.py": "5dc5bda53875fc6ebdc673514cf990e51dbcabfa"
+      },
+      "tree": "4a0cacb1a491886375b5e6352f90e341e8f8e508"
+    },
+    "status": "PASS_ARCHIVED_OBJECT_NATIVE_ARM64_LOCAL_REPLAY_ONLY",
+    "stock_cross_target_gate_qualified": false,
+    "underlying_mode": "local",
+    "underlying_report_bytes": 7565,
+    "underlying_report_schema": "trnm.hia.experimental.m00-market-reputation-native-replay.v1",
+    "underlying_report_sha256": "dbc810e3a92f0f89aadc00682ff042ba740140fa67c2f6da3b42533555b194e1",
+    "whole_chain_qualified": false,
+    "whole_m00_qualified": false
+  },
+  "github": {
+    "artifact": {
+      "bytes": 2112,
+      "created_at": "2026-12-25T02:52:07Z",
+      "digest": "sha256:ff60cff007038bb8c9e67ca7205add88c671e617821c8c7df2e6679b88a27559",
+      "expired": false,
+      "expires_at": "2027-01-01T02:52:07Z",
+      "id": 17820270813,
+      "name": "hia-m00-market-archived-object-arm64-push-v1-a9f79a3d2f605984684eb171ef43d33b1ccef7ae-51710805308-1"
+    },
+    "head_sha": "a9f79a3d2f605984684eb171ef43d33b1ccef7ae",
+    "job_conclusion": "success",
+    "job_id": 159854259270,
+    "job_name": "archived-object-native-arm64-experimental-replay",
+    "job_status": "completed",
+    "run_id": 51710805308,
+    "successful_steps": [
+      {
+        "conclusion": "success",
+        "name": "Set up job",
+        "number": 1,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "number": 2,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "name": "Verify native runner and exact original source history",
+        "number": 3,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "name": "Independent native ARM64 archived-object original local replay",
+        "number": 4,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "name": "Retain only bounded public summary",
+        "number": 5,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "number": 6,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "number": 12,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "name": "Complete job",
+        "number": 13,
+        "status": "completed"
+      }
+    ]
+  },
+  "schema": "trnm.hia.experimental.m00-market-reputation-archived-object-native-arm64-public-archive-readback.v1",
+  "scope": "Independent metadata and ZIP content readback only; finite original Market Reputation scalar replay of archived ARM64 object, not new compiler output or production qualification.",
+  "status": "PASS_EXACT_PUBLIC_ARCHIVE_READBACK_BOUNDED_REPLAY_ONLY"
+}
