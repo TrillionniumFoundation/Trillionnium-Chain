@@ -1,0 +1,707 @@
+[
+  {
+    "complete_original_label": "publication-controls/whitespace-native-equivalence-r1/native-result/native-tools/usr/bin/aarch64-linux-gnu-ar",
+    "identity": {
+      "bytes": 68704,
+      "sha256": "ab710af51185b923aad18061b0659ae20d21b262b13e1539b92c82207b40824b"
+    },
+    "original_labels": [
+      "static/archive_tool"
+    ],
+    "original_native_path": "/usr/bin/aarch64-linux-gnu-ar",
+    "retained_physical": {
+      "identity": {
+        "bytes": 68704,
+        "sha256": "ab710af51185b923aad18061b0659ae20d21b262b13e1539b92c82207b40824b"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/whitespace-native-equivalence-r1/native-result/native-tools/usr/bin/aarch64-linux-gnu-ar"
+    }
+  },
+  {
+    "complete_original_label": "qualified-originals/append-platform-authoring-r1/products/qualification/cc-retained",
+    "identity": {
+      "bytes": 1121152,
+      "sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41"
+    },
+    "original_labels": [
+      "static/compiler_inputs//usr/bin/gcc",
+      "static/compiler_inputs//usr/bin/gcc",
+      "static/original_borrowed_consumers/0/compiler",
+      "static/original_borrowed_consumers/1/compiler",
+      "static/original_borrowed_consumers/2/compiler",
+      "static/original_borrowed_consumers/3/compiler",
+      "static/original_framed_consumers/0/compiler",
+      "static/original_framed_consumers/1/compiler"
+    ],
+    "original_native_path": "/usr/bin/aarch64-linux-gnu-gcc-14",
+    "retained_physical": {
+      "identity": {
+        "bytes": 1121152,
+        "sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41"
+      },
+      "mode": 448,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/append-platform-authoring-r1/products/qualification/cc-retained"
+    }
+  },
+  {
+    "complete_original_label": "qualified-originals/reader-callable-validation-r1/products/qualification/c++17/compiler-retained",
+    "identity": {
+      "bytes": 1121152,
+      "sha256": "ac4f48ec03aa3988b0c087fd8a0ae681c2922354b321065ff49911b8ab20db73"
+    },
+    "original_labels": [
+      "static/compiler_inputs//usr/bin/g++",
+      "static/compiler_inputs//usr/bin/g++",
+      "static/original_borrowed_consumers/4/compiler",
+      "static/original_borrowed_consumers/5/compiler",
+      "static/original_borrowed_consumers/6/compiler",
+      "static/original_borrowed_consumers/7/compiler",
+      "static/original_framed_consumers/2/compiler",
+      "static/original_framed_consumers/3/compiler"
+    ],
+    "original_native_path": "/usr/bin/g++",
+    "retained_physical": {
+      "identity": {
+        "bytes": 1121152,
+        "sha256": "ac4f48ec03aa3988b0c087fd8a0ae681c2922354b321065ff49911b8ab20db73"
+      },
+      "mode": 448,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/reader-callable-validation-r1/products/qualification/c++17/compiler-retained"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/whitespace-native-equivalence-r1/native-result/native-tools/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+    "identity": {
+      "bytes": 201344,
+      "sha256": "1d8b77f28b7cec0329dca107a28fb0a850193b1dcce59be68fa0b06b514548cc"
+    },
+    "original_labels": [
+      "static/actual_platform_inputs//lib/ld-linux-aarch64.so.1",
+      "static/actual_platform_inputs//lib/ld-linux-aarch64.so.1"
+    ],
+    "original_native_path": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+    "retained_physical": {
+      "identity": {
+        "bytes": 201344,
+        "sha256": "1d8b77f28b7cec0329dca107a28fb0a850193b1dcce59be68fa0b06b514548cc"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/whitespace-native-equivalence-r1/native-result/native-tools/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/whitespace-native-equivalence-r1/native-result/native-tools/usr/lib/aarch64-linux-gnu/libc.so",
+    "identity": {
+      "bytes": 291,
+      "sha256": "cf5d6c74565de8a3e39b94ca1da75acedbb1f0d44dfc1633969477ae058badc3"
+    },
+    "original_labels": [
+      "static/actual_platform_inputs//lib/aarch64-linux-gnu/libc.so",
+      "static/actual_platform_inputs//lib/aarch64-linux-gnu/libc.so"
+    ],
+    "original_native_path": "/usr/lib/aarch64-linux-gnu/libc.so",
+    "retained_physical": {
+      "identity": {
+        "bytes": 291,
+        "sha256": "cf5d6c74565de8a3e39b94ca1da75acedbb1f0d44dfc1633969477ae058badc3"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/whitespace-native-equivalence-r1/native-result/native-tools/usr/lib/aarch64-linux-gnu/libc.so"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/whitespace-native-equivalence-r1/native-result/native-tools/usr/lib/aarch64-linux-gnu/libc.so.6",
+    "identity": {
+      "bytes": 1716616,
+      "sha256": "9a325944115b36e74077786b29531963d96cd55cd6c82f11750a352cdb58fab0"
+    },
+    "original_labels": [
+      "static/actual_platform_inputs//lib/aarch64-linux-gnu/libc.so.6",
+      "static/actual_platform_inputs//lib/aarch64-linux-gnu/libc.so.6"
+    ],
+    "original_native_path": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+    "retained_physical": {
+      "identity": {
+        "bytes": 1716616,
+        "sha256": "9a325944115b36e74077786b29531963d96cd55cd6c82f11750a352cdb58fab0"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/whitespace-native-equivalence-r1/native-result/native-tools/usr/lib/aarch64-linux-gnu/libc.so.6"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/whitespace-native-equivalence-r1/native-result/native-tools/usr/lib/aarch64-linux-gnu/libc_nonshared.a",
+    "identity": {
+      "bytes": 5930,
+      "sha256": "a363bcf6f042f03fa97173f155aabb9bd8f0d498898a879cae2f673d3786f834"
+    },
+    "original_labels": [
+      "static/actual_platform_inputs//usr/lib/aarch64-linux-gnu/libc_nonshared.a",
+      "static/actual_platform_inputs//usr/lib/aarch64-linux-gnu/libc_nonshared.a"
+    ],
+    "original_native_path": "/usr/lib/aarch64-linux-gnu/libc_nonshared.a",
+    "retained_physical": {
+      "identity": {
+        "bytes": 5930,
+        "sha256": "a363bcf6f042f03fa97173f155aabb9bd8f0d498898a879cae2f673d3786f834"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/whitespace-native-equivalence-r1/native-result/native-tools/usr/lib/aarch64-linux-gnu/libc_nonshared.a"
+    }
+  },
+  {
+    "complete_original_label": "qualified-originals/ack-original-oracle-r2/products/qualification/original-ack/append/cargo-retained",
+    "identity": {
+      "bytes": 40615904,
+      "sha256": "959e627e4d7b8d8b618d32ae7af795ce9f1544656822eb9d407b4fd76a4f53b0"
+    },
+    "original_labels": [
+      "original_ack_build/append_original/tools/cargo",
+      "original_append_build/tools/cargo"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo",
+    "retained_physical": {
+      "identity": {
+        "bytes": 40615904,
+        "sha256": "959e627e4d7b8d8b618d32ae7af795ce9f1544656822eb9d407b4fd76a4f53b0"
+      },
+      "mode": 511,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-original-oracle-r2/products/qualification/original-ack/append/cargo-retained"
+    }
+  },
+  {
+    "complete_original_label": "qualified-originals/ack-original-oracle-r2/products/qualification/original-ack/append/rustc-retained",
+    "identity": {
+      "bytes": 2333568,
+      "sha256": "db0c9200524653ed0ff20a2950b49402879887ad4932c4de18606df9de5cf3d9"
+    },
+    "original_labels": [
+      "original_ack_build/append_original/tools/rustc",
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+      "original_append_build/tools/rustc"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+    "retained_physical": {
+      "identity": {
+        "bytes": 2333568,
+        "sha256": "db0c9200524653ed0ff20a2950b49402879887ad4932c4de18606df9de5cf3d9"
+      },
+      "mode": 511,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-original-oracle-r2/products/qualification/original-ack/append/rustc-retained"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libaddr2line-5d7f22c397c0246f.rlib",
+    "identity": {
+      "bytes": 28970,
+      "sha256": "9f602f057b54b404deda62bf82e36a02bc9a94d0865dad1133dd1ea9539dcf91"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libaddr2line-5d7f22c397c0246f.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libaddr2line-5d7f22c397c0246f.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 28970,
+        "sha256": "9f602f057b54b404deda62bf82e36a02bc9a94d0865dad1133dd1ea9539dcf91"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libaddr2line-5d7f22c397c0246f.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libadler2-0dc655dcc5733f34.rlib",
+    "identity": {
+      "bytes": 8944,
+      "sha256": "f6a00aee608c09712d659699a8f350e2ed5ea8b9a6ce1c5e13e9d4d67f42518f"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libadler2-0dc655dcc5733f34.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libadler2-0dc655dcc5733f34.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 8944,
+        "sha256": "f6a00aee608c09712d659699a8f350e2ed5ea8b9a6ce1c5e13e9d4d67f42518f"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libadler2-0dc655dcc5733f34.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/liballoc-67906380706b5427.rlib",
+    "identity": {
+      "bytes": 881184,
+      "sha256": "cb85c6b170423c6866db1d0db2d0b5f3a1085920806c0a9396c21c2a89e4dac5"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/liballoc-67906380706b5427.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/liballoc-67906380706b5427.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 881184,
+        "sha256": "cb85c6b170423c6866db1d0db2d0b5f3a1085920806c0a9396c21c2a89e4dac5"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/liballoc-67906380706b5427.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libcfg_if-f5cb17d9d98ad7aa.rlib",
+    "identity": {
+      "bytes": 4246,
+      "sha256": "1009e4d5e69b74984be89fa3bc1665bc0f21d41abc61494672e978d799e55fa4"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libcfg_if-f5cb17d9d98ad7aa.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libcfg_if-f5cb17d9d98ad7aa.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 4246,
+        "sha256": "1009e4d5e69b74984be89fa3bc1665bc0f21d41abc61494672e978d799e55fa4"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libcfg_if-f5cb17d9d98ad7aa.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libcompiler_builtins-68788e6b885888d3.rlib",
+    "identity": {
+      "bytes": 4560074,
+      "sha256": "f19538b618f92eb3bf210e06c614df24b7ef85496dbed137f927d30289e0c4b7"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libcompiler_builtins-68788e6b885888d3.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libcompiler_builtins-68788e6b885888d3.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 4560074,
+        "sha256": "f19538b618f92eb3bf210e06c614df24b7ef85496dbed137f927d30289e0c4b7"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libcompiler_builtins-68788e6b885888d3.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libcore-c581309729c1abb2.rlib",
+    "identity": {
+      "bytes": 3067076,
+      "sha256": "50c390844d56556d84bf1d580c3be4efad19b972f6dd4be4c4e5fe70d831e9c9"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libcore-c581309729c1abb2.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libcore-c581309729c1abb2.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 3067076,
+        "sha256": "50c390844d56556d84bf1d580c3be4efad19b972f6dd4be4c4e5fe70d831e9c9"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libcore-c581309729c1abb2.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libgetopts-6c00cb9f2475987b.rlib",
+    "identity": {
+      "bytes": 759904,
+      "sha256": "72acc224af9b17b8f0fb0cc75d45b9b3a7dc76dd1b82e36380e5e32c6e7d8e4b"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libgetopts-6c00cb9f2475987b.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libgetopts-6c00cb9f2475987b.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 759904,
+        "sha256": "72acc224af9b17b8f0fb0cc75d45b9b3a7dc76dd1b82e36380e5e32c6e7d8e4b"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libgetopts-6c00cb9f2475987b.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libgimli-0c221ff94665fb1e.rlib",
+    "identity": {
+      "bytes": 953010,
+      "sha256": "1d6e35646560ac0640fbc80cd6fc73aa509ec5166a56db122b32bffff336f792"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libgimli-0c221ff94665fb1e.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libgimli-0c221ff94665fb1e.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 953010,
+        "sha256": "1d6e35646560ac0640fbc80cd6fc73aa509ec5166a56db122b32bffff336f792"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libgimli-0c221ff94665fb1e.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libhashbrown-95b4de2cbca0bd8f.rlib",
+    "identity": {
+      "bytes": 39084,
+      "sha256": "01909377726846d65fa9d8538b4ae580c57ae510dfdddd48f7a65c62fef1259a"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libhashbrown-95b4de2cbca0bd8f.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libhashbrown-95b4de2cbca0bd8f.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 39084,
+        "sha256": "01909377726846d65fa9d8538b4ae580c57ae510dfdddd48f7a65c62fef1259a"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libhashbrown-95b4de2cbca0bd8f.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/liblibc-e468329a960c0256.rlib",
+    "identity": {
+      "bytes": 31116,
+      "sha256": "fe5a77dbcbdd07760e575dbf06bec2bc36c7510d2893fb2ef8b314849c4052c0"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/liblibc-e468329a960c0256.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/liblibc-e468329a960c0256.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 31116,
+        "sha256": "fe5a77dbcbdd07760e575dbf06bec2bc36c7510d2893fb2ef8b314849c4052c0"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/liblibc-e468329a960c0256.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libmemchr-f9d1958de493c379.rlib",
+    "identity": {
+      "bytes": 233140,
+      "sha256": "24a35f57991c63385f8ebb8093d4cfb5717006fc1cda3492d689411160331687"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libmemchr-f9d1958de493c379.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libmemchr-f9d1958de493c379.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 233140,
+        "sha256": "24a35f57991c63385f8ebb8093d4cfb5717006fc1cda3492d689411160331687"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libmemchr-f9d1958de493c379.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libminiz_oxide-ebd2b2b8ac4f389b.rlib",
+    "identity": {
+      "bytes": 99636,
+      "sha256": "ab6774672c76af33b1dffb6de2ce1829726b0b403115a2a8ef4f17e8d1d19837"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libminiz_oxide-ebd2b2b8ac4f389b.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libminiz_oxide-ebd2b2b8ac4f389b.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 99636,
+        "sha256": "ab6774672c76af33b1dffb6de2ce1829726b0b403115a2a8ef4f17e8d1d19837"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libminiz_oxide-ebd2b2b8ac4f389b.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libobject-0a5f615cda64a6ec.rlib",
+    "identity": {
+      "bytes": 192964,
+      "sha256": "49f04a82db71a5f56b032c3e47ceb8219de55b5593a1a269f29f6703d6903f1d"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libobject-0a5f615cda64a6ec.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libobject-0a5f615cda64a6ec.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 192964,
+        "sha256": "49f04a82db71a5f56b032c3e47ceb8219de55b5593a1a269f29f6703d6903f1d"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libobject-0a5f615cda64a6ec.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libpanic_abort-42c2e625aee36b79.rlib",
+    "identity": {
+      "bytes": 10672,
+      "sha256": "ade1120f02046738d2efb94f7c7497385a966cdb05406ba75d45a296d0986ced"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libpanic_abort-42c2e625aee36b79.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libpanic_abort-42c2e625aee36b79.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 10672,
+        "sha256": "ade1120f02046738d2efb94f7c7497385a966cdb05406ba75d45a296d0986ced"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libpanic_abort-42c2e625aee36b79.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libpanic_unwind-84d651e3b6b0f138.rlib",
+    "identity": {
+      "bytes": 36658,
+      "sha256": "b4f7e3dd8b6cc7016eeca795e107f020f0c49b8dc6fc841d7f33ab4ed9ea2cb6"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libpanic_unwind-84d651e3b6b0f138.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libpanic_unwind-84d651e3b6b0f138.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 36658,
+        "sha256": "b4f7e3dd8b6cc7016eeca795e107f020f0c49b8dc6fc841d7f33ab4ed9ea2cb6"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libpanic_unwind-84d651e3b6b0f138.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libproc_macro-6987ef6005c1e36e.rlib",
+    "identity": {
+      "bytes": 4025634,
+      "sha256": "714d632163cfd5ad6be88b5972b08e25dfc160ff929bb1248bf00f6f2f8b5028"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libproc_macro-6987ef6005c1e36e.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libproc_macro-6987ef6005c1e36e.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 4025634,
+        "sha256": "714d632163cfd5ad6be88b5972b08e25dfc160ff929bb1248bf00f6f2f8b5028"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libproc_macro-6987ef6005c1e36e.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libprofiler_builtins-6cb7549f4c0eb67d.rlib",
+    "identity": {
+      "bytes": 519100,
+      "sha256": "bdab05f5f3bf72aa9ead88d8370a15c267b58ec271949c0d0ea19cbff9568840"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libprofiler_builtins-6cb7549f4c0eb67d.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libprofiler_builtins-6cb7549f4c0eb67d.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 519100,
+        "sha256": "bdab05f5f3bf72aa9ead88d8370a15c267b58ec271949c0d0ea19cbff9568840"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libprofiler_builtins-6cb7549f4c0eb67d.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_demangle-28be1e327f9b8a31.rlib",
+    "identity": {
+      "bytes": 238800,
+      "sha256": "c6b703993d3823ab9dd471d950ace269f48aa0f20386acbfbb63e57f3ccf877b"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_demangle-28be1e327f9b8a31.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_demangle-28be1e327f9b8a31.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 238800,
+        "sha256": "c6b703993d3823ab9dd471d950ace269f48aa0f20386acbfbb63e57f3ccf877b"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_demangle-28be1e327f9b8a31.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_literal_escaper-43274537b26c4c07.rlib",
+    "identity": {
+      "bytes": 4380,
+      "sha256": "309963095b2aef7e286152e78a6e7f4a40c623437bd6f0505c41d41cf4b8799c"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_literal_escaper-43274537b26c4c07.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_literal_escaper-43274537b26c4c07.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 4380,
+        "sha256": "309963095b2aef7e286152e78a6e7f4a40c623437bd6f0505c41d41cf4b8799c"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_literal_escaper-43274537b26c4c07.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_std_workspace_alloc-34805a3f0402b20a.rlib",
+    "identity": {
+      "bytes": 4460,
+      "sha256": "0e5e1c0cb9359a14d9aeedcabfe28c85945cbdb4c8f3e59e79150499d6ad74ef"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_std_workspace_alloc-34805a3f0402b20a.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_std_workspace_alloc-34805a3f0402b20a.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 4460,
+        "sha256": "0e5e1c0cb9359a14d9aeedcabfe28c85945cbdb4c8f3e59e79150499d6ad74ef"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_std_workspace_alloc-34805a3f0402b20a.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_std_workspace_core-db518a925bbb7f25.rlib",
+    "identity": {
+      "bytes": 4450,
+      "sha256": "e9c4a7bc84db71be944c81969b09883ee5a86b2e8c1abcad05ceafdb9fa3f7f5"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_std_workspace_core-db518a925bbb7f25.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_std_workspace_core-db518a925bbb7f25.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 4450,
+        "sha256": "e9c4a7bc84db71be944c81969b09883ee5a86b2e8c1abcad05ceafdb9fa3f7f5"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_std_workspace_core-db518a925bbb7f25.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_std_workspace_std-b6ef750894f610e2.rlib",
+    "identity": {
+      "bytes": 4448,
+      "sha256": "e33b746701a86a3ad8ad8c3d24fc39fc48512121815970925f117c834a4f038d"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_std_workspace_std-b6ef750894f610e2.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_std_workspace_std-b6ef750894f610e2.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 4448,
+        "sha256": "e33b746701a86a3ad8ad8c3d24fc39fc48512121815970925f117c834a4f038d"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/librustc_std_workspace_std-b6ef750894f610e2.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libstd-30b8a9ba02153abd.rlib",
+    "identity": {
+      "bytes": 12135500,
+      "sha256": "59fa077f9a51350d5029760d8906128697daa15c8f32a15f99bc10be9aa92017"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libstd-30b8a9ba02153abd.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libstd-30b8a9ba02153abd.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 12135500,
+        "sha256": "59fa077f9a51350d5029760d8906128697daa15c8f32a15f99bc10be9aa92017"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libstd-30b8a9ba02153abd.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libstd_detect-a42771829782c7fa.rlib",
+    "identity": {
+      "bytes": 134450,
+      "sha256": "4f25ca878d67dea0ee147482c4b3abd1de29f3ae0202f42e562ac6481a882f8f"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libstd_detect-a42771829782c7fa.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libstd_detect-a42771829782c7fa.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 134450,
+        "sha256": "4f25ca878d67dea0ee147482c4b3abd1de29f3ae0202f42e562ac6481a882f8f"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libstd_detect-a42771829782c7fa.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libsysroot-494ef1d5689ec69b.rlib",
+    "identity": {
+      "bytes": 4328,
+      "sha256": "3018fd808759ea23624441b9defbab46b5ca7e7918a6ef0f23149d2027da81d6"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libsysroot-494ef1d5689ec69b.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libsysroot-494ef1d5689ec69b.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 4328,
+        "sha256": "3018fd808759ea23624441b9defbab46b5ca7e7918a6ef0f23149d2027da81d6"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libsysroot-494ef1d5689ec69b.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libtest-53d087fa5c3ed1dc.rlib",
+    "identity": {
+      "bytes": 7119216,
+      "sha256": "9dbc78f8c310e3e0a7a4111a1d45972f3520a5d8cfbb340365f7d88a534e8073"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libtest-53d087fa5c3ed1dc.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libtest-53d087fa5c3ed1dc.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 7119216,
+        "sha256": "9dbc78f8c310e3e0a7a4111a1d45972f3520a5d8cfbb340365f7d88a534e8073"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libtest-53d087fa5c3ed1dc.rlib"
+    }
+  },
+  {
+    "complete_original_label": "publication-controls/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libunwind-325bd4f87ae762f0.rlib",
+    "identity": {
+      "bytes": 4302,
+      "sha256": "125dcec081d6dec81f0f098bafb2c70655008f6a0049f8500783ec8d8c10e3e0"
+    },
+    "original_labels": [
+      "original_ack_build/clock_inputs//usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libunwind-325bd4f87ae762f0.rlib"
+    ],
+    "original_native_path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libunwind-325bd4f87ae762f0.rlib",
+    "retained_physical": {
+      "identity": {
+        "bytes": 4302,
+        "sha256": "125dcec081d6dec81f0f098bafb2c70655008f6a0049f8500783ec8d8c10e3e0"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/current-native-input-capture-r1/native-result/files/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/lib/rustlib/aarch64-unknown-linux-gnu/lib/libunwind-325bd4f87ae762f0.rlib"
+    }
+  }
+]

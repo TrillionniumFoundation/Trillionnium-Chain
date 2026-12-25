@@ -1,0 +1,5 @@
+def read_original_worker_lock(root=ROOT):
+    return validate_original_worker_pair(
+        _git_blob(root, "Cargo.lock"),
+        _git_blob(root, "crates/trnm-worker-agent/src/main.rs"),
+    )

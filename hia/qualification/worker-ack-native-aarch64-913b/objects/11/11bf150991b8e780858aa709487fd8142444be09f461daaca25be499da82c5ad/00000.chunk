@@ -1,0 +1,3 @@
+def section(parts,name):
+ rows=[(i,s) for i,s in enumerate(parts["sections"]) if parts["names"][i]==name]
+ need(len(rows)==1,"unique complete ELF section: "+name);return rows[0]

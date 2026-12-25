@@ -1,0 +1,549 @@
+{
+  "admitted_file_count": 12918,
+  "all_deduplicated_originals_compared_byte_for_byte": true,
+  "all_original_files_reconstructed_equal": true,
+  "chunk_limit_bytes": 8388608,
+  "complete_current_finite_dependency_closure": true,
+  "complete_original_qualification_and_failure_catalog": {
+    "identity": {
+      "bytes": 97971,
+      "sha256": "b75d405096c0511fe4c753157ed301168c9c71f909060810105b5559b16468fd"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/qualified-native-foundation-handoff-r1/complete-result-and-control-catalog.json"
+  },
+  "current_native_input_count": 36,
+  "current_qualification_reference_count": 558,
+  "current_qualifications": {
+    "behavior": {
+      "identity": {
+        "bytes": 97501,
+        "sha256": "92c22364da8f9d384fa06a3d0db22d969ad9d402079ad023c8a46ba7b19b866c"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-original-behavior-validation-r1/products/qualification/result.json"
+    },
+    "constructors": {
+      "identity": {
+        "bytes": 322273,
+        "sha256": "0b9fc214cf63a59f98ef07c3bb187a29afd595e24d8d7a827a35b20bbe65f344"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-two-constructor-validation-r1/products/qualification/result.json"
+    },
+    "emission": {
+      "identity": {
+        "bytes": 55334,
+        "sha256": "ba821e888c53d128ab1be7a17b531683e11ca781a9765e9571ebcc51c6d6b5d3"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-complete-constructor-emission-r1/products/result.json"
+    },
+    "oracle": {
+      "identity": {
+        "bytes": 13849,
+        "sha256": "053305992f7ae4b469f1e8763e849afb65975a0f154605c82f28fa974a813050"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-original-oracle-r2/products/qualification/result.json"
+    },
+    "static": {
+      "identity": {
+        "bytes": 238874,
+        "sha256": "d6e0fbd192fe6008d430c2d2ed25bd746a919ed59b8e24356483f91f677ff57c"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-static-native-validation-r1/products/qualification/result.json"
+    },
+    "typed": {
+      "identity": {
+        "bytes": 97261,
+        "sha256": "1ebf6b9e9813be9ca7e426d85703dcb5c961fff59a8bb3427accf1d0d7d870ef"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-rust-bridge-validation-r2/products/qualification/result.json"
+    }
+  },
+  "encoded_unique_bytes": 137098819,
+  "excluded_duplicate_or_build_cache_directories": [
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-original-oracle-r2/products/qualification/original-ack/append/dependency-target",
+      "reason": "build cache; exact referenced product binaries and libraries separately resolved",
+      "relative": "ack-original-oracle-r2/products/qualification/original-ack/append/dependency-target"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/reader-original-oracle-r1/products/qualification/dependency-target",
+      "reason": "build cache; exact referenced product binaries and libraries separately resolved",
+      "relative": "reader-original-oracle-r1/products/qualification/dependency-target"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/complete-artifact-collection-admission-r2",
+      "reason": "current admission result is appended after its original plan is sealed"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/whitespace-mac-equivalence-r2/after-source",
+      "reason": "duplicate 10824-file operational source copy; complete original copy manifest, four inverses and actual three-way equivalence retained"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-r1/repository",
+      "reason": "product source retained by fixed complete parent/source maps, all actual current artifact references and explicit original test/owner source closure"
+    }
+  ],
+  "explicit_original_owner_and_test_source_files": 1062,
+  "failure_original_labels": [
+    {
+      "error": "ValueError('original preflight')",
+      "label": "qualified-originals/ack-original-fixture-preparation-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('Original Cargo.lock hash differs')",
+      "label": "qualified-originals/ack-original-oracle-r1/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual original ARM oracle failed')",
+      "label": "qualified-originals/ack-original-oracle-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('exact member exported definitions')",
+      "label": "qualified-originals/ack-platform-authoring-r1/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 54, in <module>\n    run('actual-native-callable-qualification',argv,900)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 17, in run\n    assert p.returncode==0,name\n           ^^^^^^^^^^^^^^^\nAssertionError: actual-native-callable-qualification\n",
+      "label": "qualified-originals/ack-platform-authoring-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "Error([('/tmp/trnm-ack-borrowed-ordinary-eoxlc5_u/case/fs/raw_\\udcff.jsonl', '/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-platform-authoring-r2/products/qualification/retained-borrowed-ordinary/fs/raw_\\udcff.jsonl', \"[Errno 1] Operation not permitted: '/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-platform-authoring-r2/products/qualification/retained-borrowed-ordinary/fs/raw_\\\\udcff.jsonl'\")])",
+      "label": "qualified-originals/ack-platform-authoring-r2/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 54, in <module>\n    run('actual-native-callable-qualification',argv,900)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 17, in run\n    assert p.returncode==0,name\n           ^^^^^^^^^^^^^^^\nAssertionError: actual-native-callable-qualification\n",
+      "label": "qualified-originals/ack-platform-authoring-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 54, in <module>\n    run('actual-native-callable-qualification',argv,900)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 17, in run\n    assert p.returncode==0,name\n           ^^^^^^^^^^^^^^^\nAssertionError: actual-native-callable-qualification\n",
+      "label": "qualified-originals/ack-platform-authoring-r3/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual native command failed: original-native-rust-observer-compile')",
+      "label": "qualified-originals/ack-rust-bridge-validation-r1/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 54, in <module>\n    run('actual-native-callable-qualification',argv,900)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 17, in run\n    assert p.returncode==0,name\n           ^^^^^^^^^^^^^^^\nAssertionError: actual-native-callable-qualification\n",
+      "label": "qualified-originals/ack-rust-bridge-validation-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual original validator emission failed')",
+      "label": "qualified-originals/append-constructor-emission-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('native linker diagnostics')",
+      "label": "qualified-originals/append-platform-authoring-r1/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual original ARM reader matrix failed')",
+      "label": "qualified-originals/append-platform-authoring-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('native linker diagnostics')",
+      "label": "qualified-originals/append-platform-authoring-r2/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual original ARM reader matrix failed')",
+      "label": "qualified-originals/append-platform-authoring-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('exact append relocation target name')",
+      "label": "qualified-originals/append-platform-authoring-r3/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual original ARM reader matrix failed')",
+      "label": "qualified-originals/append-platform-authoring-r3/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual started service')",
+      "label": "qualified-originals/docker-stopped-engine-normal-restart-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual started service')",
+      "label": "qualified-originals/docker-stopped-engine-normal-start-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('Pinned original Worker Git object is unavailable: Cargo.lock')",
+      "label": "qualified-originals/original-worker-git-lock-capture-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('critical original gate retained exactly once')",
+      "label": "qualified-originals/peer-c-static-stage-continuation-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('exact original actual Git/tool call retained once: target-git-readback')",
+      "label": "qualified-originals/peer-c-static-stage-continuation-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual native command failed: original-c11-caller-execution')",
+      "label": "qualified-originals/reader-authoring-r1/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual original ARM oracle failed')",
+      "label": "qualified-originals/reader-authoring-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "AttributeError('dlsym(RTLD_DEFAULT, prctl): symbol not found')",
+      "label": "qualified-originals/reader-source-definition-r1/result.json",
+      "status": "FAIL"
+    }
+  ],
+  "files_count": 12956,
+  "files_shards": [
+    {
+      "identity": {
+        "bytes": 207356,
+        "sha256": "a8efdf1c6c03632e4c2569cbd30395d6a544d5ace6ec0abaa8c7f39b497fa80a"
+      },
+      "path": "manifests/files-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 205348,
+        "sha256": "93b3dac80d8b69bb4bc82df05a5190cdba33d587329f021dcd8d588c6e0ac8d4"
+      },
+      "path": "manifests/files-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 204083,
+        "sha256": "f496d29746bf63ca1ebdcc3ca8959f57d17d95b0860d76ce76aa045f8c9b543f"
+      },
+      "path": "manifests/files-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 214533,
+        "sha256": "b0e6435310f2f555d6746418a464336bb535e0bb731bd5801cd056c79bf00abe"
+      },
+      "path": "manifests/files-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 186143,
+        "sha256": "8bd654e955b35a95306f250d238787fb0b707e4fdce6b4333d0d8c761b728b03"
+      },
+      "path": "manifests/files-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 190929,
+        "sha256": "6e93268ee331b0a9ee10b0d313a5333ac392446b5b03378be945ec12d60feee3"
+      },
+      "path": "manifests/files-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 187623,
+        "sha256": "bfc95a63133b7c194da80c5c50e7ca8ced9c63848d8ceaa6d6a09929ce365b49"
+      },
+      "path": "manifests/files-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 188018,
+        "sha256": "43065cc41bc9da09439ef7b9b71d2d242363a30315bd11bc32dfbb5f4cba3061"
+      },
+      "path": "manifests/files-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 187323,
+        "sha256": "7ad407059bc0e032024e75a50e760c59b8323cbe151f80a690df076ce5cc4359"
+      },
+      "path": "manifests/files-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 197540,
+        "sha256": "b1a397c721df3c3dbf4c97b0bdaa8db1312bfc1a37e25e0e559cb0174dd7fd2d"
+      },
+      "path": "manifests/files-00009.json"
+    },
+    {
+      "identity": {
+        "bytes": 204445,
+        "sha256": "d341eb58f053c34e41b2154968200374a7ce21b7075580379b9134b52959d29d"
+      },
+      "path": "manifests/files-00010.json"
+    },
+    {
+      "identity": {
+        "bytes": 197800,
+        "sha256": "09adbc41542dd122f78ececc5ed92e8b75c45089e5e72b270c5a78eee13eeecb"
+      },
+      "path": "manifests/files-00011.json"
+    },
+    {
+      "identity": {
+        "bytes": 204689,
+        "sha256": "10bdd09ebf67a01d6357dd7d5d2ec775a79dde47c6d83ad4581061cdbfc8f47f"
+      },
+      "path": "manifests/files-00012.json"
+    },
+    {
+      "identity": {
+        "bytes": 209299,
+        "sha256": "8c772ec3e8136d63db9306dc29d5676f9b73eebaaca17b532e1c6659c39ac4f2"
+      },
+      "path": "manifests/files-00013.json"
+    },
+    {
+      "identity": {
+        "bytes": 228211,
+        "sha256": "67cc6800de300b8fe4b904834ef3e6f8af6aeb20832d6f6a6c49a8ba81c82f39"
+      },
+      "path": "manifests/files-00014.json"
+    },
+    {
+      "identity": {
+        "bytes": 236549,
+        "sha256": "c662476aeacfa94df2bd56461ee15bb0ceb8bc724c0ff492678c60d6b57461af"
+      },
+      "path": "manifests/files-00015.json"
+    },
+    {
+      "identity": {
+        "bytes": 210528,
+        "sha256": "b66d61ab59e5b1736e0da756a630a4ba18983660fc56f17361f5ac9de935e8ab"
+      },
+      "path": "manifests/files-00016.json"
+    },
+    {
+      "identity": {
+        "bytes": 232386,
+        "sha256": "630e648a0f4e0e07165303aeb4848ef2c0ba8b39a88cf2b5edfcc2fae1378ce5"
+      },
+      "path": "manifests/files-00017.json"
+    },
+    {
+      "identity": {
+        "bytes": 229792,
+        "sha256": "20d59d60fd4727f032bb02af54ca06c94dd7c5515413447ef10b7cd89620d63b"
+      },
+      "path": "manifests/files-00018.json"
+    },
+    {
+      "identity": {
+        "bytes": 222339,
+        "sha256": "7b82283554cbaa0009409e8d46d1236c217e8041d597774eaa9376a3d0ecba21"
+      },
+      "path": "manifests/files-00019.json"
+    },
+    {
+      "identity": {
+        "bytes": 206344,
+        "sha256": "60697fd5d19e0f94c2bc10f5aaf7e19aec98501493523860563118da52bca017"
+      },
+      "path": "manifests/files-00020.json"
+    },
+    {
+      "identity": {
+        "bytes": 208086,
+        "sha256": "10d1f7e77bbde93768560e6377782f71a982e37f02f38743d8f78030849e9104"
+      },
+      "path": "manifests/files-00021.json"
+    },
+    {
+      "identity": {
+        "bytes": 216401,
+        "sha256": "7b6f26bbf4f8bf6c2de1896d3265b568290aee0520acec259393c6d6bbe016ab"
+      },
+      "path": "manifests/files-00022.json"
+    },
+    {
+      "identity": {
+        "bytes": 211922,
+        "sha256": "3988cd2f34a9bd2f6b7636ca71e8e7d497159d71df4acc80093e651603bd459c"
+      },
+      "path": "manifests/files-00023.json"
+    },
+    {
+      "identity": {
+        "bytes": 208650,
+        "sha256": "72ba526a749ce908206aefb59b18ecf767a89dc85e50a1b7a3dff19e530f3662"
+      },
+      "path": "manifests/files-00024.json"
+    },
+    {
+      "identity": {
+        "bytes": 192161,
+        "sha256": "132a9a0d397390e0a26006f596a224350a0919fe9b539c62e91a22f3e14da7a8"
+      },
+      "path": "manifests/files-00025.json"
+    }
+  ],
+  "frozen_original_evidence_file_count": 6015,
+  "historical_external_ancestor_reference_materialization_claimed": false,
+  "new_git_file_limit_bytes": 16777216,
+  "objects_count": 8709,
+  "objects_shards": [
+    {
+      "identity": {
+        "bytes": 363468,
+        "sha256": "862733679efddbedf5f1bc0d752dad8d0b01cd968b90db3472e373434334277b"
+      },
+      "path": "manifests/objects-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 363362,
+        "sha256": "b8a9c3e348ab3b16f15761405ebe5e8e13d25d18f8bdfde122c559be6e0311e8"
+      },
+      "path": "manifests/objects-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 363317,
+        "sha256": "c41678c010cee9c686a58bb11e72560ab37a97c31ce1481540b1943c443f5548"
+      },
+      "path": "manifests/objects-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 363354,
+        "sha256": "a1ee7c02abe2371443bf4794558f89f8435e1cf6ceb6d0b4f7025044ceeb6eac"
+      },
+      "path": "manifests/objects-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 363664,
+        "sha256": "46d3c2b549db01720ff8cc06790da25647f86892e1bfceca8c26e2360adee006"
+      },
+      "path": "manifests/objects-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 363330,
+        "sha256": "a58fba34b894d5565d4965dde6f210b074140b77b26f83818699d5a35eb83f00"
+      },
+      "path": "manifests/objects-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 363339,
+        "sha256": "e0a356b5288798d50a09bb67a698baa34dd738d9c31dd1e7eb1f774d55fc5bd4"
+      },
+      "path": "manifests/objects-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 363400,
+        "sha256": "1df4474122211a628ec34cc8ffe552839cee1dae94275e788c9d2f2237468603"
+      },
+      "path": "manifests/objects-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 363675,
+        "sha256": "ffadacfcb331e41d884e1eb5767d8681be69ca80b91c1240d1e3aa514bcca3ab"
+      },
+      "path": "manifests/objects-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 363286,
+        "sha256": "e0e19f6375237c4df2eeebafa491118430ba44e07ba16e5cf4b66ba545117ab0"
+      },
+      "path": "manifests/objects-00009.json"
+    },
+    {
+      "identity": {
+        "bytes": 363699,
+        "sha256": "20a5d25ae4235ba41cd01c7e6816d7cf8b338c3e1daf0614cecaf2de7355b2dd"
+      },
+      "path": "manifests/objects-00010.json"
+    },
+    {
+      "identity": {
+        "bytes": 363339,
+        "sha256": "b01ab93e2427d4fea0ada7e661073827bc2f9003a499e657f7cebcbc0f514936"
+      },
+      "path": "manifests/objects-00011.json"
+    },
+    {
+      "identity": {
+        "bytes": 363392,
+        "sha256": "ec2d09aa2d6fc5b95017a4eee15f2edbaa62545f940c364e0e11fd4f2297f84d"
+      },
+      "path": "manifests/objects-00012.json"
+    },
+    {
+      "identity": {
+        "bytes": 363277,
+        "sha256": "3eb190371b108249c4621aee3262f28b565bfa6e96710b093fa7832bd8ab4408"
+      },
+      "path": "manifests/objects-00013.json"
+    },
+    {
+      "identity": {
+        "bytes": 363365,
+        "sha256": "9d5393d57a78ebcc985bfbdac28c732fd6aedc4f37120f187927ea1b6e2a3acd"
+      },
+      "path": "manifests/objects-00014.json"
+    },
+    {
+      "identity": {
+        "bytes": 363368,
+        "sha256": "33ea8b9d6c63f837368df23af1080ecc4cc31d72197def749fffd428839a633d"
+      },
+      "path": "manifests/objects-00015.json"
+    },
+    {
+      "identity": {
+        "bytes": 363332,
+        "sha256": "00d8be2f09267473d475ec2d8bbdd47993fd0bd688c52917eaaea39a9de59f9e"
+      },
+      "path": "manifests/objects-00016.json"
+    },
+    {
+      "identity": {
+        "bytes": 151946,
+        "sha256": "c6181e711f9207631230040ab6d90a67a78037d001321ccb1c7424ad14614f1c"
+      },
+      "path": "manifests/objects-00017.json"
+    }
+  ],
+  "original_cpp_package_symlink_count": 3,
+  "original_cpp_regular_file_count": 836,
+  "original_deb_archives_preserve_package_symlink_topology": true,
+  "original_dependency_rlib_count": 20,
+  "original_file_bytes": 977707351,
+  "original_linux_and_host_mode_views_retained": true,
+  "original_vendor_file_count": 4301,
+  "publication_source_map_identity": {
+    "bytes": 2092130,
+    "sha256": "a235469289865d418b045e4cb90efdf5b66e8aa95ac1761af691bdec2c2f4f8d"
+  },
+  "qualified_source_map_identity": {
+    "bytes": 2092130,
+    "sha256": "936d5b8ba46515151b975a0ab5f750818a6aeec085572c8cb0f594aaeb5e0cc1"
+  },
+  "raw_unique_bytes": 575892062,
+  "research_targets": [],
+  "schema": "trnm.worker-ack.complete-original-artifacts.v1"
+}

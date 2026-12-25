@@ -1,0 +1,5 @@
+OUTPUT_FORMAT("elf64-littleaarch64")
+OUTPUT_ARCH(aarch64)
+ENTRY(f0)
+abort = 3692;
+SECTIONS { .text 8192 : { *(.text) } /DISCARD/ : { *(.note.GNU-stack) *(.comment) } }
