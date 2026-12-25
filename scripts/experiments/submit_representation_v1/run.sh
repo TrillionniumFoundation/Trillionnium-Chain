@@ -19,7 +19,12 @@ printf 'Observation directory %s\n' "$out"
 printf '%s\n' "$rev" > "$out/revision"
 mkdir "$out/source"
 exp=scripts/experiments/submit_representation_v1
-git archive --format=tar "$rev" trillionnium config rust-toolchain.toml "$exp" | tar -C "$out/source" -xf -
+# Root-level archive pathspecs can prefetch unrelated evidence blobs in a
+# partial clone. Archive only these three trees at the same exact revision.
+for path in trillionnium config "$exp"; do
+    git archive --format=tar --prefix="$path/" "$rev:$path" | tar -C "$out/source" -xf -
+done
+git cat-file blob "$rev:rust-toolchain.toml" > "$out/source/rust-toolchain.toml"
 cd "$out/source"
 fixture=trillionnium/crates/trnm-pon-node/tests/submit_observation_v1.rs
 test ! -e "$fixture"

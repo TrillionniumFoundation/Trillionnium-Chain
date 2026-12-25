@@ -87,3 +87,11 @@ keeps all local outputs in a new temporary directory and prints its path.
 A failed build, an empty filter, missing records or a changed command profile
 cannot produce a passing summary. Fresh results use separate files. The
 archived captures stay unchanged.
+
+During a repeat in a partial clone, the original root-level Git archive
+pathspec tried to obtain an unrelated evidence blob even with all 1,518
+selected files locally present. With lazy fetch disabled it refused to
+create the archive. The runner now exports each named subtree at the
+same commit and reads the exact toolchain blob. This change concerns
+only staging this isolated experiment. A complete source qualification
+still requires the full repository checkout.
