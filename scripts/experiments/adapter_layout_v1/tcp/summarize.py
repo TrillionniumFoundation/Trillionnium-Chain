@@ -11,6 +11,7 @@ PINS = {
     "adapter_inputs.py": "96c8d29ae5905b687e1965d5e84604c21daec79b381a7ea81ea03b286fcb5fd7",
     "layout_fetch_v1.rs": "1d2f73a07cf6667522445812c5028eaffbfd1e9d113c0329126abc2db699dfcd",
     "trial1.jsonl": "f6dc75fe4bd2b58a85b189c91ed10b85ae64bc0633c17e6afa3216fc277bc46b",
+    "trial2.jsonl": "59bee2c93b2c2b0b4225605da68880986846193ba920d7444b96da45661fcf93",
     "roster.json": "5971bf71bade636925b107829ffd5be029593d7acf2596612fd14eea060517c2",
 }
 
@@ -35,11 +36,11 @@ def same(known, observed):
           json.dumps(observed, sort_keys=True, allow_nan=False), "trial or counter mismatch")
 
 
-def read(directory=HERE, fresh=False):
+def read(directory=HERE, fresh=False, capture="trial1.jsonl"):
     for name, pin in PINS.items():
         check(digest(HERE / name) == pin, "changed archive or fixture")
     roster = json.loads((directory / "roster.json").read_bytes(), object_pairs_hook=unique)
-    lines = (directory / "trial1.jsonl").read_text().splitlines()
+    lines = (directory / capture).read_text().splitlines()
     records = [json.loads(line, object_pairs_hook=unique) for line in lines]
     return analyze(roster, records, directory if fresh else None)
 
@@ -85,5 +86,5 @@ def analyze(roster, records, cold=None):
 if __name__ == "__main__":
     if len(sys.argv) > 2:
         raise SystemExit("usage: summarize.py [fresh_folder]")
-    obs = read(Path(sys.argv[1]), True) if len(sys.argv) == 2 else read()
+    obs = read(Path(sys.argv[1]), True) if len(sys.argv) == 2 else [read(), read(capture="trial2.jsonl")]
     print(json.dumps(obs, indent=2))

@@ -58,3 +58,16 @@ project root on nonroot Linux with Python 3, NumPy 2.3.5 and Rust 1.95.0.
 The [runner](run.sh) builds in a new temporary directory and checks fresh
 output against that run's exact input bytes, including all folded results.
 Different FP32 backends can produce different folded file digests.
+
+## Second clean build
+
+The [second capture](trial2.jsonl) comes from a new build at
+`7660e8409f419f2704f5b4d5c2b6fd83c080417a`. The host was shared with
+other work. All 64 records match the first run in every field except the
+elapsed timer, including order, file and manifest IDs, counts and complete
+response bytes. Median time was 6.396 ms with separate factors and 43.761
+ms with the folded matrix. The median paired difference was 35.8875 ms.
+All 32 pairs still favored separate factors. This large between-run
+variation limits inference about the effect size. Neither run isolates
+the cause of the change. Both captures remain separate. The reader
+returns both summaries by default and one for a fresh run.
