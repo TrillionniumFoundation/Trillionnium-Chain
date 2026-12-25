@@ -1,0 +1,9 @@
+[package]
+name = "trnm-worker-install-oracle-deps"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "=1.0.103"
+rustix = { version = "=1.1.6", features = ["fs", "process"] }

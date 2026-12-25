@@ -1,0 +1,188 @@
+{
+  "after": {
+    "identity": {
+      "bytes": 290880,
+      "sha256": "216c49d4ac150f267abeaf5490ff202908482e5c026a3075834f4321b04e8827"
+    },
+    "mode": 420,
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ownership-metadata-definition-r2/metadata-after.json"
+  },
+  "all_other_json_fields_unchanged": true,
+  "before": {
+    "identity": {
+      "bytes": 288867,
+      "sha256": "def35a96af99e2e5cef13c826a1fe98d14aa96320bec7893611355abaf86b7d2"
+    },
+    "mode": 420,
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ownership-metadata-definition-r2/metadata-before.json"
+  },
+  "byte_insertion_offset": 288748,
+  "inserted_exact_bytes": {
+    "identity": {
+      "bytes": 2013,
+      "sha256": "d4db91d1f9d92c2384d519e98407b5622b08bcc085a6fdc9afa42a1d8d413589"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ownership-metadata-definition-r2/inserted-row-fragment.json-fragment"
+  },
+  "operation": "append-one-native-foundation",
+  "ordinal": 94,
+  "path": "config/hia-migration-additions-v2.json",
+  "publication_source_map": {
+    "identity": {
+      "bytes": 2083194,
+      "sha256": "ad427c7f1d7035867784e9ac51e83d3246b61684c776fa6f13a7876b1694065e"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ownership-metadata-definition-r2/complete-source-map-after.json"
+  },
+  "qualified_code_files": {
+    "hia/platform/worker_journal_file_aarch64_v1/README.md": {
+      "bytes_equal": true,
+      "published": {
+        "bytes": 1303,
+        "mode": 420,
+        "sha256": "03147c6837d752dd8bd100d4860862d2b810c07c4ec28501c6c4ba21e57770e2"
+      },
+      "qualified": {
+        "bytes": 1303,
+        "mode": 420,
+        "sha256": "03147c6837d752dd8bd100d4860862d2b810c07c4ec28501c6c4ba21e57770e2"
+      }
+    },
+    "hia/platform/worker_journal_file_aarch64_v1/abi.json": {
+      "bytes_equal": true,
+      "published": {
+        "bytes": 1066,
+        "mode": 420,
+        "sha256": "2acb108fb9f33cafebd7fa23cabb576e30f7401b638778eeab402c0cca6a681f"
+      },
+      "qualified": {
+        "bytes": 1066,
+        "mode": 420,
+        "sha256": "2acb108fb9f33cafebd7fa23cabb576e30f7401b638778eeab402c0cca6a681f"
+      }
+    },
+    "hia/platform/worker_journal_file_aarch64_v1/abi_check.c": {
+      "bytes_equal": true,
+      "published": {
+        "bytes": 2254,
+        "mode": 420,
+        "sha256": "57ae0f18127b0e7dd633a0416ab28990f993f1ebf8234190cb0ca025cb4aa8b5"
+      },
+      "qualified": {
+        "bytes": 2254,
+        "mode": 420,
+        "sha256": "57ae0f18127b0e7dd633a0416ab28990f993f1ebf8234190cb0ca025cb4aa8b5"
+      }
+    },
+    "hia/platform/worker_journal_file_aarch64_v1/adapter_linux_aarch64.S": {
+      "bytes_equal": true,
+      "published": {
+        "bytes": 11792,
+        "mode": 420,
+        "sha256": "aa8ec11e4c66c07803a9fe7cc0e00f6e1139a0ed2e79a4b38a3fefcea951b33d"
+      },
+      "qualified": {
+        "bytes": 11792,
+        "mode": 420,
+        "sha256": "aa8ec11e4c66c07803a9fe7cc0e00f6e1139a0ed2e79a4b38a3fefcea951b33d"
+      }
+    },
+    "hia/platform/worker_journal_file_aarch64_v1/authoring/generate_emitter.py": {
+      "bytes_equal": true,
+      "published": {
+        "bytes": 3273,
+        "mode": 420,
+        "sha256": "87c81e455de92bb2fff444402d9ec92ace37863e28df9a403bfae5f7d871a3a2"
+      },
+      "qualified": {
+        "bytes": 3273,
+        "mode": 420,
+        "sha256": "87c81e455de92bb2fff444402d9ec92ace37863e28df9a403bfae5f7d871a3a2"
+      }
+    },
+    "hia/platform/worker_journal_file_aarch64_v1/contract.py": {
+      "bytes_equal": true,
+      "published": {
+        "bytes": 1405,
+        "mode": 420,
+        "sha256": "e002e6721796a3a56c03782292bf7f8138cb5d8f34235845bbf8cf094ec97a2a"
+      },
+      "qualified": {
+        "bytes": 1405,
+        "mode": 420,
+        "sha256": "e002e6721796a3a56c03782292bf7f8138cb5d8f34235845bbf8cf094ec97a2a"
+      }
+    },
+    "hia/platform/worker_journal_file_aarch64_v1/emitter.hepta": {
+      "bytes_equal": true,
+      "published": {
+        "bytes": 86438,
+        "mode": 420,
+        "sha256": "da8b4327c3cde68d6d97cc5e61dfeeb482379c0bf1e85640dec934604c156cd3"
+      },
+      "qualified": {
+        "bytes": 86438,
+        "mode": 420,
+        "sha256": "da8b4327c3cde68d6d97cc5e61dfeeb482379c0bf1e85640dec934604c156cd3"
+      }
+    },
+    "hia/platform/worker_journal_file_aarch64_v1/observe.py": {
+      "bytes_equal": true,
+      "published": {
+        "bytes": 21445,
+        "mode": 420,
+        "sha256": "489e4cd8bd934ee98c29579de899fc7ea0fc2b21887e3d9e4c0f9e3ffb005b0e"
+      },
+      "qualified": {
+        "bytes": 21445,
+        "mode": 420,
+        "sha256": "489e4cd8bd934ee98c29579de899fc7ea0fc2b21887e3d9e4c0f9e3ffb005b0e"
+      }
+    },
+    "hia/platform/worker_journal_file_aarch64_v1/verification.py": {
+      "bytes_equal": true,
+      "published": {
+        "bytes": 9119,
+        "mode": 420,
+        "sha256": "5c67c1d53ebbce3f79ddcc7c64eb7e2ecf6f5ec5c2f25951ddf33bb02c44af9c"
+      },
+      "qualified": {
+        "bytes": 9119,
+        "mode": 420,
+        "sha256": "5c67c1d53ebbce3f79ddcc7c64eb7e2ecf6f5ec5c2f25951ddf33bb02c44af9c"
+      }
+    },
+    "hia/platform/worker_journal_file_aarch64_v1/worker_journal_file.h": {
+      "bytes_equal": true,
+      "published": {
+        "bytes": 3395,
+        "mode": 420,
+        "sha256": "8864e8eaa435e07410552daf6c03e10d5221722714cb0858f92fc4c7adff0e31"
+      },
+      "qualified": {
+        "bytes": 3395,
+        "mode": 420,
+        "sha256": "8864e8eaa435e07410552daf6c03e10d5221722714cb0858f92fc4c7adff0e31"
+      }
+    }
+  },
+  "qualified_source_map": {
+    "identity": {
+      "bytes": 2083194,
+      "sha256": "fefd812debf9bde30b7b8e46b72318824291a1592f51ab750c32d3eeeac90b5f"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-semantics-native-r2/products/qualification/source-after.json"
+  },
+  "remove_exact_last_row_recovers_all_original_bytes": true,
+  "row": {
+    "identity": {
+      "bytes": 1924,
+      "sha256": "956f59d115654e46fd9756c3111e3f748ce0f23f6f528b4cd1e5f31ed3259c78"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ownership-metadata-definition-r2/added-foundation.json"
+  }
+}

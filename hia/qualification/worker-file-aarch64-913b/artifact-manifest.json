@@ -1,0 +1,244 @@
+{
+  "all_deduplicated_originals_compared_byte_for_byte": true,
+  "all_original_files_reconstructed_equal": true,
+  "chunk_limit_bytes": 8388608,
+  "current_qualifications": {
+    "callable": {
+      "bytes": 76296,
+      "sha256": "211b3259ea594b041d74b9f56e058ac3bc9354dcdfd872f3565dfc25633f3925"
+    },
+    "original_oracle": {
+      "bytes": 15781,
+      "sha256": "03bc67b5f90281072cc0f8f77aca44eab9bc43cc4c592e3e8af01eb2b1dd09fe"
+    },
+    "paired_semantics": {
+      "bytes": 172755,
+      "sha256": "70e1045b11c411c530d166ec807a0235ee2ed4cc854515ad817b546b92f5999f"
+    }
+  },
+  "encoded_unique_bytes": 93392611,
+  "excluded_build_cache_directories": [
+    {
+      "label": "arm64-originals/file-owner-original-oracle-r1/products/qualification/cargo-home",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/file-owner-original-oracle-r1/products/qualification/dependency-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    }
+  ],
+  "failure_original_labels": [
+    "arm64-originals/file-owner-authoring-r1/host-controller.py",
+    "arm64-originals/file-owner-authoring-r1/native-authoring.stderr.raw",
+    "arm64-originals/file-owner-authoring-r1/native-authoring.stdout.raw",
+    "arm64-originals/file-owner-authoring-r1/native-controller.py",
+    "arm64-originals/file-owner-authoring-r1/original-preflight.stderr.raw",
+    "arm64-originals/file-owner-authoring-r1/original-preflight.stdout.raw",
+    "arm64-originals/file-owner-authoring-r1/products/kernel-abi.command.json",
+    "arm64-originals/file-owner-authoring-r1/products/kernel-abi.stderr.raw",
+    "arm64-originals/file-owner-authoring-r1/products/kernel-abi.stdout.raw",
+    "arm64-originals/file-owner-authoring-r1/products/result.json",
+    "arm64-originals/file-owner-authoring-r1/result.json",
+    "arm64-originals/file-owner-callable-validation-r1/actual-native-callable-qualification.stderr.raw",
+    "arm64-originals/file-owner-callable-validation-r1/actual-native-callable-qualification.stdout.raw",
+    "arm64-originals/file-owner-callable-validation-r1/native-controller.py",
+    "arm64-originals/file-owner-callable-validation-r1/original-preflight.stderr.raw",
+    "arm64-originals/file-owner-callable-validation-r1/original-preflight.stdout.raw",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/abi-check.o",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/commands/000-actual-abi-check/command.json",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/commands/000-actual-abi-check/stderr.raw",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/commands/000-actual-abi-check/stdout.raw",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/commands/001-native-hia-constructor-link/command.json",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/commands/001-native-hia-constructor-link/stderr.raw",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/commands/001-native-hia-constructor-link/stdout.raw",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/commands/002-actual-full-text-plt/command.json",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/commands/002-actual-full-text-plt/stderr.raw",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/commands/002-actual-full-text-plt/stdout.raw",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/commands/003-compile-original-c/command.json",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/commands/003-compile-original-c/stderr.raw",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/commands/003-compile-original-c/stdout.raw",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/commands/004-run-original-c/command.json",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/commands/004-run-original-c/stderr.raw",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/commands/004-run-original-c/stdout.raw",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/constructor.map",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/constructor.so",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/original-c-caller",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/original-caller-template.c",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/original-caller.c",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/result.json",
+    "arm64-originals/file-owner-callable-validation-r1/products/qualification/worker_journal_file.h",
+    "arm64-originals/file-owner-callable-validation-r1/result.json",
+    "arm64-originals/file-owner-callable-validation-r2/native-controller.py",
+    "arm64-originals/file-owner-callable-validation-r2/original-preflight.stderr.raw",
+    "arm64-originals/file-owner-callable-validation-r2/original-preflight.stdout.raw",
+    "arm64-originals/file-owner-callable-validation-r2/result.json",
+    "arm64-originals/file-owner-callable-validation-r3/native-controller.py",
+    "arm64-originals/file-owner-callable-validation-r3/original-preflight.stderr.raw",
+    "arm64-originals/file-owner-callable-validation-r3/original-preflight.stdout.raw",
+    "arm64-originals/file-owner-callable-validation-r3/result.json",
+    "arm64-originals/file-owner-semantics-native-r1/actual-original-paired-native-scenarios.stderr.raw",
+    "arm64-originals/file-owner-semantics-native-r1/actual-original-paired-native-scenarios.stdout.raw",
+    "arm64-originals/file-owner-semantics-native-r1/native-controller.py",
+    "arm64-originals/file-owner-semantics-native-r1/original-preflight.stderr.raw",
+    "arm64-originals/file-owner-semantics-native-r1/original-preflight.stdout.raw",
+    "arm64-originals/file-owner-semantics-native-r1/products/qualification/result.json",
+    "arm64-originals/file-owner-semantics-native-r1/products/qualification/source-before.json",
+    "arm64-originals/file-owner-semantics-native-r1/result.json",
+    "arm64-originals/native-cpp-tools-r1/actual-apt-acquisition.stderr.raw",
+    "arm64-originals/native-cpp-tools-r1/actual-apt-acquisition.stdout.raw",
+    "arm64-originals/native-cpp-tools-r1/capture/apt-sources-before.txt",
+    "arm64-originals/native-cpp-tools-r1/capture/result.json",
+    "arm64-originals/native-cpp-tools-r1/native-controller.py",
+    "arm64-originals/native-cpp-tools-r1/result.json",
+    "publication/ordinary-publication-r1/failure.json",
+    "publication/ordinary-publication-r2/failure.json",
+    "publication/ownership-metadata-definition-r1/failure.json",
+    "publication/qualified-source-gates-r1/failure.json",
+    "publication/ssh-github-publication-r1/failure.json",
+    "publication/ssh-github-publication-r2/failure.json"
+  ],
+  "files_count": 4772,
+  "files_shards": [
+    {
+      "identity": {
+        "bytes": 210444,
+        "sha256": "f3fdc086233d7ab1cf032d39c29e86e18074d8b0a1d44ba469262546e7835f4e"
+      },
+      "path": "manifests/files-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 215433,
+        "sha256": "449df632b8a203fc826735328e3684a20ed76fd0d49e448af1186fa6e9c62a13"
+      },
+      "path": "manifests/files-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 215401,
+        "sha256": "f20b0154c13c2cc9cbf0ed035a04854f9304f5c8ca96d8c7ba869d5cbbcc991b"
+      },
+      "path": "manifests/files-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 243226,
+        "sha256": "f44c5db918b256d296454c7c0412a2aeff6db0af9bb1daa3421743e6215954a4"
+      },
+      "path": "manifests/files-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 243227,
+        "sha256": "1dc4d9da44cb82b48b5380928ce1329ab78a4f9c4df34e75f067debeb1a1df3d"
+      },
+      "path": "manifests/files-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 243212,
+        "sha256": "8cc31b538a3f2e74f6c3733c48fdf27f3e5d51d132e3501c0ea401011ef67cfa"
+      },
+      "path": "manifests/files-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 199935,
+        "sha256": "bad07e3480d04e13a6e845c2a350db25762126b80e22b290e02482da82cd9722"
+      },
+      "path": "manifests/files-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 229204,
+        "sha256": "66da2000b300fd1740d022ca9a62821fee8e429b6422abe45cd870013fe503b3"
+      },
+      "path": "manifests/files-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 245181,
+        "sha256": "c5260b549285f75fa0a0d22be85943a3be75b4cafcb375235b4720e1f9da5f68"
+      },
+      "path": "manifests/files-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 105445,
+        "sha256": "b8ddec5271d1351c528ce61acfe5fe19a8200b2e4f255fcacf507cf6a50559fc"
+      },
+      "path": "manifests/files-00009.json"
+    }
+  ],
+  "historical_source_views": [
+    {
+      "complete_original_reader_chain_retained": true,
+      "current_physical_file_claimed": false,
+      "identity": {
+        "bytes": 52025,
+        "sha256": "3acc845529c1bbfa45bd7b18df27b31431c363a733f60a696cba02c3adb423b5"
+      },
+      "label": "original_arm_rust_oracle/original_journal_history/intermediate",
+      "original_logical_path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "original_report_retained": true,
+      "role": "historical intermediate source view identified by the original source-reader chain"
+    },
+    {
+      "complete_original_reader_chain_retained": true,
+      "current_physical_file_claimed": false,
+      "identity": {
+        "bytes": 49023,
+        "sha256": "06730bb3af941a3b87971c89e6c492ed1d2c76ea8c3d50caa2aa3d805a86b5fd"
+      },
+      "label": "original_arm_rust_oracle/original_journal_history/previous",
+      "original_logical_path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "original_report_retained": true,
+      "role": "historical intermediate source view identified by the original source-reader chain"
+    }
+  ],
+  "new_git_file_limit_bytes": 16777216,
+  "objects_count": 1971,
+  "objects_shards": [
+    {
+      "identity": {
+        "bytes": 363762,
+        "sha256": "4faf47141bf853e2c7e8907463982b2c183118c8d9a979806ff08a9157cf3eae"
+      },
+      "path": "manifests/objects-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 363690,
+        "sha256": "4ed6c8a5625637e0cb533e96a31378a80a02dd7e172c65f0d516430bb827e79f"
+      },
+      "path": "manifests/objects-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 363984,
+        "sha256": "e044d78f9532e78cb3936554b9c156d64130e73fe0faf43579de7ffc8a298c09"
+      },
+      "path": "manifests/objects-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 342594,
+        "sha256": "0407a281cded5a0c2e59f7967955888629c7fb4de5a3d9762a1dd94ccb382349"
+      },
+      "path": "manifests/objects-00003.json"
+    }
+  ],
+  "original_file_bytes": 579119796,
+  "publication_source_map_identity": {
+    "bytes": 2083194,
+    "sha256": "26a06ac23aacc1fdf8de618c56739fa072dcfac5b1b507952c2877067f5714c9"
+  },
+  "qualified_source_map_identity": {
+    "bytes": 2083194,
+    "sha256": "fefd812debf9bde30b7b8e46b72318824291a1592f51ab750c32d3eeeac90b5f"
+  },
+  "raw_unique_bytes": 219372733,
+  "research_targets": [],
+  "schema": "trnm.worker-file.complete-original-artifacts.v1"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "platform/worker-journal-file-aarch64-v1",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "Linux AArch64 callable File foundation. The actual HIA constructor emits a bounded 12,288-byte image with seven callable entries. Seven constructor cases, original C11/C++17 callers, and 63 retained original Rust/native File scenarios passed in 126 observer processes, including eight independent owners, raw Unix paths, original open/error ordering, descriptor release, kernel metadata and flock refusals, delayed release, and the original 0.5-second deadline. The four original Rust operation bodies and exact dependency graph remain retained. Literal ISA bytes belong to the platform constructor and are not counted as rewritten business HIA. This callable qualification does not accept ordinary stdin transport, TaskLock composition, complete Worker/Node/chain integration, a self-hosted ARM compiler, production activation or retirement. Publication adds this ownership record after the measured code freeze; all ten qualified File source files remain byte-identical.",
+  "sources": [
+    "hia/platform/worker_journal_file_aarch64_v1/emitter.hepta"
+  ],
+  "tests": [
+    "hia/platform/worker_journal_file/observe.py",
+    "hia/platform/worker_journal_file/verification.py",
+    "hia/platform/worker_journal_file_aarch64_v1/README.md",
+    "hia/platform/worker_journal_file_aarch64_v1/abi.json",
+    "hia/platform/worker_journal_file_aarch64_v1/abi_check.c",
+    "hia/platform/worker_journal_file_aarch64_v1/adapter_linux_aarch64.S",
+    "hia/platform/worker_journal_file_aarch64_v1/authoring/generate_emitter.py",
+    "hia/platform/worker_journal_file_aarch64_v1/contract.py",
+    "hia/platform/worker_journal_file_aarch64_v1/observe.py",
+    "hia/platform/worker_journal_file_aarch64_v1/verification.py",
+    "hia/platform/worker_journal_file_aarch64_v1/worker_journal_file.h"
+  ]
+}
