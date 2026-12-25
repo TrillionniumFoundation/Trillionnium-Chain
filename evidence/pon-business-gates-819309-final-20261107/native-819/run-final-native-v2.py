@@ -16,12 +16,12 @@ import subprocess
 import sys
 import time
 
-BASE = Path("/home/qian-qi/chain-throughput-local-admin-20261107")
+BASE = Path("/redacted/home/qian-qi/chain-throughput-local-admin-20261107")
 ROOT = BASE / "work-final-business-20261107"
 PACKAGE = ROOT / "trillionnium/crates/trnm-pon-node"
 WORK = BASE / "final-native-validation-20261107"
 TARGET = BASE / "local-build/final-target"
-CARGO = "/home/qian-qi/.cargo/bin/cargo"
+CARGO = "/redacted/home/qian-qi/.cargo/bin/cargo"
 PROVIDER_SHA = "79bd5e815ce341387d8299e66419fb8a56ba952892df8e3edc967cab60e83437"
 REQ = json.loads((WORK / "requirements.json").read_text())
 SUMMARY = re.compile(
@@ -81,7 +81,7 @@ def environment():
             raise ValueError("unexpected provider assignment: " + key)
         env[key] = value
     env.update({
-        "PATH": "/home/qian-qi/.cargo/bin:" + env.get("PATH", ""),
+        "PATH": "/redacted/home/qian-qi/.cargo/bin:" + env.get("PATH", ""),
         "CARGO_HOME": str(BASE / "local-build/cargo"), "CARGO_TARGET_DIR": str(TARGET),
         "CARGO_BUILD_JOBS": "8", "CARGO_INCREMENTAL": "0",
         "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0",
@@ -232,8 +232,8 @@ class Run:
                                                 cwd=ROOT, env=self.env, text=True).strip()
         self.source("source-before")
         self.command("toolchain", [CARGO, "+1.95.0", "--version"], timeout=120)
-        self.command("rustc", ["/home/qian-qi/.cargo/bin/rustc", "+1.95.0", "--version", "--verbose"], timeout=120)
-        self.command("rustdoc", ["/home/qian-qi/.cargo/bin/rustdoc", "+1.95.0", "--version"], timeout=120)
+        self.command("rustc", ["/redacted/home/qian-qi/.cargo/bin/rustc", "+1.95.0", "--version", "--verbose"], timeout=120)
+        self.command("rustdoc", ["/redacted/home/qian-qi/.cargo/bin/rustdoc", "+1.95.0", "--version"], timeout=120)
 
     def inventory(self):
         log = self.out / "records/node-no-run.log"

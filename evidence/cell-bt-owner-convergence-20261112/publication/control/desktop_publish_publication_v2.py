@@ -11,8 +11,8 @@ import stat
 import subprocess
 import time
 
-REPO = Path('/home/qian-qi/work/chain-bt-4a0b-publication02')
-CONTROL = Path('/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control')
+REPO = Path('/redacted/home/qian-qi/work/chain-bt-4a0b-publication02')
+CONTROL = Path('/redacted/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control')
 RUNTIME = '031d442dd0acb693afcfaf42f9cc4db446ba52cb'
 OLD_HEAD = '040fb0cf460a6db568f0b4ec5ba581add3f2d2ba'
 BASE = '30ce6e99c5d0d86e6563a49786e8b1e41b44c6c6'

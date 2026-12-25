@@ -1,6 +1,6 @@
 from pathlib import Path
 import subprocess,json,hashlib,os
-R=Path("/home/qian-qi/throughput-ci-observation-20261107/20261107T151751Z-d26e047dedfc-35b656b0")
+R=Path("/redacted/home/qian-qi/throughput-ci-observation-20261107/20261107T151751Z-d26e047dedfc-35b656b0")
 ID="13579071557";O=R/"w1-range-recovery-v2"/ID;O.mkdir(parents=True)
 candidates=[]
 for name in ("w1-component-artifact-read-v1","w1-component-artifact-retry-v2"):

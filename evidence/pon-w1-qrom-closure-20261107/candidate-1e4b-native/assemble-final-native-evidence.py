@@ -2,8 +2,8 @@
 """Create-only publication copy set; original native evidence remains untouched."""
 from pathlib import Path
 import hashlib,json,os,subprocess
-P=Path('/home/qian-qi/work/chain-qrom-closure-20261107-evidence')
-ROOT=Path('/home/qian-qi/work/chain-qrom-local-20261107-7150')
+P=Path('/redacted/home/qian-qi/work/chain-qrom-closure-20261107-evidence')
+ROOT=Path('/redacted/home/qian-qi/work/chain-qrom-local-20261107-7150')
 RAW=P/'native-1e4bffc371bc'
 REVIEW=P/'native-1e4bffc371bc-review'
 DIAG=P/'native-1e4bffc371bc-failure-diagnostic'

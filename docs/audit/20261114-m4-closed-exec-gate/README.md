@@ -10,6 +10,8 @@ Only syntax compilation and preflight were performed when this component was com
 
 The sole development plan and global corpus are maintained by the coordinator. This record grants no new execution, retry, payment or cleanup authority.
 
-The [complete original failed run](original-repository-truth-1a7afc-failure-v1.zip), [original member index](original-run-EVIDENCE_INDEX.json), [package summary](original-run-package-summary.json) and [verified copy receipt](original-run-copy-verification.json) retain the coordinator's 42-member package. It contains 39 original execution files plus the original driver, packager and index. The original failure remains a failure; this copy does not qualify the changed collector or a later full lane.
+The [complete original failed run](../../../evidence/m4-closed-exec-gate-20261114/original-repository-truth-1a7afc-failure-v1.zip), [original member index](original-run-EVIDENCE_INDEX.json), [package summary](original-run-package-summary.json) and [verified copy receipt](original-run-copy-verification.json) retain the coordinator's 42-member package. It contains 39 original execution files plus the original driver, packager and index. The original failure remains a failure; this copy does not qualify the changed collector or a later full lane.
 
 The two new signal recorders explicitly use create=True so their logic does not depend on macOS exposing Linux pidfd_send_signal. Production requirements and all original Linux controls remain unchanged. The initial static patch is retained in a separate exact JSON carrier. The first staging check rejected unified-diff context spaces in the plain patch copy; the JSON carriers preserve its complete original bytes and SHA without weakening Git whitespace checks.
+
+The original zip and `.raw` capture streams were relocated to [evidence/m4-closed-exec-gate-20261114](../../../evidence/m4-closed-exec-gate-20261114/README.md) so raw artifacts are not stored under `docs/`.

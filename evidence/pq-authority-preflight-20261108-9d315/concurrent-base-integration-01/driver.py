@@ -16,7 +16,7 @@ import stat
 import subprocess
 import time
 
-TASK = Path('/home/qian-qi/work/chain-pq-authority-20261108-9d315')
+TASK = Path('/redacted/home/qian-qi/work/chain-pq-authority-20261108-9d315')
 REPO = TASK / 'repo'
 OUT = TASK / 'validation/concurrent-base-integration-01'
 PREP = Path(__file__).resolve().parent

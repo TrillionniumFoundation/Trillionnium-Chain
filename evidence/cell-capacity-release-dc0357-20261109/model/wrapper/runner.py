@@ -2,8 +2,8 @@
 """One-shot exact-c2 real V2 replay. Inputs and run outputs are never overwritten."""
 import datetime,hashlib,json,os,signal,stat,subprocess,sys,time
 from pathlib import Path
-REPO=Path("/home/qq/work/chain-cell-capacity-dc0357-20261109")
-BASE=Path("/home/qq/work/chain-cell-capacity-dc0357-20261109-validation")
+REPO=Path("/redacted/home/qq/work/chain-cell-capacity-dc0357-20261109")
+BASE=Path("/redacted/home/qq/work/chain-cell-capacity-dc0357-20261109-validation")
 HEAD="6ea3bf3fe13d66333bba3a8c7b97e14b4319b39f"
 TREE="6c4401a94defeecb9696c2da1442dcbd27b56352"
 IDENT={"commit":HEAD,"tree":TREE,"status":""}
@@ -15,7 +15,7 @@ WORKER_SHA="e93bfc47f8055786f2088fc65f61c1f0d2482a0b8b4e5b8b9e30e8707fbb8c1b"
 OPERATION="fad809b14a2ef0814d5cb125ac4c2713ca81d962797e038857416a838c0c5cc2"
 OUTPUT=BASE/"real-v2-fad809b14a2e-attempt-01"
 DEST=BASE/"real-v2-fad809b14a2e-attempt-01-wrapper"
-BINARY=Path("/home/qq/work/chain-cell-capacity-dc0357-20261109-target/debug/examples/cell_sealed_research_next_use_v2")
+BINARY=Path("/redacted/home/qq/work/chain-cell-capacity-dc0357-20261109-target/debug/examples/cell_sealed_research_next_use_v2")
 BINARY_SHA="734d4e5f9fcd8b3c9c742cde9f770771219922bebee4343fcd163a3ef7de6a6a"
 FINAL_GATE=BASE/"cargo-6ea3bf3-attempt01"
 FINAL_GATE_SHA="a33cc2c239d4e0c86a50edd4d1846b6a3852dbb7e0f672eca6c21db11fc9a0cf"

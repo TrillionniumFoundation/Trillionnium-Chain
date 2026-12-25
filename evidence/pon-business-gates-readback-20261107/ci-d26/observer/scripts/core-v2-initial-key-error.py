@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,hashlib,copy
-ROOT=Path("/home/qian-qi/throughput-ci-observation-20261107")
+ROOT=Path("/redacted/home/qian-qi/throughput-ci-observation-20261107")
 old=ROOT/"original-business-core-v1.json";doc=json.loads(old.read_bytes())
 pure=json.loads((ROOT/"20261107T145800Z-d26e047dedfc-3ca4a7ff/fresh-artifact-read-v1/independent-pure-read-v1/summary.json").read_bytes())
 pure_by_id={x["artifact_id"]:x for x in pure["results"]}

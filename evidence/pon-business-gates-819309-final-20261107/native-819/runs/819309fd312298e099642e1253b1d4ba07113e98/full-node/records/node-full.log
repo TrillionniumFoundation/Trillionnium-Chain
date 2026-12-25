@@ -1,5 +1,5 @@
     Finished `test` profile [unoptimized] target(s) in 0.21s
-     Running unittests src/lib.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/trnm_pon_node-3d075b189916f208)
+     Running unittests src/lib.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/trnm_pon_node-3d075b189916f208)
 
 running 1204 tests
 test account_archive_execution::obligation_ranges::tests::complete_ranges_cover_empty_edges_shared_neighbors_and_retained_unknown_namespaces ... ok
@@ -1549,7 +1549,7 @@ failures:
 test result: FAILED. 1169 passed; 2 failed; 33 ignored; 0 measured; 0 filtered out; finished in 4914.94s
 
 error: test failed, to rerun pass `-p trnm-pon-node --lib`
-     Running unittests src/main.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/trnm_pon_node-7169c89da0b98ffe)
+     Running unittests src/main.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/trnm_pon_node-7169c89da0b98ffe)
 
 running 14 tests
 test host_public_guard::tests::actual_second_linux_process_cannot_mint_a_second_host_slot ... ok
@@ -1569,7 +1569,7 @@ test tests::test_authentication_configuration_uses_the_opened_file_identity ... 
 
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 
-     Running tests/accepted_task_observation.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/accepted_task_observation-d78c0b9b99fa8c0f)
+     Running tests/accepted_task_observation.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/accepted_task_observation-d78c0b9b99fa8c0f)
 
 running 4 tests
 test altered_current_task_bytes_cannot_become_a_settlement_observation ... accepted-task backend: legacy-v2
@@ -1587,7 +1587,7 @@ ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.82s
 
-     Running tests/account_archive_execution.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/account_archive_execution-3442607eec85455d)
+     Running tests/account_archive_execution.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/account_archive_execution-3442607eec85455d)
 
 running 12 tests
 test authenticated_state_checks_real_expiry_and_maturity_before_signed_spend ... ok
@@ -1605,7 +1605,7 @@ test witness_discovery_preserves_invalid_transaction_order_and_requires_availabl
 
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.87s
 
-     Running tests/account_archive_projection.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/account_archive_projection-3165734b036b9aa8)
+     Running tests/account_archive_projection.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/account_archive_projection-3165734b036b9aa8)
 
 running 1 test
 test signed_growth_zero_balance_nonce_reentry_heavier_forks_and_reopen_preserve_exact_accounts ... {"accepted_native_packets":43,"accepted_signed_transfers":132,"archive_used_for_native_execution":false,"cold_reopens":3,"final_checkpoint":{"account_count":134,"account_root":[167,46,5,228,9,62,52,3,121,87,129,157,232,57,226,131,108,27,197,119,58,20,230,198,178,173,18,60,113,102,65,238],"branch":[134,5,113,217,13,58,147,254,251,108,206,13,238,222,226,14,109,0,123,220,139,49,29,146,195,125,129,228,195,252,206,249],"context":{"genesis":[105,108,253,33,241,183,136,29,190,67,81,251,183,178,119,213,15,253,28,50,233,57,184,153,248,99,83,76,125,180,39,28],"network":[194,3,143,96,188,21,17,11,161,18,241,51,107,118,74,86,44,135,21,83,161,163,111,49,63,90,20,180,217,245,60,71],"parameters":[48,38,50,112,242,188,175,83,68,166,83,60,16,47,51,38,15,107,205,158,177,75,50,131,133,52,206,63,70,68,96,175]},"height":23,"id":[188,153,148,129,224,165,209,189,159,102,234,227,112,169,123,151,205,91,1,165,19,151,229,12,70,232,173,131,215,109,110,201],"parent":[120,238,38,69,10,16,227,93,38,185,176,84,211,117,96,78,109,234,89,109,225,57,123,9,122,146,194,210,169,222,190,127],"root_node":[95,231,106,244,109,24,205,141,218,34,177,96,206,144,225,74,164,86,134,38,31,157,138,186,108,83,14,184,94,232,200,153],"source_state_root":[157,187,39,31,225,6,151,11,19,56,28,190,102,12,172,218,208,216,58,205,10,105,112,140,3,255,193,251,13,134,235,122]},"native_reorganizations":2,"new_matured_miner_accounts":1,"new_transfer_recipient_accounts":129,"protocol_capacity_changed":false,"public_data_availability_accepted":false,"result":"PASS","retained_checkpoints":44,"schema":"pon-account-archive-signed-projection-observation-v1","storage":{"checkpoint_rows":44,"node_payload_bytes":155289,"node_rows":1059}}
@@ -1613,7 +1613,7 @@ ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.38s
 
-     Running tests/account_archive_prototype.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/account_archive_prototype-1acc6c163a381124)
+     Running tests/account_archive_prototype.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/account_archive_prototype-1acc6c163a381124)
 
 running 9 tests
 test archive_artifact_refuses_busy_checkpoint_and_closes_after_reader_release ... ok
@@ -1628,7 +1628,7 @@ test synthetic_archive_beyond_legacy_cap_retains_nonce_and_bounds_views ... igno
 
 test result: ok. 8 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.04s
 
-     Running tests/account_obligation_ranges.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/account_obligation_ranges-999a1a07770599b3)
+     Running tests/account_obligation_ranges.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/account_obligation_ranges-999a1a07770599b3)
 
 running 4 tests
 test evaluated_release_budget_and_mature_claim_use_nonempty_ranges_on_both_backends ... release range lifecycle: authenticated_backend=false, admitted_blocks=77, signed_transactions=16, funded_release=1, mature_claim=1, future_omission_rejected=1, zero_omission_rejected=1, empirical_gain_qualified=false, full_capacity=false
@@ -1642,14 +1642,14 @@ ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 87.22s
 
-     Running tests/ancestry_long_sync.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/ancestry_long_sync-6230dc23a611e987)
+     Running tests/ancestry_long_sync.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/ancestry_long_sync-6230dc23a611e987)
 
 running 1 test
 test actual_v3_long_chain_public_full_sync_reopen_and_corrupt_index_refusal ... ignored, release actual 4105-PNW1 block V3 chain and 4105 paid public full-sync pages; run in a quiet resource window
 
 test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests/architecture_delivery_compare.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/architecture_delivery_compare-5e60667c40b95e08)
+     Running tests/architecture_delivery_compare.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/architecture_delivery_compare-5e60667c40b95e08)
 
 running 13 tests
 test absolute_deadline_dissemination_keeps_complete_material_in_all_three_modes ... ok
@@ -1697,7 +1697,7 @@ failures:
 test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.37s
 
 error: test failed, to rerun pass `-p trnm-pon-node --test architecture_delivery_compare`
-     Running tests/authenticated_storage_cli.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/authenticated_storage_cli-99ff79a897ef4f58)
+     Running tests/authenticated_storage_cli.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/authenticated_storage_cli-99ff79a897ef4f58)
 
 running 7 tests
 test cached_owner_reads::live_owner_rechecks_genesis_block_after_committed_damage_and_restore ... ok
@@ -1710,7 +1710,7 @@ test invalid_backend_scope_and_external_owner_combinations_reject_before_open ..
 
 test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.64s
 
-     Running tests/cell_native_v1.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/cell_native_v1-106f596f24b9bbcf)
+     Running tests/cell_native_v1.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/cell_native_v1-106f596f24b9bbcf)
 
 running 12 tests
 test a_following_native_task_really_consumes_the_verified_successor_model_and_state ... ok
@@ -1728,7 +1728,7 @@ test two_real_node_stores_and_cold_recovery_agree_on_history_after_active_tip_ch
 
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.86s
 
-     Running tests/checkpoint_tile_operator.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/checkpoint_tile_operator-3b002d4c1b2c81a7)
+     Running tests/checkpoint_tile_operator.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/checkpoint_tile_operator-3b002d4c1b2c81a7)
 
 running 4 tests
 test actual_cli_offline_prepare_sign_finalize_and_explicit_material_node_mine ... ok
@@ -1738,7 +1738,7 @@ test policy_codec_material_purpose_source_signatures_and_full_original_reopen_fa
 
 test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 4.83s
 
-     Running tests/cli_secret_canary.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/cli_secret_canary-182b0fd398a1cc5f)
+     Running tests/cli_secret_canary.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/cli_secret_canary-182b0fd398a1cc5f)
 
 running 1 test
 test actual_cli_owned_keys_do_not_flow_to_normal_or_error_output ... {"all_codeql_paths_proven":false,"case":"actual_cli_owned_secret_canary","codeql_alert_dismissed":false,"error_paths":2,"normal_client_paths":2,"normal_server_paths":2,"private_hex_raw_or_half_hex_in_stdout_stderr":false,"secret_source_relation_ids":[9,10,11]}
@@ -1746,7 +1746,7 @@ ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.40s
 
-     Running tests/continuity_authenticated.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/continuity_authenticated-e6f48244040287c1)
+     Running tests/continuity_authenticated.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/continuity_authenticated-e6f48244040287c1)
 
 running 1 test
 test revoked_optional_work_keeps_maintenance_maturity_and_interrupted_native_recovery ... native continuity: admitted_packets=24, signed_transactions=2, all_optional_tasks_revoked=true, maturity_height=21, reorg_cut=detach:0, cold_reopens=3, useful_output_credit=0, full_capacity=false
@@ -1754,7 +1754,7 @@ ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.78s
 
-     Running tests/continuity_cli.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/continuity_cli-cb8c03f25f4f5434)
+     Running tests/continuity_cli.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/continuity_cli-cb8c03f25f4f5434)
 
 running 2 tests
 test explicit_cli_choice_is_required_and_old_profiles_never_change ... ok
@@ -1762,7 +1762,7 @@ test local_capacity_command_binds_the_checked_state_and_rejects_old_profiles_bef
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
 
-     Running tests/daa_adversarial_schedule.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/daa_adversarial_schedule-be7b69ff8e312c81)
+     Running tests/daa_adversarial_schedule.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/daa_adversarial_schedule-be7b69ff8e312c81)
 
 running 2 tests
 test native_admissible_endpoint_schedule_changes_daa_without_changing_required_work_rules ... ok
@@ -1771,7 +1771,7 @@ ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.98s
 
-     Running tests/derived_commitment.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/derived_commitment-a728ac37c3cf2f3d)
+     Running tests/derived_commitment.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/derived_commitment-a728ac37c3cf2f3d)
 
 running 5 tests
 test actual_heavier_fork_cut_invalidates_then_recovers_full_canonical_state ... ok
@@ -1782,7 +1782,7 @@ test warm_cache_still_reads_same_tip_actual_kv_and_rejects_external_corruption .
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 200.76s
 
-     Running tests/distributed_roles.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/distributed_roles-28d1fe0a743673cd)
+     Running tests/distributed_roles.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/distributed_roles-28d1fe0a743673cd)
 
 running 4 tests
 test killed_producer_and_confirmer_resume_exact_owners_without_rewinding_receipts ... ignored, requires explicit built example; retained restart and partial-write conformance
@@ -1792,14 +1792,14 @@ test three_separate_processes_fully_verify_and_confirm_with_signed_receipts ... 
 
 test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests/evaluation_observation.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/evaluation_observation-667412a7d7f2797b)
+     Running tests/evaluation_observation.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/evaluation_observation-667412a7d7f2797b)
 
 running 1 test
 test actual_native_round_confirmation_restart_claim_late_conflict_and_heavier_fork ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 43.73s
 
-     Running tests/evaluation_observation_cli.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/evaluation_observation_cli-e01e98771e798fb3)
+     Running tests/evaluation_observation_cli.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/evaluation_observation_cli-e01e98771e798fb3)
 
 running 2 tests
 test closed_archive_query_matches_api_and_restart_and_preserves_false_authority ... ok
@@ -1807,14 +1807,14 @@ test query_hash_bounds_and_unknown_options_reject_before_store_creation ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.93s
 
-     Running tests/evaluation_quorum_cli.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/evaluation_quorum_cli-e3f1a1b836c48dcc)
+     Running tests/evaluation_quorum_cli.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/evaluation_quorum_cli-e3f1a1b836c48dcc)
 
 running 1 test
 test explicit_cli_profile_has_distinct_context_and_cannot_reopen_a_legacy_store ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.15s
 
-     Running tests/evaluation_round_observation.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/evaluation_round_observation-a53404358f4af12e)
+     Running tests/evaluation_round_observation.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/evaluation_round_observation-a53404358f4af12e)
 
 running 2 tests
 test actual_long_chain_round_close_archive_restart_fork_and_cli ... ignored, actual 4097+ native blocks; bounded evidence campaign
@@ -1822,7 +1822,7 @@ test first_round_matches_v1_and_local_window_never_constructs_a_global_prefix ..
 
 test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 4.63s
 
-     Running tests/evaluation_round_observation_cli.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/evaluation_round_observation_cli-e25e42345e1b914b)
+     Running tests/evaluation_round_observation_cli.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/evaluation_round_observation_cli-e25e42345e1b914b)
 
 running 2 tests
 test closed_round_archive_query_matches_api_and_restart_and_preserves_false_authority ... ok
@@ -1830,10 +1830,10 @@ test round_query_hash_bounds_and_unknown_options_reject_before_store_creation ..
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.11s
 
-     Running tests/evaluation_sync_observation.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/evaluation_sync_observation-df2e06600d9aa6bd)
+     Running tests/evaluation_sync_observation.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/evaluation_sync_observation-df2e06600d9aa6bd)
 
 running 3 tests
-test actual_public_full_sync_query_partial_refusals_reorg_and_retirement ... sync phase=full-sync elapsed=68.358137ms command="/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/trnm-pon-node" "sync" "--development" "--genesis-time" "1794077665" "--evaluation-policy" "native-public-evaluation-dev-v1" "--store" "/tmp/.tmpKPCq3g/receiver" "--admission-profile" "public-protected-development-v3" "--peer" "127.0.0.1:46341" "--server-public" "6b734a8eff246fe734b38d4046c148eee5f04fe87b3a0a423955a77956de066b" "--admission-bits" "8" "--tip" "ee6d982e8165648ffac93459c456085a0961966bdba116b6dd8e5cd1e18eeb37" "--auth-secret" "/tmp/.tmpKPCq3g/development-caller.key" "--evaluation-candidate" "a0595d6541a9865f2cbecfae58b9772976486e0b8b3b6d159be8d29d09ebcaa8" "--evaluation-round-blocks" "64" address=127.0.0.1:46341 server_exited_before_stop=false server_result=Ok(Ok(PublicMetrics { mutation_cpu_reservations: 0, mutation_cpu_refusals: 0, mutation_cpu_clock_failures: 0, mutation_cpu_charged_ns: 0, mutation_full_work_cpu_ns: 0, mutation_dispatch_excluding_work_cpu_ns: 0, mutation_body_decode_cpu_ns: 0, mutation_response_cpu_ns: 0, mutation_cpu_in_flight_after_shutdown: 0, mutation_cpu_credit_ns_after_shutdown: 2000000000, mutation_cpu_debt_ns_after_shutdown: 0, mutation_cpu_unavailable_after_shutdown: false, accepted_connections: 0, capacity_refusals: 0, unpaid_pressure_cancel_requests: 0, unpaid_pressure_connections_closed: 0, preface_refusals: 0, challenge_budget_refusals: 0, pending_challenge_entered: 0, pending_challenge_granted: 0, pending_challenge_closed: 0, pending_challenge_wait_ns: 0, peak_pending_challenge: 0, issued_challenges: 0, ticket_refusals: 0, signature_refusals: 0, pq_authentication_attempts: 0, pq_authentication_bytes: 0, pq_authentication_thread_cpu_ns: 0, pq_authentication_unavailable: false, spent_capacity_refusals: 0, paid_body_capacity_refusals: 0, lane_capacity_refusals: 0, pending_grant_entered: 0, pending_grant_granted: 0, pending_grant_closed: 0, pending_grant_wait_ns: 0, peak_pending_grant: 0, disconnected_await_requests: 0, tasks_skipped_before_dispatch: 0, abandoned_tasks: 0, tasks_enqueued: 0, tasks_dequeued: 0, replay_refusals: 0, queue_refusals: 0, queue_backpressure_events: 0, enqueued_after_backpressure: 0, queue_wait_ns: 0, peak_pending_enqueue: 0, disconnected_before_enqueue: 0, parse_refusals: 0, work_started: 0, work_finished: 0, work_failed: 0, work_ns: 0, executor_refusals: 0, completed_submit: 0, completed_pool_submit: 0, completed_pool_status: 0, pool_submit_started: 0, pool_submit_finished: 0, pool_submit_failed: 0, pool_submit_ns: 0, completed_read: 0, expired_connections: 0, expired_phase_counts: {}, connections_closed_on_shutdown: 0, response_write_failures: 0, output_serialization_failures: 0, peak_connections: 0, peak_paid_body_bytes: 0, peak_mutating_grants: 0, peak_read_grants: 0, peak_spent: 0, spent_reservations: 0, peak_output_reserved_bytes: 0, delivered_response_frames: 0, retained_phase_errors: {}, body_bytes_received: 0, response_bytes_written: 0, cleanup_scans: 2, unknown_caller_durable_rows: 0, paid_body_reserved_bytes_after_shutdown: 0, output_reserved_bytes_after_shutdown: 0, mutating_grants_after_shutdown: 0, read_grants_after_shutdown: 0 })) child=Ok((ExitStatus(unix_wait_status(512)), "", "PUBLIC_HOST_KERNEL_PARENT\n"))
+test actual_public_full_sync_query_partial_refusals_reorg_and_retirement ... sync phase=full-sync elapsed=68.358137ms command="/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/trnm-pon-node" "sync" "--development" "--genesis-time" "1794077665" "--evaluation-policy" "native-public-evaluation-dev-v1" "--store" "/tmp/.tmpKPCq3g/receiver" "--admission-profile" "public-protected-development-v3" "--peer" "127.0.0.1:46341" "--server-public" "6b734a8eff246fe734b38d4046c148eee5f04fe87b3a0a423955a77956de066b" "--admission-bits" "8" "--tip" "ee6d982e8165648ffac93459c456085a0961966bdba116b6dd8e5cd1e18eeb37" "--auth-secret" "/tmp/.tmpKPCq3g/development-caller.key" "--evaluation-candidate" "a0595d6541a9865f2cbecfae58b9772976486e0b8b3b6d159be8d29d09ebcaa8" "--evaluation-round-blocks" "64" address=127.0.0.1:46341 server_exited_before_stop=false server_result=Ok(Ok(PublicMetrics { mutation_cpu_reservations: 0, mutation_cpu_refusals: 0, mutation_cpu_clock_failures: 0, mutation_cpu_charged_ns: 0, mutation_full_work_cpu_ns: 0, mutation_dispatch_excluding_work_cpu_ns: 0, mutation_body_decode_cpu_ns: 0, mutation_response_cpu_ns: 0, mutation_cpu_in_flight_after_shutdown: 0, mutation_cpu_credit_ns_after_shutdown: 2000000000, mutation_cpu_debt_ns_after_shutdown: 0, mutation_cpu_unavailable_after_shutdown: false, accepted_connections: 0, capacity_refusals: 0, unpaid_pressure_cancel_requests: 0, unpaid_pressure_connections_closed: 0, preface_refusals: 0, challenge_budget_refusals: 0, pending_challenge_entered: 0, pending_challenge_granted: 0, pending_challenge_closed: 0, pending_challenge_wait_ns: 0, peak_pending_challenge: 0, issued_challenges: 0, ticket_refusals: 0, signature_refusals: 0, pq_authentication_attempts: 0, pq_authentication_bytes: 0, pq_authentication_thread_cpu_ns: 0, pq_authentication_unavailable: false, spent_capacity_refusals: 0, paid_body_capacity_refusals: 0, lane_capacity_refusals: 0, pending_grant_entered: 0, pending_grant_granted: 0, pending_grant_closed: 0, pending_grant_wait_ns: 0, peak_pending_grant: 0, disconnected_await_requests: 0, tasks_skipped_before_dispatch: 0, abandoned_tasks: 0, tasks_enqueued: 0, tasks_dequeued: 0, replay_refusals: 0, queue_refusals: 0, queue_backpressure_events: 0, enqueued_after_backpressure: 0, queue_wait_ns: 0, peak_pending_enqueue: 0, disconnected_before_enqueue: 0, parse_refusals: 0, work_started: 0, work_finished: 0, work_failed: 0, work_ns: 0, executor_refusals: 0, completed_submit: 0, completed_pool_submit: 0, completed_pool_status: 0, pool_submit_started: 0, pool_submit_finished: 0, pool_submit_failed: 0, pool_submit_ns: 0, completed_read: 0, expired_connections: 0, expired_phase_counts: {}, connections_closed_on_shutdown: 0, response_write_failures: 0, output_serialization_failures: 0, peak_connections: 0, peak_paid_body_bytes: 0, peak_mutating_grants: 0, peak_read_grants: 0, peak_spent: 0, spent_reservations: 0, peak_output_reserved_bytes: 0, delivered_response_frames: 0, retained_phase_errors: {}, body_bytes_received: 0, response_bytes_written: 0, cleanup_scans: 2, unknown_caller_durable_rows: 0, paid_body_reserved_bytes_after_shutdown: 0, output_reserved_bytes_after_shutdown: 0, mutating_grants_after_shutdown: 0, read_grants_after_shutdown: 0 })) child=Ok((ExitStatus(unix_wait_status(512)), "", "PUBLIC_HOST_KERNEL_PARENT\n"))
 
 thread 'actual_public_full_sync_query_partial_refusals_reorg_and_retirement' (1626399) panicked at crates/trnm-pon-node/tests/evaluation_sync_observation.rs:475:17:
 PUBLIC_HOST_KERNEL_PARENT
@@ -1851,7 +1851,7 @@ failures:
 test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.83s
 
 error: test failed, to rerun pass `-p trnm-pon-node --test evaluation_sync_observation`
-     Running tests/evolution_cli.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/evolution_cli-d8e328c3a4d41e7d)
+     Running tests/evolution_cli.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/evolution_cli-d8e328c3a4d41e7d)
 
 running 4 tests
 test explicit_revision16_cli_is_distinct_reopens_and_refuses_revision15_store ... ok
@@ -1861,7 +1861,7 @@ test window_cli_requires_every_pin_and_refuses_substitution_wrong_owner_or_reope
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.28s
 
-     Running tests/growth_persistence_cancellation.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/growth_persistence_cancellation-51ae769e48da45c9)
+     Running tests/growth_persistence_cancellation.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/growth_persistence_cancellation-51ae769e48da45c9)
 
 running 2 tests
 test growth_admission_delta_readback_control_rolls_back_and_retries_after_cold_open ... ok
@@ -1869,7 +1869,7 @@ test growth_admission_delta_write_control_rolls_back_and_retries_after_cold_open
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.90s
 
-     Running tests/integer_factor_candidate_v2.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/integer_factor_candidate_v2-2524e3ae8e877b65)
+     Running tests/integer_factor_candidate_v2.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/integer_factor_candidate_v2-2524e3ae8e877b65)
 
 running 4 tests
 test cli_selects_fresh_profile_and_genesis_before_any_candidate ... ok
@@ -1879,7 +1879,7 @@ test missing_score_abort_keeps_same_round_marker_and_new_round_allows_update ...
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 85.81s
 
-     Running tests/local_mempool.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/local_mempool-21f3ba5265bbb825)
+     Running tests/local_mempool.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/local_mempool-21f3ba5265bbb825)
 
 running 15 tests
 test admission_triggered_cache_eviction_is_not_revocation_and_real_heavier_fork_can_resubmit ... ok
@@ -1900,14 +1900,14 @@ test second_sqlite_row_failure_rolls_back_whole_bundle_and_reopen_recovers_no_pa
 
 test result: ok. 14 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.16s
 
-     Running tests/maintenance_paired_conformance.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/maintenance_paired_conformance-effa4e89b689ab7f)
+     Running tests/maintenance_paired_conformance.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/maintenance_paired_conformance-effa4e89b689ab7f)
 
 running 1 test
 test paired_genesis_maintenance_preserves_actual_parent_admission_and_reopen ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
 
-     Running tests/mining_service_budget.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/mining_service_budget-d6d75bc805461e0a)
+     Running tests/mining_service_budget.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/mining_service_budget-d6d75bc805461e0a)
 
 running 2 tests
 test invalid_or_unused_mining_runtime_refuses_before_store_creation ... ok
@@ -1926,7 +1926,7 @@ failures:
 test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.76s
 
 error: test failed, to rerun pass `-p trnm-pon-node --test mining_service_budget`
-     Running tests/model_composition_v4.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/model_composition_v4-c2d04b62d7f2fcfc)
+     Running tests/model_composition_v4.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/model_composition_v4-c2d04b62d7f2fcfc)
 
 running 4 tests
 test native_composition_rewards_reorg_reopen_and_continuity_cleanup ... v4 native height1: Capacity { actual_keys: 102, credit_account_reserve: 0, archive_reserve: 3, reward_queue_reserve: 19, required_keys: 124 }
@@ -1959,7 +1959,7 @@ ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 497.84s
 
-     Running tests/model_evidence_v3.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/model_evidence_v3-357a7a12dde0bae6)
+     Running tests/model_evidence_v3.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/model_evidence_v3-357a7a12dde0bae6)
 
 running 6 tests
 test combined_continuity_and_model_evidence_complete_native_lifecycle_and_cleanup ... combined context: network=166da4ba846ccb7dc86417913c593430cf972fe9e2be56cfdcd8bd2b8935c579, parameters=731cb47ba1c3d55622010219dc8ab7717989b96e511a647b27766dd55cc5e2e1, genesis=43d8080b7f002fb370b4a07f432a9d95a86c9b44b8350eebb79b97831407b5a3
@@ -1981,7 +1981,7 @@ test zero_gain_and_noop_cannot_become_positive_by_consistent_signatures ... ok
 
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 356.56s
 
-     Running tests/native_compact_execution.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/native_compact_execution-8109d862374808f5)
+     Running tests/native_compact_execution.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/native_compact_execution-8109d862374808f5)
 
 running 5 tests
 test native_compact_cancellation_keeps_both_checked_phases_and_has_no_publication ... ok
@@ -1992,7 +1992,7 @@ test native_compact_signed_overlay_zero_nonce_reentry_matches_real_admission_and
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.11s
 
-     Running tests/native_growth_cli.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/native_growth_cli-74af0959b49a5d6c)
+     Running tests/native_growth_cli.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/native_growth_cli-74af0959b49a5d6c)
 
 running 5 tests
 test capacity_observe_refuses_complete_state_reference_before_creating_store ... ok
@@ -2003,7 +2003,7 @@ test native_growth_v2_cli_signed_packet_remote_admission_and_cold_current_snapsh
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.98s
 
-     Running tests/native_growth_public_cli.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/native_growth_public_cli-bdfd668ba655ac73)
+     Running tests/native_growth_public_cli.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/native_growth_public_cli-bdfd668ba655ac73)
 
 running 4 tests
 test growth_public_cli_original_serve_exposes_fixed_growth_head ... ok
@@ -2013,7 +2013,7 @@ test growth_public_cli_still_open_stdin_obeys_command_deadline_before_dispatch .
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.63s
 
-     Running tests/native_node.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/native_node-20dcaaae4a5626ba)
+     Running tests/native_node.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/native_node-20dcaaae4a5626ba)
 
 running 31 tests
 test abrupt_child ... ignored, owned subprocess helper, invoked by the process-cut tests
@@ -2082,21 +2082,21 @@ failures:
 test result: FAILED. 28 passed; 2 failed; 1 ignored; 0 measured; 0 filtered out; finished in 47.58s
 
 error: test failed, to rerun pass `-p trnm-pon-node --test native_node`
-     Running tests/nonce_speculation_cost.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/nonce_speculation_cost-db88087310e6563f)
+     Running tests/nonce_speculation_cost.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/nonce_speculation_cost-db88087310e6563f)
 
 running 1 test
 test complete_native_repeated_sender_operation_cost ... ignored, exact pre/post binary complete actual256signed-tx native make/admit/activate/reopen comparison; new output directory required
 
 test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests/one_zero_task_preparation_lifecycle.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/one_zero_task_preparation_lifecycle-aae86834cf3d2acd)
+     Running tests/one_zero_task_preparation_lifecycle.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/one_zero_task_preparation_lifecycle-aae86834cf3d2acd)
 
 running 1 test
 test signed_one_zero_rank_one_work_uses_actual_parent_authority_in_both_directions ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.26s
 
-     Running tests/operation_local_parent.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/operation_local_parent-404e690799cc3348)
+     Running tests/operation_local_parent.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/operation_local_parent-404e690799cc3348)
 
 running 2 tests
 test every_new_operation_rereads_actual_kv_and_preserves_material_error_order ... OPERATION_PARENT_PARITY restored-after-independent-actual-KV-read a034dbf12ec7c1b34e5bde543ebec8de62a9bf1027790d87a5ef99a78cf2e0d3 a36e8d84673d11ac2a26dcbab4e5f3578cacd81bd1fb701609bf40c5f4bde04b 46a9bb54c0007a11eec350e7d89cf977fab719cc8add711d9aa7b431616c4be6
@@ -2115,7 +2115,7 @@ ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.82s
 
-     Running tests/operator_actors.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/operator_actors-359205d43bfcfcc6)
+     Running tests/operator_actors.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/operator_actors-359205d43bfcfcc6)
 
 running 12 tests
 test actual_native_renewal_transfer_parent_binding_reopen_and_heavier_fork ... ok
@@ -2133,14 +2133,14 @@ test weak_actor_key_and_cross_context_approval_refused ... ok
 
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.50s
 
-     Running tests/pinned_peer_polling.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/pinned_peer_polling-d42e515b6bd08bea)
+     Running tests/pinned_peer_polling.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/pinned_peer_polling-d42e515b6bd08bea)
 
 running 1 test
 test actual_paid_pinned_v3_follows_qualified_native_chain_and_reuses_only_durable_admission ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s
 
-     Running tests/pool_mining.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/pool_mining-31a5b1a5ddf45ed9)
+     Running tests/pool_mining.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/pool_mining-31a5b1a5ddf45ed9)
 
 running 10 tests
 test actual_cli_retains_signed_group_then_mines_with_wall_clock_and_refuses_logical_clock ... ok
@@ -2156,7 +2156,7 @@ test wall_clock_miner_waits_when_native_median_itself_is_still_in_the_future ...
 
 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.61s
 
-     Running tests/pq_account_native.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/pq_account_native-4db3b159ee16b9ff)
+     Running tests/pq_account_native.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/pq_account_native-4db3b159ee16b9ff)
 
 running 11 tests
 test account_cases::account_forks_keep_the_original_state_nonce_owner_without_shared_credits ... ok
@@ -2176,7 +2176,7 @@ test real_pq_transport_dispatch_consumes_qtx1_through_w1_and_native_account_owne
 
 test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.34s
 
-     Running tests/pq_migration_inventory.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/pq_migration_inventory-55809f9cf500ab2a)
+     Running tests/pq_migration_inventory.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/pq_migration_inventory-55809f9cf500ab2a)
 
 running 5 tests
 test fixed_admitted_checkpoint_keeps_inventory_across_forks_reorg_and_cold_open ... ok
@@ -2187,7 +2187,7 @@ test inventory_requires_independent_source_pins_and_actual_admission ... ok
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.98s
 
-     Running tests/protected_ingress.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/protected_ingress-dc02565fb452ec08)
+     Running tests/protected_ingress.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/protected_ingress-dc02565fb452ec08)
 
 running 13 tests
 test attack_body_counts_survive_response_loss_without_guessing_partial_writes ... ok
@@ -2208,7 +2208,7 @@ test sustained_protected_socket_cost_campaign ... ignored, release-only sustaine
 
 test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 7.75s
 
-     Running tests/public_cache_modes.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_cache_modes-c6f143d911d5113a)
+     Running tests/public_cache_modes.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_cache_modes-c6f143d911d5113a)
 
 running 4 tests
 test arithmetic_profile_then_rejection_cache_is_refused ... ok
@@ -2218,7 +2218,7 @@ test rejection_cache_then_arithmetic_profile_is_refused ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests/public_cli.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_cli-4384cf3a7361bbd7)
+     Running tests/public_cli.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_cli-4384cf3a7361bbd7)
 
 running 3 tests
 test actual_cli_explicit_v3_bootstrap_mines_and_refuses_v2_namespace_reuse ... ok
@@ -2238,7 +2238,7 @@ failures:
 test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.14s
 
 error: test failed, to rerun pass `-p trnm-pon-node --test public_cli`
-     Running tests/public_evaluation.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_evaluation-72e87a8e81fc7eec)
+     Running tests/public_evaluation.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_evaluation-72e87a8e81fc7eec)
 
 running 8 tests
 test actual_store_reopen_and_heavier_fork_remove_native_evaluation_state ... ok
@@ -2252,7 +2252,7 @@ test scattered_evidence_is_context_count_and_size_bound_and_active_cleanup_is_sa
 
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.79s
 
-     Running tests/public_intake_v2.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_intake_v2-9112aded0455bc6d)
+     Running tests/public_intake_v2.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_intake_v2-9112aded0455bc6d)
 
 running 2 tests
 test one_packet_history_preserves_partial_progress_and_independent_validation ... 
@@ -2274,7 +2274,7 @@ failures:
 test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
 
 error: test failed, to rerun pass `-p trnm-pon-node --test public_intake_v2`
-     Running tests/public_pool_cli.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_pool_cli-01de28089f23d2f6)
+     Running tests/public_pool_cli.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_pool_cli-01de28089f23d2f6)
 
 running 5 tests
 test actual_pinned_peer_cli_follows_native_blocks_and_closes_shared_owner ... PUBLIC_HOST_KERNEL_PARENT
@@ -2306,7 +2306,7 @@ failures:
 test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.92s
 
 error: test failed, to rerun pass `-p trnm-pon-node --test public_pool_cli`
-     Running tests/public_pool_v3.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_pool_v3-fad0b6a49a9c2e17)
+     Running tests/public_pool_v3.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_pool_v3-fad0b6a49a9c2e17)
 
 running 3 tests
 test both_actual_socket_cross_version_clients_reject_without_body_or_fallback ... ok
@@ -2315,7 +2315,7 @@ test serving_cannot_enable_pool_and_lifetime_has_explicit_72h_bound ... ok
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
 
-     Running tests/public_submit_recovery.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_submit_recovery-949dc294b25ba294)
+     Running tests/public_submit_recovery.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_submit_recovery-949dc294b25ba294)
 
 running 24 tests
 test actual_absolute_epoch_call_cap_and_current_clock_fail_closed ... ok
@@ -2345,7 +2345,7 @@ test actual_two_signed_budget_absences_spread_attempts_and_keep_real_final_ack .
 
 test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.20s
 
-     Running tests/public_v3_from_zero.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_v3_from_zero-2c77a2bf13fb550e)
+     Running tests/public_v3_from_zero.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_v3_from_zero-2c77a2bf13fb550e)
 
 running 6 tests
 test caller_cpu_clock_keeps_missing_overflow_and_wrong_owner_distinct ... ok
@@ -2361,7 +2361,7 @@ ok
 
 test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 19.46s
 
-     Running tests/public_v3_multiprocess.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_v3_multiprocess-2ad2700d1d5c3211)
+     Running tests/public_v3_multiprocess.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_v3_multiprocess-2ad2700d1d5c3211)
 
 running 25 tests
 test arithmetic_campaign_configuration_requires_the_original_measured_backend ... ok
@@ -2413,7 +2413,7 @@ test valid_work_state_root_replays_are_paid_without_admission ... ok
 
 test result: ok. 17 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 0.86s
 
-     Running tests/public_v3_observation_cli.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_v3_observation_cli-04d125e725a06763)
+     Running tests/public_v3_observation_cli.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_v3_observation_cli-04d125e725a06763)
 
 running 6 tests
 test actual_opt_in_capture_and_default_output_keep_the_same_public_context ... ok
@@ -2425,7 +2425,7 @@ test retention_loss_is_explicit_and_pre_join_kill_does_not_publish_completion ..
 
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 29.04s
 
-     Running tests/public_v3_observer.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_v3_observer-5a510bbd06632e66)
+     Running tests/public_v3_observer.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_v3_observer-5a510bbd06632e66)
 
 running 2 tests
 test external_read_only_observer_survives_shutdown_with_actual_paid_snapshot_counts ... ok
@@ -2433,7 +2433,7 @@ test refusal_retains_partial_challenge_cost_without_body_or_ticket_claim ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
 
-     Running tests/public_v3_request_accounting.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_v3_request_accounting-941c3d7ec1cafc58)
+     Running tests/public_v3_request_accounting.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_v3_request_accounting-941c3d7ec1cafc58)
 
 running 4 tests
 test actual_depletion::actual_replay_depletion_public_recovery_and_same_epoch_reopen ... {"passed":true,"schema":"public-v3-actual-local-replay-depletion-v1"}
@@ -2446,7 +2446,7 @@ test real_observer_capacity_overflow_does_not_refuse_concurrent_honest_reads ...
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.39s
 
-     Running tests/public_v3_service_campaign.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_v3_service_campaign-186d789aaadd4ce0)
+     Running tests/public_v3_service_campaign.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/public_v3_service_campaign-186d789aaadd4ce0)
 
 running 2 tests
 test network_only_business::network_only_business_confirmations_survive_rotating_false_work ... {"confirmed":24,"false_calls":741,"overlap":173,"passed":true,"schema":"public-v3-network-only-business-v1"}
@@ -2456,7 +2456,7 @@ ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.06s
 
-     Running tests/qualified_tasks.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/qualified_tasks-9697380e20d95f8c)
+     Running tests/qualified_tasks.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/qualified_tasks-9697380e20d95f8c)
 
 running 4 tests
 test expiry_precedes_expensive_proof_and_a_heavier_branch_removes_registration_and_meter ... ok
@@ -2466,7 +2466,7 @@ test validator_rejects_signed_false_recipe_even_with_manually_constructed_valid_
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.04s
 
-     Running tests/release_finality_v2.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/release_finality_v2-0dc360ec03a59cd8)
+     Running tests/release_finality_v2.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/release_finality_v2-0dc360ec03a59cd8)
 
 running 4 tests
 test native_reader_enforces_adversarial_corpus_without_python ... 101 native cases, 6 accepted, remaining refused
@@ -2477,7 +2477,7 @@ test unchanged_python_reference_regenerates_exact_fixture_bytes ... ignored, req
 
 test result: ok. 2 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.17s
 
-     Running tests/task_lifecycle.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/task_lifecycle-9e18adde735586fa)
+     Running tests/task_lifecycle.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/task_lifecycle-9e18adde735586fa)
 
 running 4 tests
 test evaluation_storage_revision_changes_transaction_network_even_with_the_same_wall_clock ... ok
@@ -2487,7 +2487,7 @@ test v2_genesis_and_statement_never_reinterpret_v1_store ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.48s
 
-     Running tests/task_lifecycle_v3.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/task_lifecycle_v3-b92298cda3d5a26f)
+     Running tests/task_lifecycle_v3.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/task_lifecycle_v3-b92298cda3d5a26f)
 
 running 3 tests
 test atomic_renew_preserves_used_output_meter_and_revoke_reorg_state ... ok
@@ -2496,7 +2496,7 @@ test v3_never_reinterprets_v2_genesis_store_network_or_tag22_authority ... ok
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.27s
 
-     Running tests/task_lifecycle_v4.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/task_lifecycle_v4-a2137a4e5fdd4404)
+     Running tests/task_lifecycle_v4.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/task_lifecycle_v4-a2137a4e5fdd4404)
 
 running 4 tests
 test actual_900_preview_905_delayed_inclusion_999_reorg_preserves_certificate_and_local_prune ... ignored, explicit release-only 1001-height logical continuity receipt campaign
@@ -2506,7 +2506,7 @@ test overlap_profile_is_fresh_and_refuses_v3_source_raw_store_standalone19_and_f
 
 test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.77s
 
-     Running tests/task_output_root_parity.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/task_output_root_parity-eafe25d5b3a23d3b)
+     Running tests/task_output_root_parity.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/task_output_root_parity-eafe25d5b3a23d3b)
 
 running 2 tests
 test first_repeated_and_maintenance_atomic_packets_equal_complete_native_recomputation ... ok
@@ -2514,7 +2514,7 @@ test signed_v1_first_and_repeated_packets_equal_complete_native_recomputation ..
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.05s
 
-     Running tests/work_fuzz_semantics.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/work_fuzz_semantics-109debe60418d513)
+     Running tests/work_fuzz_semantics.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/work_fuzz_semantics-109debe60418d513)
 
 running 6 tests
 test cancellation_is_identical_at_early_middle_and_last_observation ... ok
@@ -2526,14 +2526,14 @@ test target_predecessor_and_wrong_task_reject_before_replay ... ok
 
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
 
-     Running tests/work_header_binding.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/work_header_binding-575ff81dea028b7e)
+     Running tests/work_header_binding.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/work_header_binding-575ff81dea028b7e)
 
 running 1 test
 test complete_w1_proofs_cannot_move_between_header_fields_or_growth_domains ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
 
-     Running tests/zero_task_preparation_lifecycle.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/zero_task_preparation_lifecycle-5b985dbf3b8946b3)
+     Running tests/zero_task_preparation_lifecycle.rs (/redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/final-target/debug/deps/zero_task_preparation_lifecycle-5b985dbf3b8946b3)
 
 running 1 test
 test signed_zero_preparation_never_replaces_parent_renewal_revocation_or_expiry ... ok
@@ -2582,7 +2582,7 @@ test crates/trnm-pon-node/src/account_archive_execution/state_witness.rs - accou
                (T0, T1, T2, T3)
              and 231 others
 note: required by a bound in `serde_json::from_str`
-    --> /home/qian-qi/chain-throughput-local-admin-20261107/local-build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.149/src/de.rs:2701:8
+    --> /redacted/home/qian-qi/chain-throughput-local-admin-20261107/local-build/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.149/src/de.rs:2701:8
      |
 2699 | pub fn from_str<'a, T>(s: &'a str) -> Result<T>
      |        -------- required by a bound in this function

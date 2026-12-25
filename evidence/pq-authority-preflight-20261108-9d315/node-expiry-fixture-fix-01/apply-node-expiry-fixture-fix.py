@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import time
 
-ROOT = Path('/home/qian-qi/work/chain-pq-authority-20261108-9d315')
+ROOT = Path('/redacted/home/qian-qi/work/chain-pq-authority-20261108-9d315')
 REPO = ROOT / 'repo'
 OUT = ROOT / 'validation/node-expiry-fixture-fix-01'
 PRIOR = ROOT / 'validation/integrated-source-01'

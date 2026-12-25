@@ -10,7 +10,7 @@ from pathlib import Path
 import subprocess
 import time
 
-ROOT = Path("/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2")
+ROOT = Path("/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2")
 TOOLS = ROOT / "recovery-evidence-tools"
 SOURCE = ROOT / "chain-source-bounded"
 COMMIT = "690f710c1b6808787996e86aa4c36bd53e1f3939"

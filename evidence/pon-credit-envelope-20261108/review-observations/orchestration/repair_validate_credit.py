@@ -27,10 +27,10 @@ import zlib
 
 sys.dont_write_bytecode = True
 
-ROOT = Path('/home/qian-qi/chain-credit-envelope-20261108-f7e62')
-OUT = Path('/home/qian-qi/credit-envelope-f7e62-run2')
-PRIOR_OUT = Path('/home/qian-qi/credit-envelope-f7e62-run1')
-PACKET = Path('/home/qian-qi/credit-envelope-f7e62-transfer-v5.zlib')
+ROOT = Path('/redacted/home/qian-qi/chain-credit-envelope-20261108-f7e62')
+OUT = Path('/redacted/home/qian-qi/credit-envelope-f7e62-run2')
+PRIOR_OUT = Path('/redacted/home/qian-qi/credit-envelope-f7e62-run1')
+PACKET = Path('/redacted/home/qian-qi/credit-envelope-f7e62-transfer-v5.zlib')
 PACKET_SHA256 = '5d8d82ce5e5e7cfc1156f2c74c2ea1b32edcc0fcbc977126c995014a1cbe104b'
 ORIGINAL_DRIVER_SHA256 = 'ce05862e66ab72bd54f7017283fa987ad86aff41cc1bfee3828b825ed2d2587a'
 BASE = '8d5389748873dad6e296d17f2ff20483b5afa5bc'
@@ -630,7 +630,7 @@ def main():
     env.update({
         'PATH': str(Path.home() / '.cargo/bin') + os.pathsep + env.get('PATH', ''),
         'PYTHONDONTWRITEBYTECODE': '1',
-        'CARGO_TARGET_DIR': '/home/qian-qi/credit-envelope-f7e62-cargo-target',
+        'CARGO_TARGET_DIR': '/redacted/home/qian-qi/credit-envelope-f7e62-cargo-target',
         'CARGO_BUILD_JOBS': '2', 'CARGO_TERM_COLOR': 'never',
         'GIT_TERMINAL_PROMPT': '0', 'GIT_NO_REPLACE_OBJECTS': '1',
     })

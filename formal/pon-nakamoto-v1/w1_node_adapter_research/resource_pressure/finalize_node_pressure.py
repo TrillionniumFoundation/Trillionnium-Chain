@@ -48,7 +48,7 @@ def main():
         'malicious_distinct_mutations': 4, 'malicious_repeats_per_mutation': 4,
         'binary_sha256': m['binary_expected_sha256'], 'source_head_at_measurement': m['source_head_before'],
         'source_head_note': 'The Node adapter was uncommitted frozen v4 source above this HEAD; exact source hashes/copies, not HEAD alone, identify the binary.',
-        'proof_origin': '/home/qian-qi/work/w1-r4-evidence-f16ac5/node-full-proof-v1/proof',
+        'proof_origin': '/redacted/home/qian-qi/work/w1-r4-evidence-f16ac5/node-full-proof-v1/proof',
         'all_original_source_binary_inputs_unchanged': c['original_source_binaries_inputs_unchanged'],
         'all_copied_inputs_unchanged': c['all_copied_files_unchanged'] and c['manifest_unchanged'],
         'campaign': r['summary'],

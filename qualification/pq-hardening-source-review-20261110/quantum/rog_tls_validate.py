@@ -19,8 +19,8 @@ import sys
 import time
 
 BASIS = "da1374a200022bc14dc2bd325cc9ba29dbcd24ab"
-SOURCE = Path("/home/qian-qi/work/chain-cell-native-shard-674c72-20261110-publish")
-BASE = Path("/home/qian-qi/work/chain-pq-0c8e-linux-20261110")
+SOURCE = Path("/redacted/home/qian-qi/work/chain-cell-native-shard-674c72-20261110-publish")
+BASE = Path("/redacted/home/qian-qi/work/chain-pq-0c8e-linux-20261110")
 REPO = BASE / "source"
 ORIGINAL_BLOBS = {
     "trillionnium/crates/trnm-pon-node/src/ingress/pq_network.rs": "68d5724a307fc16f43f0525b7ff76a0e6dbf4f48",

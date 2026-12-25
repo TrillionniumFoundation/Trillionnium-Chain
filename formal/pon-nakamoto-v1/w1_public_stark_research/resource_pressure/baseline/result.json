@@ -53,12 +53,12 @@
       "stderr_file": "request-00.stderr.log",
       "spawn_attempt_ns": 1187316480479462,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value"
       ],
       "fork_return_ns": 1187316481638194,
       "membership_before_release": {
@@ -91,7 +91,7 @@
           "Threads": "9"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316511453702,
       "wait_observed_ns": 1187320591206186,
@@ -138,12 +138,12 @@
       "stderr_file": "request-01.stderr.log",
       "spawn_attempt_ns": 1187316482833538,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling"
       ],
       "fork_return_ns": 1187316483503466,
       "membership_before_release": {
@@ -176,7 +176,7 @@
           "Threads": "9"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316511725239,
       "wait_observed_ns": 1187320591412897,
@@ -223,12 +223,12 @@
       "stderr_file": "request-02.stderr.log",
       "spawn_attempt_ns": 1187316484582489,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value"
       ],
       "fork_return_ns": 1187316485243728,
       "membership_before_release": {
@@ -261,7 +261,7 @@
           "Threads": "9"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316511986284,
       "wait_observed_ns": 1187320591579762,
@@ -308,12 +308,12 @@
       "stderr_file": "request-03.stderr.log",
       "spawn_attempt_ns": 1187316486343854,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling"
       ],
       "fork_return_ns": 1187316487272045,
       "membership_before_release": {
@@ -346,7 +346,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316512249348,
       "wait_observed_ns": 1187320486899942,
@@ -393,12 +393,12 @@
       "stderr_file": "request-04.stderr.log",
       "spawn_attempt_ns": 1187316488404936,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value"
       ],
       "fork_return_ns": 1187316489054664,
       "membership_before_release": {
@@ -431,7 +431,7 @@
           "Threads": "9"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316512503253,
       "wait_observed_ns": 1187320591723256,
@@ -478,12 +478,12 @@
       "stderr_file": "request-05.stderr.log",
       "spawn_attempt_ns": 1187316490198340,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling"
       ],
       "fork_return_ns": 1187316490853554,
       "membership_before_release": {
@@ -516,7 +516,7 @@
           "Threads": "9"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316622373479,
       "wait_observed_ns": 1187320591853518,
@@ -563,12 +563,12 @@
       "stderr_file": "request-06.stderr.log",
       "spawn_attempt_ns": 1187316491976315,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value"
       ],
       "fork_return_ns": 1187316492657660,
       "membership_before_release": {
@@ -601,7 +601,7 @@
           "Threads": "9"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316832600127,
       "wait_observed_ns": 1187320690064112,
@@ -648,12 +648,12 @@
       "stderr_file": "request-07.stderr.log",
       "spawn_attempt_ns": 1187316493829436,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling"
       ],
       "fork_return_ns": 1187316494497752,
       "membership_before_release": {
@@ -686,7 +686,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316884341800,
       "wait_observed_ns": 1187320487224995,
@@ -729,12 +729,12 @@
       "stderr_file": "request-08.stderr.log",
       "spawn_attempt_ns": 1187316495620429,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value"
       ],
       "fork_return_ns": 1187316496299078,
       "membership_before_release": {
@@ -767,7 +767,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316623815324,
       "wait_observed_ns": 1187320585803309,
@@ -810,12 +810,12 @@
       "stderr_file": "request-09.stderr.log",
       "spawn_attempt_ns": 1187316497357471,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling"
       ],
       "fork_return_ns": 1187316498031795,
       "membership_before_release": {
@@ -848,7 +848,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316624329939,
       "wait_observed_ns": 1187320487457958,
@@ -891,12 +891,12 @@
       "stderr_file": "request-10.stderr.log",
       "spawn_attempt_ns": 1187316499234635,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value"
       ],
       "fork_return_ns": 1187316499897652,
       "membership_before_release": {
@@ -929,7 +929,7 @@
           "Threads": "9"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316725576657,
       "wait_observed_ns": 1187320690244105,
@@ -976,12 +976,12 @@
       "stderr_file": "request-11.stderr.log",
       "spawn_attempt_ns": 1187316500991038,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling"
       ],
       "fork_return_ns": 1187316501667545,
       "membership_before_release": {
@@ -1014,7 +1014,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316725828586,
       "wait_observed_ns": 1187320684633067,
@@ -1057,12 +1057,12 @@
       "stderr_file": "request-12.stderr.log",
       "spawn_attempt_ns": 1187316502763134,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-query-value"
       ],
       "fork_return_ns": 1187316503425674,
       "membership_before_release": {
@@ -1095,7 +1095,7 @@
           "Threads": "9"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316726091852,
       "wait_observed_ns": 1187320787571390,
@@ -1142,12 +1142,12 @@
       "stderr_file": "request-13.stderr.log",
       "spawn_attempt_ns": 1187316504509073,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/sha-last-fold-auth-sibling"
       ],
       "fork_return_ns": 1187316505179283,
       "membership_before_release": {
@@ -1180,7 +1180,7 @@
           "Threads": "9"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316783921512,
       "wait_observed_ns": 1187320591983504,
@@ -1227,12 +1227,12 @@
       "stderr_file": "request-14.stderr.log",
       "spawn_attempt_ns": 1187316506290775,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-query-value"
       ],
       "fork_return_ns": 1187316506967547,
       "membership_before_release": {
@@ -1265,7 +1265,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316626686711,
       "wait_observed_ns": 1187320487640804,
@@ -1308,12 +1308,12 @@
       "stderr_file": "request-15.stderr.log",
       "spawn_attempt_ns": 1187316508141641,
       "command": [
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier",
         "verify",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling/statement.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
-        "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling"
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling/statement.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-header.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/expected-artifacts.bin",
+        "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/cases/arith-last-fold-auth-sibling"
       ],
       "fork_return_ns": 1187316508789042,
       "membership_before_release": {
@@ -1346,7 +1346,7 @@
           "Threads": "9"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-pressure-f16ac5-af10bab60751.service",
-        "exe": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
+        "exe": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/inputs/verifier"
       },
       "verifier_exec_observed_ns": 1187316627227991,
       "wait_observed_ns": 1187320690392767,

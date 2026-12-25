@@ -46,14 +46,14 @@ PROFILES = {
         'arith_bytes': 306_213,
         'arith_sha256': '26a7d0848b436a547ea5add19cf882ffb5b5b4621993f5511b93542053d9ab68',
         'hash_bound_proof_source_commit': 'ac4927c52266e7bd1fae547f92a1d0753f4f96d6',
-        'proofs': '/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/01-B/proof',
+        'proofs': '/redacted/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/01-B/proof',
     },
     'packed': {
         'binary': 'packed_carry_backend', 'magic': b'W1P3APC3', 'degree_bits': 14,
         'arith_bytes': 453_861,
         'arith_sha256': '2b96cb7c32e34ab22ba39e1de424281b6d20b7811cff24ba769cf2e6cb67a988',
         'hash_bound_proof_source_commit': '9fe8aba32558e4f59c39b26c07ea1331b058762e',
-        'proofs': '/home/qian-qi/work/chain-w1-packed-carry-measurements-20261108-f16ac/01-B/proof',
+        'proofs': '/redacted/home/qian-qi/work/chain-w1-packed-carry-measurements-20261108-f16ac/01-B/proof',
     },
 }
 PHASES = [

@@ -8,7 +8,7 @@ import re
 import subprocess
 import time
 
-ROOT = Path('/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
+ROOT = Path('/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
 SOURCE = ROOT / 'chain-publication'
 REPO = 'TrillionniumFoundation/Trillionnium-Chain'
 ORIGIN = 'https://github.com/TrillionniumFoundation/Trillionnium-Chain.git'

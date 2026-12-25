@@ -1,6 +1,6 @@
 from pathlib import Path
 import subprocess,json,hashlib,re
-R=Path("/home/qian-qi/throughput-ci-observation-20261107")
+R=Path("/redacted/home/qian-qi/throughput-ci-observation-20261107")
 S=R/"20261107T151751Z-d26e047dedfc-35b656b0/w1-component-artifact-read-v1/13578947026"
 O=R/"20261107T151751Z-d26e047dedfc-35b656b0/w1-range-readonly-probe-v1";O.mkdir()
 old=json.loads((S/"readback.json").read_bytes());a=old["metadata"];prefix=(S/"artifact.zip").read_bytes();start=len(prefix)

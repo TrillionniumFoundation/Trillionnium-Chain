@@ -94,7 +94,7 @@ assert matches and stdout.rstrip().endswith(matches[-1].group(0))
 last = matches[-1]
 assert last.groups() == ('ok', '1313', '0', '39', '0', '0', '4283.75')
 assert 1313 + 39 == 1352 and s['library_pass'] is True
-assert s['clippy_process']['command'] == ['/home/qian-qi/.cargo/bin/cargo', '+1.95.0', 'clippy', '--locked', '--manifest-path', 'trillionnium/Cargo.toml', '-p', 'trnm-pon-node', '--all-targets', '--all-features', '--', '-D', 'warnings']
+assert s['clippy_process']['command'] == ['/redacted/home/qian-qi/.cargo/bin/cargo', '+1.95.0', 'clippy', '--locked', '--manifest-path', 'trillionnium/Cargo.toml', '-p', 'trnm-pon-node', '--all-targets', '--all-features', '--', '-D', 'warnings']
 assert s['provider_before'] == s['provider_after'] and len(s['provider_before']) == 5
 assert s['provider_before']['bin/openssl']['sha256'] == '65b8f0423f3031a5f0eea5e3d571a24bcaaf79fb8a1b3ee68ad2e7438b3dbac0'
 assert (ROOT / 'provider-version.stdout').read_text().startswith('OpenSSL 3.5.9 ')

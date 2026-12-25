@@ -11,7 +11,7 @@ The desktop job was `1a1c8ba754b-135c4-1d3`. Its tested source was `cdd984808a08
 The original command, copied from its raw context and result, was:
 
 ```text
-env CARGO_HOME=/home/qian-qi/chain-pq-a418-final-cargo-home TRNM_CI_TOOL_ROOT=/home/qian-qi/chain-pq-a418-final-ci-tools CARGO_TARGET_DIR=/data/chain-pq-a418-node-retained-target-20261111 cargo test --locked --offline --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --all-targets --all-features -- --test-threads=1
+env CARGO_HOME=/redacted/home/qian-qi/chain-pq-a418-final-cargo-home TRNM_CI_TOOL_ROOT=/redacted/home/qian-qi/chain-pq-a418-final-ci-tools CARGO_TARGET_DIR=/data/chain-pq-a418-node-retained-target-20261111 cargo test --locked --offline --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --all-targets --all-features -- --test-threads=1
 ```
 
 The explicit `env` arguments override the recorder's baseline `CARGO_HOME` and `CARGO_TARGET_DIR`. The command returned **101**, after **9327.54999621096 seconds**, at `2026-11-11T06:26:28.622222+00:00`. Root's authoritative supervisor observation was failed exit 1 with complete durable output and no timeout or cancellation; the command failure is independently present in the raw result.

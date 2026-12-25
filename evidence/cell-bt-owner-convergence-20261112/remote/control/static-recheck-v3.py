@@ -20,7 +20,7 @@ import time
 import traceback
 
 
-ROOT = Path('/home/qq/work/chain-bt-owner-convergence-20261112-4a0b')
+ROOT = Path('/redacted/home/qq/work/chain-bt-owner-convergence-20261112-4a0b')
 CONTROL = Path(str(ROOT) + '-control')
 BASE = Path(str(ROOT) + '-validation')
 OUT = BASE / 'static-recheck-01'
@@ -33,10 +33,10 @@ VERIFIER_SHA = '0ddfd07719eae98913348c82b06d3e4522d721c353d9b01d6deac0dfda619946
 SOURCE_STDOUT_SHA = '418dec7ab64a0ef795f7e360ce9e6f311ae7ce6d34dafc0df73bee59ebbe0902'
 TAIL_OBSERVER_SHA = 'c986525ef5a25f295f90fc80c452d97dba512e55fc3115a25cc88dd392597135'
 SOURCE_INPUT_SHA = 'fb6fe559317f7c3cd6ef504581b89e7d8229a7c700d3c71b61099a32d443cec9'
-TOOLCHAIN = Path('/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu')
-PYTHON = Path('/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12')
+TOOLCHAIN = Path('/redacted/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu')
+PYTHON = Path('/redacted/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12')
 PYTHON_SHA = '23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5'
-PROVIDER = Path('/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install')
+PROVIDER = Path('/redacted/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install')
 PROVIDER_SHA = 'ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62'
 TOOL_PINS = {
     str(TOOLCHAIN / 'bin/cargo'): '841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66',
@@ -49,7 +49,7 @@ EXPECTED_CONTROL_ENV = {
     'PATH': str(TOOLCHAIN / 'bin') + ':/usr/bin:/bin',
     'RUSTC': str(TOOLCHAIN / 'bin/rustc'),
     'RUSTDOC': str(TOOLCHAIN / 'bin/rustdoc'),
-    'CARGO_HOME': '/home/qq/.cargo',
+    'CARGO_HOME': '/redacted/home/qq/.cargo',
     'CARGO_TARGET_DIR': str(TARGET),
     'CARGO_BUILD_JOBS': '2',
     'CARGO_INCREMENTAL': '0',

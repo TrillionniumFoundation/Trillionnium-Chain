@@ -2,7 +2,7 @@ from pathlib import Path,PurePosixPath
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
 import collections,hashlib,json,os,stat,subprocess,sys,zipfile
-ROOT=Path("/home/qian-qi/throughput-ci-observation-20261107")
+ROOT=Path("/redacted/home/qian-qi/throughput-ci-observation-20261107")
 sys.path.insert(0,str(ROOT))
 from read_ci_metadata import parse_http
 SNAP=ROOT/"20261107T151751Z-d26e047dedfc-35b656b0"

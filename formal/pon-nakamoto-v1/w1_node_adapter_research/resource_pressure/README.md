@@ -137,7 +137,7 @@ expected-artifact material remains fixed for every request and mutation.
 All original source/binary/input files, all copied inputs and the manifest
 were unchanged at the independent post-run check. The durable measurement job
 is `1a1b9afa6de-12894-160e`. Its remote evidence directory is
-`/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01`.
+`/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01`.
 
 The principal machine-readable records are [final-summary.json](final-summary.json),
 [campaign-01/result.json](campaign-01/result.json),

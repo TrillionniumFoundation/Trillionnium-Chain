@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import pathlib,subprocess,json,hashlib,time,sys,traceback
-BASE=pathlib.Path("/home/qian-qi/chain-throughput-local-admin-20261107")
+BASE=pathlib.Path("/redacted/home/qian-qi/chain-throughput-local-admin-20261107")
 ROOT=BASE/"work-final-business-20261107"
 OUT=BASE/"publication-819309f-20261107"
 H="819309fd312298e099642e1253b1d4ba07113e98"

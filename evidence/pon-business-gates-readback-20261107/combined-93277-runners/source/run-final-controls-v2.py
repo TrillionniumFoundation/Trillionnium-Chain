@@ -17,14 +17,14 @@ import sys
 import time
 import traceback
 
-BASE = Path("/home/qian-qi/chain-throughput-local-admin-20261107")
+BASE = Path("/redacted/home/qian-qi/chain-throughput-local-admin-20261107")
 ROOT = BASE / "work-final-business-20261107"
 PREP = BASE / "final-source-validation-20261107"
 ROSTER = PREP / "prepared-test-roster.json"
 EXPECTED_ROSTER_SHA256 = "d39c7938b75bfbe929248530494d23b6d2c307f7a91579f47e21e46da17d691a"
 EXPECTED_TOTAL = 665
 PYTHON = "/usr/bin/python3"
-CARGO = "/home/qian-qi/.cargo/bin/cargo"
+CARGO = "/redacted/home/qian-qi/.cargo/bin/cargo"
 SOURCE_VERIFIER = "scripts/ci/verify_ci_source.py"
 SOURCE_VERIFIER_SHA256 = "0ddfd07719eae98913348c82b06d3e4522d721c353d9b01d6deac0dfda619946"
 
@@ -46,7 +46,7 @@ def write_json(path, value):
 def prepare_environment():
     environment = os.environ.copy()
     environment.update(
-        PATH="/home/qian-qi/.cargo/bin:" + environment.get("PATH", ""),
+        PATH="/redacted/home/qian-qi/.cargo/bin:" + environment.get("PATH", ""),
         PYTHONDONTWRITEBYTECODE="1",
         GIT_NO_LAZY_FETCH="1",
         GIT_NO_REPLACE_OBJECTS="1",
@@ -286,7 +286,7 @@ def main():
             ("repository-links-and-contracts", [PYTHON, "scripts/ci/check_repository.py"]),
             ("git-diff-check", ["git", "--no-replace-objects", "diff", "--check"]),
             ("cargo-version", [CARGO, "+1.95.0", "--version"]),
-            ("rustc-version", ["/home/qian-qi/.cargo/bin/rustc", "+1.95.0", "--version", "--verbose"]),
+            ("rustc-version", ["/redacted/home/qian-qi/.cargo/bin/rustc", "+1.95.0", "--version", "--verbose"]),
             ("fmt-all-check", [CARGO, "+1.95.0", "fmt", "--manifest-path", "trillionnium/Cargo.toml", "--all", "--", "--check"]),
             ("cargo-locked-offline-metadata", [CARGO, "+1.95.0", "metadata", "--manifest-path", "trillionnium/Cargo.toml",
                                               "--format-version", "1", "--all-features", "--locked", "--offline"]),

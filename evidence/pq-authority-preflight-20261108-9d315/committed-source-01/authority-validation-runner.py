@@ -22,11 +22,11 @@ import sys
 import time
 
 
-TOOLCHAIN = Path("/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu")
+TOOLCHAIN = Path("/redacted/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu")
 CARGO = str(TOOLCHAIN / "bin/cargo")
 PYTHON = "/usr/bin/python3"
 GIT = "/usr/bin/git"
-HOST_ROOT = Path("/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2")
+HOST_ROOT = Path("/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2")
 PROVIDER = HOST_ROOT / "build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install"
 PROVIDER_ENV_FILE = HOST_ROOT / "build-runtime/provider.env"
 PROVIDER_RECEIPT = HOST_ROOT / "build-receipts/pq-provider/provider.json"
@@ -84,8 +84,8 @@ def environment(target: Path) -> dict[str, str]:
     env = {
         "PATH": str(TOOLCHAIN / "bin") + ":/usr/bin:/bin",
         "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "TZ": "UTC",
-        "CARGO_HOME": "/home/qian-qi/.cargo",
-        "RUSTUP_HOME": "/home/qian-qi/.rustup",
+        "CARGO_HOME": "/redacted/home/qian-qi/.cargo",
+        "RUSTUP_HOME": "/redacted/home/qian-qi/.rustup",
         "RUSTUP_TOOLCHAIN": "1.95.0",
         "RUSTC": str(TOOLCHAIN / "bin/rustc"),
         "RUSTDOC": str(TOOLCHAIN / "bin/rustdoc"),

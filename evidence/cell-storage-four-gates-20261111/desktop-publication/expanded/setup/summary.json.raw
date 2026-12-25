@@ -10,7 +10,7 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
       "elapsed_seconds": 0.003714309073984623,
       "exit_code": 0,
       "name": "original-before-head",
@@ -22,7 +22,7 @@
         "symbolic-ref",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
       "elapsed_seconds": 0.0028465399518609047,
       "exit_code": 0,
       "name": "original-before-branch",
@@ -35,7 +35,7 @@
         "--porcelain=v1",
         "--untracked-files=all"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
       "elapsed_seconds": 0.09564393805339932,
       "exit_code": 0,
       "name": "original-before-status",
@@ -48,7 +48,7 @@
         "--git-path",
         "config"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
       "elapsed_seconds": 0.003728582989424467,
       "exit_code": 0,
       "name": "original-before-config-path",
@@ -60,7 +60,7 @@
         "scripts/project-preflight.sh",
         "--audit"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
       "elapsed_seconds": 0.11692534084431827,
       "exit_code": 0,
       "name": "original-preflight",
@@ -72,7 +72,7 @@
         "repo",
         "clone",
         "TrillionniumFoundation/Trillionnium-Chain",
-        "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
+        "/redacted/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
         "--",
         "--filter=blob:none",
         "--no-checkout",
@@ -81,7 +81,7 @@
         "--branch",
         "fix/chain-cell-paged-release-34e09-20261110"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
       "elapsed_seconds": 10.260387239046395,
       "exit_code": 0,
       "name": "isolated-clone",
@@ -94,7 +94,7 @@
         "-e",
         "30ce6e99c5d0d86e6563a49786e8b1e41b44c6c6^{commit}"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
       "elapsed_seconds": 0.004108109977096319,
       "exit_code": 0,
       "name": "base-object",
@@ -109,7 +109,7 @@
         "/*",
         "!/evidence/"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
       "elapsed_seconds": 0.004200601018965244,
       "exit_code": 0,
       "name": "sparse-non-evidence",
@@ -124,7 +124,7 @@
         "fix/chain-cell-storage-four-gates-20261111-2bfb",
         "30ce6e99c5d0d86e6563a49786e8b1e41b44c6c6"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
       "elapsed_seconds": 12.834247302031144,
       "exit_code": 0,
       "name": "checkout-exact-base",
@@ -136,7 +136,7 @@
         "scripts/project-preflight.sh",
         "--audit"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
       "elapsed_seconds": 0.0921501771081239,
       "exit_code": 0,
       "name": "isolated-preflight",
@@ -148,7 +148,7 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
       "elapsed_seconds": 0.0031891788821667433,
       "exit_code": 0,
       "name": "isolated-head",
@@ -160,7 +160,7 @@
         "symbolic-ref",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
       "elapsed_seconds": 0.002966509899124503,
       "exit_code": 0,
       "name": "isolated-branch",
@@ -173,7 +173,7 @@
         "--porcelain=v1",
         "--untracked-files=all"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
       "elapsed_seconds": 0.44442547718062997,
       "exit_code": 0,
       "name": "isolated-status",
@@ -185,7 +185,7 @@
         "sparse-checkout",
         "list"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
       "elapsed_seconds": 0.003148048184812069,
       "exit_code": 0,
       "name": "isolated-sparse-patterns",
@@ -197,7 +197,7 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
       "elapsed_seconds": 0.0032812219578772783,
       "exit_code": 0,
       "name": "original-after-head",
@@ -209,7 +209,7 @@
         "symbolic-ref",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
       "elapsed_seconds": 0.0031928601674735546,
       "exit_code": 0,
       "name": "original-after-branch",
@@ -222,7 +222,7 @@
         "--porcelain=v1",
         "--untracked-files=all"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
       "elapsed_seconds": 0.07664011302404106,
       "exit_code": 0,
       "name": "original-after-status",
@@ -235,7 +235,7 @@
         "--git-path",
         "config"
       ],
-      "cwd": "/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
+      "cwd": "/redacted/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
       "elapsed_seconds": 0.0031953121069818735,
       "exit_code": 0,
       "name": "original-after-config-path",
@@ -243,9 +243,9 @@
     }
   ],
   "completed": true,
-  "destination": "/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
+  "destination": "/redacted/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish",
   "head": "30ce6e99c5d0d86e6563a49786e8b1e41b44c6c6",
-  "original": "/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
+  "original": "/redacted/home/qian-qi/work/chain-cell-storage-convergence-f2568-20261109",
   "original_after": {
     "branch": "refs/heads/fix/chain-cell-storage-convergence-f2568-20261109",
     "clean": true,

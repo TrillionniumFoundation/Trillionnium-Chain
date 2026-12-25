@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,hashlib,sqlite3
-R=Path("/home/qian-qi/throughput-ci-observation-20261107/20261107T155220Z-d26e047dedfc-bb63e773/history-artifact-read-v1")
+R=Path("/redacted/home/qian-qi/throughput-ci-observation-20261107/20261107T155220Z-d26e047dedfc-bb63e773/history-artifact-read-v1")
 def sha(p):
  h=hashlib.sha256()
  with p.open("rb") as f:

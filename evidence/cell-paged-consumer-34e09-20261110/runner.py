@@ -19,11 +19,11 @@ import sys
 import time
 
 
-REPOSITORY = Path('/home/qq/work/chain-cell-paged-consumer-34e09-20261109')
-TARGET = Path('/home/qq/work/chain-cell-paged-consumer-34e09-20261109-target')
-OUTPUT = Path('/home/qq/work/chain-cell-paged-consumer-34e09-20261109-validation')
-RUST = Path('/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin')
-PROVIDER = Path('/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install')
+REPOSITORY = Path('/redacted/home/qq/work/chain-cell-paged-consumer-34e09-20261109')
+TARGET = Path('/redacted/home/qq/work/chain-cell-paged-consumer-34e09-20261109-target')
+OUTPUT = Path('/redacted/home/qq/work/chain-cell-paged-consumer-34e09-20261109-validation')
+RUST = Path('/redacted/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin')
+PROVIDER = Path('/redacted/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install')
 PROVIDER_SHA256 = 'ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62'
 DEFAULT_COMMIT = 'e58b9371677bc8eb1bcb42c090437fb4a766b526'
 DEFAULT_TREE = 'c7a971a7ed682a2590a3fc3f88c3a4e4d05fa4de'
@@ -114,7 +114,7 @@ temporary.mkdir(parents=True, exist_ok=True, mode=0o700)
 env = os.environ.copy()
 env.update({
     'TMPDIR': str(temporary),
-    'CARGO_HOME': '/home/qq/.cargo',
+    'CARGO_HOME': '/redacted/home/qq/.cargo',
     'CARGO_TARGET_DIR': str(TARGET),
     'CARGO_BUILD_JOBS': '2',
     'CARGO_INCREMENTAL': '0',

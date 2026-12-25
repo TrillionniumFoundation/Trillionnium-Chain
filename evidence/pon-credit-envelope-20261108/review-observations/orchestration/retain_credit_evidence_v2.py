@@ -22,10 +22,10 @@ import zlib
 
 sys.dont_write_bytecode = True
 
-ROOT = Path('/home/qian-qi/chain-credit-envelope-20261108-f7e62')
-RUN1 = Path('/home/qian-qi/credit-envelope-f7e62-run1')
-RUN2 = Path('/home/qian-qi/credit-envelope-f7e62-run2')
-FINAL = Path('/home/qian-qi/credit-envelope-f7e62-final')
+ROOT = Path('/redacted/home/qian-qi/chain-credit-envelope-20261108-f7e62')
+RUN1 = Path('/redacted/home/qian-qi/credit-envelope-f7e62-run1')
+RUN2 = Path('/redacted/home/qian-qi/credit-envelope-f7e62-run2')
+FINAL = Path('/redacted/home/qian-qi/credit-envelope-f7e62-final')
 EVIDENCE_REL = 'evidence/pon-credit-envelope-20261108'
 EVIDENCE = ROOT / EVIDENCE_REL
 INITIAL = '57511355b9dfb1fc02c90eb0713fd8e95263a662'
@@ -34,11 +34,11 @@ BRANCH = 'fix/chain-credit-envelope-20261108-f7e62'
 ORIGIN = 'https://github.com/TrillionniumFoundation/Trillionnium-Chain.git'
 INVENTORY = 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs'
 MISSING_PATH = 'trillionnium/crates/trnm-pon-node/tests/history_stage_diagnostic.rs'
-PROVIDER1 = Path('/home/qian-qi/credit-envelope-f7e62-provider')
-PROVIDER2 = Path('/home/qian-qi/credit-envelope-f7e62-provider2')
-STATUS1 = Path('/home/qian-qi/credit-envelope-f7e62-runtime-initial-status.json')
-STATUS2 = Path('/home/qian-qi/credit-envelope-f7e62-runtime-final-status.json')
-PROVIDER_STATUS1 = Path('/home/qian-qi/credit-envelope-f7e62-provider-initial-status.json')
+PROVIDER1 = Path('/redacted/home/qian-qi/credit-envelope-f7e62-provider')
+PROVIDER2 = Path('/redacted/home/qian-qi/credit-envelope-f7e62-provider2')
+STATUS1 = Path('/redacted/home/qian-qi/credit-envelope-f7e62-runtime-initial-status.json')
+STATUS2 = Path('/redacted/home/qian-qi/credit-envelope-f7e62-runtime-final-status.json')
+PROVIDER_STATUS1 = Path('/redacted/home/qian-qi/credit-envelope-f7e62-provider-initial-status.json')
 ARCHIVE_SHA = '603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a'
 ARCHIVE_BYTES = 53279637
 ORIGINAL_DRIVER_SHA = 'ce05862e66ab72bd54f7017283fa987ad86aff41cc1bfee3828b825ed2d2587a'

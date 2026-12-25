@@ -71,15 +71,15 @@
       "stdout_file": "request-00.stdout.log",
       "stderr_file": "request-00.stderr.log",
       "spawn_attempt_ns": 1194338359771207,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-00",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-00/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-00",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-00/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-query-value",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-00",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-query-value",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-00",
         "none"
       ],
       "fork_return_ns": 1194338360965477,
@@ -113,7 +113,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338403727796,
       "wait_observed_ns": 1194342479290661,
@@ -135,7 +135,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -180,15 +180,15 @@
       "stdout_file": "request-01.stdout.log",
       "stderr_file": "request-01.stderr.log",
       "spawn_attempt_ns": 1194338362106772,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-01",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-01/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-01",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-01/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-auth-sibling",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-01",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-auth-sibling",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-01",
         "none"
       ],
       "fork_return_ns": 1194338362856513,
@@ -222,7 +222,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338404013477,
       "wait_observed_ns": 1194342526964388,
@@ -244,7 +244,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -289,15 +289,15 @@
       "stdout_file": "request-02.stdout.log",
       "stderr_file": "request-02.stderr.log",
       "spawn_attempt_ns": 1194338363911023,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-02",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-02/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-02",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-02/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/valid",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-02",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/valid",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-02",
         "none"
       ],
       "fork_return_ns": 1194338364580013,
@@ -331,7 +331,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338404299457,
       "wait_observed_ns": 1194342479568886,
@@ -353,7 +353,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -398,15 +398,15 @@
       "stdout_file": "request-03.stdout.log",
       "stderr_file": "request-03.stderr.log",
       "spawn_attempt_ns": 1194338365676892,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-03",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-03/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-03",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-03/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-query-value",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-03",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-query-value",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-03",
         "none"
       ],
       "fork_return_ns": 1194338366380036,
@@ -440,7 +440,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338404562630,
       "wait_observed_ns": 1194342521316911,
@@ -462,7 +462,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -507,15 +507,15 @@
       "stdout_file": "request-04.stdout.log",
       "stderr_file": "request-04.stderr.log",
       "spawn_attempt_ns": 1194338367440331,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-04",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-04/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-04",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-04/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-auth-sibling",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-04",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-auth-sibling",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-04",
         "none"
       ],
       "fork_return_ns": 1194338368133840,
@@ -549,7 +549,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338404814517,
       "wait_observed_ns": 1194342472153630,
@@ -571,7 +571,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -616,15 +616,15 @@
       "stdout_file": "request-05.stdout.log",
       "stderr_file": "request-05.stderr.log",
       "spawn_attempt_ns": 1194338369237278,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-05",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-05/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-05",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-05/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/valid",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-05",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/valid",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-05",
         "none"
       ],
       "fork_return_ns": 1194338369963051,
@@ -658,7 +658,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338405089376,
       "wait_observed_ns": 1194342472518804,
@@ -680,7 +680,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -725,15 +725,15 @@
       "stdout_file": "request-06.stdout.log",
       "stderr_file": "request-06.stderr.log",
       "spawn_attempt_ns": 1194338371082078,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-06",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-06/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-06",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-06/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-query-value",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-06",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-query-value",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-06",
         "none"
       ],
       "fork_return_ns": 1194338372505643,
@@ -767,7 +767,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338571284800,
       "wait_observed_ns": 1194342472694484,
@@ -789,7 +789,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -834,15 +834,15 @@
       "stdout_file": "request-07.stdout.log",
       "stderr_file": "request-07.stderr.log",
       "spawn_attempt_ns": 1194338373741077,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-07",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-07/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-07",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-07/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-auth-sibling",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-07",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-auth-sibling",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-07",
         "none"
       ],
       "fork_return_ns": 1194338374494719,
@@ -876,7 +876,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194339369034996,
       "wait_observed_ns": 1194342472867639,
@@ -898,7 +898,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -943,15 +943,15 @@
       "stdout_file": "request-08.stdout.log",
       "stderr_file": "request-08.stderr.log",
       "spawn_attempt_ns": 1194338375549532,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-08",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-08/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-08",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-08/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/valid",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-08",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/valid",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-08",
         "none"
       ],
       "fork_return_ns": 1194338376274528,
@@ -985,7 +985,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338513281229,
       "wait_observed_ns": 1194342527152759,
@@ -1007,7 +1007,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -1052,15 +1052,15 @@
       "stdout_file": "request-09.stdout.log",
       "stderr_file": "request-09.stderr.log",
       "spawn_attempt_ns": 1194338377324775,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-09",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-09/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-09",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-09/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-query-value",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-09",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-query-value",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-09",
         "none"
       ],
       "fork_return_ns": 1194338378052754,
@@ -1094,7 +1094,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338572124300,
       "wait_observed_ns": 1194342573452898,
@@ -1116,7 +1116,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -1161,15 +1161,15 @@
       "stdout_file": "request-10.stdout.log",
       "stderr_file": "request-10.stderr.log",
       "spawn_attempt_ns": 1194338379086099,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-10",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-10/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-10",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-10/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-auth-sibling",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-10",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-auth-sibling",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-10",
         "none"
       ],
       "fork_return_ns": 1194338379824985,
@@ -1203,7 +1203,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338513935254,
       "wait_observed_ns": 1194342521544169,
@@ -1225,7 +1225,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -1270,15 +1270,15 @@
       "stdout_file": "request-11.stdout.log",
       "stderr_file": "request-11.stderr.log",
       "spawn_attempt_ns": 1194338380878843,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-11",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-11/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-11",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-11/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/valid",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-11",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/valid",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-11",
         "none"
       ],
       "fork_return_ns": 1194338381586210,
@@ -1312,7 +1312,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338514237160,
       "wait_observed_ns": 1194342473046903,
@@ -1334,7 +1334,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -1379,15 +1379,15 @@
       "stdout_file": "request-12.stdout.log",
       "stderr_file": "request-12.stderr.log",
       "spawn_attempt_ns": 1194338382649071,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-12",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-12/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-12",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-12/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-query-value",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-12",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-query-value",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-12",
         "none"
       ],
       "fork_return_ns": 1194338383356891,
@@ -1421,7 +1421,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338572909064,
       "wait_observed_ns": 1194342473201323,
@@ -1443,7 +1443,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -1488,15 +1488,15 @@
       "stdout_file": "request-13.stdout.log",
       "stderr_file": "request-13.stderr.log",
       "spawn_attempt_ns": 1194338384471698,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-13",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-13/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-13",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-13/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-auth-sibling",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-13",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-auth-sibling",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-13",
         "none"
       ],
       "fork_return_ns": 1194338385143753,
@@ -1530,7 +1530,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194339106095554,
       "wait_observed_ns": 1194342473327619,
@@ -1552,7 +1552,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -1597,15 +1597,15 @@
       "stdout_file": "request-14.stdout.log",
       "stderr_file": "request-14.stderr.log",
       "spawn_attempt_ns": 1194338386273322,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-14",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-14/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-14",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-14/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/valid",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-14",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/valid",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-14",
         "none"
       ],
       "fork_return_ns": 1194338386980297,
@@ -1639,7 +1639,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338573448750,
       "wait_observed_ns": 1194342473446327,
@@ -1661,7 +1661,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -1706,15 +1706,15 @@
       "stdout_file": "request-15.stdout.log",
       "stderr_file": "request-15.stderr.log",
       "spawn_attempt_ns": 1194338388045446,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-15",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-15/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-15",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-15/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-query-value",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-15",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-query-value",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-15",
         "none"
       ],
       "fork_return_ns": 1194338388712131,
@@ -1748,7 +1748,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338681658011,
       "wait_observed_ns": 1194342573628151,
@@ -1770,7 +1770,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -1815,15 +1815,15 @@
       "stdout_file": "request-16.stdout.log",
       "stderr_file": "request-16.stderr.log",
       "spawn_attempt_ns": 1194338389851665,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-16",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-16/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-16",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-16/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-auth-sibling",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-16",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-auth-sibling",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-16",
         "none"
       ],
       "fork_return_ns": 1194338390550728,
@@ -1857,7 +1857,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338682109724,
       "wait_observed_ns": 1194342473566446,
@@ -1879,7 +1879,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -1924,15 +1924,15 @@
       "stdout_file": "request-17.stdout.log",
       "stderr_file": "request-17.stderr.log",
       "spawn_attempt_ns": 1194338391581103,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-17",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-17/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-17",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-17/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/valid",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-17",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/valid",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-17",
         "none"
       ],
       "fork_return_ns": 1194338392254349,
@@ -1966,7 +1966,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338471608687,
       "wait_observed_ns": 1194342473689978,
@@ -1988,7 +1988,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -2033,15 +2033,15 @@
       "stdout_file": "request-18.stdout.log",
       "stderr_file": "request-18.stderr.log",
       "spawn_attempt_ns": 1194338393311188,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-18",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-18/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-18",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-18/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-query-value",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-18",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-query-value",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-18",
         "none"
       ],
       "fork_return_ns": 1194338393991284,
@@ -2075,7 +2075,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338471900714,
       "wait_observed_ns": 1194342479722880,
@@ -2097,7 +2097,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -2142,15 +2142,15 @@
       "stdout_file": "request-19.stdout.log",
       "stderr_file": "request-19.stderr.log",
       "spawn_attempt_ns": 1194338395058736,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-19",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-19/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-19",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-19/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-auth-sibling",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-19",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/sha-last-fold-auth-sibling",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-19",
         "none"
       ],
       "fork_return_ns": 1194338395760585,
@@ -2184,7 +2184,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338472172729,
       "wait_observed_ns": 1194342527255019,
@@ -2206,7 +2206,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -2251,15 +2251,15 @@
       "stdout_file": "request-20.stdout.log",
       "stderr_file": "request-20.stderr.log",
       "spawn_attempt_ns": 1194338396802242,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-20",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-20/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-20",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-20/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/valid",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-20",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/valid",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-20",
         "none"
       ],
       "fork_return_ns": 1194338397509322,
@@ -2293,7 +2293,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338472427227,
       "wait_observed_ns": 1194342521641079,
@@ -2315,7 +2315,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -2360,15 +2360,15 @@
       "stdout_file": "request-21.stdout.log",
       "stderr_file": "request-21.stderr.log",
       "spawn_attempt_ns": 1194338398750309,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-21",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-21/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-21",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-21/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-query-value",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-21",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-query-value",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-21",
         "none"
       ],
       "fork_return_ns": 1194338399447860,
@@ -2402,7 +2402,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338472675884,
       "wait_observed_ns": 1194342473803850,
@@ -2424,7 +2424,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,
@@ -2469,15 +2469,15 @@
       "stdout_file": "request-22.stdout.log",
       "stderr_file": "request-22.stderr.log",
       "spawn_attempt_ns": 1194338400483579,
-      "request_output": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-22",
-      "receiver_node_path": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-22/receiver-node",
+      "request_output": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-22",
+      "receiver_node_path": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-22/receiver-node",
       "receiver_node_existed_before_spawn": false,
       "command": [
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter",
         "exercise",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-auth-sibling",
-        "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-22",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/fixture",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/cases/arith-last-fold-auth-sibling",
+        "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/campaign-01/node-requests/request-22",
         "none"
       ],
       "fork_return_ns": 1194338401152213,
@@ -2511,7 +2511,7 @@
           "Threads": "1"
         },
         "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/w1-node-pressure-f16ac5-deb54e659684.service",
-        "exe": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+        "exe": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
       },
       "adapter_exec_observed_ns": 1194338472918029,
       "wait_observed_ns": 1194342473910919,
@@ -2533,7 +2533,7 @@
             6,
             7
           ],
-          "executable": "/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
+          "executable": "/redacted/home/qian-qi/work/chain-w1-node-pressure-20261108-f16ac-r4-01/inputs/node-adapter"
         }
       ],
       "exec_success_evidence_observed": true,

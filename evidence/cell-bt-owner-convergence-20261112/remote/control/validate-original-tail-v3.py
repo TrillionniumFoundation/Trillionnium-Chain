@@ -13,14 +13,14 @@ import sys
 import time
 import traceback
 
-ROOT = Path('/home/qq/work/chain-bt-owner-convergence-20261112-4a0b')
+ROOT = Path('/redacted/home/qq/work/chain-bt-owner-convergence-20261112-4a0b')
 CONTROL = Path(str(ROOT) + '-control')
 BASE = Path(str(ROOT) + '-validation')
 OUT = BASE / 'remaining-gates-02'
 TARGET = Path(str(ROOT) + '-target')
 HEAD = '031d442dd0acb693afcfaf42f9cc4db446ba52cb'
-TOOLCHAIN = Path('/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu')
-PROVIDER = Path('/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install')
+TOOLCHAIN = Path('/redacted/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu')
+PROVIDER = Path('/redacted/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install')
 PROVIDER_SHA = 'ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62'
 SELECTOR = ('cell_native_shard_research_v2::tests::'
             'native_callback_requires_complete_current_release_selection_after_recovery')

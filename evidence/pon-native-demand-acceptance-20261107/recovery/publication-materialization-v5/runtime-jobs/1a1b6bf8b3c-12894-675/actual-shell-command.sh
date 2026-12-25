@@ -1,6 +1,6 @@
 /usr/bin/python3 - <<'PY'
 import os,json,pathlib,subprocess,hashlib,time,stat,traceback
-root=pathlib.Path('/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
+root=pathlib.Path('/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
 out=root/'publication-materialization-v5';pub=root/'chain-publication';bare=root/'chain.git'
 head='690f710c1b6808787996e86aa4c36bd53e1f3939';tree='b9ff2e5c4ca6e465b86cb4b2bd466ad831147899'
 env=dict(os.environ,GIT_NO_LAZY_FETCH='1',GIT_TERMINAL_PROMPT='0')

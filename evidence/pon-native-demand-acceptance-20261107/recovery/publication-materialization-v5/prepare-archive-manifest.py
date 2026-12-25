@@ -1,5 +1,5 @@
 import os,json,pathlib,hashlib,time,shutil
-ROOT=pathlib.Path('/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
+ROOT=pathlib.Path('/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
 OUT=ROOT/'publication-materialization-v5'
 JOBS=[
  ('initial-readonly-inventory','1a1b6b17808-12894-5f1'),
@@ -23,7 +23,7 @@ assert checkout['result']=='COMPLETE_VERIFIED_CHECKOUT' and checkout['missing_un
 assert checkout['preflight_exit_code']==0 and checkout['identity_after_preflight']['status']==''
 records=[];missing_sources=[]
 for label,job in JOBS:
- source=pathlib.Path('/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs')/job
+ source=pathlib.Path('/redacted/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs')/job
  target=OUT/'runtime-jobs'/job;target.mkdir(parents=True,exist_ok=False)
  names=sorted(p.name for p in source.iterdir());matches=[]
  def inspect(value,location,depth=0):

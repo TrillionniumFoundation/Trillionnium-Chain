@@ -1,6 +1,6 @@
 # Recovered source gates and finite-model publication evidence
 
-This directory retains a byte-for-byte copy of three completed evidence directories from HeptaRuntime host `desktop`, source root `/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107`. The copied sources remain unchanged. The copy did not change the remote publish worktree, checkout, Git configuration, branches, or commits.
+This directory retains a byte-for-byte copy of three completed evidence directories from HeptaRuntime host `desktop`, source root `/redacted/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107`. The copied sources remain unchanged. The copy did not change the remote publish worktree, checkout, Git configuration, branches, or commits.
 
 The transfer contains **208 original files, 27 directories, and 11,647,156 original bytes**. The inventory came from physical directory traversal, including empty files and ignored log files; Git and `rg` ignore rules did not select the file set. The complete original-file table below lists every source path, byte count, and SHA-256. `remote-copy-manifest.json` retains the machine-readable remote inventory.
 
@@ -25,7 +25,7 @@ The fresh native scenario is retained in full, including raw framed journals, pa
 - Remote preflight job: `1a1b85b2727-12894-ea6`, exit 0; original preflight and physical inventory output are retained in `transport/preflight-and-inventory.log`.
 - Remote archive job: `1a1b85c87bb-12894-eb1`, exit 0, durable output complete.
 - Completed model-publications job: `1a1b8563bad-12894-e76`, exit 0, durable output complete.
-- Remote archive: `/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/recovered-source-gates-20261107-transfer-v1.tar.gz`.
+- Remote archive: `/redacted/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/recovered-source-gates-20261107-transfer-v1.tar.gz`.
 - Archive length: **854,280 bytes**.
 - Archive SHA-256: `5fda3a5d87d3a8b5dbd41d40a9f2c613d7866c6af2e4b3bbc82c20d9c88c8829`.
 - Embedded manifest SHA-256: `be3594c56ba817d94851585eeb22d8bef0d02db54dac10870c691d50344dd416`.

@@ -17,8 +17,8 @@ import tarfile
 import time
 import types
 
-ROOT = Path('/home/qian-qi/work/chain-qrom-local-20261107-7150')
-PARENT = Path('/home/qian-qi/work/chain-qrom-closure-20261107-evidence')
+ROOT = Path('/redacted/home/qian-qi/work/chain-qrom-local-20261107-7150')
+PARENT = Path('/redacted/home/qian-qi/work/chain-qrom-closure-20261107-evidence')
 OUT = PARENT / 'native-1e4bffc371bc'
 OLD_OUT = PARENT / 'native-7150'
 TARGET = OLD_OUT / 'cargo-target'
@@ -341,7 +341,7 @@ assert hashlib.sha256(data).hexdigest()=='301c39565411bb6eb87e5200420c2f18ab7674
 module=types.ModuleType('pinned_dependency_helper')
 module.__file__=str(out/'dependency_helper.py')
 exec(compile(data,module.__file__,'exec'),module.__dict__)
-module.ROOT=Path('/home/qian-qi/work/chain-qrom-local-20261107-7150')
+module.ROOT=Path('/redacted/home/qian-qi/work/chain-qrom-local-20261107-7150')
 module.OUT=out
 module.EXPECTED='1e4bffc371bcdc53aabc621b6b6cb2485ab36f53'
 raise SystemExit(module.main())

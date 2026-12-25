@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,collections,hashlib,sys
-R=Path("/home/qian-qi/throughput-ci-observation-20261107")
+R=Path("/redacted/home/qian-qi/throughput-ci-observation-20261107")
 D=R/"20261107T155220Z-d26e047dedfc-bb63e773"
 sys.path.insert(0,str(R));from read_ci_metadata import parse_http
 s=json.loads((D/"snapshot.json").read_bytes());jobs=[]

@@ -9,14 +9,14 @@ import stat
 import subprocess
 import time
 
-ROOT = Path('/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
+ROOT = Path('/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
 SOURCE = ROOT / 'chain-publication'
 IMPLEMENTATION = '690f710c1b6808787996e86aa4c36bd53e1f3939'
 TREE = 'b9ff2e5c4ca6e465b86cb4b2bd466ad831147899'
 ARCHIVE_REL = 'evidence/pon-native-demand-acceptance-20261107'
 ARCHIVE = SOURCE / ARCHIVE_REL
 PLAN_REL = 'docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md'
-HEPTA = Path('/home/qian-qi/workspace/pon-hepta-acceptance-525798-20261107-evidence/chain-interop')
+HEPTA = Path('/redacted/home/qian-qi/workspace/pon-hepta-acceptance-525798-20261107-evidence/chain-interop')
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()

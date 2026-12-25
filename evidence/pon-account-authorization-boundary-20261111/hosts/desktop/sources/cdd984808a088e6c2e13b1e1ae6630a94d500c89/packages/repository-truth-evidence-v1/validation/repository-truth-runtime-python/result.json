@@ -2,7 +2,7 @@
   "id": "repository-truth-runtime-python",
   "argv": [
     "env",
-    "TRNM_RUNTIME_RELEASE_PYTHON=/home/qian-qi/chain-pq-a418-final-python-venv/bin/python",
+    "TRNM_RUNTIME_RELEASE_PYTHON=/redacted/home/qian-qi/chain-pq-a418-final-python-venv/bin/python",
     "bash",
     "scripts/ci/ci_job.sh",
     "repository-truth"

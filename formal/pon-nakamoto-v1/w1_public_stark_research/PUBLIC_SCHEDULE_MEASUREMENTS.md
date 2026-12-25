@@ -66,7 +66,7 @@ new output directory and `fixtures/round4-schedule`. It runs both release
 examples from `target-r4-native/release/examples`. A source/binary mismatch or
 failed proof cannot count as a successful sample. The original complete
 campaign directory is
-`/home/qian-qi/work/chain-w1-scheduled-sha-measurements-20261108-f16ac-r4-01`.
+`/redacted/home/qian-qi/work/chain-w1-scheduled-sha-measurements-20261108-f16ac-r4-01`.
 Its durable execution job is `1a1b9848b98-12894-14d8`.
 
 Summary: [summary.json](evidence/public-schedule-r4/summary.json).

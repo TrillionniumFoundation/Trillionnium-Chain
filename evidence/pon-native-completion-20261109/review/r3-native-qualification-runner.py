@@ -1,7 +1,7 @@
 import pathlib,subprocess,json,os,time,hashlib,signal,shutil
 base=pathlib.Path('/data/chain-abg-70ae-20261108');root=base/'source';out=base/'evidence/r3-native-and-clippy';out.mkdir(exist_ok=False)
 target=base/'target-green';target.mkdir(exist_ok=True);tmp=base/'tmp';tmp.mkdir(exist_ok=True)
-prefix=pathlib.Path('/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install')
+prefix=pathlib.Path('/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install')
 openssl=prefix/'bin/openssl'
 assert hashlib.sha256(openssl.read_bytes()).hexdigest()=='8ff7dd91270fd4a8fc377031f0fd2f2cee1cd17a32ce30e4fd773a25730a120f'
 env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1','PYTHONUNBUFFERED':'1','GIT_NO_REPLACE_OBJECTS':'1','GIT_NO_LAZY_FETCH':'1','CARGO_TARGET_DIR':str(target),'CARGO_BUILD_JOBS':'2','TMPDIR':str(tmp),'OPENSSL_DIR':str(prefix),'OPENSSL_STATIC':'1','OPENSSL_CONF':'/dev/null','OPENSSL_MODULES':str(prefix/'lib/ossl-modules'),'TRNM_PQ_OPENSSL':str(openssl)}
@@ -29,8 +29,8 @@ def run(name,args,limit):
  return row['exit_code']
 assert run('preflight',['bash','scripts/project-preflight.sh'],30)==0
 assert run('source-before',['python3','-B','scripts/ci/verify_ci_source.py','--kind','head','--expected-head',expected,'--output',str(out/'source-before.json')],180)==0
-assert run('fmt',['/home/qian-qi/.cargo/bin/cargo','+1.95.0','fmt','--manifest-path','trillionnium/Cargo.toml','--all','--','--check'],180)==0
-cargo=['/home/qian-qi/.cargo/bin/cargo','+1.95.0','test','--locked','--offline','--manifest-path','trillionnium/Cargo.toml','-p','trnm-pon-node','--lib']
+assert run('fmt',['/redacted/home/qian-qi/.cargo/bin/cargo','+1.95.0','fmt','--manifest-path','trillionnium/Cargo.toml','--all','--','--check'],180)==0
+cargo=['/redacted/home/qian-qi/.cargo/bin/cargo','+1.95.0','test','--locked','--offline','--manifest-path','trillionnium/Cargo.toml','-p','trnm-pon-node','--lib']
 assert run('test-roster',cargo+['--','--list'],1800)==0
 roster=(out/'test-roster.stdout').read_text()
 names={line[:-6] for line in roster.splitlines() if line.endswith(': test')}
@@ -57,7 +57,7 @@ for name,selector,limit in groups:
  results.append({'name':name,'selector':selector,'selected_tests':selected,'counts':counts,'pass':passed})
  (out/'retained-results.json').write_text(json.dumps(results,indent=2)+'\n')
  print(json.dumps(results[-1]),flush=True)
-rc=run('strict-clippy',['/home/qian-qi/.cargo/bin/cargo','+1.95.0','clippy','--locked','--offline','--manifest-path','trillionnium/Cargo.toml','--workspace','--all-targets','--all-features','--','-D','warnings'],1800)
+rc=run('strict-clippy',['/redacted/home/qian-qi/.cargo/bin/cargo','+1.95.0','clippy','--locked','--offline','--manifest-path','trillionnium/Cargo.toml','--workspace','--all-targets','--all-features','--','-D','warnings'],1800)
 summary={'actual_distinct_native_passes':len({n for r in results for n in r['selected_tests']})-sum(r['counts']['ignored'] if r['counts'] else 0 for r in results),'schema':'same-committed-source-native-qualification-v1','source_head':expected,'source_tree':git('rev-parse','HEAD^{tree}'),'retained_all_pass':all(r['pass'] for r in results),'strict_clippy_pass':rc==0,'selected_unique_tests':len({n for r in results for n in r['selected_tests']}),'ignored_tests':sum(r['counts']['ignored'] if r['counts'] else 0 for r in results),'fixed_host_contract':False,'production_qualification':'HOLD_NO_GO'}
 (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary),flush=True)
 rc=0 if summary['retained_all_pass'] and summary['strict_clippy_pass'] else 1

@@ -1,7 +1,7 @@
 {
   "schema": "w1-pressure-input-pins-v1",
   "created_utc": "2026-11-08T03:47:29.984150+00:00",
-  "source_repository": "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5",
+  "source_repository": "/redacted/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5",
   "source_head": "cae1e3657b0913991d9465995e709a544218a27c",
   "observed_current_head": "2632d3e5bca93fccc062db6ff4a8470cfc2fa51f",
   "source_worktree_status": " M formal/pon-nakamoto-v1/w1_public_stark_research/examples/carry_backend.rs\n M formal/pon-nakamoto-v1/w1_public_stark_research/examples/mutate_last_query.rs\n M formal/pon-nakamoto-v1/w1_public_stark_research/examples/mutate_structure.rs\n M formal/pon-nakamoto-v1/w1_public_stark_research/examples/packed_carry_backend.rs\n M formal/pon-nakamoto-v1/w1_public_stark_research/src/proof_config.rs\n M formal/pon-nakamoto-v1/w1_public_stark_research/src/proof_wire.rs\n M formal/pon-nakamoto-v1/w1_public_stark_research/tests/wire_admission.rs\n?? formal/pon-nakamoto-v1/physical_strategy_frontier_research/\n?? formal/pon-nakamoto-v1/w1_public_stark_research/examples/hash_role_probe.rs\n?? formal/pon-nakamoto-v1/w1_public_stark_research/results/round3-carry-wire-fixtures/\n?? formal/pon-nakamoto-v1/w1_public_stark_research/security_model_audit/\n",
@@ -37,7 +37,7 @@
         "component": "sha",
         "cost_scope": "one controlled path only; last nonempty multiproof round is not a global worst-case rejection bound",
         "degree_bits": 13,
-        "input": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/sha.proof.bin",
+        "input": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/sha.proof.bin",
         "mode": "last-fold-query-value",
         "mutation": {
           "control_scope": "last fold of the last query; the verifier walks all query fold chains and final-polynomial checks before commit-phase MMCS authentication; actual rejection subtype must be observed",
@@ -48,7 +48,7 @@
           "sibling_value_index_zero_based": 0,
           "typed_path": "opening_proof.commit_phase_openings[12].sibling_values[63][0]"
         },
-        "output": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-query-value/sha.proof.bin",
+        "output": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-query-value/sha.proof.bin",
         "proof_bytes_after": 4356101,
         "proof_bytes_before": 4356101,
         "proof_sha256_after": "762ed0feb2cfb4cdcda708d15588d5ccd718f0d58318b385d4c77658b4629a9f",
@@ -87,7 +87,7 @@
         "component": "sha",
         "cost_scope": "one controlled path only; last nonempty multiproof round is not a global worst-case rejection bound",
         "degree_bits": 13,
-        "input": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/sha.proof.bin",
+        "input": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/sha.proof.bin",
         "mode": "last-fold-auth-sibling",
         "mutation": {
           "control_scope": "last round with external authentication digests, last shared digest, last field element; this is a shared multiproof frontier, not an independent path for the last query",
@@ -114,7 +114,7 @@
           "sibling_hash_index_zero_based": 3,
           "typed_path": "opening_proof.commit_phase_openings[9].opening_proof.sibling_hashes[3][3]"
         },
-        "output": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-auth-sibling/sha.proof.bin",
+        "output": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-auth-sibling/sha.proof.bin",
         "proof_bytes_after": 4356101,
         "proof_bytes_before": 4356101,
         "proof_sha256_after": "aefadf10d1bc8da1cedde4bb84301f076aa511802716b91af252fcb76418a136",
@@ -153,7 +153,7 @@
         "component": "arithmetic",
         "cost_scope": "one controlled path only; last nonempty multiproof round is not a global worst-case rejection bound",
         "degree_bits": 17,
-        "input": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/arith.proof.bin",
+        "input": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/arith.proof.bin",
         "mode": "last-fold-query-value",
         "mutation": {
           "control_scope": "last fold of the last query; the verifier walks all query fold chains and final-polynomial checks before commit-phase MMCS authentication; actual rejection subtype must be observed",
@@ -164,7 +164,7 @@
           "sibling_value_index_zero_based": 0,
           "typed_path": "opening_proof.commit_phase_openings[16].sibling_values[63][0]"
         },
-        "output": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-query-value/arith.proof.bin",
+        "output": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-query-value/arith.proof.bin",
         "proof_bytes_after": 530885,
         "proof_bytes_before": 530885,
         "proof_sha256_after": "fdd8d324ed68caec5495376b9007c2177d7e85e968e28267367ad7049fe5d8ac",
@@ -203,7 +203,7 @@
         "component": "arithmetic",
         "cost_scope": "one controlled path only; last nonempty multiproof round is not a global worst-case rejection bound",
         "degree_bits": 17,
-        "input": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/arith.proof.bin",
+        "input": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/arith.proof.bin",
         "mode": "last-fold-auth-sibling",
         "mutation": {
           "control_scope": "last round with external authentication digests, last shared digest, last field element; this is a shared multiproof frontier, not an independent path for the last query",
@@ -234,7 +234,7 @@
           "sibling_hash_index_zero_based": 1,
           "typed_path": "opening_proof.commit_phase_openings[13].opening_proof.sibling_hashes[1][3]"
         },
-        "output": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-auth-sibling/arith.proof.bin",
+        "output": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-auth-sibling/arith.proof.bin",
         "proof_bytes_after": 530885,
         "proof_bytes_before": 530885,
         "proof_sha256_after": "028d242b194f2fcb91d3a30c5970954966975c3e96e3fc44e29c02a4459544d7",
@@ -267,7 +267,7 @@
   ],
   "files": {
     "verifier": {
-      "path": "/home/qian-qi/work/w1-pressure-f16ac5-20261108/guarded-baseline-verifier",
+      "path": "/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/guarded-baseline-verifier",
       "bytes": 2212368,
       "sha256": "44c0d3b88a1d8198c4db0ba3b27ed1072faf69377773fa97e835c8ccb8e2bd94",
       "dev": 2050,
@@ -358,7 +358,7 @@
       "sha256": "d1db8a58108702548ce801d6c8b558d49f975f72b6461d2d59be7d92c6b3c0d3"
     },
     "expected-header.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
       "bytes": 318,
       "sha256": "7b96038f228a1eedccf7b29ffc54802aba691be7259e33937846c6bf6126d78f",
       "dev": 2050,
@@ -369,7 +369,7 @@
       "copy": "expected-header.bin"
     },
     "expected-artifacts.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
       "bytes": 64,
       "sha256": "802adcdd951cfb4cd7271df22c3bca6af66fee9f40454c74f8b5ff2c98a1b683",
       "dev": 2050,
@@ -380,7 +380,7 @@
       "copy": "expected-artifacts.bin"
     },
     "original/statement.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/statement.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/statement.bin",
       "bytes": 377290,
       "sha256": "d8b06f64c5e3ff0242e1fe30110280be56fe9eca9cfb55086f7ed7ab5bdb3b6c",
       "dev": 2050,
@@ -391,7 +391,7 @@
       "copy": "original/statement.bin"
     },
     "original/sha.proof.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/sha.proof.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/sha.proof.bin",
       "bytes": 4356101,
       "sha256": "ca4867c63de4f0d247930944d4c47d87342a4945a399abe9f8a57eba2502e33c",
       "dev": 2050,
@@ -402,7 +402,7 @@
       "copy": "original/sha.proof.bin"
     },
     "original/arith.proof.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/arith.proof.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/arith.proof.bin",
       "bytes": 530885,
       "sha256": "cfce6e90bd1f171ab6d202e70f2e442f8a88e490a22c806275dde2af1d6cf204",
       "dev": 2050,
@@ -413,7 +413,7 @@
       "copy": "original/arith.proof.bin"
     },
     "history/mutate-sha-last-fold-query-value.observation.json": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/mutate-sha-last-fold-query-value.observation.json",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/mutate-sha-last-fold-query-value.observation.json",
       "bytes": 4101,
       "sha256": "144688e590d76361629a9acf10dd02e4757b9b8de4f6c101f7324615d0b8c3a7",
       "dev": 2050,
@@ -424,7 +424,7 @@
       "copy": "history/mutate-sha-last-fold-query-value.observation.json"
     },
     "history/verify-sha-last-fold-query-value.observation.json": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/verify-sha-last-fold-query-value.observation.json",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/verify-sha-last-fold-query-value.observation.json",
       "bytes": 3454,
       "sha256": "a41007f50d3b3585f1ef1b2d4f6256d35f029ee4e07bea7bd72920a7acea64ff",
       "dev": 2050,
@@ -435,7 +435,7 @@
       "copy": "history/verify-sha-last-fold-query-value.observation.json"
     },
     "cases/sha-last-fold-query-value/statement.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-query-value/statement.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-query-value/statement.bin",
       "bytes": 377290,
       "sha256": "d8b06f64c5e3ff0242e1fe30110280be56fe9eca9cfb55086f7ed7ab5bdb3b6c",
       "dev": 2050,
@@ -446,7 +446,7 @@
       "copy": "cases/sha-last-fold-query-value/statement.bin"
     },
     "cases/sha-last-fold-query-value/sha.proof.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-query-value/sha.proof.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-query-value/sha.proof.bin",
       "bytes": 4356101,
       "sha256": "762ed0feb2cfb4cdcda708d15588d5ccd718f0d58318b385d4c77658b4629a9f",
       "dev": 2050,
@@ -457,7 +457,7 @@
       "copy": "cases/sha-last-fold-query-value/sha.proof.bin"
     },
     "cases/sha-last-fold-query-value/arith.proof.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-query-value/arith.proof.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-query-value/arith.proof.bin",
       "bytes": 530885,
       "sha256": "cfce6e90bd1f171ab6d202e70f2e442f8a88e490a22c806275dde2af1d6cf204",
       "dev": 2050,
@@ -468,7 +468,7 @@
       "copy": "cases/sha-last-fold-query-value/arith.proof.bin"
     },
     "history/mutate-sha-last-fold-auth-sibling.observation.json": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/mutate-sha-last-fold-auth-sibling.observation.json",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/mutate-sha-last-fold-auth-sibling.observation.json",
       "bytes": 4327,
       "sha256": "885020fc70b516fcb8635e3772a3b5ed2b197131154414d46260c2aadc4cbb43",
       "dev": 2050,
@@ -479,7 +479,7 @@
       "copy": "history/mutate-sha-last-fold-auth-sibling.observation.json"
     },
     "history/verify-sha-last-fold-auth-sibling.observation.json": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/verify-sha-last-fold-auth-sibling.observation.json",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/verify-sha-last-fold-auth-sibling.observation.json",
       "bytes": 3485,
       "sha256": "6d95e51dba5e5d7beb71b093bba4843f7f300be1951e4ce12a17a9b3a18e94b4",
       "dev": 2050,
@@ -490,7 +490,7 @@
       "copy": "history/verify-sha-last-fold-auth-sibling.observation.json"
     },
     "cases/sha-last-fold-auth-sibling/statement.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-auth-sibling/statement.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-auth-sibling/statement.bin",
       "bytes": 377290,
       "sha256": "d8b06f64c5e3ff0242e1fe30110280be56fe9eca9cfb55086f7ed7ab5bdb3b6c",
       "dev": 2050,
@@ -501,7 +501,7 @@
       "copy": "cases/sha-last-fold-auth-sibling/statement.bin"
     },
     "cases/sha-last-fold-auth-sibling/sha.proof.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-auth-sibling/sha.proof.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-auth-sibling/sha.proof.bin",
       "bytes": 4356101,
       "sha256": "aefadf10d1bc8da1cedde4bb84301f076aa511802716b91af252fcb76418a136",
       "dev": 2050,
@@ -512,7 +512,7 @@
       "copy": "cases/sha-last-fold-auth-sibling/sha.proof.bin"
     },
     "cases/sha-last-fold-auth-sibling/arith.proof.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-auth-sibling/arith.proof.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/sha-last-fold-auth-sibling/arith.proof.bin",
       "bytes": 530885,
       "sha256": "cfce6e90bd1f171ab6d202e70f2e442f8a88e490a22c806275dde2af1d6cf204",
       "dev": 2050,
@@ -523,7 +523,7 @@
       "copy": "cases/sha-last-fold-auth-sibling/arith.proof.bin"
     },
     "history/mutate-arith-last-fold-query-value.observation.json": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/mutate-arith-last-fold-query-value.observation.json",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/mutate-arith-last-fold-query-value.observation.json",
       "bytes": 4123,
       "sha256": "b0aa339a1471efad6244fb57fbf1dfc67e81c8f2606df48bbbf353de20bbcb49",
       "dev": 2050,
@@ -534,7 +534,7 @@
       "copy": "history/mutate-arith-last-fold-query-value.observation.json"
     },
     "history/verify-arith-last-fold-query-value.observation.json": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/verify-arith-last-fold-query-value.observation.json",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/verify-arith-last-fold-query-value.observation.json",
       "bytes": 3681,
       "sha256": "298afe89193277b1bd4fb83b32b1f79cadbaddc3afc9a1291ddfb6a664e06318",
       "dev": 2050,
@@ -545,7 +545,7 @@
       "copy": "history/verify-arith-last-fold-query-value.observation.json"
     },
     "cases/arith-last-fold-query-value/statement.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-query-value/statement.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-query-value/statement.bin",
       "bytes": 377290,
       "sha256": "d8b06f64c5e3ff0242e1fe30110280be56fe9eca9cfb55086f7ed7ab5bdb3b6c",
       "dev": 2050,
@@ -556,7 +556,7 @@
       "copy": "cases/arith-last-fold-query-value/statement.bin"
     },
     "cases/arith-last-fold-query-value/sha.proof.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-query-value/sha.proof.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-query-value/sha.proof.bin",
       "bytes": 4356101,
       "sha256": "ca4867c63de4f0d247930944d4c47d87342a4945a399abe9f8a57eba2502e33c",
       "dev": 2050,
@@ -567,7 +567,7 @@
       "copy": "cases/arith-last-fold-query-value/sha.proof.bin"
     },
     "cases/arith-last-fold-query-value/arith.proof.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-query-value/arith.proof.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-query-value/arith.proof.bin",
       "bytes": 530885,
       "sha256": "fdd8d324ed68caec5495376b9007c2177d7e85e968e28267367ad7049fe5d8ac",
       "dev": 2050,
@@ -578,7 +578,7 @@
       "copy": "cases/arith-last-fold-query-value/arith.proof.bin"
     },
     "history/mutate-arith-last-fold-auth-sibling.observation.json": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/mutate-arith-last-fold-auth-sibling.observation.json",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/mutate-arith-last-fold-auth-sibling.observation.json",
       "bytes": 4402,
       "sha256": "4d230d1ad6687172db43dca5bbf4a70b24f383ec85c12e51c55cff4149241e5c",
       "dev": 2050,
@@ -589,7 +589,7 @@
       "copy": "history/mutate-arith-last-fold-auth-sibling.observation.json"
     },
     "history/verify-arith-last-fold-auth-sibling.observation.json": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/verify-arith-last-fold-auth-sibling.observation.json",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/verify-arith-last-fold-auth-sibling.observation.json",
       "bytes": 3692,
       "sha256": "89e814bc3c7eb4cac8fde3e6f0c5b6ccb575d4e83a4a595133ef9d1614a0695f",
       "dev": 2050,
@@ -600,7 +600,7 @@
       "copy": "history/verify-arith-last-fold-auth-sibling.observation.json"
     },
     "cases/arith-last-fold-auth-sibling/statement.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-auth-sibling/statement.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-auth-sibling/statement.bin",
       "bytes": 377290,
       "sha256": "d8b06f64c5e3ff0242e1fe30110280be56fe9eca9cfb55086f7ed7ab5bdb3b6c",
       "dev": 2050,
@@ -611,7 +611,7 @@
       "copy": "cases/arith-last-fold-auth-sibling/statement.bin"
     },
     "cases/arith-last-fold-auth-sibling/sha.proof.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-auth-sibling/sha.proof.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-auth-sibling/sha.proof.bin",
       "bytes": 4356101,
       "sha256": "ca4867c63de4f0d247930944d4c47d87342a4945a399abe9f8a57eba2502e33c",
       "dev": 2050,
@@ -622,7 +622,7 @@
       "copy": "cases/arith-last-fold-auth-sibling/sha.proof.bin"
     },
     "cases/arith-last-fold-auth-sibling/arith.proof.bin": {
-      "path": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-auth-sibling/arith.proof.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/late-query-campaign/arith-last-fold-auth-sibling/arith.proof.bin",
       "bytes": 530885,
       "sha256": "028d242b194f2fcb91d3a30c5970954966975c3e96e3fc44e29c02a4459544d7",
       "dev": 2050,

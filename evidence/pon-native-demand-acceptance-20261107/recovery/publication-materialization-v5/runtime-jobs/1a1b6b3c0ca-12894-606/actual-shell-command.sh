@@ -1,6 +1,6 @@
 /usr/bin/python3 - <<'PY'
 import os,json,pathlib,subprocess,hashlib,time,collections
-r=pathlib.Path('/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2'); out=r/'publication-materialization-v5';out.mkdir(exist_ok=False)
+r=pathlib.Path('/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2'); out=r/'publication-materialization-v5';out.mkdir(exist_ok=False)
 env=dict(os.environ,GIT_NO_LAZY_FETCH='1',GIT_TERMINAL_PROMPT='0');base=['/usr/bin/git','--no-replace-objects','--git-dir='+str(r/'chain.git')]
 def run(args,timeout=90): return subprocess.run(args,capture_output=True,env=env,timeout=timeout)
 def git(*args):

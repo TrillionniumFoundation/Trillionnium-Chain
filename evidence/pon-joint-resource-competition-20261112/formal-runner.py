@@ -27,7 +27,7 @@ MODULES = (
     "test_branch_time_daa_v1",
     "test_joint_consensus_qualification",
 )
-ROOT = Path("/home/qian-qi/work/chain-daa-resource-competition-20261112-600e")
+ROOT = Path("/redacted/home/qian-qi/work/chain-daa-resource-competition-20261112-600e")
 
 
 def now():
@@ -108,7 +108,7 @@ def main():
     if not re.fullmatch(r"[0-9a-f]{40}", args.source):
         raise ValueError("EXACT_SOURCE_REQUIRED")
     out = args.out.absolute()
-    if out.is_relative_to(ROOT) or not out.is_relative_to(Path("/home/qian-qi/work")):
+    if out.is_relative_to(ROOT) or not out.is_relative_to(Path("/redacted/home/qian-qi/work")):
         raise ValueError("OUTPUT_MUST_BE_EXTERNAL_WORK_DIRECTORY")
     out.mkdir(exist_ok=False)
     python = "/usr/bin/python3"

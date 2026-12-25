@@ -1,7 +1,7 @@
 {
   "label": "rustc-native-cfg",
   "command": [
-    "/home/qian-qi/.cargo/bin/rustc",
+    "/redacted/home/qian-qi/.cargo/bin/rustc",
     "+1.95.0",
     "--print",
     "cfg",

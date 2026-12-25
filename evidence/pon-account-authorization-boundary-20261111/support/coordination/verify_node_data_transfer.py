@@ -23,7 +23,7 @@ ROOT = BASE / 'desktop-evidence' / HEAD
 ARCHIVE = ROOT / 'desktop-node-retained-data-evidence-v1.tar.gz'
 EXTRACTED = ROOT / 'node-retained-data-evidence-v1'
 REPORT = ROOT / 'node-retained-data-transfer-verification.json'
-REMOTE_ARCHIVE = '/home/qian-qi/chain-pq-a418-final-ci-tools/desktop-node-retained-data-evidence-v1.tar.gz'
+REMOTE_ARCHIVE = '/redacted/home/qian-qi/chain-pq-a418-final-ci-tools/desktop-node-retained-data-evidence-v1.tar.gz'
 IDS = ['node-retained-data-preflight', 'node-retained-data-source-before',
        'node-retained-data-all-targets', 'node-retained-data-source-after']
 

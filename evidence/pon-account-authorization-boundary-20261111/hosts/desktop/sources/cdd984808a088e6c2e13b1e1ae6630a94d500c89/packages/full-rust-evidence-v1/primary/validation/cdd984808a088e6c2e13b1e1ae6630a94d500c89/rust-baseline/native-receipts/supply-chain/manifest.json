@@ -30,10 +30,10 @@
   "observations": [
     {
       "command": [
-        "/home/qian-qi/chain-pq-a418-final-ci-tools/deny-0.20.2/bin/cargo-deny",
+        "/redacted/home/qian-qi/chain-pq-a418-final-ci-tools/deny-0.20.2/bin/cargo-deny",
         "--version"
       ],
-      "cwd": "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
+      "cwd": "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
       "elapsed_ns": 11921916220,
       "executed": true,
       "exit_code": 0,
@@ -53,7 +53,7 @@
         "--manifest-path",
         "trillionnium/Cargo.toml"
       ],
-      "cwd": "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
+      "cwd": "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
       "elapsed_ns": 12623310757,
       "executed": true,
       "exit_code": 0,
@@ -73,7 +73,7 @@
         "--manifest-path",
         "tests/fuzz/Cargo.toml"
       ],
-      "cwd": "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
+      "cwd": "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
       "elapsed_ns": 12242371125,
       "executed": true,
       "exit_code": 0,
@@ -87,7 +87,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/chain-pq-a418-final-ci-tools/deny-0.20.2/bin/cargo-deny",
+        "/redacted/home/qian-qi/chain-pq-a418-final-ci-tools/deny-0.20.2/bin/cargo-deny",
         "--manifest-path",
         "trillionnium/Cargo.toml",
         "--config",
@@ -96,7 +96,7 @@
         "fetch",
         "db"
       ],
-      "cwd": "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
+      "cwd": "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
       "elapsed_ns": 15822485976,
       "executed": true,
       "exit_code": 0,
@@ -112,13 +112,13 @@
       "command": [
         "git",
         "-C",
-        "/home/qian-qi/chain-pq-a418-final-cargo-home/advisory-dbs/advisory-db-3157b0e258782691",
+        "/redacted/home/qian-qi/chain-pq-a418-final-cargo-home/advisory-dbs/advisory-db-3157b0e258782691",
         "archive",
         "--format=tar.gz",
-        "--output=/home/qian-qi/chain-pq-a418-final-records/validation/cdd984808a088e6c2e13b1e1ae6630a94d500c89/rust-baseline/native-receipts/supply-chain/advisories-0-28d73fc95e5972af3403225a217def57dcaba3c4.tar.gz",
+        "--output=/redacted/home/qian-qi/chain-pq-a418-final-records/validation/cdd984808a088e6c2e13b1e1ae6630a94d500c89/rust-baseline/native-receipts/supply-chain/advisories-0-28d73fc95e5972af3403225a217def57dcaba3c4.tar.gz",
         "28d73fc95e5972af3403225a217def57dcaba3c4"
       ],
-      "cwd": "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
+      "cwd": "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
       "elapsed_ns": 12279737993,
       "executed": true,
       "exit_code": 0,
@@ -132,7 +132,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/chain-pq-a418-final-ci-tools/deny-0.20.2/bin/cargo-deny",
+        "/redacted/home/qian-qi/chain-pq-a418-final-ci-tools/deny-0.20.2/bin/cargo-deny",
         "--manifest-path",
         "trillionnium/Cargo.toml",
         "--config",
@@ -147,7 +147,7 @@
         "bans",
         "sources"
       ],
-      "cwd": "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
+      "cwd": "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
       "elapsed_ns": 12817901057,
       "executed": true,
       "exit_code": 0,
@@ -161,7 +161,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/chain-pq-a418-final-ci-tools/deny-0.20.2/bin/cargo-deny",
+        "/redacted/home/qian-qi/chain-pq-a418-final-ci-tools/deny-0.20.2/bin/cargo-deny",
         "--manifest-path",
         "tests/fuzz/Cargo.toml",
         "--config",
@@ -176,7 +176,7 @@
         "bans",
         "sources"
       ],
-      "cwd": "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
+      "cwd": "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
       "elapsed_ns": 12746902082,
       "executed": true,
       "exit_code": 0,

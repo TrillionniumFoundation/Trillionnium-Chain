@@ -1,6 +1,6 @@
 /usr/bin/python3 - <<'PY'
 import os,json,pathlib,subprocess
-r=pathlib.Path('/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
+r=pathlib.Path('/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
 for sub in ('publication-materialization-v4','chain-publication'):
  p=r/sub
  print(json.dumps({'kind':'directory','path':str(p),'items':[{'name':x.name,'directory':x.is_dir(),'bytes':None if x.is_dir() else x.stat().st_size} for x in sorted(p.iterdir())][:100] if p.exists() else None}))

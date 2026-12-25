@@ -13,7 +13,7 @@ import subprocess
 import tarfile
 import time
 
-ROOT = Path('/home/qian-qi/work/chain-pq-composition-663507-20261108')
+ROOT = Path('/redacted/home/qian-qi/work/chain-pq-composition-663507-20261108')
 REPO = ROOT / 'repo'
 REPOSITORY = 'TrillionniumFoundation/Trillionnium-Chain'
 CANDIDATE_BRANCH = 'fix/chain-pq-composition-20261108-663507'

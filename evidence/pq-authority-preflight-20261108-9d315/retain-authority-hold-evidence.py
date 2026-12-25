@@ -28,7 +28,7 @@ import time
 import traceback
 sys.dont_write_bytecode = True
 
-TASK = Path('/home/qian-qi/work/chain-pq-authority-20261108-9d315')
+TASK = Path('/redacted/home/qian-qi/work/chain-pq-authority-20261108-9d315')
 REPO = TASK / 'repo'
 EV_REL = 'evidence/pq-authority-preflight-20261108-9d315'
 EV = REPO / EV_REL
@@ -45,7 +45,7 @@ LIBTEST_SUMMARY = re.compile(
     r'^test result: ok\. (\d+) passed; (\d+) failed; (\d+) ignored; '
     r'(\d+) measured; (\d+) filtered out;.*$', re.M)
 LIBTEST_NAME = re.compile(r'^test ([A-Za-z0-9_:]+) \.\.\. (ok|FAILED|ignored(?:,.*)?)$', re.M)
-PROVIDER_ROOT = Path('/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
+PROVIDER_ROOT = Path('/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
 PROVIDER = PROVIDER_ROOT / 'build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install'
 PROVIDER_FILES = {
     'bin/openssl': (8933408, '8ff7dd91270fd4a8fc377031f0fd2f2cee1cd17a32ce30e4fd773a25730a120f'),

@@ -2,7 +2,7 @@ from pathlib import Path,PurePosixPath
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
 import json,hashlib,subprocess,sys,os,stat,zipfile
-ROOT=Path("/home/qian-qi/throughput-ci-observation-20261107");SNAP=ROOT/"20261107T155220Z-d26e047dedfc-bb63e773"
+ROOT=Path("/redacted/home/qian-qi/throughput-ci-observation-20261107");SNAP=ROOT/"20261107T155220Z-d26e047dedfc-bb63e773"
 OUT=SNAP/"history-artifact-read-v1";OUT.mkdir()
 sys.path.insert(0,str(ROOT));from read_ci_metadata import parse_http
 s=json.loads((SNAP/"snapshot.json").read_bytes());arts=[]

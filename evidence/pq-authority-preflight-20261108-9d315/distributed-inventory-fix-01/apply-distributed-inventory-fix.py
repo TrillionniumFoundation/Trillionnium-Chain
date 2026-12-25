@@ -12,7 +12,7 @@ import shutil
 import subprocess
 import time
 
-ROOT = Path('/home/qian-qi/work/chain-pq-authority-20261108-9d315')
+ROOT = Path('/redacted/home/qian-qi/work/chain-pq-authority-20261108-9d315')
 REPO = ROOT / 'repo'
 OUT = ROOT / 'validation/distributed-inventory-fix-01'
 PARENT = '527e2e58db6d7c1fd84ba88c3131289edea86b1d'

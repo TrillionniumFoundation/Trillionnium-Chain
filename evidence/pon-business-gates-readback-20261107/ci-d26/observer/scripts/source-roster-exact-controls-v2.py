@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,hashlib,collections
-D=Path("/home/qian-qi/throughput-ci-observation-20261107/20261107T155220Z-d26e047dedfc-bb63e773")
+D=Path("/redacted/home/qian-qi/throughput-ci-observation-20261107/20261107T155220Z-d26e047dedfc-bb63e773")
 old=D/"final-native-source-stage-roster-v1.json";v=json.loads(old.read_bytes())
 before={"Verify source and original project boundary","Reserve observations and verify ordered source identity","Reserve records and verify ordered source identity"}
 after={"Reverify exact unchanged source","Verify measured source after execution","Verify observed source after execution"}

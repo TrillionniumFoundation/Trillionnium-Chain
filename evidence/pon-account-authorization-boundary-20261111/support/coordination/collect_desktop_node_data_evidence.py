@@ -15,9 +15,9 @@ import subprocess
 import tarfile
 
 HEAD = "cdd984808a088e6c2e13b1e1ae6630a94d500c89"
-SOURCE = Path("/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final")
-RECORDS = Path("/home/qian-qi/chain-pq-a418-final-records")
-ARCHIVE = Path("/home/qian-qi/chain-pq-a418-final-ci-tools/desktop-node-retained-data-evidence-v1.tar.gz")
+SOURCE = Path("/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final")
+RECORDS = Path("/redacted/home/qian-qi/chain-pq-a418-final-records")
+ARCHIVE = Path("/redacted/home/qian-qi/chain-pq-a418-final-ci-tools/desktop-node-retained-data-evidence-v1.tar.gz")
 RECORD_IDS = ("node-retained-data-preflight", "node-retained-data-source-before", "node-retained-data-all-targets", "node-retained-data-source-after")
 PARENT_JOB_ID = "1a1c8ba754b-135c4-1d3"
 

@@ -8,12 +8,12 @@ import sys
 import sysconfig
 import time
 
-ROOT = Path('/home/qq/work/chain-bt-owner-convergence-20261112-4a0b')
+ROOT = Path('/redacted/home/qq/work/chain-bt-owner-convergence-20261112-4a0b')
 BASE = Path(str(ROOT) + '-validation')
 OUT = BASE / 'private-runtime02-projection'
-NEW = Path('/home/qq/work/chain-bt-4a0b-runtime02')
-OLD_ENV = '/home/qq/hepta-smollm2-weight-research-20261103/ci-env'
-OLD_PYTHON = '/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu'
+NEW = Path('/redacted/home/qq/work/chain-bt-4a0b-runtime02')
+OLD_ENV = '/redacted/home/qq/hepta-smollm2-weight-research-20261103/ci-env'
+OLD_PYTHON = '/redacted/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu'
 CONTRACT_SHA = 'b947b8eaee6dcf4f2f932c22df7e4d989f27171702314e59b03f391ceebe7bbc'
 PYTHON_SHA = '23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5'
 

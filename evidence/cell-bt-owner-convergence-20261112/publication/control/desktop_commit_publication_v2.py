@@ -10,8 +10,8 @@ from pathlib import Path
 import subprocess
 import time
 
-REPO = Path('/home/qian-qi/work/chain-bt-4a0b-publication02')
-CONTROL = Path('/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control')
+REPO = Path('/redacted/home/qian-qi/work/chain-bt-4a0b-publication02')
+CONTROL = Path('/redacted/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control')
 PARENT = '031d442dd0acb693afcfaf42f9cc4db446ba52cb'
 BRANCH = 'fix/chain-bt-owner-convergence-20261112-4a0b'
 ORIGIN = 'https://github.com/TrillionniumFoundation/Trillionnium-Chain.git'

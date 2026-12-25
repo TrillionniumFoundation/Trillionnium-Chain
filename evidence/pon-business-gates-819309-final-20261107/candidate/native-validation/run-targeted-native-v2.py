@@ -12,7 +12,7 @@ import subprocess
 import sys
 import time
 
-BASE = Path("/home/qian-qi/chain-throughput-local-admin-20261107")
+BASE = Path("/redacted/home/qian-qi/chain-throughput-local-admin-20261107")
 WORK = Path(__file__).resolve().parent
 REQ_FILE = WORK / "requirements-v2.json"
 REQ_SHA = "2aee4a85af649777966c2d3a57e7252e35e48ba2ea70da4608e6a0bfa7ad4f42"

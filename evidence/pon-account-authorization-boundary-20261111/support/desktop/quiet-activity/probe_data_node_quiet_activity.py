@@ -8,7 +8,7 @@ import time
 
 JOB = '1a1c8ba754b-135c4-1d3'
 MAIN_PID = 2987481
-STDOUT = Path('/home/qian-qi/chain-pq-a418-final-records/validation/cdd984808a088e6c2e13b1e1ae6630a94d500c89/node-retained-data-all-targets/stdout.log')
+STDOUT = Path('/redacted/home/qian-qi/chain-pq-a418-final-records/validation/cdd984808a088e6c2e13b1e1ae6630a94d500c89/node-retained-data-all-targets/stdout.log')
 
 
 def integer_pairs(path):
@@ -60,7 +60,7 @@ def sample():
     except (OSError, ValueError, RuntimeError) as error:
         result['probe_error'] = str(error)
     result['filesystems'] = {}
-    for value in ('/data', '/tmp', '/home/qian-qi'):
+    for value in ('/data', '/tmp', '/redacted/home/qian-qi'):
         try:
             fs = os.statvfs(value)
             result['filesystems'][value] = {'device': os.stat(value).st_dev,

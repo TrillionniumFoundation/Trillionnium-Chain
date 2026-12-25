@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,hashlib,sys
-ROOT=Path("/home/qian-qi/throughput-ci-observation-20261107");SNAP=ROOT/"20261107T155220Z-d26e047dedfc-bb63e773";D=SNAP/"history-artifact-read-v1"
+ROOT=Path("/redacted/home/qian-qi/throughput-ci-observation-20261107");SNAP=ROOT/"20261107T155220Z-d26e047dedfc-bb63e773";D=SNAP/"history-artifact-read-v1"
 sys.path.insert(0,str(ROOT/"pinned-readers-d26-v1/scripts/ci"))
 from run_history_native import validate_summary,SELECTOR
 from check_required_native_test import validate as validate_named

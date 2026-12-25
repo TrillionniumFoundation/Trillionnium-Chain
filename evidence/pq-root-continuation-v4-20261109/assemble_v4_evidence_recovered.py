@@ -14,7 +14,7 @@ import subprocess
 import tempfile
 import zipfile
 
-BASE = Path('/home/qq/trnm-v4-e12ecc-recovery')
+BASE = Path('/redacted/home/qq/trnm-v4-e12ecc-recovery')
 ROOT = BASE / 'repo'
 SOURCE = '0d99924005b70b1308bf3e62c53e9300fbb4aac4'
 INITIAL = 'db48af79b9686f2c7bb50ff7dde9b2233fe32fb8'

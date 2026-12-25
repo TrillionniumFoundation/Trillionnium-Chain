@@ -1,6 +1,6 @@
 import ast,datetime,hashlib,json,os,pathlib,subprocess,sys,time,traceback
-ROOT=pathlib.Path("/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107")
-OUT=pathlib.Path("/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1")
+ROOT=pathlib.Path("/redacted/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107")
+OUT=pathlib.Path("/redacted/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1")
 ISO=OUT/"isolated-original-object-pack.git";VIEW=OUT/"original-objects-readonly-view.git"
 SOURCE="9fedf7ecbbe07177069c030592b4e03dcffebb81"
 ENV=dict(os.environ,GIT_NO_LAZY_FETCH="1",GIT_NO_REPLACE_OBJECTS="1",GIT_TERMINAL_PROMPT="0",PYTHONDONTWRITEBYTECODE="1")

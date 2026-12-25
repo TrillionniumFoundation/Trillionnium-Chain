@@ -29,7 +29,7 @@ import time
 import traceback
 
 
-TASK = Path('/home/qian-qi/work/chain-pq-authority-20261108-9d315')
+TASK = Path('/redacted/home/qian-qi/work/chain-pq-authority-20261108-9d315')
 REPO = TASK / 'repo'
 OUT = TASK / 'validation/final-evidence-collection-01'
 EV_REL = 'evidence/pq-authority-preflight-20261108-9d315'
@@ -90,7 +90,7 @@ LIBTEST_NAME = re.compile(r'^test ([A-Za-z0-9_:]+) \.\.\. (ok|FAILED|ignored(?:,
 LIBTEST_ANY_SUMMARY = re.compile(
     r'^test result: (ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) ignored; '
     r'(\d+) measured; (\d+) filtered out;.*$', re.M)
-PROVIDER_ROOT = Path('/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
+PROVIDER_ROOT = Path('/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
 PROVIDER = PROVIDER_ROOT / 'build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install'
 PROVIDER_FILES = {
     'bin/openssl': (8933408, '8ff7dd91270fd4a8fc377031f0fd2f2cee1cd17a32ce30e4fd773a25730a120f'),
@@ -527,7 +527,7 @@ def validate_fixture_fix(expected_head: str, tree: str, validation_directory: st
             and native['passed_names'] == [FIX_TEST_NAME] and native['ignored_names'] == [],
             'supplement is not the one exact native expiry test')
     require(target['argv'] == [
-        '/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo',
+        '/redacted/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo',
         'test', '--locked', '--offline', '--manifest-path', 'trillionnium/Cargo.toml',
         '-p', 'trnm-pon-node', '--lib', '--all-features', FIX_TEST_NAME,
         '--', '--exact', '--show-output', '--test-threads=1'], 'supplementary native selector differs')

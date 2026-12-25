@@ -11,11 +11,11 @@ import subprocess
 import sys
 import time
 
-ROOT = Path('/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
+ROOT = Path('/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
 SOURCE = ROOT / 'chain-source-bounded'
 EXPECTED = '690f710c1b6808787996e86aa4c36bd53e1f3939'
 EXPECTED_SOURCE = 'f9b57e33935e7c767accd80b193b88bc51d42ff1e1e6d33d9da4d5f60725ee98'
-COMPILER = Path('/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu')
+COMPILER = Path('/redacted/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu')
 OUT = ROOT / 'recovery-core-gates-690f-v1'
 OUT.mkdir()
 

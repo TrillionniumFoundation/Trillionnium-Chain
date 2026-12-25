@@ -19,25 +19,25 @@ import time
 from types import SimpleNamespace
 
 
-REPO = Path('/home/qq/work/chain-cell-four-gates-20261111-2bfb')
+REPO = Path('/redacted/home/qq/work/chain-cell-four-gates-20261111-2bfb')
 SOURCE = '030de92be05bfd4f73e199098c12dfeaedf29b17'
 TREE = '21e970bfdb11ab64403d2af5f3c56536a2961f80'
-TARGET = Path('/home/qq/work/chain-cell-four-gates-2bfb-target-c1')
-CANDIDATE = Path('/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/summary.json')
-OBSERVERS = Path('/home/qq/work/chain-cell-four-gates-2bfb-c3-observers')
-MODEL_EVIDENCE = Path('/home/qq/work/chain-cell-four-gates-2bfb-real-operation-01-evidence')
-MODEL_OUTPUT = Path('/home/qq/work/chain-cell-four-gates-2bfb-real-operation-01')
-RECORDS = Path('/home/qq/work/chain-cell-four-gates-2bfb-c3-phase-supervisor')
-MODEL_RUNNER = Path('/home/qq/work/run_cell_four_gates_paged_operation_2bfb.py')
+TARGET = Path('/redacted/home/qq/work/chain-cell-four-gates-2bfb-target-c1')
+CANDIDATE = Path('/redacted/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/summary.json')
+OBSERVERS = Path('/redacted/home/qq/work/chain-cell-four-gates-2bfb-c3-observers')
+MODEL_EVIDENCE = Path('/redacted/home/qq/work/chain-cell-four-gates-2bfb-real-operation-01-evidence')
+MODEL_OUTPUT = Path('/redacted/home/qq/work/chain-cell-four-gates-2bfb-real-operation-01')
+RECORDS = Path('/redacted/home/qq/work/chain-cell-four-gates-2bfb-c3-phase-supervisor')
+MODEL_RUNNER = Path('/redacted/home/qq/work/run_cell_four_gates_paged_operation_2bfb.py')
 MODEL_RUNNER_PIN = 'b407dcfc881589388cbd0f2f0a29273647780184f745e2b1db04e193225b0481'
-FRESH_SPEC = Path('/home/qq/work/cell-four-gates-paged-source-operation-01.json')
+FRESH_SPEC = Path('/redacted/home/qq/work/cell-four-gates-paged-source-operation-01.json')
 FRESH_SPEC_PIN = 'cfeb462afd142ba0c2dd29f722216161346810038e19c0ac1815b12f4828d107'
-ORIGINAL_SPEC = Path('/home/qq/work/chain-cell-paged-model-34e09-20261110/evidence/cell-paged-model-release-34e09-20261110/paged-source-inputs.operation02.release.v1.json')
+ORIGINAL_SPEC = Path('/redacted/home/qq/work/chain-cell-paged-model-34e09-20261110/evidence/cell-paged-model-release-34e09-20261110/paged-source-inputs.operation02.release.v1.json')
 ORIGINAL_SPEC_PIN = 'f1a5f11fafda16ff865b1cc71fab4d64aa652e2ca7addb5a2a3ab9ce03deead6'
-PROVIDER = Path('/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install')
+PROVIDER = Path('/redacted/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install')
 PROVIDER_PIN = 'ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62'
-RUST_BIN = '/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin'
-CARGO_HOME = '/home/qq/.cargo'
+RUST_BIN = '/redacted/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin'
+CARGO_HOME = '/redacted/home/qq/.cargo'
 CONTROLLER_WAIT_SECONDS = 7200
 
 

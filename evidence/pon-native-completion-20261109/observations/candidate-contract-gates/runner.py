@@ -15,7 +15,7 @@ ROOT = Path("/data/chain-abg-70ae-20261108/source")
 OUT = Path("/data/chain-abg-70ae-20261108/evidence/candidate-contract-gates")
 HEAD = "29ac3c8e86ebc59462da45d10fced1ca020e02c9"
 TREE = "46164cd85fff00e3a080acc29fef25a27751082b"
-CARGO = "/home/qian-qi/.cargo/bin/cargo"
+CARGO = "/redacted/home/qian-qi/.cargo/bin/cargo"
 OUT.mkdir(parents=True, exist_ok=False)
 (OUT / "launch-observations.json").write_text(json.dumps([{"attempt": 1, "tool": "h_process_start", "executable": "python3", "result": "INVALID_ARGUMENT", "message": "executable must be an absolute path without parent traversal", "job_created": False, "gate_executed": False}], indent=2) + "\n")
 (OUT / "tmp").mkdir()

@@ -12,12 +12,12 @@ import sys
 import time
 import traceback
 
-ROOT = Path('/home/qq/work/chain-bt-owner-convergence-20261112-4a0b')
+ROOT = Path('/redacted/home/qq/work/chain-bt-owner-convergence-20261112-4a0b')
 CONTROL = Path(str(ROOT) + '-control')
 BASE = Path(str(ROOT) + '-validation')
 OUT = BASE / 'private-runtime02-inputs'
 PROJECTION = BASE / 'private-runtime02-projection'
-NEW = Path('/home/qq/work/chain-bt-4a0b-runtime02')
+NEW = Path('/redacted/home/qq/work/chain-bt-4a0b-runtime02')
 HEAD = '031d442dd0acb693afcfaf42f9cc4db446ba52cb'
 TREE = 'a897ba4c74897a05ceb364f098b1bfe32c850213'
 SOURCE_SHA = 'fb6fe559317f7c3cd6ef504581b89e7d8229a7c700d3c71b61099a32d443cec9'

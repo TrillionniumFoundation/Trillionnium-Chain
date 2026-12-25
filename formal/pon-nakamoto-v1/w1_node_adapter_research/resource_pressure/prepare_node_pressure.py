@@ -17,12 +17,12 @@ import signal
 import subprocess
 import time
 
-NODE_REPO = Path('/home/qian-qi/work/chain-w1-node-r4-f16ac')
+NODE_REPO = Path('/redacted/home/qian-qi/work/chain-w1-node-r4-f16ac')
 NODE_REL = Path('formal/pon-nakamoto-v1/w1_node_adapter_research')
 BACKEND_REL = Path('formal/pon-nakamoto-v1/w1_public_stark_research')
-BACKEND_REPO = Path('/home/qian-qi/work/chain-w1-compact-backend-20261108-f16ac-r4')
-FIXTURE = Path('/home/qian-qi/work/w1-r4-evidence-f16ac5/node-fixture-v1')
-PROOF = Path('/home/qian-qi/work/w1-r4-evidence-f16ac5/node-full-proof-v1/proof')
+BACKEND_REPO = Path('/redacted/home/qian-qi/work/chain-w1-compact-backend-20261108-f16ac-r4')
+FIXTURE = Path('/redacted/home/qian-qi/work/w1-r4-evidence-f16ac5/node-fixture-v1')
+PROOF = Path('/redacted/home/qian-qi/work/w1-r4-evidence-f16ac5/node-full-proof-v1/proof')
 BINARY = NODE_REPO / NODE_REL / 'target/release/w1-node-adapter-research'
 MUTATOR = BACKEND_REPO / BACKEND_REL / 'target-r4-native/release/examples/mutate_last_query'
 EXPECTED_BINARY = '271ac45cc709d1d6e91e9ff78c004668e5e4d2a690e3b4e963220e750bcbeb1b'

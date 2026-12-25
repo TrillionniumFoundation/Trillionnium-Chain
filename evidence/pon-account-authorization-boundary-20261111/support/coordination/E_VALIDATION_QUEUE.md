@@ -102,9 +102,9 @@ rewritten for this queue.
 ## Desktop queue: six independent command receipts
 
 The existing desktop recorder is
-`/home/qian-qi/chain-pq-a418-final-records/run_validation.py`, invoked through
+`/redacted/home/qian-qi/chain-pq-a418-final-records/run_validation.py`, invoked through
 the actually used `/usr/bin/python3`. It writes fresh records beneath
-`/home/qian-qi/chain-pq-a418-final-records/validation/<literal-E>/`.
+`/redacted/home/qian-qi/chain-pq-a418-final-records/validation/<literal-E>/`.
 
 The first three commands are the same preflight, complete E source guard, and
 evidence-only relation checker described above. The next two are:
@@ -119,8 +119,8 @@ commands retain this exact prefix from the real `/data` retry's observed argv:
 
 ```text
 env
-  CARGO_HOME=/home/qian-qi/chain-pq-a418-final-cargo-home
-  TRNM_CI_TOOL_ROOT=/home/qian-qi/chain-pq-a418-final-ci-tools
+  CARGO_HOME=/redacted/home/qian-qi/chain-pq-a418-final-cargo-home
+  TRNM_CI_TOOL_ROOT=/redacted/home/qian-qi/chain-pq-a418-final-ci-tools
   CARGO_TARGET_DIR=/data/chain-pq-a418-node-retained-target-20261111
 ```
 
