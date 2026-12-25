@@ -41,7 +41,11 @@
       "hia/qualification/m17-fixed4-fast-scalar-v11-dot/observation.json",
       "hia/tests/test_bench_fixed4_fast_scalar_current_v1.py",
       "hia/qualification/m17-report-bridge-copy-elision-r2-dot/observation.json",
-      "hia/qualification/m17-report-copy-loop-r3-direct-matched-dot/observation.json"
+      "hia/qualification/m17-report-copy-loop-r3-direct-matched-dot/observation.json",
+      "hia/src/experimental/bench_report_structural_lf_v1.hepta",
+      "hia/platform/bench_profile_report_structural_lf_v4/build_static.py",
+      "hia/platform/bench_profile_report_structural_lf_v4/README.md",
+      "hia/qualification/m17-report-structural-lf-standalone-current97-dot/observation.json"
     ],
     "worker-agent/journal-stream-validate": [
       "hia/qualification/worker-journal-stream-current-serde157-v9-dot/observation.json"
@@ -804,6 +808,14 @@
       "hia/qualification/checkpoint-tile-assemble-cross-target-20261224/README.md",
       "hia/qualification/checkpoint-tile-assemble-cross-target-20261224/observation.json",
       "hia/qualification/checkpoint-tile-assemble-cross-target-20261224/artifacts.tar.xz"
+    ],
+    "codec/json-value-encode": [
+      "hia/src/experimental/json_typed_value_encode_bench_buffers_v1.hepta",
+      "hia/platform/typed_value_encode_bench_buffers_v1/README.md",
+      "hia/platform/typed_value_encode_bench_buffers_v1/build_static.py",
+      "hia/platform/typed_value_encode_bench_buffers_v1/compose.py",
+      "hia/platform/typed_value_encode_bench_buffers_v1/qualify.py",
+      "hia/qualification/typed-value-encode-bench-buffers-v1-20261224/observation.json"
     ]
   },
   "native_foundations": [

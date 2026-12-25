@@ -1,0 +1,3 @@
+# Current Node static successor V18
+
+Exact V17 prior assembly retained. V18 adds two distinct independently qualified standalone alternate roles: structural LF report rendering and pure typed Value encoding. Prior active R3, active V56, V16 and V17 alternates, original codec and default/owner remain unchanged. Previous BTXT pure observations, one historical complete-renderer frame, and V9 original negative are separately bounded historical evidence. Full report performance and original native Capacity composition remain HOLD. No production or full ordinary Node/Worker/physical PQ qualification.
