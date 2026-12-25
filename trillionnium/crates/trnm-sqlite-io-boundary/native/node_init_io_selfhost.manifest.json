@@ -554,6 +554,10 @@
       "bytes": 7526,
       "sha256": "c4726ff7802e4b90f2b4d24efb133b64d486c067dea6d606d057b307d361f979"
     },
+    ".github/workflows/hia-m00-market-reputation-archived-object-physical-arm64-push-v1.yml": {
+      "bytes": 5023,
+      "sha256": "c10cb190a19d36d283845ee237c5042d165915c997c0aa1909aaae9e0c0415c2"
+    },
     ".github/workflows/hia-m00-market-reputation-native-replay.yml": {
       "bytes": 4509,
       "sha256": "8901eb0abf9877172109b3ab2a25fe73c356950089c4b5390672a34d31b05cbc"
@@ -647,8 +651,8 @@
       "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
     },
     "config/hia-migration-additions-v2.json": {
-      "bytes": 309883,
-      "sha256": "89fb7b04ea3de9976c7f0a6063d996f8bac3c06b2ce05977ab3189e08f47de03"
+      "bytes": 310144,
+      "sha256": "4e3d942d62e9b74898ee47b74565bf856c0f16b74dfc8006f5bd497c8f9dc815"
     },
     "config/hia-migration-v1.json": {
       "bytes": 613313,
@@ -835,8 +839,8 @@
       "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
     },
     "config/pon/pq-cross-branch-corpus-v1.json": {
-      "bytes": 962280,
-      "sha256": "6b89e2127e0e894252aedecbae2c66128cfd064e3a3ced2728dfc117734e54db"
+      "bytes": 964107,
+      "sha256": "8da46134d353e9c22d233ed702a67a5542f0f5f4b5a5d7b26ad41f303ec31429"
     },
     "config/pon/pq-initial-root-material-required-tests-v1.json": {
       "bytes": 11991,
@@ -1135,8 +1139,8 @@
       "sha256": "0cafe7760dbab1203f56b58aee5c6b8be6859622b52e8f194def15a191d038c6"
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-      "bytes": 1944451,
-      "sha256": "a3251c6ffa3ba0210da3e77d211d8c209d8f1e0c36c5b56d313e058562fbf540"
+      "bytes": 1947834,
+      "sha256": "76d10b5dcc035cd012abe490296e413c4ee9e52612853cdbdf146df061e08be9"
     },
     "evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json": {
       "bytes": 7023,
@@ -2605,6 +2609,34 @@
     "hia/platform/node_initialization_successor_v2/rebind.py": {
       "bytes": 24951,
       "sha256": "f5d7c5a9833b69d73628b38f398d6b238cec9bd37f95f472fba815fdf0ee81d8"
+    },
+    "hia/platform/node_initialization_successor_v20/README.md": {
+      "bytes": 592,
+      "sha256": "17d4eda1b8f8ab1d409156c61d7164f662b8d0d373503d45aefaf847b623955b"
+    },
+    "hia/platform/node_initialization_successor_v20/admission.py": {
+      "bytes": 10352,
+      "sha256": "1268e6db94572c8e2dd89eb57fb35461027ae6816e3fa475319deb0cf81cc046"
+    },
+    "hia/platform/node_initialization_successor_v20/baseline.py": {
+      "bytes": 12968,
+      "sha256": "77f02d15f12d0529051428170e02b14acd352bf91b77e81410d40d8d397e5f74"
+    },
+    "hia/platform/node_initialization_successor_v20/new_roles.py": {
+      "bytes": 8176,
+      "sha256": "67ea80538ce56d0f182b6d6ac7345ec628cb2b694096d09894744e42a28a6eef"
+    },
+    "hia/platform/node_initialization_successor_v20/rebind.py": {
+      "bytes": 14175,
+      "sha256": "f67a67f883121aa875f3ccd277fffed45848fffc3f5f4d13372817a7bd1b9a3c"
+    },
+    "hia/platform/node_initialization_successor_v20/retained_roles.py": {
+      "bytes": 1826,
+      "sha256": "458a1edd82d5ab109f646355f176f64454cc6cccf78c94c5f17e83ea9756f4d4"
+    },
+    "hia/platform/node_initialization_successor_v20/scope.json": {
+      "bytes": 469198,
+      "sha256": "22292f10254ff01908ba3c711ccdbbcefb09125d1d0c1ad57d45e82d09ab971e"
     },
     "hia/platform/node_initialization_successor_v3/README.md": {
       "bytes": 4106,
@@ -5986,6 +6018,14 @@
       "bytes": 9419,
       "sha256": "c1131c90c895f7f17466523d228ce03be589987ae152f44c88ab74028b2248b7"
     },
+    "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/report.json": {
+      "bytes": 7930,
+      "sha256": "797df1d2de5b62b3348b8aba4a6948c802ce3e659844eaa28a9b75ebbaae2157"
+    },
+    "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/source-continuity.json": {
+      "bytes": 13994,
+      "sha256": "aa7724c1cb2253695305abf4aba18042dda205cdc83b9fb632d1755e33bffe1a"
+    },
     "hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/report.json": {
       "bytes": 5667,
       "sha256": "68321263ec5efd92833449ea3163f40a2fb820d2cf70f98cac29ff16990d5dba"
@@ -6542,6 +6582,10 @@
       "bytes": 3753,
       "sha256": "f2636232cee9beabae91df20f18693e0d67822b797ddf803fc46781a80f82c7c"
     },
+    "hia/qualification/market-reputation-archived-object-physical-arm64-push-dot/source-admission.json": {
+      "bytes": 2690,
+      "sha256": "6295be064b94f201568a4ed10b503d8d4f4e82e3f3c32e84ff0c974f2d6574cc"
+    },
     "hia/qualification/migration-node-witness-paths-20261224-dot/report.json": {
       "bytes": 6192,
       "sha256": "55e9ae6db5b4d3b9002ffac4c27c9316650d0e0c018a791b992475ad80179275"
@@ -6701,6 +6745,14 @@
     "hia/qualification/node-init-successor-rebind-v18-20261224-dot/parent100-ordinary-nonbenchmark-pure-leaf-census.json": {
       "bytes": 5733,
       "sha256": "6cf04c1d1a748aa3b07fb765c5fb52f32c47aa9384e4b80ff5af6b4cbe8339c9"
+    },
+    "hia/qualification/node-init-successor-rebind-v19-20261224-dot/independent-source-freeze-observation.json": {
+      "bytes": 5934,
+      "sha256": "fd06b4a6a95d665c38cb3030a824fcc4eae657b2dadaa2a404aeeb8acf44307b"
+    },
+    "hia/qualification/node-init-successor-rebind-v19-20261224-dot/original-ci-contract-observation.json": {
+      "bytes": 1316,
+      "sha256": "383db2aa207a6df09a077428f6950344d43546c966c426783870572a5600c7c7"
     },
     "hia/qualification/node-owner-spawn-fence-wave11-dot/first-fence-controlled-intervention.json": {
       "bytes": 4709,
@@ -8226,6 +8278,10 @@
       "bytes": 5102,
       "sha256": "dde52d02b19ff8f22e095bdf47c5dd0e2982724e80c48c2a6f1fe5536e6594ea"
     },
+    "hia/tests/test_node_initialization_successor_v20.py": {
+      "bytes": 584,
+      "sha256": "69dc833f162b81c23a5332aec202e5d1c7318efdb060e831e13bdf6455eb1b52"
+    },
     "hia/tests/test_node_initialization_successor_v3.py": {
       "bytes": 15992,
       "sha256": "ea839ed0194c5f215f232d163ec87830698484ee488f959875ecb3a3223a3463"
@@ -8994,6 +9050,10 @@
       "bytes": 27909,
       "sha256": "ac111b8b2dfd282d0abb517af51ff3715f3acf8d19201c68805cb9952eb94415"
     },
+    "scripts/ci/hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": {
+      "bytes": 14869,
+      "sha256": "cd031685dfd9f87a14fb6bed03ef8f237f79ea6a5745ed975b12406a22b2f390"
+    },
     "scripts/ci/hia_m00_market_reputation_native_replay.py": {
       "bytes": 17513,
       "sha256": "8a343006a16a2e037dbb10c31e7dad927cd3ba91df9bd2cb953f2ab378503c06"
@@ -9145,6 +9205,10 @@
     "scripts/ci/test_hia_exact_ci_graph_v56.py": {
       "bytes": 11198,
       "sha256": "719405ae610e4f3a7f7643e5b7231069b9348cf9290088afb08d60c347a6245e"
+    },
+    "scripts/ci/test_hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": {
+      "bytes": 4603,
+      "sha256": "ac2615a31050edf1dca6e8b4cf00a94465d02c2f571c5b027bfab0dd8d990dcc"
     },
     "scripts/ci/test_hia_m00_market_reputation_native_replay.py": {
       "bytes": 4330,
@@ -18435,6 +18499,10 @@
         "bytes": 7526,
         "sha256": "c4726ff7802e4b90f2b4d24efb133b64d486c067dea6d606d057b307d361f979"
       },
+      ".github/workflows/hia-m00-market-reputation-archived-object-physical-arm64-push-v1.yml": {
+        "bytes": 5023,
+        "sha256": "c10cb190a19d36d283845ee237c5042d165915c997c0aa1909aaae9e0c0415c2"
+      },
       ".github/workflows/hia-m00-market-reputation-native-replay.yml": {
         "bytes": 4509,
         "sha256": "8901eb0abf9877172109b3ab2a25fe73c356950089c4b5390672a34d31b05cbc"
@@ -18528,8 +18596,8 @@
         "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
       },
       "config/hia-migration-additions-v2.json": {
-        "bytes": 309883,
-        "sha256": "89fb7b04ea3de9976c7f0a6063d996f8bac3c06b2ce05977ab3189e08f47de03"
+        "bytes": 310144,
+        "sha256": "4e3d942d62e9b74898ee47b74565bf856c0f16b74dfc8006f5bd497c8f9dc815"
       },
       "config/hia-migration-v1.json": {
         "bytes": 613313,
@@ -18716,8 +18784,8 @@
         "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
       },
       "config/pon/pq-cross-branch-corpus-v1.json": {
-        "bytes": 962280,
-        "sha256": "6b89e2127e0e894252aedecbae2c66128cfd064e3a3ced2728dfc117734e54db"
+        "bytes": 964107,
+        "sha256": "8da46134d353e9c22d233ed702a67a5542f0f5f4b5a5d7b26ad41f303ec31429"
       },
       "config/pon/pq-initial-root-material-required-tests-v1.json": {
         "bytes": 11991,
@@ -19016,8 +19084,8 @@
         "sha256": "0cafe7760dbab1203f56b58aee5c6b8be6859622b52e8f194def15a191d038c6"
       },
       "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-        "bytes": 1944451,
-        "sha256": "a3251c6ffa3ba0210da3e77d211d8c209d8f1e0c36c5b56d313e058562fbf540"
+        "bytes": 1947834,
+        "sha256": "76d10b5dcc035cd012abe490296e413c4ee9e52612853cdbdf146df061e08be9"
       },
       "evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json": {
         "bytes": 7023,
@@ -20486,6 +20554,34 @@
       "hia/platform/node_initialization_successor_v2/rebind.py": {
         "bytes": 24951,
         "sha256": "f5d7c5a9833b69d73628b38f398d6b238cec9bd37f95f472fba815fdf0ee81d8"
+      },
+      "hia/platform/node_initialization_successor_v20/README.md": {
+        "bytes": 592,
+        "sha256": "17d4eda1b8f8ab1d409156c61d7164f662b8d0d373503d45aefaf847b623955b"
+      },
+      "hia/platform/node_initialization_successor_v20/admission.py": {
+        "bytes": 10352,
+        "sha256": "1268e6db94572c8e2dd89eb57fb35461027ae6816e3fa475319deb0cf81cc046"
+      },
+      "hia/platform/node_initialization_successor_v20/baseline.py": {
+        "bytes": 12968,
+        "sha256": "77f02d15f12d0529051428170e02b14acd352bf91b77e81410d40d8d397e5f74"
+      },
+      "hia/platform/node_initialization_successor_v20/new_roles.py": {
+        "bytes": 8176,
+        "sha256": "67ea80538ce56d0f182b6d6ac7345ec628cb2b694096d09894744e42a28a6eef"
+      },
+      "hia/platform/node_initialization_successor_v20/rebind.py": {
+        "bytes": 14175,
+        "sha256": "f67a67f883121aa875f3ccd277fffed45848fffc3f5f4d13372817a7bd1b9a3c"
+      },
+      "hia/platform/node_initialization_successor_v20/retained_roles.py": {
+        "bytes": 1826,
+        "sha256": "458a1edd82d5ab109f646355f176f64454cc6cccf78c94c5f17e83ea9756f4d4"
+      },
+      "hia/platform/node_initialization_successor_v20/scope.json": {
+        "bytes": 469198,
+        "sha256": "22292f10254ff01908ba3c711ccdbbcefb09125d1d0c1ad57d45e82d09ab971e"
       },
       "hia/platform/node_initialization_successor_v3/README.md": {
         "bytes": 4106,
@@ -23867,6 +23963,14 @@
         "bytes": 9419,
         "sha256": "c1131c90c895f7f17466523d228ce03be589987ae152f44c88ab74028b2248b7"
       },
+      "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/report.json": {
+        "bytes": 7930,
+        "sha256": "797df1d2de5b62b3348b8aba4a6948c802ce3e659844eaa28a9b75ebbaae2157"
+      },
+      "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/source-continuity.json": {
+        "bytes": 13994,
+        "sha256": "aa7724c1cb2253695305abf4aba18042dda205cdc83b9fb632d1755e33bffe1a"
+      },
       "hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/report.json": {
         "bytes": 5667,
         "sha256": "68321263ec5efd92833449ea3163f40a2fb820d2cf70f98cac29ff16990d5dba"
@@ -24423,6 +24527,10 @@
         "bytes": 3753,
         "sha256": "f2636232cee9beabae91df20f18693e0d67822b797ddf803fc46781a80f82c7c"
       },
+      "hia/qualification/market-reputation-archived-object-physical-arm64-push-dot/source-admission.json": {
+        "bytes": 2690,
+        "sha256": "6295be064b94f201568a4ed10b503d8d4f4e82e3f3c32e84ff0c974f2d6574cc"
+      },
       "hia/qualification/migration-node-witness-paths-20261224-dot/report.json": {
         "bytes": 6192,
         "sha256": "55e9ae6db5b4d3b9002ffac4c27c9316650d0e0c018a791b992475ad80179275"
@@ -24582,6 +24690,14 @@
       "hia/qualification/node-init-successor-rebind-v18-20261224-dot/parent100-ordinary-nonbenchmark-pure-leaf-census.json": {
         "bytes": 5733,
         "sha256": "6cf04c1d1a748aa3b07fb765c5fb52f32c47aa9384e4b80ff5af6b4cbe8339c9"
+      },
+      "hia/qualification/node-init-successor-rebind-v19-20261224-dot/independent-source-freeze-observation.json": {
+        "bytes": 5934,
+        "sha256": "fd06b4a6a95d665c38cb3030a824fcc4eae657b2dadaa2a404aeeb8acf44307b"
+      },
+      "hia/qualification/node-init-successor-rebind-v19-20261224-dot/original-ci-contract-observation.json": {
+        "bytes": 1316,
+        "sha256": "383db2aa207a6df09a077428f6950344d43546c966c426783870572a5600c7c7"
       },
       "hia/qualification/node-owner-spawn-fence-wave11-dot/first-fence-controlled-intervention.json": {
         "bytes": 4709,
@@ -26107,6 +26223,10 @@
         "bytes": 5102,
         "sha256": "dde52d02b19ff8f22e095bdf47c5dd0e2982724e80c48c2a6f1fe5536e6594ea"
       },
+      "hia/tests/test_node_initialization_successor_v20.py": {
+        "bytes": 584,
+        "sha256": "69dc833f162b81c23a5332aec202e5d1c7318efdb060e831e13bdf6455eb1b52"
+      },
       "hia/tests/test_node_initialization_successor_v3.py": {
         "bytes": 15992,
         "sha256": "ea839ed0194c5f215f232d163ec87830698484ee488f959875ecb3a3223a3463"
@@ -26875,6 +26995,10 @@
         "bytes": 27909,
         "sha256": "ac111b8b2dfd282d0abb517af51ff3715f3acf8d19201c68805cb9952eb94415"
       },
+      "scripts/ci/hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": {
+        "bytes": 14869,
+        "sha256": "cd031685dfd9f87a14fb6bed03ef8f237f79ea6a5745ed975b12406a22b2f390"
+      },
       "scripts/ci/hia_m00_market_reputation_native_replay.py": {
         "bytes": 17513,
         "sha256": "8a343006a16a2e037dbb10c31e7dad927cd3ba91df9bd2cb953f2ab378503c06"
@@ -27026,6 +27150,10 @@
       "scripts/ci/test_hia_exact_ci_graph_v56.py": {
         "bytes": 11198,
         "sha256": "719405ae610e4f3a7f7643e5b7231069b9348cf9290088afb08d60c347a6245e"
+      },
+      "scripts/ci/test_hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": {
+        "bytes": 4603,
+        "sha256": "ac2615a31050edf1dca6e8b4cf00a94465d02c2f571c5b027bfab0dd8d990dcc"
       },
       "scripts/ci/test_hia_m00_market_reputation_native_replay.py": {
         "bytes": 4330,
@@ -36245,6 +36373,10 @@
           "bytes": 7526,
           "sha256": "c4726ff7802e4b90f2b4d24efb133b64d486c067dea6d606d057b307d361f979"
         },
+        ".github/workflows/hia-m00-market-reputation-archived-object-physical-arm64-push-v1.yml": {
+          "bytes": 5023,
+          "sha256": "c10cb190a19d36d283845ee237c5042d165915c997c0aa1909aaae9e0c0415c2"
+        },
         ".github/workflows/hia-m00-market-reputation-native-replay.yml": {
           "bytes": 4509,
           "sha256": "8901eb0abf9877172109b3ab2a25fe73c356950089c4b5390672a34d31b05cbc"
@@ -36338,8 +36470,8 @@
           "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
         },
         "config/hia-migration-additions-v2.json": {
-          "bytes": 309883,
-          "sha256": "89fb7b04ea3de9976c7f0a6063d996f8bac3c06b2ce05977ab3189e08f47de03"
+          "bytes": 310144,
+          "sha256": "4e3d942d62e9b74898ee47b74565bf856c0f16b74dfc8006f5bd497c8f9dc815"
         },
         "config/hia-migration-v1.json": {
           "bytes": 613313,
@@ -36526,8 +36658,8 @@
           "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
         },
         "config/pon/pq-cross-branch-corpus-v1.json": {
-          "bytes": 962280,
-          "sha256": "6b89e2127e0e894252aedecbae2c66128cfd064e3a3ced2728dfc117734e54db"
+          "bytes": 964107,
+          "sha256": "8da46134d353e9c22d233ed702a67a5542f0f5f4b5a5d7b26ad41f303ec31429"
         },
         "config/pon/pq-initial-root-material-required-tests-v1.json": {
           "bytes": 11991,
@@ -36826,8 +36958,8 @@
           "sha256": "0cafe7760dbab1203f56b58aee5c6b8be6859622b52e8f194def15a191d038c6"
         },
         "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-          "bytes": 1944451,
-          "sha256": "a3251c6ffa3ba0210da3e77d211d8c209d8f1e0c36c5b56d313e058562fbf540"
+          "bytes": 1947834,
+          "sha256": "76d10b5dcc035cd012abe490296e413c4ee9e52612853cdbdf146df061e08be9"
         },
         "evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json": {
           "bytes": 7023,
@@ -38296,6 +38428,34 @@
         "hia/platform/node_initialization_successor_v2/rebind.py": {
           "bytes": 24951,
           "sha256": "f5d7c5a9833b69d73628b38f398d6b238cec9bd37f95f472fba815fdf0ee81d8"
+        },
+        "hia/platform/node_initialization_successor_v20/README.md": {
+          "bytes": 592,
+          "sha256": "17d4eda1b8f8ab1d409156c61d7164f662b8d0d373503d45aefaf847b623955b"
+        },
+        "hia/platform/node_initialization_successor_v20/admission.py": {
+          "bytes": 10352,
+          "sha256": "1268e6db94572c8e2dd89eb57fb35461027ae6816e3fa475319deb0cf81cc046"
+        },
+        "hia/platform/node_initialization_successor_v20/baseline.py": {
+          "bytes": 12968,
+          "sha256": "77f02d15f12d0529051428170e02b14acd352bf91b77e81410d40d8d397e5f74"
+        },
+        "hia/platform/node_initialization_successor_v20/new_roles.py": {
+          "bytes": 8176,
+          "sha256": "67ea80538ce56d0f182b6d6ac7345ec628cb2b694096d09894744e42a28a6eef"
+        },
+        "hia/platform/node_initialization_successor_v20/rebind.py": {
+          "bytes": 14175,
+          "sha256": "f67a67f883121aa875f3ccd277fffed45848fffc3f5f4d13372817a7bd1b9a3c"
+        },
+        "hia/platform/node_initialization_successor_v20/retained_roles.py": {
+          "bytes": 1826,
+          "sha256": "458a1edd82d5ab109f646355f176f64454cc6cccf78c94c5f17e83ea9756f4d4"
+        },
+        "hia/platform/node_initialization_successor_v20/scope.json": {
+          "bytes": 469198,
+          "sha256": "22292f10254ff01908ba3c711ccdbbcefb09125d1d0c1ad57d45e82d09ab971e"
         },
         "hia/platform/node_initialization_successor_v3/README.md": {
           "bytes": 4106,
@@ -41677,6 +41837,14 @@
           "bytes": 9419,
           "sha256": "c1131c90c895f7f17466523d228ce03be589987ae152f44c88ab74028b2248b7"
         },
+        "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/report.json": {
+          "bytes": 7930,
+          "sha256": "797df1d2de5b62b3348b8aba4a6948c802ce3e659844eaa28a9b75ebbaae2157"
+        },
+        "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/source-continuity.json": {
+          "bytes": 13994,
+          "sha256": "aa7724c1cb2253695305abf4aba18042dda205cdc83b9fb632d1755e33bffe1a"
+        },
         "hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/report.json": {
           "bytes": 5667,
           "sha256": "68321263ec5efd92833449ea3163f40a2fb820d2cf70f98cac29ff16990d5dba"
@@ -42233,6 +42401,10 @@
           "bytes": 3753,
           "sha256": "f2636232cee9beabae91df20f18693e0d67822b797ddf803fc46781a80f82c7c"
         },
+        "hia/qualification/market-reputation-archived-object-physical-arm64-push-dot/source-admission.json": {
+          "bytes": 2690,
+          "sha256": "6295be064b94f201568a4ed10b503d8d4f4e82e3f3c32e84ff0c974f2d6574cc"
+        },
         "hia/qualification/migration-node-witness-paths-20261224-dot/report.json": {
           "bytes": 6192,
           "sha256": "55e9ae6db5b4d3b9002ffac4c27c9316650d0e0c018a791b992475ad80179275"
@@ -42392,6 +42564,14 @@
         "hia/qualification/node-init-successor-rebind-v18-20261224-dot/parent100-ordinary-nonbenchmark-pure-leaf-census.json": {
           "bytes": 5733,
           "sha256": "6cf04c1d1a748aa3b07fb765c5fb52f32c47aa9384e4b80ff5af6b4cbe8339c9"
+        },
+        "hia/qualification/node-init-successor-rebind-v19-20261224-dot/independent-source-freeze-observation.json": {
+          "bytes": 5934,
+          "sha256": "fd06b4a6a95d665c38cb3030a824fcc4eae657b2dadaa2a404aeeb8acf44307b"
+        },
+        "hia/qualification/node-init-successor-rebind-v19-20261224-dot/original-ci-contract-observation.json": {
+          "bytes": 1316,
+          "sha256": "383db2aa207a6df09a077428f6950344d43546c966c426783870572a5600c7c7"
         },
         "hia/qualification/node-owner-spawn-fence-wave11-dot/first-fence-controlled-intervention.json": {
           "bytes": 4709,
@@ -43917,6 +44097,10 @@
           "bytes": 5102,
           "sha256": "dde52d02b19ff8f22e095bdf47c5dd0e2982724e80c48c2a6f1fe5536e6594ea"
         },
+        "hia/tests/test_node_initialization_successor_v20.py": {
+          "bytes": 584,
+          "sha256": "69dc833f162b81c23a5332aec202e5d1c7318efdb060e831e13bdf6455eb1b52"
+        },
         "hia/tests/test_node_initialization_successor_v3.py": {
           "bytes": 15992,
           "sha256": "ea839ed0194c5f215f232d163ec87830698484ee488f959875ecb3a3223a3463"
@@ -44685,6 +44869,10 @@
           "bytes": 27909,
           "sha256": "ac111b8b2dfd282d0abb517af51ff3715f3acf8d19201c68805cb9952eb94415"
         },
+        "scripts/ci/hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": {
+          "bytes": 14869,
+          "sha256": "cd031685dfd9f87a14fb6bed03ef8f237f79ea6a5745ed975b12406a22b2f390"
+        },
         "scripts/ci/hia_m00_market_reputation_native_replay.py": {
           "bytes": 17513,
           "sha256": "8a343006a16a2e037dbb10c31e7dad927cd3ba91df9bd2cb953f2ab378503c06"
@@ -44836,6 +45024,10 @@
         "scripts/ci/test_hia_exact_ci_graph_v56.py": {
           "bytes": 11198,
           "sha256": "719405ae610e4f3a7f7643e5b7231069b9348cf9290088afb08d60c347a6245e"
+        },
+        "scripts/ci/test_hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": {
+          "bytes": 4603,
+          "sha256": "ac2615a31050edf1dca6e8b4cf00a94465d02c2f571c5b027bfab0dd8d990dcc"
         },
         "scripts/ci/test_hia_m00_market_reputation_native_replay.py": {
           "bytes": 4330,
@@ -53984,6 +54176,10 @@
             "bytes": 7526,
             "sha256": "c4726ff7802e4b90f2b4d24efb133b64d486c067dea6d606d057b307d361f979"
           },
+          ".github/workflows/hia-m00-market-reputation-archived-object-physical-arm64-push-v1.yml": {
+            "bytes": 5023,
+            "sha256": "c10cb190a19d36d283845ee237c5042d165915c997c0aa1909aaae9e0c0415c2"
+          },
           ".github/workflows/hia-m00-market-reputation-native-replay.yml": {
             "bytes": 4509,
             "sha256": "8901eb0abf9877172109b3ab2a25fe73c356950089c4b5390672a34d31b05cbc"
@@ -54077,8 +54273,8 @@
             "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
           },
           "config/hia-migration-additions-v2.json": {
-            "bytes": 309883,
-            "sha256": "89fb7b04ea3de9976c7f0a6063d996f8bac3c06b2ce05977ab3189e08f47de03"
+            "bytes": 310144,
+            "sha256": "4e3d942d62e9b74898ee47b74565bf856c0f16b74dfc8006f5bd497c8f9dc815"
           },
           "config/hia-migration-v1.json": {
             "bytes": 613313,
@@ -54265,8 +54461,8 @@
             "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
           },
           "config/pon/pq-cross-branch-corpus-v1.json": {
-            "bytes": 962280,
-            "sha256": "6b89e2127e0e894252aedecbae2c66128cfd064e3a3ced2728dfc117734e54db"
+            "bytes": 964107,
+            "sha256": "8da46134d353e9c22d233ed702a67a5542f0f5f4b5a5d7b26ad41f303ec31429"
           },
           "config/pon/pq-initial-root-material-required-tests-v1.json": {
             "bytes": 11991,
@@ -54565,8 +54761,8 @@
             "sha256": "0cafe7760dbab1203f56b58aee5c6b8be6859622b52e8f194def15a191d038c6"
           },
           "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-            "bytes": 1944451,
-            "sha256": "a3251c6ffa3ba0210da3e77d211d8c209d8f1e0c36c5b56d313e058562fbf540"
+            "bytes": 1947834,
+            "sha256": "76d10b5dcc035cd012abe490296e413c4ee9e52612853cdbdf146df061e08be9"
           },
           "evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json": {
             "bytes": 7023,
@@ -56035,6 +56231,34 @@
           "hia/platform/node_initialization_successor_v2/rebind.py": {
             "bytes": 24951,
             "sha256": "f5d7c5a9833b69d73628b38f398d6b238cec9bd37f95f472fba815fdf0ee81d8"
+          },
+          "hia/platform/node_initialization_successor_v20/README.md": {
+            "bytes": 592,
+            "sha256": "17d4eda1b8f8ab1d409156c61d7164f662b8d0d373503d45aefaf847b623955b"
+          },
+          "hia/platform/node_initialization_successor_v20/admission.py": {
+            "bytes": 10352,
+            "sha256": "1268e6db94572c8e2dd89eb57fb35461027ae6816e3fa475319deb0cf81cc046"
+          },
+          "hia/platform/node_initialization_successor_v20/baseline.py": {
+            "bytes": 12968,
+            "sha256": "77f02d15f12d0529051428170e02b14acd352bf91b77e81410d40d8d397e5f74"
+          },
+          "hia/platform/node_initialization_successor_v20/new_roles.py": {
+            "bytes": 8176,
+            "sha256": "67ea80538ce56d0f182b6d6ac7345ec628cb2b694096d09894744e42a28a6eef"
+          },
+          "hia/platform/node_initialization_successor_v20/rebind.py": {
+            "bytes": 14175,
+            "sha256": "f67a67f883121aa875f3ccd277fffed45848fffc3f5f4d13372817a7bd1b9a3c"
+          },
+          "hia/platform/node_initialization_successor_v20/retained_roles.py": {
+            "bytes": 1826,
+            "sha256": "458a1edd82d5ab109f646355f176f64454cc6cccf78c94c5f17e83ea9756f4d4"
+          },
+          "hia/platform/node_initialization_successor_v20/scope.json": {
+            "bytes": 469198,
+            "sha256": "22292f10254ff01908ba3c711ccdbbcefb09125d1d0c1ad57d45e82d09ab971e"
           },
           "hia/platform/node_initialization_successor_v3/README.md": {
             "bytes": 4106,
@@ -59416,6 +59640,14 @@
             "bytes": 9419,
             "sha256": "c1131c90c895f7f17466523d228ce03be589987ae152f44c88ab74028b2248b7"
           },
+          "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/report.json": {
+            "bytes": 7930,
+            "sha256": "797df1d2de5b62b3348b8aba4a6948c802ce3e659844eaa28a9b75ebbaae2157"
+          },
+          "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/source-continuity.json": {
+            "bytes": 13994,
+            "sha256": "aa7724c1cb2253695305abf4aba18042dda205cdc83b9fb632d1755e33bffe1a"
+          },
           "hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/report.json": {
             "bytes": 5667,
             "sha256": "68321263ec5efd92833449ea3163f40a2fb820d2cf70f98cac29ff16990d5dba"
@@ -59972,6 +60204,10 @@
             "bytes": 3753,
             "sha256": "f2636232cee9beabae91df20f18693e0d67822b797ddf803fc46781a80f82c7c"
           },
+          "hia/qualification/market-reputation-archived-object-physical-arm64-push-dot/source-admission.json": {
+            "bytes": 2690,
+            "sha256": "6295be064b94f201568a4ed10b503d8d4f4e82e3f3c32e84ff0c974f2d6574cc"
+          },
           "hia/qualification/migration-node-witness-paths-20261224-dot/report.json": {
             "bytes": 6192,
             "sha256": "55e9ae6db5b4d3b9002ffac4c27c9316650d0e0c018a791b992475ad80179275"
@@ -60131,6 +60367,14 @@
           "hia/qualification/node-init-successor-rebind-v18-20261224-dot/parent100-ordinary-nonbenchmark-pure-leaf-census.json": {
             "bytes": 5733,
             "sha256": "6cf04c1d1a748aa3b07fb765c5fb52f32c47aa9384e4b80ff5af6b4cbe8339c9"
+          },
+          "hia/qualification/node-init-successor-rebind-v19-20261224-dot/independent-source-freeze-observation.json": {
+            "bytes": 5934,
+            "sha256": "fd06b4a6a95d665c38cb3030a824fcc4eae657b2dadaa2a404aeeb8acf44307b"
+          },
+          "hia/qualification/node-init-successor-rebind-v19-20261224-dot/original-ci-contract-observation.json": {
+            "bytes": 1316,
+            "sha256": "383db2aa207a6df09a077428f6950344d43546c966c426783870572a5600c7c7"
           },
           "hia/qualification/node-owner-spawn-fence-wave11-dot/first-fence-controlled-intervention.json": {
             "bytes": 4709,
@@ -61656,6 +61900,10 @@
             "bytes": 5102,
             "sha256": "dde52d02b19ff8f22e095bdf47c5dd0e2982724e80c48c2a6f1fe5536e6594ea"
           },
+          "hia/tests/test_node_initialization_successor_v20.py": {
+            "bytes": 584,
+            "sha256": "69dc833f162b81c23a5332aec202e5d1c7318efdb060e831e13bdf6455eb1b52"
+          },
           "hia/tests/test_node_initialization_successor_v3.py": {
             "bytes": 15992,
             "sha256": "ea839ed0194c5f215f232d163ec87830698484ee488f959875ecb3a3223a3463"
@@ -62424,6 +62672,10 @@
             "bytes": 27909,
             "sha256": "ac111b8b2dfd282d0abb517af51ff3715f3acf8d19201c68805cb9952eb94415"
           },
+          "scripts/ci/hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": {
+            "bytes": 14869,
+            "sha256": "cd031685dfd9f87a14fb6bed03ef8f237f79ea6a5745ed975b12406a22b2f390"
+          },
           "scripts/ci/hia_m00_market_reputation_native_replay.py": {
             "bytes": 17513,
             "sha256": "8a343006a16a2e037dbb10c31e7dad927cd3ba91df9bd2cb953f2ab378503c06"
@@ -62575,6 +62827,10 @@
           "scripts/ci/test_hia_exact_ci_graph_v56.py": {
             "bytes": 11198,
             "sha256": "719405ae610e4f3a7f7643e5b7231069b9348cf9290088afb08d60c347a6245e"
+          },
+          "scripts/ci/test_hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": {
+            "bytes": 4603,
+            "sha256": "ac2615a31050edf1dca6e8b4cf00a94465d02c2f571c5b027bfab0dd8d990dcc"
           },
           "scripts/ci/test_hia_m00_market_reputation_native_replay.py": {
             "bytes": 4330,
@@ -71652,6 +71908,10 @@
               "bytes": 7526,
               "sha256": "c4726ff7802e4b90f2b4d24efb133b64d486c067dea6d606d057b307d361f979"
             },
+            ".github/workflows/hia-m00-market-reputation-archived-object-physical-arm64-push-v1.yml": {
+              "bytes": 5023,
+              "sha256": "c10cb190a19d36d283845ee237c5042d165915c997c0aa1909aaae9e0c0415c2"
+            },
             ".github/workflows/hia-m00-market-reputation-native-replay.yml": {
               "bytes": 4509,
               "sha256": "8901eb0abf9877172109b3ab2a25fe73c356950089c4b5390672a34d31b05cbc"
@@ -71745,8 +72005,8 @@
               "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
             },
             "config/hia-migration-additions-v2.json": {
-              "bytes": 309883,
-              "sha256": "89fb7b04ea3de9976c7f0a6063d996f8bac3c06b2ce05977ab3189e08f47de03"
+              "bytes": 310144,
+              "sha256": "4e3d942d62e9b74898ee47b74565bf856c0f16b74dfc8006f5bd497c8f9dc815"
             },
             "config/hia-migration-v1.json": {
               "bytes": 613313,
@@ -71933,8 +72193,8 @@
               "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
             },
             "config/pon/pq-cross-branch-corpus-v1.json": {
-              "bytes": 962280,
-              "sha256": "6b89e2127e0e894252aedecbae2c66128cfd064e3a3ced2728dfc117734e54db"
+              "bytes": 964107,
+              "sha256": "8da46134d353e9c22d233ed702a67a5542f0f5f4b5a5d7b26ad41f303ec31429"
             },
             "config/pon/pq-initial-root-material-required-tests-v1.json": {
               "bytes": 11991,
@@ -72233,8 +72493,8 @@
               "sha256": "0cafe7760dbab1203f56b58aee5c6b8be6859622b52e8f194def15a191d038c6"
             },
             "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-              "bytes": 1944451,
-              "sha256": "a3251c6ffa3ba0210da3e77d211d8c209d8f1e0c36c5b56d313e058562fbf540"
+              "bytes": 1947834,
+              "sha256": "76d10b5dcc035cd012abe490296e413c4ee9e52612853cdbdf146df061e08be9"
             },
             "evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json": {
               "bytes": 7023,
@@ -73703,6 +73963,34 @@
             "hia/platform/node_initialization_successor_v2/rebind.py": {
               "bytes": 24951,
               "sha256": "f5d7c5a9833b69d73628b38f398d6b238cec9bd37f95f472fba815fdf0ee81d8"
+            },
+            "hia/platform/node_initialization_successor_v20/README.md": {
+              "bytes": 592,
+              "sha256": "17d4eda1b8f8ab1d409156c61d7164f662b8d0d373503d45aefaf847b623955b"
+            },
+            "hia/platform/node_initialization_successor_v20/admission.py": {
+              "bytes": 10352,
+              "sha256": "1268e6db94572c8e2dd89eb57fb35461027ae6816e3fa475319deb0cf81cc046"
+            },
+            "hia/platform/node_initialization_successor_v20/baseline.py": {
+              "bytes": 12968,
+              "sha256": "77f02d15f12d0529051428170e02b14acd352bf91b77e81410d40d8d397e5f74"
+            },
+            "hia/platform/node_initialization_successor_v20/new_roles.py": {
+              "bytes": 8176,
+              "sha256": "67ea80538ce56d0f182b6d6ac7345ec628cb2b694096d09894744e42a28a6eef"
+            },
+            "hia/platform/node_initialization_successor_v20/rebind.py": {
+              "bytes": 14175,
+              "sha256": "f67a67f883121aa875f3ccd277fffed45848fffc3f5f4d13372817a7bd1b9a3c"
+            },
+            "hia/platform/node_initialization_successor_v20/retained_roles.py": {
+              "bytes": 1826,
+              "sha256": "458a1edd82d5ab109f646355f176f64454cc6cccf78c94c5f17e83ea9756f4d4"
+            },
+            "hia/platform/node_initialization_successor_v20/scope.json": {
+              "bytes": 469198,
+              "sha256": "22292f10254ff01908ba3c711ccdbbcefb09125d1d0c1ad57d45e82d09ab971e"
             },
             "hia/platform/node_initialization_successor_v3/README.md": {
               "bytes": 4106,
@@ -77084,6 +77372,14 @@
               "bytes": 9419,
               "sha256": "c1131c90c895f7f17466523d228ce03be589987ae152f44c88ab74028b2248b7"
             },
+            "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/report.json": {
+              "bytes": 7930,
+              "sha256": "797df1d2de5b62b3348b8aba4a6948c802ce3e659844eaa28a9b75ebbaae2157"
+            },
+            "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/source-continuity.json": {
+              "bytes": 13994,
+              "sha256": "aa7724c1cb2253695305abf4aba18042dda205cdc83b9fb632d1755e33bffe1a"
+            },
             "hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/report.json": {
               "bytes": 5667,
               "sha256": "68321263ec5efd92833449ea3163f40a2fb820d2cf70f98cac29ff16990d5dba"
@@ -77640,6 +77936,10 @@
               "bytes": 3753,
               "sha256": "f2636232cee9beabae91df20f18693e0d67822b797ddf803fc46781a80f82c7c"
             },
+            "hia/qualification/market-reputation-archived-object-physical-arm64-push-dot/source-admission.json": {
+              "bytes": 2690,
+              "sha256": "6295be064b94f201568a4ed10b503d8d4f4e82e3f3c32e84ff0c974f2d6574cc"
+            },
             "hia/qualification/migration-node-witness-paths-20261224-dot/report.json": {
               "bytes": 6192,
               "sha256": "55e9ae6db5b4d3b9002ffac4c27c9316650d0e0c018a791b992475ad80179275"
@@ -77799,6 +78099,14 @@
             "hia/qualification/node-init-successor-rebind-v18-20261224-dot/parent100-ordinary-nonbenchmark-pure-leaf-census.json": {
               "bytes": 5733,
               "sha256": "6cf04c1d1a748aa3b07fb765c5fb52f32c47aa9384e4b80ff5af6b4cbe8339c9"
+            },
+            "hia/qualification/node-init-successor-rebind-v19-20261224-dot/independent-source-freeze-observation.json": {
+              "bytes": 5934,
+              "sha256": "fd06b4a6a95d665c38cb3030a824fcc4eae657b2dadaa2a404aeeb8acf44307b"
+            },
+            "hia/qualification/node-init-successor-rebind-v19-20261224-dot/original-ci-contract-observation.json": {
+              "bytes": 1316,
+              "sha256": "383db2aa207a6df09a077428f6950344d43546c966c426783870572a5600c7c7"
             },
             "hia/qualification/node-owner-spawn-fence-wave11-dot/first-fence-controlled-intervention.json": {
               "bytes": 4709,
@@ -79324,6 +79632,10 @@
               "bytes": 5102,
               "sha256": "dde52d02b19ff8f22e095bdf47c5dd0e2982724e80c48c2a6f1fe5536e6594ea"
             },
+            "hia/tests/test_node_initialization_successor_v20.py": {
+              "bytes": 584,
+              "sha256": "69dc833f162b81c23a5332aec202e5d1c7318efdb060e831e13bdf6455eb1b52"
+            },
             "hia/tests/test_node_initialization_successor_v3.py": {
               "bytes": 15992,
               "sha256": "ea839ed0194c5f215f232d163ec87830698484ee488f959875ecb3a3223a3463"
@@ -80092,6 +80404,10 @@
               "bytes": 27909,
               "sha256": "ac111b8b2dfd282d0abb517af51ff3715f3acf8d19201c68805cb9952eb94415"
             },
+            "scripts/ci/hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": {
+              "bytes": 14869,
+              "sha256": "cd031685dfd9f87a14fb6bed03ef8f237f79ea6a5745ed975b12406a22b2f390"
+            },
             "scripts/ci/hia_m00_market_reputation_native_replay.py": {
               "bytes": 17513,
               "sha256": "8a343006a16a2e037dbb10c31e7dad927cd3ba91df9bd2cb953f2ab378503c06"
@@ -80243,6 +80559,10 @@
             "scripts/ci/test_hia_exact_ci_graph_v56.py": {
               "bytes": 11198,
               "sha256": "719405ae610e4f3a7f7643e5b7231069b9348cf9290088afb08d60c347a6245e"
+            },
+            "scripts/ci/test_hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": {
+              "bytes": 4603,
+              "sha256": "ac2615a31050edf1dca6e8b4cf00a94465d02c2f571c5b027bfab0dd8d990dcc"
             },
             "scripts/ci/test_hia_m00_market_reputation_native_replay.py": {
               "bytes": 4330,
@@ -89230,6 +89550,10 @@
                 "bytes": 7526,
                 "sha256": "c4726ff7802e4b90f2b4d24efb133b64d486c067dea6d606d057b307d361f979"
               },
+              ".github/workflows/hia-m00-market-reputation-archived-object-physical-arm64-push-v1.yml": {
+                "bytes": 5023,
+                "sha256": "c10cb190a19d36d283845ee237c5042d165915c997c0aa1909aaae9e0c0415c2"
+              },
               ".github/workflows/hia-m00-market-reputation-native-replay.yml": {
                 "bytes": 4509,
                 "sha256": "8901eb0abf9877172109b3ab2a25fe73c356950089c4b5390672a34d31b05cbc"
@@ -89323,8 +89647,8 @@
                 "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
               },
               "config/hia-migration-additions-v2.json": {
-                "bytes": 309883,
-                "sha256": "89fb7b04ea3de9976c7f0a6063d996f8bac3c06b2ce05977ab3189e08f47de03"
+                "bytes": 310144,
+                "sha256": "4e3d942d62e9b74898ee47b74565bf856c0f16b74dfc8006f5bd497c8f9dc815"
               },
               "config/hia-migration-v1.json": {
                 "bytes": 613313,
@@ -89511,8 +89835,8 @@
                 "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
               },
               "config/pon/pq-cross-branch-corpus-v1.json": {
-                "bytes": 962280,
-                "sha256": "6b89e2127e0e894252aedecbae2c66128cfd064e3a3ced2728dfc117734e54db"
+                "bytes": 964107,
+                "sha256": "8da46134d353e9c22d233ed702a67a5542f0f5f4b5a5d7b26ad41f303ec31429"
               },
               "config/pon/pq-initial-root-material-required-tests-v1.json": {
                 "bytes": 11991,
@@ -89811,8 +90135,8 @@
                 "sha256": "0cafe7760dbab1203f56b58aee5c6b8be6859622b52e8f194def15a191d038c6"
               },
               "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-                "bytes": 1944451,
-                "sha256": "a3251c6ffa3ba0210da3e77d211d8c209d8f1e0c36c5b56d313e058562fbf540"
+                "bytes": 1947834,
+                "sha256": "76d10b5dcc035cd012abe490296e413c4ee9e52612853cdbdf146df061e08be9"
               },
               "evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json": {
                 "bytes": 7023,
@@ -91281,6 +91605,34 @@
               "hia/platform/node_initialization_successor_v2/rebind.py": {
                 "bytes": 24951,
                 "sha256": "f5d7c5a9833b69d73628b38f398d6b238cec9bd37f95f472fba815fdf0ee81d8"
+              },
+              "hia/platform/node_initialization_successor_v20/README.md": {
+                "bytes": 592,
+                "sha256": "17d4eda1b8f8ab1d409156c61d7164f662b8d0d373503d45aefaf847b623955b"
+              },
+              "hia/platform/node_initialization_successor_v20/admission.py": {
+                "bytes": 10352,
+                "sha256": "1268e6db94572c8e2dd89eb57fb35461027ae6816e3fa475319deb0cf81cc046"
+              },
+              "hia/platform/node_initialization_successor_v20/baseline.py": {
+                "bytes": 12968,
+                "sha256": "77f02d15f12d0529051428170e02b14acd352bf91b77e81410d40d8d397e5f74"
+              },
+              "hia/platform/node_initialization_successor_v20/new_roles.py": {
+                "bytes": 8176,
+                "sha256": "67ea80538ce56d0f182b6d6ac7345ec628cb2b694096d09894744e42a28a6eef"
+              },
+              "hia/platform/node_initialization_successor_v20/rebind.py": {
+                "bytes": 14175,
+                "sha256": "f67a67f883121aa875f3ccd277fffed45848fffc3f5f4d13372817a7bd1b9a3c"
+              },
+              "hia/platform/node_initialization_successor_v20/retained_roles.py": {
+                "bytes": 1826,
+                "sha256": "458a1edd82d5ab109f646355f176f64454cc6cccf78c94c5f17e83ea9756f4d4"
+              },
+              "hia/platform/node_initialization_successor_v20/scope.json": {
+                "bytes": 469198,
+                "sha256": "22292f10254ff01908ba3c711ccdbbcefb09125d1d0c1ad57d45e82d09ab971e"
               },
               "hia/platform/node_initialization_successor_v3/README.md": {
                 "bytes": 4106,
@@ -94662,6 +95014,14 @@
                 "bytes": 9419,
                 "sha256": "c1131c90c895f7f17466523d228ce03be589987ae152f44c88ab74028b2248b7"
               },
+              "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/report.json": {
+                "bytes": 7930,
+                "sha256": "797df1d2de5b62b3348b8aba4a6948c802ce3e659844eaa28a9b75ebbaae2157"
+              },
+              "hia/qualification/hosted-m00-market-reputation-archived-object-physical-arm64-exact-archive-content-dot/source-continuity.json": {
+                "bytes": 13994,
+                "sha256": "aa7724c1cb2253695305abf4aba18042dda205cdc83b9fb632d1755e33bffe1a"
+              },
               "hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/report.json": {
                 "bytes": 5667,
                 "sha256": "68321263ec5efd92833449ea3163f40a2fb820d2cf70f98cac29ff16990d5dba"
@@ -95218,6 +95578,10 @@
                 "bytes": 3753,
                 "sha256": "f2636232cee9beabae91df20f18693e0d67822b797ddf803fc46781a80f82c7c"
               },
+              "hia/qualification/market-reputation-archived-object-physical-arm64-push-dot/source-admission.json": {
+                "bytes": 2690,
+                "sha256": "6295be064b94f201568a4ed10b503d8d4f4e82e3f3c32e84ff0c974f2d6574cc"
+              },
               "hia/qualification/migration-node-witness-paths-20261224-dot/report.json": {
                 "bytes": 6192,
                 "sha256": "55e9ae6db5b4d3b9002ffac4c27c9316650d0e0c018a791b992475ad80179275"
@@ -95377,6 +95741,14 @@
               "hia/qualification/node-init-successor-rebind-v18-20261224-dot/parent100-ordinary-nonbenchmark-pure-leaf-census.json": {
                 "bytes": 5733,
                 "sha256": "6cf04c1d1a748aa3b07fb765c5fb52f32c47aa9384e4b80ff5af6b4cbe8339c9"
+              },
+              "hia/qualification/node-init-successor-rebind-v19-20261224-dot/independent-source-freeze-observation.json": {
+                "bytes": 5934,
+                "sha256": "fd06b4a6a95d665c38cb3030a824fcc4eae657b2dadaa2a404aeeb8acf44307b"
+              },
+              "hia/qualification/node-init-successor-rebind-v19-20261224-dot/original-ci-contract-observation.json": {
+                "bytes": 1316,
+                "sha256": "383db2aa207a6df09a077428f6950344d43546c966c426783870572a5600c7c7"
               },
               "hia/qualification/node-owner-spawn-fence-wave11-dot/first-fence-controlled-intervention.json": {
                 "bytes": 4709,
@@ -96902,6 +97274,10 @@
                 "bytes": 5102,
                 "sha256": "dde52d02b19ff8f22e095bdf47c5dd0e2982724e80c48c2a6f1fe5536e6594ea"
               },
+              "hia/tests/test_node_initialization_successor_v20.py": {
+                "bytes": 584,
+                "sha256": "69dc833f162b81c23a5332aec202e5d1c7318efdb060e831e13bdf6455eb1b52"
+              },
               "hia/tests/test_node_initialization_successor_v3.py": {
                 "bytes": 15992,
                 "sha256": "ea839ed0194c5f215f232d163ec87830698484ee488f959875ecb3a3223a3463"
@@ -97670,6 +98046,10 @@
                 "bytes": 27909,
                 "sha256": "ac111b8b2dfd282d0abb517af51ff3715f3acf8d19201c68805cb9952eb94415"
               },
+              "scripts/ci/hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": {
+                "bytes": 14869,
+                "sha256": "cd031685dfd9f87a14fb6bed03ef8f237f79ea6a5745ed975b12406a22b2f390"
+              },
               "scripts/ci/hia_m00_market_reputation_native_replay.py": {
                 "bytes": 17513,
                 "sha256": "8a343006a16a2e037dbb10c31e7dad927cd3ba91df9bd2cb953f2ab378503c06"
@@ -97821,6 +98201,10 @@
               "scripts/ci/test_hia_exact_ci_graph_v56.py": {
                 "bytes": 11198,
                 "sha256": "719405ae610e4f3a7f7643e5b7231069b9348cf9290088afb08d60c347a6245e"
+              },
+              "scripts/ci/test_hia_m00_market_reputation_archived_object_physical_arm64_push_v1.py": {
+                "bytes": 4603,
+                "sha256": "ac2615a31050edf1dca6e8b4cf00a94465d02c2f571c5b027bfab0dd8d990dcc"
               },
               "scripts/ci/test_hia_m00_market_reputation_native_replay.py": {
                 "bytes": 4330,
