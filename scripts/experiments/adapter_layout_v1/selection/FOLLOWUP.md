@@ -104,3 +104,6 @@ set PYTHONPATH to the absolute adapter_layout_v1 directory, set
 OPENBLAS_NUM_THREADS, OMP_NUM_THREADS and MKL_NUM_THREADS to one,
 and run forward.py using its absolute path. Compare forward.json
 with the archived bytes.
+
+A later [common decision table](labelled/README.md) studies larger caps
+under the label assumption. It leaves all 256-row results unchanged.
