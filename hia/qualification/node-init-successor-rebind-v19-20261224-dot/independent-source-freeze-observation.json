@@ -1,0 +1,142 @@
+{
+  "active_v56_bound_git_ids_unchanged_since_core101": true,
+  "active_v56_bound_git_path_count": 522,
+  "active_v56_document_count": 34,
+  "active_v56_postcore_and_source_delta_intersection": [],
+  "active_v56_target_count": 482,
+  "actual_tracked_source_delta_count": 3,
+  "authority": "HOLD_OTHER_OWNER_AND_GATE_REQUIREMENTS",
+  "exact_source_delta": {
+    "config/hia-migration-additions-v2.json": {
+      "current": {
+        "bytes": 309883,
+        "git_blob": "ca3ae19000e3d72db13aae33109bf1439ce9f0c3",
+        "mode": "100644",
+        "sha256": "89fb7b04ea3de9976c7f0a6063d996f8bac3c06b2ce05977ab3189e08f47de03"
+      },
+      "previous": {
+        "bytes": 309437,
+        "git_blob": "64e90ffd6a5ab276211ac88b10febd4f90f89d35",
+        "mode": "100644",
+        "sha256": "01ca5cdd806c97531b82c7c1fed23a13de840ed0b6bea31fac4f21dde0ed8db9"
+      }
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "current": {
+        "bytes": 962280,
+        "git_blob": "142e0bd013c5280c5573ebcee5089fbd0e63b02c",
+        "mode": "100644",
+        "sha256": "6b89e2127e0e894252aedecbae2c66128cfd064e3a3ced2728dfc117734e54db"
+      },
+      "previous": {
+        "bytes": 960453,
+        "git_blob": "d1652124d6801f73e4f505fa90498a6fe07bd6d1",
+        "mode": "100644",
+        "sha256": "10ea01974570fcbfd62125645f558bb03853801b3740403560ebb71d6ceeb280"
+      }
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "current": {
+        "bytes": 1944451,
+        "git_blob": "3f18e1e5e055dbb19acbb61870aadb469617a6f1",
+        "mode": "100644",
+        "sha256": "a3251c6ffa3ba0210da3e77d211d8c209d8f1e0c36c5b56d313e058562fbf540"
+      },
+      "previous": {
+        "bytes": 1941348,
+        "git_blob": "fe0c6bb9f07e1a3482430bfbe70e3fe5f56d6e4b",
+        "mode": "100644",
+        "sha256": "bbadf4ce78e6b38afa61aa4398da822e6beb6cfe5d3f22ccb3f801a3b33519d0"
+      }
+    }
+  },
+  "existing_extension_appends_only": {
+    "checkpoint/tile_quantize": {
+      "appended_paths": [
+        "hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/report.json",
+        "hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/source-continuity.json"
+      ],
+      "current_count": 5,
+      "old_prefix_exact": true,
+      "previous_count": 3
+    },
+    "types/request-status": {
+      "appended_paths": [
+        "hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/report.json",
+        "hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/source-continuity.json"
+      ],
+      "current_count": 12,
+      "old_prefix_exact": true,
+      "previous_count": 10
+    }
+  },
+  "global_registry_and_status_flags_unchanged": true,
+  "legacy_retired": 0,
+  "new_metadata_or_tests_executed": false,
+  "overall_open_gates": 9,
+  "parent105": "5d530cc70033f44efb466136793ab0522a017e4a",
+  "parent105_tree": "952951bd85e8086736362a3fce935fdd668a01e8",
+  "plan_append_bytes": 3103,
+  "plan_old_bytes_exact_prefix": true,
+  "postcore101": "1b95a08fbf10134af7358c19409734aa052885ac",
+  "postcore101_seven_evidence_path_identities": {
+    "hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/report.json": {
+      "git_blob": "eab98dff10bedc769d5b5a208f5425a04b880e6e",
+      "mode": "100644"
+    },
+    "hia/qualification/hosted-physical-arm64-tile-requeststatus-exact-archive-content-dot/source-continuity.json": {
+      "git_blob": "1ba6f0bccbf11f025b7807d0f5bd31067e5f1b57",
+      "mode": "100644"
+    },
+    "hia/qualification/hosted-physical-arm64-v13-host-status-reconciliation-dot/report.json": {
+      "git_blob": "49bf08cc15f31dc87525acae9ca36bf0e362f12d",
+      "mode": "100644"
+    },
+    "hia/qualification/node-init-successor-rebind-v18-20261224-dot/original-ci-contract-observation.json": {
+      "git_blob": "61a8f22be6a174debefd88cecf9fee509099bab3",
+      "mode": "100644"
+    },
+    "hia/qualification/node-init-successor-rebind-v18-20261224-dot/parent100-high-level-blocker-matrix.json": {
+      "git_blob": "7179b3ed6b68e1f308b781ec2a9746e70c5f2b89",
+      "mode": "100644"
+    },
+    "hia/qualification/node-init-successor-rebind-v18-20261224-dot/parent100-m09-ordinary-leaf-census.json": {
+      "git_blob": "c0ceaca411b39a311f82ce46a61c949390536515",
+      "mode": "100644"
+    },
+    "hia/qualification/node-init-successor-rebind-v18-20261224-dot/parent100-ordinary-nonbenchmark-pure-leaf-census.json": {
+      "git_blob": "57d37c45b991b6a555dfcb670ab58781e6b74b60",
+      "mode": "100644"
+    }
+  },
+  "postcore101_tree": "ae9ad99a1694ac5ab6294784dcdc199ae95a9535",
+  "pq_metadata_pinned_blobs_count": 3878,
+  "pq_metadata_required_roster_count": 3782,
+  "pq_new_transition_acceptance_flags_false": true,
+  "pq_new_versioned_metadata_transition_only": "current_source_transition_20261225_v19",
+  "pq_pinned_paths_added": 0,
+  "pq_prior_metadata_other_than_exact_pins_unchanged": true,
+  "pq_required_paths_added": 0,
+  "pq_two_existing_metadata_pin_transitions_only": {
+    "config/hia-migration-additions-v2.json": {
+      "current": "ca3ae19000e3d72db13aae33109bf1439ce9f0c3",
+      "previous": "64e90ffd6a5ab276211ac88b10febd4f90f89d35"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "current": "3f18e1e5e055dbb19acbb61870aadb469617a6f1",
+      "previous": "fe0c6bb9f07e1a3482430bfbe70e3fe5f56d6e4b"
+    }
+  },
+  "production_activation": null,
+  "registry_extension_key_count": 72,
+  "registry_foundation_count": 100,
+  "registry_foundations_unchanged": true,
+  "root_mutation": false,
+  "schema": "trnm.v19.central_physical_witness_source_freeze_independent.v1",
+  "security_source_or_raw_evidence_inspected": false,
+  "source_delta_manifest": {
+    "bytes": 1638,
+    "sha256": "0af91ae654b829f630b82a0e4eec5c47c36fbd3d67323e93ad42bd0e969354a7"
+  },
+  "whole_chain_native": false
+}

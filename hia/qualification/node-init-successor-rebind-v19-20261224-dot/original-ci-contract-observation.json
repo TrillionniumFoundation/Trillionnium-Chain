@@ -1,0 +1,42 @@
+{
+  "actual_original_ci": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts/ci",
+      "-p",
+      "test_ci_contract.py"
+    ],
+    "elapsed_seconds": 213.66110139386728,
+    "input_source_count": 4347,
+    "output": {
+      "stderr.txt": {
+        "bytes": 330,
+        "sha256": "87c490d8485287606eafaede26893ef2545edbe14aa05c2aeb2b7831753f4177"
+      },
+      "stdout.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "parent": "5d530cc70033f44efb466136793ab0522a017e4a",
+    "returncode": 0,
+    "source_map_sha256": "3df321fec2fffeb5781decb32d6002e0713a7179f4e99110275f4e46e15b4efc",
+    "source_modes_sha256": "5d782ffcd41610e1a5448d88dadca3f17b047caf8c238ecd612a7cc302bcd542",
+    "source_unchanged": true,
+    "tests_passed": 228,
+    "tests_run": 228,
+    "worktree_delta_unchanged": true
+  },
+  "component_physical_witness_admission_only": true,
+  "live_node_execution": false,
+  "production_activation": false,
+  "schema": "trnm-hia-node-v19-original-ci-contract-observation-v1",
+  "source_commit": "f28425fea66cf8a5c1ea1b0b58c134ebebdeb0c9",
+  "source_tree": "aba78dba5358f9333cfee4bea542847096b19f15",
+  "whole_chain_native_qualification": false
+}
