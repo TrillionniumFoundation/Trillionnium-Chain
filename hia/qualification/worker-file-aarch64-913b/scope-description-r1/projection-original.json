@@ -1,0 +1,93 @@
+{
+  "all_other_metadata_fields_and_corpus_bytes_unchanged": true,
+  "all_ten_published_product_code_files_unchanged": true,
+  "candidate_source_map": {
+    "identity": {
+      "bytes": 2083194,
+      "sha256": "242087a7370e775d644dbcc4a5504de75f7e8ff7639d07f6f68f04d6c786a769"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/scope-description-projection-r1/candidate-source-map.json"
+  },
+  "changes": {
+    "config/hia-migration-additions-v2.json": {
+      "after": {
+        "identity": {
+          "bytes": 291094,
+          "sha256": "2d205ee5c3ab294cd2e2c729639778623cb58493b8ffa77570f235c676935181"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/scope-description-projection-r1/ownership-candidate.json"
+      },
+      "after_blob": "ac3623ffbbfbec72bcd4352b4e7d11411b359aee",
+      "before": {
+        "identity": {
+          "bytes": 290880,
+          "sha256": "216c49d4ac150f267abeaf5490ff202908482e5c026a3075834f4321b04e8827"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/scope-description-projection-r1/ownership-before.json"
+      },
+      "before_blob": "f5be80d55e28b4cdb426626c430ce3b2e3ef4b5b",
+      "mode": 420,
+      "new_token_hex": "5075626c69636174696f6e20616464732074686973206f776e657273686970207265636f726420616674657220746865206d6561737572656420636f646520667265657a652e205468652066726f7a656e207175616c696669636174696f6e20736f7572636520726f6f7420616e64206578656375746564206172746966616374732061726520756e6368616e6765642e204e696e65207075626c69736865642046696c6520736f757263652066696c65732072656d61696e20627974652d6964656e746963616c3b20766572696669636174696f6e2e70792064696666657273206f6e6c79206279206f6e652072656d6f7665642066696e616c204c4620627974652c207769746820616e206578616374206279746520696e766572736520616e64207468652073616d6520507974686f6e2041535420696e636c7564696e6720616c6c20736f75726365206c6f636174696f6e732e",
+      "old_token_hex": "5075626c69636174696f6e20616464732074686973206f776e657273686970207265636f726420616674657220746865206d6561737572656420636f646520667265657a653b20616c6c2074656e207175616c69666965642046696c6520736f757263652066696c65732072656d61696e20627974652d6964656e746963616c2e"
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "after": {
+        "identity": {
+          "bytes": 881928,
+          "sha256": "a70d25b4d069dbb649b9116bee79b821f2dd34a52614e77c1746f7e59f0872fd"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/scope-description-projection-r1/corpus-candidate.json"
+      },
+      "after_blob": "d7360d3017224ba029092ad7e10b0d0b4c5d3850",
+      "before": {
+        "identity": {
+          "bytes": 881928,
+          "sha256": "01309248e4763c26b41d624e6d81b3da5780905c55ff4fa3cc0e83c01ceec2e2"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/scope-description-projection-r1/corpus-before.json"
+      },
+      "before_blob": "8a2a0dcda224c10a0822d4db994a761a88124959",
+      "mode": 420,
+      "new_token_hex": "2020202022636f6e6669672f6869612d6d6967726174696f6e2d6164646974696f6e732d76322e6a736f6e223a20226163333632336666626266626563373262636434333532623465376431313431316233353961656522",
+      "old_token_hex": "2020202022636f6e6669672f6869612d6d6967726174696f6e2d6164646974696f6e732d76322e6a736f6e223a20226635626538306435356532386234636462343236363236633433306365336232653365663462356222"
+    }
+  },
+  "corrected_scope": "Linux AArch64 callable File foundation. The actual HIA constructor emits a bounded 12,288-byte image with seven callable entries. Seven constructor cases, original C11/C++17 callers, and 63 retained original Rust/native File scenarios passed in 126 observer processes, including eight independent owners, raw Unix paths, original open/error ordering, descriptor release, kernel metadata and flock refusals, delayed release, and the original 0.5-second deadline. The four original Rust operation bodies and exact dependency graph remain retained. Literal ISA bytes belong to the platform constructor and are not counted as rewritten business HIA. This callable qualification does not accept ordinary stdin transport, TaskLock composition, complete Worker/Node/chain integration, a self-hosted ARM compiler, production activation or retirement. Publication adds this ownership record after the measured code freeze. The frozen qualification source root and executed artifacts are unchanged. Nine published File source files remain byte-identical; verification.py differs only by one removed final LF byte, with an exact byte inverse and the same Python AST including all source locations.",
+  "current_source_map": {
+    "identity": {
+      "bytes": 2083194,
+      "sha256": "26a06ac23aacc1fdf8de618c56739fa072dcfac5b1b507952c2877067f5714c9"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/corpus-source-application-r1/complete-source-map-after.json"
+  },
+  "foundation_id": "platform/worker-journal-file-aarch64-v1",
+  "old_scope": "Linux AArch64 callable File foundation. The actual HIA constructor emits a bounded 12,288-byte image with seven callable entries. Seven constructor cases, original C11/C++17 callers, and 63 retained original Rust/native File scenarios passed in 126 observer processes, including eight independent owners, raw Unix paths, original open/error ordering, descriptor release, kernel metadata and flock refusals, delayed release, and the original 0.5-second deadline. The four original Rust operation bodies and exact dependency graph remain retained. Literal ISA bytes belong to the platform constructor and are not counted as rewritten business HIA. This callable qualification does not accept ordinary stdin transport, TaskLock composition, complete Worker/Node/chain integration, a self-hosted ARM compiler, production activation or retirement. Publication adds this ownership record after the measured code freeze; all ten qualified File source files remain byte-identical.",
+  "only_original_description_corrected": true,
+  "original_checks_or_thresholds_changed": false,
+  "original_frozen_qualification_unchanged": true,
+  "original_source_gates": {
+    "identity": {
+      "bytes": 30446,
+      "sha256": "c945c6b4f5d7b63009b0b59b943bb30194f4cc0dff1d119db35f6b913ced214c"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/qualified-source-gates-r4/result.json",
+    "physical_mode": 384
+  },
+  "product_source_written": false,
+  "schema": "trnm.worker-file.ownership-scope-description-projection.v1",
+  "status": "EXACT_SCOPE_DESCRIPTION_AND_EXISTING_SOURCE_PIN_CORRECTION_DEFINED_NOT_APPLIED",
+  "whitespace_application": {
+    "identity": {
+      "bytes": 14198,
+      "sha256": "660f9e274762b140d2489e2608a7e13325a6d0886bd21afb9b004b79cc67f365"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/whitespace-source-application-r1/result.json"
+  }
+}

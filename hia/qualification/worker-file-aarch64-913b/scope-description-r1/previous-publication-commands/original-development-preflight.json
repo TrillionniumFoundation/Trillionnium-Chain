@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/bash",
+    "scripts/project-preflight.sh",
+    "--dev"
+  ],
+  "cwd": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/repository",
+  "returncode": 0,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/original-development-preflight.stderr"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 171,
+      "sha256": "a307c0eff5ca435f4181cfed5c90bfd25a508ff0c14ff5e830d800d79aca2112"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/original-development-preflight.stdout"
+  },
+  "tag": "original-development-preflight"
+}

@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/gh",
+    "api",
+    "repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/e35bd1144fadea781219cc7e9c228dabd8a01cab"
+  ],
+  "cwd": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/repository",
+  "returncode": 0,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/target-github-commit-readback.stderr"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 2400,
+      "sha256": "c24e35a498c5be9d7aecbbae8d25177b7b2db8384ad875b9c0841d855522be10"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/target-github-commit-readback.stdout"
+  },
+  "tag": "target-github-commit-readback"
+}

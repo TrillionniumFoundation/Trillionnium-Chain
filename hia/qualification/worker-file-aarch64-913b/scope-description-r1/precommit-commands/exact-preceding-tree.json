@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "rev-parse",
+    "HEAD^{tree}"
+  ],
+  "cwd": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/repository",
+  "returncode": 0,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/scope-description-commit-r1/exact-preceding-tree.stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 41,
+      "sha256": "223bfab10736bbb4a7b521727541f59381424410d50f7765d851d7ebe28fa37b"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/scope-description-commit-r1/exact-preceding-tree.stdout.raw"
+  },
+  "tag": "exact-preceding-tree"
+}

@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "ls-files",
+    "--stage",
+    "-z"
+  ],
+  "cwd": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/repository",
+  "returncode": 0,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/exact-complete-stage.stderr"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 8571421,
+      "sha256": "32eb47279b6bbe1fc73919200d50aa7867e1155e51261737f1c6f224d7fb6688"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/exact-complete-stage.stdout"
+  },
+  "tag": "exact-complete-stage"
+}

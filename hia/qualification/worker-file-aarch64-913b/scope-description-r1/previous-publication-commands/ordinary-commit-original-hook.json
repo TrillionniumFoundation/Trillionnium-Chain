@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "commit",
+    "--file",
+    "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/commit-message.txt"
+  ],
+  "cwd": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/repository",
+  "returncode": 0,
+  "stderr": {
+    "identity": {
+      "bytes": 174,
+      "sha256": "cf5c9b001fa23d624a19a767c2bf53ac6eeb687fea6ffd095a666612d9d1b545"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/ordinary-commit-original-hook.stderr"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 301650,
+      "sha256": "a924580127b815bd20c68730729920b9429c4f8c3ef74148525baa0464dccc4d"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/ordinary-commit-original-hook.stdout"
+  },
+  "tag": "ordinary-commit-original-hook"
+}

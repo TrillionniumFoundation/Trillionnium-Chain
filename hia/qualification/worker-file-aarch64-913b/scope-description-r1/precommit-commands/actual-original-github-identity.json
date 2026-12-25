@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/gh",
+    "api",
+    "user",
+    "--jq",
+    ".login"
+  ],
+  "cwd": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/repository",
+  "returncode": 0,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/scope-description-commit-r1/actual-original-github-identity.stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 10,
+      "sha256": "fb88b106e2b46b960c918f6e5607cb876d7978fb7bfe11eb0f401e44e8971981"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/scope-description-commit-r1/actual-original-github-identity.stdout.raw"
+  },
+  "tag": "actual-original-github-identity"
+}

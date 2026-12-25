@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/bash",
+    "scripts/project-preflight.sh",
+    "--staged"
+  ],
+  "cwd": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/repository",
+  "returncode": 0,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/original-staged-boundary.stderr"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 174,
+      "sha256": "cf5c9b001fa23d624a19a767c2bf53ac6eeb687fea6ffd095a666612d9d1b545"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/original-staged-boundary.stdout"
+  },
+  "tag": "original-staged-boundary"
+}

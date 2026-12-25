@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3",
+    "-B",
+    "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/repository/hia/tools/check_commit_links.py",
+    "--repo",
+    "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/repository",
+    "--commit",
+    "e35bd1144fadea781219cc7e9c228dabd8a01cab",
+    "--output",
+    "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/committed-links"
+  ],
+  "cwd": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/repository",
+  "returncode": 0,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/original-exact-commit-links.stderr"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 1714,
+      "sha256": "8fe5d7c6fc676a23ced01c1091b1f46bf58ac51dd1dbebd10065bebe09b5ff50"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/original-exact-commit-links.stdout"
+  },
+  "tag": "original-exact-commit-links"
+}

@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "diff",
+    "--cached",
+    "--name-only",
+    "--no-renames",
+    "-z"
+  ],
+  "cwd": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/repository",
+  "returncode": 0,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/original-unstaged-index.stderr"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/original-unstaged-index.stdout"
+  },
+  "tag": "original-unstaged-index"
+}

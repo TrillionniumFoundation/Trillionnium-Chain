@@ -1,0 +1,79 @@
+{
+  "branch": "feature/chain-hia-worker-file-arm64-913b",
+  "command": {
+    "argv": [
+      "/opt/homebrew/bin/python3",
+      "-B",
+      "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/publication-controls-r1/publish-qualified-file-r3.py"
+    ],
+    "cwd": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1",
+    "returncode": 0,
+    "stderr": {
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ssh-github-publication-r3/publication.stderr.raw"
+    },
+    "stdin": {
+      "identity": {
+        "bytes": 1978,
+        "sha256": "5a30dbad7d41b098613694c99a0f3d68f7ff6803e10bbc1138364843e7bec96f"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ssh-github-publication-r3/publication-inputs-original.json"
+    },
+    "stdout": {
+      "identity": {
+        "bytes": 471,
+        "sha256": "7115206aa287fea32b8851f2369f1cf42a88e0b9328f21419aaa78c85adaf8e3"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ssh-github-publication-r3/publication.stdout.raw"
+    }
+  },
+  "commit": "e35bd1144fadea781219cc7e9c228dabd8a01cab",
+  "controller": {
+    "identity": {
+      "bytes": 26882,
+      "sha256": "e7020ce2053d1bf2fdcb1c0c37fd77dc2106a0b6502270c0a67e5398083a3bf4"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/publication-controls-r1/publish-qualified-file-r3.py"
+  },
+  "forced_push": false,
+  "original_account_and_tls_preserved": true,
+  "owned_tunnel_closed": true,
+  "parent": "57c29b66ab14d73fd86d348751b66be158fc6e8b",
+  "prior_normal_push": {
+    "identity": {
+      "bytes": 3702,
+      "sha256": "c158e840fcaef5570cafc43c3131e07f9f296ddb9f8dfa602c13ab107353bd00"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-node-init-cargo-aarch64-publication-r1/final-publication-runtime-r1/result.json"
+  },
+  "publication": {
+    "identity": {
+      "bytes": 828339,
+      "sha256": "3ed99e59f49d2c9742179db44d51f203fb94bee5f972787ea9c10f937d4b7ae2"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/result.json"
+  },
+  "schema": "trnm.worker-file.actual-normal-publication-supervision.v1",
+  "source_qualification_reexecuted": false,
+  "status": "QUALIFIED_FILE_COMMITTED_PUSHED_AND_REMOTE_VERIFIED",
+  "supervisor": {
+    "identity": {
+      "bytes": 5100,
+      "sha256": "5d77114fcdaadf2e591f44f82bafa55d7235229961aed7e73ec1d6b105f232f7"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/publication-controls-r1/supervise-qualified-file-publication-r3.py"
+  },
+  "tree": "fbef46786459f50eb9e6ae9dc70c26febb22803d",
+  "validated_transport": {
+    "identity": {
+      "bytes": 2790,
+      "sha256": "df8748601276f14f459ce492280351353a4dad92cd9495407fea07768da37360"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-node-init-cargo-aarch64-publication-r1/ssh-github-transport-validation-r1/result.json"
+  }
+}

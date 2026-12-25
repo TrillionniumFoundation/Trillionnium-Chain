@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "ls-remote",
+    "origin",
+    "refs/heads/feature/chain-hia-worker-file-arm64-913b"
+  ],
+  "cwd": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/repository",
+  "returncode": 0,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/target-git-readback.stderr"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 93,
+      "sha256": "14b54c753a5b43518c9dd717dd0ad52b8593aff51780cf2c085c4a88d64ccdcb"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-file-arm64-publication-r1/ordinary-publication-r3/target-git-readback.stdout"
+  },
+  "tag": "target-git-readback"
+}

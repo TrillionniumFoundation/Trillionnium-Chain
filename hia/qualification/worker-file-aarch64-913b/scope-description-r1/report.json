@@ -1,0 +1,57 @@
+{
+  "all_other_3818_current_pins_and_all_historical_corpus_fields_unchanged": true,
+  "all_ten_code_files_byte_identical_to_preceding_file_publication": true,
+  "branch": "feature/chain-hia-worker-file-arm64-913b",
+  "corrected_scope": "Linux AArch64 callable File foundation. The actual HIA constructor emits a bounded 12,288-byte image with seven callable entries. Seven constructor cases, original C11/C++17 callers, and 63 retained original Rust/native File scenarios passed in 126 observer processes, including eight independent owners, raw Unix paths, original open/error ordering, descriptor release, kernel metadata and flock refusals, delayed release, and the original 0.5-second deadline. The four original Rust operation bodies and exact dependency graph remain retained. Literal ISA bytes belong to the platform constructor and are not counted as rewritten business HIA. This callable qualification does not accept ordinary stdin transport, TaskLock composition, complete Worker/Node/chain integration, a self-hosted ARM compiler, production activation or retirement. Publication adds this ownership record after the measured code freeze. The frozen qualification source root and executed artifacts are unchanged. Nine published File source files remain byte-identical; verification.py differs only by one removed final LF byte, with an exact byte inverse and the same Python AST including all source locations.",
+  "exact_product_paths": [
+    "config/hia-migration-additions-v2.json",
+    "config/pon/pq-cross-branch-corpus-v1.json"
+  ],
+  "native_qualification_reexecuted": false,
+  "new_current_metadata_pin": "ac3623ffbbfbec72bcd4352b4e7d11411b359aee",
+  "nine_code_files_byte_identical_to_original_qualification": true,
+  "old_current_metadata_pin": "f5be80d55e28b4cdb426626c430ce3b2e3ef4b5b",
+  "old_qualification_and_publication_records_retained": true,
+  "original_migration": {
+    "all_hia_source_files": 1141,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 283,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "parent": "e35bd1144fadea781219cc7e9c228dabd8a01cab",
+  "parent_tree": "fbef46786459f50eb9e6ae9dc70c26febb22803d",
+  "previous_complete_materialized_count": 12783,
+  "product_source_count": 10779,
+  "projection_identity": {
+    "bytes": 7123,
+    "sha256": "bd0c2596181c84e02b79742be47d454a1b5536b1f61bdc0299cf622b650fe0ee"
+  },
+  "python_logic_or_hia_native_artifacts_changed": false,
+  "remaining_verifier_has_only_previously_verified_single_lf_projection": true,
+  "research_targets": [],
+  "schema": "trnm.worker-file.published-scope-description-correction.v1",
+  "status": "SCOPE_DESCRIPTION_CORRECTED_ORIGINAL_SOURCE_GATES_PASSED",
+  "whole_chain_qualified": false
+}
