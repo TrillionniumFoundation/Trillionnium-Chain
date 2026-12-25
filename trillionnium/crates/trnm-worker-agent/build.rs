@@ -1,4 +1,8 @@
 #[cfg(unix)]
+#[path = "build_worker_log_aarch64.rs"]
+mod worker_log_aarch64;
+
+#[cfg(unix)]
 #[path = "build_worker_ack_aarch64.rs"]
 mod worker_ack_aarch64;
 
@@ -452,34 +456,41 @@ fn main() {
         println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-z,noexecstack,-z,relro,-z,now");
         println!("cargo::rustc-cfg=worker_ingress_flush_update_hia");
     }
-    if let Some(profile) = std::env::var_os(LOG_APPEND_PROFILE) {
-        assert!(
-            std::env::var_os("CARGO_FEATURE_WORKER_TASK_STATE_CANDIDATE").is_some(),
-            "Worker Log append profile requires --features worker-task-state-candidate"
-        );
-        assert_eq!(
-            profile,
-            std::ffi::OsStr::new("selfhost"),
-            "unsupported Worker Log append profile"
-        );
-        assert_eq!(
-            std::env::var_os(ACK_APPEND_PROFILE).as_deref(),
-            Some(std::ffi::OsStr::new("selfhost")),
-            "native Worker Log append requires the shared Ack selfhost owner"
-        );
-        assert!(
-            std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
-                && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
-            "native Worker Log append requires x86_64-unknown-linux-gnu host and target"
-        );
-        assert_eq!(
-            std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_LOG_APPEND_REQUIRES_ACK").as_deref(),
-            Ok("selfhost"),
-            "verified native Worker Log shared-owner metadata is missing"
-        );
-        // The Ack block already supplies the only final reader/cache layout.
-        // Linking a second script or selecting an independent append owner
-        // here would separate state shared by Ack, Event and Progress.
-        println!("cargo::rustc-cfg=worker_log_append_hia");
+    #[cfg(unix)]
+    let direct_log = worker_log_aarch64::configure_if_selected();
+    #[cfg(not(unix))]
+    let direct_log = false;
+    if !direct_log {
+        if let Some(profile) = std::env::var_os(LOG_APPEND_PROFILE) {
+            assert!(
+                std::env::var_os("CARGO_FEATURE_WORKER_TASK_STATE_CANDIDATE").is_some(),
+                "Worker Log append profile requires --features worker-task-state-candidate"
+            );
+            assert_eq!(
+                profile,
+                std::ffi::OsStr::new("selfhost"),
+                "unsupported Worker Log append profile"
+            );
+            assert_eq!(
+                std::env::var_os(ACK_APPEND_PROFILE).as_deref(),
+                Some(std::ffi::OsStr::new("selfhost")),
+                "native Worker Log append requires the shared Ack selfhost owner"
+            );
+            assert!(
+                std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
+                    && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
+                "native Worker Log append requires x86_64-unknown-linux-gnu host and target"
+            );
+            assert_eq!(
+                std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_LOG_APPEND_REQUIRES_ACK")
+                    .as_deref(),
+                Ok("selfhost"),
+                "verified native Worker Log shared-owner metadata is missing"
+            );
+            // The Ack block already supplies the only final reader/cache layout.
+            // Linking a second script or selecting an independent append owner
+            // here would separate state shared by Ack, Event and Progress.
+            println!("cargo::rustc-cfg=worker_log_append_hia");
+        }
     }
 }

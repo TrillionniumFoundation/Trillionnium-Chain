@@ -57,8 +57,8 @@
     },
     "binding_files": {
       "ack_append_binding.rs": {
-        "bytes": 68385,
-        "sha256": "edc536a714ba0d6b435c8bfa97dfcd8a760424e458463b980abc418fe3430f5d"
+        "bytes": 68386,
+        "sha256": "1d9fb18930cd98498fc2a2b7a51cbcfb9f386e34a1e5009535806ed1747ac665"
       },
       "ack_append_sections.ld": {
         "bytes": 492,
@@ -69,13 +69,13 @@
         "sha256": "f8e28d4fbd25ac3179643ff3ce16b4c182d5b632332b6ee1f21a2be0ad8ae99c"
       },
       "ack_append_source.json": {
-        "bytes": 91419,
-        "sha256": "724f8017350e674d0d135009d056cf43f20b29f472ddb68da34ea499ecf43e50"
+        "bytes": 91420,
+        "sha256": "6c9e486591e70521d3eaa29e8e34d7b06959cb726c9dc71ef87c77fa3db5d631"
       }
     },
     "manifest": {
-      "bytes": 91419,
-      "sha256": "724f8017350e674d0d135009d056cf43f20b29f472ddb68da34ea499ecf43e50"
+      "bytes": 91420,
+      "sha256": "6c9e486591e70521d3eaa29e8e34d7b06959cb726c9dc71ef87c77fa3db5d631"
     },
     "members": {
       "ack-adapter.o": {
@@ -1489,12 +1489,12 @@
       "sha256": "a3942387f7cb4271a23fb96861cde1502c653143026c43221c7bdc64b8ab85e2"
     },
     "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
-      "bytes": 1833,
-      "sha256": "f00ce4fb8bb89a3fd9a9ef11307ef20ba9c099234229466224fb6560f36f2814"
+      "bytes": 2121,
+      "sha256": "6cce2c72d451bc810113e218e66e684c641847dd4db23bd2a8b23a4a4f8dac37"
     },
     "trillionnium/crates/trnm-worker-agent/build.rs": {
-      "bytes": 16460,
-      "sha256": "cbacd0e8492b49dad795b981525ca314b92451d52b17dbc64df5e314e0018702"
+      "bytes": 22376,
+      "sha256": "a723d80ec0efd58f2c14293ac249d8a0a9251089b1110d16e95b2451f51ca6a0"
     },
     "trillionnium/crates/trnm-worker-agent/src/command_runtime_parse.rs": {
       "bytes": 1271,
@@ -1505,12 +1505,12 @@
       "sha256": "e2987844b9f91d8fdd279dc05e5a42111f75ed7abd7adbe82e572c8bf4d9efb1"
     },
     "trillionnium/crates/trnm-worker-agent/src/main.rs": {
-      "bytes": 79113,
-      "sha256": "367f9330ab8e2459a712ef98f978bcb132fe12c4098d2f2768ffa4824b679ee3"
+      "bytes": 79213,
+      "sha256": "1c891a143c2fc6c03adce2a8e43e7a15b9e7c46684fc9c4709e1886aa0f4cc3a"
     },
     "trillionnium/crates/trnm-worker-agent/src/tests.rs": {
-      "bytes": 217341,
-      "sha256": "0fc1d44f292b4fe53d21a30c50719d99f99ddc0613b08ae5b909a2d7c7bc5be9"
+      "bytes": 217725,
+      "sha256": "7f0a13a60a6f2a0bfe47bb95bc020978468be12366aff24b146ad0dcbb809d04"
     },
     "trillionnium/crates/trnm-worker-agent/src/tests_numeric_config.rs": {
       "bytes": 4989,
@@ -1521,16 +1521,16 @@
       "sha256": "70d4d00f92f3fed579a5a98a0d1ca9042eae0649088a98415c07c75f77366cc1"
     },
     "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml": {
-      "bytes": 492,
-      "sha256": "b69b47e55b43bfce7541024db1d45353ccdb6e1581b08587726e2321fa278706"
+      "bytes": 513,
+      "sha256": "7cdba1ca33306f72e7361dc85f15746f619277e50c98e7ce4c07028cc1f42edc"
     },
     "trillionnium/crates/trnm-worker-task-state-boundary/ack_append_current_build.rs": {
       "bytes": 10340,
       "sha256": "ed3252f9bc4100af8ded60ea1cebe8a5d45f504537033e767fceb86c9bbe882f"
     },
     "trillionnium/crates/trnm-worker-task-state-boundary/build.rs": {
-      "bytes": 9009,
-      "sha256": "3b4d9187d1cf2ac7930408026097ac6aa9e8948e0020b1aa9bbc54dbda31f55b"
+      "bytes": 10228,
+      "sha256": "0ac6abce6635d6b59adab5e585542f2e6ec822152d191ed76d18fb94bb6544e5"
     },
     "trillionnium/crates/trnm-worker-task-state-boundary/clock_build.rs": {
       "bytes": 8230,

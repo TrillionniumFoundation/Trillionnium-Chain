@@ -1,0 +1,4 @@
+[source.crates-io]
+replace-with = "vendored-sources"
+[source.vendored-sources]
+directory = "/Users/qianqi/chain-hia-913b-worker-io-aarch64-composition-r1/dependency-inputs-r1/vendor"

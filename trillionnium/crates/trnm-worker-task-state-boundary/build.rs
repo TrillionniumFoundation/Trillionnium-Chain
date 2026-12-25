@@ -24,6 +24,8 @@ mod journal_append_line_break_build;
 mod journal_blank_record_build;
 mod journal_byte_extent_build;
 mod journal_record_capacity_build;
+#[cfg(unix)]
+mod log_append_aarch64_build;
 #[path = "log_append_current_build.rs"]
 mod log_append_build;
 mod private_owner_bridge_build;
@@ -76,7 +78,13 @@ fn main() {
     select_task_state();
     select_payload_digest();
     task_lock_build::configure();
-    log_append_build::configure();
+    #[cfg(unix)]
+    let direct_log = log_append_aarch64_build::configure_if_selected();
+    #[cfg(not(unix))]
+    let direct_log = false;
+    if !direct_log {
+        log_append_build::configure();
+    }
     #[cfg(unix)]
     let direct_ack = ack_append_aarch64_build::configure_if_selected();
     #[cfg(not(unix))]

@@ -14,28 +14,28 @@
         "-Wextra",
         "-Werror",
         "-c",
-        "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/repository/hia/platform/worker_group_signal_v1/abi_check.c",
+        "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/repository/hia/platform/worker_group_signal_v1/abi_check.c",
         "-o",
-        "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/abi-check.o"
+        "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/abi-check.o"
       ],
-      "cwd": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/repository",
       "record": {
-        "bytes": 1090,
+        "bytes": 1059,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-00.json",
-        "sha256": "2ccf33197314f88ea49935eb4271d31564044f96f6c135c908292168eaed0573"
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-00.json",
+        "sha256": "b3e691467d9717bf6dc546f8f1015b2167d42b51fcf8af08bbce4c735b50c57f"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-00.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-00.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-00.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-00.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -47,24 +47,24 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/repository",
       "record": {
-        "bytes": 824,
+        "bytes": 806,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-01.json",
-        "sha256": "a2a2ed90411770d20749d12f7fc46254d03052983a5149e18eeec05f473cf001"
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-01.json",
+        "sha256": "e02f2c8ee192a694fc9a6a933f1642b350de6263b5f847a9b504964b7454f5ce"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-01.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-01.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 41,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-01.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-01.stdout.raw",
         "sha256": "5fb4f3497f0e7c05a15064dda1f4d8c90369da070cb70bab040b7b9099c6780b"
       }
     },
@@ -77,24 +77,24 @@
         "--porcelain=v1",
         "--untracked-files=no"
       ],
-      "cwd": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/repository",
       "record": {
-        "bytes": 858,
+        "bytes": 840,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-02.json",
-        "sha256": "81f4ee4a3fbbeffe1502649a1ce3eb5f2428b5c48fdf3eb157136570667d7992"
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-02.json",
+        "sha256": "3512935fdbeb25303dfd2a28254621b7dae6ed3c7206ea6d39599823bc07dd50"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-02.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-02.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-02.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-02.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -102,30 +102,30 @@
       "argv": [
         "/proc/self/fd/3"
       ],
-      "cwd": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/repository",
       "record": {
-        "bytes": 1022,
+        "bytes": 999,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-03.json",
-        "sha256": "a004ea3dd214fddb9aeea8ebe601b59ca15a9c0edadd7e05f0abf0a926c59b52"
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-03.json",
+        "sha256": "8f7d5899ba1202ef23013cac3471fbca0b7358ac2105e5618a49e59836f1175b"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-03.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-03.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdin": {
         "bytes": 8312,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-03.stdin.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-03.stdin.raw",
         "sha256": "d54d147750213e170254eb24c8de62cae9417aa9543de9c7cf64693e4b4fd912"
       },
       "stdout": {
         "bytes": 8456,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-03.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-03.stdout.raw",
         "sha256": "0665f419e21e78d4116a5620bc6305268afca6a227abfc51401e0ab524768ee5"
       }
     },
@@ -134,27 +134,27 @@
         "/usr/bin/x86_64-linux-gnu-objcopy",
         "--redefine-sym",
         "f0=trnm_worker_group_signal_step_hia_v1",
-        "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/worker-group-signal-step-original.o",
-        "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/worker-group-signal-step.o"
+        "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/worker-group-signal-step-original.o",
+        "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/worker-group-signal-step.o"
       ],
-      "cwd": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/repository",
       "record": {
-        "bytes": 1133,
+        "bytes": 1105,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-04.json",
-        "sha256": "fabfebd04d64b3e2654afb1eb41b64872f55fa7b4d77106960a307e3b2a23e7e"
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-04.json",
+        "sha256": "4d114ed7d4e984266d7eafa9a179d6605a9ac9450acc388a2243dd1e596d3c77"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-04.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-04.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-04.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-04.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -163,27 +163,27 @@
         "/usr/bin/x86_64-linux-gnu-as",
         "--64",
         "-o",
-        "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/worker-group-signal-transport.o",
-        "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/repository/hia/platform/worker_group_signal_v1/linux_x64.S"
+        "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/worker-group-signal-transport.o",
+        "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/repository/hia/platform/worker_group_signal_v1/linux_x64.S"
       ],
-      "cwd": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/repository",
       "record": {
-        "bytes": 1049,
+        "bytes": 1018,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-05.json",
-        "sha256": "5764a2d1d8f6e37f64abc92f120a9d5fd9399434eda3d89d969df5b23ca67717"
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-05.json",
+        "sha256": "d705572fd7ed43b230094e59edd1f5f898f6bf96067c003d2036897df94e9de6"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-05.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-05.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-05.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-05.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -191,26 +191,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/worker-group-signal-step.o"
+        "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/worker-group-signal-step.o"
       ],
-      "cwd": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/repository",
       "record": {
-        "bytes": 912,
+        "bytes": 889,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-06.json",
-        "sha256": "8dc6bbd67136b1f73733a5adee3ba288895696cc65eb30b3ceb40c1f8efa6284"
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-06.json",
+        "sha256": "c5e65050e80c17971fc975bcb445f52a99f64a5868ba08ab5fbd7ae3ec8ed07c"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-06.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-06.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-06.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-06.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -218,26 +218,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/worker-group-signal-transport.o"
+        "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/worker-group-signal-transport.o"
       ],
-      "cwd": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/repository",
       "record": {
-        "bytes": 917,
+        "bytes": 894,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-07.json",
-        "sha256": "44b218b027c81cfa1203f68291de2dc7436b281fcee49bc74fd4f53cd99fd094"
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-07.json",
+        "sha256": "518400348b7246d4e36c65122564d0f46189451d4cdc8830bc38a10d91860946"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-07.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-07.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-07.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-07.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -245,28 +245,28 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "crsD",
-        "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/libtrnm_worker_group_signal.a",
-        "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/worker-group-signal-step.o",
-        "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/worker-group-signal-transport.o"
+        "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/libtrnm_worker_group_signal.a",
+        "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/worker-group-signal-step.o",
+        "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/worker-group-signal-transport.o"
       ],
-      "cwd": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/repository",
       "record": {
-        "bytes": 1225,
+        "bytes": 1192,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-08.json",
-        "sha256": "0e74b12f5944a6c8802cf08ac23d0b22729ccc7535823aacf5b2acb02b649eb4"
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-08.json",
+        "sha256": "315ff3d61c2fdf1aaa686b7491b313ee25c12942af277a700567754af4925ff7"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-08.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-08.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-08.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-08.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -274,26 +274,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "t",
-        "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/libtrnm_worker_group_signal.a"
+        "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/libtrnm_worker_group_signal.a"
       ],
-      "cwd": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/repository",
       "record": {
-        "bytes": 908,
+        "bytes": 885,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-09.json",
-        "sha256": "2ccf15c4c8e73d2c7b0a5d717598258539d6b9fd558b4fe3aaaf04b379ae6613"
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-09.json",
+        "sha256": "621e953245b55d0cf5209830777d988d6a6dce8221c02bef3a27c7bc6d9d2024"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-09.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-09.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 59,
         "mode": 420,
-        "path": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/command-09.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/command-09.stdout.raw",
         "sha256": "be5883d76e7fd0933aea3ec46a8e85ac241c88e3e6a364eb08ba5fa28b783ed4"
       }
     }
@@ -343,7 +343,7 @@
     "kind": "object",
     "object_sha256": "0665f419e21e78d4116a5620bc6305268afca6a227abfc51401e0ab524768ee5",
     "ok": true,
-    "output": "/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/cargo-successor-controls-r1/static-products-r1/group_signal/worker-group-signal-step-original.o",
+    "output": "/data/chain-hia-913b-worker-log-aarch64-cargo-x64-r1/original-four-io-production-r1/static-products-r1/group_signal/worker-group-signal-step-original.o",
     "output_profile_selection": "selfhost_elf",
     "schema": "trnm.hia.selfhost-build.v1",
     "status": "native_emitted_not_executed"
@@ -426,9 +426,9 @@
       "sha256": "6cce2c72d451bc810113e218e66e684c641847dd4db23bd2a8b23a4a4f8dac37"
     },
     "trillionnium/crates/trnm-worker-agent/build.rs": {
-      "bytes": 21997,
+      "bytes": 22376,
       "mode": 420,
-      "sha256": "3ca04943094d10fe1781533aafc8e7e38c583f72e739a927d2789b76439b44db"
+      "sha256": "a723d80ec0efd58f2c14293ac249d8a0a9251089b1110d16e95b2451f51ca6a0"
     },
     "trillionnium/crates/trnm-worker-agent/build_worker_group_signal.rs": {
       "bytes": 4893,

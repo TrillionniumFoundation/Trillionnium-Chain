@@ -1,0 +1,2 @@
+cargo::rustc-check-cfg=cfg(worker_clock_hia)
+cargo::rerun-if-env-changed=TRNM_WORKER_CLOCK_PROFILE

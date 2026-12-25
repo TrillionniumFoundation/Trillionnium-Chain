@@ -14,7 +14,7 @@ and first-operation status while releasing temporary mappings. It calls
 `wjla_encode_hia` and the existing shared `trnm_worker_journal_append_v1`.
 The shared Ack append, Reader, filesystem and directory owners remain separate
 inputs whose complete original bytes must be bound by subsequent native
-qualification. This source definition does not select a Cargo profile.
+qualification. The explicit Cargo selection is described below.
 
 The original Log encoding HIA source and verified Core are unchanged. Its
 explicit AAPCS64 f0 wrapper consumes actual synchronous Rust slice extents,
@@ -37,3 +37,22 @@ execution. Native original C11/C++17 consumers, borrowed allocation failures,
 Rust observations, final ELF binding, Cargo selection, full Worker tests and
 retained x64 compatibility each require their own actual evidence. This owner
 does not retire original Rust or imply whole-Worker HIA completion.
+
+## Explicit Cargo integration
+
+The profile `TRNM_WORKER_LOG_APPEND_PROFILE=aarch64-direct` requires
+`TRNM_WORKER_ACK_APPEND_PROFILE=aarch64-direct` and the Worker's
+`worker-task-state-candidate` feature. Both host and target must be native
+little-endian 64-bit Linux AArch64. Default and feature-only builds do not
+select this profile; the existing x64 selfhost path retains its own selector.
+
+The Log package contains only the two already qualified Log objects. Its
+complete source and artifact bindings include the current shared six-object
+Ack package. The shared Ack owner provides the only Reader/cache image and
+final linker script. The Log loader adds no second script or append owner.
+Changing caller sources requires fresh bindings to those actual bytes.
+
+Packaging preserves the complete qualified archive and instruction-producing
+sources. Packaging alone does not qualify Cargo or a whole Worker; original
+Worker suites, Clippy, ordinary binaries, final ELF binding and retained x64
+compatibility require their own complete actual results.

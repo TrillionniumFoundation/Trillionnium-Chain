@@ -3740,7 +3740,7 @@
       "id": "platform/worker-journal-log-append-aarch64-v1",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Linux AArch64 callable Log append foundation. The original log-record HIA program is emitted with actual borrowed extents while its bounded reference and every non-entry function remain retained. Three original public operations share the unchanged qualified six-object Ack/append/clock carrier and the complete ARM Reader/File image. Supplied u128 timestamps, event/progress encoding, original 64 MiB file limits, status ordering, alias refusals, descriptor ownership and first-error cleanup remain bound by full native and original Rust comparisons. The literal ISA adapter is platform code and is not counted as rewritten business HIA. This publication adds only the explicit native owner and its evidence; it does not claim ordinary Worker Cargo selection, full Log/Worker/Node/chain qualification, production activation, a self-hosted ARM compiler, or retirement. Ownership registration occurs after the measured source freeze and preserves the complete original qualification bytes.",
+      "scope": "Linux AArch64 callable Log append foundation. The original log-record HIA program is emitted with actual borrowed extents while its bounded reference and every non-entry function remain retained. Three original public operations share the unchanged qualified six-object Ack/append/clock carrier and the complete ARM Reader/File image. Supplied u128 timestamps, event/progress encoding, original 64 MiB file limits, status ordering, alias refusals, descriptor ownership and first-error cleanup remain bound by full native and original Rust comparisons. The literal ISA adapter is platform code and is not counted as rewritten business HIA. This successor also declares explicit Linux AArch64 Worker and boundary Cargo selection for the two-object Log archive with its mandatory same-source six-object Ack owner. The original native qualification remains separately fixed; actual complete Cargo matrices and retained x64 compatibility are separate evidence obligations. This ownership declaration does not assert full Log/Worker/Node/chain qualification, production activation, a self-hosted ARM compiler, or retirement.",
       "sources": [
         "hia/platform/worker_journal_log_append_aarch64_v1/emitter.hepta"
       ],
@@ -3749,7 +3749,16 @@
         "hia/platform/worker_journal_log_append_aarch64_v1/adapter_linux_aarch64.S",
         "hia/platform/worker_journal_log_append_aarch64_v1/authoring/generate_emitter.py",
         "hia/platform/worker_journal_log_append_aarch64_v1/borrowed_extents.py",
-        "hia/platform/worker_journal_log_append_aarch64_v1/programs.py"
+        "hia/platform/worker_journal_log_append_aarch64_v1/programs.py",
+        "hia/platform/worker_journal_log_append_aarch64_v1/static_binding.py",
+        "hia/platform/worker_journal_log_append_aarch64_v1/static_build.py"
+      ],
+      "cargo_integration_sources": [
+        "trillionnium/crates/trnm-worker-agent/build_worker_log_aarch64.rs",
+        "trillionnium/crates/trnm-worker-task-state-boundary/log_append_aarch64_build.rs",
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_aarch64_v1/log_append_binding.rs",
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_aarch64_v1/log_append_direct.hex",
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_aarch64_v1/log_append_source.json"
       ]
     }
   ],

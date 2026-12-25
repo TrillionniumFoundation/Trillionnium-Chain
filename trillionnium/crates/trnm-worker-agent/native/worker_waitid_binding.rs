@@ -1,9 +1,9 @@
 // Generated from the source-bound borrowed Worker waitid build.
 pub const ARCHIVE_BYTES: u64 = 11368;
 pub const ARCHIVE_SHA256: &str = "f5624e6f863a1a2c0abae340ff845ff7e36732b8ff58e8c7510d1a484e431bc9";
-pub const MANIFEST_BYTES: u64 = 19551;
+pub const MANIFEST_BYTES: u64 = 19243;
 pub const MANIFEST_SHA256: &str =
-    "20351f8e51bb9690138002de2b4bf2563e1001de53cad145e91283251e991a57";
+    "12edbb5d6a8a549abb9b3a1b241821286255d59a1ccf2a3d77da0d7395a99c26";
 pub const HEX_BYTES: u64 = 22737;
 pub const HEX_SHA256: &str = "4ac854b8848541a198e859bbd6d425ddcbce5e103fea32633b6c48ed4a48c45e";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
@@ -75,9 +75,9 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build.rs",
-        21997,
+        22376,
         420,
-        "3ca04943094d10fe1781533aafc8e7e38c583f72e739a927d2789b76439b44db",
+        "a723d80ec0efd58f2c14293ac249d8a0a9251089b1110d16e95b2451f51ca6a0",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build_worker_waitid.rs",
