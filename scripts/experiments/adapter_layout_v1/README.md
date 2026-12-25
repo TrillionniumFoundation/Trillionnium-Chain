@@ -91,3 +91,6 @@ The largest absolute difference in the recorded CPU run was about
 2.86e−6. Exact output identity cannot be inferred from the algebraic
 identity. A loader must pin the representation, computation order,
 numeric policy and dependencies before claiming reproducible outputs.
+
+A [bounded native TCP replay](tcp/README.md) measures delivery and cold
+readback of all 32 pairs using these saved factor bytes.
