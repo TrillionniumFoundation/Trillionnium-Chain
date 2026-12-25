@@ -116,6 +116,39 @@ Failed PQ admission is terminal. CPR2 authenticates the embedded TCR1; the
 original owner separately pins TCD1. Selecting this data policy does not change
 the Hepta host's FinalUse algorithm or make the whole pair PQ qualified.
 
+### Independent recovery inputs
+
+The launcher now requires two additional, separate operator inputs for
+`--consumer-mode cell-host-v2`, for both the sealed v2 probe and the protected
+v3 image. The top-level native launcher forwards each flag exactly once.
+
+```sh
+--evidence-recovery-frontier-file /operator/recovery/frontier.json \
+--evidence-recovery-frontier-trust-file /operator/trust/frontier-issuer.json
+```
+
+Use the original Agentd recovery frontier and its independent signer trust.
+These example paths are placeholders. Neither file belongs to host JSON,
+the Cell release, the cache, the Agentd environment, or the handoff record.
+The flags are prohibited in `original-v1`. A plan opened only to inspect
+metadata cannot dispatch an executable.
+
+Both paths must be absolute and canonical. Supply two distinct, nonempty,
+regular, singly linked files without group/other write permission. The maxima
+are 65,536 and 8,192 bytes respectively. Keep both outside the Agent home,
+run root, Fleet root, workspace and output. Before starting the transfer and
+again before exec, the producer observes file identity, byte count, change
+and modification timestamps, content digests and the original six Agentd
+environment values. Drift aborts this launch. For rotation, start a fresh
+launch with the new inputs. No persistent recovery authority is created.
+
+The producer's two observations establish continuity only at the two sample
+points. Hepta must reopen the files, authenticate them and enforce its own
+history and recovery policy. The check cannot guarantee stability after
+exec, administrator independence or durable monotonic state. The 35-second
+transfer and 120-second startup budgets are unchanged. A matching argv probe
+says nothing about the daemon's admission, generation adoption or actual use.
+
 ## Actual data and time boundaries
 
 ### Explicit installed-runtime input
