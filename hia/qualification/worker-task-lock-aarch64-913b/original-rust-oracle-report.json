@@ -1,0 +1,526 @@
+{
+  "artifacts": {
+    "cdylib": {
+      "identity": {
+        "bytes": 6128272,
+        "sha256": "8d54814b88950bc5985a6d204cbf36d75a119391c694e3719644d1b89748a556"
+      },
+      "mode": 493,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/task-lock-reference.so"
+    }
+  },
+  "commands": [],
+  "compiler_commands": [
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-Dwarnings",
+        "--crate-type=cdylib",
+        "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/task-lock-reference.rs",
+        "-L",
+        "dependency=/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/dependency-target/debug/deps",
+        "--extern",
+        "anyhow=/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/dependency-target/debug/deps/libanyhow-d6f68a1af926b933.rlib",
+        "--extern",
+        "rustix=/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/dependency-target/debug/deps/librustix-db1904b69f07ece6.rlib",
+        "-o",
+        "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/task-lock-reference.so"
+      ],
+      "cwd": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/repository",
+      "exit_code": 0,
+      "seconds": 0.1534810829999742,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "timeout_seconds": 30
+    }
+  ],
+  "declarations": {
+    "TaskExecutionLock": {
+      "bytes": 130,
+      "sha256": "a273b516fec7c6e7a2b1c390f3ecb6fe4088b5ed633d31eea1b95fb698939f34"
+    },
+    "TaskExecutionLock_Drop": {
+      "bytes": 317,
+      "sha256": "c70f1d34ec637a0627dd7f2f9fc5411f6f755efda2bfeb77f4de3bf4a3093e37"
+    },
+    "task_lock_path": {
+      "bytes": 374,
+      "sha256": "e5efc7f20ec9b72a242fcf9823a69b37f95e3627c1a87be976d43df9fd6cebdf"
+    },
+    "try_acquire_task_lock": {
+      "bytes": 266,
+      "sha256": "c657dfa311fbd8206f92c3712c018aba79ed081824c6920e94f1689b3ac03803"
+    },
+    "worker_journal::check_named_file": {
+      "bytes": 484,
+      "sha256": "e31890cb9f2f5316d9cd5be6fde047eaf7d1bccc07add4ec347b9365584a2118"
+    },
+    "worker_journal::open_regular": {
+      "bytes": 947,
+      "sha256": "b75f629d2cb33250b405eefe54a062277ed237bb7daed45e7e103fa1f17cda99"
+    },
+    "worker_journal::parent": {
+      "bytes": 144,
+      "sha256": "38d6521c88b18df26de24f161b146e2c9ec1c4193d5760d0e6a20c90c3d79422"
+    },
+    "worker_journal::try_lock": {
+      "bytes": 649,
+      "sha256": "62e099f781e712f52d26700588d2519505e752824610496630cd43e8399f138f"
+    },
+    "worker_journal::try_lock_path": {
+      "bytes": 275,
+      "sha256": "48fc05746aa83f3970787910b4b4a0eedb9fde65a01422f13d42a3992d0cce1a"
+    }
+  },
+  "dependency_architecture_projection": {
+    "arm": {
+      "identity": {
+        "bytes": 3441,
+        "sha256": "639438d351a8f32758344ec85644e18473d644bc186dd460d27ecf89f327bb05"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/arm-dependency-builder.py"
+    },
+    "manifest_and_lock_checks_unchanged": true,
+    "only_change": "Cargo metadata --filter-platform x86_64-unknown-linux-gnu to aarch64-unknown-linux-gnu",
+    "original": {
+      "identity": {
+        "bytes": 3440,
+        "sha256": "048ba93ea616d9efd944b95e508d2949a0662edaaf839dc34db3b18e443e6b81"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/original-dependency-builder.py"
+    }
+  },
+  "dependency_commands": [
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--offline",
+        "--locked",
+        "--format-version=1",
+        "--filter-platform",
+        "aarch64-unknown-linux-gnu",
+        "--manifest-path",
+        "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/dependencies/Cargo.toml"
+      ],
+      "cwd": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/repository",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/cargo-home",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "PATH": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "RUSTC": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc"
+      },
+      "exit_code": 0,
+      "seconds": 0.08388825000002953,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d250700bcf47c89cdefed7bc9623254653dc3dd83ee5391c99890fc24fc13020",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "--lib",
+        "--manifest-path",
+        "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/dependencies/Cargo.toml",
+        "--target-dir",
+        "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/dependency-target",
+        "--message-format=json"
+      ],
+      "cwd": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/repository",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/cargo-home",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "PATH": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "RUSTC": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc"
+      },
+      "exit_code": 0,
+      "seconds": 1.5794512930000337,
+      "stderr_sha256": "c847d0fbfad788b729db85089ce1fedb718c169c868de0b72a81967caf4a5c2f",
+      "stdout_sha256": "26d9e5f97eae0307cb2366e56085c60a7a333d251b9dc5b2a4897714c4a027f3",
+      "timed_out": false,
+      "timeout_seconds": 60
+    }
+  ],
+  "dependency_construction": {
+    "dependency_lock_sha256": "51c5793f7f59dcb958b13034eef839bbbf319e5f37240826db582dff237bf251",
+    "mode": "exact-offline-build",
+    "original_lock_sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
+  },
+  "driver": {
+    "identity": {
+      "bytes": 7572,
+      "sha256": "b54bedaff99b948fcb5986c33b73a9b7d13017bb0165fa027868924ec3501743"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/task-lock-reference.rs"
+  },
+  "environment_guard": {
+    "cargo_configuration": [],
+    "overrides": [],
+    "policy": "reject-unbound-rust-cargo-loader-v1"
+  },
+  "environment_guard_before_owned_build_configuration": {
+    "cargo_configuration": [],
+    "overrides": [],
+    "policy": "reject-unbound-rust-cargo-loader-v1"
+  },
+  "index_unchanged": true,
+  "original_complete_worker_suite_run": false,
+  "original_drop_unchanged": true,
+  "original_journal_history": {
+    "complete_new_to_previous_to_original_source_inverses": true,
+    "functional_change": "optional-native-journal-line-break-and-blank-record",
+    "functional_equivalence_claim": false,
+    "input": {
+      "bytes": 55846,
+      "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "sha256": "70d4d00f92f3fed579a5a98a0d1ca9042eae0649088a98415c07c75f77366cc1"
+    },
+    "intermediate": {
+      "bytes": 52025,
+      "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "sha256": "3acc845529c1bbfa45bd7b18df27b31431c363a733f60a696cba02c3adb423b5"
+    },
+    "native_entries_executed_by_source_reader": false,
+    "ordinary_consumer_code_modified": true,
+    "original": {
+      "bytes": 11258,
+      "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "sha256": "7a9cb50d12fdfbffcf990cb8cbd896e4c1888d60226a64f9c0681bca47193d08"
+    },
+    "previous": {
+      "bytes": 49023,
+      "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "sha256": "06730bb3af941a3b87971c89e6c492ed1d2c76ea8c3d50caa2aa3d805a86b5fd"
+    },
+    "projection_applied": true,
+    "reader": {
+      "bytes": 5604,
+      "path": "hia/tests/worker_journal_original_v6.py",
+      "sha256": "4fe416395e84a66b86f405bcb24fbcbcbc652a11de18d5957f0a66cd7148c815"
+    },
+    "retained_reader": {
+      "bytes": 4461,
+      "path": "hia/tests/worker_journal_original_v5.py",
+      "sha256": "7975483389771302965b2be89c08e34e7b2ae13b7ff80166aa4e0fcbaeb21782"
+    },
+    "schema": "trnm.worker-journal-original-v6.v1"
+  },
+  "original_journal_sha256": "7a9cb50d12fdfbffcf990cb8cbd896e4c1888d60226a64f9c0681bca47193d08",
+  "original_main_history": {
+    "clock_history_source": {
+      "identity": {
+        "bytes": 11169,
+        "sha256": "80f2b5ae576dd9255f4a0b65829f22a93bf1c141d56f51fc1e1f1a7934b578ca"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/published-clock-main-history-reader.py"
+    },
+    "complete_inverse_and_forward_equal": true,
+    "current": {
+      "bytes": 79213,
+      "sha256": "1c891a143c2fc6c03adce2a8e43e7a15b9e7c46684fc9c4709e1886aa0f4cc3a"
+    },
+    "current_git_blob": "4767f38791b02ebb2ae677e77880a65321a2f976",
+    "exact_pure_function_projection": {
+      "identity": {
+        "bytes": 2546,
+        "sha256": "097308e65e024b45e5699b9fd95b7f620661c9ea77a6374d1c83411f1783eb24"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/exact-clock-main-inverse.py"
+    },
+    "global_Path_methods_changed": false,
+    "historical_reader_hooks_changed": false,
+    "original": {
+      "bytes": 70819,
+      "sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+    },
+    "original_main_reader": {
+      "identity": {
+        "bytes": 15010,
+        "sha256": "1333357f3149c7ab498bd071e9725e436916b695fc06726613461ff8e96bcf70"
+      },
+      "mode": 420,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/repository/hia/tests/worker_retry_main_original.py"
+    },
+    "original_reader_guards_unchanged": true,
+    "original_shell_reader": {
+      "identity": {
+        "bytes": 8972,
+        "sha256": "65012729b73964f706fb77b1d815d6f01822b81cea429885c9817e933279967a"
+      },
+      "mode": 420,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/repository/hia/tests/worker_audit_shell_projection.py"
+    },
+    "parent": {
+      "bytes": 79113,
+      "sha256": "367f9330ab8e2459a712ef98f978bcb132fe12c4098d2f2768ffa4824b679ee3"
+    },
+    "parent_git_blob": "29e4f88f6f7ed56058ce8b4d1d802886e537620c"
+  },
+  "original_main_sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d",
+  "original_retry_count_uninstrumented": true,
+  "original_std_source_transfer": {
+    "identity": {
+      "bytes": 7872,
+      "sha256": "7ba35153e35418379dbb0732c408f913ab8e7dc1f0e5766a2d95a3a2c9a4ac54"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-journal-lock-aarch64-product-r1/rust-std-inputs-r1/result.json"
+  },
+  "owned_offline_cargo_configuration": {
+    "identity": {
+      "bytes": 204,
+      "sha256": "24a7148ae0fe290538d9daf9dd5ef38e814719495c4296211508ee6ec558b612"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/cargo-home/config.toml"
+  },
+  "owned_toolchain_environment": {
+    "CARGO": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/cargo-home",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "PATH": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "RUSTC": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc"
+  },
+  "recovered_original": {
+    "identity": {
+      "bytes": 11258,
+      "sha256": "7a9cb50d12fdfbffcf990cb8cbd896e4c1888d60226a64f9c0681bca47193d08"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/recovered-original-worker_journal.rs"
+  },
+  "recovered_original_main": {
+    "identity": {
+      "bytes": 70819,
+      "sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/recovered-original-main.rs"
+  },
+  "research_targets": [],
+  "retained_dependency_inputs": {
+    "dependencies/Cargo.lock": "51c5793f7f59dcb958b13034eef839bbbf319e5f37240826db582dff237bf251",
+    "dependencies/Cargo.toml": "0c2803be68b053e8ea934e04c9b5241b3a7f768dd5d3f7d4dd308f133b322155",
+    "dependency-target/debug/deps/libanyhow-d6f68a1af926b933.rlib": "6a0642c21d9104a314af2e9ff9e32d4954686fca0f526f072e004e27f2ff3584",
+    "dependency-target/debug/deps/libbitflags-6daa8cdac5194a24.rlib": "4249d9f890d144b06572d2f13405dcc657832548994d9ac47faab36a50a6968d",
+    "dependency-target/debug/deps/liblinux_raw_sys-ce9ab20649e6f391.rlib": "f3e27c76b5870fcb601e73ca0bd211b1284c5bee4b8ee2181529f042f576358b",
+    "dependency-target/debug/deps/librustix-db1904b69f07ece6.rlib": "143ace629672c580b1b553dd90759c8ece9732d2a56995251af399051972f4ca",
+    "dependency-target/debug/deps/libtrnm_worker_install_oracle_deps-52c1b21be8ec65ac.rlib": "ce849e6d4af48d4fdce6b0839a65acae859c8c801dc58fd7a6be827343d640b8"
+  },
+  "retained_exact_source_readers": {
+    "worker_active_error_truncate_original.py": {
+      "identity": {
+        "bytes": 11006,
+        "sha256": "11ddfc5e5b6b9f7d69f68fffb841389db19093583cb2675f790461d73b71c193"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/retained-source-readers/worker_active_error_truncate_original.py"
+    },
+    "worker_active_retry_original.py": {
+      "identity": {
+        "bytes": 13209,
+        "sha256": "ae399563a29b82d5fe638279abd0adc1d0ef100d499e565f1174a44e2213aa89"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/retained-source-readers/worker_active_retry_original.py"
+    },
+    "worker_audit_shell_projection.py": {
+      "identity": {
+        "bytes": 8972,
+        "sha256": "65012729b73964f706fb77b1d815d6f01822b81cea429885c9817e933279967a"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/retained-source-readers/worker_audit_shell_projection.py"
+    },
+    "worker_clock_main_original.py": {
+      "identity": {
+        "bytes": 3764,
+        "sha256": "c6b4484263e3ad4f29af59935532e94598fec48d2e51e33b42a7141d7103f9ae"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/retained-source-readers/worker_clock_main_original.py"
+    },
+    "worker_error_truncate_main_original.py": {
+      "identity": {
+        "bytes": 2842,
+        "sha256": "603a599a9e9ccfebec1b2758904ace4b1706354de780d734f7d0c497521869eb"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/retained-source-readers/worker_error_truncate_main_original.py"
+    },
+    "worker_journal_original_v2.py": {
+      "identity": {
+        "bytes": 5548,
+        "sha256": "ad1c489432e54c57377ec08892dc1952bda929bc211122512e3d01c3af84d24f"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/retained-source-readers/worker_journal_original_v2.py"
+    },
+    "worker_journal_original_v3.py": {
+      "identity": {
+        "bytes": 18231,
+        "sha256": "08c06b056e3ac6072818b597641ba23356535a1b250c1c9abdad0a4cd2c95719"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/retained-source-readers/worker_journal_original_v3.py"
+    },
+    "worker_journal_original_v4.py": {
+      "identity": {
+        "bytes": 4049,
+        "sha256": "8fab3f5c879146258fe812d244ba51f7f9fd305c6b5b910042aec62010c10901"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/retained-source-readers/worker_journal_original_v4.py"
+    },
+    "worker_journal_original_v5.py": {
+      "identity": {
+        "bytes": 4461,
+        "sha256": "7975483389771302965b2be89c08e34e7b2ae13b7ff80166aa4e0fcbaeb21782"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/retained-source-readers/worker_journal_original_v5.py"
+    },
+    "worker_journal_original_v6.py": {
+      "identity": {
+        "bytes": 5604,
+        "sha256": "4fe416395e84a66b86f405bcb24fbcbcbc652a11de18d5957f0a66cd7148c815"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/retained-source-readers/worker_journal_original_v6.py"
+    },
+    "worker_numeric_config_main_original.py": {
+      "identity": {
+        "bytes": 2794,
+        "sha256": "60946feebd463d6889e4ac3a604d66c13f8c063a31cb105a3f28c0642186970e"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/retained-source-readers/worker_numeric_config_main_original.py"
+    },
+    "worker_numeric_config_original.py": {
+      "identity": {
+        "bytes": 12981,
+        "sha256": "e7aa9f635fa4d339baa44f097508dfc7c0349d81e4eff5cb7b01bf60e17850eb"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/retained-source-readers/worker_numeric_config_original.py"
+    },
+    "worker_retry_main_original.py": {
+      "identity": {
+        "bytes": 15010,
+        "sha256": "1333357f3149c7ab498bd071e9725e436916b695fc06726613461ff8e96bcf70"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/retained-source-readers/worker_retry_main_original.py"
+    }
+  },
+  "rust_std_sources": {
+    "fs.rs": {
+      "identity": {
+        "bytes": 123250,
+        "sha256": "bac06d50380e9bc8e7a95a89d209cd9aabe0970e4ec589e5d265ccc44a70f9c4"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/rust-std-source/fs.rs"
+    },
+    "path.rs": {
+      "identity": {
+        "bytes": 134544,
+        "sha256": "2c41294523392663a73fa3da08864427a05bdd8ff0fff0bd157c0236680593bf"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/rust-std-source/path.rs"
+    },
+    "sys/fs/unix.rs": {
+      "identity": {
+        "bytes": 88655,
+        "sha256": "77c6419ee048c348d9ed4bef226ce6ceb735d6077d0eb9f6bcac0ef46fa7b86d"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/rust-std-source/sys/fs/unix.rs"
+    },
+    "sys/helpers/small_c_string.rs": {
+      "identity": {
+        "bytes": 1937,
+        "sha256": "6f8b59e7841fcd20e24809e2f182b7120e4c2edff2917877e6de2a5cf5436a73"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/rust-std-source/sys/helpers/small_c_string.rs"
+    },
+    "sys/io/error/unix.rs": {
+      "identity": {
+        "bytes": 5604,
+        "sha256": "3007a63d24d2730a86de4e811c88d4cfd4dce37d5400057578b642786c5657a2"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/rust-std-source/sys/io/error/unix.rs"
+    }
+  },
+  "rust_std_sources_recompiled": false,
+  "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: aarch64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "schema": "trnm.worker-task-lock-original-arm-oracle.v1",
+  "snapshot_metadata_only_observed_after_original_open": true,
+  "source_after": {
+    "identity": {
+      "bytes": 2087313,
+      "sha256": "d81b61adad0a4d85b36abba34d5bee0ad47557e31da8be8b4bde02f4595f2c2b"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/source-after.json"
+  },
+  "source_before": {
+    "identity": {
+      "bytes": 2087313,
+      "sha256": "d81b61adad0a4d85b36abba34d5bee0ad47557e31da8be8b4bde02f4595f2c2b"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-original-oracle-r3/products/qualification/source-before.json"
+  },
+  "source_definition": {
+    "identity": {
+      "bytes": 10249,
+      "sha256": "7cc51f872f58bb183357435f61fc218954b057e577363c88d9cd3b37cafff250"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-execution-lock-aarch64-product-r1/task-lock-source-definition-r2/result.json"
+  },
+  "source_interval_unchanged": true,
+  "status": "ORIGINAL_ARM_TASK_LOCK_ORACLE_BUILT_NOT_EXECUTED",
+  "tools": {
+    "cargo": {
+      "identity": {
+        "bytes": 40615904,
+        "sha256": "959e627e4d7b8d8b618d32ae7af795ce9f1544656822eb9d407b4fd76a4f53b0"
+      },
+      "mode": 511,
+      "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo"
+    },
+    "rustc": {
+      "identity": {
+        "bytes": 2333568,
+        "sha256": "db0c9200524653ed0ff20a2950b49402879887ad4932c4de18606df9de5cf3d9"
+      },
+      "mode": 511,
+      "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc"
+    }
+  },
+  "unchanged_original_nine_declarations": true,
+  "whole_worker_qualified": false
+}

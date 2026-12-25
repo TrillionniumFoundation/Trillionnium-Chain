@@ -1,0 +1,9 @@
+CANARY = b"\xa7" * 17
+
+SCRATCH = b"unchanged-task-path-scratch"
+
+def frame(path, task):
+    return b"WTLPATH1" + struct.pack("<QQ", task, len(path)) + path
+
+def output(path):
+    return b"WTLPO001" + struct.pack("<Q", len(path)) + path

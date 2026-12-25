@@ -1,0 +1,248 @@
+{
+  "all_deduplicated_originals_compared_byte_for_byte": true,
+  "all_original_files_reconstructed_equal": true,
+  "chunk_limit_bytes": 8388608,
+  "current_qualifications": {
+    "callable": {
+      "bytes": 112283,
+      "sha256": "8da4f510822aae4177dfb0459c76beb7c782c7e8cce2d062a84f841a30546270"
+    },
+    "original_oracle": {
+      "bytes": 24349,
+      "sha256": "903e2be70c2aeeea469bfb4aea6115507561c77112e21d92111973dfc044d565"
+    },
+    "paired_semantics": {
+      "bytes": 438122,
+      "sha256": "30c79baa64f19006d3779337773ad6120753197aabf2f04c2defdcdf6de6385a"
+    }
+  },
+  "encoded_unique_bytes": 39449498,
+  "excluded_build_cache_directories": [
+    {
+      "label": "arm64-originals/task-lock-original-oracle-r2/products/qualification/cargo-home",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/task-lock-original-oracle-r2/products/qualification/dependency-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/task-lock-original-oracle-r3/products/qualification/cargo-home",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    },
+    {
+      "label": "arm64-originals/task-lock-original-oracle-r3/products/qualification/dependency-target",
+      "reason": "build cache or external dependency tree; actual product ELF and rlib references are explicitly retained"
+    }
+  ],
+  "failure_original_labels": [
+    "arm64-originals/task-lock-original-oracle-r1/actual-native-original-oracle.stderr.raw",
+    "arm64-originals/task-lock-original-oracle-r1/actual-native-original-oracle.stdout.raw",
+    "arm64-originals/task-lock-original-oracle-r1/native-controller.py",
+    "arm64-originals/task-lock-original-oracle-r1/original-preflight.stderr.raw",
+    "arm64-originals/task-lock-original-oracle-r1/original-preflight.stdout.raw",
+    "arm64-originals/task-lock-original-oracle-r1/products/qualification/recovered-original-worker_journal.rs",
+    "arm64-originals/task-lock-original-oracle-r1/products/qualification/result.json",
+    "arm64-originals/task-lock-original-oracle-r1/products/qualification/retained-source-readers/worker_journal_original_v2.py",
+    "arm64-originals/task-lock-original-oracle-r1/products/qualification/retained-source-readers/worker_journal_original_v3.py",
+    "arm64-originals/task-lock-original-oracle-r1/products/qualification/retained-source-readers/worker_journal_original_v4.py",
+    "arm64-originals/task-lock-original-oracle-r1/products/qualification/retained-source-readers/worker_journal_original_v5.py",
+    "arm64-originals/task-lock-original-oracle-r1/products/qualification/retained-source-readers/worker_journal_original_v6.py",
+    "arm64-originals/task-lock-original-oracle-r1/result.json",
+    "arm64-originals/task-lock-owner-build-native-r1/actual-native-owner-build.stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/actual-native-owner-build.stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/native-controller.py",
+    "arm64-originals/task-lock-owner-build-native-r1/original-preflight.stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/original-preflight.stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/abi-check.o",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/000-actual-kernel-abi/command.json",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/000-actual-kernel-abi/stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/000-actual-kernel-abi/stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/001-source-owned-platform-assembler/command.json",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/001-source-owned-platform-assembler/stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/001-source-owned-platform-assembler/stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/002-actual-hia-constructor-link/command.json",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/002-actual-hia-constructor-link/stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/002-actual-hia-constructor-link/stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/003-actual-constructor-call-routes/command.json",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/003-actual-constructor-call-routes/stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/003-actual-constructor-call-routes/stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/004-private-hia-support-rename/command.json",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/004-private-hia-support-rename/stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/004-private-hia-support-rename/stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/005-actual-owner-link/command.json",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/005-actual-owner-link/stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/commands/005-actual-owner-link/stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/constructor.map",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/constructor.so",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/hia-emitted-platform.o",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/owned.map",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/owner.so",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/owner_sections.ld",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/path-private.o",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/reference/lock-image.rw",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/reference/lock-image.rx",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/reference/lock_offsets.inc",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/reference/platform.o",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/result.json",
+    "arm64-originals/task-lock-owner-build-native-r1/products/qualification/source-before.json",
+    "arm64-originals/task-lock-owner-build-native-r1/result.json",
+    "arm64-originals/task-lock-owner-build-native-r2/actual-native-owner-build.stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/actual-native-owner-build.stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/native-controller.py",
+    "arm64-originals/task-lock-owner-build-native-r2/original-preflight.stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/original-preflight.stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/abi-check.o",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/binding-negative-controls/embedded-wtl_lock_rw/owner.so",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/binding-negative-controls/embedded-wtl_lock_rx/owner.so",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/binding-negative-controls/genuine-hia-path-first-instruction/owner.so",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/binding-negative-controls/platform-first-instruction/owner.so",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/binding-negative-controls/private-memcpy-instruction/owner.so",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/000-actual-kernel-abi/command.json",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/000-actual-kernel-abi/stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/000-actual-kernel-abi/stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/001-source-owned-platform-assembler/command.json",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/001-source-owned-platform-assembler/stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/001-source-owned-platform-assembler/stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/002-actual-hia-constructor-link/command.json",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/002-actual-hia-constructor-link/stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/002-actual-hia-constructor-link/stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/003-actual-constructor-call-routes/command.json",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/003-actual-constructor-call-routes/stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/003-actual-constructor-call-routes/stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/004-private-hia-support-rename/command.json",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/004-private-hia-support-rename/stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/004-private-hia-support-rename/stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/005-actual-owner-link/command.json",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/005-actual-owner-link/stderr.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/commands/005-actual-owner-link/stdout.raw",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/constructor.map",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/constructor.so",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/hia-emitted-platform.o",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/owned.map",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/owner.so",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/owner_sections.ld",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/path-private.o",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/qualified-journal-image.bin",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/reference/lock-image.rw",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/reference/lock-image.rx",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/reference/lock_offsets.inc",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/reference/platform.o",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/result.json",
+    "arm64-originals/task-lock-owner-build-native-r2/products/qualification/source-before.json",
+    "arm64-originals/task-lock-owner-build-native-r2/result.json",
+    "publication/qualified-source-gates-r1/failure.json",
+    "publication/qualified-source-gates-r2/failure.json"
+  ],
+  "files_count": 1713,
+  "files_shards": [
+    {
+      "identity": {
+        "bytes": 213758,
+        "sha256": "c7c0d4a6a2ee673310bdfb2388a7f40aa7f7e3600f435a141d988245d7a3ff03"
+      },
+      "path": "manifests/files-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 207195,
+        "sha256": "ea461814ae3605f6eddbdca5e0e8ed41fdf7f1c370efc20abcf4c5a00e650d32"
+      },
+      "path": "manifests/files-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 197961,
+        "sha256": "931c84fb6fb35e02cdabf34314b7a968265c853065f16b385894a6d5489e090e"
+      },
+      "path": "manifests/files-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 82611,
+        "sha256": "c791e65b23873e78d73e07a5a8afea14a19ad3b3b8902cd79374ae82eac993fb"
+      },
+      "path": "manifests/files-00003.json"
+    }
+  ],
+  "historical_source_views": [
+    {
+      "complete_original_reader_chain_retained": true,
+      "current_physical_file_claimed": false,
+      "identity": {
+        "bytes": 52025,
+        "sha256": "3acc845529c1bbfa45bd7b18df27b31431c363a733f60a696cba02c3adb423b5"
+      },
+      "label": "initial_original_reader_failure/original_journal_history/intermediate",
+      "original_logical_path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "original_report_retained": true,
+      "role": "historical intermediate source view identified by the original source-reader chain"
+    },
+    {
+      "complete_original_reader_chain_retained": true,
+      "current_physical_file_claimed": false,
+      "identity": {
+        "bytes": 49023,
+        "sha256": "06730bb3af941a3b87971c89e6c492ed1d2c76ea8c3d50caa2aa3d805a86b5fd"
+      },
+      "label": "initial_original_reader_failure/original_journal_history/previous",
+      "original_logical_path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "original_report_retained": true,
+      "role": "historical intermediate source view identified by the original source-reader chain"
+    },
+    {
+      "complete_original_reader_chain_retained": true,
+      "current_physical_file_claimed": false,
+      "identity": {
+        "bytes": 52025,
+        "sha256": "3acc845529c1bbfa45bd7b18df27b31431c363a733f60a696cba02c3adb423b5"
+      },
+      "label": "original_oracle/original_journal_history/intermediate",
+      "original_logical_path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "original_report_retained": true,
+      "role": "historical intermediate source view identified by the original source-reader chain"
+    },
+    {
+      "complete_original_reader_chain_retained": true,
+      "current_physical_file_claimed": false,
+      "identity": {
+        "bytes": 49023,
+        "sha256": "06730bb3af941a3b87971c89e6c492ed1d2c76ea8c3d50caa2aa3d805a86b5fd"
+      },
+      "label": "original_oracle/original_journal_history/previous",
+      "original_logical_path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "original_report_retained": true,
+      "role": "historical intermediate source view identified by the original source-reader chain"
+    }
+  ],
+  "new_git_file_limit_bytes": 16777216,
+  "objects_count": 842,
+  "objects_shards": [
+    {
+      "identity": {
+        "bytes": 363322,
+        "sha256": "338ec73a926fb6b2e8af8aed3d8d8db1ad92b39471eab7e713369e6a24c988e0"
+      },
+      "path": "manifests/objects-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 248825,
+        "sha256": "04958b0061abba5ef4428dee282ad775c0c637d298c743c413000170f124a90c"
+      },
+      "path": "manifests/objects-00001.json"
+    }
+  ],
+  "original_file_bytes": 390926797,
+  "publication_source_map_identity": {
+    "bytes": 2877745,
+    "sha256": "010c54f2f6d1978de3421052c44d26f76d84725a38b6a8aa98344990bda79de8"
+  },
+  "qualified_source_map_identity": {
+    "bytes": 2087313,
+    "sha256": "d81b61adad0a4d85b36abba34d5bee0ad47557e31da8be8b4bde02f4595f2c2b"
+  },
+  "raw_unique_bytes": 148505356,
+  "research_targets": [],
+  "schema": "trnm.worker-task-lock.complete-original-artifacts.v1"
+}
