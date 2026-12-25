@@ -148,3 +148,44 @@ format/source/inventory/link gates. A matching build or empty test filter is
 not a passing execution. Any failure remains recorded. No efficacy dataset,
 pressure execution, network traffic generation or deployment is part of this
 increment.
+
+## Separate replay on the two-lockfile successor
+
+The local [successor runner](../../../../scripts/ci/check_native_cell_successor.py)
+records development observations for descendants of
+`d9083dd15359da3abf3c2d81c0f2f01291aeaf38` with the original configuration
+and fuzz trees and the exact Rust tree
+`a60131473c1c9e2780703eec8b4c58e192b174ce`. This Rust revision changes the
+persistent Cell provider socket option and adds a two-profile framing
+and budget regression. See the [paired experiment](../../../../scripts/experiments/adapter_layout_v1/resident/README.md).
+To replay the previous native tree, use the runner at
+`d054fabd4c37fea9b3c47a66144fb6b6fcec627b` on that commit. Prior test
+results do not qualify the changed source. The [historical runner](../../../../scripts/ci/qualify_native_cell_task_computation_dev_v1.py)
+retains its original source epoch, lock and CI scope. Its test names and
+result checks are reused, with digests pinned by the new runner.
+
+Run from a clean, complete Linux checkout containing the ancestor. Supply a
+separately recorded expected commit and two new disjoint absolute paths
+outside the checkout. Use Rust 1.95.0 and the existing pinned provider
+environment for strict all-feature Clippy. Keep bytecode and build output
+outside tracked source.
+
+```sh
+export PYTHONDONTWRITEBYTECODE=1 CARGO_BUILD_JOBS=2 CARGO_INCREMENTAL=0
+export RUST_TEST_THREADS=1 CARGO_TERM_COLOR=never RUSTUP_TOOLCHAIN=1.95.0
+python3 -B scripts/ci/check_native_cell_successor.py \
+  --expected "$TRNM_EXPECTED_SOURCE_SHA" --out "$OBSERVATIONS" --target "$BUILD"
+```
+
+Both lockfiles are pinned. The locked workspace metadata must have 26 members
+and 182 resolved packages. The separate fuzz graph must have one member and
+153 resolved packages. The runner compares resolved and package identities
+within each graph. Package counts alone cannot qualify another source.
+
+The original byte-level source verifier runs before and after each command.
+Partial trees are refused. The runner retains command intents, logs, results,
+and an overall REPORT.json. Acceptance requires exact success identities
+for 10 bridge, 12 funding, 12 Cell and four Task cases, a separate compile-fail
+result, the original vector bytes, formatting, full-workspace Clippy, repository
+and inventory checks. It runs no hosted workflow, public service campaign,
+model training or payment. A failed or partial run supplies no qualification.
