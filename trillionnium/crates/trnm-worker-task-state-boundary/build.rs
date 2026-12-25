@@ -11,6 +11,8 @@ const SOURCE: &str = "../../../hia/src/worker_agent/task_state_advance.hepta";
 #[path = "ack_append_current_build.rs"]
 mod ack_append_build;
 mod clock_build;
+#[cfg(unix)]
+mod clock_direct_build;
 mod decisions_build;
 #[path = "ingress_flush_update_current_build.rs"]
 mod ingress_flush_update_build;
@@ -49,6 +51,13 @@ fn main() {
     for path in [DIGEST_SOURCE, DIGEST_CRYPTO, DIGEST_HEX, DIGEST_TOOLCHAIN] {
         println!("cargo::rerun-if-changed={path}");
     }
+    #[cfg(unix)]
+    let direct_clock = clock_direct_build::prepare();
+    #[cfg(not(unix))]
+    assert!(
+        env::var_os("TRNM_WORKER_CLOCK_PROFILE").is_none(),
+        "direct Worker clock requires native Linux AArch64"
+    );
     let clock = clock_build::prepare();
     select_task_state();
     select_payload_digest();
@@ -64,6 +73,8 @@ fn main() {
     journal_append_line_break_build::configure();
     journal_blank_record_build::configure();
     clock_build::configure(clock);
+    #[cfg(unix)]
+    clock_direct_build::configure(direct_clock);
 }
 
 fn select_task_state() {

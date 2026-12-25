@@ -18,7 +18,41 @@ mod worker_waitid;
 #[path = "build_worker_pipe.rs"]
 mod worker_pipe;
 
+fn configure_direct_clock() {
+    const PROFILE: &str = "TRNM_WORKER_CLOCK_PROFILE";
+    println!("cargo::rustc-check-cfg=cfg(worker_clock_hia)");
+    println!("cargo::rerun-if-env-changed={PROFILE}");
+    let Some(profile) = std::env::var_os(PROFILE) else {
+        return;
+    };
+    assert!(
+        std::env::var_os("CARGO_FEATURE_WORKER_CLOCK_CANDIDATE").is_some(),
+        "Worker clock profile requires --features worker-clock-candidate"
+    );
+    assert_eq!(
+        profile,
+        std::ffi::OsStr::new("aarch64-direct"),
+        "unsupported Worker direct clock profile"
+    );
+    assert!(
+        std::env::var_os("TRNM_WORKER_DECISIONS_PROFILE").is_none(),
+        "direct clock and the original decisions owner cannot be mixed"
+    );
+    assert!(
+        std::env::var("HOST").as_deref() == Ok("aarch64-unknown-linux-gnu")
+            && std::env::var("TARGET").as_deref() == Ok("aarch64-unknown-linux-gnu"),
+        "native direct clock requires aarch64-unknown-linux-gnu host and target"
+    );
+    assert_eq!(
+        std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_CLOCK").as_deref(),
+        Ok("aarch64-direct"),
+        "verified direct Worker clock metadata is missing"
+    );
+    println!("cargo::rustc-cfg=worker_clock_hia");
+}
+
 fn main() {
+    configure_direct_clock();
     #[cfg(unix)]
     let direct_aarch64 = worker_process_aarch64::configure_if_selected();
     #[cfg(not(unix))]

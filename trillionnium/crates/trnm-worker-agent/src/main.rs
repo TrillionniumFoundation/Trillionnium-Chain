@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 #[cfg(test)]
 use std::collections::BTreeMap;
-#[cfg(any(not(worker_decisions_hia), test))]
+#[cfg(any(not(any(worker_decisions_hia, worker_clock_hia)), test))]
 use std::time::{SystemTime, UNIX_EPOCH};
 use std::{
     collections::HashSet,
@@ -251,17 +251,17 @@ pub(crate) fn result_with_fresh_salt(result_hash: String) -> Result<(String, Str
 }
 
 pub(crate) fn now_ms() -> u128 {
-    #[cfg(worker_decisions_hia)]
+    #[cfg(any(worker_decisions_hia, worker_clock_hia))]
     {
         trnm_worker_task_state_boundary::clock::now_ms()
     }
-    #[cfg(not(worker_decisions_hia))]
+    #[cfg(not(any(worker_decisions_hia, worker_clock_hia)))]
     {
         now_ms_original()
     }
 }
 
-#[cfg(any(not(worker_decisions_hia), test))]
+#[cfg(any(not(any(worker_decisions_hia, worker_clock_hia)), test))]
 pub(crate) fn now_ms_original() -> u128 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -924,7 +924,8 @@ fn parse_command_spec(spec: &str) -> Result<(String, Vec<String>)> {
     #[cfg(not(worker_shell_program_hia))]
     let forbidden = is_forbidden_shell_program(&program);
     #[cfg(worker_shell_program_hia)]
-    let forbidden = trnm_worker_task_state_boundary::shell_program::is_forbidden(program.as_bytes())?;
+    let forbidden =
+        trnm_worker_task_state_boundary::shell_program::is_forbidden(program.as_bytes())?;
     if forbidden {
         anyhow::bail!("shell interpreter is forbidden in adapter command spec");
     }

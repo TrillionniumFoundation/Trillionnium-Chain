@@ -1,0 +1,1565 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "-vV"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507519600055811,
+      "index": 0,
+      "launch_error": null,
+      "name": "original-rustc-version",
+      "record": {
+        "identity": {
+          "bytes": 1708,
+          "sha256": "ec54c087586a9556312a4357a19e2614a1b47ae37b744e388755c7578ff37739"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/000-original-rustc-version/command.json"
+      },
+      "started_monotonic_ns": 3507519583657736,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/000-original-rustc-version/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 196,
+          "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/000-original-rustc-version/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "--version"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507519614385862,
+      "index": 1,
+      "launch_error": null,
+      "name": "original-cargo-version",
+      "record": {
+        "identity": {
+          "bytes": 1713,
+          "sha256": "9a4bd89e3c5275cfb065224a97dd7891c7c883fc936a01ab1c7e8779aca42c2a"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/001-original-cargo-version/command.json"
+      },
+      "started_monotonic_ns": 3507519606278349,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/001-original-cargo-version/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 36,
+          "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/001-original-cargo-version/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "trnm-worker-agent",
+        "--no-default-features",
+        "--bin",
+        "trnm-worker-agent",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "$WCLK913B_X64_ROOT/component-validation-r1/default/target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507559704992960,
+      "index": 2,
+      "launch_error": null,
+      "name": "default-full-worker-unit-build",
+      "record": {
+        "identity": {
+          "bytes": 2054,
+          "sha256": "91d8fd5fa9d1c082bcd478e240b0057d4548e7bf62a750b4a736e5b03169b24a"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/002-default-full-worker-unit-build/command.json"
+      },
+      "started_monotonic_ns": 3507519626861268,
+      "stderr": {
+        "identity": {
+          "bytes": 2242,
+          "sha256": "660667802226623e3375c31279bb8f93fe21e8b9c8481a9b109c81265bce117f"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/002-default-full-worker-unit-build/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 81049,
+          "sha256": "a94b75605ce6ab394d6370b69a3b5b128eb82e426da1138e5803049f885160fc"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/002-default-full-worker-unit-build/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 7200
+    },
+    {
+      "argv": [
+        "$WCLK913B_X64_ROOT/component-validation-r1/default/unit.elf",
+        "--list",
+        "--format",
+        "terse"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "$WCLK913B_X64_ROOT/component-validation-r1/default/target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507561592841254,
+      "index": 3,
+      "launch_error": null,
+      "name": "default-actual-roster",
+      "record": {
+        "identity": {
+          "bytes": 1885,
+          "sha256": "0b54227d573b7bc796b7482708ab2008fd3762d2798dc15828bf18810e7d20b5"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/003-default-actual-roster/command.json"
+      },
+      "started_monotonic_ns": 3507561588875895,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/003-default-actual-roster/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 42043,
+          "sha256": "14413f23c2a1bbef3fb507499ce1d0950b4346066cd89c84366ab2006fd2b17d"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/003-default-actual-roster/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "$WCLK913B_X64_ROOT/component-validation-r1/default/unit.elf",
+        "command_runtime_exec::",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "$WCLK913B_X64_ROOT/component-validation-r1/default/target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507564562887224,
+      "index": 4,
+      "launch_error": null,
+      "name": "default-actual-collector-tests",
+      "record": {
+        "identity": {
+          "bytes": 1940,
+          "sha256": "f7f9f7e9c45e46122afaff0e4830428c1cc4458489d6e6699dc2fb6368419446"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/004-default-actual-collector-tests/command.json"
+      },
+      "started_monotonic_ns": 3507561640062237,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/004-default-actual-collector-tests/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 1706,
+          "sha256": "734a54314681752d6cd0ad0d42557e3502b6b374596d331cc8f8f85fc959545e"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/004-default-actual-collector-tests/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 600
+    },
+    {
+      "argv": [
+        "$WCLK913B_X64_ROOT/component-validation-r1/default/unit.elf",
+        "tests_clock::",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "$WCLK913B_X64_ROOT/component-validation-r1/default/target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507564587148291,
+      "index": 5,
+      "launch_error": null,
+      "name": "default-tests_clock",
+      "record": {
+        "identity": {
+          "bytes": 1898,
+          "sha256": "e2e5d9b44940066c61e097d86449509061d5abb5c9aa5a6362906f550de022f0"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/005-default-tests_clock/command.json"
+      },
+      "started_monotonic_ns": 3507564583077937,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/005-default-tests_clock/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 183,
+          "sha256": "c84031bad0da1a0fe01a4ad23b1c838e09fab77a8a6067e40a18e0e1f68f7faa"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/005-default-tests_clock/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "$WCLK913B_X64_ROOT/component-validation-r1/default/unit.elf",
+        "tests_numeric_config::",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "$WCLK913B_X64_ROOT/component-validation-r1/default/target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507565076112591,
+      "index": 6,
+      "launch_error": null,
+      "name": "default-tests_numeric_config",
+      "record": {
+        "identity": {
+          "bytes": 1934,
+          "sha256": "d556b8cf623987602e62b42ae04ce903755197016eeaf70992e2b1e864ac8619"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/006-default-tests_numeric_config/command.json"
+      },
+      "started_monotonic_ns": 3507564610723828,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/006-default-tests_numeric_config/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 423,
+          "sha256": "be7e946a28d145a44fd5dc66b1917800f63b80631199eaa923e70cdb74f87383"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/006-default-tests_numeric_config/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "-p",
+        "trnm-worker-agent",
+        "--no-default-features",
+        "--bin",
+        "trnm-worker-agent",
+        "--message-format=json"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "$WCLK913B_X64_ROOT/component-validation-r1/default/target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507574214578473,
+      "index": 7,
+      "launch_error": null,
+      "name": "default-ordinary-worker-build",
+      "record": {
+        "identity": {
+          "bytes": 2035,
+          "sha256": "223cd723aff3878aa4006c61e659f62e2a8edd0f5cf70468930a21207343f3f8"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/007-default-ordinary-worker-build/command.json"
+      },
+      "started_monotonic_ns": 3507565124230046,
+      "stderr": {
+        "identity": {
+          "bytes": 465,
+          "sha256": "442d491e41d065b6b1eb586e484da6c73524eddcf843de3aa1acf755c5d1aae9"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/007-default-ordinary-worker-build/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 78152,
+          "sha256": "ce5aad35fc14c6bfb8970253e9ce7274d37144833e75533a5d16f1e455255e1f"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/007-default-ordinary-worker-build/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 7200
+    },
+    {
+      "argv": [
+        "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "-p",
+        "trnm-worker-agent",
+        "--no-default-features",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "$WCLK913B_X64_ROOT/component-validation-r1/default/target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507594323807563,
+      "index": 8,
+      "launch_error": null,
+      "name": "default-full-worker-clippy",
+      "record": {
+        "identity": {
+          "bytes": 2014,
+          "sha256": "89e2e20d0f6ae8361c8d8688f442832ca153b5bd370eb096201b3afdbefc9c6d"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/008-default-full-worker-clippy/command.json"
+      },
+      "started_monotonic_ns": 3507575807113796,
+      "stderr": {
+        "identity": {
+          "bytes": 1863,
+          "sha256": "3ceebabdca90402cea355f70c7a6026874ccc6f78c7c80fc13201cefaf5384df"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/008-default-full-worker-clippy/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/008-default-full-worker-clippy/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 7200
+    },
+    {
+      "argv": [
+        "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "trnm-worker-agent",
+        "--no-default-features",
+        "--features",
+        "worker-group-signal-candidate,worker-pidfd-candidate,worker-waitid-candidate,worker-pipe-drain-candidate",
+        "--bin",
+        "trnm-worker-agent",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "$WCLK913B_X64_ROOT/component-validation-r1/selected/target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TRNM_WORKER_GROUP_SIGNAL_PROFILE": "selfhost",
+        "TRNM_WORKER_PIDFD_PROFILE": "selfhost",
+        "TRNM_WORKER_PIPE_DRAIN_PROFILE": "selfhost",
+        "TRNM_WORKER_WAITID_PROFILE": "selfhost"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507638312821784,
+      "index": 9,
+      "launch_error": null,
+      "name": "selected-full-worker-unit-build",
+      "record": {
+        "identity": {
+          "bytes": 2381,
+          "sha256": "1939202371b5cb5da6b8b3603691217bff2bdf9e3c20c548fd3d77898d1cc4cc"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/009-selected-full-worker-unit-build/command.json"
+      },
+      "started_monotonic_ns": 3507598137597559,
+      "stderr": {
+        "identity": {
+          "bytes": 2242,
+          "sha256": "f823824bf6e08c6163bf9311eb01bb38a81ad8fbd0ff702235eaadcc915e7091"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/009-selected-full-worker-unit-build/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 82277,
+          "sha256": "5ce338fb7ebe314a67ea68a7538050de6649de02825043985dac5171c5fcfda5"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/009-selected-full-worker-unit-build/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 7200
+    },
+    {
+      "argv": [
+        "$WCLK913B_X64_ROOT/component-validation-r1/selected/unit.elf",
+        "--list",
+        "--format",
+        "terse"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "$WCLK913B_X64_ROOT/component-validation-r1/selected/target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TRNM_WORKER_GROUP_SIGNAL_PROFILE": "selfhost",
+        "TRNM_WORKER_PIDFD_PROFILE": "selfhost",
+        "TRNM_WORKER_PIPE_DRAIN_PROFILE": "selfhost",
+        "TRNM_WORKER_WAITID_PROFILE": "selfhost"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507641226060761,
+      "index": 10,
+      "launch_error": null,
+      "name": "selected-actual-roster",
+      "record": {
+        "identity": {
+          "bytes": 2084,
+          "sha256": "e4448ef0eb1f5b345cbd09ef109a6aeec313490f89205a152b51fb0cbfafb82b"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/010-selected-actual-roster/command.json"
+      },
+      "started_monotonic_ns": 3507641221666535,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/010-selected-actual-roster/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 44333,
+          "sha256": "ac81e40729e2e616fc26c8e5b096d0cbeb207dbfcc32e520ed192fecd64f2b1e"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/010-selected-actual-roster/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "$WCLK913B_X64_ROOT/component-validation-r1/selected/unit.elf",
+        "command_runtime_exec::",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "$WCLK913B_X64_ROOT/component-validation-r1/selected/target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TRNM_WORKER_GROUP_SIGNAL_PROFILE": "selfhost",
+        "TRNM_WORKER_PIDFD_PROFILE": "selfhost",
+        "TRNM_WORKER_PIPE_DRAIN_PROFILE": "selfhost",
+        "TRNM_WORKER_WAITID_PROFILE": "selfhost"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507644534570593,
+      "index": 11,
+      "launch_error": null,
+      "name": "selected-actual-collector-tests",
+      "record": {
+        "identity": {
+          "bytes": 2139,
+          "sha256": "b946c8a4ce6b0cc37e2e70482a86099384dc809b0953e823b3e92c3c81ef92a2"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/011-selected-actual-collector-tests/command.json"
+      },
+      "started_monotonic_ns": 3507641262715904,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/011-selected-actual-collector-tests/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 4134,
+          "sha256": "ed6451392efdd5d86ed99da393d8da06500e4e6386f04f78544bb18ecaf04258"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/011-selected-actual-collector-tests/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 600
+    },
+    {
+      "argv": [
+        "$WCLK913B_X64_ROOT/component-validation-r1/selected/unit.elf",
+        "tests_clock::",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "$WCLK913B_X64_ROOT/component-validation-r1/selected/target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TRNM_WORKER_GROUP_SIGNAL_PROFILE": "selfhost",
+        "TRNM_WORKER_PIDFD_PROFILE": "selfhost",
+        "TRNM_WORKER_PIPE_DRAIN_PROFILE": "selfhost",
+        "TRNM_WORKER_WAITID_PROFILE": "selfhost"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507644549911648,
+      "index": 12,
+      "launch_error": null,
+      "name": "selected-tests_clock",
+      "record": {
+        "identity": {
+          "bytes": 2097,
+          "sha256": "85e28ad10acc41d543a3fc46f4f9a25c5f117bd0b039aa0fb05500425c782e53"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/012-selected-tests_clock/command.json"
+      },
+      "started_monotonic_ns": 3507644545919222,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/012-selected-tests_clock/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 183,
+          "sha256": "30d1deaa624f77603d8a20f1c4082f4c066c24af51aab2f8b66f921e47a0cf8a"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/012-selected-tests_clock/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "$WCLK913B_X64_ROOT/component-validation-r1/selected/unit.elf",
+        "tests_numeric_config::",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "$WCLK913B_X64_ROOT/component-validation-r1/selected/target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TRNM_WORKER_GROUP_SIGNAL_PROFILE": "selfhost",
+        "TRNM_WORKER_PIDFD_PROFILE": "selfhost",
+        "TRNM_WORKER_PIPE_DRAIN_PROFILE": "selfhost",
+        "TRNM_WORKER_WAITID_PROFILE": "selfhost"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507645074893515,
+      "index": 13,
+      "launch_error": null,
+      "name": "selected-tests_numeric_config",
+      "record": {
+        "identity": {
+          "bytes": 2133,
+          "sha256": "c18bdf001ffb0a6507fc7ce39a36fbaa2cd2d97e603a30bd492d32b87f04d197"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/013-selected-tests_numeric_config/command.json"
+      },
+      "started_monotonic_ns": 3507644559913191,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/013-selected-tests_numeric_config/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 423,
+          "sha256": "9e567088215b1aa80a994faab4f34bebce329384517545c4b3b6a1fa74683149"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/013-selected-tests_numeric_config/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "-p",
+        "trnm-worker-agent",
+        "--no-default-features",
+        "--features",
+        "worker-group-signal-candidate,worker-pidfd-candidate,worker-waitid-candidate,worker-pipe-drain-candidate",
+        "--bin",
+        "trnm-worker-agent",
+        "--message-format=json"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "$WCLK913B_X64_ROOT/component-validation-r1/selected/target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TRNM_WORKER_GROUP_SIGNAL_PROFILE": "selfhost",
+        "TRNM_WORKER_PIDFD_PROFILE": "selfhost",
+        "TRNM_WORKER_PIPE_DRAIN_PROFILE": "selfhost",
+        "TRNM_WORKER_WAITID_PROFILE": "selfhost"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507654179812819,
+      "index": 14,
+      "launch_error": null,
+      "name": "selected-ordinary-worker-build",
+      "record": {
+        "identity": {
+          "bytes": 2363,
+          "sha256": "cfbc8e5df7f34a99eb25dff020f871770085ccdee0d57554b915ae050f091faf"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/014-selected-ordinary-worker-build/command.json"
+      },
+      "started_monotonic_ns": 3507645093862628,
+      "stderr": {
+        "identity": {
+          "bytes": 465,
+          "sha256": "c1e0e2c6fc154b3da86c20464c58dfa10cc255ee521974b14d8f5d3ec98e5a9c"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/014-selected-ordinary-worker-build/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 79374,
+          "sha256": "9c513a5ab4604156ae18b8988dad29375f7e9c05f7bc1bdedc71a3e414707718"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/014-selected-ordinary-worker-build/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 7200
+    },
+    {
+      "argv": [
+        "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "-p",
+        "trnm-worker-agent",
+        "--no-default-features",
+        "--features",
+        "worker-group-signal-candidate,worker-pidfd-candidate,worker-waitid-candidate,worker-pipe-drain-candidate",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TARGET_DIR": "$WCLK913B_X64_ROOT/component-validation-r1/selected/target",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TRNM_WORKER_GROUP_SIGNAL_PROFILE": "selfhost",
+        "TRNM_WORKER_PIDFD_PROFILE": "selfhost",
+        "TRNM_WORKER_PIPE_DRAIN_PROFILE": "selfhost",
+        "TRNM_WORKER_WAITID_PROFILE": "selfhost"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507672543825715,
+      "index": 15,
+      "launch_error": null,
+      "name": "selected-full-worker-clippy",
+      "record": {
+        "identity": {
+          "bytes": 2342,
+          "sha256": "8208532946d9805860c81c78fa20a253399e107eb74d5e42a50e1b6b56ad3bbd"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/015-selected-full-worker-clippy/command.json"
+      },
+      "started_monotonic_ns": 3507656233155370,
+      "stderr": {
+        "identity": {
+          "bytes": 1863,
+          "sha256": "cbf8668cf7a43bcff1ce7e2108d4d0c5909146a33e7ffa47b6de3dcaf81a9d28"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/015-selected-full-worker-clippy/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/015-selected-full-worker-clippy/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 7200
+    },
+    {
+      "argv": [
+        "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+        "--edition",
+        "2021",
+        "--config",
+        "skip_children=true",
+        "--check",
+        "$WCLK913B_X64_ROOT/source/trillionnium/crates/trnm-worker-agent/build.rs",
+        "$WCLK913B_X64_ROOT/source/trillionnium/crates/trnm-worker-agent/src/main.rs",
+        "$WCLK913B_X64_ROOT/source/trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
+        "$WCLK913B_X64_ROOT/source/trillionnium/crates/trnm-worker-task-state-boundary/clock_direct_build.rs",
+        "$WCLK913B_X64_ROOT/source/trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_binding.rs",
+        "$WCLK913B_X64_ROOT/source/trillionnium/crates/trnm-worker-agent/native/worker_waitid_binding.rs",
+        "$WCLK913B_X64_ROOT/source/trillionnium/crates/trnm-worker-agent/native/worker_pidfd_binding.rs",
+        "$WCLK913B_X64_ROOT/source/trillionnium/crates/trnm-worker-agent/native/worker_group_signal_binding.rs"
+      ],
+      "cwd": "$WCLK913B_X64_ROOT/source",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "$WCLK913B_LINUX_HOME/.cargo",
+        "CARGO_NET_OFFLINE": "true",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HOME": "$WCLK913B_LINUX_HOME",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc"
+      },
+      "exit_code": 0,
+      "finished_monotonic_ns": 3507676422075287,
+      "index": 16,
+      "launch_error": null,
+      "name": "original-generated-and-handwritten-rustfmt",
+      "record": {
+        "identity": {
+          "bytes": 2933,
+          "sha256": "2a641e9b4a62a03c6acf0a2d16bf2ecbc8ccc18d80e67d049adad7f9ad63505c"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/016-original-generated-and-handwritten-rustfmt/command.json"
+      },
+      "started_monotonic_ns": 3507676307401787,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/016-original-generated-and-handwritten-rustfmt/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/commands/016-original-generated-and-handwritten-rustfmt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    }
+  ],
+  "controller": {
+    "identity": {
+      "bytes": 13308,
+      "sha256": "5ef53e052c3e39d07f203fdf2abdde56ee94f5665ece3bac0fba561b28d3640c"
+    },
+    "mode": 384,
+    "path": "$WCLK913B_X64_ROOT/validate-components-r1.py"
+  },
+  "direct_clock_selected": false,
+  "explicit_io_profile": "selfhost",
+  "native_completion": {
+    "identity": {
+      "bytes": 45940,
+      "sha256": "7314de318acb39cf475c611faacf085f956347222ecf7290ca3ba0c824edeb9d"
+    },
+    "mode": 384,
+    "path": "$WCLK913B_X64_ROOT/result.json"
+  },
+  "native_target": "x86_64-unknown-linux-gnu",
+  "original_x64_sources_unchanged": true,
+  "profiles": {
+    "default": {
+      "actual_tests": [
+        "command_runtime_exec::tests::real_llm_caller_parses_json_above_pipe_capacity",
+        "command_runtime_exec::tests::successful_leader_still_cleans_descendants_that_close_their_pipes",
+        "command_runtime_exec::tests::worker_deadline_includes_descendant_pipe_lifetime",
+        "command_runtime_exec::tests::worker_drains_both_streams_above_pipe_capacity",
+        "command_runtime_exec::tests::worker_rejects_aggregate_output_over_budget",
+        "command_runtime_exec::tests::worker_stdin_is_eof_and_nonzero_status_is_preserved",
+        "command_runtime_exec::tests::worker_timeout_kills_group_before_delayed_effect",
+        "command_runtime_exec::tests::worker_zero_deadline_refuses_before_spawn",
+        "command_runtime_exec::unix::descendant_owner::tests::concurrent_groups_do_not_reap_an_unrelated_direct_child",
+        "command_runtime_exec::unix::descendant_owner::tests::malformed_proc_numeric_snapshot_retries_without_accepting_partial_ownership",
+        "command_runtime_exec::unix::descendant_owner::tests::proc_identity_uses_last_comm_parenthesis_and_exact_starttime",
+        "command_runtime_exec::unix::descendant_owner::tests::proc_snapshot_retry_preserves_wait_errors_permissions_and_deadline",
+        "command_runtime_exec::unix::descendant_owner::tests::successful_leader_reaps_two_ordinary_descendant_generations",
+        "command_runtime_exec::unix::descendant_owner::tests::vanished_pidfd_race_refuses_live_or_reused_process_identity",
+        "command_runtime_exec::unix::permission_failure_is_never_excused_for_a_live_child"
+      ],
+      "features": [],
+      "ordinary": {
+        "identity": {
+          "bytes": 28406152,
+          "sha256": "780426f3cd7f4086dac0bc9e201cddbfb93401bd119aa7518d442f606d02dff7"
+        },
+        "mode": 448,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/default/ordinary.elf"
+      },
+      "ordinary_cargo_origin": {
+        "bytes": 28406152,
+        "mode": 448,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/default/target/debug/trnm-worker-agent",
+        "sha256": "780426f3cd7f4086dac0bc9e201cddbfb93401bd119aa7518d442f606d02dff7"
+      },
+      "ordinary_elf": {
+        "all_eleven_selected_symbols_absent": true,
+        "binary": {
+          "identity": {
+            "bytes": 28406152,
+            "sha256": "780426f3cd7f4086dac0bc9e201cddbfb93401bd119aa7518d442f606d02dff7"
+          },
+          "mode": 448,
+          "path": "$WCLK913B_X64_ROOT/component-validation-r1/default/ordinary.elf"
+        },
+        "native_object_count": 0
+      },
+      "profile_environment": {},
+      "unit": {
+        "identity": {
+          "bytes": 37219976,
+          "sha256": "3cee4f57b4a43c8a3686dfbe9c01dc5a8ce6399ab423bdde0059fd1dac336466"
+        },
+        "mode": 448,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/default/unit.elf"
+      },
+      "unit_cargo_origin": {
+        "bytes": 37219976,
+        "mode": 448,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/default/target/debug/deps/trnm_worker_agent-659746b6943dd973",
+        "sha256": "3cee4f57b4a43c8a3686dfbe9c01dc5a8ce6399ab423bdde0059fd1dac336466"
+      },
+      "unit_elf": {
+        "all_eleven_selected_symbols_absent": true,
+        "binary": {
+          "identity": {
+            "bytes": 37219976,
+            "sha256": "3cee4f57b4a43c8a3686dfbe9c01dc5a8ce6399ab423bdde0059fd1dac336466"
+          },
+          "mode": 448,
+          "path": "$WCLK913B_X64_ROOT/component-validation-r1/default/unit.elf"
+        },
+        "native_object_count": 0
+      }
+    },
+    "selected": {
+      "actual_tests": [
+        "command_runtime_exec::native_group_signal::tests::native_group_signal_errno_is_single_call_and_typed",
+        "command_runtime_exec::native_group_signal::tests::native_group_signal_fault_child",
+        "command_runtime_exec::native_group_signal::tests::native_group_signal_is_selected_once_in_actual_collector_cleanup",
+        "command_runtime_exec::native_group_signal::tests::native_group_signal_protocol_and_errno_domain",
+        "command_runtime_exec::native_group_signal::tests::native_group_signal_retains_exited_leader_cleanup_semantics",
+        "command_runtime_exec::native_group_signal::tests::native_group_signal_targets_created_group_and_preserves_owners",
+        "command_runtime_exec::native_pidfd::tests::native_pidfd_fault_child",
+        "command_runtime_exec::native_pidfd::tests::native_pidfd_is_selected_in_actual_collector_installation",
+        "command_runtime_exec::native_pidfd::tests::native_pidfd_protocol_and_errno_domain",
+        "command_runtime_exec::native_pidfd::tests::native_pidfd_real_errno_is_single_call_without_fd_leak",
+        "command_runtime_exec::native_pidfd::tests::native_pidfd_real_owner_flags_drop_and_child_identity",
+        "command_runtime_exec::native_pidfd::tests::native_pidfd_zero_descriptor_child",
+        "command_runtime_exec::native_pidfd::tests::native_pidfd_zero_is_owned_and_closed_once",
+        "command_runtime_exec::native_pipe::tests::empty_pipe_progress_append_and_original_eof_drop",
+        "command_runtime_exec::native_pipe::tests::limit_consumes_read_but_preserves_vec_budget_and_owner",
+        "command_runtime_exec::native_pipe::tests::nonblocking_preserves_flags_fd_ownership_and_rustix_error_type",
+        "command_runtime_exec::native_pipe::tests::stdout_limit_does_not_read_stderr_and_shared_budget_matches",
+        "command_runtime_exec::native_wait::tests::native_waitid_fault_child",
+        "command_runtime_exec::native_wait::tests::native_waitid_is_selected_in_the_actual_collector",
+        "command_runtime_exec::native_wait::tests::native_waitid_leader_nowait_keeps_owner_and_foreign_child",
+        "command_runtime_exec::native_wait::tests::native_waitid_pidfd_consumption_and_borrowed_lifetime",
+        "command_runtime_exec::native_wait::tests::native_waitid_protocol_and_errno_domain",
+        "command_runtime_exec::native_wait::tests::native_waitid_real_errno_does_not_retry_or_retype",
+        "command_runtime_exec::tests::real_llm_caller_parses_json_above_pipe_capacity",
+        "command_runtime_exec::tests::successful_leader_still_cleans_descendants_that_close_their_pipes",
+        "command_runtime_exec::tests::worker_deadline_includes_descendant_pipe_lifetime",
+        "command_runtime_exec::tests::worker_drains_both_streams_above_pipe_capacity",
+        "command_runtime_exec::tests::worker_rejects_aggregate_output_over_budget",
+        "command_runtime_exec::tests::worker_stdin_is_eof_and_nonzero_status_is_preserved",
+        "command_runtime_exec::tests::worker_timeout_kills_group_before_delayed_effect",
+        "command_runtime_exec::tests::worker_zero_deadline_refuses_before_spawn",
+        "command_runtime_exec::unix::descendant_owner::tests::concurrent_groups_do_not_reap_an_unrelated_direct_child",
+        "command_runtime_exec::unix::descendant_owner::tests::malformed_proc_numeric_snapshot_retries_without_accepting_partial_ownership",
+        "command_runtime_exec::unix::descendant_owner::tests::proc_identity_uses_last_comm_parenthesis_and_exact_starttime",
+        "command_runtime_exec::unix::descendant_owner::tests::proc_snapshot_retry_preserves_wait_errors_permissions_and_deadline",
+        "command_runtime_exec::unix::descendant_owner::tests::successful_leader_reaps_two_ordinary_descendant_generations",
+        "command_runtime_exec::unix::descendant_owner::tests::vanished_pidfd_race_refuses_live_or_reused_process_identity",
+        "command_runtime_exec::unix::permission_failure_is_never_excused_for_a_live_child"
+      ],
+      "features": [
+        "--features",
+        "worker-group-signal-candidate,worker-pidfd-candidate,worker-waitid-candidate,worker-pipe-drain-candidate"
+      ],
+      "ordinary": {
+        "identity": {
+          "bytes": 28513632,
+          "sha256": "66a9eb24454a641ab93886a27c3ba301af3fe8409349a532c1ab8e58c8a1c9c0"
+        },
+        "mode": 448,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/selected/ordinary.elf"
+      },
+      "ordinary_cargo_origin": {
+        "bytes": 28513632,
+        "mode": 448,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/selected/target/debug/trnm-worker-agent",
+        "sha256": "66a9eb24454a641ab93886a27c3ba301af3fe8409349a532c1ab8e58c8a1c9c0"
+      },
+      "ordinary_elf": {
+        "binary": {
+          "identity": {
+            "bytes": 28513632,
+            "sha256": "66a9eb24454a641ab93886a27c3ba301af3fe8409349a532c1ab8e58c8a1c9c0"
+          },
+          "mode": 448,
+          "path": "$WCLK913B_X64_ROOT/component-validation-r1/selected/ordinary.elf"
+        },
+        "clock_remains_original_rust": true,
+        "complete_rx": [
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 7877,
+            "loaded_text_sha256": "a14d6cda7a3e3b3e35f59e39581d356e1cb96de38c43d3bfe9a7c05c65b19526",
+            "object": {
+              "bytes": 8488,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/group_signal/worker-group-signal-step.o",
+              "sha256": "90f0fbceff1a797c364d0d65b84738f8216a2256f1c4eb5ec98654b422d0aa1a"
+            },
+            "symbol": "trnm_worker_group_signal_step_hia_v1",
+            "virtual_address": 2054176,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 10,
+            "loaded_text_sha256": "05cbfc29783a98c87c5751daf2a57856cad48b81ee088faf5aa79400a3e154e6",
+            "object": {
+              "bytes": 736,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/group_signal/worker-group-signal-transport.o",
+              "sha256": "934f1c7356d710e6e214a91b18ed6e44d43629d3bc0435fa37f4a066f4c30cb6"
+            },
+            "symbol": "trnm_worker_group_kill_once_v1",
+            "virtual_address": 2062064,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 7377,
+            "loaded_text_sha256": "2135c9282970fc494d3c750bfa01c99e73ce80c40095611be9c6cd612ac44314",
+            "object": {
+              "bytes": 7984,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/pidfd/worker-pidfd-step.o",
+              "sha256": "ece531abb487ce069739a88791e5a4f6cec9014b6a4b0751943e0edb5bba39ac"
+            },
+            "symbol": "trnm_worker_pidfd_step_hia_v1",
+            "virtual_address": 2062080,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 12,
+            "loaded_text_sha256": "ecda9dd2ea2ab9caae5b1ee585faa12298ae726b443692d17cd83e14c671c9f0",
+            "object": {
+              "bytes": 736,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/pidfd/worker-pidfd-transport.o",
+              "sha256": "9c9c555f6a9da95994eaf80381af0647ccd6ec8254d6fe3097aac3c6c885fccb"
+            },
+            "symbol": "trnm_worker_pidfd_open_once_v1",
+            "virtual_address": 2069472,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 9650,
+            "loaded_text_sha256": "a42a189ce6aa6971c80c5f79f7bed38935e211982e710cfc21944dc6a22ddc85",
+            "object": {
+              "bytes": 10264,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/waitid/worker-waitid-step.o",
+              "sha256": "a5cd533ee853cf95e66a9d29b4d24ec8173c59a98b8cc4d0c0a072ee009e71b6"
+            },
+            "symbol": "trnm_worker_waitid_step_hia_v1",
+            "virtual_address": 2069488,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 18,
+            "loaded_text_sha256": "7a704dbf3ef446b09fd2a378ad762298e564684d929aa4927853843cbac5f476",
+            "object": {
+              "bytes": 736,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/waitid/worker-waitid-transport.o",
+              "sha256": "d884473af05bbe080d37883a9e5c5d99979e9a06bf361b81d342867d43b4783c"
+            },
+            "symbol": "trnm_worker_waitid_once_v1",
+            "virtual_address": 2079138,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 17588,
+            "loaded_text_sha256": "ec05ff2c56e9adc903b7bab940015c2fc8f4eb7c15b80a6a379eefb8321d446d",
+            "object": {
+              "bytes": 18192,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/pipe/worker-pipe-step.o",
+              "sha256": "e0ce139ee1d72ca5ec7477afbd1a2f707849a0dc05ec11eb582d5e535c02dbad"
+            },
+            "symbol": "trnm_worker_pipe_step_hia_v1",
+            "virtual_address": 2079168,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 19,
+            "loaded_text_sha256": "4693da8c39cea6bc0d9ae26dbf67c14f32ab595abf3fcfbc5f5f85e578c5b939",
+            "object": {
+              "bytes": 800,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/pipe/worker-pipe-transport.o",
+              "sha256": "aea2eded1c1ed3216ed03b80bb08a2ccc1ffcf680026e965d4bf0ed76ab20dc5"
+            },
+            "symbol": "trnm_worker_pipe_read_once_v1",
+            "virtual_address": 2096756,
+            "visibility": 0
+          }
+        ],
+        "native_object_count": 8
+      },
+      "profile_environment": {
+        "TRNM_WORKER_GROUP_SIGNAL_PROFILE": "selfhost",
+        "TRNM_WORKER_PIDFD_PROFILE": "selfhost",
+        "TRNM_WORKER_PIPE_DRAIN_PROFILE": "selfhost",
+        "TRNM_WORKER_WAITID_PROFILE": "selfhost"
+      },
+      "unit": {
+        "identity": {
+          "bytes": 37909632,
+          "sha256": "2b3d5c146b17b98f26921cab22bf0da78cb7ab2fbcaf77c2434123cda8d03d18"
+        },
+        "mode": 448,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/selected/unit.elf"
+      },
+      "unit_cargo_origin": {
+        "bytes": 37909632,
+        "mode": 448,
+        "path": "$WCLK913B_X64_ROOT/component-validation-r1/selected/target/debug/deps/trnm_worker_agent-13158e696d1d800b",
+        "sha256": "2b3d5c146b17b98f26921cab22bf0da78cb7ab2fbcaf77c2434123cda8d03d18"
+      },
+      "unit_elf": {
+        "binary": {
+          "identity": {
+            "bytes": 37909632,
+            "sha256": "2b3d5c146b17b98f26921cab22bf0da78cb7ab2fbcaf77c2434123cda8d03d18"
+          },
+          "mode": 448,
+          "path": "$WCLK913B_X64_ROOT/component-validation-r1/selected/unit.elf"
+        },
+        "clock_remains_original_rust": true,
+        "complete_rx": [
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 7877,
+            "loaded_text_sha256": "a14d6cda7a3e3b3e35f59e39581d356e1cb96de38c43d3bfe9a7c05c65b19526",
+            "object": {
+              "bytes": 8488,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/group_signal/worker-group-signal-step.o",
+              "sha256": "90f0fbceff1a797c364d0d65b84738f8216a2256f1c4eb5ec98654b422d0aa1a"
+            },
+            "symbol": "trnm_worker_group_signal_step_hia_v1",
+            "virtual_address": 3748528,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 10,
+            "loaded_text_sha256": "05cbfc29783a98c87c5751daf2a57856cad48b81ee088faf5aa79400a3e154e6",
+            "object": {
+              "bytes": 736,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/group_signal/worker-group-signal-transport.o",
+              "sha256": "934f1c7356d710e6e214a91b18ed6e44d43629d3bc0435fa37f4a066f4c30cb6"
+            },
+            "symbol": "trnm_worker_group_kill_once_v1",
+            "virtual_address": 3756416,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 7377,
+            "loaded_text_sha256": "2135c9282970fc494d3c750bfa01c99e73ce80c40095611be9c6cd612ac44314",
+            "object": {
+              "bytes": 7984,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/pidfd/worker-pidfd-step.o",
+              "sha256": "ece531abb487ce069739a88791e5a4f6cec9014b6a4b0751943e0edb5bba39ac"
+            },
+            "symbol": "trnm_worker_pidfd_step_hia_v1",
+            "virtual_address": 3756432,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 12,
+            "loaded_text_sha256": "ecda9dd2ea2ab9caae5b1ee585faa12298ae726b443692d17cd83e14c671c9f0",
+            "object": {
+              "bytes": 736,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/pidfd/worker-pidfd-transport.o",
+              "sha256": "9c9c555f6a9da95994eaf80381af0647ccd6ec8254d6fe3097aac3c6c885fccb"
+            },
+            "symbol": "trnm_worker_pidfd_open_once_v1",
+            "virtual_address": 3763824,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 9650,
+            "loaded_text_sha256": "a42a189ce6aa6971c80c5f79f7bed38935e211982e710cfc21944dc6a22ddc85",
+            "object": {
+              "bytes": 10264,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/waitid/worker-waitid-step.o",
+              "sha256": "a5cd533ee853cf95e66a9d29b4d24ec8173c59a98b8cc4d0c0a072ee009e71b6"
+            },
+            "symbol": "trnm_worker_waitid_step_hia_v1",
+            "virtual_address": 3763840,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 18,
+            "loaded_text_sha256": "7a704dbf3ef446b09fd2a378ad762298e564684d929aa4927853843cbac5f476",
+            "object": {
+              "bytes": 736,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/waitid/worker-waitid-transport.o",
+              "sha256": "d884473af05bbe080d37883a9e5c5d99979e9a06bf361b81d342867d43b4783c"
+            },
+            "symbol": "trnm_worker_waitid_once_v1",
+            "virtual_address": 3773490,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 17588,
+            "loaded_text_sha256": "ec05ff2c56e9adc903b7bab940015c2fc8f4eb7c15b80a6a379eefb8321d446d",
+            "object": {
+              "bytes": 18192,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/pipe/worker-pipe-step.o",
+              "sha256": "e0ce139ee1d72ca5ec7477afbd1a2f707849a0dc05ec11eb582d5e535c02dbad"
+            },
+            "symbol": "trnm_worker_pipe_step_hia_v1",
+            "virtual_address": 3773520,
+            "visibility": 0
+          },
+          {
+            "binding": 1,
+            "complete_rx_text_equal": true,
+            "loaded_text_bytes": 19,
+            "loaded_text_sha256": "4693da8c39cea6bc0d9ae26dbf67c14f32ab595abf3fcfbc5f5f85e578c5b939",
+            "object": {
+              "bytes": 800,
+              "mode": 420,
+              "path": "$WCLK913B_X64_ROOT/static-products-r1/pipe/worker-pipe-transport.o",
+              "sha256": "aea2eded1c1ed3216ed03b80bb08a2ccc1ffcf680026e965d4bf0ed76ab20dc5"
+            },
+            "symbol": "trnm_worker_pipe_read_once_v1",
+            "virtual_address": 3791108,
+            "visibility": 0
+          }
+        ],
+        "native_object_count": 8
+      }
+    }
+  },
+  "research_targets": [],
+  "schema": "trnm.worker-clock.original-x64-compatibility.v1",
+  "scope": {
+    "clippy_runs": 2,
+    "full_worker_unit_builds": 2,
+    "ordinary_worker_builds": 2,
+    "original_collector_tests": 15,
+    "selected_collector_tests": 38
+  },
+  "source_after": {
+    "identity": {
+      "bytes": 2079659,
+      "sha256": "a3d834544ba8b8b063ef2bab3c220563e419485e4dd47c72bb4042b3272f32b7"
+    },
+    "mode": 384,
+    "path": "$WCLK913B_X64_ROOT/component-validation-r1/source-after.json"
+  },
+  "source_before": {
+    "identity": {
+      "bytes": 2079659,
+      "sha256": "a3d834544ba8b8b063ef2bab3c220563e419485e4dd47c72bb4042b3272f32b7"
+    },
+    "mode": 384,
+    "path": "$WCLK913B_X64_ROOT/component-validation-r1/source-before.json"
+  },
+  "source_count": 10761,
+  "source_export": {
+    "identity": {
+      "bytes": 882,
+      "sha256": "3f971c8cf74308f11b2fc5bcc825652e57b3c855cad8e679fba7d1eec0354c40"
+    },
+    "mode": 384,
+    "path": "$WCLK913B_X64_ROOT/definition.json"
+  },
+  "source_interval_equal": true,
+  "source_root": "$WCLK913B_X64_ROOT/source",
+  "status": "ORIGINAL_X64_COMPONENT_COMPATIBILITY_PASS",
+  "tools": {
+    "cargo": {
+      "bytes": 42185192,
+      "mode": 493,
+      "path": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "cargo-clippy": {
+      "bytes": 1263912,
+      "mode": 493,
+      "path": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo-clippy",
+      "sha256": "b71b1263063707608daa1e9b231ad9d87507c11d6aa178ede2b01d8372d5effb"
+    },
+    "clippy-driver": {
+      "bytes": 20339280,
+      "mode": 493,
+      "path": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/clippy-driver",
+      "sha256": "81bd985ee50d78e9d8c5810f6ca836614d1bf95e0e8142f1ec5f42eb250ed729"
+    },
+    "rustc": {
+      "bytes": 644784,
+      "mode": 493,
+      "path": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    },
+    "rustfmt": {
+      "bytes": 5295560,
+      "mode": 493,
+      "path": "$WCLK913B_LINUX_HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "sha256": "56b31ad3ec8fe0277a2884a189e243b8f04e9b48e5fd22e547c1516c5f8fd34c"
+    }
+  },
+  "whole_chain_qualified": false,
+  "whole_worker_qualified": false,
+  "worker_full9_27_36_executed": false
+}

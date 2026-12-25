@@ -8,6 +8,7 @@ authors.workspace = true
 links = "trnm_worker_task_state_boundary"
 
 [features]
+clock-candidate = []
 journal-blank-record-candidate = []
 journal-append-line-break-candidate = []
 journal-byte-extent-candidate = []

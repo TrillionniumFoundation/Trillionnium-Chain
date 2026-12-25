@@ -1,0 +1,2386 @@
+{
+  "c_cpp_clients": [
+    {
+      "binary": {
+        "identity": {
+          "bytes": 71008,
+          "sha256": "2bd241a8137a081e55eeca1b6cf54f06d34052f16eeb170ef4e50b4b073f7248"
+        },
+        "mode": 493,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O0"
+      },
+      "conversion_refusals": 4,
+      "errno_recovery_null_cases": 17,
+      "original_vectors": 306,
+      "real_clock_calls": 1,
+      "rx": {
+        "conversion": {
+          "abort_route": "abort@plt",
+          "all_other_text_bytes_equal": true,
+          "complete_pt_load_rx": true,
+          "full_text_after_relocations": {
+            "bytes": 8292,
+            "sha256": "29dfb14cd339b71726c6890167a6bc767270b15b55bb0499980cf54c7702e4ed"
+          },
+          "full_text_bytes": 8292,
+          "functions": [
+            {
+              "binding": 0,
+              "bytes": 7556,
+              "linked_address": 3632,
+              "name": "__hia_aarch64_fn_0",
+              "object_offset": 0
+            },
+            {
+              "binding": 1,
+              "bytes": 736,
+              "linked_address": 11188,
+              "name": "wnow_millis_hia",
+              "object_offset": 7556
+            }
+          ],
+          "object": {
+            "bytes": 9104,
+            "sha256": "d6a726a890d7d1dcbc30eca1238d7f6f44e1bd3bb24347f7f1186c201a0c4866"
+          },
+          "public_entry": "wnow_millis_hia",
+          "relocations": [
+            {
+              "instruction": 2550134678,
+              "linked_target": 2560,
+              "object_offset": 7544,
+              "symbol": "abort"
+            },
+            {
+              "instruction": 2550134788,
+              "linked_target": 3632,
+              "object_offset": 8176,
+              "symbol": "__hia_aarch64_fn_0"
+            }
+          ]
+        },
+        "owner": {
+          "all_other_text_bytes_equal": true,
+          "calls": [
+            {
+              "address": 2464,
+              "complete_plt": {
+                "bytes": 16,
+                "sha256": "3314f6fc69d1961b3829730a820c641d14c5b37dafaf72ed839ff5a64cf28acd"
+              },
+              "got_slot": 130912,
+              "instruction": 2550136578,
+              "offset": 76,
+              "relocation_type": 1026,
+              "route": "dynamic_plt",
+              "symbol": "clock_gettime"
+            },
+            {
+              "address": 11188,
+              "instruction": 2483029882,
+              "offset": 128,
+              "route": "linked_original_hia",
+              "symbol": "wnow_millis_hia"
+            },
+            {
+              "address": 2640,
+              "complete_plt": {
+                "bytes": 16,
+                "sha256": "896096812ef8d2b4a62fa0a87adc986b48105545495318210db9d5a5627b32a8"
+              },
+              "got_slot": 131000,
+              "instruction": 2550136599,
+              "offset": 168,
+              "relocation_type": 1026,
+              "route": "dynamic_plt",
+              "symbol": "__errno_location"
+            }
+          ],
+          "complete_pt_load_rx": true,
+          "full_text_after_relocations": {
+            "bytes": 228,
+            "sha256": "4d4b132343b60cecd5825dd1ca605393bd0d1c0870f36f926d64829616d791a4"
+          },
+          "full_text_bytes": 228,
+          "object": {
+            "bytes": 1336,
+            "sha256": "d78da712d9c820c7a36514d47f9d6e7265591ada018bfd64a789d93bfe1bd439"
+          }
+        },
+        "policy": {
+          "executable": {
+            "bytes": 71008,
+            "sha256": "2bd241a8137a081e55eeca1b6cf54f06d34052f16eeb170ef4e50b4b073f7248"
+          },
+          "gnu_stack_flags": 6,
+          "load_segments": [
+            {
+              "address": 0,
+              "file_bytes": 12228,
+              "flags": 5,
+              "memory_bytes": 12228,
+              "offset": 0
+            },
+            {
+              "address": 130328,
+              "file_bytes": 760,
+              "flags": 6,
+              "memory_bytes": 768,
+              "offset": 64792
+            }
+          ],
+          "writable_executable_loads": 0
+        }
+      }
+    },
+    {
+      "binary": {
+        "identity": {
+          "bytes": 70920,
+          "sha256": "fb1b97bda725f0682e0163693c64c80b32f7dde56a72913a491ecf16a8a4f91d"
+        },
+        "mode": 493,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O2"
+      },
+      "conversion_refusals": 4,
+      "errno_recovery_null_cases": 17,
+      "original_vectors": 306,
+      "real_clock_calls": 1,
+      "rx": {
+        "conversion": {
+          "abort_route": "abort@plt",
+          "all_other_text_bytes_equal": true,
+          "complete_pt_load_rx": true,
+          "full_text_after_relocations": {
+            "bytes": 8292,
+            "sha256": "25955135aade5d56b9cb850e9f4f0ac4d8b36a30950c8500b66f8a60f5242355"
+          },
+          "full_text_bytes": 8292,
+          "functions": [
+            {
+              "binding": 0,
+              "bytes": 7556,
+              "linked_address": 3536,
+              "name": "__hia_aarch64_fn_0",
+              "object_offset": 0
+            },
+            {
+              "binding": 1,
+              "bytes": 736,
+              "linked_address": 11092,
+              "name": "wnow_millis_hia",
+              "object_offset": 7556
+            }
+          ],
+          "object": {
+            "bytes": 9104,
+            "sha256": "d6a726a890d7d1dcbc30eca1238d7f6f44e1bd3bb24347f7f1186c201a0c4866"
+          },
+          "public_entry": "wnow_millis_hia",
+          "relocations": [
+            {
+              "instruction": 2550134666,
+              "linked_target": 2416,
+              "object_offset": 7544,
+              "symbol": "abort"
+            },
+            {
+              "instruction": 2550134788,
+              "linked_target": 3536,
+              "object_offset": 8176,
+              "symbol": "__hia_aarch64_fn_0"
+            }
+          ]
+        },
+        "owner": {
+          "all_other_text_bytes_equal": true,
+          "calls": [
+            {
+              "address": 2336,
+              "complete_plt": {
+                "bytes": 16,
+                "sha256": "388676dd7b0e99b7b0362d569a8cdea63fad8b520d0648e64407ba4ad8f5a16e"
+              },
+              "got_slot": 130920,
+              "instruction": 2550136571,
+              "offset": 76,
+              "relocation_type": 1026,
+              "route": "dynamic_plt",
+              "symbol": "clock_gettime"
+            },
+            {
+              "address": 11092,
+              "instruction": 2483029883,
+              "offset": 128,
+              "route": "linked_original_hia",
+              "symbol": "wnow_millis_hia"
+            },
+            {
+              "address": 2496,
+              "complete_plt": {
+                "bytes": 16,
+                "sha256": "896096812ef8d2b4a62fa0a87adc986b48105545495318210db9d5a5627b32a8"
+              },
+              "got_slot": 131000,
+              "instruction": 2550136588,
+              "offset": 168,
+              "relocation_type": 1026,
+              "route": "dynamic_plt",
+              "symbol": "__errno_location"
+            }
+          ],
+          "complete_pt_load_rx": true,
+          "full_text_after_relocations": {
+            "bytes": 228,
+            "sha256": "6a66db32707fb85cc071a33b7fde7a6aaaf5575112702475960ce2b577061e73"
+          },
+          "full_text_bytes": 228,
+          "object": {
+            "bytes": 1336,
+            "sha256": "d78da712d9c820c7a36514d47f9d6e7265591ada018bfd64a789d93bfe1bd439"
+          }
+        },
+        "policy": {
+          "executable": {
+            "bytes": 70920,
+            "sha256": "fb1b97bda725f0682e0163693c64c80b32f7dde56a72913a491ecf16a8a4f91d"
+          },
+          "gnu_stack_flags": 6,
+          "load_segments": [
+            {
+              "address": 0,
+              "file_bytes": 12172,
+              "flags": 5,
+              "memory_bytes": 12172,
+              "offset": 0
+            },
+            {
+              "address": 130344,
+              "file_bytes": 744,
+              "flags": 6,
+              "memory_bytes": 752,
+              "offset": 64808
+            }
+          ],
+          "writable_executable_loads": 0
+        }
+      }
+    },
+    {
+      "binary": {
+        "identity": {
+          "bytes": 71008,
+          "sha256": "cc39c0e9af81af1520490ec701b603329db5e0b8be1094a18bf9dbc213975d0f"
+        },
+        "mode": 493,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/g++-O0"
+      },
+      "conversion_refusals": 4,
+      "errno_recovery_null_cases": 17,
+      "original_vectors": 306,
+      "real_clock_calls": 1,
+      "rx": {
+        "conversion": {
+          "abort_route": "abort@plt",
+          "all_other_text_bytes_equal": true,
+          "complete_pt_load_rx": true,
+          "full_text_after_relocations": {
+            "bytes": 8292,
+            "sha256": "25955135aade5d56b9cb850e9f4f0ac4d8b36a30950c8500b66f8a60f5242355"
+          },
+          "full_text_bytes": 8292,
+          "functions": [
+            {
+              "binding": 0,
+              "bytes": 7556,
+              "linked_address": 3680,
+              "name": "__hia_aarch64_fn_0",
+              "object_offset": 0
+            },
+            {
+              "binding": 1,
+              "bytes": 736,
+              "linked_address": 11236,
+              "name": "wnow_millis_hia",
+              "object_offset": 7556
+            }
+          ],
+          "object": {
+            "bytes": 9104,
+            "sha256": "d6a726a890d7d1dcbc30eca1238d7f6f44e1bd3bb24347f7f1186c201a0c4866"
+          },
+          "public_entry": "wnow_millis_hia",
+          "relocations": [
+            {
+              "instruction": 2550134666,
+              "linked_target": 2560,
+              "object_offset": 7544,
+              "symbol": "abort"
+            },
+            {
+              "instruction": 2550134788,
+              "linked_target": 3680,
+              "object_offset": 8176,
+              "symbol": "__hia_aarch64_fn_0"
+            }
+          ]
+        },
+        "owner": {
+          "all_other_text_bytes_equal": true,
+          "calls": [
+            {
+              "address": 2464,
+              "complete_plt": {
+                "bytes": 16,
+                "sha256": "3314f6fc69d1961b3829730a820c641d14c5b37dafaf72ed839ff5a64cf28acd"
+              },
+              "got_slot": 130912,
+              "instruction": 2550136567,
+              "offset": 76,
+              "relocation_type": 1026,
+              "route": "dynamic_plt",
+              "symbol": "clock_gettime"
+            },
+            {
+              "address": 11236,
+              "instruction": 2483029883,
+              "offset": 128,
+              "route": "linked_original_hia",
+              "symbol": "wnow_millis_hia"
+            },
+            {
+              "address": 2640,
+              "complete_plt": {
+                "bytes": 16,
+                "sha256": "896096812ef8d2b4a62fa0a87adc986b48105545495318210db9d5a5627b32a8"
+              },
+              "got_slot": 131000,
+              "instruction": 2550136588,
+              "offset": 168,
+              "relocation_type": 1026,
+              "route": "dynamic_plt",
+              "symbol": "__errno_location"
+            }
+          ],
+          "complete_pt_load_rx": true,
+          "full_text_after_relocations": {
+            "bytes": 228,
+            "sha256": "baf3a360f1d57da0e78a53a957e505e6ea21a60be6b22c229393b11458063335"
+          },
+          "full_text_bytes": 228,
+          "object": {
+            "bytes": 1336,
+            "sha256": "d78da712d9c820c7a36514d47f9d6e7265591ada018bfd64a789d93bfe1bd439"
+          }
+        },
+        "policy": {
+          "executable": {
+            "bytes": 71008,
+            "sha256": "cc39c0e9af81af1520490ec701b603329db5e0b8be1094a18bf9dbc213975d0f"
+          },
+          "gnu_stack_flags": 6,
+          "load_segments": [
+            {
+              "address": 0,
+              "file_bytes": 12276,
+              "flags": 5,
+              "memory_bytes": 12276,
+              "offset": 0
+            },
+            {
+              "address": 130328,
+              "file_bytes": 760,
+              "flags": 6,
+              "memory_bytes": 768,
+              "offset": 64792
+            }
+          ],
+          "writable_executable_loads": 0
+        }
+      }
+    },
+    {
+      "binary": {
+        "identity": {
+          "bytes": 70920,
+          "sha256": "fb1b97bda725f0682e0163693c64c80b32f7dde56a72913a491ecf16a8a4f91d"
+        },
+        "mode": 493,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/g++-O2"
+      },
+      "conversion_refusals": 4,
+      "errno_recovery_null_cases": 17,
+      "original_vectors": 306,
+      "real_clock_calls": 1,
+      "rx": {
+        "conversion": {
+          "abort_route": "abort@plt",
+          "all_other_text_bytes_equal": true,
+          "complete_pt_load_rx": true,
+          "full_text_after_relocations": {
+            "bytes": 8292,
+            "sha256": "25955135aade5d56b9cb850e9f4f0ac4d8b36a30950c8500b66f8a60f5242355"
+          },
+          "full_text_bytes": 8292,
+          "functions": [
+            {
+              "binding": 0,
+              "bytes": 7556,
+              "linked_address": 3536,
+              "name": "__hia_aarch64_fn_0",
+              "object_offset": 0
+            },
+            {
+              "binding": 1,
+              "bytes": 736,
+              "linked_address": 11092,
+              "name": "wnow_millis_hia",
+              "object_offset": 7556
+            }
+          ],
+          "object": {
+            "bytes": 9104,
+            "sha256": "d6a726a890d7d1dcbc30eca1238d7f6f44e1bd3bb24347f7f1186c201a0c4866"
+          },
+          "public_entry": "wnow_millis_hia",
+          "relocations": [
+            {
+              "instruction": 2550134666,
+              "linked_target": 2416,
+              "object_offset": 7544,
+              "symbol": "abort"
+            },
+            {
+              "instruction": 2550134788,
+              "linked_target": 3536,
+              "object_offset": 8176,
+              "symbol": "__hia_aarch64_fn_0"
+            }
+          ]
+        },
+        "owner": {
+          "all_other_text_bytes_equal": true,
+          "calls": [
+            {
+              "address": 2336,
+              "complete_plt": {
+                "bytes": 16,
+                "sha256": "388676dd7b0e99b7b0362d569a8cdea63fad8b520d0648e64407ba4ad8f5a16e"
+              },
+              "got_slot": 130920,
+              "instruction": 2550136571,
+              "offset": 76,
+              "relocation_type": 1026,
+              "route": "dynamic_plt",
+              "symbol": "clock_gettime"
+            },
+            {
+              "address": 11092,
+              "instruction": 2483029883,
+              "offset": 128,
+              "route": "linked_original_hia",
+              "symbol": "wnow_millis_hia"
+            },
+            {
+              "address": 2496,
+              "complete_plt": {
+                "bytes": 16,
+                "sha256": "896096812ef8d2b4a62fa0a87adc986b48105545495318210db9d5a5627b32a8"
+              },
+              "got_slot": 131000,
+              "instruction": 2550136588,
+              "offset": 168,
+              "relocation_type": 1026,
+              "route": "dynamic_plt",
+              "symbol": "__errno_location"
+            }
+          ],
+          "complete_pt_load_rx": true,
+          "full_text_after_relocations": {
+            "bytes": 228,
+            "sha256": "6a66db32707fb85cc071a33b7fde7a6aaaf5575112702475960ce2b577061e73"
+          },
+          "full_text_bytes": 228,
+          "object": {
+            "bytes": 1336,
+            "sha256": "d78da712d9c820c7a36514d47f9d6e7265591ada018bfd64a789d93bfe1bd439"
+          }
+        },
+        "policy": {
+          "executable": {
+            "bytes": 70920,
+            "sha256": "fb1b97bda725f0682e0163693c64c80b32f7dde56a72913a491ecf16a8a4f91d"
+          },
+          "gnu_stack_flags": 6,
+          "load_segments": [
+            {
+              "address": 0,
+              "file_bytes": 12172,
+              "flags": 5,
+              "memory_bytes": 12172,
+              "offset": 0
+            },
+            {
+              "address": 130344,
+              "file_bytes": 744,
+              "flags": 6,
+              "memory_bytes": 752,
+              "offset": 64808
+            }
+          ],
+          "writable_executable_loads": 0
+        }
+      }
+    }
+  ],
+  "clock_library": {
+    "identity": {
+      "bytes": 69616,
+      "sha256": "bf65ce9c1989d4404f26641381bef32bfd94e16b97da12d098c617cdf4f687cb"
+    },
+    "mode": 493,
+    "path": "$WCLK913B_ROOT/abi-validation-r2/products/libclock-native.so"
+  },
+  "clock_library_rx": {
+    "conversion": {
+      "abort_route": "abort@plt",
+      "all_other_text_bytes_equal": true,
+      "complete_pt_load_rx": true,
+      "full_text_after_relocations": {
+        "bytes": 8292,
+        "sha256": "c621e8f4b441e594b068b1dfdf85f809755bc053e0dc81846c230a1df62861a9"
+      },
+      "full_text_bytes": 8292,
+      "functions": [
+        {
+          "binding": 0,
+          "bytes": 7556,
+          "linked_address": 1968,
+          "name": "__hia_aarch64_fn_0",
+          "object_offset": 0
+        },
+        {
+          "binding": 1,
+          "bytes": 736,
+          "linked_address": 9524,
+          "name": "wnow_millis_hia",
+          "object_offset": 7556
+        }
+      ],
+      "object": {
+        "bytes": 9104,
+        "sha256": "d6a726a890d7d1dcbc30eca1238d7f6f44e1bd3bb24347f7f1186c201a0c4866"
+      },
+      "public_entry": "wnow_millis_hia",
+      "relocations": [
+        {
+          "instruction": 2550134822,
+          "linked_target": 1472,
+          "object_offset": 7544,
+          "symbol": "abort"
+        },
+        {
+          "instruction": 2550134788,
+          "linked_target": 1968,
+          "object_offset": 8176,
+          "symbol": "__hia_aarch64_fn_0"
+        }
+      ]
+    },
+    "owner": {
+      "all_other_text_bytes_equal": true,
+      "calls": [
+        {
+          "address": 1440,
+          "complete_plt": {
+            "bytes": 16,
+            "sha256": "896096812ef8d2b4a62fa0a87adc986b48105545495318210db9d5a5627b32a8"
+          },
+          "got_slot": 131000,
+          "instruction": 2550136739,
+          "offset": 76,
+          "relocation_type": 1026,
+          "route": "dynamic_plt",
+          "symbol": "clock_gettime"
+        },
+        {
+          "address": 9524,
+          "instruction": 2483029883,
+          "offset": 128,
+          "route": "linked_original_hia",
+          "symbol": "wnow_millis_hia"
+        },
+        {
+          "address": 1488,
+          "complete_plt": {
+            "bytes": 16,
+            "sha256": "f049b4906b5eec400364d8727ec67304158ee04b6c136a7b754eb0f0b3487c69"
+          },
+          "got_slot": 131024,
+          "instruction": 2550136728,
+          "offset": 168,
+          "relocation_type": 1026,
+          "route": "dynamic_plt",
+          "symbol": "__errno_location"
+        }
+      ],
+      "complete_pt_load_rx": true,
+      "full_text_after_relocations": {
+        "bytes": 228,
+        "sha256": "d33342b45ab01ef71b7d3d89b0ca1038bc322bd22306f9247974ca5fc7e0509e"
+      },
+      "full_text_bytes": 228,
+      "object": {
+        "bytes": 1336,
+        "sha256": "d78da712d9c820c7a36514d47f9d6e7265591ada018bfd64a789d93bfe1bd439"
+      }
+    },
+    "policy": {
+      "executable": {
+        "bytes": 69616,
+        "sha256": "bf65ce9c1989d4404f26641381bef32bfd94e16b97da12d098c617cdf4f687cb"
+      },
+      "gnu_stack_flags": 6,
+      "load_segments": [
+        {
+          "address": 0,
+          "file_bytes": 10452,
+          "flags": 5,
+          "memory_bytes": 10452,
+          "offset": 0
+        },
+        {
+          "address": 130472,
+          "file_bytes": 608,
+          "flags": 6,
+          "memory_bytes": 616,
+          "offset": 64936
+        }
+      ],
+      "writable_executable_loads": 0
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "-shared",
+        "-Wl,-Bsymbolic-functions,-z,noexecstack,-z,relro,-z,now",
+        "$WCLK913B_ROOT/native-static-r1/products/clock/clock-owner.o",
+        "$WCLK913B_ROOT/native-static-r1/products/clock/clock-millis.o",
+        "-o",
+        "$WCLK913B_ROOT/abi-validation-r2/products/libclock-native.so"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 433953883946,
+      "name": "link-original-hia-and-owner",
+      "started_monotonic_ns": 433942666946,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/000-link-original-hia-and-owner/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/000-link-original-hia-and-owner/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/000-link-original-hia-and-owner/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "$WCLK913B_ROOT/abi-validation-r2/products/libclock-native.so"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 433958464488,
+      "name": "actual-elf-plt",
+      "started_monotonic_ns": 433955857863,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/001-actual-elf-plt/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/001-actual-elf-plt/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 1420,
+          "sha256": "04c6124241c545f100c5218c7dcdf96bad9e3929c0e05952ed37f285389a4db8"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/001-actual-elf-plt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "$WCLK913B_ROOT/abi-validation-r2/products/libclock-native.so"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 433962112405,
+      "name": "actual-elf-plt",
+      "started_monotonic_ns": 433960204321,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/002-actual-elf-plt/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/002-actual-elf-plt/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 1420,
+          "sha256": "04c6124241c545f100c5218c7dcdf96bad9e3929c0e05952ed37f285389a4db8"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/002-actual-elf-plt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "$WCLK913B_ROOT/abi-validation-r2/products/libclock-native.so"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 433966610821,
+      "name": "actual-elf-plt",
+      "started_monotonic_ns": 433963829655,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/003-actual-elf-plt/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/003-actual-elf-plt/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 1420,
+          "sha256": "04c6124241c545f100c5218c7dcdf96bad9e3929c0e05952ed37f285389a4db8"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/003-actual-elf-plt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fPIC",
+        "-shared",
+        "-Wl,-z,noexecstack",
+        "$WCLK913B_ROOT/candidate-r1/hia/platform/worker_clock/qualification/clock_fixture.c",
+        "-o",
+        "$WCLK913B_ROOT/abi-validation-r2/products/libtrnm_clock_fixture.so"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 433989483780,
+      "name": "compile-original-clock-fixture",
+      "started_monotonic_ns": 433969647696,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/004-compile-original-clock-fixture/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/004-compile-original-clock-fixture/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/004-compile-original-clock-fixture/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "$WCLK913B_ROOT/candidate-r1/hia/platform/worker_clock",
+        "$WCLK913B_ROOT/candidate-r1/hia/platform/worker_clock/qualification/caller.c",
+        "$WCLK913B_ROOT/abi-validation-r2/products/libtrnm_clock_fixture.so",
+        "$WCLK913B_ROOT/native-static-r1/products/clock/clock-owner.o",
+        "$WCLK913B_ROOT/native-static-r1/products/clock/clock-millis.o",
+        "-Wl,-rpath,$WCLK913B_ROOT/abi-validation-r2/products",
+        "-Wl,-z,noexecstack,-z,relro,-z,now",
+        "-o",
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434010914821,
+      "name": "compile-gcc-O0",
+      "started_monotonic_ns": 433991061405,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/005-compile-gcc-O0/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/005-compile-gcc-O0/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/005-compile-gcc-O0/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434015346655,
+      "name": "actual-elf-plt",
+      "started_monotonic_ns": 434013340321,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/006-actual-elf-plt/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/006-actual-elf-plt/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 3064,
+          "sha256": "2b8fd34eaf1070180330ae95cad6f4a75d29a78e4481681be1eea3317a5a8fad"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/006-actual-elf-plt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434019459988,
+      "name": "actual-elf-plt",
+      "started_monotonic_ns": 434016957571,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/007-actual-elf-plt/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/007-actual-elf-plt/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 3064,
+          "sha256": "2b8fd34eaf1070180330ae95cad6f4a75d29a78e4481681be1eea3317a5a8fad"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/007-actual-elf-plt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434023400863,
+      "name": "actual-elf-plt",
+      "started_monotonic_ns": 434021194321,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/008-actual-elf-plt/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/008-actual-elf-plt/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 3064,
+          "sha256": "2b8fd34eaf1070180330ae95cad6f4a75d29a78e4481681be1eea3317a5a8fad"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/008-actual-elf-plt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434027603821,
+      "name": "gcc-O0-original-fixed",
+      "started_monotonic_ns": 434024949905,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/009-gcc-O0-original-fixed/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 9792,
+          "sha256": "aea99c7b781266986a051a2664ce6849d4b828a7ce6c5d237918689cd0afdce7"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/009-gcc-O0-original-fixed/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 24480,
+          "sha256": "775fde69778bbc6cf2f9d8f880d363ee504636c88c44c97cc8b15db59000d11d"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/009-gcc-O0-original-fixed/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434032444155,
+      "name": "gcc-O0-errno-null-and-recovery",
+      "started_monotonic_ns": 434029488113,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/010-gcc-O0-errno-null-and-recovery/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 544,
+          "sha256": "61929135787cd489733a7d6a37b406026593c14fc8b137d53f405a3cf70cc0e5"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/010-gcc-O0-errno-null-and-recovery/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 1360,
+          "sha256": "01c3fe727ab3ade119c5862272d076af5bb3f345a172b9580910e982d06ae974"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/010-gcc-O0-errno-null-and-recovery/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434036101321,
+      "name": "gcc-O0-conversion-refusals",
+      "started_monotonic_ns": 434033884113,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/011-gcc-O0-conversion-refusals/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 128,
+          "sha256": "08ac25834c88bbd96c7f4b78d3aeed5416d711b05d9580bddd571b318e33de8b"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/011-gcc-O0-conversion-refusals/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 320,
+          "sha256": "eed681fd075b04a1e631346a47a2c7cd33c8eeb010153b16e83146b4031a107b"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/011-gcc-O0-conversion-refusals/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434039549030,
+      "name": "gcc-O0-real-linux-clock",
+      "started_monotonic_ns": 434037453946,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/012-gcc-O0-real-linux-clock/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 32,
+          "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/012-gcc-O0-real-linux-clock/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 80,
+          "sha256": "c46050c4aec6870388eaf4799ed72c6fa4ff062204453e02742340d173e330b1"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/012-gcc-O0-real-linux-clock/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "$WCLK913B_ROOT/candidate-r1/hia/platform/worker_clock",
+        "$WCLK913B_ROOT/candidate-r1/hia/platform/worker_clock/qualification/caller.c",
+        "$WCLK913B_ROOT/abi-validation-r2/products/libtrnm_clock_fixture.so",
+        "$WCLK913B_ROOT/native-static-r1/products/clock/clock-owner.o",
+        "$WCLK913B_ROOT/native-static-r1/products/clock/clock-millis.o",
+        "-Wl,-rpath,$WCLK913B_ROOT/abi-validation-r2/products",
+        "-Wl,-z,noexecstack,-z,relro,-z,now",
+        "-o",
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434078449238,
+      "name": "compile-gcc-O2",
+      "started_monotonic_ns": 434040960488,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/013-compile-gcc-O2/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/013-compile-gcc-O2/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/013-compile-gcc-O2/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434092483696,
+      "name": "actual-elf-plt",
+      "started_monotonic_ns": 434086787030,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/014-actual-elf-plt/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/014-actual-elf-plt/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 2700,
+          "sha256": "3950ca69101bd28953141dd57a36409d4cee74187d0c0f8f5819a22a880821b4"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/014-actual-elf-plt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434096332113,
+      "name": "actual-elf-plt",
+      "started_monotonic_ns": 434094059738,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/015-actual-elf-plt/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/015-actual-elf-plt/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 2700,
+          "sha256": "3950ca69101bd28953141dd57a36409d4cee74187d0c0f8f5819a22a880821b4"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/015-actual-elf-plt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434100470238,
+      "name": "actual-elf-plt",
+      "started_monotonic_ns": 434098017905,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/016-actual-elf-plt/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/016-actual-elf-plt/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 2700,
+          "sha256": "3950ca69101bd28953141dd57a36409d4cee74187d0c0f8f5819a22a880821b4"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/016-actual-elf-plt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434104446238,
+      "name": "gcc-O2-original-fixed",
+      "started_monotonic_ns": 434102122155,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/017-gcc-O2-original-fixed/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 9792,
+          "sha256": "aea99c7b781266986a051a2664ce6849d4b828a7ce6c5d237918689cd0afdce7"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/017-gcc-O2-original-fixed/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 24480,
+          "sha256": "775fde69778bbc6cf2f9d8f880d363ee504636c88c44c97cc8b15db59000d11d"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/017-gcc-O2-original-fixed/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434109394530,
+      "name": "gcc-O2-errno-null-and-recovery",
+      "started_monotonic_ns": 434106598780,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/018-gcc-O2-errno-null-and-recovery/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 544,
+          "sha256": "61929135787cd489733a7d6a37b406026593c14fc8b137d53f405a3cf70cc0e5"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/018-gcc-O2-errno-null-and-recovery/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 1360,
+          "sha256": "01c3fe727ab3ade119c5862272d076af5bb3f345a172b9580910e982d06ae974"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/018-gcc-O2-errno-null-and-recovery/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434113454030,
+      "name": "gcc-O2-conversion-refusals",
+      "started_monotonic_ns": 434111076363,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/019-gcc-O2-conversion-refusals/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 128,
+          "sha256": "08ac25834c88bbd96c7f4b78d3aeed5416d711b05d9580bddd571b318e33de8b"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/019-gcc-O2-conversion-refusals/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 320,
+          "sha256": "eed681fd075b04a1e631346a47a2c7cd33c8eeb010153b16e83146b4031a107b"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/019-gcc-O2-conversion-refusals/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/gcc-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434117580613,
+      "name": "gcc-O2-real-linux-clock",
+      "started_monotonic_ns": 434115109988,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/020-gcc-O2-real-linux-clock/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 32,
+          "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/020-gcc-O2-real-linux-clock/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 80,
+          "sha256": "10e04ba23f74d56b47e4d8101d8d085ab389b9037f05946fe7477e9ed0beb704"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/020-gcc-O2-real-linux-clock/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "$WCLK913B_ROOT/candidate-r1/hia/platform/worker_clock",
+        "$WCLK913B_ROOT/candidate-r1/hia/platform/worker_clock/qualification/caller.c",
+        "$WCLK913B_ROOT/abi-validation-r2/products/libtrnm_clock_fixture.so",
+        "$WCLK913B_ROOT/native-static-r1/products/clock/clock-owner.o",
+        "$WCLK913B_ROOT/native-static-r1/products/clock/clock-millis.o",
+        "-Wl,-rpath,$WCLK913B_ROOT/abi-validation-r2/products",
+        "-Wl,-z,noexecstack,-z,relro,-z,now",
+        "-o",
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434156132696,
+      "name": "compile-g++-O0",
+      "started_monotonic_ns": 434119100905,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/021-compile-g++-O0/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/021-compile-g++-O0/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/021-compile-g++-O0/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434160461405,
+      "name": "actual-elf-plt",
+      "started_monotonic_ns": 434158154030,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/022-actual-elf-plt/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/022-actual-elf-plt/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 3064,
+          "sha256": "3f26b7b3bec400efd777c4c58aeb119a297ed4aec491d0b2fb371cd5cf3824ec"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/022-actual-elf-plt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434164468280,
+      "name": "actual-elf-plt",
+      "started_monotonic_ns": 434161849196,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/023-actual-elf-plt/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/023-actual-elf-plt/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 3064,
+          "sha256": "3f26b7b3bec400efd777c4c58aeb119a297ed4aec491d0b2fb371cd5cf3824ec"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/023-actual-elf-plt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434168514155,
+      "name": "actual-elf-plt",
+      "started_monotonic_ns": 434166107030,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/024-actual-elf-plt/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/024-actual-elf-plt/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 3064,
+          "sha256": "3f26b7b3bec400efd777c4c58aeb119a297ed4aec491d0b2fb371cd5cf3824ec"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/024-actual-elf-plt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434172479821,
+      "name": "g++-O0-original-fixed",
+      "started_monotonic_ns": 434170252613,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/025-g++-O0-original-fixed/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 9792,
+          "sha256": "aea99c7b781266986a051a2664ce6849d4b828a7ce6c5d237918689cd0afdce7"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/025-g++-O0-original-fixed/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 24480,
+          "sha256": "775fde69778bbc6cf2f9d8f880d363ee504636c88c44c97cc8b15db59000d11d"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/025-g++-O0-original-fixed/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434176399155,
+      "name": "g++-O0-errno-null-and-recovery",
+      "started_monotonic_ns": 434174184530,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/026-g++-O0-errno-null-and-recovery/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 544,
+          "sha256": "61929135787cd489733a7d6a37b406026593c14fc8b137d53f405a3cf70cc0e5"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/026-g++-O0-errno-null-and-recovery/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 1360,
+          "sha256": "01c3fe727ab3ade119c5862272d076af5bb3f345a172b9580910e982d06ae974"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/026-g++-O0-errno-null-and-recovery/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434180445155,
+      "name": "g++-O0-conversion-refusals",
+      "started_monotonic_ns": 434177806113,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/027-g++-O0-conversion-refusals/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 128,
+          "sha256": "08ac25834c88bbd96c7f4b78d3aeed5416d711b05d9580bddd571b318e33de8b"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/027-g++-O0-conversion-refusals/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 320,
+          "sha256": "eed681fd075b04a1e631346a47a2c7cd33c8eeb010153b16e83146b4031a107b"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/027-g++-O0-conversion-refusals/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O0"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434184661821,
+      "name": "g++-O0-real-linux-clock",
+      "started_monotonic_ns": 434182127655,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/028-g++-O0-real-linux-clock/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 32,
+          "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/028-g++-O0-real-linux-clock/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 80,
+          "sha256": "3af42f84424d919b01c1de32ec22d843f2d3e7dd597106ae0a62a7b94ff25c32"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/028-g++-O0-real-linux-clock/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "$WCLK913B_ROOT/candidate-r1/hia/platform/worker_clock",
+        "$WCLK913B_ROOT/candidate-r1/hia/platform/worker_clock/qualification/caller.c",
+        "$WCLK913B_ROOT/abi-validation-r2/products/libtrnm_clock_fixture.so",
+        "$WCLK913B_ROOT/native-static-r1/products/clock/clock-owner.o",
+        "$WCLK913B_ROOT/native-static-r1/products/clock/clock-millis.o",
+        "-Wl,-rpath,$WCLK913B_ROOT/abi-validation-r2/products",
+        "-Wl,-z,noexecstack,-z,relro,-z,now",
+        "-o",
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434256900321,
+      "name": "compile-g++-O2",
+      "started_monotonic_ns": 434186127155,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/029-compile-g++-O2/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/029-compile-g++-O2/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/029-compile-g++-O2/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434261432196,
+      "name": "actual-elf-plt",
+      "started_monotonic_ns": 434259175030,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/030-actual-elf-plt/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/030-actual-elf-plt/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 2700,
+          "sha256": "ed0974704152ad5b0b12701df3cab44140941a3c73694cf4c4b770f80140290b"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/030-actual-elf-plt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434265439696,
+      "name": "actual-elf-plt",
+      "started_monotonic_ns": 434262954280,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/031-actual-elf-plt/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/031-actual-elf-plt/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 2700,
+          "sha256": "ed0974704152ad5b0b12701df3cab44140941a3c73694cf4c4b770f80140290b"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/031-actual-elf-plt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/objdump",
+        "-d",
+        "-j",
+        ".plt",
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434269351196,
+      "name": "actual-elf-plt",
+      "started_monotonic_ns": 434267291780,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/032-actual-elf-plt/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/032-actual-elf-plt/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 2700,
+          "sha256": "ed0974704152ad5b0b12701df3cab44140941a3c73694cf4c4b770f80140290b"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/032-actual-elf-plt/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434273429780,
+      "name": "g++-O2-original-fixed",
+      "started_monotonic_ns": 434271142696,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/033-g++-O2-original-fixed/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 9792,
+          "sha256": "aea99c7b781266986a051a2664ce6849d4b828a7ce6c5d237918689cd0afdce7"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/033-g++-O2-original-fixed/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 24480,
+          "sha256": "775fde69778bbc6cf2f9d8f880d363ee504636c88c44c97cc8b15db59000d11d"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/033-g++-O2-original-fixed/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434277547655,
+      "name": "g++-O2-errno-null-and-recovery",
+      "started_monotonic_ns": 434275219696,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/034-g++-O2-errno-null-and-recovery/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 544,
+          "sha256": "61929135787cd489733a7d6a37b406026593c14fc8b137d53f405a3cf70cc0e5"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/034-g++-O2-errno-null-and-recovery/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 1360,
+          "sha256": "01c3fe727ab3ade119c5862272d076af5bb3f345a172b9580910e982d06ae974"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/034-g++-O2-errno-null-and-recovery/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434281065071,
+      "name": "g++-O2-conversion-refusals",
+      "started_monotonic_ns": 434279041113,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/035-g++-O2-conversion-refusals/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 128,
+          "sha256": "08ac25834c88bbd96c7f4b78d3aeed5416d711b05d9580bddd571b318e33de8b"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/035-g++-O2-conversion-refusals/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 320,
+          "sha256": "eed681fd075b04a1e631346a47a2c7cd33c8eeb010153b16e83146b4031a107b"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/035-g++-O2-conversion-refusals/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/g++-O2"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434285409071,
+      "name": "g++-O2-real-linux-clock",
+      "started_monotonic_ns": 434282777821,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/036-g++-O2-real-linux-clock/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 32,
+          "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/036-g++-O2-real-linux-clock/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 80,
+          "sha256": "7978b64d67597eb241480178d7493437b800302e55a749345b6521c3144294b8"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/036-g++-O2-real-linux-clock/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "-vV"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434293724363,
+      "name": "native-rust-version",
+      "started_monotonic_ns": 434288415280,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/037-native-rust-version/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/037-native-rust-version/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 197,
+          "sha256": "9e52f76a6e81c8cce82c76c2ee87a3c9999e56d92106b19142416460b9d2c727"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/037-native-rust-version/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=0",
+        "$WCLK913B_ROOT/abi-validation-r2/products/original-now-ms.rs",
+        "-L",
+        "native=$WCLK913B_ROOT/abi-validation-r2/products",
+        "-l",
+        "dylib=trnm_clock_fixture",
+        "-C",
+        "link-arg=-Wl,-rpath,$WCLK913B_ROOT/abi-validation-r2/products",
+        "-o",
+        "$WCLK913B_ROOT/abi-validation-r2/products/original-rust"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434416497530,
+      "name": "compile-original-rust",
+      "started_monotonic_ns": 434295475821,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/038-compile-original-rust/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/038-compile-original-rust/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/038-compile-original-rust/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/original-rust"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434420125405,
+      "name": "original-rust-fixed",
+      "started_monotonic_ns": 434418403405,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/039-original-rust-fixed/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 9792,
+          "sha256": "aea99c7b781266986a051a2664ce6849d4b828a7ce6c5d237918689cd0afdce7"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/039-original-rust-fixed/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 9792,
+          "sha256": "4474a3ff1801ef34f297090f7c51b8c9e6f5a71ea24d703089988c2730ea2ab6"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/039-original-rust-fixed/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "$WCLK913B_ROOT/abi-validation-r2/products/original-rust"
+      ],
+      "cwd": "$WCLK913B_ROOT/abi-validation-r2/products",
+      "exit_code": 0,
+      "finished_monotonic_ns": 434424526155,
+      "name": "original-rust-refusal-recovery",
+      "started_monotonic_ns": 434421857113,
+      "stderr": {
+        "identity": {
+          "bytes": 790,
+          "sha256": "5c327ef4ae649b39c345422f18e6926e8f781927434175c07ceb01487673c9e3"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/040-original-rust-refusal-recovery/stderr.raw"
+      },
+      "stdin": {
+        "identity": {
+          "bytes": 192,
+          "sha256": "afa542875bb5e5d7d76adba9ff5f634197c75f14f01e62b27c7ad058d4fc848d"
+        },
+        "mode": 384,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/040-original-rust-refusal-recovery/stdin.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 192,
+          "sha256": "ac58b8a345883b6790420f86a84906cbd9faca4f2ec10c1f51589bf4b16e85e6"
+        },
+        "mode": 420,
+        "path": "$WCLK913B_ROOT/abi-validation-r2/products/commands/040-original-rust-refusal-recovery/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    }
+  ],
+  "controller": {
+    "identity": {
+      "bytes": 12456,
+      "sha256": "ff11b293af85a61fa333897091822a7b6316c634b137a07095512fe72c1f7c35"
+    },
+    "mode": 384,
+    "path": "$WCLK913B_ROOT/abi-validation-r2/validate.py"
+  },
+  "conversion_calls": 341,
+  "inputs": {
+    "identity": {
+      "bytes": 480,
+      "sha256": "82421551fac7ca7d8a9e8488ee0dc33fe73314e64c06b4df7b6f4a4e67ad975a"
+    },
+    "mode": 384,
+    "path": "$WCLK913B_ROOT/abi-validation-r2/inputs.json"
+  },
+  "native_calls": {
+    "identity": {
+      "bytes": 65977,
+      "sha256": "fd9fc271b1a061224ddb4648d795f328ab64c59e1ae1349e2ea67867eee043df"
+    },
+    "mode": 384,
+    "path": "$WCLK913B_ROOT/abi-validation-r2/products/native-calls.json"
+  },
+  "native_completion": {
+    "identity": {
+      "bytes": 8569,
+      "sha256": "f72382428a4d66e945f6d5e5b8e1e87e526cbef0487fd664de781e0faa9d1719"
+    },
+    "mode": 384,
+    "path": "$WCLK913B_ROOT/native-static-r1/result.json"
+  },
+  "native_emulation_requested": false,
+  "original_rust_cases": 312,
+  "original_test_source": {
+    "identity": {
+      "bytes": 14201,
+      "sha256": "e8d6a27293e95e3de5236b09fe8a839b7b5d4585e1ffed291e37ee3c8dc3c4e3"
+    },
+    "mode": 420,
+    "path": "$WCLK913B_ROOT/candidate-r1/hia/tests/test_worker_clock.py"
+  },
+  "original_vectors": {
+    "identity": {
+      "bytes": 599,
+      "sha256": "a9986931fb85b635a831a95f3bf3215a56223af8b0b800b46b57f89da4ec9d9b"
+    },
+    "mode": 384,
+    "path": "$WCLK913B_ROOT/abi-validation-r2/products/original-vectors.py"
+  },
+  "raw_syscall_replacement": false,
+  "research_targets": [],
+  "rust_oracle_body": {
+    "identity": {
+      "bytes": 155,
+      "sha256": "68bb432f2bfb9523c6857f6c8df1d664e4b8307b394ae7fbd9258b3109eeb735"
+    },
+    "mode": 384,
+    "path": "$WCLK913B_ROOT/abi-validation-r2/products/original-now-ms-body.raw"
+  },
+  "rust_oracle_source": {
+    "identity": {
+      "bytes": 1287,
+      "sha256": "d8cfa7e81113242d0e85bde9b1e609cfd3f031f5114de12837d25c76732d37ad"
+    },
+    "mode": 384,
+    "path": "$WCLK913B_ROOT/abi-validation-r2/products/original-now-ms.rs"
+  },
+  "schema": "trnm.worker-clock-aarch64.native-abi-validation.v1",
+  "self_hosted": false,
+  "single_libc_acquisition": true,
+  "source_after": {
+    "identity": {
+      "bytes": 2079659,
+      "sha256": "ab8b4187acb75a92f4436b61f85ca5f7cd8367152247cb65173fe2a6628d4a3b"
+    },
+    "mode": 384,
+    "path": "$WCLK913B_ROOT/abi-validation-r2/products/source-after.json"
+  },
+  "source_before": {
+    "identity": {
+      "bytes": 2079659,
+      "sha256": "ab8b4187acb75a92f4436b61f85ca5f7cd8367152247cb65173fe2a6628d4a3b"
+    },
+    "mode": 384,
+    "path": "$WCLK913B_ROOT/abi-validation-r2/products/source-before.json"
+  },
+  "source_bytes_and_modes_unchanged": true,
+  "source_count": 10761,
+  "source_interval_equal": true,
+  "status": "NATIVE_CLOCK_ABI_AND_ORIGINAL_ORACLES_PASS",
+  "target": "aarch64-unknown-linux-gnu",
+  "vector_count": 306,
+  "whole_worker_qualified": false
+}
