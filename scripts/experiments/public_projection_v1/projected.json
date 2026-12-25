@@ -1,0 +1,100 @@
+{
+  "schema": "projection-observation-v1",
+  "head": "b1dcc6be2ec46a81b904c9716c06252582048d02",
+  "public": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "original": "821b87f24c26478a6a29614a90dbbebe47647d22",
+  "candidate": "d9083dd15359da3abf3c2d81c0f2f01291aeaf38",
+  "groups": {
+    "unchanged": 2386,
+    "development_candidate": 10,
+    "already_different_on_public_main": 2,
+    "after_candidate": 7,
+    "public_projection": 208
+  },
+  "changed_sources": [
+    {
+      "path": "config/pon/applicability-v1.json",
+      "category": "development_candidate"
+    },
+    {
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "category": "already_different_on_public_main"
+    },
+    {
+      "path": "docs/development/specs/pon/CELL_ORDINARY_HOST_HANDOFF_V2.md",
+      "category": "after_candidate"
+    },
+    {
+      "path": "scripts/ci/test_llm_cell_host_handoff.py",
+      "category": "after_candidate"
+    },
+    {
+      "path": "scripts/ci/test_llm_cell_installed_host.py",
+      "category": "after_candidate"
+    },
+    {
+      "path": "scripts/llm_cell_host_handoff.py",
+      "category": "after_candidate"
+    },
+    {
+      "path": "scripts/run_llm_cell_native_handoff.py",
+      "category": "after_candidate"
+    },
+    {
+      "path": "tests/fuzz/Cargo.lock",
+      "category": "development_candidate"
+    },
+    {
+      "path": "tests/fuzz/Cargo.toml",
+      "category": "development_candidate"
+    },
+    {
+      "path": "trillionnium/Cargo.lock",
+      "category": "development_candidate"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/network/persistent.rs",
+      "category": "after_candidate"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/network/persistent/tests.rs",
+      "category": "after_candidate"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "category": "already_different_on_public_main"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/lib.rs",
+      "category": "development_candidate"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/store/funding.rs",
+      "category": "development_candidate"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2.rs",
+      "category": "development_candidate"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation.rs",
+      "category": "development_candidate"
+    },
+    {
+      "path": "trillionnium/crates/trnm-research-protocol/Cargo.toml",
+      "category": "development_candidate"
+    },
+    {
+      "path": "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml",
+      "category": "development_candidate"
+    }
+  ],
+  "projected_files": 5000,
+  "public_payload_sha256_checked": 5000,
+  "historical_payloads_read": 0,
+  "held_files": 29,
+  "held_in_corpus": 6,
+  "historical_exact_gate_passed": false,
+  "qualification_granted": false,
+  "production_activation": false
+}
