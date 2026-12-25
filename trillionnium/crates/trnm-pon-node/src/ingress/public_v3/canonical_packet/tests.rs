@@ -338,6 +338,7 @@ fn paid_task(raw_body: Vec<u8>, op: u8, server: &PublicServer, settings: &Settin
         raw_body,
         ready_at: Instant::now(),
         backpressure_seen: false,
+        last_full_generation: None,
         deadline: Instant::now() + Duration::from_secs(2),
         cancelled: Arc::new(AtomicBool::new(false)),
         _permit: BufferPermit::acquire(Arc::new(Mutex::new(0)), body_bytes, MAX_PAID_BODY_BYTES)
