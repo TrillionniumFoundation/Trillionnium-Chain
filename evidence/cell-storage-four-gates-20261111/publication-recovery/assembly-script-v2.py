@@ -1,13 +1,13 @@
 from pathlib import Path,PurePosixPath
 import copy,hashlib,json,os,re,shutil,subprocess,sys,tarfile,time,traceback
-REPO=Path('/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish')
-AUDIT=Path('/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish-setup/final-publication')
-SCRIPT=Path('/home/qian-qi/work/chain-cell-four-gates-2bfb-final-assemble-v2.py')
+REPO=Path('/redacted/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish')
+AUDIT=Path('/redacted/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish-setup/final-publication')
+SCRIPT=Path('/redacted/home/qian-qi/work/chain-cell-four-gates-2bfb-final-assemble-v2.py')
 C3='030de92be05bfd4f73e199098c12dfeaedf29b17'
 BASE='30ce6e99c5d0d86e6563a49786e8b1e41b44c6c6'
 BEFORE='6985aca3803debe2945eebbc55e6c495598ae609'
 EVID=REPO/'evidence/cell-storage-four-gates-20261111'
-AUTHOR=Path('/home/qian-qi/work/chain-cell-four-gates-2bfb-final-authoring-20261112.json')
+AUTHOR=Path('/redacted/home/qian-qi/work/chain-cell-four-gates-2bfb-final-authoring-20261112.json')
 NL=chr(10); D=chr(36)
 PREVIOUS=AUDIT.with_name('final-publication-attempt-v1')
 assert AUDIT.is_dir() and not PREVIOUS.exists()
@@ -116,15 +116,15 @@ try:
  assert not git(['status','--porcelain=v1'])
  command('preflight',['bash','scripts/project-preflight.sh','--audit'],60)
  state['start_head']=C3;state['start_tree']=git(['rev-parse','HEAD^{tree}']);save()
- current=admit_archive('current',Path('/home/qian-qi/work/chain-cell-four-gates-2bfb-recovered-original-current.tar.gz'),286100,'38519564908a3bd7afbaed914c866f06331b4b421532dbce86b2ebef145b0954',206,'remote-current-records/manifest.json',prefix='remote-current-records/')
- prior=admit_archive('prior',Path('/home/qian-qi/work/chain-cell-four-gates-2bfb-recovered-original-prior.tar.gz'),183220,'64c3d37283e682830f65cd9b9a90d39e806f3f029aa2af5e9c9f9457900b80cc',177,'SNAPSHOT_MANIFEST.json')
- desktop=admit_archive('desktop',Path('/home/qian-qi/work/desktop-publication-records-export-2bfb-v1/desktop-publication-records.tar.gz'),289899,'2fd62f02a7472f854dd851aa91d665b22f86bf6f5ad1a2e56141303df0270e4f',119,'desktop-publication-records/MANIFEST.json',prefix='desktop-publication-records/')
- nr=Path('/home/qian-qi/work/chain-cell-four-gates-native-codeql-recovery-2bfb')
+ current=admit_archive('current',Path('/redacted/home/qian-qi/work/chain-cell-four-gates-2bfb-recovered-original-current.tar.gz'),286100,'38519564908a3bd7afbaed914c866f06331b4b421532dbce86b2ebef145b0954',206,'remote-current-records/manifest.json',prefix='remote-current-records/')
+ prior=admit_archive('prior',Path('/redacted/home/qian-qi/work/chain-cell-four-gates-2bfb-recovered-original-prior.tar.gz'),183220,'64c3d37283e682830f65cd9b9a90d39e806f3f029aa2af5e9c9f9457900b80cc',177,'SNAPSHOT_MANIFEST.json')
+ desktop=admit_archive('desktop',Path('/redacted/home/qian-qi/work/desktop-publication-records-export-2bfb-v1/desktop-publication-records.tar.gz'),289899,'2fd62f02a7472f854dd851aa91d665b22f86bf6f5ad1a2e56141303df0270e4f',119,'desktop-publication-records/MANIFEST.json',prefix='desktop-publication-records/')
+ nr=Path('/redacted/home/qian-qi/work/chain-cell-four-gates-native-codeql-recovery-2bfb')
  native=admit_archive('native-codeql',nr/'recovered-native-codeql-selected-raw.tar.gz',20705422,'e5cb5c7cffebf9c48ba0f414ac4b6e2c31af39ce403bdf2a99dbcaeffb459da0',534,None,external=(nr/'recovered-selected-manifest.json',240425,'9f9ff7aa40a48146a83e36ec3ca47fe2196286c849959197f29381566dff3375'))
- dr=Path('/home/qian-qi/work/chain-cell-four-gates-discovery-ci-recovery-2bfb')
+ dr=Path('/redacted/home/qian-qi/work/chain-cell-four-gates-discovery-ci-recovery-2bfb')
  discovery_manifest=(dr/'MANIFEST.json').read_bytes();assert sha(discovery_manifest)=='ab87e5187eb73978a9f20dfe527720589e53f5946dadb242fc297117b1b4c6c4'
  discovery=admit_archive('next-work-qrom',dr/'recovered-ci-records.tar.gz',1530054,'7438a1a3b4206d305a93e2af9f23ad66e548e330f7d796ea04c9fa3f91f5a6d5',186,'MANIFEST.json',external=(dr/'MANIFEST.json',len(discovery_manifest),'ab87e5187eb73978a9f20dfe527720589e53f5946dadb242fc297117b1b4c6c4'))
- bundle=Path('/home/qian-qi/work/chain-cell-four-gates-2bfb-recovered-before-source.bundle')
+ bundle=Path('/redacted/home/qian-qi/work/chain-cell-four-gates-2bfb-recovered-before-source.bundle')
  bundle_bytes=pinned(bundle,3994,'36913620ab2d97421b42f4402cb62cae29a98de01c611c7a9a814f0945a63651')
  command('before-bundle-verify',['git','bundle','verify',str(bundle)],60)
  command('before-bundle-unbundle',['git','bundle','unbundle',str(bundle)],60)
@@ -162,16 +162,16 @@ try:
  for old_file in sorted(PREVIOUS.iterdir()):
   assert old_file.is_file() and not old_file.is_symlink()
   put(recovery/'assembly-attempt-v1'/old_file.name,old_file.read_bytes())
- put(recovery/'assembly-script-v1.py',Path('/home/qian-qi/work/chain-cell-four-gates-2bfb-final-assemble-v1.py').read_bytes())
+ put(recovery/'assembly-script-v1.py',Path('/redacted/home/qian-qi/work/chain-cell-four-gates-2bfb-final-assemble-v1.py').read_bytes())
  put(recovery/'assembly-script-v2.py',SCRIPT.read_bytes())
  put(recovery/'authoring.json',a_raw)
- receipt_path=Path('/home/qian-qi/work/chain-cell-four-gates-2bfb-original-recovery-receipt-20261112.json')
+ receipt_path=Path('/redacted/home/qian-qi/work/chain-cell-four-gates-2bfb-original-recovery-receipt-20261112.json')
  put(recovery/'original-package-recovery.json',pinned(receipt_path,4833,'a494d2c22944f654725cfc109f72606c6391762ed3661cdfc9df3a355798663a'))
  put(recovery/'interrupted-local-review.json',json.dumps(a['interrupted_local_review'],indent=2,sort_keys=True)+NL)
  put(recovery/'c3-hosted-workflow-snapshot.json',json.dumps(a['c3_hosted_snapshot'],indent=2,sort_keys=True)+NL)
  put(recovery/'before-source-verification.json',json.dumps(state['before_source'],indent=2,sort_keys=True)+NL)
  put(recovery/'archive-admission.json',json.dumps({'archives':state['archives'],'regular_files_only':True,'all_listed_member_hashes_verified':True,'no_native_execution':True},indent=2,sort_keys=True)+NL)
- local_matches=list(Path('/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish-setup').rglob('cell-four-local-records.tar.gz'))
+ local_matches=list(Path('/redacted/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish-setup').rglob('cell-four-local-records.tar.gz'))
  assert not local_matches,'unexpected local packet found; preserve and review before attribution'
  put(recovery/'local-records-recovery-scope.json',json.dumps({'searched_owned_setup':True,'exact_filename':'cell-four-local-records.tar.gz','found':False,'lost_local_raw_bytes_claimed_in_commit':False,'six_transfer_failure_receipts_original_local_files_recovered':False,'remote_desktop_original_archive_preserved':True},indent=2,sort_keys=True)+NL)
  put(EVID/'README.md',a['evidence_readme'])

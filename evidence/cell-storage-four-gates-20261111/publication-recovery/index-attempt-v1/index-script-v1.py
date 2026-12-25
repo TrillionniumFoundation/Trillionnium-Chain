@@ -1,7 +1,7 @@
 from pathlib import Path
 import hashlib,json,os,re,subprocess,sys,time,traceback
-R=Path('/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish')
-A=Path('/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish-setup/final-publication')
+R=Path('/redacted/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish')
+A=Path('/redacted/home/qian-qi/work/chain-cell-storage-four-gates-20261111-2bfb-publish-setup/final-publication')
 E=R/'evidence/cell-storage-four-gates-20261111'
 C3='030de92be05bfd4f73e199098c12dfeaedf29b17';NL=chr(10)
 s=json.loads((A/'summary.json').read_text());assert s['assembly_completed'] and all(c['exit_code']==0 for c in s['commands'])

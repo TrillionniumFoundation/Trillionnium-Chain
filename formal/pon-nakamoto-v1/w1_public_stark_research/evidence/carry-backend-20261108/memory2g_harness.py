@@ -1,5 +1,5 @@
 import sys,pathlib,os,json,hashlib,importlib.util,subprocess
-root=pathlib.Path('/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac')
+root=pathlib.Path('/redacted/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac')
 crate=root/'formal/pon-nakamoto-v1/w1_public_stark_research'
 out=root.parent/'chain-w1-packed-carry-memory2g-20261108-f16ac'
 out.mkdir(exist_ok=False)

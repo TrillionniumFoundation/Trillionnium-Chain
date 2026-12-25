@@ -1,11 +1,11 @@
 import pathlib,subprocess,json,os,sys,time,hashlib
-root=pathlib.Path("/home/qian-qi/work/chain-time-credit-20261108-qf01")
-evidence=pathlib.Path("/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence")
+root=pathlib.Path("/redacted/home/qian-qi/work/chain-time-credit-20261108-qf01")
+evidence=pathlib.Path("/redacted/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence")
 identity=json.loads((evidence/"freeze-source-01/source.json").read_text())
 head=identity["source_head"]
 assert subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip()==head
 env=os.environ.copy()
-env.update({"OPENSSL_DIR":"/home/qian-qi/chain-w1-ingress-r17-20261107/provider-runtime/trnm-pq-provider-3.5.9.lq0uAtbU/install","OPENSSL_STATIC":"1","CARGO_BUILD_JOBS":"8","CARGO_TARGET_DIR":"/home/qian-qi/work/chain-time-credit-20261108-qf01-target","RUST_TEST_THREADS":"1","PYTHONDONTWRITEBYTECODE":"1"})
+env.update({"OPENSSL_DIR":"/redacted/home/qian-qi/chain-w1-ingress-r17-20261107/provider-runtime/trnm-pq-provider-3.5.9.lq0uAtbU/install","OPENSSL_STATIC":"1","CARGO_BUILD_JOBS":"8","CARGO_TARGET_DIR":"/redacted/home/qian-qi/work/chain-time-credit-20261108-qf01-target","RUST_TEST_THREADS":"1","PYTHONDONTWRITEBYTECODE":"1"})
 records=[]
 def run(name,args,extra=None,must=True):
  e=env.copy()
@@ -27,7 +27,7 @@ def source(name):
 
 out=evidence/"validation-native-01";out.mkdir(exist_ok=False)
 (out/"environment.json").write_text(json.dumps({"source":identity,"declared_env":{k:env[k] for k in ("OPENSSL_DIR","OPENSSL_STATIC","CARGO_BUILD_JOBS","CARGO_TARGET_DIR","RUST_TEST_THREADS","PYTHONDONTWRITEBYTECODE")}},indent=2)+"\n")
-cargo=["/home/qian-qi/.cargo/bin/cargo","+1.95.0"]
+cargo=["/redacted/home/qian-qi/.cargo/bin/cargo","+1.95.0"]
 base=cargo+["test","--locked","--offline","--manifest-path","trillionnium/Cargo.toml","-p","trnm-pon-node"]
 run("preflight",["bash","scripts/project-preflight.sh"])
 source("source-before")

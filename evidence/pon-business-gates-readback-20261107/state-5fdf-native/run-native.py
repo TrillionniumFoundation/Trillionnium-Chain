@@ -2,7 +2,7 @@
 """Exact-source component validation; never executes either cost observation."""
 import hashlib, json, os, pathlib, re, subprocess, sys, time
 
-BASE = pathlib.Path("/home/qian-qi/chain-throughput-local-admin-20261107")
+BASE = pathlib.Path("/redacted/home/qian-qi/chain-throughput-local-admin-20261107")
 ROOT = BASE / "work-state-cell-619"
 OUT = BASE / "state-cell-native-validation-null-fixture-20261107"
 OLD_OUT = BASE / "state-cell-native-validation-20261107"
@@ -23,7 +23,7 @@ for line in (BASE / "local-build/provider.exports").read_text().splitlines():
         key, value = line.split("=", 1)
         ENV[key] = value
 ENV.update({
-    "PATH": "/home/qian-qi/.cargo/bin:" + ENV.get("PATH", ""),
+    "PATH": "/redacted/home/qian-qi/.cargo/bin:" + ENV.get("PATH", ""),
     "CARGO_HOME": str(BASE / "local-build/cargo"),
     "CARGO_TARGET_DIR": str(BASE / "local-build/followup-target"),
     "CARGO_BUILD_JOBS": "8",

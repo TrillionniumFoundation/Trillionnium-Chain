@@ -1,7 +1,7 @@
 import ast, hashlib, importlib.util, json, os, pathlib, subprocess, sys, traceback
 A="43e5c9d6b668276d03e1c7a76f467ec211e1d7dc"
 T="beac87c2431d149dbd6d2de4a2e1eaf0617520cc"
-R=pathlib.Path("/home/qian-qi/work/chain-daa-resource-competition-20261112-600e")
+R=pathlib.Path("/redacted/home/qian-qi/work/chain-daa-resource-competition-20261112-600e")
 V1=R.parent/"chain-daa-evidence-final-600e"
 D=R.parent/"chain-daa-evidence-comparison-diagnostic-600e"
 F=R.parent/"chain-daa-resource-formal-20261112-600e-43e5c9d6b668";C=F/"campaign";P=R.parent/"chain-daa-posthoc-600e"

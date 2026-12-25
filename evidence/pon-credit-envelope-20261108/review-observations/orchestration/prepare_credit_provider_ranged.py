@@ -9,8 +9,8 @@ import subprocess
 import time
 import urllib.request
 
-ROOT = Path('/home/qian-qi/chain-credit-envelope-20261108-f7e62')
-OUT = Path('/home/qian-qi/credit-envelope-f7e62-provider2')
+ROOT = Path('/redacted/home/qian-qi/chain-credit-envelope-20261108-f7e62')
+OUT = Path('/redacted/home/qian-qi/credit-envelope-f7e62-provider2')
 EXPECTED = '603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a'
 SIZE = 53279637
 CHUNK = 4*1024*1024

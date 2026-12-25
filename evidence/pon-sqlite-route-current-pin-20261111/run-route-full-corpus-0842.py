@@ -1,6 +1,6 @@
 from pathlib import Path
 import os,json,subprocess,hashlib
-c=Path('/home/qq/work/chain-sqlite-advisory-20261110-checks');out=c/'route-full-corpus-0842';out.mkdir(exist_ok=False);rows=[]
+c=Path('/redacted/home/qq/work/chain-sqlite-advisory-20261110-checks');out=c/'route-full-corpus-0842';out.mkdir(exist_ok=False);rows=[]
 def run(name,args,timeout=900,env=None):
  so=out/(name+'.stdout');se=out/(name+'.stderr')
  with so.open('xb') as f,se.open('xb') as e:

@@ -8,8 +8,8 @@
 
 | 项目 | 已观察结果 |
 | --- | --- |
-| 主机与用户路径 | `rog`；`/home/qq/work` 不存在，实际目录在 `/home/qian-qi/work` |
-| 可读源码工作树 | `/home/qian-qi/work/chain-cell-native-shard-674c72-20261110-publish` |
+| 主机与用户路径 | `rog`；`/redacted/home/qq/work` 不存在，实际目录在 `/redacted/home/qian-qi/work` |
+| 可读源码工作树 | `/redacted/home/qian-qi/work/chain-cell-native-shard-674c72-20261110-publish` |
 | 该工作树 HEAD | `06233be630f8eff6cea59cd5111e5941135a4aa5`；不是本次待验证的 da1374 |
 | 默认 Rust | cargo / rustc 1.94.0 |
 | 仓库要求 | Rust 1.95.0，clippy 与 rustfmt |
@@ -53,7 +53,7 @@ Mcp error: -32603: MCP request timed out
 
 ## 脚本计划执行的范围
 
-脚本已做本地 Python 语法检查，未获得远端执行日志。它先核对 ProfHepta 身份、Rust 1.95.0 与源工作树 preflight，再新建独占目录 `/home/qian-qi/work/chain-pq-0c8e-linux-20261110`；目录已存在即拒绝重建。它不删除其他目录、不修改其他项目的工作文件、不推送远端，也不修改全局 Rust default。构建输出和证据位于专属目录，Rust/Cargo 使用现有配置的工具链与依赖缓存。
+脚本已做本地 Python 语法检查，未获得远端执行日志。它先核对 ProfHepta 身份、Rust 1.95.0 与源工作树 preflight，再新建独占目录 `/redacted/home/qian-qi/work/chain-pq-0c8e-linux-20261110`；目录已存在即拒绝重建。它不删除其他目录、不修改其他项目的工作文件、不推送远端，也不修改全局 Rust default。构建输出和证据位于专属目录，Rust/Cargo 使用现有配置的工具链与依赖缓存。
 
 计划步骤为：独立 checkout 固定 da1374 并核验四个原始 Git blobs；运行仓库原始 OpenSSL 3.5.9 builder 和真实 smoke；先仅应用新增测试，登记并分别运行三个负控，要求它们在原实现上实际失败；逆转测试补丁后应用完整修复；运行 canonical 与 TLS 两个既有完整 scoped suites、node scoped strict Clippy、workspace fmt check，以及 lockfile 摘要检查。所有命令的原始 stdout、stderr、退出码均由脚本保存。
 

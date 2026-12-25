@@ -18,13 +18,13 @@
   "prepared_utc": "2026-11-07T17:49:39.016015+00:00",
   "roster": {
     "bytes": 224648,
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-source-validation-20261107/prepared-test-roster.json",
+    "path": "/redacted/home/qian-qi/chain-throughput-local-admin-20261107/final-source-validation-20261107/prepared-test-roster.json",
     "sha256": "d39c7938b75bfbe929248530494d23b6d2c307f7a91579f47e21e46da17d691a"
   },
   "run_once_output_directory_must_not_exist": true,
   "runner": {
     "bytes": 17908,
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-source-validation-20261107/run-final-controls-v2.py",
+    "path": "/redacted/home/qian-qi/chain-throughput-local-admin-20261107/final-source-validation-20261107/run-final-controls-v2.py",
     "sha256": "4d2c809a85a1ee9f8b7152f8746fd1d00f224f8d736f46a9bb50428ca48ca57d"
   },
   "runtime_identity_spoofing": false,
@@ -65,18 +65,18 @@
       "--check"
     ],
     [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/home/qian-qi/.cargo/bin/cargo",
       "+1.95.0",
       "--version"
     ],
     [
-      "/home/qian-qi/.cargo/bin/rustc",
+      "/redacted/home/qian-qi/.cargo/bin/rustc",
       "+1.95.0",
       "--version",
       "--verbose"
     ],
     [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/home/qian-qi/.cargo/bin/cargo",
       "+1.95.0",
       "fmt",
       "--manifest-path",
@@ -86,7 +86,7 @@
       "--check"
     ],
     [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/home/qian-qi/.cargo/bin/cargo",
       "+1.95.0",
       "metadata",
       "--manifest-path",

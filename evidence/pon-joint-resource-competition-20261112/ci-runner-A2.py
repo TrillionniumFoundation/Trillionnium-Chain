@@ -6,9 +6,9 @@ from pathlib import Path
 import re, shutil, stat, subprocess, sys, tempfile, traceback
 
 A='43e5c9d6b668276d03e1c7a76f467ec211e1d7dc'
-ROOT=Path('/home/qian-qi/work/chain-daa-resource-ci-guard-20261112-600e')
-CANONICAL=Path('/home/qian-qi/work/chain-daa-resource-competition-20261112-600e')
-BASE=Path('/home/qian-qi/work/chain-daa-ci-gates-600e')
+ROOT=Path('/redacted/home/qian-qi/work/chain-daa-resource-ci-guard-20261112-600e')
+CANONICAL=Path('/redacted/home/qian-qi/work/chain-daa-resource-competition-20261112-600e')
+BASE=Path('/redacted/home/qian-qi/work/chain-daa-ci-gates-600e')
 OUT=BASE/'ci-guard-repair-and-freeze-v1'
 HELPER=BASE/'controller-v1.py'
 HELPER_SHA='c7e211a71620ce161ce53a29f468a3b9796eb58ef18714192ee31ffcd9a0612c'

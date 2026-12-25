@@ -3,7 +3,7 @@
 import hashlib, json, math, os, pathlib, re, shutil, statistics, subprocess, sys, time
 from fractions import Fraction
 
-BASE = pathlib.Path("/home/qian-qi/chain-throughput-local-admin-20261107")
+BASE = pathlib.Path("/redacted/home/qian-qi/chain-throughput-local-admin-20261107")
 ROOT = BASE / "work-state-cell-619"
 NATIVE = BASE / "state-cell-native-validation-null-fixture-20261107"
 OUT = BASE / "state-cell-cost-5fdf-20261107"
@@ -66,7 +66,7 @@ for line in (BASE / "local-build/provider.exports").read_text().splitlines():
         key, value = line.split("=", 1)
         ENV[key] = value
 ENV.update({
-    "PATH": "/home/qian-qi/.cargo/bin:" + ENV.get("PATH", ""),
+    "PATH": "/redacted/home/qian-qi/.cargo/bin:" + ENV.get("PATH", ""),
     "CARGO_HOME": str(BASE / "local-build/cargo"),
     "CARGO_TARGET_DIR": str(BASE / "local-build/followup-target"),
     "CARGO_BUILD_JOBS": "8", "CARGO_INCREMENTAL": "0",
@@ -255,7 +255,7 @@ try:
         argv = ["/usr/bin/python3","scripts/ci/record_pq_native_command.py",
                 "--kind","head","--candidate",HEAD,"--tested",HEAD,
                 "--output",str(OUT / "records"),"--label",label,"--",
-                "/home/qian-qi/.cargo/bin/cargo","+1.95.0","test","--locked","--offline",
+                "/redacted/home/qian-qi/.cargo/bin/cargo","+1.95.0","test","--locked","--offline",
                 "--manifest-path","trillionnium/Cargo.toml","-p","trnm-pon-node","--lib","--all-features",
                 test,"--",*item["libtest_args"]]
         run(label,argv,cargo=True)

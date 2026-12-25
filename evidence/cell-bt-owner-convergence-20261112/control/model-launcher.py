@@ -1,7 +1,7 @@
 """Dispatch exactly the reviewed one-shot operation after the parent's explicit go."""
 import hashlib,json,os,stat
 from pathlib import Path
-ROOT=Path('/home/qq/work/chain-bt-4a0b-frozen02')
+ROOT=Path('/redacted/home/qq/work/chain-bt-4a0b-frozen02')
 BASE=Path(str(ROOT)+'-validation');CONTROL=Path(str(ROOT)+'-control')
 CONFIG=CONTROL/'model-config.env2.json'
 CONFIG_SHA='f0e314ac93b175ada1a56969cfef58fe4e0236ed8c3e6b1cb0c2764f8b230150'

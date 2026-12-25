@@ -10,7 +10,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path('/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac')
+ROOT = Path('/redacted/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac')
 CRATE = ROOT / 'formal/pon-nakamoto-v1/w1_public_stark_research'
 OUT = ROOT.parent / 'chain-w1-carry-measurements-20261108-f16ac'
 BINARIES = {

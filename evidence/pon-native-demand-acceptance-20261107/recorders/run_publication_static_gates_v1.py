@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path('/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
+ROOT = Path('/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
 SOURCE = ROOT / 'chain-publication'
 IMPLEMENTATION = '690f710c1b6808787996e86aa4c36bd53e1f3939'
 ARCHIVE = 'evidence/pon-native-demand-acceptance-20261107/'

@@ -15,7 +15,7 @@ ROOT = Path("/data/chain-abg-70ae-20261108/source")
 OUT = Path("/data/chain-abg-70ae-20261108/evidence/r2-contract-gates")
 HEAD = "843d7c3c0b58b5b0491f686df6a7fd3c26991d6c"
 TREE = "6a5fad57d4e7dc6007c830650da6a351b3e8448e"
-CARGO = "/home/qian-qi/.cargo/bin/cargo"
+CARGO = "/redacted/home/qian-qi/.cargo/bin/cargo"
 OUT.mkdir(parents=True, exist_ok=False)
 (OUT / "runner-derivation.json").write_text('{\n  "original_runner": "/data/chain-abg-70ae-20261108/evidence/candidate-contract-gates/runner.py",\n  "original_runner_sha256": "c4a0c9f4d723d1ae38498cb368ace7bd5a5f95aeb1d83e8937e3f81663f887b2",\n  "changes": [\n    "output_directory",\n    "expected_head",\n    "expected_tree",\n    "replace R1-only launch observation with this derivation"\n  ],\n  "gate_argv_count_and_timeout_policy_unchanged": true\n}\n')
 (OUT / "tmp").mkdir()

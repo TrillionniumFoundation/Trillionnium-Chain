@@ -1,7 +1,7 @@
 from pathlib import Path,PurePosixPath
 from concurrent.futures import ThreadPoolExecutor
 import hashlib,json,os,re,stat,subprocess,sys,zipfile
-ROOT=Path("/home/qian-qi/throughput-ci-observation-20261107")
+ROOT=Path("/redacted/home/qian-qi/throughput-ci-observation-20261107")
 SNAP=ROOT/"20261107T155220Z-d26e047dedfc-bb63e773"
 OUT=SNAP/"state-x64-artifact-read-v2";OUT.mkdir()
 sys.path.insert(0,str(ROOT));from read_ci_metadata import parse_http

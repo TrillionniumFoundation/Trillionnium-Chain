@@ -1,5 +1,5 @@
 import collections,hashlib,json,os,pathlib,subprocess,sys
-ROOT=pathlib.Path("/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107")
+ROOT=pathlib.Path("/redacted/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107")
 OUT=ROOT.parent/"analysis-native-import-819309-20261107"
 ENV=dict(os.environ,GIT_OPTIONAL_LOCKS="0",GIT_NO_LAZY_FETCH="1",GIT_NO_REPLACE_OBJECTS="1")
 SOURCES=[
@@ -16,8 +16,8 @@ SOURCES=[
 "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs",
 "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero/fresh_challenge.rs"]
 INPUTS=[
-("fresh-H-fresh","/home/qian-qi/throughput-final-ci-observation-20261107/20261107T185302Z-819309fd3122-28c8f400/fresh-artifact-read-v1/13586581750/fresh-service/fresh/report.json","242c09c6196980e5e0552be822e93c00797486f17e18d70bedef1b060c7daa80"),
-("service-x64-M","/home/qian-qi/throughput-final-ci-observation-20261107/20261107T185919Z-819309fd3122-f4da8b5c/service-artifact-read-v1/13586194181/from-zero-native/confirmation/report.json","44afacbb1d64f50053926a483feee888e49b322be8d9d8dd0dadc3f8c35a2379")]
+("fresh-H-fresh","/redacted/home/qian-qi/throughput-final-ci-observation-20261107/20261107T185302Z-819309fd3122-28c8f400/fresh-artifact-read-v1/13586581750/fresh-service/fresh/report.json","242c09c6196980e5e0552be822e93c00797486f17e18d70bedef1b060c7daa80"),
+("service-x64-M","/redacted/home/qian-qi/throughput-final-ci-observation-20261107/20261107T185919Z-819309fd3122-f4da8b5c/service-artifact-read-v1/13586194181/from-zero-native/confirmation/report.json","44afacbb1d64f50053926a483feee888e49b322be8d9d8dd0dadc3f8c35a2379")]
 FLAGS={"cpu_intervals_are_nested_not_additive":True,"host_checks_are_nested_not_additive":True,"phase_cpu_excludes_scoped_workers":True,"host_cpu_includes_each_calling_thread":True,"host_cpu_is_full_worker_cpu":False,"observation_has_consensus_authority":False}
 def git(*args):
  return subprocess.run(["git",*args],cwd=ROOT,env=ENV,text=True,check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE).stdout.strip()

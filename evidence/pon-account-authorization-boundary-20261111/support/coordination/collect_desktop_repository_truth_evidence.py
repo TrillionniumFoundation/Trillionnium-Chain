@@ -13,8 +13,8 @@ import tarfile
 
 HEAD = "cdd984808a088e6c2e13b1e1ae6630a94d500c89"
 TREE = "1ed39b6ebe55cb00c238f26f6bfc9361ab93faec"
-SOURCE = Path("/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final")
-RECORDS = Path("/home/qian-qi/chain-pq-a418-final-records")
+SOURCE = Path("/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final")
+RECORDS = Path("/redacted/home/qian-qi/chain-pq-a418-final-records")
 ROOT = "repository-truth-evidence-v1"
 ARCHIVE = RECORDS / "archives" / (ROOT + ".tar.gz")
 MANIFEST_PATH = RECORDS / "archives" / (ROOT + ".manifest.json")
@@ -79,7 +79,7 @@ assert re.findall(r"^Ran ([0-9]+) tests in ", targeted_text, re.M) == ["25"]
 assert re.search(r"^OK$", targeted_text, re.M)
 assert record_summaries["repository-truth-runtime-python"]["result"]["argv"] == [
     "env",
-    "TRNM_RUNTIME_RELEASE_PYTHON=/home/qian-qi/chain-pq-a418-final-python-venv/bin/python",
+    "TRNM_RUNTIME_RELEASE_PYTHON=/redacted/home/qian-qi/chain-pq-a418-final-python-venv/bin/python",
     "bash", "scripts/ci/ci_job.sh", "repository-truth"
 ]
 

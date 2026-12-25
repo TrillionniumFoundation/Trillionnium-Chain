@@ -117,9 +117,9 @@ def main():
     command = ["just", "test", "--locked", "-p", "codex-hepta-learning-artifacts",
                "-p", "codex-hepta-agentd", "--lib",
                "-E", filter_expression, "--success-output", "final", "--failure-output", "final"]
-    toolchain = {"rustc": subprocess.check_output(["/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc", "--version", "--verbose"], text=True),
-                 "cargo": subprocess.check_output(["/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo", "--version"], text=True),
-                 "just": subprocess.check_output(["/home/qian-qi/work/chain-hepta-native-1f3ba4601505/tools/bin/just", "--version"], text=True)}
+    toolchain = {"rustc": subprocess.check_output(["/redacted/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc", "--version", "--verbose"], text=True),
+                 "cargo": subprocess.check_output(["/redacted/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo", "--version"], text=True),
+                 "just": subprocess.check_output(["/redacted/home/qian-qi/work/chain-hepta-native-1f3ba4601505/tools/bin/just", "--version"], text=True)}
     initial = {"source": baseline, "resources": envelope, "machine": machine, "toolchain": toolchain,
                "expected_head": args.expected_head, "cache": cache, "command": command,
                "exact_test_names": tests, "started_ns": start_ns,
@@ -161,7 +161,7 @@ def main():
                     "CARGO_PROFILE_TEST_DEBUG": "0", "LIBCLANG_PATH": "/usr/lib/llvm-21/lib",
                     "NEXTEST_PROFILE": "local", "NEXTEST_TEST_THREADS": "2",
                     "RUSTUP_TOOLCHAIN": "1.96.0", "RUST_MIN_STACK": "8388608",
-                    "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/work/chain-hepta-native-1f3ba4601505/tools/bin:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin"})
+                    "PATH": "/redacted/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/redacted/home/qian-qi/work/chain-hepta-native-1f3ba4601505/tools/bin:/redacted/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin"})
         started = time.monotonic()
         execution_started_ns = time.time_ns()
         log = out / "native-controls.log"

@@ -16,8 +16,8 @@ import sys
 import time
 import traceback
 
-ROOT = Path('/home/qian-qi/work/chain-daa-resource-competition-20261112-600e')
-BASE = Path('/home/qian-qi/work/chain-daa-ci-gates-600e')
+ROOT = Path('/redacted/home/qian-qi/work/chain-daa-resource-competition-20261112-600e')
+BASE = Path('/redacted/home/qian-qi/work/chain-daa-ci-gates-600e')
 PY = '/usr/bin/python3'
 OVERRIDES = {'PATH': '/usr/bin:/bin:/usr/local/bin',
              'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONUNBUFFERED': '1'}

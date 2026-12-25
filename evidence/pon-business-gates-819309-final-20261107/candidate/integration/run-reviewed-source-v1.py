@@ -9,7 +9,7 @@ import subprocess
 import sys
 import traceback
 
-BASE = Path("/home/qian-qi/chain-throughput-local-admin-20261107")
+BASE = Path("/redacted/home/qian-qi/chain-throughput-local-admin-20261107")
 BASE_HEAD = "819309fd312298e099642e1253b1d4ba07113e98"
 BASE_TREE = "f9d63abb9e2931fd78e26ccb87e3a7955068f267"
 PROPOSAL = BASE / "admission-fence-followup-819309-20261107/proposal"
@@ -80,7 +80,7 @@ def main():
         paths = [str(PROPOSAL / name) for name in PATCHES]
         run("apply-check", ["git", "apply", "--check", *paths])
         run("apply-reviewed", ["git", "apply", *paths])
-        cargo = "/home/qian-qi/.cargo/bin/cargo"
+        cargo = "/redacted/home/qian-qi/.cargo/bin/cargo"
         run("format-source", [cargo, "+1.95.0", "fmt", "--manifest-path", "trillionnium/Cargo.toml", "--all"])
         run("refresh-inventory", ["/usr/bin/python3", "scripts/refresh_distributed_source_inventory.py"])
         run("format-generated", [cargo, "+1.95.0", "fmt", "--manifest-path", "trillionnium/Cargo.toml", "--all"])

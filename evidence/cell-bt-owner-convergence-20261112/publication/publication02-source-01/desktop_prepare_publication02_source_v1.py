@@ -10,9 +10,9 @@ import subprocess
 import time
 import traceback
 
-OLD = Path('/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication')
-ROOT = Path('/home/qian-qi/work/chain-bt-4a0b-publication02')
-CONTROL = Path('/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control')
+OLD = Path('/redacted/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication')
+ROOT = Path('/redacted/home/qian-qi/work/chain-bt-4a0b-publication02')
+CONTROL = Path('/redacted/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control')
 OUT = CONTROL / 'publication02-source-01'
 PRESTAGE = CONTROL / 'prestage-source-01'
 HEAD = '031d442dd0acb693afcfaf42f9cc4db446ba52cb'

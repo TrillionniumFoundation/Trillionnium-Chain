@@ -13,7 +13,7 @@ from pathlib import Path
 import subprocess
 import time
 
-BASE = Path("/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2")
+BASE = Path("/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2")
 SOURCE = BASE / "chain-source-bounded"
 RUN = BASE / "build-receipts/complete-node-690f710c-v1"
 OUT = BASE / "recovery-evidence-tools"

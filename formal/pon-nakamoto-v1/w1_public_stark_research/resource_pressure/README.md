@@ -58,8 +58,8 @@ Observer、准备／pinning、fork与迁移管理不属于验证执行配额；�
 远端原件保持在相互独立的目录，baseline未被packed覆盖：
 
 ```text
-/home/qian-qi/work/w1-pressure-f16ac5-20261108/
-/home/qian-qi/work/w1-pressure-packed-f16ac5-20261108/
+/redacted/home/qian-qi/work/w1-pressure-f16ac5-20261108/
+/redacted/home/qian-qi/work/w1-pressure-packed-f16ac5-20261108/
 ```
 
 每个目录包含 `run_pressure.py`、输入pin脚本、`binary-staged.json`、`inputs/manifest.json`，以及 `campaign-01/result.json`、`events.jsonl` 和16组 stdout/stderr。完整固定后的二进制和 proof 输入保留在各自 `inputs/` 下。baseline 还包含 `independent_cleanup.json` 和原契约快照 `contracts/`。代码／输入快照不替代原构建收据。

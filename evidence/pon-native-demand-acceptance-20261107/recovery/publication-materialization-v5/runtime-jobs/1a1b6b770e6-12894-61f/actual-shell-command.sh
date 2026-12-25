@@ -1,6 +1,6 @@
 /usr/bin/python3 - <<'PY'
 import os,json,pathlib,subprocess,hashlib,time,sys
-r=pathlib.Path('/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2');out=r/'publication-materialization-v5';inv=json.loads((out/'missing-before.json').read_text())
+r=pathlib.Path('/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2');out=r/'publication-materialization-v5';inv=json.loads((out/'missing-before.json').read_text())
 env=dict(os.environ,GIT_NO_LAZY_FETCH='1',GIT_TERMINAL_PROMPT='0')
 base=['/usr/bin/git','--no-replace-objects','--git-dir='+str(r/'chain.git')]
 deadline=time.monotonic()+780

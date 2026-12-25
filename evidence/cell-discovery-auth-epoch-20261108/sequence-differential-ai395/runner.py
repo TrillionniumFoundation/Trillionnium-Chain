@@ -4,7 +4,7 @@
 Read JSON from stdin (or --config FILE) with existing absolute directories
 root, target, native_tmp; an existing provider_path JSON; and a new output
 directory out outside the checkout. Optional rustup is an absolute executable
-path, default /home/qq/.cargo/bin/rustup. Host preparation belongs to the caller.
+path, default /redacted/home/qq/.cargo/bin/rustup. Host preparation belongs to the caller.
 All Cargo invocations explicitly use the already installed Rust 1.95.0.
 """
 
@@ -270,7 +270,7 @@ def main():
     required = ("root", "out", "target", "provider_path", "native_tmp")
     require(all(isinstance(cfg.get(key), str) and Path(cfg[key]).is_absolute() for key in required), "all five path settings must be absolute strings")
     paths = {key: Path(cfg[key]).resolve() for key in required}
-    rustup_setting = cfg.get("rustup", "/home/qq/.cargo/bin/rustup")
+    rustup_setting = cfg.get("rustup", "/redacted/home/qq/.cargo/bin/rustup")
     require(isinstance(rustup_setting, str) and Path(rustup_setting).is_absolute(), "rustup must be an absolute executable path")
     paths["rustup"] = Path(rustup_setting).resolve()
     root, out, target = paths["root"], paths["out"], paths["target"]

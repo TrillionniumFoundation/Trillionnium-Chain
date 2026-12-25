@@ -10,9 +10,9 @@ import signal
 import subprocess
 import time
 
-ROOT=Path('/home/qian-qi/work/chain-qrom-local-20261107-7150')
-OLD=Path('/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150')
-OUT=Path('/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150-failure-diagnostics')
+ROOT=Path('/redacted/home/qian-qi/work/chain-qrom-local-20261107-7150')
+OLD=Path('/redacted/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150')
+OUT=Path('/redacted/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150-failure-diagnostics')
 HEAD='7150d96a2112875b4afcf3023361a5cef4a0e4b1'
 BINARY=OLD/'cargo-target/debug/deps/trnm_pon_node-d0b5619ab979ee7c'
 TESTS=[('ingress','ingress::public_v3::tests::write_half_closed_or_disconnected_signed_submits_waiting_or_queued_do_not_start_work'),

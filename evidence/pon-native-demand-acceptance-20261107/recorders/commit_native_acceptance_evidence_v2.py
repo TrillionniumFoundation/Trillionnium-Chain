@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import time
 
-ROOT = Path('/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
+ROOT = Path('/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
 SOURCE = ROOT / 'chain-publication'
 ARCHIVE_REL = 'evidence/pon-native-demand-acceptance-20261107'
 ARCHIVE = SOURCE / ARCHIVE_REL

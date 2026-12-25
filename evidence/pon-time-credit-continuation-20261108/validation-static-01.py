@@ -1,11 +1,11 @@
 import pathlib,subprocess,json,os,sys,time,hashlib
-root=pathlib.Path("/home/qian-qi/work/chain-time-credit-20261108-qf01")
-evidence=pathlib.Path("/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence")
+root=pathlib.Path("/redacted/home/qian-qi/work/chain-time-credit-20261108-qf01")
+evidence=pathlib.Path("/redacted/home/qian-qi/work/chain-time-credit-20261108-qf01-evidence")
 identity=json.loads((evidence/"freeze-source-01/source.json").read_text())
 head=identity["source_head"]
 assert subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip()==head
 env=os.environ.copy()
-env.update({"OPENSSL_DIR":"/home/qian-qi/chain-w1-ingress-r17-20261107/provider-runtime/trnm-pq-provider-3.5.9.lq0uAtbU/install","OPENSSL_STATIC":"1","CARGO_BUILD_JOBS":"8","CARGO_TARGET_DIR":"/home/qian-qi/work/chain-time-credit-20261108-qf01-target","RUST_TEST_THREADS":"1","PYTHONDONTWRITEBYTECODE":"1"})
+env.update({"OPENSSL_DIR":"/redacted/home/qian-qi/chain-w1-ingress-r17-20261107/provider-runtime/trnm-pq-provider-3.5.9.lq0uAtbU/install","OPENSSL_STATIC":"1","CARGO_BUILD_JOBS":"8","CARGO_TARGET_DIR":"/redacted/home/qian-qi/work/chain-time-credit-20261108-qf01-target","RUST_TEST_THREADS":"1","PYTHONDONTWRITEBYTECODE":"1"})
 records=[]
 def run(name,args,extra=None,must=True):
  e=env.copy()
@@ -30,11 +30,11 @@ out=evidence/"validation-static-01";out.mkdir(exist_ok=False)
 run("preflight",["bash","scripts/project-preflight.sh"])
 source("source-before")
 try:
- run("format",["/home/qian-qi/.cargo/bin/cargo","+1.95.0","fmt","--manifest-path","trillionnium/Cargo.toml","--all","--","--check"])
+ run("format",["/redacted/home/qian-qi/.cargo/bin/cargo","+1.95.0","fmt","--manifest-path","trillionnium/Cargo.toml","--all","--","--check"])
  fuzz_manifests=subprocess.check_output(["git","ls-files","*fuzz/Cargo.toml"],cwd=root,text=True).splitlines()
  assert len(fuzz_manifests)==1, fuzz_manifests
  for name,manifest in [("graph-workspace","trillionnium/Cargo.toml"),("graph-fuzz",fuzz_manifests[0])]:
-  run(name,["/home/qian-qi/.cargo/bin/cargo","+1.95.0","metadata","--locked","--offline","--format-version","1","--manifest-path",manifest])
+  run(name,["/redacted/home/qian-qi/.cargo/bin/cargo","+1.95.0","metadata","--locked","--offline","--format-version","1","--manifest-path",manifest])
   report=json.loads((out/(name+".stdout")).read_text())
   summary={"manifest":manifest,"packages":len(report["packages"]),"workspace_members":len(report["workspace_members"]),"resolve_nodes":len(report["resolve"]["nodes"]),"sha256":hashlib.sha256((out/(name+".stdout")).read_bytes()).hexdigest()}
   (out/(name+"-summary.json")).write_text(json.dumps(summary,indent=2)+"\n")

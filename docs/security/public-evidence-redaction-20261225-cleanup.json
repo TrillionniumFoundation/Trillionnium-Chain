@@ -1,0 +1,11 @@
+{
+  "schema": "public-evidence-redaction.v2.cleanup",
+  "scope": "Follow-up public local-path projection after the 2026-12-24 held-path review. Original digest values remain historical original-byte statements; redacted files are not exact originals.",
+  "replacement": {
+    "/home/qian-qi": "/redacted/home/qian-qi",
+    "/home/qq": "/redacted/home/qq"
+  },
+  "held_exact_validation_paths": "docs/security/public-evidence-redaction-20261224-r004.json",
+  "held_reason": "The 29 held paths remain unredacted because active validators bind their original bytes. Additional remaining original paths are corpus-pinned, live hash-checked historical evidence, listed in SHA256SUMS, or non-text captures.",
+  "remaining_original_local_path_files": 165
+}

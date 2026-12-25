@@ -9,9 +9,9 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
-REPO=Path('/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5')
+REPO=Path('/redacted/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5')
 CRATE=REPO/'formal/pon-nakamoto-v1/w1_public_stark_research'
-ORIGINAL=Path('/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research')
+ORIGINAL=Path('/redacted/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research')
 LATE=ORIGINAL/'results/retained-native-02/late-query-campaign'
 BINARY_SHA='44c0d3b88a1d8198c4db0ba3b27ed1072faf69377773fa97e835c8ccb8e2bd94'
 MAIN_SHA='5b7e6c2124f3a00e1a0eeafa586ab40e42d80b67dda4075cd5b48cedcbee7f76'

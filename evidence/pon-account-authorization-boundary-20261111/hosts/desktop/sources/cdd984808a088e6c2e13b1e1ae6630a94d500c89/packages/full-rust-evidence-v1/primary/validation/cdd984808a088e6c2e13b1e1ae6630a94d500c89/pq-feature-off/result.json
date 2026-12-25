@@ -2,8 +2,8 @@
   "id": "pq-feature-off",
   "argv": [
     "env",
-    "CARGO_HOME=/home/qian-qi/chain-pq-a418-final-cargo-home",
-    "TRNM_CI_TOOL_ROOT=/home/qian-qi/chain-pq-a418-final-ci-tools",
+    "CARGO_HOME=/redacted/home/qian-qi/chain-pq-a418-final-cargo-home",
+    "TRNM_CI_TOOL_ROOT=/redacted/home/qian-qi/chain-pq-a418-final-ci-tools",
     "cargo",
     "test",
     "--locked",

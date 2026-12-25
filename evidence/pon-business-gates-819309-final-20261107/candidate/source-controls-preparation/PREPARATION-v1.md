@@ -4,9 +4,9 @@ Prepared only. No control suite, Cargo command, native test, benchmark, source v
 
 ## Preserved identities and current static roster
 
-Original runner: /home/qian-qi/chain-throughput-local-admin-20261107/final-source-validation-20261107/run-final-controls-v3.py
+Original runner: /redacted/home/qian-qi/chain-throughput-local-admin-20261107/final-source-validation-20261107/run-final-controls-v3.py
 SHA256: 27bde97006593d37a7fbae3b93d10d81c0178c9342659e8671f585c4c3b09c81
-Original roster: /home/qian-qi/chain-throughput-local-admin-20261107/final-source-validation-20261107/prepared-test-roster-v3.json
+Original roster: /redacted/home/qian-qi/chain-throughput-local-admin-20261107/final-source-validation-20261107/prepared-test-roster-v3.json
 SHA256: 950e9ceff839a8c599f4ebdb4a1b6d72bd7719f48557c76c832b74b8518aed72; 225337 bytes.
 
 All 17 suite source hashes, imported-class source hashes and sorted test identities currently match this roster on 819309fd312298e099642e1253b1d4ba07113e98. Static method total: 666. This is a name/hash check, not execution, and does not establish the count or outcome for a future commit.

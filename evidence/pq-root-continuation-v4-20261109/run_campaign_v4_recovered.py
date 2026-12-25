@@ -1,7 +1,7 @@
 """Exact committed-source V4 continuation validation; raw failed commands remain retained."""
 import hashlib,json,os,subprocess,sys,time
 from pathlib import Path
-BASE=Path('/home/qq/trnm-v4-e12ecc-recovery')
+BASE=Path('/redacted/home/qq/trnm-v4-e12ecc-recovery')
 ROOT=BASE/'repo'
 EXPECTED=sys.argv[1]
 assert len(EXPECTED)==40 and all(c in '0123456789abcdef' for c in EXPECTED)
@@ -9,8 +9,8 @@ OUT=BASE/('exact-'+EXPECTED[:8]);OUT.mkdir(parents=True,exist_ok=False)
 ENV=os.environ.copy()
 for key in ('RUSTFLAGS','CARGO_ENCODED_RUSTFLAGS','RUSTC_WRAPPER','RUSTC_WORKSPACE_WRAPPER','RUSTC','RUSTC_BOOTSTRAP','RUSTDOC','RUSTDOCFLAGS','CARGO_ENCODED_RUSTDOCFLAGS','CARGO_BUILD_RUSTC','CARGO_BUILD_RUSTDOC','CARGO_BUILD_RUSTFLAGS','CARGO_BUILD_TARGET','CARGO_BUILD_RUSTC_WRAPPER'):
  ENV.pop(key,None)
-ENV.update(RUSTUP_HOME='/home/qq/.rustup',RUSTUP_TOOLCHAIN='1.95.0',CARGO_HOME=str(BASE/'cargo-home'),CARGO_TARGET_DIR=str(BASE/'cargo-target'),CARGO_BUILD_JOBS='2',CARGO_INCREMENTAL='0',CARGO_NET_OFFLINE='true',CARGO_TERM_COLOR='never',RUST_TEST_THREADS='1',PYTHONDONTWRITEBYTECODE='1',TMPDIR=str(BASE/'tmp'))
-ENV['PATH']='/home/qq/.cargo/bin:'+ENV['PATH']
+ENV.update(RUSTUP_HOME='/redacted/home/qq/.rustup',RUSTUP_TOOLCHAIN='1.95.0',CARGO_HOME=str(BASE/'cargo-home'),CARGO_TARGET_DIR=str(BASE/'cargo-target'),CARGO_BUILD_JOBS='2',CARGO_INCREMENTAL='0',CARGO_NET_OFFLINE='true',CARGO_TERM_COLOR='never',RUST_TEST_THREADS='1',PYTHONDONTWRITEBYTECODE='1',TMPDIR=str(BASE/'tmp'))
+ENV['PATH']='/redacted/home/qq/.cargo/bin:'+ENV['PATH']
 provider=dict(line.split('=',1) for line in (BASE/'provider.env').read_text().splitlines())
 assert set(provider)=={'OPENSSL_DIR','OPENSSL_STATIC','TRNM_PQ_OPENSSL','TRNM_PQ_OPENSSL_SHA256','TRNM_PQ_OPENSSL_VERSION','OPENSSL_CONF','OPENSSL_MODULES'}
 assert provider['TRNM_PQ_OPENSSL_VERSION']=='3.5.9' and provider['OPENSSL_STATIC']=='1'

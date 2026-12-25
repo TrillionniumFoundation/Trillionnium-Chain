@@ -18,7 +18,7 @@ import sys
 import time
 import traceback
 
-ROOT = Path("/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2")
+ROOT = Path("/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2")
 SOURCE = ROOT / "chain-source-bounded"
 TOOLS = ROOT / "recovery-evidence-tools"
 ORIGINAL = ROOT / "build-receipts/complete-node-690f710c-v1"
@@ -30,7 +30,7 @@ INVENTORY_SHA = "e7e2f7e0717cfaa4dc1278f0ef0bec449796c7a738def2fb093ea8b2a38300e
 CAPTURE_SHA = "5fcee5ec1ce721a7e2dc954f6e5352737e46da8562db06e89245aaaa58fc386f"
 RECORDER_SHA = "049c64cf32927bcd16a82059707a468c91d6fc9be7d7abc9047bb3efcd2d8123"
 TERMINAL_SHA = "1ad19471b75c6b97570592289ebabe6bd1d486dca60d6bcb794a9dd40137e949"
-COMPILER = Path("/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu")
+COMPILER = Path("/redacted/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu")
 PREFIX = "trillionnium/crates/trnm-pon-node/"
 COUNTS = ("passed", "failed", "ignored", "measured", "filtered_out")
 COMPLETE = ("completed_passed", "completed_with_failures")

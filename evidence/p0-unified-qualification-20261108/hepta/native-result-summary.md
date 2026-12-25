@@ -48,7 +48,7 @@ readback5 使用真实 publication、journal 和 Fleet actor，但训练收据�
 
 ## 冻结证据
 
-外部 hostout：`rog:/home/qian-qi/work/hepta-p0-native-controls-20261108-99b5-hepta-audit`。
+外部 hostout：`rog:/redacted/home/qian-qi/work/hepta-p0-native-controls-20261108-99b5-hepta-audit`。
 
 完整文本归档：`hepta-native-evidence-text-attempt01.tar.gz`，222,492 bytes，SHA256 `3928025df5bf71c23a11db5cf2e37c056eb9171c90e4ea62680a2254a056db8f`。通过四个版本绑定 chunk 拉回后，已独立验证总 SHA256，并解包校验 manifest 中 40 个文本文件的大小和 SHA256。
 

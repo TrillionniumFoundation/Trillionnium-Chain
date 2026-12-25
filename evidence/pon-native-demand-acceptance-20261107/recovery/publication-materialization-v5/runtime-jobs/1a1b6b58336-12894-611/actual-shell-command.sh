@@ -1,6 +1,6 @@
 /usr/bin/python3 - <<'PY'
 import os,json,pathlib,subprocess,hashlib,time
-r=pathlib.Path('/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2');out=r/'publication-materialization-v5';inv=json.loads((out/'missing-before.json').read_text());oid='d1b9788bf1cd2ec9f8450aafb9c10fd41f0ae96c';row=next(x for x in inv['missing'] if x['oid']==oid)
+r=pathlib.Path('/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2');out=r/'publication-materialization-v5';inv=json.loads((out/'missing-before.json').read_text());oid='d1b9788bf1cd2ec9f8450aafb9c10fd41f0ae96c';row=next(x for x in inv['missing'] if x['oid']==oid)
 p=out/'raw-blobs';p.mkdir(exist_ok=True);raw=p/(oid+'.raw');err=p/(oid+'.stderr');args=['/usr/bin/gh','api','-H','Accept: application/vnd.github.raw+json','repos/TrillionniumFoundation/Trillionnium-Chain/git/blobs/'+oid];start=time.time();code=None;timed_out=False
 with raw.open('xb') as f,err.open('xb') as e:
  try: code=subprocess.run(args,stdout=f,stderr=e,timeout=150).returncode

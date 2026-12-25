@@ -1,6 +1,6 @@
 import concurrent.futures,datetime,hashlib,json,os,pathlib,re,stat,subprocess,sys,time,traceback
-R=pathlib.Path('/home/qian-qi/work/chain-qrom-closure-publish-20261107')
-E=pathlib.Path('/home/qian-qi/work/chain-qrom-closure-20261107-evidence')
+R=pathlib.Path('/redacted/home/qian-qi/work/chain-qrom-closure-publish-20261107')
+E=pathlib.Path('/redacted/home/qian-qi/work/chain-qrom-closure-20261107-evidence')
 O=E/'candidate-A-python-499-v1'
 HEAD='1e4bffc371bcdc53aabc621b6b6cb2485ab36f53'
 TREE='23c95cb4acfcfd2b1355d9d6e33c4c18b3f332a0'

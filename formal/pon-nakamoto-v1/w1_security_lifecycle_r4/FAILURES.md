@@ -23,7 +23,7 @@ expectations were not replaced. There is no supported raw-proof dedup bypass.
 
 The mutated binary files remain in the original remote evidence directories
 `sha-v1`, `packed-v1`, `scheduled-v1` and `packed-r4-v1` under
-`/home/qian-qi/work/w1-security-r4-evidence-f16ac`. The small committed receipts
+`/redacted/home/qian-qi/work/w1-security-r4-evidence-f16ac`. The small committed receipts
 record them without duplicating approximately forty megabytes of proof bytes.
 The successful probe source includes deterministic mutation/reproduction logic.
 

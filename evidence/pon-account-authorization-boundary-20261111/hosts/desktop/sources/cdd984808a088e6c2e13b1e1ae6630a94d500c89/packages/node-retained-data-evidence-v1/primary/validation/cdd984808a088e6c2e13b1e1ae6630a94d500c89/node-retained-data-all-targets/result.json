@@ -2,8 +2,8 @@
   "id": "node-retained-data-all-targets",
   "argv": [
     "env",
-    "CARGO_HOME=/home/qian-qi/chain-pq-a418-final-cargo-home",
-    "TRNM_CI_TOOL_ROOT=/home/qian-qi/chain-pq-a418-final-ci-tools",
+    "CARGO_HOME=/redacted/home/qian-qi/chain-pq-a418-final-cargo-home",
+    "TRNM_CI_TOOL_ROOT=/redacted/home/qian-qi/chain-pq-a418-final-ci-tools",
     "CARGO_TARGET_DIR=/data/chain-pq-a418-node-retained-target-20261111",
     "cargo",
     "test",

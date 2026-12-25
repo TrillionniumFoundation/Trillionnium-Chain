@@ -1537,21 +1537,21 @@ test_symlink_hardlink_fifo_and_import_side_effect_files_refuse (__main__.Runtime
 ERROR: test_actual_cold_python_and_original_wheel_bytes_roundtrip (__main__.RuntimeMaterialTests.test_actual_cold_python_and_original_wheel_bytes_roundtrip)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 182, in test_actual_cold_python_and_original_wheel_bytes_roundtrip
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 182, in test_actual_cold_python_and_original_wheel_bytes_roundtrip
     raw = self.declare()
           ^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 175, in declare
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 175, in declare
     return release.declare_runtime_release(self.root, raw, sha(raw), self.limit)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release
     result = canonical(inspect(root, decode(spec_raw), maximum_bytes))
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect
     python = wheel_closure(fd, members, spec, maximum_bytes)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure
     require(Version(packaging_version) >= Version("25.0"),
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require
     raise ValueError(code)
 ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt
 
@@ -1559,21 +1559,21 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 ERROR: test_bad_pins_context_budget_and_manifest_encoding_refuse (__main__.RuntimeMaterialTests.test_bad_pins_context_budget_and_manifest_encoding_refuse)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 433, in test_bad_pins_context_budget_and_manifest_encoding_refuse
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 433, in test_bad_pins_context_budget_and_manifest_encoding_refuse
     raw = self.declare()
           ^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 175, in declare
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 175, in declare
     return release.declare_runtime_release(self.root, raw, sha(raw), self.limit)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release
     result = canonical(inspect(root, decode(spec_raw), maximum_bytes))
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect
     python = wheel_closure(fd, members, spec, maximum_bytes)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure
     require(Version(packaging_version) >= Version("25.0"),
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require
     raise ValueError(code)
 ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt
 
@@ -1581,21 +1581,21 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 ERROR: test_byte_copy_survives_origin_removal (__main__.RuntimeMaterialTests.test_byte_copy_survives_origin_removal)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 195, in test_byte_copy_survives_origin_removal
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 195, in test_byte_copy_survives_origin_removal
     raw = self.declare()
           ^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 175, in declare
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 175, in declare
     return release.declare_runtime_release(self.root, raw, sha(raw), self.limit)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release
     result = canonical(inspect(root, decode(spec_raw), maximum_bytes))
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect
     python = wheel_closure(fd, members, spec, maximum_bytes)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure
     require(Version(packaging_version) >= Version("25.0"),
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require
     raise ValueError(code)
 ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt
 
@@ -1603,21 +1603,21 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 ERROR: test_changed_missing_and_extra_materials_refuse (__main__.RuntimeMaterialTests.test_changed_missing_and_extra_materials_refuse)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 202, in test_changed_missing_and_extra_materials_refuse
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 202, in test_changed_missing_and_extra_materials_refuse
     raw = self.declare()
           ^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 175, in declare
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 175, in declare
     return release.declare_runtime_release(self.root, raw, sha(raw), self.limit)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release
     result = canonical(inspect(root, decode(spec_raw), maximum_bytes))
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect
     python = wheel_closure(fd, members, spec, maximum_bytes)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure
     require(Version(packaging_version) >= Version("25.0"),
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require
     raise ValueError(code)
 ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt
 
@@ -1625,21 +1625,21 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 ERROR: test_float_integer_alias_cannot_change_the_exact_wire_contract (__main__.RuntimeMaterialTests.test_float_integer_alias_cannot_change_the_exact_wire_contract)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 446, in test_float_integer_alias_cannot_change_the_exact_wire_contract
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 446, in test_float_integer_alias_cannot_change_the_exact_wire_contract
     manifest = json.loads(self.declare())
                           ^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 175, in declare
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 175, in declare
     return release.declare_runtime_release(self.root, raw, sha(raw), self.limit)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release
     result = canonical(inspect(root, decode(spec_raw), maximum_bytes))
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect
     python = wheel_closure(fd, members, spec, maximum_bytes)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure
     require(Version(packaging_version) >= Version("25.0"),
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require
     raise ValueError(code)
 ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt
 
@@ -1647,7 +1647,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 ERROR: test_marker_evaluation_retains_metadata_context_and_the_pinned_environment (__main__.RuntimeMaterialTests.test_marker_evaluation_retains_metadata_context_and_the_pinned_environment)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 365, in test_marker_evaluation_retains_metadata_context_and_the_pinned_environment
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 365, in test_marker_evaluation_retains_metadata_context_and_the_pinned_environment
     self.assertEqual(signature.parameters["context"].default, "metadata")
                      ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
 KeyError: 'context'
@@ -1656,23 +1656,23 @@ KeyError: 'context'
 ERROR: test_metadata_markers_keep_pre25_evaluate_signature (__main__.RuntimeMaterialTests.test_metadata_markers_keep_pre25_evaluate_signature)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 398, in test_metadata_markers_keep_pre25_evaluate_signature
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 398, in test_metadata_markers_keep_pre25_evaluate_signature
     self.test_real_metadata_dependency_markers_extras_and_python_version()
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 335, in test_real_metadata_dependency_markers_extras_and_python_version
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 335, in test_real_metadata_dependency_markers_extras_and_python_version
     self.assertEqual(json.loads(self.declare(spec))["python_dependencies"][0]["dependencies"], [])
                                 ^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 175, in declare
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 175, in declare
     return release.declare_runtime_release(self.root, raw, sha(raw), self.limit)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release
     result = canonical(inspect(root, decode(spec_raw), maximum_bytes))
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect
     python = wheel_closure(fd, members, spec, maximum_bytes)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure
     require(Version(packaging_version) >= Version("25.0"),
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require
     raise ValueError(code)
 ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt
 
@@ -1680,21 +1680,21 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 ERROR: test_real_metadata_dependency_markers_extras_and_python_version (__main__.RuntimeMaterialTests.test_real_metadata_dependency_markers_extras_and_python_version)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 335, in test_real_metadata_dependency_markers_extras_and_python_version
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 335, in test_real_metadata_dependency_markers_extras_and_python_version
     self.assertEqual(json.loads(self.declare(spec))["python_dependencies"][0]["dependencies"], [])
                                 ^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 175, in declare
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 175, in declare
     return release.declare_runtime_release(self.root, raw, sha(raw), self.limit)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release
     result = canonical(inspect(root, decode(spec_raw), maximum_bytes))
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect
     python = wheel_closure(fd, members, spec, maximum_bytes)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure
     require(Version(packaging_version) >= Version("25.0"),
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require
     raise ValueError(code)
 ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt
 
@@ -1706,7 +1706,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 471, in test_change_then_restore_bytes_is_still_a_changed_observation
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 471, in test_change_then_restore_bytes_is_still_a_changed_observation
     with self.assertRaisesRegex(ValueError, "CHANGED_DURING_INSPECTION"):
 AssertionError: "CHANGED_DURING_INSPECTION" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1718,7 +1718,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 280, in test_installed_wheel_change_or_undeclared_distribution_refuse
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 280, in test_installed_wheel_change_or_undeclared_distribution_refuse
     with self.assertRaisesRegex(ValueError, "WHEEL_INSTALL_CHANGED"):
 AssertionError: "WHEEL_INSTALL_CHANGED" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1730,7 +1730,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 332, in test_real_metadata_dependency_markers_extras_and_python_version
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 332, in test_real_metadata_dependency_markers_extras_and_python_version
     with self.subTest(header=header), self.assertRaisesRegex(ValueError, "PYTHON_DEPENDENCY_MISSING"):
 AssertionError: "PYTHON_DEPENDENCY_MISSING" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1742,7 +1742,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 332, in test_real_metadata_dependency_markers_extras_and_python_version
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 332, in test_real_metadata_dependency_markers_extras_and_python_version
     with self.subTest(header=header), self.assertRaisesRegex(ValueError, "PYTHON_DEPENDENCY_MISSING"):
 AssertionError: "PYTHON_DEPENDENCY_MISSING" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1754,7 +1754,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 408, in test_metadata_markers_use_pinned_environment_and_propagate_errors
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 408, in test_metadata_markers_use_pinned_environment_and_propagate_errors
     with mock.patch("packaging.markers.default_environment", return_value=ambient), \
 AssertionError: "PYTHON_DEPENDENCY_MISSING" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1766,7 +1766,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 458, in test_mid_inspection_mutation_cannot_publish_a_readback
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 458, in test_mid_inspection_mutation_cannot_publish_a_readback
     with self.assertRaisesRegex(ValueError, "CHANGED_DURING_INSPECTION"):
 AssertionError: "CHANGED_DURING_INSPECTION" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1778,7 +1778,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 218, in test_missing_native_dependency_and_ambiguous_shadow_refuse
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 218, in test_missing_native_dependency_and_ambiguous_shadow_refuse
     with self.assertRaisesRegex(ValueError, "NATIVE_DEPENDENCY"):
 AssertionError: "NATIVE_DEPENDENCY" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1790,7 +1790,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 255, in test_native_dependency_cannot_be_a_pie_executable_despite_et_dyn
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 255, in test_native_dependency_cannot_be_a_pie_executable_despite_et_dyn
     with self.assertRaisesRegex(ValueError, "RUNTIME_NATIVE_DEPENDENCY_IS_PIE"):
 AssertionError: "RUNTIME_NATIVE_DEPENDENCY_IS_PIE" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1802,7 +1802,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 229, in test_native_dependency_cannot_be_a_plain_file_with_the_expected_name
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 229, in test_native_dependency_cannot_be_a_plain_file_with_the_expected_name
     with self.assertRaisesRegex(ValueError, "RUNTIME_NATIVE_DEPENDENCY_NOT_ELF"):
 AssertionError: "RUNTIME_NATIVE_DEPENDENCY_NOT_ELF" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1814,7 +1814,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 249, in test_native_dependency_cannot_relabel_an_executable_as_a_shared_object
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 249, in test_native_dependency_cannot_relabel_an_executable_as_a_shared_object
     with self.assertRaisesRegex(ValueError, "RUNTIME_NATIVE_DEPENDENCY_NOT_SHARED_OBJECT"):
 AssertionError: "RUNTIME_NATIVE_DEPENDENCY_NOT_SHARED_OBJECT" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1826,7 +1826,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 274, in test_native_dependency_class_byte_order_and_machine_match_the_profile
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 274, in test_native_dependency_class_byte_order_and_machine_match_the_profile
     with self.subTest(profile_field=label), self.assertRaisesRegex(ValueError, "RUNTIME_ELF_PROFILE"):
 AssertionError: "RUNTIME_ELF_PROFILE" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1838,7 +1838,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 274, in test_native_dependency_class_byte_order_and_machine_match_the_profile
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 274, in test_native_dependency_class_byte_order_and_machine_match_the_profile
     with self.subTest(profile_field=label), self.assertRaisesRegex(ValueError, "RUNTIME_ELF_PROFILE"):
 AssertionError: "RUNTIME_ELF_PROFILE" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1850,7 +1850,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 274, in test_native_dependency_class_byte_order_and_machine_match_the_profile
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 274, in test_native_dependency_class_byte_order_and_machine_match_the_profile
     with self.subTest(profile_field=label), self.assertRaisesRegex(ValueError, "RUNTIME_ELF_PROFILE"):
 AssertionError: "RUNTIME_ELF_PROFILE" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1862,7 +1862,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 235, in test_native_interpreter_cannot_be_a_plain_file_with_the_expected_name
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 235, in test_native_interpreter_cannot_be_a_plain_file_with_the_expected_name
     with self.assertRaisesRegex(ValueError, "RUNTIME_NATIVE_LOADER_NOT_ELF"):
 AssertionError: "RUNTIME_NATIVE_LOADER_NOT_ELF" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1874,7 +1874,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 240, in test_native_interpreter_must_keep_its_execution_mode
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 240, in test_native_interpreter_must_keep_its_execution_mode
     with self.assertRaisesRegex(ValueError, "RUNTIME_NATIVE_LOADER_NOT_EXECUTABLE"):
 AssertionError: "RUNTIME_NATIVE_LOADER_NOT_EXECUTABLE" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1886,7 +1886,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 263, in test_native_nonruntime_elf_type_cannot_enter_the_closure
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 263, in test_native_nonruntime_elf_type_cannot_enter_the_closure
     with self.assertRaisesRegex(ValueError, "RUNTIME_ELF_TYPE"):
 AssertionError: "RUNTIME_ELF_TYPE" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1894,9 +1894,9 @@ AssertionError: "RUNTIME_ELF_TYPE" does not match "RUNTIME_PACKAGING_VERSION_REQ
 FAIL: test_original_release_cli_is_create_only_and_wrong_pin_writes_no_result (__main__.RuntimeMaterialTests.test_original_release_cli_is_create_only_and_wrong_pin_writes_no_result)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 486, in test_original_release_cli_is_create_only_and_wrong_pin_writes_no_result
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 486, in test_original_release_cli_is_create_only_and_wrong_pin_writes_no_result
     self.assertEqual(accepted.returncode, 0, accepted.stderr)
-AssertionError: 1 != 0 : b'Traceback (most recent call last):\n  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_cell_release.py", line 219, in <module>\n    main()\n  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_cell_release.py", line 215, in main\n    print(json.dumps(runtime_material_command(parser.parse_args()), sort_keys=True))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_cell_release.py", line 179, in runtime_material_command\n    raw = closure.declare_runtime_release(root,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release\n    result = canonical(inspect(root, decode(spec_raw), maximum_bytes))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect\n    python = wheel_closure(fd, members, spec, maximum_bytes)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure\n    require(Version(packaging_version) >= Version("25.0"),\n  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require\n    raise ValueError(code)\nValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt\n'
+AssertionError: 1 != 0 : b'Traceback (most recent call last):\n  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_cell_release.py", line 219, in <module>\n    main()\n  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_cell_release.py", line 215, in main\n    print(json.dumps(runtime_material_command(parser.parse_args()), sort_keys=True))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_cell_release.py", line 179, in runtime_material_command\n    raw = closure.declare_runtime_release(root,\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 485, in declare_runtime_release\n    result = canonical(inspect(root, decode(spec_raw), maximum_bytes))\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 472, in inspect\n    python = wheel_closure(fd, members, spec, maximum_bytes)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 364, in wheel_closure\n    require(Version(packaging_version) >= Version("25.0"),\n  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/llm_runtime_release.py", line 46, in require\n    raise ValueError(code)\nValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt\n'
 
 ======================================================================
 FAIL: test_real_metadata_dependency_markers_extras_and_python_version (__main__.RuntimeMaterialTests.test_real_metadata_dependency_markers_extras_and_python_version) (header='Requires-Dist: absent-runtime>=1\n')
@@ -1906,7 +1906,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 332, in test_real_metadata_dependency_markers_extras_and_python_version
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 332, in test_real_metadata_dependency_markers_extras_and_python_version
     with self.subTest(header=header), self.assertRaisesRegex(ValueError, "PYTHON_DEPENDENCY_MISSING"):
 AssertionError: "PYTHON_DEPENDENCY_MISSING" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1918,7 +1918,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 332, in test_real_metadata_dependency_markers_extras_and_python_version
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 332, in test_real_metadata_dependency_markers_extras_and_python_version
     with self.subTest(header=header), self.assertRaisesRegex(ValueError, "PYTHON_DEPENDENCY_MISSING"):
 AssertionError: "PYTHON_DEPENDENCY_MISSING" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 
@@ -1930,7 +1930,7 @@ ValueError: RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-rel
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 303, in test_real_pip_installation_is_not_canonical_extracted_wheel_layout
+  File "/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/scripts/test_llm_runtime_release.py", line 303, in test_real_pip_installation_is_not_canonical_extracted_wheel_layout
     with self.assertRaisesRegex(ValueError, "WHEEL_INSTALL_CHANGED"):
 AssertionError: "WHEEL_INSTALL_CHANGED" does not match "RUNTIME_PACKAGING_VERSION_REQUIRES_25:install scripts/ci/runtime-release-requirements.txt"
 

@@ -50,3 +50,9 @@ __pycache__/
 /.auto-iterate.lock
 /.auto-iterate.pause
 /.auto-iterate.stop
+
+# Tracked historical logs and fixtures must remain addable.
+!evidence/**/*.log
+!formal/**/*.log
+!qualification/**/*.log
+!tests/**/*.log

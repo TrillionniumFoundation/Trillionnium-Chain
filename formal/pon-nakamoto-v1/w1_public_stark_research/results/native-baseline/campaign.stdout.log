@@ -1,5 +1,5 @@
 {"phase": "baseline_native_relation_gate_and_campaign", "rustflags": "-C target-cpu=native", "rust_toolchain": "1.95.0", "rayon_num_threads": 1, "samples_per_case_mode_per_process": 50, "fresh_processes": 3, "source_unchanged": true, "qualification": "HOLD_NO_GO"}
-{"phase": "start", "command": ["/home/qian-qi/.cargo/bin/cargo", "+1.95.0", "test", "--manifest-path", "/home/qian-qi/work/pon-w1-round1-baseline-89f4dd/Cargo.toml", "--release", "--locked", "--offline", "--lib", "--jobs", "2"]}
+{"phase": "start", "command": ["/redacted/home/qian-qi/.cargo/bin/cargo", "+1.95.0", "test", "--manifest-path", "/redacted/home/qian-qi/work/pon-w1-round1-baseline-89f4dd/Cargo.toml", "--release", "--locked", "--offline", "--lib", "--jobs", "2"]}
 
 running 143 tests
 test pon_work::arithmetic_facts::churn_controls::three_rotating_challenges_over_two_slots_repeat_every_actual_transcript ... ok
@@ -148,7 +148,7 @@ test pon_work::tests::full_limb_preserves_every_cancellation_boundary_and_retry_
 
 test result: ok. 143 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.60s
 
-{"phase": "end", "command": ["/home/qian-qi/.cargo/bin/cargo", "+1.95.0", "test", "--manifest-path", "/home/qian-qi/work/pon-w1-round1-baseline-89f4dd/Cargo.toml", "--release", "--locked", "--offline", "--lib", "--jobs", "2"], "exit_code": 0}
+{"phase": "end", "command": ["/redacted/home/qian-qi/.cargo/bin/cargo", "+1.95.0", "test", "--manifest-path", "/redacted/home/qian-qi/work/pon-w1-round1-baseline-89f4dd/Cargo.toml", "--release", "--locked", "--offline", "--lib", "--jobs", "2"], "exit_code": 0}
 {"phase": "start", "command": ["/usr/bin/python3", "-B", "run_campaign.py"]}
 {
   "result": "PASS",

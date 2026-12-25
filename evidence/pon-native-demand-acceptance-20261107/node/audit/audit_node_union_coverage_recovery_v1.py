@@ -16,7 +16,7 @@ import re
 import sys
 import types
 
-ROOT = Path("/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2")
+ROOT = Path("/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2")
 TOOLS = ROOT / "recovery-evidence-tools"
 ORIGINAL = ROOT / "build-receipts/complete-node-690f710c-v1"
 REMAINDER = ROOT / "build-receipts/remaining-node-690f710c-v1"

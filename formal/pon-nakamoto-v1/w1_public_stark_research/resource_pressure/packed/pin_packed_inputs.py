@@ -8,10 +8,10 @@ import os
 import subprocess
 from datetime import datetime,timezone
 
-REPO=Path('/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5')
+REPO=Path('/redacted/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5')
 PREFIX='formal/pon-nakamoto-v1/w1_public_stark_research/'
 CRATE=REPO/PREFIX
-CONTROLS=Path('/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1')
+CONTROLS=Path('/redacted/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1')
 NAME='arith-last-fold-auth-sibling'
 CASE=CONTROLS/'packed/cases'/NAME
 EXPECTED_BINARY='2774f3d718bf3831a79b3e348747be1117255b433219e8d2bad5c299da6462ad'

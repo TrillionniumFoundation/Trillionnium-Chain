@@ -2,7 +2,7 @@
 """One independent exact diagnostic; preserves failed module run and frozen A."""
 from pathlib import Path
 import gzip,hashlib,io,json,os,re,stat,subprocess,sys,tarfile,types
-P=Path('/home/qian-qi/work/chain-qrom-closure-20261107-evidence')
+P=Path('/redacted/home/qian-qi/work/chain-qrom-closure-20261107-evidence')
 ORIGINAL=P/'native-1e4bffc371bc'
 OUT=P/'native-1e4bffc371bc-failure-diagnostic'
 HEAD='1e4bffc371bcdc53aabc621b6b6cb2485ab36f53'

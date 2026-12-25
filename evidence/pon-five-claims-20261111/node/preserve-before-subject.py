@@ -1,7 +1,7 @@
 import hashlib,json,subprocess,time
 from pathlib import Path
-repo=Path('/home/qian-qi/work/chain-pon-submit-probe-20261111-d6cb')
-root=Path('/home/qian-qi/work/pon-five-claims-w1-artifacts-d6cb')
+repo=Path('/redacted/home/qian-qi/work/chain-pon-submit-probe-20261111-d6cb')
+root=Path('/redacted/home/qian-qi/work/pon-five-claims-w1-artifacts-d6cb')
 out=root/'before-subject'
 out.mkdir(exist_ok=False)
 base='11e242dbaaae14a9d16282fe8deaf36827e98395'

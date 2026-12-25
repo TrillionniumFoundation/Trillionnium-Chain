@@ -1,7 +1,7 @@
 import datetime,fcntl,hashlib,json,os,re,subprocess,sys,time
 from pathlib import Path
-REPO=Path("/home/qq/work/chain-cell-capacity-dc0357-20261109")
-BASE=Path("/home/qq/work/chain-cell-capacity-dc0357-20261109-validation")
+REPO=Path("/redacted/home/qq/work/chain-cell-capacity-dc0357-20261109")
+BASE=Path("/redacted/home/qq/work/chain-cell-capacity-dc0357-20261109-validation")
 DEST=BASE/"example5-6ea3bf3-attempt01"
 HEAD="6ea3bf3fe13d66333bba3a8c7b97e14b4319b39f"
 TREE="6c4401a94defeecb9696c2da1442dcbd27b56352"

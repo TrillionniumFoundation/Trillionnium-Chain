@@ -15,9 +15,9 @@ import subprocess
 import sys
 import time
 
-ROOT = Path('/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
+ROOT = Path('/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2')
 SOURCE = ROOT / 'chain-source-bounded'
-COMPILER = Path('/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu')
+COMPILER = Path('/redacted/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu')
 EXPECTED = sys.argv[1]
 LABEL = sys.argv[2]
 assert re.fullmatch(r'[0-9a-f]{40}', EXPECTED)

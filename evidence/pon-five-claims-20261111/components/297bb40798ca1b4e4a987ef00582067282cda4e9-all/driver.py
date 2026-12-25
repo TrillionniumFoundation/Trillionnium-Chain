@@ -16,10 +16,10 @@ import sys
 import time
 import traceback
 
-ROOT = Path('/home/qian-qi/work/chain-pon-five-claims-20261111-d6cb')
-ARTIFACTS = Path('/home/qian-qi/work/pon-five-claims-component-artifacts-d6cb')
-TARGET = Path('/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb')
-TOOLCHAIN = Path('/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu')
+ROOT = Path('/redacted/home/qian-qi/work/chain-pon-five-claims-20261111-d6cb')
+ARTIFACTS = Path('/redacted/home/qian-qi/work/pon-five-claims-component-artifacts-d6cb')
+TARGET = Path('/redacted/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb')
+TOOLCHAIN = Path('/redacted/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu')
 
 
 def digest(path):

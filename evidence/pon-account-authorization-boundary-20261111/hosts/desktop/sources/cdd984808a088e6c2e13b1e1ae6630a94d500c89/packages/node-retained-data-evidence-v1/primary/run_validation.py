@@ -14,8 +14,8 @@ import subprocess
 import sys
 import time
 
-TASK = Path('/home/qian-qi/chain-pq-a418-final-records')
-REPO = Path('/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final')
+TASK = Path('/redacted/home/qian-qi/chain-pq-a418-final-records')
+REPO = Path('/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final')
 
 
 def sha256(path: Path) -> str:

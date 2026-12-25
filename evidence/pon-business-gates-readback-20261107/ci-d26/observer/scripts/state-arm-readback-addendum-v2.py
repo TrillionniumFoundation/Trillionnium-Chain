@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,re,hashlib
-ROOT=Path("/home/qian-qi/throughput-ci-observation-20261107")
+ROOT=Path("/redacted/home/qian-qi/throughput-ci-observation-20261107")
 OUT=ROOT/"20261107T153420Z-d26e047dedfc-848e533e/state-artifact-read-v1"
 inspection=json.loads((OUT/"native-control-core-inspection-v1.json").read_bytes())
 results=[]

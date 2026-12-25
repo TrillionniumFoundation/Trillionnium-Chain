@@ -1,5 +1,5 @@
 import pathlib,subprocess,hashlib,json,os,tarfile,stat,time,traceback,sys,platform,xml.etree.ElementTree as ET
-root=pathlib.Path("/home/qq/hepta-learning-native-27849cb-d9fb-20261108")
+root=pathlib.Path("/redacted/home/qq/hepta-learning-native-27849cb-d9fb-20261108")
 source=root/"source"; transfer=root/"transfer"; extracted=root/"extracted"; run=root/"native-v8"
 run.mkdir(mode=0o700)
 source.mkdir(mode=0o700)
@@ -31,8 +31,8 @@ try:
    assert not p.is_absolute() and ".." not in p.parts,m.name
   tf.extractall(source,filter="data")
  result["tracked_before"]=tracked()
- rust=pathlib.Path("/home/qq/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin")
- python=pathlib.Path("/home/qq/hepta-smollm2-weight-research-20261103/ci-env/bin/python")
+ rust=pathlib.Path("/redacted/home/qq/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin")
+ python=pathlib.Path("/redacted/home/qq/hepta-smollm2-weight-research-20261103/ci-env/bin/python")
  assert (rust/"cargo").is_file()
  assert digest(python.resolve())=="23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
  driver=source/"scripts/research/smollm_learning_process_v1.py"
@@ -57,7 +57,7 @@ try:
    assert ldd.returncode==0 and "not found" not in ldd.stdout,"missing actual test dynamic dependency"
  assert len(binaries)==1,binaries
  save("compiled-runtime.json",{"archive":meta,"binaries":binaries,"machine":platform.uname()._asdict(),"os_release":pathlib.Path("/etc/os-release").read_text(),"rustc":subprocess.check_output([str(rust/"rustc"),"-Vv"],env=env,text=True),"cgroup":pathlib.Path("/proc/self/cgroup").read_text()})
- config={"operation":result["operation"],"output":str(run/"model"),"research_root":"/home/qq/hepta-smollm2-weight-research-20261103","previous_run":"/home/qq/chain-learning-d9fb-20261108","worker_helper":"/home/qq/chain-learning-d9fb-20261108-readback-runner.py"}
+ config={"operation":result["operation"],"output":str(run/"model"),"research_root":"/redacted/home/qq/hepta-smollm2-weight-research-20261103","previous_run":"/redacted/home/qq/chain-learning-d9fb-20261108","worker_helper":"/redacted/home/qq/chain-learning-d9fb-20261108-readback-runner.py"}
  save("model-config.json",config); (run/"tmp").mkdir(mode=0o700)
  env.update(HEPTA_REAL_MODEL_CONFIG=str(run/"model-config.json"),HEPTA_REAL_MODEL_CONFIG_SHA256=digest(run/"model-config.json"),HEPTA_REAL_MODEL_DRIVER=str(driver),HEPTA_REAL_MODEL_DRIVER_SHA256=digest(driver),HEPTA_REAL_MODEL_PYTHON=str(python),HEPTA_REAL_MODEL_PYTHON_SHA256=digest(python.resolve()),HEPTA_REAL_MODEL_SOURCE_COMMIT=expected_source,HEPTA_REAL_MODEL_SOURCE_TREE=expected_tree,HEPTA_REAL_MODEL_EVIDENCE=str(run/"evidence"),TMPDIR=str(run/"tmp"))
  selected="actual_smollm_training_no_update_native_next_use_and_cold_readback"

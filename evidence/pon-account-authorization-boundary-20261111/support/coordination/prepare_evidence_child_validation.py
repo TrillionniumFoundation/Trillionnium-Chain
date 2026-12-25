@@ -18,8 +18,8 @@ TASK = Path("/workspace/scratch/a4188f5c86b5")
 COORD = TASK / "coordination"
 Z = "cdd984808a088e6c2e13b1e1ae6630a94d500c89"
 LOCAL_REPO = TASK / "chain-pq-profile-boundary"
-REMOTE_REPO = Path("/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final")
-REMOTE_RECORDS = Path("/home/qian-qi/chain-pq-a418-final-records")
+REMOTE_REPO = Path("/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final")
+REMOTE_RECORDS = Path("/redacted/home/qian-qi/chain-pq-a418-final-records")
 REMOTE_TARGET = "/data/chain-pq-a418-node-retained-target-20261111"
 PRIMARY = TASK / "desktop-evidence" / Z / "primary-evidence-v1/primary/validation" / Z
 FULL_PRIMARY = TASK / "desktop-evidence" / Z / "full-rust-evidence-v1/primary"
@@ -182,8 +182,8 @@ def main() -> int:
                if line.startswith('{"event": "started"')]
     data_argv = next(row["argv"] for row in started if row["id"] == "node-retained-data-all-targets")
     remote_prefix = data_argv[:data_argv.index("cargo")]
-    if remote_prefix != ["env", "CARGO_HOME=/home/qian-qi/chain-pq-a418-final-cargo-home",
-                         "TRNM_CI_TOOL_ROOT=/home/qian-qi/chain-pq-a418-final-ci-tools",
+    if remote_prefix != ["env", "CARGO_HOME=/redacted/home/qian-qi/chain-pq-a418-final-cargo-home",
+                         "TRNM_CI_TOOL_ROOT=/redacted/home/qian-qi/chain-pq-a418-final-ci-tools",
                          "CARGO_TARGET_DIR=" + REMOTE_TARGET]:
         raise ValueError("actual /data retry environment prefix differs")
     proof_original = COORD / "verify_evidence_only_child.py"

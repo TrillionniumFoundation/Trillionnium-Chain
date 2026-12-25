@@ -1,6 +1,6 @@
 import hashlib,json,subprocess,time
 from pathlib import Path
-root=Path('/home/qian-qi/work/pon-five-claims-w1-artifacts-d6cb')
+root=Path('/redacted/home/qian-qi/work/pon-five-claims-w1-artifacts-d6cb')
 fixed_dir=root/'fixed-native-rebuilt-297bb40798ca'
 fixed=json.loads((fixed_dir/'summary.json').read_text())
 before=json.loads((root/'before-native-rustup-qualified'/'summary.json').read_text())

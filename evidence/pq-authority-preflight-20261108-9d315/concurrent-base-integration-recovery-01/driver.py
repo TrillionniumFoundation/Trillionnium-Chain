@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import shutil
 
-TASK = Path('/home/qian-qi/work/chain-pq-authority-20261108-9d315')
+TASK = Path('/redacted/home/qian-qi/work/chain-pq-authority-20261108-9d315')
 PREP = TASK / 'integration-preparation-01'
 driver = PREP / 'integrate-authority-base.py'
 assert hashlib.sha256(driver.read_bytes()).hexdigest() == '1370c1744617e0cd6cff8b80f7f1b61406baebc88dd6069d035ab7c7d92eed31'

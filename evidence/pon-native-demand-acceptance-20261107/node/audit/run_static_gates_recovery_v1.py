@@ -16,7 +16,7 @@ import subprocess
 import sys
 import time
 
-BASE = Path("/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2")
+BASE = Path("/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2")
 SOURCE = BASE / "chain-source-bounded"
 ORIGINAL_RUN = BASE / "build-receipts/complete-node-690f710c-v1"
 OUT = BASE / "recovery-static-690f-v1"

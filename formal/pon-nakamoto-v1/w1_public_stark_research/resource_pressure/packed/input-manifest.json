@@ -1,7 +1,7 @@
 {
   "schema": "w1-pressure-input-pins-v1",
   "created_utc": "2026-11-08T04:02:53.436127+00:00",
-  "source_repository": "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5",
+  "source_repository": "/redacted/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5",
   "source_head": "2632d3e5bca93fccc062db6ff4a8470cfc2fa51f",
   "binary_expected_sha256": "2774f3d718bf3831a79b3e348747be1117255b433219e8d2bad5c299da6462ad",
   "source_observation_does_not_replace_build_receipt": true,
@@ -36,7 +36,7 @@
         "component": "packed",
         "cost_scope": "one controlled path only; last nonempty multiproof round is not a global worst-case rejection bound",
         "degree_bits": 14,
-        "input": "/home/qian-qi/work/chain-w1-packed-carry-measurements-20261108-f16ac/01-B/proof/arith.proof.bin",
+        "input": "/redacted/home/qian-qi/work/chain-w1-packed-carry-measurements-20261108-f16ac/01-B/proof/arith.proof.bin",
         "mode": "last-fold-auth-sibling",
         "mutation": {
           "control_scope": "last round with external authentication digests, last shared digest, last field element; this is a shared multiproof frontier, not an independent path for the last query",
@@ -64,7 +64,7 @@
           "sibling_hash_index_zero_based": 2,
           "typed_path": "opening_proof.commit_phase_openings[10].opening_proof.sibling_hashes[2][3]"
         },
-        "output": "/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1/packed/cases/arith-last-fold-auth-sibling/arith.proof.bin",
+        "output": "/redacted/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1/packed/cases/arith-last-fold-auth-sibling/arith.proof.bin",
         "proof_bytes_after": 453861,
         "proof_bytes_before": 453861,
         "proof_sha256_after": "be4befa5eaa21fc26caeee343a1b6c2a3e1500a0df3896864098848b8609557f",
@@ -97,7 +97,7 @@
   ],
   "files": {
     "verifier": {
-      "path": "/home/qian-qi/work/w1-pressure-packed-f16ac5-20261108/packed-verifier",
+      "path": "/redacted/home/qian-qi/work/w1-pressure-packed-f16ac5-20261108/packed-verifier",
       "bytes": 2228600,
       "sha256": "2774f3d718bf3831a79b3e348747be1117255b433219e8d2bad5c299da6462ad",
       "dev": 2050,
@@ -228,7 +228,7 @@
       "sha256": "d1db8a58108702548ce801d6c8b558d49f975f72b6461d2d59be7d92c6b3c0d3"
     },
     "history/controls-provenance.json": {
-      "path": "/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1/provenance.json",
+      "path": "/redacted/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1/provenance.json",
       "bytes": 2429,
       "sha256": "e77e55ebbd3231b75ee0263f22f3eaa3b5fe39f76e7c0b912f4b39b1bcc16054",
       "dev": 2050,
@@ -239,7 +239,7 @@
       "copy": "history/controls-provenance.json"
     },
     "history/mutation-observation.json": {
-      "path": "/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1/packed/processes/mutate-arith-last-fold-auth-sibling/observation.json",
+      "path": "/redacted/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1/packed/processes/mutate-arith-last-fold-auth-sibling/observation.json",
       "bytes": 4184,
       "sha256": "acef0e7b5fe49a8fca886a7a4923e129307310408507d25fcf5ad676521929dd",
       "dev": 2050,
@@ -250,7 +250,7 @@
       "copy": "history/mutation-observation.json"
     },
     "history/verification-observation.json": {
-      "path": "/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1/packed/processes/arith-last-fold-auth-sibling/observation.json",
+      "path": "/redacted/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1/packed/processes/arith-last-fold-auth-sibling/observation.json",
       "bytes": 3609,
       "sha256": "2944e9f295c8fb19a7ff426eeb9f72795cbc91c57cd398f8cd956dab7eac6f90",
       "dev": 2050,
@@ -261,7 +261,7 @@
       "copy": "history/verification-observation.json"
     },
     "expected-header.bin": {
-      "path": "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
       "bytes": 318,
       "sha256": "7b96038f228a1eedccf7b29ffc54802aba691be7259e33937846c6bf6126d78f",
       "dev": 2050,
@@ -272,7 +272,7 @@
       "copy": "expected-header.bin"
     },
     "expected-artifacts.bin": {
-      "path": "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
       "bytes": 64,
       "sha256": "802adcdd951cfb4cd7271df22c3bca6af66fee9f40454c74f8b5ff2c98a1b683",
       "dev": 2050,
@@ -283,7 +283,7 @@
       "copy": "expected-artifacts.bin"
     },
     "original/arith.proof.bin": {
-      "path": "/home/qian-qi/work/chain-w1-packed-carry-measurements-20261108-f16ac/01-B/proof/arith.proof.bin",
+      "path": "/redacted/home/qian-qi/work/chain-w1-packed-carry-measurements-20261108-f16ac/01-B/proof/arith.proof.bin",
       "bytes": 453861,
       "sha256": "2b96cb7c32e34ab22ba39e1de424281b6d20b7811cff24ba769cf2e6cb67a988",
       "dev": 2050,
@@ -294,7 +294,7 @@
       "copy": "original/arith.proof.bin"
     },
     "cases/arith-last-fold-auth-sibling/statement.bin": {
-      "path": "/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1/packed/cases/arith-last-fold-auth-sibling/statement.bin",
+      "path": "/redacted/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1/packed/cases/arith-last-fold-auth-sibling/statement.bin",
       "bytes": 377290,
       "sha256": "d8b06f64c5e3ff0242e1fe30110280be56fe9eca9cfb55086f7ed7ab5bdb3b6c",
       "dev": 2050,
@@ -305,7 +305,7 @@
       "copy": "cases/arith-last-fold-auth-sibling/statement.bin"
     },
     "cases/arith-last-fold-auth-sibling/sha.proof.bin": {
-      "path": "/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1/packed/cases/arith-last-fold-auth-sibling/sha.proof.bin",
+      "path": "/redacted/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1/packed/cases/arith-last-fold-auth-sibling/sha.proof.bin",
       "bytes": 4356101,
       "sha256": "ca4867c63de4f0d247930944d4c47d87342a4945a399abe9f8a57eba2502e33c",
       "dev": 2050,
@@ -316,7 +316,7 @@
       "copy": "cases/arith-last-fold-auth-sibling/sha.proof.bin"
     },
     "cases/arith-last-fold-auth-sibling/arith.proof.bin": {
-      "path": "/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1/packed/cases/arith-last-fold-auth-sibling/arith.proof.bin",
+      "path": "/redacted/home/qian-qi/work/w1-r3-evidence-f16ac5/carry-guarded-controls-v1/packed/cases/arith-last-fold-auth-sibling/arith.proof.bin",
       "bytes": 453861,
       "sha256": "be4befa5eaa21fc26caeee343a1b6c2a3e1500a0df3896864098848b8609557f",
       "dev": 2050,

@@ -12,7 +12,7 @@ ROOT = Path('/workspace/scratch/bt-owner-recovery-20261112-4a0b')
 EVIDENCE = 'evidence/cell-bt-owner-convergence-20261112/'
 HEAD = '031d442dd0acb693afcfaf42f9cc4db446ba52cb'
 TREE = 'a897ba4c74897a05ceb364f098b1bfe32c850213'
-CONTROL = '/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/'
+CONTROL = '/redacted/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/'
 DOC_NAMES = ['CELL_BT_OWNER_CONVERGENCE_V1.md', 'CELL_NATIVE_SHARD_RESEARCH_V2.md']
 
 

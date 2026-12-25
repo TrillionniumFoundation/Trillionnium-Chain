@@ -11,7 +11,7 @@ import sys
 import time
 import traceback
 
-ROOT = Path('/home/qian-qi/work/chain-pon-five-claims-20261111-d6cb')
+ROOT = Path('/redacted/home/qian-qi/work/chain-pon-five-claims-20261111-d6cb')
 BASE = ROOT.parent / 'pon-five-claims-component-artifacts-d6cb'
 SOURCE = '297bb40798ca1b4e4a987ef00582067282cda4e9'
 ORIGINAL = BASE / (SOURCE + '-all')

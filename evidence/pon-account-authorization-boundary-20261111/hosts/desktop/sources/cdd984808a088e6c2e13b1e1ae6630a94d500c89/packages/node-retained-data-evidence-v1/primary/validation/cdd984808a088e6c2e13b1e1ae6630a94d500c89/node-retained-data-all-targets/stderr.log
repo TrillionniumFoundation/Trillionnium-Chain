@@ -76,27 +76,27 @@
    Compiling signature v3.0.0
    Compiling openssl-macros v0.1.1
    Compiling hex v0.4.3
-   Compiling trnm-protocol v0.1.0 (/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-protocol)
+   Compiling trnm-protocol v0.1.0 (/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-protocol)
    Compiling ml-dsa v0.1.1
    Compiling rustix v1.1.4
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-crypto-primitives)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-crypto-primitives)
    Compiling linux-raw-sys v0.12.1
    Compiling getrandom v0.4.2
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-sqlite-io-boundary)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-sqlite-io-boundary)
    Compiling nix v0.30.1
-   Compiling trnm-task-kernel v0.1.0 (/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-task-kernel)
-   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-verification-profiles)
+   Compiling trnm-task-kernel v0.1.0 (/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-task-kernel)
+   Compiling trnm-verification-profiles v0.1.0 (/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-verification-profiles)
    Compiling getrandom v0.2.17
    Compiling fs2 v0.4.3
    Compiling fastrand v2.3.0
    Compiling tempfile v3.27.0
-   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-mvcc-fee)
-   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-service-settlement)
-   Compiling trnm-release-bundle v0.1.0 (/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-release-bundle)
-   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-transport)
-   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-mempool)
-   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-pon-node)
+   Compiling trnm-data-availability v0.1.0 (/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-data-availability)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-mvcc-fee)
+   Compiling trnm-service-settlement v0.1.0 (/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-service-settlement)
+   Compiling trnm-release-bundle v0.1.0 (/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-release-bundle)
+   Compiling trnm-transport v0.1.0 (/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-transport)
+   Compiling trnm-mempool v0.1.0 (/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-mempool)
+   Compiling trnm-pon-node v0.1.0 (/redacted/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final/trillionnium/crates/trnm-pon-node)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 25m 17s
      Running unittests src/lib.rs (/data/chain-pq-a418-node-retained-target-20261111/debug/deps/trnm_pon_node-2cfc25289c60243c)
 error: test failed, to rerun pass `-p trnm-pon-node --lib`

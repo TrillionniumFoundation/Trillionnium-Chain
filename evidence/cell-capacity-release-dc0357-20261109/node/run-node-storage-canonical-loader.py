@@ -12,10 +12,10 @@ import subprocess
 import sys
 import time
 
-REPO = Path("/home/qq/work/chain-cell-capacity-dc0357-20261109")
-EVIDENCE = Path("/home/qq/work/chain-cell-capacity-dc0357-20261109-validation")
-TOOLCHAIN = Path("/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin")
-PROVIDER = Path("/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install")
+REPO = Path("/redacted/home/qq/work/chain-cell-capacity-dc0357-20261109")
+EVIDENCE = Path("/redacted/home/qq/work/chain-cell-capacity-dc0357-20261109-validation")
+TOOLCHAIN = Path("/redacted/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin")
+PROVIDER = Path("/redacted/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install")
 PROVIDER_SHA256 = "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62"
 PATCH_GZIP_SHA256 = "a4cce005c860dda57076be1138fe5dd4681ab85ca718bc71afb60dca39d75573"
 label, expected_head, fmt_mode = sys.argv[1:]
@@ -41,8 +41,8 @@ env.update({
     "PATH": str(TOOLCHAIN) + ":" + env.get("PATH", "/usr/bin:/bin"),
     "RUSTC": str(TOOLCHAIN / "rustc"),
     "RUSTDOC": str(TOOLCHAIN / "rustdoc"),
-    "CARGO_HOME": "/home/qq/.cargo",
-    "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-capacity-dc0357-20261109-target",
+    "CARGO_HOME": "/redacted/home/qq/.cargo",
+    "CARGO_TARGET_DIR": "/redacted/home/qq/work/chain-cell-capacity-dc0357-20261109-target",
     "CARGO_BUILD_JOBS": "2",
     "CARGO_INCREMENTAL": "0",
     "CARGO_TERM_COLOR": "never",

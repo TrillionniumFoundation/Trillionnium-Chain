@@ -117,7 +117,7 @@ def main():
     env.update({"CARGO_TARGET_DIR": args.target, "CARGO_BUILD_JOBS": "2", "CARGO_INCREMENTAL": "0",
                 "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0",
                 "LIBCLANG_PATH": "/usr/lib/llvm-21/lib", "RUSTUP_TOOLCHAIN": "1.96.0", "RUST_MIN_STACK": "8388608",
-                "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/work/chain-hepta-native-1f3ba4601505/tools/bin:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin"})
+                "PATH": "/redacted/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/redacted/home/qian-qi/work/chain-hepta-native-1f3ba4601505/tools/bin:/redacted/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin"})
     steps, error, exit_code = [], None, 99
     try:
         relative = "codex-rs/hepta-learning-artifacts/src/learning_iteration_profile_tests.rs"

@@ -7,7 +7,7 @@ import signal
 import subprocess
 import time
 
-ROOT = Path('/home/qq/work/chain-cell-paged-model-34e09-20261110')
+ROOT = Path('/redacted/home/qq/work/chain-cell-paged-model-34e09-20261110')
 VALIDATION = Path(str(ROOT) + '-validation')
 TARGET = Path(str(ROOT) + '-target')
 COMMIT = 'c57a384abe3edf88e79ca7ecbd0de645df4934c6'
@@ -45,7 +45,7 @@ while pid > 1 and pid not in own_ancestors:
     own_ancestors.add(pid)
     pid = int(Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()[1])
 active = []
-probe_root = '/home/qq/work/chain-rs-cost-probe-34e09-20261110'
+probe_root = '/redacted/home/qq/work/chain-rs-cost-probe-34e09-20261110'
 for entry in Path('/proc').iterdir():
     if not entry.name.isdecimal() or int(entry.name) in own_ancestors:
         continue
@@ -83,7 +83,7 @@ write(receipt / 'admission.json', dict(identity=identity(), input_sha256=INPUT_S
 start = json.loads((VALIDATION / 'c4-rowkeys-full/start.json').read_text())
 env = os.environ.copy()
 env.update(start['environment'])
-rust = '/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin'
+rust = '/redacted/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin'
 env['PATH'] = rust + ':' + env.get('PATH', '')
 env['CARGO_TERM_COLOR'] = 'never'
 with (receipt / 'build.log').open('x') as log:

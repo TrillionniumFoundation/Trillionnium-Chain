@@ -7,7 +7,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path("/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2")
+ROOT = Path("/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2")
 TOOLS = ROOT / "recovery-evidence-tools"
 OUT = TOOLS / "node-union-finalization-v1"
 UNION = TOOLS / "node-cross-run-coverage-v1.json"

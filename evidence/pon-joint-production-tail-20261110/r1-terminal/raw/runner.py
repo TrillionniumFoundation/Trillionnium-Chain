@@ -23,16 +23,16 @@ EXPECTED_TREE = 'bbc0278f87282d9bcf4e22b167040233516da310'
 REMOTE_BRANCH = 'fix/chain-joint-production-tail-20261110-8e76'
 LOCAL_BRANCH = 'test/chain-joint-tail-native-20261110-8e76'
 ORIGIN = 'https://github.com/TrillionniumFoundation/Trillionnium-Chain.git'
-SEED = Path('/home/qian-qi/chain-hepta-review-340e')
-BASE = Path('/home/qian-qi/chain-joint-tail-native-20261110-8e76')
+SEED = Path('/redacted/home/qian-qi/chain-hepta-review-340e')
+BASE = Path('/redacted/home/qian-qi/chain-joint-tail-native-20261110-8e76')
 SOURCE = BASE / 'source'
 RECORDS = BASE / 'records'
 CARGO_HOME = BASE / 'cargo-home'
 TARGET = BASE / 'target'
-ORIGINAL_REGISTRY = Path('/home/qian-qi/.cargo/registry')
+ORIGINAL_REGISTRY = Path('/redacted/home/qian-qi/.cargo/registry')
 REGISTRY_ID = 'index.crates.io-1949cf8c6b5b557f'
-RUSTUP_BIN = Path('/home/qian-qi/.cargo/bin')
-TOOLCHAIN = Path('/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu')
+RUSTUP_BIN = Path('/redacted/home/qian-qi/.cargo/bin')
+TOOLCHAIN = Path('/redacted/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu')
 MIN_START_FREE = 6 * 1024**3
 STOP_FREE = 1024**3
 MAX_STAGE_SECONDS = 1200
@@ -235,7 +235,7 @@ def main():
     parser.add_argument('--source-commit', required=True)
     args = parser.parse_args()
     assert args.source_commit == EXPECTED, 'different source requires a separately reviewed request'
-    assert SOURCE.parent == BASE and BASE.parent == Path('/home/qian-qi')
+    assert SOURCE.parent == BASE and BASE.parent == Path('/redacted/home/qian-qi')
     assert SEED.is_dir(), 'observed seed checkout absent'
     assert not BASE.exists(), 'create-only task directory already exists; recover its original job'
     BASE.mkdir(mode=0o700)

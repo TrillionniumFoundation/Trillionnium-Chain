@@ -1,17 +1,17 @@
 import hashlib,json,os,subprocess,time,traceback
 from pathlib import Path
-repo=Path('/home/qian-qi/work/chain-pon-five-claims-20261111-d6cb')
-artifacts=Path('/home/qian-qi/work/pon-five-claims-w1-artifacts-d6cb')
+repo=Path('/redacted/home/qian-qi/work/chain-pon-five-claims-20261111-d6cb')
+artifacts=Path('/redacted/home/qian-qi/work/pon-five-claims-w1-artifacts-d6cb')
 out=artifacts/'fixed-cache-recovery-297bb40798ca'
 out.mkdir(exist_ok=False)
 expected_head='297bb40798ca1b4e4a987ef00582067282cda4e9'
 expected_tree='129267332b2ef87d3d66d014fddeb894faa9379f'
-toolbin='/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin'
+toolbin='/redacted/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin'
 env=os.environ.copy()
 env['PATH']=toolbin+':'+env.get('PATH','')
 env['RUSTUP_TOOLCHAIN']='1.95.0'
 env['RUSTC']=toolbin+'/rustc'
-target='/home/qian-qi/work/chain-pon-submit-target-d6cb'
+target='/redacted/home/qian-qi/work/chain-pon-submit-target-d6cb'
 env['CARGO_TARGET_DIR']=target
 env['CARGO_BUILD_JOBS']='2'
 env['RUST_TEST_THREADS']='1'
@@ -103,7 +103,7 @@ try:
  (out/'failed-attempt-local-artifacts.json').write_text(json.dumps(previous,indent=2)+'\n')
  observed_sources=[]
  relative='trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs'
- for worktree in [repo,Path('/home/qian-qi/work/chain-pon-submit-probe-20261111-d6cb')]:
+ for worktree in [repo,Path('/redacted/home/qian-qi/work/chain-pon-submit-probe-20261111-d6cb')]:
   path=worktree/relative;raw=path.read_bytes()
   found=[{'line':i+1,'text':line} for i,line in enumerate(raw.decode().splitlines()) if 'fn check_account_profile' in line]
   observed_sources.append({'path':str(path),'sha256':hashlib.sha256(raw).hexdigest(),'mtime_ns':path.stat().st_mtime_ns,'declarations':found})

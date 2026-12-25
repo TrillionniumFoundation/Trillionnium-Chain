@@ -48,8 +48,8 @@ def main() -> int:
     assert not out.exists() and not out.is_relative_to(root)
     out.mkdir(parents=True, exist_ok=False)
     env = dict(os.environ)
-    prefix = "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install"
-    target = "/home/qian-qi/work/chain-six-settlement-d9fb-target-20261108"
+    prefix = "/redacted/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install"
+    target = "/redacted/home/qian-qi/work/chain-six-settlement-d9fb-target-20261108"
     env.update(
         CARGO_TARGET_DIR=target, CARGO_BUILD_JOBS="2", CARGO_INCREMENTAL="0", RUSTUP_TOOLCHAIN="1.95.0",
         RAYON_NUM_THREADS="2", RUST_TEST_THREADS="1", CARGO_TERM_COLOR="never",
@@ -60,12 +60,12 @@ def main() -> int:
         TRNM_PQ_OPENSSL_VERSION="3.5.9", PYTHONDONTWRITEBYTECODE="1",
         PYTHONUNBUFFERED="1",
     )
-    env["PATH"] = "/home/qian-qi/.cargo/bin:" + env["PATH"]
+    env["PATH"] = "/redacted/home/qian-qi/.cargo/bin:" + env["PATH"]
     assert hashlib.sha256(Path(env["TRNM_PQ_OPENSSL"]).read_bytes()).hexdigest() == env["TRNM_PQ_OPENSSL_SHA256"]
     # Do not manufacture the hosted CI environment or provision a workstation.
     assert env.get("GITHUB_ACTIONS") != "true"
     py = [sys.executable, "-B"]
-    cargo = ["/home/qian-qi/.cargo/bin/cargo", "+1.95.0"]
+    cargo = ["/redacted/home/qian-qi/.cargo/bin/cargo", "+1.95.0"]
     manifest = ["--locked", "--offline", "--manifest-path", "trillionnium/Cargo.toml"]
     native = cargo + ["test", *manifest, "--release"]
     rows = []
@@ -150,7 +150,7 @@ def main() -> int:
         nested = run("current-pq-composition-runner", py + [
             "evidence/chain-six-full-20261108/run_pq_composition_current.py",
             "--root", str(root), "--out", str(pq_out), "--expected-head", args.head,
-            "--cargo", "/home/qian-qi/.cargo/bin/cargo", "--target", target,
+            "--cargo", "/redacted/home/qian-qi/.cargo/bin/cargo", "--target", target,
         ], timeout=10800)
         if not (pq_out / "source-before.json").is_file():
             raise RuntimeError("current complete source-before gate did not complete")

@@ -8,9 +8,9 @@ import subprocess
 import time
 import zlib
 
-ROOT = Path('/home/qian-qi/chain-credit-envelope-20261108-f7e62')
-OUT = Path('/home/qian-qi/credit-envelope-f7e62-run1')
-PACKET = Path('/home/qian-qi/credit-envelope-f7e62-transfer-v5.zlib')
+ROOT = Path('/redacted/home/qian-qi/chain-credit-envelope-20261108-f7e62')
+OUT = Path('/redacted/home/qian-qi/credit-envelope-f7e62-run1')
+PACKET = Path('/redacted/home/qian-qi/credit-envelope-f7e62-transfer-v5.zlib')
 BASE = '8d5389748873dad6e296d17f2ff20483b5afa5bc'
 BRANCH = 'fix/chain-credit-envelope-20261108-f7e62'
 ORIGIN = 'https://github.com/TrillionniumFoundation/Trillionnium-Chain.git'
@@ -33,7 +33,7 @@ PLAN = 'docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md'
 env = dict(os.environ)
 env['PATH'] = str(Path.home()/'.cargo/bin') + os.pathsep + env.get('PATH', '')
 env['PYTHONDONTWRITEBYTECODE'] = '1'
-env['CARGO_TARGET_DIR'] = '/home/qian-qi/credit-envelope-f7e62-cargo-target'
+env['CARGO_TARGET_DIR'] = '/redacted/home/qian-qi/credit-envelope-f7e62-cargo-target'
 env['CARGO_BUILD_JOBS'] = '2'
 env['GIT_TERMINAL_PROMPT'] = '0'
 
