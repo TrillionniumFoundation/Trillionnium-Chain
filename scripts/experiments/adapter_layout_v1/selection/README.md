@@ -245,3 +245,7 @@ from this directory for the [regression tests](test_utility.py) with
 NumPy 2.3.5. Run frontier.py with Python 3.11 or later. A fresh utility
 replay writes replay.json into a new working directory with the adapter
 directory on PYTHONPATH. Existing output is refused.
+
+The [frozen follow-up](FOLLOWUP.md) reports the eligible population,
+inconclusive decisions, poor near-boundary power and a finite-sample
+ceiling under the prescribed error budget.
