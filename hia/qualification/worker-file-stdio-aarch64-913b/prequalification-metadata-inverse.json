@@ -1,0 +1,65 @@
+{
+  "config/hia-migration-additions-v2.json": {
+    "after": {
+      "identity": {
+        "bytes": 298247,
+        "sha256": "d37aeab941132e51bc4f0365846bf89a4d358e061d9d04514293abbbac8619a6"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-source-definition-r2/metadata-inverse/config/hia-migration-additions-v2.json/after",
+      "physical_mode": 420
+    },
+    "before": {
+      "identity": {
+        "bytes": 296008,
+        "sha256": "e06b84adb4d2c9ddbca6ed22e1e24afb6d831f181c42f56c93560e5f8bf5e52d"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-source-definition-r2/metadata-inverse/config/hia-migration-additions-v2.json/before",
+      "physical_mode": 420
+    },
+    "new_git_blob": "080b3ccd2bb2ee3e8903d4aebfffa393ae2f0589",
+    "old_git_blob": "685392d72f0eff6409c1f30a316ceafad45eea5c",
+    "physical_mode": 420
+  },
+  "config/pon/pq-cross-branch-corpus-v1.json": {
+    "after": {
+      "identity": {
+        "bytes": 881928,
+        "sha256": "158f000f73ddb3930caa4a1d03642f4dd9542f00b00cb436c674c36738e2edd9"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-source-definition-r2/metadata-inverse/config/pon/pq-cross-branch-corpus-v1.json/after",
+      "physical_mode": 420
+    },
+    "before": {
+      "identity": {
+        "bytes": 881928,
+        "sha256": "ed36d66e85b348b4fa46d59d3af780f5f9f5279fe5951aec1dc3541f5a530f92"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-source-definition-r2/metadata-inverse/config/pon/pq-cross-branch-corpus-v1.json/before",
+      "physical_mode": 420
+    },
+    "new_git_blob": "fb7aa33caba085906e8025f89e3888cea6cdceec",
+    "old_git_blob": "b4dbda4376e74cc3d6fcd969e4bb5797cf799b9a",
+    "physical_mode": 420
+  },
+  "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+    "after": {
+      "identity": {
+        "bytes": 1897795,
+        "sha256": "9c30c8cc33e295327506324e8b47eebf780d25c44d6afbd4d50aad7ebeb9cb68"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-source-definition-r2/metadata-inverse/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md/after",
+      "physical_mode": 420
+    },
+    "before": {
+      "identity": {
+        "bytes": 1896117,
+        "sha256": "44f0965a0b8a7f968c21e6b87e8c6e8c764eaaa8d10a0ef13f08f149f9ae31e8"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-source-definition-r2/metadata-inverse/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md/before",
+      "physical_mode": 420
+    },
+    "new_git_blob": "9b92303bc5c8a802706f8c1b2ade16977bacde1f",
+    "old_git_blob": "8193e56b75e7e8f4c4beff5f7b50a87372dcdded",
+    "physical_mode": 420
+  }
+}

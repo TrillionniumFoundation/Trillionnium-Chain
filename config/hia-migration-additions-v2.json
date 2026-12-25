@@ -3735,6 +3735,32 @@
         "hia/platform/worker_journal_ack_append_aarch64_v1/static_binding.py",
         "hia/platform/worker_journal_ack_append_aarch64_v1/static_build.py"
       ]
+    },
+    {
+      "id": "platform/worker-journal-file-stdio-aarch64-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux AArch64 ordinary Worker File protocol foundation. The source-owned HIA constructor emits the reviewed 12,288-byte image with an ordinary entry in prior RX zero padding and seven byte-identical retained callable File operations. Qualification requires actual HIA constructor execution, complete object and image binding, original C11/C++17 callers, all 63 retained callable scenarios, and all 35 original Rust/native ordinary protocol cases including eight closed-descriptor and six errno-only notification controls. The ARM test view changes only architecture constants and the explicit private filter dependency. This ownership record does not itself claim completed qualification, Ingress composition, Cargo selection, whole Worker/Node/chain integration, self-hosted compiler, activation, or retirement. Literal platform ISA is not counted as rewritten business HIA.",
+      "sources": [
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_file/observe.py",
+        "hia/platform/worker_journal_file/original.py",
+        "hia/platform/worker_journal_file/qualify.py",
+        "hia/platform/worker_journal_file/rust_reference.rs",
+        "hia/platform/worker_journal_file/verification.py",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/README.md",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/abi.json",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/abi_check.c",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/adapter_linux_aarch64.S",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/contract.py",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/observe.py",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/protocol_validation.py",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/verification.py",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/worker_journal_file.h"
+      ]
     }
   ],
   "production_activation": false,

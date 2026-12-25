@@ -1,0 +1,4427 @@
+{
+  "actual_dependency_input_views": [
+    {
+      "actual_path": "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/dependencies/Cargo.lock",
+      "exact_published_reconstruction_used": false,
+      "historical_original_path_restored": false,
+      "identity": {
+        "bytes": 3904,
+        "sha256": "51c5793f7f59dcb958b13034eef839bbbf319e5f37240826db582dff237bf251"
+      },
+      "name": "dependencies/Cargo.lock",
+      "original_path": "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/dependencies/Cargo.lock",
+      "physical_mode": 420
+    },
+    {
+      "actual_path": "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/dependencies/Cargo.toml",
+      "exact_published_reconstruction_used": false,
+      "historical_original_path_restored": false,
+      "identity": {
+        "bytes": 200,
+        "sha256": "0c2803be68b053e8ea934e04c9b5241b3a7f768dd5d3f7d4dd308f133b322155"
+      },
+      "name": "dependencies/Cargo.toml",
+      "original_path": "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/dependencies/Cargo.toml",
+      "physical_mode": 420
+    },
+    {
+      "actual_path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/original-oracle-dependencies-recovery-r1/retained/original-rust-dependency-inputs/dependency-target/debug/deps/libanyhow-d6f68a1af926b933.rlib",
+      "exact_published_reconstruction_used": true,
+      "historical_original_path_restored": false,
+      "identity": {
+        "bytes": 1623102,
+        "sha256": "6a0642c21d9104a314af2e9ff9e32d4954686fca0f526f072e004e27f2ff3584"
+      },
+      "name": "dependency-target/debug/deps/libanyhow-d6f68a1af926b933.rlib",
+      "original_path": "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/dependency-target/debug/deps/libanyhow-d6f68a1af926b933.rlib",
+      "physical_mode": 420
+    },
+    {
+      "actual_path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/original-oracle-dependencies-recovery-r1/retained/original-rust-dependency-inputs/dependency-target/debug/deps/libbitflags-6daa8cdac5194a24.rlib",
+      "exact_published_reconstruction_used": true,
+      "historical_original_path_restored": false,
+      "identity": {
+        "bytes": 479260,
+        "sha256": "4249d9f890d144b06572d2f13405dcc657832548994d9ac47faab36a50a6968d"
+      },
+      "name": "dependency-target/debug/deps/libbitflags-6daa8cdac5194a24.rlib",
+      "original_path": "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/dependency-target/debug/deps/libbitflags-6daa8cdac5194a24.rlib",
+      "physical_mode": 420
+    },
+    {
+      "actual_path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/original-oracle-dependencies-recovery-r1/retained/original-rust-dependency-inputs/dependency-target/debug/deps/liblinux_raw_sys-ce9ab20649e6f391.rlib",
+      "exact_published_reconstruction_used": true,
+      "historical_original_path_restored": false,
+      "identity": {
+        "bytes": 1427856,
+        "sha256": "f3e27c76b5870fcb601e73ca0bd211b1284c5bee4b8ee2181529f042f576358b"
+      },
+      "name": "dependency-target/debug/deps/liblinux_raw_sys-ce9ab20649e6f391.rlib",
+      "original_path": "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/dependency-target/debug/deps/liblinux_raw_sys-ce9ab20649e6f391.rlib",
+      "physical_mode": 420
+    },
+    {
+      "actual_path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/original-oracle-dependencies-recovery-r1/retained/original-rust-dependency-inputs/dependency-target/debug/deps/librustix-db1904b69f07ece6.rlib",
+      "exact_published_reconstruction_used": true,
+      "historical_original_path_restored": false,
+      "identity": {
+        "bytes": 9143050,
+        "sha256": "143ace629672c580b1b553dd90759c8ece9732d2a56995251af399051972f4ca"
+      },
+      "name": "dependency-target/debug/deps/librustix-db1904b69f07ece6.rlib",
+      "original_path": "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/dependency-target/debug/deps/librustix-db1904b69f07ece6.rlib",
+      "physical_mode": 420
+    },
+    {
+      "actual_path": "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/dependency-target/debug/deps/libtrnm_worker_install_oracle_deps-52c1b21be8ec65ac.rlib",
+      "exact_published_reconstruction_used": false,
+      "historical_original_path_restored": false,
+      "identity": {
+        "bytes": 3808,
+        "sha256": "fa0af8dd0247b03dfd7f745a1750c462df49b3d57f03babdd80364473cbb210a"
+      },
+      "name": "dependency-target/debug/deps/libtrnm_worker_install_oracle_deps-52c1b21be8ec65ac.rlib",
+      "original_path": "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/dependency-target/debug/deps/libtrnm_worker_install_oracle_deps-52c1b21be8ec65ac.rlib",
+      "physical_mode": 420
+    }
+  ],
+  "actual_kernel_flock_and_metadata_refusals": true,
+  "actual_linux_fixture_root": "/tmp/trnm-arm-journal-file-63-hu_3oiim",
+  "actual_observer_processes": 126,
+  "actual_original_cargo_output_aliases": [
+    {
+      "cargo_public_alias": "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/dependency-target/debug/libtrnm_worker_install_oracle_deps.rlib",
+      "device": 43,
+      "identity": {
+        "bytes": 3808,
+        "sha256": "fa0af8dd0247b03dfd7f745a1750c462df49b3d57f03babdd80364473cbb210a"
+      },
+      "inode": 29258,
+      "nlink": 2,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/dependency-target/debug/deps/libtrnm_worker_install_oracle_deps-52c1b21be8ec65ac.rlib",
+      "same_original_cargo_inode": true
+    }
+  ],
+  "actual_owned_fixtures_in_linux_tmpfs": true,
+  "cases": [
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-readonly",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-readonly/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.055091376000063974,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "9bca72fa44e03444e038fa6e2503679436119a06682e3dfb95fc81d86ce29842",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-readonly",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-readonly/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.046091542000112895,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "9bca72fa44e03444e038fa6e2503679436119a06682e3dfb95fc81d86ce29842",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3383,
+          "sha256": "a963588682adf5224231152aa3315c67f0a20a6a6a99362609e452066c9d0a43"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-readonly/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-readonly"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-readwrite",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-readwrite/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05428429199992024,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "d6f50fd067aaee4216ae0cea5c79a4c34811cd33cd29eada0ba1c93ef236173f",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-readwrite",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-readwrite/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04628795899998295,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "d6f50fd067aaee4216ae0cea5c79a4c34811cd33cd29eada0ba1c93ef236173f",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3385,
+          "sha256": "931e1443e3970111340f3db608c72785ff4a5e32a5488fc4942ac69dcf39d6e6"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-readwrite/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-readwrite"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-create",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-create/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05262208399994961,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "ba704a96ee1f45fffa25feefd7648b5be9583a209b46b6cb5a17956d8c41ddd3",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-create",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-create/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.046220166000011886,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "ba704a96ee1f45fffa25feefd7648b5be9583a209b46b6cb5a17956d8c41ddd3",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3375,
+          "sha256": "eff1ebbc14c672aaeb9b6a93e93c063e49f3c2f28aed6338215cc1fc1eb6040b"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-create/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-create"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-readonly-create",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-readonly-create/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.054965667000033136,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "27c370dbefca0a1f8608c9d0ce00541330c6181cd1c3caa3c10dd8070cf24e4b",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-readonly-create",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-readonly-create/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04625883300013811,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "27c370dbefca0a1f8608c9d0ce00541330c6181cd1c3caa3c10dd8070cf24e4b",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1482,
+          "sha256": "3d76f0fa41342ef6ad17a3ed8cda4a096b5d3c6841ff7c24fa9b223c1eebb06c"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-readonly-create/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-readonly-create"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-nul",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-nul/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.0543153749999874,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "ef466ac4c617ab2c1ee4189890800464d972ffa4104d4c676cd363f082b42fa8",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-nul",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-nul/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04434070799993606,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "ef466ac4c617ab2c1ee4189890800464d972ffa4104d4c676cd363f082b42fa8",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1444,
+          "sha256": "4ddbe69d805a3e9b1b2fa192ea81c3a9ed3060fb54d3a09121e257948ceec097"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-nul/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-nul"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-nul-readonly-create",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-nul-readonly-create/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05510145800008104,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "679c09946c64f190ec84a180198683c8b9ad7d835f34bfc6d85f2f5816d6b149",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-nul-readonly-create",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-nul-readonly-create/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.045900999999958,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "679c09946c64f190ec84a180198683c8b9ad7d835f34bfc6d85f2f5816d6b149",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1492,
+          "sha256": "745c9fb5c1c91a53a38c4b169cb91d27a6da865c2ab556ef5538ec34437a6499"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-nul-readonly-create/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-nul-readonly-create"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-empty",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-empty/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.052408374999913576,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e594e9d03b2ca908fa2747fb6ae86311cd9301482e0670409598d9fb762984a2",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-empty",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-empty/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04469150099998842,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e594e9d03b2ca908fa2747fb6ae86311cd9301482e0670409598d9fb762984a2",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1450,
+          "sha256": "471d421bcd7f52d8c7276fdd48de731312aca7283b7ed8c6fd5dc479715235eb"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-empty/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-empty"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-missing",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-missing/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05447641599994313,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c82f557c4b007f64da22cd914b61afd2ec7d9e8245438293a98c3d2861e2949e",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-missing",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-missing/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.046181459000081304,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c82f557c4b007f64da22cd914b61afd2ec7d9e8245438293a98c3d2861e2949e",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1456,
+          "sha256": "fc6c8c926272ca9cd171b96f039141c4299c314018e54354222d59b9106994f8"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-missing/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-missing"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-symlink",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-symlink/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.055122209000046496,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "dceed78454cde80e9c0bdd5b10bbc717c1a82a737779cca63c3af46146b4835b",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-symlink",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-symlink/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04731566700002077,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "dceed78454cde80e9c0bdd5b10bbc717c1a82a737779cca63c3af46146b4835b",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1456,
+          "sha256": "6c821cb23b4218e5b20c9a41ef3976cc879dde2f0f1e58b093f0e35896ffc714"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-symlink/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-symlink"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-hardlink",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-hardlink/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05416349999995873,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "53b5f83c44582841965926a91bf778ee2e8e8ba850391af2c1601ca250a9b05b",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-hardlink",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-hardlink/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04590725000002749,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "53b5f83c44582841965926a91bf778ee2e8e8ba850391af2c1601ca250a9b05b",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1462,
+          "sha256": "0d05a5a2d6e034e6bb01854ba015034d073c105a9f6b9fd9e98b30506966af4c"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-hardlink/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-hardlink"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-directory",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-directory/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05288654200012388,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "78101a2029ae50e93ca1c47142ed4045e566d593aa0b97ed7497fbc274c6c562",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-directory",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-directory/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04615933399986716,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "78101a2029ae50e93ca1c47142ed4045e566d593aa0b97ed7497fbc274c6c562",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1464,
+          "sha256": "a83d1721ca2b7aee813d31960ae7a61bcae412c5911728a09ad467758456eef9"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-directory/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-directory"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-directory-write",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-directory-write/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05261079100000643,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "2eba79e2f0cff561e14ca6953ab8199974634e823d28c99c482ac3be78b4130e",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-directory-write",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-directory-write/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04584920799993597,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "2eba79e2f0cff561e14ca6953ab8199974634e823d28c99c482ac3be78b4130e",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1480,
+          "sha256": "8b711420a6939fa63e7af095887b1671ed61261943d0419447388661e6de4fe4"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-directory-write/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-directory-write"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-fifo",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-fifo/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05415779199984172,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f701254dca0b302510c5de6fd2943cfed67aa118d997cdb18f6ccf62bc9ad132",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-fifo",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-fifo/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04595891600001778,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f701254dca0b302510c5de6fd2943cfed67aa118d997cdb18f6ccf62bc9ad132",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1450,
+          "sha256": "c12806c41e809159feaee7391889f296e7d5def2ffb4f8d57f075807bbaa69a3"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-fifo/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-fifo"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-fifo-write",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-fifo-write/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05621241700009705,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "85a9f32627da2dc470e32988dc53c748d2e66e53151cae01bd3e73f9eb81b711",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-fifo-write",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-fifo-write/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04615674999990915,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "85a9f32627da2dc470e32988dc53c748d2e66e53151cae01bd3e73f9eb81b711",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1468,
+          "sha256": "dcd5ce4fca9396b2ac141b881d445b80442ff94cbb2daa229c110e15cb271581"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-fifo-write/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-fifo-write"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-mode640",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-mode640/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05613454200010892,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "08b75c1cf9cdd834dd93f365cbeb7e4c24ab4b2c280cba03f3a3dacb5ada41fa",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-mode640",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-mode640/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04581954100012808,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "08b75c1cf9cdd834dd93f365cbeb7e4c24ab4b2c280cba03f3a3dacb5ada41fa",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3383,
+          "sha256": "82f38773e6268d22424b17c037fd090a563316dbddba084622490aa0552fdb7e"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-mode640/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-mode640"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-mode644",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-mode644/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05181604199992762,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "b3027315d7ab69a4dd3ae5e9f9b6092a1969668e8c28c06d2f03d66642bd573b",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-mode644",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-mode644/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.044378082999855906,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "b3027315d7ab69a4dd3ae5e9f9b6092a1969668e8c28c06d2f03d66642bd573b",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3383,
+          "sha256": "a1c2871e2c615d9a706c3d6e49db3b8e50d55f3e8c0c17ff495af0bf1bb0fcd7"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-mode644/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-mode644"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-mode660",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-mode660/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05155924999985473,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "152ff0e798f452df1ba8b845658d985e226f17bc90ddb6b68dfd5a51bbe60e39",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-mode660",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-mode660/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04542683299996497,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "152ff0e798f452df1ba8b845658d985e226f17bc90ddb6b68dfd5a51bbe60e39",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1459,
+          "sha256": "b2f3f9233dce74a3f090fef26ef76981b63f51d05f916125c1b896a52d389fdc"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-mode660/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-mode660"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-mode602",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-mode602/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05408966700019846,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "299acbe201c91210336582b8ea40eed6dc7c2698c9118effbdb4b6656eaaab5c",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-mode602",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-mode602/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04550104200006899,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "299acbe201c91210336582b8ea40eed6dc7c2698c9118effbdb4b6656eaaab5c",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1458,
+          "sha256": "2c0f18479996f4e43c93e12aeb06c70b51e4504d79e2c3b943cb61493e226f22"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-mode602/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-mode602"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-mode000",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-mode000/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05417824999994991,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "3614d311c0b822b7cfb63bdb407caaf4b3efb3dba47650a671951800a804bda7",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-mode000",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-mode000/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04794404199992641,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "3614d311c0b822b7cfb63bdb407caaf4b3efb3dba47650a671951800a804bda7",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1456,
+          "sha256": "e983d3e9d6dabe80dc75c8ea8d3763fd21ac97003d3dc79348907749844a4578"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-mode000/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-mode000"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-foreign-owner",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-foreign-owner/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.054939957999977196,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "8046d327b1f58cc1f88da55e66b271afd4162e0f4fb6a967a79fa36b1c7ecd1b",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-foreign-owner",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-foreign-owner/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.048430292000148256,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "8046d327b1f58cc1f88da55e66b271afd4162e0f4fb6a967a79fa36b1c7ecd1b",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1477,
+          "sha256": "49d4d1d879d3cbd00a04cabaf3b3a3fd638f3bde5ddfe2beb08dd4f75d36870e"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-foreign-owner/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-foreign-owner"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-raw-unix-name",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-raw-unix-name/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05437991700000566,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "18df50ea9ff6b8c7137b572d9ba98278cd660485616d91ac36609d52cdd5f5f2",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-raw-unix-name",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-raw-unix-name/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04606812500014712,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "18df50ea9ff6b8c7137b572d9ba98278cd660485616d91ac36609d52cdd5f5f2",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3401,
+          "sha256": "697e8505051f5c4a96c59feb8be37d6d7948e0cbaf9899e6dcbcfa9118106c01"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-raw-unix-name/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-raw-unix-name"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-trailing-slash",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-trailing-slash/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05461949999994431,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "9c3f3863d3196cf9b874aed0e20a550e9bde11566f3ffc4c63f64db22d79f659",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-trailing-slash",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-trailing-slash/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04581054199979917,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "9c3f3863d3196cf9b874aed0e20a550e9bde11566f3ffc4c63f64db22d79f659",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1477,
+          "sha256": "f0e740f297da9bd09b0ce5d0e3cbe3f0e548aad1db94265fd2edfad053571da4"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-trailing-slash/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-trailing-slash"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "open-overlong-component",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-overlong-component/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.0547646249999616,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "8fad9ec900628798bf4db6c13a9ac57bc603059f565c496631697d4dbe370876",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "open-overlong-component",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/open-overlong-component/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04497120900009577,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "8fad9ec900628798bf4db6c13a9ac57bc603059f565c496631697d4dbe370876",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1489,
+          "sha256": "a411d2c64603cec13f46513d8159c8946df4930862678f26030cf239664066c7"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/open-overlong-component/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "open-overlong-component"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "named-unchanged",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-unchanged/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05595758399999795,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "80e527a0ad9b488e7635e6ed3be5fcd781dba75018f04abcd3def35def937ebd",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "named-unchanged",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-unchanged/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04463004099989121,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "80e527a0ad9b488e7635e6ed3be5fcd781dba75018f04abcd3def35def937ebd",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3527,
+          "sha256": "589904eb5349b719a1bd4eac0cefc3fea9af22fee86c72873d5b621aaf3e0c49"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/named-unchanged/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "named-unchanged"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "named-replaced-inode",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-replaced-inode/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05440504200009855,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "644ff1de947d13380953c0eb69bffc7c115ef1803e7f12abe1e952b98bfc5f4b",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "named-replaced-inode",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-replaced-inode/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04571058400006223,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "644ff1de947d13380953c0eb69bffc7c115ef1803e7f12abe1e952b98bfc5f4b",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3559,
+          "sha256": "7828f792c168f0822a313c9b4ae913f9774a809a038e7e897b101b25bac2ecff"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/named-replaced-inode/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "named-replaced-inode"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "named-unlinked",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-unlinked/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05514183399986905,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "3f3691899990021652162f54a8f2c2537428ddadef0d9d2ca56884c7264006c2",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "named-unlinked",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-unlinked/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04634562499995809,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "3f3691899990021652162f54a8f2c2537428ddadef0d9d2ca56884c7264006c2",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3543,
+          "sha256": "4a28285298a33684c17151baa5d3ea2007753102364c77fa7a7fab6915ff2a12"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/named-unlinked/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "named-unlinked"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "named-symlink",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-symlink/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05515908400002445,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "a54de1479cdfe29a3e795506eca576ebbf1e3f0a394db0552a42d82054cc2df9",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "named-symlink",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-symlink/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04791870899998685,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "a54de1479cdfe29a3e795506eca576ebbf1e3f0a394db0552a42d82054cc2df9",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3542,
+          "sha256": "bf68c52d5c290460725950128a235d26eeae9589183877b8f2ad563e77483bff"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/named-symlink/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "named-symlink"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "named-directory",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-directory/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05671404200006691,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "8f59c5d0cd353086a9117d0235dce27c58ce3bf1663731f74d945638e8ff055d",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "named-directory",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-directory/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04672220799989191,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "8f59c5d0cd353086a9117d0235dce27c58ce3bf1663731f74d945638e8ff055d",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3548,
+          "sha256": "b2eb1b9da72e3c90df868460e5aa2ce5f81667c27828fa7b00c83519155f30e0"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/named-directory/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "named-directory"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "named-mode-changed",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-mode-changed/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05645254199998817,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "216b5028833458243d8ebf180791062227beb10fe4cb1f5947c2dc4edd01e485",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "named-mode-changed",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-mode-changed/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.045996916999911264,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "216b5028833458243d8ebf180791062227beb10fe4cb1f5947c2dc4edd01e485",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3536,
+          "sha256": "f948478686fcdd7aa45cd3ff8571570994910683026dc54f2112ade25c19020f"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/named-mode-changed/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "named-mode-changed"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "named-hardlink-added",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-hardlink-added/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05462270899988653,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f82e378d293d224345dad4bdd204f40c7ff777f642b07f3b7cd48b330365d316",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "named-hardlink-added",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-hardlink-added/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.046136292000028334,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f82e378d293d224345dad4bdd204f40c7ff777f642b07f3b7cd48b330365d316",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3543,
+          "sha256": "32bf30666c64d1d1b120d0feee4372a58aac4509dc00541a1793603dcbc5e76d"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/named-hardlink-added/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "named-hardlink-added"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "named-size-changed",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-size-changed/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.054401999999981854,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "fd07fede1f110ddc1617ba818945c85f7bb4e813e407e358ef2fcdfc187a202a",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "named-size-changed",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-size-changed/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.046684041999924375,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "fd07fede1f110ddc1617ba818945c85f7bb4e813e407e358ef2fcdfc187a202a",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3537,
+          "sha256": "c2eacf3302c04d20ed12952a7778d96a4e2dab09644dbf1e5f647f2b1b31249e"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/named-size-changed/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "named-size-changed"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "named-renamed-back",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-renamed-back/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05308054199986145,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "ee019edb24fb32c6f3c6bfc8ddc6d61bb9a5e6688dce61448167e4082d98ad26",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "named-renamed-back",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-renamed-back/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04606320800007779,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "ee019edb24fb32c6f3c6bfc8ddc6d61bb9a5e6688dce61448167e4082d98ad26",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3538,
+          "sha256": "ab6ded51915aab3e4c1e092488c966e1f9165f11e89cde5b83a4cef4f5d20263"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/named-renamed-back/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "named-renamed-back"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "named-at-renamed",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-at-renamed/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.054875374999937776,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c8a2fd886578c6143113fb1a07ad8c0bd9013be8a6c8f482e30d770e832bcbc1",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "named-at-renamed",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-at-renamed/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04524908400003369,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c8a2fd886578c6143113fb1a07ad8c0bd9013be8a6c8f482e30d770e832bcbc1",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3537,
+          "sha256": "e6563154d262a93cbe52660891ad4e949911b87be7d66c335cda97d554686db5"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/named-at-renamed/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "named-at-renamed"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "named-at-wrong-inode",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-at-wrong-inode/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05305604199998015,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "aa423cd4d4c87a00c1f754f1cacbd288b57d951bf982e19331ab2a928b721c13",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "named-at-wrong-inode",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-at-wrong-inode/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04664895800010527,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "aa423cd4d4c87a00c1f754f1cacbd288b57d951bf982e19331ab2a928b721c13",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3569,
+          "sha256": "28eb5db703fe843c10a49ee8e866de639674e99735706824e0527af91bfc311a"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/named-at-wrong-inode/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "named-at-wrong-inode"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "named-at-missing",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-at-missing/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05432112500011499,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "0c52d4fb56d1ce91ebad5fc244c68ffc4335f93d9b1b0899effff792d065d19e",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "named-at-missing",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-at-missing/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04645658399999775,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "0c52d4fb56d1ce91ebad5fc244c68ffc4335f93d9b1b0899effff792d065d19e",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3555,
+          "sha256": "ae7056ff85405f7b9e7e0ad1db0e0882a03ec2abc3e7deff7ddd13d0c7396d97"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/named-at-missing/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "named-at-missing"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "named-at-raw-unix-name",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-at-raw-unix-name/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05363079199992171,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "dec49a42157742c40450eaf3c896fd92d548dbe8c3a80dc3af3a8dc00fa0eca9",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "named-at-raw-unix-name",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-at-raw-unix-name/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04458399999998619,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "dec49a42157742c40450eaf3c896fd92d548dbe8c3a80dc3af3a8dc00fa0eca9",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3556,
+          "sha256": "4791ff3a5c3d3e309d461dabc3227708463519480d21d3bd46921845bd2be4a7"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/named-at-raw-unix-name/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "named-at-raw-unix-name"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "named-at-nul",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-at-nul/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05493958300007762,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "25b9884a42600dfd0c979465aadd4854e9451ac675f0582be1ba2c6cdd44915a",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "named-at-nul",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-at-nul/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.046649999999999636,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "25b9884a42600dfd0c979465aadd4854e9451ac675f0582be1ba2c6cdd44915a",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3545,
+          "sha256": "6523ed63ef85be53e0ca7111fca55d4710c16087e6a9db020501f933c8fb89f7"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/named-at-nul/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "named-at-nul"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "named-at-empty",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-at-empty/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05597391699984655,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "9b8e299ce4f6655017a591e27da5c1c374a2444eea0c04fbe926a392c242197f",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "named-at-empty",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/named-at-empty/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04460754100000486,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "9b8e299ce4f6655017a591e27da5c1c374a2444eea0c04fbe926a392c242197f",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3547,
+          "sha256": "b250a09fe3aa8bc5f4a207d470e058d8421e46e73fff3eeee5dae0f418e0c180"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/named-at-empty/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "named-at-empty"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "lock-exclusive",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-exclusive/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05380062499989435,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "a4db8e887271128c88e011949f54242f8736e7eb9b40c5a34365c2e1e54e58c0",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "lock-exclusive",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-exclusive/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04688712500001202,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "a4db8e887271128c88e011949f54242f8736e7eb9b40c5a34365c2e1e54e58c0",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3703,
+          "sha256": "ecc3ee9baf0970c9bef0a3b119ec17b2ba9dd865d358a707f4a190d6279cf0f0"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/lock-exclusive/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "lock-exclusive"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "lock-shared",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-shared/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05486900000005335,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "7e8314d8eace7cb8c247f395416ef81ee11b2b133cb30bacbfb067871ef24672",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "lock-shared",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-shared/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.045926875000077416,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "7e8314d8eace7cb8c247f395416ef81ee11b2b133cb30bacbfb067871ef24672",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3690,
+          "sha256": "e385898e3f2f137354e4886a52d6dbde88974549fbaab19a05ad072d7aca6fc6"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/lock-shared/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "lock-shared"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "lock-exclusive-conflict",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-exclusive-conflict/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05620475000000624,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "28b9161a2eba230a4e0c005500d3eb76a8fddc6a80e99bc02a727b7102944df7",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "lock-exclusive-conflict",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-exclusive-conflict/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04561608399990291,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "28b9161a2eba230a4e0c005500d3eb76a8fddc6a80e99bc02a727b7102944df7",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3886,
+          "sha256": "4d7e69446cdf0742b200ead93bd1e1f7c8d0193cfbd590de39f2ccd3ed887929"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/lock-exclusive-conflict/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "lock-exclusive-conflict"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "lock-shared-conflict",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-shared-conflict/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.055595082999843726,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "035d720bc89847bb8f27332448907c63eb59bcc335d3005db80f7e3db7b03c13",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "lock-shared-conflict",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-shared-conflict/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.0469140420000258,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "035d720bc89847bb8f27332448907c63eb59bcc335d3005db80f7e3db7b03c13",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3875,
+          "sha256": "539ba9fdb57ed9e1e07a99b3175c1793eb850e59eedf58bc06be491ec7ddfd7d"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/lock-shared-conflict/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "lock-shared-conflict"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "lock-shared-coexist",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-shared-coexist/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05863195799997811,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "a937869ae3be3ebc0e4e51caf1ed88fca327299b0c3590c91f7b8fb70937aeed",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "lock-shared-coexist",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-shared-coexist/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.0468350419998842,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "a937869ae3be3ebc0e4e51caf1ed88fca327299b0c3590c91f7b8fb70937aeed",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3872,
+          "sha256": "a3f7512e1e45cfc9ff72571c12117d49837494bd6890f566810a789e98a60307"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/lock-shared-coexist/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "lock-shared-coexist"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "lock-conversion-conflict",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-conversion-conflict/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05421750000004977,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "fe4ab67c57c8288ac44296e7f7c7f940b541a83236af697d14bb832c6a29b473",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "lock-conversion-conflict",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-conversion-conflict/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04826354099986929,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "fe4ab67c57c8288ac44296e7f7c7f940b541a83236af697d14bb832c6a29b473",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 4404,
+          "sha256": "6b0cbe495fb2b57e7ee6ef38b47447b87a6cd87cdc01fc80bf9b9867844786ba"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/lock-conversion-conflict/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "lock-conversion-conflict"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "lock-deadline",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-deadline/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.5602807500001745,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "7080659dafa7e246fdb0f0f7714f0e9a5e9bfbc266d141a5ad04e7be2cdd7f31",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "lock-deadline",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-deadline/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.5573230840000178,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "7080659dafa7e246fdb0f0f7714f0e9a5e9bfbc266d141a5ad04e7be2cdd7f31",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3809,
+          "sha256": "db6d9064c1e4d58a64dce4d9ff7affe4fd2c3cd8ad7b350ab2e090f5e7ece071"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/lock-deadline/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "lock-deadline"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "lock-delayed-release",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-delayed-release/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.10529695800005356,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "1cf0392ba4c6453b993028275e2f737c2c004fcd8527346e8233001c711e69d1",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "lock-delayed-release",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-delayed-release/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.09262616600017282,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "1cf0392ba4c6453b993028275e2f737c2c004fcd8527346e8233001c711e69d1",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3809,
+          "sha256": "3bbfa712c23536df56959eb470c99965d0b532bcaad4270d2dade4921de52313"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/lock-delayed-release/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "lock-delayed-release"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "lock-release-authority",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-release-authority/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.06623791600009099,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c72257191294724a612fc7abf04e443485eeb6bd84755ae2dac61edbd8d4245d",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "lock-release-authority",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-release-authority/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04629212500003632,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c72257191294724a612fc7abf04e443485eeb6bd84755ae2dac61edbd8d4245d",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3900,
+          "sha256": "02687f4939bee9b75b92266e27cabba5318fa1ab68c35cd64f2d3f9ec54f35c5"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/lock-release-authority/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "lock-release-authority"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "lock-repeat",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-repeat/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.056096165999861114,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "37ccab36e57b046d0916210700d7b06e73ed6516c85b69b0fc76af6f8e06eb9e",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "lock-repeat",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/lock-repeat/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.0457475829998657,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "37ccab36e57b046d0916210700d7b06e73ed6516c85b69b0fc76af6f8e06eb9e",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 4318,
+          "sha256": "9f14dfdb9b7e005003f61e61104c5578a56ded241e607111e68b2806e554b940"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/lock-repeat/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "lock-repeat"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "fault-open-eacces",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-open-eacces/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05550420899999153,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "4bdeb5f37f7c1ea773e436ff36c5264a9521b7ce346dce0a076352c61ee34cb7",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "fault-open-eacces",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-open-eacces/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04593395899996722,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "4bdeb5f37f7c1ea773e436ff36c5264a9521b7ce346dce0a076352c61ee34cb7",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1767,
+          "sha256": "dbdaf1b36250242dba5118a0b128b5bbf4c7c3f19ae74393766c7329d65268f4"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/fault-open-eacces/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "fault-open-eacces"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "fault-open-eio",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-open-eio/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05310254199980591,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c32d6615c85badf33cdb06a18a70c7e120ac79882e1a83caafdd6c5f0876a18f",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "fault-open-eio",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-open-eio/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.0465715000000273,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c32d6615c85badf33cdb06a18a70c7e120ac79882e1a83caafdd6c5f0876a18f",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 1756,
+          "sha256": "515275b1c310b1dcf39816d55cc4e0b6033497a823998c385988e45a9b8023c0"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/fault-open-eio/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "fault-open-eio"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "fault-flock-eintr",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-flock-eintr/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05383395900003052,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c044333bc2044fb4442a234801b2b8335d916fe561ba4caec8a650e9cc9b055d",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "fault-flock-eintr",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-flock-eintr/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04719025000008514,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c044333bc2044fb4442a234801b2b8335d916fe561ba4caec8a650e9cc9b055d",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 4060,
+          "sha256": "d4e32ebb608c9f2972e513a06faee310bfa99eb070958be5eb28b14022c95933"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/fault-flock-eintr/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "fault-flock-eintr"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "fault-flock-ebadf",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-flock-ebadf/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05372312500003318,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f88301a7b14e574650ea89c2c46f2f5e4c643dd128507dbbf9f67bed4f029007",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "fault-flock-ebadf",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-flock-ebadf/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04616120799983037,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f88301a7b14e574650ea89c2c46f2f5e4c643dd128507dbbf9f67bed4f029007",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 4060,
+          "sha256": "c4154493fdf797779dfb68a45b37ee54fcac0857be88740e8f5ea284ba758276"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/fault-flock-ebadf/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "fault-flock-ebadf"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "fault-flock-eio",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-flock-eio/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05414887499978249,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c685db4c6b9d457d013b74358fd8e2f12f70dc8ab87a7c7e162e3dfd3ac670bd",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "fault-flock-eio",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-flock-eio/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04467945900000814,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c685db4c6b9d457d013b74358fd8e2f12f70dc8ab87a7c7e162e3dfd3ac670bd",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 4054,
+          "sha256": "36b1ccedb1193f47a706410d42a08316515017d2a3cdfb16ecf576025fe47b0a"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/fault-flock-eio/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "fault-flock-eio"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "fault-flock-again",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-flock-again/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05136870799992721,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "cfedb3fe83a2b44fdb6fcb593a792d0dd097b80f8418d8200d59367e31c2d20b",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "fault-flock-again",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-flock-again/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04578395799990176,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "cfedb3fe83a2b44fdb6fcb593a792d0dd097b80f8418d8200d59367e31c2d20b",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 4008,
+          "sha256": "facba76c21b56afdd95754a8c2aa2e30425964199513afddcea43319676b6d3a"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/fault-flock-again/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "fault-flock-again"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "fault-cold-statx-eperm",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-cold-statx-eperm/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05638245899990579,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "73949686fd07f65860815007f24f932f57806083a39bd19c39fc1fe0d2d44fee",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "fault-cold-statx-eperm",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-cold-statx-eperm/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.048455332999992606,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "73949686fd07f65860815007f24f932f57806083a39bd19c39fc1fe0d2d44fee",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3705,
+          "sha256": "7d7ba4286397358c49c75f9265cef0a41ac495f541b34dd0f23f819e622d14a7"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/fault-cold-statx-eperm/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "fault-cold-statx-eperm"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "fault-cold-statx-enosys",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-cold-statx-enosys/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05404629100007696,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "2c65d541a82230b46233acf79bf2376ced2856dc80dd42fd9fbc485c0ac344ed",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "fault-cold-statx-enosys",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-cold-statx-enosys/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04625258400005805,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "2c65d541a82230b46233acf79bf2376ced2856dc80dd42fd9fbc485c0ac344ed",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3715,
+          "sha256": "1a88830467aaa7f0b6fc6d14abead4b1bf4f35a063db631bbdd2c48b71e62f76"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/fault-cold-statx-enosys/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "fault-cold-statx-enosys"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "fault-warm-statx-eintr",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-warm-statx-eintr/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05428020799990918,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "5d2e544deaddb8a40acd8b2a91cf11a535cb61f06f2926b3f3b520bcc8891697",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "fault-warm-statx-eintr",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-warm-statx-eintr/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04646849999994629,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "5d2e544deaddb8a40acd8b2a91cf11a535cb61f06f2926b3f3b520bcc8891697",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 4087,
+          "sha256": "b1b4aaebe85003c37ff3af06f18c1f618c4476e28292f2c9d7f7bd6748732906"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/fault-warm-statx-eintr/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "fault-warm-statx-eintr"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "fault-warm-statx-eio",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-warm-statx-eio/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05350845899988599,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "8307397cf1d57b100fca6aaa77b0aecd13d95224d7432d1e314df9ee38dd0c4e",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "fault-warm-statx-eio",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-warm-statx-eio/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04677583400007279,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "8307397cf1d57b100fca6aaa77b0aecd13d95224d7432d1e314df9ee38dd0c4e",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 4084,
+          "sha256": "bac7d144490a95cdab5ea9148807740cf837d0e618a51e71a1ffff8f60621a4e"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/fault-warm-statx-eio/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "fault-warm-statx-eio"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "fault-named-statx-eio",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-named-statx-eio/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05522304099986286,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f53d40d4b88d2d4577cc9f169ea5d635eb4d4695cbe18c3dcffb51a401496b30",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "fault-named-statx-eio",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-named-statx-eio/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.046719417000076646,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f53d40d4b88d2d4577cc9f169ea5d635eb4d4695cbe18c3dcffb51a401496b30",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3860,
+          "sha256": "d65edd8875e08b88c03a97b4d7e2ab022a3a6b0e0396822e4255a4f3790f3c84"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/fault-named-statx-eio/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "fault-named-statx-eio"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "fault-named-directory-opened-eio",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-named-directory-opened-eio/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.0559043749999546,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "a988f33749bb8525d0b422e15bd6f6d6d17ccedb3689646af025bdaa650d0895",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "fault-named-directory-opened-eio",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-named-directory-opened-eio/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.045614249999971435,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "a988f33749bb8525d0b422e15bd6f6d6d17ccedb3689646af025bdaa650d0895",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3950,
+          "sha256": "e3340e48c504ce1a1fc8ae7c7e8c293251d6a07366f95745d80ac03822d34616"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/fault-named-directory-opened-eio/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "fault-named-directory-opened-eio"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "fault-named-missing-opened-eio",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-named-missing-opened-eio/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.051508624999996755,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c6bf8cb5a8cdafaab78431ef0aebea8cbb15edc64aeab6914e5a5aa7a0ddee64",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "fault-named-missing-opened-eio",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-named-missing-opened-eio/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.046281916999987516,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c6bf8cb5a8cdafaab78431ef0aebea8cbb15edc64aeab6914e5a5aa7a0ddee64",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3945,
+          "sha256": "44cec8b57dc3d03ca6803fc50682b27ac5b0ea0d636c8c95f15a740758c4ad97"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/fault-named-missing-opened-eio/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "fault-named-missing-opened-eio"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "fault-close-eio",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-close-eio/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05472537499986174,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "659d2d255a452ee8e2e9022777b709c52b171b38544993128a059293c58560ff",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "fault-close-eio",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/fault-close-eio/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04567058299994642,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "659d2d255a452ee8e2e9022777b709c52b171b38544993128a059293c58560ff",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 3746,
+          "sha256": "13ef232a29a674bd3e378fdcef1f54e9500f3a16dfbf1c8391d212ce7e54433f"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/fault-close-eio/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "fault-close-eio"
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "original",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference.so",
+            "--scenario",
+            "independent-owners",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/independent-owners/original"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.05873345800000607,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f4bf9b8673098d2d5ac9853e0cb11eb212ab13c80e6202eb527cbc6e99d6094e",
+          "timed_out": false,
+          "timeout_seconds": 30
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "hia.platform.worker_journal_file_stdio_aarch64_v1.observe",
+            "--backend",
+            "native",
+            "--artifact",
+            "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin",
+            "--scenario",
+            "independent-owners",
+            "--output",
+            "/tmp/trnm-arm-journal-file-63-hu_3oiim/independent-owners/native"
+          ],
+          "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/repository",
+          "exit_code": 0,
+          "seconds": 0.04517087499993977,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f4bf9b8673098d2d5ac9853e0cb11eb212ab13c80e6202eb527cbc6e99d6094e",
+          "timed_out": false,
+          "timeout_seconds": 30
+        }
+      ],
+      "full_comparison": {
+        "identity": {
+          "bytes": 24684,
+          "sha256": "8176ffec8b2918a8b0d86e616880e7eb9bd13c07212734be2baf7cc337d08cbb"
+        },
+        "mode": 384,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/cases/independent-owners/comparison.json"
+      },
+      "same_original_result": true,
+      "scenario": "independent-owners"
+    }
+  ],
+  "closed_standard_fd_case_count": 8,
+  "commands": [],
+  "delayed_release_observed": true,
+  "errno_only_notification_case_count": 6,
+  "exact_original_dependency_recovery": {
+    "identity": {
+      "bytes": 41532,
+      "sha256": "4d6c2a5fb7b6b34e2a12f4cf25caad37777ff9fcf415a015e46b41b3d5a0f6dd"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/original-oracle-dependencies-recovery-r1/result.json"
+  },
+  "final_source_interval_unchanged": true,
+  "independent_owners": 8,
+  "index_unchanged": true,
+  "lock_deadline_seconds": 0.5,
+  "ordinary_hia_artifact": {
+    "identity": {
+      "bytes": 12288,
+      "sha256": "c34e51f914ff25a39ce102ed56e6fcb3c29bcd0abf940bd101ffc65f6624a3aa"
+    },
+    "mode": 493,
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/hia-ordinary-file.elf"
+  },
+  "ordinary_protocol_qualified": true,
+  "ordinary_transport_qualified": true,
+  "original_c_and_cpp_callers_passed": true,
+  "original_caller_status": "CALLABLE_ARM_ORDINARY_FILE_HIA_IMAGE_AND_ORIGINAL_C_CALLERS_PASSED",
+  "original_open_error_order_preserved": true,
+  "original_oracle": {
+    "identity": {
+      "bytes": 15781,
+      "sha256": "03bc67b5f90281072cc0f8f77aca44eab9bc43cc4c592e3e8af01eb2b1dd09fe"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/result.json"
+  },
+  "original_oracle_qualification_source_differs_from_current_full_map": true,
+  "original_oracle_reuse_requires_actual_current_recovered_bodies_template_dependencies_and_tools": true,
+  "original_protocol_readback_passed": true,
+  "protocol_architecture_projection": {
+    "complete_function_inverses": {
+      "identity": {
+        "bytes": 17313,
+        "sha256": "ae43bfa8b4e71d920849bda3e448eceb39e634e56d87dfa59b2ebdda02f3cfce"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/complete-original-protocol-architecture-inverses.json"
+    },
+    "original_module_globals_modified": false,
+    "original_outcomes_and_budgets_unchanged": true,
+    "source_pins": {
+      "hia/platform/worker_journal_file/observe.py": {
+        "bytes": 27004,
+        "sha256": "9096bd096c5cc23f3b8728babd456944755cdfa72a3a1460309c3bb662376406"
+      },
+      "hia/platform/worker_journal_file/original.py": {
+        "bytes": 8583,
+        "sha256": "f1fb76999fcd20fa294fd4b5cf12e3efc46e00a4471faade6c00d7c2ba446f5f"
+      },
+      "hia/platform/worker_journal_file/qualify.py": {
+        "bytes": 49040,
+        "sha256": "7d2853a1467af65e953ca1562aca4402a0b2b543a69abce82b1556bf40769de5"
+      },
+      "hia/platform/worker_journal_file/verification.py": {
+        "bytes": 23989,
+        "sha256": "f96a7a97c6cb3ee2559e4f5c1a4fdb595fb6d50d14f1ef80be09963108f76b2e"
+      },
+      "hia/platform/worker_subreaper_shared/controls.py": {
+        "bytes": 16895,
+        "sha256": "fe20ea7e6c63920df67b0c53b6feb5126444967d3173bd0dea79d064743e6231"
+      }
+    }
+  },
+  "protocol_artifacts": {
+    "native": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/hia-ordinary-file.elf",
+    "original": "/Users/qianqi/chain-hia-913b-worker-task-lock-aarch64-product-r1/file-owner-original-oracle-r1/products/qualification/journal-reference"
+  },
+  "protocol_control_count": 35,
+  "protocol_controls": {
+    "controls": 35,
+    "rows": [
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "ordinary",
+        "partial_output_bytes": 0,
+        "responses": 7,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "retry-open",
+        "partial_output_bytes": 0,
+        "responses": 3,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "live-eof",
+        "partial_output_bytes": 0,
+        "responses": 1,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "empty",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 64,
+        "journal_bytes_unchanged": true,
+        "name": "unknown",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 64,
+        "journal_bytes_unchanged": true,
+        "name": "partial-header",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 64,
+        "journal_bytes_unchanged": true,
+        "name": "partial-path",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 64,
+        "journal_bytes_unchanged": true,
+        "name": "bad-boolean",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 64,
+        "journal_bytes_unchanged": true,
+        "name": "bad-create-boolean",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 64,
+        "journal_bytes_unchanged": true,
+        "name": "bad-try-boolean",
+        "partial_output_bytes": 0,
+        "responses": 1,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 64,
+        "journal_bytes_unchanged": true,
+        "name": "bad-wait-boolean",
+        "partial_output_bytes": 0,
+        "responses": 1,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 64,
+        "journal_bytes_unchanged": true,
+        "name": "lock-without-owner",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 64,
+        "journal_bytes_unchanged": true,
+        "name": "duplicate-open",
+        "partial_output_bytes": 0,
+        "responses": 1,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 64,
+        "journal_bytes_unchanged": true,
+        "name": "unused-argument",
+        "partial_output_bytes": 0,
+        "responses": 1,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 71,
+        "journal_bytes_unchanged": true,
+        "name": "readerless-stdout",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 71,
+        "journal_bytes_unchanged": true,
+        "name": "stdout-enospc",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 64,
+        "journal_bytes_unchanged": true,
+        "name": "stdin-directory",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 71,
+        "journal_bytes_unchanged": true,
+        "name": "open-length-u64max",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 71,
+        "journal_bytes_unchanged": true,
+        "name": "open-length-highbit",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 71,
+        "journal_bytes_unchanged": true,
+        "name": "named-length-u64max",
+        "partial_output_bytes": 0,
+        "responses": 1,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 71,
+        "journal_bytes_unchanged": true,
+        "name": "named-length-highbit",
+        "partial_output_bytes": 0,
+        "responses": 1,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "closed-stdin",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "closed-stdout-readonly",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "closed-stdout-writable",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "closed-stderr",
+        "partial_output_bytes": 0,
+        "responses": 1,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "closed-stdin-stdout",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "closed-stdin-stderr",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "closed-stdout-stderr",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "closed-all-standard-fds",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 64,
+        "journal_bytes_unchanged": true,
+        "name": "stdin-eintr-first",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "stdin-eintr-after-byte",
+        "partial_output_bytes": 0,
+        "responses": 1,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "stdin-ebadf-first",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 64,
+        "journal_bytes_unchanged": true,
+        "name": "stdin-ebadf-after-byte",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "stdout-ebadf",
+        "partial_output_bytes": 0,
+        "responses": 0,
+        "same_original_result": true
+      },
+      {
+        "exit_code": 0,
+        "journal_bytes_unchanged": true,
+        "name": "stdout-ebadf-newline",
+        "partial_output_bytes": 31,
+        "responses": 0,
+        "same_original_result": true
+      }
+    ],
+    "status": "PASS"
+  },
+  "qualified_c_callers": {
+    "identity": {
+      "bytes": 106649,
+      "sha256": "79145ffdae0c048bf2bbc9b3750baba2325b49b411959f1db0b47fef01e41162"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/result.json"
+  },
+  "qualified_hia_image": {
+    "identity": {
+      "bytes": 12288,
+      "sha256": "c34e51f914ff25a39ce102ed56e6fcb3c29bcd0abf940bd101ffc65f6624a3aa"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-callable-validation-r1/products/qualification/hia-emitted-callable-image.bin"
+  },
+  "research_targets": [],
+  "scenario_count": 63,
+  "schema": "trnm.worker-arm-file-stdio-complete-semantics-native.v1",
+  "source_after": {
+    "identity": {
+      "bytes": 2096433,
+      "sha256": "c7486d51d8a95b62c3c380498d7f35d08ff70e3e60341ace91a0c7456e2148ca"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/source-after.json"
+  },
+  "source_before": {
+    "identity": {
+      "bytes": 2096433,
+      "sha256": "c7486d51d8a95b62c3c380498d7f35d08ff70e3e60341ace91a0c7456e2148ca"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-complete-semantics-native-r2/products/qualification/source-before.json"
+  },
+  "source_definition": {
+    "identity": {
+      "bytes": 16823,
+      "sha256": "2288c5d34d7ffb1ac07bb6ab6951ff2145a974b29f88c50cb10962badd3aea0e"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-aarch64-product-c-r1/stdio-source-admission-r3/result.json"
+  },
+  "source_interval_unchanged": true,
+  "status": "ALL_63_CALLABLE_AND_35_ORDINARY_FILE_PROTOCOL_CASES_PASSED",
+  "unchanged_original_four_operation_bodies": true,
+  "whole_task_lock_qualified": false,
+  "whole_worker_qualified": false
+}

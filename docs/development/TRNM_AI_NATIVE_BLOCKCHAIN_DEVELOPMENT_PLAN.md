@@ -21583,3 +21583,13 @@ The frozen 10,780-file source snapshot completed all original default, feature-u
 Complete original reports, command outputs, source/format inverses, runtime records, finite peer reviews and prior natural failures are retained at hia/qualification/worker-combined-aarch64-913b/README.md. The qualified source-map SHA-256 is 3b651357784a51ad304be88eb714028768d2ecedea77f29dfa4336572e256b55. Publication changes after that snapshot are explicitly limited to this sole-plan append, seven existing corpus source-object pointers, and the new evidence directory; none belongs to the nine native/compatibility source domains.
 
 This increment does not close the whole Worker 9/27/36 matrix or service budgets. TaskLock, Ack, Log and Ingress owners remain outside this increment. Whole-chain qualification, package retirement and production activation remain unaccepted; the original migration inventory continues to report nine open global gates and zero retired packages.
+
+## Worker File ordinary stdio foundation for the AArch64 Ingress path
+
+The additive source namespace is `hia/platform/worker_journal_file_stdio_aarch64_v1`. It extends the published callable File image with its ordinary request/response transport. The existing seven callable operations and their complete instruction bytes remain unchanged. The new ordinary entry occupies prior RX zero padding; the statx cache remains in the separate RW page.
+
+The source and ownership definition precedes complete qualification. Actual platform authoring has assembled and linked the fixed image, checked the native Linux ABI, and executed empty-input and unknown-command smoke cases. Those results are not a substitute for execution of the HIA constructor or the original complete semantics.
+
+Required acceptance remains: the real HIA constructor and all rejection cases; complete object/text/relocation and immutable image binding; original C11/C++17 callers; every retained 63-case callable File scenario; and all 35 original Rust/native ordinary protocol cases with unchanged outcomes and budgets. The eight closed-standard-descriptor cases and six errno-only notification cases are included. The ARM qualification view projects only architecture numbers and its explicitly bound private filter dependency; original test bodies, rosters, globals and thresholds are preserved.
+
+This work does not declare full Ingress composition, whole Worker/Node/chain integration, Cargo selection, ARM compiler self hosting, production activation, or retirement. Literal platform ISA is not counted as business HIA. Existing global gates and legacy-retirement decisions retain their previous status.
