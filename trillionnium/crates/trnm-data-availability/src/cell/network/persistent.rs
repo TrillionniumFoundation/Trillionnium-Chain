@@ -499,6 +499,12 @@ fn serve_connection_profile(
     requests_left: &AtomicU64,
     responses: &ResponseBudget,
 ) -> u64 {
+    // This protocol has one in-flight request and writes the small header
+    // and payload separately. Do not delay the second write for a header ACK.
+    // A failed option affects only this connection. No request is read.
+    if stream.set_nodelay(true).is_err() {
+        return 0;
+    }
     let (max_requests, profile) = request_profile;
     let mut completed = 0;
     for _ in 0..max_requests {

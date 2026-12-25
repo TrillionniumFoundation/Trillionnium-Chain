@@ -5,7 +5,11 @@ root="$(git rev-parse --show-toplevel)"
 cd "$root"
 bash scripts/project-preflight.sh
 rev="$(git rev-parse HEAD)"
-test "$(git rev-parse HEAD:trillionnium)" = 08f4428f74855d7731c03c83dc07a225a091312b
+# Control and the persistent-provider TCP_NODELAY revision only.
+case "$(git rev-parse HEAD:trillionnium)" in
+    08f4428f74855d7731c03c83dc07a225a091312b|a60131473c1c9e2780703eec8b4c58e192b174ce) ;;
+    *) echo "Unexpected native tree" >&2; exit 1 ;;
+esac
 test "$(git rev-parse HEAD:config)" = e56b6f2600e0af1d4e55e785483fedebca06a251
 test -z "$(git status --porcelain)"
 test "$(uname -s)" = Linux

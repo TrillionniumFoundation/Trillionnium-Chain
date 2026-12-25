@@ -153,8 +153,14 @@ increment.
 
 The local [successor runner](../../../../scripts/ci/check_native_cell_successor.py)
 records development observations for descendants of
-`d9083dd15359da3abf3c2d81c0f2f01291aeaf38` with its exact Rust, configuration
-and fuzz trees. The [historical runner](../../../../scripts/ci/qualify_native_cell_task_computation_dev_v1.py)
+`d9083dd15359da3abf3c2d81c0f2f01291aeaf38` with the original configuration
+and fuzz trees and the exact Rust tree
+`a60131473c1c9e2780703eec8b4c58e192b174ce`. This Rust revision changes the
+persistent Cell provider socket option and adds a two-profile framing
+and budget regression. See the [paired experiment](../../../../scripts/experiments/adapter_layout_v1/resident/README.md).
+To replay the previous native tree, use the runner at
+`d054fabd4c37fea9b3c47a66144fb6b6fcec627b` on that commit. Prior test
+results do not qualify the changed source. The [historical runner](../../../../scripts/ci/qualify_native_cell_task_computation_dev_v1.py)
 retains its original source epoch, lock and CI scope. Its test names and
 result checks are reused, with digests pinned by the new runner.
 

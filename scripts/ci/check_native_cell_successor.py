@@ -17,7 +17,7 @@ import qualify_native_cell_task_computation_dev_v1 as historical
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "d9083dd15359da3abf3c2d81c0f2f01291aeaf38"
 TREES = {
-    "trillionnium": "08f4428f74855d7731c03c83dc07a225a091312b",
+    "trillionnium": "a60131473c1c9e2780703eec8b4c58e192b174ce",
     "config": "e56b6f2600e0af1d4e55e785483fedebca06a251",
     "tests/fuzz": "b6398980cbf98d7814d8211c4780c62727a2fb0b",
 }
