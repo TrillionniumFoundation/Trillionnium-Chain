@@ -125,3 +125,38 @@ A [fresh comparison](crossover.sh) uses the same prerequisites as the
 single-arm experiment. Invoke it from the repository root with
 `bash scripts/experiments/adapter_layout_v1/resident/crossover.sh`.
 The reader checks fresh pair integrity without requiring any speedup.
+
+## Rebuilding both comparison arms
+
+A [second capture](fresh13.jsonl) was produced end to end by the clean
+comparison script at `d054fabd4c37fea9b3c47a66144fb6b6fcec627b`.
+The source checkout, Cargo target, input generation and processes were
+fresh. The machine, assignments, provider placement and 32 candidates
+were reused. No non-time observation changed across builds or arms.
+
+| Rebuild profile | Original cold µs | Changed cold µs | Original update µs | Changed update µs |
+| --- | ---: | ---: | ---: | ---: |
+| Ordered V1 | 11,414.5 | 11,538.5 | 4,641.5 | 4,974.5 |
+| Rarest V1 | 12,350.5 | 13,217.5 | 4,854.5 | 5,036 |
+| Persistent V2 | 1,043,675.5 | 8,440.5 | 46,417 | 4,503.5 |
+| Persistent rarest V3 | 1,292,114 | 8,822.5 | 129,188 | 4,557.5 |
+
+The two V1 controls drift in the opposite direction from the first run.
+As a sensitivity check, divide each persistent original / changed time
+ratio by that of the corresponding V1 policy in the same candidate and
+phase. If elapsed time is multiplied by an arm-specific factor common
+to both policies, that factor cancels. Interference specific to one
+policy can remain. The [analysis](compare_builds.py) does this before
+taking medians. No timing result is used to accept a fresh build.
+
+| Adjusted ratio | Initial median | Rebuild median | Minimum across both |
+| --- | ---: | ---: | ---: |
+| Cold V2 | 146.74 | 125.90 | 65.23 |
+| Cold V3 | 171.66 | 151.01 | 88.72 |
+| Update V2 | 12.41 | 10.75 | 7.67 |
+| Update V3 | 34.13 | 28.24 | 19.46 |
+
+These are descriptive statistics from one host. Counting the rows from
+both builds as 64 independently trained candidates would double the
+sample size incorrectly. Run `python3 -OB compare_builds.py` and
+`python3 -OB test_compare_builds.py` for the [checks](test_compare_builds.py).
