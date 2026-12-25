@@ -315,7 +315,7 @@ fn verify_and_reopen_evaluation(root: &Path) {
         .arg("-B")
         .arg(verifier)
         .arg("verify")
-        .arg(&root)
+        .arg(root)
         .status()
         .unwrap();
     assert!(status.success());
