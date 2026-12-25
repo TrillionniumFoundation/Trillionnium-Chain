@@ -1,0 +1,64 @@
+{
+  "actual_command_count": 5,
+  "all_original_timeouts_seconds": 60,
+  "artifact": {
+    "identity": {
+      "bytes": 642480,
+      "sha256": "216cdebe98bb8cad5a48eca8440bf35b22f378bf4b593adf217fc312e6f3cf4d"
+    },
+    "mode": 493,
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/original-rust-native-r3/products/original-artifact.elf"
+  },
+  "build": {
+    "identity": {
+      "bytes": 63103,
+      "sha256": "15991051e83dfecd138bcc9df68c2924983c87435c5df282056e1d207d2cf508"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/original-rust-native-r3/products/original-build/result.json"
+  },
+  "final_guard_errors": [],
+  "full_original_graph_and_feature_gates_preserved": true,
+  "original_cargo_artifact_capture": {
+    "actual_same_inode_paths": [
+      "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/original-rust-native-r3/products/original-build/project/target/release/trnm-worker-ingress-flush-update-original",
+      "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/original-rust-native-r3/products/original-build/project/target/release/deps/trnm_worker_ingress_flush_update_original-109cdd45bfc9ce24"
+    ],
+    "origin": {
+      "identity": {
+        "bytes": 642480,
+        "sha256": "216cdebe98bb8cad5a48eca8440bf35b22f378bf4b593adf217fc312e6f3cf4d"
+      },
+      "link_count": 2,
+      "mode": 493,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/original-rust-native-r3/products/original-build/project/target/release/trnm-worker-ingress-flush-update-original"
+    },
+    "retained": {
+      "identity": {
+        "bytes": 642480,
+        "sha256": "216cdebe98bb8cad5a48eca8440bf35b22f378bf4b593adf217fc312e6f3cf4d"
+      },
+      "mode": 493,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/original-rust-native-r3/products/original-artifact.elf"
+    },
+    "source_file_independent_link_claimed": false
+  },
+  "original_inputs": {
+    "identity": {
+      "bytes": 14734,
+      "sha256": "f61da1e26bb43165c8bbc18b55298de01e7d114f05dbf94b107d3a78065e906b"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/original-rust-inputs-r1/result.json"
+  },
+  "original_module_globals_modified": false,
+  "original_tests": 7,
+  "private_arm_view": {
+    "identity": {
+      "bytes": 1847,
+      "sha256": "78b9e832662b943b27149e4cd8d31cf3b3f2bdf1e0db95c2a3a4582414557edc"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/original-rust-native-r3/products/original-build-view.json"
+  },
+  "schema": "trnm.ingress-flush-update.original-rust-native-arm-view.v1",
+  "status": "PASS",
+  "whole_worker_qualified": false
+}

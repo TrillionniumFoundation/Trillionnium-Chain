@@ -1,0 +1,42 @@
+{
+  "rows": 1573,
+  "schema": "trnm.complete-original-ordered-json-rows.v1",
+  "shards": [
+    {
+      "identity": {
+        "bytes": 586276,
+        "sha256": "a394f5246fd8adf25de1d708c817346045283dbe5f3eca3d76f326ee67f8b51d"
+      },
+      "path": "indexes/current-artifact-references-00000.json",
+      "rows": 500
+    },
+    {
+      "identity": {
+        "bytes": 427868,
+        "sha256": "347c276b60dbca7ee03cac3c112c405f16cf4225953bbb58883b6d0f0d516c95"
+      },
+      "path": "indexes/current-artifact-references-00001.json",
+      "rows": 500
+    },
+    {
+      "identity": {
+        "bytes": 382158,
+        "sha256": "1ce534f38cdede46d07455493b235d3bca6c0151ddccd26f82cb2d4d38952ea0"
+      },
+      "path": "indexes/current-artifact-references-00002.json",
+      "rows": 500
+    },
+    {
+      "identity": {
+        "bytes": 55175,
+        "sha256": "9df0a69de2819d6ef65a7e5dfd5d2ba28becaa092151b64b43a348982c9e66f1"
+      },
+      "path": "indexes/current-artifact-references-00003.json",
+      "rows": 73
+    }
+  ],
+  "whole_json_identity": {
+    "bytes": 1451468,
+    "sha256": "f6ff1b0e7539f585f10ec4bcda2f78c1c8cc9e2d98c2da77070181f88ebfc1e3"
+  }
+}

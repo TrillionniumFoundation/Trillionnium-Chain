@@ -1,0 +1,178 @@
+{
+  "cargo_selected": false,
+  "commands": [
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/qianqi/.docker/run/docker.sock",
+        "image",
+        "inspect",
+        "sha256:8cac439f94b48a43483ffcfb5cb724dddf762f7e22e1a8638d60d43a0357fdee"
+      ],
+      "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/repository",
+      "finished_monotonic_ns": 756528551529416,
+      "returncode": 0,
+      "started_monotonic_ns": 756528401433125,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/complete-native-semantics-r1/commands/fixed-native-image/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 2413,
+          "sha256": "39ea68b3b7af93b730220cb29ff85b7f06461c6de86331f9123e497e492627c1"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/complete-native-semantics-r1/commands/fixed-native-image/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--host",
+        "unix:///Users/qianqi/.docker/run/docker.sock",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--read-only",
+        "--user",
+        "501:20",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--cpus",
+        "1",
+        "--memory",
+        "2g",
+        "--pids-limit",
+        "128",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=128m",
+        "--workdir",
+        "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/repository",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1,target=/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1,readonly",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-controls-c-r1/original-rust-source-preparation-r1,target=/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-controls-c-r1/original-rust-source-preparation-r1,readonly",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-aarch64-direct-source-r1/upstream,target=/Users/qianqi/chain-hia-913b-aarch64-direct-source-r1/upstream,readonly",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/complete-native-semantics-r1/products,target=/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/complete-native-semantics-r1/products",
+        "--mount",
+        "type=bind,src=/Users/qianqi/chain-hia-913b-worker-clock-aarch64-product-r1/cpp-tool-extension-r1/extracted/usr/bin/aarch64-linux-gnu-g++-14,dst=/usr/bin/g++,readonly",
+        "--mount",
+        "type=bind,src=/Users/qianqi/chain-hia-913b-worker-clock-aarch64-product-r1/cpp-tool-extension-r1/extracted/usr/libexec/gcc/aarch64-linux-gnu/14/cc1plus,dst=/usr/libexec/gcc/aarch64-linux-gnu/14/cc1plus,readonly",
+        "--mount",
+        "type=bind,src=/Users/qianqi/chain-hia-913b-worker-clock-aarch64-product-r1/cpp-tool-extension-r1/extracted/usr/include/c++/14,dst=/usr/include/c++/14,readonly",
+        "--mount",
+        "type=bind,src=/Users/qianqi/chain-hia-913b-worker-clock-aarch64-product-r1/cpp-tool-extension-r1/extracted/usr/include/aarch64-linux-gnu/c++/14,dst=/usr/include/aarch64-linux-gnu/c++/14,readonly",
+        "--mount",
+        "type=bind,src=/Users/qianqi/chain-hia-913b-worker-clock-aarch64-product-r1/abi-validation-r2/original-image-libstdc++.so,dst=/usr/lib/gcc/aarch64-linux-gnu/14/libstdc++.so,readonly",
+        "--mount",
+        "type=bind,source=/Users/qianqi/chain-hia-913b-worker-clock-aarch64-product-r1/cpp-tool-extension-r1/extracted/usr/bin/aarch64-linux-gnu-g++-14,target=/usr/bin/c++,readonly",
+        "--env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "--env",
+        "HIA_ROOT=/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/repository/hia",
+        "--entrypoint",
+        "/usr/bin/python3",
+        "sha256:8cac439f94b48a43483ffcfb5cb724dddf762f7e22e1a8638d60d43a0357fdee",
+        "-B",
+        "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/complete-native-semantics-r1/native-controller.py",
+        "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/complete-native-semantics-r1/native-inputs.json"
+      ],
+      "cwd": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/repository",
+      "finished_monotonic_ns": 756620950555833,
+      "returncode": 0,
+      "started_monotonic_ns": 756528554173375,
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/complete-native-semantics-r1/commands/complete-original-native-matrix/stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 300,
+          "sha256": "eee4e822010727a0fc455a122c8f6622b2ca70354eecbbde92d38465c666a7f5"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/complete-native-semantics-r1/commands/complete-original-native-matrix/stdout.raw"
+      },
+      "timed_out": false,
+      "timeout_seconds": 7200
+    }
+  ],
+  "final_guard_errors": [],
+  "independent_original_image_library": true,
+  "native_result": {
+    "identity": {
+      "bytes": 21753,
+      "sha256": "2158d243349482c82b0c38edb2a4a5aed429797f39d2bc53364e1f93f0f18afb"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/complete-native-semantics-r1/products/native-result.json"
+  },
+  "official_cpp_inputs": {
+    "identity": {
+      "bytes": 2741,
+      "sha256": "21507ca752dc24182ff245e984341411ef8bf296200248e63aff9b835181e1ef"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/complete-native-semantics-r1/original-cpp-tools-proof.json"
+  },
+  "official_cpp_packages": {
+    "identity": {
+      "bytes": 344296,
+      "sha256": "bcab22fd8624a07255da519546b149d524374126ce993666283041af8dc802a7"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/complete-native-semantics-r1/original-cpp-packages.json"
+  },
+  "original_cpp_input_count": 840,
+  "original_rust": {
+    "identity": {
+      "bytes": 2863,
+      "sha256": "f1d559e2eddc3a381f9e7db4154f9d2252465d35b7c6b21489578ef4f7b56dd6"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/original-rust-native-r3/products/native-result.json"
+  },
+  "package": {
+    "identity": {
+      "bytes": 449131,
+      "sha256": "e405d8c417aa7258f9249afc0c5d6af40669af669f66e68af393f57646aad88d"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/native-static-package-r2/products/package/build.json"
+  },
+  "product_semantics_qualified": true,
+  "schema": "trnm.ingress-flush-update.complete-native-semantics-supervision.v1",
+  "source_after": {
+    "identity": {
+      "bytes": 2102554,
+      "sha256": "88a4188d737a3d059292a5f8805e5ba9a8d3ed70190f7b293b9384abf33474dd"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/complete-native-semantics-r1/source-after.json"
+  },
+  "source_before": {
+    "identity": {
+      "bytes": 2102554,
+      "sha256": "88a4188d737a3d059292a5f8805e5ba9a8d3ed70190f7b293b9384abf33474dd"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/complete-native-semantics-r1/source-before.json"
+  },
+  "source_count": 10876,
+  "source_definition": {
+    "identity": {
+      "bytes": 3059,
+      "sha256": "96372942c2a0370660d5c5f489c5dfb40fc7182dbaf4d53dcea71d36e0f74b0a"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/source-definition-r4/result.json"
+  },
+  "source_or_repository_written": false,
+  "status": "PASS",
+  "whole_worker_qualified": false
+}

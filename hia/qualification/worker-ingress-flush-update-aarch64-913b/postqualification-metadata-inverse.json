@@ -1,0 +1,208 @@
+{
+  "changes": [
+    {
+      "after": {
+        "identity": {
+          "bytes": 302424,
+          "sha256": "17b7129e9df5540bc768fc17916049631f2cdc74803962d21414b4fd6faed593"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-arm64-publication-c-r1/qualified-source-gates-r3/metadata-inverse/config/hia-migration-additions-v2.json/after",
+        "physical_mode": 420
+      },
+      "after_blob": "02e251b301142d3c1819238dec0d2993d2323020",
+      "before": {
+        "identity": {
+          "bytes": 301976,
+          "sha256": "ef4f81d62dd3faac48edf030b89bdf0d9f964988212190f474e39c94fd07d996"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-arm64-publication-c-r1/qualified-source-gates-r3/metadata-inverse/config/hia-migration-additions-v2.json/before",
+        "physical_mode": 420
+      },
+      "before_blob": "cc0a53cc4c1ab7c3ab620c4d27a470da2c1cf751",
+      "path": "config/hia-migration-additions-v2.json"
+    },
+    {
+      "after": {
+        "identity": {
+          "bytes": 881928,
+          "sha256": "9d690c688a39d67ad04d90a9f58a9d116a67d21cb018ec281a077b43aaa0b7e7"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-arm64-publication-c-r1/qualified-source-gates-r3/metadata-inverse/config/pon/pq-cross-branch-corpus-v1.json/after",
+        "physical_mode": 420
+      },
+      "after_blob": "04867f5ab8b7cbd763218cbe5cc34651f37b95ac",
+      "before": {
+        "identity": {
+          "bytes": 881928,
+          "sha256": "a09eeba646ef0bcbb5b9d8e087f7305711081998d92f4a5c700b5983cb6e5ab6"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-arm64-publication-c-r1/qualified-source-gates-r3/metadata-inverse/config/pon/pq-cross-branch-corpus-v1.json/before",
+        "physical_mode": 420
+      },
+      "before_blob": "8f554283a64eb940e8fc6669a92d09761d3395bb",
+      "path": "config/pon/pq-cross-branch-corpus-v1.json"
+    }
+  ],
+  "corpus_exact_current_tokens": [
+    {
+      "after": "02e251b301142d3c1819238dec0d2993d2323020",
+      "before": "cc0a53cc4c1ab7c3ab620c4d27a470da2c1cf751",
+      "exact_after_token": "\"config/hia-migration-additions-v2.json\": \"02e251b301142d3c1819238dec0d2993d2323020\"",
+      "exact_before_token": "\"config/hia-migration-additions-v2.json\": \"cc0a53cc4c1ab7c3ab620c4d27a470da2c1cf751\"",
+      "path": "config/hia-migration-additions-v2.json"
+    }
+  ],
+  "metadata_changed_after_qualification": true,
+  "native_manifest_sources_do_not_include_metadata": true,
+  "ownership_after": [
+    "hia/platform/worker_ingress_flush_update_static_v1/build.py",
+    "hia/platform/worker_ingress_flush_update_static_v1/fixtures.py",
+    "hia/platform/worker_ingress_flush_update_static_v1/owner_sections.ld",
+    "hia/platform/worker_ingress_flush_update_static_v1/qualify.py",
+    "hia/platform/worker_ingress_flush_update_static_v1/qualification/client.c",
+    "hia/tests/test_worker_ingress_flush_update_static_v1.py",
+    "hia/platform/worker_ingress_consumer_v3/build.rs",
+    "hia/platform/worker_ingress_consumer_v3/contract.py",
+    "hia/platform/worker_ingress_consumer_v3/native.py",
+    "hia/platform/worker_ingress_consumer_v3/package.py",
+    "hia/platform/worker_ingress_consumer_v3/qualify.py",
+    "hia/platform/worker_ingress_consumer_v3/transform.py",
+    "hia/platform/worker_ingress_consumer_v3/worker.py",
+    "hia/tests/test_worker_ingress_consumer_v3.py",
+    "hia/platform/worker_ingress_consumer_v4/build.rs",
+    "hia/platform/worker_ingress_consumer_v4/contract.py",
+    "hia/platform/worker_ingress_consumer_v4/native.py",
+    "hia/platform/worker_ingress_consumer_v4/package.py",
+    "hia/platform/worker_ingress_consumer_v4/qualify.py",
+    "hia/platform/worker_ingress_consumer_v4/transform.py",
+    "hia/platform/worker_ingress_consumer_v4/worker.py",
+    "hia/tests/test_worker_ingress_consumer_v4.py",
+    "hia/platform/worker_ingress_consumer_v5/build.rs",
+    "hia/platform/worker_ingress_consumer_v5/contract.py",
+    "hia/platform/worker_ingress_consumer_v5/native.py",
+    "hia/platform/worker_ingress_consumer_v5/package.py",
+    "hia/platform/worker_ingress_consumer_v5/qualify.py",
+    "hia/platform/worker_ingress_consumer_v5/transform.py",
+    "hia/platform/worker_ingress_consumer_v5/worker.py",
+    "hia/tests/test_worker_ingress_consumer_v5.py",
+    "hia/platform/worker_ingress_consumer_v6/build.rs",
+    "hia/platform/worker_ingress_consumer_v6/contract.py",
+    "hia/platform/worker_ingress_consumer_v6/native.py",
+    "hia/platform/worker_ingress_consumer_v6/package.py",
+    "hia/platform/worker_ingress_consumer_v6/qualify.py",
+    "hia/platform/worker_ingress_consumer_v6/transform.py",
+    "hia/platform/worker_ingress_consumer_v6/worker.py",
+    "hia/tests/test_worker_ingress_consumer_v6.py",
+    "hia/platform/worker_ingress_consumer_v7/build.rs",
+    "hia/platform/worker_ingress_consumer_v7/contract.py",
+    "hia/platform/worker_ingress_consumer_v7/native.py",
+    "hia/platform/worker_ingress_consumer_v7/package.py",
+    "hia/platform/worker_ingress_consumer_v7/qualify.py",
+    "hia/platform/worker_ingress_consumer_v7/transform.py",
+    "hia/platform/worker_ingress_consumer_v7/worker.py",
+    "hia/tests/test_worker_ingress_consumer_v7.py",
+    "hia/platform/worker_ingress_flush_update_aarch64_v1/README.md",
+    "hia/platform/worker_ingress_flush_update_aarch64_v1/authoring.py",
+    "hia/platform/worker_ingress_flush_update_aarch64_v1/borrowed_operations.py",
+    "hia/platform/worker_ingress_flush_update_aarch64_v1/build.py",
+    "hia/platform/worker_ingress_flush_update_aarch64_v1/contract.py",
+    "hia/platform/worker_ingress_flush_update_aarch64_v1/elf_binding.py"
+  ],
+  "ownership_before": [
+    "hia/platform/worker_ingress_flush_update_static_v1/build.py",
+    "hia/platform/worker_ingress_flush_update_static_v1/fixtures.py",
+    "hia/platform/worker_ingress_flush_update_static_v1/owner_sections.ld",
+    "hia/platform/worker_ingress_flush_update_static_v1/qualify.py",
+    "hia/platform/worker_ingress_flush_update_static_v1/qualification/client.c",
+    "hia/tests/test_worker_ingress_flush_update_static_v1.py",
+    "hia/platform/worker_ingress_consumer_v3/build.rs",
+    "hia/platform/worker_ingress_consumer_v3/contract.py",
+    "hia/platform/worker_ingress_consumer_v3/native.py",
+    "hia/platform/worker_ingress_consumer_v3/package.py",
+    "hia/platform/worker_ingress_consumer_v3/qualify.py",
+    "hia/platform/worker_ingress_consumer_v3/transform.py",
+    "hia/platform/worker_ingress_consumer_v3/worker.py",
+    "hia/tests/test_worker_ingress_consumer_v3.py",
+    "hia/platform/worker_ingress_consumer_v4/build.rs",
+    "hia/platform/worker_ingress_consumer_v4/contract.py",
+    "hia/platform/worker_ingress_consumer_v4/native.py",
+    "hia/platform/worker_ingress_consumer_v4/package.py",
+    "hia/platform/worker_ingress_consumer_v4/qualify.py",
+    "hia/platform/worker_ingress_consumer_v4/transform.py",
+    "hia/platform/worker_ingress_consumer_v4/worker.py",
+    "hia/tests/test_worker_ingress_consumer_v4.py",
+    "hia/platform/worker_ingress_consumer_v5/build.rs",
+    "hia/platform/worker_ingress_consumer_v5/contract.py",
+    "hia/platform/worker_ingress_consumer_v5/native.py",
+    "hia/platform/worker_ingress_consumer_v5/package.py",
+    "hia/platform/worker_ingress_consumer_v5/qualify.py",
+    "hia/platform/worker_ingress_consumer_v5/transform.py",
+    "hia/platform/worker_ingress_consumer_v5/worker.py",
+    "hia/tests/test_worker_ingress_consumer_v5.py",
+    "hia/platform/worker_ingress_consumer_v6/build.rs",
+    "hia/platform/worker_ingress_consumer_v6/contract.py",
+    "hia/platform/worker_ingress_consumer_v6/native.py",
+    "hia/platform/worker_ingress_consumer_v6/package.py",
+    "hia/platform/worker_ingress_consumer_v6/qualify.py",
+    "hia/platform/worker_ingress_consumer_v6/transform.py",
+    "hia/platform/worker_ingress_consumer_v6/worker.py",
+    "hia/tests/test_worker_ingress_consumer_v6.py",
+    "hia/platform/worker_ingress_consumer_v7/build.rs",
+    "hia/platform/worker_ingress_consumer_v7/contract.py",
+    "hia/platform/worker_ingress_consumer_v7/native.py",
+    "hia/platform/worker_ingress_consumer_v7/package.py",
+    "hia/platform/worker_ingress_consumer_v7/qualify.py",
+    "hia/platform/worker_ingress_consumer_v7/transform.py",
+    "hia/platform/worker_ingress_consumer_v7/worker.py",
+    "hia/tests/test_worker_ingress_consumer_v7.py"
+  ],
+  "ownership_id": "platform/worker-ingress-flush-update",
+  "ownership_kind": "existing caller_extensions",
+  "plan_unchanged": {
+    "identity": {
+      "bytes": 1901678,
+      "sha256": "5dc2213bc474a129d34705a43f9b3e71f3b6c0adaf3bea229965eb0f7e3378aa"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/repository/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "physical_mode": 420
+  },
+  "qualified_code_bytes_and_modes_unchanged": true,
+  "schema": "trnm.ingress-flush-update.publication-metadata-projection.v1",
+  "source_qualification_unchanged": {
+    "original_rust": {
+      "identity": {
+        "bytes": 2863,
+        "sha256": "f1d559e2eddc3a381f9e7db4154f9d2252465d35b7c6b21489578ef4f7b56dd6"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/original-rust-native-r3/products/native-result.json"
+    },
+    "original_rust_build": {
+      "identity": {
+        "bytes": 63103,
+        "sha256": "15991051e83dfecd138bcc9df68c2924983c87435c5df282056e1d207d2cf508"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/original-rust-native-r3/products/original-build/result.json"
+    },
+    "package": {
+      "identity": {
+        "bytes": 449131,
+        "sha256": "e405d8c417aa7258f9249afc0c5d6af40669af669f66e68af393f57646aad88d"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/native-static-package-r2/products/package/build.json"
+    },
+    "semantics_native": {
+      "identity": {
+        "bytes": 21753,
+        "sha256": "2158d243349482c82b0c38edb2a4a5aed429797f39d2bc53364e1f93f0f18afb"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/complete-native-semantics-r1/products/native-result.json"
+    },
+    "semantics_outer": {
+      "identity": {
+        "bytes": 8487,
+        "sha256": "9302109a6ab60519ea90de442682653e5ed492bb84bf2922ac96498f5dda3f3c"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-product-c-r1/complete-native-semantics-r1/result.json"
+    }
+  }
+}
