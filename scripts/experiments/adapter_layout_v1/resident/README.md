@@ -78,3 +78,50 @@ this directory for the [reader](summarize.py) and [tests](test_resident.py).
 Use `bash scripts/experiments/adapter_layout_v1/resident/run.sh` from a
 clean nonroot Linux checkout with Rust 1.95.0, Python 3 and NumPy 2.3.5
 for a [fresh build](run.sh). The experiment does not edit the native tree.
+
+## Matched socket comparison
+
+The provider writes a small header and a body separately. On a persistent
+connection it services one request at a time. This makes the interaction
+of Nagle buffering and delayed acknowledgments a possible explanation
+for the long waits. The [pilot](sc1.jsonl) repeated the 128 trials with
+TCP_NODELAY on accepted persistent streams. The cold medians for V2 and
+V3 fell to 7.964 and 8.343 ms. This comparison has a time-order confound.
+
+The [paired trial](paired.jsonl) uses native sources from
+`2234ade8f06a1137d6af6e7578545a71c17f74a9`. The [builder](crossover.py)
+pins both versions of the provider and the untouched workload, selects
+one row at a time and builds two distinct release binaries. Each candidate
+uses both arms, one process per arm. Original runs first on indices 0 and
+3 modulo 4. TCP_NODELAY runs first on the other 16 candidates. Profiles
+rotate identically in each pair. The design balances order but does not
+randomize machine load or separate candidate identity from order.
+
+| Profile | Phase | Original µs | NODELAY µs | Median paired ratio | Faster / 32 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Ordered V1 | Cold | 9,255 | 8,990 | 1.045 | 18 |
+| Rarest V1 | Cold | 9,381 | 9,161 | 1.026 | 20 |
+| Persistent V2 | Cold | 1,043,182.5 | 6,764.5 | 153.927 | 32 |
+| Persistent rarest V3 | Cold | 1,289,792 | 7,534 | 170.407 | 32 |
+| Ordered V1 | Update | 3,758.5 | 3,746 | 1.019 | 19 |
+| Rarest V1 | Update | 3,766.5 | 3,743.5 | 1.009 | 17 |
+| Persistent V2 | Update | 45,601.5 | 3,571 | 12.745 | 32 |
+| Persistent rarest V3 | Update | 128,457.5 | 3,765.5 | 34.360 | 32 |
+
+All 128 pairs agree in every recorded field except time. This includes
+response bytes, rejections, decisions, commitments and numerical error.
+Median original / changed cold time in the two order groups was 154.6
+and 152.9 for V2, 166.9 and 176.5 for V3. Neither short-connection
+control shows an effect of that size. The table reports latency medians
+and the median of ratios computed per pair. It gives no network throughput
+multiplier. The result applies to this machine and this serialized loopback
+workload. No packet traces or kernel timers establish an ACK mechanism.
+Sending more small packets can cost bandwidth. A wide-area trial should
+measure on-wire bytes, queue depth, concurrency, loss and tail latency.
+
+Run `python3 -OB test_socket.py` for the [checks](test_socket.py) and
+`python3 -B socket_results.py` for the [paired analysis](socket_results.py).
+A [fresh comparison](crossover.sh) uses the same prerequisites as the
+single-arm experiment. Invoke it from the repository root with
+`bash scripts/experiments/adapter_layout_v1/resident/crossover.sh`.
+The reader checks fresh pair integrity without requiring any speedup.
