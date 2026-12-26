@@ -5370,6 +5370,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/examples/node_commit_observation_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/node_commit_observation_v1.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/examples/operator_owned_finite_mining.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -11149,6 +11156,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-worker-agent/src/tests_journal_security.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-agent/src/tests_submission_dispatch_regressions.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_submission_dispatch_regressions.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-agent/src/tests_worker_scalar_regressions.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_worker_scalar_regressions.rs"
         )),
     ),
     (
