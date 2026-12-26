@@ -1,0 +1,21 @@
+// Only an isolated measurement copy uses these thread-local mode and count
+// fields. Neither the current row nor a decoded Record enters these cells.
+std::thread_local! {
+    static OBSERVE_MODE: std::cell::Cell<u8> = const { std::cell::Cell::new(0) };
+    static OBSERVE_COUNTS: std::cell::Cell<[u64; 5]> = const { std::cell::Cell::new([0; 5]) };
+}
+
+impl super::Node {
+    #[doc(hidden)]
+    pub fn dev_adjacent_read_mode(&self, mode: u8) -> [u64; 5] {
+        assert!(mode <= 2);
+        OBSERVE_MODE.set(mode);
+        OBSERVE_COUNTS.replace([0; 5])
+    }
+}
+
+fn observe_once(index: usize) {
+    let mut counts = OBSERVE_COUNTS.get();
+    counts[index] = counts[index].checked_add(1).unwrap();
+    OBSERVE_COUNTS.set(counts);
+}

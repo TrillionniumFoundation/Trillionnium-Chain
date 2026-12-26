@@ -1,0 +1,28 @@
+        // This narrow value can only come from the complete parent load in
+        // this walk, before progress(). The new SQL read and exact-input
+        // cache lookup above have already taken place with their usual limits.
+        let record: Record = match offered {
+            Some(previous) => {
+                observe_once(2);
+                if canonical(&previous).ok().as_deref() == Some(bytes.as_slice()) {
+                    observe_once(3);
+                    if mode == 2 {
+                        let control: Record = serde_json::from_slice(&bytes)?;
+                        ensure(control == previous, "DEV_ADJACENT_RECORD")?;
+                        observe_once(4);
+                    }
+                    previous
+                } else {
+                    let decoded: Record = serde_json::from_slice(&bytes)?;
+                    ensure(canonical(&decoded)? == bytes, "NATIVE_STATE_RECORD")?;
+                    decoded
+                }
+            }
+            None => {
+                let decoded: Record = serde_json::from_slice(&bytes)?;
+                ensure(canonical(&decoded)? == bytes, "NATIVE_STATE_RECORD")?;
+                decoded
+            }
+        };
+        ensure(
+            record.schema == RECORD_SCHEMA
