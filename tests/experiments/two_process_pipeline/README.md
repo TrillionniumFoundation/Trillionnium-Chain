@@ -34,8 +34,13 @@ python3 -B "$d"/run.py --verify --out fresh-pipeline
 
 The runner requests the original Cargo test-profile libraries and links an
 optimized Rust observer. Neither the node crates nor the lockfile change.
-The retained run used Rust 1.95.0, shared CPU, tmpfs and unoptimized test
-libraries. The SQLite boundary build reported its normal Cargo loader
+The retained run used Rust 1.95.0, shared CPU, tmpfs and Cargo test-profile
+libraries. Cargo labels this profile unoptimized in the overall build log.
+The [workspace manifest](../../../trillionnium/Cargo.toml) also defines package
+overrides, including levels 3 for the node and protocol and 1 for M06. The
+retained result binds the observer binary and inputs, but lacks an individual
+compiler receipt for each linked library. Use a fresh Cargo target directory
+when comparing builds. Report each actual artifact profile separately. The SQLite boundary build reported its normal Cargo loader
 directory set as incomplete and unqualified. This observation supplies no
 native platform qualification.
 

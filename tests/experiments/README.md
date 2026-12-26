@@ -18,6 +18,12 @@ transactions and useful model outcomes have different denominators.
 | Which transport changes merit more testing? | [Two arms](cell_transport_profiles/README.md), [three arms](cell_coalesced_profiles/README.md) | 144 and 216 matched observations with small and large chunks. Patches are applied to temporary trees only. |
 | Why can extra workers hurt? | [Concurrent service](cell_contention_profiles/README.md) | 360 bursts with four clients. Progress can be spread across incomplete outputs. |
 | Can schedules reserve complete versions? | [Single receiver](../../formal/throughput-v1/RELEASE_CAPACITY.md), [cohort](../../formal/throughput-v1/RELEASE_ADMISSION.md), [native clients](cell_reservations/README.md) | Matched, fixed-budget, four-worker series published 58/288 without reservation and 216/288 with reservation. The 72 deferred offers remain in demand. |
+| Do public learning records still line up? | [Phase replay](learning_projection/README.md) | All 30 files and ten phase offsets reconciled. The original stdout check remains held. |
+| Does a larger send window shorten receipt times? | [Latency and pending bytes](pipeline_latency/README.md) | A four-block window increased median reply observation delay in all 16 paired runs. First confirmation arrived sooner in nine. |
+| Does the first-window benefit persist? | [Two delivery windows](cell_deferred_delivery/README.md) | Both policies reached 144/144 after two windows. The observed difference in total response bytes was 1.46%. |
+| How does a version change affect pending work? | [Finite queue model](cell_demand_bounds/README.md) | Deterministic model and 12,288 short schedules. Late invalidation can leave paid transfers undelivered. |
+| Can two versions share a protected environment? | [Durable catalog](cell_durable_versions/README.md) | Seven processes. The last duty preserves the shared object until explicit retirement. |
+| What happens after a process exits during release acknowledgment? | [Recovery boundaries](cell_reconcile_exit/README.md) | 72 interrupted calls, 108 full byte checks. The external accounting ledger and physical power loss are outside the experiment. |
 
 ## Offline readback
 
@@ -40,6 +46,15 @@ python3 -B "$d"/cell_contention_profiles/test_verify.py
 python3 -B "$d"/cell_reservations/verify.py
 python3 -B "$d"/cell_reservations/test_results.py
 python3 -B "$d"/public_pq_records/test_observe.py
+python3 -B "$d"/learning_projection/test_readback.py
+python3 -B "$d"/pipeline_latency/test_latency.py
+python3 -B "$d"/cell_deferred_delivery/verify.py
+python3 -B "$d"/cell_deferred_delivery/test_delivery.py
+python3 -B "$d"/cell_demand_bounds/test_bounds.py
+python3 -B "$d"/cell_durable_versions/run.py --verify
+python3 -B "$d"/cell_durable_versions/test_versions.py
+python3 -B "$d"/cell_reconcile_exit/replay.py --verify
+python3 -B "$d"/cell_reconcile_exit/test_replay.py
 python3 -B formal/throughput-v1/test_release_capacity.py
 python3 -B formal/throughput-v1/test_release_admission.py
 ```
