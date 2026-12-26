@@ -1,0 +1,67 @@
+{
+  "implementation": "CPython",
+  "results": {
+    "focus_bound": {
+      "exact_probability_enumerator": {
+        "median_cpu_microseconds": 122615.3,
+        "traced_peak_bytes": 236852
+      },
+      "nonzero": 512,
+      "observations": 512,
+      "streaming": {
+        "median_cpu_microseconds": 1233.4,
+        "traced_peak_bytes": 3696
+      }
+    },
+    "focus_equal": {
+      "exact_probability_enumerator": {
+        "median_cpu_microseconds": 69243.3,
+        "traced_peak_bytes": 211500
+      },
+      "nonzero": 512,
+      "observations": 512,
+      "streaming": {
+        "median_cpu_microseconds": 1046.6,
+        "traced_peak_bytes": 2620
+      }
+    },
+    "independent": {
+      "exact_probability_enumerator": {
+        "median_cpu_microseconds": 64030.6,
+        "traced_peak_bytes": 191556
+      },
+      "nonzero": 128,
+      "observations": 256,
+      "streaming": {
+        "median_cpu_microseconds": 305.8,
+        "traced_peak_bytes": 1568
+      }
+    },
+    "paired": {
+      "exact_probability_enumerator": {
+        "median_cpu_microseconds": 117392.3,
+        "traced_peak_bytes": 211572
+      },
+      "nonzero": 64,
+      "observations": 512,
+      "streaming": {
+        "median_cpu_microseconds": 204.9,
+        "traced_peak_bytes": 1400
+      }
+    },
+    "screen_equal": {
+      "exact_probability_enumerator": {
+        "median_cpu_microseconds": 68544.3,
+        "traced_peak_bytes": 211540
+      },
+      "nonzero": 64,
+      "observations": 512,
+      "streaming": {
+        "median_cpu_microseconds": 200.5,
+        "traced_peak_bytes": 1400
+      }
+    }
+  },
+  "scope": "Illustrative kernel costs only. Timing depends on host.",
+  "version": "3.12.16"
+}
