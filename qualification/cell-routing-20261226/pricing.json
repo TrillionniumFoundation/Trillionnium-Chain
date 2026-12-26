@@ -1,0 +1,119 @@
+{
+  "commit": "93aee9f0a9f2398e53a01694031f636409ab5764",
+  "error_order": [
+    "false_call",
+    "missed",
+    "wrong_tool"
+  ],
+  "panels": [
+    [
+      "airline",
+      "all",
+      1607,
+      10,
+      15
+    ],
+    [
+      "airline",
+      "o4",
+      345,
+      10,
+      15
+    ],
+    [
+      "retail",
+      "all",
+      4692,
+      23,
+      16
+    ],
+    [
+      "retail",
+      "o4",
+      1207,
+      23,
+      16
+    ]
+  ],
+  "role": {
+    "delta": [
+      [
+        129,
+        -177,
+        88
+      ],
+      [
+        32,
+        -34,
+        14
+      ],
+      [
+        270,
+        -573,
+        215
+      ],
+      [
+        70,
+        -154,
+        50
+      ]
+    ],
+    "dense_extra_mac": 256,
+    "equal_worst": "4/345",
+    "mixture": [
+      "0",
+      "1",
+      "0",
+      "0"
+    ],
+    "predeclared_pass": false,
+    "tariff": [
+      "0",
+      "1",
+      "0"
+    ],
+    "uniform_strict_possible": true,
+    "worst": "-34/345"
+  },
+  "settlement_eligible": false,
+  "source": {
+    "delta": [
+      [
+        -16,
+        24,
+        -20
+      ],
+      [
+        -1,
+        9,
+        -1
+      ],
+      [
+        78,
+        -213,
+        31
+      ],
+      [
+        27,
+        -58,
+        -1
+      ]
+    ],
+    "dense_extra_mac": 384,
+    "equal_worst": "7/1035",
+    "mixture": [
+      "0",
+      "61/95",
+      "34/95",
+      "0"
+    ],
+    "predeclared_pass": false,
+    "tariff": [
+      "0",
+      "223/1900",
+      "1677/1900"
+    ],
+    "uniform_strict_possible": false,
+    "worst": "11/21850"
+  }
+}

@@ -32,3 +32,5 @@ python3 -B replay.py "$PUBLIC_PANEL" | cmp - replay.json
 [学生反馈的净收益](RECOVERY.md)给出二元与三元生成环境的分开判断，计入执行和探索动作。全目录测试还需设置 PUBLIC_CIRCUIT，详见该页。
 
 [顺序检验复算](STOPPING.md)独立重建全部 384 个首次决定时点。全目录测试另需 PUBLIC_STOP。
+
+[分工的错误代价](PRICING.md)给出统一非负价格下的精确上下界。复算需设置 PUBLIC_DISPATCH。
