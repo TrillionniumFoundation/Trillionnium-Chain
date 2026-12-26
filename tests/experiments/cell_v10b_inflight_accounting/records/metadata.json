@@ -1,0 +1,305 @@
+{
+  "builds": {
+    "early_return": {
+      "binary": "a1216de1fdea2c64fc2c6c338b9176f6ebcf6b3818c3e9b01a0e0b97a96a660e",
+      "rlibs": {
+        "hex": "aa358a1a8a3050e3a1b0dfc624523b7773e2ffdbb85cd476e2569155e6e1f176",
+        "serde_json": "dac76a05f7dd76f62a6a9ef5ae26062083a1c120798c0d45488dfde8daa99c7a",
+        "trnm_crypto_primitives": "5e73d54c2f4e337df4e9d0c78bfd42162f50b65a85c1444e24fb8ec825a0fb60",
+        "trnm_data_availability": "415ab24ec86c64dc72c8c0f98ab3d256a1def4c27e075e24dd29ce2272fa2694",
+        "trnm_mvcc_fee": "52abb2d0f2de1421774cc7c9f6b58b2f735e6a6ef4b8c0814b153053e18e03e8",
+        "trnm_pon_node": "621b6061aa6c5af3351d1701112273108f3f4dc584fe3b353230095fc944ce6f",
+        "trnm_protocol": "1c5f61d0bfd78ad9285baeac3da078e67d976b5e7b3baa55fba1de751cce2cff",
+        "trnm_service_settlement": "26e10f0b9c26b8cbebeca7ee7b4a2ad9179621638187b2740e264499b5d65662"
+      }
+    },
+    "ordinary": {
+      "binary": "d6154e208c5f42d6cb18bc4e2b9e62a337fb931aecb96522ac7063b298e2d399",
+      "rlibs": {
+        "hex": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+        "serde_json": "a5ddeb0baf9f12d933f2ce1e6afb980f66de3d01c321b698aa1885baa95a8798",
+        "trnm_crypto_primitives": "30cefd4ef4fe244f803d075f566a270eac8a874fc2f3d4b3a4d4108d9a4594e9",
+        "trnm_data_availability": "93b6443a171c3c3565cff737bac3266f1cda43315b78ac48a44473d686f054f8",
+        "trnm_mvcc_fee": "14d7b8eded21153535830164222b9c4b38346320bfb19dd573e2eebc1127f2b7",
+        "trnm_pon_node": "9f29d42867c7c124433d00bf5cd06189fc58058fdba001206d2ae851581632a2",
+        "trnm_protocol": "b622b5177ffd743723625f9b3b26f506f582c29894c769fa7fbbff22fbd8e81e",
+        "trnm_service_settlement": "38555754feb679478630839c95b28f4ec0c9b8ae6a0b0cc4c19708da40c7fae8"
+      }
+    }
+  },
+  "drivers": {
+    "base.py": "0b6031b0c1fa907be3d9701fad223bf2dbb62a64f4a4c92d07290f5fa2da867a",
+    "pause.patch": "664dd94f9a01d0daed8616c49d925d32d72c83a92da5b4763a40407325bb23e3",
+    "resume.rs": "8731b76564c15988fbb657c623f18e9d4036e8b33c265d7011767c8cc5c3fc1d",
+    "run.py": "c8ef20f0476a8a595cd84b62eb05fdf598b77f630fa151d9d0f96b5631b68911"
+  },
+  "helpers": {
+    "accounts.rs": "3ba544b54f7880cb6a5b07e6d6a430db61eec625d9a4233153fa9a9d5e8d9ed9",
+    "catalog.rs": "6bb457979f032661a174cb3ed0af8239159d988c8ffaaa2be216056940595482",
+    "development_fixture.rs": "3aa57eb43cbcd3e625ca540d2eb00064596df1abfe339efd62f06adec6f9de4e",
+    "resume.rs": "8731b76564c15988fbb657c623f18e9d4036e8b33c265d7011767c8cc5c3fc1d"
+  },
+  "ordinary": {
+    "baseline": {
+      "files": 322,
+      "listing": "8bbc7a665ebeaa7d57ae0776fbbadb71d111b329b301e058a9a1e5641e19d0a1",
+      "lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+      "sha": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+      "tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51"
+    },
+    "fixture": "d8d9913245440fcbd86887d3bc27d0cd92444ca591ca96fd90b7a798b2e15a8c",
+    "owner_sources": {
+      "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+      "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+      "trillionnium/crates/trnm-data-availability/src/cell/erasure/provider.rs": "0d4f75ab92c9c4350ebc3c014244ae723cfdbd67a5b81af605bbfbd8931a9773",
+      "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs": "cc8e6866fd175d6b11ce5502330bcd0e605cd1d94d3420061f437534d6553708",
+      "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan/file.rs": "bcb188315f9fbc48cced3ed661b9f5c454f5a895ba0b4ad2bdbf38f381e35a51",
+      "trillionnium/crates/trnm-data-availability/src/cell/retained.rs": "e9b4e6e1dde309ec644e0a80ed702eb098c3a5cb788f9153ffa1de0c78354128",
+      "trillionnium/crates/trnm-data-availability/src/cell/retention.rs": "b6295308de834a6610cb133f4c810556c426d6da4fdcdc458a99838c5bb00904",
+      "trillionnium/crates/trnm-data-availability/src/cell/store.rs": "d7f91b3aa3def4ae7c37fd5b3c9b2f66c673dcb88848c00a56537920591b7319",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs": "34a0af3447bf09a13f61e734127c266addaf1a621993371521bc4a52c4fa04bd",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_content_closure_v3.rs": "65bd7171aa9f70d8c2c426f9e024d47e0c98728d804896f3bd41c807e254227a",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_retention.rs": "ffb0e8d915f22b6cce597a2c5883825a70c397c2f4fffd1da922b53b9eb1c11b",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_retention/catalog.rs": "0515ca5b6db2438387747ec0963bdd7d6fffd5d5df469ac256e7cbaf09fb5be7",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_retention/codec.rs": "056063f3bfbf83cb4aeab60a56746fd154ec11599f0d391919d6a9d954bde5b1",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_retention/inventory.rs": "214e4e46294dd28598285c763a5ad73a9d42d3f050ff9e1e2b9817510fcd612c",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs": "a049f3a7ed9a5b849827df2622c9e5f80f8bd1f57ea831a0f16a314ddbb1846e",
+      "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs": "86365541647e8ded120c87c43959074578ad78c933baeab4e4b0b9387b2c5059",
+      "trillionnium/crates/trnm-pon-node/src/store/funding.rs": "d2a1fb9c474b4e95b1c5f295aa16a23325e7cbad386ad2cf8bf7769473bda9fc",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/shard.rs": "6d5ed788928927bce0aaad7a6292ea0fc74d3740c8eee96c445fbbfe4553726d",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/shard/plan.rs": "9b2a8c33581acd7c7986e8a8546aef5acf6c771dcec49bd6bcab59e654de235b",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/version.rs": "3c39464b2754e3ea5fac754694abf96a89725372d7c1e1c6c3266578b62e33c9",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/version_shard_plan_tests.rs": "d10e7a28a800344700ba21e936dc8421a16123c0ad7ad3809a03fae1b298670f",
+      "trillionnium/crates/trnm-service-settlement/src/native_budget.rs": "ca9cbdcf910d777d703793fcb0667426f3003c7c76b4c99feb750dc01815fe81"
+    }
+  },
+  "smoke": false,
+  "sources": {
+    "changed": {
+      "shard.rs": "608ded772dd9c1208cc53b8cc8c0f16698e123e78056a7243d9bb31923299aa6",
+      "version.rs": "387ce704f6abdf13b410dba7673d70b1537a42f49b2b4f8676d13ccd3bc2a901"
+    },
+    "count": 1733,
+    "lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+    "patch": "664dd94f9a01d0daed8616c49d925d32d72c83a92da5b4763a40407325bb23e3",
+    "revision": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "source": {
+      "shard.rs": "6d5ed788928927bce0aaad7a6292ea0fc74d3740c8eee96c445fbbfe4553726d",
+      "version.rs": "3c39464b2754e3ea5fac754694abf96a89725372d7c1e1c6c3266578b62e33c9"
+    }
+  },
+  "trials": {
+    "active": {
+      "elapsed_us": 22659174,
+      "exit": 0,
+      "packed": "2cfa5e29d63a1d9e87c107056ac96de609c12aabd06451ab21e98b18a6664b07",
+      "receipt": "7d46c77ee5cfca48915538917eec7576aa39450cd08c30070b49220b7b3b8dfd",
+      "role": "ordinary",
+      "same_fields": [
+        "blocks",
+        "checks",
+        "end",
+        "reads",
+        "start"
+      ]
+    },
+    "both": {
+      "elapsed_us": 33533750,
+      "exit": 0,
+      "packed": "5677baceb56b84bb190b7dc5d154dee36ebb70e0ac87c0057310f4a73c789c80",
+      "receipt": "3ac805372d8b121b7ab95243b8bcf2f9517e26363ee0a2cf7c6e922b7bd771b4",
+      "role": "ordinary",
+      "same_fields": [
+        "blocks",
+        "checks",
+        "end",
+        "reads",
+        "start"
+      ]
+    },
+    "complete": {
+      "elapsed_us": 4564967,
+      "exit": 0,
+      "packed": "27a5d6b973f15147a480ed5eaf2e7cf52a0999e03e6a65b8a36bbfd4056cef5e",
+      "receipt": "3a5531d6fb54c64dfc3740dc1782be3f427b218af752b2a622dc69ef59e235ed",
+      "role": "ordinary",
+      "same_fields": []
+    },
+    "final": {
+      "elapsed_us": 31589321,
+      "exit": 0,
+      "packed": "de5a22bd3ddc3572e9089344e78bf46582cf664497a83e7525b5ccaf8351a34d",
+      "receipt": "907349c24644cee6c582a8a5b5c8a286d66eaacb9dcdc1e7703475af5185d419",
+      "role": "ordinary",
+      "same_fields": [
+        "blocks",
+        "checks",
+        "end",
+        "ledger",
+        "observations",
+        "reads",
+        "start"
+      ]
+    },
+    "fund": {
+      "elapsed_us": 1476254,
+      "exit": 0,
+      "packed": "a7d786fc29bfee6c7d6cf6bb6eb113ef175a3d009e951111c16fce17a337fa66",
+      "receipt": "2a48bdc73e17c9488f4b82af8377f64b320d9a44595296f9f2daf7964731dddb",
+      "role": "ordinary",
+      "same_fields": [
+        "blocks",
+        "chain",
+        "checks",
+        "end",
+        "reads",
+        "start",
+        "tasks"
+      ]
+    },
+    "handoff": {
+      "elapsed_us": 8677141,
+      "exit": 0,
+      "packed": "5c1222873979385e9bc44d502822e1bbc5735d7e86b8f2d6898beb6da9f7d7d7",
+      "receipt": "e751d8c855965e4a7c8150287d19385f70ed187a95c15f132ae03365dc0fe0ef",
+      "role": "ordinary",
+      "same_fields": [
+        "blocks",
+        "checks",
+        "end",
+        "ledger",
+        "next",
+        "reads",
+        "start"
+      ]
+    },
+    "old": {
+      "elapsed_us": 20380027,
+      "exit": 0,
+      "packed": "f8b3e7caa9a26b022f421c5d9ed8b80c0c10e6c03d29ac079b3398186f7ccd26",
+      "receipt": "5f88d3b221122035fbd6833b4ed1f807f9677ea23fa0f586b4c01b92ef089dbd",
+      "role": "ordinary",
+      "same_fields": [
+        "blocks",
+        "checks",
+        "end",
+        "reads",
+        "start",
+        "tasks"
+      ]
+    },
+    "pause-first": {
+      "elapsed_us": 26654736,
+      "exit": 0,
+      "packed": "746bb1523039a8849ae6665c0ab661a74c9a0b60d13b6586866227814241a28c",
+      "receipt": "796d4ea38004bf5aeb7ad103e563a4317fdfd496ed5a5a8858faae1167ebb388",
+      "role": "ordinary",
+      "same_fields": []
+    },
+    "pause-last": {
+      "elapsed_us": 15499760,
+      "exit": 0,
+      "packed": "9a038f9eff7e45fbca19b85d6488afc4e906a470683dbb5aea3c325994d1ef5d",
+      "receipt": "372835a70cd039842d0f5ed1abb440e2d3bce97399812036826d829bc3904d1a",
+      "role": "ordinary",
+      "same_fields": []
+    },
+    "pause-root": {
+      "elapsed_us": 28095364,
+      "exit": 0,
+      "packed": "2beb86186705d34bbc622ee2e6ce43dc9d3be8e0762ae084b3a670429789309a",
+      "receipt": "a5f36603f111278e30192fbf252e4b743de0907b65f6314d461ef63899a7fe37",
+      "role": "early_return",
+      "same_fields": []
+    },
+    "pause-slot": {
+      "elapsed_us": 24779021,
+      "exit": 0,
+      "packed": "a72eca3d1c0feacf3379b052a793b51bf01d744da6e1b1551ccff3719983dd33",
+      "receipt": "7cd8b193a92ae686c30aa7b46ec809b660a5b34ab6c15ea237d4f57de5993143",
+      "role": "early_return",
+      "same_fields": []
+    },
+    "pay": {
+      "elapsed_us": 13874564,
+      "exit": 0,
+      "packed": "ffae86b5117697d2a4ac516908d4aaf8c55e8a0dad9e175c68dbe1c0cd4b375f",
+      "receipt": "d97b460211f0a0c4bfb4fea00c596175602a2d552a75343549fea7f6cc8c8919",
+      "role": "ordinary",
+      "same_fields": [
+        "blocks",
+        "checks",
+        "end",
+        "reads",
+        "start",
+        "transactions"
+      ]
+    },
+    "reopen": {
+      "elapsed_us": 36865134,
+      "exit": 0,
+      "packed": "d9afd7b79c94dfc019e3002729fd5c68d4310d91827104dd88c59d3eccb7b3f9",
+      "receipt": "1c0e3759a7a0725bfc3e072dbf807174e83c06dbcbad220333fa91c90c45d838",
+      "role": "ordinary",
+      "same_fields": [
+        "blocks",
+        "checks",
+        "end",
+        "ledger",
+        "observations",
+        "original_retired",
+        "reads",
+        "replacement_retired",
+        "start"
+      ]
+    },
+    "resume": {
+      "elapsed_us": 15626315,
+      "exit": 0,
+      "packed": "10be2b125a8a345724fb5b0744f828cdf23a6b9cca36596b1dcde799600bd557",
+      "receipt": "103af55d3438033b2f997ed756003ed56e90f2c8a1b9ec0298f82f3c7db7c992",
+      "role": "ordinary",
+      "same_fields": [
+        "blocks",
+        "checks",
+        "end",
+        "ledger",
+        "reads",
+        "start"
+      ]
+    },
+    "resume-first": {
+      "elapsed_us": 10349483,
+      "exit": 0,
+      "packed": "08293b9cd481444ed81405ebdcf5b0a266c5c9e77e3a09195c88a2d511f06cca",
+      "receipt": "ba9cef1e0f5f1f828215203543966d959d1f9048c55eb4e516e7ddb864efa43a",
+      "role": "ordinary",
+      "same_fields": []
+    },
+    "resume-last": {
+      "elapsed_us": 8103417,
+      "exit": 0,
+      "packed": "40c33a843aabfa17e38766c35981fc8fcf9cd885812bc608fb0b4798b834391e",
+      "receipt": "170b07c8aea3e02e4642bbba57d29816f9125fc812535227ab8936ab00aac717",
+      "role": "ordinary",
+      "same_fields": []
+    },
+    "resume-root": {
+      "elapsed_us": 1156014,
+      "exit": 0,
+      "packed": "794a63f78eddc22e571d83d7ce3b5d155f3becaee9ca4bc5d4a2bed5419ff80d",
+      "receipt": "dbee9333c2ff6185e6648877c5e6ca1beac57c95d0fad6fdab02cd0131a7ee31",
+      "role": "ordinary",
+      "same_fields": []
+    },
+    "resume-slot": {
+      "elapsed_us": 1000011,
+      "exit": 0,
+      "packed": "87ad618ae72691c9b8e3f5a4bcfce14edc700a266ac6ac6f36101b9bea55ba61",
+      "receipt": "2e7c9f434c5b26a864aaf38eefe5957874f64b3deb7758449efd00f9a6cf6ec8",
+      "role": "ordinary",
+      "same_fields": []
+    }
+  }
+}

@@ -1,0 +1,32 @@
+--- a/trillionnium/crates/trnm-pon-node/src/store/storage_service/version.rs
++++ b/trillionnium/crates/trnm-pon-node/src/store/storage_service/version.rs
+@@ -312,6 +312,13 @@
+                 repair_cpu_observation: None,
+             });
+         }
++        // Isolated test pause after complete TCA3 ACK and member accounting.
++        if std::env::args().nth(1).as_deref() == Some("pause-root")
++            && request.claim.claim[1] == 86
++            && replay == NativeBudgetReplayV1::New
++        {
++            return Err("OBSERVER_PAUSE_TCA3_ACK".into());
++        }
+         let target_receipt = version_receipt(effect);
+         storage_deadline(deadline)?;
+         budgets
+--- a/trillionnium/crates/trnm-pon-node/src/store/storage_service/shard.rs
++++ b/trillionnium/crates/trnm-pon-node/src/store/storage_service/shard.rs
+@@ -175,6 +175,13 @@
+             target.acknowledged && !target.retired,
+             "NATIVE_CELL_TARGET_ACK",
+         )?;
++        // Isolated test pause after complete CSP1 ACK, before M12 completion.
++        if std::env::args().nth(1).as_deref() == Some("pause-slot")
++            && request.claim.claim[1] == 0
++            && replay == NativeBudgetReplayV1::New
++        {
++            return Err("OBSERVER_PAUSE_CSP1_ACK".into());
++        }
+         let target_receipt = shard_initial_receipt(effect);
+         storage_deadline(deadline)?;
+         budgets
