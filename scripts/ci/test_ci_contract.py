@@ -3213,7 +3213,14 @@ class MergedQualificationLaneTests(unittest.TestCase):
         'original_paired_loop_identity': (
             'repository-truth', '    python3 scripts/test_dev_paired_performance_fresh.py\n',
             ('    python3 scripts/test_dev_loop_identity_fresh.py\n',),
-            '    python3 scripts/ci/test_ci_contract.py\n'),
+            '    python3 scripts/test_dev_frozen_evaluation_identity_fresh.py\n'),
+        'recovered_current_frozen_head_pft_guards': (
+            'repository-truth', '    python3 scripts/test_dev_loop_identity_fresh.py\n', (
+                '    python3 scripts/test_dev_frozen_evaluation_identity_fresh.py\n',
+                '    python3 scripts/test_dev_circuit_private_receipt.py\n',
+                '    python3 scripts/test_dev_hepta_head_owned_fresh.py\n',
+                '    python3 scripts/test_pft_raw_statistics_readback.py\n',
+            ), '    python3 scripts/ci/test_ci_contract.py\n'),
         'pq_effect_root': ('repository-truth', '    python3 scripts/ci/pq_lifetime_current_v2.py\n', (
             '    python3 scripts/ci/test_pq_authority_effect_register.py\n',
             '    python3 scripts/ci/pq_authority_effect_register.py\n',
@@ -3376,6 +3383,9 @@ class MergedQualificationLaneTests(unittest.TestCase):
 
     def test_original_paired_loop_identity_cannot_skip_duplicate_move_or_swallow_failure(self):
         self.reject_command_mutations('original_paired_loop_identity')
+
+    def test_recovered_current_frozen_head_pft_guards_cannot_skip_duplicate_move_or_swallow_failure(self):
+        self.reject_command_mutations('recovered_current_frozen_head_pft_guards')
 
     def test_credit_commands_cannot_change_position_multiplicity_or_failure_policy(self):
         self.reject_command_mutations('credit')

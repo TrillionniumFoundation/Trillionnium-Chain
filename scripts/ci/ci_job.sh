@@ -122,6 +122,10 @@ case "${1:?required job}" in
     python3 scripts/test_dev_runtime_artifact_original_races.py
     python3 scripts/test_dev_paired_performance_fresh.py
     python3 scripts/test_dev_loop_identity_fresh.py
+    python3 scripts/test_dev_frozen_evaluation_identity_fresh.py
+    python3 scripts/test_dev_circuit_private_receipt.py
+    python3 scripts/test_dev_hepta_head_owned_fresh.py
+    python3 scripts/test_pft_raw_statistics_readback.py
     python3 scripts/ci/test_ci_contract.py
     python3 scripts/ci/test_ci_execution.py
     python3 scripts/ci/test_capture_chain_hepta_identity.py
