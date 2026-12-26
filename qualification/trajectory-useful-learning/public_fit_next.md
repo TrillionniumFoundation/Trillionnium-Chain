@@ -43,3 +43,13 @@ python -B public_fit_overlap_inventory.py "$HEADS367" "$MANIFESTS" | cmp - publi
 python -B public_fit_aliases.py "$HEADS354" "$HEADS367" "$MANIFESTS" --through-367 | cmp - public_fit_367.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ~~~
+
+## Sixth follow-up across 387 heads
+
+At 04:51 UTC on December 26 the [updated inventory](public_fit_heads_387.json) contains 385 distinct commits and 216 crate trees. The [join](public_fit_387.json) covers 277,684 previous and 277,815 current distinct path and blob pairs. Twenty branches appeared, three changed and none disappeared. Main remained at 660e56dd. The 50 classified candidate pairs are unchanged. Against the old source, maximum matching is still 31, at least 29 short of 60 before checking labels or independence. With the 367-head snapshot also excluded, all 387 heads have matching zero. No candidate bodies were opened to establish this metadata bound.
+
+~~~bash
+python -B public_fit_overlap_inventory.py "$HEADS387" "$MANIFESTS" | cmp - public_fit_heads_387.json
+python -B public_fit_aliases.py "$HEADS367" "$HEADS387" "$MANIFESTS" --through-387 | cmp - public_fit_387.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_capacity
+~~~
