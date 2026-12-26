@@ -23,8 +23,9 @@ FORMAL = "formal/pon-nakamoto-v1/"
 MANIFEST = "config/pon/current-fixed-probability-joint-source-continuation-20261226.json"
 CONTINUATION_SHA256 = "961d68a7e6bd02e28b563c7c5791554b61118b6595ce73474b91b393594b178c"
 SUPPORT_CONTINUATION = "config/pon/current-fixed-probability-joint-support-continuation-v2-20261226.json"
-SUPPORT_CONTINUATION_SHA256 = "679123f4446ae304609a9e588631c9f7b0014c02c318ccee694eba8a74c81633"
+SUPPORT_CONTINUATION_SHA256 = "ef74d90f3c8e4c33337fec5f30e76b17eb50e6f8639c1b8f144432c7c9cdd0f5"
 SUPPORT_PATH = FORMAL + "bounded_process.py"
+CURRENT_SUPPORT_PATH = "scripts/ci/bounded_process_current.py"
 sys.path.insert(0, str(ROOT / FORMAL))
 import fixed_probability_contract as fixed
 import joint_consensus_qualification as joint
@@ -77,13 +78,18 @@ def support_inputs(root, continuation_raw, data):
             "SUPPORT_ADVANCEMENT_ROSTER")
     row = advances[SUPPORT_PATH]
     require(type(row) is dict and set(row) == {
-        "historical_blob", "historical_sha256", "current_blob", "current_sha256",
+        "historical_blob", "historical_sha256", "current_path", "current_blob", "current_sha256",
     } and row["historical_sha256"] == data["historical_support_sha256"][SUPPORT_PATH]
+        and row["current_path"] == CURRENT_SUPPORT_PATH
         and row["current_sha256"] != row["historical_sha256"],
         "SUPPORT_ADVANCEMENT_IDENTITY")
-    current = source(root, SUPPORT_PATH)
+    historical = source(root, SUPPORT_PATH)
+    require(sha(historical) == row["historical_sha256"]
+            and git_blob(historical) == row["historical_blob"],
+            "HISTORICAL_SUPPORT_DIGEST:" + SUPPORT_PATH)
+    current = source(root, CURRENT_SUPPORT_PATH)
     require(sha(current) == row["current_sha256"] and git_blob(current) == row["current_blob"],
-            "CURRENT_SUPPORT_DIGEST:" + SUPPORT_PATH)
+            "CURRENT_SUPPORT_DIGEST:" + CURRENT_SUPPORT_PATH)
     return raw, advances
 
 
@@ -136,8 +142,7 @@ def inputs(root):
     require(set(support) == expected_support, "HISTORICAL_SUPPORT_ROSTER")
     _, support_advances = support_inputs(root, raw, data)
     for p, digest in support.items():
-        if p not in support_advances:
-            require(sha(source(root, p)) == digest, "HISTORICAL_SUPPORT_DIGEST:" + p)
+        require(sha(source(root, p)) == digest, "HISTORICAL_SUPPORT_DIGEST:" + p)
     return raw, data, old_fixed, old_joint
 
 
@@ -169,8 +174,8 @@ def current_check(root):
     return {"schema": data["schema"], "qualification": "HOLD_NO_GO",
             "current_source_map_sha256": sha(joint.canonical(current).encode()),
             "current_support_continuation_sha256": sha(support_raw),
-            "current_support_source_sha256": {p: row["current_sha256"]
-                                                for p, row in support_advances.items()},
+            "current_support_source_sha256": {row["current_path"]: row["current_sha256"]
+                                              for row in support_advances.values()},
             "source_files_checked": len(current),
             "current_fixed_source_count": len(current_fixed["source_sha256"]),
             "current_cost": cost, "original_historical_manifest_sha256": data["prior_joint_manifest_sha256"],
