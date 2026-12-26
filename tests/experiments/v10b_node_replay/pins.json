@@ -1,0 +1,213 @@
+{
+  "candidate": {
+    "inputs": {
+      "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+      "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+      "trillionnium/Cargo.lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+      "trillionnium/Cargo.toml": "6a01ce94d84bf6d139807397db2e18e2567a3740f344e5924478c7591c4ae09a",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": "7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4",
+      "trillionnium/crates/trnm-mvcc-fee/src/pon_commitment.rs": "624b2fb4bb9bd511999ff94883dc4e76891565d2c9beaf43a735b8ae1fea0fe6",
+      "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs": "86365541647e8ded120c87c43959074578ad78c933baeab4e4b0b9387b2c5059",
+      "trillionnium/crates/trnm-pon-node/Cargo.toml": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012",
+      "trillionnium/crates/trnm-pon-node/src/consensus.rs": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d",
+      "trillionnium/crates/trnm-pon-node/src/lib.rs": "0d9a2d655397ea31c056a448a5da8d826820cba6f9f44e77b3bca015ee0e7f50",
+      "trillionnium/crates/trnm-pon-node/src/store.rs": "a3fc532afc98ca0e95d3a48da43e261350e1b2f120d7780b252be74e448ce7a4",
+      "trillionnium/crates/trnm-pon-node/src/store/native_authenticated/history_arithmetic.rs": "9e86eefcbb39e3682143d8d4314bbb147a4b7547f41e28f92617717999fc5546",
+      "trillionnium/crates/trnm-protocol/src/pon_wire.rs": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b"
+    },
+    "revision": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "trees": {
+      "config": "773e874a7dfd13ab57fe1e1707ad1acc04d3dd88",
+      "trillionnium": "8a3fb7a13dd70622d9f1b7d37369086dac0b2aeb"
+    }
+  },
+  "fixture": "f069fa706fce5350fa98e98894a0912f68b2f916f70e64e89f322c96d3b00d3b",
+  "historical": {
+    "256": [
+      [
+        "b33e763b087fc3c467fb0ef55a880824eb0a18daf0cb1fd167f0c1f06a0f5ad6",
+        100964,
+        1
+      ],
+      [
+        "af9f842dfdb8bcb51f3f1810297ba9d86e8dec41240d99a2750578ce15e1e8fe",
+        100964,
+        6
+      ],
+      [
+        "c1f77c13188eb80c2490a4e92c5841b57cd7e90e8d31ab55dd68960e0b96aa5e",
+        100964,
+        1
+      ],
+      [
+        "360d0e7255acc52589ded3c3682d0689000749f0b2bca7bc81d964036f14b791",
+        100964,
+        3
+      ],
+      [
+        "155f8402db3cf5838e77aa6c75b3a9196c4ea02baa881df0aa264a67a2dbf500",
+        100964,
+        1
+      ],
+      [
+        "2e9dfdb575c1b0f6addb07db0f64d37a1f997e84e212046568de44a41c8f346a",
+        100964,
+        1
+      ],
+      [
+        "07184ef21034fbe06481a7951369aa6c3c235a30cacde2738c4b6a505c53211e",
+        100964,
+        2
+      ],
+      [
+        "e21d24714c3d3adea7acb0a9a782713c162f3113323ffd527d1ba424e0e61b16",
+        100964,
+        3
+      ],
+      [
+        "2f3165bedd0dbfaf614f232b7ed3a5870b477d601e44138672f11ae89880ac01",
+        100964,
+        1
+      ],
+      [
+        "4f57d36dfe823b69970ecfef17f66005bcdfc60352c423380900868aea47dac3",
+        100964,
+        4
+      ],
+      [
+        "58a35005df30e47b42d07bd5ef7cc22a800e90ee28bdac7b94fe9faea560a9cc",
+        49508,
+        1
+      ],
+      [
+        "cb9876affef789871dd8b45bb5ac03d95bd828f7f5752702b835492949c63911",
+        49508,
+        1
+      ],
+      [
+        "0c4faada4530f73ffe29ee67a483f1de3f632e6e2a51b92dab316de95a3261b6",
+        49508,
+        3
+      ],
+      [
+        "8c7f68594146c7f914b0cf3e25913f10221e4a379231cc099d57c43d0b0241b5",
+        49508,
+        1
+      ],
+      [
+        "e486b63cf107722746cc3fc3fb1fd8beafc4e2be1498028fbe0e2c854b7126f8",
+        49508,
+        2
+      ],
+      [
+        "3f7be1bc4df276a9a20e56e58ef8410e075b99e9b1444b68fa43fd487251ce27",
+        49508,
+        8
+      ]
+    ],
+    "64": [
+      [
+        "1db3f4d2d3fd54cd45094918a205bcd1793c4247d5eded68b046f8c4465bd6f6",
+        62372,
+        2
+      ],
+      [
+        "308ef2b08b90ad10ee9b97b1a5a6577c3f5b107fd3c0c36e459103068ffc447a",
+        62372,
+        3
+      ],
+      [
+        "8e14412ae7fe3a1eaec88697fc500f3f9721d4cfd483853f6401e85da2ef8df7",
+        62372,
+        2
+      ],
+      [
+        "09759549cb6d300dcdd82e0512a949aa723ab453895b8b7c594aa85b1697b432",
+        62372,
+        1
+      ],
+      [
+        "e32ff4d2b7c4b01bc6795e234a202cf3706d5b672bb2acf57ff8b65da99f5c07",
+        62372,
+        1
+      ],
+      [
+        "5b8ac4e24b07ac423e4545abc98885534e1d449c25b329444ddfccc58d26ef31",
+        62372,
+        3
+      ],
+      [
+        "12f08c74d9ed65a151a4f8f1fb488d8c3a02df35a71e359cb2830a7fd91c4278",
+        62372,
+        3
+      ],
+      [
+        "ecc4aa18fbb2abf47de5f0897ec1483aa2abf793fb3eb5c61f1b514d1cac20be",
+        62372,
+        1
+      ],
+      [
+        "b5e811b531a6759650377660b0e55cc1111e6ba3bc182a80cabd8413d2d5144d",
+        62372,
+        1
+      ],
+      [
+        "35163de8281fd6ffc8179efc2739ac8f93b1d93d2606d45e39a28517b2357300",
+        62372,
+        1
+      ],
+      [
+        "6b03314aeef7dec0129400bc53e10c32a44447bc2dce291848c4e3da2876a17d",
+        49508,
+        4
+      ],
+      [
+        "e39bb4a8b9206f6e2a3ca51c64a8670eb5112c89bfb106322a9bd3e2f204d1b3",
+        49508,
+        1
+      ],
+      [
+        "18dbbc9e35d8ef71ab9367fe1d2dc435e26ba92c7664c64cfec48bfc1ba9497f",
+        49508,
+        1
+      ],
+      [
+        "a687ec87cc496b807f57e62f060e0eae09a5beb9faf3e4c7be1cbcf31e4bee48",
+        49508,
+        1
+      ],
+      [
+        "2fc52bf847a664da21cae475877ec1d7792cefc7205768f4fbb2e70e82286c5f",
+        49508,
+        5
+      ],
+      [
+        "a070fd2bcb4ac1f455a3bbe187abe31641d234cda9255743abd672a0ea4f88a0",
+        49508,
+        1
+      ]
+    ]
+  },
+  "main": {
+    "inputs": {
+      "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+      "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+      "trillionnium/Cargo.lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+      "trillionnium/Cargo.toml": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": "7af17da8488782bf403275b5fd401ad469dd460fd0ecda38a0edb4e714c5494e",
+      "trillionnium/crates/trnm-mvcc-fee/src/pon_commitment.rs": "624b2fb4bb9bd511999ff94883dc4e76891565d2c9beaf43a735b8ae1fea0fe6",
+      "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs": "86365541647e8ded120c87c43959074578ad78c933baeab4e4b0b9387b2c5059",
+      "trillionnium/crates/trnm-pon-node/Cargo.toml": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012",
+      "trillionnium/crates/trnm-pon-node/src/consensus.rs": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d",
+      "trillionnium/crates/trnm-pon-node/src/lib.rs": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
+      "trillionnium/crates/trnm-pon-node/src/store.rs": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820",
+      "trillionnium/crates/trnm-pon-node/src/store/native_authenticated/history_arithmetic.rs": "9e86eefcbb39e3682143d8d4314bbb147a4b7547f41e28f92617717999fc5546",
+      "trillionnium/crates/trnm-protocol/src/pon_wire.rs": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b"
+    },
+    "revision": "984ab6ad177ad2cdf275f7890b427a0ae957b1a1",
+    "trees": {
+      "config": "b4eb8cbd6e744b267624edb3116860833052ba65",
+      "trillionnium": "30663bb31803fd1fe41c4e4a07c8b8626c3c54cd"
+    }
+  }
+}
