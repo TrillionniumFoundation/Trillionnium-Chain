@@ -1,0 +1,84 @@
+{
+  "actor": {
+    "junit_sha256": "88fb4681d9f6ca98b552800cb72973a3fabbca466f3a8f1b15cfd39e5bf08d67",
+    "raw_stdout_bytes": 145129,
+    "raw_stdout_sha256": "3eea8421b1c8d7bc359df96b4b987081e48f8d6c2c5c1ceb7648e8925eb263cb",
+    "result_sha256": "a94809cb4f6a94d6aa31963b6452082a87bb2bda7e0b69f955ae7404b575d014",
+    "selectors": [
+      "ordinary_actor_reads_actual_use_and_cold_recovery_without_reexecution",
+      "updated_candidate_uses_original_actor_and_recovers_without_another_reset",
+      "running_actor_refuses_current_withdrawal_and_revocation",
+      "updated_actor_rechecks_current_withdrawal_and_revocation",
+      "unpublished_actor_refuses_learning_readback_and_keeps_transport_errors"
+    ],
+    "source": "34eacaec1c94032f4980807e4a6f7c3516a7dafc",
+    "tracked_entries": 11190,
+    "tree": "fdfed48155d664ef3f56c84a6972f2d746e46587"
+  },
+  "actual_model_execution_accepted": false,
+  "historical": {
+    "expected_stdout_sha256": "dd87a08e99c8fd1f9d4aa3fff7032d71f8b429574cc8e590098af22245f4003e",
+    "fixture_manifest_sha256": "20494674f908eb9b2565a561b5a5567abb5666b6fdfa450f8e89daf02dec31e7",
+    "historical_source_preserved": true,
+    "sanitized_stdout_sha256": "f5469040f3f54e4e65b62edf3224ca7e5c7e444ce20b8aa0f824ba2ec4214bdf"
+  },
+  "independent_control_accepted": false,
+  "native_origin_authenticated": false,
+  "production_activation": false,
+  "qualification": "HOLD_NO_GO",
+  "reader": {
+    "capture_log_sha256": "68aad7f5ac2c659944fe2aead5e76725fadfd2258be3d539be9bdec8544adadd",
+    "fixture_manifest_sha256": "334a06165359b13e0c8d3245f467f3c26258a9a9aa1db241cc29a651d3550308",
+    "recorded_reader_log_sha256": "006c6abbc76a392a68c87a742e4eda99d5285366729fd52041d1a27fab6136f9",
+    "reviewed_source_anchor": "fa05dd75f36d77383e0fc600a974b5e2063e31f2",
+    "source_after_log_sha256": "555adcf2a6dad54404bbdff8ac01a7d95fd29a812fbb2d8bbab2675c792eaf2c",
+    "source_before_sha256": "c91f5ee1e9875a4256e5e223f81578b2f8034d9c181e16662e4cd569c7860cd7",
+    "sources": {
+      "scripts/capture_cell_learning_completion.py": {
+        "git_blob": "cc5d2dd2b50b7b8646db47839b8c08727687ee58",
+        "sha256": "5eb06b45493b3b0667c028faae29e5aa4e6bb70bbf3d376f5fbca9a7be719f31"
+      },
+      "scripts/cell_adoption_readback.py": {
+        "git_blob": "73d0b637bd4877a14588b9bc6f7575712cd1611d",
+        "sha256": "883226d303ee23613b7580e3549653db160175c473c51a49b3e49409426bdf17"
+      },
+      "scripts/cell_learning_completion_join.py": {
+        "git_blob": "b7b359a5bcb71fca7a355182e0317e28d7af932f",
+        "sha256": "8343d5bada4f1a4188201f7e9a252919449f96644ca9ab4515c8e2424c542f09"
+      },
+      "scripts/cell_learning_iteration_join.py": {
+        "git_blob": "17a89ecc7d99d6a703854e5944c55db0ca86bfd5",
+        "sha256": "dae48842510ff454b7a8bcdef71576ec7e6d0d6d22e31cb819ea300fa608e230"
+      },
+      "scripts/cell_learning_scope_join.py": {
+        "git_blob": "5e1fdb9d04ecc5e484317f525f6cee9de3bcf9fc",
+        "sha256": "aae4af0b6e4f0e1f776055251f74758317254a575496e3267a589c3078657cca"
+      },
+      "scripts/test_cell_learning_completion_join.py": {
+        "git_blob": "149064d957c90d5e7b29eeec99afb5c9599bd6e7",
+        "sha256": "2198a79f062a5852cebd5a19d64421b08a43ba7e69096f282721dc7ddc407b2b"
+      },
+      "scripts/test_cell_learning_iteration_join.py": {
+        "git_blob": "1e2ea3f221b304c8a296f666059e4718dda9d053",
+        "sha256": "64980f42a4e4b4115097c653cb66f42f7e3010d6f7eb9da5140bd0a6d0c36666"
+      }
+    },
+    "tests": [
+      "test_original_native_terminal_bytes_bind_retained_and_adopted_use",
+      "test_acknowledged_output_does_not_invent_model_stop_or_episode_end",
+      "test_original_pending_output_is_refused_even_with_completed_checkpoint",
+      "test_selection_cut_cannot_stand_in_for_final_receipt",
+      "test_foreign_original_completed_checkpoint_is_refused",
+      "test_changed_prior_evidence_is_refused_after_attacker_rehashes_every_receipt",
+      "test_final_journal_and_use_fields_must_match_original_actor_after_rehash",
+      "test_another_distinct_next_run_is_not_the_observed_original_run",
+      "test_final_stage_still_requires_original_actor_predecessor_and_time",
+      "test_completed_bytes_require_exact_pin_and_bounded_original_codec",
+      "test_extra_rehashed_next_use_cannot_complete_twice",
+      "test_cli_requires_all_five_materials_and_their_separate_pins",
+      "test_capture_refuses_missing_or_duplicate_native_completion"
+    ]
+  },
+  "schema": "trnm-cell-learning-private-current-requalification-v1",
+  "scope": "current private engineering requalification only; original historical refusal preserved"
+}
