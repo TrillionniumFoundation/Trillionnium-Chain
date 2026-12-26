@@ -1074,6 +1074,39 @@ fn current_paid_branch_scenario(backend: Backend, branch_case: &str) {
         .observe_current_native_task_operation_v3(&store, &bind, &terms, 23)
         .unwrap();
     assert_eq!(original["native_status"], "settled");
+    // A genuine paid receipt does not grant a different model, input, or
+    // evaluation contract authority, even if every output and receipt matches.
+    for field in 0..3 {
+        let mut wrong = terms.clone();
+        let selected = match field {
+            0 => &mut wrong.model,
+            1 => &mut wrong.input,
+            _ => &mut wrong.evaluation_protocol,
+        };
+        selected[0] ^= 1;
+        assert!(
+            node.observe_current_native_task_operation_v3(&store, &bind, &wrong, 23)
+                .is_err(),
+            "substituted contract field {field}"
+        );
+        let forged_binding = binding(
+            task,
+            wrong.digest(cfg.network(), cfg.parameters(), public(0)),
+            CLAIM,
+            OPERATION,
+        );
+        assert!(
+            node.observe_current_native_task_operation_v3(&store, &forged_binding, &wrong, 23)
+                .is_err(),
+            "substituted contract and digest {field}"
+        );
+        assert_eq!(store.snapshot(CLAIM).unwrap(), historical);
+    }
+    assert_eq!(
+        node.observe_current_native_task_operation_v3(&store, &bind, &terms, 23)
+            .unwrap(),
+        original
+    );
     capture_current_fixture(backend, branch_case, "original-paid", &original);
 
     if branch_case == "same_operations" {
