@@ -182,13 +182,64 @@ class API:
         raise ExportError("API pagination exceeded bound; refusing an incomplete export")
 
 
+def completed_default_run(event, repo):
+    """Bind a GitHub completion event without fetching or executing PR code.
+
+    Default setup runs have an empty pull_requests array and a display name
+    such as "PR #949". Its managed workflow identity and refs/pull/N/head
+    source provide the trigger binding; the PR API below must still confirm
+    that exact head. This is not authentication of the PR security gate.
+    """
+    run, workflow = event.get("workflow_run") or {}, event.get("workflow") or {}
+    require(event.get("action") == "completed"
+            and event.get("repository", {}).get("full_name") == repo,
+            "Expected a same-repository workflow completion event")
+    require(run.get("status") == "completed" and run.get("conclusion") == "success",
+            "Default CodeQL analysis run has not completed successfully")
+    path = "dynamic/github-code-scanning/codeql"
+    require(workflow.get("name") == "CodeQL" and workflow.get("path") == path
+            and run.get("path") == path and run.get("event") == "dynamic",
+            "Completion is not the managed default CodeQL workflow")
+    for value in (run.get("id"), run.get("run_attempt"), run.get("workflow_id")):
+        require(type(value) is int and value > 0, "Invalid completed workflow identity")
+    require(type(workflow.get("id")) is int and workflow["id"] == run["workflow_id"],
+            "Completed workflow identity mismatch")
+    require(run.get("repository", {}).get("full_name") == repo
+            and run.get("head_repository", {}).get("full_name") == repo,
+            "Completed analysis is not from the same repository")
+    ref = run.get("head_branch")
+    match = re.fullmatch(r"refs/pull/([1-9][0-9]*)/head", ref) if isinstance(ref, str) else None
+    require(match is not None, "Default analysis does not identify an exact PR head ref")
+    branch = event["repository"].get("default_branch")
+    require(isinstance(branch, str) and bool(branch)
+            and os.environ.get("GITHUB_REF") == "refs/heads/" + branch,
+            "Completion consumer is not running from the default branch")
+    trigger = {"run_id": run["id"], "run_attempt": run["run_attempt"],
+               "workflow_id": workflow["id"], "workflow_path": path,
+               "head_ref": ref, "head": sha(run.get("head_sha")),
+               "exporter_head": sha(os.environ.get("GITHUB_SHA")),
+               "exporter_ref": os.environ["GITHUB_REF"],
+               "artifacts_downloaded_or_executed": False}
+    return int(match.group(1)), trigger
+
+
 def target_from_event(api):
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     name = os.environ["GITHUB_EVENT_NAME"]
     repo = os.environ["GITHUB_REPOSITORY"]
     require(repo == "TrillionniumFoundation/Trillionnium-Chain", "Unexpected repository")
-    require(name in {"pull_request", "workflow_dispatch"}, "Unsupported event")
-    number = event.get("number") if name == "pull_request" else os.environ.get("EXPORT_PR_NUMBER")
+    require(name in {"pull_request", "workflow_dispatch", "workflow_run"}, "Unsupported event")
+    trigger = None
+    if name == "workflow_run":
+        # Preserve the original event independently of a successful selection,
+        # including rejected identities and failed upstream conclusions.
+        api.save_json("workflow-run-event.json", event)
+        number, trigger = completed_default_run(event, repo)
+        api.save_json("completed-default-run.json", trigger)
+    elif name == "pull_request":
+        number = event.get("number")
+    else:
+        number = event.get("inputs", {}).get("pr_number")
     require(re.fullmatch(r"[1-9][0-9]*", str(number)), "Expected a positive PR number")
     number = int(number)
     pr = api.get(f"/pulls/{number}", "initial-pr.json")
@@ -202,11 +253,14 @@ def target_from_event(api):
         require(os.environ["GITHUB_REF"] == f"refs/pull/{number}/merge",
                 "Event does not identify the expected PR merge ref")
     else:
-        head, base = sha(pr["head"]["sha"]), sha(pr["base"]["sha"])
+        head = trigger["head"] if trigger else sha(event.get("inputs", {}).get("head_sha"))
+        base = sha(pr["base"]["sha"])
         merge = sha(pr["merge_commit_sha"])
     target = {"pr": number, "ref": f"refs/pull/{number}/merge",
               "head_ref": f"refs/pull/{number}/head",
               "head": head, "base": base, "merge": merge, "event": name}
+    if trigger is not None:
+        target["completed_default_run"] = trigger
     check_pr(pr, target)
     commit = api.get(f"/git/commits/{merge}", "prospective-merge.json")
     require(commit["sha"] == merge and [p["sha"] for p in commit["parents"]] == [base, head],
@@ -216,8 +270,9 @@ def target_from_event(api):
 
 
 def check_pr(pr, target):
-    require(pr["state"] == "open"
+    require(pr.get("number") == target["pr"] and pr["state"] == "open"
             and pr["head"]["repo"]["full_name"] == "TrillionniumFoundation/Trillionnium-Chain"
+            and pr["base"]["repo"]["full_name"] == "TrillionniumFoundation/Trillionnium-Chain"
             and pr["head"]["sha"] == target["head"] and pr["base"]["sha"] == target["base"],
             "PR head/base moved or PR is no longer an open same-repository PR")
 
