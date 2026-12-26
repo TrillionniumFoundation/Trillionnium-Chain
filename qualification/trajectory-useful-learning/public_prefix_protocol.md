@@ -1,8 +1,7 @@
-# 零售边际的有序统计早停预案
+# One native load for a complete sequence of local prefixes
 
-本轮已知[上轮筛选结果](public_extreme.md)，只研究同一历史模拟。仍用 24 个固定互斥的模拟主体和 8,192 次拟合。旧排除快照不重置，不作用户、支付、授信、生产准入或新样本结论。只发布聚合。预设以下顺序和判据，不读取旧真值、稀有计数、概率或上轮个体数据来决定停止。
+[Segment baseline](public_segments.md). Keep the original cold reader and writer unchanged. In a separate synthetic adapter, use its existing cooperating lock and private scratch. Check the same complete directory sequence and all lengths. Each segment must name the one registered synthetic scope. Require an exact V2 head and V1 external export at every count, both matching the native record root at that count. Reassemble the entire journal, supply the final stored head and stored export unchanged, and call the unchanged Rust reopen and checked load once. Any error aborts the operation. Only return a result after all these checks. Never derive an authority input to substitute for a missing export.
 
-1. 沿用[上一轮](public_extreme_protocol.md)的输入绑定、分片重算、重复与撤回拒绝、三个头的 Q24 求解、任务等权直方图和 Rust 批处理程序。先完整取得航空余量，按上轮规则每批读取至多 16 个零售输入。已知下界达到全体航空最大值即停读该零售联盟。零售最多读取的不同输入数固定为 0、128、256、384、512、576、640、672、704、736、768、800、816、832、848、864、880、896、912、923。两个读出各自判定。未读取前缀也计入已经完成的训练和权重传输。
-2. 计算零售每位主体的 Shapley 闭区间，以及每两位主体之差的闭区间。用有序统计按航空联盟大小分桶，按每个零售联盟的系数符号取最坏端点。证明在航空值已知、零售值仅受各自区间约束的放宽问题上界是紧的。与单人区间相减对照。用小例逐端点穷举，检验平局、非独立限制、向外取整和过早判零的反例。
-3. 每个预定前缀报告可严格确认的符号、次序、确定为零或相同的数目。另判绝对值在 0.1、1、10 ppm 以内（含等号）或严格超过，余下计未知。阈值只作测量分辨率。报告首次确定全部正负零、全部次序含并列以及各档完整量级分类所需的读取量，不能证明则保留未知。与只等正差完全可知的参照停止条件对比。完成所有前缀分析以后才能用全读结果核对每一个界、每次判定和旧汇总。
-4. 记录逐档实际读出、权重及管道字节、计算区间的成本与全程开销。另在 800、896、912、923 四档各开独立进程，从头读到固定上限，仅在该档求一次界，与完整读出加有序归因的实际 CPU、经过时间和流量对照，公用拟合成本单列。固定上限复测不混入多次观察的计时。若省行不省时，如实报告。旧 Rust 回放仍抽核七个预设掩码，额外核对全量影子模型。临时副本复核后清除。
+The native replay is responsible for every record, scope transition and predecessor. Historical sidecars are additionally checked byte for byte. This narrower local study disallows multi-scope journals and any historical head needing repair. It does not introduce independent custody or prevent full rollback. Use only freshly registered synthetic histories with no real services.
+
+Compare both readers on identical generations 0 through 32, including every intermediate prefix, in two run orders. Check exact results and cumulative logical lengths. Record time separately. Test changed earlier exports and heads, equal-length journal changes, incomplete prefixes, inconsistent scope and interrupted updates. Exercise the existing interruption and race suite with the new reader before considering it a substitute for the local prototype. Reject any false acceptance or different successful result.
