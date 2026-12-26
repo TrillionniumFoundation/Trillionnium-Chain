@@ -56,3 +56,12 @@ python3 -B replay.py "$PUBLIC_PANEL" | cmp - replay.json
 [六版联合决策与分配](FUSION_VALUE.md)给出 16 个有限游戏的精确最小最大欠额，核对同一角色重复登记的影响。复算需设置 PUBLIC_FUSION。
 
 [逐个到达时的准入](ARRIVAL_VALUE.md)复算 81 个状态和 108 个决定。四轮平均相对全收多命中 17 个请求，整段全对少 0.375 段。复算需设置 PUBLIC_ARRIVAL。
+
+[整段试次与三方冲突](JOINT_TRIALS.md)复算 183 与 677 种停止策略。单项上界相加会高于同一版本可取得的分数。使用上游 Hepta 对应提交的实验目录作为 PUBLIC_WHOLE。
+
+[端间记忆的价格和共同更新](MEMORY_CREDIT.md)给出 256 种接入、40,320 个顺序和全部统一价格折点。按开发结论，航空至少要同时装四条连接，才能逐次不伤原来的任何示范来源而达到全开。新任务上并无同等保证。使用 PUBLIC_LINKS 指明[对应的 Hepta 实验目录](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/ddcaa111034ccc80f7665541e3dcf7baafa57f11/research/cell_routing_20261226)。同目录也可用于上述整段复核。
+
+```sh
+export PUBLIC_WHOLE="$PUBLIC_LINKS"
+python3 -B -m unittest test_joint_trials test_memory_credit
+```
