@@ -13,6 +13,47 @@ PQ_CORPUS = 'config/pon/pq-cross-branch-corpus-v1.json'
 PQ_PREDECESSOR = '4e6380685b4a82a23f722425bbb7ee401c2b8093'
 PQ_SUCCESSOR = 'config/pon/pq-current-source-successor-v2.json'
 PQ_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V2.json'
+PQ_V3_SUCCESSOR = 'config/pon/pq-current-source-successor-v3.json'
+PQ_V3_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json'
+PQ_V3_CHECK = 'scripts/ci/check_pq_current_source_successor_v3.py'
+PQ_V3_TEST = 'scripts/ci/test_pq_current_source_successor_v3.py'
+PQ_V3_PATHS = (PQ_V3_SUCCESSOR, PQ_V3_REVIEW, PQ_V3_CHECK, PQ_V3_TEST)
+PQ_V3_PREVIOUS = {
+    'commit': 'f75653064f39ad954fff69477589c82ded9c86db',
+    'tree': '0480ff44b29cea352cc5c528435a3a62d224a89b',
+    'manifest_blob': 'ea10109f75841d421ef4ba1983f9998b9318a1ef',
+    'manifest_sha256': '5e70a418edd9e969fd8bd9f6dad2d1d0a6394fb6e91f47e9e9862f99401956ae',
+    'review_blob': 'ce6accddbe111d43accd85ace3027b35bfdfe284',
+    'review_sha256': '2e3eb4e31784cc6c2ab3e8188b889bffb2d6cd27efd02e9dac8d7ed0cec4f848',
+    'maximum_advancements': 512,
+    'entry_count': 462,
+}
+# Independently frozen exact finite v3 path roster. The full private v3 gate
+# additionally requires externally supplied manifest, review and path/blob
+# digest identities; this early public guard does not qualify private raw.
+PQ_V3_ENTRY_COUNT = 539
+PQ_V3_DELTA_PATHS_SHA256 = '9fd37f31d623e5bb966ea34ef55c94dfed21c2c378f241abbe2a10206d6959ec'
+PQ_V3_REVOCATION_BLOBS = {
+    "formal/source-revocation-dag-v1/DESIGN_AND_PROOF.md": "2f7040a8f29de1118576cba675caf09153c2e00d",
+    "formal/source-revocation-dag-v1/README.md": "135a92d5f474f9c0d989e938697673388e72ff0f",
+    "formal/source-revocation-dag-v1/benchmark_model.py": "730630273d22c97e68b3d66dfde02ee3187308d4",
+    "formal/source-revocation-dag-v1/build_cloud_task.py": "40700cff1bc1ff031e103b47c69c7992a1261cd7",
+    "formal/source-revocation-dag-v1/capsule_manifest.json": "69095ad7d49ba53a854eaccbd0397b42afb6e17f",
+    "formal/source-revocation-dag-v1/check_finite_record.py": "55322af161b8a448a95bc6935a180d49af55a88e",
+    "formal/source-revocation-dag-v1/cloud_task.py": "849d81f169d45dbc2f01515d021027f7de95f36c",
+    "formal/source-revocation-dag-v1/oracle.py": "064620cee0bd753faca891ebf3885a443aa64e16",
+    "formal/source-revocation-dag-v1/reference-model.schema.json": "68db9dfae180aaf7c13cb41fce822231df43f2b9",
+    "formal/source-revocation-dag-v1/revocation_model.py": "81a1e8eef51d3892a3e7f0fbfdbbbfe799b23947",
+    "formal/source-revocation-dag-v1/run_validation.py": "aadedbac2ad8cd8689a983455a16fee3549f5525",
+    "formal/source-revocation-dag-v1/test_finite_record_metadata.py": "7678644a3067a6dd33c2a158f1f7ca605d71d9da",
+    "formal/source-revocation-dag-v1/test_revocation_model.py": "43e1934dc057ab89bee711c531b9955fb68425e5",
+    "formal/source-revocation-dag-v1/verify_retained_colab_v1.py": "6820d10e44a90399c9a1e063326b85938a1d2a22"
+}
+PQ_V3_MM3_BLOBS = {
+    "qualification/decentralized_learning_20261205/cell_relation_cost/packed_dense.py": "d6825ee0f41ed5bcc6125b1cfa7d8e20c0ea34da",
+    "qualification/decentralized_learning_20261205/cell_relation_cost/test_packed_dense.py": "befa534ea179726153ba71300cdacdc822b18950"
+}
+
 PQ_PROJECTION = 'docs/security/public-evidence-redaction-20261224-r004.json'
 PQ_PROJECTION_BLOB = '39a96ca509420cb2c7dd1ed040d38b2d566ba441'
 PQ_PROJECTION_SOURCE = '821b87f24c26478a6a29614a90dbbebe47647d22'
@@ -77,17 +118,35 @@ def require_pq_source_pins(mode, head):
     # Never use public redactions as original evidence.
     pins = dict(pins)
     projected = {}
-    if regular_oid(PQ_CORPUS) == PQ_PREDECESSOR or PQ_SUCCESSOR.encode() in entries:
-        successor = read_json(PQ_SUCCESSOR)
-        fail_unless(successor.get('schema') == 'trnm-pq-current-source-successor-v2' and
+    # Any v3 publication marker selects the strict v3 route; no old-v2
+    # fallback can excuse a partial or missing v3 manifest/review.
+    current_v3 = any(path.encode() in entries for path in PQ_V3_PATHS)
+    version, successor_path, review_path = 'v2', PQ_SUCCESSOR, PQ_REVIEW
+    prior = None
+    if current_v3:
+        fail_unless(all(path.encode() in entries for path in PQ_V3_PATHS),
+                    'incomplete explicit v3 publication paths')
+        fail_unless(regular_oid(PQ_SUCCESSOR)==PQ_V3_PREVIOUS['manifest_blob'] and
+                    regular_oid(PQ_REVIEW)==PQ_V3_PREVIOUS['review_blob'],
+                    'v3 frozen previous v2 manifest/review differs')
+        old_manifest_raw = git_bytes('cat-file', 'blob', regular_oid(PQ_SUCCESSOR))
+        old_review_raw = git_bytes('cat-file', 'blob', regular_oid(PQ_REVIEW))
+        fail_unless(hashlib.sha256(old_manifest_raw).hexdigest()==PQ_V3_PREVIOUS['manifest_sha256'] and
+                    hashlib.sha256(old_review_raw).hexdigest()==PQ_V3_PREVIOUS['review_sha256'],
+                    'v3 frozen previous v2 raw identity differs')
+        prior = json.loads(old_manifest_raw, object_pairs_hook=unique)
+        version, successor_path, review_path = 'v3', PQ_V3_SUCCESSOR, PQ_V3_REVIEW
+    if current_v3 or regular_oid(PQ_CORPUS) == PQ_PREDECESSOR or PQ_SUCCESSOR.encode() in entries:
+        successor = read_json(successor_path)
+        fail_unless(successor.get('schema') == 'trnm-pq-current-source-successor-'+version and
                     successor.get('status') == 'research-only-hold-no-go' and
                     successor.get('predecessor_corpus_blob') == regular_oid(PQ_CORPUS),
                     'wrong successor predecessor or status')
-        ledger_raw = git_bytes('cat-file', 'blob', regular_oid(PQ_REVIEW))
+        ledger_raw = git_bytes('cat-file', 'blob', regular_oid(review_path))
         fail_unless(hashlib.sha256(ledger_raw).hexdigest() == successor.get('review_ledger_sha256'),
                     'successor review ledger differs')
         ledger = json.loads(ledger_raw, object_pairs_hook=unique)
-        fail_unless(ledger.get('schema') == 'trnm-pq-current-source-successor-review-v2' and
+        fail_unless(ledger.get('schema') == 'trnm-pq-current-source-successor-review-'+version and
                     all(ledger.get(k) == successor.get(k) for k in
                         ('reviewed_source_commit', 'reviewed_source_tree')),
                     'successor review scope differs')
@@ -97,6 +156,32 @@ def require_pq_source_pins(mode, head):
         fail_unless(type(changes) is dict and type(new) is dict and type(rows) is dict and
                     set(changes) <= set(pins) and not set(new) & set(pins) and
                     set(rows) == set(changes) | set(new), 'invalid successor coverage')
+        if current_v3:
+            fail_unless(successor.get('previous_v2')==PQ_V3_PREVIOUS,
+                        'v3 previous v2 scope identity differs')
+            fail_unless(len(changes)+len(new)==PQ_V3_ENTRY_COUNT and not set(changes)&set(new),
+                        'v3 exact current entry count differs')
+            old_map = {p:r['new_blob'] for p,r in
+                       {**prior['source_advancements'],**prior['new_coverage_paths']}.items()}
+            new_map = {p:r['new_blob'] for p,r in {**changes,**new}.items()}
+            fail_unless(len(old_map)==PQ_V3_PREVIOUS['entry_count'] and set(old_map)<=set(new_map),
+                        'v3 previous reviewed path omitted')
+            delta = {p:{'previous_blob':old_map.get(p),'current_blob':blob}
+                     for p,blob in new_map.items() if old_map.get(p)!=blob}
+            canonical_json = lambda v: json.dumps(v,sort_keys=True,separators=(',',':'),
+                                                  ensure_ascii=False,allow_nan=False).encode('utf-8')
+            fail_unless(hashlib.sha256(canonical_json(sorted(delta))).hexdigest()==PQ_V3_DELTA_PATHS_SHA256,
+                        'v3 exact current delta path roster differs')
+            fail_unless(hashlib.sha256(canonical_json(delta)).hexdigest()==successor.get('current_delta_sha256'),
+                        'v3 exact current delta identities differ')
+            # Newly admitted formal/qualification files are finite exact
+            # donor groups. No previously frozen formal pin may advance.
+            exact_new = {**PQ_V3_REVOCATION_BLOBS, **PQ_V3_MM3_BLOBS}
+            selected = {p:row['current_blob'] for p,row in delta.items()
+                        if p not in old_map and p.startswith(('formal/','qualification/'))}
+            fail_unless(selected==exact_new,'v3 exact new formal/qualification group differs')
+        else:
+            fail_unless(len(changes)+len(new)<=512,'v2 original source entry bound differs')
         for path, binding in {**changes, **new}.items():
             fail_unless(type(binding) is dict and type(rows[path]) is dict and
                         set(binding) == {'old_blob', 'new_blob', 'review_row_sha256'} and

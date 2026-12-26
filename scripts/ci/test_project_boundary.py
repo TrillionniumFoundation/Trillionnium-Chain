@@ -223,6 +223,39 @@ class ProjectBoundaryTests(unittest.TestCase):
         self.rejected(self.preflight('--staged'), 'successor review ledger differs')
         self.passed(self.preflight('--push', updates=self.update()))
 
+    def test_current_v3_partial_marker_cannot_fallback_to_v2(self):
+        markers = ('config/pon/pq-current-source-successor-v3.json',
+                   'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json',
+                   'scripts/ci/check_pq_current_source_successor_v3.py',
+                   'scripts/ci/test_pq_current_source_successor_v3.py')
+        for marker in markers:
+            with self.subTest(marker=marker):
+                self.write(marker,'{}')
+                self.git('add',marker)
+                self.rejected(self.preflight('--staged'),'incomplete explicit v3 publication paths')
+                self.passed(self.preflight('--push',updates=self.update()))
+                self.git('reset','HEAD','--',marker)
+                (self.root/marker).unlink()
+        self.write(markers[0],'{}')
+        self.git('add',markers[0])
+        self.git('commit','-m','Incomplete v3 marker fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'incomplete explicit v3 publication paths')
+
+    def test_current_v3_all_markers_without_exact_previous_v2_refused(self):
+        paths = (PQ_SUCCESSOR, PQ_REVIEW,
+                 'config/pon/pq-current-source-successor-v3.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json',
+                 'scripts/ci/check_pq_current_source_successor_v3.py',
+                 'scripts/ci/test_pq_current_source_successor_v3.py')
+        for path in paths:
+            self.write(path,'{}')
+        self.git('add',*paths)
+        self.rejected(self.preflight('--staged'),'v3 frozen previous v2 manifest/review differs')
+        self.git('commit','-m','V3 marker and wrong prior fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'v3 frozen previous v2 manifest/review differs')
+
     def test_checkout_https_without_suffix_audits_detached_head(self):
         self.git('checkout', '--detach', self.head)
         self.passed(self.preflight())
