@@ -44,6 +44,12 @@ mod commit_salt {
 #[cfg(test)]
 #[path = "tests_commit_salt_security.rs"]
 mod tests_commit_salt_security;
+#[cfg(all(test, unix))]
+#[path = "tests_submission_dispatch_regressions.rs"]
+mod tests_submission_dispatch_regressions;
+#[cfg(test)]
+#[path = "tests_worker_scalar_regressions.rs"]
+mod tests_worker_scalar_regressions;
 
 #[cfg(test)]
 pub(crate) use audit::{
