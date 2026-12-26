@@ -152,6 +152,7 @@ class AuthorityEffectTests(unittest.TestCase):
 
     def test_source_revision_schema_purpose_and_route_context_drift_refuse(self):
         for field, value in (('source_revision', '0' * 40),
+                             ('source_revision', 'd0b9e9954893150f142757b56b3cba202a57e09c'),
                              ('source_revision', 'fc39da5f35298ce8a4c34aa5bdb25849648612f9'),
                              ('source_revision', '332d7f723d71707d88a2cffa52b3754579a46926'),
                              ('source_revision', 'c82c6eabe8f27e2b918de850d237f6b0b06444bb'),
@@ -259,6 +260,18 @@ class AuthorityEffectTests(unittest.TestCase):
         self.refused('source lock hash mismatch: ' + relative)
         self.data['source_files_sha256'][relative] = digest
         self.refused('fixed reviewed lock')
+
+    def test_historical_ingress_pins_cannot_describe_current_candidate(self):
+        for digest in (
+            'b04d1c8a2812fb17f8fd7b58c42cd3c430c42babd6889ac89f5d558cd7d07f2f',
+            'e8a0c96ac18c53f04143559f8ce93a44e6a1b55b5642a76060b6788ff9e5b964',
+        ):
+            with self.subTest(digest=digest):
+                self.data = deepcopy(self.original)
+                self.data['source_files_sha256'][
+                    'trillionnium/crates/trnm-pon-node/src/ingress.rs'
+                ] = digest
+                self.refused('fixed reviewed lock')
 
     def test_unreviewed_files_do_not_make_the_partial_register_complete(self):
         self.put('unreviewed/authority.rs', b'// An unreviewed additional entrypoint.\n')
