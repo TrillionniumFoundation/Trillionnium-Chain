@@ -454,3 +454,6 @@ class NextTests(unittest.TestCase):
 
     def test_followup_434h(self):
         self.check_434_update("434g", "434h", 4, [326722, 326880])
+
+    def test_followup_434i(self):
+        self.check_434_update("434h", "434i", 4, [326880, 327016])

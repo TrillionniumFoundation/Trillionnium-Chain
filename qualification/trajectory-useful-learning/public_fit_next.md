@@ -350,3 +350,18 @@ python -B public_fit_overlap_inventory.py "$HEADS434H" "$MANIFESTS" | cmp - publ
 python -B public_fit_aliases.py "$HEADS434G" "$HEADS434H" "$MANIFESTS" --through-434h | cmp - public_fit_434h.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ~~~
+
+## 26 December 19:54 UTC
+
+Four of [434 heads](public_fit_heads_434i.json) moved. The [cross-snapshot check](public_fit_434i.json)
+finds 327,016 path and object pairs, up by 136. The 430 root trees and 226 crate
+trees still yield the same 52 classified pairs on 35 paths. Exactly 48 pairs
+survive source object exclusion. Their maximum distinct path and object matching
+remains 31 of the required 60. All 434 heads contribute zero new matches after
+also excluding the preceding snapshot. This metadata bound grants no task credit.
+
+~~~sh
+python -B public_fit_overlap_inventory.py "$HEADS434I" "$MANIFESTS" | cmp - public_fit_heads_434i.json
+python -B public_fit_aliases.py "$HEADS434H" "$HEADS434I" "$MANIFESTS" --through-434i | cmp - public_fit_434i.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+~~~
