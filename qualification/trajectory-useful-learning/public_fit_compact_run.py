@@ -1,213 +1,238 @@
-"""Count every plan delivery, fallback request and confirmed location for fixed and moved labels."""
+"""Measure seven live local processes, including every reload after logical withdrawal."""
 import argparse
 from collections import Counter
-from contextlib import contextmanager
-from hashlib import sha256
 import json
-import multiprocessing as mp
 from pathlib import Path
+from time import monotonic_ns,process_time_ns
+import zlib
 
+import numpy as np
 import public_fit_compact as compact
-import public_fit_dispatch as d
-import public_fit_dispatch_run as base
-import public_fit_order_run as prior
-import public_fit_quality_seal as fit
-from public_native_fit import HERE,identity,require
+from public_fit_compact_cells import running
+import public_fit_quality as q
+import public_fit_quality_run as previous
+import public_fit_quality_seal as old
+import public_fit_scatter as scatter
+import public_fit_withdraw as w
+import public_fit_withdraw_cells as raw
+from public_native_fit import HERE,canonical,require
+from public_native_fit_run import sha
 
-RATES = (0,16,4,2,1)
-METHODS = ("candidate","single","last","full_index","train","stale","refresh","delta")
-COST = d.ASK.size+d.MISS.size
-
-
-def distributor(pipe,plans):
-    calls = tx = rx = 0
-    try:
-        while True:
-            msg = pipe.recv_bytes()
-            if msg==b"!":
-                pipe.send_bytes(d.COUNT.pack(calls,rx,tx))
-                return
-            require(len(msg)==2 and msg[0]==73,"delivery command")
-            answer = msg+plans[METHODS[msg[1]]]
-            calls += 1
-            tx += len(answer)
-            rx += len(msg)
-            pipe.send_bytes(answer)
-    finally:
-        pipe.close()
+IDS = tuple(range(w.CELLS))
+METHODS = ("separate","packed","resend","rows","moments","eager")
+PLAN = "575f8af2c9ef99d4addeae3edd0c54f824e725be"
+PROGRAMS = ("public_fit_compact_protocol.md","public_fit_compact.py","public_fit_compact_cells.py",
+            "public_fit_compact_run.py","public_fit_compact_test.py","public_fit_withdraw.py",
+            "public_fit_withdraw_cells.py","public_fit_quality.py","public_fit_scatter.py")
 
 
-@contextmanager
-def connected(plans):
-    ctx = mp.get_context("spawn")
-    command,peer = ctx.Pipe()
-    worker = ctx.Process(target=distributor,args=(peer,plans))
-    worker.start()
-    peer.close()
-    endpoints = []
-    try:
-        for _ in d.ROLES:
-            endpoints.append(base.Endpoint(ctx,False))
-        yield command,endpoints
-    finally:
-        command.close()
-        for p in endpoints:
-            p.conn.close()
-        for p in [worker]+[e.process for e in endpoints]:
-            p.join(10)
-            if p.is_alive():
-                p.terminate()
-                p.join()
-    require(all(p.process.exitcode==0 for p in endpoints) and worker.exitcode==0,"exit")
+def clock():
+    return monotonic_ns(),process_time_ns()
 
 
-def install(port,method,plans):
-    def get(name):
-        msg = bytes((73,METHODS.index(name)))
-        port.send_bytes(msg)
-        require(port.poll(120),"distribution")
-        reply = port.recv_bytes()
-        require(reply==msg+plans[name],"plan")
-        return reply[2:],len(msg)+len(reply)
-    if method in ("delta","refresh"):
-        raw,pre = get("stale")
-        decision = compact.load(raw)
-        new,replacement = get(method)
-        decision = compact.update(decision,new) if method=="delta" else compact.load(new)
-        return decision,pre,replacement,2
-    raw,pre = get(method)
-    decision = compact.load(raw) if method in ("train","stale") else d.decoder(raw)
-    return decision,pre,0,1
+def elapsed(before,worker=0):
+    return dict(wall_ns=monotonic_ns()-before[0],parent_cpu_ns=process_time_ns()-before[1],
+                worker_compute_ns=worker)
 
 
-def trial(port,peers,method,rows,idx,owners,plans,receipt):
-    packets = [(bytes.fromhex(rows[j]["source_content_sha256"]),rows[j]["x"]) for j in idx]
-    fn,pre,update,calls = install(port,method,plans)
-    mark = [p.mark() for p in peers]
-    found,cost = base.timed(lambda:prior.client(peers,packets,method,fn))
-    hits,queries = Counter(),Counter()
-    by_id = {}
-    for j,(peer,n,raw,order) in zip(idx,found,strict=True):
-        row = rows[j]
-        require(owners[row["source_content_sha256"]]==peer==order[n-1],"moved label")
-        require(raw==d.location(row) and j not in by_id,"location")
-        hits[n] += 1
-        queries.update(order[:n])
-        by_id[j] = raw
-    h = sha256()
-    for j,row in enumerate(rows):
-        h.update(bytes.fromhex(row["source_content_sha256"])+by_id[j])
-    require(h.hexdigest()==receipt,"return")
-    flow = sum(p.sent+p.received-size for p,(_,size) in zip(peers,mark,strict=True))
-    require(all(queries[i]==p.calls-mark[i][0] for i,p in enumerate(peers)),"endpoints")
-    n = sum(queries.values())
-    require(flow==n*COST+sum(map(len,by_id.values())),"endpoint bill")
-    if method in ("delta","refresh"):
-        require(n==len(rows),"fresh priorities")
-    return dict(items=len(rows),calls=calls,pre=pre,update=update,first=hits[1],second=hits[2],
-                third=hits[3],lookups=n,period=flow,cold=flow+pre+update,receipt=receipt),cost
+def reference(rows,seed):
+    ridge,_,_ = q.fit(rows,seed)
+    variance,_,_,_ = scatter.fit(rows,ridge)
+    return canonical(ridge),canonical(variance)
 
 
-def assign(groups,bundle,stride):
-    rows = sorted([r for group in groups.values() for r in group],key=lambda r:r["source_content_sha256"])
-    keys = [bytes.fromhex(r["source_content_sha256"]) for r in rows]
-    labels = [r["label"] for r in rows]
-    current = [(v+int(bool(stride) and i%stride==0))%3 for i,v in enumerate(labels)]
-    owner = {k.hex():v for k,v in zip(keys,current,strict=True)}
-    rank = d.order(groups["train"])
-    subset = [i for i,r in enumerate(rows) if r["split"]=="train"]
-    plans = {m:d.encode("frequency" if m=="last" else m,groups,bundle) for m in METHODS[:4]}
-    plans["train"] = compact.build([keys[i] for i in subset],[labels[i] for i in subset],rank)
-    plans["stale"] = compact.build(keys,labels,rank)
-    plans["refresh"] = compact.build(keys,current,rank)
-    plans["delta"] = compact.changes(keys,labels,current)
-    validate = compact.load(plans["refresh"])
-    original = compact.load(plans["stale"])
-    changed = compact.update(original,plans["delta"])
-    for i,k in enumerate(keys):
-        require(validate(k,None)[0]==changed(k,None)[0]==current[i] and original(k,None)[0]==labels[i],
-                "all registered keys")
-    return rows,owner,plans
+class Active:
+    """Only the current roster's summaries or rows and authorized precomputed subsets are retained."""
+    def __init__(self,pool,method,template):
+        require(method in METHODS,"method")
+        self.pool,self.method = pool,method
+        # The deployed shared base is fixed. Do not give this object the old trained routes or offsets.
+        self.template = {k:v for k,v in template.items() if k not in ("router","deltas")}
+        self.members = set()
+        self.stats,self.rows,self.dense,self.spares = {},{},{},{}
+        self.model = None
+        self.per_command = Counter()
+
+    def request(self,op,ids,payload=b"",tag=None):
+        reply = self.pool.round(op,ids,payload)
+        self.per_command[tag or op.decode()] += (17+len(payload))*len(ids)+sum(map(len,reply.values()))
+        return reply
+
+    def install(self,data):
+        require(set(data).isdisjoint(self.members),"already active")
+        answers = self.pool.exchange(b"B",data)
+        self.per_command["B"] += sum(17+len(body) for body in data.values())
+        require(not any(answers.values()),"worker boot")
+        self.model = None
+        self.spares.clear()
+        self.members.update(data)
+
+    def receive_rows(self,ids):
+        return {i:raw.decode(zlib.decompress(v)) for i,v in self.request(b"U",ids).items()}
+
+    def refresh(self,ids):
+        require(set(ids)<=self.members,"inactive import")
+        if self.method=="separate":
+            a,b = self.request(b"G",ids),self.request(b"M",ids)
+            for j in ids:
+                self.stats[j] = np.column_stack([w.unpack(a[j],(w.F,w.WIDTH)),w.unpack(b[j],(w.F,w.TRI))])
+        elif self.method=="packed":
+            for j,part in self.request(b"D",ids).items():
+                self.stats[j] = w.unpack(part,compact.STATS)
+        elif self.method!="resend":
+            self.rows.update(self.receive_rows(ids))
+            if self.method in ("moments","eager"):
+                for j in ids:
+                    self.dense[j] = compact.fold_dense(self.rows[j])
+
+    def distributed(self,ids):
+        total = sum(self.stats[j] for j in ids)
+        folds,full,gram = compact.from_integer(total)
+        if self.method=="separate":
+            routes = []
+            for number,order in enumerate(compact.ORDER):
+                payload = folds[:,list(order)].astype("<i2").tobytes()
+                replies = self.request(b"R",ids,payload,tag="R"+str(number))
+                routes.append(sum(w.unpack(v,(w.N,3)) for v in replies.values()))
+            rhs = np.stack(routes)
+        else:
+            replies = self.request(b"C",ids,compact.compact_heads(folds))
+            rhs = compact.restore(sum(w.unpack(v,(2,w.N,2)) for v in replies.values()))
+        return compact.export(self.template,gram,full,rhs.astype(float)/float(216*w.L*w.S*w.S))
+
+    def compute(self,ids):
+        require(set(ids)<=self.members,"stale members")
+        if self.method in ("separate","packed"):
+            return self.distributed(ids)
+        rows = self.receive_rows(ids) if self.method=="resend" else self.rows
+        dense = sum(self.dense[j] for j in ids) if self.dense else None
+        return compact.local_fit([f for j in ids for f in rows[j]],self.template,dense)
+
+    def full(self,ids):
+        self.refresh(ids)
+        self.model = self.compute(IDS)
+
+    def anticipate(self):
+        require(self.method=="eager" and self.members==set(IDS) and not self.spares,"prepare")
+        for j in IDS:
+            left = tuple(i for i in IDS if i!=j)
+            self.spares[left] = self.compute(left)
+
+    def withdraw(self,j):
+        require(j in self.members,"withdraw")
+        self.members.remove(j)
+        self.model = None
+        left = tuple(sorted(self.members))
+        for cache in (self.stats,self.rows,self.dense):
+            cache.pop(j,None)
+        prepared = self.spares.pop(left,None)
+        self.spares.clear()
+        require(self.request(b"E",[j])=={j:b""},"not cleared")
+        if self.method=="eager":
+            require(prepared is not None,"no matching subset")
+            self.model = prepared
+        else:
+            self.model = self.compute(left)
+        require(not self.spares and all(j not in c for c in (self.rows,self.dense,self.stats)),"cache scope")
+
+    def clear(self):
+        self.model = None
+        for cache in (self.rows,self.stats,self.dense,self.spares):
+            cache.clear()
+        require(not any(self.request(b"E",sorted(self.members)).values()),"clear")
+        self.members.clear()
+
+    def storage(self):
+        return dict(row_i8_with_file_headers=sum(len(raw.encode(v)) for v in self.rows.values()),
+                    expanded_row_arrays=sum(x.nbytes+y.nbytes for files in self.rows.values() for _,_,x,y in files),
+                    integer_stats_i128=sum(a.size*16 for a in self.stats.values()),
+                    float_arrays=sum(a.nbytes for a in self.dense.values()),
+                    saved_models=sum(sum(map(len,v)) for v in self.spares.values()),
+                    active_models=sum(map(len,self.model)))
 
 
-def compare(batch):
-    choice = batch["stale"]
-    return dict(stale_cold={k:compact.crossing(choice["pre"],choice["period"],v["pre"]+v["update"],
-                                            v["period"]) for k,v in batch.items() if k!="stale"},
-                upgrade={k:compact.crossing(v["update"],v["period"],0,choice["period"])
-                         for k,v in batch.items() if k in ("delta","refresh")})
+def experiment(pool,method,template,data,full,subsets):
+    owner = Active(pool,method,template)
+    sizes,cost = {},{}
+    def measure(tag,call):
+        pool.reset()
+        owner.per_command.clear()
+        start = clock()
+        call()
+        cost[tag] = elapsed(start,pool.cpu)
+        report = pool.current.copy()
+        wire = report["read"]+report["written"]
+        require(wire==17*report["commands"]+report["request_payload"]+report["reply_payload"],"wire")
+        sizes[tag] = dict(bytes=wire,per_command=dict(owner.per_command),**report)
 
-def evaluate(material,reverse):
-    lock,_,bundle,_,groups,_ = material
-    old = json.loads((HERE/"public_fit_order_results.json").read_bytes())
-    require(identity(fit.serialize(lock).encode())==old["training"],"source model")
-    panels,timings = {},{}
-    for stride in RATES:
-        (rows,owner,plans),prep = base.timed(lambda:assign(groups,bundle,stride))
-        moved = sum(owner[r["source_content_sha256"]]!=r["label"] for r in rows)
-        require(len(rows)==len(owner)==2829 and len(plans["delta"])==1+33*moved,"directory")
-        summary,clocks = {},{}
-        total = deliveries = requests = probes = completed = 0
-        with connected(plans) as (port,peers):
-            for i,p in enumerate(peers):
-                shard = [r for r in rows if owner[r["source_content_sha256"]]==i]
-                require(p.ask(d.pack_shard(shard))==d.VERSION.pack(len(shard)),"archive")
-            init = sum(p.mark()[1] for p in peers)
-            require(init==old["archive"],"archive cost")
-            for part in base.PARTS:
-                group = groups[part]
-                summary[part],clocks[part] = {},{}
-                moved_in_group = sum(owner[r["source_content_sha256"]]!=r["label"] for r in group)
-                for kind,idx in prior.arrangements(len(group),old["seed"],part).items():
-                    anchor = old["partitions"][part]["observations"][kind]
-                    methods,elapsed = {},{}
-                    for name in reversed(METHODS) if reverse else METHODS:
-                        r,t = trial(port,peers,name,group,idx,owner,plans,anchor["last"]["receipt"])
-                        if not stride and name in anchor:
-                            require(all(r[k]==anchor[name][k] for k in ("cold","first","period","lookups")),
-                                    "changed baseline")
-                        methods[name] = r
-                        elapsed[name] = t
-                        total += r["cold"]
-                        deliveries += r["pre"]+r["update"]
-                        requests += r["calls"]
-                        probes += r["lookups"]
-                        completed += r["items"]
-                    require(methods["stale"]["first"]==len(group)-moved_in_group,"stale label")
-                    summary[part][kind] = dict(methods=methods,thresholds=compare(methods),moved=moved_in_group)
-                    clocks[part][kind] = elapsed
-            bills = [p.check() for p in peers]
-            port.send_bytes(b"!")
-            require(port.poll(120),"control close")
-            count,rx,tx = d.COUNT.unpack(port.recv_bytes())
-            require(count==requests and rx==2*requests and rx+tx==deliveries,"delivery bill")
-            bills.append(dict(calls=count,tx=rx,rx=tx,close=1+d.COUNT.size))
-        require(sum(b["tx"]+b["rx"] for b in bills)==total+init,"sum")
-        key = str(stride)
-        panels[key] = dict(moved=moved,wire={k:len(p) for k,p in plans.items()},
-                           widths={k:compact.HEADER.unpack_from(plans[k])[1] for k in ("train","stale")},
-                           billing=bills,probes=probes,completed=completed,setup=init,
-                           total=total+init+sum(p["close"] for p in bills),partitions=summary)
-        timings[key] = dict(build_and_checks=prep,methods=clocks)
-        print("verified",stride,moved,probes,completed,flush=True)
-    static = panels["0"]["partitions"]["consumer"]
-    checks = dict(size=all(x["methods"]["stale"]["pre"]*10<x["methods"]["full_index"]["pre"]
-                           for x in static.values()),
-                  cheaper=all(x["methods"]["stale"]["cold"]<x["methods"][m]["cold"]
-                              for x in static.values() for m in ("candidate","full_index")))
-    return dict(source=old["source"],training=old["training"],seed=old["seed"],checks=checks,
-                labels_verified=2829,scenarios=panels,external_consumers=0,production=False,payment=False),timings
+    measure("bootstrap",lambda:owner.install(data))
+    measure("full",lambda:owner.full(IDS))
+    require(owner.model==full,"first full model")
+    if method=="eager":
+        measure("precompute",owner.anticipate)
+    storage = owner.storage()
+    for j in IDS:
+        measure("exit_"+str(j),lambda:owner.withdraw(j))
+        require(owner.model==subsets[j],"withdrawal result")
+        measure("reload_"+str(j),lambda:owner.install({j:data[j]}))
+        measure("rejoin_"+str(j),lambda:owner.full([j]))
+        require(owner.model==full,"rejoin result")
+        if method=="eager":
+            measure("prepare_"+str(j),owner.anticipate)
+    measure("clear",owner.clear)
+    measure("audit",pool.audit)
+    return dict(wire=sizes,storage=storage,withdrawals=7,rejoined=7,models_match=True),cost
+
+
+def run(reverse=False):
+    programs = {name:sha(HERE/name) for name in PROGRAMS}
+    lock,_,bundle,_,groups,_ = old.setup()
+    require(old.serialize(lock).encode()==previous.LOCK.read_bytes() and
+            sha(previous.LOCK)==previous.SEALED,"pinned ridge")
+    rows = groups["train"]
+    template = bundle["candidate"]
+    shards = {i:[] for i in IDS}
+    for row in rows:
+        shards[w.owner(row["file"])].append(row)
+    data = {j:raw.encode(w.group(v)) for j,v in shards.items()}
+    require(sum(map(len,data.values()))==412024 and all(shards.values()),"source allocation")
+    cost = {}
+    start = clock()
+    full = reference(rows,template["base"])
+    cost["central_full_with_checks"] = elapsed(start)
+    require(full[0]==canonical(template),"original full")
+    scatter_pin = json.loads((HERE/"public_fit_scatter_lock.json").read_bytes())
+    from evaluation_bundle import artifact_id
+    require(artifact_id(json.loads(full[1]))==scatter_pin["candidate"],"scatter artifact")
+    subsets = {}
+    for j in IDS:
+        start = clock()
+        subsets[j] = reference([r for r in rows if w.owner(r["file"])!=j],template["base"])
+        cost["central_exit_with_checks_"+str(j)] = elapsed(start)
+    checks = {}
+    start = clock()
+    with running() as pool:
+        cost["spawn"] = elapsed(start)
+        for method in (reversed(METHODS) if reverse else METHODS):
+            checks[method],cost[method] = experiment(pool,method,template,data,full,subsets)
+        pool.reset()
+        start = clock()
+    cost["stop"] = elapsed(start)
+    require(pool.current["written"]==5*w.CELLS,"shutdown bytes")
+    original = checks["separate"]["wire"]["full"]["per_command"]
+    require(original["G"]==1593640 and original["R0"]==225835,"legacy first round")
+    cost["reverse_order"] = reverse
+    return dict(plan=PLAN,programs=programs,methods=checks,rows=len(rows),files=189,workers=w.CELLS,
+                original_full_bytes=list(map(len,full)),stop_bytes=pool.current["written"],
+                active_source_cleanup=True,live=False,new_files=0),cost
 
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("out",type=Path)
+    parser.add_argument("--times",required=True,type=Path)
     parser.add_argument("--reverse",action="store_true")
-    opt = parser.parse_args()
-    opt.out.mkdir(exist_ok=False)
-    material,setup = base.timed(fit.setup)
-    (r,profile),timed = base.timed(lambda:evaluate(material,opt.reverse))
-    for key,data in (("results",r),("timing",dict(reverse=opt.reverse,setup=setup,run=timed,details=profile))):
-        with (opt.out/(key+".json")).open("x") as stream:
-            print(json.dumps(data,indent=2,sort_keys=True,allow_nan=False),file=stream)
-    print(r["checks"])
+    args = parser.parse_args()
+    report,stats = run(args.reverse)
+    with args.times.open("x") as out:
+        out.write(old.serialize(stats))
+    print(old.serialize(report),end="")

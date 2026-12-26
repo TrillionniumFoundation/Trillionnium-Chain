@@ -1,7 +1,7 @@
 from itertools import product
 from random import Random
 from unittest import TestCase
-import public_fit_compact as a
+import public_fit_trits as a
 
 
 class Compact(TestCase):

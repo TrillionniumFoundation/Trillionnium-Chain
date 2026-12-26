@@ -6,7 +6,7 @@ from unittest import TestCase
 class Accounting(TestCase):
     def test_every_scenario(self):
         root = Path(__file__).parent
-        r = json.loads((root/"public_fit_compact_results.json").read_bytes())
+        r = json.loads((root/"public_fit_trits_results.json").read_bytes())
         old = json.loads((root/"public_fit_order_results.json").read_bytes())
         self.assertEqual(r["training"],old["training"])
         self.assertEqual(r["seed"],old["seed"])
@@ -53,7 +53,7 @@ class Accounting(TestCase):
 
     def test_direction(self):
         for direction,suffix in ((False,"times"),(True,"repeat")):
-            r = json.loads(Path(__file__).with_name("public_fit_compact_"+suffix+".json").read_bytes())
+            r = json.loads(Path(__file__).with_name("public_fit_trits_"+suffix+".json").read_bytes())
             self.assertEqual(direction,r["reverse"])
             self.assertGreater(r["run"]["wall_ns"],0)
             self.assertEqual(set(r["details"]),{"0","1","2","4","16"})
