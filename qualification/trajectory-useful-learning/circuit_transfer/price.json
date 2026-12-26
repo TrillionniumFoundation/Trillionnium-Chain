@@ -1,0 +1,301 @@
+{
+  "inputs": {
+    "graph_native": "8e64755ea190cf41697b6de909c497197f983834f58c28d3563180b4ab05e104",
+    "stop_score": "25de05a6089b74844445b73e7bf9bd7203e2c2b5daf05ae493319dd3b6f1903e",
+    "table_lock": "6ec7b45c443ed87560189a284bc45bd3f51c65aacd3dceada7f8f03cb169d10b",
+    "table_score": "4ff3cd29b84328a319abb75847c4fcd2f586869dcb9d7964542ce2bbe2932bf2"
+  },
+  "joint": {
+    "count": 64,
+    "dedup_interval": null,
+    "dedup_step_intersection": "300/3079",
+    "dominates_dedup": [
+      "dp/calibration"
+    ],
+    "envelope": [
+      {
+        "left": "0",
+        "policies": [
+          "dp/all",
+          "stop/all_six",
+          "stop/constant/adaptive",
+          "stop/constant/transfer_first",
+          "stop/step/direct_first",
+          "stop/three_direct"
+        ],
+        "right": "0"
+      },
+      {
+        "left": "0",
+        "policies": [
+          "stop/step/prior"
+        ],
+        "right": "14/3413"
+      },
+      {
+        "left": "14/3413",
+        "policies": [
+          "dp/calibration"
+        ],
+        "right": "100/837"
+      },
+      {
+        "left": "100/837",
+        "policies": [
+          "dp/step",
+          "stop/step/transfer_first"
+        ],
+        "right": "1"
+      }
+    ],
+    "reference": [
+      "dp/calibration"
+    ],
+    "sensitivity": {
+      "all": {
+        "erase_positive_at": 76,
+        "leave_one_max": 7954,
+        "leave_one_min": 7773,
+        "losses": 0,
+        "net_tenths": 7954,
+        "ties": 12,
+        "wins": 76
+      },
+      "crossfit": {
+        "erase_positive_at": 71,
+        "leave_one_max": 3006,
+        "leave_one_min": 2780,
+        "losses": 2,
+        "net_tenths": 3002,
+        "ties": 12,
+        "wins": 74
+      },
+      "mini": {
+        "erase_positive_at": 8,
+        "leave_one_max": 34,
+        "leave_one_min": 25,
+        "losses": 0,
+        "net_tenths": 34,
+        "ties": 80,
+        "wins": 8
+      },
+      "pool": {
+        "erase_positive_at": 1,
+        "leave_one_max": 1,
+        "leave_one_min": 0,
+        "losses": 0,
+        "net_tenths": 1,
+        "ties": 87,
+        "wins": 1
+      },
+      "step": {
+        "erase_positive_at": 0,
+        "leave_one_max": 25,
+        "leave_one_min": -679,
+        "losses": 64,
+        "net_tenths": -79,
+        "ties": 12,
+        "wins": 12
+      }
+    },
+    "unique": 52
+  },
+  "old": {
+    "count": 64,
+    "dedup_interval": null,
+    "dedup_step_intersection": "122/1215",
+    "dominates_dedup": [
+      "dp/calibration"
+    ],
+    "envelope": [
+      {
+        "left": "0",
+        "policies": [
+          "dp/all",
+          "stop/all_six",
+          "stop/constant/adaptive",
+          "stop/constant/transfer_first",
+          "stop/step/direct_first",
+          "stop/three_direct"
+        ],
+        "right": "0"
+      },
+      {
+        "left": "0",
+        "policies": [
+          "stop/step/prior"
+        ],
+        "right": "7/2741"
+      },
+      {
+        "left": "7/2741",
+        "policies": [
+          "dp/calibration"
+        ],
+        "right": "62/499"
+      },
+      {
+        "left": "62/499",
+        "policies": [
+          "dp/step",
+          "stop/step/transfer_first"
+        ],
+        "right": "1"
+      }
+    ],
+    "reference": [
+      "dp/calibration"
+    ],
+    "sensitivity": {
+      "all": {
+        "erase_positive_at": 76,
+        "leave_one_max": 3225,
+        "leave_one_min": 3153,
+        "losses": 0,
+        "net_tenths": 3225,
+        "ties": 12,
+        "wins": 76
+      },
+      "crossfit": {
+        "erase_positive_at": 66,
+        "leave_one_max": 1185,
+        "leave_one_min": 1083,
+        "losses": 3,
+        "net_tenths": 1180,
+        "ties": 14,
+        "wins": 71
+      },
+      "mini": {
+        "erase_positive_at": 5,
+        "leave_one_max": 15,
+        "leave_one_min": 12,
+        "losses": 0,
+        "net_tenths": 15,
+        "ties": 83,
+        "wins": 5
+      },
+      "pool": {
+        "erase_positive_at": 0,
+        "leave_one_max": 0,
+        "leave_one_min": 0,
+        "losses": 0,
+        "net_tenths": 0,
+        "ties": 88,
+        "wins": 0
+      },
+      "step": {
+        "erase_positive_at": 1,
+        "leave_one_max": 48,
+        "leave_one_min": -235,
+        "losses": 64,
+        "net_tenths": 5,
+        "ties": 12,
+        "wins": 12
+      }
+    },
+    "unique": 50
+  },
+  "shifted": {
+    "count": 64,
+    "dedup_interval": null,
+    "dedup_step_intersection": "89/932",
+    "dominates_dedup": [],
+    "envelope": [
+      {
+        "left": "0",
+        "policies": [
+          "dp/all",
+          "stop/all_six",
+          "stop/constant/adaptive",
+          "stop/constant/transfer_first"
+        ],
+        "right": "0"
+      },
+      {
+        "left": "0",
+        "policies": [
+          "stop/crossfit/prior",
+          "stop/gpt/prior",
+          "stop/step/direct_first",
+          "stop/step/prior",
+          "stop/three_direct",
+          "stop/unique/prior"
+        ],
+        "right": "17/3601"
+      },
+      {
+        "left": "17/3601",
+        "policies": [
+          "dp/claude"
+        ],
+        "right": "1/121"
+      },
+      {
+        "left": "1/121",
+        "policies": [
+          "dp/calibration"
+        ],
+        "right": "176/1513"
+      },
+      {
+        "left": "176/1513",
+        "policies": [
+          "dp/step",
+          "stop/step/transfer_first"
+        ],
+        "right": "1"
+      }
+    ],
+    "reference": [
+      "dp/calibration"
+    ],
+    "sensitivity": {
+      "all": {
+        "erase_positive_at": 75,
+        "leave_one_max": 4737,
+        "leave_one_min": 4620,
+        "losses": 1,
+        "net_tenths": 4729,
+        "ties": 12,
+        "wins": 75
+      },
+      "crossfit": {
+        "erase_positive_at": 57,
+        "leave_one_max": 1853,
+        "leave_one_min": 1689,
+        "losses": 6,
+        "net_tenths": 1822,
+        "ties": 12,
+        "wins": 70
+      },
+      "mini": {
+        "erase_positive_at": 5,
+        "leave_one_max": 19,
+        "leave_one_min": 13,
+        "losses": 0,
+        "net_tenths": 19,
+        "ties": 83,
+        "wins": 5
+      },
+      "pool": {
+        "erase_positive_at": 1,
+        "leave_one_max": 1,
+        "leave_one_min": 0,
+        "losses": 0,
+        "net_tenths": 1,
+        "ties": 87,
+        "wins": 1
+      },
+      "step": {
+        "erase_positive_at": 0,
+        "leave_one_max": -21,
+        "leave_one_min": -444,
+        "losses": 64,
+        "net_tenths": -84,
+        "ties": 12,
+        "wins": 12
+      }
+    },
+    "unique": 48
+  }
+}
