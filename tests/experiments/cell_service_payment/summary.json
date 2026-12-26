@@ -1,0 +1,35 @@
+{
+  "authenticated_remote_custody": false,
+  "cases": {
+    "authenticated": 20,
+    "growth": 20
+  },
+  "confirmed_payments": 144,
+  "fees_per_group": {
+    "provider": 1372,
+    "sponsor": 3048
+  },
+  "first_complete_height_by_width": {
+    "1": 29,
+    "2": 25,
+    "4": 23,
+    "8": 22
+  },
+  "fully_observed": 36,
+  "funding_tx_observations": 1120,
+  "market_price": false,
+  "net_by_member_price": {
+    "200": -372,
+    "323": -3,
+    "324": 0,
+    "325": 3,
+    "343": 57,
+    "344": 60,
+    "400": 228
+  },
+  "payments_reread": 144,
+  "post_service_tx_observations": 2472,
+  "production": false,
+  "service_checks": 356,
+  "withheld_by_driver": 4
+}
