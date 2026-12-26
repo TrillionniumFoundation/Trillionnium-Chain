@@ -1,0 +1,324 @@
+{
+  "modules": [
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M00",
+      "operations": [
+        "M00.DecodeHeader",
+        "M00.DecodeTransaction"
+      ],
+      "product": false,
+      "references": 5,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M01",
+      "operations": [
+        "M01.VerifyWork",
+        "M01.VerifyTransactionSignature"
+      ],
+      "product": false,
+      "references": 9,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M02",
+      "operations": [
+        "M02.AdmitBlock",
+        "M02.ChooseBranch"
+      ],
+      "product": false,
+      "references": 5,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M03",
+      "operations": [
+        "M03.RunWorkAttempt",
+        "M03.EnterExternalEffect"
+      ],
+      "product": false,
+      "references": 18,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M04",
+      "operations": [
+        "M04.ReadFrame",
+        "M04.PropagateVerifiedBlock",
+        "M04.AuthenticateRequest"
+      ],
+      "product": false,
+      "references": 10,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M05",
+      "operations": [
+        "M05.ValidateTransaction",
+        "M05.ReconsiderAfterReorg"
+      ],
+      "product": false,
+      "references": 4,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M06",
+      "operations": [
+        "M06.ExecuteCandidate",
+        "M06.DeriveBranchDelta"
+      ],
+      "product": false,
+      "references": 54,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M07",
+      "operations": [
+        "M07.OpenNamespace",
+        "M07.StageBranch"
+      ],
+      "product": false,
+      "references": 28,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M08",
+      "operations": [
+        "M08.PlanReorg",
+        "M08.RecoverAndPublish"
+      ],
+      "product": false,
+      "references": 15,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M09",
+      "operations": [
+        "M09.ValidateArtifact",
+        "M09.FetchWithoutAuthor"
+      ],
+      "product": false,
+      "references": 8,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M10",
+      "operations": [
+        "M10.SubmitContribution",
+        "M10.PublishEvaluatedRelease",
+        "M10.SubmitFactorContribution"
+      ],
+      "product": false,
+      "references": 12,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M11",
+      "operations": [
+        "M11.EvaluateFrozenModel",
+        "M11.AdmitEvaluation"
+      ],
+      "product": false,
+      "references": 17,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M12",
+      "operations": [
+        "M12.ClaimContributionReward",
+        "M12.ConsumeSponsoredQuota"
+      ],
+      "product": false,
+      "references": 4,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M13",
+      "operations": [
+        "M13.RebuildBranchState",
+        "M13.VerifyIncomingHistory"
+      ],
+      "product": false,
+      "references": 7,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M14",
+      "operations": [
+        "M14.QueryCurrentState",
+        "M14.ConsumePublishedModel"
+      ],
+      "product": false,
+      "references": 8,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M15",
+      "operations": [
+        "M15.StartExecutableSpecPeer",
+        "M15.SendDurableAuthenticatedRequest",
+        "M15.StopAndReconcile"
+      ],
+      "product": false,
+      "references": 15,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M16",
+      "operations": [
+        "M16.TrainCompatibleCandidate",
+        "M16.CompareOrAbstain"
+      ],
+      "product": false,
+      "references": 4,
+      "unresolved_leaf_names": []
+    },
+    {
+      "component": true,
+      "contract": true,
+      "independent": false,
+      "module": "M17",
+      "operations": [
+        "M17.CheckDetailedContracts",
+        "M17.QualifyExecutedCampaign"
+      ],
+      "product": false,
+      "references": 36,
+      "unresolved_leaf_names": []
+    }
+  ],
+  "paths": {
+    "formal/pon-nakamoto-v1/account_execution_oracle.py": "95c78e3ff53e3892765dca2d693889c7d015d4a6",
+    "formal/pon-nakamoto-v1/account_multiproof_oracle.py": "a3b26613deb726413f987fcc00e7de2018745dfd",
+    "formal/pon-nakamoto-v1/authenticated_state_archive_oracle.py": "2394c697dd3dd17af7227c9fb3fd800e42fa2d60",
+    "formal/pon-nakamoto-v1/bounded_process.py": "b8579d1ea76e8c84214570f3f08d84595bfc77b6",
+    "formal/pon-nakamoto-v1/client_confirmation.py": "421846ec0053d406ef6bac749ca105ea18641c84",
+    "formal/pon-nakamoto-v1/contract_wire.py": "37f62b2f0913e372bc1c75fed2cd3a3e1267870b",
+    "formal/pon-nakamoto-v1/evaluation_bundle.py": "c0d1447b6caec75a64736150e651c127d8385f08",
+    "formal/pon-nakamoto-v1/evaluation_round.py": "ba3a7c71ca0cb000b36b1384ea7b36584c32c30a",
+    "formal/pon-nakamoto-v1/experiments/model_loop.py": "d640a9705f5189386f03dd06e863a4ddb15f5cd9",
+    "formal/pon-nakamoto-v1/experiments/settle_model.py": "629236ee5da4a1c61b52b779fd6441c6d6b4b1d1",
+    "formal/pon-nakamoto-v1/inference_receipt.py": "e741f38056beb0b893ee30406fcb09fd14dbb953",
+    "formal/pon-nakamoto-v1/ledger.py": "ea90d7df31a6765302d59ae53a86ed5486dc7618",
+    "formal/pon-nakamoto-v1/model_contract.py": "eb5f30a1b4f67c9117d696da6233ff90655ae218",
+    "formal/pon-nakamoto-v1/model_evolution_oracle.py": "1e0abb2f5a405f1f1ba647032808b449a52ba5ad",
+    "formal/pon-nakamoto-v1/model_task_windows_oracle.py": "1a199bd93be524fda6e50126796c9ca8767640f9",
+    "formal/pon-nakamoto-v1/model_window_history.py": "897daec0c6f3a8a01765cec11a6e5c5c030468fa",
+    "formal/pon-nakamoto-v1/native_authenticated_storage_oracle.py": "89f0682cd224e3012b8289251ac70094aab5955b",
+    "formal/pon-nakamoto-v1/native_session.py": "5135866ddca5712f77730655f5c779209a41915a",
+    "formal/pon-nakamoto-v1/obligation_range_oracle.py": "199cac81cd23ff283fa3dfec02746efac2426959",
+    "formal/pon-nakamoto-v1/state_witness_oracle.py": "4e5f0562a0652e1720aca6a603e942c5601d1e9f",
+    "formal/pon-nakamoto-v1/test_zero_work.py": "cdaac82856f696cac125a11ee72746cd41540523",
+    "formal/pon-nakamoto-v1/work_backend.py": "bc2f7ab213bd598c8028030da9907b40b2e20e1b",
+    "scripts/ci/check_applicability.py": "0f4f39f26befa3fc2dffc639e73ff474a8dfc977",
+    "scripts/ci/check_cross_arch_cost.py": "5fbdbbf4c1ace9af059c3fbcb85ea9977e27f4ea",
+    "scripts/ci/check_detailed_contracts.py": "7dd0db9b9309ddf5a701d15dbe99819e065d700b",
+    "scripts/ci/check_evaluation_bundle_evidence.py": "bc5c7675a0564c2ea948ee82eef42b1adbd6d5fc",
+    "scripts/ci/check_growth_scale_observation.py": "0a239b85ffd00bc3ce5609f7dd190fc2562c00b8",
+    "scripts/ci/check_invariants.py": "46d8181d2049249ce7be086286e99acf69a0dd14",
+    "scripts/ci/check_maintenance_cost.py": "39ff4dd4e85d6a3bf6e4dc3ce61454999342809f",
+    "scripts/ci/check_one_zero_locality_cost.py": "376ebd12c524bb91aa545afbb9b2e95120b89d8f",
+    "scripts/ci/check_zero_locality_cost.py": "af98787a3b13f76776c5a25fa2c967deb44ef56b",
+    "scripts/ci/run_account_execution_conformance.py": "c28ca7bfc0fb7f74429044d59df5e0bc85b1912e",
+    "scripts/pon_work_rejection_report.py": "23429d1d01307f61d4df56244e869a628787dda0",
+    "trillionnium/crates/trnm-crypto-primitives/examples/pon_rejection_cost.rs": "fce5834c1d9780f058f8aaff4041771c8c173c14",
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": "b89112abb32b692c83cf94a3e85fce58c5798628",
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/blocked_one_zero.rs": "d95d20caba662c884241a51cb045cfa17fa03983",
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/blocked_zero.rs": "0ae9356516dd4201b086fc4323296db57fbea219",
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/blocked_zero_paired.rs": "11dd4cdfe1abb8f9bfb0565e08de4277a2d56a4c",
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/maintenance_limb.rs": "bbdcbe216eea36f0aa79d1bd7320ede197c66130",
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/maintenance_periodic.rs": "e33309316b5eed3fc8e9ceb3b816f81cb7485d95",
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/maintenance_prefix.rs": "69f2ffbc96d5fce17c262d0f1165812448cf18e4",
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/paired_product.rs": "0b03945c58b0d90ad1b073487374351e3a9020e7",
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/structured.rs": "1358d5f5a2df7f593ecfde0382357961631b6a8f",
+    "trillionnium/crates/trnm-data-availability/src/cell/manifest.rs": "ccbd170297584e9ee7e86edacb2ddd9547985088",
+    "trillionnium/crates/trnm-data-availability/src/cell/network.rs": "b9d1547e13c8c5ac0820c7d6eaa1a17a0940630d",
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs": "eb18bccfc79019c6fe2a8231c7ad92f90991bfcd",
+    "trillionnium/crates/trnm-mvcc-fee/src/continuity_v1.rs": "d42cd0bfc2dce23a81d33ff77967a609c1f42fa9",
+    "trillionnium/crates/trnm-mvcc-fee/src/integer_factor_candidate_v2.rs": "ccd4d4a7a7ede5cb935e0d48c82d74920c15c1aa",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v4.rs": "37f4e871ef6b8d0e79c84f90748219f217921a64",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_evidence_v3.rs": "06d420f186eda281981b20ef312d534e524a92a8",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_evolution_v5.rs": "7bebea6cb8890313168832c66129b8286908a546",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_task_windows_v1.rs": "f2f877799b42c6b8d86c2cc7ee24192c203c83ed",
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_commitment.rs": "09000b3db14c5f07be33cfa438ee792dc27c3936",
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs": "612e56d7412c82c8d2538d7da31effef7740def0",
+    "trillionnium/crates/trnm-mvcc-fee/src/public_evaluation/quorum_v2.rs": "e0c9345b649d138bc239b9c698c27ce124bd1572",
+    "trillionnium/crates/trnm-pon-node/src/account_archive_execution.rs": "050d48c7828cf555cee0aaca7c24e7763ee115d7",
+    "trillionnium/crates/trnm-pon-node/src/account_archive_execution/obligation_ranges.rs": "88874c5d99402b07921dcf800d2b5ca3ee0af0f4",
+    "trillionnium/crates/trnm-pon-node/src/account_archive_execution/obligations.rs": "c1ec6191bfb17b5a45612e102b23159235f06ef4",
+    "trillionnium/crates/trnm-pon-node/src/account_archive_execution/state_witness.rs": "0f611459c4c1c37488861ba36c82ba8302e40c4c",
+    "trillionnium/crates/trnm-pon-node/src/account_archive_prototype.rs": "8bc87e56fc968927ab074262f694baa264eb9d76",
+    "trillionnium/crates/trnm-pon-node/src/account_archive_prototype/multiproof.rs": "ecd5e028329ab448868e45bfae74cbade09ca428",
+    "trillionnium/crates/trnm-pon-node/src/account_archive_prototype/native_root_digest.rs": "95d0dc21b1154aa89990a7b81f35dccffc5f05c1",
+    "trillionnium/crates/trnm-pon-node/src/account_archive_prototype/native_store.rs": "ddc4e1d317ce962e453a1f08db7f608e43a8e152",
+    "trillionnium/crates/trnm-pon-node/src/ancestry_index.rs": "ab18a5b18b534dbeb18955ae29555ef1ea42383e",
+    "trillionnium/crates/trnm-pon-node/src/authenticated_state_archive.rs": "b204df6a1323c9c9db1e5db687497da9c0744783",
+    "trillionnium/crates/trnm-pon-node/src/error.rs": "0ed566ee09af1666fedebc62e296680fbc0cccb4",
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs": "a9aef9689af378bd115a54c25a076941ef2cbb96",
+    "trillionnium/crates/trnm-pon-node/src/main.rs": "d6bdf9157cb6b4da408d6e6e2166d05dd2b912f2",
+    "trillionnium/crates/trnm-pon-node/src/store.rs": "7942a89b4395834183741df95a43872fa4db002c",
+    "trillionnium/crates/trnm-pon-node/src/store/authenticated_migration.rs": "727cbb2a545ea82801ad8b2b435a6616c959a879",
+    "trillionnium/crates/trnm-pon-node/src/store/capacity_observation.rs": "7c7d2f32451527a73701b2a23eae3ad3b8ec14e9",
+    "trillionnium/crates/trnm-pon-node/src/store/growth/tests/scale_observation.rs": "15d3fc248c618916cd730ceefec60a06c8a5651c",
+    "trillionnium/crates/trnm-pon-node/src/store/history_page.rs": "abb5f3193ee4d7f02633be4e3f6fdd3e1365a5e9",
+    "trillionnium/crates/trnm-pon-node/src/store/mempool.rs": "f22aeb08d99c75aad3043c3db5e23fdc8b15c4a1",
+    "trillionnium/crates/trnm-pon-node/src/store/native_authenticated.rs": "babaade9c1b7d7e8fceac68655f99efc8bd78cc4",
+    "trillionnium/crates/trnm-protocol/src/integer_evolution_v3.rs": "106de4bc5d466b9ec2d12a22b69747dd5c8ae5a4",
+    "trillionnium/crates/trnm-protocol/src/pon_state.rs": "f75e258f55cb1cfe042b6fbe9dc10014c842017d",
+    "trillionnium/crates/trnm-protocol/src/pon_wire.rs": "a92d02b7e1edd316aba52cb1b2ff8b546e65c03d",
+    "trillionnium/crates/trnm-verification-profiles/src/closed_round.rs": "73cd3dc269052c34d192c1a1f828eba55d1ac52e",
+    "trillionnium/crates/trnm-verification-profiles/src/exact_integer_linear_v1.rs": "42f7d03b47b91aa2d23771c9e6de7f7914715976"
+  },
+  "registry_sha256": "86da7e012c3b25e6753b2a87104ab193bd4d915eb81a1e691824c5a7cb3e104f"
+}
