@@ -1,0 +1,74 @@
+{
+  "assumed_profile": {
+    "clock_wait_us": [
+      0,
+      9250926
+    ],
+    "future_skew_cap_us": 120000000,
+    "producer_max_timestamp_lead_us": 250000,
+    "propagation_and_lookup_us": 50000,
+    "receiver_lag_us": [
+      250000,
+      129000000
+    ],
+    "relative_rate_shortfall_ppm": 100,
+    "spacing_us": 10000000
+  },
+  "base_commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "declared_unit_score_pacer_counts": {
+    "16": 23,
+    "8": 7
+  },
+  "derived_scenarios_by_batch": {
+    "1": {
+      "gamma_us": 300031,
+      "max_consumer_ns": 324378671,
+      "max_packet_bytes": 49709,
+      "max_producer_ns": 256415359,
+      "n": 80,
+      "y_us": 400041
+    },
+    "16": {
+      "gamma_us": 300031,
+      "max_consumer_ns": 162304159,
+      "max_packet_bytes": 52724,
+      "max_producer_ns": 236172131,
+      "n": 80,
+      "y_us": 200021
+    },
+    "256": {
+      "gamma_us": 800081,
+      "max_consumer_ns": 662874339,
+      "max_packet_bytes": 100964,
+      "max_producer_ns": 714463334,
+      "n": 80,
+      "y_us": 700071
+    },
+    "64": {
+      "gamma_us": 500051,
+      "max_consumer_ns": 223543472,
+      "max_packet_bytes": 62372,
+      "max_producer_ns": 432408256,
+      "n": 80,
+      "y_us": 300031
+    }
+  },
+  "finite_tests": {
+    "attained_burst_bounds": 1920,
+    "no_uniform_bound_cases": 1800,
+    "path_endpoints": 159744,
+    "schedules": 13,
+    "traces": 53248
+  },
+  "matrix": {
+    "cases": 64,
+    "no_uniform_bound": 4,
+    "positive_strict_margin": 31
+  },
+  "native_obligations_closed": [],
+  "native_parameters_remaining_unknown": 18,
+  "observed_replay_rows": 320,
+  "production_activation": false,
+  "qualification": "HOLD_NO_GO",
+  "scope": "conditional FIFO service and finite declared events"
+}

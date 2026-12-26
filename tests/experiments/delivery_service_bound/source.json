@@ -1,0 +1,64 @@
+{
+  "commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "files": {
+    "config/pon/devnet-v1.json": {
+      "git_blob": "a60f403b2f0e7343aed61170ca2aef875a787790",
+      "sha256": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4"
+    },
+    "config/pon/joint-consensus-qualification-v1.json": {
+      "git_blob": "96ce001f29a6f3028b8d50a3517c28c8346d2beb",
+      "sha256": "433d1eae36ce71eb114cb92b4c7328581e78355fc5e7418aea481c30d815f146"
+    },
+    "formal/pon-nakamoto-v1/dynamic_participation_v1.py": {
+      "git_blob": "f391d3ce90a90c770b2a08e23c80e50a88ef0f73",
+      "sha256": "ae72e36594267501b9b308198dafdc9f9acf80ce2f35f9e14ad56b48a4483bc9"
+    },
+    "formal/pon-nakamoto-v1/joint_consensus_qualification.py": {
+      "git_blob": "8c4526887aeb2d731ae76035b3fa13e380505b05",
+      "sha256": "14c6a9eef9da884bed2d24d4b07980b5ce8146760c162ec1b9827287b735f4ec"
+    },
+    "formal/pon-nakamoto-v1/NATIVE_FORK_MAPPING_V1.md": {
+      "git_blob": "42ec28c4bf6fb6f3723d6844360e4a550848e495",
+      "sha256": "aeaf1d009f123d5525d502cb079b4efd806569b3639501ab0da5f240b2d3e6f9"
+    },
+    "scripts/ci/pq_source_reader.py": {
+      "git_blob": "a35092e9d3d4457d8e9a9f30b73ca65a34359546",
+      "sha256": "b3eb3f23b42c012dc1a5a07daa479db5e2982b2a20006f047552c9f13e1a65cb"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "git_blob": "7942a89b4395834183741df95a43872fa4db002c",
+      "sha256": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820"
+    }
+  },
+  "observed_limits": {
+    "target_spacing_seconds": 10,
+    "future_skew_seconds": 120,
+    "max_block_bytes": 1048576,
+    "max_transactions": 256,
+    "confirmation_depth": 6,
+    "confirmation_work_multiplier": 6,
+    "production_activation": false
+  },
+  "unknowns": {
+    "clocks": [
+      "activation_confirmation_and_recovery_clock_coverage",
+      "wall_clock_skew_and_drift_bound",
+      "wall_to_monotonic_to_model_clock_mapping"
+    ],
+    "delivery": [
+      "availability_queue_verification_and_state_service_capacity",
+      "complete_validated_eligible_delivery_delay",
+      "stale_parent_and_retention_bounds"
+    ]
+  },
+  "replay_inputs": {
+    "replay.rs": "80acf0cb1c0716420e44887b4a94a6981039a77ff53c8c150a5a90dc7354d1f8",
+    "run.py": "70d202130b460f84b6ae845bdce4ad1bce699c4bfd3569ab6b2b0a68d2985b20",
+    "observations/summary.json": "7088422c3313b0aae00601b8a418b4f6b5e0c0ab4e68f5acd53805799d502858",
+    "observations/run-1.csv": "4f078066ead2edf48aa9b0dbc56217a905647d0850750d5770d98b56c94a3663",
+    "observations/run-2.csv": "08d395ed7783b32ba787d9bb81be6378c55961234c078060c73be0c77c7c2cb9",
+    "observations/run-3.csv": "67fcbaadeb8a62ce22faa3916af887f0e540e6e58ce62df32dd22ab90802365a",
+    "observations/run-4.csv": "1ce0e5e947584559f1ee5381e8ab2ea154d74d04921556511443d7625b536689",
+    "observations/run-5.csv": "4960574b53f316495e4aec9dc7652539585164bab907abd7644fbf693a4d4d84"
+  }
+}

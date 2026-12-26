@@ -1,0 +1,594 @@
+{
+  "bounds": {
+    "delta_pub": 7060321,
+    "gamma": 800081,
+    "maximum_weight": 1
+  },
+  "clock_domain": "declared_model_ticks",
+  "events": [
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 1,
+      "resource_units": 1,
+      "seq": 1,
+      "task": "h1",
+      "time": 9199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 2,
+      "task": "h1",
+      "time": 10000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 3,
+      "time": 10000000,
+      "view_score": 2
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 4,
+      "time": 17060321,
+      "view_score": 2
+    },
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 2,
+      "resource_units": 1,
+      "seq": 5,
+      "task": "h2",
+      "time": 19199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 6,
+      "task": "h2",
+      "time": 20000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 7,
+      "time": 20000000,
+      "view_score": 3
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 8,
+      "time": 27060321,
+      "view_score": 3
+    },
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 3,
+      "resource_units": 1,
+      "seq": 9,
+      "task": "h3",
+      "time": 29199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 10,
+      "task": "h3",
+      "time": 30000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 11,
+      "time": 30000000,
+      "view_score": 4
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 12,
+      "time": 37060321,
+      "view_score": 4
+    },
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 4,
+      "resource_units": 1,
+      "seq": 13,
+      "task": "h4",
+      "time": 39199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 14,
+      "task": "h4",
+      "time": 40000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 15,
+      "time": 40000000,
+      "view_score": 5
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 16,
+      "time": 47060321,
+      "view_score": 5
+    },
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 5,
+      "resource_units": 1,
+      "seq": 17,
+      "task": "h5",
+      "time": 49199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 18,
+      "task": "h5",
+      "time": 50000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 19,
+      "time": 50000000,
+      "view_score": 6
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 20,
+      "time": 57060321,
+      "view_score": 6
+    },
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 6,
+      "resource_units": 1,
+      "seq": 21,
+      "task": "h6",
+      "time": 59199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 22,
+      "task": "h6",
+      "time": 60000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 23,
+      "time": 60000000,
+      "view_score": 7
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 24,
+      "time": 67060321,
+      "view_score": 7
+    },
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 7,
+      "resource_units": 1,
+      "seq": 25,
+      "task": "h7",
+      "time": 69199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 26,
+      "task": "h7",
+      "time": 70000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 27,
+      "time": 70000000,
+      "view_score": 8
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 28,
+      "time": 77060321,
+      "view_score": 8
+    },
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 8,
+      "resource_units": 1,
+      "seq": 29,
+      "task": "h8",
+      "time": 79199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 30,
+      "task": "h8",
+      "time": 80000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 31,
+      "time": 80000000,
+      "view_score": 9
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 32,
+      "time": 87060321,
+      "view_score": 9
+    },
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 9,
+      "resource_units": 1,
+      "seq": 33,
+      "task": "h9",
+      "time": 89199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 34,
+      "task": "h9",
+      "time": 90000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 35,
+      "time": 90000000,
+      "view_score": 10
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 36,
+      "time": 97060321,
+      "view_score": 10
+    },
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 10,
+      "resource_units": 1,
+      "seq": 37,
+      "task": "h10",
+      "time": 99199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 38,
+      "task": "h10",
+      "time": 100000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 39,
+      "time": 100000000,
+      "view_score": 11
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 40,
+      "time": 107060321,
+      "view_score": 11
+    },
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 11,
+      "resource_units": 1,
+      "seq": 41,
+      "task": "h11",
+      "time": 109199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 42,
+      "task": "h11",
+      "time": 110000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 43,
+      "time": 110000000,
+      "view_score": 12
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 44,
+      "time": 117060321,
+      "view_score": 12
+    },
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 12,
+      "resource_units": 1,
+      "seq": 45,
+      "task": "h12",
+      "time": 119199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 46,
+      "task": "h12",
+      "time": 120000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 47,
+      "time": 120000000,
+      "view_score": 13
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 48,
+      "time": 127060321,
+      "view_score": 13
+    },
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 13,
+      "resource_units": 1,
+      "seq": 49,
+      "task": "h13",
+      "time": 129199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 50,
+      "task": "h13",
+      "time": 130000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 51,
+      "time": 130000000,
+      "view_score": 14
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 52,
+      "time": 137060321,
+      "view_score": 14
+    },
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 14,
+      "resource_units": 1,
+      "seq": 53,
+      "task": "h14",
+      "time": 139199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 54,
+      "task": "h14",
+      "time": 140000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 55,
+      "time": 140000000,
+      "view_score": 15
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 56,
+      "time": 147060321,
+      "view_score": 15
+    },
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 15,
+      "resource_units": 1,
+      "seq": 57,
+      "task": "h15",
+      "time": 149199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 58,
+      "task": "h15",
+      "time": 150000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 59,
+      "time": 150000000,
+      "view_score": 16
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 60,
+      "time": 157060321,
+      "view_score": 16
+    },
+    {
+      "generation": 1,
+      "kind": "bind",
+      "node": "producer",
+      "parent_score": 16,
+      "resource_units": 1,
+      "seq": 61,
+      "task": "h16",
+      "time": 159199919
+    },
+    {
+      "kind": "ready",
+      "provider_available": true,
+      "resource_units": 0,
+      "seq": 62,
+      "task": "h16",
+      "time": 160000000,
+      "weight": 1
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "producer",
+      "seq": 63,
+      "time": 160000000,
+      "view_score": 17
+    },
+    {
+      "generation": 1,
+      "kind": "view",
+      "node": "follower",
+      "seq": 64,
+      "time": 167060321,
+      "view_score": 17
+    }
+  ],
+  "initial": {
+    "active": [
+      {
+        "generation": 1,
+        "node": "producer",
+        "view_score": 1
+      },
+      {
+        "generation": 1,
+        "node": "follower",
+        "view_score": 1
+      }
+    ],
+    "carry_in_tasks": [],
+    "reference_score": 1,
+    "resource_units": 0
+  },
+  "schema": "pon-dynamic-participation-v1",
+  "source_commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "window": {
+    "complete_events_as_declared": true,
+    "end": 167060321,
+    "start": 0
+  }
+}

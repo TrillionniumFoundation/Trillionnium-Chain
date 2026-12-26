@@ -1,0 +1,299 @@
+{
+  "dynamic_check_exit": 0,
+  "finite_traces": [
+    {
+      "case": "1-64000-250000",
+      "declared_contract_holds": true,
+      "input_sha256": "11845f1d3f0bedb4bccc6ff8018c812935d3458dc2d10437a4fe0c103e4b41f4",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "1-64000-129000000",
+      "declared_contract_holds": true,
+      "input_sha256": "49628b925f2d9559b6140728287b5c3e65fdddbaa99966ce700ae99672e4d6c1",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "1-128000-250000",
+      "declared_contract_holds": true,
+      "input_sha256": "60c37ef3b55d91fc30979cc21b21064e07137961aa51d0c3f96a9959fbbf3d16",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "1-128000-129000000",
+      "declared_contract_holds": true,
+      "input_sha256": "49628b925f2d9559b6140728287b5c3e65fdddbaa99966ce700ae99672e4d6c1",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "1-1000000-250000",
+      "declared_contract_holds": true,
+      "input_sha256": "c10064af2b363889a1578a11d4ebc64aea1949ab84aff324e84d0f4560de28cf",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "1-1000000-129000000",
+      "declared_contract_holds": true,
+      "input_sha256": "49628b925f2d9559b6140728287b5c3e65fdddbaa99966ce700ae99672e4d6c1",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "1-10000000-250000",
+      "declared_contract_holds": true,
+      "input_sha256": "ac573aa6a788157f3c3a96f3e67aa9624e7574496700ea92ac3f31436510ab1d",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "1-10000000-129000000",
+      "declared_contract_holds": true,
+      "input_sha256": "49628b925f2d9559b6140728287b5c3e65fdddbaa99966ce700ae99672e4d6c1",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "16-64000-250000",
+      "declared_contract_holds": true,
+      "input_sha256": "03e3c6cd196b501db6f97c7f46b6f1ac7c7ba717a11f6afc5e6c09d22f61fd9d",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "16-64000-129000000",
+      "declared_contract_holds": true,
+      "input_sha256": "41f19e6f1cc0dea3df48b52ccfbc70910dff1d6b446a09989beca30821b1396f",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "16-128000-250000",
+      "declared_contract_holds": true,
+      "input_sha256": "0275e3a769382c7ad05c5e185902a5726a9c6a9a93548e4a819f998684ab4880",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "16-128000-129000000",
+      "declared_contract_holds": true,
+      "input_sha256": "41f19e6f1cc0dea3df48b52ccfbc70910dff1d6b446a09989beca30821b1396f",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "16-1000000-250000",
+      "declared_contract_holds": true,
+      "input_sha256": "8a146d5007b0b39546319091caef1526b3a2f9048b769a80d0c4a0282d945502",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "16-1000000-129000000",
+      "declared_contract_holds": true,
+      "input_sha256": "41f19e6f1cc0dea3df48b52ccfbc70910dff1d6b446a09989beca30821b1396f",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "16-10000000-250000",
+      "declared_contract_holds": true,
+      "input_sha256": "a2b222c5a0596e84d2107ead90dd2c2f05721711ca7d7f14fa89665df9dbce88",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "16-10000000-129000000",
+      "declared_contract_holds": true,
+      "input_sha256": "41f19e6f1cc0dea3df48b52ccfbc70910dff1d6b446a09989beca30821b1396f",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "64-64000-250000",
+      "declared_contract_holds": true,
+      "input_sha256": "40d55e5aa00f60a581086ff771bd339ffd5b6f8e1f3890475e9b58359eaad3c6",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "64-64000-129000000",
+      "declared_contract_holds": true,
+      "input_sha256": "8b57520dc91dd09347c5ff32b144c7a516a9b575fa6b2c0baa10de5bbf9e04ef",
+      "paced": 8,
+      "qualification": "HOLD_NO_GO",
+      "startup": 1,
+      "unpaced": 7
+    },
+    {
+      "case": "64-128000-250000",
+      "declared_contract_holds": true,
+      "input_sha256": "eb8fc374a03a8d419ae056e0c5f1c0f8788ae2d661f09844471bdb777bfc7f89",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "64-128000-129000000",
+      "declared_contract_holds": true,
+      "input_sha256": "8b57520dc91dd09347c5ff32b144c7a516a9b575fa6b2c0baa10de5bbf9e04ef",
+      "paced": 8,
+      "qualification": "HOLD_NO_GO",
+      "startup": 1,
+      "unpaced": 7
+    },
+    {
+      "case": "64-1000000-250000",
+      "declared_contract_holds": true,
+      "input_sha256": "645b38da52dd877ec40b017ee6493c67e45764c150388e962d4c993cf4e59e18",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "64-1000000-129000000",
+      "declared_contract_holds": true,
+      "input_sha256": "8b57520dc91dd09347c5ff32b144c7a516a9b575fa6b2c0baa10de5bbf9e04ef",
+      "paced": 8,
+      "qualification": "HOLD_NO_GO",
+      "startup": 1,
+      "unpaced": 7
+    },
+    {
+      "case": "64-10000000-250000",
+      "declared_contract_holds": true,
+      "input_sha256": "1a1537fe2e39b4ff0641d54035c8894e0edd529742c83692c62c011f4865c1ab",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "64-10000000-129000000",
+      "declared_contract_holds": true,
+      "input_sha256": "8b57520dc91dd09347c5ff32b144c7a516a9b575fa6b2c0baa10de5bbf9e04ef",
+      "paced": 8,
+      "qualification": "HOLD_NO_GO",
+      "startup": 1,
+      "unpaced": 7
+    },
+    {
+      "case": "256-128000-250000",
+      "declared_contract_holds": true,
+      "input_sha256": "a9595881487714253e52e47cd4fe9ae5c7db63387b220a92d656adcc05e761e8",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "256-128000-129000000",
+      "declared_contract_holds": true,
+      "input_sha256": "8038beed033d952b4f26988ddb08040077c5e9183e71309e1f6d48891d0e11a3",
+      "paced": 8,
+      "qualification": "HOLD_NO_GO",
+      "startup": 1,
+      "unpaced": 7
+    },
+    {
+      "case": "256-1000000-250000",
+      "declared_contract_holds": true,
+      "input_sha256": "3c10a30afc769938801f288803f19b9baa356e304ecc27570fd524ac14778b6c",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "256-1000000-129000000",
+      "declared_contract_holds": true,
+      "input_sha256": "8038beed033d952b4f26988ddb08040077c5e9183e71309e1f6d48891d0e11a3",
+      "paced": 8,
+      "qualification": "HOLD_NO_GO",
+      "startup": 1,
+      "unpaced": 7
+    },
+    {
+      "case": "256-10000000-250000",
+      "declared_contract_holds": true,
+      "input_sha256": "f20f5dc5851da0ff845f138c08853504a3bf7e14aef7458946b5bf491583e424",
+      "paced": 16,
+      "qualification": "HOLD_NO_GO",
+      "startup": 0,
+      "unpaced": 0
+    },
+    {
+      "case": "256-10000000-129000000",
+      "declared_contract_holds": true,
+      "input_sha256": "8038beed033d952b4f26988ddb08040077c5e9183e71309e1f6d48891d0e11a3",
+      "paced": 8,
+      "qualification": "HOLD_NO_GO",
+      "startup": 1,
+      "unpaced": 7
+    }
+  ],
+  "joint": {
+    "check_exit": 0,
+    "contract_sha256": "433d1eae36ce71eb114cb92b4c7328581e78355fc5e7418aea481c30d815f146",
+    "open_obligations": [
+      "adversarial-credit-tail",
+      "all-legal-resource-cost",
+      "chain-growth",
+      "chain-quality",
+      "common-prefix",
+      "complete-delivery",
+      "dynamic-participation",
+      "honest-progress-tail",
+      "joint-initial-state",
+      "lifetime-composition",
+      "mixed-resource-calibration",
+      "native-to-model",
+      "time-target-credit"
+    ],
+    "qualification": "HOLD_NO_GO",
+    "require_qualified_exit": 3,
+    "unknowns": 18,
+    "validation": "PASS"
+  },
+  "require_native_qualification_exit_for_example": 2
+}
