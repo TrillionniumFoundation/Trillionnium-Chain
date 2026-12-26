@@ -1,0 +1,124 @@
+{
+  "distinct_histories": 1,
+  "per_run": {
+    "candidates": 3,
+    "distinct_confirmed_releases": 2,
+    "empty": 307,
+    "final_use": null,
+    "independent_gain": null,
+    "packet_bytes": 15751567,
+    "packets": 318,
+    "production": false,
+    "proof_bytes": 15641784,
+    "retained": 1,
+    "signed_bytes": 7989,
+    "txs": 17
+  },
+  "runs": [
+    {
+      "checkpoints_ns": [
+        [
+          62,
+          14448916704
+        ],
+        [
+          190,
+          52553750512
+        ],
+        [
+          318,
+          95995603289
+        ]
+      ],
+      "process_ns": 96526546212,
+      "producer": "legacy",
+      "stage_ns": [
+        2890587587,
+        35562709474,
+        8844224,
+        54037693636,
+        3474598111
+      ],
+      "total_ns": 95995731264
+    },
+    {
+      "checkpoints_ns": [
+        [
+          62,
+          7009977896
+        ],
+        [
+          190,
+          36122491559
+        ],
+        [
+          318,
+          85940980890
+        ]
+      ],
+      "process_ns": 86043470614,
+      "producer": "authenticated_v1",
+      "stage_ns": [
+        2710062977,
+        48230860398,
+        5590124,
+        31909535110,
+        3063759540
+      ],
+      "total_ns": 85941127354
+    },
+    {
+      "checkpoints_ns": [
+        [
+          62,
+          6940247654
+        ],
+        [
+          190,
+          34690496545
+        ],
+        [
+          318,
+          91879821224
+        ]
+      ],
+      "process_ns": 91984081695,
+      "producer": "authenticated_v1",
+      "stage_ns": [
+        2990474986,
+        52026490533,
+        5952195,
+        33477770705,
+        3352051657
+      ],
+      "total_ns": 91879986938
+    },
+    {
+      "checkpoints_ns": [
+        [
+          62,
+          9760334773
+        ],
+        [
+          190,
+          49219851082
+        ],
+        [
+          318,
+          111309305398
+        ]
+      ],
+      "process_ns": 111558775490,
+      "producer": "legacy",
+      "stage_ns": [
+        2966514484,
+        40492816936,
+        9698476,
+        64228805687,
+        3592992744
+      ],
+      "total_ns": 111309445063
+    }
+  ],
+  "useful_updates_per_s": null
+}

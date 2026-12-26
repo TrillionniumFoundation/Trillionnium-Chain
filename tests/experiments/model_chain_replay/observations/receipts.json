@@ -1,0 +1,95 @@
+{
+  "binary_sha256": "e89fed43cd7f109acff649819feb6947d4db04619bffba4e1fc57f9b7b123475",
+  "cargo": [
+    "cargo",
+    "build",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--locked",
+    "--offline",
+    "--profile",
+    "test",
+    "-p",
+    "trnm-pon-node",
+    "--lib",
+    "--message-format=json-render-diagnostics"
+  ],
+  "flags": [
+    "--edition",
+    "2021",
+    "-C",
+    "opt-level=2",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "debug-assertions=yes",
+    "-C",
+    "overflow-checks=yes",
+    "-C",
+    "debuginfo=0"
+  ],
+  "helper_sha256": "a1777add08b73caccf72d0fe2b754a2d47e3432ff591c6dd05484dd2a5ecaff8",
+  "linked_sha256": {
+    "hex": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "serde_json": "e67cf75317b67e914203364c9969cb6c439271416ad43a8164e3a4189a98e68e",
+    "tempfile": "05818ba60d4053a1d9b2fb659cf0533a0b32a669406307cab09ae2d2d20fb848",
+    "trnm_crypto_primitives": "1453fe74f58becc438af3426fdfa3a05aa698d45c9b4973d83de32f40f67f3a9",
+    "trnm_mvcc_fee": "aae0fe5f8314752f744e1fde5c2a134d50c813b7f31d0c0ad60f161fc8c19991",
+    "trnm_pon_node": "b6be5e493c097fbe480bcf253f5b98f11f75448f955085b79f54329951a3ecd8",
+    "trnm_protocol": "4a27f2b39b712ef19463408c9154dc1e4e6df05a565e70c3b65e0b6c45741a49"
+  },
+  "node_profile": {
+    "debug_assertions": true,
+    "debuginfo": 0,
+    "opt_level": "3",
+    "overflow_checks": true,
+    "test": false
+  },
+  "runs": [
+    {
+      "exit": 0,
+      "owner": "legacy",
+      "process_wall_ns": 96526546212,
+      "stderr_bytes": 0,
+      "stdout_sha256": "f41ca57105ef10fb4f890cef839b87d9055ac6dd5446e664cf6e60ce260276a3",
+      "trial": 1
+    },
+    {
+      "exit": 0,
+      "owner": "authenticated_v1",
+      "process_wall_ns": 86043470614,
+      "stderr_bytes": 0,
+      "stdout_sha256": "967be654c5dae986d467a24a78e0257414f9e25b553fa016d7b4bf8aac59d269",
+      "trial": 2
+    },
+    {
+      "exit": 0,
+      "owner": "authenticated_v1",
+      "process_wall_ns": 91984081695,
+      "stderr_bytes": 0,
+      "stdout_sha256": "a1cafc98b098950c27ec089c0a06f1626aad80e1dbfe316b21b68566112358c7",
+      "trial": 3
+    },
+    {
+      "exit": 0,
+      "owner": "legacy",
+      "process_wall_ns": 111558775490,
+      "stderr_bytes": 0,
+      "stdout_sha256": "975f44268fef42b7f7c28b8cada019850e9de5f1b201b40a479e781c0856af30",
+      "trial": 4
+    }
+  ],
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "source_sha256": {
+    "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "formal/pon-nakamoto-v1/vectors/model-evolution-v5.json": "c572fea49b7ea4c1beee64623c499fe2565ab462bfe431747aeaea0dc27db1e5",
+    "observer.rs": "c4344546858df145c7dbf40cd5216226e250c5105ce93942c321018432dabb88",
+    "run.py": "5577928af5f37c7da4a790d7545e130a3e2895be97d4a873624d6ada4f6a054a",
+    "trillionnium/Cargo.lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+    "trillionnium/Cargo.toml": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+    "trillionnium/crates/trnm-mvcc-fee/src/model_evolution_v5.rs": "d49801ca533604279c7666ce13173cd839f59e3df6f460962cf17ad12c942549",
+    "trillionnium/crates/trnm-mvcc-fee/tests/model_evolution_v5.rs": "c550dd95126679ee63ec39c4feef008075ea48ecd0ee479505efebf2b1647a46",
+    "trillionnium/crates/trnm-pon-node/src/consensus.rs": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d",
+    "trillionnium/crates/trnm-pon-node/src/store.rs": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820"
+  }
+}
