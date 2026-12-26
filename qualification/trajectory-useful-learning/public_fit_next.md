@@ -147,3 +147,13 @@ python -B public_fit_overlap_inventory.py "$HEADS431" "$MANIFESTS" | cmp - publi
 python -B public_fit_aliases.py "$HEADS429B" "$HEADS431" "$MANIFESTS" --through-431 | cmp - public_fit_431.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ~~~
+
+## 26 December 11:15 UTC
+
+The next [431 heads](public_fit_heads_431b.json) include four changed tips and no additions or removals. There are 429 commits, 427 distinct roots and 225 crate trees. All three official materials have one object each across all 431 heads. The [join](public_fit_431b.json) grew by 18 distinct path and object pairs to 304,940. No classified pairs were added or removed. The same 51 candidates still support at most 31 of the required 60 independent positions, even before checking labels. This is a bound from the tree metadata. It conveys no evidence of model adoption or payment.
+
+~~~sh
+python -B public_fit_overlap_inventory.py "$HEADS431B" "$MANIFESTS" | cmp - public_fit_heads_431b.json
+python -B public_fit_aliases.py "$HEADS431" "$HEADS431B" "$MANIFESTS" --through-431b | cmp - public_fit_431b.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+~~~
