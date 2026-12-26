@@ -1,6 +1,7 @@
 """Fail closed on a changed current source or any historical support/map."""
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -14,7 +15,7 @@ class CurrentProbabilityJointTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         _, d, _, _ = current.inputs(current.ROOT)
         self.data = d
-        paths = set(d["current_joint_source_sha256"]) | set(d["historical_support_sha256"]) | {current.MANIFEST}
+        paths = set(d["current_joint_source_sha256"]) | set(d["historical_support_sha256"]) | {current.MANIFEST, current.SUPPORT_CONTINUATION}
         for p in paths:
             path = self.root / p
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -80,6 +81,57 @@ class CurrentProbabilityJointTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as output, patch.object(current.subprocess,"check_output",return_value=b"wrong"):
             with self.assertRaisesRegex(ValueError, "HISTORICAL_SOURCE_DIGEST"):
                 current.historical_root(current.ROOT, Path(output))
+
+    def test_support_continuation_refuses_current_mutation_or_historical_replacement(self):
+        p = self.root / current.SUPPORT_PATH
+        fresh = p.read_bytes()
+        old = subprocess.check_output(["git", "-C", str(current.ROOT), "cat-file", "blob",
+            "b8579d1ea76e8c84214570f3f08d84595bfc77b6"])
+        self.assertNotEqual(fresh, old)
+        for raw in (fresh + b"\n", old):
+            p.write_bytes(raw)
+            with self.assertRaisesRegex(ValueError, "CURRENT_SUPPORT_DIGEST"):
+                current.current_check(self.root)
+        p.write_bytes(fresh)
+        self.assertEqual(current.current_check(self.root)["current_support_source_sha256"],
+                         {current.SUPPORT_PATH: current.sha(fresh)})
+
+    def test_support_continuation_cannot_be_rebound(self):
+        p = self.root / current.SUPPORT_CONTINUATION
+        raw = p.read_bytes()
+        data = json.loads(raw)
+        row = data["historical_support_advancements"][current.SUPPORT_PATH]
+        row["historical_sha256"] = row["current_sha256"]
+        p.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "CURRENT_SUPPORT_CONTINUATION_DIGEST"):
+            current.current_check(self.root)
+
+    def test_original_support_is_restored_from_exact_historical_git_blob(self):
+        before = (current.ROOT / current.SUPPORT_PATH).read_bytes()
+        with tempfile.TemporaryDirectory() as output:
+            out = Path(output)
+            pins = current.historical_root(current.ROOT, out)
+            restored = (out / current.SUPPORT_PATH).read_bytes()
+            self.assertEqual(current.git_blob(restored), "b8579d1ea76e8c84214570f3f08d84595bfc77b6")
+            self.assertEqual(current.sha(restored), pins[current.SUPPORT_PATH])
+            self.assertNotEqual(restored, before)
+        self.assertEqual((current.ROOT / current.SUPPORT_PATH).read_bytes(), before)
+
+    def test_original_support_wrong_or_missing_git_blob_refuses(self):
+        check = subprocess.check_output
+        oid = "b8579d1ea76e8c84214570f3f08d84595bfc77b6"
+        for missing in (False, True):
+            def observe(args, *pos, **kw):
+                if args[-1] == oid:
+                    if missing:
+                        raise subprocess.CalledProcessError(1, args)
+                    return b"wrong"
+                return check(args, *pos, **kw)
+            with self.subTest(missing=missing), tempfile.TemporaryDirectory() as output, \
+                    patch.object(current.subprocess, "check_output", side_effect=observe):
+                with self.assertRaisesRegex(ValueError, "HISTORICAL_SUPPORT_BLOB_UNAVAILABLE"
+                                                 if missing else "HISTORICAL_SOURCE_DIGEST:" + current.SUPPORT_PATH):
+                    current.historical_root(current.ROOT, Path(output))
 
 if __name__ == "__main__":
     unittest.main()

@@ -12,6 +12,7 @@ import argparse
 from copy import deepcopy
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -21,6 +22,9 @@ ROOT = Path(__file__).resolve().parents[2]
 FORMAL = "formal/pon-nakamoto-v1/"
 MANIFEST = "config/pon/current-fixed-probability-joint-source-continuation-20261226.json"
 CONTINUATION_SHA256 = "961d68a7e6bd02e28b563c7c5791554b61118b6595ce73474b91b393594b178c"
+SUPPORT_CONTINUATION = "config/pon/current-fixed-probability-joint-support-continuation-v2-20261226.json"
+SUPPORT_CONTINUATION_SHA256 = "679123f4446ae304609a9e588631c9f7b0014c02c318ccee694eba8a74c81633"
+SUPPORT_PATH = FORMAL + "bounded_process.py"
 sys.path.insert(0, str(ROOT / FORMAL))
 import fixed_probability_contract as fixed
 import joint_consensus_qualification as joint
@@ -45,6 +49,42 @@ def require(value, reason):
 
 def source(root, path):
     return joint.read_source(root, path)
+
+
+def git_blob(raw):
+    return hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+
+
+def support_inputs(root, continuation_raw, data):
+    raw = source(root, SUPPORT_CONTINUATION)
+    require(sha(raw) == SUPPORT_CONTINUATION_SHA256, "CURRENT_SUPPORT_CONTINUATION_DIGEST")
+    support = joint.strict_json(raw)
+    require(set(support) == {
+        "schema", "prior_continuation_sha256", "historical_support_advancements",
+        "qualification", "current_security_probability_calibrated",
+        "current_native_execution_performed", "production_activation",
+    }, "SUPPORT_CONTINUATION_FIELDS")
+    require(support["schema"] == "trnm-current-fixed-probability-joint-support-continuation-v2"
+            and support["prior_continuation_sha256"] == sha(continuation_raw)
+            and support["qualification"] == "HOLD_NO_GO"
+            and support["current_security_probability_calibrated"] is False
+            and support["current_native_execution_performed"] is False
+            and support["production_activation"] is False, "SUPPORT_CONTINUATION_HOLD")
+    advances = support["historical_support_advancements"]
+    require(type(advances) is dict and set(advances) == {SUPPORT_PATH}
+            and SUPPORT_PATH in data["historical_support_sha256"]
+            and SUPPORT_PATH not in data["current_joint_source_sha256"],
+            "SUPPORT_ADVANCEMENT_ROSTER")
+    row = advances[SUPPORT_PATH]
+    require(type(row) is dict and set(row) == {
+        "historical_blob", "historical_sha256", "current_blob", "current_sha256",
+    } and row["historical_sha256"] == data["historical_support_sha256"][SUPPORT_PATH]
+        and row["current_sha256"] != row["historical_sha256"],
+        "SUPPORT_ADVANCEMENT_IDENTITY")
+    current = source(root, SUPPORT_PATH)
+    require(sha(current) == row["current_sha256"] and git_blob(current) == row["current_blob"],
+            "CURRENT_SUPPORT_DIGEST:" + SUPPORT_PATH)
+    return raw, advances
 
 
 def inputs(root):
@@ -94,13 +134,16 @@ def inputs(root):
         "config/pon/model-family-v1.json", "config/pon/evaluation-round-v1.json",
     }
     require(set(support) == expected_support, "HISTORICAL_SUPPORT_ROSTER")
+    _, support_advances = support_inputs(root, raw, data)
     for p, digest in support.items():
-        require(sha(source(root, p)) == digest, "HISTORICAL_SUPPORT_DIGEST:" + p)
+        if p not in support_advances:
+            require(sha(source(root, p)) == digest, "HISTORICAL_SUPPORT_DIGEST:" + p)
     return raw, data, old_fixed, old_joint
 
 
 def current_check(root):
     raw, data, old_fixed, old_joint = inputs(root)
+    support_raw, support_advances = support_inputs(root, raw, data)
     current = data["current_joint_source_sha256"]
     blobs = {p: source(root, p) for p in current}
     for p, b in blobs.items():
@@ -120,8 +163,14 @@ def current_check(root):
     for p, b in blobs.items():
         require(source(root, p) == b, "CURRENT_SOURCE_CHANGED:" + p)
     require(source(root, MANIFEST) == raw, "CURRENT_MANIFEST_CHANGED")
+    # Re-read the separately reviewed support identity after the current checks.
+    require(support_inputs(root, raw, data) == (support_raw, support_advances),
+            "CURRENT_SUPPORT_CONTINUATION_CHANGED")
     return {"schema": data["schema"], "qualification": "HOLD_NO_GO",
             "current_source_map_sha256": sha(joint.canonical(current).encode()),
+            "current_support_continuation_sha256": sha(support_raw),
+            "current_support_source_sha256": {p: row["current_sha256"]
+                                                for p, row in support_advances.items()},
             "source_files_checked": len(current),
             "current_fixed_source_count": len(current_fixed["source_sha256"]),
             "current_cost": cost, "original_historical_manifest_sha256": data["prior_joint_manifest_sha256"],
@@ -134,7 +183,8 @@ def current_check(root):
 
 
 def historical_root(root, out):
-    _, data, _, old_joint = inputs(root)
+    raw, data, _, old_joint = inputs(root)
+    _, support_advances = support_inputs(root, raw, data)
     old_map = old_joint["source_sha256"]
     all_pins = {**data["historical_support_sha256"], **old_map}
     for p, digest in all_pins.items():
@@ -142,6 +192,16 @@ def historical_root(root, out):
             row = data["source_advancements"][p]
             b = subprocess.check_output(["git", "-C", str(root), "cat-file", "blob",
                                          row["historical_blob"]])
+        elif p in support_advances:
+            row = support_advances[p]
+            try:
+                b = subprocess.check_output(
+                    ["git", "-C", str(root), "cat-file", "blob", row["historical_blob"]],
+                    env=dict(os.environ, GIT_NO_LAZY_FETCH="1"), stderr=subprocess.PIPE)
+            except (OSError, subprocess.CalledProcessError) as error:
+                raise ValueError("HISTORICAL_SUPPORT_BLOB_UNAVAILABLE:" + p) from error
+            require(git_blob(b) == row["historical_blob"] and sha(b) == row["historical_sha256"],
+                    "HISTORICAL_SOURCE_DIGEST:" + p)
         else:
             b = source(root, p)
         require(sha(b) == digest, "HISTORICAL_SOURCE_DIGEST:" + p)
