@@ -39,3 +39,5 @@ python3 -OB "$d/corpus.py"
 [Collection](corpus.py) requires the original subtree, tracked blobs, inventory, code and
 design. The index is recomputed with lazy fetching disabled. No benchmark corpus needs
 to be downloaded. A new source universe requires a new evaluation snapshot.
+
+[Results and communication accounting](RESULTS.md) include all 12 decisions and controls.
