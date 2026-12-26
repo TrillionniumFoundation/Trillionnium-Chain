@@ -1,0 +1,20 @@
+--- a/trillionnium/crates/trnm-data-availability/src/cell/network.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/network.rs
+@@ -988,6 +988,17 @@
+             write_deadline(stream, bytes, deadline)
+         }
+     };
++    // Only coalesce complete small persistent replies. The original write
++    // loop owns every deadline, partial write, reservation and refund.
++    if response_magic == b"TCS2" || response_magic == b"TCS3" {
++        if let Some(body) = bytes.as_deref().filter(|body| body.len() <= 16 * 1024) {
++            let mut frame = Vec::with_capacity(header.len() + body.len());
++            frame.extend_from_slice(&header);
++            frame.extend_from_slice(body);
++            write(&frame)?;
++            return Ok(());
++        }
++    }
+     write(&header)?;
+     if let Some(bytes) = bytes {
+         write(&bytes)?;
