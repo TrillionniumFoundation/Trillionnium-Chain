@@ -1,0 +1,207 @@
+{
+  "repo": "TrillionniumFoundation/Trillionnium-Chain",
+  "base": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "tree": "2cf04cbc100c84c59eb8c834532816dcbf116673",
+  "main_ci": [
+    [
+      "CodeQL exact-source analysis and SARIF retention",
+      "completed",
+      "cancelled",
+      51581706300
+    ],
+    [
+      "trnm-required-baseline",
+      "queued",
+      null,
+      51581706042
+    ]
+  ],
+  "prs": [
+    {
+      "number": 1118,
+      "sha": "85e6cfd547bc92c9f7c3d91d0bedadd24a277232",
+      "base": "main",
+      "base_sha": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+      "merged": false,
+      "status": "open",
+      "draft": true,
+      "ci_counts": {
+        "queued": 14,
+        "pending": 17
+      }
+    },
+    {
+      "number": 1107,
+      "sha": "f1c354e86cd016b27ef607189ad21142ce8a0ef1",
+      "base": "main",
+      "base_sha": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "merged": false,
+      "status": "open",
+      "draft": true,
+      "ci_counts": {
+        "success": 10,
+        "cancelled": 1,
+        "failure": 8
+      }
+    },
+    {
+      "number": 1098,
+      "sha": "7abd83da8f7e26c14de95822d0d9e5e6e8a72fe2",
+      "base": "fix/chain-usefulness-mixture-current-20261209-0910",
+      "base_sha": "06b35d4a68612b8a863aa3b92ebbb1a5c63dfc3d",
+      "merged": false,
+      "status": "open",
+      "draft": true,
+      "ci_counts": {
+        "failure": 8,
+        "success": 1
+      }
+    },
+    {
+      "number": 1089,
+      "sha": "432b52fad4a1bfe62ea6240ee73312a57db88be6",
+      "base": "fix/chain-retained-panel-inputs-20261208-a892",
+      "base_sha": "2ef39f13e29ebd34967d27861b581bacf5ae9293",
+      "merged": false,
+      "status": "open",
+      "draft": true
+    },
+    {
+      "number": 1103,
+      "sha": "eaa41d970db3858e153211c3082ecb6fc032641c",
+      "base": "fix/chain-usefulness-mixture-current-20261209-0910",
+      "base_sha": "432b52fad4a1bfe62ea6240ee73312a57db88be6",
+      "merged": false,
+      "status": "open",
+      "draft": true
+    }
+  ],
+  "selected": [
+    {
+      "branch": "feature/chain-cell-utility-20261224-e814",
+      "commit": "3f08b7e71cc40441c076e5adb14d348aa3b02f24",
+      "date": "2026-12-26T10:17:26Z",
+      "summary": "Repeat the full source capacity join over three updated tips",
+      "indexed_research_entries": 766
+    },
+    {
+      "branch": "feature/chain-cell-independent-utility-20261226-e175",
+      "commit": "3b879f767118d648b58954c12299dfd7f6678b2e",
+      "date": "2026-12-26T10:17:41Z",
+      "summary": "Independently certify all 72 minimum integer edits via rational orthogonalization and a separable bound",
+      "indexed_research_entries": 756
+    },
+    {
+      "branch": "fix/chain-trace-learning-original-ancestry-ordinary-source-20261226",
+      "commit": "4f2eccc5ca8a625db0c3126da1960fa22fb1174b",
+      "date": "2026-12-26T03:16:50Z",
+      "summary": "Merge original trace learning ancestry with qualified ordinary research source only",
+      "indexed_research_entries": 18
+    }
+  ],
+  "snapshot_utc": "2026-12-26T10:17Z to 10:26Z, non-atomic",
+  "scope": "Branch names and heads plus all main tree entries. PR runs are snapshots. Selected branch reads use pinned commits.",
+  "branch_count": 429,
+  "branch_commits": 427,
+  "ref_digest": "5381c0ab3607db22669c6c68da1c6d106aa4be4d01bb14eb2010522bdcf2d346",
+  "tree_digest": "7fbc4a531e5369e3e1841da8e8d3fc6a9960c0c0acc13978da90ebbfdd30f760",
+  "directories": 4537,
+  "all_blobs": {
+    "paths": 41872,
+    "unique_blobs": 29470,
+    "bytes": 3981513006,
+    "rust": 1829,
+    "python": 1830,
+    "hia": 0
+  },
+  "groups": {
+    ".": {
+      "paths": 13,
+      "unique_blobs": 13,
+      "bytes": 13253,
+      "rust": 0,
+      "python": 0,
+      "hia": 0
+    },
+    ".githooks": {
+      "paths": 2,
+      "unique_blobs": 2,
+      "bytes": 180,
+      "rust": 0,
+      "python": 0,
+      "hia": 0
+    },
+    ".github": {
+      "paths": 39,
+      "unique_blobs": 39,
+      "bytes": 623069,
+      "rust": 0,
+      "python": 0,
+      "hia": 0
+    },
+    "config": {
+      "paths": 84,
+      "unique_blobs": 84,
+      "bytes": 1751136,
+      "rust": 0,
+      "python": 0,
+      "hia": 0
+    },
+    "docs": {
+      "paths": 401,
+      "unique_blobs": 401,
+      "bytes": 7853365,
+      "rust": 0,
+      "python": 0,
+      "hia": 0
+    },
+    "evidence": {
+      "paths": 36222,
+      "unique_blobs": 24380,
+      "bytes": 3785561898,
+      "rust": 109,
+      "python": 737,
+      "hia": 0
+    },
+    "formal": {
+      "paths": 2576,
+      "unique_blobs": 2129,
+      "bytes": 127773144,
+      "rust": 84,
+      "python": 522,
+      "hia": 0
+    },
+    "qualification": {
+      "paths": 226,
+      "unique_blobs": 223,
+      "bytes": 17601688,
+      "rust": 11,
+      "python": 26,
+      "hia": 0
+    },
+    "scripts": {
+      "paths": 557,
+      "unique_blobs": 557,
+      "bytes": 11239700,
+      "rust": 0,
+      "python": 535,
+      "hia": 0
+    },
+    "tests": {
+      "paths": 52,
+      "unique_blobs": 52,
+      "bytes": 214192,
+      "rust": 4,
+      "python": 1,
+      "hia": 0
+    },
+    "trillionnium": {
+      "paths": 1700,
+      "unique_blobs": 1700,
+      "bytes": 28881381,
+      "rust": 1621,
+      "python": 9,
+      "hia": 0
+    }
+  }
+}
