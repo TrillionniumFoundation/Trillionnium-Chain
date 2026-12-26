@@ -1,0 +1,85 @@
+{
+  "binary": "9e18e48f6d0080c18dd36292bf690c3620488c208fcb2d475b9f8b8d6ac8ec2e",
+  "capacity": [
+    [
+      8,
+      "start",
+      1,
+      "Error: Invalid(\"retention capacity exhausted\")"
+    ],
+    [
+      11,
+      "start",
+      0,
+      "",
+      42,
+      270336
+    ],
+    [
+      11,
+      "retain",
+      1,
+      "Error: Invalid(\"retention capacity exhausted\")"
+    ],
+    [
+      12,
+      "start",
+      0,
+      "",
+      42,
+      270336
+    ],
+    [
+      12,
+      "retain",
+      1,
+      "Error: Invalid(\"retention capacity exhausted\")"
+    ]
+  ],
+  "files": {
+    "round-0.txt": "8a6df5c414bd2eccd033ffcde393ca6851333a30d022739209a322a9128f83ff",
+    "round-1.txt": "15f5f5624986c14774f9a78f6d18c557b968e422e43021596b690d0903c5525c",
+    "round-2.txt": "12ff0b249f26e243a4a4da3c0f3af623119e2eb805cd9cf1a7db1044d4d13f6e",
+    "round-3.txt": "d8470020ceb20035d5ba9977348a5931f7c2640a4de9942f60fc8904498e1d65"
+  },
+  "flags": [
+    "--edition=2021",
+    "-Copt-level=2",
+    "-Ccodegen-units=1",
+    "-Coverflow-checks=yes"
+  ],
+  "helpers": {
+    "baseline.rs": "a03d9100314077850b5e32be6c3e71c96bc295ceeff168a36f7ef5abf3b93113",
+    "driver.rs": "c1b6f5419dd112b8328fdba2aca14e908d5b7d48fbda172b7b8a04c9079970d2",
+    "fixture.rs": "9d7b5cc2a2c944f793c3bba80e637f11a2aa18a9eb43ff3b24dd70f80a1e63a3",
+    "foundation.rs": "d788efa8de4c1bbb7a5e7b52df55260ca4762595f2d0d807587ba9ee525eaca1",
+    "helpers.rs": "9b9506b10930f8fc4d6bcaef96c14881949c763f63c3dc4f1c042545ea4f83ab",
+    "restore.rs": "facf01608391389baadec8f0bc919a6ecac323b88a36dec72f479e258e390e4e",
+    "shards.rs": "cdeaee9522c19e87632c3f8131f4f806bed386911463e5436169f560a8d75daf",
+    "shared.rs": "6c411f3e9c130d1d7b628684b9dbff97da485e52933c0cc653651b397bd474c6"
+  },
+  "libs": {
+    "libhex-2fc7d26d85c71ab4.rlib": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "librustix-a1af3d27a12e026b.rlib": "a86b96c5fa56d6022bd87e08249f6ba5425e42aada5123d0f8bd436e1aa72f33",
+    "libserde_json-9733387d040083fa.rlib": "a602a1ec42d3302424563a86f85ea025fb7a728c9374b7a3db11c0b353427c17",
+    "libsha2-9f922834f7213f62.rlib": "0221958ab46b532ab9bec8ca65b9dbd6518f1e94f8a4d6a23832a576f59f4d0c",
+    "libtempfile-3eeabcd6c176d59d.rlib": "c0020252622d013dc29c609e35a8232590d335eb0e13c769a9df962fe137261a",
+    "libtrnm_data_availability-20820597bacddc51.rlib": "b860e562fdad6713ea98a45879ae3626bd6362e55be3b96157d2af6c7de567ad"
+  },
+  "nice": 10,
+  "python": "3.14.4",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "scripts": {
+    "fixture.py": "137bdc2ffd32966b04bfef8747f30b13104c1baffe57460cfef6f7813b95b64c",
+    "shards.rs": "cdeaee9522c19e87632c3f8131f4f806bed386911463e5436169f560a8d75daf",
+    "trial.py": "22928d7b1c8d60356699c0cd20827685bc0207bb4514fac4820ff11443b757ca"
+  },
+  "smoke": false,
+  "source": {
+    "files": 322,
+    "listing": "8bbc7a665ebeaa7d57ae0776fbbadb71d111b329b301e058a9a1e5641e19d0a1",
+    "lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+    "sha": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51"
+  }
+}
