@@ -483,7 +483,11 @@ fn hash(bytes: &[u8]) -> Pin {
     Sha256::digest(bytes).into()
 }
 fn require(condition: bool, error: NativePftErrorV1) -> Result<()> {
-    if condition { Ok(()) } else { Err(error) }
+    if condition {
+        Ok(())
+    } else {
+        Err(error)
+    }
 }
 
 // Historical fixture-bound donor tests remain on the original branch.
