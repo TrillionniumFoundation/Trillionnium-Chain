@@ -72,54 +72,122 @@ pub struct RelayAuthEnvelope {
     pub sig: String,
 }
 
+// Preserve Serde's string/UTF-8 forms, but bound borrowed text before copying
+// it into an owned value. A format may itself allocate an escaped/owned token;
+// its external byte/framing limit remains the caller's responsibility.
+struct RelayTextVisitor {
+    maximum: usize,
+    error: &'static str,
+}
+impl RelayTextVisitor {
+    fn check<E: serde::de::Error>(&self, length: usize) -> Result<(), E> {
+        if length > self.maximum {
+            Err(E::custom(self.error))
+        } else {
+            Ok(())
+        }
+    }
+}
+impl<'de> serde::de::Visitor<'de> for RelayTextVisitor {
+    type Value = String;
+    fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("a bounded string")
+    }
+    fn visit_str<E: serde::de::Error>(self, value: &str) -> Result<String, E> {
+        self.check(value.len())?;
+        Ok(value.to_owned())
+    }
+    fn visit_string<E: serde::de::Error>(self, value: String) -> Result<String, E> {
+        self.check(value.len())?;
+        Ok(value)
+    }
+    fn visit_bytes<E: serde::de::Error>(self, value: &[u8]) -> Result<String, E> {
+        self.check(value.len())?;
+        let text = std::str::from_utf8(value)
+            .map_err(|_| E::invalid_value(serde::de::Unexpected::Bytes(value), &self))?;
+        Ok(text.to_owned())
+    }
+    fn visit_byte_buf<E: serde::de::Error>(self, value: Vec<u8>) -> Result<String, E> {
+        self.check(value.len())?;
+        String::from_utf8(value).map_err(|error| {
+            E::invalid_value(serde::de::Unexpected::Bytes(error.as_bytes()), &self)
+        })
+    }
+}
+
 fn deserialize_bounded_relay_field<'de, D>(deserializer: D) -> Result<String, D::Error>
 where
     D: serde::Deserializer<'de>,
 {
-    let value = String::deserialize(deserializer)?;
-    if value.len() > MAX_RELAY_AUTH_FIELD_BYTES {
-        return Err(serde::de::Error::custom("relay auth field exceeds bound"));
-    }
-    Ok(value)
+    deserializer.deserialize_string(RelayTextVisitor {
+        maximum: MAX_RELAY_AUTH_FIELD_BYTES,
+        error: "relay auth field exceeds bound",
+    })
 }
 
 fn deserialize_bounded_relay_signature<'de, D>(deserializer: D) -> Result<String, D::Error>
 where
     D: serde::Deserializer<'de>,
 {
-    let value = String::deserialize(deserializer)?;
-    if value.len() > MAX_RELAY_AUTH_SIGNATURE_BYTES {
-        return Err(serde::de::Error::custom(
-            "relay auth signature exceeds bound",
-        ));
-    }
-    Ok(value)
+    deserializer.deserialize_string(RelayTextVisitor {
+        maximum: MAX_RELAY_AUTH_SIGNATURE_BYTES,
+        error: "relay auth signature exceeds bound",
+    })
 }
 
+struct BoundedRelayField(String);
+impl<'de> Deserialize<'de> for BoundedRelayField {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        deserialize_bounded_relay_field(deserializer).map(Self)
+    }
+}
 fn deserialize_bounded_relay_optional_field<'de, D>(
     deserializer: D,
 ) -> Result<Option<String>, D::Error>
 where
     D: serde::Deserializer<'de>,
 {
-    Option::<String>::deserialize(deserializer)?.map_or(Ok(None), |value| {
-        if value.len() > MAX_RELAY_AUTH_FIELD_BYTES {
-            Err(serde::de::Error::custom("relay auth field exceeds bound"))
-        } else {
-            Ok(Some(value))
-        }
-    })
+    Option::<BoundedRelayField>::deserialize(deserializer).map(|value| value.map(|field| field.0))
 }
 
 fn deserialize_bounded_relay_payload<'de, D>(deserializer: D) -> Result<Vec<u8>, D::Error>
 where
     D: serde::Deserializer<'de>,
 {
-    let value = Vec::<u8>::deserialize(deserializer)?;
-    if value.len() > MAX_RELAY_AUTH_PAYLOAD_BYTES {
-        return Err(serde::de::Error::custom("relay auth payload exceeds bound"));
+    struct PayloadVisitor;
+    impl<'de> serde::de::Visitor<'de> for PayloadVisitor {
+        type Value = Vec<u8>;
+        fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+            f.write_str("a bounded relay payload")
+        }
+        fn visit_seq<A: serde::de::SeqAccess<'de>>(
+            self,
+            mut sequence: A,
+        ) -> Result<Vec<u8>, A::Error> {
+            let hint = sequence.size_hint().unwrap_or(0);
+            if hint > MAX_RELAY_AUTH_PAYLOAD_BYTES {
+                return Err(serde::de::Error::custom("relay auth payload exceeds bound"));
+            }
+            // Power-of-two capacity never crosses the fixed 2 MiB ceiling
+            // during geometric growth, even for an unknown-size sequence.
+            let capacity = if hint == 0 {
+                0
+            } else {
+                hint.next_power_of_two()
+            };
+            let mut payload = Vec::with_capacity(capacity);
+            while let Some(value) = sequence.next_element::<u8>()? {
+                if payload.len() == MAX_RELAY_AUTH_PAYLOAD_BYTES {
+                    return Err(serde::de::Error::custom("relay auth payload exceeds bound"));
+                }
+                payload.push(value);
+            }
+            Ok(payload)
+        }
     }
-    Ok(value)
+    // Match Vec<u8>'s ordinary Serde sequence wire, but never materialize an
+    // over-bound sequence before refusing its header or first surplus byte.
+    deserializer.deserialize_seq(PayloadVisitor)
 }
 
 impl RelayAuthEnvelope {
@@ -1513,5 +1581,124 @@ mod tests {
             .verify(&env, 1_730_000_000_050, |e| e.sign_for_test(key) == e.sig)
             .unwrap_err();
         assert_eq!(err.stable_code(), "BadSig");
+    }
+}
+
+#[cfg(test)]
+mod bounded_relay_deserialization_tests {
+    use super::*;
+    use serde::de::value::{Error as ValueError, SeqDeserializer};
+    use std::cell::Cell;
+
+    struct CountedBytes<'a> {
+        left: usize,
+        visited: &'a Cell<usize>,
+        exact: bool,
+    }
+    impl Iterator for CountedBytes<'_> {
+        type Item = u8;
+        fn next(&mut self) -> Option<u8> {
+            if self.left == 0 {
+                return None;
+            }
+            self.left -= 1;
+            self.visited.set(self.visited.get() + 1);
+            Some(42)
+        }
+        fn size_hint(&self) -> (usize, Option<usize>) {
+            if self.exact {
+                (self.left, Some(self.left))
+            } else {
+                (0, None)
+            }
+        }
+    }
+
+    #[test]
+    fn oversized_declared_relay_payload_refuses_before_elements() {
+        let visited = Cell::new(0);
+        let deserializer = SeqDeserializer::<_, ValueError>::new(CountedBytes {
+            left: MAX_RELAY_AUTH_PAYLOAD_BYTES + 64,
+            visited: &visited,
+            exact: true,
+        });
+        assert!(deserialize_bounded_relay_payload(deserializer).is_err());
+        assert_eq!(visited.get(), 0);
+    }
+
+    #[test]
+    fn unknown_size_relay_payload_refuses_at_first_surplus_element() {
+        let visited = Cell::new(0);
+        let deserializer = SeqDeserializer::<_, ValueError>::new(CountedBytes {
+            left: MAX_RELAY_AUTH_PAYLOAD_BYTES + 64,
+            visited: &visited,
+            exact: false,
+        });
+        assert!(deserialize_bounded_relay_payload(deserializer).is_err());
+        assert_eq!(visited.get(), MAX_RELAY_AUTH_PAYLOAD_BYTES + 1);
+    }
+
+    #[test]
+    fn valid_relay_payload_preserves_bytes_and_capacity_at_exact_bound() {
+        for exact in [false, true] {
+            for length in [0, 3, MAX_RELAY_AUTH_PAYLOAD_BYTES] {
+                let visited = Cell::new(0);
+                let deserializer = SeqDeserializer::<_, ValueError>::new(CountedBytes {
+                    left: length,
+                    visited: &visited,
+                    exact,
+                });
+                let admitted = deserialize_bounded_relay_payload(deserializer).unwrap();
+                assert_eq!(admitted.len(), length);
+                assert_eq!(visited.get(), length);
+                assert!(admitted.iter().all(|byte| *byte == 42));
+                assert!(admitted.capacity() <= MAX_RELAY_AUTH_PAYLOAD_BYTES);
+                if length == 0 {
+                    assert_eq!(admitted.capacity(), 0);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn bounded_relay_text_preserves_utf8_and_field_specific_limits() {
+        use serde::de::value::{BorrowedStrDeserializer, BytesDeserializer, StringDeserializer};
+        let field = "é".repeat(MAX_RELAY_AUTH_FIELD_BYTES / 2);
+        assert_eq!(
+            deserialize_bounded_relay_field(BorrowedStrDeserializer::<ValueError>::new(&field))
+                .unwrap(),
+            field
+        );
+        let oversized = field.clone() + "x";
+        assert!(
+            deserialize_bounded_relay_field(BorrowedStrDeserializer::<ValueError>::new(&oversized))
+                .is_err()
+        );
+        assert!(
+            deserialize_bounded_relay_field(StringDeserializer::<ValueError>::new(oversized))
+                .is_err()
+        );
+        assert_eq!(
+            deserialize_bounded_relay_field(BytesDeserializer::<ValueError>::new(field.as_bytes()))
+                .unwrap(),
+            field
+        );
+        assert!(
+            deserialize_bounded_relay_field(BytesDeserializer::<ValueError>::new(&[255])).is_err()
+        );
+        let signature = "a".repeat(MAX_RELAY_AUTH_SIGNATURE_BYTES);
+        assert_eq!(
+            deserialize_bounded_relay_signature(BorrowedStrDeserializer::<ValueError>::new(
+                &signature
+            ))
+            .unwrap(),
+            signature
+        );
+        assert!(
+            deserialize_bounded_relay_signature(StringDeserializer::<ValueError>::new(
+                signature + "a"
+            ))
+            .is_err()
+        );
     }
 }

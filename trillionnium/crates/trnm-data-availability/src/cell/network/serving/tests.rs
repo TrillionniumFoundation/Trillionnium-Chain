@@ -123,6 +123,56 @@ fn query(manifest: &CellManifestV1) -> Vec<u8> {
 }
 
 #[test]
+fn valid_split_request_waits_for_its_remaining_bytes_with_exact_response_budget() {
+    let (_directory, path, manifest) = fixture();
+    let payload = manifest.encode();
+    let wire_bytes = 9 + payload.len() as u64;
+    let server = Server::start(
+        &path,
+        CellServeLimitsV1 {
+            max_workers: 1,
+            max_connections: 1,
+            max_response_bytes: wire_bytes,
+            ..limits()
+        },
+    );
+    let mut client = TcpStream::connect(server.address).unwrap();
+    client
+        .set_write_timeout(Some(Duration::from_secs(1)))
+        .unwrap();
+    let request = query(&manifest);
+    // A valid manifest request can arrive in separate TCP segments. Wait
+    // until admission before completing it, within the original deadline.
+    client.write_all(&request[..5]).unwrap();
+    server.accepted(1);
+    client
+        .set_read_timeout(Some(Duration::from_millis(20)))
+        .unwrap();
+    assert!(matches!(
+        client.peek(&mut [0; 1]),
+        Err(error)
+            if matches!(error.kind(), io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut)
+    ));
+    client.write_all(&request[5..]).unwrap();
+    client
+        .set_read_timeout(Some(Duration::from_secs(1)))
+        .unwrap();
+    let mut actual = vec![0; wire_bytes as usize];
+    client.read_exact(&mut actual).unwrap();
+    let mut expected = b"TCS1\0".to_vec();
+    expected.extend_from_slice(&(payload.len() as u32).to_be_bytes());
+    expected.extend_from_slice(&payload);
+    assert_eq!(actual, expected);
+    drop(client);
+    let report = server.finish();
+    assert_eq!(report.accepted_connections, 1);
+    assert_eq!(report.completed_requests, 1);
+    assert_eq!(report.overloaded_connections, 0);
+    assert_eq!(report.peak_active_workers, 1);
+    assert_eq!(report.sent_response_bytes, wire_bytes);
+}
+
+#[test]
 fn normally_completed_workers_reuse_the_original_validated_cache_reader() {
     let (_directory, path, manifest) = fixture();
     let store = CellStoreV1::open_read_only(&path).unwrap();

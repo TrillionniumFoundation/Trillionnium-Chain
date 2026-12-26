@@ -1,0 +1,669 @@
+{
+  "schema": "cell-demand-batches-v1",
+  "rows": [
+    {
+      "shared": 0.0,
+      "grouping": "shortened",
+      "backup_budget": 1,
+      "wave_price": 0.0,
+      "first_backup": {
+        "5": 6,
+        "10": 11
+      },
+      "mean_backup_waves": 0.005605385501933191,
+      "success": 0.9973002147896597,
+      "mean_shard_requests": 6.357019938123129,
+      "useful_blocks_per_1000_shard_requests": 156.88171887095046
+    },
+    {
+      "shared": 0.0,
+      "grouping": "shortened",
+      "backup_budget": 2,
+      "wave_price": 0.0,
+      "first_backup": {
+        "5": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.008966623651517269,
+      "success": 0.9973002147896597,
+      "mean_shard_requests": 6.24101478267862,
+      "useful_blocks_per_1000_shard_requests": 159.79776518997798
+    },
+    {
+      "shared": 0.0,
+      "grouping": "shortened",
+      "backup_budget": 3,
+      "wave_price": 0.0,
+      "first_backup": {
+        "5": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.009935450181018313,
+      "success": 0.9973002147896597,
+      "mean_shard_requests": 6.224556727762073,
+      "useful_blocks_per_1000_shard_requests": 160.2202788740944
+    },
+    {
+      "shared": 0.0,
+      "grouping": "shortened",
+      "backup_budget": 3,
+      "wave_price": 4.0,
+      "first_backup": {
+        "5": 5,
+        "10": 2
+      },
+      "mean_backup_waves": 0.008760616236905572,
+      "success": 0.9973002147896597,
+      "mean_shard_requests": 6.242886019140357,
+      "useful_blocks_per_1000_shard_requests": 159.74986756637716
+    },
+    {
+      "shared": 0.0,
+      "grouping": "balanced",
+      "backup_budget": 1,
+      "wave_price": 0.0,
+      "first_backup": {
+        "9": 10,
+        "10": 11
+      },
+      "mean_backup_waves": 0.005605385501933191,
+      "success": 0.9973234383411745,
+      "mean_shard_requests": 6.34667153411956,
+      "useful_blocks_per_1000_shard_requests": 157.14117754158013
+    },
+    {
+      "shared": 0.0,
+      "grouping": "balanced",
+      "backup_budget": 2,
+      "wave_price": 0.0,
+      "first_backup": {
+        "9": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.008966623651517269,
+      "success": 0.9973234383411745,
+      "mean_shard_requests": 6.2348094199409285,
+      "useful_blocks_per_1000_shard_requests": 159.96053305998623
+    },
+    {
+      "shared": 0.0,
+      "grouping": "balanced",
+      "backup_budget": 3,
+      "wave_price": 0.0,
+      "first_backup": {
+        "9": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.009929844500136344,
+      "success": 0.9973234383411745,
+      "mean_shard_requests": 6.218557829300778,
+      "useful_blocks_per_1000_shard_requests": 160.378574215706
+    },
+    {
+      "shared": 0.0,
+      "grouping": "balanced",
+      "backup_budget": 3,
+      "wave_price": 4.0,
+      "first_backup": {
+        "9": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.008966623651517269,
+      "success": 0.9973234383411745,
+      "mean_shard_requests": 6.2348094199409285,
+      "useful_blocks_per_1000_shard_requests": 159.96053305998623
+    },
+    {
+      "shared": 0.0,
+      "grouping": "narrow",
+      "backup_budget": 1,
+      "wave_price": 0.0,
+      "first_backup": {
+        "4": 4,
+        "5": 5
+      },
+      "mean_backup_waves": 0.005605385501933191,
+      "success": 0.9970069416992082,
+      "mean_shard_requests": 6.1578131610544276,
+      "useful_blocks_per_1000_shard_requests": 161.9092550590617
+    },
+    {
+      "shared": 0.0,
+      "grouping": "narrow",
+      "backup_budget": 2,
+      "wave_price": 0.0,
+      "first_backup": {
+        "4": 1,
+        "5": 1
+      },
+      "mean_backup_waves": 0.008793403339363013,
+      "success": 0.9970069416992082,
+      "mean_shard_requests": 6.104259169717737,
+      "useful_blocks_per_1000_shard_requests": 163.32972011496528
+    },
+    {
+      "shared": 0.0,
+      "grouping": "narrow",
+      "backup_budget": 3,
+      "wave_price": 0.0,
+      "first_backup": {
+        "4": 1,
+        "5": 1
+      },
+      "mean_backup_waves": 0.011697413528043274,
+      "success": 0.9970069416992082,
+      "mean_shard_requests": 6.100851077932743,
+      "useful_blocks_per_1000_shard_requests": 163.42096028297766
+    },
+    {
+      "shared": 0.0,
+      "grouping": "narrow",
+      "backup_budget": 3,
+      "wave_price": 4.0,
+      "first_backup": {
+        "4": 4,
+        "5": 5
+      },
+      "mean_backup_waves": 0.005605385501933191,
+      "success": 0.9970069416992082,
+      "mean_shard_requests": 6.1578131610544276,
+      "useful_blocks_per_1000_shard_requests": 161.9092550590617
+    },
+    {
+      "shared": 0.0,
+      "grouping": "pooled",
+      "backup_budget": 1,
+      "wave_price": 0.0,
+      "first_backup": {
+        "65": 78
+      },
+      "mean_backup_waves": 0.005605385501933191,
+      "success": 0.9977640760941063,
+      "mean_shard_requests": 8.623320414904734,
+      "useful_blocks_per_1000_shard_requests": 115.7053232499107
+    },
+    {
+      "shared": 0.0,
+      "grouping": "pooled",
+      "backup_budget": 2,
+      "wave_price": 0.0,
+      "first_backup": {
+        "65": 14
+      },
+      "mean_backup_waves": 0.008980927253866375,
+      "success": 0.9977640760941063,
+      "mean_shard_requests": 7.767060414904731,
+      "useful_blocks_per_1000_shard_requests": 128.4609649977011
+    },
+    {
+      "shared": 0.0,
+      "grouping": "pooled",
+      "backup_budget": 3,
+      "wave_price": 0.0,
+      "first_backup": {
+        "65": 14
+      },
+      "mean_backup_waves": 0.00976833187523176,
+      "success": 0.9977640760941063,
+      "mean_shard_requests": 7.645644800783262,
+      "useful_blocks_per_1000_shard_requests": 130.50097174170187
+    },
+    {
+      "shared": 0.0,
+      "grouping": "pooled",
+      "backup_budget": 3,
+      "wave_price": 4.0,
+      "first_backup": {
+        "65": 14
+      },
+      "mean_backup_waves": 0.009450843543972395,
+      "success": 0.9977640760941063,
+      "mean_shard_requests": 7.649060831795376,
+      "useful_blocks_per_1000_shard_requests": 130.4426906825779
+    },
+    {
+      "shared": 0.03,
+      "grouping": "shortened",
+      "backup_budget": 1,
+      "wave_price": 0.0,
+      "first_backup": {
+        "5": 6,
+        "10": 11
+      },
+      "mean_backup_waves": 0.016547722964093046,
+      "success": 0.989150788562961,
+      "mean_shard_requests": 7.05396266263608,
+      "useful_blocks_per_1000_shard_requests": 140.22625804391674
+    },
+    {
+      "shared": 0.03,
+      "grouping": "shortened",
+      "backup_budget": 2,
+      "wave_price": 0.0,
+      "first_backup": {
+        "5": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.023486830780698114,
+      "success": 0.989150788562961,
+      "mean_shard_requests": 6.557271171935164,
+      "useful_blocks_per_1000_shard_requests": 150.84793088876413
+    },
+    {
+      "shared": 0.03,
+      "grouping": "shortened",
+      "backup_budget": 3,
+      "wave_price": 0.0,
+      "first_backup": {
+        "5": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.02605453703205834,
+      "success": 0.989150788562961,
+      "mean_shard_requests": 6.525313610644142,
+      "useful_blocks_per_1000_shard_requests": 151.58670488257462
+    },
+    {
+      "shared": 0.03,
+      "grouping": "shortened",
+      "backup_budget": 3,
+      "wave_price": 4.0,
+      "first_backup": {
+        "5": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.02357099415490904,
+      "success": 0.989150788562961,
+      "mean_shard_requests": 6.555002136337121,
+      "useful_blocks_per_1000_shard_requests": 150.90014739731114
+    },
+    {
+      "shared": 0.03,
+      "grouping": "balanced",
+      "backup_budget": 1,
+      "wave_price": 0.0,
+      "first_backup": {
+        "9": 10,
+        "10": 11
+      },
+      "mean_backup_waves": 0.016547722964093046,
+      "success": 0.9892139859857874,
+      "mean_shard_requests": 7.023413020240831,
+      "useful_blocks_per_1000_shard_requests": 140.84519636463975
+    },
+    {
+      "shared": 0.03,
+      "grouping": "balanced",
+      "backup_budget": 2,
+      "wave_price": 0.0,
+      "first_backup": {
+        "9": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.023486830780698114,
+      "success": 0.9892139859857874,
+      "mean_shard_requests": 6.54446051135066,
+      "useful_blocks_per_1000_shard_requests": 151.15286955587897
+    },
+    {
+      "shared": 0.03,
+      "grouping": "balanced",
+      "backup_budget": 3,
+      "wave_price": 0.0,
+      "first_backup": {
+        "9": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.026041496132233388,
+      "success": 0.9892139859857874,
+      "mean_shard_requests": 6.513078620585905,
+      "useful_blocks_per_1000_shard_requests": 151.8811676645782
+    },
+    {
+      "shared": 0.03,
+      "grouping": "balanced",
+      "backup_budget": 3,
+      "wave_price": 4.0,
+      "first_backup": {
+        "9": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.023486830780698114,
+      "success": 0.9892139859857874,
+      "mean_shard_requests": 6.54446051135066,
+      "useful_blocks_per_1000_shard_requests": 151.15286955587897
+    },
+    {
+      "shared": 0.03,
+      "grouping": "narrow",
+      "backup_budget": 1,
+      "wave_price": 0.0,
+      "first_backup": {
+        "4": 4,
+        "5": 5
+      },
+      "mean_backup_waves": 0.016547722964093046,
+      "success": 0.9883864390101217,
+      "mean_shard_requests": 6.465882046527543,
+      "useful_blocks_per_1000_shard_requests": 152.86181094827236
+    },
+    {
+      "shared": 0.03,
+      "grouping": "narrow",
+      "backup_budget": 2,
+      "wave_price": 0.0,
+      "first_backup": {
+        "4": 1,
+        "5": 1
+      },
+      "mean_backup_waves": 0.023022460702645457,
+      "success": 0.9883864390101217,
+      "mean_shard_requests": 6.24272668153095,
+      "useful_blocks_per_1000_shard_requests": 158.326079200977
+    },
+    {
+      "shared": 0.03,
+      "grouping": "narrow",
+      "backup_budget": 3,
+      "wave_price": 0.0,
+      "first_backup": {
+        "4": 1,
+        "5": 1
+      },
+      "mean_backup_waves": 0.028736221563818484,
+      "success": 0.9883864390101217,
+      "mean_shard_requests": 6.233594959002398,
+      "useful_blocks_per_1000_shard_requests": 158.55801435778554
+    },
+    {
+      "shared": 0.03,
+      "grouping": "narrow",
+      "backup_budget": 3,
+      "wave_price": 4.0,
+      "first_backup": {
+        "4": 1,
+        "5": 1
+      },
+      "mean_backup_waves": 0.023022460702645457,
+      "success": 0.9883864390101217,
+      "mean_shard_requests": 6.24272668153095,
+      "useful_blocks_per_1000_shard_requests": 158.326079200977
+    },
+    {
+      "shared": 0.03,
+      "grouping": "pooled",
+      "backup_budget": 1,
+      "wave_price": 0.0,
+      "first_backup": {
+        "65": 78
+      },
+      "mean_backup_waves": 0.01654772296409305,
+      "success": 0.990413772317288,
+      "mean_shard_requests": 13.744334347195545,
+      "useful_blocks_per_1000_shard_requests": 72.05978458457513
+    },
+    {
+      "shared": 0.03,
+      "grouping": "pooled",
+      "backup_budget": 2,
+      "wave_price": 0.0,
+      "first_backup": {
+        "65": 14
+      },
+      "mean_backup_waves": 0.023525793106200545,
+      "success": 0.990413772317288,
+      "mean_shard_requests": 10.069587663553095,
+      "useful_blocks_per_1000_shard_requests": 98.35693430646558
+    },
+    {
+      "shared": 0.03,
+      "grouping": "pooled",
+      "backup_budget": 3,
+      "wave_price": 0.0,
+      "first_backup": {
+        "65": 14
+      },
+      "mean_backup_waves": 0.025340447724100382,
+      "success": 0.990413772317288,
+      "mean_shard_requests": 9.851600000317632,
+      "useful_blocks_per_1000_shard_requests": 100.53329127099714
+    },
+    {
+      "shared": 0.03,
+      "grouping": "pooled",
+      "backup_budget": 3,
+      "wave_price": 4.0,
+      "first_backup": {
+        "65": 14
+      },
+      "mean_backup_waves": 0.024566351164318323,
+      "success": 0.990413772317288,
+      "mean_shard_requests": 9.855390050629584,
+      "useful_blocks_per_1000_shard_requests": 100.49462956101044
+    },
+    {
+      "shared": 0.05,
+      "grouping": "shortened",
+      "backup_budget": 1,
+      "wave_price": 0.0,
+      "first_backup": {
+        "5": 6,
+        "10": 11
+      },
+      "mean_backup_waves": 0.017890515460880038,
+      "success": 0.990670119699746,
+      "mean_shard_requests": 7.13948821550836,
+      "useful_blocks_per_1000_shard_requests": 138.75926254039015
+    },
+    {
+      "shared": 0.05,
+      "grouping": "shortened",
+      "backup_budget": 2,
+      "wave_price": 0.0,
+      "first_backup": {
+        "5": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.028467693828265316,
+      "success": 0.990670119699746,
+      "mean_shard_requests": 6.761444944213862,
+      "useful_blocks_per_1000_shard_requests": 146.51751628141506
+    },
+    {
+      "shared": 0.05,
+      "grouping": "shortened",
+      "backup_budget": 3,
+      "wave_price": 0.0,
+      "first_backup": {
+        "5": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.032619501207222436,
+      "success": 0.990670119699746,
+      "mean_shard_requests": 6.713579702820867,
+      "useful_blocks_per_1000_shard_requests": 147.56212982523957
+    },
+    {
+      "shared": 0.05,
+      "grouping": "shortened",
+      "backup_budget": 3,
+      "wave_price": 4.0,
+      "first_backup": {
+        "5": 5,
+        "10": 2
+      },
+      "mean_backup_waves": 0.02788119593964184,
+      "success": 0.990670119699746,
+      "mean_shard_requests": 6.768052115934651,
+      "useful_blocks_per_1000_shard_requests": 146.37448156868055
+    },
+    {
+      "shared": 0.05,
+      "grouping": "balanced",
+      "backup_budget": 1,
+      "wave_price": 0.0,
+      "first_backup": {
+        "9": 10,
+        "10": 11
+      },
+      "mean_backup_waves": 0.017890515460880035,
+      "success": 0.9907728338725252,
+      "mean_shard_requests": 7.106459571580581,
+      "useful_blocks_per_1000_shard_requests": 139.41862665830416
+    },
+    {
+      "shared": 0.05,
+      "grouping": "balanced",
+      "backup_budget": 2,
+      "wave_price": 0.0,
+      "first_backup": {
+        "9": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.028467693828265316,
+      "success": 0.9907728338725252,
+      "mean_shard_requests": 6.741917845689457,
+      "useful_blocks_per_1000_shard_requests": 146.95712059232378
+    },
+    {
+      "shared": 0.05,
+      "grouping": "balanced",
+      "backup_budget": 3,
+      "wave_price": 0.0,
+      "first_backup": {
+        "9": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.03259899720406665,
+      "success": 0.9907728338725252,
+      "mean_shard_requests": 6.694992553631323,
+      "useful_blocks_per_1000_shard_requests": 147.9871450096141
+    },
+    {
+      "shared": 0.05,
+      "grouping": "balanced",
+      "backup_budget": 3,
+      "wave_price": 4.0,
+      "first_backup": {
+        "9": 2,
+        "10": 2
+      },
+      "mean_backup_waves": 0.028467693828265316,
+      "success": 0.9907728338725252,
+      "mean_shard_requests": 6.741917845689457,
+      "useful_blocks_per_1000_shard_requests": 146.95712059232378
+    },
+    {
+      "shared": 0.05,
+      "grouping": "narrow",
+      "backup_budget": 1,
+      "wave_price": 0.0,
+      "first_backup": {
+        "4": 4,
+        "5": 5
+      },
+      "mean_backup_waves": 0.017890515460880038,
+      "success": 0.9894383605459196,
+      "mean_shard_requests": 6.503686819898623,
+      "useful_blocks_per_1000_shard_requests": 152.1349948030466
+    },
+    {
+      "shared": 0.05,
+      "grouping": "narrow",
+      "backup_budget": 2,
+      "wave_price": 0.0,
+      "first_backup": {
+        "4": 1,
+        "5": 1
+      },
+      "mean_backup_waves": 0.027715146011868953,
+      "success": 0.9894383605459196,
+      "mean_shard_requests": 6.324996446510266,
+      "useful_blocks_per_1000_shard_requests": 156.43303026546826
+    },
+    {
+      "shared": 0.05,
+      "grouping": "narrow",
+      "backup_budget": 3,
+      "wave_price": 0.0,
+      "first_backup": {
+        "4": 1,
+        "5": 1
+      },
+      "mean_backup_waves": 0.03630667880184987,
+      "success": 0.9894383605459196,
+      "mean_shard_requests": 6.31019927337817,
+      "useful_blocks_per_1000_shard_requests": 156.7998596684924
+    },
+    {
+      "shared": 0.05,
+      "grouping": "narrow",
+      "backup_budget": 3,
+      "wave_price": 4.0,
+      "first_backup": {
+        "4": 4,
+        "5": 5
+      },
+      "mean_backup_waves": 0.017890515460880038,
+      "success": 0.9894383605459196,
+      "mean_shard_requests": 6.503686819898623,
+      "useful_blocks_per_1000_shard_requests": 152.1349948030466
+    },
+    {
+      "shared": 0.05,
+      "grouping": "pooled",
+      "backup_budget": 1,
+      "wave_price": 0.0,
+      "first_backup": {
+        "65": 78
+      },
+      "mean_backup_waves": 0.017890515460880035,
+      "success": 0.992723051940637,
+      "mean_shard_requests": 14.372761235691858,
+      "useful_blocks_per_1000_shard_requests": 69.06975184945043
+    },
+    {
+      "shared": 0.05,
+      "grouping": "pooled",
+      "backup_budget": 2,
+      "wave_price": 0.0,
+      "first_backup": {
+        "65": 14
+      },
+      "mean_backup_waves": 0.028531030921760056,
+      "success": 0.992723051940637,
+      "mean_shard_requests": 11.58876123569185,
+      "useful_blocks_per_1000_shard_requests": 85.6625683928306
+    },
+    {
+      "shared": 0.05,
+      "grouping": "pooled",
+      "backup_budget": 3,
+      "wave_price": 0.0,
+      "first_backup": {
+        "65": 14
+      },
+      "mean_backup_waves": 0.03109041659177,
+      "success": 0.992723051940637,
+      "mean_shard_requests": 11.267252587971033,
+      "useful_blocks_per_1000_shard_requests": 88.10693149814288
+    },
+    {
+      "shared": 0.05,
+      "grouping": "pooled",
+      "backup_budget": 3,
+      "wave_price": 4.0,
+      "first_backup": {
+        "65": 14
+      },
+      "mean_backup_waves": 0.03022281106727149,
+      "success": 0.992723051940637,
+      "mean_shard_requests": 11.269901930048935,
+      "useful_blocks_per_1000_shard_requests": 88.08621921489308
+    }
+  ],
+  "stored_shards": 474,
+  "actual_operator_hours": 0,
+  "pn5_qualified": false,
+  "scope": "Analytic decision model. No live latency or transport evidence."
+}

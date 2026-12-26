@@ -776,6 +776,47 @@ fn native_successor_material_avoids_cold_readback_but_checks_all_actual_state() 
     assert_eq!(node.read_active().unwrap(), active);
 }
 
+// This is test output only. Keep the original observation requirement on
+// success. A failed page must reach its original result assertion even when
+// closing the epoch has already fenced further access to the CPU domain.
+fn page_diagnostic<T>(page: &Result<Hash>, observation: Result<T>) -> Option<T> {
+    match observation {
+        Ok(value) => Some(value),
+        Err(error) if page.is_err() => {
+            eprintln!("HISTORY_DIAGNOSTIC_UNAVAILABLE {error}");
+            None
+        }
+        Err(error) => panic!("successful page missing required diagnostic: {error}"),
+    }
+}
+
+#[test]
+fn page_failure_keeps_original_error_when_observation_is_unavailable() {
+    let failed: Result<Hash> = Err("PUBLIC_MUTATION_CPU_UNAVAILABLE".into());
+    let missing: Result<u64> = Err("OWNER_PUBLIC_SERVICE_UNCLEAN_EPOCH".into());
+    assert_eq!(page_diagnostic(&failed, missing), None);
+    assert!(matches!(
+        &failed,
+        Err(error) if error.to_string() == "PUBLIC_MUTATION_CPU_UNAVAILABLE"
+    ));
+    assert_eq!(page_diagnostic(&Ok([0; 32]), Ok(42u64)), Some(42));
+}
+
+#[test]
+fn a_successful_page_still_requires_its_observation() {
+    let failure = std::panic::catch_unwind(|| {
+        let missing: Result<u64> = Err("OWNER_PUBLIC_SERVICE_UNCLEAN_EPOCH".into());
+        let _ = page_diagnostic(&Ok([0; 32]), missing);
+    })
+    .expect_err("successful page without its required observation must panic");
+    let message = failure
+        .downcast_ref::<String>()
+        .map(String::as_str)
+        .or_else(|| failure.downcast_ref::<&str>().copied())
+        .expect("original diagnostic panic message");
+    assert!(message.contains("successful page missing required diagnostic"));
+}
+
 #[test]
 fn native_inactive_page_parents_use_checked_material_without_early_activation() {
     let directory = tempfile::tempdir().unwrap();
@@ -803,6 +844,23 @@ fn native_inactive_page_parents_use_checked_material_without_early_activation() 
         packets.push(packet);
     }
     let before = client.native_history_arithmetic_observation();
+    // These seven pages belong to one live listener, not seven independent
+    // process shutdowns. Keep the original cold account and crash-fence
+    // reference; each paid page still opens/closes its own nested reference.
+    // A page that finishes with known negative credit must not pretend to be
+    // the last listener and fence the subsequent honest page.
+    let domain = client.remote_history_cpu_domain().unwrap();
+    assert!(client.begin_ordinary_public_service_epoch().unwrap());
+    let active_markers = |node: &Node| {
+        node.db
+            .query_row(
+                "SELECT COUNT(*) FROM metadata WHERE key=?1",
+                ["ordinary-public-v3-epoch-v1"],
+                |row| row.get::<_, i64>(0),
+            )
+            .unwrap()
+    };
+    assert_eq!(active_markers(&client), 1);
     let mut after = seed;
     for (index, packet) in packets.iter().enumerate() {
         let next = packet.id().unwrap();
@@ -827,8 +885,11 @@ fn native_inactive_page_parents_use_checked_material_without_early_activation() 
                 "original_page_budget_seconds": 30,
                 "elapsed_ns": started.elapsed().as_nanos(),
                 "result": result.as_ref().map(hex::encode).map_err(ToString::to_string),
-                "cpu_flow": client.remote_history_cpu_domain().unwrap().observe_actual_flow().unwrap(),
-                "active_tip": hex::encode(client.active().unwrap().0),
+                "cpu_flow": page_diagnostic(
+                    &result,
+                    client.remote_history_cpu_domain().and_then(|domain| domain.observe_actual_flow())
+                ).flatten(),
+                "active_tip": page_diagnostic(&result, client.active()).map(|active| hex::encode(active.0)),
             })
         );
         after = result.unwrap();
@@ -837,6 +898,16 @@ fn native_inactive_page_parents_use_checked_material_without_early_activation() 
             client.active().unwrap().0,
             if index == 6 { tip } else { seed }
         );
+        assert!(client
+            .public_service_cpu_domain()
+            .unwrap()
+            .shares_domain_with(&domain));
+        assert_eq!(
+            active_markers(&client),
+            1,
+            "a nested page cannot close the listener epoch"
+        );
+        assert_eq!(domain.observe().unwrap().in_flight, 0);
     }
     let observed = client.native_history_arithmetic_observation();
     let count = |value: &serde_json::Value, key: &str| value["counters"][key].as_u64().unwrap();
@@ -872,9 +943,53 @@ fn native_inactive_page_parents_use_checked_material_without_early_activation() 
     // intentionally differs from the producer's seven individual activations.
     assert_eq!(expected.1, 2);
     assert_eq!(reference.1, 8);
+    // Close the one outer listener using the production shutdown predicate.
+    // No credit is added or forgiven; if the last stored balance is negative,
+    // the durable marker survives and a reopened owner must refuse new credit.
+    let cpu = domain.observe().unwrap();
+    let balanced = domain.observe_actual_flow().unwrap().is_some();
+    let authentication_available = domain.public_authentication_accounting_available();
+    assert_eq!(cpu.in_flight, 0);
+    assert!(!cpu.accounting_unavailable && balanced && authentication_available);
+    let clean = cpu.in_flight == 0
+        && !cpu.accounting_unavailable
+        && cpu.stored_credit_ns >= 0
+        && balanced
+        && authentication_available;
+    client.finish_ordinary_public_service_epoch(clean).unwrap();
+    assert_eq!(active_markers(&client), i64::from(!clean));
+    println!(
+        "{}",
+        serde_json::json!({
+            "schema": "history-original-honest-listener-close-v1",
+            "stored_credit_ns": cpu.stored_credit_ns,
+            "clean": clean,
+            "active_markers": active_markers(&client),
+        })
+    );
     drop(client);
-    let client = open(&client_path, StateBackend::AuthenticatedV1);
+    let mut client = open(&client_path, StateBackend::AuthenticatedV1);
     assert_eq!(client.read_active().unwrap(), expected);
+    if clean {
+        assert_eq!(
+            client
+                .remote_history_cpu_domain()
+                .unwrap()
+                .observe()
+                .unwrap()
+                .stored_credit_ns,
+            0
+        );
+    } else {
+        assert_eq!(
+            client
+                .remote_history_cpu_domain()
+                .err()
+                .unwrap()
+                .to_string(),
+            "OWNER_PUBLIC_SERVICE_UNCLEAN_EPOCH"
+        );
+    }
 }
 
 #[test]

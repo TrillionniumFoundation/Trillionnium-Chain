@@ -1,0 +1,495 @@
+{
+  "schema": "cell-storage-window-conditional-v1",
+  "numpy": "2.4.6",
+  "scope": "Hypothetical Markov model. No elapsed operator time or network experiment.",
+  "actual_operator_hours": 0,
+  "pn5_qualified": false,
+  "rows": [
+    {
+      "blocks": 65,
+      "group": 10,
+      "parity": 0,
+      "domains": 3,
+      "domain_loss": 0.05,
+      "persistence": 0.0,
+      "shard_success": 0.98,
+      "steps": 72,
+      "exact": {
+        "single": 0.8496031977398176,
+        "all_pass": 8.008698798476429e-06,
+        "any_pass": 1.0,
+        "all_pass_ceiling": 0.5922055770216509,
+        "independent_time": 8.008698798476455e-06,
+        "expected_missed_reads": 10.828569762733132,
+        "stored_shards": 390,
+        "conditional": [
+          0.0,
+          0.0,
+          0.005233348786033624,
+          0.9901090341424795
+        ]
+      },
+      "mc": {
+        "trials": 50000,
+        "seed": 20261225,
+        "all_pass": {
+          "mean": 6.873288058872954e-07,
+          "se": 1.8631481020141317e-07,
+          "abs_error": 7.321369992589134e-06
+        },
+        "any_pass": {
+          "mean": 1.0,
+          "se": 0.0,
+          "abs_error": 0.0
+        }
+      }
+    },
+    {
+      "blocks": 65,
+      "group": 10,
+      "parity": 2,
+      "domains": 3,
+      "domain_loss": 0.05,
+      "persistence": 0.0,
+      "shard_success": 0.98,
+      "steps": 72,
+      "exact": {
+        "single": 0.9492330851319709,
+        "all_pass": 0.023488020731388646,
+        "any_pass": 1.0,
+        "all_pass_ceiling": 0.5922055770216509,
+        "independent_time": 0.023488020731388653,
+        "expected_missed_reads": 3.6552178704980944,
+        "stored_shards": 474,
+        "conditional": [
+          0.0,
+          0.0,
+          0.6785454425237494,
+          0.9999999951600156
+        ]
+      },
+      "mc": {
+        "trials": 50000,
+        "seed": 20261226,
+        "all_pass": {
+          "mean": 0.023689831216515862,
+          "se": 0.00019321659074914057,
+          "abs_error": 0.00020181048512721636
+        },
+        "any_pass": {
+          "mean": 1.0,
+          "se": 0.0,
+          "abs_error": 0.0
+        }
+      }
+    },
+    {
+      "blocks": 65,
+      "group": 10,
+      "parity": 0,
+      "domains": 3,
+      "domain_loss": 0.05,
+      "persistence": 0.9,
+      "shard_success": 0.98,
+      "steps": 72,
+      "exact": {
+        "single": 0.8496031977398176,
+        "all_pass": 0.14420044918235447,
+        "any_pass": 0.9998345859373095,
+        "all_pass_ceiling": 0.9100654866748864,
+        "independent_time": 8.008698798476455e-06,
+        "expected_missed_reads": 10.828569762733132,
+        "stored_shards": 390,
+        "conditional": [
+          0.0,
+          0.0,
+          0.005233348786033624,
+          0.9901090341424795
+        ]
+      },
+      "mc": {
+        "trials": 50000,
+        "seed": 20261227,
+        "all_pass": {
+          "mean": 0.14387129395860532,
+          "se": 0.0009958444781699451,
+          "abs_error": 0.00032915522374915573
+        },
+        "any_pass": {
+          "mean": 0.9998536768056773,
+          "se": 4.6119661648069385e-05,
+          "abs_error": 1.909086836782148e-05
+        }
+      }
+    },
+    {
+      "blocks": 65,
+      "group": 10,
+      "parity": 2,
+      "domains": 3,
+      "domain_loss": 0.05,
+      "persistence": 0.9,
+      "shard_success": 0.98,
+      "steps": 72,
+      "exact": {
+        "single": 0.9492330851319709,
+        "all_pass": 0.3694911671605804,
+        "any_pass": 0.9999999876198019,
+        "all_pass_ceiling": 0.9100654866748864,
+        "independent_time": 0.023488020731388653,
+        "expected_missed_reads": 3.6552178704980944,
+        "stored_shards": 474,
+        "conditional": [
+          0.0,
+          0.0,
+          0.6785454425237494,
+          0.9999999951600156
+        ]
+      },
+      "mc": {
+        "trials": 50000,
+        "seed": 20261228,
+        "all_pass": {
+          "mean": 0.36543701916608656,
+          "se": 0.001945330886047346,
+          "abs_error": 0.0040541479944938286
+        },
+        "any_pass": {
+          "mean": 1.0,
+          "se": 0.0,
+          "abs_error": 1.2380198088912664e-08
+        }
+      }
+    },
+    {
+      "blocks": 65,
+      "group": 10,
+      "parity": 0,
+      "domains": 3,
+      "domain_loss": 0.05,
+      "persistence": 0.99,
+      "shard_success": 0.98,
+      "steps": 72,
+      "exact": {
+        "single": 0.8496031977398176,
+        "all_pass": 0.37678515826708536,
+        "any_pass": 0.9463809788439255,
+        "all_pass_ceiling": 0.9834506143391366,
+        "independent_time": 8.008698798476455e-06,
+        "expected_missed_reads": 10.828569762733132,
+        "stored_shards": 390,
+        "conditional": [
+          0.0,
+          0.0,
+          0.005233348786033624,
+          0.9901090341424795
+        ]
+      },
+      "mc": {
+        "trials": 50000,
+        "seed": 20261229,
+        "all_pass": {
+          "mean": 0.3758083242160217,
+          "se": 0.0009217356402274574,
+          "abs_error": 0.0009768340510636353
+        },
+        "any_pass": {
+          "mean": 0.9449156628740413,
+          "se": 0.0008518523537159465,
+          "abs_error": 0.0014653159698841955
+        }
+      }
+    },
+    {
+      "blocks": 65,
+      "group": 10,
+      "parity": 2,
+      "domains": 3,
+      "domain_loss": 0.05,
+      "persistence": 0.99,
+      "shard_success": 0.98,
+      "steps": 72,
+      "exact": {
+        "single": 0.9492330851319709,
+        "all_pass": 0.7770956588172357,
+        "any_pass": 0.9980268270047805,
+        "all_pass_ceiling": 0.9834506143391366,
+        "independent_time": 0.023488020731388653,
+        "expected_missed_reads": 3.6552178704980944,
+        "stored_shards": 474,
+        "conditional": [
+          0.0,
+          0.0,
+          0.6785454425237494,
+          0.9999999951600156
+        ]
+      },
+      "mc": {
+        "trials": 50000,
+        "seed": 20261230,
+        "all_pass": {
+          "mean": 0.7771278797955055,
+          "se": 0.0018399258671401135,
+          "abs_error": 3.2220978269714706e-05
+        },
+        "any_pass": {
+          "mean": 0.9981223044943782,
+          "se": 0.00019220491871392603,
+          "abs_error": 9.547748959770619e-05
+        }
+      }
+    },
+    {
+      "blocks": 65,
+      "group": 10,
+      "parity": 0,
+      "domains": 6,
+      "domain_loss": 0.05,
+      "persistence": 0.0,
+      "shard_success": 0.98,
+      "steps": 72,
+      "exact": {
+        "single": 0.9087246272873414,
+        "all_pass": 0.0010165423019780494,
+        "any_pass": 1.0,
+        "all_pass_ceiling": 0.8515236405452633,
+        "independent_time": 0.001016542301978052,
+        "expected_missed_reads": 6.571826835311421,
+        "stored_shards": 390,
+        "conditional": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.005233348786033624,
+          0.7786168296980219,
+          0.9901090341424795
+        ]
+      },
+      "mc": {
+        "trials": 50000,
+        "seed": 20261231,
+        "all_pass": {
+          "mean": 0.0010349983006047682,
+          "se": 2.0673536824060502e-05,
+          "abs_error": 1.8455998626718765e-05
+        },
+        "any_pass": {
+          "mean": 1.0,
+          "se": 0.0,
+          "abs_error": 0.0
+        }
+      }
+    },
+    {
+      "blocks": 65,
+      "group": 10,
+      "parity": 2,
+      "domains": 6,
+      "domain_loss": 0.05,
+      "persistence": 0.0,
+      "shard_success": 0.98,
+      "steps": 72,
+      "exact": {
+        "single": 0.9879342573062904,
+        "all_pass": 0.4172720074443819,
+        "any_pass": 1.0,
+        "all_pass_ceiling": 0.8515236405452633,
+        "independent_time": 0.41727200744438475,
+        "expected_missed_reads": 0.8687334739470938,
+        "stored_shards": 474,
+        "conditional": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6785454425237494,
+          0.9999250761026954,
+          0.9999999951600156
+        ]
+      },
+      "mc": {
+        "trials": 50000,
+        "seed": 20261232,
+        "all_pass": {
+          "mean": 0.41870675894570114,
+          "se": 0.001284425405997096,
+          "abs_error": 0.0014347515013192202
+        },
+        "any_pass": {
+          "mean": 1.0,
+          "se": 0.0,
+          "abs_error": 0.0
+        }
+      }
+    },
+    {
+      "blocks": 65,
+      "group": 10,
+      "parity": 0,
+      "domains": 6,
+      "domain_loss": 0.05,
+      "persistence": 0.9,
+      "shard_success": 0.98,
+      "steps": 72,
+      "exact": {
+        "single": 0.9087246272873414,
+        "all_pass": 0.08395749393896224,
+        "any_pass": 0.9999998073210136,
+        "all_pass_ceiling": 0.9621731733925336,
+        "independent_time": 0.001016542301978052,
+        "expected_missed_reads": 6.571826835311421,
+        "stored_shards": 390,
+        "conditional": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.005233348786033624,
+          0.7786168296980219,
+          0.9901090341424795
+        ]
+      },
+      "mc": {
+        "trials": 50000,
+        "seed": 20261233,
+        "all_pass": {
+          "mean": 0.08432198788262936,
+          "se": 0.0006749576613326591,
+          "abs_error": 0.00036449394366712407
+        },
+        "any_pass": {
+          "mean": 0.9999999995707332,
+          "se": 4.2926675808185873e-10,
+          "abs_error": 1.9224971958831105e-07
+        }
+      }
+    },
+    {
+      "blocks": 65,
+      "group": 10,
+      "parity": 2,
+      "domains": 6,
+      "domain_loss": 0.05,
+      "persistence": 0.9,
+      "shard_success": 0.98,
+      "steps": 72,
+      "exact": {
+        "single": 0.9879342573062904,
+        "all_pass": 0.7449478675382253,
+        "any_pass": 0.9999999999770118,
+        "all_pass_ceiling": 0.9621731733925336,
+        "independent_time": 0.41727200744438475,
+        "expected_missed_reads": 0.8687334739470938,
+        "stored_shards": 474,
+        "conditional": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6785454425237494,
+          0.9999250761026954,
+          0.9999999951600156
+        ]
+      },
+      "mc": {
+        "trials": 50000,
+        "seed": 20261234,
+        "all_pass": {
+          "mean": 0.744414284552783,
+          "se": 0.0017400992307700816,
+          "abs_error": 0.0005335829854422602
+        },
+        "any_pass": {
+          "mean": 1.0,
+          "se": 0.0,
+          "abs_error": 2.298816692558603e-11
+        }
+      }
+    },
+    {
+      "blocks": 65,
+      "group": 10,
+      "parity": 0,
+      "domains": 6,
+      "domain_loss": 0.05,
+      "persistence": 0.99,
+      "shard_success": 0.98,
+      "steps": 72,
+      "exact": {
+        "single": 0.9087246272873414,
+        "all_pass": 0.2986498625473081,
+        "any_pass": 0.9928786158573235,
+        "all_pass_ceiling": 0.9936703581997831,
+        "independent_time": 0.001016542301978052,
+        "expected_missed_reads": 6.571826835311421,
+        "stored_shards": 390,
+        "conditional": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.005233348786033624,
+          0.7786168296980219,
+          0.9901090341424795
+        ]
+      },
+      "mc": {
+        "trials": 50000,
+        "seed": 20261235,
+        "all_pass": {
+          "mean": 0.2972476024085842,
+          "se": 0.0010463715677770094,
+          "abs_error": 0.0014022601387238542
+        },
+        "any_pass": {
+          "mean": 0.9926475847996169,
+          "se": 0.00032716075082899436,
+          "abs_error": 0.00023103105770660992
+        }
+      }
+    },
+    {
+      "blocks": 65,
+      "group": 10,
+      "parity": 2,
+      "domains": 6,
+      "domain_loss": 0.05,
+      "persistence": 0.99,
+      "shard_success": 0.98,
+      "steps": 72,
+      "exact": {
+        "single": 0.9879342573062904,
+        "all_pass": 0.9312994366044098,
+        "any_pass": 0.9996558314552667,
+        "all_pass_ceiling": 0.9936703581997831,
+        "independent_time": 0.41727200744438475,
+        "expected_missed_reads": 0.8687334739470938,
+        "stored_shards": 474,
+        "conditional": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6785454425237494,
+          0.9999250761026954,
+          0.9999999951600156
+        ]
+      },
+      "mc": {
+        "trials": 50000,
+        "seed": 20261236,
+        "all_pass": {
+          "mean": 0.9310384069756537,
+          "se": 0.001105162098407262,
+          "abs_error": 0.00026102962875618196
+        },
+        "any_pass": {
+          "mean": 0.9997132765573513,
+          "se": 7.509892789096805e-05,
+          "abs_error": 5.7445102084607846e-05
+        }
+      }
+    }
+  ]
+}

@@ -8,6 +8,7 @@
 
 mod execution;
 mod source;
+pub mod task_binding_dev_v1;
 mod work;
 
 use crate::{digest, ensure, Error, Node, Result};
@@ -158,14 +159,16 @@ pub struct ParentContext {
     consensus_time_unix_seconds: u64,
 }
 
-/// The only constructor is `Node::cell_expected_from_owner`. In particular a
-/// claim or its advertised contract cannot be turned into expected context.
+/// Constructed from verified Node state, either through the original owner
+/// admission or the explicit native Task development bridge. A claim cannot
+/// construct this context. The claim namespace has no public setter/import.
 #[derive(Clone, Debug)]
 pub struct ExpectedCellTask {
     admission: OwnerAdmission,
     owner_admission_sha256: Hash,
     parent: ParentContext,
     contract_id: Hash,
+    claim_schema: &'static str,
 }
 
 impl ExpectedCellTask {
@@ -530,6 +533,7 @@ impl Node {
             owner_admission_sha256: owner_sha256,
             parent,
             contract_id,
+            claim_schema: CLAIM_SCHEMA,
         })
     }
 
@@ -611,7 +615,7 @@ pub fn prove_reference(expected: &ExpectedCellTask, attempts_per_tile: u64) -> R
     let products = work::verify(expected, &prepared.features, &tiles)?;
     let executed = execution::execute(&expected.admission, prepared, products)?;
     let claim = Claim {
-        schema: CLAIM_SCHEMA.into(),
+        schema: expected.claim_schema.into(),
         contract_id: hex::encode(expected.contract_id),
         tiles,
         segments: segments(expected, executed.stages)?,
@@ -629,7 +633,7 @@ pub fn prove_reference(expected: &ExpectedCellTask, attempts_per_tile: u64) -> R
 /// when the owner context was frozen. Repeated verification is intentionally OK.
 pub fn verify_historical(expected: &ExpectedCellTask, claim_raw: &[u8]) -> Result<VerifiedCell> {
     let claim: Claim = decode(claim_raw, CLAIM_LIMIT)?;
-    ensure(claim.schema == CLAIM_SCHEMA, "CELL_CLAIM_PROFILE")?;
+    ensure(claim.schema == expected.claim_schema, "CELL_CLAIM_PROFILE")?;
     ensure(
         claim.contract_id == hex::encode(expected.contract_id),
         "CELL_EXPECTED_CONTRACT",

@@ -15,6 +15,7 @@ import stat
 import subprocess
 import sys
 import time
+from typing import NamedTuple
 
 _formal = Path(__file__).resolve().parents[1] / "formal/pon-nakamoto-v1/cell_dependency_closure.py"
 _spec = importlib.util.spec_from_file_location("owner_cell_dependency_closure", _formal)
@@ -54,6 +55,35 @@ EXECUTABLE_SEALS = 0x0001 | 0x0002 | 0x0004 | 0x0008  # SEAL, SHRINK, GROW, WRIT
 
 class NotConfigured(ValueError):
     pass
+
+
+class OperatorStartup(NamedTuple):
+    """Independent process selectors; the original receiver verifies authority."""
+
+    recovery_frontier: str
+    recovery_trust: str
+
+    @classmethod
+    def from_paths(cls, frontier, trust):
+        if frontier is None or trust is None:
+            raise NotConfigured("cell-host-v2 requires independent --evidence-recovery-frontier-file "
+                                "and --evidence-recovery-frontier-trust-file")
+        paths = []
+        for name, value in (("recovery frontier", frontier), ("recovery signer trust", trust)):
+            try:
+                path = os.fspath(value)
+            except TypeError as error:
+                raise ValueError(name + " must be a nonempty absolute path") from error
+            if type(path) is not str or not path or "\0" in path or not Path(path).is_absolute():
+                raise ValueError(name + " must be a nonempty absolute path")
+            paths.append(path)
+        if paths[0] == paths[1]:
+            raise ValueError("recovery frontier and signer trust require separate files")
+        return cls(*paths)
+
+    def arguments(self):
+        return ("--evidence-recovery-frontier-file", self.recovery_frontier,
+                "--evidence-recovery-frontier-trust-file", self.recovery_trust)
 
 
 def exact(value, fields, label):
@@ -119,6 +149,75 @@ def bounded(path, maximum):
         if len(raw) > maximum:
             raise ValueError("producer input exceeds its bound")
         return raw
+
+
+def _external_root(path):
+    """Resolve the existing ancestor without creating a missing Agentd root."""
+    path = Path(path)
+    if not path.is_absolute() or ".." in path.parts:
+        raise ValueError("an absolute normalized owner root is required")
+    suffix = []
+    while True:
+        try:
+            path.lstat()
+        except FileNotFoundError:
+            suffix.append(path.name)
+            path = path.parent
+        else:
+            resolved = path.resolve(strict=True)
+            if not resolved.is_dir():
+                raise ValueError("owner root ancestor must be a directory")
+            return resolved.joinpath(*reversed(suffix))
+
+
+def _external_observation(value, limit, roots):
+    path = Path(value)
+    if str(path) != value or path.resolve(strict=True) != path:
+        raise ValueError("recovery file requires a canonical path")
+    if any(path.is_relative_to(root) for root in roots):
+        raise ValueError("recovery files must be outside Agent-owned roots and transport output")
+
+    def identity(info):
+        if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_mode & 0o022
+                or not 0 < info.st_size <= limit):
+            raise ValueError("recovery file must be protected, bounded, regular and unaliased")
+        return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+    before = identity(path.lstat())
+    fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+    with os.fdopen(fd, "rb") as stream:
+        if identity(os.fstat(fd)) != before:
+            raise ValueError("recovery file changed while opening")
+        data = stream.read(limit + 1)
+        if (len(data) != before[2] or identity(os.fstat(fd)) != before
+                or identity(path.lstat()) != before or path.resolve(strict=True) != path):
+            raise ValueError("recovery file changed while reading")
+    return before, checksum(data)
+
+
+class RecoveryObservation(NamedTuple):
+    """Process-local continuity observation. It never grants recovery authority."""
+
+    startup: OperatorStartup
+    environment: tuple
+    workspace: str
+    output: Path
+    frontier: tuple
+    trust: tuple
+
+    @classmethod
+    def capture(cls, startup, environment, workspace, output):
+        identity = tuple(environment.get(name) for name in REQUIRED_ENV)
+        if not all(identity):
+            raise NotConfigured("recovery check requires the original Agentd environment")
+        roots = [_external_root(environment[key]) for key in
+                 ("HEPTA_AGENT_HOME", "HEPTA_AGENT_RUN_ROOT", "HEPTA_FLEET_ROOT")]
+        roots.extend((_external_root(workspace), _external_root(output)))
+        frontier = _external_observation(startup.recovery_frontier, 64 * 1024, roots)
+        trust = _external_observation(startup.recovery_trust, 8 * 1024, roots)
+        if frontier[0][:2] == trust[0][:2] or frontier[1] == trust[1]:
+            raise ValueError("recovery frontier and signer trust must be distinct")
+        return cls(startup, identity, workspace, output, frontier, trust)
 
 
 def publish(path, raw):
@@ -206,9 +305,11 @@ def authentication(value):
 
 
 class Plan:
-    def __init__(self, value, host, executable, execution_profile):
+    def __init__(self, value, host, executable, execution_profile, operator_startup=None, *, recovery=None):
         self.value, self.host, self.executable = value, host, executable
         self.execution_profile = execution_profile
+        self._operator_startup = operator_startup
+        self._recovery = recovery
         self._auth_arguments, self._auth_snapshots = authentication(value["authentication"])
         self._prepared_auth = None
         self.sidecar = None
@@ -241,23 +342,43 @@ class Plan:
         # Keep the independently measured image FD through the selected profile's exec. The unchanged
         # protected host is re-read against its original pin by the real daemon.
         environment = checked_environment(os.environ)
+        # Metadata preparation is not execution permission. Even direct Plan
+        # callers must supply this independent process-owned pair before exec.
+        if self._operator_startup is None:
+            raise NotConfigured("native execution requires independent operator recovery startup inputs")
+        if type(self._operator_startup) is not OperatorStartup:
+            raise ValueError("operator recovery startup inputs must be separate from the Cell handoff")
+        operator_startup = OperatorStartup.from_paths(*self._operator_startup)
         if self.execution_profile == "protected-installed-elf-v1":
             import llm_cell_installed_executable as installed
             installed.require_subject()
             installed.verify_installed_path(self.value["executable"]["path"], self.executable)
+        if type(self._recovery) is not RecoveryObservation:
+            raise NotConfigured("no pre-transfer recovery observation")
+        current = RecoveryObservation.capture(
+            operator_startup, environment, self.value["workspace"], self._recovery.output)
+        if current != self._recovery:
+            raise ValueError("operator recovery inputs or process identity changed during transfer")
         os.chdir(self.value["workspace"])
         os.execve(self.executable.fileno(), [self.value["executable"]["path"],
             "--host-format", "cell-v2", "--host-config", self.value["host"]["path"],
-            "--host-config-sha256", self.value["host"]["sha256"]], environment)
+            "--host-config-sha256", self.value["host"]["sha256"],
+            *operator_startup.arguments()], environment)
 
 
-def load(path, digest, output, environment):
+def load(path, digest, output, environment, *, operator_startup=None):
     if path is None or digest is None:
         raise NotConfigured("cell-host-v2 requires --handoff-config and its independent --handoff-config-sha256")
     environment = checked_environment(environment)
     missing = [name for name in REQUIRED_ENV if not environment.get(name)]
     if missing:
         raise NotConfigured("original Fleet/Agentd process environment missing: " + ",".join(missing))
+    # Reading an existing handoff remains available without executing it.
+    # An explicit startup argument is checked here; exec always requires it.
+    if operator_startup is not None:
+        if type(operator_startup) is not OperatorStartup:
+            raise ValueError("operator recovery startup inputs must be separate from the Cell handoff")
+        operator_startup = OperatorStartup.from_paths(*operator_startup)
     if os.execve not in os.supports_fd:
         raise NotConfigured("native executable FD handoff is unavailable on this platform")
     try:
@@ -307,6 +428,10 @@ def load(path, digest, output, environment):
         pinned(host["owner"]["descriptor"], 2 * 1024 * 1024)
         with owner_file(host["owner"]["final_use_authorizer_config"], 65_536):
             pass
+        recovery = None
+        if operator_startup is not None:
+            recovery = RecoveryObservation.capture(
+                operator_startup, environment, value["workspace"], output)
         exact(value["executable"], ("path", "sha256"), "native executable")
         codec.digest(value["executable"]["sha256"])
         if execution_profile == "sealed-elf-v1":
@@ -318,7 +443,7 @@ def load(path, digest, output, environment):
             except installed.ProfileUnavailable as error:
                 raise NotConfigured(str(error)) from error
         try:
-            return Plan(value, host, executable, execution_profile)
+            return Plan(value, host, executable, execution_profile, operator_startup, recovery=recovery)
         except BaseException:
             executable.close()
             raise

@@ -92,6 +92,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/hash-use-cell-custody-repair-resources-current-v1.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/hash-use-cell-custody-repair-resources-current-v1.json"
+        )),
+    ),
+    (
         "config/pon/hash-use-contract-v1.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -260,6 +267,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/pq-current-source-successor-v2.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/pq-current-source-successor-v2.json"
+        )),
+    ),
+    (
         "config/pon/pq-initial-root-material-required-tests-v1.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -383,6 +397,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../config/pon/pq128-source-lock-v1.json"
+        )),
+    ),
+    (
+        "config/pon/private-original-recovery-metadata-v1.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/private-original-recovery-metadata-v1.json"
         )),
     ),
     (
@@ -1107,6 +1128,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-crypto-primitives/src/pon_work/noise_frame.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-crypto-primitives/src/pon_work/noise_frame.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-crypto-primitives/src/pon_work/paired_product.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1415,6 +1443,69 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/fixture.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/fixture.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/fresh_current_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/fresh_current_tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/sources.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/sources.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/partial_release_observer.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/partial_release_observer.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/partial_release_observer/sources.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/partial_release_observer/sources.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/quantized_window_selected_memo_positive_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/quantized_window_selected_memo_positive_v1.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/store_pack_batched_16k_positive_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/store_pack_batched_16k_positive_v1.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/bin/cell_bep52/mod.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/bin/cell_bep52/mod.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-data-availability/src/bin/cell_closure/mod.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1506,6 +1597,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-data-availability/src/cell/adoption/tests/selected_manifest.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/adoption/tests/selected_manifest.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-data-availability/src/cell/adoption/types.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1590,10 +1688,24 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/tests.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs"
         )),
     ),
     (
@@ -1604,10 +1716,73 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests/controls.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests/controls.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source/partial.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source/partial.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/complete_observation.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/complete_observation.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/parallel.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/parallel.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/source.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/source.rs"
         )),
     ),
     (
@@ -1632,10 +1807,115 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/staging.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/staging.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/partial.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/partial.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/partial/tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/partial/tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source/owner.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source/owner.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source/tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source/tests.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/source.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/source.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/source_owner.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/source_owner.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/strong_content.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/strong_content.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_setup_controls.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_setup_controls.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/window.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/window.rs"
         )),
     ),
     (
@@ -1769,6 +2049,27 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-data-availability/src/cell/custody.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/custody_resources.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/custody_resources.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/custody_resources_adversarial_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/custody_resources_adversarial_tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/custody_resources_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/custody_resources_tests.rs"
         )),
     ),
     (
@@ -2276,6 +2577,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-data-availability/src/cell/quantized_window_selected_memo_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/quantized_window_selected_memo_v1.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-data-availability/src/cell/recoverability.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -2766,6 +3074,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-data-availability/tests/cell_bep52_release_cli.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/tests/cell_bep52_release_cli.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-data-availability/tests/cell_cache_wal_cli.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -2836,6 +3151,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-data-availability/tests/store_pack_batched_16k_fresh.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/tests/store_pack_batched_16k_fresh.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-escrow-vault/Cargo.toml",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -2857,108 +3179,10 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
-        "trillionnium/crates/trnm-executor/src/adaptive.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-executor/src/adaptive.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-executor/src/aggressive_profile.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-executor/src/aggressive_profile.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-executor/src/conflict.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-executor/src/conflict.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-executor/src/env_config.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-executor/src/env_config.rs"
-        )),
-    ),
-    (
         "trillionnium/crates/trnm-executor/src/lib.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-executor/src/lib.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-executor/src/reorder.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-executor/src/reorder.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-executor/src/tests/conflict_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-executor/src/tests/conflict_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-executor/src/tests/env_auto_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-executor/src/tests/env_auto_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-executor/src/tests/env_auto_tests/adaptive_decision_fail_closed_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-executor/src/tests/env_auto_tests/adaptive_decision_fail_closed_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-executor/src/tests/env_auto_tests/adaptive_decision_hotspot_boundary_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-executor/src/tests/env_auto_tests/adaptive_decision_hotspot_boundary_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-executor/src/tests/env_auto_tests/adaptive_decision_sampling_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-executor/src/tests/env_auto_tests/adaptive_decision_sampling_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-executor/src/tests/env_auto_tests/aggressive_env_knobs_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-executor/src/tests/env_auto_tests/aggressive_env_knobs_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-executor/src/tests/env_auto_tests/auto_numeric_parser_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-executor/src/tests/env_auto_tests/auto_numeric_parser_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-executor/src/tests/env_auto_tests/mod.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-executor/src/tests/env_auto_tests/mod.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-executor/src/tests/grouping_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-executor/src/tests/grouping_tests.rs"
         )),
     ),
     (
@@ -2990,132 +3214,6 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
-        "trillionnium/crates/trnm-mempool/src/admission_gate.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/admission_gate.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/demo.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/demo.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/gate.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/gate.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/gate/fairness.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/gate/fairness.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/gate/retry_bookkeeping.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/gate/retry_bookkeeping.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/gate/tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/gate/tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/gate/tests/basic_admission.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/gate/tests/basic_admission.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/gate/tests/fairness.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/gate/tests/fairness.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/gate/tests/fairness/deferral.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/gate/tests/fairness/deferral.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/gate/tests/fairness/partial_drain.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/gate/tests/fairness/partial_drain.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/gate/tests/fairness/reservation.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/gate/tests/fairness/reservation.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/gate/tests/fairness/spare_capacity.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/gate/tests/fairness/spare_capacity.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/gate/tests/poisoned_retry.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/gate/tests/poisoned_retry.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/gate/tests/pop_ready_semantics.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/gate/tests/pop_ready_semantics.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/gate/tests/retry_bookkeeping.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/gate/tests/retry_bookkeeping.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/gate/tests/self_heal.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/gate/tests/self_heal.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/gate/tests_support.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/gate/tests_support.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/lane_admit.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/lane_admit.rs"
-        )),
-    ),
-    (
         "trillionnium/crates/trnm-mempool/src/lane_fairness.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -3123,10 +3221,10 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
-        "trillionnium/crates/trnm-mempool/src/lane_pop_ready.rs",
+        "trillionnium/crates/trnm-mempool/src/lane_fairness_regressions.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/lane_pop_ready.rs"
+            "/../../../trillionnium/crates/trnm-mempool/src/lane_fairness_regressions.rs"
         )),
     ),
     (
@@ -3134,34 +3232,6 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-mempool/src/lane_quota.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/lane_recovery/duplicate.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/lane_recovery/duplicate.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/lane_recovery/mod.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/lane_recovery/mod.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/lane_recovery/records.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/lane_recovery/records.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/lane_spillover.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/lane_spillover.rs"
         )),
     ),
     (
@@ -3176,55 +3246,6 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-mempool/src/main.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/tests/admission_limits.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/tests/admission_limits.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/tests/fairness_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/tests/fairness_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/tests/hard_stop_mode.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/tests/hard_stop_mode.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/tests/lane_bounds.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/tests/lane_bounds.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/tests/quota_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/tests/quota_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/src/tests/recovery_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/src/tests/recovery_tests.rs"
         )),
     ),
     (
@@ -3403,27 +3424,6 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
-        "trillionnium/crates/trnm-mempool/tests/lane_fairness_bound/drain_reset.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/tests/lane_fairness_bound/drain_reset.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/tests/lane_fairness_bound/normal_latency.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/tests/lane_fairness_bound/normal_latency.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/tests/lane_fairness_bound/spillover_and_reserve.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/tests/lane_fairness_bound/spillover_and_reserve.rs"
-        )),
-    ),
-    (
         "trillionnium/crates/trnm-mempool/tests/lane_fairness_idle_reset_bound.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -3456,27 +3456,6 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-mempool/tests/lane_free_ingress_throughput_bound.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/tests/lane_free_ingress_throughput_bound/lane_free_ingress_throughput_bound_idempotency.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/tests/lane_free_ingress_throughput_bound/lane_free_ingress_throughput_bound_idempotency.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/tests/lane_free_ingress_throughput_bound/lane_free_ingress_throughput_bound_retry.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/tests/lane_free_ingress_throughput_bound/lane_free_ingress_throughput_bound_retry.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-mempool/tests/lane_free_ingress_throughput_bound/lane_free_ingress_throughput_bound_split.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-mempool/tests/lane_free_ingress_throughput_bound/lane_free_ingress_throughput_bound_split.rs"
         )),
     ),
     (
@@ -4901,6 +4880,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-mvcc-fee/src/strict_json_integer_lex.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-mvcc-fee/src/strict_json_integer_lex.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-mvcc-fee/src/tests.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -5052,76 +5038,6 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-oracle/src/lib.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-oracle/src/snapshot.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-oracle/src/snapshot.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-oracle/src/tests/mod.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-oracle/src/tests/mod.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-oracle/src/tests/observed_report/formatting.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-oracle/src/tests/observed_report/formatting.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-oracle/src/tests/observed_report/mod.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-oracle/src/tests/observed_report/mod.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-oracle/src/tests/observed_report/policy.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-oracle/src/tests/observed_report/policy.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-oracle/src/tests/observed_report/validation.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-oracle/src/tests/observed_report/validation.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-oracle/src/tests/policy.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-oracle/src/tests/policy.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-oracle/src/tests/shared.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-oracle/src/tests/shared.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-oracle/src/tests/snapshot.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-oracle/src/tests/snapshot.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-oracle/src/validation/policy.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-oracle/src/validation/policy.rs"
         )),
     ),
     (
@@ -5398,6 +5314,48 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/examples/hepta_cell_head_replay.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/hepta_cell_head_replay.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/hepta_head_fresh_owner_harness.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/hepta_head_fresh_owner_harness.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/hepta_head_grade.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/hepta_head_grade.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/hepta_head_owned_target.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/hepta_head_process.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/hepta_head_process.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/hepta_head_target.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/hepta_head_target.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/examples/hepta_task_fixture.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -5468,6 +5426,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/examples/node_commit_observation_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/node_commit_observation_v1.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/examples/operator_owned_finite_mining.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -5479,6 +5444,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-pon-node/examples/operator_pool_fixture.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/pft_historical_selected_readout.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/pft_historical_selected_readout.rs"
         )),
     ),
     (
@@ -5556,6 +5528,90 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_signed_dual.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_signed_dual.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_action_contract.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_head_action_contract.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_current_security_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_head_current_security_tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_entry.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_entry.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner_current_security_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner_current_security_tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_retained_panel.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_head_retained_panel.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_fresh_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_fresh_tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_owned.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_owned.rs"
         )),
     ),
     (
@@ -5818,6 +5874,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/src/cell_native_v1/task_binding_dev_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/cell_native_v1/task_binding_dev_v1.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/src/cell_native_v1/work.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -5923,6 +5986,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/src/ingress/history_admission_attribution_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/ingress/history_admission_attribution_tests.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -5937,10 +6007,31 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/src/ingress/history_import/attribution/admission.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/ingress/history_import/attribution/admission.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/ingress/history_import/attribution/admission/tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/ingress/history_import/attribution/admission/tests.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/src/ingress/history_import/attribution/tests.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-pon-node/src/ingress/history_import/attribution/tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs"
         )),
     ),
     (
@@ -6284,6 +6375,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/response_signing_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/ingress/public_v3/response_signing_tests.rs"
         )),
     ),
     (
@@ -6721,6 +6819,76 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/src/pft_fresh_current_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_fresh_current_tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/current_adversarial_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/current_adversarial_tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/json.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/json.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/pft_readout_f64_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_readout_f64_v1.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/pft_readout_f64_v1/tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_readout_f64_v1/tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1/binding.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1/binding.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1/binding_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1/binding_tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/src/pool_reconcile_control_tests.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -6805,6 +6973,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness/development_observation.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/pq_rollback_witness/development_observation.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness/test_observation.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -6830,6 +7005,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-pon-node/src/pq_tls_cli_witness.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/process_cpu_ceiling.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/process_cpu_ceiling.rs"
         )),
     ),
     (
@@ -8037,6 +8219,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/combined_tests/failure_observation.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/combined_tests/failure_observation.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/tests.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -8338,6 +8527,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation/tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation/tests.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/tests/accepted_task_observation.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -8450,6 +8653,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/tests/data/native_cell_task_computation_dev_v1.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/data/native_cell_task_computation_dev_v1.json"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/tests/derived_commitment.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -8513,6 +8723,321 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/auxiliary-drift-candidate.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/auxiliary-drift-candidate.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/auxiliary-drift-contract.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/auxiliary-drift-contract.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/auxiliary-drift-expected.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/auxiliary-drift-expected.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/auxiliary-drift-parent.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/auxiliary-drift-parent.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/binding-drift-candidate.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/binding-drift-candidate.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/binding-drift-contract.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/binding-drift-contract.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/binding-drift-expected.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/binding-drift-expected.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/binding-drift-parent.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/binding-drift-parent.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/duplicate-row-candidate.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/duplicate-row-candidate.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/duplicate-row-contract.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/duplicate-row-contract.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/duplicate-row-expected.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/duplicate-row-expected.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/duplicate-row-parent.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/duplicate-row-parent.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/generation-gap-candidate.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/generation-gap-candidate.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/generation-gap-contract.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/generation-gap-contract.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/generation-gap-expected.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/generation-gap-expected.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/generation-gap-parent.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/generation-gap-parent.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/output-overflow-candidate.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/output-overflow-candidate.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/output-overflow-contract.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/output-overflow-contract.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/output-overflow-expected.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/output-overflow-expected.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/output-overflow-parent.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/output-overflow-parent.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/signed-candidate.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/signed-candidate.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/signed-contract.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/signed-contract.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/signed-expected.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/signed-expected.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/signed-parent.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/signed-parent.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unique-candidate.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unique-candidate.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unique-contract.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unique-contract.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unique-expected.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unique-expected.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unique-parent.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unique-parent.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-candidate.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-candidate.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-contract.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-contract.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-expected.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-expected.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-negative-candidate.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-negative-candidate.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-negative-contract.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-negative-contract.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-negative-expected.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-negative-expected.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-negative-parent.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-negative-parent.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-parent.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-parent.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-head-grading-fresh-current-v1/fresh-grade-panels.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta-head-grading-fresh-current-v1/fresh-grade-panels.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-candidate.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-candidate.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-first-expected.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-first-expected.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-first.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-first.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-inspection-wire.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-inspection-wire.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-readout-wire.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-readout-wire.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-second-expected.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-second-expected.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-second.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-second.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-successor-wire.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/pft-fresh-current-v1/fresh-successor-wire.json"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/tests/fixtures/release-finality-v2/bundle.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -8541,6 +9066,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/tests/funded_cost_json_fresh.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/funded_cost_json_fresh.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/tests/funded_service_contract.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -8566,6 +9098,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-pon-node/tests/growth_persistence_cancellation.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/hepta_cell_head_fresh_current.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/hepta_cell_head_fresh_current.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/hepta_head_grading_fresh_current.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/hepta_head_grading_fresh_current.rs"
         )),
     ),
     (
@@ -8709,6 +9255,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/tests/native_process_cpu_ceiling.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/native_process_cpu_ceiling.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/tests/native_risk_ledger.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -8720,6 +9273,27 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/fresh_circuit_evaluation.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/fresh_circuit_evaluation.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/funded_owned_cost.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/funded_owned_cost.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/learning_contract.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/learning_contract.rs"
         )),
     ),
     (
@@ -10130,279 +10704,6 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
-        "trillionnium/crates/trnm-types/src/interop_identity/error.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/error.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/hashing.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/hashing.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/identity.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/identity.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/identity/audit.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/identity/audit.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/identity/capability.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/identity/capability.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/identity/did_validation.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/identity/did_validation.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/normalize.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/normalize.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/settlement.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/settlement.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/mod.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/mod.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/audit.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/audit.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/activity_windows.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/activity_windows.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/issuance.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/issuance.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/renewal.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/renewal.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/renewal_error_paths.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/renewal_error_paths.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/revocation.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/revocation.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/did.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/did.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/controller_mismatch.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/controller_mismatch.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/lifecycle_and_issue_inputs.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/lifecycle_and_issue_inputs.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/missing_subject_and_unknown_token.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/missing_subject_and_unknown_token.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/renew_actor_sanitation.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/renew_actor_sanitation.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/revoke_actor_sanitation.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/revoke_actor_sanitation.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/verify_actor_sanitation.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/verify_actor_sanitation.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/registry_core.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/registry_core.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/controller.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/controller.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/error_paths.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/error_paths.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/happy_path.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/happy_path.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/proof_claim_binding.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/proof_claim_binding.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/settlement.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/error_paths.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/error_paths.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle/revert_reason_aliases.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle/revert_reason_aliases.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle/terminal_conflicts.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle/terminal_conflicts.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle/terminal_reapply.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle/terminal_reapply.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/route.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/route.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/status.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/status.rs"
-        )),
-    ),
-    (
         "trillionnium/crates/trnm-types/src/lib.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -10421,27 +10722,6 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-types/src/relay.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/relay/auth_envelope.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/relay/auth_envelope.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/relay/records.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/relay/records.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/src/relay/verifier.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/src/relay/verifier.rs"
         )),
     ),
     (
@@ -10634,20 +10914,6 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
-        "trillionnium/crates/trnm-types/tests/i3_did_revoke_cascade_same_height/i3_did_revoke_cascade_same_height_boundary.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/tests/i3_did_revoke_cascade_same_height/i3_did_revoke_cascade_same_height_boundary.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-types/tests/i3_did_revoke_cascade_same_height/i3_did_revoke_cascade_same_height_replay.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-types/tests/i3_did_revoke_cascade_same_height/i3_did_revoke_cascade_same_height_replay.rs"
-        )),
-    ),
-    (
         "trillionnium/crates/trnm-types/tests/i3_did_token_revoke_same_height_precedence.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -10767,164 +11033,10 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
-        "trillionnium/crates/trnm-worker-agent/src/adapter.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_constants.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_constants.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_error.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_error.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_error_models.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_error_models.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_error_ops.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_error_ops.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_flow.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_flow.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_model.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_model.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_parse.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_parse.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_parse_hash.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_parse_hash.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization/common.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization/common.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization/compliance.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization/compliance.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization/protocol/a2a_aliases.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization/protocol/a2a_aliases.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization/protocol/mcp_aliases.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization/protocol/mcp_aliases.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization/protocol/mod.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization/protocol/mod.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization/protocol/sanitization.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization/protocol/sanitization.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization/token_match.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_parse_normalization/token_match.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_provenance.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_provenance.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_retry.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_retry.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_retry_ops.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_retry_ops.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/adapter_retry_policy.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/adapter_retry_policy.rs"
-        )),
-    ),
-    (
         "trillionnium/crates/trnm-worker-agent/src/assigned.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-worker-agent/src/assigned.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/assigned_runner.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/assigned_runner.rs"
         )),
     ),
     (
@@ -10942,62 +11054,6 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
-        "trillionnium/crates/trnm-worker-agent/src/audit_export.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/audit_export.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/audit_export_conversion.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/audit_export_conversion.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/audit_export_format.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/audit_export_format.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/audit_export_index.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/audit_export_index.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/audit_export_types.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/audit_export_types.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/audit_ops.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/audit_ops.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/audit_query.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/audit_query.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/audit_render.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/audit_render.rs"
-        )),
-    ),
-    (
         "trillionnium/crates/trnm-worker-agent/src/cli.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -11005,24 +11061,10 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
-        "trillionnium/crates/trnm-worker-agent/src/command_runtime.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/command_runtime.rs"
-        )),
-    ),
-    (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/command_runtime_parse.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/command_runtime_parse.rs"
         )),
     ),
     (
@@ -11040,34 +11082,6 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
-        "trillionnium/crates/trnm-worker-agent/src/dispatch_assigned.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/dispatch_assigned.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/dispatch_audit.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/dispatch_audit.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/dispatch_flush.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/dispatch_flush.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/dispatch_workflow.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/dispatch_workflow.rs"
-        )),
-    ),
-    (
         "trillionnium/crates/trnm-worker-agent/src/flush.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -11079,62 +11093,6 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-worker-agent/src/flush_submission.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/flush_submission/bookkeeping.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/flush_submission/bookkeeping.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/flush_submission/receipt_update.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/flush_submission/receipt_update.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/flush_submission/retry_outcome.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/flush_submission/retry_outcome.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/llm_retry.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/llm_retry.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/llm_runtime.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/llm_runtime.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/llm_runtime_exec.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/llm_runtime_exec.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/llm_runtime_retry.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/llm_runtime_retry.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/llm_runtime_tx.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/llm_runtime_tx.rs"
         )),
     ),
     (
@@ -11152,248 +11110,10 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_core.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_core.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_factory.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_factory.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_factory_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_factory_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_rules.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_rules.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_rules_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_rules_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_selector.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_selector.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_selector_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_selector_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_builder.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_builder.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_builder_accepts.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_builder_accepts.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_builder_separators.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_builder_separators.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_normalization.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_normalization.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_normalization_json.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_normalization_json.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_normalization_label.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_normalization_label.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_normalization_parse.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_normalization_parse.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_standard.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_standard.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_standard_noise.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_standard_noise.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_standard_parse.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_standard_parse.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_standard_verify.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_standard_verify.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_tee.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_tee.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_zk.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_tests_zk.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_utils.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_utils.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_utils_json.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_utils_json.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_utils_norm.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_utils_norm.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_utils_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_utils_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_verify.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_verify.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_verify_core.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_verify_core.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_verify_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_verify_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/proof_adapter_verify_tests_core.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/proof_adapter_verify_tests_core.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/state.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/state.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/state_models.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/state_models.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/state_ops.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/state_ops.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/state_persistence.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/state_persistence.rs"
-        )),
-    ),
-    (
         "trillionnium/crates/trnm-worker-agent/src/tests.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-worker-agent/src/tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_adapter_path.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_adapter_path.rs"
         )),
     ),
     (
@@ -11481,619 +11201,10 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
-        "trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_command.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_command.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_command_config.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_command_config.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_command_llm.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_command_llm.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_command_misc.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_command_misc.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_command_parse.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_command_parse.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_command_tee.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_command_tee.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_command_timeout.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_command_timeout.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_flush.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_flush.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_flush_ack.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_flush_ack.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_flush_ingress.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_flush_ingress.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_flush_lock.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_flush_lock.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_flush_persist.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_flush_persist.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_flush_result.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_adapter_path_flush_result.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_provider.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_provider.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_reputation.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_reputation.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_alias.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_alias.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_backward.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_backward.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_backward_compat.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_backward_compat.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_backward_gating.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_backward_gating.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_fail.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_fail.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_legacy.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_legacy.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_legacy_normalize.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_legacy_normalize.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_legacy_schema.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_compat_legacy_schema.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_v2.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_v2.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_v2_schema.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_v2_schema.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_v2_schema_flatten.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_v2_schema_flatten.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_v2_schema_normalize.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_v2_schema_normalize.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_v2_sse.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_v2_sse.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_v2_streamable.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_v2_streamable.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_v2_websocket.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_conversion_schema_v2_websocket.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_build.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_build.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_build_alias.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_build_alias.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_build_alias_fingerprint.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_build_alias_fingerprint.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_build_alias_protocol_profile.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_build_alias_protocol_profile.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_build_core.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_build_core.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_format.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_format.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_format_accept.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_format_accept.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_format_detect.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_format_detect.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_format_reject.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_format_reject.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_markdown.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_markdown.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_markdown_base.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_markdown_base.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_markdown_normalize.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_export_index_markdown_normalize.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_core.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_core.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_core_label.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_core_label.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_core_request.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_core_request.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_core_request_normalized.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_core_request_normalized.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_core_request_provenance.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_core_request_provenance.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_core_schema.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_core_schema.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_attach.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_attach.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_attach_keep_v1.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_attach_keep_v1.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_attach_reject.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_attach_reject.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_attach_tests.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_attach_tests.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_alias.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_alias.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_alias_future.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_alias_future.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_alias_variants.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_alias_variants.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_alias_variants_base.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_alias_variants_base.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_alias_variants_google.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_alias_variants_google.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_misc.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_misc.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_misc_reject.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_misc_reject.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_misc_websocket.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_provenance_fields_protocol_norm_misc_websocket.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_query.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_query.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_query_fingerprint.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_query_fingerprint.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_query_fingerprint_compat.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_query_fingerprint_compat.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_query_fingerprint_lookup.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_query_fingerprint_lookup.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_query_fingerprint_lookup_normalize.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_query_fingerprint_lookup_normalize.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_query_fingerprint_lookup_quotes.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_query_fingerprint_lookup_quotes.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_query_fingerprint_reject.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_query_fingerprint_reject.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_query_output.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_query_output.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_audit_query_task.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_audit_query_task.rs"
-        )),
-    ),
-    (
         "trillionnium/crates/trnm-worker-agent/src/tests_commit_salt_security.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-worker-agent/src/tests_commit_salt_security.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_attach.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_attach.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_attach_ok.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_attach_ok.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_attach_reject.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_attach_reject.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_attach_reject_invalid.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_attach_reject_invalid.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_attach_reject_separators.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_attach_reject_separators.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_label.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_label.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_norm.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_norm.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_norm_boundary.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_norm_boundary.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_norm_rejects.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_norm_rejects.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_norm_separators.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_norm_separators.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_norm_tokens.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_compliance_profile_norm_tokens.rs"
         )),
     ),
     (
@@ -12104,80 +11215,17 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
-        "trillionnium/crates/trnm-worker-agent/src/tests_status_parse.rs",
+        "trillionnium/crates/trnm-worker-agent/src/tests_submission_dispatch_regressions.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_status_parse.rs"
+            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_submission_dispatch_regressions.rs"
         )),
     ),
     (
-        "trillionnium/crates/trnm-worker-agent/src/tests_status_parse_status.rs",
+        "trillionnium/crates/trnm-worker-agent/src/tests_worker_scalar_regressions.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_status_parse_status.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept_alias.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept_alias.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept_misc.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept_misc.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept_wrappers.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept_wrappers.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept_wrappers_delimiters.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept_wrappers_delimiters.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept_wrappers_layers.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept_wrappers_layers.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept_wrappers_quotes.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept_wrappers_quotes.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept_wrappers_unicode.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_accept_wrappers_unicode.rs"
-        )),
-    ),
-    (
-        "trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_reject.rs",
-        include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_status_parse_tx_hash_reject.rs"
+            "/../../../trillionnium/crates/trnm-worker-agent/src/tests_worker_scalar_regressions.rs"
         )),
     ),
     (

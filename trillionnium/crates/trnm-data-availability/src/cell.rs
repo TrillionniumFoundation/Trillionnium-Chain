@@ -17,6 +17,7 @@ mod closure;
 mod content_graph_v3;
 mod content_v2;
 mod custody;
+mod custody_resources;
 mod delta;
 pub mod discovery;
 mod erasure;
@@ -29,6 +30,8 @@ mod model_root;
 mod network;
 mod placement;
 pub mod pq;
+/// Opt-in research decoder with selected-guard verified encoded-byte memo.
+pub mod quantized_window_selected_memo_v1;
 mod recoverability;
 mod release;
 mod release_snapshot;
@@ -63,27 +66,50 @@ pub use bep52::{
     CELL_BEP52_PROFILE_V1, MAX_CELL_BEP52_INFO_BYTES_V1, MAX_CELL_BEP52_LEAVES_V1,
     MAX_CELL_BEP52_METAINFO_BYTES_V1, MAX_CELL_BEP52_PROOF_BYTES_V1,
 };
+#[cfg(target_os = "linux")]
+pub use bep52_peer::VerifiedCellBep52ReleaseSealedContentV3;
 pub use bep52_peer::{
     fetch_cell_bep52, fetch_cell_bep52_with_content, lookup_cell_bep52_dht_peers,
-    query_cell_bep52_dht_peers, CellBep52DhtEndpointPolicyV1, CellBep52DhtHintsV1,
+    lookup_cell_bep52_storage_dht_peers_v2, query_cell_bep52_dht_peers,
+    query_cell_bep52_storage_dht_peers_v2, CellBep52DhtEndpointPolicyV1, CellBep52DhtHintsV1,
     CellBep52DhtLookupReportV1, CellBep52DhtLookupStopV1, CellBep52DhtNodeHintV1,
     CellBep52FetchReportV1, CellBep52PeerLimitsV1, CellBep52PeerSessionV1, CellBep52PeerUsageV1,
     CellBep52SeedV1, CELL_BEP52_PEER_PROFILE_V1, MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1,
     MAX_CELL_BEP52_PEER_FRAME_BYTES_V1,
 };
 pub use bep52_peer::{
+    CellBep52ReleaseContentLimitsV3, CellBep52ReleaseContentMemberUsageV3,
+    CellBep52ReleaseContentPlanV3, CellBep52ReleaseContentReadbackV3,
+    CellBep52ReleaseContentSessionV3, CELL_BEP52_RELEASE_CONTENT_PROFILE_V3,
+};
+pub use bep52_peer::{
     CellBep52ReleaseLimitsV2, CellBep52ReleasePlanV2, CellBep52ReleaseReadUsageV2,
     CellBep52ReleaseSessionV2, CELL_BEP52_RELEASE_PROFILE_V2, MAX_CELL_BEP52_RELEASE_CHUNKS_V2,
     MAX_CELL_BEP52_RELEASE_PAYLOAD_V2,
 };
+pub use bep52_peer::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};
+pub use bep52_peer::{
+    CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1, CellBep52ReleaseSourceSessionV1,
+    CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1,
+};
 pub use bep52_storage::{
-    fetch_cell_bep52_storage_v2, CellBep52LeafLocationV2, CellBep52LeafProofV2,
-    CellBep52StorageAssemblerV2, CellBep52StorageBindingV2, CellBep52StorageFetchReportV2,
-    CellBep52StorageSeedV2, CellBep52VerifiedStorageChunkV2, CELL_BEP52_LEAF_BYTES_V2,
-    CELL_BEP52_STORAGE_PEER_PROFILE_V2, CELL_BEP52_STORAGE_PROFILE_V2,
-    MAX_CELL_BEP52_LEAF_PROOF_BYTES_V2, MAX_CELL_BEP52_STORAGE_INFO_BYTES_V2,
+    fetch_cell_bep52_storage_parallel_v1, fetch_cell_bep52_storage_parallel_with_content_v2,
+    CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
+    MAX_CELL_BEP52_PARALLEL_PEERS_V1,
+};
+pub use bep52_storage::{
+    fetch_cell_bep52_storage_v2, fetch_cell_bep52_storage_windowed_v2, CellBep52LeafLocationV2,
+    CellBep52LeafProofV2, CellBep52StorageAssemblerV2, CellBep52StorageBindingV2,
+    CellBep52StorageFetchReportV2, CellBep52StorageRequestWindowV1, CellBep52StorageSeedV2,
+    CellBep52VerifiedStorageChunkV2, CELL_BEP52_LEAF_BYTES_V2, CELL_BEP52_STORAGE_PEER_PROFILE_V2,
+    CELL_BEP52_STORAGE_PROFILE_V2, MAX_CELL_BEP52_LEAF_PROOF_BYTES_V2,
+    MAX_CELL_BEP52_REQUEST_WINDOW_V1, MAX_CELL_BEP52_STORAGE_INFO_BYTES_V2,
     MAX_CELL_BEP52_STORAGE_MAPPING_BYTES_V2, MAX_CELL_BEP52_STORAGE_METAINFO_BYTES_V2,
     MAX_CELL_BEP52_STORAGE_PIECES_V2,
+};
+pub use bep52_storage::{
+    CellBep52SourceWorkLimitsV1, CellBep52SourceWorkUsageV1, CellBep52StorageSourceSessionV1,
+    CELL_BEP52_STORAGE_SOURCE_PROFILE_V1,
 };
 pub use cache_budget::{CellCacheConfigV4, CellCacheUsageV2};
 pub use closure::{
@@ -112,6 +138,14 @@ pub use custody::{
     CellCustodySponsorStateV1, CellReleaseCustodyPolicyV1, CellReleaseCustodyReportV1,
     CellVersionCustodyContinuationV1, CellVersionCustodyReplicaContinuationV1,
     CellVersionCustodyReportV1, MAX_CELL_CUSTODY_REPLICAS_V1,
+};
+pub use custody_resources::{
+    assess_version_custody_repair_resources, CellCustodyRepairChargeV1,
+    CellCustodyRepairComponentProfileV1, CellCustodyRepairComponentV1,
+    CellCustodyRepairResourceDemandV1, CellCustodyRepairResourceLimitV1,
+    CellCustodyRepairResourcePolicyV1, CellVersionCustodyRepairEnvelopeV1,
+    MAX_CELL_CUSTODY_REPAIR_CHARGES_V1, MAX_CELL_CUSTODY_REPAIR_MULTIPLIER_V1,
+    MAX_CELL_CUSTODY_REPAIR_RESOURCES_V1,
 };
 pub use delta::{fetch_delta_to_file, CellChunkDeltaV1, CellDeltaPlanV1, MAX_CELL_DELTA_BYTES_V1};
 pub use erasure::{

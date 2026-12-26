@@ -1,0 +1,53 @@
+name: chain-native-cell-task-computation-dev
+on:
+  push:
+    branches: [fix/chain-cell-task-computation-ci-20261201-fadf]
+permissions:
+  contents: read
+concurrency:
+  group: native-cell-task-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  CI: "true"
+  CARGO_INCREMENTAL: "0"
+  CARGO_BUILD_JOBS: "2"
+  RUST_TEST_THREADS: "1"
+  CARGO_TERM_COLOR: never
+  RUSTUP_TOOLCHAIN: "1.95.0"
+  PYTHONDONTWRITEBYTECODE: "1"
+  TRNM_EXPECTED_SOURCE_SHA: ${{ github.sha }}
+jobs:
+  offline-native-controls:
+    name: Offline native Task-bound Cell correctness
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout exact isolated candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.TRNM_EXPECTED_SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify complete original source before any execution
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/cell-task-observations/source-before.json"
+      - name: Create isolated Cargo download location
+        run: printf 'CARGO_HOME=%s/cargo-cell-task\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Install original pinned Rust tools
+        run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy
+      - name: Run original scopes and new controls after formatting and source gates
+        run: python3 -B scripts/ci/qualify_native_cell_task_computation_dev_v1.py --phase native --out "$RUNNER_TEMP/cell-task-observations/native" --target "$RUNNER_TEMP/cell-task-target-native"
+      - name: Prepare original pinned PQ provider for all-feature Clippy
+        run: bash scripts/ci/prepare_pq_provider.sh
+      - name: Run complete workspace strict Clippy in a separate fresh target
+        run: python3 -B scripts/ci/qualify_native_cell_task_computation_dev_v1.py --phase clippy --out "$RUNNER_TEMP/cell-task-observations/clippy" --target "$RUNNER_TEMP/cell-task-target-clippy"
+      - name: Verify complete source after success or failure
+        if: always()
+        run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/cell-task-observations/source-after.json"
+      - name: Retain complete original logs and explicit limits
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-cell-task-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cell-task-observations/
+          if-no-files-found: error
+          retention-days: 30

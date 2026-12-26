@@ -25,16 +25,33 @@ use super::{
 
 mod bencode;
 mod dht;
+mod nonblocking;
 mod release;
 pub use dht::{
-    lookup_cell_bep52_dht_peers, query_cell_bep52_dht_peers, CellBep52DhtEndpointPolicyV1,
-    CellBep52DhtHintsV1, CellBep52DhtLookupReportV1, CellBep52DhtLookupStopV1,
-    CellBep52DhtNodeHintV1, MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1,
+    lookup_cell_bep52_dht_peers, lookup_cell_bep52_storage_dht_peers_v2,
+    query_cell_bep52_dht_peers, query_cell_bep52_storage_dht_peers_v2,
+    CellBep52DhtEndpointPolicyV1, CellBep52DhtHintsV1, CellBep52DhtLookupReportV1,
+    CellBep52DhtLookupStopV1, CellBep52DhtNodeHintV1, MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1,
+};
+#[cfg(unix)]
+pub(super) use nonblocking::read_available;
+pub(super) use nonblocking::{IncomingFrame, OutgoingFrame};
+#[cfg(target_os = "linux")]
+pub use release::VerifiedCellBep52ReleaseSealedContentV3;
+pub use release::{
+    CellBep52ReleaseContentLimitsV3, CellBep52ReleaseContentMemberUsageV3,
+    CellBep52ReleaseContentPlanV3, CellBep52ReleaseContentReadbackV3,
+    CellBep52ReleaseContentSessionV3, CELL_BEP52_RELEASE_CONTENT_PROFILE_V3,
 };
 pub use release::{
     CellBep52ReleaseLimitsV2, CellBep52ReleasePlanV2, CellBep52ReleaseReadUsageV2,
     CellBep52ReleaseSessionV2, CELL_BEP52_RELEASE_PROFILE_V2, MAX_CELL_BEP52_RELEASE_CHUNKS_V2,
     MAX_CELL_BEP52_RELEASE_PAYLOAD_V2,
+};
+pub use release::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};
+pub use release::{
+    CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1, CellBep52ReleaseSourceSessionV1,
+    CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1,
 };
 #[cfg(test)]
 mod tests;
@@ -196,6 +213,10 @@ impl CellBep52PeerSessionV1 {
         Ok((Instant::now() + self.limits.request_timeout).min(self.limits.deadline))
     }
 
+    pub(super) fn has_connection_allowance(&self) -> bool {
+        self.usage.connection_attempts + self.usage.dht_query_attempts < self.limits.max_connections
+    }
+
     pub(super) fn connection(&mut self) -> CellResultV1<()> {
         self.check(self.limits.deadline)?;
         require(
@@ -203,11 +224,7 @@ impl CellBep52PeerSessionV1 {
                 && self.usage.sent_bytes < self.limits.max_sent_bytes,
             "BEP52 connection byte reservation",
         )?;
-        require(
-            self.usage.connection_attempts + self.usage.dht_query_attempts
-                < self.limits.max_connections,
-            "BEP52 connection budget",
-        )?;
+        require(self.has_connection_allowance(), "BEP52 connection budget")?;
         self.usage.connection_attempts += 1;
         Ok(())
     }
@@ -361,8 +378,14 @@ pub struct CellBep52FetchReportV1 {
     pub info_hash: CellDigestV1,
     pub payload_sha256: CellDigestV1,
     pub payload_bytes: u64,
+    /// Original manifest references already cached and verified at entry.
+    /// Repeated references to the same cached object each count once here.
     pub cached_chunks: usize,
+    /// Distinct chunk objects actually received, verified and written by this
+    /// fetch. Repeated manifest references do not create extra downloads.
     pub downloaded_chunks: usize,
+    /// Verified payload bytes written by this fetch, excluding wire overhead.
+    /// Failed/partial wire bytes remain charged in the same session's usage.
     pub downloaded_bytes: u64,
     pub supplying_peers: BTreeSet<SocketAddr>,
 }
@@ -561,7 +584,6 @@ fn fetch_pinned(
     require(missing.is_empty(), "BEP52 pinned chunks unavailable")?;
     plan.verify_complete(store, session)?;
     session.check(session.limits.deadline)?;
-    report.downloaded_chunks = manifest.chunks().len() - report.cached_chunks;
     session.usage.completed_fetches += 1;
     Ok(report)
 }
@@ -664,6 +686,7 @@ fn fetch_peer(
                 session.check(deadline)?;
                 store.put_chunk_with_deadline(chunk, &body[9..], Some(session.limits.deadline))?;
                 missing.remove(&chunk.sha256);
+                report.downloaded_chunks += 1;
                 report.downloaded_bytes += chunk.size as u64;
                 report.supplying_peers.insert(peer);
                 break;

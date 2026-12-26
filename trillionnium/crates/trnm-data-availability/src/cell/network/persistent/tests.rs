@@ -122,6 +122,8 @@ fn accept(listener: &TcpListener) -> TcpStream {
     loop {
         match listener.accept() {
             Ok((stream, _)) => {
+                // Accepted mode is platform-dependent; these bounded test reads block.
+                stream.set_nonblocking(false).unwrap();
                 stream
                     .set_read_timeout(Some(Duration::from_secs(2)))
                     .unwrap();
@@ -1012,4 +1014,55 @@ fn original_cancellation_stops_waiting_pool_request_without_new_frame_or_dial() 
         listener.accept().unwrap_err().kind(),
         io::ErrorKind::WouldBlock
     );
+}
+
+#[test]
+fn persistent_profiles_use_nodelay_with_exact_frame_and_byte_accounting() {
+    let (_dir, path, manifest, payload) = fixture();
+    let store = CellStoreV1::open_read_only(&path).unwrap();
+    for profile in [WireProfile::OrderedV2, WireProfile::RarestFirstV3] {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let mut client = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+        let mut server = accept(&listener);
+        server.set_nodelay(false).unwrap();
+        let limit = Duration::from_secs(3);
+        client.set_read_timeout(Some(limit)).unwrap();
+        client.set_write_timeout(Some(limit)).unwrap();
+        let expected = [
+            response(profile.response_magic(), &manifest.encode()),
+            response(profile.response_magic(), &payload[..16_384]),
+        ];
+        let budget = (expected[0].len() + expected[1].len()) as u64;
+        let responses = ResponseBudget::new(budget);
+        let remaining = AtomicU64::new(2);
+        thread::scope(|scope| {
+            let reader = scope.spawn(|| {
+                for (request, wire) in [
+                    (query(1, manifest.id()), &expected[0]),
+                    (query(2, manifest.chunks()[0].sha256), &expected[1]),
+                ] {
+                    let mut q = request;
+                    q[..4].copy_from_slice(profile.request_magic());
+                    client.write_all(&q).unwrap();
+                    let mut received = vec![0; wire.len()];
+                    client.read_exact(&mut received).unwrap();
+                    assert_eq!(&received, wire);
+                }
+            });
+            let completed = serve_connection_profile(
+                &mut server,
+                &store,
+                &AtomicBool::new(false),
+                Instant::now() + limit,
+                (2, profile),
+                &remaining,
+                &responses,
+            );
+            assert_eq!(completed, 2);
+            reader.join().unwrap();
+        });
+        assert!(server.nodelay().unwrap());
+        assert_eq!(remaining.load(Ordering::Relaxed), 0);
+        assert_eq!(responses.received().unwrap(), budget);
+    }
 }

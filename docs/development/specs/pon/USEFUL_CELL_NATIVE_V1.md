@@ -35,12 +35,16 @@ full replay. The verified return type cannot be deserialized from producer JSON.
 
 ## Who supplies expected context
 
-`Node::cell_expected_from_owner` is the only constructor for
+`Node::cell_expected_from_owner` is the original unbound constructor for
 `ExpectedCellTask`. It accepts the owner's independently retained canonical
 admission bytes and exact SHA-256 pin. It obtains network, parameters, parent
 ID, state root, height and protocol time by replaying the Node's verified state
 at the selected parent. Producer claim fields cannot construct the parent
 context or become authoritative expected context.
+
+The separately named [native Task development bridge](NATIVE_CELL_TASK_COMPUTATION_DEV_V1.md)
+can derive a new claim namespace from verified native reservation/begin pins.
+It preserves this unbound profile and supplies no public context setter/import.
 
 The SHA-256 pin binds bytes; it does not authenticate a person or confer a
 permission. The caller remains responsible for the owner channel. The CLI
