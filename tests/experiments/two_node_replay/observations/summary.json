@@ -1,0 +1,272 @@
+{
+  "files_sha256": {
+    "Cargo.lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+    "Cargo.toml": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+    "replay.rs": "80acf0cb1c0716420e44887b4a94a6981039a77ff53c8c150a5a90dc7354d1f8",
+    "run.py": "70d202130b460f84b6ae845bdce4ad1bce699c4bfd3569ab6b2b0a68d2985b20"
+  },
+  "local_confirmed_per_wall_second": {
+    "1": {
+      "max": 15.078265531555136,
+      "median": 8.203296414928298,
+      "min": 6.892620520400886
+    },
+    "16": {
+      "max": 256.1828432287618,
+      "median": 191.80643316738897,
+      "min": 81.68777880843021
+    },
+    "64": {
+      "max": 488.5576191042768,
+      "median": 384.2087525257185,
+      "min": 299.73927464883667
+    },
+    "256": {
+      "max": 932.4861436884546,
+      "median": 649.6470818112437,
+      "min": 443.83610426382427
+    }
+  },
+  "production_activation": false,
+  "runs": [
+    {
+      "batches": {
+        "1": {
+          "all_packet_bytes": 794138,
+          "confirmed": 10,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 6.892620520400886,
+          "logical_transactions_per_second_including_tail": 0.0625,
+          "mean_loaded_packet_bytes": 49709.0,
+          "wall_seconds_including_tail": 1.450827007
+        },
+        "16": {
+          "all_packet_bytes": 824288,
+          "confirmed": 160,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 81.68777880843021,
+          "logical_transactions_per_second_including_tail": 1.0,
+          "mean_loaded_packet_bytes": 52724.0,
+          "wall_seconds_including_tail": 1.958677324
+        },
+        "64": {
+          "all_packet_bytes": 920768,
+          "confirmed": 640,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 488.5576191042768,
+          "logical_transactions_per_second_including_tail": 4.0,
+          "mean_loaded_packet_bytes": 62372.0,
+          "wall_seconds_including_tail": 1.309978547
+        },
+        "256": {
+          "all_packet_bytes": 1306688,
+          "confirmed": 2560,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 649.6470818112437,
+          "logical_transactions_per_second_including_tail": 16.0,
+          "mean_loaded_packet_bytes": 100964.0,
+          "wall_seconds_including_tail": 3.940601092
+        }
+      },
+      "csv_sha256": "4f078066ead2edf48aa9b0dbc56217a905647d0850750d5770d98b56c94a3663",
+      "order": [
+        1,
+        16,
+        64,
+        256
+      ]
+    },
+    {
+      "batches": {
+        "1": {
+          "all_packet_bytes": 794138,
+          "confirmed": 10,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 15.078265531555136,
+          "logical_transactions_per_second_including_tail": 0.0625,
+          "mean_loaded_packet_bytes": 49709.0,
+          "wall_seconds_including_tail": 0.663206254
+        },
+        "16": {
+          "all_packet_bytes": 824288,
+          "confirmed": 160,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 229.00249698311396,
+          "logical_transactions_per_second_including_tail": 1.0,
+          "mean_loaded_packet_bytes": 52724.0,
+          "wall_seconds_including_tail": 0.698682338
+        },
+        "64": {
+          "all_packet_bytes": 920768,
+          "confirmed": 640,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 306.3524956723641,
+          "logical_transactions_per_second_including_tail": 4.0,
+          "mean_loaded_packet_bytes": 62372.0,
+          "wall_seconds_including_tail": 2.08909674
+        },
+        "256": {
+          "all_packet_bytes": 1306688,
+          "confirmed": 2560,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 443.83610426382427,
+          "logical_transactions_per_second_including_tail": 16.0,
+          "mean_loaded_packet_bytes": 100964.0,
+          "wall_seconds_including_tail": 5.767894895
+        }
+      },
+      "csv_sha256": "08d395ed7783b32ba787d9bb81be6378c55961234c078060c73be0c77c7c2cb9",
+      "order": [
+        256,
+        64,
+        16,
+        1
+      ]
+    },
+    {
+      "batches": {
+        "1": {
+          "all_packet_bytes": 794138,
+          "confirmed": 10,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 6.945995036540592,
+          "logical_transactions_per_second_including_tail": 0.0625,
+          "mean_loaded_packet_bytes": 49709.0,
+          "wall_seconds_including_tail": 1.439678541
+        },
+        "16": {
+          "all_packet_bytes": 824288,
+          "confirmed": 160,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 191.80643316738897,
+          "logical_transactions_per_second_including_tail": 1.0,
+          "mean_loaded_packet_bytes": 52724.0,
+          "wall_seconds_including_tail": 0.834174315
+        },
+        "64": {
+          "all_packet_bytes": 920768,
+          "confirmed": 640,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 384.2087525257185,
+          "logical_transactions_per_second_including_tail": 4.0,
+          "mean_loaded_packet_bytes": 62372.0,
+          "wall_seconds_including_tail": 1.665761115
+        },
+        "256": {
+          "all_packet_bytes": 1306688,
+          "confirmed": 2560,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 499.4473407396818,
+          "logical_transactions_per_second_including_tail": 16.0,
+          "mean_loaded_packet_bytes": 100964.0,
+          "wall_seconds_including_tail": 5.125665493
+        }
+      },
+      "csv_sha256": "67fcbaadeb8a62ce22faa3916af887f0e540e6e58ce62df32dd22ab90802365a",
+      "order": [
+        1,
+        16,
+        64,
+        256
+      ]
+    },
+    {
+      "batches": {
+        "1": {
+          "all_packet_bytes": 794138,
+          "confirmed": 10,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 8.203296414928298,
+          "logical_transactions_per_second_including_tail": 0.0625,
+          "mean_loaded_packet_bytes": 49709.0,
+          "wall_seconds_including_tail": 1.219022146
+        },
+        "16": {
+          "all_packet_bytes": 824288,
+          "confirmed": 160,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 111.15705618205116,
+          "logical_transactions_per_second_including_tail": 1.0,
+          "mean_loaded_packet_bytes": 52724.0,
+          "wall_seconds_including_tail": 1.439404798
+        },
+        "64": {
+          "all_packet_bytes": 920768,
+          "confirmed": 640,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 299.73927464883667,
+          "logical_transactions_per_second_including_tail": 4.0,
+          "mean_loaded_packet_bytes": 62372.0,
+          "wall_seconds_including_tail": 2.135188993
+        },
+        "256": {
+          "all_packet_bytes": 1306688,
+          "confirmed": 2560,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 932.4861436884546,
+          "logical_transactions_per_second_including_tail": 16.0,
+          "mean_loaded_packet_bytes": 100964.0,
+          "wall_seconds_including_tail": 2.745349105
+        }
+      },
+      "csv_sha256": "1ce0e5e947584559f1ee5381e8ab2ea154d74d04921556511443d7625b536689",
+      "order": [
+        256,
+        64,
+        16,
+        1
+      ]
+    },
+    {
+      "batches": {
+        "1": {
+          "all_packet_bytes": 794138,
+          "confirmed": 10,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 14.809277395630053,
+          "logical_transactions_per_second_including_tail": 0.0625,
+          "mean_loaded_packet_bytes": 49709.0,
+          "wall_seconds_including_tail": 0.675252393
+        },
+        "16": {
+          "all_packet_bytes": 824288,
+          "confirmed": 160,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 256.1828432287618,
+          "logical_transactions_per_second_including_tail": 1.0,
+          "mean_loaded_packet_bytes": 52724.0,
+          "wall_seconds_including_tail": 0.624553924
+        },
+        "64": {
+          "all_packet_bytes": 920768,
+          "confirmed": 640,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 430.1083636852909,
+          "logical_transactions_per_second_including_tail": 4.0,
+          "mean_loaded_packet_bytes": 62372.0,
+          "wall_seconds_including_tail": 1.487997105
+        },
+        "256": {
+          "all_packet_bytes": 1306688,
+          "confirmed": 2560,
+          "follower_state_equal_after_reopen": true,
+          "local_confirmed_per_wall_second": 914.9003217761256,
+          "logical_transactions_per_second_including_tail": 16.0,
+          "mean_loaded_packet_bytes": 100964.0,
+          "wall_seconds_including_tail": 2.798119029
+        }
+      },
+      "csv_sha256": "4960574b53f316495e4aec9dc7652539585164bab907abd7644fbf693a4d4d84",
+      "order": [
+        1,
+        16,
+        64,
+        256
+      ]
+    }
+  ],
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "schema": "trnm-local-two-node-replay-v1",
+  "scope": "one process, two temporary SQLite nodes, in-memory packets, logical clock",
+  "wan_tps": null
+}

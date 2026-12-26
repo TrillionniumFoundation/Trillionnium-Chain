@@ -1,0 +1,238 @@
+{
+  "cell_bep52_cost_v1": {
+    "chunk_checks": 399,
+    "network_requests": 0,
+    "trials": 15
+  },
+  "cell_rs46_cost_v1": {
+    "chunk_checks": 207,
+    "network_requests": 0,
+    "trials": 12
+  },
+  "delta": {
+    "accounting": "Fixed original base. Response bytes exclude requests, TCP/IP and the separately supplied local recipes. Cache comparisons cover all nine versions. Positive overhead means more logical bytes than nine full payload copies.",
+    "additional_versions_per_group": 8,
+    "base_versions_local": 1,
+    "chunk_bytes": 16384,
+    "groups": {
+      "chunk-reordering": {
+        "connection_attempts": 0,
+        "downloaded_payload_bytes": 0,
+        "local_recipe_bytes": 7480,
+        "logical_cache_overhead_bytes": -2088909,
+        "received_response_bytes": 0
+      },
+      "dense-full-change": {
+        "connection_attempts": 128,
+        "downloaded_payload_bytes": 2097152,
+        "local_recipe_bytes": 7480,
+        "logical_cache_overhead_bytes": 12339,
+        "received_response_bytes": 2098304
+      },
+      "identical": {
+        "connection_attempts": 0,
+        "downloaded_payload_bytes": 0,
+        "local_recipe_bytes": 7480,
+        "logical_cache_overhead_bytes": -2095781,
+        "received_response_bytes": 0
+      },
+      "one-to-eight-byte-shift": {
+        "connection_attempts": 128,
+        "downloaded_payload_bytes": 2097152,
+        "local_recipe_bytes": 7480,
+        "logical_cache_overhead_bytes": 12339,
+        "received_response_bytes": 2098304
+      },
+      "single-chunk-sparse-change": {
+        "connection_attempts": 8,
+        "downloaded_payload_bytes": 131072,
+        "local_recipe_bytes": 7480,
+        "logical_cache_overhead_bytes": -1957581,
+        "received_response_bytes": 131144
+      }
+    },
+    "payload_bytes": 262144
+  },
+  "earlier_cell_result": "One 10-second retained shard deadline expired in shard_plan_paged.rs line 53 on a shared host. A single-test retry passed in 6.09s with the original deadline. The serial library run is a separate observation. The earlier run overlaps the library inventory.",
+  "earlier_cell_test": "cell::version_retention::tests::shard_plan::capacity::paged::paged_shard_root_crosses_128_with_shared_version_and_page_local_source_staging",
+  "environment": "Linux x86_64, Rust 1.95.0, locked offline, shared CPU, synthetic bytes only",
+  "example_sha256": {
+    "cell_bep52_cost_v1": "b50cc1f84708221e922beebcda538825f642d68a2ff8557b6cdc9d1c4e0d97c2",
+    "cell_delta_workload_observer": "46ccb76a9f3f6d3cd70f98c33dc1b4469fabb9bb8078e800aa9099fefbe6ed8f",
+    "cell_residency_observer": "7f5046f9e95632480667d0fe3aaf9e58e79a8db3f23f69f511da99779d23b382",
+    "cell_rs46_cost_v1": "4016f977622858c514564c75a25a7101b3de1053382b857b125723516dd7ccc2",
+    "cell_serving_ab_observer": "0e4cb7afa0de9d5f67e5c3b52f08adcd15b7a8af2699f4f2a35ba7af65d532ff"
+  },
+  "external_integration_each_of_three_pairs": [
+    {
+      "chunks": 6,
+      "connections": 4,
+      "payload": 32958,
+      "rx": 34347,
+      "stage": "empty_cache",
+      "tx": 658,
+      "verified": 32958
+    },
+    {
+      "chunks": 1,
+      "connections": 1,
+      "payload": 78,
+      "rx": 421,
+      "stage": "changed_tail",
+      "tx": 156,
+      "verified": 32958
+    },
+    {
+      "chunks": 0,
+      "connections": 0,
+      "payload": 0,
+      "rx": 0,
+      "stage": "offline_second",
+      "tx": 0,
+      "verified": 32958
+    },
+    {
+      "chunks": 0,
+      "connections": 0,
+      "payload": 0,
+      "rx": 0,
+      "stage": "offline_first",
+      "tx": 0,
+      "verified": 32958
+    }
+  ],
+  "external_integration_scope": "Synthetic two-copy layout on one host. Application byte counters exclude owner metadata, out-of-band source selection and TCP/IP. Each read verifies all 8193 F32 values. No model forward or admission to production.",
+  "external_integration_sha256": {
+    "rolling_release.rs": "401fbae3259edb157899337a7f845ce8f0e95312bb179818a1a1068a7408bdc2",
+    "run.py": "bbbc33cfe899c51e22d6f9ba94b28faaeb62cb588279b6689a752ffd5ddd5270"
+  },
+  "profile": "release",
+  "reproduction": {
+    "cargo_workspace": "trillionnium",
+    "cli": "cargo test --offline --locked -p trnm-data-availability --bins --test '*_cli' --no-fail-fast -- --test-threads=1",
+    "doc": "cargo test --offline --locked -p trnm-data-availability --doc",
+    "earlier_cell_run": "cargo test --offline --locked -p trnm-data-availability --lib cell:: -- --test-threads=3",
+    "example_runs": "Run each of the four non-serving binaries once, then ten fresh cell_serving_ab_observer processes with a writable scratch directory and distinct run IDs.",
+    "examples_build": "cargo build --offline --locked --release -p trnm-data-availability --example cell_bep52_cost_v1 --example cell_delta_workload_observer --example cell_residency_observer --example cell_rs46_cost_v1 --example cell_serving_ab_observer",
+    "experiment_from_root": "python3 tests/experiments/cell_rolling_release/run.py --offline",
+    "native_lib": "cargo test --offline --locked -p trnm-data-availability --lib -- --test-threads=1",
+    "test_environment": "CARGO_PROFILE_TEST_DEBUG=0 CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=3"
+  },
+  "residency": {
+    "cold": {
+      "connection_attempts": 9,
+      "downloaded_bytes": 70656,
+      "downloaded_chunks": 6,
+      "received_response_bytes": 71667
+    },
+    "cold_to_first_verified_local_use_ns": 74722720,
+    "disk_warm_to_first_verified_local_use_ns": 462238,
+    "hot_complete_readback": {
+      "maximum_ns": 9214835,
+      "median_nearest_rank_ns": 39199,
+      "minimum_ns": 38919,
+      "p95_nearest_rank_ns": 68804,
+      "sample_count": 1000,
+      "sampling_scope": "1000 sequential full-payload checks in one process; not independent request-tail qualification",
+      "wall_ns": 121444494
+    },
+    "local": {
+      "base_buffers_shared_between_closures": 4,
+      "chunk_references": 12,
+      "fixed_disk_version_prepared_without_peers": true,
+      "hot_accesses": 1000,
+      "rehashed_payload_bytes": 70656000,
+      "resident_closures": 2,
+      "resident_hit_fetch": false,
+      "selected_generation": 2,
+      "unique_chunks": 7,
+      "unique_payload_bytes": 74752
+    },
+    "route_prefetch": {
+      "cached_chunks": 5,
+      "connection_attempts": 2,
+      "downloaded_bytes": 4096,
+      "downloaded_chunks": 1,
+      "preserved_previous_selection": true,
+      "received_response_bytes": 4388
+    }
+  },
+  "scope": "Single revision and loopback host. No WAN, independent administration, GPU, inference, ledger or production qualification. Timings include shared host contention. Repetitions are descriptive.",
+  "serving": {
+    "aggregate_output_MiB_per_second": 1.208126,
+    "connections_per_native_cold_fetch": 17,
+    "connections_per_native_warm_fetch": 0,
+    "expected_refusals": 10,
+    "native_fetch_and_publish": {
+      "cold": {
+        "max_ns": 751679803,
+        "median_ns": 164950691.0,
+        "min_ns": 56532076,
+        "nearest_rank_p95_ns": 381130922,
+        "samples": 80
+      },
+      "warm": {
+        "max_ns": 85721964,
+        "median_ns": 22762987.5,
+        "min_ns": 3560563,
+        "nearest_rank_p95_ns": 56744292,
+        "samples": 80
+      }
+    },
+    "scope": "Each measured process includes fixture setup, probes, one expected refusal, native fetches, independent output hashes, service drain and cleanup. MiB/s includes local warm outputs, not network speed. Native phase statistics include fetch and publication only.",
+    "source": "cell_serving_ab_observer, single build only, 8 cold / warm pairs per process",
+    "trials": 10,
+    "verified_output_bytes": 41943040,
+    "verified_outputs": 160,
+    "whole_run_ns": [
+      5106861194,
+      3999044084,
+      2479488941,
+      2757155479,
+      3024234354,
+      2294524787,
+      3432895219,
+      2870570505,
+      2726111208,
+      4418240383
+    ]
+  },
+  "source_ref": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "tests": {
+    "cli": {
+      "failed": 0,
+      "filtered_out": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 47
+    },
+    "doc": {
+      "failed": 0,
+      "filtered_out": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 17
+    },
+    "earlier_cell_run": {
+      "failed": 1,
+      "filtered_out": 22,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 918
+    },
+    "external_integration": {
+      "failed": 0,
+      "filtered_out": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1
+    },
+    "native_lib": {
+      "failed": 0,
+      "filtered_out": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 941
+    }
+  }
+}
