@@ -1,4 +1,6 @@
-use super::super::{begin_cpu, begin_cpu_observed, Control, HistoryImportObserver};
+use super::super::HistoryImportObserver;
+#[cfg(target_os = "linux")]
+use super::super::{begin_cpu, begin_cpu_observed, Control};
 use super::*;
 use std::sync::atomic::AtomicUsize;
 

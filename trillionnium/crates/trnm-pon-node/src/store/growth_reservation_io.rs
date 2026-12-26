@@ -587,6 +587,7 @@ mod tests {
         symlink(&data, &receipt).unwrap();
         assert!(read(&target).is_err());
         fs::remove_file(&receipt).unwrap();
+        #[cfg(not(target_vendor = "apple"))]
         rustix::fs::mknodat(
             File::open(&target).unwrap(),
             RECEIPT,
@@ -595,6 +596,8 @@ mod tests {
             0,
         )
         .unwrap();
+        #[cfg(target_vendor = "apple")]
+        crate::apple_test_fifo(&receipt).unwrap();
         assert!(read(&target).is_err());
         fs::remove_file(&receipt).unwrap();
         fs::hard_link(&data, &receipt).unwrap();

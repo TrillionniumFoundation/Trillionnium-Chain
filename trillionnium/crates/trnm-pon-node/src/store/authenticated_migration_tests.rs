@@ -1808,6 +1808,7 @@ fn growth_rehearsal_file_reads_refuse_fifo_replacement_before_open() {
         let mut replace = |point| {
             if point == growth_rehearsal::FileReadProgress::BeforeOpen {
                 fs::rename(&path, directory.join("retained"))?;
+                #[cfg(not(target_vendor = "apple"))]
                 rustix::fs::mknodat(
                     File::open(&directory)?,
                     name,
@@ -1816,6 +1817,8 @@ fn growth_rehearsal_file_reads_refuse_fifo_replacement_before_open() {
                     0,
                 )
                 .map_err(std::io::Error::from)?;
+                #[cfg(target_vendor = "apple")]
+                crate::apple_test_fifo(&path)?;
                 fs::write(directory.join("fifo-ready"), b"ready")?;
             }
             Ok(())
