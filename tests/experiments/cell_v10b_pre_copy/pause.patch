@@ -1,0 +1,29 @@
+--- a/trillionnium/crates/trnm-pon-node/src/store/storage_service/shard.rs
++++ b/trillionnium/crates/trnm-pon-node/src/store/storage_service/shard.rs
+@@ -146,6 +146,12 @@
+             .map_err(owner_error)?;
+         ensure(!target.retired, "NATIVE_CELL_TARGET_RETIRED")?;
+         storage_deadline(deadline)?;
++        // Test-only orderly return after reservation, before the first intent.
++        if std::env::args().nth(1).as_deref() == Some("reserve")
++            && request.claim.claim[1] == 0
++        {
++            return Err("PAUSE_BEFORE_INTENT".into());
++        }
+         let owner = request.contract.owner();
+         let replay = budgets
+             .begin_effect_in_window(
+@@ -158,6 +164,13 @@
+             )
+             .map_err(owner_error)?;
+         storage_deadline(deadline)?;
++        // Test-only orderly return after the first intent, before publication.
++        if std::env::args().nth(1).as_deref() == Some("intent")
++            && request.claim.claim[1] == 0
++            && replay == NativeBudgetReplayV1::New
++        {
++            return Err("PAUSE_AFTER_INTENT".into());
++        }
+         let (target, stored) = match replay {
+             NativeBudgetReplayV1::New => provider
+                 .publish(&request.contract, operation, cache, deadline)

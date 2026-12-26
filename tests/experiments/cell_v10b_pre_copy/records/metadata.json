@@ -1,0 +1,298 @@
+{
+  "build_inputs": {
+    "accounts.rs": "3ba544b54f7880cb6a5b07e6d6a430db61eec625d9a4233153fa9a9d5e8d9ed9",
+    "catalog.rs": "6e0e1bf274368f31b330bbb4c2584eaf2fd138e9546916d72ea550d9bc7eedeb",
+    "development_fixture.rs": "3aa57eb43cbcd3e625ca540d2eb00064596df1abfe339efd62f06adec6f9de4e",
+    "early.rs": "f2d34748aaa6633374f294f34b5282fc48d20c741e0b5cb17bd9529705397cc1"
+  },
+  "builds": {
+    "ordinary": {
+      "binary": "b4d9f1cb7c1a4a81a1c50cd57ee867b8646eeb0dbc564e9c18414ad349df4411",
+      "rlibs": {
+        "hex": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+        "serde_json": "a5ddeb0baf9f12d933f2ce1e6afb980f66de3d01c321b698aa1885baa95a8798",
+        "trnm_crypto_primitives": "30cefd4ef4fe244f803d075f566a270eac8a874fc2f3d4b3a4d4108d9a4594e9",
+        "trnm_data_availability": "93b6443a171c3c3565cff737bac3266f1cda43315b78ac48a44473d686f054f8",
+        "trnm_mvcc_fee": "14d7b8eded21153535830164222b9c4b38346320bfb19dd573e2eebc1127f2b7",
+        "trnm_pon_node": "9f29d42867c7c124433d00bf5cd06189fc58058fdba001206d2ae851581632a2",
+        "trnm_protocol": "b622b5177ffd743723625f9b3b26f506f582c29894c769fa7fbbff22fbd8e81e",
+        "trnm_service_settlement": "38555754feb679478630839c95b28f4ec0c9b8ae6a0b0cc4c19708da40c7fae8"
+      }
+    },
+    "stop": {
+      "binary": "5e9f4b0a446629eb736c95082d51d141c4f445b3f3a10db0e2d772ebcabbcba3",
+      "rlibs": {
+        "hex": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+        "serde_json": "e68e6f44e84d7a3592331547b1940e5e69e17a2ba82689b74264943865e3f7ad",
+        "trnm_crypto_primitives": "0014977e19b03691656b6f403de081fc9b855c5273f647ef0e0368ee604c8b69",
+        "trnm_data_availability": "20ed66dc03408977cd5880a3d06ae00a7a8a4e74b2ea92d140bf4a81ba3a7249",
+        "trnm_mvcc_fee": "9e3834db74cf90b98d23283473e624a0f67194f7f777dc81df859ccc8481380a",
+        "trnm_pon_node": "055ea76e295c240483fc285ad31337c4cf463c3c1b1449d5b988e03f81d0de86",
+        "trnm_protocol": "9a7386502e50a673a1b1159a28ac261c1b3c3e28e59a148499d51dcf0344550b",
+        "trnm_service_settlement": "42dd6d5eadbfad4370acbe84d050721c3bca115c22d859d924fc57f166cc6b2a"
+      }
+    }
+  },
+  "candidate": {
+    "baseline": {
+      "files": 322,
+      "listing": "8bbc7a665ebeaa7d57ae0776fbbadb71d111b329b301e058a9a1e5641e19d0a1",
+      "lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+      "sha": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+      "tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51"
+    },
+    "fixture": "d8d9913245440fcbd86887d3bc27d0cd92444ca591ca96fd90b7a798b2e15a8c",
+    "owner_sources": {
+      "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+      "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+      "trillionnium/crates/trnm-data-availability/src/cell/erasure/provider.rs": "0d4f75ab92c9c4350ebc3c014244ae723cfdbd67a5b81af605bbfbd8931a9773",
+      "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs": "cc8e6866fd175d6b11ce5502330bcd0e605cd1d94d3420061f437534d6553708",
+      "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan/file.rs": "bcb188315f9fbc48cced3ed661b9f5c454f5a895ba0b4ad2bdbf38f381e35a51",
+      "trillionnium/crates/trnm-data-availability/src/cell/retained.rs": "e9b4e6e1dde309ec644e0a80ed702eb098c3a5cb788f9153ffa1de0c78354128",
+      "trillionnium/crates/trnm-data-availability/src/cell/retention.rs": "b6295308de834a6610cb133f4c810556c426d6da4fdcdc458a99838c5bb00904",
+      "trillionnium/crates/trnm-data-availability/src/cell/store.rs": "d7f91b3aa3def4ae7c37fd5b3c9b2f66c673dcb88848c00a56537920591b7319",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs": "34a0af3447bf09a13f61e734127c266addaf1a621993371521bc4a52c4fa04bd",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_content_closure_v3.rs": "65bd7171aa9f70d8c2c426f9e024d47e0c98728d804896f3bd41c807e254227a",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_retention.rs": "ffb0e8d915f22b6cce597a2c5883825a70c397c2f4fffd1da922b53b9eb1c11b",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_retention/catalog.rs": "0515ca5b6db2438387747ec0963bdd7d6fffd5d5df469ac256e7cbaf09fb5be7",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_retention/codec.rs": "056063f3bfbf83cb4aeab60a56746fd154ec11599f0d391919d6a9d954bde5b1",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_retention/inventory.rs": "214e4e46294dd28598285c763a5ad73a9d42d3f050ff9e1e2b9817510fcd612c",
+      "trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs": "a049f3a7ed9a5b849827df2622c9e5f80f8bd1f57ea831a0f16a314ddbb1846e",
+      "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs": "86365541647e8ded120c87c43959074578ad78c933baeab4e4b0b9387b2c5059",
+      "trillionnium/crates/trnm-pon-node/src/store/funding.rs": "d2a1fb9c474b4e95b1c5f295aa16a23325e7cbad386ad2cf8bf7769473bda9fc",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/shard.rs": "6d5ed788928927bce0aaad7a6292ea0fc74d3740c8eee96c445fbbfe4553726d",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/shard/plan.rs": "9b2a8c33581acd7c7986e8a8546aef5acf6c771dcec49bd6bcab59e654de235b",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/version.rs": "3c39464b2754e3ea5fac754694abf96a89725372d7c1e1c6c3266578b62e33c9",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/version_shard_plan_tests.rs": "d10e7a28a800344700ba21e936dc8421a16123c0ad7ad3809a03fae1b298670f",
+      "trillionnium/crates/trnm-service-settlement/src/native_budget.rs": "ca9cbdcf910d777d703793fcb0667426f3003c7c76b4c99feb750dc01815fe81"
+    }
+  },
+  "drivers": {
+    "early.rs": "f2d34748aaa6633374f294f34b5282fc48d20c741e0b5cb17bd9529705397cc1",
+    "observe.py": "0786fa9864122e35acb47355c22674029f67cb77a90f96250b4cb731a2166cd0",
+    "pause.patch": "fd56b55bbc3c71e5b609f0201a1e4fa45f8a9f270e3c03c169820316de4f44cb",
+    "prepare.py": "051b3b97e7fb1fe41b630050dbfbc97a5f63d5e9d8f83063c9ab2460b1d0e43c"
+  },
+  "pilot": false,
+  "runs": {
+    "lapse": {
+      "packed": "64675f2389aa599bf1551842755aa246140c6c0f7b443bc8ace77a148025814a",
+      "phases": [
+        [
+          "prepare",
+          "ordinary",
+          1355107,
+          0,
+          "c8093e62be424a42a425823d1bb694f2d2c24a74fe6f72617156471877593f5b"
+        ],
+        [
+          "intent",
+          "stop",
+          7601167,
+          0,
+          "9f50715431dab6e3711b3c3927e18b2b7eb97bc5300a32a6aae0f86b9489cc00"
+        ],
+        [
+          "empty",
+          "ordinary",
+          337602,
+          0,
+          "f2554ee5b97f89e1e4c5e1d1448c196e32a39326b6a48f2eb2fcb12a6f063b6f"
+        ],
+        [
+          "staged",
+          "ordinary",
+          367567,
+          0,
+          "6206af7c8e0e19e2519968a9f9cfc124a3ee09947ad921d84b1bef655e98887d"
+        ],
+        [
+          "wait",
+          "ordinary",
+          369199,
+          0,
+          "1061af02056e044aa81ff2f08ccf0cfa86dec315c540761d524ba80dbb6d5796"
+        ],
+        [
+          "after-wait",
+          "ordinary",
+          354668,
+          0,
+          "a52fbb55e602cef225e2c2b378748ef052579ad22da74cb0c34a248e74143386"
+        ],
+        [
+          "expire",
+          "ordinary",
+          4264032,
+          0,
+          "70a9806d229e814d044f186bc4bb37cf8a161dd4f5dac43db862abfb0b857c67"
+        ],
+        [
+          "post-expiry",
+          "ordinary",
+          3057496,
+          0,
+          "e3c42b4f055284fa0f2a6d150c37cd407d879492283eaa2e5a914617ce8ca05f"
+        ]
+      ]
+    },
+    "repair": {
+      "packed": "0d33cd61e425676c7d72a2d3a9c81477f721ef8363c1d8554e415405aa492702",
+      "phases": [
+        [
+          "prepare",
+          "ordinary",
+          1343932,
+          0,
+          "c8093e62be424a42a425823d1bb694f2d2c24a74fe6f72617156471877593f5b"
+        ],
+        [
+          "intent",
+          "stop",
+          7528390,
+          0,
+          "9f50715431dab6e3711b3c3927e18b2b7eb97bc5300a32a6aae0f86b9489cc00"
+        ],
+        [
+          "empty",
+          "ordinary",
+          327039,
+          0,
+          "f2554ee5b97f89e1e4c5e1d1448c196e32a39326b6a48f2eb2fcb12a6f063b6f"
+        ],
+        [
+          "staged",
+          "ordinary",
+          354796,
+          0,
+          "6206af7c8e0e19e2519968a9f9cfc124a3ee09947ad921d84b1bef655e98887d"
+        ],
+        [
+          "wait",
+          "ordinary",
+          358447,
+          0,
+          "1061af02056e044aa81ff2f08ccf0cfa86dec315c540761d524ba80dbb6d5796"
+        ],
+        [
+          "after-wait",
+          "ordinary",
+          341690,
+          0,
+          "a52fbb55e602cef225e2c2b378748ef052579ad22da74cb0c34a248e74143386"
+        ],
+        [
+          "fund-repair",
+          "ordinary",
+          382929,
+          0,
+          "118ffea0b03f35a2e929b05f27d89a19ef137da5271b21d3585c2f82c3b83378"
+        ],
+        [
+          "repair",
+          "ordinary",
+          407361,
+          0,
+          "31b26bf46364c5f81bdb97e393357548ada8312ba4c958728fbe2a1a068b040f"
+        ],
+        [
+          "repair-read",
+          "ordinary",
+          365955,
+          0,
+          "d812c0fa1b1ffb9a89ff6abe98d74f2bf7905313167d3b8c6e1eb9adf845c54a"
+        ],
+        [
+          "resolve",
+          "ordinary",
+          368111,
+          0,
+          "a39667f6b5afc520627aa10ad93618ea770c445d7a9720f475fe4d82e2dd7e1b"
+        ],
+        [
+          "again",
+          "ordinary",
+          365833,
+          0,
+          "6f72fff7be3791530d24b4ccb26d4229e1185ddffcd8d05f04ea780ef7b2f9c8"
+        ],
+        [
+          "finish",
+          "ordinary",
+          3822814,
+          0,
+          "96438beaa13443bd13cb61f8156ba6e7e2e71468c87d2b9ae0d3b3eccb4de825"
+        ],
+        [
+          "reopen",
+          "ordinary",
+          4718448,
+          0,
+          "bb695ca4818328132beb1ede81d161105d870733e50bd9a38df182a1dc68f8a0"
+        ]
+      ]
+    },
+    "reserved": {
+      "packed": "e5ec9abc6ef4a56e8d93fef52a5f511225dfa075699b6f07f4358cfdbdae86d3",
+      "phases": [
+        [
+          "prepare",
+          "ordinary",
+          1334267,
+          0,
+          "c8093e62be424a42a425823d1bb694f2d2c24a74fe6f72617156471877593f5b"
+        ],
+        [
+          "reserve",
+          "stop",
+          7680021,
+          0,
+          "651af018fad39d5d734d044f6931c428f047e108d02a108eb37ae87538063eb0"
+        ],
+        [
+          "initial",
+          "ordinary",
+          401414,
+          0,
+          "e22fe9db5f081795b6c028e579cd2693866553ed5a1d62cd0840690c1096029a"
+        ],
+        [
+          "again",
+          "ordinary",
+          336014,
+          0,
+          "e914d7e5ba48f2ec5a7667a899c5c873d61199d529fff31af52101e259456dcc"
+        ],
+        [
+          "finish",
+          "ordinary",
+          3738666,
+          0,
+          "558d1889e32b52225d4398b744b37baa4ceaa9542d472c6a724accc22cb40e33"
+        ],
+        [
+          "reopen",
+          "ordinary",
+          4604382,
+          0,
+          "aee2ff2c978d1ef2627877ae63cd9ed1c20b9df9a0a937a11db1822df3fdd83c"
+        ]
+      ]
+    }
+  },
+  "sources": {
+    "changed": {
+      "shard.rs": "5bcdd7ac344c17f8bd7622b96a88971e42bbff9db729e5bdf44643ab05fe445d",
+      "version.rs": "3c39464b2754e3ea5fac754694abf96a89725372d7c1e1c6c3266578b62e33c9"
+    },
+    "count": 1733,
+    "lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+    "patch": "fd56b55bbc3c71e5b609f0201a1e4fa45f8a9f270e3c03c169820316de4f44cb",
+    "revision": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "source": {
+      "shard.rs": "6d5ed788928927bce0aaad7a6292ea0fc74d3740c8eee96c445fbbfe4553726d",
+      "version.rs": "3c39464b2754e3ea5fac754694abf96a89725372d7c1e1c6c3266578b62e33c9"
+    }
+  }
+}

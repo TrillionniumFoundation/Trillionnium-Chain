@@ -1,0 +1,58 @@
+{
+  "binary": "9505b50840b199188a8146493b6213ce6dfa8f8b19c06d1015c6697b4e472c9a",
+  "files": {
+    "cancel.py": "c198985483ec84a0e6a8db90eb69d5315245c85d81eafe2f2b43cbf70701fb66",
+    "cancel.rs": "2e0aaa7c132b87d7e0b6efd28e9551746f5080011e7dd13b8ec1a400f6929fe0"
+  },
+  "inputs": {
+    "accounts.rs": "3ba544b54f7880cb6a5b07e6d6a430db61eec625d9a4233153fa9a9d5e8d9ed9",
+    "catalog.rs": "6e0e1bf274368f31b330bbb4c2584eaf2fd138e9546916d72ea550d9bc7eedeb",
+    "development_fixture.rs": "3aa57eb43cbcd3e625ca540d2eb00064596df1abfe339efd62f06adec6f9de4e",
+    "early.rs": "1729b9e61bd3d57021689caadcafe184b47d7fdfc77b6c87b3edd239a3dd2812"
+  },
+  "packed": "86f73066d8180f37ed0af2cf94e2f60ae974703b599ef2f39039e94bd54c5139",
+  "phases": [
+    [
+      "prepare",
+      "ordinary",
+      1374866,
+      0,
+      "c8093e62be424a42a425823d1bb694f2d2c24a74fe6f72617156471877593f5b"
+    ],
+    [
+      "intent",
+      "stop",
+      7673012,
+      0,
+      "9f50715431dab6e3711b3c3927e18b2b7eb97bc5300a32a6aae0f86b9489cc00"
+    ],
+    [
+      "empty",
+      "ordinary",
+      339278,
+      0,
+      "f2554ee5b97f89e1e4c5e1d1448c196e32a39326b6a48f2eb2fcb12a6f063b6f"
+    ],
+    [
+      "cancel",
+      "cancel",
+      373146,
+      0,
+      "7111ca482011e89efffe2bf0727c266890df80a817cf9d1c47fae168ace7f4bc"
+    ],
+    [
+      "expire",
+      "ordinary",
+      4297806,
+      0,
+      "2dbbb6d0ec242fed81108c08337831b8f8c3979a4f9badda26eac9f21c24e5b8"
+    ],
+    [
+      "post-expiry",
+      "ordinary",
+      3053707,
+      0,
+      "778e9f7b4d8609a8c8815e25e4d7ce4f01fca4b8abde495900734ee90b1257d2"
+    ]
+  ]
+}
