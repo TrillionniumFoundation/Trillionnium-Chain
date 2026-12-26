@@ -1,0 +1,110 @@
+{
+  "base": {
+    "bytes": 210321,
+    "counts": [
+      "FAILED",
+      "1661",
+      "1",
+      "42",
+      "0",
+      "0"
+    ],
+    "failed": [
+      "ingress::public_v3::request_observation::tests::registry_snapshot_does_not_omit_unrelated_accepted_connections"
+    ],
+    "history": [
+      "store::native_authenticated::history_arithmetic::tests::actual_packet_columns_and_parent_work_are_rechecked_after_warm_history",
+      "store::native_authenticated::history_arithmetic::tests::current_record_bytes_namespace_and_long_scans_never_replace_prior_observations",
+      "store::native_authenticated::history_arithmetic::tests::every_history_progress_boundary_keeps_cancellation_identity_and_retry",
+      "store::native_authenticated::history_arithmetic::tests::indexed_leaf_reuse_keeps_padding_current_rows_and_typed_null_errors",
+      "store::native_authenticated::history_arithmetic::tests::nested_observations_do_not_hold_a_guard_across_cancellation_or_change_errors",
+      "store::native_authenticated::history_arithmetic::tests::old_delta_and_parent_record_faults_keep_original_error_order",
+      "store::native_authenticated::history_arithmetic::tests::old_history_trigger_rolls_back_new_block_and_cached_codec_cannot_create_it",
+      "store::native_authenticated::history_arithmetic::tests::pinned_initial_arithmetic_keeps_current_genesis_sql_and_cold_open_checks",
+      "store::native_authenticated::history_arithmetic::tests::retained_charge_and_operation_capture_bounds_only_discard_acceleration"
+    ],
+    "sha256": "a09f9d9b40a7d7cd4a5275c3baa0547a079737efcae2eefcd250c404705b3b1b"
+  },
+  "base_repeat": [
+    {
+      "duration": [
+        "0.00"
+      ],
+      "ok": true,
+      "sha256": "1f0acd576798eae0b338c45c551b20045cd9f4ba71932066377e79f7207460dd"
+    },
+    {
+      "duration": [
+        "0.00"
+      ],
+      "ok": true,
+      "sha256": "1f0acd576798eae0b338c45c551b20045cd9f4ba71932066377e79f7207460dd"
+    },
+    {
+      "duration": [
+        "0.00"
+      ],
+      "ok": true,
+      "sha256": "1f0acd576798eae0b338c45c551b20045cd9f4ba71932066377e79f7207460dd"
+    },
+    {
+      "duration": [
+        "0.00"
+      ],
+      "ok": true,
+      "sha256": "1f0acd576798eae0b338c45c551b20045cd9f4ba71932066377e79f7207460dd"
+    },
+    {
+      "duration": [
+        "0.00"
+      ],
+      "ok": true,
+      "sha256": "1f0acd576798eae0b338c45c551b20045cd9f4ba71932066377e79f7207460dd"
+    },
+    {
+      "duration": [
+        "0.00"
+      ],
+      "ok": true,
+      "sha256": "1f0acd576798eae0b338c45c551b20045cd9f4ba71932066377e79f7207460dd"
+    },
+    {
+      "duration": [
+        "0.00"
+      ],
+      "ok": true,
+      "sha256": "1f0acd576798eae0b338c45c551b20045cd9f4ba71932066377e79f7207460dd"
+    },
+    {
+      "duration": [
+        "0.00"
+      ],
+      "ok": true,
+      "sha256": "1f0acd576798eae0b338c45c551b20045cd9f4ba71932066377e79f7207460dd"
+    }
+  ],
+  "copy": {
+    "bytes": 210625,
+    "counts": [
+      "ok",
+      "1662",
+      "0",
+      "42",
+      "0",
+      "0"
+    ],
+    "failed": [],
+    "history": [
+      "store::native_authenticated::history_arithmetic::tests::actual_packet_columns_and_parent_work_are_rechecked_after_warm_history",
+      "store::native_authenticated::history_arithmetic::tests::current_record_bytes_namespace_and_long_scans_never_replace_prior_observations",
+      "store::native_authenticated::history_arithmetic::tests::every_history_progress_boundary_keeps_cancellation_identity_and_retry",
+      "store::native_authenticated::history_arithmetic::tests::indexed_leaf_reuse_keeps_padding_current_rows_and_typed_null_errors",
+      "store::native_authenticated::history_arithmetic::tests::nested_observations_do_not_hold_a_guard_across_cancellation_or_change_errors",
+      "store::native_authenticated::history_arithmetic::tests::old_delta_and_parent_record_faults_keep_original_error_order",
+      "store::native_authenticated::history_arithmetic::tests::old_history_trigger_rolls_back_new_block_and_cached_codec_cannot_create_it",
+      "store::native_authenticated::history_arithmetic::tests::pinned_initial_arithmetic_keeps_current_genesis_sql_and_cold_open_checks",
+      "store::native_authenticated::history_arithmetic::tests::retained_charge_and_operation_capture_bounds_only_discard_acceleration"
+    ],
+    "sha256": "6cbdd1f30327f014c640638b80b4933e598a67562bac978779ea8ea9dcbb0c0a"
+  }
+}
