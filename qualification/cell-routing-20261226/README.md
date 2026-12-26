@@ -1,5 +1,16 @@
 # 轨迹模仿的证据复算
 
+## 多快送达也有价值
+
+[按服务逐项重演](RELAY_VALUE.md)枚举四个本地教师和四个转发入口的 256 个组合。固定本地可学时，转发多完成 38 个工单、少问 38 次，所有节点的末态能力相同。只按最终收益会漏掉这项贡献，按完整配置下单项退出计价也漏掉大部分收益。两项少成功两次的子集都节约 896 字节。[四台设备的实际任务](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6a6ca445614ea2c63051d18079bf70fc89e39b8b/research/cell_routing_20261226/PEER_TEACHING.md)是同一操作者控制的临时模拟环境。未形成真实用户训练、独立证人、结算或网络放行。
+
+TICKETS 设为上述 Hepta 提交的实验目录。只需 Python 标准库。
+
+~~~sh
+python3 -B relay_value.py "$TICKETS" | cmp - relay_value.json
+python3 -B -m unittest test_relay_value test_online_value
+~~~
+
 ## 多来源投递相同纠正
 
 [在线贡献复核](ONLINE_VALUE.md)检查相同功能的副本、成本和所有子集。两个方向各一人时，按退出损失合计 363，实际增量为 256。64 个会话整批交换时每个来源退出都可替代，合计又为零。四台设备逐字节重现同一报告。它只重放[结构化模拟](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b96a72aaaf81f0392f546173c8ccea46cef9a498/research/cell_routing_20261226/TICKET_ONLINE.md)，没有授权支付或共识接收。
