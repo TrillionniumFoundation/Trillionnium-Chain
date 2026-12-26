@@ -44,7 +44,7 @@ class CustodyResourceDomainTest(unittest.TestCase):
         self.assertTrue(result["independent_vector_checked"])
         self.assertEqual(result["original_19_use_semantics_sha256"],
                          domain.ORIGINAL_SEMANTICS_SHA256)
-        self.assertEqual(result["declared_source_count"], 6)
+        self.assertEqual(result["declared_source_count"], 7)
         self.assertEqual(result["status"], "HOLD_NO_GO")
         for key in ("whole_chain_pq_qualified", "production_activation", "resource_authority_granted",
                     "source_semantics_refinement_proved", "source_hashes_supply_security_bits",

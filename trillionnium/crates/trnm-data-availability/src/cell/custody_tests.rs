@@ -1361,3 +1361,6 @@ fn version_continuation_preserves_environment_probe_refusal_and_actual_reservati
 
 #[path = "custody_resources_tests.rs"]
 mod custody_resources_tests;
+
+#[path = "custody_resources_adversarial_tests.rs"]
+mod custody_resources_adversarial_tests;
