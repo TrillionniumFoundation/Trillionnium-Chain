@@ -1,0 +1,190 @@
+{
+  "census": {
+    "n": 41080,
+    "outside": 146,
+    "tool_n": 19774
+  },
+  "compared": {
+    "direct": {
+      "by_metric": {
+        "full": {
+          "harmful_last": 53,
+          "negative_but_helpful_last": 9,
+          "positive": 84,
+          "positive_but_harmful_last": 26
+        },
+        "tools": {
+          "harmful_last": 70,
+          "negative_but_helpful_last": 11,
+          "positive": 47,
+          "positive_but_harmful_last": 10
+        }
+      },
+      "last_both_positive": 33,
+      "pairs": 120,
+      "positive_full_harmful_tool_last": 46,
+      "positive_full_negative_tools": 43
+    },
+    "keep_reply": {
+      "by_metric": {
+        "full": {
+          "harmful_last": 46,
+          "negative_but_helpful_last": 7,
+          "positive": 82,
+          "positive_but_harmful_last": 17
+        },
+        "tools": {
+          "harmful_last": 84,
+          "negative_but_helpful_last": 14,
+          "positive": 22,
+          "positive_but_harmful_last": 8
+        }
+      },
+      "last_both_positive": 22,
+      "pairs": 120,
+      "positive_full_harmful_tool_last": 53,
+      "positive_full_negative_tools": 59
+    },
+    "keep_tools": {
+      "by_metric": {
+        "full": {
+          "harmful_last": 51,
+          "negative_but_helpful_last": 8,
+          "positive": 57,
+          "positive_but_harmful_last": 7
+        },
+        "tools": {
+          "harmful_last": 31,
+          "negative_but_helpful_last": 0,
+          "positive": 88,
+          "positive_but_harmful_last": 11
+        }
+      },
+      "last_both_positive": 40,
+      "pairs": 120,
+      "positive_full_harmful_tool_last": 10,
+      "positive_full_negative_tools": 5
+    }
+  },
+  "devices": {
+    "bytes": 27552,
+    "cpu_ns": 1647184369,
+    "jobs": 4,
+    "payload": 20048,
+    "responses": 40084,
+    "script_bytes": 339440,
+    "unique_owners_established": false
+  },
+  "examples": {
+    "direct_reversal": {
+      "group": "airline_0_2",
+      "teacher": 1,
+      "values": {
+        "full": [
+          "39897097/4200135940",
+          "-10513/1191190"
+        ],
+        "tools": [
+          "5759/4362960",
+          "-19199/872592"
+        ]
+      }
+    },
+    "direct_trade": {
+      "group": "airline_0_1",
+      "teacher": 2,
+      "values": {
+        "full": [
+          "1128329/102442340",
+          "12289/1506505"
+        ],
+        "tools": [
+          "-11/3920",
+          "1/240"
+        ]
+      }
+    },
+    "keep_reply_reversal": {
+      "group": "airline_0_2",
+      "teacher": 1,
+      "values": {
+        "full": [
+          "5109211/381830540",
+          "-23/21658"
+        ],
+        "tools": [
+          "14479/1246560",
+          "-11/7791"
+        ]
+      }
+    },
+    "keep_reply_trade": {
+      "group": "airline_0_1",
+      "teacher": 2,
+      "values": {
+        "full": [
+          "1128329/102442340",
+          "12289/1506505"
+        ],
+        "tools": [
+          "-5/784",
+          "-1/336"
+        ]
+      }
+    },
+    "keep_tools_reversal": {
+      "group": "airline_2_1",
+      "teacher": 0,
+      "values": {
+        "full": [
+          "16/25991",
+          "-15/25991"
+        ],
+        "tools": [
+          "1/546",
+          "0"
+        ]
+      }
+    },
+    "keep_tools_trade": {
+      "group": "retail_1_3",
+      "teacher": 2,
+      "values": {
+        "full": [
+          "20597/3135480",
+          "20597/1567740"
+        ],
+        "tools": [
+          "-9/1615",
+          "-18/1615"
+        ]
+      }
+    }
+  },
+  "paired_pass": 10,
+  "payment": false,
+  "pins": {
+    "guard_score.json": "d92e8d106cf0b8e1578b8c97404ab4b42e65ee58e092b1ace86f7531c547dddf",
+    "probe_lock.json": "b3662b39f7fc8b57e45379ea14028ef5890dd64978b6100c7668c21323f46bdb",
+    "probe_receipts.json": "1dfe74c36b76ba5d2b58b397e68ebba84e393981a42695d3827298547534af2b",
+    "probe_score.json": "9896140769713b595c11031b536896dd60a1c36399dc81f65b86f2b49f342582"
+  },
+  "totals": {
+    "direct": {
+      "extra_false_tools": "-2299/3",
+      "extra_reads": "0",
+      "net_tools": "-380/3"
+    },
+    "keep_reply": {
+      "extra_false_tools": "-3290/3",
+      "extra_reads": "39047/3",
+      "net_tools": "-518"
+    },
+    "keep_tools": {
+      "extra_false_tools": "991/3",
+      "extra_reads": "84193/3",
+      "net_tools": "1174/3"
+    }
+  },
+  "verified_remote_execution": false
+}
