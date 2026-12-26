@@ -1,0 +1,32 @@
+{
+  "binary_sha256": {
+    "baseline": "7432db50f44795ed73a5338f40ebde10678ed32d1e659c50347beda115a0ea55",
+    "coalesced": "908be4b416e91add20040682b1e5c541df3a0109337b71ad0302b0ec59e4e7dd",
+    "nodelay": "8c4d002b90849f43e89d42e66937af69a65364befd5f1d9d7b8723df3620fc19"
+  },
+  "inputs": {
+    "formal/throughput-v1/release_admission.py": "acc0fc009b83e2ade7260540d092816e0bb8b9d83df1c534370662a65561cd42",
+    "formal/throughput-v1/release_capacity.py": "d8082403123fce7f838275060cbc5e89b33de1ce3a823c5eacc93bb6cfc63cf5",
+    "tests/experiments/cell_coalesced_profiles/coalesce.patch": "0a62fdc918bcfc39a8d5aef88018b25a836ad525a38d2c6a6a5f71c1a73d46da",
+    "tests/experiments/cell_reservations/run.py": "e3efb94c247703e3eeefff712ec568523ec3509931c4499a40ee4eb55dfd858f",
+    "tests/experiments/cell_transport_profiles/nodelay.patch": "bef30a0519774a3eedcb08e2ac8dd83704197347069ee9bf10ee536073b513fe",
+    "trillionnium/Cargo.lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
+  },
+  "links": {
+    "method": "rustc --edition 2021 -C opt-level=3 with Cargo release libraries pinned in Cell capacity control",
+    "rlib_sha256": {
+      "baseline": "54e5b0d859e35b72c23244274600e5eb227f395e12481e00b2b30ccb0dd0dbf4",
+      "coalesced": "a253e1eea2c2841780801cd549634341f01fca038ecf02dbc87b17fa81fa9dfb",
+      "nodelay": "75b345e8c4025417afa33e3960c62dda33bce1276265d9f006752fa13d76a574",
+      "serde_json": "5a8c9a8e92c2d270ba418dc3c1b7e3e2b9b3669b0ee5b95aca2d8b132ca3cf6e",
+      "tempfile": "e190132463f31dc6a6c982f8ebc1ab85dd2419b372fd7147fb00c8cd93d96f92"
+    }
+  },
+  "parts": {
+    "part-1.jsonl": "a170caf364db4da5b673b7f33d07f3d5b45aee302e6cb5cfda82b56ad15502ea",
+    "part-2.jsonl": "8614539cba5adbfcd5d3f6882d51c257896caab6506ae240762c23f0f917fd2e",
+    "part-3.jsonl": "f97ef17bef3df83f126b7b49ba950e71db5198225c1e7a466362d0dad4d3b2b1"
+  },
+  "probe_sha256": "5ffa61392c3a8e6ff51ac6386bf89a435034de50bf6709c58ebdbf4422e56739",
+  "scope": "single-host, four offers per burst, cold independent caches"
+}
