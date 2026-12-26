@@ -211,6 +211,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/model-runtime-current-cpu-v2.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/model-runtime-current-cpu-v2.json"
+        )),
+    ),
+    (
+        "config/pon/model-runtime-smollm-current-cpu-v3.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/model-runtime-smollm-current-cpu-v3.json"
+        )),
+    ),
+    (
         "config/pon/model-source-composition-v6.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
