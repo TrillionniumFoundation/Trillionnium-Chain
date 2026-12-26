@@ -1,0 +1,43 @@
+{
+  "bytes": 30843,
+  "counts": 13068,
+  "distinct": 3,
+  "evaluated": 58080,
+  "graphs": 9,
+  "inputs": {
+    "episodes": 800,
+    "flights": 300,
+    "keys": 64,
+    "public_files": 5,
+    "valid_keys": 58
+  },
+  "packet": "d0961c4f32823ed15dec7c8f37f488ee8c3faa504ba37e2387460be16072738b",
+  "replay": {
+    "old": {
+      "calls": 9357,
+      "cases": 2112,
+      "correct": 2103,
+      "native_invocations": 20826,
+      "path_sha256": "78dc52a34768c5b6cf8fa0157e98239aa8299d85e3cfa53ee42c9adc2d108367"
+    },
+    "shifted": {
+      "calls": 14089,
+      "cases": 3168,
+      "correct": 3149,
+      "native_invocations": 31346,
+      "path_sha256": "688cd5e2cd7f33d057de92873af2132824fe6289ff7d0090585d2932088626e8"
+    }
+  },
+  "structural_paths": {
+    "calibration_local": 21,
+    "calibration_mean": 21,
+    "calibration_risk": 21,
+    "dedup_local": 373,
+    "dedup_mean": 373,
+    "dedup_risk": 373,
+    "pool_local": 373,
+    "pool_mean": 373,
+    "pool_risk": 373
+  },
+  "table_entries": 32367
+}
