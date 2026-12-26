@@ -1,0 +1,1847 @@
+{
+  "active_source_cleanup": true,
+  "files": 189,
+  "live": false,
+  "methods": {
+    "eager": {
+      "models_match": true,
+      "rejoined": 7,
+      "storage": {
+        "active_models": 26749,
+        "expanded_row_arrays": 3296192,
+        "float_arrays": 37203320,
+        "integer_stats_i128": 0,
+        "row_i8_with_file_headers": 412024,
+        "saved_models": 186913
+      },
+      "wire": {
+        "audit": {
+          "bytes": 231,
+          "commands": 7,
+          "per_command": {},
+          "read": 196,
+          "reply_payload": 112,
+          "request_payload": 0,
+          "written": 35
+        },
+        "bootstrap": {
+          "bytes": 412143,
+          "commands": 7,
+          "per_command": {
+            "B": 412143
+          },
+          "read": 84,
+          "reply_payload": 0,
+          "request_payload": 412024,
+          "written": 412059
+        },
+        "clear": {
+          "bytes": 119,
+          "commands": 7,
+          "per_command": {
+            "E": 119
+          },
+          "read": 84,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 35
+        },
+        "exit_0": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_1": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_2": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_3": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_4": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_5": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_6": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "full": {
+          "bytes": 70102,
+          "commands": 7,
+          "per_command": {
+            "U": 70102
+          },
+          "read": 70067,
+          "reply_payload": 69983,
+          "request_payload": 0,
+          "written": 35
+        },
+        "precompute": {
+          "bytes": 0,
+          "per_command": {}
+        },
+        "prepare_0": {
+          "bytes": 0,
+          "per_command": {}
+        },
+        "prepare_1": {
+          "bytes": 0,
+          "per_command": {}
+        },
+        "prepare_2": {
+          "bytes": 0,
+          "per_command": {}
+        },
+        "prepare_3": {
+          "bytes": 0,
+          "per_command": {}
+        },
+        "prepare_4": {
+          "bytes": 0,
+          "per_command": {}
+        },
+        "prepare_5": {
+          "bytes": 0,
+          "per_command": {}
+        },
+        "prepare_6": {
+          "bytes": 0,
+          "per_command": {}
+        },
+        "rejoin_0": {
+          "bytes": 6117,
+          "commands": 1,
+          "per_command": {
+            "U": 6117
+          },
+          "read": 6112,
+          "reply_payload": 6100,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_1": {
+          "bytes": 9647,
+          "commands": 1,
+          "per_command": {
+            "U": 9647
+          },
+          "read": 9642,
+          "reply_payload": 9630,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_2": {
+          "bytes": 5451,
+          "commands": 1,
+          "per_command": {
+            "U": 5451
+          },
+          "read": 5446,
+          "reply_payload": 5434,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_3": {
+          "bytes": 11857,
+          "commands": 1,
+          "per_command": {
+            "U": 11857
+          },
+          "read": 11852,
+          "reply_payload": 11840,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_4": {
+          "bytes": 11748,
+          "commands": 1,
+          "per_command": {
+            "U": 11748
+          },
+          "read": 11743,
+          "reply_payload": 11731,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_5": {
+          "bytes": 9290,
+          "commands": 1,
+          "per_command": {
+            "U": 9290
+          },
+          "read": 9285,
+          "reply_payload": 9273,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_6": {
+          "bytes": 15992,
+          "commands": 1,
+          "per_command": {
+            "U": 15992
+          },
+          "read": 15987,
+          "reply_payload": 15975,
+          "request_payload": 0,
+          "written": 5
+        },
+        "reload_0": {
+          "bytes": 35824,
+          "commands": 1,
+          "per_command": {
+            "B": 35824
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 35807,
+          "written": 35812
+        },
+        "reload_1": {
+          "bytes": 51244,
+          "commands": 1,
+          "per_command": {
+            "B": 51244
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 51227,
+          "written": 51232
+        },
+        "reload_2": {
+          "bytes": 30421,
+          "commands": 1,
+          "per_command": {
+            "B": 30421
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 30404,
+          "written": 30409
+        },
+        "reload_3": {
+          "bytes": 70525,
+          "commands": 1,
+          "per_command": {
+            "B": 70525
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 70508,
+          "written": 70513
+        },
+        "reload_4": {
+          "bytes": 72321,
+          "commands": 1,
+          "per_command": {
+            "B": 72321
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 72304,
+          "written": 72309
+        },
+        "reload_5": {
+          "bytes": 57920,
+          "commands": 1,
+          "per_command": {
+            "B": 57920
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 57903,
+          "written": 57908
+        },
+        "reload_6": {
+          "bytes": 93888,
+          "commands": 1,
+          "per_command": {
+            "B": 93888
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 93871,
+          "written": 93876
+        }
+      },
+      "withdrawals": 7
+    },
+    "moments": {
+      "models_match": true,
+      "rejoined": 7,
+      "storage": {
+        "active_models": 26749,
+        "expanded_row_arrays": 3296192,
+        "float_arrays": 37203320,
+        "integer_stats_i128": 0,
+        "row_i8_with_file_headers": 412024,
+        "saved_models": 0
+      },
+      "wire": {
+        "audit": {
+          "bytes": 231,
+          "commands": 7,
+          "per_command": {},
+          "read": 196,
+          "reply_payload": 112,
+          "request_payload": 0,
+          "written": 35
+        },
+        "bootstrap": {
+          "bytes": 412143,
+          "commands": 7,
+          "per_command": {
+            "B": 412143
+          },
+          "read": 84,
+          "reply_payload": 0,
+          "request_payload": 412024,
+          "written": 412059
+        },
+        "clear": {
+          "bytes": 119,
+          "commands": 7,
+          "per_command": {
+            "E": 119
+          },
+          "read": 84,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 35
+        },
+        "exit_0": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_1": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_2": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_3": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_4": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_5": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_6": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "full": {
+          "bytes": 70102,
+          "commands": 7,
+          "per_command": {
+            "U": 70102
+          },
+          "read": 70067,
+          "reply_payload": 69983,
+          "request_payload": 0,
+          "written": 35
+        },
+        "rejoin_0": {
+          "bytes": 6117,
+          "commands": 1,
+          "per_command": {
+            "U": 6117
+          },
+          "read": 6112,
+          "reply_payload": 6100,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_1": {
+          "bytes": 9647,
+          "commands": 1,
+          "per_command": {
+            "U": 9647
+          },
+          "read": 9642,
+          "reply_payload": 9630,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_2": {
+          "bytes": 5451,
+          "commands": 1,
+          "per_command": {
+            "U": 5451
+          },
+          "read": 5446,
+          "reply_payload": 5434,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_3": {
+          "bytes": 11857,
+          "commands": 1,
+          "per_command": {
+            "U": 11857
+          },
+          "read": 11852,
+          "reply_payload": 11840,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_4": {
+          "bytes": 11748,
+          "commands": 1,
+          "per_command": {
+            "U": 11748
+          },
+          "read": 11743,
+          "reply_payload": 11731,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_5": {
+          "bytes": 9290,
+          "commands": 1,
+          "per_command": {
+            "U": 9290
+          },
+          "read": 9285,
+          "reply_payload": 9273,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_6": {
+          "bytes": 15992,
+          "commands": 1,
+          "per_command": {
+            "U": 15992
+          },
+          "read": 15987,
+          "reply_payload": 15975,
+          "request_payload": 0,
+          "written": 5
+        },
+        "reload_0": {
+          "bytes": 35824,
+          "commands": 1,
+          "per_command": {
+            "B": 35824
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 35807,
+          "written": 35812
+        },
+        "reload_1": {
+          "bytes": 51244,
+          "commands": 1,
+          "per_command": {
+            "B": 51244
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 51227,
+          "written": 51232
+        },
+        "reload_2": {
+          "bytes": 30421,
+          "commands": 1,
+          "per_command": {
+            "B": 30421
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 30404,
+          "written": 30409
+        },
+        "reload_3": {
+          "bytes": 70525,
+          "commands": 1,
+          "per_command": {
+            "B": 70525
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 70508,
+          "written": 70513
+        },
+        "reload_4": {
+          "bytes": 72321,
+          "commands": 1,
+          "per_command": {
+            "B": 72321
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 72304,
+          "written": 72309
+        },
+        "reload_5": {
+          "bytes": 57920,
+          "commands": 1,
+          "per_command": {
+            "B": 57920
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 57903,
+          "written": 57908
+        },
+        "reload_6": {
+          "bytes": 93888,
+          "commands": 1,
+          "per_command": {
+            "B": 93888
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 93871,
+          "written": 93876
+        }
+      },
+      "withdrawals": 7
+    },
+    "packed": {
+      "models_match": true,
+      "rejoined": 7,
+      "storage": {
+        "active_models": 26749,
+        "expanded_row_arrays": 0,
+        "float_arrays": 0,
+        "integer_stats_i128": 37563120,
+        "row_i8_with_file_headers": 0,
+        "saved_models": 0
+      },
+      "wire": {
+        "audit": {
+          "bytes": 231,
+          "commands": 7,
+          "per_command": {},
+          "read": 196,
+          "reply_payload": 112,
+          "request_payload": 0,
+          "written": 35
+        },
+        "bootstrap": {
+          "bytes": 412143,
+          "commands": 7,
+          "per_command": {
+            "B": 412143
+          },
+          "read": 84,
+          "reply_payload": 0,
+          "request_payload": 412024,
+          "written": 412059
+        },
+        "clear": {
+          "bytes": 119,
+          "commands": 7,
+          "per_command": {
+            "E": 119
+          },
+          "read": 84,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 35
+        },
+        "exit_0": {
+          "bytes": 233080,
+          "commands": 7,
+          "per_command": {
+            "C": 233063,
+            "E": 17
+          },
+          "read": 72605,
+          "reply_payload": 72521,
+          "request_payload": 160440,
+          "written": 160475
+        },
+        "exit_1": {
+          "bytes": 234067,
+          "commands": 7,
+          "per_command": {
+            "C": 234050,
+            "E": 17
+          },
+          "read": 72536,
+          "reply_payload": 72452,
+          "request_payload": 161496,
+          "written": 161531
+        },
+        "exit_2": {
+          "bytes": 233355,
+          "commands": 7,
+          "per_command": {
+            "C": 233338,
+            "E": 17
+          },
+          "read": 72562,
+          "reply_payload": 72478,
+          "request_payload": 160758,
+          "written": 160793
+        },
+        "exit_3": {
+          "bytes": 233363,
+          "commands": 7,
+          "per_command": {
+            "C": 233346,
+            "E": 17
+          },
+          "read": 72582,
+          "reply_payload": 72498,
+          "request_payload": 160746,
+          "written": 160781
+        },
+        "exit_4": {
+          "bytes": 232033,
+          "commands": 7,
+          "per_command": {
+            "C": 232016,
+            "E": 17
+          },
+          "read": 72404,
+          "reply_payload": 72320,
+          "request_payload": 159594,
+          "written": 159629
+        },
+        "exit_5": {
+          "bytes": 233676,
+          "commands": 7,
+          "per_command": {
+            "C": 233659,
+            "E": 17
+          },
+          "read": 72643,
+          "reply_payload": 72559,
+          "request_payload": 160998,
+          "written": 161033
+        },
+        "exit_6": {
+          "bytes": 232707,
+          "commands": 7,
+          "per_command": {
+            "C": 232690,
+            "E": 17
+          },
+          "read": 72412,
+          "reply_payload": 72328,
+          "request_payload": 160260,
+          "written": 160295
+        },
+        "full": {
+          "bytes": 5387385,
+          "commands": 14,
+          "per_command": {
+            "C": 272600,
+            "D": 5114785
+          },
+          "read": 5199302,
+          "reply_payload": 5199134,
+          "request_payload": 188013,
+          "written": 188083
+        },
+        "rejoin_0": {
+          "bytes": 814752,
+          "commands": 8,
+          "per_command": {
+            "C": 272600,
+            "D": 542152
+          },
+          "read": 626699,
+          "reply_payload": 626603,
+          "request_payload": 188013,
+          "written": 188053
+        },
+        "rejoin_1": {
+          "bytes": 1150275,
+          "commands": 8,
+          "per_command": {
+            "C": 272600,
+            "D": 877675
+          },
+          "read": 962222,
+          "reply_payload": 962126,
+          "request_payload": 188013,
+          "written": 188053
+        },
+        "rejoin_2": {
+          "bytes": 708313,
+          "commands": 8,
+          "per_command": {
+            "C": 272600,
+            "D": 435713
+          },
+          "read": 520260,
+          "reply_payload": 520164,
+          "request_payload": 188013,
+          "written": 188053
+        },
+        "rejoin_3": {
+          "bytes": 1009400,
+          "commands": 8,
+          "per_command": {
+            "C": 272600,
+            "D": 736800
+          },
+          "read": 821347,
+          "reply_payload": 821251,
+          "request_payload": 188013,
+          "written": 188053
+        },
+        "rejoin_4": {
+          "bytes": 964960,
+          "commands": 8,
+          "per_command": {
+            "C": 272600,
+            "D": 692360
+          },
+          "read": 776907,
+          "reply_payload": 776811,
+          "request_payload": 188013,
+          "written": 188053
+        },
+        "rejoin_5": {
+          "bytes": 967303,
+          "commands": 8,
+          "per_command": {
+            "C": 272600,
+            "D": 694703
+          },
+          "read": 779250,
+          "reply_payload": 779154,
+          "request_payload": 188013,
+          "written": 188053
+        },
+        "rejoin_6": {
+          "bytes": 1407982,
+          "commands": 8,
+          "per_command": {
+            "C": 272600,
+            "D": 1135382
+          },
+          "read": 1219929,
+          "reply_payload": 1219833,
+          "request_payload": 188013,
+          "written": 188053
+        },
+        "reload_0": {
+          "bytes": 35824,
+          "commands": 1,
+          "per_command": {
+            "B": 35824
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 35807,
+          "written": 35812
+        },
+        "reload_1": {
+          "bytes": 51244,
+          "commands": 1,
+          "per_command": {
+            "B": 51244
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 51227,
+          "written": 51232
+        },
+        "reload_2": {
+          "bytes": 30421,
+          "commands": 1,
+          "per_command": {
+            "B": 30421
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 30404,
+          "written": 30409
+        },
+        "reload_3": {
+          "bytes": 70525,
+          "commands": 1,
+          "per_command": {
+            "B": 70525
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 70508,
+          "written": 70513
+        },
+        "reload_4": {
+          "bytes": 72321,
+          "commands": 1,
+          "per_command": {
+            "B": 72321
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 72304,
+          "written": 72309
+        },
+        "reload_5": {
+          "bytes": 57920,
+          "commands": 1,
+          "per_command": {
+            "B": 57920
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 57903,
+          "written": 57908
+        },
+        "reload_6": {
+          "bytes": 93888,
+          "commands": 1,
+          "per_command": {
+            "B": 93888
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 93871,
+          "written": 93876
+        }
+      },
+      "withdrawals": 7
+    },
+    "resend": {
+      "models_match": true,
+      "rejoined": 7,
+      "storage": {
+        "active_models": 26749,
+        "expanded_row_arrays": 0,
+        "float_arrays": 0,
+        "integer_stats_i128": 0,
+        "row_i8_with_file_headers": 0,
+        "saved_models": 0
+      },
+      "wire": {
+        "audit": {
+          "bytes": 231,
+          "commands": 7,
+          "per_command": {},
+          "read": 196,
+          "reply_payload": 112,
+          "request_payload": 0,
+          "written": 35
+        },
+        "bootstrap": {
+          "bytes": 412143,
+          "commands": 7,
+          "per_command": {
+            "B": 412143
+          },
+          "read": 84,
+          "reply_payload": 0,
+          "request_payload": 412024,
+          "written": 412059
+        },
+        "clear": {
+          "bytes": 119,
+          "commands": 7,
+          "per_command": {
+            "E": 119
+          },
+          "read": 84,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 35
+        },
+        "exit_0": {
+          "bytes": 64002,
+          "commands": 7,
+          "per_command": {
+            "E": 17,
+            "U": 63985
+          },
+          "read": 63967,
+          "reply_payload": 63883,
+          "request_payload": 0,
+          "written": 35
+        },
+        "exit_1": {
+          "bytes": 60472,
+          "commands": 7,
+          "per_command": {
+            "E": 17,
+            "U": 60455
+          },
+          "read": 60437,
+          "reply_payload": 60353,
+          "request_payload": 0,
+          "written": 35
+        },
+        "exit_2": {
+          "bytes": 64668,
+          "commands": 7,
+          "per_command": {
+            "E": 17,
+            "U": 64651
+          },
+          "read": 64633,
+          "reply_payload": 64549,
+          "request_payload": 0,
+          "written": 35
+        },
+        "exit_3": {
+          "bytes": 58262,
+          "commands": 7,
+          "per_command": {
+            "E": 17,
+            "U": 58245
+          },
+          "read": 58227,
+          "reply_payload": 58143,
+          "request_payload": 0,
+          "written": 35
+        },
+        "exit_4": {
+          "bytes": 58371,
+          "commands": 7,
+          "per_command": {
+            "E": 17,
+            "U": 58354
+          },
+          "read": 58336,
+          "reply_payload": 58252,
+          "request_payload": 0,
+          "written": 35
+        },
+        "exit_5": {
+          "bytes": 60829,
+          "commands": 7,
+          "per_command": {
+            "E": 17,
+            "U": 60812
+          },
+          "read": 60794,
+          "reply_payload": 60710,
+          "request_payload": 0,
+          "written": 35
+        },
+        "exit_6": {
+          "bytes": 54127,
+          "commands": 7,
+          "per_command": {
+            "E": 17,
+            "U": 54110
+          },
+          "read": 54092,
+          "reply_payload": 54008,
+          "request_payload": 0,
+          "written": 35
+        },
+        "full": {
+          "bytes": 70102,
+          "commands": 7,
+          "per_command": {
+            "U": 70102
+          },
+          "read": 70067,
+          "reply_payload": 69983,
+          "request_payload": 0,
+          "written": 35
+        },
+        "rejoin_0": {
+          "bytes": 70102,
+          "commands": 7,
+          "per_command": {
+            "U": 70102
+          },
+          "read": 70067,
+          "reply_payload": 69983,
+          "request_payload": 0,
+          "written": 35
+        },
+        "rejoin_1": {
+          "bytes": 70102,
+          "commands": 7,
+          "per_command": {
+            "U": 70102
+          },
+          "read": 70067,
+          "reply_payload": 69983,
+          "request_payload": 0,
+          "written": 35
+        },
+        "rejoin_2": {
+          "bytes": 70102,
+          "commands": 7,
+          "per_command": {
+            "U": 70102
+          },
+          "read": 70067,
+          "reply_payload": 69983,
+          "request_payload": 0,
+          "written": 35
+        },
+        "rejoin_3": {
+          "bytes": 70102,
+          "commands": 7,
+          "per_command": {
+            "U": 70102
+          },
+          "read": 70067,
+          "reply_payload": 69983,
+          "request_payload": 0,
+          "written": 35
+        },
+        "rejoin_4": {
+          "bytes": 70102,
+          "commands": 7,
+          "per_command": {
+            "U": 70102
+          },
+          "read": 70067,
+          "reply_payload": 69983,
+          "request_payload": 0,
+          "written": 35
+        },
+        "rejoin_5": {
+          "bytes": 70102,
+          "commands": 7,
+          "per_command": {
+            "U": 70102
+          },
+          "read": 70067,
+          "reply_payload": 69983,
+          "request_payload": 0,
+          "written": 35
+        },
+        "rejoin_6": {
+          "bytes": 70102,
+          "commands": 7,
+          "per_command": {
+            "U": 70102
+          },
+          "read": 70067,
+          "reply_payload": 69983,
+          "request_payload": 0,
+          "written": 35
+        },
+        "reload_0": {
+          "bytes": 35824,
+          "commands": 1,
+          "per_command": {
+            "B": 35824
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 35807,
+          "written": 35812
+        },
+        "reload_1": {
+          "bytes": 51244,
+          "commands": 1,
+          "per_command": {
+            "B": 51244
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 51227,
+          "written": 51232
+        },
+        "reload_2": {
+          "bytes": 30421,
+          "commands": 1,
+          "per_command": {
+            "B": 30421
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 30404,
+          "written": 30409
+        },
+        "reload_3": {
+          "bytes": 70525,
+          "commands": 1,
+          "per_command": {
+            "B": 70525
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 70508,
+          "written": 70513
+        },
+        "reload_4": {
+          "bytes": 72321,
+          "commands": 1,
+          "per_command": {
+            "B": 72321
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 72304,
+          "written": 72309
+        },
+        "reload_5": {
+          "bytes": 57920,
+          "commands": 1,
+          "per_command": {
+            "B": 57920
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 57903,
+          "written": 57908
+        },
+        "reload_6": {
+          "bytes": 93888,
+          "commands": 1,
+          "per_command": {
+            "B": 93888
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 93871,
+          "written": 93876
+        }
+      },
+      "withdrawals": 7
+    },
+    "rows": {
+      "models_match": true,
+      "rejoined": 7,
+      "storage": {
+        "active_models": 26749,
+        "expanded_row_arrays": 3296192,
+        "float_arrays": 0,
+        "integer_stats_i128": 0,
+        "row_i8_with_file_headers": 412024,
+        "saved_models": 0
+      },
+      "wire": {
+        "audit": {
+          "bytes": 231,
+          "commands": 7,
+          "per_command": {},
+          "read": 196,
+          "reply_payload": 112,
+          "request_payload": 0,
+          "written": 35
+        },
+        "bootstrap": {
+          "bytes": 412143,
+          "commands": 7,
+          "per_command": {
+            "B": 412143
+          },
+          "read": 84,
+          "reply_payload": 0,
+          "request_payload": 412024,
+          "written": 412059
+        },
+        "clear": {
+          "bytes": 119,
+          "commands": 7,
+          "per_command": {
+            "E": 119
+          },
+          "read": 84,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 35
+        },
+        "exit_0": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_1": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_2": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_3": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_4": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_5": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "exit_6": {
+          "bytes": 17,
+          "commands": 1,
+          "per_command": {
+            "E": 17
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 5
+        },
+        "full": {
+          "bytes": 70102,
+          "commands": 7,
+          "per_command": {
+            "U": 70102
+          },
+          "read": 70067,
+          "reply_payload": 69983,
+          "request_payload": 0,
+          "written": 35
+        },
+        "rejoin_0": {
+          "bytes": 6117,
+          "commands": 1,
+          "per_command": {
+            "U": 6117
+          },
+          "read": 6112,
+          "reply_payload": 6100,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_1": {
+          "bytes": 9647,
+          "commands": 1,
+          "per_command": {
+            "U": 9647
+          },
+          "read": 9642,
+          "reply_payload": 9630,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_2": {
+          "bytes": 5451,
+          "commands": 1,
+          "per_command": {
+            "U": 5451
+          },
+          "read": 5446,
+          "reply_payload": 5434,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_3": {
+          "bytes": 11857,
+          "commands": 1,
+          "per_command": {
+            "U": 11857
+          },
+          "read": 11852,
+          "reply_payload": 11840,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_4": {
+          "bytes": 11748,
+          "commands": 1,
+          "per_command": {
+            "U": 11748
+          },
+          "read": 11743,
+          "reply_payload": 11731,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_5": {
+          "bytes": 9290,
+          "commands": 1,
+          "per_command": {
+            "U": 9290
+          },
+          "read": 9285,
+          "reply_payload": 9273,
+          "request_payload": 0,
+          "written": 5
+        },
+        "rejoin_6": {
+          "bytes": 15992,
+          "commands": 1,
+          "per_command": {
+            "U": 15992
+          },
+          "read": 15987,
+          "reply_payload": 15975,
+          "request_payload": 0,
+          "written": 5
+        },
+        "reload_0": {
+          "bytes": 35824,
+          "commands": 1,
+          "per_command": {
+            "B": 35824
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 35807,
+          "written": 35812
+        },
+        "reload_1": {
+          "bytes": 51244,
+          "commands": 1,
+          "per_command": {
+            "B": 51244
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 51227,
+          "written": 51232
+        },
+        "reload_2": {
+          "bytes": 30421,
+          "commands": 1,
+          "per_command": {
+            "B": 30421
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 30404,
+          "written": 30409
+        },
+        "reload_3": {
+          "bytes": 70525,
+          "commands": 1,
+          "per_command": {
+            "B": 70525
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 70508,
+          "written": 70513
+        },
+        "reload_4": {
+          "bytes": 72321,
+          "commands": 1,
+          "per_command": {
+            "B": 72321
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 72304,
+          "written": 72309
+        },
+        "reload_5": {
+          "bytes": 57920,
+          "commands": 1,
+          "per_command": {
+            "B": 57920
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 57903,
+          "written": 57908
+        },
+        "reload_6": {
+          "bytes": 93888,
+          "commands": 1,
+          "per_command": {
+            "B": 93888
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 93871,
+          "written": 93876
+        }
+      },
+      "withdrawals": 7
+    },
+    "separate": {
+      "models_match": true,
+      "rejoined": 7,
+      "storage": {
+        "active_models": 26749,
+        "expanded_row_arrays": 0,
+        "float_arrays": 0,
+        "integer_stats_i128": 37563120,
+        "row_i8_with_file_headers": 0,
+        "saved_models": 0
+      },
+      "wire": {
+        "audit": {
+          "bytes": 231,
+          "commands": 7,
+          "per_command": {},
+          "read": 196,
+          "reply_payload": 112,
+          "request_payload": 0,
+          "written": 35
+        },
+        "bootstrap": {
+          "bytes": 412143,
+          "commands": 7,
+          "per_command": {
+            "B": 412143
+          },
+          "read": 84,
+          "reply_payload": 0,
+          "request_payload": 412024,
+          "written": 412059
+        },
+        "clear": {
+          "bytes": 119,
+          "commands": 7,
+          "per_command": {
+            "E": 119
+          },
+          "read": 84,
+          "reply_payload": 0,
+          "request_payload": 0,
+          "written": 35
+        },
+        "exit_0": {
+          "bytes": 386479,
+          "commands": 13,
+          "per_command": {
+            "E": 17,
+            "R0": 193778,
+            "R1": 192684
+          },
+          "read": 108854,
+          "reply_payload": 108698,
+          "request_payload": 277560,
+          "written": 277625
+        },
+        "exit_1": {
+          "bytes": 386281,
+          "commands": 13,
+          "per_command": {
+            "E": 17,
+            "R0": 193592,
+            "R1": 192672
+          },
+          "read": 108656,
+          "reply_payload": 108500,
+          "request_payload": 277560,
+          "written": 277625
+        },
+        "exit_2": {
+          "bytes": 386427,
+          "commands": 13,
+          "per_command": {
+            "E": 17,
+            "R0": 193577,
+            "R1": 192833
+          },
+          "read": 108802,
+          "reply_payload": 108646,
+          "request_payload": 277560,
+          "written": 277625
+        },
+        "exit_3": {
+          "bytes": 386352,
+          "commands": 13,
+          "per_command": {
+            "E": 17,
+            "R0": 193697,
+            "R1": 192638
+          },
+          "read": 108727,
+          "reply_payload": 108571,
+          "request_payload": 277560,
+          "written": 277625
+        },
+        "exit_4": {
+          "bytes": 386215,
+          "commands": 13,
+          "per_command": {
+            "E": 17,
+            "R0": 193500,
+            "R1": 192698
+          },
+          "read": 108590,
+          "reply_payload": 108434,
+          "request_payload": 277560,
+          "written": 277625
+        },
+        "exit_5": {
+          "bytes": 386623,
+          "commands": 13,
+          "per_command": {
+            "E": 17,
+            "R0": 193720,
+            "R1": 192886
+          },
+          "read": 108998,
+          "reply_payload": 108842,
+          "request_payload": 277560,
+          "written": 277625
+        },
+        "exit_6": {
+          "bytes": 386089,
+          "commands": 13,
+          "per_command": {
+            "E": 17,
+            "R0": 193619,
+            "R1": 192453
+          },
+          "read": 108464,
+          "reply_payload": 108308,
+          "request_payload": 277560,
+          "written": 277625
+        },
+        "full": {
+          "bytes": 5550331,
+          "commands": 28,
+          "per_command": {
+            "G": 1593640,
+            "M": 3505962,
+            "R0": 225835,
+            "R1": 224894
+          },
+          "read": 5226371,
+          "reply_payload": 5226035,
+          "request_payload": 323820,
+          "written": 323960
+        },
+        "rejoin_0": {
+          "bytes": 990888,
+          "commands": 16,
+          "per_command": {
+            "G": 183595,
+            "M": 356564,
+            "R0": 225835,
+            "R1": 224894
+          },
+          "read": 666988,
+          "reply_payload": 666796,
+          "request_payload": 323820,
+          "written": 323900
+        },
+        "rejoin_1": {
+          "bytes": 1325916,
+          "commands": 16,
+          "per_command": {
+            "G": 277637,
+            "M": 597550,
+            "R0": 225835,
+            "R1": 224894
+          },
+          "read": 1002016,
+          "reply_payload": 1001824,
+          "request_payload": 323820,
+          "written": 323900
+        },
+        "rejoin_2": {
+          "bytes": 884990,
+          "commands": 16,
+          "per_command": {
+            "G": 156315,
+            "M": 277946,
+            "R0": 225835,
+            "R1": 224894
+          },
+          "read": 561090,
+          "reply_payload": 560898,
+          "request_payload": 323820,
+          "written": 323900
+        },
+        "rejoin_3": {
+          "bytes": 1186102,
+          "commands": 16,
+          "per_command": {
+            "G": 214504,
+            "M": 520869,
+            "R0": 225835,
+            "R1": 224894
+          },
+          "read": 862202,
+          "reply_payload": 862010,
+          "request_payload": 323820,
+          "written": 323900
+        },
+        "rejoin_4": {
+          "bytes": 1139424,
+          "commands": 16,
+          "per_command": {
+            "G": 221273,
+            "M": 467422,
+            "R0": 225835,
+            "R1": 224894
+          },
+          "read": 815524,
+          "reply_payload": 815332,
+          "request_payload": 323820,
+          "written": 323900
+        },
+        "rejoin_5": {
+          "bytes": 1143813,
+          "commands": 16,
+          "per_command": {
+            "G": 219974,
+            "M": 473110,
+            "R0": 225835,
+            "R1": 224894
+          },
+          "read": 819913,
+          "reply_payload": 819721,
+          "request_payload": 323820,
+          "written": 323900
+        },
+        "rejoin_6": {
+          "bytes": 1583572,
+          "commands": 16,
+          "per_command": {
+            "G": 320342,
+            "M": 812501,
+            "R0": 225835,
+            "R1": 224894
+          },
+          "read": 1259672,
+          "reply_payload": 1259480,
+          "request_payload": 323820,
+          "written": 323900
+        },
+        "reload_0": {
+          "bytes": 35824,
+          "commands": 1,
+          "per_command": {
+            "B": 35824
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 35807,
+          "written": 35812
+        },
+        "reload_1": {
+          "bytes": 51244,
+          "commands": 1,
+          "per_command": {
+            "B": 51244
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 51227,
+          "written": 51232
+        },
+        "reload_2": {
+          "bytes": 30421,
+          "commands": 1,
+          "per_command": {
+            "B": 30421
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 30404,
+          "written": 30409
+        },
+        "reload_3": {
+          "bytes": 70525,
+          "commands": 1,
+          "per_command": {
+            "B": 70525
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 70508,
+          "written": 70513
+        },
+        "reload_4": {
+          "bytes": 72321,
+          "commands": 1,
+          "per_command": {
+            "B": 72321
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 72304,
+          "written": 72309
+        },
+        "reload_5": {
+          "bytes": 57920,
+          "commands": 1,
+          "per_command": {
+            "B": 57920
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 57903,
+          "written": 57908
+        },
+        "reload_6": {
+          "bytes": 93888,
+          "commands": 1,
+          "per_command": {
+            "B": 93888
+          },
+          "read": 12,
+          "reply_payload": 0,
+          "request_payload": 93871,
+          "written": 93876
+        }
+      },
+      "withdrawals": 7
+    }
+  },
+  "new_files": 0,
+  "original_full_bytes": [
+    13480,
+    13269
+  ],
+  "plan": "575f8af2c9ef99d4addeae3edd0c54f824e725be",
+  "programs": {
+    "public_fit_compact.py": "be41ffaeaefc77e1675cacee63c5025f1bdefc327ba5b60dc1f5778dc7b7c5b1",
+    "public_fit_compact_cells.py": "2b5c759b3ef922c9a6c4d62e1bd31966eccf44092a86922a3702633bfc1c814e",
+    "public_fit_compact_protocol.md": "7ae3a388641825c65c69b220e01b42b82ea213e51c31f614dafc4f97b6dff64d",
+    "public_fit_compact_run.py": "1526e403d19e2d753816d5a8effb5d2a63139679d2511319f389f4fc9971367c",
+    "public_fit_compact_test.py": "0904df1bd1ecfe66c5b41550fb02af1c56d7c51945e7cfd9cb743948b48355cb",
+    "public_fit_quality.py": "b1403c84737c56e5b32629c68f56ca54d25088f930a6161ab20b349e951ae78e",
+    "public_fit_scatter.py": "d9d5347c45d0d80b86f1fcb0a41ddde3c7b84f706c003b01031e80da7b5d61fc",
+    "public_fit_withdraw.py": "709bdf6b4003929217960ca40dc896c89506f9276ff581bf6a8cf785357aca6c",
+    "public_fit_withdraw_cells.py": "6bcaae6e5934c62006159a15aaa01005a2882e84ce304342dfac6834f9789475"
+  },
+  "rows": 1601,
+  "stop_bytes": 35,
+  "workers": 7
+}
