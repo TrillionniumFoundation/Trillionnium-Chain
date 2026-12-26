@@ -1,0 +1,107 @@
+{
+  "all_old_runtime_callers_migrated": false,
+  "configuration_mapping": {
+    "mapped_canonical_sha256": "01cd9f0f1881dc56a6d839ea1c7c7b6add3e6c5774f51c4f9d7f41abfc65bdc9",
+    "original_sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a",
+    "removed_nonexecuted_metadata": [
+      "architectures",
+      "is_llama_config",
+      "transformers.js_config",
+      "transformers_version"
+    ],
+    "rope": "default-100000-no-scaling-no-interleaving"
+  },
+  "environment_profile": {
+    "path": "config/pon/model-runtime-current-cpu-v2.json",
+    "reuse_scope": "exact46-package-environment-only-not-tiny-model-qualification",
+    "sha256": "77636148934eca90d2ac777314afc582aded37b4a28c09ded94eb62c1ce3f245"
+  },
+  "historical_profile_reassigned": false,
+  "historical_source_parent": "529f8ebfef49fd0c82df925dd3e78c06f0a2b95e",
+  "model": {
+    "attention": "eager",
+    "compute_dtype": "float32",
+    "device": "cpu",
+    "files": {
+      "README.md": {
+        "sha256": "4f97533ad95b1b2fea15fbc075c01b94578ebdd7c8138888fa43fa3abd530dc4",
+        "size": 6772
+      },
+      "config.json": {
+        "sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a",
+        "size": 861
+      },
+      "generation_config.json": {
+        "sha256": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013",
+        "size": 132
+      },
+      "model.safetensors": {
+        "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+        "size": 269060552
+      },
+      "special_tokens_map.json": {
+        "sha256": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+        "size": 655
+      },
+      "tokenizer.json": {
+        "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "size": 2104556
+      },
+      "tokenizer_config.json": {
+        "sha256": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+        "size": 3764
+      }
+    },
+    "name": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "parameter_count": 134515008,
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "storage_dtype": "bfloat16",
+    "tensor_count": 272
+  },
+  "model_quality_qualification": false,
+  "production_qualification": false,
+  "proof_of_execution": false,
+  "requirements": {
+    "path": "scripts/ci/model-runtime-current-cpu-v2-requirements.txt",
+    "sha256": "5b14e7d3fc45eae2527e19e4ff83c79fa69976501558fe564bf7b2f7fdb3ae59"
+  },
+  "schema": "trnm-smollm-current-cpu-v3",
+  "scope": "explicit-fixed-public-SmolLM-loader-and-limited-existing-caller-observation",
+  "source_parent": "b5f72ee9f351ef0b110a9259578979133a0232e9",
+  "sources": {
+    "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+    "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+    "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+    "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+    "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+    "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+    "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+    "scripts/llm_current_cpu_v2.py": "281481670905fb5202cd3ba07e1e219db37afc78f8310cca6c2cb51eb04e365d",
+    "scripts/llm_runtime_pilot.py": "13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7"
+  },
+  "status": "research-only-HOLD",
+  "tokenizer": {
+    "backend_version": "0.22.2",
+    "batch": false,
+    "implementation": "fixed-serialized-TokenizersBackend-limited-wrapper",
+    "methods": [
+      "encode(str,add_special_tokens=False)",
+      "decode(list[int],skip_special_tokens=True,clean_up_tokenization_spaces=False)",
+      "apply_chat_template(single-user,tokenize=False,add_generation_prompt=True)",
+      "len()"
+    ],
+    "original_merge_encoding": "48900-space-delimited-strings",
+    "padding": false,
+    "parsed_backend_canonical_sha256": "2928379f2f132a5004185204d6e9dff4201c2376b8fc09cb633a7804d05d9d17",
+    "parsed_merge_encoding": "ordered-pairs-with-exact-reverse-join",
+    "restore_original_null_post_processor": true,
+    "template_sha256": "872be49dbb638044ad01b60388f48d469ff2980e5f0dccdc22ec907db54d0788",
+    "tensor_return": false,
+    "transformers_version": "5.10.2",
+    "truncation": false,
+    "unknown_keywords": "reject",
+    "whole_backend_comparison": true,
+    "whole_old_tokenizer_class_compatibility": false
+  }
+}
