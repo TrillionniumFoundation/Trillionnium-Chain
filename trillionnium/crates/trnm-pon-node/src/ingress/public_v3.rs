@@ -8200,7 +8200,7 @@ mod tests {
             PublicPolicy::new(8, Duration::from_secs(2)).unwrap()
         );
         assert_eq!((server.policy.bits, server.policy.lifetime_ms), (8, 2000));
-        // Preserve exact r10-r15, r18 and r19 signed predecessor inputs;
+        // Preserve exact r10-r15, r18, r19 and alternative candidate inputs;
         // combined r20 rejects them under the unchanged current signature checks.
         assert_eq!(scalar_cpu::COMPLETION_WORK_CAPACITY, 4096);
         for (bits, current_profile, historical_r19, predecessor_profiles) in [
@@ -8216,6 +8216,9 @@ mod tests {
                     "98db0a0a3cf84367cc62b293ace125ecfed37798b45c74e1382c9e625d3955b0",
                     "0d262ab290e74fa827b89bf11b581053eff9c347d54f511899315d4362febadc",
                     "099c63fdd9a5feedd83dea1e681bcf35fa4ce219338df81a46c621ee5f5c028a",
+                    "af19bd40e20d1ad8f9ab010c6b40bd26e38a2dfff8105d1af2c92a2b8dcd8a94",
+                    "f42c4a65fe07c39b2ec4349231742f20714f4d9b0c12842ff6cb30cdb2e04748",
+                    "eac3a96f115592a98d5ebea84ef80b7752f8abbc4270ef7cc6d1e4050510505e",
                 ],
             ),
             (
@@ -8230,6 +8233,9 @@ mod tests {
                     "0b32dc1c5cb3cd32f127792c2437a7e06afdee24dfd145e6c147ae9effc93973",
                     "1141ff9f730ab723f9499215ae7396ef3c26020973c8ab345179bd78b31da9e7",
                     "fbd012278826496785fbd166d2d920ffa70a3491e52ddf2c9211d782357f9c35",
+                    "ef1e7166720901dc7ff6747823fc6c379702acf2e794ce2982e4fbb22492336a",
+                    "1f45524fae91b3d13fc9bed2c27a48fc0e0c4e943db6f8dc3724bdd6a0dd30be",
+                    "559547f1aa93a3d6aa24399f4e2d7c9fd62926778e459eada7c488f5387bceea",
                 ],
             ),
             (
@@ -8244,6 +8250,9 @@ mod tests {
                     "56f683ca9a56a872747f58899c2734763303ad547cabf88d24a18c3994517d15",
                     "dfdba7a8bfc98ff3019425222a7d66d1e7d75dd164fad5eda3d9a54d61e5e5ce",
                     "a589532b416e0d35273235ec692cf47040edf182df2121702c1b237c8cff52e7",
+                    "9eb8b90a2b797a4cce6c35eb3da0dfe3eec6f125b076c353301b2d82ed9d9377",
+                    "2b6312e818992d9d323e457eb350824bcaa0f32162f565f336cf0a90fd983fc6",
+                    "49613f580225a1696c484d45721c8e5c9a342557df434b9d33a020c86e3add0b",
                 ],
             ),
         ] {
