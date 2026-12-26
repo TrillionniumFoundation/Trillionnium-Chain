@@ -83,6 +83,7 @@ impl PeerLeaseStoreV1 {
     /// Open and fully verify an authority journal.  No repair/truncation is
     /// attempted: a partial final record is an explicit fail-stop condition.
     pub fn open(path: impl AsRef<Path>) -> Result<Self, PeerLeaseErrorV1> {
+        crate::require_private_storage_platform()?;
         let path = path.as_ref().to_path_buf();
         if !path.is_absolute() {
             return Err(PeerLeaseErrorV1::InvalidRequest(
@@ -514,6 +515,7 @@ impl PeerLeaseStoreV1 {
     }
 
     fn persist_anchor(&self) -> Result<(), PeerLeaseErrorV1> {
+        crate::require_private_storage_platform()?;
         let name = self
             .anchor_path
             .file_name()
@@ -522,12 +524,13 @@ impl PeerLeaseStoreV1 {
         let temporary = next_anchor_temp_path_v1(&self.anchor_path, name, self.record_count);
         let bytes = encode_head(self.record_count, self.last_hash);
         let result = (|| {
-            let mut file = OpenOptions::new()
-                .write(true)
-                .create_new(true)
+            let mut options = OpenOptions::new();
+            options.write(true).create_new(true);
+            #[cfg(unix)]
+            options
                 .mode(0o600)
-                .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW)
-                .open(&temporary)?;
+                .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW);
+            let mut file = options.open(&temporary)?;
             ensure_private_regular_file(&file)
                 .map_err(|error| std::io::Error::other(error.to_string()))?;
             file.write_all(&bytes)?;

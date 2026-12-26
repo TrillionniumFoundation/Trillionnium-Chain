@@ -12,6 +12,23 @@
 //! must explicitly consume and revalidate a token before each worker/generation
 //! action; this crate cannot make that runtime integration implicitly safe.
 
+// Authority journals require the Unix owner/mode/link and descriptor guarantees
+// implemented by this crate. Merely compiling the portable protocol on another
+// platform must never authorize a weaker filesystem owner.
+fn require_private_storage_platform() -> std::io::Result<()> {
+    #[cfg(unix)]
+    {
+        Ok(())
+    }
+    #[cfg(not(unix))]
+    {
+        Err(std::io::Error::new(
+            std::io::ErrorKind::Unsupported,
+            "peer lease private authority storage requires Unix owner and descriptor semantics",
+        ))
+    }
+}
+
 mod payload;
 mod payload_body;
 mod payload_recovery;
@@ -126,5 +143,21 @@ mod source_truth_tests {
             );
         }
         assert!(!include_str!("lib.rs").contains(concat!("Signing", "Key")));
+    }
+}
+
+#[cfg(all(test, not(unix)))]
+mod unsupported_storage_tests {
+    use super::*;
+
+    #[test]
+    fn non_unix_refuses_authority_storage_before_creating_paths() {
+        let base = tempfile::tempdir().unwrap();
+        let parent = base.path().join("not-created");
+        let path = parent.join("journal");
+        let result = PeerLeaseStoreV1::open(&path);
+        assert!(matches!(result, Err(PeerLeaseErrorV1::Io(ref error))
+            if error.kind() == std::io::ErrorKind::Unsupported));
+        assert!(!parent.exists());
     }
 }
