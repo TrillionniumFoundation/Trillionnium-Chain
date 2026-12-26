@@ -84,7 +84,7 @@ NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS = {
     "qualification/trajectory-useful-learning/useful_learning_gate.py": "ebce7b5e4cd81be01aae27430dae160630812974",
 }
 NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS = {
-    "formal/pon-nakamoto-v1/ADOPTED_ATTRIBUTION.md": "edc5822847c2595dd3ed9b7ef7994c83943d881f",
+    "formal/pon-nakamoto-v1/ADOPTED_ATTRIBUTION.md": "f267f792b6a2fb1bbd8e1f2646cfb2311463ebc3",
     "formal/pon-nakamoto-v1/adopted_attribution.py": "3057081ae0c11f9ac654012139a5c272079ac1ae",
     "formal/pon-nakamoto-v1/test_adopted_attribution.py": "9e20754cbbe85a050873e598b40e105fb7f1388b",
 }
