@@ -1,0 +1,326 @@
+{
+  "actual_consumed_writer_source_count": 104,
+  "admitted_file_count": 3100,
+  "all_deduplicated_originals_compared_byte_for_byte": true,
+  "all_original_files_reconstructed_equal": true,
+  "chunk_limit_bytes": 8388608,
+  "complete_current_finite_dependency_closure": true,
+  "complete_original_qualification_and_failure_catalog": {
+    "identity": {
+      "bytes": 46787,
+      "sha256": "d5604948d1e681990e97b10364e6a895066cc1f7486f5f62b95b69a549fc8133"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-controls-b-r1/complete-current-artifact-admission-r3/complete-result-and-failure-catalog.json",
+    "physical_mode": 384
+  },
+  "complete_original_readback_archive_entries": 60567,
+  "current_input_resolution_public_view": {
+    "all_original_bytes_independently_retained": true,
+    "complete_original_label": "publication-admission/complete-current-reference-closure.json",
+    "encoding": "identity",
+    "entries": 1028,
+    "original_identity": {
+      "bytes": 825620,
+      "sha256": "9ed5e05fa032717604fe560d6fd2c691af9f077d093fd093871329ac4eeb2739"
+    },
+    "public_identity": {
+      "bytes": 825620,
+      "sha256": "9ed5e05fa032717604fe560d6fd2c691af9f077d093fd093871329ac4eeb2739"
+    },
+    "schema": "trnm.worker-journal-write.complete-original-json-public-view.v1"
+  },
+  "current_qualification_reference_count": 1028,
+  "current_qualifications": {
+    "complete_readback": {
+      "identity": {
+        "bytes": 9853,
+        "sha256": "69dfbeacb08f1c04b5bdccd3cfc198292b270425281421e652400a3f410592ac"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-controls-b-r1/writer-complete-original-readback-native-r2/products/qualification/result.json"
+    },
+    "native": {
+      "identity": {
+        "bytes": 197626,
+        "sha256": "caee38b3b9186cdffc307b18d2b8ec431949db717cfb1e459c63c4e3fbeb3ebb"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-controls-b-r1/writer-hia-native-validation-r3/products/qualification/result.json"
+    },
+    "owner_binding_refusals": {
+      "identity": {
+        "bytes": 24933,
+        "sha256": "45b8114660cca4d15bd66d0fd90eb8074581c8eb4a22f42f7683698342d31a34"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-controls-b-r1/writer-actual-owner-binding-refusals-r1/result.json"
+    },
+    "semantics": {
+      "identity": {
+        "bytes": 267385,
+        "sha256": "1be57258f1e26d50c3a1df08ff8cc96291cd705f3cd215cf3db940eb021c6b87"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-controls-b-r1/writer-complete-original-semantics-native-r7/products/qualification/result.json"
+    }
+  },
+  "encoded_unique_bytes": 180802346,
+  "excluded_duplicate_source_capsules": [
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-controls-b-r1/writer-hia-constructor-emission-r1/source",
+      "reason": "full source maps and fixed published parent remain complete; 104 actual consumed source files plus four qualified new product files are individually retained"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-controls-b-r1/writer-hia-constructor-emission-r2/source",
+      "reason": "full source maps and fixed published parent remain complete; 104 actual consumed source files plus four qualified new product files are individually retained"
+    }
+  ],
+  "failure_original_labels": [
+    {
+      "error": {
+        "message": "actual host command actual-complete-original-readback-and-29-refusals",
+        "type": "ValueError"
+      },
+      "label": "writer-originals/writer-complete-original-readback-native-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "TypeError(\"'int' object is not callable\")",
+      "label": "writer-originals/writer-complete-original-readback-native-r1/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "AttributeError(\"'list' object has no attribute 'get'\")",
+      "label": "writer-originals/complete-current-artifact-admission-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual host command actual-original-rust-reference",
+        "type": "ValueError"
+      },
+      "label": "writer-originals/writer-original-rust-oracle-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "label": "writer-originals/writer-original-rust-oracle-r1/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "label": "writer-originals/writer-real-kernel-provider-verifier-r1/failure.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('existing registration Git object identity')",
+      "label": "writer-originals/writer-publication-source-definition-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual host command actual-original-writer-semantic-matrix",
+        "type": "ValueError"
+      },
+      "label": "writer-originals/writer-complete-original-semantics-native-r6/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "AssertionError()",
+      "label": "writer-originals/writer-complete-original-semantics-native-r6/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "AttributeError('dlsym(RTLD_DEFAULT, prctl): symbol not found')",
+      "label": "writer-originals/writer-original-rust-readback-refusals-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('canonical original additive migration and unique Writer owner')",
+      "label": "writer-originals/writer-publication-source-definition-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual host command actual-as-link-and-original-c11",
+        "type": "ValueError"
+      },
+      "label": "writer-originals/writer-prototype-native-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual command original-c11-native-call",
+        "type": "ValueError"
+      },
+      "label": "writer-originals/writer-prototype-native-r1/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "AttributeError('dlsym(RTLD_DEFAULT, prctl): symbol not found')",
+      "label": "writer-originals/writer-real-kernel-provider-verification-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual host command actual-original-writer-semantic-matrix",
+        "type": "ValueError"
+      },
+      "label": "writer-originals/writer-complete-original-semantics-native-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual original Rust oracle with honest prior scope')",
+      "label": "writer-originals/writer-complete-original-semantics-native-r2/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual host command actual-original-writer-semantic-matrix",
+        "type": "ValueError"
+      },
+      "label": "writer-originals/writer-complete-original-semantics-native-r3/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('Actual callable mapping is absent or writable/executable')",
+      "label": "writer-originals/writer-complete-original-semantics-native-r3/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual host command actual-original-writer-semantic-matrix",
+        "type": "ValueError"
+      },
+      "label": "writer-originals/writer-complete-original-semantics-native-r4/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('Temporary file admission flags differ from original create_new write-only mode')",
+      "label": "writer-originals/writer-complete-original-semantics-native-r4/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual host command actual-hia-constructor-link-and-original-c11",
+        "type": "ValueError"
+      },
+      "label": "writer-originals/writer-hia-native-validation-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "fixed constructor import and addend",
+        "type": "ValueError"
+      },
+      "label": "writer-originals/writer-hia-native-validation-r1/products/qualification/result.json",
+      "status": "FAIL"
+    }
+  ],
+  "files_count": 3142,
+  "files_shards": [
+    {
+      "identity": {
+        "bytes": 200208,
+        "sha256": "8ab10031d3d3985a028b23b6f43bd315200dd725f99c062d92669a60cbcdb5fa"
+      },
+      "path": "manifests/files-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 210379,
+        "sha256": "4a66aee2ca6bfe4004a50187f8c8bfaab5de3393fb568024e15c25367b9405e3"
+      },
+      "path": "manifests/files-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 221056,
+        "sha256": "6e910ad8a6a1a228fdfc9697ba8cc91d4daa5266d538fd8023ce966df5956eb9"
+      },
+      "path": "manifests/files-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 232812,
+        "sha256": "d04dfad0542ea9056eb912bbab3e850bca9526f129a868914960d5f8889a4a45"
+      },
+      "path": "manifests/files-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 208183,
+        "sha256": "7663c532d9db38d6ef45f5076206ce6b61359ff042baffa9e9d5369c5e6ab958"
+      },
+      "path": "manifests/files-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 214517,
+        "sha256": "42c4391a7f663a997d510529b1730d2be2c892efed1e76e5857c861efe46767c"
+      },
+      "path": "manifests/files-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 56913,
+        "sha256": "acbd57376f734e3c4ff8fc927b370b9ba016aa94b5671bed333bc07bdc2cd882"
+      },
+      "path": "manifests/files-00006.json"
+    }
+  ],
+  "frozen_original_evidence_file_count": 2628,
+  "historical_external_ancestor_reference_materialization_claimed": false,
+  "new_git_file_limit_bytes": 16777216,
+  "objects_count": 1627,
+  "objects_shards": [
+    {
+      "identity": {
+        "bytes": 363773,
+        "sha256": "a064baef0c012fda018b4f51334df4730b7d1815e1dd7ad462ff12f279f0c5f7"
+      },
+      "path": "manifests/objects-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 365802,
+        "sha256": "a1dbcec268bd705707c3695dc2865c36bb3b2d023f7d6356693af2420cfc289c"
+      },
+      "path": "manifests/objects-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 363494,
+        "sha256": "2f99e993771f21286b4c04ae60c1a058e3258f15173cde0c2b49e3930721df76"
+      },
+      "path": "manifests/objects-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 92712,
+        "sha256": "07077c5a10f262b4aba852f9303c1427170c8d33c4b02a2d5008682653dabb4c"
+      },
+      "path": "manifests/objects-00003.json"
+    }
+  ],
+  "original_file_bytes": 1395177829,
+  "original_linux_and_host_mode_views_retained": true,
+  "publication_source_map_identity": {
+    "bytes": 2114363,
+    "sha256": "5b397bda7658aba313ce6ce623e8a35fe9c1184f7b8c99e9dc43f98356794e1c"
+  },
+  "qualified_source_map_identity": {
+    "bytes": 2114363,
+    "sha256": "34438def95def79abdfa8b0cfd332ad87e5334395dec55392d5d0dc98b6ab94d"
+  },
+  "raw_unique_bytes": 526402124,
+  "research_targets": [],
+  "retention_limits": {
+    "archive_members_retained_with_original_bytes_modes_types_and_hardlink_proofs": true,
+    "historical_external_ancestor_reference_materialization_claimed": false,
+    "linux_temporary_paths_recreated_on_host": false,
+    "old_previous_binary_index_saved_copy_retained": true,
+    "old_reported_index_path_restored": false,
+    "original_previous_repository_index_unchanged_claimed": false,
+    "prior_complete_readback_r1_failure_and_host_runtime_retained": true,
+    "prior_complete_readback_r1_temporary_negative_tree_retained": false,
+    "qualified_capsule_has_git": false
+  },
+  "schema": "trnm.worker-log.complete-original-artifacts.v1"
+}

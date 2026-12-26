@@ -3878,6 +3878,23 @@
         "hia/platform/worker_journal_ingress_snapshot_aarch64_static_v1/elf_binding.py",
         "hia/platform/worker_journal_ingress_snapshot_aarch64_static_v1/owner_sections.ld"
       ]
+    },
+    {
+      "id": "platform/worker-journal-write-aarch64-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux AArch64 atomic journal Writer foundation with its original four-argument callable ABI and ordinary stdin/stdout transport. The actual source-owned HIA constructor emits the complete 32,544-byte relocatable owner containing the unchanged File and stdio images. Ten actual constructor calls, complete constructor text with 870 CALL26 bindings, 47 complete linked owner relocations, the original 40 controlled Rust/native pairs, four default-libc pairs, 42 ordinary protocol pairs and four C11/C++17 executions passed with the original budgets and real kernel I/O. The complete original Rust lock graph, source bodies and five compiler commands are retained. All 29 original evidence categories were executed in the explicitly recorded ARM direct-backend view, retaining the three compiler-evidence transitions and the old failed attempts. Literal platform ISA is not counted as rewritten business HIA. This declaration does not claim a self-hosted ARM compiler, CAS/replace composition, Cargo selection, whole Worker/Node/chain completion, production activation or retirement. The four published product sources preserve the qualified bytes; publication adds only this ownership record and its existing corpus Git-object registrations.",
+      "sources": [
+        "hia/platform/worker_journal_write_aarch64_v1/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_write/observe.py",
+        "hia/platform/worker_journal_write/qualify.py",
+        "hia/platform/worker_journal_write/verification.py",
+        "hia/platform/worker_journal_write_aarch64_v1/CONTRACT.md",
+        "hia/platform/worker_journal_write_aarch64_v1/adapter_linux_aarch64.S",
+        "hia/platform/worker_journal_write_aarch64_v1/authoring/generate.py"
+      ]
     }
   ],
   "production_activation": false,

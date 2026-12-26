@@ -1,0 +1,6 @@
+[source.crates-io]
+replace-with = "qualified-original-vendor"
+[source.qualified-original-vendor]
+directory = "/Users/qianqi/chain-hia-913b-worker-io-aarch64-composition-r1/dependency-inputs-r1/vendor"
+[net]
+offline = true
