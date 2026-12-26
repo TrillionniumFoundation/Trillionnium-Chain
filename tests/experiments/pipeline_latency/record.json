@@ -1,0 +1,443 @@
+{
+  "blocks": 512,
+  "cases": {
+    "256": {
+      "four": [
+        {
+          "first_confirmation_ns": 1232986812,
+          "maximum_ack_ns": 458341924,
+          "maximum_confirmation_ns": 1082741191,
+          "median_ack_ns": 268586770.0,
+          "median_confirmation_ns": 862259542.5,
+          "outstanding_mean": 2.4174195686789837,
+          "peak_pending_framed_bytes": 403872,
+          "total_wall_ns": 1730058244
+        },
+        {
+          "first_confirmation_ns": 2735592754,
+          "maximum_ack_ns": 1665221478,
+          "maximum_confirmation_ns": 2439119963,
+          "median_ack_ns": 275639943.5,
+          "median_confirmation_ns": 2048974619.0,
+          "outstanding_mean": 2.5238151621371623,
+          "peak_pending_framed_bytes": 403872,
+          "total_wall_ns": 2963214006
+        },
+        {
+          "first_confirmation_ns": 1286916919,
+          "maximum_ack_ns": 439734081,
+          "maximum_confirmation_ns": 1173066494,
+          "median_ack_ns": 303054867.5,
+          "median_confirmation_ns": 746528502.0,
+          "outstanding_mean": 2.569068492584686,
+          "peak_pending_framed_bytes": 403872,
+          "total_wall_ns": 1798493305
+        },
+        {
+          "first_confirmation_ns": 1420253833,
+          "maximum_ack_ns": 555875711,
+          "maximum_confirmation_ns": 1287011399,
+          "median_ack_ns": 253506527.5,
+          "median_confirmation_ns": 890252588.0,
+          "outstanding_mean": 2.4995292277265313,
+          "peak_pending_framed_bytes": 403872,
+          "total_wall_ns": 1678454838
+        },
+        {
+          "first_confirmation_ns": 1543360663,
+          "maximum_ack_ns": 493072357,
+          "maximum_confirmation_ns": 1365166441,
+          "median_ack_ns": 292514513.0,
+          "median_confirmation_ns": 869625261.0,
+          "outstanding_mean": 2.3620771598401444,
+          "peak_pending_framed_bytes": 403872,
+          "total_wall_ns": 1886467957
+        },
+        {
+          "first_confirmation_ns": 1329923799,
+          "maximum_ack_ns": 463403967,
+          "maximum_confirmation_ns": 1223751620,
+          "median_ack_ns": 251123622.0,
+          "median_confirmation_ns": 776967875.0,
+          "outstanding_mean": 2.5638764879674505,
+          "peak_pending_framed_bytes": 403872,
+          "total_wall_ns": 1660292619
+        },
+        {
+          "first_confirmation_ns": 2050826271,
+          "maximum_ack_ns": 1167917589,
+          "maximum_confirmation_ns": 1943217323,
+          "median_ack_ns": 355299284.5,
+          "median_confirmation_ns": 1797773433.0,
+          "outstanding_mean": 2.7380413224404903,
+          "peak_pending_framed_bytes": 403872,
+          "total_wall_ns": 2837709695
+        },
+        {
+          "first_confirmation_ns": 1194950498,
+          "maximum_ack_ns": 372283596,
+          "maximum_confirmation_ns": 1042158629,
+          "median_ack_ns": 198709952.5,
+          "median_confirmation_ns": 617518126.0,
+          "outstanding_mean": 2.3838396569716718,
+          "peak_pending_framed_bytes": 403872,
+          "total_wall_ns": 1411882926
+        }
+      ],
+      "metrics": {
+        "first_confirmation_ns": {
+          "four": 1375088816.0,
+          "four_lower": 5,
+          "one": 1493467408.0,
+          "tied": 0
+        },
+        "maximum_ack_ns": {
+          "four": 478238162.0,
+          "four_lower": 1,
+          "one": 153683197.0,
+          "tied": 0
+        },
+        "maximum_confirmation_ns": {
+          "four": 1255381509.5,
+          "four_lower": 5,
+          "one": 1323839273.0,
+          "tied": 0
+        },
+        "median_ack_ns": {
+          "four": 272113356.75,
+          "four_lower": 0,
+          "one": 46726593.75,
+          "tied": 0
+        },
+        "median_confirmation_ns": {
+          "four": 865942401.75,
+          "four_lower": 6,
+          "one": 1061634823.0,
+          "tied": 0
+        },
+        "outstanding_mean": {
+          "four": 2.5116721949318466,
+          "four_lower": 0,
+          "one": 0.3387111804155355,
+          "tied": 0
+        },
+        "peak_pending_framed_bytes": {
+          "four": 403872.0,
+          "four_lower": 0,
+          "one": 100968.0,
+          "tied": 0
+        },
+        "total_wall_ns": {
+          "four": 1764275774.5,
+          "four_lower": 7,
+          "one": 2607386655.5,
+          "tied": 0
+        }
+      },
+      "one": [
+        {
+          "first_confirmation_ns": 1587036172,
+          "maximum_ack_ns": 167787057,
+          "maximum_confirmation_ns": 1475734315,
+          "median_ack_ns": 43571597.5,
+          "median_confirmation_ns": 1037788026.5,
+          "outstanding_mean": 0.3531714122408888,
+          "peak_pending_framed_bytes": 100968,
+          "total_wall_ns": 2502674691
+        },
+        {
+          "first_confirmation_ns": 1209396829,
+          "maximum_ack_ns": 214394200,
+          "maximum_confirmation_ns": 1177812809,
+          "median_ack_ns": 51829947.5,
+          "median_confirmation_ns": 1079129350.5,
+          "outstanding_mean": 0.4149214024525406,
+          "peak_pending_framed_bytes": 100968,
+          "total_wall_ns": 2712098620
+        },
+        {
+          "first_confirmation_ns": 1523291119,
+          "maximum_ack_ns": 742330364,
+          "maximum_confirmation_ns": 2501248429,
+          "median_ack_ns": 74437775.0,
+          "median_confirmation_ns": 1847774048.0,
+          "outstanding_mean": 0.4652433525943929,
+          "peak_pending_framed_bytes": 100968,
+          "total_wall_ns": 4151264701
+        },
+        {
+          "first_confirmation_ns": 1143610073,
+          "maximum_ack_ns": 114230420,
+          "maximum_confirmation_ns": 1250637233,
+          "median_ack_ns": 45056371.5,
+          "median_confirmation_ns": 1044140295.5,
+          "outstanding_mean": 0.33751415418755304,
+          "peak_pending_framed_bytes": 100968,
+          "total_wall_ns": 2403664101
+        },
+        {
+          "first_confirmation_ns": 1463643697,
+          "maximum_ack_ns": 90226305,
+          "maximum_confirmation_ns": 1348836175,
+          "median_ack_ns": 46559238.5,
+          "median_confirmation_ns": 1005390977.0,
+          "outstanding_mean": 0.2910770515506732,
+          "peak_pending_framed_bytes": 100968,
+          "total_wall_ns": 2380501851
+        },
+        {
+          "first_confirmation_ns": 1770270138,
+          "maximum_ack_ns": 139579337,
+          "maximum_confirmation_ns": 1298842371,
+          "median_ack_ns": 46893949.0,
+          "median_confirmation_ns": 1103105272.5,
+          "outstanding_mean": 0.30591088009642325,
+          "peak_pending_framed_bytes": 100968,
+          "total_wall_ns": 2862951392
+        },
+        {
+          "first_confirmation_ns": 2643154360,
+          "maximum_ack_ns": 220150373,
+          "maximum_confirmation_ns": 2480086029,
+          "median_ack_ns": 68052004.0,
+          "median_confirmation_ns": 1483656729.0,
+          "outstanding_mean": 0.3399082066435179,
+          "peak_pending_framed_bytes": 100968,
+          "total_wall_ns": 3585968665
+        },
+        {
+          "first_confirmation_ns": 1230802513,
+          "maximum_ack_ns": 109899325,
+          "maximum_confirmation_ns": 1234052723,
+          "median_ack_ns": 39028459.0,
+          "median_confirmation_ns": 1032577451.0,
+          "outstanding_mean": 0.3231905496358382,
+          "peak_pending_framed_bytes": 100968,
+          "total_wall_ns": 2104910378
+        }
+      ]
+    },
+    "64": {
+      "four": [
+        {
+          "first_confirmation_ns": 471110678,
+          "maximum_ack_ns": 160508293,
+          "maximum_confirmation_ns": 427771504,
+          "median_ack_ns": 111621750.5,
+          "median_confirmation_ns": 357310012.5,
+          "outstanding_mean": 2.5060286971828103,
+          "peak_pending_framed_bytes": 249504,
+          "total_wall_ns": 697066194
+        },
+        {
+          "first_confirmation_ns": 858710166,
+          "maximum_ack_ns": 263078640,
+          "maximum_confirmation_ns": 764206179,
+          "median_ack_ns": 207238263.0,
+          "median_confirmation_ns": 623630080.5,
+          "outstanding_mean": 2.4681564567366694,
+          "peak_pending_framed_bytes": 249504,
+          "total_wall_ns": 1238979977
+        },
+        {
+          "first_confirmation_ns": 493680282,
+          "maximum_ack_ns": 198375060,
+          "maximum_confirmation_ns": 458607528,
+          "median_ack_ns": 119587847.5,
+          "median_confirmation_ns": 406929763.5,
+          "outstanding_mean": 2.526106353987783,
+          "peak_pending_framed_bytes": 249504,
+          "total_wall_ns": 804475091
+        },
+        {
+          "first_confirmation_ns": 458115273,
+          "maximum_ack_ns": 242000651,
+          "maximum_confirmation_ns": 440607928,
+          "median_ack_ns": 124135755.5,
+          "median_confirmation_ns": 400331566.5,
+          "outstanding_mean": 2.4902910028552485,
+          "peak_pending_framed_bytes": 249504,
+          "total_wall_ns": 886657692
+        },
+        {
+          "first_confirmation_ns": 400389935,
+          "maximum_ack_ns": 129782003,
+          "maximum_confirmation_ns": 358637032,
+          "median_ack_ns": 97621166.0,
+          "median_confirmation_ns": 314556034.5,
+          "outstanding_mean": 2.496788333624606,
+          "peak_pending_framed_bytes": 249504,
+          "total_wall_ns": 607815312
+        },
+        {
+          "first_confirmation_ns": 567056361,
+          "maximum_ack_ns": 313452070,
+          "maximum_confirmation_ns": 790450871,
+          "median_ack_ns": 212288855.0,
+          "median_confirmation_ns": 693705895.5,
+          "outstanding_mean": 2.5400115545889785,
+          "peak_pending_framed_bytes": 249504,
+          "total_wall_ns": 1263504918
+        },
+        {
+          "first_confirmation_ns": 721674424,
+          "maximum_ack_ns": 288722715,
+          "maximum_confirmation_ns": 640561941,
+          "median_ack_ns": 162136857.5,
+          "median_confirmation_ns": 559416657.0,
+          "outstanding_mean": 2.5332686218020655,
+          "peak_pending_framed_bytes": 249504,
+          "total_wall_ns": 1006333782
+        },
+        {
+          "first_confirmation_ns": 520619340,
+          "maximum_ack_ns": 249908252,
+          "maximum_confirmation_ns": 464935025,
+          "median_ack_ns": 89363676.5,
+          "median_confirmation_ns": 243586003.5,
+          "outstanding_mean": 2.170382898888106,
+          "peak_pending_framed_bytes": 249504,
+          "total_wall_ns": 679550106
+        }
+      ],
+      "metrics": {
+        "first_confirmation_ns": {
+          "four": 507149811.0,
+          "four_lower": 4,
+          "one": 567094687.0,
+          "tied": 0
+        },
+        "maximum_ack_ns": {
+          "four": 245954451.5,
+          "four_lower": 0,
+          "one": 75711623.0,
+          "tied": 0
+        },
+        "maximum_confirmation_ns": {
+          "four": 461771276.5,
+          "four_lower": 6,
+          "one": 717874012.5,
+          "tied": 0
+        },
+        "median_ack_ns": {
+          "four": 121861801.5,
+          "four_lower": 0,
+          "one": 30014097.0,
+          "tied": 0
+        },
+        "median_confirmation_ns": {
+          "four": 403630665.0,
+          "four_lower": 5,
+          "one": 626045948.5,
+          "tied": 0
+        },
+        "outstanding_mean": {
+          "four": 2.5014085154037082,
+          "four_lower": 0,
+          "one": 0.40800564557384056,
+          "tied": 0
+        },
+        "peak_pending_framed_bytes": {
+          "four": 249504.0,
+          "four_lower": 0,
+          "one": 62376.0,
+          "tied": 0
+        },
+        "total_wall_ns": {
+          "four": 845566391.5,
+          "four_lower": 8,
+          "one": 1396883460.0,
+          "tied": 0
+        }
+      },
+      "one": [
+        {
+          "first_confirmation_ns": 408136086,
+          "maximum_ack_ns": 37830616,
+          "maximum_confirmation_ns": 373485918,
+          "median_ack_ns": 17889754.5,
+          "median_confirmation_ns": 316628059.5,
+          "outstanding_mean": 0.4114123001890437,
+          "peak_pending_framed_bytes": 62376,
+          "total_wall_ns": 775080120
+        },
+        {
+          "first_confirmation_ns": 583162670,
+          "maximum_ack_ns": 218986439,
+          "maximum_confirmation_ns": 863548751,
+          "median_ack_ns": 36624724.0,
+          "median_confirmation_ns": 808848711.5,
+          "outstanding_mean": 0.4333109524405588,
+          "peak_pending_framed_bytes": 62376,
+          "total_wall_ns": 1686316406
+        },
+        {
+          "first_confirmation_ns": 551026704,
+          "maximum_ack_ns": 72331044,
+          "maximum_confirmation_ns": 486711358,
+          "median_ack_ns": 21358202.5,
+          "median_confirmation_ns": 363451854.0,
+          "outstanding_mean": 0.3981699848661358,
+          "peak_pending_framed_bytes": 62376,
+          "total_wall_ns": 977534211
+        },
+        {
+          "first_confirmation_ns": 1227478805,
+          "maximum_ack_ns": 117180338,
+          "maximum_confirmation_ns": 1108785460,
+          "median_ack_ns": 29215778.5,
+          "median_confirmation_ns": 735629159.5,
+          "outstanding_mean": 0.3422864699406785,
+          "peak_pending_framed_bytes": 62376,
+          "total_wall_ns": 1812595970
+        },
+        {
+          "first_confirmation_ns": 597446309,
+          "maximum_ack_ns": 64259399,
+          "maximum_confirmation_ns": 530311753,
+          "median_ack_ns": 27345245.0,
+          "median_confirmation_ns": 499395285.0,
+          "outstanding_mean": 0.3675073563986171,
+          "peak_pending_framed_bytes": 62376,
+          "total_wall_ns": 1299767114
+        },
+        {
+          "first_confirmation_ns": 508447751,
+          "maximum_ack_ns": 54622741,
+          "maximum_confirmation_ns": 687614255,
+          "median_ack_ns": 34992465.5,
+          "median_confirmation_ns": 578869605.5,
+          "outstanding_mean": 0.41184427871530327,
+          "peak_pending_framed_bytes": 62376,
+          "total_wall_ns": 1291667561
+        },
+        {
+          "first_confirmation_ns": 532765897,
+          "maximum_ack_ns": 79092202,
+          "maximum_confirmation_ns": 835227174,
+          "median_ack_ns": 44793857.5,
+          "median_confirmation_ns": 769543850.0,
+          "outstanding_mean": 0.4314376219221352,
+          "peak_pending_framed_bytes": 62376,
+          "total_wall_ns": 1632709062
+        },
+        {
+          "first_confirmation_ns": 592304849,
+          "maximum_ack_ns": 96465005,
+          "maximum_confirmation_ns": 748133770,
+          "median_ack_ns": 30812415.5,
+          "median_confirmation_ns": 673222291.5,
+          "outstanding_mean": 0.4045989909586374,
+          "peak_pending_framed_bytes": 62376,
+          "total_wall_ns": 1493999806
+        }
+      ]
+    }
+  },
+  "confirmed_batches": 320,
+  "network_round_trip_ns": null,
+  "production_activation": false,
+  "runs_per_arm": 8,
+  "summary_sha256": "0d2b25c30c55b0ab67e44501ca9b38e7cdcd158936890f894a0114a61f758acc",
+  "wan_tps": null
+}
