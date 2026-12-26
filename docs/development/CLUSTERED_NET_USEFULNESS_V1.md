@@ -168,8 +168,8 @@ The cost/cluster specialization and its trust boundary are derived here.
 ## Independent retained-source review
 
 The original branch was reviewed at
-`7631cbb721d000f7b3990d0bdf4ac813df0eaadd`. All three research scripts
-are retained byte-for-byte. A fresh standalone run on those exact files
+`7631cbb721d000f7b3990d0bdf4ac813df0eaadd`. The three original research scripts were independently replayed byte-for-byte.
+The retained current module has since advanced to the additive [V2 source](CLUSTERED_NET_USEFULNESS_V2.md); the original V1 source identity remains in the ancestor and its V1 study/tests are unchanged. A fresh standalone run on those exact files
 passed all 12 original tests (raw output SHA-256
 `0c82a9b6c910dd462116191ccd6eff4a490a85b70e55b1ba8aa394a7e7a076ba`).
 The original exact study executed separately with fresh SQLite stores

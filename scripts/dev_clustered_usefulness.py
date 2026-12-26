@@ -138,13 +138,16 @@ class LocalEvidenceLedger:
     rollback, false sampling assertions and omitted external trials are outside
     this class. There is intentionally no promotion or payment method.
     """
+    schema = SCHEMA
+    additional_schema = ""
+
     def __init__(self, path):
         path = Path(path).resolve(strict=True)
         self.db = sqlite3.connect(path, isolation_level=None, timeout=10)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA foreign_keys=ON")
         self.db.execute("PRAGMA synchronous=FULL")
-        require(self.db.execute("SELECT schema FROM budget").fetchone()[0] == SCHEMA,
+        require(self.db.execute("SELECT schema FROM budget").fetchone()[0] == self.schema,
                 "CLUSTER_LEDGER_SCHEMA")
 
     @classmethod
@@ -171,8 +174,8 @@ class LocalEvidenceLedger:
                     measurements TEXT, lower_bound TEXT, upper_bound TEXT,
                     UNIQUE(trial, ordinal));
                 CREATE TABLE members(id TEXT PRIMARY KEY, cluster TEXT NOT NULL REFERENCES clusters(id));
-            """)
-            db.execute("INSERT INTO budget VALUES(?,?,1)", (SCHEMA, canonical(pair(alpha))))
+            """ + cls.additional_schema)
+            db.execute("INSERT INTO budget VALUES(?,?,1)", (cls.schema, canonical(pair(alpha))))
             db.commit()
         finally:
             db.close()
@@ -196,8 +199,39 @@ class LocalEvidenceLedger:
     def close(self):
         self.db.close()
 
+    @contextmanager
+    def read_snapshot(self):
+        owns_snapshot = not self.db.in_transaction
+        if owns_snapshot:
+            self.db.execute("BEGIN")
+        try:
+            yield
+            if owns_snapshot:
+                self.db.execute("COMMIT")
+        except BaseException:
+            if owns_snapshot:
+                self.db.execute("ROLLBACK")
+            raise
+
+    def validate_terms(self, record):
+        require(record["schema"] == self.schema, "CLUSTER_TERMS_SCHEMA")
+
+    def initialize_trial(self, trial_id):
+        pass  # V1's capital is entirely stored in the original trials table.
+
+    def advance_wealth(self, trial, terms, lower):
+        cap, rho, margin = (unpair(terms[key]) for key in ("cost_cap", "cost_weight", "net_margin"))
+        factor = 1 + BET * (lower - margin) / (1 + rho * cap + margin)
+        require(factor >= 0, "CLUSTER_NEGATIVE_FACTOR")
+        return unpair(json.loads(trial["wealth"])) * factor
+
+    def state_observation(self, trial):
+        return {}
+
     def reserve(self, terms):
-        encoded = canonical(terms.wire())
+        record = terms.wire()
+        self.validate_terms(record)
+        encoded = canonical(record)
         trial_id = hashlib.sha256(encoded.encode()).hexdigest()
         with self.transaction():
             prior = self.db.execute("SELECT id FROM trials WHERE id=?", (trial_id,)).fetchone()
@@ -209,6 +243,7 @@ class LocalEvidenceLedger:
             alpha = unpair(json.loads(budget["alpha"])) / (j * (j + 1))
             self.db.execute("INSERT INTO trials VALUES(?,?,?,?,?,0,NULL,'open')",
                             (trial_id, j, encoded, canonical(pair(alpha)), canonical(pair(Fraction(1)))))
+            self.initialize_trial(trial_id)
             self.db.execute("UPDATE budget SET next_trial=?", (j + 1,))
         return trial_id
 
@@ -254,6 +289,7 @@ class LocalEvidenceLedger:
             require(t is not None and c is not None and c["trial"] == trial_id,
                     "CLUSTER_UNKNOWN_COMMIT")
             terms = json.loads(t["terms"])
+            self.validate_terms(terms)
             cap, rho, margin = (unpair(terms[key]) for key in ("cost_cap", "cost_weight", "net_margin"))
             bounds = [row.bounds(cap, rho) for row in measurements]
             encoded = canonical([row.wire() for row in measurements])
@@ -269,9 +305,7 @@ class LocalEvidenceLedger:
             scale = 1 + rho * cap
             require(-scale <= lower <= upper <= scale, "CLUSTER_NET_BOUND")
             # Conservative bound: true cluster net gain is >= lower.
-            factor = 1 + BET * (lower - margin) / (scale + margin)
-            require(factor >= 0, "CLUSTER_NEGATIVE_FACTOR")
-            wealth = unpair(json.loads(t["wealth"])) * factor
+            wealth = self.advance_wealth(t, terms, lower)
             n = t["closed"] + 1
             alpha = unpair(json.loads(t["alpha"]))
             crossed = n >= terms["minimum_clusters"] and wealth >= 1 / alpha
@@ -283,16 +317,20 @@ class LocalEvidenceLedger:
         return self.observation(trial_id)
 
     def observation(self, trial_id):
-        t = self.db.execute("SELECT * FROM trials WHERE id=?", (pin(trial_id),)).fetchone()
-        require(t is not None, "CLUSTER_UNKNOWN_TRIAL")
-        return dict(schema=SCHEMA + "/observation", rational_encoding="signed-hex-ratio",
-                    trial_sha256=trial_id, ordinal=t["ordinal"], alpha=json.loads(t["alpha"]),
-                    exact_wealth=json.loads(t["wealth"]), closed_clusters=t["closed"],
-                    first_crossing=t["first_crossing"], conditional_status=t["status"],
-                    sampling_authenticity_verified=False, complete_cost_authenticity_verified=False,
-                    remote_rollback_resistance=False, sybil_independence_verified=False,
-                    evaluation_permission_issued=False, useful_work_authorized=False,
-                    adoption_authorized=False, settlement_authorized=False)
+        # V2's original trial row and component rows must share one read view.
+        # Reuse an enclosing write transaction during idempotent completion.
+        with self.read_snapshot():
+            t = self.db.execute("SELECT * FROM trials WHERE id=?", (pin(trial_id),)).fetchone()
+            require(t is not None, "CLUSTER_UNKNOWN_TRIAL")
+            return dict(schema=self.schema + "/observation", rational_encoding="signed-hex-ratio",
+                        trial_sha256=trial_id, ordinal=t["ordinal"], alpha=json.loads(t["alpha"]),
+                        exact_wealth=json.loads(t["wealth"]), closed_clusters=t["closed"],
+                        first_crossing=t["first_crossing"], conditional_status=t["status"],
+                        sampling_authenticity_verified=False, complete_cost_authenticity_verified=False,
+                        remote_rollback_resistance=False, sybil_independence_verified=False,
+                        evaluation_permission_issued=False, useful_work_authorized=False,
+                        adoption_authorized=False, settlement_authorized=False,
+                        **self.state_observation(t))
 
     def budget_observation(self):
         row = self.db.execute("SELECT * FROM budget").fetchone()
@@ -301,3 +339,106 @@ class LocalEvidenceLedger:
         return {"rational_encoding": "signed-hex-ratio",
                 "allocated_candidates": count, "total_alpha": pair(alpha),
                 "allocated_alpha": pair(alpha * count / (count + 1))}
+
+
+# Fresh V2 identities leave every V1 Terms digest and stored trial unchanged.
+MIXTURE_SCHEMA = "trnm-conditional-clustered-net-usefulness-v2"
+BETTING_PROFILE = "equal-mixture-seven-dyadic-and-predictable-mean-v1"
+FIXED_BETS = tuple(Fraction(1, 2**j) for j in range(1, 8))
+MIXTURE_ACCOUNTS = len(FIXED_BETS) + 1
+
+
+def mixture_betting_wire():
+    return dict(profile=BETTING_PROFILE,
+                fixed_bets=[pair(value) for value in FIXED_BETS],
+                weights=[pair(Fraction(1, MIXTURE_ACCOUNTS))] * MIXTURE_ACCOUNTS,
+                adaptive="past-score-mean/2-clipped-to-[0,1/2]-dyadic-floor-v1",
+                adaptive_denominator="2**bit_length(previous_count+1)",
+                aggregation="weighted-sum-never-maximum")
+
+
+class MixtureTerms(Terms):
+    def wire(self):
+        result = super().wire()
+        result["schema"] = MIXTURE_SCHEMA
+        del result["bet"]
+        result["betting"] = mixture_betting_wire()
+        return result
+
+
+def predictable_mixture_bet(previous_count, previous_score_sum):
+    """Use completed earlier clusters only; dyadic precision grows with count."""
+    require(type(previous_count) is int and previous_count >= 0, "MIXTURE_COUNT")
+    require(type(previous_score_sum) in (int, Fraction), "MIXTURE_SCORE_SUM")
+    total = Fraction(previous_score_sum)
+    require(-previous_count <= total <= previous_count, "MIXTURE_SCORE_SUM_BOUND")
+    if previous_count == 0:
+        return Fraction(0)
+    target = max(Fraction(0), min(Fraction(1, 2), total / (2 * previous_count)))
+    denominator = 1 << (previous_count + 1).bit_length()
+    scaled = target * denominator
+    return Fraction(scaled.numerator // scaled.denominator, denominator)
+
+
+def advance_mixture_capital(capitals, previous_count, previous_score_sum, score):
+    """Advance all accounts exactly; no selected maximum or capital restart."""
+    require(type(capitals) is tuple and len(capitals) == MIXTURE_ACCOUNTS
+            and all(type(value) in (int, Fraction) and value >= 0 for value in capitals),
+            "MIXTURE_CAPITALS")
+    require(type(score) in (int, Fraction) and -1 <= score <= 1, "MIXTURE_SCORE")
+    score = Fraction(score)
+    bets = FIXED_BETS + (predictable_mixture_bet(previous_count, previous_score_sum),)
+    updated = tuple(Fraction(value) * (1 + bet * score)
+                    for value, bet in zip(capitals, bets))
+    return (updated, Fraction(previous_score_sum) + score,
+            sum(updated, Fraction(0)) / MIXTURE_ACCOUNTS)
+
+
+class MixtureEvidenceLedger(LocalEvidenceLedger):
+    """Persistent V2 strategy under the original cluster/intent transactions.
+
+    This is a separately budgeted experiment, not migration or authority. V1
+    and V2 cannot each reuse the same global alpha allocation. Whole-host
+    rollback and copied ledgers still require an independent risk owner.
+    """
+    schema = MIXTURE_SCHEMA
+    additional_schema = """
+        CREATE TABLE mixture_state(trial TEXT PRIMARY KEY REFERENCES trials(id),
+            capitals TEXT NOT NULL, score_sum TEXT NOT NULL,
+            updates INTEGER NOT NULL CHECK(updates >= 0));
+    """
+
+    def validate_terms(self, record):
+        super().validate_terms(record)
+        require(record["betting"] == mixture_betting_wire(), "MIXTURE_TERMS_PROFILE")
+
+    def initialize_trial(self, trial_id):
+        self.db.execute("INSERT INTO mixture_state VALUES(?,?,?,0)",
+                        (trial_id, canonical([pair(Fraction(1)) for _ in range(MIXTURE_ACCOUNTS)]),
+                         canonical(pair(Fraction(0)))))
+
+    def retained_state(self, trial):
+        state = self.db.execute("SELECT * FROM mixture_state WHERE trial=?", (trial["id"],)).fetchone()
+        require(state is not None and state["updates"] == trial["closed"], "MIXTURE_STATE_COUNT")
+        capitals = tuple(unpair(value) for value in json.loads(state["capitals"]))
+        require(len(capitals) == MIXTURE_ACCOUNTS
+                and sum(capitals, Fraction(0)) / MIXTURE_ACCOUNTS == unpair(json.loads(trial["wealth"])),
+                "MIXTURE_STATE_WEALTH")
+        return state, capitals, unpair(json.loads(state["score_sum"]))
+
+    def advance_wealth(self, trial, terms, lower):
+        cap, rho, margin = (unpair(terms[key]) for key in ("cost_cap", "cost_weight", "net_margin"))
+        _, capitals, previous_total = self.retained_state(trial)
+        updated, total, wealth = advance_mixture_capital(
+            capitals, trial["closed"], previous_total, (lower - margin) / (1 + rho * cap + margin))
+        self.db.execute("UPDATE mixture_state SET capitals=?,score_sum=?,updates=? WHERE trial=?",
+                        (canonical([pair(value) for value in updated]), canonical(pair(total)),
+                         trial["closed"] + 1, trial["id"]))
+        return wealth
+
+    def state_observation(self, trial):
+        state, _, total = self.retained_state(trial)
+        return dict(betting_profile=BETTING_PROFILE,
+                    exact_component_capitals=json.loads(state["capitals"]),
+                    exact_score_sum=json.loads(state["score_sum"]),
+                    next_predictable_bet=pair(predictable_mixture_bet(state["updates"], total)))
