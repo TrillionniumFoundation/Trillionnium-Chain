@@ -204,8 +204,11 @@ fn observation_source_identity() -> (String, String) {
     );
     let commit = git(&["rev-parse", "HEAD"]);
     let tree = git(&["rev-parse", "HEAD^{tree}"]);
-    let declared = option_env!("TRNM_BEP52_OBSERVATION_SOURCE_TREE")
-        .expect("set TRNM_BEP52_OBSERVATION_SOURCE_TREE to the exact tree at compile time");
+    // Normal test builds may omit the manual observation's compile-time
+    // tree. Only explicit execution requires it, and absence fails closed.
+    let Some(declared) = option_env!("TRNM_BEP52_OBSERVATION_SOURCE_TREE") else {
+        panic!("set TRNM_BEP52_OBSERVATION_SOURCE_TREE to the exact tree at compile time");
+    };
     assert_eq!(
         tree, declared,
         "manual observation compiled source tree mismatch"
