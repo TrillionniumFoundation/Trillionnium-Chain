@@ -269,3 +269,92 @@ fn ordinary_numeric_configuration_caller_preserves_per_field_precedence() {
         }
     }
 }
+
+// Recover the ordinary original controls from the retired disposable worker
+// overlay without importing its alternate execution, capture or replay paths.
+#[cfg(unix)]
+#[test]
+fn ordinary_injected_adapter_attempt_preserves_receipt_backoff_and_collector_error() {
+    use std::os::unix::process::ExitStatusExt;
+    use std::process::{ExitStatus, Output};
+
+    let mut calls = 0;
+    let mut sleeps = Vec::new();
+    let result = super::run_adapter_with_retry_inner(
+        3,
+        7,
+        || {
+            calls += 1;
+            let (rc, stdout): (_, &[u8]) = match calls {
+                1 => (1, b"tx_hash=0xABCD1234"),
+                2 => (1, b""),
+                3 => (0, b""),
+                _ => panic!("unexpected original retry"),
+            };
+            Ok(Output {
+                status: ExitStatus::from_raw(rc << 8),
+                stdout: stdout.to_vec(),
+                stderr: Vec::new(),
+            })
+        },
+        |delay| sleeps.push(delay.as_millis()),
+    )
+    .unwrap();
+    assert_eq!((calls, sleeps), (3, vec![7, 14]));
+    assert!(result.ok && result.terminal);
+    assert_eq!(result.rc, super::RC_OK);
+    assert_eq!(result.tx_hash.as_deref(), Some("abcd1234"));
+
+    let mut errors = 0;
+    let result = super::run_adapter_with_retry_inner(
+        3,
+        7,
+        || {
+            errors += 1;
+            Err(anyhow::anyhow!("original injected collector error"))
+        },
+        |_| panic!("no sleep after collector error"),
+    )
+    .unwrap_err();
+    assert_eq!(errors, 1);
+    assert_eq!(result.to_string(), "original injected collector error");
+}
+
+#[cfg(unix)]
+#[test]
+fn ordinary_adapter_lossy_utf8_boundary_preserves_stdout_precedence_and_fallback() {
+    use std::os::unix::process::ExitStatusExt;
+    use std::process::{ExitStatus, Output};
+
+    // One invalid raw byte becomes the three UTF-8 bytes of U+FFFD.
+    // The receipt remains in the ordinary Rust parser domain on either
+    // side of the former experimental transport boundary.
+    for (extent, has_receipt) in [(8192, true), (8193, true), (8193, false)] {
+        let mut stdout = vec![b'x'; extent - 2];
+        stdout[0] = 0xff;
+        if has_receipt {
+            let tail = b" tx_hash=0xABCD1234";
+            let start = stdout.len() - tail.len();
+            stdout[start..].copy_from_slice(tail);
+        }
+        assert_eq!(String::from_utf8_lossy(&stdout).len(), extent);
+        let mut output = Some(Output {
+            status: ExitStatus::from_raw(0),
+            stdout,
+            stderr: b"tx_hash=0xBEEF5678".to_vec(),
+        });
+        let result = super::run_adapter_with_retry_inner(
+            0,
+            0,
+            || Ok(output.take().unwrap()),
+            |_| panic!("unexpected retry"),
+        )
+        .unwrap();
+        assert!(output.is_none() && result.ok && result.terminal);
+        assert_eq!(result.rc, super::RC_OK);
+        assert_eq!(
+            result.tx_hash.as_deref(),
+            Some(if has_receipt { "abcd1234" } else { "beef5678" })
+        );
+    }
+}
