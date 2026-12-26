@@ -1,0 +1,52 @@
+{
+  "binary": "d53ee136c5816aa1fee4d25d6305a94a2c9667688a3d5777a6fec1f21610919f",
+  "codec": "74ae76467c10e0b9c9870770b30192f780f8ac9c0b5d5849b50a4d6d9e60de7d",
+  "encoder": "1.3.1",
+  "files": {
+    "publication.txt": "c81223f516814d51e59ebd6c04a43e0faec513cd46cea21efeff4207131fecb7",
+    "round-0.txt": "c7dc37f0fd9af59c7410fb73c7c8330c89d2fa2e0029cf7a2d7ad8195e85e662",
+    "round-1.txt": "fef8e208fa19423f550e45b3ab5ef79815e1bea3d5d6456040c8bdbdc65889fa",
+    "round-2.txt": "772d77a498b719b207f8f526005c7b852f6b3445dd895cef827ad942e6b52cf5",
+    "round-3.txt": "3d83e3d93be423dbfb4b44bd9106efdf177381ed583eafd081d9ea9ff98bb247",
+    "round-4.txt": "c6bb0f92bf278e82e4b9b730652588df646feb4fac59f1838161e5cd3f1c66ab",
+    "vectors.txt": "f6ac165e5086b7e93963db1fb9090bc534400210adb99ba6bbcce6aad39c10ce"
+  },
+  "flags": [
+    "--edition=2021",
+    "-Copt-level=2",
+    "-Ccodegen-units=1",
+    "-Coverflow-checks=yes"
+  ],
+  "helpers": {
+    "baseline.rs": "a03d9100314077850b5e32be6c3e71c96bc295ceeff168a36f7ef5abf3b93113",
+    "carrier.rs": "8e78e5b366fb58ddc6f4926f8179a65736b3d401fd4f8ef24c38087c5f529be4",
+    "data_path.rs": "cb3fac2dec1f882f0c7c9837e2b1a69917bdf6f91b558ddadc4c9c3cd212bd6d",
+    "driver.rs": "c1b6f5419dd112b8328fdba2aca14e908d5b7d48fbda172b7b8a04c9079970d2",
+    "fixture.rs": "9d7b5cc2a2c944f793c3bba80e637f11a2aa18a9eb43ff3b24dd70f80a1e63a3",
+    "foundation.rs": "d788efa8de4c1bbb7a5e7b52df55260ca4762595f2d0d807587ba9ee525eaca1",
+    "helpers.rs": "9b9506b10930f8fc4d6bcaef96c14881949c763f63c3dc4f1c042545ea4f83ab",
+    "previous.rs": "761567631f356bcfbb033182ba1ea0c573d44c410ba22d3ab238ee58990c0fe4",
+    "restore.rs": "facf01608391389baadec8f0bc919a6ecac323b88a36dec72f479e258e390e4e",
+    "shared.rs": "6c411f3e9c130d1d7b628684b9dbff97da485e52933c0cc653651b397bd474c6"
+  },
+  "libs": {
+    "libhex-2fc7d26d85c71ab4.rlib": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "librustix-a1af3d27a12e026b.rlib": "a86b96c5fa56d6022bd87e08249f6ba5425e42aada5123d0f8bd436e1aa72f33",
+    "libserde_json-9733387d040083fa.rlib": "a602a1ec42d3302424563a86f85ea025fb7a728c9374b7a3db11c0b353427c17",
+    "libsha2-9f922834f7213f62.rlib": "0221958ab46b532ab9bec8ca65b9dbd6518f1e94f8a4d6a23832a576f59f4d0c",
+    "libtempfile-3eeabcd6c176d59d.rlib": "c0020252622d013dc29c609e35a8232590d335eb0e13c769a9df962fe137261a",
+    "libtrnm_data_availability-20820597bacddc51.rlib": "b860e562fdad6713ea98a45879ae3626bd6362e55be3b96157d2af6c7de567ad"
+  },
+  "nice": 10,
+  "python": "3.14.4",
+  "runner": "9214d570d8e915cc15e0b277f77c5a805ce01d6d7701c6e2e6c1ea5f4ab748ee",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "smoke": false,
+  "source": {
+    "files": 322,
+    "listing": "8bbc7a665ebeaa7d57ae0776fbbadb71d111b329b301e058a9a1e5641e19d0a1",
+    "lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+    "sha": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51"
+  }
+}
