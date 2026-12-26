@@ -1,0 +1,52 @@
+{
+  "affinity_count": 32,
+  "architecture": "x86_64",
+  "binary": "f02c8701fdba615fcfdb65334a6b8c5a52c91fbceaee5f561c81af0b74f3cc29",
+  "experiment_binary": "81e1e8898af5d0ff8fb22bc6c2a9307cc60fd8f0e666362ce45d98f3944b7dac",
+  "experiment_sources": {
+    "dependencies.rs": "6e412bfa50ad08b876f3a41716956d0897c620efdad5befe0a2d6c129a277026",
+    "run.py": "ba3c34999ef1a8c0e2c5aa0eb145ddf4008d650017384bcada8818edf5aed500"
+  },
+  "files": {
+    "batch-0.txt": "0841d830c97f8eefd48f6bf0228f20999b8e23ac2bc7c9929f7e2fa9f58e45d1",
+    "batch-1.txt": "0c3dd78eb40c82f541343e69ae58e170783caf320c9b0aa63b293ae04d443b76",
+    "batch-2.txt": "ae4b8437f99e96e14c21865047e9abdc3f81678e71a240ce815a77b1b839e5ff",
+    "batch-3.txt": "51d4b424dbc1434d0484ac88e27090ae3839923bd23dad68d15ae899193e9fb4",
+    "batch-4.txt": "5af7c7a9cf66900025896753404001e6c55846116675238678f4fefa7d7f62dc",
+    "batch-5.txt": "6e939b9bd0a240b0eaa747c2f406c7478f76605249eb77354ece999da2647b0f"
+  },
+  "flags": [
+    "--edition=2021",
+    "-Copt-level=2",
+    "-Ccodegen-units=1",
+    "-Coverflow-checks=yes"
+  ],
+  "foundation": "81b5c796c336b5001f5e785e0f895da26417abf5ce8b5e03f09573ca55a83134",
+  "nice": 10,
+  "python": "3.14.4",
+  "rlibs": {
+    "libhex-2fc7d26d85c71ab4.rlib": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "librustix-a1af3d27a12e026b.rlib": "a86b96c5fa56d6022bd87e08249f6ba5425e42aada5123d0f8bd436e1aa72f33",
+    "libserde_json-9733387d040083fa.rlib": "a602a1ec42d3302424563a86f85ea025fb7a728c9374b7a3db11c0b353427c17",
+    "libsha2-9f922834f7213f62.rlib": "0221958ab46b532ab9bec8ca65b9dbd6518f1e94f8a4d6a23832a576f59f4d0c",
+    "libtempfile-3eeabcd6c176d59d.rlib": "c0020252622d013dc29c609e35a8232590d335eb0e13c769a9df962fe137261a",
+    "libtrnm_data_availability-20820597bacddc51.rlib": "b860e562fdad6713ea98a45879ae3626bd6362e55be3b96157d2af6c7de567ad"
+  },
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "scripts": {
+    "driver.rs": "c1b6f5419dd112b8328fdba2aca14e908d5b7d48fbda172b7b8a04c9079970d2",
+    "fixture.rs": "9c235f2a6d47f078a2aa3e5851948db551a050fb7362962193b7a9b7265976a6",
+    "helpers.rs": "52b35ed6e5dee374774afa10864fb9507efa96e1c2bc2badc5c0669380ce9816"
+  },
+  "smoke": false,
+  "source": {
+    "files": 322,
+    "listing": "8bbc7a665ebeaa7d57ae0776fbbadb71d111b329b301e058a9a1e5641e19d0a1",
+    "lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+    "sha": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51"
+  },
+  "study": "db821bdf3aae3d52605d69e7f58e8e1430688822234026d37d639a9f807940f0",
+  "support": "a1073572a4248d22dcb794fd6b2ca8dc52aaaaad044a96f568054fc23ec87bd9",
+  "temp_is_dev_shm": true
+}
