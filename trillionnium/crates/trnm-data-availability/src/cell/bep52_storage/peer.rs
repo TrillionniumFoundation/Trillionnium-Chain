@@ -181,6 +181,7 @@ fn prepare_fetch_pinned(
     peers: &[SocketAddr],
     session: &mut CellBep52PeerSessionV1,
 ) -> CellResultV1<(BTreeSet<CellDigestV1>, CellBep52StorageFetchReportV2)> {
+    normal_phase_scope!(ReceiverStartup);
     require(
         peers.len() <= 8 && peers.iter().collect::<BTreeSet<_>>().len() == peers.len(),
         "BEP52 storage endpoint count/duplicates",
@@ -259,6 +260,7 @@ fn verify_complete_pinned(
     content: Option<&PinnedCellVersionContentV2<'_>>,
     session: &mut CellBep52PeerSessionV1,
 ) -> CellResultV1<()> {
+    normal_phase_scope!(ReceiverReadback);
     let mut full = Sha256::new();
     let mut strong = content.map(|_| {
         let mut hash = Sha512::new();
@@ -362,9 +364,15 @@ fn fetch_peer(
             }
             bytes
         };
-        binding.verify_storage_chunk_until(index as u32, &bytes, Some(session.deadline()))?;
+        normal_phase_measure!(
+            ReceiverChunkCheck,
+            binding.verify_storage_chunk_until(index as u32, &bytes, Some(session.deadline()))
+        )?;
         session.check(session.deadline())?;
-        store.put_chunk_with_deadline(chunk, &bytes, Some(session.deadline()))?;
+        normal_phase_measure!(
+            ReceiverChunkPublish,
+            store.put_chunk_with_deadline(chunk, &bytes, Some(session.deadline()))
+        )?;
         missing.remove(&chunk.sha256);
         report.downloaded_chunks += 1;
         report.downloaded_bytes += bytes.len() as u64;
@@ -383,11 +391,14 @@ fn connect_peer(
     session: &mut CellBep52PeerSessionV1,
 ) -> CellResultV1<(TcpStream, PeerState)> {
     let deadline = session.request_deadline()?;
-    let mut stream = TcpStream::connect_timeout(
-        &peer,
-        deadline
-            .saturating_duration_since(Instant::now())
-            .max(Duration::from_micros(1)),
+    let mut stream = normal_phase_measure!(
+        ConnectCall,
+        TcpStream::connect_timeout(
+            &peer,
+            deadline
+                .saturating_duration_since(Instant::now())
+                .max(Duration::from_micros(1)),
+        )
     )?;
     stream.set_nodelay(true)?;
     session.write_all(&mut stream, &handshake(binding, local_peer_id), deadline)?;

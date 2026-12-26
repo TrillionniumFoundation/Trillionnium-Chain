@@ -138,30 +138,44 @@ impl CellStoreV1 {
         let writer_deadline = Instant::now() + super::cache_wal::WRITER_BUDGET;
         let deadline = caller_deadline.map_or(writer_deadline, |end| end.min(writer_deadline));
         super::cache_wal::remaining(deadline)?;
-        let _permit = super::cache_wal::acquire(identity, deadline)?;
+        let _permit = normal_publication_measure!(
+            WriterPermit,
+            super::cache_wal::acquire(identity, deadline)
+        )?;
         // A lock released at expiry must not admit a late local write.
         super::cache_wal::remaining(deadline)?;
-        super::cache_wal::check_path(&self.path)?;
-        super::cache_wal::check_sidecars(&self.path, self.config)?;
+        normal_publication_measure!(PrewriteFileChecks, {
+            super::cache_wal::check_path(&self.path)?;
+            super::cache_wal::check_sidecars(&self.path, self.config)
+        })?;
         if caller_deadline.is_some() {
             // Do not inherit a previous standalone write's five-second SQLite
             // busy handler while reasserting the pager/checkpoint policy.
             self.connection.busy_timeout(std::time::Duration::ZERO)?;
         }
-        super::cache_wal::configure(&self.connection)?;
-        super::cache_wal::checkpoint_zero(&self.connection, &self.path)?;
+        normal_publication_measure!(PagerPolicy, super::cache_wal::configure(&self.connection))?;
+        normal_publication_measure!(
+            WalCheckpointWrapper,
+            super::cache_wal::checkpoint_zero(&self.connection, &self.path)
+        )?;
         self.connection
             .busy_timeout(super::cache_wal::remaining(deadline)?)?;
-        let transaction = rusqlite::Transaction::new_unchecked(
-            &self.connection,
-            rusqlite::TransactionBehavior::Immediate,
+        let transaction = normal_publication_measure!(
+            BeginImmediate,
+            rusqlite::Transaction::new_unchecked(
+                &self.connection,
+                rusqlite::TransactionBehavior::Immediate,
+            )
         )?;
-        let value = operation(&transaction)?;
+        let value = normal_publication_measure!(SqliteOperation, operation(&transaction))?;
         if caller_deadline.is_some() {
             super::cache_wal::remaining(deadline)?;
         }
-        transaction.commit()?;
-        super::cache_wal::check_sidecars(&self.path, self.config)?;
+        normal_publication_measure!(Commit, transaction.commit())?;
+        normal_publication_measure!(
+            PostwriteSidecars,
+            super::cache_wal::check_sidecars(&self.path, self.config)
+        )?;
         Ok(value)
     }
 
@@ -242,7 +256,10 @@ impl CellStoreV1 {
         bytes: &[u8],
         deadline: Option<Instant>,
     ) -> CellResultV1<()> {
-        verify_chunk_with_deadline(expected, bytes, deadline)?;
+        normal_publication_measure!(
+            InputFullValidation,
+            verify_chunk_with_deadline(expected, bytes, deadline)
+        )?;
         self.write_with_deadline(deadline, |connection| {
             connection.execute(
                 "INSERT INTO cell_chunks_v1(hash, bytes) VALUES (?1, ?2)
@@ -283,9 +300,11 @@ impl CellStoreV1 {
         )?;
         // Reject a malformed member before changing even the first cache row.
         // Per-chunk lengths also bound this batch by 8 * MAX_CHUNK_BYTES.
-        for (expected, bytes) in chunks {
-            verify_chunk_with_deadline(expected, bytes, deadline)?;
-        }
+        normal_publication_measure!(InputFullValidation, {
+            for (expected, bytes) in chunks {
+                verify_chunk_with_deadline(expected, bytes, deadline)?;
+            }
+        });
         self.write_with_deadline(deadline, |transaction| {
             {
                 let mut statement = transaction.prepare_cached(

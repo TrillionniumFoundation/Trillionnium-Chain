@@ -295,3 +295,156 @@ fn service_quantum_normal_capacity_refusal_keeps_prior_commit_and_spent_owner() 
         }
     }
 }
+
+#[cfg(all(feature = "normal-phase-observer", target_os = "linux"))]
+#[test]
+fn service_quantum_batch_phase_matches_actual_members_and_reopened_valid_bytes() {
+    use crate::normal_phase_observer::{Collector, BATCH_PUBLICATION_SUBPHASE_NAMES};
+    let f = fixture(2 * 16_384 + 251, 16_384);
+    let chunks = f.binding.manifest().chunks();
+    assert_eq!(chunks.len(), 3);
+    for quantum in QUANTA {
+        for peers in [1, 2] {
+            let reservation = limits();
+            let mut addresses = Vec::new();
+            let mut workers = Vec::new();
+            for _ in 0..peers {
+                let (address, worker) = start_seed(&f.cache, &f.binding, reservation);
+                addresses.push(address);
+                workers.push(worker);
+            }
+            let path = f
+                .directory
+                .path()
+                .join(format!("batch-phase-{}-{peers}.sqlite", quantum.maximum()));
+            let destination = CellStoreV1::open(&path, config()).unwrap();
+            let mut session = CellBep52PeerSessionV1::new([220; 32], reservation).unwrap();
+            let policy = CellBep52StorageParallelismV1::new(peers, window(64)).unwrap();
+            let collector = Collector::begin_with_batch_publication_subphases().unwrap();
+            let result = fetch_cell_bep52_storage_parallel_ready_quantum_v1(
+                &destination,
+                &f.binding,
+                &addresses,
+                *b"-CV2001-read-peer001",
+                policy,
+                quantum,
+                &mut session,
+            );
+            let snapshot = collector.finish();
+            for worker in workers {
+                worker.join().unwrap().unwrap();
+            }
+            let report = result.unwrap();
+            assert_counts(&report, quantum, peers, chunks.len());
+            assert!(snapshot.complete());
+            let value = snapshot.json();
+            let bank = &value["batch_publication_subphases"];
+            let batches = report.ready_batch.successful_publication_batches;
+            assert_eq!(bank["parents_started"], batches);
+            assert_eq!(bank["parents_finished"], batches);
+            assert_eq!(bank["returned_ok"], batches);
+            assert_eq!(bank["returned_err"], 0);
+            assert_eq!(bank["abandoned"], 0);
+            assert_eq!(bank["members_started"], chunks.len());
+            assert_eq!(
+                bank["members_returned_ok"],
+                report.ready_batch.published_chunks
+            );
+            assert_eq!(
+                bank["largest_batch_members"],
+                report.ready_batch.largest_publication_batch
+            );
+            for name in BATCH_PUBLICATION_SUBPHASE_NAMES {
+                assert_eq!(bank["parts"][name]["calls"], batches);
+            }
+            assert_eq!(value["phases"]["receiver_chunk_publish"]["calls"], 0);
+            assert_eq!(
+                value["phases"]["receiver_chunk_validation"]["calls"],
+                chunks.len()
+            );
+            assert_eq!(
+                value["phases"]["socket_read_call"]["bytes"],
+                session.usage().received_bytes
+            );
+            assert_eq!(
+                value["phases"]["socket_write_call"]["bytes"],
+                session.usage().sent_bytes
+            );
+            assert_eq!(session.operation_id(), [220; 32]);
+            assert_eq!(session.deadline(), reservation.deadline);
+            assert_eq!(session.usage().connection_attempts, peers as u64);
+            assert_eq!(session.usage().completed_fetches, 1);
+            destination.verify_complete(f.binding.manifest()).unwrap();
+            drop(destination);
+            let reopened = CellStoreV1::open(&path, config()).unwrap();
+            reopened.verify_complete(f.binding.manifest()).unwrap();
+            let mut offset = 0;
+            for chunk in chunks {
+                let end = offset + chunk.size as usize;
+                assert_eq!(
+                    reopened.chunk(chunk.sha256).unwrap().unwrap(),
+                    f.bytes[offset..end]
+                );
+                offset = end;
+            }
+            assert_eq!(offset, f.bytes.len());
+        }
+    }
+}
+
+#[cfg(all(feature = "normal-phase-observer", target_os = "linux"))]
+#[test]
+fn service_quantum_batch_phase_records_real_capacity_error_prefix_and_prior_commit() {
+    use crate::normal_phase_observer::{Collector, BATCH_PUBLICATION_SUBPHASE_NAMES};
+    let f = fixture(3 * 16_384, 16_384);
+    let chunks = f.binding.manifest().chunks();
+    assert_eq!(chunks.len(), 3);
+    let mut offset = 0;
+    let members: Vec<_> = chunks
+        .iter()
+        .map(|chunk| {
+            let end = offset + chunk.size as usize;
+            let member = (chunk, &f.bytes[offset..end]);
+            offset = end;
+            member
+        })
+        .collect();
+    let mut cache_config = config();
+    cache_config.max_chunk_rows = 2;
+    let path = f.directory.path().join("batch-phase-capacity.sqlite");
+    let destination = CellStoreV1::open(&path, cache_config).unwrap();
+    let deadline = limits().deadline;
+    let collector = Collector::begin_with_batch_publication_subphases().unwrap();
+    normal_batch_publication_measure!(
+        2,
+        destination.put_chunk_batch_with_deadline(&members[..2], Some(deadline)),
+    )
+    .unwrap();
+    let refused = normal_batch_publication_measure!(
+        1,
+        destination.put_chunk_batch_with_deadline(&members[2..], Some(deadline)),
+    );
+    assert!(refused.is_err());
+    let snapshot = collector.finish();
+    assert!(snapshot.complete()); // Valid measurement of the returned Err prefix.
+    let value = snapshot.json();
+    let bank = &value["batch_publication_subphases"];
+    assert_eq!(bank["parents_started"], 2);
+    assert_eq!(bank["returned_ok"], 1);
+    assert_eq!(bank["returned_err"], 1);
+    assert_eq!(bank["abandoned"], 0);
+    assert_eq!(bank["members_returned_ok"], 2);
+    assert_eq!(bank["members_returned_err"], 1);
+    assert_eq!(bank["largest_batch_members"], 2);
+    for (index, name) in BATCH_PUBLICATION_SUBPHASE_NAMES.into_iter().enumerate() {
+        assert_eq!(bank["parts"][name]["calls"], if index < 7 { 2 } else { 1 });
+    }
+    assert_eq!(destination.cache_usage().unwrap().chunk_rows, 2);
+    drop(destination);
+    let reopened = CellStoreV1::open(&path, cache_config).unwrap();
+    for (chunk, bytes) in &members[..2] {
+        assert_eq!(reopened.chunk(chunk.sha256).unwrap().unwrap(), *bytes);
+    }
+    assert!(reopened.chunk(members[2].0.sha256).unwrap().is_none());
+    assert!(reopened.verify_complete(f.binding.manifest()).is_err());
+}

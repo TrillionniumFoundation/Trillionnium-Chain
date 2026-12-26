@@ -22,10 +22,31 @@ const RTT: Duration = Duration::from_millis(20);
 
 #[path = "parallel_throughput_observer/fixture.rs"]
 mod fixture;
+#[cfg(feature = "normal-phase-observer")]
+#[path = "parallel_throughput_observer/phase.rs"]
+mod phase;
+#[path = "parallel_throughput_observer/scheduling.rs"]
+mod scheduling;
+#[path = "parallel_throughput_observer/selection.rs"]
+mod selection;
 #[path = "parallel_throughput_observer/sources.rs"]
 mod sources;
+#[path = "parallel_throughput_observer/waiting.rs"]
+mod waiting;
 
 type Worker<T> = thread::JoinHandle<Result<T, String>>;
+
+struct DirectionReport {
+    written: u64,
+    #[cfg(feature = "normal-phase-observer")]
+    phase: phase::DirectionStats,
+}
+
+struct ProxyReport {
+    bytes: [u64; 2],
+    #[cfg(feature = "normal-phase-observer")]
+    phase: [phase::DirectionStats; 2],
+}
 
 #[derive(Clone, Copy)]
 enum Matrix {
@@ -102,9 +123,18 @@ fn join<T>(worker: Worker<T>) -> Result<T, String> {
 
 /// Reader and writer are separate: a delay is applied to each segment's
 /// release timestamp, not serialized as a sleep after every transmitted block.
-fn direction(mut source: TcpStream, mut sink: TcpStream, deadline: Instant) -> Worker<u64> {
+fn direction(
+    mut source: TcpStream,
+    mut sink: TcpStream,
+    deadline: Instant,
+    normal_phase: bool,
+) -> Worker<DirectionReport> {
+    #[cfg(not(feature = "normal-phase-observer"))]
+    let _ = normal_phase;
     thread::spawn(move || {
-        let result = (|| -> io::Result<u64> {
+        let result = (|| -> io::Result<DirectionReport> {
+            #[cfg(feature = "normal-phase-observer")]
+            let mut phase_stats = phase::DirectionStats::default();
             source.set_read_timeout(Some(Duration::from_millis(25)))?;
             sink.set_write_timeout(Some(Duration::from_millis(25)))?;
             let (tx, rx) = mpsc::sync_channel::<(Instant, Vec<u8>)>(QUEUE_SEGMENTS);
@@ -152,8 +182,14 @@ fn direction(mut source: TcpStream, mut sink: TcpStream, deadline: Instant) -> W
                         );
                     }
                     let mut offset = 0;
+                    #[cfg(feature = "normal-phase-observer")]
+                    let (mut phase_attempt, mut phase_success) = (None, None);
                     while offset < bytes.len() {
                         bound(deadline)?;
+                        #[cfg(feature = "normal-phase-observer")]
+                        if normal_phase && phase_attempt.is_none() {
+                            phase_attempt = Some(Instant::now());
+                        }
                         match sink.write(&bytes[offset..]) {
                             Ok(0) => {
                                 return Err(io::Error::new(
@@ -162,12 +198,25 @@ fn direction(mut source: TcpStream, mut sink: TcpStream, deadline: Instant) -> W
                                 ))
                             }
                             Ok(count) => {
+                                #[cfg(feature = "normal-phase-observer")]
+                                if normal_phase && phase_success.is_none() {
+                                    phase_success = Some(Instant::now());
+                                }
                                 offset += count;
                                 written += count as u64;
                             }
                             Err(error) if retry(&error) => continue,
                             Err(error) => return Err(error),
                         }
+                    }
+                    #[cfg(feature = "normal-phase-observer")]
+                    if normal_phase {
+                        phase_stats.record_segment(
+                            release_at,
+                            bytes.len(),
+                            phase_attempt,
+                            phase_success,
+                        );
                     }
                 }
                 sink.shutdown(Shutdown::Write)?;
@@ -179,30 +228,46 @@ fn direction(mut source: TcpStream, mut sink: TcpStream, deadline: Instant) -> W
             if read != written {
                 return Err(io::Error::other("observer dropped stream bytes"));
             }
-            Ok(written)
+            Ok(DirectionReport {
+                written,
+                #[cfg(feature = "normal-phase-observer")]
+                phase: phase_stats,
+            })
         })();
         result.map_err(|error| error.to_string())
     })
 }
 
-fn proxy(source: SocketAddr, deadline: Instant) -> io::Result<(SocketAddr, Worker<[u64; 2]>)> {
+fn proxy(
+    source: SocketAddr,
+    deadline: Instant,
+    normal_phase: bool,
+) -> io::Result<(SocketAddr, Worker<ProxyReport>)> {
     let listener = TcpListener::bind("127.0.0.1:0")?;
     listener.set_nonblocking(true)?;
     let address = listener.local_addr()?;
     let worker = thread::spawn(move || {
-        let result = (|| -> io::Result<[u64; 2]> {
+        let result = (|| -> io::Result<ProxyReport> {
             let client = accept(&listener, deadline)?;
             let server = TcpStream::connect_timeout(&source, Duration::from_secs(5))?;
             client.set_nodelay(true)?;
             server.set_nodelay(true)?;
-            let upstream = direction(client.try_clone()?, server.try_clone()?, deadline);
-            let downstream = direction(server, client, deadline);
+            let upstream = direction(
+                client.try_clone()?,
+                server.try_clone()?,
+                deadline,
+                normal_phase,
+            );
+            let downstream = direction(server, client, deadline, normal_phase);
             let up = join(upstream);
             let down = join(downstream);
-            Ok([
-                up.map_err(io::Error::other)?,
-                down.map_err(io::Error::other)?,
-            ])
+            let up = up.map_err(io::Error::other)?;
+            let down = down.map_err(io::Error::other)?;
+            Ok(ProxyReport {
+                bytes: [up.written, down.written],
+                #[cfg(feature = "normal-phase-observer")]
+                phase: [up.phase, down.phase],
+            })
         })();
         result.map_err(|error| error.to_string())
     });
@@ -246,21 +311,79 @@ fn cpu_ns(_: bool) -> Option<u128> {
     None
 }
 
-fn observe(
+fn batch_observation(report: &CellBep52StorageReadyBatchFetchReportV1) -> Value {
+    json!({
+        "schema":"trnm-bep52-ready-batch-publication-v1",
+        "successful_batches":report.successful_publication_batches,
+        "published_chunks":report.published_chunks,
+        "largest_batch":report.largest_publication_batch,
+        "waiting_to_fill_batch":false,
+        "additional_payload_copy":false,
+        "per_chunk_nine_part_diagnostics":false
+    })
+}
+
+struct ObserveOptions {
+    experiment_start: Instant,
+    normal_phase: bool,
+    publication_trace: bool,
+    ready_batch: bool,
+    ready_batch_trace: bool,
+    service_quantum: Option<CellBep52StorageServiceQuantumV1>,
+    normal_batch_phase: bool,
+    service_schedule: Option<CellBep52StorageServiceScheduleV1>,
+    idle_wait_arm: Option<waiting::Arm>,
+}
+
+fn observe_with_options(
     fixture: &fixture::Fixture,
     sources: &[sources::SourcePeer],
     mode: &str,
     budget_on: bool,
     repeat: u32,
     deadline: Instant,
-    experiment_start: Instant,
+    options: ObserveOptions,
 ) -> Value {
+    let ObserveOptions {
+        experiment_start,
+        normal_phase,
+        publication_trace,
+        ready_batch,
+        ready_batch_trace,
+        service_quantum,
+        normal_batch_phase,
+        service_schedule,
+        idle_wait_arm,
+    } = options;
+    #[cfg(not(feature = "normal-phase-observer"))]
+    let _ = (publication_trace, ready_batch_trace);
     let binding = &fixture.binding;
     let payload_bytes = binding.manifest().size();
     let mut row = json!({"mode":mode,"source_budget_on":budget_on,"repeat":repeat,
         "status":"RUNNING","payload_bytes":payload_bytes,
         "experiment_elapsed_before_ns":experiment_start.elapsed().as_nanos(),
         "original_deadline_remaining_before_ns":deadline.saturating_duration_since(Instant::now()).as_nanos()});
+    if ready_batch {
+        row["ready_batch_applicable"] = json!(mode.starts_with("parallel_"));
+        // Failed calls have no successful aggregate report; null is not zero.
+        row["ready_batch_publication"] = Value::Null;
+    }
+    if ready_batch_trace {
+        row["ready_batch_trace_applicable"] = json!(mode.starts_with("parallel_"));
+        row["ready_batch_trace"] = Value::Null;
+    }
+    if service_quantum.is_some() {
+        row["service_quantum_applicable"] = json!(mode.starts_with("parallel_"));
+        row["service_quantum"] = Value::Null;
+    }
+    if service_schedule.is_some() {
+        row["service_schedule_applicable"] = json!(mode.starts_with("parallel_"));
+        row["service_schedule"] = Value::Null;
+    }
+    if normal_batch_phase {
+        row["normal_batch_phase_applicable"] = json!(mode.starts_with("parallel_"));
+        row["normal_batch_phase"] = Value::Null;
+    }
     let result = (|| -> Result<(), Box<dyn Error>> {
         let directory = tempfile::tempdir()?;
         let destination =
@@ -271,15 +394,53 @@ fn observe(
         let mut receivers = Vec::new();
         let mut proxies = Vec::new();
         for source in &sources[..count] {
-            let (endpoint, worker) = proxy(source.address, accept_deadline)?;
+            let (endpoint, worker) = proxy(source.address, accept_deadline, normal_phase)?;
             endpoints.push(endpoint);
             proxies.push(worker);
             receivers.push(source.request(budget_on, accept_deadline)?);
         }
         let mut session = CellBep52PeerSessionV1::new([214; 32], limits(deadline))?;
+        #[cfg(feature = "normal-phase-observer")]
+        let diagnostics = if normal_phase {
+            let operation_id = publication_trace.then(|| {
+                format!(
+                    "manifest:{}/mode:{mode}/metered:{}/repeat:{repeat}",
+                    digest_hex(binding.manifest_id()),
+                    u8::from(budget_on)
+                )
+            });
+            Some(phase::FetchDiagnostics::begin(operation_id.as_deref())?)
+        } else {
+            None
+        };
+        #[cfg(feature = "normal-phase-observer")]
+        let trace_diagnostics = if ready_batch_trace {
+            Some(
+                trnm_data_availability::ready_batch_observer::Collector::begin(&format!(
+                    "manifest:{}/mode:{mode}/metered:{}/repeat:{repeat}",
+                    digest_hex(binding.manifest_id()),
+                    u8::from(budget_on)
+                ))?,
+            )
+        } else {
+            None
+        };
+        #[cfg(feature = "normal-phase-observer")]
+        let batch_diagnostics = if normal_batch_phase && mode.starts_with("parallel_") {
+            Some(phase::BatchFetchDiagnostics::begin()?)
+        } else {
+            None
+        };
+        #[cfg(unix)]
+        let mut wait_controller = idle_wait_arm
+            .filter(|_| mode.starts_with("parallel_"))
+            .and_then(waiting::Arm::controller);
         let start_cpu = cpu_ns(false);
         let start_thread = cpu_ns(true);
         let start = Instant::now();
+        let mut batch_publication = None;
+        let mut service_observation = None;
+        let mut scheduling_observation = None;
         let result = match mode {
             "legacy_w1" => fetch_cell_bep52_storage_v2(
                 &destination,
@@ -307,15 +468,90 @@ fn observe(
                     count,
                     CellBep52StorageRequestWindowV1::new(64)?,
                 )?;
-                fetch_cell_bep52_storage_parallel_v1(
-                    &destination,
-                    binding,
-                    &endpoints,
-                    *b"-CV2001-read-peer001",
-                    policy,
-                    &mut session,
-                )
-                .map(|report| {
+                let fetched = if let Some(schedule) = service_schedule {
+                    #[cfg(unix)]
+                    let fetched = if let Some(wait) = wait_controller.as_mut() {
+                        fetch_cell_bep52_storage_parallel_ready_wait_v1(
+                            &destination,
+                            binding,
+                            &endpoints,
+                            *b"-CV2001-read-peer001",
+                            policy,
+                            wait,
+                            &mut session,
+                        )
+                    } else {
+                        fetch_cell_bep52_storage_parallel_ready_scheduled_v1(
+                            &destination,
+                            binding,
+                            &endpoints,
+                            *b"-CV2001-read-peer001",
+                            policy,
+                            schedule,
+                            &mut session,
+                        )
+                    };
+                    #[cfg(not(unix))]
+                    let fetched = fetch_cell_bep52_storage_parallel_ready_scheduled_v1(
+                        &destination,
+                        binding,
+                        &endpoints,
+                        *b"-CV2001-read-peer001",
+                        policy,
+                        schedule,
+                        &mut session,
+                    );
+                    fetched.map(|report| {
+                        scheduling_observation = Some(scheduling::observation(&report.scheduling));
+                        service_observation =
+                            Some(scheduling::service(&report.ready_quantum.service));
+                        batch_publication =
+                            Some(batch_observation(&report.ready_quantum.ready_batch));
+                        report.ready_quantum.ready_batch.parallel
+                    })
+                } else if let Some(quantum) = service_quantum {
+                    fetch_cell_bep52_storage_parallel_ready_quantum_v1(
+                        &destination, binding, &endpoints, *b"-CV2001-read-peer001",
+                        policy, quantum, &mut session,
+                    ).map(|report| {
+                        service_observation = Some(json!({
+                            "schema":"trnm-bep52-ready-quantum-service-v1",
+                            "unit":"existing nonblocking ActivePeer::step calls, not frames",
+                            "maximum_steps_per_peer_round":report.service.maximum_steps_per_peer_round,
+                            "step_calls":report.service.step_calls,
+                            "peer_service_rounds":report.service.peer_service_rounds,
+                            "largest_peer_service_calls":report.service.largest_peer_service_calls,
+                            "complete":report.service.complete(),
+                            "includes_setup_or_control_window":false,
+                            "wait_to_fill_batch":false
+                        }));
+                        batch_publication = Some(batch_observation(&report.ready_batch));
+                        report.ready_batch.parallel
+                    })
+                } else if ready_batch {
+                    fetch_cell_bep52_storage_parallel_ready_batch_v1(
+                        &destination,
+                        binding,
+                        &endpoints,
+                        *b"-CV2001-read-peer001",
+                        policy,
+                        &mut session,
+                    )
+                    .map(|report| {
+                        batch_publication = Some(batch_observation(&report));
+                        report.parallel
+                    })
+                } else {
+                    fetch_cell_bep52_storage_parallel_v1(
+                        &destination,
+                        binding,
+                        &endpoints,
+                        *b"-CV2001-read-peer001",
+                        policy,
+                        &mut session,
+                    )
+                };
+                fetched.map(|report| {
                     (
                         report.fetch,
                         report.peak_active_peers,
@@ -331,6 +567,15 @@ fn observe(
             .map(|(end, start)| end.saturating_sub(start)));
         row["client_network"] = sources::network(session.usage());
         row["client_error"] = json!(result.as_ref().err().map(ToString::to_string));
+        if let Some(publication) = batch_publication {
+            row["ready_batch_publication"] = publication;
+        }
+        if let Some(service) = service_observation {
+            row["service_quantum"] = service;
+        }
+        if let Some(scheduling) = scheduling_observation {
+            row["service_schedule"] = scheduling;
+        }
         let proxy_results: Vec<_> = proxies.into_iter().map(join).collect();
         let source_results: Vec<_> = receivers
             .into_iter()
@@ -347,6 +592,45 @@ fn observe(
         row["complete_transfer_process_cpu_ns"] = json!(cpu_ns(false)
             .zip(start_cpu)
             .map(|(end, start)| end.saturating_sub(start)));
+        if let Some(arm) = idle_wait_arm {
+            #[cfg(unix)]
+            let report = wait_controller.as_ref().map(|wait| wait.report().json());
+            #[cfg(not(unix))]
+            let report = None;
+            // The caller-owned report survives fetch errors. Serialize only
+            // after the original complete-transfer wall/CPU boundary.
+            row["idle_wait_comparison"] = waiting::observation(
+                arm,
+                mode.starts_with("parallel_"),
+                normal_batch_phase,
+                report,
+            );
+        }
+        #[cfg(feature = "normal-phase-observer")]
+        if let Some(diagnostics) = diagnostics {
+            row["normal_phase"] = diagnostics.finish(
+                start,
+                complete_ns,
+                binding.manifest().chunks().len(),
+                session.usage().received_bytes,
+                session.usage().sent_bytes,
+                &proxy_results,
+            );
+        }
+        #[cfg(feature = "normal-phase-observer")]
+        if let Some(diagnostics) = trace_diagnostics {
+            row["ready_batch_trace"] = diagnostics.finish().json();
+        }
+        #[cfg(feature = "normal-phase-observer")]
+        if let Some(diagnostics) = batch_diagnostics {
+            row["normal_batch_phase"] = diagnostics.finish(
+                binding.manifest().chunks().len(),
+                &row["ready_batch_publication"],
+                result.is_ok(),
+                session.usage().received_bytes,
+                session.usage().sent_bytes,
+            );
+        }
         row["sources"] = json!(source_results
             .iter()
             .filter_map(|value| value.as_ref().ok())
@@ -362,6 +646,25 @@ fn observe(
             .filter_map(|value| value.as_ref().err())
             .collect::<Vec<_>>());
         let (report, active, staging) = result?;
+        if idle_wait_arm.is_some() && row["idle_wait_comparison"]["complete_declared_scope"] != true
+        {
+            return Err("incomplete explicit idle-wait observation".into());
+        }
+        if service_schedule.is_some()
+            && mode.starts_with("parallel_")
+            && row["service_schedule"]["complete"] != true
+        {
+            return Err(
+                "incomplete scheduling counters; successful fetch is not diagnostic completeness"
+                    .into(),
+            );
+        }
+        if service_quantum.is_some()
+            && mode.starts_with("parallel_")
+            && row["service_quantum"]["complete"] != true
+        {
+            return Err("incomplete service-quantum counters; successful fetch is not diagnostic completeness".into());
+        }
         let receipts: Vec<_> = source_results.into_iter().collect::<Result<_, _>>()?;
         let pipes: Vec<_> = proxy_results.into_iter().collect::<Result<_, _>>()?;
         if receipts.iter().any(|receipt| receipt.error.is_some()) {
@@ -369,8 +672,8 @@ fn observe(
         }
         let server_sent: u64 = receipts.iter().map(|receipt| receipt.sent_bytes).sum();
         let server_received: u64 = receipts.iter().map(|receipt| receipt.received_bytes).sum();
-        let pipe_up: u64 = pipes.iter().map(|pair| pair[0]).sum();
-        let pipe_down: u64 = pipes.iter().map(|pair| pair[1]).sum();
+        let pipe_up: u64 = pipes.iter().map(|pair| pair.bytes[0]).sum();
+        let pipe_down: u64 = pipes.iter().map(|pair| pair.bytes[1]).sum();
         if server_sent != session.usage().received_bytes
             || server_received != session.usage().sent_bytes
             || pipe_up != server_received
@@ -409,13 +712,15 @@ fn emit(value: Value) -> Result<(), Box<dyn Error>> {
 
 fn main() -> Result<(), Box<dyn Error>> {
     let arguments: Vec<_> = std::env::args().skip(1).collect();
-    let matrix = match arguments.as_slice() {
-        [] => Matrix::Original,
-        [flag] if flag == "--matched-io-v2" => Matrix::MatchedIo,
-        _ => return Err("usage: parallel_throughput_observer [--matched-io-v2]".into()),
-    };
+    let invocation = selection::Invocation::parse(&arguments)?;
+    let matrix = invocation.matrix;
+    let normal_phase = invocation.normal_phase;
+    let publication_trace = invocation.publication_trace;
+    let planned_cases = invocation.cases();
     let mut failed = 0;
-    for payload_bytes in PAYLOAD_SIZES {
+    #[cfg(feature = "normal-phase-observer")]
+    let mut diagnostic_failed = 0;
+    for payload_bytes in invocation.payload_sizes() {
         let fixture = fixture::create(payload_bytes)?;
         let start = Instant::now();
         let deadline = start + Duration::from_secs(500);
@@ -424,7 +729,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             sources::Policy::new(&fixture, 1, matrix),
         ];
         let mut preregistration = json!({
-            "schema":matrix.schema(),
+            "schema":invocation.schema(),
             "event":"preregistered_limits", "qualification":"HOLD_NO_GO", "production_activation":false,
             "payload_bytes":payload_bytes,"repetitions_per_arm_mode":3,
             "modes":matrix.modes(),
@@ -443,7 +748,8 @@ fn main() -> Result<(), Box<dyn Error>> {
             "source_sha256":{
                 "observer":hex::encode(Sha256::digest(include_bytes!("parallel_throughput_observer.rs"))),
                 "fixture":hex::encode(Sha256::digest(include_bytes!("parallel_throughput_observer/fixture.rs"))),
-                "sources":hex::encode(Sha256::digest(include_bytes!("parallel_throughput_observer/sources.rs")))
+                "sources":hex::encode(Sha256::digest(include_bytes!("parallel_throughput_observer/sources.rs"))),
+                "selection":hex::encode(Sha256::digest(include_bytes!("parallel_throughput_observer/selection.rs")))
             }
         });
         if matches!(matrix, Matrix::MatchedIo) {
@@ -454,52 +760,172 @@ fn main() -> Result<(), Box<dyn Error>> {
                 "serial connect, handshake and metadata; no Unix setup-liveness qualification"
             });
         }
+        if let Some(condition) = invocation.condition {
+            preregistration["comparison_scope"] = json!("one predeclared normal condition; this invocation has no baseline/candidate or peer-count comparison");
+            preregistration["modes"] = json!([condition.mode]);
+            preregistration["source_work_arms"] =
+                json!([if condition.budget_on { "on" } else { "off" }]);
+            preregistration["planned_observations"] = json!(planned_cases.len());
+            preregistration["selected_condition"] = json!({
+                "schema":"trnm-bep52-single-condition-selection-v1",
+                "payload_bytes":condition.payload_bytes,"mode":condition.mode,
+                "source_budget_on":condition.budget_on,"repetitions":3,
+                "parent_resource_profile":matrix.schema(),
+                "original_numeric_caps_and_deadlines_unchanged":true,
+                "skipped_conditions_not_executed_or_reported_as_pass":true,
+                "full_matrix_qualification":false,
+                "historical_full_matrix_failure_superseded":false,
+                "scope":"new subset observation, not continuation of spent historical owners; no full-matrix or speedup qualification",
+                "expected_connections_per_peer":[
+                    {"off":invocation.expected_connections(0,false),"on":invocation.expected_connections(0,true)},
+                    {"off":invocation.expected_connections(1,false),"on":invocation.expected_connections(1,true)}
+                ]
+            });
+        }
+        if invocation.ready_batch {
+            preregistration["ready_batch"] = json!({
+                "schema":"trnm-bep52-ready-batch-selection-v1",
+                "applies_to_modes":["parallel_1_w64","parallel_2_w64"],
+                "unchanged_control_mode":"window_w64",
+                "parent_resource_profile":matrix.schema(),
+                "policy":"publish only verified original buffers ready within one existing poll round; no wait to fill a batch",
+                "maximum_batch_chunks":MAX_CELL_BEP52_PARALLEL_PEERS_V1,
+                "payload_staging_bound":"unchanged maximum peers times original 4 MiB chunk; no payload copy",
+                "store_transaction":"existing per-member validation, writer permit, checkpoint, FULL commit and postchecks",
+                "error_semantics":"batch store error ends operation; earlier commits remain; commit/postcommit error does not imply no publication",
+                "per_chunk_nine_part_diagnostics":false,
+                "original_numeric_caps_and_deadlines_unchanged":true,
+                "original_owner_lifetimes_unchanged":true
+            });
+        }
+        if invocation.ready_batch_trace {
+            preregistration["ready_batch_trace"] = json!({
+                "schema":"trnm-ready-batch-cas-publication-trace-v1",
+                "explicit_opt_in":true,"capacity":64,
+                "scope":"current consumer thread batch CAS calls; control window retains an empty trace",
+                "identity":"operation/process/thread/generation/batch ordinal plus session and manifest pins",
+                "duration":"whole batch API call, including member validation, writer admission, commit and postchecks",
+                "returned_err_does_not_prove_no_publication":true,
+                "per_chunk_nine_part_diagnostics":false,"measurement_cost_subtracted":false,
+                "overflow":"incomplete diagnostic; original operation result retained"
+            });
+        }
+        if let Some(quantum) = invocation.service_quantum {
+            preregistration["service_quantum"] = json!({
+                "schema":"trnm-bep52-ready-quantum-selection-v1",
+                "maximum_steps_per_peer_round":quantum.maximum(),
+                "unit":"existing nonblocking ActivePeer::step calls, not frames",
+                "fixed_choices":[1,64],
+                "stops_on":["no progress","complete original chunk","original error"],
+                "commit_boundary":"existing all-peer round end",
+                "counts":"actual attempted data steps including errors; setup and control-window excluded",
+                "counter_overflow":"null and incomplete, never valid zero",
+                "fairness_scope":"at most peers times Q calls per round, not a wall-time bound",
+                "old_api_and_ready_batch_api_quantum":1,
+                "request_window_unchanged":true,
+                "original_numeric_caps_and_deadlines_unchanged":true,
+                "original_owner_lifetimes_unchanged":true
+            });
+        }
+        if let Some(schedule) = invocation.service_schedule {
+            preregistration["service_schedule"] = scheduling::preregistration(schedule);
+            if matches!(schedule, CellBep52StorageServiceScheduleV1::RoundRobin(_)) {
+                preregistration["service_quantum"]["stops_on"] = json!([
+                    "complete sweep without network progress",
+                    "complete original chunk",
+                    "original error",
+                    "per-peer quantum"
+                ]);
+            }
+        }
+        if let Some(arm) = invocation.idle_wait_arm {
+            preregistration["idle_wait_comparison"] =
+                waiting::preregistration(arm, invocation.normal_batch_phase);
+        }
+        #[cfg(feature = "normal-phase-observer")]
+        if normal_phase {
+            preregistration["normal_phase"] = phase::preregistration(publication_trace);
+        }
+        #[cfg(feature = "normal-phase-observer")]
+        if invocation.normal_batch_phase {
+            preregistration["normal_batch_phase"] = phase::batch_preregistration();
+        }
         emit(preregistration)?;
         let mut peers = Vec::new();
         for peer in 0..2 {
             peers.push(sources::start(&fixture, peer, deadline, matrix)?);
         }
-        for repeat in 0..3 {
-            let modes = matrix.modes();
-            for shift in 0..modes.len() {
-                let mode = modes[(shift + repeat as usize) % modes.len()];
-                for arm in 0..2 {
-                    let budget_on = !(arm + shift + repeat as usize).is_multiple_of(2);
-                    let row = observe(&fixture, &peers, mode, budget_on, repeat, deadline, start);
-                    failed += usize::from(row["status"] != "PASS_LOCAL_OBSERVATION");
-                    emit(json!({
-                        "schema":matrix.schema(),"event":"observation",
-                        "qualification":"HOLD_NO_GO","production_activation":false,
-                        "network":"loopback TCP with bounded timestamped delay queues; all services/client/proxies on one host; not WAN",
-                        "proxy_one_way_delay_ns":(RTT/2).as_nanos(),"proxy_queue_segments":QUEUE_SEGMENTS,"proxy_segment_bytes":SEGMENT_BYTES,
-                        "proxy_policy":"independent reader/writer; earliest release timestamp; bounded backpressure; no configured bandwidth or loss",
-                        "source_pages":"warm/unspecified OS page cache; fresh destination SQLite per row",
-                        "timing_scope":"native fetch plus all source completion receipts and all proxy forwarding; includes source preparation, full original checks, CAS writes and native ordered full readback",
-                        "cpu_scope":"whole process over complete-transfer interval; client thread over native fetch; each source thread over accept/serve; budget CPU excludes caller accept/wait",
-                        "throughput_scope":"one valid synthetic tensor member, not full model loading or release activation; other version members validated in fixture setup",
-                        "physical_io_and_peak_rss_measured":false,
-                        "payload_sha256":digest_hex(fixture.binding.manifest().payload_sha256()),
-                        "manifest_id":digest_hex(fixture.binding.manifest_id()),"observation":row
-                    }))?;
-                }
+        for case in &planned_cases {
+            let mode = case.mode;
+            let budget_on = case.budget_on;
+            let repeat = case.repeat;
+            let row = observe_with_options(
+                &fixture,
+                &peers,
+                mode,
+                budget_on,
+                repeat,
+                deadline,
+                ObserveOptions {
+                    experiment_start: start,
+                    normal_phase,
+                    publication_trace,
+                    ready_batch: invocation.ready_batch,
+                    ready_batch_trace: invocation.ready_batch_trace,
+                    service_quantum: invocation.service_quantum,
+                    normal_batch_phase: invocation.normal_batch_phase,
+                    service_schedule: invocation.service_schedule,
+                    idle_wait_arm: invocation.idle_wait_arm,
+                },
+            );
+            failed += usize::from(row["status"] != "PASS_LOCAL_OBSERVATION");
+            #[cfg(feature = "normal-phase-observer")]
+            if (normal_phase && row["normal_phase"]["complete_declared_scope"] != true)
+                || (invocation.normal_batch_phase
+                    && row["normal_batch_phase_applicable"] == true
+                    && row["normal_batch_phase"]["complete_declared_scope"] != true)
+            {
+                diagnostic_failed += 1;
             }
+            #[cfg(feature = "normal-phase-observer")]
+            if invocation.ready_batch_trace && row["ready_batch_trace"]["complete"] != true {
+                diagnostic_failed += 1;
+            }
+            emit(json!({
+                "schema":invocation.schema(),"event":"observation",
+                "qualification":"HOLD_NO_GO","production_activation":false,
+                "network":"loopback TCP with bounded timestamped delay queues; all services/client/proxies on one host; not WAN",
+                "proxy_one_way_delay_ns":(RTT/2).as_nanos(),"proxy_queue_segments":QUEUE_SEGMENTS,"proxy_segment_bytes":SEGMENT_BYTES,
+                "proxy_policy":"independent reader/writer; earliest release timestamp; bounded backpressure; no configured bandwidth or loss",
+                "source_pages":"warm/unspecified OS page cache; fresh destination SQLite per row",
+                "timing_scope":"native fetch plus all source completion receipts and all proxy forwarding; includes source preparation, full original checks, CAS writes and native ordered full readback",
+                "cpu_scope":"whole process over complete-transfer interval; client thread over native fetch; each source thread over accept/serve; budget CPU excludes caller accept/wait",
+                "throughput_scope":"one valid synthetic tensor member, not full model loading or release activation; other version members validated in fixture setup",
+                "physical_io_and_peak_rss_measured":false,
+                "payload_sha256":digest_hex(fixture.binding.manifest().payload_sha256()),
+                "manifest_id":digest_hex(fixture.binding.manifest_id()),"observation":row
+            }))?;
         }
         let mut source_failure = false;
         for (peer, source) in peers.into_iter().enumerate() {
             let result = source.finish();
             if let Ok(final_state) = &result {
-                let expected_connections = matrix.source_connections(peer);
                 source_failure |= final_state["budget_on_network"]["connections"]
-                    != expected_connections
-                    || final_state["budget_off_network"]["connections"] != expected_connections;
+                    != invocation.expected_connections(peer, true)
+                    || final_state["budget_off_network"]["connections"]
+                        != invocation.expected_connections(peer, false);
             } else {
                 source_failure = true;
             }
-            emit(json!({"schema":matrix.schema(),"event":"source_final",
+            emit(json!({"schema":invocation.schema(),"event":"source_final",
                 "payload_bytes":payload_bytes,"logical_source_peer":peer,
                 "state":result.as_ref().ok(),"error":result.as_ref().err()}))?;
         }
         failed += usize::from(source_failure);
+    }
+    #[cfg(feature = "normal-phase-observer")]
+    if diagnostic_failed != 0 {
+        return Err(format!("{diagnostic_failed} incomplete phase observations and {failed} original observation/final-owner failures retained above").into());
     }
     if failed != 0 {
         return Err(
@@ -507,6 +933,38 @@ fn main() -> Result<(), Box<dyn Error>> {
         );
     }
     Ok(())
+}
+
+// Keep the existing independently qualified fresh-current controls unchanged.
+#[cfg(test)]
+fn observe(
+    fixture: &fixture::Fixture,
+    sources: &[sources::SourcePeer],
+    mode: &str,
+    budget_on: bool,
+    repeat: u32,
+    deadline: Instant,
+    experiment_start: Instant,
+) -> Value {
+    observe_with_options(
+        fixture,
+        sources,
+        mode,
+        budget_on,
+        repeat,
+        deadline,
+        ObserveOptions {
+            experiment_start,
+            normal_phase: false,
+            publication_trace: false,
+            ready_batch: false,
+            ready_batch_trace: false,
+            service_quantum: None,
+            normal_batch_phase: false,
+            service_schedule: None,
+            idle_wait_arm: None,
+        },
+    )
 }
 
 #[cfg(test)]

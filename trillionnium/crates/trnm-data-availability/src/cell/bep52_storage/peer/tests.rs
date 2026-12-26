@@ -515,6 +515,8 @@ mod bounded_source;
 #[cfg(target_os = "linux")]
 mod cpu_components;
 mod ready_batch_positive;
+#[cfg(all(feature = "normal-phase-observer", target_os = "linux"))]
+mod ready_batch_trace;
 #[cfg(target_os = "linux")]
 mod source;
 #[cfg(target_os = "linux")]

@@ -1583,10 +1583,45 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/phase.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/phase.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/phase/resources.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/phase/resources.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/scheduling.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/scheduling.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/sources.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/sources.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/waiting.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/waiting.rs"
         )),
     ),
     (
@@ -2098,6 +2133,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/ready_batch_positive.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/ready_batch_trace.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/ready_batch_trace.rs"
         )),
     ),
     (
@@ -3323,6 +3365,48 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-data-availability/src/lib.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/normal_phase_observer.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/normal_phase_observer.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/normal_phase_observer/batch_publication.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/normal_phase_observer/batch_publication.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/normal_phase_observer/publication_subphases.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/normal_phase_observer/publication_subphases.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/normal_phase_observer/publication_trace.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/normal_phase_observer/publication_trace.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/ready_batch_observer.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/ready_batch_observer.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/ready_batch_observer/tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/ready_batch_observer/tests.rs"
         )),
     ),
     (
