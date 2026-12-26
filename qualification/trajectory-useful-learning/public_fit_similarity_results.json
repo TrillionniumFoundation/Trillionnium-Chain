@@ -1,0 +1,111 @@
+{
+  "after_exact_content": 2829,
+  "authority": false,
+  "known_without_window": 2,
+  "new_files_opened": 0,
+  "new_predictions": 0,
+  "observations": {
+    "consumer": {
+      "exact_features": 6,
+      "exact_words": 6,
+      "files": 34,
+      "no_five_word_window": 0,
+      "rows": 430,
+      "shingle_sets": {
+        "50": {
+          "beyond_exact_features": 28,
+          "files": 12,
+          "pairs": 101,
+          "rows": 34,
+          "union_with_exact_features": 34
+        },
+        "80": {
+          "beyond_exact_features": 12,
+          "files": 8,
+          "pairs": 84,
+          "rows": 18,
+          "union_with_exact_features": 18
+        },
+        "95": {
+          "beyond_exact_features": 2,
+          "files": 5,
+          "pairs": 62,
+          "rows": 8,
+          "union_with_exact_features": 8
+        }
+      }
+    },
+    "evaluation_a": {
+      "exact_features": 9,
+      "exact_words": 9,
+      "files": 33,
+      "no_five_word_window": 0,
+      "rows": 371,
+      "shingle_sets": {
+        "50": {
+          "beyond_exact_features": 24,
+          "files": 10,
+          "pairs": 124,
+          "rows": 33,
+          "union_with_exact_features": 33
+        },
+        "80": {
+          "beyond_exact_features": 11,
+          "files": 6,
+          "pairs": 100,
+          "rows": 20,
+          "union_with_exact_features": 20
+        },
+        "95": {
+          "beyond_exact_features": 5,
+          "files": 6,
+          "pairs": 86,
+          "rows": 14,
+          "union_with_exact_features": 14
+        }
+      }
+    },
+    "evaluation_b": {
+      "exact_features": 6,
+      "exact_words": 6,
+      "files": 31,
+      "no_five_word_window": 0,
+      "rows": 302,
+      "shingle_sets": {
+        "50": {
+          "beyond_exact_features": 19,
+          "files": 13,
+          "pairs": 79,
+          "rows": 25,
+          "union_with_exact_features": 25
+        },
+        "80": {
+          "beyond_exact_features": 6,
+          "files": 9,
+          "pairs": 63,
+          "rows": 12,
+          "union_with_exact_features": 12
+        },
+        "95": {
+          "beyond_exact_features": 0,
+          "files": 4,
+          "pairs": 51,
+          "rows": 6,
+          "union_with_exact_features": 6
+        }
+      }
+    }
+  },
+  "payment": false,
+  "pieces": 2946,
+  "prior_files": 324,
+  "schema": "existing-corpus-token-overlap-v1",
+  "source": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "threshold_percentages": [
+    50,
+    80,
+    95
+  ],
+  "train_and_calibration": 1726,
+  "width": 5
+}
