@@ -113,3 +113,15 @@ python -B public_fit_overlap_inventory.py "$HEADS428B" "$MANIFESTS" | cmp - publ
 python -B public_fit_aliases.py "$HEADS428" "$HEADS428B" "$MANIFESTS" --through-428b | cmp - public_fit_428b.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ~~~
+
+## 26 December 09:37 UTC
+
+One new branch and two updates. The [429-head sweep](public_fit_heads_429.json) covers 427 commits, 425 roots and 225 distinct crate trees. The new branch tip 21bae55ba7da08f79ac015caa4fdc52ea333d55c changes two JSON records from its immediate parent 9fb38d0fe5f0d7c860158397906c9e3be6475b2b. That parent comparison alone cannot measure novelty against all prior heads.
+
+The [full join](public_fit_429.json) increases the number of path and blob pairs from 295,778 to 295,793. No pair enters or leaves the fixed candidate classification. The upper bound against the starting source remains 31 distinct matches for 60 places. Against the preceding snapshot there are zero eligible new pairs. These checks neither establish independent origin nor assess the new branch's security claims.
+
+~~~sh
+python -B public_fit_overlap_inventory.py "$HEADS429" "$MANIFESTS" | cmp - public_fit_heads_429.json
+python -B public_fit_aliases.py "$HEADS428B" "$HEADS429" "$MANIFESTS" --through-429 | cmp - public_fit_429.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+~~~
