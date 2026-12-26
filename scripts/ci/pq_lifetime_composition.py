@@ -39,13 +39,13 @@ INPUTS = {
     },
     "root": {
         "path": root_register.DEFAULT_MANIFEST,
-        "sha256": "2b641a5e2e1bf66ad924e17d85da21c8cf76d7431fe35c8f448ab921659ba725",
+        "sha256": "61d371b59ca36c42f13cb5639c9489379309402d64bc1b8d70a8428872677049",
         "declared_revision": root_register.REVIEW_BASE,
         "revision_semantics": "review-base-context-not-all-source-revision",
     },
 }
 FROZEN_COMPOSITION = {'path': 'config/pon/pq128-lifetime-composition-v2.json', 'sha256': '5b527fbd56885bf7a7cba7516a45f0f911479b0d2867d03ff5361ee3e7a8b052'}
-CURRENT_CORRESPONDENCE = {'path': 'config/pon/pq128-source-correspondence-current-v2.json', 'sha256': '5328f618642aa14125b6325ebcc2285f8be85cf39843a11c6d9157863a0c27c6', 'source_snapshot_sha256': 'f9991545b8b43b870559106d7be807d286f4b2ac555a2a10dbaf6c6e850ac8fd'}
+CURRENT_CORRESPONDENCE = {'path': 'config/pon/pq128-source-correspondence-current-v2.json', 'sha256': '4ed220fb1f7a83ef90ea939d240d6117ac1694b2afbdbbcb9c2c9f36ef63d27d', 'source_snapshot_sha256': 'd7f7ef96e164ae8c6304032837d494e554d8d2bc8cb0bb9fa551188e23138cb3'}
 PRIMITIVES = {
     "sha256": "FIPS180-4/SHA-256", "sha512": "FIPS180-4/SHA-512",
     "shake128": "FIPS202/SHAKE128", "shake256": "FIPS202/SHAKE256",
