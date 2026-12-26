@@ -1,0 +1,48 @@
+fn sizes(db:&rusqlite::Connection) -> [u64;3] {
+    ["PRAGMA page_size","PRAGMA page_count","PRAGMA freelist_count"]
+        .map(|q| db.query_row(q,[],|r|r.get(0)).unwrap())
+}
+
+fn details(node:&Node,keyed:bool,tip:Hash) -> Value {
+    let db=&node.db;
+    let schema:Vec<u8>=db.query_row("SELECT value FROM metadata WHERE key='schema'",[],|r|r.get(0)).unwrap();
+    assert_eq!(schema.as_slice(),node.state_backend.selected_schema_id(&node.settings).as_slice());
+    let sql:String=db.query_row("SELECT sql FROM sqlite_schema WHERE type='table' AND name='deltas'",[],
+        |r|r.get(0)).unwrap();
+    assert_eq!(sql.ends_with(" WITHOUT ROWID"),keyed);
+    let wr:i64=db.query_row("SELECT wr FROM pragma_table_list WHERE schema='main' AND name='deltas'",[],
+        |r|r.get(0)).unwrap();
+    assert_eq!(wr,keyed as i64);
+    let jm:String=db.query_row("PRAGMA journal_mode",[],|r|r.get(0)).unwrap();
+    let sync:i64=db.query_row("PRAGMA synchronous",[],|r|r.get(0)).unwrap();
+    assert_eq!((jm.as_str(),sync),("wal",2));
+    let mut plan=db.prepare(&format!("EXPLAIN QUERY PLAN {}",super::super::super::DELTA_ROWS_SQL)).unwrap();
+    let plan=plan.query_map([tip.as_slice()],|r|r.get::<_,String>(3)).unwrap()
+        .collect::<rusqlite::Result<Vec<_>>>().unwrap();
+    let available:bool=db.query_row("SELECT EXISTS(SELECT 1 FROM pragma_module_list WHERE name='dbstat')",[],
+        |r|r.get(0)).unwrap();
+    let mut pages=Vec::new();
+    if available {
+        let mut query=db.prepare("SELECT name,pagetype,count(*),sum(pgsize),sum(payload),sum(unused)
+            FROM dbstat WHERE name IN ('deltas','sqlite_autoindex_deltas_1')
+            GROUP BY name,pagetype ORDER BY name,pagetype").unwrap();
+        let mut rows=query.query([]).unwrap();
+        while let Some(r)=rows.next().unwrap() {
+            pages.push(json!([r.get::<_,String>(0).unwrap(),r.get::<_,String>(1).unwrap(),
+                r.get::<_,u64>(2).unwrap(),r.get::<_,u64>(3).unwrap(),r.get::<_,u64>(4).unwrap(),r.get::<_,u64>(5).unwrap()]));
+        }
+        assert!(!pages.is_empty());
+    }
+    json!({"schema":hex::encode(schema),"ddl":sql,"wr":wr,"journal":jm,"sync":sync,
+        "sqlite":rusqlite::version(),"plan":plan,"sizes":sizes(db),"dbstat":available,"pages":pages})
+}
+
+fn logical(node:&Node) -> Vec<(Vec<u8>,String,Option<Vec<u8>>,Option<Vec<u8>>)> {
+    let mut stmt=node.db.prepare("SELECT block,key,before,after FROM deltas ORDER BY block,key").unwrap();
+    let mut out=Vec::new();
+    let mut rows=stmt.query([]).unwrap();
+    while let Some(r)=rows.next().unwrap() {
+        out.push((r.get(0).unwrap(),r.get(1).unwrap(),r.get(2).unwrap(),r.get(3).unwrap()));
+    }
+    out
+}

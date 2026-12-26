@@ -1,0 +1,7 @@
+#[cfg(test)]
+static EXPERIMENT_KEYED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+
+#[cfg(test)]
+std::thread_local! {
+    static EXPERIMENT_INSERT: std::cell::Cell<Option<(usize,u64)>> = const { std::cell::Cell::new(None) };
+}
