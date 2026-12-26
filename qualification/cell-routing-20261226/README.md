@@ -44,3 +44,5 @@ python3 -B replay.py "$PUBLIC_PANEL" | cmp - replay.json
 [调用价格和服务比例](CALL_PRICES.md)检查 18 个方案、三种可选集合与最坏条件错误率。复算需设置 PUBLIC_CALLS。
 
 [迭代训练与重试代价](ROUNDS.md)重新核算十份公开摘要和两类失败假设。复算需设置 PUBLIC_ROUNDS。
+
+[四机的可选合作与成本](FOUR_HOST.md)独立检查全部 2,401 个可选组合、三个合作者的全部到达顺序及验证误差与测试动作代价的差异。
