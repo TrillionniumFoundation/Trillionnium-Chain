@@ -1,0 +1,172 @@
+{
+  "end": {
+    "base": null,
+    "candidate": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "kind": "head",
+    "prospective_merge": null,
+    "schema": "trnm-ci-source-v1",
+    "tested_commit": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "tested_tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51",
+    "tests_executed_by_identity_check": false,
+    "tracked_bytes": 4012499334,
+    "tracked_entries": 42511,
+    "tracked_worktree_verified": true
+  },
+  "entries": 42511,
+  "folders": {
+    ".": {
+      "bytes": 13405,
+      "paths": 13
+    },
+    ".githooks": {
+      "bytes": 180,
+      "paths": 2
+    },
+    ".github": {
+      "bytes": 644018,
+      "paths": 42
+    },
+    "config": {
+      "bytes": 3350992,
+      "paths": 105
+    },
+    "docs": {
+      "bytes": 24484134,
+      "paths": 490
+    },
+    "evidence": {
+      "bytes": 3790292929,
+      "paths": 36409
+    },
+    "formal": {
+      "bytes": 128334098,
+      "paths": 2613
+    },
+    "integrations": {
+      "bytes": 197644,
+      "paths": 19
+    },
+    "qualification": {
+      "bytes": 17890506,
+      "paths": 246
+    },
+    "scripts": {
+      "bytes": 16644426,
+      "paths": 892
+    },
+    "tests": {
+      "bytes": 213733,
+      "paths": 52
+    },
+    "trillionnium": {
+      "bytes": 30433269,
+      "paths": 1628
+    }
+  },
+  "git_tree_records_sha256": "eeb316fe0198aabe01d0c7a5ae9d15ae9a6c5d04dfaf6708b52db0ddd521338d",
+  "hosted": false,
+  "lanes": {
+    "head": {
+      "after": {
+        "base": null,
+        "candidate": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+        "tested_tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4012499334,
+        "tracked_entries": 42511,
+        "tracked_worktree_verified": true
+      },
+      "before": {
+        "base": null,
+        "candidate": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+        "tested_tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4012499334,
+        "tracked_entries": 42511,
+        "tracked_worktree_verified": true
+      },
+      "registry": {
+        "bytes": 119,
+        "passed": 19,
+        "sha256": "6588f2d9b3d2f5f33af57296f98fba342cfefdaa53d1ae5eb1977a548b830069"
+      },
+      "source": {
+        "bytes": 6898,
+        "passed": 43,
+        "sha256": "92e80dccd5626d745c54b808a66ccf63776fcbfd234361de6390186819cb3bfa"
+      }
+    },
+    "prospective-merge": {
+      "after": {
+        "base": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+        "candidate": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+        "kind": "prospective-merge",
+        "prospective_merge": "cf7f6b3a06fd03241c783b6a2ed68f58606fcac8",
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "cf7f6b3a06fd03241c783b6a2ed68f58606fcac8",
+        "tested_tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4012499334,
+        "tracked_entries": 42511,
+        "tracked_worktree_verified": true
+      },
+      "before": {
+        "base": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+        "candidate": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+        "kind": "prospective-merge",
+        "prospective_merge": "cf7f6b3a06fd03241c783b6a2ed68f58606fcac8",
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "cf7f6b3a06fd03241c783b6a2ed68f58606fcac8",
+        "tested_tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4012499334,
+        "tracked_entries": 42511,
+        "tracked_worktree_verified": true
+      },
+      "registry": {
+        "bytes": 119,
+        "passed": 19,
+        "sha256": "ab171c57c2d8de66f9fbaac9df057b31300a0e4643b530e083f025280080298e"
+      },
+      "source": {
+        "bytes": 6899,
+        "passed": 43,
+        "sha256": "a2df08015c00e1e80648efd359f6b20350ebf12fc637ee9039087ac618de7691"
+      }
+    }
+  },
+  "objects": 30053,
+  "private_acceptance": false,
+  "production": false,
+  "structure": {
+    "committed_native_inventory_paths": 1687,
+    "cryptographic_acceptance": false,
+    "current_delta_entries": 18,
+    "current_delta_sha256": "27241d7473147b9e4ec1f7a290d702d5c973221961b9fae2762b15b4807285ca",
+    "current_source_advancements": 166,
+    "full_original_private_validator_executed": false,
+    "full_physical_worktree_verified": false,
+    "historical_semantics_qualified": false,
+    "manifest_sha256": "d79b7ce224c46a9e9a2b0c8618dc4afba99fbfcca56dade24c957518f1748329",
+    "new_source_coverage_paths": 476,
+    "previous_v9_exact_bound": 626,
+    "previous_v9_manifest_sha256": "1f1b4b9072f3059d9eab72833f5ad1d46de30bce3d6903394432b63f817d64d2",
+    "production_activation": false,
+    "public_projection_substitution_used": false,
+    "review_ledger_sha256": "6d5d9c1be315b2c1cf901dd2a2a87649553c1d1306f628d4ce0fd6775578a2b9",
+    "review_owner_authenticated_here": false,
+    "schema": "trnm-pq-current-source-successor-check-v10-structure-only",
+    "status": "PASS_STRUCTURAL_CURRENT_SOURCE_HOLD_NO_GO",
+    "tested_commit": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "tested_tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51",
+    "whole_chain_pq_qualified": false
+  }
+}
