@@ -197,7 +197,10 @@ fn model_bytes(
     parent_model_sha256: Pin,
     objective_sha256: Pin,
 ) -> Result<(core::PftModelDescriptorV1, Vec<u8>)> {
-    let c = fields(value, "schema contract contract_sha256 contract_canonical_json head revision head_material_canonical_json count weight_shape weight weight_encoding weight_sha256")?;
+    let c = fields(
+        value,
+        "schema contract contract_sha256 contract_canonical_json head revision head_material_canonical_json count weight_shape weight weight_encoding weight_sha256",
+    )?;
     constant(c, "schema", "pft-online-candidate-v1")?;
     constant(c, "weight_encoding", "float64-le-c-rowmajor")?;
     let raw = text(&c["contract_canonical_json"], 4096)?;
@@ -208,7 +211,10 @@ fn model_bytes(
     )?;
     let contract = json::parse(raw.as_bytes())?;
     require(c["contract"] == contract, NativePftErrorV1::Contract)?;
-    let q = fields(&contract, "schema model_family epoch parent_model_sha256 feature_program_sha256 normalization_sha256 objective_sha256 time_semantics_sha256 dimension outputs regularizer dtype aggregation statistics_validation")?;
+    let q = fields(
+        &contract,
+        "schema model_family epoch parent_model_sha256 feature_program_sha256 normalization_sha256 objective_sha256 time_semantics_sha256 dimension outputs regularizer dtype aggregation statistics_validation",
+    )?;
     for (field, value) in [
         ("schema", "pft-online-statistics-v1"),
         ("model_family", core::FAMILY),
@@ -347,7 +353,10 @@ fn feature_bytes(
     model: &core::PftModelDescriptorV1,
     expected: &PftNativeExpectationsV1,
 ) -> Result<(core::PftInputDescriptorV1, Vec<u8>)> {
-    let f = fields(value, "schema model_family request_id contract_sha256 feature_program_sha256 normalization_sha256 time_semantics_sha256 source_sha256 row_ids features")?;
+    let f = fields(
+        value,
+        "schema model_family request_id contract_sha256 feature_program_sha256 normalization_sha256 time_semantics_sha256 source_sha256 row_ids features",
+    )?;
     constant(f, "schema", "pft-feature-input-v1")?;
     constant(f, "model_family", core::FAMILY)?;
     let rows = array(&f["features"])?;
@@ -474,12 +483,12 @@ fn hash(bytes: &[u8]) -> Pin {
     Sha256::digest(bytes).into()
 }
 fn require(condition: bool, error: NativePftErrorV1) -> Result<()> {
-    if condition {
-        Ok(())
-    } else {
-        Err(error)
-    }
+    if condition { Ok(()) } else { Err(error) }
 }
 
 // Historical fixture-bound donor tests remain on the original branch.
 // Current authored-input tests are in pft_fresh_current_tests.
+
+#[cfg(test)]
+#[path = "pft_native_loader_v1/current_adversarial_tests.rs"]
+mod current_adversarial_tests;
