@@ -2,7 +2,7 @@
 // Source/archive binding only; emission is not Node qualification.
 pub const MANIFEST_BYTES: usize = 16351319;
 pub const MANIFEST_SHA256: &str =
-    "b366eb4c110e62cec4b4272628283f12ca15a0991d13bca8afb505876ba9dfc4";
+    "04fd8959d37ced4e742046cb587f25619fba8d82fc32a601f3e79f97719a4a15";
 pub const ARCHIVE_BYTES: usize = 322928;
 pub const ARCHIVE_SHA256: &str = "b17537d3b48f8fa6c33ac29517ac8f6ff5d990382935d9cb2539440fca51bc08";
 pub const ARCHIVE_HEX_BYTES: usize = 645857;
@@ -21369,8 +21369,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/native_ack_json_error.rs",
-        15551,
-        "a2c0ed1443ccee0204f93adc6ab352ea51801d8e9fc6de1c12f8e22ebd152d7f",
+        16920,
+        "5c9d3b74a57e58a48a3a873961767354b8c174a2c31f19c76f380a842da34a6e",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/native_ingress_flush_update.rs",

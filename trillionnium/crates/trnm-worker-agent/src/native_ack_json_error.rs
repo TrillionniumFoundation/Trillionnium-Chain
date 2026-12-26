@@ -1,4 +1,4 @@
-//! Reconstruct genuine serde_json 1.0.149 diagnostics through its public APIs.
+//! Reconstruct genuine diagnostics through the locked serde_json public APIs.
 //!
 //! Only fixed diagnostic fragments and synthetic whitespace are parsed. No
 //! journal, path, Ack field, or original JSON input enters this module. Serde's
@@ -50,8 +50,9 @@ struct Fragment {
 }
 
 fn fragment(reason: u32) -> Result<Fragment, &'static str> {
-    // Each fragment ends at its failure position. This avoids a synthetic
-    // trailing suffix exceeding the original byte cap at its last valid column.
+    // Reachable history fragments end at their failure position. The generic
+    // invalid UTF-8 fragment needs its closing quote to produce Syntax, and the
+    // full synthetic extent is checked separately below.
     let (bytes, column, numeric_key): (&[u8], u64, bool) = match reason {
         1 => (b"[", 1, false),
         2 => (b"{", 1, false),
@@ -66,7 +67,8 @@ fn fragment(reason: u32) -> Result<Fragment, &'static str> {
         11 => (b"\"\\x", 3, false),
         12 => (b"01", 2, false),
         13 => (b"1e999", 5, false),
-        14 => (b"\"\xff\"", 3, false),
+        // The streaming reader reports the invalid byte before the closing quote.
+        14 => (b"\"\xff\"", 2, false),
         15 => (b"\"\x01", 2, false),
         16 => (b"{1", 2, false),
         17 => (b"{\"", 2, true),
@@ -148,8 +150,10 @@ fn genuine_error(diagnostic: &JsonError) -> Result<serde_json::Error, &'static s
             return Err("native Worker Ack JSON position precedes its required syntax");
         }
         let newlines = diagnostic.line - 1;
+        let spaces = diagnostic.column - fragment.column;
         if newlines
-            .checked_add(diagnostic.column)
+            .checked_add(spaces)
+            .and_then(|bytes| bytes.checked_add(fragment.bytes.len() as u64))
             .is_none_or(|bytes| bytes > MAX_LOG_BYTES)
         {
             return Err("native Worker Ack JSON diagnostic exceeds the original byte bound");
@@ -157,7 +161,7 @@ fn genuine_error(diagnostic: &JsonError) -> Result<serde_json::Error, &'static s
         let mut input = DiagnosticInput {
             newlines: usize::try_from(newlines)
                 .map_err(|_| "native Worker Ack JSON line exceeds host size")?,
-            spaces: usize::try_from(diagnostic.column - fragment.column)
+            spaces: usize::try_from(spaces)
                 .map_err(|_| "native Worker Ack JSON column exceeds host size")?,
             fragment: fragment.bytes,
         };
@@ -303,6 +307,34 @@ mod tests {
             let rebuilt = genuine_error(&observed).unwrap();
             same_error(original, rebuilt);
         }
+    }
+
+    #[test]
+    fn invalid_unicode_fragment_preserves_public_reader_positions() {
+        for prefix in [b"".as_slice(), b" ".as_slice(), b"\n\n    ".as_slice()] {
+            for fragment in [
+                b"\"\xff\"".as_slice(),
+                b"[\"\xff\"]".as_slice(),
+                b"{\"key\":\"\xff\"}".as_slice(),
+                b"\"\xc3\xa9\xff\"".as_slice(),
+            ] {
+                let input = [prefix, fragment].concat();
+                let original = serde_json::from_slice::<serde_json::Value>(&input).unwrap_err();
+                let observed = diagnostic(14, &original);
+                assert!(original_json_error(&observed).is_err());
+                same_error(original, genuine_error(&observed).unwrap());
+            }
+        }
+        // The terminator is still part of the bounded synthetic input, even
+        // though it follows the reported error column.
+        assert!(genuine_error(&JsonError {
+            reason: 14,
+            category: JsonCategory::Syntax,
+            line: 1,
+            column: MAX_LOG_BYTES,
+            history: true,
+        })
+        .is_err());
     }
 
     #[test]

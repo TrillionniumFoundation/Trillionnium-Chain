@@ -3,7 +3,7 @@ pub const COMPILER_SHA256: &str =
     "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
 pub const MANIFEST_BYTES: usize = 882301;
 pub const MANIFEST_SHA256: &str =
-    "b81a4b17ce988b41c12f5fa606adaa22b61aa81e06b6034b139bf57253f784cb";
+    "9e3cb96d8dd8c344784b5f80c8c8603b61bd9260dcd25d0107f40bf2a9909e56";
 pub const ARCHIVE_BYTES: usize = 23396;
 pub const ARCHIVE_SHA256: &str = "c50763fd263b6d6ab294278900c8fd1acedeb815e38fe51d9d480229d7bcd64f";
 pub const ARCHIVE_HEX_BYTES: usize = 46793;
@@ -21367,8 +21367,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/native_ack_json_error.rs",
-        15551,
-        "a2c0ed1443ccee0204f93adc6ab352ea51801d8e9fc6de1c12f8e22ebd152d7f",
+        16920,
+        "5c9d3b74a57e58a48a3a873961767354b8c174a2c31f19c76f380a842da34a6e",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/native_ingress_flush_update.rs",
