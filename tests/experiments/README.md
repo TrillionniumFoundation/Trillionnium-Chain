@@ -34,6 +34,9 @@ transactions and useful model outcomes have different denominators.
 | Can two generations of typed readers coexist? | [Concurrent snapshots](cell_snapshot_readers/README.md) | 48 handles and 96 reads. A local external lock excludes simultaneous selection changes. Historical handles are reopened after a change. |
 | Can retrieved weights take part in a small local training loop? | [Typed inference](cell_typed_inference/README.md) | Each eight-trial series had four switches and four retained versions. Synthetic external scoring and one gradient step, without production execution authority. |
 | Can a fixed evaluation reject early? | [Additive score](public_fit_gate/README.md), [pooled tail loss](public_tail_gate/README.md) | Independent finite references cover 1,296 and 729 synthetic traces. Neither calculator accepts early or establishes a real model gain. |
+| How much service can be reserved after confirmation? | [Prospective terms](cell_planned_lease/README.md) | Two plans each covered two blocks in 24 on-time cases. All 12 one-block late controls missed dispatch. |
+| What does the control channel add? | [Five delivery profiles](cell_owner_metadata/README.md) | Includes independently fresh policy inputs and signed statements. In the normal fixture a dictionary hit saved 943 bytes over independent compression. A miss added 64 bytes. |
+| Can the ordinary signed Head result be interpreted as a request rate? | [Original and paced calls](head_cadence/README.md) | Eight of ten original rounds stopped before completion. All 768 deliberately paced calls completed. Neither series establishes sustained capacity. |
 
 ## Offline readback
 
@@ -84,6 +87,12 @@ python3 -B "$d"/cell_typed_inference/verify.py
 python3 -B "$d"/cell_typed_inference/verify.py "$d"/cell_typed_inference/series2
 python3 -B "$d"/public_fit_gate/test_gate.py
 python3 -B "$d"/public_tail_gate/test_tail_gate.py
+python3 -B "$d"/cell_planned_lease/validate.py
+python3 -B "$d"/cell_planned_lease/test_plan.py
+python3 -B "$d"/cell_owner_metadata/verify.py --vectors
+python3 -B "$d"/head_cadence/check_sources.py .
+python3 -B "$d"/head_cadence/verify.py
+python3 -B "$d"/head_cadence/test_verify.py
 python3 -B formal/throughput-v1/test_release_capacity.py
 python3 -B formal/throughput-v1/test_release_admission.py
 ```
