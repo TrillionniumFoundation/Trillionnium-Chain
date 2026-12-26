@@ -1,0 +1,507 @@
+{
+  "barrier": 2560,
+  "comparisons": {
+    "airline/claude/0/full": {
+      "first": null,
+      "gain": "-27987811/3150101955",
+      "last_display": 0.9784687816104966,
+      "n": 7,
+      "peak_display": 1.0080030487804879
+    },
+    "airline/claude/0/select": {
+      "first": null,
+      "gain": "3911783/153663510",
+      "last_display": 1.056065367697634,
+      "n": 7,
+      "peak_display": 1.056065367697634
+    },
+    "airline/claude/1/full": {
+      "first": null,
+      "gain": "5198/1123031",
+      "last_display": 1.0105477192177699,
+      "n": 7,
+      "peak_display": 1.0105477192177699
+    },
+    "airline/claude/1/select": {
+      "first": null,
+      "gain": "-123126/61766705",
+      "last_display": 0.9953538496981663,
+      "n": 7,
+      "peak_display": 1.000405979435932
+    },
+    "airline/claude/3/full": {
+      "first": null,
+      "gain": "-6399/1436435",
+      "last_display": 0.9897394900690387,
+      "n": 7,
+      "peak_display": 1.0
+    },
+    "airline/claude/3/select": {
+      "first": null,
+      "gain": "12373/5745740",
+      "last_display": 1.0048888209011486,
+      "n": 7,
+      "peak_display": 1.0048888209011486
+    },
+    "airline/claude/9/full": {
+      "first": null,
+      "gain": "-37038/7182175",
+      "last_display": 0.9881554920941303,
+      "n": 7,
+      "peak_display": 1.0
+    },
+    "airline/claude/9/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 7,
+      "peak_display": 1.0
+    },
+    "airline/gpt/0/full": {
+      "first": null,
+      "gain": "-395611/398634390",
+      "last_display": 0.9959770239617532,
+      "n": 7,
+      "peak_display": 1.0260392850998314
+    },
+    "airline/gpt/0/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 7,
+      "peak_display": 1.0
+    },
+    "airline/gpt/1/full": {
+      "first": null,
+      "gain": "20370227/1594537560",
+      "last_display": 1.0290095680809352,
+      "n": 7,
+      "peak_display": 1.0445964611721086
+    },
+    "airline/gpt/1/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 7,
+      "peak_display": 1.0
+    },
+    "airline/gpt/3/full": {
+      "first": null,
+      "gain": "-8077/1728496",
+      "last_display": 0.9888204643902927,
+      "n": 7,
+      "peak_display": 1.0106923747169279
+    },
+    "airline/gpt/3/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 7,
+      "peak_display": 1.0
+    },
+    "airline/gpt/9/full": {
+      "first": null,
+      "gain": "941/540155",
+      "last_display": 1.0039787923436785,
+      "n": 7,
+      "peak_display": 1.005965909090909
+    },
+    "airline/gpt/9/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 7,
+      "peak_display": 1.0
+    },
+    "airline/mini/0/full": {
+      "first": null,
+      "gain": "1069592/55750695",
+      "last_display": 1.0439117136530771,
+      "n": 7,
+      "peak_display": 1.0629431811666301
+    },
+    "airline/mini/0/select": {
+      "first": null,
+      "gain": "2878/100815",
+      "last_display": 1.0678901925503437,
+      "n": 7,
+      "peak_display": 1.0678901925503437
+    },
+    "airline/mini/1/full": {
+      "first": null,
+      "gain": "1472/141141",
+      "last_display": 1.0239181683152545,
+      "n": 7,
+      "peak_display": 1.0329053867716393
+    },
+    "airline/mini/1/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 7,
+      "peak_display": 1.0
+    },
+    "airline/mini/3/full": {
+      "first": null,
+      "gain": "21127/1411410",
+      "last_display": 1.0348060024959407,
+      "n": 7,
+      "peak_display": 1.0393561416714518
+    },
+    "airline/mini/3/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 7,
+      "peak_display": 1.0
+    },
+    "airline/mini/9/full": {
+      "first": null,
+      "gain": "62428/3528525",
+      "last_display": 1.0414083738469584,
+      "n": 7,
+      "peak_display": 1.0432420647213492
+    },
+    "airline/mini/9/select": {
+      "first": null,
+      "gain": "6969548/278753475",
+      "last_display": 1.0589239509888984,
+      "n": 7,
+      "peak_display": 1.0598699802719693
+    },
+    "airline/o4/0/full": {
+      "first": null,
+      "gain": "-223/15834",
+      "last_display": 0.9681354525165426,
+      "n": 7,
+      "peak_display": 1.0
+    },
+    "airline/o4/0/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 7,
+      "peak_display": 1.0
+    },
+    "airline/o4/1/full": {
+      "first": null,
+      "gain": "-1/504",
+      "last_display": 0.9954427083333334,
+      "n": 7,
+      "peak_display": 1.0
+    },
+    "airline/o4/1/select": {
+      "first": null,
+      "gain": "-17/2520",
+      "last_display": 0.9846080638744213,
+      "n": 7,
+      "peak_display": 1.0
+    },
+    "airline/o4/3/full": {
+      "first": null,
+      "gain": "1/315",
+      "last_display": 1.0072916666666667,
+      "n": 7,
+      "peak_display": 1.0072916666666667
+    },
+    "airline/o4/3/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 7,
+      "peak_display": 1.0
+    },
+    "airline/o4/9/full": {
+      "first": null,
+      "gain": "67/12600",
+      "last_display": 1.0121888563368056,
+      "n": 7,
+      "peak_display": 1.0121888563368056
+    },
+    "airline/o4/9/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 7,
+      "peak_display": 1.0
+    },
+    "retail/claude/0/full": {
+      "first": null,
+      "gain": "116839069/26458872000",
+      "last_display": 1.0103391413901286,
+      "n": 10,
+      "peak_display": 1.0350496111918261
+    },
+    "retail/claude/0/select": {
+      "first": null,
+      "gain": "415174241/1111272624000",
+      "last_display": 0.9967087063137239,
+      "n": 10,
+      "peak_display": 1.0238636363636364
+    },
+    "retail/claude/1/full": {
+      "first": null,
+      "gain": "3/620",
+      "last_display": 1.0158770161290323,
+      "n": 10,
+      "peak_display": 1.0158770161290323
+    },
+    "retail/claude/1/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 0.9999422039623439,
+      "n": 10,
+      "peak_display": 1.0
+    },
+    "retail/claude/3/full": {
+      "first": null,
+      "gain": "373/43400",
+      "last_display": 1.0285077494959678,
+      "n": 10,
+      "peak_display": 1.0285077494959678
+    },
+    "retail/claude/3/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 10,
+      "peak_display": 1.0
+    },
+    "retail/claude/9/full": {
+      "first": null,
+      "gain": "979/108500",
+      "last_display": 1.0299754284274194,
+      "n": 10,
+      "peak_display": 1.0299754284274194
+    },
+    "retail/claude/9/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 10,
+      "peak_display": 1.0
+    },
+    "retail/gpt/0/full": {
+      "first": null,
+      "gain": "156502253939429/3040804632909120",
+      "last_display": 1.1888179329222366,
+      "n": 10,
+      "peak_display": 1.1888179329222366
+    },
+    "retail/gpt/0/select": {
+      "first": null,
+      "gain": "2401/216920",
+      "last_display": 1.0372870867765087,
+      "n": 10,
+      "peak_display": 1.0372870867765087
+    },
+    "retail/gpt/1/full": {
+      "first": null,
+      "gain": "-209719769740819/21075921766025280",
+      "last_display": 0.9672859103702642,
+      "n": 10,
+      "peak_display": 1.0236822063886704
+    },
+    "retail/gpt/1/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 10,
+      "peak_display": 1.0
+    },
+    "retail/gpt/3/full": {
+      "first": null,
+      "gain": "-20535293683/1060984256640",
+      "last_display": 0.9387480638846445,
+      "n": 10,
+      "peak_display": 1.001953125
+    },
+    "retail/gpt/3/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 10,
+      "peak_display": 1.0
+    },
+    "retail/gpt/9/full": {
+      "first": null,
+      "gain": "-46099317545/22846527659648",
+      "last_display": 0.9934088579650995,
+      "n": 10,
+      "peak_display": 1.0
+    },
+    "retail/gpt/9/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 10,
+      "peak_display": 1.0
+    },
+    "retail/mini/0/full": {
+      "first": null,
+      "gain": "13256027417/288782155200",
+      "last_display": 1.1712646370710673,
+      "n": 10,
+      "peak_display": 1.1712646370710673
+    },
+    "retail/mini/0/select": {
+      "first": null,
+      "gain": "324015353/8493592800",
+      "last_display": 1.1376827817307937,
+      "n": 10,
+      "peak_display": 1.1376827817307937
+    },
+    "retail/mini/1/full": {
+      "first": null,
+      "gain": "795841/99275760",
+      "last_display": 1.0267446092179116,
+      "n": 10,
+      "peak_display": 1.0267446092179116
+    },
+    "retail/mini/1/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 10,
+      "peak_display": 1.0
+    },
+    "retail/mini/3/full": {
+      "first": null,
+      "gain": "1621/3964800",
+      "last_display": 1.0013393181558816,
+      "n": 10,
+      "peak_display": 1.0023697244245453
+    },
+    "retail/mini/3/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 10,
+      "peak_display": 1.0
+    },
+    "retail/mini/9/full": {
+      "first": null,
+      "gain": "1621/9912000",
+      "last_display": 1.0005362593162435,
+      "n": 10,
+      "peak_display": 1.0009472173486051
+    },
+    "retail/mini/9/select": {
+      "first": null,
+      "gain": "0",
+      "last_display": 1.0,
+      "n": 10,
+      "peak_display": 1.0
+    },
+    "retail/o4/0/full": {
+      "first": null,
+      "gain": "433992553/45455810400",
+      "last_display": 1.029188501322163,
+      "n": 10,
+      "peak_display": 1.029188501322163
+    },
+    "retail/o4/0/select": {
+      "first": null,
+      "gain": "221714531/15151936800",
+      "last_display": 1.0470298519113885,
+      "n": 10,
+      "peak_display": 1.0593073442534762
+    },
+    "retail/o4/1/full": {
+      "first": null,
+      "gain": "46409683/1715313600",
+      "last_display": 1.0946406993763276,
+      "n": 10,
+      "peak_display": 1.0946406993763276
+    },
+    "retail/o4/1/select": {
+      "first": null,
+      "gain": "2355394127/90911620800",
+      "last_display": 1.0901301605802631,
+      "n": 10,
+      "peak_display": 1.0901301605802631
+    },
+    "retail/o4/3/full": {
+      "first": null,
+      "gain": "33056/3978975",
+      "last_display": 1.0268173522268427,
+      "n": 10,
+      "peak_display": 1.0268173522268427
+    },
+    "retail/o4/3/select": {
+      "first": null,
+      "gain": "-939793/127327200",
+      "last_display": 0.9754565920225704,
+      "n": 10,
+      "peak_display": 1.0
+    },
+    "retail/o4/9/full": {
+      "first": null,
+      "gain": "607219/79579500",
+      "last_display": 1.024485314500102,
+      "n": 10,
+      "peak_display": 1.024485314500102
+    },
+    "retail/o4/9/select": {
+      "first": null,
+      "gain": "124521/7579000",
+      "last_display": 1.0555686374157687,
+      "n": 10,
+      "peak_display": 1.0555686374157687
+    }
+  },
+  "crossed": 0,
+  "eligible_for_use": false,
+  "first_round_alpha": "1/40",
+  "mixtures": [
+    "1",
+    "1/2",
+    "1/4",
+    "1/8",
+    "1/16",
+    "1/32"
+  ],
+  "scenario": [
+    {
+      "constant_path_mixture": 968,
+      "difference": "1/100",
+      "fixed_eight_equal_layers_within_trial": false,
+      "fixed_hoeffding": 156956
+    },
+    {
+      "constant_path_mixture": 487,
+      "difference": "1/50",
+      "fixed_eight_equal_layers_within_trial": false,
+      "fixed_hoeffding": 39239
+    },
+    {
+      "constant_path_mixture": 198,
+      "difference": "1/20",
+      "fixed_eight_equal_layers_within_trial": true,
+      "fixed_hoeffding": 6279
+    },
+    {
+      "constant_path_mixture": 102,
+      "difference": "1/10",
+      "fixed_eight_equal_layers_within_trial": true,
+      "fixed_hoeffding": 1570
+    },
+    {
+      "constant_path_mixture": 53,
+      "difference": "1/5",
+      "fixed_eight_equal_layers_within_trial": true,
+      "fixed_hoeffding": 393
+    },
+    {
+      "constant_path_mixture": 14,
+      "difference": "1",
+      "fixed_eight_equal_layers_within_trial": true,
+      "fixed_hoeffding": 16
+    }
+  ],
+  "source": "c488f64917cc357a59ee28ba97851fec028e37b6",
+  "upper": {
+    "airline": "1774153603531/68719476736",
+    "retail": "411861480631593067/2251799813685248"
+  }
+}
