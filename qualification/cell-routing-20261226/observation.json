@@ -1,0 +1,172 @@
+{
+  "budgets": {
+    "all_sources_price": "12/23",
+    "deltas": {
+      "omit0": [
+        "-42",
+        "24"
+      ],
+      "omit1": [
+        "-33",
+        "29"
+      ],
+      "omit10": [
+        "-40",
+        "18"
+      ],
+      "omit3": [
+        "-36",
+        "33"
+      ],
+      "permuted_additive": [
+        "-58/3",
+        "66"
+      ],
+      "permuted_product": [
+        "-58/3",
+        "66"
+      ],
+      "reverse_additive": [
+        "11",
+        "94"
+      ],
+      "reverse_product": [
+        "7",
+        "90"
+      ],
+      "source_additive": [
+        "-52",
+        "38"
+      ],
+      "source_product": [
+        "-48",
+        "42"
+      ],
+      "unique": [
+        "-42",
+        "23"
+      ]
+    },
+    "equal_price": "29/128",
+    "forced_losses": [
+      [
+        0,
+        7,
+        "-8",
+        "-8"
+      ],
+      [
+        0,
+        23,
+        "-4",
+        "-4"
+      ],
+      [
+        1,
+        7,
+        "-8",
+        "-8"
+      ],
+      [
+        1,
+        23,
+        "-4",
+        "-4"
+      ],
+      [
+        2,
+        7,
+        "-2",
+        "-2"
+      ],
+      [
+        2,
+        23,
+        "-3",
+        "-3"
+      ],
+      [
+        3,
+        7,
+        "-7",
+        "-7"
+      ],
+      [
+        3,
+        23,
+        "-4",
+        "-4"
+      ]
+    ],
+    "one_by_one": [
+      "12/23",
+      "3/22",
+      "1/9",
+      "7/67"
+    ]
+  },
+  "consumer": false,
+  "joint": {
+    "all": {
+      "active": 223,
+      "improvable": 52,
+      "instance": 1001,
+      "instance_full": 834,
+      "scores": 493,
+      "states": 242
+    },
+    "four": {
+      "active": 39,
+      "improvable": 11,
+      "instance": 888,
+      "instance_full": 728,
+      "scores": 113,
+      "states": 64
+    },
+    "six": {
+      "active": 52,
+      "improvable": 11,
+      "instance": 888,
+      "instance_full": 728,
+      "scores": 140,
+      "states": 79
+    }
+  },
+  "pins": {
+    "budget_results": "92c9db7de6e91873c2205c05e1166cb85d3b5891c11b66db9314b27454aff9dd",
+    "equivariant_results": "63b5ff92776462a4aeb60adef1429dfe48c900332988ca446a45a780c30d1429",
+    "observation_effects": "080cf43d16648215ac34a23e5dbb8d091d3add87399899fd1dd4e629d3ceccd3",
+    "quorum_results": "f16fbba2a53b695cc63a6c286c73ce0b95ebd9ee63327753faa913de3a13b811",
+    "roster_results": "3569030456be1175e54f4475a6fe246211037c4c95faa8d51996a18c53ae718d",
+    "rotate_results": "653fc7bb4e92e24c49f6ac5e9edfc1a53887f65d5d62dd0c3915d28d4a79f6ab",
+    "teachers_results": "67efc2466547653a90435797f6cfbf36a74b26bbccb16232ea1207755708702e"
+  },
+  "revision": "ee3948defae27f6265beb919ad43afda7513b849",
+  "settlement": false,
+  "voting": {
+    "always": [
+      "851",
+      0
+    ],
+    "combined": [
+      "847",
+      1
+    ],
+    "k12": [
+      "846",
+      0
+    ],
+    "k3": [
+      "848",
+      1
+    ],
+    "random": [
+      "243423129944398/288454905375",
+      0
+    ],
+    "rule": [
+      "846",
+      0
+    ]
+  }
+}
