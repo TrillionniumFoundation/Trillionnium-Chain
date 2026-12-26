@@ -110,6 +110,44 @@ class TestSuccessor(unittest.TestCase):
         self.m["new_coverage_paths"][path]["new_blob"]="c"*40
         self.refuse()
 
+    def add_retained_host_scope(self):
+        for path in sorted(s.NEW_RETAINED_HOST_SOURCE_PATHS):
+            self.add(path,None,"d"*40,"new_coverage_paths")
+
+    def test_distinct_new_retained_host_scope_keeps_original_lock(self):
+        historical="formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock"
+        self.old["pinned_blobs"][historical]="c"*40
+        self.old["required_paths"].append(historical)
+        self.add_retained_host_scope()
+        effective=self.checked()
+        self.assertEqual(effective["pinned_blobs"][historical],"c"*40)
+        self.assertEqual(set(s.NEW_RETAINED_HOST_SOURCE_PATHS) & set(effective["required_paths"]),
+                         s.NEW_RETAINED_HOST_SOURCE_PATHS)
+        self.assertFalse(effective["assertions"]["production"])
+
+    def test_partial_retained_host_scope_refused(self):
+        self.add(next(iter(s.NEW_RETAINED_HOST_SOURCE_PATHS)),None,"d"*40,"new_coverage_paths")
+        self.refuse()
+
+    def test_other_retained_host_path_refused(self):
+        self.add_retained_host_scope()
+        self.add("formal/pon-nakamoto-v1/w1_zkvm/Cargo.other.lock",None,"c"*40,"new_coverage_paths")
+        self.refuse()
+
+    def test_historical_original_host_lock_replacement_refused(self):
+        historical="formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock"
+        self.old["pinned_blobs"][historical]="c"*40
+        self.old["required_paths"].append(historical)
+        self.add_retained_host_scope()
+        self.add(historical,"c"*40,"d"*40,"source_advancements")
+        self.refuse()
+
+    def test_retained_host_new_lock_tamper_refused(self):
+        self.add_retained_host_scope()
+        path=next(iter(s.NEW_RETAINED_HOST_SOURCE_PATHS))
+        self.m["new_coverage_paths"][path]["new_blob"]="c"*40
+        self.refuse()
+
     def test_missing_review_row(self):
         del self.review["rows"][self.path]
         self.refuse()

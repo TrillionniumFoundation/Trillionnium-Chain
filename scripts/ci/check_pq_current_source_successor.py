@@ -44,6 +44,12 @@ NEW_FORMAL_SOURCE_PATHS = frozenset((
     "formal/pon-nakamoto-v1/w1_current_v3/src/main.rs",
     "formal/pon-nakamoto-v1/w1_current_v3/src/profile.rs",
 ))
+# Separate retained-host research lock and reconciliation record. Never an
+# alternative identity of the pre-existing historical prover or guest lock.
+NEW_RETAINED_HOST_SOURCE_PATHS = frozenset((
+    "formal/pon-nakamoto-v1/w1_zkvm/Cargo.current-retained-host.lock",
+    "formal/pon-nakamoto-v1/w1_zkvm/HOST_LOCK_RECONCILIATION.md",
+))
 MAX_ADVANCEMENTS = 512
 PROJECTION_SUMMARY = "docs/security/public-evidence-redaction-20261224-r004.json"
 PROJECTION_SUMMARY_BLOB = "39a96ca509420cb2c7dd1ed040d38b2d566ba441"
@@ -156,6 +162,9 @@ def validate_successor(predecessor, manifest, review):
             "incomplete isolated new formal source coverage")
     require((NEW_FORMAL_CONFIG_PATH in new) == bool(selected_formal),
             "isolated new formal source/configuration correspondence differs")
+    selected_retained_host = set(new) & NEW_RETAINED_HOST_SOURCE_PATHS
+    require(not selected_retained_host or selected_retained_host == NEW_RETAINED_HOST_SOURCE_PATHS,
+            "incomplete distinct retained-host source coverage")
     digest(manifest["review_ledger_sha256"],HEX64,"review ledger identity")
     exact_fields(review,("schema","reviewed_source_commit","reviewed_source_tree","rows","receipt_index"),"review")
     require(review["schema"]==REVIEW_SCHEMA and
@@ -188,7 +197,8 @@ def validate_successor(predecessor, manifest, review):
     used_receipts=set()
     merged=dict(pins)
     for path,pin in sorted({**diff,**new}.items()):
-        require(safe_source(path) or (path in new and path in NEW_FORMAL_SOURCE_PATHS),
+        require(safe_source(path) or (path in new and path in
+                (NEW_FORMAL_SOURCE_PATHS | NEW_RETAINED_HOST_SOURCE_PATHS)),
                 "non-current-source/evidence advancement refused")
         exact_fields(pin,("old_blob","new_blob","review_row_sha256"),"path binding")
         digest(pin["new_blob"],HEX40,"new Git blob")
