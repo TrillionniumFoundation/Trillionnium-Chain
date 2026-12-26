@@ -1,0 +1,50 @@
+{
+  "automatic_renewal": false,
+  "fee_income_per_producer": 8840,
+  "matured_subsidy_per_producer": 32000,
+  "observation_heights": {
+    "1": [
+      29,
+      38
+    ],
+    "2": [
+      25,
+      34
+    ],
+    "4": [
+      23,
+      32
+    ],
+    "8": [
+      22,
+      31
+    ]
+  },
+  "per_run_final_balances": [
+    9991160,
+    10000000,
+    10040840
+  ],
+  "production": false,
+  "provider_block_end_deficit": {
+    "1": 400,
+    "2": 57,
+    "4": 38,
+    "8": 0
+  },
+  "real_time_uptime": false,
+  "total": {
+    "beneficiary_credits": 64,
+    "blocks": 416,
+    "cases": 8,
+    "overlap_reopens": 8,
+    "payload_bytes_checked": 93744,
+    "payment_rereads": 64,
+    "prepaid_tasks": 64,
+    "read_checks": 144,
+    "scheduled_batches": 248,
+    "scheduled_observations": 1344,
+    "terminal_process_reopens": 8,
+    "transactions": 192
+  }
+}

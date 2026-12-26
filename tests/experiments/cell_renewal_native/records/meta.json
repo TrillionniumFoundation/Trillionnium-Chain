@@ -1,0 +1,142 @@
+{
+  "binary": "27611ac51c117c0a4c0201a83a4c27bac638511b6a8da9fee7a4050e04890281",
+  "config": {
+    "devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a"
+  },
+  "external_payments": false,
+  "generated": "a8e3eb74f9b58f366666c8d83c19838f5a7bb1d94110e395e8ec52cea4399f5e",
+  "libraries": {
+    "hex": {
+      "features": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "sha256": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d"
+    },
+    "serde_json": {
+      "features": [
+        "default",
+        "std"
+      ],
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "sha256": "d328e00b469b4f5de9d7a298306d8b09ecb2efa6d3cbcce8942e88863c9142de"
+    },
+    "tempfile": {
+      "features": [
+        "default",
+        "getrandom"
+      ],
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "sha256": "05818ba60d4053a1d9b2fb659cf0533a0b32a669406307cab09ae2d2d20fb848"
+    },
+    "trnm_crypto_primitives": {
+      "features": [
+        "default"
+      ],
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": false
+      },
+      "sha256": "0bba3965f095b8a2f047901c91705ee028cede92393ec6e942e533b40dc1a9aa"
+    },
+    "trnm_data_availability": {
+      "features": [
+        "default"
+      ],
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "sha256": "4e00faad232029e8dd4495006330a698d153af53108745e672b0998dcfaa3ee0"
+    },
+    "trnm_mvcc_fee": {
+      "features": [
+        "default"
+      ],
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "1",
+        "overflow_checks": true,
+        "test": false
+      },
+      "sha256": "c6cf856da72e1597dd18a5f6960454c16dfd16f0a4cd3661d27884c620e17fbf"
+    },
+    "trnm_pon_node": {
+      "features": [
+        "default"
+      ],
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "sha256": "cab2e08f3eb8d2c64095182ce322d07da527e8a2c2211089c978123d018916f2"
+    },
+    "trnm_protocol": {
+      "features": [],
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "3",
+        "overflow_checks": true,
+        "test": false
+      },
+      "sha256": "49b68a7f2c1cc8ea2dfb56f2185a7a8fcaabbc52168808b4038d26f3cd67c65c"
+    },
+    "trnm_service_settlement": {
+      "features": [
+        "default"
+      ],
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 0,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "sha256": "8e4606ed1d466ae74e9b4aeb48f92627c697b70aad42b062fefc12e09acaad8c"
+    }
+  },
+  "production": false,
+  "records": {
+    "authenticated-1.json": "bb9bade03cafe067408ea22cb95c8cc75dc45d374f89ddc30c799e9c1e2893ec",
+    "authenticated-2.json": "92a9b000595e816f9e0130b4e3eebe381a88ecc8d0364133cfe2d60bd0bc99de",
+    "authenticated-4.json": "348cc1e364e75f93ffd72d603b6678c538e47758565a61e2e04e9c79bafd5fda",
+    "authenticated-8.json": "684fdf34a8dfb59069e3901bcd64d1c4d4afef08f2cf74360004305dd5942ee8",
+    "growth-1.json": "1a82e4989823ce03c648d401875767b1709b3f8bfe37a692f824319f86d0593e",
+    "growth-2.json": "01981411233a02708f5b89c79a81efa3ea1f6a275941b412218bc93900bcfce0",
+    "growth-4.json": "2130930f91b7e60cd5cd5e6ad79030463e1691d90ffb9203a4c513425d4ebde9",
+    "growth-8.json": "3d7a5634213cd27365d02c75f052acd9e72deae791f38f50061a4936f2cc596a"
+  },
+  "schema": 1
+}
