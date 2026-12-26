@@ -1,855 +1,1613 @@
 {
-  "central_exit_with_checks_0": {
-    "parent_cpu_ns": 868969127,
-    "wall_ns": 869100061,
-    "worker_compute_ns": 0
-  },
-  "central_exit_with_checks_1": {
-    "parent_cpu_ns": 2423634510,
-    "wall_ns": 2426263228,
-    "worker_compute_ns": 0
-  },
-  "central_exit_with_checks_2": {
-    "parent_cpu_ns": 1856675817,
-    "wall_ns": 1856735754,
-    "worker_compute_ns": 0
-  },
-  "central_exit_with_checks_3": {
-    "parent_cpu_ns": 868917501,
-    "wall_ns": 868948537,
-    "worker_compute_ns": 0
-  },
-  "central_exit_with_checks_4": {
-    "parent_cpu_ns": 846997813,
-    "wall_ns": 847017138,
-    "worker_compute_ns": 0
-  },
-  "central_exit_with_checks_5": {
-    "parent_cpu_ns": 1131618608,
-    "wall_ns": 1131655242,
-    "worker_compute_ns": 0
-  },
-  "central_exit_with_checks_6": {
-    "parent_cpu_ns": 796790807,
-    "wall_ns": 796818791,
-    "worker_compute_ns": 0
-  },
-  "central_full_with_checks": {
-    "parent_cpu_ns": 1248733301,
-    "wall_ns": 1248835057,
-    "worker_compute_ns": 0
-  },
-  "eager": {
-    "audit": {
-      "parent_cpu_ns": 274998,
-      "wall_ns": 733709,
-      "worker_compute_ns": 17664
+  "details": {
+    "0": {
+      "build_and_checks": {
+        "parent_cpu_ns": 153088260,
+        "wall_ns": 153523598
+      },
+      "methods": {
+        "consumer": {
+          "original": {
+            "candidate": {
+              "parent_cpu_ns": 592503512,
+              "wall_ns": 1000653918
+            },
+            "delta": {
+              "parent_cpu_ns": 159023812,
+              "wall_ns": 295928896
+            },
+            "full_index": {
+              "parent_cpu_ns": 104470307,
+              "wall_ns": 181507609
+            },
+            "last": {
+              "parent_cpu_ns": 150557259,
+              "wall_ns": 397956619
+            },
+            "refresh": {
+              "parent_cpu_ns": 133380918,
+              "wall_ns": 239577295
+            },
+            "single": {
+              "parent_cpu_ns": 435577422,
+              "wall_ns": 736336955
+            },
+            "stale": {
+              "parent_cpu_ns": 281028042,
+              "wall_ns": 455554879
+            },
+            "train": {
+              "parent_cpu_ns": 578945880,
+              "wall_ns": 1063887972
+            }
+          },
+          "reverse": {
+            "candidate": {
+              "parent_cpu_ns": 262368992,
+              "wall_ns": 403637933
+            },
+            "delta": {
+              "parent_cpu_ns": 37547727,
+              "wall_ns": 61637497
+            },
+            "full_index": {
+              "parent_cpu_ns": 23708466,
+              "wall_ns": 46527432
+            },
+            "last": {
+              "parent_cpu_ns": 17276151,
+              "wall_ns": 30723699
+            },
+            "refresh": {
+              "parent_cpu_ns": 37501402,
+              "wall_ns": 63586634
+            },
+            "single": {
+              "parent_cpu_ns": 477023019,
+              "wall_ns": 668276705
+            },
+            "stale": {
+              "parent_cpu_ns": 22021079,
+              "wall_ns": 44918049
+            },
+            "train": {
+              "parent_cpu_ns": 75625302,
+              "wall_ns": 161288815
+            }
+          },
+          "shuffle": {
+            "candidate": {
+              "parent_cpu_ns": 177977459,
+              "wall_ns": 281701346
+            },
+            "delta": {
+              "parent_cpu_ns": 404407781,
+              "wall_ns": 758710527
+            },
+            "full_index": {
+              "parent_cpu_ns": 42838388,
+              "wall_ns": 94052424
+            },
+            "last": {
+              "parent_cpu_ns": 54760478,
+              "wall_ns": 131509247
+            },
+            "refresh": {
+              "parent_cpu_ns": 59004295,
+              "wall_ns": 124553131
+            },
+            "single": {
+              "parent_cpu_ns": 179725744,
+              "wall_ns": 263657011
+            },
+            "stale": {
+              "parent_cpu_ns": 37037519,
+              "wall_ns": 86287806
+            },
+            "train": {
+              "parent_cpu_ns": 73153703,
+              "wall_ns": 153393479
+            }
+          }
+        },
+        "evaluation_a": {
+          "original": {
+            "candidate": {
+              "parent_cpu_ns": 203911031,
+              "wall_ns": 300942860
+            },
+            "delta": {
+              "parent_cpu_ns": 50967451,
+              "wall_ns": 103855107
+            },
+            "full_index": {
+              "parent_cpu_ns": 19861958,
+              "wall_ns": 47415353
+            },
+            "last": {
+              "parent_cpu_ns": 15038647,
+              "wall_ns": 29351516
+            },
+            "refresh": {
+              "parent_cpu_ns": 65345920,
+              "wall_ns": 164987831
+            },
+            "single": {
+              "parent_cpu_ns": 159960545,
+              "wall_ns": 264772199
+            },
+            "stale": {
+              "parent_cpu_ns": 32449801,
+              "wall_ns": 59128200
+            },
+            "train": {
+              "parent_cpu_ns": 62224454,
+              "wall_ns": 128574831
+            }
+          },
+          "reverse": {
+            "candidate": {
+              "parent_cpu_ns": 161468526,
+              "wall_ns": 282796287
+            },
+            "delta": {
+              "parent_cpu_ns": 15464440,
+              "wall_ns": 34690987
+            },
+            "full_index": {
+              "parent_cpu_ns": 55486476,
+              "wall_ns": 110079563
+            },
+            "last": {
+              "parent_cpu_ns": 20597534,
+              "wall_ns": 33802614
+            },
+            "refresh": {
+              "parent_cpu_ns": 16829179,
+              "wall_ns": 25869272
+            },
+            "single": {
+              "parent_cpu_ns": 111420871,
+              "wall_ns": 172582845
+            },
+            "stale": {
+              "parent_cpu_ns": 181141432,
+              "wall_ns": 250915872
+            },
+            "train": {
+              "parent_cpu_ns": 30301541,
+              "wall_ns": 81687277
+            }
+          },
+          "shuffle": {
+            "candidate": {
+              "parent_cpu_ns": 157373718,
+              "wall_ns": 233830294
+            },
+            "delta": {
+              "parent_cpu_ns": 34653674,
+              "wall_ns": 74588393
+            },
+            "full_index": {
+              "parent_cpu_ns": 29180777,
+              "wall_ns": 73353582
+            },
+            "last": {
+              "parent_cpu_ns": 39206437,
+              "wall_ns": 104592103
+            },
+            "refresh": {
+              "parent_cpu_ns": 87473012,
+              "wall_ns": 162221143
+            },
+            "single": {
+              "parent_cpu_ns": 119057635,
+              "wall_ns": 198820850
+            },
+            "stale": {
+              "parent_cpu_ns": 28360820,
+              "wall_ns": 58689182
+            },
+            "train": {
+              "parent_cpu_ns": 122681488,
+              "wall_ns": 271576899
+            }
+          }
+        },
+        "evaluation_b": {
+          "original": {
+            "candidate": {
+              "parent_cpu_ns": 271291060,
+              "wall_ns": 354082195
+            },
+            "delta": {
+              "parent_cpu_ns": 12478844,
+              "wall_ns": 19009176
+            },
+            "full_index": {
+              "parent_cpu_ns": 32561406,
+              "wall_ns": 63037979
+            },
+            "last": {
+              "parent_cpu_ns": 41105852,
+              "wall_ns": 82977950
+            },
+            "refresh": {
+              "parent_cpu_ns": 17832957,
+              "wall_ns": 33781043
+            },
+            "single": {
+              "parent_cpu_ns": 263672322,
+              "wall_ns": 367498154
+            },
+            "stale": {
+              "parent_cpu_ns": 16483248,
+              "wall_ns": 28709789
+            },
+            "train": {
+              "parent_cpu_ns": 35693780,
+              "wall_ns": 73542108
+            }
+          },
+          "reverse": {
+            "candidate": {
+              "parent_cpu_ns": 85202292,
+              "wall_ns": 113479487
+            },
+            "delta": {
+              "parent_cpu_ns": 13322035,
+              "wall_ns": 20154162
+            },
+            "full_index": {
+              "parent_cpu_ns": 20900563,
+              "wall_ns": 36961905
+            },
+            "last": {
+              "parent_cpu_ns": 33933423,
+              "wall_ns": 85430426
+            },
+            "refresh": {
+              "parent_cpu_ns": 13219246,
+              "wall_ns": 22500959
+            },
+            "single": {
+              "parent_cpu_ns": 139315154,
+              "wall_ns": 236280212
+            },
+            "stale": {
+              "parent_cpu_ns": 11438720,
+              "wall_ns": 23108042
+            },
+            "train": {
+              "parent_cpu_ns": 41324946,
+              "wall_ns": 99461585
+            }
+          },
+          "shuffle": {
+            "candidate": {
+              "parent_cpu_ns": 108024310,
+              "wall_ns": 190289669
+            },
+            "delta": {
+              "parent_cpu_ns": 29266880,
+              "wall_ns": 113270164
+            },
+            "full_index": {
+              "parent_cpu_ns": 239142925,
+              "wall_ns": 459130743
+            },
+            "last": {
+              "parent_cpu_ns": 181724726,
+              "wall_ns": 457433847
+            },
+            "refresh": {
+              "parent_cpu_ns": 69323106,
+              "wall_ns": 167646105
+            },
+            "single": {
+              "parent_cpu_ns": 162603397,
+              "wall_ns": 307385466
+            },
+            "stale": {
+              "parent_cpu_ns": 26189013,
+              "wall_ns": 49618628
+            },
+            "train": {
+              "parent_cpu_ns": 62379150,
+              "wall_ns": 102315175
+            }
+          }
+        }
+      }
     },
-    "bootstrap": {
-      "parent_cpu_ns": 10829400,
-      "wall_ns": 26336518,
-      "worker_compute_ns": 14464070
+    "1": {
+      "build_and_checks": {
+        "parent_cpu_ns": 129319098,
+        "wall_ns": 129402296
+      },
+      "methods": {
+        "consumer": {
+          "original": {
+            "candidate": {
+              "parent_cpu_ns": 371016268,
+              "wall_ns": 524793915
+            },
+            "delta": {
+              "parent_cpu_ns": 306152068,
+              "wall_ns": 455377583
+            },
+            "full_index": {
+              "parent_cpu_ns": 113036027,
+              "wall_ns": 212022279
+            },
+            "last": {
+              "parent_cpu_ns": 51468688,
+              "wall_ns": 80494398
+            },
+            "refresh": {
+              "parent_cpu_ns": 31982369,
+              "wall_ns": 61760997
+            },
+            "single": {
+              "parent_cpu_ns": 325168819,
+              "wall_ns": 443871522
+            },
+            "stale": {
+              "parent_cpu_ns": 121498593,
+              "wall_ns": 280547436
+            },
+            "train": {
+              "parent_cpu_ns": 130732774,
+              "wall_ns": 229488678
+            }
+          },
+          "reverse": {
+            "candidate": {
+              "parent_cpu_ns": 425822659,
+              "wall_ns": 699650032
+            },
+            "delta": {
+              "parent_cpu_ns": 15876825,
+              "wall_ns": 29103775
+            },
+            "full_index": {
+              "parent_cpu_ns": 50031015,
+              "wall_ns": 128545500
+            },
+            "last": {
+              "parent_cpu_ns": 14030915,
+              "wall_ns": 25431076
+            },
+            "refresh": {
+              "parent_cpu_ns": 14683513,
+              "wall_ns": 27133303
+            },
+            "single": {
+              "parent_cpu_ns": 178903685,
+              "wall_ns": 302282071
+            },
+            "stale": {
+              "parent_cpu_ns": 38626657,
+              "wall_ns": 84613574
+            },
+            "train": {
+              "parent_cpu_ns": 124979544,
+              "wall_ns": 241438389
+            }
+          },
+          "shuffle": {
+            "candidate": {
+              "parent_cpu_ns": 157284271,
+              "wall_ns": 247583567
+            },
+            "delta": {
+              "parent_cpu_ns": 22134304,
+              "wall_ns": 56257574
+            },
+            "full_index": {
+              "parent_cpu_ns": 21842260,
+              "wall_ns": 35007321
+            },
+            "last": {
+              "parent_cpu_ns": 32669459,
+              "wall_ns": 64380197
+            },
+            "refresh": {
+              "parent_cpu_ns": 16356958,
+              "wall_ns": 32931270
+            },
+            "single": {
+              "parent_cpu_ns": 251515685,
+              "wall_ns": 464535389
+            },
+            "stale": {
+              "parent_cpu_ns": 60830501,
+              "wall_ns": 87096965
+            },
+            "train": {
+              "parent_cpu_ns": 23408925,
+              "wall_ns": 42930664
+            }
+          }
+        },
+        "evaluation_a": {
+          "original": {
+            "candidate": {
+              "parent_cpu_ns": 105419100,
+              "wall_ns": 152637420
+            },
+            "delta": {
+              "parent_cpu_ns": 13692940,
+              "wall_ns": 29272375
+            },
+            "full_index": {
+              "parent_cpu_ns": 69092523,
+              "wall_ns": 97013803
+            },
+            "last": {
+              "parent_cpu_ns": 11054055,
+              "wall_ns": 21777344
+            },
+            "refresh": {
+              "parent_cpu_ns": 15381125,
+              "wall_ns": 32286518
+            },
+            "single": {
+              "parent_cpu_ns": 127037983,
+              "wall_ns": 184062275
+            },
+            "stale": {
+              "parent_cpu_ns": 33975947,
+              "wall_ns": 68084187
+            },
+            "train": {
+              "parent_cpu_ns": 35627981,
+              "wall_ns": 98552297
+            }
+          },
+          "reverse": {
+            "candidate": {
+              "parent_cpu_ns": 194907582,
+              "wall_ns": 235457155
+            },
+            "delta": {
+              "parent_cpu_ns": 13266443,
+              "wall_ns": 23418832
+            },
+            "full_index": {
+              "parent_cpu_ns": 28363894,
+              "wall_ns": 65849232
+            },
+            "last": {
+              "parent_cpu_ns": 12262544,
+              "wall_ns": 27240956
+            },
+            "refresh": {
+              "parent_cpu_ns": 9624286,
+              "wall_ns": 15083013
+            },
+            "single": {
+              "parent_cpu_ns": 130170168,
+              "wall_ns": 175518450
+            },
+            "stale": {
+              "parent_cpu_ns": 28790445,
+              "wall_ns": 63223289
+            },
+            "train": {
+              "parent_cpu_ns": 26752454,
+              "wall_ns": 52511235
+            }
+          },
+          "shuffle": {
+            "candidate": {
+              "parent_cpu_ns": 120642853,
+              "wall_ns": 177579018
+            },
+            "delta": {
+              "parent_cpu_ns": 18846873,
+              "wall_ns": 36713893
+            },
+            "full_index": {
+              "parent_cpu_ns": 40236828,
+              "wall_ns": 123922258
+            },
+            "last": {
+              "parent_cpu_ns": 259090664,
+              "wall_ns": 449499733
+            },
+            "refresh": {
+              "parent_cpu_ns": 40283897,
+              "wall_ns": 148213597
+            },
+            "single": {
+              "parent_cpu_ns": 248115205,
+              "wall_ns": 471936297
+            },
+            "stale": {
+              "parent_cpu_ns": 94306709,
+              "wall_ns": 348873769
+            },
+            "train": {
+              "parent_cpu_ns": 71287738,
+              "wall_ns": 203942098
+            }
+          }
+        },
+        "evaluation_b": {
+          "original": {
+            "candidate": {
+              "parent_cpu_ns": 205008920,
+              "wall_ns": 549047145
+            },
+            "delta": {
+              "parent_cpu_ns": 45240862,
+              "wall_ns": 74412713
+            },
+            "full_index": {
+              "parent_cpu_ns": 124205706,
+              "wall_ns": 257209140
+            },
+            "last": {
+              "parent_cpu_ns": 103451586,
+              "wall_ns": 200002151
+            },
+            "refresh": {
+              "parent_cpu_ns": 125485682,
+              "wall_ns": 201971929
+            },
+            "single": {
+              "parent_cpu_ns": 656470925,
+              "wall_ns": 1818191915
+            },
+            "stale": {
+              "parent_cpu_ns": 131709621,
+              "wall_ns": 311409880
+            },
+            "train": {
+              "parent_cpu_ns": 129621399,
+              "wall_ns": 333691869
+            }
+          },
+          "reverse": {
+            "candidate": {
+              "parent_cpu_ns": 501035120,
+              "wall_ns": 897851652
+            },
+            "delta": {
+              "parent_cpu_ns": 16138994,
+              "wall_ns": 56683203
+            },
+            "full_index": {
+              "parent_cpu_ns": 88812371,
+              "wall_ns": 185094147
+            },
+            "last": {
+              "parent_cpu_ns": 21484607,
+              "wall_ns": 96439584
+            },
+            "refresh": {
+              "parent_cpu_ns": 34023024,
+              "wall_ns": 187633523
+            },
+            "single": {
+              "parent_cpu_ns": 358980255,
+              "wall_ns": 1008448950
+            },
+            "stale": {
+              "parent_cpu_ns": 66280706,
+              "wall_ns": 113352193
+            },
+            "train": {
+              "parent_cpu_ns": 64057677,
+              "wall_ns": 180603303
+            }
+          },
+          "shuffle": {
+            "candidate": {
+              "parent_cpu_ns": 207719005,
+              "wall_ns": 663551755
+            },
+            "delta": {
+              "parent_cpu_ns": 15475464,
+              "wall_ns": 70615701
+            },
+            "full_index": {
+              "parent_cpu_ns": 41828241,
+              "wall_ns": 134641918
+            },
+            "last": {
+              "parent_cpu_ns": 62114749,
+              "wall_ns": 224348790
+            },
+            "refresh": {
+              "parent_cpu_ns": 17972127,
+              "wall_ns": 70492149
+            },
+            "single": {
+              "parent_cpu_ns": 176720826,
+              "wall_ns": 509300724
+            },
+            "stale": {
+              "parent_cpu_ns": 117371052,
+              "wall_ns": 203766372
+            },
+            "train": {
+              "parent_cpu_ns": 63149272,
+              "wall_ns": 192590150
+            }
+          }
+        }
+      }
     },
-    "clear": {
-      "parent_cpu_ns": 3063533,
-      "wall_ns": 4597310,
-      "worker_compute_ns": 447345
+    "16": {
+      "build_and_checks": {
+        "parent_cpu_ns": 207409890,
+        "wall_ns": 217493983
+      },
+      "methods": {
+        "consumer": {
+          "original": {
+            "candidate": {
+              "parent_cpu_ns": 817224941,
+              "wall_ns": 1563202058
+            },
+            "delta": {
+              "parent_cpu_ns": 260943448,
+              "wall_ns": 398455181
+            },
+            "full_index": {
+              "parent_cpu_ns": 14692108,
+              "wall_ns": 48398097
+            },
+            "last": {
+              "parent_cpu_ns": 56811381,
+              "wall_ns": 109852382
+            },
+            "refresh": {
+              "parent_cpu_ns": 51011385,
+              "wall_ns": 95601300
+            },
+            "single": {
+              "parent_cpu_ns": 389951947,
+              "wall_ns": 815922441
+            },
+            "stale": {
+              "parent_cpu_ns": 16176661,
+              "wall_ns": 30784473
+            },
+            "train": {
+              "parent_cpu_ns": 82053870,
+              "wall_ns": 140554192
+            }
+          },
+          "reverse": {
+            "candidate": {
+              "parent_cpu_ns": 169617674,
+              "wall_ns": 291711969
+            },
+            "delta": {
+              "parent_cpu_ns": 141465824,
+              "wall_ns": 417477115
+            },
+            "full_index": {
+              "parent_cpu_ns": 18256607,
+              "wall_ns": 40538452
+            },
+            "last": {
+              "parent_cpu_ns": 54169389,
+              "wall_ns": 134938391
+            },
+            "refresh": {
+              "parent_cpu_ns": 62395083,
+              "wall_ns": 193181010
+            },
+            "single": {
+              "parent_cpu_ns": 436588531,
+              "wall_ns": 936384389
+            },
+            "stale": {
+              "parent_cpu_ns": 25949193,
+              "wall_ns": 46936077
+            },
+            "train": {
+              "parent_cpu_ns": 71449555,
+              "wall_ns": 262306470
+            }
+          },
+          "shuffle": {
+            "candidate": {
+              "parent_cpu_ns": 278329553,
+              "wall_ns": 484073396
+            },
+            "delta": {
+              "parent_cpu_ns": 38432579,
+              "wall_ns": 65968383
+            },
+            "full_index": {
+              "parent_cpu_ns": 17162141,
+              "wall_ns": 42772224
+            },
+            "last": {
+              "parent_cpu_ns": 15393587,
+              "wall_ns": 27671003
+            },
+            "refresh": {
+              "parent_cpu_ns": 28322067,
+              "wall_ns": 61639969
+            },
+            "single": {
+              "parent_cpu_ns": 203617118,
+              "wall_ns": 338806122
+            },
+            "stale": {
+              "parent_cpu_ns": 16635689,
+              "wall_ns": 38540378
+            },
+            "train": {
+              "parent_cpu_ns": 49528722,
+              "wall_ns": 102088592
+            }
+          }
+        },
+        "evaluation_a": {
+          "original": {
+            "candidate": {
+              "parent_cpu_ns": 158269553,
+              "wall_ns": 305581057
+            },
+            "delta": {
+              "parent_cpu_ns": 53562612,
+              "wall_ns": 145342918
+            },
+            "full_index": {
+              "parent_cpu_ns": 20660730,
+              "wall_ns": 48369725
+            },
+            "last": {
+              "parent_cpu_ns": 10583803,
+              "wall_ns": 19512245
+            },
+            "refresh": {
+              "parent_cpu_ns": 181770679,
+              "wall_ns": 284568836
+            },
+            "single": {
+              "parent_cpu_ns": 106932110,
+              "wall_ns": 184802650
+            },
+            "stale": {
+              "parent_cpu_ns": 48986815,
+              "wall_ns": 111224696
+            },
+            "train": {
+              "parent_cpu_ns": 21673107,
+              "wall_ns": 42410442
+            }
+          },
+          "reverse": {
+            "candidate": {
+              "parent_cpu_ns": 223770491,
+              "wall_ns": 418446379
+            },
+            "delta": {
+              "parent_cpu_ns": 12710905,
+              "wall_ns": 24761424
+            },
+            "full_index": {
+              "parent_cpu_ns": 11908265,
+              "wall_ns": 27236410
+            },
+            "last": {
+              "parent_cpu_ns": 21004371,
+              "wall_ns": 70266344
+            },
+            "refresh": {
+              "parent_cpu_ns": 21201345,
+              "wall_ns": 36540224
+            },
+            "single": {
+              "parent_cpu_ns": 152778893,
+              "wall_ns": 369590139
+            },
+            "stale": {
+              "parent_cpu_ns": 19772008,
+              "wall_ns": 43073134
+            },
+            "train": {
+              "parent_cpu_ns": 43361811,
+              "wall_ns": 91437756
+            }
+          },
+          "shuffle": {
+            "candidate": {
+              "parent_cpu_ns": 174796512,
+              "wall_ns": 292808238
+            },
+            "delta": {
+              "parent_cpu_ns": 58326794,
+              "wall_ns": 114064749
+            },
+            "full_index": {
+              "parent_cpu_ns": 23585977,
+              "wall_ns": 68942097
+            },
+            "last": {
+              "parent_cpu_ns": 33276418,
+              "wall_ns": 66446682
+            },
+            "refresh": {
+              "parent_cpu_ns": 60007885,
+              "wall_ns": 226688453
+            },
+            "single": {
+              "parent_cpu_ns": 103803213,
+              "wall_ns": 188200932
+            },
+            "stale": {
+              "parent_cpu_ns": 92620391,
+              "wall_ns": 206916123
+            },
+            "train": {
+              "parent_cpu_ns": 369223153,
+              "wall_ns": 823639929
+            }
+          }
+        },
+        "evaluation_b": {
+          "original": {
+            "candidate": {
+              "parent_cpu_ns": 156358177,
+              "wall_ns": 216785978
+            },
+            "delta": {
+              "parent_cpu_ns": 14290640,
+              "wall_ns": 33461841
+            },
+            "full_index": {
+              "parent_cpu_ns": 12044437,
+              "wall_ns": 21573245
+            },
+            "last": {
+              "parent_cpu_ns": 13152948,
+              "wall_ns": 25170873
+            },
+            "refresh": {
+              "parent_cpu_ns": 21190178,
+              "wall_ns": 41172764
+            },
+            "single": {
+              "parent_cpu_ns": 111474540,
+              "wall_ns": 165970512
+            },
+            "stale": {
+              "parent_cpu_ns": 20711291,
+              "wall_ns": 36927093
+            },
+            "train": {
+              "parent_cpu_ns": 70243043,
+              "wall_ns": 131582556
+            }
+          },
+          "reverse": {
+            "candidate": {
+              "parent_cpu_ns": 91972740,
+              "wall_ns": 142791230
+            },
+            "delta": {
+              "parent_cpu_ns": 8645624,
+              "wall_ns": 13746343
+            },
+            "full_index": {
+              "parent_cpu_ns": 36772321,
+              "wall_ns": 70940102
+            },
+            "last": {
+              "parent_cpu_ns": 360866205,
+              "wall_ns": 689107039
+            },
+            "refresh": {
+              "parent_cpu_ns": 14408551,
+              "wall_ns": 23180259
+            },
+            "single": {
+              "parent_cpu_ns": 143724985,
+              "wall_ns": 265326751
+            },
+            "stale": {
+              "parent_cpu_ns": 16270326,
+              "wall_ns": 27574169
+            },
+            "train": {
+              "parent_cpu_ns": 60129656,
+              "wall_ns": 100568254
+            }
+          },
+          "shuffle": {
+            "candidate": {
+              "parent_cpu_ns": 191724969,
+              "wall_ns": 300185042
+            },
+            "delta": {
+              "parent_cpu_ns": 23288308,
+              "wall_ns": 39123583
+            },
+            "full_index": {
+              "parent_cpu_ns": 65300439,
+              "wall_ns": 123153995
+            },
+            "last": {
+              "parent_cpu_ns": 66972696,
+              "wall_ns": 187833246
+            },
+            "refresh": {
+              "parent_cpu_ns": 8984637,
+              "wall_ns": 13917551
+            },
+            "single": {
+              "parent_cpu_ns": 147167635,
+              "wall_ns": 218672114
+            },
+            "stale": {
+              "parent_cpu_ns": 37758809,
+              "wall_ns": 55466388
+            },
+            "train": {
+              "parent_cpu_ns": 176439568,
+              "wall_ns": 269531495
+            }
+          }
+        }
+      }
     },
-    "exit_0": {
-      "parent_cpu_ns": 156233,
-      "wall_ns": 289558,
-      "worker_compute_ns": 53991
+    "2": {
+      "build_and_checks": {
+        "parent_cpu_ns": 321403388,
+        "wall_ns": 326557725
+      },
+      "methods": {
+        "consumer": {
+          "original": {
+            "candidate": {
+              "parent_cpu_ns": 448429883,
+              "wall_ns": 917836737
+            },
+            "delta": {
+              "parent_cpu_ns": 121127146,
+              "wall_ns": 226593516
+            },
+            "full_index": {
+              "parent_cpu_ns": 32565752,
+              "wall_ns": 88313396
+            },
+            "last": {
+              "parent_cpu_ns": 31156901,
+              "wall_ns": 77717854
+            },
+            "refresh": {
+              "parent_cpu_ns": 194781012,
+              "wall_ns": 495677982
+            },
+            "single": {
+              "parent_cpu_ns": 491479168,
+              "wall_ns": 1065531044
+            },
+            "stale": {
+              "parent_cpu_ns": 40126647,
+              "wall_ns": 92787259
+            },
+            "train": {
+              "parent_cpu_ns": 36401797,
+              "wall_ns": 95634333
+            }
+          },
+          "reverse": {
+            "candidate": {
+              "parent_cpu_ns": 234458778,
+              "wall_ns": 609949681
+            },
+            "delta": {
+              "parent_cpu_ns": 27853335,
+              "wall_ns": 83601557
+            },
+            "full_index": {
+              "parent_cpu_ns": 61365575,
+              "wall_ns": 124057168
+            },
+            "last": {
+              "parent_cpu_ns": 79537494,
+              "wall_ns": 195847448
+            },
+            "refresh": {
+              "parent_cpu_ns": 16272757,
+              "wall_ns": 51651243
+            },
+            "single": {
+              "parent_cpu_ns": 687524700,
+              "wall_ns": 1535710737
+            },
+            "stale": {
+              "parent_cpu_ns": 48412591,
+              "wall_ns": 136289898
+            },
+            "train": {
+              "parent_cpu_ns": 69267106,
+              "wall_ns": 175308372
+            }
+          },
+          "shuffle": {
+            "candidate": {
+              "parent_cpu_ns": 215111476,
+              "wall_ns": 426587050
+            },
+            "delta": {
+              "parent_cpu_ns": 574224446,
+              "wall_ns": 938505441
+            },
+            "full_index": {
+              "parent_cpu_ns": 365117811,
+              "wall_ns": 921504683
+            },
+            "last": {
+              "parent_cpu_ns": 727291154,
+              "wall_ns": 1278362752
+            },
+            "refresh": {
+              "parent_cpu_ns": 16653172,
+              "wall_ns": 32516595
+            },
+            "single": {
+              "parent_cpu_ns": 458172505,
+              "wall_ns": 818480031
+            },
+            "stale": {
+              "parent_cpu_ns": 91799056,
+              "wall_ns": 166791112
+            },
+            "train": {
+              "parent_cpu_ns": 154105357,
+              "wall_ns": 324645168
+            }
+          }
+        },
+        "evaluation_a": {
+          "original": {
+            "candidate": {
+              "parent_cpu_ns": 334180475,
+              "wall_ns": 521066666
+            },
+            "delta": {
+              "parent_cpu_ns": 452437790,
+              "wall_ns": 748602188
+            },
+            "full_index": {
+              "parent_cpu_ns": 111686566,
+              "wall_ns": 190047341
+            },
+            "last": {
+              "parent_cpu_ns": 66125848,
+              "wall_ns": 135819199
+            },
+            "refresh": {
+              "parent_cpu_ns": 91475134,
+              "wall_ns": 127058569
+            },
+            "single": {
+              "parent_cpu_ns": 166986737,
+              "wall_ns": 266522081
+            },
+            "stale": {
+              "parent_cpu_ns": 192046375,
+              "wall_ns": 302645675
+            },
+            "train": {
+              "parent_cpu_ns": 156515559,
+              "wall_ns": 278502299
+            }
+          },
+          "reverse": {
+            "candidate": {
+              "parent_cpu_ns": 351821715,
+              "wall_ns": 535953032
+            },
+            "delta": {
+              "parent_cpu_ns": 79728681,
+              "wall_ns": 152374139
+            },
+            "full_index": {
+              "parent_cpu_ns": 170627103,
+              "wall_ns": 354408232
+            },
+            "last": {
+              "parent_cpu_ns": 121236526,
+              "wall_ns": 235010187
+            },
+            "refresh": {
+              "parent_cpu_ns": 48315739,
+              "wall_ns": 151118045
+            },
+            "single": {
+              "parent_cpu_ns": 181771617,
+              "wall_ns": 268822397
+            },
+            "stale": {
+              "parent_cpu_ns": 165518352,
+              "wall_ns": 723257914
+            },
+            "train": {
+              "parent_cpu_ns": 278232717,
+              "wall_ns": 533549055
+            }
+          },
+          "shuffle": {
+            "candidate": {
+              "parent_cpu_ns": 455317382,
+              "wall_ns": 865687185
+            },
+            "delta": {
+              "parent_cpu_ns": 14927193,
+              "wall_ns": 35899001
+            },
+            "full_index": {
+              "parent_cpu_ns": 142454493,
+              "wall_ns": 427455880
+            },
+            "last": {
+              "parent_cpu_ns": 287129616,
+              "wall_ns": 668090727
+            },
+            "refresh": {
+              "parent_cpu_ns": 114585444,
+              "wall_ns": 152982057
+            },
+            "single": {
+              "parent_cpu_ns": 258570724,
+              "wall_ns": 468481110
+            },
+            "stale": {
+              "parent_cpu_ns": 21411821,
+              "wall_ns": 102206324
+            },
+            "train": {
+              "parent_cpu_ns": 92217980,
+              "wall_ns": 275468381
+            }
+          }
+        },
+        "evaluation_b": {
+          "original": {
+            "candidate": {
+              "parent_cpu_ns": 149985863,
+              "wall_ns": 241069430
+            },
+            "delta": {
+              "parent_cpu_ns": 12983238,
+              "wall_ns": 27688074
+            },
+            "full_index": {
+              "parent_cpu_ns": 47192297,
+              "wall_ns": 125522685
+            },
+            "last": {
+              "parent_cpu_ns": 11162331,
+              "wall_ns": 27592635
+            },
+            "refresh": {
+              "parent_cpu_ns": 12635295,
+              "wall_ns": 20026962
+            },
+            "single": {
+              "parent_cpu_ns": 65104375,
+              "wall_ns": 99365368
+            },
+            "stale": {
+              "parent_cpu_ns": 12517430,
+              "wall_ns": 21205902
+            },
+            "train": {
+              "parent_cpu_ns": 18080678,
+              "wall_ns": 39823423
+            }
+          },
+          "reverse": {
+            "candidate": {
+              "parent_cpu_ns": 233546891,
+              "wall_ns": 378223563
+            },
+            "delta": {
+              "parent_cpu_ns": 48148742,
+              "wall_ns": 90875918
+            },
+            "full_index": {
+              "parent_cpu_ns": 71714132,
+              "wall_ns": 150080095
+            },
+            "last": {
+              "parent_cpu_ns": 103835024,
+              "wall_ns": 237192382
+            },
+            "refresh": {
+              "parent_cpu_ns": 44266138,
+              "wall_ns": 76572051
+            },
+            "single": {
+              "parent_cpu_ns": 194957569,
+              "wall_ns": 362988544
+            },
+            "stale": {
+              "parent_cpu_ns": 15908191,
+              "wall_ns": 35118530
+            },
+            "train": {
+              "parent_cpu_ns": 84915072,
+              "wall_ns": 164624634
+            }
+          },
+          "shuffle": {
+            "candidate": {
+              "parent_cpu_ns": 237184309,
+              "wall_ns": 460980683
+            },
+            "delta": {
+              "parent_cpu_ns": 37533036,
+              "wall_ns": 59447652
+            },
+            "full_index": {
+              "parent_cpu_ns": 75697901,
+              "wall_ns": 291715223
+            },
+            "last": {
+              "parent_cpu_ns": 133161236,
+              "wall_ns": 275443900
+            },
+            "refresh": {
+              "parent_cpu_ns": 54826843,
+              "wall_ns": 97170973
+            },
+            "single": {
+              "parent_cpu_ns": 332078469,
+              "wall_ns": 702194841
+            },
+            "stale": {
+              "parent_cpu_ns": 19858044,
+              "wall_ns": 52174003
+            },
+            "train": {
+              "parent_cpu_ns": 45590172,
+              "wall_ns": 102011165
+            }
+          }
+        }
+      }
     },
-    "exit_1": {
-      "parent_cpu_ns": 179688,
-      "wall_ns": 497091,
-      "worker_compute_ns": 240368
-    },
-    "exit_2": {
-      "parent_cpu_ns": 141661,
-      "wall_ns": 295477,
-      "worker_compute_ns": 51386
-    },
-    "exit_3": {
-      "parent_cpu_ns": 204524,
-      "wall_ns": 406024,
-      "worker_compute_ns": 116883
-    },
-    "exit_4": {
-      "parent_cpu_ns": 309731,
-      "wall_ns": 496571,
-      "worker_compute_ns": 79078
-    },
-    "exit_5": {
-      "parent_cpu_ns": 4326268,
-      "wall_ns": 6861604,
-      "worker_compute_ns": 56734
-    },
-    "exit_6": {
-      "parent_cpu_ns": 706900,
-      "wall_ns": 981714,
-      "worker_compute_ns": 72267
-    },
-    "full": {
-      "parent_cpu_ns": 326732759,
-      "wall_ns": 336773942,
-      "worker_compute_ns": 18368150
-    },
-    "precompute": {
-      "parent_cpu_ns": 958885653,
-      "wall_ns": 958919579,
-      "worker_compute_ns": 0
-    },
-    "prepare_0": {
-      "parent_cpu_ns": 1092840203,
-      "wall_ns": 1104147753,
-      "worker_compute_ns": 0
-    },
-    "prepare_1": {
-      "parent_cpu_ns": 372705314,
-      "wall_ns": 372708785,
-      "worker_compute_ns": 0
-    },
-    "prepare_2": {
-      "parent_cpu_ns": 451547401,
-      "wall_ns": 451551774,
-      "worker_compute_ns": 0
-    },
-    "prepare_3": {
-      "parent_cpu_ns": 980791910,
-      "wall_ns": 980927883,
-      "worker_compute_ns": 0
-    },
-    "prepare_4": {
-      "parent_cpu_ns": 768554996,
-      "wall_ns": 768569649,
-      "worker_compute_ns": 0
-    },
-    "prepare_5": {
-      "parent_cpu_ns": 1237598870,
-      "wall_ns": 1237788422,
-      "worker_compute_ns": 0
-    },
-    "prepare_6": {
-      "parent_cpu_ns": 427956005,
-      "wall_ns": 427960285,
-      "worker_compute_ns": 0
-    },
-    "rejoin_0": {
-      "parent_cpu_ns": 170430801,
-      "wall_ns": 171065910,
-      "worker_compute_ns": 602055
-    },
-    "rejoin_1": {
-      "parent_cpu_ns": 58404316,
-      "wall_ns": 59525050,
-      "worker_compute_ns": 1049008
-    },
-    "rejoin_2": {
-      "parent_cpu_ns": 58301502,
-      "wall_ns": 58865233,
-      "worker_compute_ns": 543878
-    },
-    "rejoin_3": {
-      "parent_cpu_ns": 112729012,
-      "wall_ns": 114023896,
-      "worker_compute_ns": 1198470
-    },
-    "rejoin_4": {
-      "parent_cpu_ns": 103884949,
-      "wall_ns": 105304870,
-      "worker_compute_ns": 1207394
-    },
-    "rejoin_5": {
-      "parent_cpu_ns": 196155251,
-      "wall_ns": 200363576,
-      "worker_compute_ns": 1780275
-    },
-    "rejoin_6": {
-      "parent_cpu_ns": 138186563,
-      "wall_ns": 140652519,
-      "worker_compute_ns": 2414277
-    },
-    "reload_0": {
-      "parent_cpu_ns": 125606,
-      "wall_ns": 3683287,
-      "worker_compute_ns": 3472259
-    },
-    "reload_1": {
-      "parent_cpu_ns": 95302,
-      "wall_ns": 958870,
-      "worker_compute_ns": 808542
-    },
-    "reload_2": {
-      "parent_cpu_ns": 68082,
-      "wall_ns": 704665,
-      "worker_compute_ns": 593281
-    },
-    "reload_3": {
-      "parent_cpu_ns": 108581,
-      "wall_ns": 981253,
-      "worker_compute_ns": 799668
-    },
-    "reload_4": {
-      "parent_cpu_ns": 294186,
-      "wall_ns": 2622865,
-      "worker_compute_ns": 2174010
-    },
-    "reload_5": {
-      "parent_cpu_ns": 196912,
-      "wall_ns": 1049547,
-      "worker_compute_ns": 664207
-    },
-    "reload_6": {
-      "parent_cpu_ns": 148470,
-      "wall_ns": 1526148,
-      "worker_compute_ns": 1253032
+    "4": {
+      "build_and_checks": {
+        "parent_cpu_ns": 117911248,
+        "wall_ns": 118174300
+      },
+      "methods": {
+        "consumer": {
+          "original": {
+            "candidate": {
+              "parent_cpu_ns": 261168228,
+              "wall_ns": 655597711
+            },
+            "delta": {
+              "parent_cpu_ns": 25189257,
+              "wall_ns": 60930969
+            },
+            "full_index": {
+              "parent_cpu_ns": 39844478,
+              "wall_ns": 118577240
+            },
+            "last": {
+              "parent_cpu_ns": 49358482,
+              "wall_ns": 125160297
+            },
+            "refresh": {
+              "parent_cpu_ns": 18076890,
+              "wall_ns": 57889475
+            },
+            "single": {
+              "parent_cpu_ns": 268756377,
+              "wall_ns": 745155816
+            },
+            "stale": {
+              "parent_cpu_ns": 46560646,
+              "wall_ns": 81719608
+            },
+            "train": {
+              "parent_cpu_ns": 227386129,
+              "wall_ns": 589558721
+            }
+          },
+          "reverse": {
+            "candidate": {
+              "parent_cpu_ns": 144305993,
+              "wall_ns": 232852129
+            },
+            "delta": {
+              "parent_cpu_ns": 35401177,
+              "wall_ns": 76695775
+            },
+            "full_index": {
+              "parent_cpu_ns": 12106660,
+              "wall_ns": 26731635
+            },
+            "last": {
+              "parent_cpu_ns": 10820292,
+              "wall_ns": 27415944
+            },
+            "refresh": {
+              "parent_cpu_ns": 83387538,
+              "wall_ns": 130467937
+            },
+            "single": {
+              "parent_cpu_ns": 158012142,
+              "wall_ns": 235199648
+            },
+            "stale": {
+              "parent_cpu_ns": 54127776,
+              "wall_ns": 107299621
+            },
+            "train": {
+              "parent_cpu_ns": 39457189,
+              "wall_ns": 83601938
+            }
+          },
+          "shuffle": {
+            "candidate": {
+              "parent_cpu_ns": 193669021,
+              "wall_ns": 325229356
+            },
+            "delta": {
+              "parent_cpu_ns": 7208444,
+              "wall_ns": 11510407
+            },
+            "full_index": {
+              "parent_cpu_ns": 9762587,
+              "wall_ns": 19474262
+            },
+            "last": {
+              "parent_cpu_ns": 52353100,
+              "wall_ns": 93704409
+            },
+            "refresh": {
+              "parent_cpu_ns": 7470074,
+              "wall_ns": 13588262
+            },
+            "single": {
+              "parent_cpu_ns": 526184286,
+              "wall_ns": 786041383
+            },
+            "stale": {
+              "parent_cpu_ns": 11021608,
+              "wall_ns": 20368217
+            },
+            "train": {
+              "parent_cpu_ns": 12706681,
+              "wall_ns": 21067558
+            }
+          }
+        },
+        "evaluation_a": {
+          "original": {
+            "candidate": {
+              "parent_cpu_ns": 75520002,
+              "wall_ns": 84772048
+            },
+            "delta": {
+              "parent_cpu_ns": 101595378,
+              "wall_ns": 186465491
+            },
+            "full_index": {
+              "parent_cpu_ns": 46238263,
+              "wall_ns": 134151998
+            },
+            "last": {
+              "parent_cpu_ns": 21588694,
+              "wall_ns": 57313725
+            },
+            "refresh": {
+              "parent_cpu_ns": 49935666,
+              "wall_ns": 90772696
+            },
+            "single": {
+              "parent_cpu_ns": 96232743,
+              "wall_ns": 113635538
+            },
+            "stale": {
+              "parent_cpu_ns": 102438213,
+              "wall_ns": 372314276
+            },
+            "train": {
+              "parent_cpu_ns": 228737066,
+              "wall_ns": 638646636
+            }
+          },
+          "reverse": {
+            "candidate": {
+              "parent_cpu_ns": 786384512,
+              "wall_ns": 1253666915
+            },
+            "delta": {
+              "parent_cpu_ns": 60961057,
+              "wall_ns": 80500630
+            },
+            "full_index": {
+              "parent_cpu_ns": 198744750,
+              "wall_ns": 339635926
+            },
+            "last": {
+              "parent_cpu_ns": 57324190,
+              "wall_ns": 158161786
+            },
+            "refresh": {
+              "parent_cpu_ns": 11762731,
+              "wall_ns": 26013843
+            },
+            "single": {
+              "parent_cpu_ns": 170530975,
+              "wall_ns": 271987356
+            },
+            "stale": {
+              "parent_cpu_ns": 39146293,
+              "wall_ns": 95866857
+            },
+            "train": {
+              "parent_cpu_ns": 69601365,
+              "wall_ns": 116308333
+            }
+          },
+          "shuffle": {
+            "candidate": {
+              "parent_cpu_ns": 168273184,
+              "wall_ns": 220772421
+            },
+            "delta": {
+              "parent_cpu_ns": 79938419,
+              "wall_ns": 204159437
+            },
+            "full_index": {
+              "parent_cpu_ns": 12576282,
+              "wall_ns": 21416538
+            },
+            "last": {
+              "parent_cpu_ns": 21296983,
+              "wall_ns": 33871666
+            },
+            "refresh": {
+              "parent_cpu_ns": 16088598,
+              "wall_ns": 32088391
+            },
+            "single": {
+              "parent_cpu_ns": 73819562,
+              "wall_ns": 87718955
+            },
+            "stale": {
+              "parent_cpu_ns": 55455960,
+              "wall_ns": 136017279
+            },
+            "train": {
+              "parent_cpu_ns": 32583107,
+              "wall_ns": 67257052
+            }
+          }
+        },
+        "evaluation_b": {
+          "original": {
+            "candidate": {
+              "parent_cpu_ns": 776699489,
+              "wall_ns": 1249371151
+            },
+            "delta": {
+              "parent_cpu_ns": 558696140,
+              "wall_ns": 829898976
+            },
+            "full_index": {
+              "parent_cpu_ns": 40000744,
+              "wall_ns": 70634965
+            },
+            "last": {
+              "parent_cpu_ns": 165249711,
+              "wall_ns": 288897078
+            },
+            "refresh": {
+              "parent_cpu_ns": 232808751,
+              "wall_ns": 431459541
+            },
+            "single": {
+              "parent_cpu_ns": 282901371,
+              "wall_ns": 543250661
+            },
+            "stale": {
+              "parent_cpu_ns": 74071599,
+              "wall_ns": 166081074
+            },
+            "train": {
+              "parent_cpu_ns": 79782287,
+              "wall_ns": 187060520
+            }
+          },
+          "reverse": {
+            "candidate": {
+              "parent_cpu_ns": 211416090,
+              "wall_ns": 376759239
+            },
+            "delta": {
+              "parent_cpu_ns": 48324177,
+              "wall_ns": 75366686
+            },
+            "full_index": {
+              "parent_cpu_ns": 70173727,
+              "wall_ns": 133437520
+            },
+            "last": {
+              "parent_cpu_ns": 35979184,
+              "wall_ns": 72426718
+            },
+            "refresh": {
+              "parent_cpu_ns": 13867734,
+              "wall_ns": 19104106
+            },
+            "single": {
+              "parent_cpu_ns": 209502988,
+              "wall_ns": 373584159
+            },
+            "stale": {
+              "parent_cpu_ns": 15543138,
+              "wall_ns": 31537628
+            },
+            "train": {
+              "parent_cpu_ns": 34838365,
+              "wall_ns": 84321141
+            }
+          },
+          "shuffle": {
+            "candidate": {
+              "parent_cpu_ns": 190797474,
+              "wall_ns": 391914105
+            },
+            "delta": {
+              "parent_cpu_ns": 28812221,
+              "wall_ns": 99112826
+            },
+            "full_index": {
+              "parent_cpu_ns": 37090671,
+              "wall_ns": 131781316
+            },
+            "last": {
+              "parent_cpu_ns": 112199374,
+              "wall_ns": 419822626
+            },
+            "refresh": {
+              "parent_cpu_ns": 10425760,
+              "wall_ns": 26028133
+            },
+            "single": {
+              "parent_cpu_ns": 754341033,
+              "wall_ns": 2002027223
+            },
+            "stale": {
+              "parent_cpu_ns": 25240234,
+              "wall_ns": 83281747
+            },
+            "train": {
+              "parent_cpu_ns": 47798140,
+              "wall_ns": 159023649
+            }
+          }
+        }
+      }
     }
   },
-  "moments": {
-    "audit": {
-      "parent_cpu_ns": 4352527,
-      "wall_ns": 4934178,
-      "worker_compute_ns": 26549
-    },
-    "bootstrap": {
-      "parent_cpu_ns": 6992768,
-      "wall_ns": 28727402,
-      "worker_compute_ns": 27694447
-    },
-    "clear": {
-      "parent_cpu_ns": 18523677,
-      "wall_ns": 21659035,
-      "worker_compute_ns": 721081
-    },
-    "exit_0": {
-      "parent_cpu_ns": 59085398,
-      "wall_ns": 59279533,
-      "worker_compute_ns": 84786
-    },
-    "exit_1": {
-      "parent_cpu_ns": 59318755,
-      "wall_ns": 59679657,
-      "worker_compute_ns": 57786
-    },
-    "exit_2": {
-      "parent_cpu_ns": 61042345,
-      "wall_ns": 61222519,
-      "worker_compute_ns": 57285
-    },
-    "exit_3": {
-      "parent_cpu_ns": 57923701,
-      "wall_ns": 58093640,
-      "worker_compute_ns": 45838
-    },
-    "exit_4": {
-      "parent_cpu_ns": 61506064,
-      "wall_ns": 61747172,
-      "worker_compute_ns": 54871
-    },
-    "exit_5": {
-      "parent_cpu_ns": 67082620,
-      "wall_ns": 66882203,
-      "worker_compute_ns": 61912
-    },
-    "exit_6": {
-      "parent_cpu_ns": 593725147,
-      "wall_ns": 616250928,
-      "worker_compute_ns": 40850
-    },
-    "full": {
-      "parent_cpu_ns": 312900257,
-      "wall_ns": 316395770,
-      "worker_compute_ns": 24321497
-    },
-    "rejoin_0": {
-      "parent_cpu_ns": 73275732,
-      "wall_ns": 74102508,
-      "worker_compute_ns": 709054
-    },
-    "rejoin_1": {
-      "parent_cpu_ns": 64484380,
-      "wall_ns": 65703923,
-      "worker_compute_ns": 1130931
-    },
-    "rejoin_2": {
-      "parent_cpu_ns": 65287230,
-      "wall_ns": 65994361,
-      "worker_compute_ns": 611108
-    },
-    "rejoin_3": {
-      "parent_cpu_ns": 68218286,
-      "wall_ns": 69929911,
-      "worker_compute_ns": 1610072
-    },
-    "rejoin_4": {
-      "parent_cpu_ns": 74867066,
-      "wall_ns": 75981578,
-      "worker_compute_ns": 995469
-    },
-    "rejoin_5": {
-      "parent_cpu_ns": 91614359,
-      "wall_ns": 93061674,
-      "worker_compute_ns": 1354462
-    },
-    "rejoin_6": {
-      "parent_cpu_ns": 220213823,
-      "wall_ns": 245191743,
-      "worker_compute_ns": 4779652
-    },
-    "reload_0": {
-      "parent_cpu_ns": 199145,
-      "wall_ns": 1050107,
-      "worker_compute_ns": 722954
-    },
-    "reload_1": {
-      "parent_cpu_ns": 247777,
-      "wall_ns": 1155165,
-      "worker_compute_ns": 768642
-    },
-    "reload_2": {
-      "parent_cpu_ns": 251654,
-      "wall_ns": 1380437,
-      "worker_compute_ns": 1006235
-    },
-    "reload_3": {
-      "parent_cpu_ns": 411422,
-      "wall_ns": 2664287,
-      "worker_compute_ns": 1591410
-    },
-    "reload_4": {
-      "parent_cpu_ns": 467244,
-      "wall_ns": 1408710,
-      "worker_compute_ns": 590478
-    },
-    "reload_5": {
-      "parent_cpu_ns": 451130,
-      "wall_ns": 2523945,
-      "worker_compute_ns": 1567308
-    },
-    "reload_6": {
-      "parent_cpu_ns": 1508492,
-      "wall_ns": 5329966,
-      "worker_compute_ns": 2255482
-    }
+  "reverse": false,
+  "run": {
+    "parent_cpu_ns": 47719918124,
+    "wall_ns": 97395688394
   },
-  "packed": {
-    "audit": {
-      "parent_cpu_ns": 2208712,
-      "wall_ns": 3608494,
-      "worker_compute_ns": 38407
-    },
-    "bootstrap": {
-      "parent_cpu_ns": 528625,
-      "wall_ns": 2580210,
-      "worker_compute_ns": 4979258
-    },
-    "clear": {
-      "parent_cpu_ns": 46529783,
-      "wall_ns": 49326516,
-      "worker_compute_ns": 1044472
-    },
-    "exit_0": {
-      "parent_cpu_ns": 231092539,
-      "wall_ns": 249125531,
-      "worker_compute_ns": 79198956
-    },
-    "exit_1": {
-      "parent_cpu_ns": 217315059,
-      "wall_ns": 246887865,
-      "worker_compute_ns": 96663020
-    },
-    "exit_2": {
-      "parent_cpu_ns": 203143483,
-      "wall_ns": 218524984,
-      "worker_compute_ns": 45281228
-    },
-    "exit_3": {
-      "parent_cpu_ns": 196698678,
-      "wall_ns": 220716333,
-      "worker_compute_ns": 68008816
-    },
-    "exit_4": {
-      "parent_cpu_ns": 544679288,
-      "wall_ns": 604426801,
-      "worker_compute_ns": 179309647
-    },
-    "exit_5": {
-      "parent_cpu_ns": 311023827,
-      "wall_ns": 368208378,
-      "worker_compute_ns": 130743456
-    },
-    "exit_6": {
-      "parent_cpu_ns": 335614953,
-      "wall_ns": 400029780,
-      "worker_compute_ns": 239614573
-    },
-    "full": {
-      "parent_cpu_ns": 943226788,
-      "wall_ns": 1796602885,
-      "worker_compute_ns": 4171699142
-    },
-    "rejoin_0": {
-      "parent_cpu_ns": 347493746,
-      "wall_ns": 607044343,
-      "worker_compute_ns": 311136626
-    },
-    "rejoin_1": {
-      "parent_cpu_ns": 330894153,
-      "wall_ns": 609309532,
-      "worker_compute_ns": 340999975
-    },
-    "rejoin_2": {
-      "parent_cpu_ns": 313814814,
-      "wall_ns": 568604642,
-      "worker_compute_ns": 306118851
-    },
-    "rejoin_3": {
-      "parent_cpu_ns": 582261860,
-      "wall_ns": 1043463114,
-      "worker_compute_ns": 530403388
-    },
-    "rejoin_4": {
-      "parent_cpu_ns": 495818742,
-      "wall_ns": 885939507,
-      "worker_compute_ns": 503277211
-    },
-    "rejoin_5": {
-      "parent_cpu_ns": 480297177,
-      "wall_ns": 893965218,
-      "worker_compute_ns": 518655571
-    },
-    "rejoin_6": {
-      "parent_cpu_ns": 380853521,
-      "wall_ns": 1015649245,
-      "worker_compute_ns": 707827461
-    },
-    "reload_0": {
-      "parent_cpu_ns": 206707,
-      "wall_ns": 1359535,
-      "worker_compute_ns": 857854
-    },
-    "reload_1": {
-      "parent_cpu_ns": 214869,
-      "wall_ns": 1029657,
-      "worker_compute_ns": 605149
-    },
-    "reload_2": {
-      "parent_cpu_ns": 230342,
-      "wall_ns": 2492778,
-      "worker_compute_ns": 2007258
-    },
-    "reload_3": {
-      "parent_cpu_ns": 245105,
-      "wall_ns": 1209638,
-      "worker_compute_ns": 702333
-    },
-    "reload_4": {
-      "parent_cpu_ns": 4266078,
-      "wall_ns": 7066230,
-      "worker_compute_ns": 2697758
-    },
-    "reload_5": {
-      "parent_cpu_ns": 398652,
-      "wall_ns": 1481599,
-      "worker_compute_ns": 778657
-    },
-    "reload_6": {
-      "parent_cpu_ns": 350751,
-      "wall_ns": 3123291,
-      "worker_compute_ns": 2278466
-    }
-  },
-  "resend": {
-    "audit": {
-      "parent_cpu_ns": 501494,
-      "wall_ns": 1752880,
-      "worker_compute_ns": 124115
-    },
-    "bootstrap": {
-      "parent_cpu_ns": 6689989,
-      "wall_ns": 10946937,
-      "worker_compute_ns": 6944579
-    },
-    "clear": {
-      "parent_cpu_ns": 1364477,
-      "wall_ns": 2026012,
-      "worker_compute_ns": 685647
-    },
-    "exit_0": {
-      "parent_cpu_ns": 82275597,
-      "wall_ns": 90992843,
-      "worker_compute_ns": 7452120
-    },
-    "exit_1": {
-      "parent_cpu_ns": 74880276,
-      "wall_ns": 80374339,
-      "worker_compute_ns": 10549172
-    },
-    "exit_2": {
-      "parent_cpu_ns": 80827130,
-      "wall_ns": 92252452,
-      "worker_compute_ns": 13116109
-    },
-    "exit_3": {
-      "parent_cpu_ns": 454428904,
-      "wall_ns": 465909123,
-      "worker_compute_ns": 23484963
-    },
-    "exit_4": {
-      "parent_cpu_ns": 171784847,
-      "wall_ns": 191247570,
-      "worker_compute_ns": 37779903
-    },
-    "exit_5": {
-      "parent_cpu_ns": 137159473,
-      "wall_ns": 149260315,
-      "worker_compute_ns": 11400597
-    },
-    "exit_6": {
-      "parent_cpu_ns": 90332057,
-      "wall_ns": 94051095,
-      "worker_compute_ns": 10473880
-    },
-    "full": {
-      "parent_cpu_ns": 140418508,
-      "wall_ns": 150423901,
-      "worker_compute_ns": 15276962
-    },
-    "rejoin_0": {
-      "parent_cpu_ns": 82093343,
-      "wall_ns": 85203817,
-      "worker_compute_ns": 8808087
-    },
-    "rejoin_1": {
-      "parent_cpu_ns": 77252700,
-      "wall_ns": 83609287,
-      "worker_compute_ns": 9009886
-    },
-    "rejoin_2": {
-      "parent_cpu_ns": 82651281,
-      "wall_ns": 85790013,
-      "worker_compute_ns": 10530978
-    },
-    "rejoin_3": {
-      "parent_cpu_ns": 424757182,
-      "wall_ns": 450111643,
-      "worker_compute_ns": 52171874
-    },
-    "rejoin_4": {
-      "parent_cpu_ns": 188653631,
-      "wall_ns": 196197573,
-      "worker_compute_ns": 20072223
-    },
-    "rejoin_5": {
-      "parent_cpu_ns": 94992966,
-      "wall_ns": 101562854,
-      "worker_compute_ns": 12413459
-    },
-    "rejoin_6": {
-      "parent_cpu_ns": 104366565,
-      "wall_ns": 109514584,
-      "worker_compute_ns": 17225063
-    },
-    "reload_0": {
-      "parent_cpu_ns": 200258,
-      "wall_ns": 1180795,
-      "worker_compute_ns": 662214
-    },
-    "reload_1": {
-      "parent_cpu_ns": 187589,
-      "wall_ns": 1425876,
-      "worker_compute_ns": 495666
-    },
-    "reload_2": {
-      "parent_cpu_ns": 1225451,
-      "wall_ns": 2073163,
-      "worker_compute_ns": 677817
-    },
-    "reload_3": {
-      "parent_cpu_ns": 18096888,
-      "wall_ns": 24707336,
-      "worker_compute_ns": 3828308
-    },
-    "reload_4": {
-      "parent_cpu_ns": 1870178,
-      "wall_ns": 3380630,
-      "worker_compute_ns": 1048328
-    },
-    "reload_5": {
-      "parent_cpu_ns": 195790,
-      "wall_ns": 1142888,
-      "worker_compute_ns": 718808
-    },
-    "reload_6": {
-      "parent_cpu_ns": 924484,
-      "wall_ns": 1943337,
-      "worker_compute_ns": 728082
-    }
-  },
-  "reverse_order": false,
-  "rows": {
-    "audit": {
-      "parent_cpu_ns": 995628,
-      "wall_ns": 1176949,
-      "worker_compute_ns": 21363
-    },
-    "bootstrap": {
-      "parent_cpu_ns": 3129779,
-      "wall_ns": 11531290,
-      "worker_compute_ns": 8714837
-    },
-    "clear": {
-      "parent_cpu_ns": 1686366,
-      "wall_ns": 2291864,
-      "worker_compute_ns": 420225
-    },
-    "exit_0": {
-      "parent_cpu_ns": 83972714,
-      "wall_ns": 84248875,
-      "worker_compute_ns": 59338
-    },
-    "exit_1": {
-      "parent_cpu_ns": 198353548,
-      "wall_ns": 198558375,
-      "worker_compute_ns": 58858
-    },
-    "exit_2": {
-      "parent_cpu_ns": 328520646,
-      "wall_ns": 339048399,
-      "worker_compute_ns": 235941
-    },
-    "exit_3": {
-      "parent_cpu_ns": 83236070,
-      "wall_ns": 83525732,
-      "worker_compute_ns": 69063
-    },
-    "exit_4": {
-      "parent_cpu_ns": 79483133,
-      "wall_ns": 79664985,
-      "worker_compute_ns": 82001
-    },
-    "exit_5": {
-      "parent_cpu_ns": 66830415,
-      "wall_ns": 67174356,
-      "worker_compute_ns": 152046
-    },
-    "exit_6": {
-      "parent_cpu_ns": 64167127,
-      "wall_ns": 64566804,
-      "worker_compute_ns": 122963
-    },
-    "full": {
-      "parent_cpu_ns": 134548047,
-      "wall_ns": 141391727,
-      "worker_compute_ns": 12547572
-    },
-    "rejoin_0": {
-      "parent_cpu_ns": 101885288,
-      "wall_ns": 102731241,
-      "worker_compute_ns": 796954
-    },
-    "rejoin_1": {
-      "parent_cpu_ns": 324258789,
-      "wall_ns": 326926283,
-      "worker_compute_ns": 1997373
-    },
-    "rejoin_2": {
-      "parent_cpu_ns": 74026216,
-      "wall_ns": 74509863,
-      "worker_compute_ns": 426654
-    },
-    "rejoin_3": {
-      "parent_cpu_ns": 70654376,
-      "wall_ns": 72163577,
-      "worker_compute_ns": 1387832
-    },
-    "rejoin_4": {
-      "parent_cpu_ns": 72029099,
-      "wall_ns": 73748012,
-      "worker_compute_ns": 1341102
-    },
-    "rejoin_5": {
-      "parent_cpu_ns": 68809395,
-      "wall_ns": 69955069,
-      "worker_compute_ns": 1064582
-    },
-    "rejoin_6": {
-      "parent_cpu_ns": 141039793,
-      "wall_ns": 142984575,
-      "worker_compute_ns": 1854886
-    },
-    "reload_0": {
-      "parent_cpu_ns": 201438,
-      "wall_ns": 2356202,
-      "worker_compute_ns": 1999200
-    },
-    "reload_1": {
-      "parent_cpu_ns": 324072,
-      "wall_ns": 2706541,
-      "worker_compute_ns": 790034
-    },
-    "reload_2": {
-      "parent_cpu_ns": 638509,
-      "wall_ns": 2818761,
-      "worker_compute_ns": 1378559
-    },
-    "reload_3": {
-      "parent_cpu_ns": 302931,
-      "wall_ns": 1460327,
-      "worker_compute_ns": 807720
-    },
-    "reload_4": {
-      "parent_cpu_ns": 586170,
-      "wall_ns": 2297492,
-      "worker_compute_ns": 825597
-    },
-    "reload_5": {
-      "parent_cpu_ns": 207748,
-      "wall_ns": 1079551,
-      "worker_compute_ns": 743464
-    },
-    "reload_6": {
-      "parent_cpu_ns": 249090,
-      "wall_ns": 1358103,
-      "worker_compute_ns": 770184
-    }
-  },
-  "separate": {
-    "audit": {
-      "parent_cpu_ns": 138297,
-      "wall_ns": 215827,
-      "worker_compute_ns": 30775
-    },
-    "bootstrap": {
-      "parent_cpu_ns": 1934412,
-      "wall_ns": 599212983,
-      "worker_compute_ns": 11171937
-    },
-    "clear": {
-      "parent_cpu_ns": 14218274,
-      "wall_ns": 14375109,
-      "worker_compute_ns": 379874
-    },
-    "exit_0": {
-      "parent_cpu_ns": 288862595,
-      "wall_ns": 397778416,
-      "worker_compute_ns": 380013039
-    },
-    "exit_1": {
-      "parent_cpu_ns": 204993545,
-      "wall_ns": 250351459,
-      "worker_compute_ns": 149491739
-    },
-    "exit_2": {
-      "parent_cpu_ns": 401532204,
-      "wall_ns": 518939070,
-      "worker_compute_ns": 364880942
-    },
-    "exit_3": {
-      "parent_cpu_ns": 193582889,
-      "wall_ns": 262120646,
-      "worker_compute_ns": 191534394
-    },
-    "exit_4": {
-      "parent_cpu_ns": 255420644,
-      "wall_ns": 318986324,
-      "worker_compute_ns": 246174443
-    },
-    "exit_5": {
-      "parent_cpu_ns": 324401027,
-      "wall_ns": 418720255,
-      "worker_compute_ns": 313706898
-    },
-    "exit_6": {
-      "parent_cpu_ns": 234102247,
-      "wall_ns": 293471707,
-      "worker_compute_ns": 218517660
-    },
-    "full": {
-      "parent_cpu_ns": 1457413740,
-      "wall_ns": 2928234168,
-      "worker_compute_ns": 5972740574
-    },
-    "rejoin_0": {
-      "parent_cpu_ns": 377414984,
-      "wall_ns": 933522508,
-      "worker_compute_ns": 809803298
-    },
-    "rejoin_1": {
-      "parent_cpu_ns": 456204202,
-      "wall_ns": 883700873,
-      "worker_compute_ns": 767282990
-    },
-    "rejoin_2": {
-      "parent_cpu_ns": 353043201,
-      "wall_ns": 884143411,
-      "worker_compute_ns": 734020828
-    },
-    "rejoin_3": {
-      "parent_cpu_ns": 364577259,
-      "wall_ns": 721575081,
-      "worker_compute_ns": 532930423
-    },
-    "rejoin_4": {
-      "parent_cpu_ns": 365547608,
-      "wall_ns": 904646463,
-      "worker_compute_ns": 884843832
-    },
-    "rejoin_5": {
-      "parent_cpu_ns": 345467080,
-      "wall_ns": 787624575,
-      "worker_compute_ns": 629132366
-    },
-    "rejoin_6": {
-      "parent_cpu_ns": 330439429,
-      "wall_ns": 677993328,
-      "worker_compute_ns": 567167446
-    },
-    "reload_0": {
-      "parent_cpu_ns": 2378655,
-      "wall_ns": 9028518,
-      "worker_compute_ns": 481416
-    },
-    "reload_1": {
-      "parent_cpu_ns": 219566,
-      "wall_ns": 1082747,
-      "worker_compute_ns": 700040
-    },
-    "reload_2": {
-      "parent_cpu_ns": 204674,
-      "wall_ns": 2515602,
-      "worker_compute_ns": 563417
-    },
-    "reload_3": {
-      "parent_cpu_ns": 164323,
-      "wall_ns": 944077,
-      "worker_compute_ns": 572941
-    },
-    "reload_4": {
-      "parent_cpu_ns": 324813,
-      "wall_ns": 1080884,
-      "worker_compute_ns": 539482
-    },
-    "reload_5": {
-      "parent_cpu_ns": 383931,
-      "wall_ns": 11573204,
-      "worker_compute_ns": 7786340
-    },
-    "reload_6": {
-      "parent_cpu_ns": 1727247,
-      "wall_ns": 3172896,
-      "worker_compute_ns": 861460
-    }
-  },
-  "spawn": {
-    "parent_cpu_ns": 16704609,
-    "wall_ns": 32093532,
-    "worker_compute_ns": 0
-  },
-  "stop": {
-    "parent_cpu_ns": 1458698,
-    "wall_ns": 286726866,
-    "worker_compute_ns": 0
+  "setup": {
+    "parent_cpu_ns": 12546674671,
+    "wall_ns": 31943122789
   }
 }
