@@ -35,7 +35,7 @@ def seal(root):
 
 
 @lru_cache(maxsize=72)
-def mass(n,p):
+def mass(n,p,*,compact=False):
     # Return a subprobability vector in units of UNIT. Divide by an upper total.
     check(type(n) is int and n>=0 and type(p) is F and 0<p<1)
     a,b = p.numerator,p.denominator-p.numerator
@@ -57,8 +57,10 @@ def mass(n,p):
             values.append(lo)
             total += hi
             i += step
-            if hi==1:
-                total += count-j-1
+            # Outward ratios stay at most one. Once lo reaches zero,
+            # all remaining upper weights are at most the current hi.
+            if hi==1 or (compact and not lo):
+                total += hi*(count-j-1)
                 break
         sides.append(values)
     left,right = sides
