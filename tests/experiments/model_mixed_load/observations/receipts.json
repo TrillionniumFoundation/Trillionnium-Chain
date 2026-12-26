@@ -1,0 +1,151 @@
+{
+  "binary_sha256": "1b20ae979d6b25818343216a53906c84ede311a9ca285a2f77f03a6d6e257a88",
+  "exact_prior_artifacts": true,
+  "flags": [
+    "--edition",
+    "2021",
+    "-C",
+    "opt-level=2",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "debug-assertions=yes",
+    "-C",
+    "overflow-checks=yes",
+    "-C",
+    "debuginfo=0"
+  ],
+  "generated_sha256": "5010adf0185508475bd28ec05d0176cf682f233704e0354d4ebad6f091a82567",
+  "helper_sha256": "a1777add08b73caccf72d0fe2b754a2d47e3432ff591c6dd05484dd2a5ecaff8",
+  "linked_sha256": {
+    "hex": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "serde_json": "e67cf75317b67e914203364c9969cb6c439271416ad43a8164e3a4189a98e68e",
+    "tempfile": "05818ba60d4053a1d9b2fb659cf0533a0b32a669406307cab09ae2d2d20fb848",
+    "trnm_crypto_primitives": "1453fe74f58becc438af3426fdfa3a05aa698d45c9b4973d83de32f40f67f3a9",
+    "trnm_mvcc_fee": "aae0fe5f8314752f744e1fde5c2a134d50c813b7f31d0c0ad60f161fc8c19991",
+    "trnm_pon_node": "b6be5e493c097fbe480bcf253f5b98f11f75448f955085b79f54329951a3ecd8",
+    "trnm_protocol": "4a27f2b39b712ef19463408c9154dc1e4e6df05a565e70c3b65e0b6c45741a49"
+  },
+  "node_profile": {
+    "debug_assertions": true,
+    "debuginfo": 0,
+    "opt_level": "3",
+    "overflow_checks": true,
+    "test": false
+  },
+  "runs": [
+    {
+      "exit": 0,
+      "load": 0,
+      "process_ns": 35265456451,
+      "producer": "legacy",
+      "stderr_bytes": 0,
+      "stdout_sha256": "c688e550132c17c6b30c1fc1d96e64a070077bf7aac000fe6d96e0d6ef5d3b0d",
+      "trial": 1
+    },
+    {
+      "exit": 0,
+      "load": 1,
+      "process_ns": 44559976698,
+      "producer": "legacy",
+      "stderr_bytes": 0,
+      "stdout_sha256": "fc3506fd81cf17d2b5bc1aef562eb05dd8b64976d36a9ea4f710ab504875bc9d",
+      "trial": 2
+    },
+    {
+      "exit": 0,
+      "load": 8,
+      "process_ns": 42751090565,
+      "producer": "legacy",
+      "stderr_bytes": 0,
+      "stdout_sha256": "4434d32b26800ebfe7c6969caf996abd6bae831022d86cd6e5c1667af50c1678",
+      "trial": 3
+    },
+    {
+      "exit": 0,
+      "load": 8,
+      "process_ns": 34222755459,
+      "producer": "authenticated_v1",
+      "stderr_bytes": 0,
+      "stdout_sha256": "9eb0ce1649183bf8459c0df7c68cc5f8a572c221e66d25d5de6f37f6eaefb4a9",
+      "trial": 4
+    },
+    {
+      "exit": 0,
+      "load": 1,
+      "process_ns": 36019168670,
+      "producer": "authenticated_v1",
+      "stderr_bytes": 0,
+      "stdout_sha256": "51997c8418736492b5537c4480983c7dcd3abc14221b69881c6c531c8b68106f",
+      "trial": 5
+    },
+    {
+      "exit": 0,
+      "load": 0,
+      "process_ns": 41089298310,
+      "producer": "authenticated_v1",
+      "stderr_bytes": 0,
+      "stdout_sha256": "abcd25643f3b52f1b65f1ce9032963f1ca16fbf093d328b5702b8f4dfcd93387",
+      "trial": 6
+    },
+    {
+      "exit": 0,
+      "load": 0,
+      "process_ns": 31755243040,
+      "producer": "authenticated_v1",
+      "stderr_bytes": 0,
+      "stdout_sha256": "47d6b212dfd1d1758c51675d7f4cb5f9b56ea17a09e1471b7353cf5a41034db1",
+      "trial": 7
+    },
+    {
+      "exit": 0,
+      "load": 1,
+      "process_ns": 35283299816,
+      "producer": "authenticated_v1",
+      "stderr_bytes": 0,
+      "stdout_sha256": "49d7057f019febc3ac9fb755ebd7a9e3a48c933622f174951c2aa5da67d9bd60",
+      "trial": 8
+    },
+    {
+      "exit": 0,
+      "load": 8,
+      "process_ns": 38760497351,
+      "producer": "authenticated_v1",
+      "stderr_bytes": 0,
+      "stdout_sha256": "fd1dbe44e3aad814623fd0798b72849ce072dab61db509f30ff0718f5edc9559",
+      "trial": 9
+    },
+    {
+      "exit": 0,
+      "load": 8,
+      "process_ns": 34425659506,
+      "producer": "legacy",
+      "stderr_bytes": 0,
+      "stdout_sha256": "f086adab4c9351aa5f42076ddcbf3d256a8569d2f03a8d1c895a2c0dd9cddc74",
+      "trial": 10
+    },
+    {
+      "exit": 0,
+      "load": 1,
+      "process_ns": 28767546876,
+      "producer": "legacy",
+      "stderr_bytes": 0,
+      "stdout_sha256": "220a93b1a9863c976f618f2c3c54c801f4202cafb39c019edb7a45d1e3aef4e5",
+      "trial": 11
+    },
+    {
+      "exit": 0,
+      "load": 0,
+      "process_ns": 27757287675,
+      "producer": "legacy",
+      "stderr_bytes": 0,
+      "stdout_sha256": "275d217c5ef13d7037b86ffca5417926564d746662dd0c2a3b3b3e7c9e7692b3",
+      "trial": 12
+    }
+  ],
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "source_sha256": {
+    "mixed.py": "ac791b7534c7f6b8785728fbf9c8982c042f974e81f85ba7026559c0ad386a93",
+    "mixed.rs": "b094c9cf866d8233ca20921b8cbc5ca32d2dbc5f8892e216fa32efb32334326d"
+  }
+}

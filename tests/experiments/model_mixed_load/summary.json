@@ -1,0 +1,553 @@
+{
+  "branches": {
+    "0": {
+      "additional_signed_bytes": 0,
+      "between_confirmations_logical_s": 1280,
+      "bytes_per_included_transaction": 784414.0,
+      "confirmed_transfers_at_end_per_logical_s": 0.0,
+      "distinct_releases": 2,
+      "empty": 182,
+      "first_confirmed": 62,
+      "fixed_proof_bytes": 9345720,
+      "fraction_packet_bytes_proof": 0.99285581,
+      "implied_interval_eligible_transfers_per_logical_s": 0.0,
+      "implied_newly_eligible_in_interval": 0,
+      "packet_bytes": 9412968,
+      "second_confirmed": 190,
+      "transfer_tail": 0,
+      "transfers_confirmed_at_190": 0,
+      "transfers_included": 0
+    },
+    "1": {
+      "additional_signed_bytes": 36218,
+      "between_confirmations_logical_s": 1280,
+      "bytes_per_included_transaction": 48709.021,
+      "confirmed_transfers_at_end_per_logical_s": 0.09263158,
+      "distinct_releases": 2,
+      "empty": 0,
+      "first_confirmed": 62,
+      "fixed_proof_bytes": 9345720,
+      "fraction_packet_bytes_proof": 0.98901218,
+      "implied_interval_eligible_transfers_per_logical_s": 0.096875,
+      "implied_newly_eligible_in_interval": 124,
+      "packet_bytes": 9449550,
+      "second_confirmed": 190,
+      "transfer_tail": 6,
+      "transfers_confirmed_at_190": 176,
+      "transfers_included": 182
+    },
+    "8": {
+      "additional_signed_bytes": 289744,
+      "between_confirmations_logical_s": 1280,
+      "bytes_per_included_transaction": 6611.46,
+      "confirmed_transfers_at_end_per_logical_s": 0.74105263,
+      "distinct_releases": 2,
+      "empty": 0,
+      "first_confirmed": 62,
+      "fixed_proof_bytes": 9345720,
+      "fraction_packet_bytes_proof": 0.96291799,
+      "implied_interval_eligible_transfers_per_logical_s": 0.775,
+      "implied_newly_eligible_in_interval": 992,
+      "packet_bytes": 9705624,
+      "second_confirmed": 190,
+      "transfer_tail": 48,
+      "transfers_confirmed_at_190": 1408,
+      "transfers_included": 1456
+    }
+  },
+  "by_load_min_median_max": {
+    "0": {
+      "audit_ns": [
+        1700,
+        2215.0,
+        2800
+      ],
+      "between_reopens_ns": [
+        22538752022,
+        27194747415.5,
+        28767910306
+      ],
+      "confirmed_transfers_per_process_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "included_transfers_per_replay_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pooled_admission_pair_share": 0.914229,
+      "process_ns": [
+        27757287675,
+        33510349745.5,
+        41089298310
+      ],
+      "replay_ns": [
+        27678709260,
+        33411790615.0,
+        40352981357
+      ],
+      "signing_ns": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    "1": {
+      "audit_ns": [
+        37023006,
+        40743452.0,
+        81069330
+      ],
+      "between_reopens_ns": [
+        22562671330,
+        28495127793.0,
+        37959192864
+      ],
+      "confirmed_transfers_per_process_s": [
+        3.94973,
+        4.937245,
+        6.11801
+      ],
+      "included_transfers_per_replay_s": [
+        4.09829,
+        5.13164,
+        6.36384
+      ],
+      "pooled_admission_pair_share": 0.910799,
+      "process_ns": [
+        28767546876,
+        35651234243.0,
+        44559976698
+      ],
+      "replay_ns": [
+        28599071432,
+        35471000266.5,
+        44408711470
+      ],
+      "signing_ns": [
+        15058414,
+        17737041.5,
+        19367408
+      ]
+    },
+    "8": {
+      "audit_ns": [
+        272655220,
+        314356532.5,
+        388746874
+      ],
+      "between_reopens_ns": [
+        26840975569,
+        28451551917.5,
+        33738850660
+      ],
+      "confirmed_transfers_per_process_s": [
+        32.93483,
+        38.61268,
+        41.14222
+      ],
+      "included_transfers_per_replay_s": [
+        34.59464,
+        40.4538,
+        43.09314
+      ],
+      "pooled_admission_pair_share": 0.909419,
+      "process_ns": [
+        34222755459,
+        36593078428.5,
+        42751090565
+      ],
+      "replay_ns": [
+        33787279901,
+        36114985679.0,
+        42087444489
+      ],
+      "signing_ns": [
+        95022657,
+        105167546.0,
+        116115642
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "control": 1,
+      "delta": {
+        "admission_pair_ns": 8640022998,
+        "between_reopens_ns": 9334850093,
+        "model_block_stage_ns": 34679108,
+        "otherwise_empty_stage_ns": 9159580092,
+        "replay_ns": 9215464041
+      },
+      "load": 1,
+      "treatment": 2
+    },
+    {
+      "control": 1,
+      "delta": {
+        "admission_pair_ns": 6863934179,
+        "between_reopens_ns": 5114507889,
+        "model_block_stage_ns": 372223342,
+        "otherwise_empty_stage_ns": 6426234173,
+        "replay_ns": 6894197060
+      },
+      "load": 8,
+      "treatment": 3
+    },
+    {
+      "control": 6,
+      "delta": {
+        "admission_pair_ns": -4861702847,
+        "between_reopens_ns": 351045608,
+        "model_block_stage_ns": 55114004,
+        "otherwise_empty_stage_ns": -4545323265,
+        "replay_ns": -4470927570
+      },
+      "load": 1,
+      "treatment": 5
+    },
+    {
+      "control": 6,
+      "delta": {
+        "admission_pair_ns": -7226293016,
+        "between_reopens_ns": -1926934737,
+        "model_block_stage_ns": -209452871,
+        "otherwise_empty_stage_ns": -6460731235,
+        "replay_ns": -6565701456
+      },
+      "load": 8,
+      "treatment": 4
+    },
+    {
+      "control": 7,
+      "delta": {
+        "admission_pair_ns": 3073186957,
+        "between_reopens_ns": 2106147612,
+        "model_block_stage_ns": 84705577,
+        "otherwise_empty_stage_ns": 3324042351,
+        "replay_ns": 3429612945
+      },
+      "load": 1,
+      "treatment": 8
+    },
+    {
+      "control": 7,
+      "delta": {
+        "admission_pair_ns": 6037007027,
+        "between_reopens_ns": 4284775077,
+        "model_block_stage_ns": 355505886,
+        "otherwise_empty_stage_ns": 6120293516,
+        "replay_ns": 6594958017
+      },
+      "load": 8,
+      "treatment": 9
+    },
+    {
+      "control": 12,
+      "delta": {
+        "admission_pair_ns": 969195412,
+        "between_reopens_ns": 23919308,
+        "model_block_stage_ns": 107036313,
+        "otherwise_empty_stage_ns": 796310247,
+        "replay_ns": 920362172
+      },
+      "load": 1,
+      "treatment": 11
+    },
+    {
+      "control": 12,
+      "delta": {
+        "admission_pair_ns": 5725895839,
+        "between_reopens_ns": 4314424676,
+        "model_block_stage_ns": 190057158,
+        "otherwise_empty_stage_ns": 6026158098,
+        "replay_ns": 6325970280
+      },
+      "load": 8,
+      "treatment": 10
+    }
+  ],
+  "distinct_confirmed_releases": 2,
+  "independent_training_gain": null,
+  "phase_screen": {
+    "confirmed_spacing_fixed_schedule": 128,
+    "guaranteed_success": false,
+    "necessary_phase_pairs_later": 264,
+    "necessary_phase_pairs_round_zero": 255,
+    "pair_combinations": 67320,
+    "placement_gap_max": 151,
+    "placement_gap_min": 105,
+    "upper_confirmed_count_at_190": 2,
+    "upper_confirmed_count_at_318": 3
+  },
+  "production": false,
+  "runs": [
+    {
+      "admission_pair_ns": 31984458611,
+      "audit_ns": 2800,
+      "between_reopens_ns": 28624342771,
+      "confirmed_transfers_per_process_s": 0.0,
+      "included_transfers_per_replay_s": 0.0,
+      "load": 0,
+      "model_block_stage_ns": 1374587212,
+      "otherwise_empty_stage_ns": 33812768759,
+      "process_ns": 35265456451,
+      "producer": "legacy",
+      "replay_ns": 35193247429,
+      "signing_ns": 0,
+      "stage_ns": [
+        1496763971,
+        14200781736,
+        3986815,
+        17783676875,
+        1702146574
+      ],
+      "trial": 1
+    },
+    {
+      "admission_pair_ns": 40624481609,
+      "audit_ns": 43417474,
+      "between_reopens_ns": 37959192864,
+      "confirmed_transfers_per_process_s": 3.94973,
+      "included_transfers_per_replay_s": 4.09829,
+      "load": 1,
+      "model_block_stage_ns": 1409266320,
+      "otherwise_empty_stage_ns": 42972348851,
+      "process_ns": 44559976698,
+      "producer": "legacy",
+      "replay_ns": 44408711470,
+      "signing_ns": 19367408,
+      "stage_ns": [
+        1522884553,
+        18159787077,
+        4927445,
+        22464694532,
+        2229321564
+      ],
+      "trial": 2
+    },
+    {
+      "admission_pair_ns": 38848392790,
+      "audit_ns": 311305400,
+      "between_reopens_ns": 33738850660,
+      "confirmed_transfers_per_process_s": 32.93483,
+      "included_transfers_per_replay_s": 34.59464,
+      "load": 8,
+      "model_block_stage_ns": 1746810554,
+      "otherwise_empty_stage_ns": 40239002932,
+      "process_ns": 42751090565,
+      "producer": "legacy",
+      "replay_ns": 42087444489,
+      "signing_ns": 95022657,
+      "stage_ns": [
+        1386164282,
+        17017628175,
+        7768101,
+        21830764615,
+        1743488313
+      ],
+      "trial": 3
+    },
+    {
+      "admission_pair_ns": 30384583721,
+      "audit_ns": 317407665,
+      "between_reopens_ns": 26840975569,
+      "confirmed_transfers_per_process_s": 41.14222,
+      "included_transfers_per_replay_s": 43.09314,
+      "load": 8,
+      "model_block_stage_ns": 1289949430,
+      "otherwise_empty_stage_ns": 32387724125,
+      "process_ns": 34222755459,
+      "producer": "authenticated_v1",
+      "replay_ns": 33787279901,
+      "signing_ns": 103352204,
+      "stage_ns": [
+        1538510436,
+        16966772883,
+        3983813,
+        13417810838,
+        1750595585
+      ],
+      "trial": 4
+    },
+    {
+      "admission_pair_ns": 32749173890,
+      "audit_ns": 37023006,
+      "between_reopens_ns": 29118955914,
+      "confirmed_transfers_per_process_s": 4.88629,
+      "included_transfers_per_replay_s": 5.07217,
+      "load": 1,
+      "model_block_stage_ns": 1554516305,
+      "otherwise_empty_stage_ns": 34303132095,
+      "process_ns": 36019168670,
+      "producer": "authenticated_v1",
+      "replay_ns": 35882053787,
+      "signing_ns": 17397749,
+      "stage_ns": [
+        1424921529,
+        17912524975,
+        3135965,
+        14836648915,
+        1680417016
+      ],
+      "trial": 5
+    },
+    {
+      "admission_pair_ns": 37610876737,
+      "audit_ns": 1700,
+      "between_reopens_ns": 28767910306,
+      "confirmed_transfers_per_process_s": 0.0,
+      "included_transfers_per_replay_s": 0.0,
+      "load": 0,
+      "model_block_stage_ns": 1499402301,
+      "otherwise_empty_stage_ns": 38848455360,
+      "process_ns": 41089298310,
+      "producer": "authenticated_v1",
+      "replay_ns": 40352981357,
+      "signing_ns": 0,
+      "stage_ns": [
+        1180370673,
+        20812374250,
+        3200649,
+        16798502487,
+        1553409602
+      ],
+      "trial": 6
+    },
+    {
+      "admission_pair_ns": 28590797389,
+      "audit_ns": 1950,
+      "between_reopens_ns": 25765152060,
+      "confirmed_transfers_per_process_s": 0.0,
+      "included_transfers_per_replay_s": 0.0,
+      "load": 0,
+      "model_block_stage_ns": 1269010668,
+      "otherwise_empty_stage_ns": 30355773448,
+      "process_ns": 31755243040,
+      "producer": "authenticated_v1",
+      "replay_ns": 31630333801,
+      "signing_ns": 0,
+      "stage_ns": [
+        1411147692,
+        16286296402,
+        2847300,
+        12304500987,
+        1619991735
+      ],
+      "trial": 7
+    },
+    {
+      "admission_pair_ns": 31663984346,
+      "audit_ns": 81069330,
+      "between_reopens_ns": 27871299672,
+      "confirmed_transfers_per_process_s": 4.9882,
+      "included_transfers_per_replay_s": 5.19111,
+      "load": 1,
+      "model_block_stage_ns": 1353716245,
+      "otherwise_empty_stage_ns": 33679815799,
+      "process_ns": 35283299816,
+      "producer": "authenticated_v1",
+      "replay_ns": 35059946746,
+      "signing_ns": 18076334,
+      "stage_ns": [
+        1579000012,
+        17707177273,
+        3733232,
+        13956807073,
+        1786814454
+      ],
+      "trial": 8
+    },
+    {
+      "admission_pair_ns": 34627804416,
+      "audit_ns": 388746874,
+      "between_reopens_ns": 30049927137,
+      "confirmed_transfers_per_process_s": 36.32564,
+      "included_transfers_per_replay_s": 38.08996,
+      "load": 8,
+      "model_block_stage_ns": 1624516554,
+      "otherwise_empty_stage_ns": 36476066964,
+      "process_ns": 38760497351,
+      "producer": "authenticated_v1",
+      "replay_ns": 38225291818,
+      "signing_ns": 116115642,
+      "stage_ns": [
+        1734633658,
+        19464414283,
+        4894767,
+        15163390133,
+        1733250677
+      ],
+      "trial": 9
+    },
+    {
+      "admission_pair_ns": 30828418261,
+      "audit_ns": 272655220,
+      "between_reopens_ns": 26853176698,
+      "confirmed_transfers_per_process_s": 40.89972,
+      "included_transfers_per_replay_s": 42.81764,
+      "load": 8,
+      "model_block_stage_ns": 1278662620,
+      "otherwise_empty_stage_ns": 32611421198,
+      "process_ns": 34425659506,
+      "producer": "legacy",
+      "replay_ns": 34004679540,
+      "signing_ns": 106982888,
+      "stage_ns": [
+        1465408052,
+        13524190561,
+        5501288,
+        17304227700,
+        1590756217
+      ],
+      "trial": 10
+    },
+    {
+      "admission_pair_ns": 26071717834,
+      "audit_ns": 38069430,
+      "between_reopens_ns": 22562671330,
+      "confirmed_transfers_per_process_s": 6.11801,
+      "included_transfers_per_replay_s": 6.36384,
+      "load": 1,
+      "model_block_stage_ns": 1195641775,
+      "otherwise_empty_stage_ns": 27381573347,
+      "process_ns": 28767546876,
+      "producer": "legacy",
+      "replay_ns": 28599071432,
+      "signing_ns": 15058414,
+      "stage_ns": [
+        1142768567,
+        11641367359,
+        3358543,
+        14430350475,
+        1359370178
+      ],
+      "trial": 11
+    },
+    {
+      "admission_pair_ns": 25102522422,
+      "audit_ns": 2480,
+      "between_reopens_ns": 22538752022,
+      "confirmed_transfers_per_process_s": 0.0,
+      "included_transfers_per_replay_s": 0.0,
+      "load": 0,
+      "model_block_stage_ns": 1088605462,
+      "otherwise_empty_stage_ns": 26585263100,
+      "process_ns": 27757287675,
+      "producer": "legacy",
+      "replay_ns": 27678709260,
+      "signing_ns": 0,
+      "stage_ns": [
+        1098345976,
+        11126130620,
+        3350175,
+        13976391802,
+        1469649989
+      ],
+      "trial": 12
+    }
+  ],
+  "useful_updates_per_second": null
+}
