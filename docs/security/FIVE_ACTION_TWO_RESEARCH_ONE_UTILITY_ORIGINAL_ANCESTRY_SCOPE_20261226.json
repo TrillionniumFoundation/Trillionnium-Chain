@@ -1,0 +1,179 @@
+{
+  "current_published_parent": "1f5d4d068f31ad7ea5c2a1976f5a47d3191f4c31",
+  "full_local_disposition_sha256": "9abee11cc27368428294bebf2900a5e418483ef62130d78c2552e944df2621d3",
+  "heads": [
+    "f9e4d8e85e38c5138c5672e037e05d721bc3994a",
+    "5b8a1fea1181b28147d388dd7e35cf5a5b501ad9",
+    "0701a9528f0d928a1c919b744274bd65a456bf59",
+    "4742ba6fca188bb661f84c0b85f664454d989626",
+    "8e2ac350860e7dc3e37fb9faa17b254a2409c545",
+    "06c342dfcc1925c3d2d02bb9ba3cd71cc998bb93",
+    "18ad65e119a0db184be69e85c897e5cbf780f195",
+    "e360825074e2d6ee2ab4dc27a52d865eb501d312"
+  ],
+  "historical_native_qualified": false,
+  "ledgers": [
+    "8398aee0d99601db3d1fb95bcb6213309a8c65a9d4849653c310b38115f4ebde",
+    "44b793daafe3f7acb73046949e28d0d140c3ad5ad41a0fc14da924d72ce3a08d",
+    "ad3c65767326e52eafcca00ff7ccf2559bf2307bd114cdf94018c39a421f2a64"
+  ],
+  "per_original": [
+    {
+      "actual_active_deltas_count": 0,
+      "actual_active_deltas_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "actual_merge_bases": [
+        "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "d65d0b71ab65bb279f6876d777a46dd4dcb8125c",
+      "actual_unmerged_count": 1,
+      "dispositions": {},
+      "local_preview_merge": "d5c3e6a40b08a35311643c6b0be82d6562a3be7e",
+      "merge_log_sha256": "7245538f715ebb813923eb3f7e41710c67586dbe46b3fbca549c3a1f173895be",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "f9e4d8e85e38c5138c5672e037e05d721bc3994a",
+      "parent": "1f5d4d068f31ad7ea5c2a1976f5a47d3191f4c31",
+      "resolved_tree": "d65d0b71ab65bb279f6876d777a46dd4dcb8125c",
+      "source_tree": "b45de3288d7d5439c07d5164a371b858b6a4bf6e"
+    },
+    {
+      "actual_active_deltas_count": 0,
+      "actual_active_deltas_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "actual_merge_bases": [
+        "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "d65d0b71ab65bb279f6876d777a46dd4dcb8125c",
+      "actual_unmerged_count": 1,
+      "dispositions": {},
+      "local_preview_merge": "35a6e05c3a4fb49593397983a2b625dd17b934da",
+      "merge_log_sha256": "7245538f715ebb813923eb3f7e41710c67586dbe46b3fbca549c3a1f173895be",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "5b8a1fea1181b28147d388dd7e35cf5a5b501ad9",
+      "parent": "d5c3e6a40b08a35311643c6b0be82d6562a3be7e",
+      "resolved_tree": "d65d0b71ab65bb279f6876d777a46dd4dcb8125c",
+      "source_tree": "80dcd186b56d1cb90e903b91c99f93a0f3d6ceda"
+    },
+    {
+      "actual_active_deltas_count": 0,
+      "actual_active_deltas_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "actual_merge_bases": [
+        "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "d65d0b71ab65bb279f6876d777a46dd4dcb8125c",
+      "actual_unmerged_count": 1,
+      "dispositions": {},
+      "local_preview_merge": "8c8f3b58fb57b35439e3708f190cfeb848a8a367",
+      "merge_log_sha256": "7245538f715ebb813923eb3f7e41710c67586dbe46b3fbca549c3a1f173895be",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "0701a9528f0d928a1c919b744274bd65a456bf59",
+      "parent": "35a6e05c3a4fb49593397983a2b625dd17b934da",
+      "resolved_tree": "d65d0b71ab65bb279f6876d777a46dd4dcb8125c",
+      "source_tree": "c174348af3ee7d7ac474ec7e13a71ea25f7c278c"
+    },
+    {
+      "actual_active_deltas_count": 0,
+      "actual_active_deltas_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "actual_merge_bases": [
+        "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "d65d0b71ab65bb279f6876d777a46dd4dcb8125c",
+      "actual_unmerged_count": 1,
+      "dispositions": {},
+      "local_preview_merge": "fd4aed48d4ac071cb62cfd555c2817f07cbe15be",
+      "merge_log_sha256": "7245538f715ebb813923eb3f7e41710c67586dbe46b3fbca549c3a1f173895be",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "4742ba6fca188bb661f84c0b85f664454d989626",
+      "parent": "8c8f3b58fb57b35439e3708f190cfeb848a8a367",
+      "resolved_tree": "d65d0b71ab65bb279f6876d777a46dd4dcb8125c",
+      "source_tree": "ccb8d7c79511119f99b086aff7cbb3423d70559d"
+    },
+    {
+      "actual_active_deltas_count": 0,
+      "actual_active_deltas_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "actual_merge_bases": [
+        "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "d65d0b71ab65bb279f6876d777a46dd4dcb8125c",
+      "actual_unmerged_count": 1,
+      "dispositions": {},
+      "local_preview_merge": "f14c253373a6cf642beff8826c3feb5681abf9b3",
+      "merge_log_sha256": "7245538f715ebb813923eb3f7e41710c67586dbe46b3fbca549c3a1f173895be",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "8e2ac350860e7dc3e37fb9faa17b254a2409c545",
+      "parent": "fd4aed48d4ac071cb62cfd555c2817f07cbe15be",
+      "resolved_tree": "d65d0b71ab65bb279f6876d777a46dd4dcb8125c",
+      "source_tree": "18591bc412fb8ad67ae25c41e2c8b7ce5de2f63e"
+    },
+    {
+      "actual_active_deltas_count": 0,
+      "actual_active_deltas_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "actual_merge_bases": [
+        "9f53ce833268a0734a0e22df1f3e412f5a357bb2"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "d65d0b71ab65bb279f6876d777a46dd4dcb8125c",
+      "actual_unmerged_count": 1,
+      "dispositions": {},
+      "local_preview_merge": "9d37ca91e05f7ca0c3adcd90130ec094d703d534",
+      "merge_log_sha256": "7245538f715ebb813923eb3f7e41710c67586dbe46b3fbca549c3a1f173895be",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "06c342dfcc1925c3d2d02bb9ba3cd71cc998bb93",
+      "parent": "f14c253373a6cf642beff8826c3feb5681abf9b3",
+      "resolved_tree": "d65d0b71ab65bb279f6876d777a46dd4dcb8125c",
+      "source_tree": "73f125350199796e83ba17b7950b099b9484f108"
+    },
+    {
+      "actual_active_deltas_count": 34,
+      "actual_active_deltas_sha256": "19ce32cef8205470c61feb28c30a32a4fc626ef9e97dc98b0b7e4d1cc7475a32",
+      "actual_merge_bases": [
+        "36827a4cc7a36c8202de453a3b849f44d10e6f35"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "68c9636f0def546eec558cbe72c88946893f4be5",
+      "actual_unmerged_count": 2,
+      "dispositions": {
+        "CURRENT_MM3_PURE_FULL_REPLAY_NEXT5_ACTUAL": 2,
+        "CURRENT_MM3_STRICT_PACKED_SOURCE_NEXT5_ACTUAL": 3,
+        "HISTORICAL_DOCS_RESEARCH_SCOPE_METADATA_ONLY": 1,
+        "HISTORICAL_FAILED_OR_TIMING_RAW_QUALIFICATION_DATA_METADATA_ONLY_HOLD": 10,
+        "HISTORICAL_MM3_TIMING_OR_REPORT_METADATA_ONLY_NO_RAW_RESTORE": 11,
+        "HISTORICAL_ORIGINAL_NATIVE_PRESSURE_FAILURE_AND_MISSING_HOST_PREREQUISITES_RETAINED": 5,
+        "HISTORICAL_VERSIONED_CPQ1_PARTITION_OR_PROVIDER_WRAPPER_HOLD": 2
+      },
+      "local_preview_merge": "1dd7f49d77fc4a1727fe93612a34be0896a74c67",
+      "merge_log_sha256": "cc77dcf92edffeb0a28889624f367dc387956e9894b90e7149d685b043baadc1",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "18ad65e119a0db184be69e85c897e5cbf780f195",
+      "parent": "9d37ca91e05f7ca0c3adcd90130ec094d703d534",
+      "resolved_tree": "d65d0b71ab65bb279f6876d777a46dd4dcb8125c",
+      "source_tree": "cf6d96d31bcbb95721988c679eb8590a030d1e65"
+    },
+    {
+      "actual_active_deltas_count": 5,
+      "actual_active_deltas_sha256": "1bb326323b95ff8bb2dd1332d4f4f3da35ce915a99dc1a545fa74cef570d7e62",
+      "actual_merge_bases": [
+        "d4ce4d422137473ead25424bae4783676f99ed8d"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "5ea8bc1c4eea86d8957e82e627473030c55f72ae",
+      "actual_unmerged_count": 2,
+      "dispositions": {
+        "DORMANT_PUBLIC_ARITHMETIC_RESEARCH_ONLY": 5
+      },
+      "local_preview_merge": "bdd76f28c8d756b87e51141dfaa00047491a347f",
+      "merge_log_sha256": "0ec9c02794545e88e7c523e0f039769c6c6f3248f368091224accdb9c5712917",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "e360825074e2d6ee2ab4dc27a52d865eb501d312",
+      "parent": "1dd7f49d77fc4a1727fe93612a34be0896a74c67",
+      "resolved_tree": "d65d0b71ab65bb279f6876d777a46dd4dcb8125c",
+      "source_tree": "b5370ea17a6205a9072604e4be26e45c0690c08e"
+    }
+  ],
+  "production_activation": false,
+  "schema": "trnm-next6-five-action-two-research-one-utility-original-ancestry-v1",
+  "scope": "Actual ordinary history true ancestry. Five official reviewed action pin source changes retained in current active newer workflow and all current CI registration controls, actual current CI235 separately passed. Old research source scopes and exact historical unavailable Host raw, latest dormant utility arithmetic and public aggregate source kept historical only without activation. Current active source/protected HIA unchanged; no hosted/native model or production qualification."
+}
