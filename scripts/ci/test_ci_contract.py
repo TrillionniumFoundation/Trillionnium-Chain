@@ -1115,7 +1115,8 @@ class EvaluationQuorumLaneTests(unittest.TestCase):
                      'test_useful_cell_multimodal_relation_v3.py',
                      'test_lifecycle_cost_v1.py', 'test_cell_lottery_cost_audit_v1.py',
                      'test_service_work_settlement_v1.py', 'test_four_propositions_v1.py',
-                     'test_four_propositions_w1_v2.py'):
+                     'test_four_propositions_w1_v2.py',
+                     'test_w1_execution_receipt_bridge_v1.py'):
             command = '    python3 formal/pon-nakamoto-v1/' + name + ' -v\n'
             self.assertEqual(self.script.count(command), 1)
             variants = {
@@ -1820,7 +1821,8 @@ class CiContractTests(unittest.TestCase):
                      'test_useful_cell_multimodal_relation_v3.py',
                      'test_lifecycle_cost_v1.py', 'test_cell_lottery_cost_audit_v1.py',
                      'test_service_work_settlement_v1.py', 'test_four_propositions_v1.py',
-                     'test_four_propositions_w1_v2.py'):
+                     'test_four_propositions_w1_v2.py',
+                     'test_w1_execution_receipt_bridge_v1.py'):
             path = self.root / 'formal/pon-nakamoto-v1' / name
             command = next(line.strip() for line in script.splitlines()
                            if line.strip() == 'python3 formal/pon-nakamoto-v1/' + name + ' -v')
@@ -3277,6 +3279,7 @@ class MergedQualificationLaneTests(unittest.TestCase):
             '    python3 scripts/ci/check_current_probability_joint.py joint-tests\n',
             '    python3 formal/pon-nakamoto-v1/test_dynamic_participation_v1.py\n',
             '    python3 formal/pon-nakamoto-v1/test_joint_production_tail_v1.py\n',
+            '    python3 formal/pon-nakamoto-v1/test_joint_lifetime_service_v1.py\n',
         ), '    python3 formal/pon-nakamoto-v1/certificate_event_coverage_tests.py -v\n'),
         'joint_resource_competition': ('repository-truth',
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_network_sim.py' -v\n", (

@@ -93,6 +93,10 @@ NEW_TAIL_CONFIDENCE_FORMAL_BLOBS = {
     "formal/throughput-v1/tail_confidence.py": "27e1264ccfa6f83581e2d18c649f0741f72a6810",
     "formal/throughput-v1/test_tail_confidence.py": "1d651fcc89c5c6046d5b53980cd6fbb704934bf7",
 }
+# Independent original continuation sources, exact and new-only.
+NEW_W1_RECEIPT_FORMAL_BLOBS = {'formal/pon-nakamoto-v1/w1_execution_receipt_bridge_v1.py': '8e6c50cedfbdf31ec0ada54682ad8e5000b2e70c', 'formal/pon-nakamoto-v1/test_w1_execution_receipt_bridge_v1.py': 'ae53ffe7eb79861f54ac2a9e39923a75f20a3d06'}
+NEW_JOINT_LIFETIME_FORMAL_BLOBS = {'formal/pon-nakamoto-v1/joint_lifetime_service_v1.py': 'dd7bd2dc1ba4fbcbf8e25413baee189b85173361', 'formal/pon-nakamoto-v1/test_joint_lifetime_service_v1.py': '8cc71805ffebeb78dbfb287c987274ed31a96b0c'}
+NEW_REPOSITORY_ENTRY_BLOBS = {'README.md': '1022ee00f68f2dc4f4164e1381f9b1b4681f2666'}
 MAX_ADVANCEMENTS = 512
 PROJECTION_SUMMARY = "docs/security/public-evidence-redaction-20261224-r004.json"
 PROJECTION_SUMMARY_BLOB = "39a96ca509420cb2c7dd1ed040d38b2d566ba441"
@@ -209,7 +213,8 @@ def validate_successor(predecessor, manifest, review):
     require(not selected_retained_host or selected_retained_host == NEW_RETAINED_HOST_SOURCE_PATHS,
             "incomplete distinct retained-host source coverage")
     for group in (NEW_CURRENT_HOST_LOCK_BLOBS, NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS,
-                  NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS, NEW_TAIL_CONFIDENCE_FORMAL_BLOBS):
+                  NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS, NEW_TAIL_CONFIDENCE_FORMAL_BLOBS,
+                  NEW_W1_RECEIPT_FORMAL_BLOBS, NEW_JOINT_LIFETIME_FORMAL_BLOBS, NEW_REPOSITORY_ENTRY_BLOBS):
         selected = set(new) & set(group)
         require(not selected or selected == set(group),
                 "incomplete exact new-only reviewed source group")
@@ -254,7 +259,8 @@ def validate_successor(predecessor, manifest, review):
         require(safe_source(path) or (path in new and path in
                 (NEW_FORMAL_SOURCE_PATHS | NEW_RETAINED_HOST_SOURCE_PATHS
                  | set(NEW_CURRENT_HOST_LOCK_BLOBS) | set(NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS)
-                 | set(NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS) | set(NEW_TAIL_CONFIDENCE_FORMAL_BLOBS))),
+                 | set(NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS) | set(NEW_TAIL_CONFIDENCE_FORMAL_BLOBS
+                 | set(NEW_W1_RECEIPT_FORMAL_BLOBS) | set(NEW_JOINT_LIFETIME_FORMAL_BLOBS) | set(NEW_REPOSITORY_ENTRY_BLOBS)))),
                 "non-current-source/evidence advancement refused")
         exact_fields(pin,("old_blob","new_blob","review_row_sha256"),"path binding")
         digest(pin["new_blob"],HEX40,"new Git blob")

@@ -192,6 +192,7 @@ JOINT_CONSENSUS_QUALIFICATION_COMMANDS = (
     'python3 scripts/ci/check_current_probability_joint.py joint-tests',
     'python3 formal/pon-nakamoto-v1/test_dynamic_participation_v1.py',
     'python3 formal/pon-nakamoto-v1/test_joint_production_tail_v1.py',
+    'python3 formal/pon-nakamoto-v1/test_joint_lifetime_service_v1.py',
 )
 
 JOINT_RESOURCE_COMPETITION_COMMANDS = (
@@ -551,6 +552,7 @@ PROTOCOL_CONTRACT_BLOCK = PQ_MIGRATION_CONFORMANCE_PREFIX + ROOT_RECOVERY_NATIVE
     python3 formal/pon-nakamoto-v1/test_work_utility.py
     python3 formal/pon-nakamoto-v1/test_four_propositions_v1.py -v
     python3 formal/pon-nakamoto-v1/test_four_propositions_w1_v2.py -v
+    python3 formal/pon-nakamoto-v1/test_w1_execution_receipt_bridge_v1.py -v
     python3 formal/pon-nakamoto-v1/test_shared_cell_operator_v1.py
     python3 scripts/ci/test_shared_material_cost_v2.py
     python3 scripts/ci/test_shared_material_security_v1.py
@@ -882,6 +884,7 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
     python3 scripts/ci/check_current_probability_joint.py joint-tests
     python3 formal/pon-nakamoto-v1/test_dynamic_participation_v1.py
     python3 formal/pon-nakamoto-v1/test_joint_production_tail_v1.py
+    python3 formal/pon-nakamoto-v1/test_joint_lifetime_service_v1.py
     python3 formal/pon-nakamoto-v1/certificate_event_coverage_tests.py -v
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_oracle_resources.py' -v
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_network_sim.py' -v
@@ -2515,7 +2518,8 @@ def validate(root: Path = ROOT) -> dict:
                  'test_useful_cell_multimodal_relation_v3.py',
                  'test_lifecycle_cost_v1.py', 'test_cell_lottery_cost_audit_v1.py',
                  'test_service_work_settlement_v1.py', 'test_four_propositions_v1.py',
-                 'test_four_propositions_w1_v2.py'):
+                 'test_four_propositions_w1_v2.py',
+                 'test_w1_execution_receipt_bridge_v1.py'):
         source = root / 'formal/pon-nakamoto-v1' / name
         require(source.is_file() and not source.is_symlink(),
                 'required useful Cell test source is missing: ' + name)
