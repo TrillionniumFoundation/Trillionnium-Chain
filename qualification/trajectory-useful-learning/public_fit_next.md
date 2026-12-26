@@ -231,3 +231,18 @@ python -B public_fit_overlap_inventory.py "$HEADS432C" "$MANIFESTS" | cmp - publ
 python -B public_fit_aliases.py "$HEADS432B" "$HEADS432C" "$MANIFESTS" --through-432c | cmp - public_fit_432c.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ~~~
+
+## 26 December 14:45 UTC
+
+Two new branches and three moved tips appear in [434 reference heads](public_fit_heads_434.json).
+The 430 distinct root trees now include 226 crate trees. The number of distinct path
+and object pairs grew from 305,144 to 325,763. Of the 20,619 added pairs one is
+a new classified object at an old path. It provides no additional independent
+position. The [cross-snapshot check](public_fit_434.json) still bounds a matching
+by 31 out of 60 before checking content or independence. No payment is authorized.
+
+~~~sh
+python -B public_fit_overlap_inventory.py "$HEADS434" "$MANIFESTS" | cmp - public_fit_heads_434.json
+python -B public_fit_aliases.py "$HEADS432C" "$HEADS434" "$MANIFESTS" --through-434 | cmp - public_fit_434.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+~~~
