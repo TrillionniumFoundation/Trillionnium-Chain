@@ -1,0 +1,70 @@
+{
+  "baseline": {
+    "files": 322,
+    "listing": "8bbc7a665ebeaa7d57ae0776fbbadb71d111b329b301e058a9a1e5641e19d0a1",
+    "lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+    "sha": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51"
+  },
+  "binary": "babb5e2056c4bb481ae97ff2b7cb85bc092db2bf265fcdcb2c533859cf05fc02",
+  "deps": {
+    "libhex-2fc7d26d85c71ab4.rlib": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "libserde_json-710556fa38a6f71c.rlib": "a5ddeb0baf9f12d933f2ce1e6afb980f66de3d01c321b698aa1885baa95a8798",
+    "libtrnm_crypto_primitives-eb88830ec114a33e.rlib": "30cefd4ef4fe244f803d075f566a270eac8a874fc2f3d4b3a4d4108d9a4594e9",
+    "libtrnm_data_availability-e7dc58a320cdda6d.rlib": "93b6443a171c3c3565cff737bac3266f1cda43315b78ac48a44473d686f054f8",
+    "libtrnm_mvcc_fee-6cb92e9a91928398.rlib": "14d7b8eded21153535830164222b9c4b38346320bfb19dd573e2eebc1127f2b7",
+    "libtrnm_pon_node-0b7c15a1bb9daeb6.rlib": "9f29d42867c7c124433d00bf5cd06189fc58058fdba001206d2ae851581632a2",
+    "libtrnm_protocol-6014ab795cf7737a.rlib": "b622b5177ffd743723625f9b3b26f506f582c29894c769fa7fbbff22fbd8e81e",
+    "libtrnm_service_settlement-a4fd972b2dd07ee1.rlib": "38555754feb679478630839c95b28f4ec0c9b8ae6a0b0cc4c19708da40c7fae8"
+  },
+  "files": {
+    "catalog.py": "ced9d51a97126c6b069fc9a5bae135a684200d19e7e939d5daa96f053c9c5cbb",
+    "catalog.rs": "b22cadfb01557d7112c891796daa8591c348e0d174536f3eae6229d83babb779"
+  },
+  "fixture": "d8d9913245440fcbd86887d3bc27d0cd92444ca591ca96fd90b7a798b2e15a8c",
+  "helpers": {
+    "accounts.rs": "3ba544b54f7880cb6a5b07e6d6a430db61eec625d9a4233153fa9a9d5e8d9ed9",
+    "catalog.rs": "b22cadfb01557d7112c891796daa8591c348e0d174536f3eae6229d83babb779",
+    "development_fixture.rs": "3aa57eb43cbcd3e625ca540d2eb00064596df1abfe339efd62f06adec6f9de4e"
+  },
+  "owner_sources": {
+    "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+    "trillionnium/crates/trnm-data-availability/src/cell/erasure/provider.rs": "0d4f75ab92c9c4350ebc3c014244ae723cfdbd67a5b81af605bbfbd8931a9773",
+    "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan.rs": "cc8e6866fd175d6b11ce5502330bcd0e605cd1d94d3420061f437534d6553708",
+    "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan/file.rs": "bcb188315f9fbc48cced3ed661b9f5c454f5a895ba0b4ad2bdbf38f381e35a51",
+    "trillionnium/crates/trnm-data-availability/src/cell/retained.rs": "e9b4e6e1dde309ec644e0a80ed702eb098c3a5cb788f9153ffa1de0c78354128",
+    "trillionnium/crates/trnm-data-availability/src/cell/retention.rs": "b6295308de834a6610cb133f4c810556c426d6da4fdcdc458a99838c5bb00904",
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs": "d7f91b3aa3def4ae7c37fd5b3c9b2f66c673dcb88848c00a56537920591b7319",
+    "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs": "34a0af3447bf09a13f61e734127c266addaf1a621993371521bc4a52c4fa04bd",
+    "trillionnium/crates/trnm-data-availability/src/cell/version_content_closure_v3.rs": "65bd7171aa9f70d8c2c426f9e024d47e0c98728d804896f3bd41c807e254227a",
+    "trillionnium/crates/trnm-data-availability/src/cell/version_retention.rs": "ffb0e8d915f22b6cce597a2c5883825a70c397c2f4fffd1da922b53b9eb1c11b",
+    "trillionnium/crates/trnm-data-availability/src/cell/version_retention/catalog.rs": "0515ca5b6db2438387747ec0963bdd7d6fffd5d5df469ac256e7cbaf09fb5be7",
+    "trillionnium/crates/trnm-data-availability/src/cell/version_retention/codec.rs": "056063f3bfbf83cb4aeab60a56746fd154ec11599f0d391919d6a9d954bde5b1",
+    "trillionnium/crates/trnm-data-availability/src/cell/version_retention/inventory.rs": "214e4e46294dd28598285c763a5ad73a9d42d3f050ff9e1e2b9817510fcd612c",
+    "trillionnium/crates/trnm-data-availability/src/cell/version_retention/owner.rs": "a049f3a7ed9a5b849827df2622c9e5f80f8bd1f57ea831a0f16a314ddbb1846e",
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs": "86365541647e8ded120c87c43959074578ad78c933baeab4e4b0b9387b2c5059",
+    "trillionnium/crates/trnm-pon-node/src/store/funding.rs": "d2a1fb9c474b4e95b1c5f295aa16a23325e7cbad386ad2cf8bf7769473bda9fc",
+    "trillionnium/crates/trnm-pon-node/src/store/storage_service/shard.rs": "6d5ed788928927bce0aaad7a6292ea0fc74d3740c8eee96c445fbbfe4553726d",
+    "trillionnium/crates/trnm-pon-node/src/store/storage_service/shard/plan.rs": "9b2a8c33581acd7c7986e8a8546aef5acf6c771dcec49bd6bcab59e654de235b",
+    "trillionnium/crates/trnm-pon-node/src/store/storage_service/version.rs": "3c39464b2754e3ea5fac754694abf96a89725372d7c1e1c6c3266578b62e33c9",
+    "trillionnium/crates/trnm-pon-node/src/store/storage_service/version_shard_plan_tests.rs": "d10e7a28a800344700ba21e936dc8421a16123c0ad7ad3809a03fae1b298670f",
+    "trillionnium/crates/trnm-service-settlement/src/native_budget.rs": "ca9cbdcf910d777d703793fcb0667426f3003c7c76b4c99feb750dc01815fe81"
+  },
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "smoke": false,
+  "trials": {
+    "active.txt": "bf1989bd26fec4a6385ce96ec2eae45e5f45ea4f6c6879edbf6a1f9b1b3b1784",
+    "both.txt": "10b44c543c9ea8144f28b5d6089129a9c51eae32b3d1ece7537e9ee09664cea3",
+    "final.txt": "e01ec4b7afa460418483d698683ad4092b35093c8744639bda9606e3409aa185",
+    "fund.txt": "f024877e8e3c3a3598abbeac944ae65fa1071f5db8014913bc61975dcc928346",
+    "handoff.txt": "8d00648e38cf5cc6ae0b960d16bb6998dad15532260a6aae94b419b37084e71c",
+    "old.txt": "71384fcf3c4ff79f91c307ffc62518bc70d501abcc28be9c2e3d17c701df1f3f",
+    "pay.txt": "e00e7b97c47d8329cf9dd06a26a7c93fea996a3a12f397285aa08bd0dd85d845",
+    "reopen.txt": "6722ef1dd9e41c2e67c97b3a276871ecb9bdd4f5d2100602aa53151bfff0d86f",
+    "resume.txt": "0452b8511e9d644109aa51bc17472f2ead1e6a754a09543756b94ccc44c90ee0",
+    "retire.txt": "8709b305b0121c79a01609fc884439997641fb3de726784e355c0a66cba23104",
+    "store.txt": "36f925b4ca1de6b71861c3b16ed298bc04a7bfb2a00e03ce6825d6b02742599a",
+    "switch.txt": "9aac743712fb882da1cab924433b265710eca5be6243b481009abffdc9def5d5"
+  }
+}
