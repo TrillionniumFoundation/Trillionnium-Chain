@@ -1,0 +1,343 @@
+{
+  "capacity_enumeration": {
+    "cases": 1280,
+    "offline_more_bodies_than_tiebreak": 134,
+    "online_exact_links": 816,
+    "online_tight_positive": 195
+  },
+  "constant_supply": [
+    {
+      "calls_per_height_w0_to_w3": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "eligible": [
+        512
+      ]
+    },
+    {
+      "calls_per_height_w0_to_w3": [
+        3,
+        2,
+        1,
+        1
+      ],
+      "eligible": [
+        768
+      ]
+    },
+    {
+      "calls_per_height_w0_to_w3": [
+        4,
+        2,
+        2,
+        1
+      ],
+      "eligible": [
+        1024
+      ]
+    },
+    {
+      "calls_per_height_w0_to_w3": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "eligible": [
+        512,
+        512,
+        512,
+        512
+      ]
+    }
+  ],
+  "dense_enumeration": {
+    "candidate_sets": 65532,
+    "cases": 56,
+    "feasible_sets": 19983
+  },
+  "depth": 6,
+  "limit": 256,
+  "mixed": [
+    {
+      "extra_blocks": 0,
+      "offline": {
+        "body_checks": 64,
+        "calls": 64,
+        "extra_transaction_blocks": 0,
+        "items": 240,
+        "links": 2464,
+        "max_logical_s": 60,
+        "mean_logical_s": 60.0,
+        "p95_logical_s": 60
+      },
+      "online": {
+        "body_checks": 64,
+        "calls": 64,
+        "extra_transaction_blocks": 0,
+        "items": 240,
+        "links": 2464,
+        "max_logical_s": 60,
+        "mean_logical_s": 60.0,
+        "p95_logical_s": 60
+      }
+    },
+    {
+      "extra_blocks": 1,
+      "offline": {
+        "body_checks": 64,
+        "calls": 32,
+        "extra_transaction_blocks": 80,
+        "items": 240,
+        "links": 1248,
+        "max_logical_s": 70,
+        "mean_logical_s": 63.333,
+        "p95_logical_s": 70
+      },
+      "online": {
+        "body_checks": 64,
+        "calls": 32,
+        "extra_transaction_blocks": 80,
+        "items": 240,
+        "links": 1248,
+        "max_logical_s": 70,
+        "mean_logical_s": 63.333,
+        "p95_logical_s": 70
+      }
+    },
+    {
+      "extra_blocks": 2,
+      "offline": {
+        "body_checks": 64,
+        "calls": 22,
+        "extra_transaction_blocks": 233,
+        "items": 240,
+        "links": 847,
+        "max_logical_s": 80,
+        "mean_logical_s": 69.708,
+        "p95_logical_s": 80
+      },
+      "online": {
+        "body_checks": 64,
+        "calls": 22,
+        "extra_transaction_blocks": 245,
+        "items": 240,
+        "links": 891,
+        "max_logical_s": 80,
+        "mean_logical_s": 70.208,
+        "p95_logical_s": 80
+      }
+    },
+    {
+      "extra_blocks": 3,
+      "offline": {
+        "body_checks": 64,
+        "calls": 16,
+        "extra_transaction_blocks": 176,
+        "items": 240,
+        "links": 640,
+        "max_logical_s": 90,
+        "mean_logical_s": 67.333,
+        "p95_logical_s": 90
+      },
+      "online": {
+        "body_checks": 64,
+        "calls": 16,
+        "extra_transaction_blocks": 176,
+        "items": 240,
+        "links": 640,
+        "max_logical_s": 90,
+        "mean_logical_s": 67.333,
+        "p95_logical_s": 90
+      }
+    }
+  ],
+  "native_execution": false,
+  "production_qualification": false,
+  "scope": "fixed-branch synthetic observation schedules",
+  "source_sha256": {
+    "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "trillionnium/crates/trnm-pon-node/src/store.rs": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820",
+    "trillionnium/crates/trnm-pon-node/src/store/growth/confirmation.rs": "b80069fdbe8c508b560838db8220ce2de3a519f4875de666bf8031248674d431"
+  },
+  "supply_enumeration": {
+    "cases": 56160,
+    "feasible": 49035,
+    "infeasible": 7125
+  },
+  "tick_seconds": 10,
+  "volume": [
+    {
+      "extra_blocks": 3,
+      "offline": {
+        "body_checks": 64,
+        "calls": 16,
+        "extra_transaction_blocks": 96,
+        "items": 64,
+        "links": 640,
+        "max_logical_s": 90,
+        "mean_logical_s": 75.0,
+        "p95_logical_s": 90
+      },
+      "online": {
+        "body_checks": 64,
+        "calls": 16,
+        "extra_transaction_blocks": 96,
+        "items": 64,
+        "links": 640,
+        "max_logical_s": 90,
+        "mean_logical_s": 75.0,
+        "p95_logical_s": 90
+      },
+      "per_height": 1
+    },
+    {
+      "extra_blocks": 3,
+      "offline": {
+        "body_checks": 64,
+        "calls": 16,
+        "extra_transaction_blocks": 768,
+        "items": 512,
+        "links": 640,
+        "max_logical_s": 90,
+        "mean_logical_s": 75.0,
+        "p95_logical_s": 90
+      },
+      "online": {
+        "body_checks": 64,
+        "calls": 16,
+        "extra_transaction_blocks": 768,
+        "items": 512,
+        "links": 640,
+        "max_logical_s": 90,
+        "mean_logical_s": 75.0,
+        "p95_logical_s": 90
+      },
+      "per_height": 8
+    },
+    {
+      "extra_blocks": 3,
+      "offline": {
+        "body_checks": 64,
+        "calls": 16,
+        "extra_transaction_blocks": 6144,
+        "items": 4096,
+        "links": 640,
+        "max_logical_s": 90,
+        "mean_logical_s": 75.0,
+        "p95_logical_s": 90
+      },
+      "online": {
+        "body_checks": 64,
+        "calls": 16,
+        "extra_transaction_blocks": 6144,
+        "items": 4096,
+        "links": 640,
+        "max_logical_s": 90,
+        "mean_logical_s": 75.0,
+        "p95_logical_s": 90
+      },
+      "per_height": 64
+    },
+    {
+      "extra_blocks": 3,
+      "offline": {
+        "body_checks": 80,
+        "calls": 24,
+        "extra_transaction_blocks": 7168,
+        "items": 6144,
+        "links": 952,
+        "max_logical_s": 90,
+        "mean_logical_s": 71.667,
+        "p95_logical_s": 80
+      },
+      "online": {
+        "body_checks": 80,
+        "calls": 24,
+        "extra_transaction_blocks": 7168,
+        "items": 6144,
+        "links": 952,
+        "max_logical_s": 90,
+        "mean_logical_s": 71.667,
+        "p95_logical_s": 80
+      },
+      "per_height": 96
+    },
+    {
+      "extra_blocks": 3,
+      "offline": {
+        "body_checks": 64,
+        "calls": 32,
+        "extra_transaction_blocks": 4096,
+        "items": 8192,
+        "links": 1248,
+        "max_logical_s": 70,
+        "mean_logical_s": 65.0,
+        "p95_logical_s": 70
+      },
+      "online": {
+        "body_checks": 64,
+        "calls": 32,
+        "extra_transaction_blocks": 4096,
+        "items": 8192,
+        "links": 1248,
+        "max_logical_s": 70,
+        "mean_logical_s": 65.0,
+        "p95_logical_s": 70
+      },
+      "per_height": 128
+    },
+    {
+      "extra_blocks": 3,
+      "offline": {
+        "body_checks": 96,
+        "calls": 48,
+        "extra_transaction_blocks": 6144,
+        "items": 12288,
+        "links": 1872,
+        "max_logical_s": 70,
+        "mean_logical_s": 65.0,
+        "p95_logical_s": 70
+      },
+      "online": {
+        "body_checks": 96,
+        "calls": 48,
+        "extra_transaction_blocks": 6144,
+        "items": 12288,
+        "links": 1872,
+        "max_logical_s": 70,
+        "mean_logical_s": 65.0,
+        "p95_logical_s": 70
+      },
+      "per_height": 192
+    },
+    {
+      "extra_blocks": 3,
+      "offline": {
+        "body_checks": 64,
+        "calls": 64,
+        "extra_transaction_blocks": 0,
+        "items": 16384,
+        "links": 2464,
+        "max_logical_s": 60,
+        "mean_logical_s": 60.0,
+        "p95_logical_s": 60
+      },
+      "online": {
+        "body_checks": 64,
+        "calls": 64,
+        "extra_transaction_blocks": 0,
+        "items": 16384,
+        "links": 2464,
+        "max_logical_s": 60,
+        "mean_logical_s": 60.0,
+        "p95_logical_s": 60
+      },
+      "per_height": 256
+    }
+  ],
+  "wall_time_certified": false
+}
