@@ -1,0 +1,2 @@
+cargo::rustc-check-cfg=cfg(worker_ingress_snapshot_v1_hia)
+cargo::rerun-if-env-changed=TRNM_WORKER_INGRESS_SNAPSHOT_PROFILE

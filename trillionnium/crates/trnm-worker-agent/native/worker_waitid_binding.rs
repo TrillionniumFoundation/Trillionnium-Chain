@@ -1,9 +1,9 @@
 // Generated from the source-bound borrowed Worker waitid build.
 pub const ARCHIVE_BYTES: u64 = 11368;
 pub const ARCHIVE_SHA256: &str = "f5624e6f863a1a2c0abae340ff845ff7e36732b8ff58e8c7510d1a484e431bc9";
-pub const MANIFEST_BYTES: u64 = 19839;
+pub const MANIFEST_BYTES: u64 = 19623;
 pub const MANIFEST_SHA256: &str =
-    "968d39bdef6e862f2c287095bd65d81dd23282cd0c624acf4f2d6b7aef10945d";
+    "f7b4909440b4bf54acbc5f4c330f69e3371bfb2e0475382b390afe311a68d08c";
 pub const HEX_BYTES: u64 = 22737;
 pub const HEX_SHA256: &str = "4ac854b8848541a198e859bbd6d425ddcbce5e103fea32633b6c48ed4a48c45e";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
@@ -69,15 +69,15 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/Cargo.toml",
-        2121,
+        2271,
         420,
-        "6cce2c72d451bc810113e218e66e684c641847dd4db23bd2a8b23a4a4f8dac37",
+        "e38e8d2835f24e733ae96d593750769750928c48efdd3b1fb9bf37c92b657b31",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build.rs",
-        22435,
+        22876,
         420,
-        "d79c5b86cb37518b7c83c8bf70a6cd5af1e75d515a444b3725373623a1d47c3c",
+        "4f4253f0b803c97418b8947e6902cbf25065695b0dddc96729d94fb79d636423",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build_worker_waitid.rs",

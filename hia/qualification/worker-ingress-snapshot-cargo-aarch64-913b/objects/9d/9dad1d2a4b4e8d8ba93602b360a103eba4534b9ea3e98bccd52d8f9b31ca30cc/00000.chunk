@@ -1,0 +1,6 @@
+
+thread 'main' (129) panicked at crates/trnm-worker-agent/build_worker_ingress_flush_update_aarch64.rs:21:5:
+assertion `left == right` failed: verified ARM Flush boundary metadata is missing
+  left: Ok("")
+ right: Ok("aarch64-direct")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

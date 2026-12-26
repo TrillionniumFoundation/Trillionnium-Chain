@@ -14,28 +14,28 @@
         "-Wextra",
         "-Werror",
         "-c",
-        "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/repository/hia/platform/worker_pidfd_v1/abi_check.c",
+        "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository/hia/platform/worker_pidfd_v1/abi_check.c",
         "-o",
-        "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/abi-check.o"
+        "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/abi-check.o"
       ],
-      "cwd": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository",
       "record": {
-        "bytes": 1086,
+        "bytes": 1066,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-00.json",
-        "sha256": "5105be5db462a35e5ac824458a8e9b0f3027f270769108e05f8d64eac7776611"
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-00.json",
+        "sha256": "6f6509b24d0cbd59873d059585d8e448f12b186e4fcdf979972f6a85f8461b8a"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-00.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-00.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-00.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-00.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -47,24 +47,24 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository",
       "record": {
-        "bytes": 825,
+        "bytes": 813,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-01.json",
-        "sha256": "eaf65d2b0886d0495de85c84f85c5f6061f97ff8622a0d6fcc02f4066bd60336"
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-01.json",
+        "sha256": "a5e87c0c209c20ff8e3c6b000589c255d580a375c73d98e64085224082742479"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-01.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-01.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 41,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-01.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-01.stdout.raw",
         "sha256": "5fb4f3497f0e7c05a15064dda1f4d8c90369da070cb70bab040b7b9099c6780b"
       }
     },
@@ -77,24 +77,24 @@
         "--porcelain=v1",
         "--untracked-files=no"
       ],
-      "cwd": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository",
       "record": {
-        "bytes": 859,
+        "bytes": 847,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-02.json",
-        "sha256": "b606e3fb86581d7fca06b3b8f528bbe02c213177bb81a9d5e0a9f38f5f618979"
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-02.json",
+        "sha256": "76a63e5aa9d8a47ed575332fb54592ae1e6657f5eacf871de362c50029024871"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-02.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-02.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-02.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-02.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -102,30 +102,30 @@
       "argv": [
         "/proc/self/fd/3"
       ],
-      "cwd": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository",
       "record": {
-        "bytes": 1022,
+        "bytes": 1006,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-03.json",
-        "sha256": "af8242f397020fb89c3220f4343b8bf94da6b2ffa2981deb19314d5507116ef2"
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-03.json",
+        "sha256": "8f1b87927a0a26204d67719a15b14086354df611353ca04b0794afacb7bf17b4"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-03.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-03.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdin": {
         "bytes": 7700,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-03.stdin.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-03.stdin.raw",
         "sha256": "d0a711963dbf04aba8e6820f643989e2d8c24cf35f297eeb8c5af895ba38dbea"
       },
       "stdout": {
         "bytes": 7960,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-03.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-03.stdout.raw",
         "sha256": "82fef0297af1e480e7671a9d5967dd3563ed66c55191fc40ccc7e41a2d9d8c4e"
       }
     },
@@ -134,27 +134,27 @@
         "/usr/bin/x86_64-linux-gnu-objcopy",
         "--redefine-sym",
         "f0=trnm_worker_pidfd_step_hia_v1",
-        "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-step-original.o",
-        "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-step.o"
+        "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-step-original.o",
+        "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-step.o"
       ],
-      "cwd": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository",
       "record": {
-        "bytes": 1111,
+        "bytes": 1091,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-04.json",
-        "sha256": "1128d61d40fdc9a66cc31e4635fd0943c551380048a8bf6ea8bfcc46c49c0c3f"
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-04.json",
+        "sha256": "231ee9ac50d498a209df6299d9cdee6eb2b8c8117b367e9a4ca595046769657d"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-04.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-04.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-04.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-04.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -163,27 +163,27 @@
         "/usr/bin/x86_64-linux-gnu-as",
         "--64",
         "-o",
-        "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-transport.o",
-        "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/repository/hia/platform/worker_pidfd_v1/linux_x64.S"
+        "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-transport.o",
+        "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository/hia/platform/worker_pidfd_v1/linux_x64.S"
       ],
-      "cwd": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository",
       "record": {
-        "bytes": 1038,
+        "bytes": 1018,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-05.json",
-        "sha256": "67759fa1bd20e901541a53ce7ed28cde121b4d950e2f67fd944e48ddfb4fc9a3"
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-05.json",
+        "sha256": "024046489f65f8c67f917d1822c9100b0b7576c427fa34944fdca4ebf5df5b14"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-05.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-05.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-05.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-05.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -191,26 +191,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-step.o"
+        "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-step.o"
       ],
-      "cwd": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository",
       "record": {
-        "bytes": 905,
+        "bytes": 889,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-06.json",
-        "sha256": "afd658891c224f7117da4b3d7644ae3312695b0c94ee9f1f6ddc76704e1a7d30"
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-06.json",
+        "sha256": "f5153f2d72962e3fa66136b765fe1650539743e6bc1d2add4016b8fa42ec2093"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-06.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-06.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-06.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-06.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -218,26 +218,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-transport.o"
+        "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-transport.o"
       ],
-      "cwd": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository",
       "record": {
-        "bytes": 910,
+        "bytes": 894,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-07.json",
-        "sha256": "a155a2b05ba86200e6a195f4c6b104e2b9c8a1d6f12ca26f8dca630bd5119a39"
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-07.json",
+        "sha256": "851f9685a42fa87e0093fca35a781884ee783a8a67c387e0e74b2dfc2d2c2212"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-07.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-07.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-07.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-07.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -245,28 +245,28 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "crsD",
-        "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/libtrnm_worker_pidfd.a",
-        "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-step.o",
-        "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-transport.o"
+        "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/libtrnm_worker_pidfd.a",
+        "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-step.o",
+        "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-transport.o"
       ],
-      "cwd": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository",
       "record": {
-        "bytes": 1202,
+        "bytes": 1178,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-08.json",
-        "sha256": "4117cb37a0adbe10b3e9e3124a7ebe5d7fa31d1a62249343c5e3f4f0cb6cd506"
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-08.json",
+        "sha256": "459ab543acab38dd5355b4f9d851ec1187f5d29e34d9a0974329a5f72f45e533"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-08.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-08.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-08.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-08.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -274,26 +274,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "t",
-        "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/libtrnm_worker_pidfd.a"
+        "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/libtrnm_worker_pidfd.a"
       ],
-      "cwd": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository",
       "record": {
-        "bytes": 901,
+        "bytes": 885,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-09.json",
-        "sha256": "a88f32d7c84984f4f06d7e05e97cd14280044212677479a59fe2bc90436131fc"
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-09.json",
+        "sha256": "e639df1bfe29ef75453acd48a63d52fb7e3ece88b40bfee0ac310ecfe05c75f2"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-09.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-09.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 45,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-09.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/command-09.stdout.raw",
         "sha256": "f396171551e7e9a3acde17f80c2ec0460d03e211f104a02a3cf9d2ff0d7ac5bc"
       }
     }
@@ -343,7 +343,7 @@
     "kind": "object",
     "object_sha256": "82fef0297af1e480e7671a9d5967dd3563ed66c55191fc40ccc7e41a2d9d8c4e",
     "ok": true,
-    "output": "/data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-step-original.o",
+    "output": "/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/four-original-io-production-r1/static-products-r1/pidfd/worker-pidfd-step-original.o",
     "output_profile_selection": "selfhost_elf",
     "schema": "trnm.hia.selfhost-build.v1",
     "status": "native_emitted_not_executed"
@@ -421,14 +421,14 @@
       "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
     },
     "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
-      "bytes": 2121,
+      "bytes": 2271,
       "mode": 420,
-      "sha256": "6cce2c72d451bc810113e218e66e684c641847dd4db23bd2a8b23a4a4f8dac37"
+      "sha256": "e38e8d2835f24e733ae96d593750769750928c48efdd3b1fb9bf37c92b657b31"
     },
     "trillionnium/crates/trnm-worker-agent/build.rs": {
-      "bytes": 22435,
+      "bytes": 22876,
       "mode": 420,
-      "sha256": "d79c5b86cb37518b7c83c8bf70a6cd5af1e75d515a444b3725373623a1d47c3c"
+      "sha256": "4f4253f0b803c97418b8947e6902cbf25065695b0dddc96729d94fb79d636423"
     },
     "trillionnium/crates/trnm-worker-agent/build_worker_pidfd.rs": {
       "bytes": 4669,

@@ -1,0 +1,6 @@
+
+thread 'main' (185) panicked at crates/trnm-worker-agent/build_worker_ingress_snapshot_aarch64.rs:10:5:
+assertion `left == right` failed: unsupported Worker Snapshot profile
+  left: "unknown"
+ right: "aarch64-direct"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

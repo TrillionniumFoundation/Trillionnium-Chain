@@ -1,0 +1,450 @@
+[
+  {
+    "complete_original_label": "prior-qualified-native-reference/00/aarch64-linux-gnu-ar",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 68704,
+      "sha256": "ab710af51185b923aad18061b0659ae20d21b262b13e1539b92c82207b40824b"
+    },
+    "occurrences": [
+      "qualified-originals/fresh-retained-ack-package-r2/products/package/result.json/archiver"
+    ],
+    "path": "/usr/bin/aarch64-linux-gnu-ar",
+    "resolution_kind": "same_actual_original_path",
+    "retained_physical": {
+      "identity": {
+        "bytes": 68704,
+        "sha256": "ab710af51185b923aad18061b0659ae20d21b262b13e1539b92c82207b40824b"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/prior-native-published-tool-recovery-r1/objects/0600/ab710af51185b923aad18061b0659ae20d21b262b13e1539b92c82207b40824b"
+    }
+  },
+  {
+    "complete_original_label": "external-controls/prior-native-published-tool-recovery-r1/objects/0600/ab710af51185b923aad18061b0659ae20d21b262b13e1539b92c82207b40824b",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 68704,
+      "sha256": "ab710af51185b923aad18061b0659ae20d21b262b13e1539b92c82207b40824b"
+    },
+    "occurrences": [
+      "qualified-originals/native-cargo-package-r5/products/qualification/result.json/tools/ar"
+    ],
+    "path": "/usr/bin/ar",
+    "resolution_kind": "whole_byte_identical_independently_preserved_original",
+    "retained_physical": {
+      "identity": {
+        "bytes": 68704,
+        "sha256": "ab710af51185b923aad18061b0659ae20d21b262b13e1539b92c82207b40824b"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/prior-native-published-tool-recovery-r1/objects/0600/ab710af51185b923aad18061b0659ae20d21b262b13e1539b92c82207b40824b"
+    }
+  },
+  {
+    "complete_original_label": "qualified-originals/native-cargo-package-r4/products/qualification/tools/ld.bin",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 2499576,
+      "sha256": "5a284e435cdf41bc05d93f0683da12b8a42608b93c79e187e7d03fab6a22ddf4"
+    },
+    "occurrences": [
+      "qualified-originals/native-cargo-package-r5/products/qualification/result.json/tools/ld"
+    ],
+    "path": "/usr/bin/ld",
+    "resolution_kind": "whole_byte_identical_independently_preserved_original",
+    "retained_physical": {
+      "identity": {
+        "bytes": 2499576,
+        "sha256": "5a284e435cdf41bc05d93f0683da12b8a42608b93c79e187e7d03fab6a22ddf4"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-cargo-package-r4/products/qualification/tools/ld.bin"
+    }
+  },
+  {
+    "complete_original_label": "qualified-originals/native-cargo-package-r4/products/qualification/tools/objcopy.bin",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 204496,
+      "sha256": "a9bd90e02ae44250ba4fc3713d74fa6bc272487133e223bbcabbd612693efe55"
+    },
+    "occurrences": [
+      "qualified-originals/native-cargo-package-r5/products/qualification/result.json/tools/objcopy"
+    ],
+    "path": "/usr/bin/objcopy",
+    "resolution_kind": "whole_byte_identical_independently_preserved_original",
+    "retained_physical": {
+      "identity": {
+        "bytes": 204496,
+        "sha256": "a9bd90e02ae44250ba4fc3713d74fa6bc272487133e223bbcabbd612693efe55"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-cargo-package-r4/products/qualification/tools/objcopy.bin"
+    }
+  },
+  {
+    "complete_original_label": "qualified-originals/native-cargo-package-r4/products/qualification/tools/objdump.bin",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 404216,
+      "sha256": "48b1a3a651aab6f173c2a79316123631af43ac310ac716b0405dda9ec92f374e"
+    },
+    "occurrences": [
+      "qualified-originals/native-cargo-package-r5/products/qualification/result.json/tools/objdump"
+    ],
+    "path": "/usr/bin/objdump",
+    "resolution_kind": "whole_byte_identical_independently_preserved_original",
+    "retained_physical": {
+      "identity": {
+        "bytes": 404216,
+        "sha256": "48b1a3a651aab6f173c2a79316123631af43ac310ac716b0405dda9ec92f374e"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-cargo-package-r4/products/qualification/tools/objdump.bin"
+    }
+  },
+  {
+    "complete_original_label": "qualified-originals/native-cargo-package-r4/products/qualification/tools/readelf.bin",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 798368,
+      "sha256": "f31afa74b95d9619afc85c940393141fdb8340407fc0130d98cd1a48770dca48"
+    },
+    "occurrences": [
+      "qualified-originals/native-cargo-package-r5/products/qualification/result.json/tools/readelf"
+    ],
+    "path": "/usr/bin/readelf",
+    "resolution_kind": "whole_byte_identical_independently_preserved_original",
+    "retained_physical": {
+      "identity": {
+        "bytes": 798368,
+        "sha256": "f31afa74b95d9619afc85c940393141fdb8340407fc0130d98cd1a48770dca48"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-cargo-package-r4/products/qualification/tools/readelf.bin"
+    }
+  },
+  {
+    "complete_original_label": "prior-qualified-native-reference/01/x86_64-linux-gnu-g++-13",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 1027128,
+      "sha256": "ad9c7cecc1abde5f9da20189dad25b53bf0ff1c6abd7cfed5545455bbd7b1fc7"
+    },
+    "occurrences": [
+      "retained-x64/02129/result.json/consumers/2/compiler",
+      "retained-x64/02129/result.json/consumers/3/compiler",
+      "retained-x64/03922/inventory-plan.json/reference_resolutions/3512/all_occurrences/0/reference",
+      "retained-x64/03922/inventory-plan.json/reference_resolutions/3512/all_occurrences/1/reference",
+      "retained-x64/03922/inventory-plan.json/reference_resolutions/3512/physical_source",
+      "retained-x64/03922/inventory-plan.json/reference_resolutions/3512/reference",
+      "retained-x64/17732/inventory-plan.json/reference_resolutions/3638/all_occurrences/0/reference",
+      "retained-x64/17732/inventory-plan.json/reference_resolutions/3638/all_occurrences/1/reference",
+      "retained-x64/17732/inventory-plan.json/reference_resolutions/3638/physical_source",
+      "retained-x64/17732/inventory-plan.json/reference_resolutions/3638/reference",
+      "retained-x64/17848/manifest.json/reference_resolutions/3638/all_occurrences/0/reference",
+      "retained-x64/17848/manifest.json/reference_resolutions/3638/all_occurrences/1/reference",
+      "retained-x64/17848/manifest.json/reference_resolutions/3638/physical_source",
+      "retained-x64/17848/manifest.json/reference_resolutions/3638/reference",
+      "retained-x64/18152/manifest.json/reference_resolutions/3638/all_occurrences/0/reference",
+      "retained-x64/18152/manifest.json/reference_resolutions/3638/all_occurrences/1/reference",
+      "retained-x64/18152/manifest.json/reference_resolutions/3638/physical_source",
+      "retained-x64/18152/manifest.json/reference_resolutions/3638/reference"
+    ],
+    "path": "/usr/bin/x86_64-linux-gnu-g++-13",
+    "resolution_kind": "same_actual_original_path",
+    "retained_physical": {
+      "identity": {
+        "bytes": 1027128,
+        "sha256": "ad9c7cecc1abde5f9da20189dad25b53bf0ff1c6abd7cfed5545455bbd7b1fc7"
+      },
+      "mode": 493,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-declared-reference-reconstruction-r1/objects/0755/ad9c7cecc1abde5f9da20189dad25b53bf0ff1c6abd7cfed5545455bbd7b1fc7"
+    }
+  },
+  {
+    "complete_original_label": "prior-qualified-native-reference/02/x86_64-linux-gnu-gcc-13",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 1023032,
+      "sha256": "d32b775cee11c3940d0ae8ca0cac87a0ff7d0506792b036100172134e8c0337c"
+    },
+    "occurrences": [
+      "retained-x64/02129/result.json/consumers/0/compiler",
+      "retained-x64/02129/result.json/consumers/1/compiler",
+      "retained-x64/03922/inventory-plan.json/reference_resolutions/3513/all_occurrences/0/reference",
+      "retained-x64/03922/inventory-plan.json/reference_resolutions/3513/all_occurrences/1/reference",
+      "retained-x64/03922/inventory-plan.json/reference_resolutions/3513/physical_source",
+      "retained-x64/03922/inventory-plan.json/reference_resolutions/3513/reference",
+      "retained-x64/17732/inventory-plan.json/reference_resolutions/3639/all_occurrences/0/reference",
+      "retained-x64/17732/inventory-plan.json/reference_resolutions/3639/all_occurrences/1/reference",
+      "retained-x64/17732/inventory-plan.json/reference_resolutions/3639/physical_source",
+      "retained-x64/17732/inventory-plan.json/reference_resolutions/3639/reference",
+      "retained-x64/17848/manifest.json/reference_resolutions/3639/all_occurrences/0/reference",
+      "retained-x64/17848/manifest.json/reference_resolutions/3639/all_occurrences/1/reference",
+      "retained-x64/17848/manifest.json/reference_resolutions/3639/physical_source",
+      "retained-x64/17848/manifest.json/reference_resolutions/3639/reference",
+      "retained-x64/18152/manifest.json/reference_resolutions/3639/all_occurrences/0/reference",
+      "retained-x64/18152/manifest.json/reference_resolutions/3639/all_occurrences/1/reference",
+      "retained-x64/18152/manifest.json/reference_resolutions/3639/physical_source",
+      "retained-x64/18152/manifest.json/reference_resolutions/3639/reference"
+    ],
+    "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+    "resolution_kind": "same_actual_original_path",
+    "retained_physical": {
+      "identity": {
+        "bytes": 1023032,
+        "sha256": "d32b775cee11c3940d0ae8ca0cac87a0ff7d0506792b036100172134e8c0337c"
+      },
+      "mode": 493,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-declared-reference-reconstruction-r1/objects/0755/d32b775cee11c3940d0ae8ca0cac87a0ff7d0506792b036100172134e8c0337c"
+    }
+  },
+  {
+    "complete_original_label": "prior-qualified-native-reference/03/x86_64-linux-gnu-ld.bfd",
+    "current_path_observation": null,
+    "declared_modes": [],
+    "identity": {
+      "bytes": 1359128,
+      "sha256": "41e1b3cc98a1248d89ed85d25eb2b89cc198e6b84827d4ca0d11c08c57a90426"
+    },
+    "occurrences": [
+      "retained-x64/01690/build.json/encoder/linker",
+      "retained-x64/01847/build.json/linker"
+    ],
+    "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+    "resolution_kind": "same_actual_original_path",
+    "retained_physical": {
+      "identity": {
+        "bytes": 1359128,
+        "sha256": "41e1b3cc98a1248d89ed85d25eb2b89cc198e6b84827d4ca0d11c08c57a90426"
+      },
+      "mode": 420,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/prior-native-published-tool-recovery-r1/objects/0644/41e1b3cc98a1248d89ed85d25eb2b89cc198e6b84827d4ca0d11c08c57a90426"
+    }
+  },
+  {
+    "complete_original_label": "prior-qualified-native-reference/04/libc_nonshared.a",
+    "current_path_observation": null,
+    "declared_modes": [],
+    "identity": {
+      "bytes": 5594,
+      "sha256": "3341391290ddd596521a61152b4e2612f4625cc85f737d875b918f6cfb2b2786"
+    },
+    "occurrences": [
+      "retained-x64/01316/build.json/platform_inputs//usr/lib/x86_64-linux-gnu/libc_nonshared.a",
+      "retained-x64/01690/build.json/append/platform_inputs//usr/lib/x86_64-linux-gnu/libc_nonshared.a",
+      "retained-x64/01690/build.json/platform_inputs//usr/lib/x86_64-linux-gnu/libc_nonshared.a"
+    ],
+    "path": "/usr/lib/x86_64-linux-gnu/libc_nonshared.a",
+    "resolution_kind": "same_actual_original_path",
+    "retained_physical": {
+      "identity": {
+        "bytes": 5594,
+        "sha256": "3341391290ddd596521a61152b4e2612f4625cc85f737d875b918f6cfb2b2786"
+      },
+      "mode": 420,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/prior-native-published-tool-recovery-r1/objects/0644/3341391290ddd596521a61152b4e2612f4625cc85f737d875b918f6cfb2b2786"
+    }
+  },
+  {
+    "complete_original_label": "prior-qualified-native-reference/05/cargo",
+    "current_path_observation": null,
+    "declared_modes": [
+      511
+    ],
+    "identity": {
+      "bytes": 40615904,
+      "sha256": "959e627e4d7b8d8b618d32ae7af795ce9f1544656822eb9d407b4fd76a4f53b0"
+    },
+    "occurrences": [
+      "qualified-originals/native-worker-qualification-r5/products/proof/result.json/tools/cargo",
+      "retained-x64/00186/result.json/tools/cargo"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo",
+    "resolution_kind": "same_actual_original_path",
+    "retained_physical": {
+      "identity": {
+        "bytes": 40615904,
+        "sha256": "959e627e4d7b8d8b618d32ae7af795ce9f1544656822eb9d407b4fd76a4f53b0"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/prior-native-published-tool-recovery-r1/objects/0600/959e627e4d7b8d8b618d32ae7af795ce9f1544656822eb9d407b4fd76a4f53b0"
+    }
+  },
+  {
+    "complete_original_label": "prior-qualified-native-reference/06/cargo-clippy",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 1359816,
+      "sha256": "12a715d13f2880fd3c69ae47a924c9254b1aabe7dc035dbef62b74bc1f41a1d2"
+    },
+    "occurrences": [
+      "qualified-originals/native-worker-qualification-r5/products/proof/result.json/tools/cargo-clippy",
+      "retained-x64/00186/result.json/tools/cargo-clippy"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo-clippy",
+    "resolution_kind": "same_actual_original_path",
+    "retained_physical": {
+      "identity": {
+        "bytes": 1359816,
+        "sha256": "12a715d13f2880fd3c69ae47a924c9254b1aabe7dc035dbef62b74bc1f41a1d2"
+      },
+      "mode": 493,
+      "path": "/Users/qianqi/chain-hia-913b-worker-io-aarch64-composition-r1/native-tool-extensions-r1/bin/cargo-clippy"
+    }
+  },
+  {
+    "complete_original_label": "prior-qualified-native-reference/07/cargo-fmt",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 3715536,
+      "sha256": "0ab8e9f733c46dc1b3e0c6588553526822b9ef2eb5260ff628fac422f3831836"
+    },
+    "occurrences": [
+      "qualified-originals/native-worker-qualification-r5/products/proof/result.json/tools/cargo-fmt",
+      "retained-x64/00186/result.json/tools/cargo-fmt"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo-fmt",
+    "resolution_kind": "same_actual_original_path",
+    "retained_physical": {
+      "identity": {
+        "bytes": 3715536,
+        "sha256": "0ab8e9f733c46dc1b3e0c6588553526822b9ef2eb5260ff628fac422f3831836"
+      },
+      "mode": 493,
+      "path": "/Users/qianqi/chain-hia-913b-worker-io-aarch64-composition-r1/native-tool-extensions-r1/bin/cargo-fmt"
+    }
+  },
+  {
+    "complete_original_label": "prior-qualified-native-reference/08/clippy-driver",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 17043928,
+      "sha256": "8b39f6755f61645a6c5a4bd1a43f05288c9ceb1ec3a8a9de43d9a1cc0b42a9bc"
+    },
+    "occurrences": [
+      "qualified-originals/native-worker-qualification-r5/products/proof/result.json/tools/clippy-driver",
+      "retained-x64/00186/result.json/tools/clippy-driver"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/clippy-driver",
+    "resolution_kind": "same_actual_original_path",
+    "retained_physical": {
+      "identity": {
+        "bytes": 17043928,
+        "sha256": "8b39f6755f61645a6c5a4bd1a43f05288c9ceb1ec3a8a9de43d9a1cc0b42a9bc"
+      },
+      "mode": 493,
+      "path": "/Users/qianqi/chain-hia-913b-worker-io-aarch64-composition-r1/native-tool-extensions-r1/bin/clippy-driver"
+    }
+  },
+  {
+    "complete_original_label": "prior-qualified-native-reference/09/rustc",
+    "current_path_observation": null,
+    "declared_modes": [
+      511
+    ],
+    "identity": {
+      "bytes": 2333568,
+      "sha256": "db0c9200524653ed0ff20a2950b49402879887ad4932c4de18606df9de5cf3d9"
+    },
+    "occurrences": [
+      "qualified-originals/native-worker-qualification-r5/products/proof/result.json/tools/rustc",
+      "retained-x64/00186/result.json/tools/rustc"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+    "resolution_kind": "same_actual_original_path",
+    "retained_physical": {
+      "identity": {
+        "bytes": 2333568,
+        "sha256": "db0c9200524653ed0ff20a2950b49402879887ad4932c4de18606df9de5cf3d9"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/prior-native-published-tool-recovery-r1/objects/0600/db0c9200524653ed0ff20a2950b49402879887ad4932c4de18606df9de5cf3d9"
+    }
+  },
+  {
+    "complete_original_label": "prior-qualified-native-reference/10/rustdoc",
+    "current_path_observation": null,
+    "declared_modes": [
+      511
+    ],
+    "identity": {
+      "bytes": 16728448,
+      "sha256": "d92720efab2830957ef332a7c4b3386f7177bae34a457b601344f6f3f629d60f"
+    },
+    "occurrences": [
+      "qualified-originals/native-worker-qualification-r5/products/proof/result.json/tools/rustdoc",
+      "retained-x64/00186/result.json/tools/rustdoc"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustdoc",
+    "resolution_kind": "same_actual_original_path",
+    "retained_physical": {
+      "identity": {
+        "bytes": 16728448,
+        "sha256": "d92720efab2830957ef332a7c4b3386f7177bae34a457b601344f6f3f629d60f"
+      },
+      "mode": 511,
+      "path": "/Users/qianqi/chain-hia-913b-worker-log-cargo-arm64-publication-controls-b-r1/five-original-native-tools-capture-r1/originals/rustdoc"
+    }
+  },
+  {
+    "complete_original_label": "prior-qualified-native-reference/11/rustfmt",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 5085904,
+      "sha256": "bcf95b78e41f5de49d4e2f736f03cfff47ae135515edaaa984921d5256f18d63"
+    },
+    "occurrences": [
+      "qualified-originals/native-worker-qualification-r5/products/proof/result.json/tools/rustfmt",
+      "retained-x64/00186/result.json/tools/rustfmt"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustfmt",
+    "resolution_kind": "same_actual_original_path",
+    "retained_physical": {
+      "identity": {
+        "bytes": 5085904,
+        "sha256": "bcf95b78e41f5de49d4e2f736f03cfff47ae135515edaaa984921d5256f18d63"
+      },
+      "mode": 493,
+      "path": "/Users/qianqi/chain-hia-913b-worker-io-aarch64-composition-r1/native-tool-extensions-r1/bin/rustfmt"
+    }
+  }
+]

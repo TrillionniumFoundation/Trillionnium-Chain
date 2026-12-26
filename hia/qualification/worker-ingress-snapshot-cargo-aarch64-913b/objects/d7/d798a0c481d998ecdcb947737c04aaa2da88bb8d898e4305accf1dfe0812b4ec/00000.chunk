@@ -1,0 +1,4 @@
+
+thread 'main' (192) panicked at crates/trnm-worker-agent/build_worker_ingress_snapshot_aarch64.rs:32:10:
+verified ARM Snapshot linker script metadata is missing: NotPresent
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

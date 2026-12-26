@@ -16,6 +16,7 @@ journal-record-capacity-candidate = []
 shell-program-candidate = []
 decisions-candidate = []
 task-lock-candidate = []
+ingress-snapshot-candidate = []
 
 [build-dependencies]
 hex = "0.4"

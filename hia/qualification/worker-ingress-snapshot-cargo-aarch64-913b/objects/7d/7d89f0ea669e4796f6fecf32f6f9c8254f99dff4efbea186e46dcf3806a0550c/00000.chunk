@@ -1,0 +1,6 @@
+
+thread 'main' (174) panicked at crates/trnm-worker-task-state-boundary/ingress_snapshot_aarch64_build.rs:169:5:
+assertion `left == right` failed: unsupported Worker Snapshot profile
+  left: ""
+ right: "aarch64-direct"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

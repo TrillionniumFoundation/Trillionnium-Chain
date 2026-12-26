@@ -1,0 +1,6 @@
+
+thread 'main' (124) panicked at crates/trnm-worker-agent/build.rs:458:13:
+assertion `left == right` failed: unsupported Worker ingress update profile
+  left: "unknown"
+ right: "selfhost"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

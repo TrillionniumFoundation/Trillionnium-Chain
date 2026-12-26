@@ -1,0 +1,4 @@
+
+thread 'main' (2578881) panicked at crates/trnm-worker-task-state-boundary/clock_build.rs:131:5:
+Worker decisions profile requires the decisions-candidate boundary feature
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

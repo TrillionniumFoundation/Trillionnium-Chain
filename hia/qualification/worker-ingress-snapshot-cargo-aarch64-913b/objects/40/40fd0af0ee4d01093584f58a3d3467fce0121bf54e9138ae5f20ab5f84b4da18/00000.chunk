@@ -1,0 +1,4 @@
+
+thread 'main' (166) panicked at crates/trnm-worker-task-state-boundary/ingress_snapshot_aarch64_build.rs:178:5:
+native ARM Snapshot requires a little-endian 64-bit Linux AArch64 host and target
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

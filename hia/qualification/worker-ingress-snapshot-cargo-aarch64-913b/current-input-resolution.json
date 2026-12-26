@@ -1,0 +1,40 @@
+{
+  "all_bytes_and_ordered_json_reconstructed_equal": true,
+  "compact_identity": {
+    "bytes": 18047898,
+    "sha256": "7b56b477f3729a0a8262ec503535d472538e525c824a808fc1558caf5a781d1b"
+  },
+  "complete_original_json_retained_separately": true,
+  "original_identity": {
+    "bytes": 20193805,
+    "sha256": "d744db4c2d632601457d2aa3d8dd4145a4fd262c5030746ab8fd414a4119c777"
+  },
+  "part_limit_bytes": 8388608,
+  "parts": [
+    {
+      "identity": {
+        "bytes": 8388608,
+        "sha256": "aa2780307bb39738bf18c965dfe2602d0c602278828ec95a9a6248758481af58"
+      },
+      "offset": 0,
+      "path": "byte-parts/current-input-resolution/00000.chunk"
+    },
+    {
+      "identity": {
+        "bytes": 8388608,
+        "sha256": "8de5ce8841a003e5846a02ad362e48c0f798cb55c93b47f354734b3861878a78"
+      },
+      "offset": 8388608,
+      "path": "byte-parts/current-input-resolution/00001.chunk"
+    },
+    {
+      "identity": {
+        "bytes": 1270682,
+        "sha256": "7439b046f8159d516e224c2c075cb26432382daa591bf93724b61d5f0a1c9c82"
+      },
+      "offset": 16777216,
+      "path": "byte-parts/current-input-resolution/00002.chunk"
+    }
+  ],
+  "schema": "trnm.complete-ordered-json-byte-parts.v1"
+}

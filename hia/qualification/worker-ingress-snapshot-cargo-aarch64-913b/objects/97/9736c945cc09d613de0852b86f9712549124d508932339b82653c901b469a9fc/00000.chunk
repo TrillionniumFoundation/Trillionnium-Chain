@@ -1,0 +1,6 @@
+
+thread 'main' (190) panicked at crates/trnm-worker-agent/build_worker_ingress_snapshot_aarch64.rs:26:5:
+assertion `left == right` failed: verified ARM Snapshot boundary metadata is missing
+  left: Ok("unknown")
+ right: Ok("aarch64-direct")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

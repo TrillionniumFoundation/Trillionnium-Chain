@@ -1,4 +1,8 @@
 #[cfg(unix)]
+#[path = "build_worker_ingress_snapshot_aarch64.rs"]
+mod worker_ingress_snapshot_aarch64;
+
+#[cfg(unix)]
 #[path = "build_worker_ingress_flush_update_aarch64.rs"]
 mod worker_ingress_flush_update_aarch64;
 
@@ -99,6 +103,14 @@ fn configure_direct_decisions() -> bool {
 }
 
 fn main() {
+    println!("cargo::rustc-check-cfg=cfg(worker_ingress_snapshot_v1_hia)");
+    #[cfg(unix)]
+    let _ = worker_ingress_snapshot_aarch64::configure_if_selected();
+    #[cfg(not(unix))]
+    assert!(
+        std::env::var_os("TRNM_WORKER_INGRESS_SNAPSHOT_PROFILE").is_none(),
+        "native Worker Snapshot requires Linux AArch64"
+    );
     configure_direct_clock();
     let direct_decisions = configure_direct_decisions();
     #[cfg(unix)]

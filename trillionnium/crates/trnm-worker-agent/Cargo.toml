@@ -45,6 +45,11 @@ worker-task-lock-candidate = [
     "trnm-worker-task-state-boundary/task-lock-candidate",
 ]
 
+worker-ingress-snapshot-candidate = [
+    "dep:trnm-worker-task-state-boundary",
+    "trnm-worker-task-state-boundary/ingress-snapshot-candidate",
+]
+
 [dependencies]
 trnm-worker-task-state-boundary = { version = "=0.1.0", path = "../trnm-worker-task-state-boundary", optional = true }
 anyhow = "1"

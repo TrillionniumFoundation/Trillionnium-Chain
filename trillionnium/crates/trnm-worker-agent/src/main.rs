@@ -22,6 +22,8 @@ mod commit_salt;
 mod dispatch;
 mod flush;
 mod flush_submission;
+#[cfg(worker_ingress_snapshot_v1_hia)]
+mod ingress_snapshot_consumer_v1;
 mod proof_adapter;
 mod worker_journal;
 mod workflow;
@@ -373,6 +375,10 @@ impl std::ops::DerefMut for IngressSnapshot {
     }
 }
 
+#[cfg(worker_ingress_snapshot_v1_hia)]
+pub(crate) use ingress_snapshot_consumer_v1::load_ingress_snapshot;
+
+#[cfg(not(worker_ingress_snapshot_v1_hia))]
 pub(crate) fn load_ingress_snapshot(path: &Path) -> Result<IngressSnapshot> {
     let bytes = worker_journal::read_raw(path)?;
     Ok(IngressSnapshot {

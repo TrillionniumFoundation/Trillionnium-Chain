@@ -1,0 +1,1092 @@
+{
+  "actual_admission_runtime": {
+    "1a2b18b85e7-d253-2e038": {
+      "complete": true,
+      "durable": true,
+      "job_id": "1a2b18b85e7-d253-2e038",
+      "launch_nonce": "3f297c9612de5588768a6cded376e3a9",
+      "natural_exit_code": 0,
+      "subject": {
+        "identity": {
+          "bytes": 24243,
+          "sha256": "04525ae42c80c7754bb82466afa931564ec03dbf7db2816a63a743736001c153"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/complete-current-artifact-admission-r6/result.json"
+      }
+    }
+  },
+  "actual_original_qualification_reports": {
+    "arm": {
+      "identity": {
+        "bytes": 26032,
+        "sha256": "526b0c5f01236aafbbf309b46afe976b639d79ba60d4d0d4f44149ff9202bd50"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r5/result.json"
+    },
+    "compiled_build_script_controls": {
+      "identity": {
+        "bytes": 11839,
+        "sha256": "f19e334bef634c4461c067143e5ca628211795ba05bb22fd79ca778dbc790ae5"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/actual-build-script-controls-r1/result.json"
+    },
+    "complete_x64_qualification_tools_and_runtime_originals": {
+      "identity": {
+        "bytes": 102340,
+        "sha256": "459b6b9518c390b8f2ca2a05926d73e5d57cb13ec86792d0d4ddd7f1ea92a2ac"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/result.json"
+    },
+    "x64": {
+      "identity": {
+        "bytes": 940744,
+        "sha256": "9f098ea809a215ef2db9926df8712e3a70b70e26b76cdef73245754952c0139b"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/9f098ea809a215ef2db9926df8712e3a70b70e26b76cdef73245754952c0139b",
+      "physical_mode": 384
+    },
+    "x64_originals": {
+      "identity": {
+        "bytes": 102340,
+        "sha256": "459b6b9518c390b8f2ca2a05926d73e5d57cb13ec86792d0d4ddd7f1ea92a2ac"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/result.json"
+    }
+  },
+  "actual_original_runtime_parts": [
+    {
+      "identity": {
+        "bytes": 1123,
+        "sha256": "297ca1b8d2c0d1169a3cd0e37fd625973099b224190e7f18c6061e22e849e983"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/snapshot-build-script-controls-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1977,
+        "sha256": "d2de855cd2796c08519aa2e5e003d1cedf6ee0693cfa234da8c092703f4b3822"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-09/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 4586,
+        "sha256": "43e3eaf4849597186e3bdba509a18813308dd92f00f5381111fa6206658f7226"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-08/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1914,
+        "sha256": "867270ed88ad92aa3865902241a64304e4202399e0167858dee4a4aca5acc814"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-01/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 4524,
+        "sha256": "c3900a99aa86bdc5bae359e459c0c3612664f6765867ac37aa470b40477a5474"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-06/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1931,
+        "sha256": "f6d7f770ef494b27ad0832e545cc679a5f019226253aa1f4f8179a8e96c958a2"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-15/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1101,
+        "sha256": "fad8b8390c96bdde0e5d7755fc71f16960a43c38de23c0f13f655ebdcb740bc8"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-12/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1119,
+        "sha256": "514d0fcb6e7e434ed5330a2917686e686d6074d8bbc785ce3ab104cc30390a14"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-13/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1955,
+        "sha256": "f34a666ceceb0046791d52753ee90e6a51aab0e60686cb7a388da163e641cb8d"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-14/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2761,
+        "sha256": "9fddbf258e3bc95ec4046df36d0e66180284f3660bf25cec21c4afacc1cd45af"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-03/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1095,
+        "sha256": "320950b00c04e093fb89ff7e3968e59e2db5a96c47eadd048e3e15ad6aa61ecd"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-04/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1048,
+        "sha256": "dfe120ef9d8082c99bfa0e72343b5a393f172c53abaed47f0468d7c23b41d504"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-07-parser-failure/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1922,
+        "sha256": "9461f58513c288fddfa328c837298935bd731962157cb7dfbbec3afdf41dba94"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-05/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1942,
+        "sha256": "04353f74f974ae41640f35781d74ff37f27e1bdc650343dbb0d65a597d34e099"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-02/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1882,
+        "sha256": "f666ded2d1ca1dcc5fe44ccc2e8c6d3091a65f9a56dabc25284fc8c82a03df31"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-20/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1123,
+        "sha256": "627c202ff4ee88c73f18de6c26f78dfe7437301e602bbcb3130ad9793c14901e"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-18/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1099,
+        "sha256": "3faa251fe9df8c27309ae94e1a98db8709dfd5e168e788f3eba9a07ff4bc49ec"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-11/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1960,
+        "sha256": "90c75ca11c1c490258a93e77c482a1109395df6ebef150eaff98a5a49f0bc836"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-16/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1119,
+        "sha256": "072f1244086bc0619f502a67b86069786381c0c84dd32eccd877b06892280128"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-17/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1085,
+        "sha256": "03c74913347b10ec2fecee08b8b4b8a783c05b04d3369d4ca7f8f1202bb37c0f"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-10/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1110,
+        "sha256": "5d1be3c1fd1b28c722a74cd5d5202f2b8fe5c8181db696186e8a9c8534cbcf5a"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/runtime-originals-r1/part-19/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1725,
+        "sha256": "7cbaafa1a8776cae1d8c028e6accbe4f469e6bcbccae01bcaa12cf32b41b705c"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/source-publication-definition-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1215,
+        "sha256": "5b556c9700c9240d907b46fc1e7483b3f5cbd2c4e9080b2e3f76eb582c6090e7"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/current-inventory-after-source-restoration-definition-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2048,
+        "sha256": "fdf91d53e8f8d0797b5362e5b55b0f22a71fa100db4f2fc50e15a45bfafc0e28"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/qualified-source-restoration-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1119,
+        "sha256": "ff3f8d3ecf5410dfb5e24de5653fd36645af43bd252c5764ee08215762fe36ac"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/publisher-definition-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1088,
+        "sha256": "d8ef43b91e1948db347637f466bd9c9867ae19a3b3ef5eca81bf0396535f4351"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-metadata-transfer-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1172,
+        "sha256": "e0512fc30dc0a4bbb53da413f09249aaf53225b1a944704d3555d160124124ab"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/current-artifact-inventory-failure-runtime-r3/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1114,
+        "sha256": "e4cfead5144b3f3983f032b98e7af556331b47100ee23c6038782e045ed20ef9"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/consumer-entry-complete-source-chain-runtime-r2/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1168,
+        "sha256": "5d5f5585718ea61d4fdeb8b438735c41d5cdb1c4547e1f8b67f254c9223569ee"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/current-artifact-inventory-failure-runtime-r4/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 3680,
+        "sha256": "c4a4a13c3e50fd114a66fe2f5aed15ddd49df84f3d62a607e5c1bfdb3295815a"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-worker-control-runtime-r2/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1186,
+        "sha256": "7fa8b9da3cf757093bcd9fd0d5b30cf3a44de2d95d5f5320ee792124de73601b"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/current-artifact-inventory-failure-runtime-r5/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1164,
+        "sha256": "40afa89e10bd859d5feb409362fc401badb3068f57fe6fb61e1c16293968ba34"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/current-artifact-inventory-failure-runtime-r2/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1152,
+        "sha256": "7d26fec4040913485c373ad8698d601c037b4ccb346ef1f302af67ef1330de55"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/snapshot-build-script-control-definition-sub-r1/definition-r2/runtime-originals-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1125,
+        "sha256": "c63bcb900f7310e2aae66392e072a25a87d52f84fffb747003662cc61f8e280a"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/snapshot-build-script-control-definition-sub-r1/runtime-originals-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2076,
+        "sha256": "873fb48810299307e9021bad39bef18abaf9790279588ea52e99625d73262d27"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/exact-source-restoration-definition-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1151,
+        "sha256": "2d253923e41bc772f124fb57ec0d5b4bf512b69a9395176d13c5be784c36aa59"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/consumer-entry-final-admission-definition-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1106,
+        "sha256": "7a80de818ae73c3b5ea946e3a2bc8f2b0a599be32afeec881bd8067441dcfac1"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-worker-runtime-r3/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1115,
+        "sha256": "8ceeddd6052c790a3d56206ff8b8fab7c8cba133413cc7199c92a27a97e269d1"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/consumer-entry-source-application-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1108,
+        "sha256": "abad7da287ac7a213993065602041f6245e42cd5287adbf0afa1e60c9b9a44fb"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-worker-runtime-r4/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2102,
+        "sha256": "17483db46150a5ef2e393b8af36829d35b5a5f789e767b62560b9086bf44c0d6"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/prior-native-tool-recovery-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1973,
+        "sha256": "5a0ab7c10821e4a7b4b2e635c03311d400da5fd1a98b1642d233f16e8660d323"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-worker-runtime-r5/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 3664,
+        "sha256": "08b4941be302fc01b56e042e70e37e8e039734dbb93c6027666671c18f455cdc"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-worker-runtime-r2/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1128,
+        "sha256": "7f64fdec6c7ab84675697fd5757ac1baf76c657cf25e032182d810e56c4d032a"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/source-publication-input-binding-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1200,
+        "sha256": "06d64f01ef0a1d47443988e8043b2678b2c9ebe241041434a660b9cd02561de1"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/current-inventory-definition-runtime-r6/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1149,
+        "sha256": "741aedccaf8ad1698a1c820288d0df5645f3d1cdbb8f83351208f436b72887a5"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reception-r1/transfer-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 3991,
+        "sha256": "6d18358101f286d3dc9cea9b5c7f1ecb2dd2f5b9ac4d75acb708739b343fa5a5"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reception-r1/definition-and-closure-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1105,
+        "sha256": "f17be16970d31b2f3f544bca5035a93dfff8e7bdf2ec4b7b298fadf4c812839c"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reception-r1/transfer-r1/incoming/sidecar-runtime-001-result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1120,
+        "sha256": "bf0c66393556743ee0dac282d12598507e6bd0d5789ad7eb4375c4befe747486"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-worker-envelope-runtime-r4/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1088,
+        "sha256": "c44852c22756f52cb4f5b1b0dbb6fb61d34a6fa0dc92a47e711491d8740dc499"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-worker-envelope-runtime-r3/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1153,
+        "sha256": "fc40a5d398a8b3971a347bb1644725265a7df091c1f1e0627edf92e093d2bc4d"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/snapshot-build-script-control-definition-runtime-r3/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1936,
+        "sha256": "0538cde305966a4a72321cf73c1ba57c242bb22bb3c216051125ef402c9866e2"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-metadata-import-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1142,
+        "sha256": "610ca73e0bfd920ac81aecada46be210ffc2b1909df8fe8816d8e0831df05d23"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-worker-envelope-runtime-r5/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1156,
+        "sha256": "6afa47db11816d795a299c190af4d9c7ef488ce2856bc0171fa2ea8d4a95df6e"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/prior-native-pool-recovery-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1807,
+        "sha256": "38c814ef3129e9af576fccf6283041eac168f469e0ea8ed00f423cb8a1e502b3"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/current-inventory-definition-runtime-r3-r4/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2021,
+        "sha256": "339da6d7df87e8b261b51c4757cfa11f84c1d449ad5582cfe4e9187c9eaf11d2"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/inventory-and-assembly-definition-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1129,
+        "sha256": "1776fc1fc6f72c4f80249d09d74ad1694a9dc1ff956a6a37d6d9d56237b8dbe3"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/complete-pre-x64-source-chain-r1/runtime-originals-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1200,
+        "sha256": "ab76b1711e9c51367cec7f591332345bb3cc4e444ed275194fbdfbac85aa3fc4"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/complete-pre-x64-source-chain-r1/published-import-r1-failure-recovery-r1/runtime-originals-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2031,
+        "sha256": "a4bb957849b7bb480e857b14ad01eada07ad1bad1296e42e406219f18811e08d"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/complete-pre-x64-source-chain-r1/runtime-originals-r2/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1182,
+        "sha256": "29b6257325890dfc65e03e459981cc3fcd40e23d594bd4604c456e032a35899c"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/complete-pre-x64-source-chain-r1/published-original-recovery-r1/runtime-originals-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2082,
+        "sha256": "5de012319b98f621bd55b9ece60ec92017f7ca2e1237c047af0ea23cfc19f343"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/sparse-provenance-and-restoration-definition-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1121,
+        "sha256": "5fc61a29e9d1e5dbd104a304ef5a34aa4bd2d2ed60600c1a9519a90214833df1"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/source-publication-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1128,
+        "sha256": "e3d17b1abfdf8f668d8c8da4a0bae084b61b7c4ece3fd0a15e21a760778861f6"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/consumer-entry-complete-source-chain-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2000,
+        "sha256": "b425163ecf5731ce69bcb6cc89c381c92cf6fa81bb71b1e6f4e01baf81c04996"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-cargo-package-entry-alias-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1160,
+        "sha256": "b35cb1465be0c6dfd4fe571946eed76bbd5a0c43f80387446048bd5b180fd57d"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/consumer-entry-final-source-admission-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2017,
+        "sha256": "2b293454eaac5feec274bbfa6cc1eea83be3869e977da64b7d585a96f5f8e523"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/consumer-entry-source-repair-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1152,
+        "sha256": "784933f4d716e909dcc57f534a9053285ae7a06fcab8c2c31fab4deecf907fe5"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/current-artifact-inventory-failure-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2136,
+        "sha256": "2909404352966ad71877f6ccbc0492d797beb6cd7e937a79ccdb3cdea4a12ef4"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/qualified-source-change-observations-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2028,
+        "sha256": "3f11ef6e6f67f8814c6ce589872e4ad34d32ff593fb855c8369ddb0b49d0822f"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/consumer-entry-metadata-application-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2098,
+        "sha256": "3cc2430245c6ab04a4f738b26426ed82fee6470fe4323a6ee65c3a15fa9cb895"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/final-pre-inventory-bindings-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1124,
+        "sha256": "351f520796ed973d8b739b4cb7c1d24b8644d065dd1679908be3113e983d0ee6"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-matrix-definition-r2/runtime-originals-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1158,
+        "sha256": "8c6f196dcb48d21184811169af8054799c7415b12f98cb28aa7dd1b5a29d1f3c"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/source-overlay-definition-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2163,
+        "sha256": "27bc3d83f99a6034c308d0483199439f6f4074f3874e1ff11f7dc4aaf062d621"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/command-adapter-definition-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2097,
+        "sha256": "f6ad7c1d0b3c4fe7abb83470a67168001520510406feb71255869b240240160a"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/definition-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1199,
+        "sha256": "35755f33c35bd78c84179cf5f6c0e54c1c503e0bed487ed6f67e14bcd9516fa2"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-failure-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1203,
+        "sha256": "436614c69b74e13003b5fe09e976817dc0ecb99fa4287c8fe035219aa74d46a1"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2856,
+        "sha256": "4f3c35cabf46b4bd6145b6c27c0f724b9234ddf67d3554e2646a177b6a9cc5aa"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-worker-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1980,
+        "sha256": "cfa9e6fb792567758eb3720f472c3a809e92564ffa7d8234c15b9136c88f4f07"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-metadata-import-runtime-r2/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1165,
+        "sha256": "748a8d1cca9b6d3151416533168d20e1c38d9b6e85a039d220e106119c9a45fb"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/snapshot-build-script-envelope-definition-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1186,
+        "sha256": "6eafbadb2e26857f4d42bc487ab723b3d7f5a2bacf954376124dc0eb5e603fd7"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/current-inventory-definition-runtime-r5/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 4033,
+        "sha256": "a5c57e1f4489fc7d7a5c6bb2716a0b4cb179c84453e98f7ef73e41d4d327a0ee"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/current-missing-reference-diagnosis-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1163,
+        "sha256": "0cdf5888328ce349dd4fbe10e85736f6fef7091f167065964644f04f26982683"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/peer-b-writer-original-rust-readback-r2/runtime-originals-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2136,
+        "sha256": "47e9925ee71df28c72872d6a35b82d93326d2fdcd50df928910c2ed7952521e9"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/desktop-load-alias-synchronization-originals-r1/final-admission-transfer-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1171,
+        "sha256": "987525a2d769ff85f097d64f24ee828d8d65f06866f0bf0c078652ad2a061c9a"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/desktop-load-alias-synchronization-originals-r1/mirror-runtime-originals-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2116,
+        "sha256": "fbb6c1305d936e40ed3aad897be04f176b1a068b835ae511dc3c2b17f154e153"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/desktop-load-alias-synchronization-originals-r1/source-capsule-transfer-runtime-r1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2136,
+        "sha256": "47e9925ee71df28c72872d6a35b82d93326d2fdcd50df928910c2ed7952521e9"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/47e9925ee71df28c72872d6a35b82d93326d2fdcd50df928910c2ed7952521e9"
+    },
+    {
+      "identity": {
+        "bytes": 2116,
+        "sha256": "fbb6c1305d936e40ed3aad897be04f176b1a068b835ae511dc3c2b17f154e153"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/fbb6c1305d936e40ed3aad897be04f176b1a068b835ae511dc3c2b17f154e153"
+    },
+    {
+      "identity": {
+        "bytes": 7444,
+        "sha256": "ba6192fb5e1c6018d82407a30b392ed77208f46823ed2a7a431eb38a06479168"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/ba6192fb5e1c6018d82407a30b392ed77208f46823ed2a7a431eb38a06479168"
+    },
+    {
+      "identity": {
+        "bytes": 1125,
+        "sha256": "9d3deda807fafb479a20a927dbf11e57d784540fe261fe7f3582cb03146500b9"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/9d3deda807fafb479a20a927dbf11e57d784540fe261fe7f3582cb03146500b9"
+    },
+    {
+      "identity": {
+        "bytes": 1078,
+        "sha256": "1d97510057852dcc46bccb562bf12162ce450d5217c16164067d2ea923277e14"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/1d97510057852dcc46bccb562bf12162ce450d5217c16164067d2ea923277e14"
+    },
+    {
+      "identity": {
+        "bytes": 1948,
+        "sha256": "38bfa835390eb013f973f6812121ab9059669374f78f7d91aabadcf6ead5a147"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/38bfa835390eb013f973f6812121ab9059669374f78f7d91aabadcf6ead5a147"
+    },
+    {
+      "identity": {
+        "bytes": 1929,
+        "sha256": "e5e3fb2f43632e10580b9ed3b1ea81c967ae196305baad2b08bf2a6f27385a63"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/e5e3fb2f43632e10580b9ed3b1ea81c967ae196305baad2b08bf2a6f27385a63"
+    },
+    {
+      "identity": {
+        "bytes": 3732,
+        "sha256": "a8f0f048c4ae0c04f3599ed44b15c62a6a203824d7588708e12dfd6f7c7838a7"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/a8f0f048c4ae0c04f3599ed44b15c62a6a203824d7588708e12dfd6f7c7838a7"
+    },
+    {
+      "identity": {
+        "bytes": 2834,
+        "sha256": "d43613429a4e77dd1a23f163bd15164f6f7f8e6c3d5bdcbe5110106834dbd407"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/d43613429a4e77dd1a23f163bd15164f6f7f8e6c3d5bdcbe5110106834dbd407"
+    },
+    {
+      "identity": {
+        "bytes": 812,
+        "sha256": "70907f74a219f29a419d9fb5161ccebe2ea021983eaad58acc4726dfda0fdaab"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/70907f74a219f29a419d9fb5161ccebe2ea021983eaad58acc4726dfda0fdaab"
+    },
+    {
+      "identity": {
+        "bytes": 1825,
+        "sha256": "f227bb201ad827f1f5c94d3a06e6ef3b31af9ec8560618834f94614e07b5fbbc"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/f227bb201ad827f1f5c94d3a06e6ef3b31af9ec8560618834f94614e07b5fbbc"
+    },
+    {
+      "identity": {
+        "bytes": 3511,
+        "sha256": "4a883083b8491ae003b9678ad16e5db6c10c1226e097a636222d82f51e40a54b"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/4a883083b8491ae003b9678ad16e5db6c10c1226e097a636222d82f51e40a54b"
+    },
+    {
+      "identity": {
+        "bytes": 2708,
+        "sha256": "5aa84e387462a14a99be6ed51b94d088c23384e7d3d33e4f60c5dd3b6bac8997"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/5aa84e387462a14a99be6ed51b94d088c23384e7d3d33e4f60c5dd3b6bac8997"
+    },
+    {
+      "identity": {
+        "bytes": 1098,
+        "sha256": "8e2b7b3f4046c72343538378d75823fad7c4e08f809e3ef1a6da448053976f2e"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/8e2b7b3f4046c72343538378d75823fad7c4e08f809e3ef1a6da448053976f2e"
+    },
+    {
+      "identity": {
+        "bytes": 1907,
+        "sha256": "b5477314538cf3c6268e5f06f28680fdd5573caa9e150cd8e123857175fbcd7d"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/b5477314538cf3c6268e5f06f28680fdd5573caa9e150cd8e123857175fbcd7d"
+    },
+    {
+      "identity": {
+        "bytes": 1928,
+        "sha256": "f6511ff087d144f5abade21930ba36607a751e31e5bbd8a3d9db4ee120225863"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/f6511ff087d144f5abade21930ba36607a751e31e5bbd8a3d9db4ee120225863"
+    },
+    {
+      "identity": {
+        "bytes": 1927,
+        "sha256": "7213f12cbd22d52483b33e5db214a161a7d4f10242532b845c3816aa9dab348b"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/7213f12cbd22d52483b33e5db214a161a7d4f10242532b845c3816aa9dab348b"
+    },
+    {
+      "identity": {
+        "bytes": 1043,
+        "sha256": "091b4da54d2d699b2834c74226388b3b0041269fda3c0d4c1dc1afbdfa73752e"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/091b4da54d2d699b2834c74226388b3b0041269fda3c0d4c1dc1afbdfa73752e"
+    },
+    {
+      "identity": {
+        "bytes": 2887,
+        "sha256": "029e9f1505da989a3085de41d82a2565d2332e37370e7b78c6c61b26f460849d"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/029e9f1505da989a3085de41d82a2565d2332e37370e7b78c6c61b26f460849d"
+    },
+    {
+      "identity": {
+        "bytes": 3683,
+        "sha256": "1c23f04922c3b26ecfd31031e5dc3af10445d989e519e2b69dfae44e6af6e70b"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/1c23f04922c3b26ecfd31031e5dc3af10445d989e519e2b69dfae44e6af6e70b"
+    },
+    {
+      "identity": {
+        "bytes": 1084,
+        "sha256": "fc07c65b56226f1d69ebd69961e0ea7a4a12c39193c75c5dd7225d23b13f3df6"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/fc07c65b56226f1d69ebd69961e0ea7a4a12c39193c75c5dd7225d23b13f3df6"
+    },
+    {
+      "identity": {
+        "bytes": 1107,
+        "sha256": "aed8c7ac155b704bf90a4ecc8d7aa9ebce834963f37a05b8eae192f4d90d55ab"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/aed8c7ac155b704bf90a4ecc8d7aa9ebce834963f37a05b8eae192f4d90d55ab"
+    },
+    {
+      "identity": {
+        "bytes": 1098,
+        "sha256": "514a1a1d8395d2aa4601ed161614601868378d9b182641ff85cbb008f337ff41"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/514a1a1d8395d2aa4601ed161614601868378d9b182641ff85cbb008f337ff41"
+    },
+    {
+      "identity": {
+        "bytes": 1112,
+        "sha256": "8f5d9b1dc907a89e8db6c9079e617f9cfed450a7ddd8f12c73b11d70b3499fcb"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/8f5d9b1dc907a89e8db6c9079e617f9cfed450a7ddd8f12c73b11d70b3499fcb"
+    },
+    {
+      "identity": {
+        "bytes": 1058,
+        "sha256": "a2be7cb958c495e7c74094520123748d7c0f833f179591a5502a41af826bac87"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/a2be7cb958c495e7c74094520123748d7c0f833f179591a5502a41af826bac87"
+    },
+    {
+      "identity": {
+        "bytes": 1068,
+        "sha256": "fd9d51f774d4b5e4076da39aa33c8cfa139f34c120c4ee7eeadf2ee3d97c1164"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/fd9d51f774d4b5e4076da39aa33c8cfa139f34c120c4ee7eeadf2ee3d97c1164"
+    },
+    {
+      "identity": {
+        "bytes": 1086,
+        "sha256": "559bf3eaddd2aaccf6085e33cec8aa6a8c6f4cc4f31022fd3a227d7ed0b9911b"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/559bf3eaddd2aaccf6085e33cec8aa6a8c6f4cc4f31022fd3a227d7ed0b9911b"
+    },
+    {
+      "identity": {
+        "bytes": 1118,
+        "sha256": "82e8a61be5790cd03fe36c8ccb6cba0c6cbf3d74abbe545749713aedbf290700"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/82e8a61be5790cd03fe36c8ccb6cba0c6cbf3d74abbe545749713aedbf290700"
+    },
+    {
+      "identity": {
+        "bytes": 1124,
+        "sha256": "91cb1219e20b3ae48c2123490a082e2e21269f65ae4573b75430813d96956a2b"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/91cb1219e20b3ae48c2123490a082e2e21269f65ae4573b75430813d96956a2b"
+    },
+    {
+      "identity": {
+        "bytes": 1126,
+        "sha256": "8e4808212447026cb4d7327f415d8c91a389501ec08f84cd4c38ce5b99eb7de0"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/8e4808212447026cb4d7327f415d8c91a389501ec08f84cd4c38ce5b99eb7de0"
+    },
+    {
+      "identity": {
+        "bytes": 2917,
+        "sha256": "0368ba5110a9787e79d25c96ee1bce0e9411f44e86bb09b03ab12fb559508d90"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/0368ba5110a9787e79d25c96ee1bce0e9411f44e86bb09b03ab12fb559508d90"
+    },
+    {
+      "identity": {
+        "bytes": 1103,
+        "sha256": "407053f50cda3ec879f9d5e27252034446775851b06c9784a84e40a81e12e990"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/407053f50cda3ec879f9d5e27252034446775851b06c9784a84e40a81e12e990"
+    },
+    {
+      "identity": {
+        "bytes": 1105,
+        "sha256": "f17be16970d31b2f3f544bca5035a93dfff8e7bdf2ec4b7b298fadf4c812839c"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/f17be16970d31b2f3f544bca5035a93dfff8e7bdf2ec4b7b298fadf4c812839c"
+    },
+    {
+      "identity": {
+        "bytes": 3991,
+        "sha256": "6d18358101f286d3dc9cea9b5c7f1ecb2dd2f5b9ac4d75acb708739b343fa5a5"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/6d18358101f286d3dc9cea9b5c7f1ecb2dd2f5b9ac4d75acb708739b343fa5a5"
+    },
+    {
+      "identity": {
+        "bytes": 1149,
+        "sha256": "741aedccaf8ad1698a1c820288d0df5645f3d1cdbb8f83351208f436b72887a5"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/741aedccaf8ad1698a1c820288d0df5645f3d1cdbb8f83351208f436b72887a5"
+    },
+    {
+      "identity": {
+        "bytes": 2163,
+        "sha256": "27bc3d83f99a6034c308d0483199439f6f4074f3874e1ff11f7dc4aaf062d621"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/27bc3d83f99a6034c308d0483199439f6f4074f3874e1ff11f7dc4aaf062d621"
+    },
+    {
+      "identity": {
+        "bytes": 2097,
+        "sha256": "f6ad7c1d0b3c4fe7abb83470a67168001520510406feb71255869b240240160a"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/f6ad7c1d0b3c4fe7abb83470a67168001520510406feb71255869b240240160a"
+    },
+    {
+      "identity": {
+        "bytes": 1199,
+        "sha256": "35755f33c35bd78c84179cf5f6c0e54c1c503e0bed487ed6f67e14bcd9516fa2"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/35755f33c35bd78c84179cf5f6c0e54c1c503e0bed487ed6f67e14bcd9516fa2"
+    }
+  ],
+  "all_original_files_reconstructed_equal": true,
+  "all_qualified_source_files_except_two_metadata_byte_and_mode_identical": true,
+  "arm_and_x64_whole_source_identity_equal": true,
+  "branch": "feature/chain-hia-worker-ingress-snapshot-cargo-arm64-913b",
+  "complete_current_original_artifact_closure": true,
+  "current_input_public_view": {
+    "compact_identity": {
+      "bytes": 18047898,
+      "sha256": "7b56b477f3729a0a8262ec503535d472538e525c824a808fc1558caf5a781d1b"
+    },
+    "encoding": "ordered-json-byte-parts",
+    "ordered_json_equal": true,
+    "original_identity": {
+      "bytes": 20193805,
+      "sha256": "d744db4c2d632601457d2aa3d8dd4145a4fd262c5030746ab8fd414a4119c777"
+    },
+    "parts": [
+      {
+        "identity": {
+          "bytes": 8388608,
+          "sha256": "aa2780307bb39738bf18c965dfe2602d0c602278828ec95a9a6248758481af58"
+        },
+        "offset": 0,
+        "path": "byte-parts/current-input-resolution/00000.chunk"
+      },
+      {
+        "identity": {
+          "bytes": 8388608,
+          "sha256": "8de5ce8841a003e5846a02ad362e48c0f798cb55c93b47f354734b3861878a78"
+        },
+        "offset": 8388608,
+        "path": "byte-parts/current-input-resolution/00001.chunk"
+      },
+      {
+        "identity": {
+          "bytes": 1270682,
+          "sha256": "7439b046f8159d516e224c2c075cb26432382daa591bf93724b61d5f0a1c9c82"
+        },
+        "offset": 16777216,
+        "path": "byte-parts/current-input-resolution/00002.chunk"
+      }
+    ],
+    "public_identity": {
+      "bytes": 1207,
+      "sha256": "28ed3b684c121985289d76a24eff6e7eb9e117ee1f7e676f2c4b00d627f3ad79"
+    },
+    "public_path": "current-input-resolution.json"
+  },
+  "github_hosted_ci_pass_claimed": false,
+  "historical_external_ancestor_reference_materialization_claimed": false,
+  "legacy_packages": 26,
+  "new_qualified_source_files": 9,
+  "open_gates": [
+    "system-io",
+    "persistent-node",
+    "cryptography",
+    "node-integration",
+    "service-budget",
+    "cross-target",
+    "model-loop",
+    "consensus-research",
+    "retirement"
+  ],
+  "original_plan_unchanged": true,
+  "parent": "1370857a6d2b3d75b2a1db44860f499e8ea9d46b",
+  "parent_tree": "d54cd4a38eab178483756196e0a6438695a07f6f",
+  "postqualification_code_changes": [],
+  "postqualification_metadata_changes": {
+    "config/hia-migration-additions-v2.json": {
+      "after": {
+        "identity": {
+          "bytes": 302659,
+          "sha256": "fcb0ed716ddca5bb898638bdda9a56996a912efc3616fd519ff21d801758b931"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/source-overlay-definition-r1/metadata-inverse/after/config/hia-migration-additions-v2.json"
+      },
+      "after_span_hex": "2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f696e67726573735f736e617073686f745f616172636836345f7374617469635f76312f6f776e65725f73656374696f6e732e6c64222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f696e67726573735f736e617073686f745f616172636836345f636172676f5f76312f524541444d452e6d64222c0a2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f696e67726573735f736e617073686f745f616172636836345f636172676f5f76312f636172676f2e7079220a2020202020205d",
+      "before": {
+        "identity": {
+          "bytes": 302494,
+          "sha256": "0c4b5981ce2e331c8c7dad9934b95c8295c13eaa75d73ae0d6bd1d9a4a5c1718"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/source-overlay-definition-r1/metadata-inverse/before/config/hia-migration-additions-v2.json"
+      },
+      "before_span_hex": "2020202020202020226869612f706c6174666f726d2f776f726b65725f6a6f75726e616c5f696e67726573735f736e617073686f745f616172636836345f7374617469635f76312f6f776e65725f73656374696f6e732e6c64220a2020202020205d",
+      "new_git_blob": "f47d9d26c862e23f2f85858c9e05e69ae88efa28",
+      "old_git_blob": "7dd1a8d8ef4cd49646c5bc1cfcad9555b3fdb408",
+      "start_byte": 302271
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "after": {
+        "identity": {
+          "bytes": 881928,
+          "sha256": "12430c708259d5cdf4f88d62f03e79b88f6c6a7139e8ac06ec89ba094d1f18c1"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/source-overlay-definition-r1/metadata-inverse/after/config/pon/pq-cross-branch-corpus-v1.json"
+      },
+      "after_span_hex": "22636f6e6669672f6869612d6d6967726174696f6e2d6164646974696f6e732d76322e6a736f6e223a20226634376439643236633836326532336632663835383538633965303565363961653838656661323822",
+      "before": {
+        "identity": {
+          "bytes": 881928,
+          "sha256": "9acf1651f14612d691b3f8730822a3e78d8beb9a1748379fa49faffd82af743c"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/source-overlay-definition-r1/metadata-inverse/before/config/pon/pq-cross-branch-corpus-v1.json"
+      },
+      "before_span_hex": "22636f6e6669672f6869612d6d6967726174696f6e2d6164646974696f6e732d76322e6a736f6e223a20223764643161386438656634636434393634366335626331636663616439353535623366646234303822",
+      "new_git_blob": "d2833f96931ee97fbf11b0981c6099b0e37ce191",
+      "old_git_blob": "7e700c0b2348a67b112185714e60b43ea4a3bd1c",
+      "start_byte": 116080
+    }
+  },
+  "product_changed_paths": 43,
+  "product_qualification_reexecuted": false,
+  "publication_actual_runtime_parts": [
+    {
+      "identity": {
+        "bytes": 1129,
+        "sha256": "5849455048ffde1c4d61c4dbb57d17983e711466715e2ae08981cf6ac6a0fdc8"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/completed-current-artifact-admission-runtime-r6/result.json"
+    }
+  ],
+  "publication_core_source_count": 10891,
+  "publication_source_map_identity": {
+    "bytes": 2105947,
+    "sha256": "aaab3af4d9e34c3023b6b1f91e9cb746df8a733d403aac2d5899883ce6b73c9b"
+  },
+  "qualified_runtime_instructions_unchanged": true,
+  "qualified_source_count": 10891,
+  "qualified_source_map_identity": {
+    "bytes": 2105947,
+    "sha256": "59ca848b3322316077f9e0d794727d0eb5e819fe707af5f84b06030a3ff9bb50"
+  },
+  "qualified_source_root_unchanged": true,
+  "research_targets": [],
+  "retained_original_files": 93960,
+  "retained_unique_objects": 17404,
+  "retired_packages": 0,
+  "schema": "trnm.worker-ingress-snapshot.cargo-published-qualification.v1",
+  "scope": {
+    "actual_build_script_invocations": 224,
+    "arm_complete_worker_suites": 9,
+    "arm_rust_tests": 1383,
+    "arm_strict_three_crate_clippy_runs": 3,
+    "expected_build_script_refusals": 193,
+    "flush_own_objects": 1,
+    "legacy_packages": 26,
+    "native_foundation_only": false,
+    "native_selected_unique_objects": 51,
+    "open_global_gates": 9,
+    "ordinary_stdio_owner_remains_original_rust": true,
+    "ordinary_worker_cargo_selected_flush": true,
+    "ordinary_worker_cargo_selected_snapshot_load": true,
+    "original_ack_tests": 9,
+    "original_flush_tests": 6,
+    "original_snapshot_tests": 6,
+    "positive_build_script_invocations": 31,
+    "production_activation": false,
+    "retired_packages": 0,
+    "shared_ack_objects": 6,
+    "snapshot_own_objects": 6,
+    "snapshot_save_and_cas_owner_remain_original_rust": true,
+    "snapshot_x64_load_save_cas_original_rust": true,
+    "snapshot_x64_native_objects": 0,
+    "task_lock_and_log_owners_remain_original_rust": true,
+    "whole_chain_qualified": false,
+    "whole_flush_qualified": false,
+    "whole_snapshot_qualified": false,
+    "whole_worker_qualified": false,
+    "x64_complete_worker_suites": 9,
+    "x64_rust_tests": 1377,
+    "x64_strict_three_crate_clippy_runs": 3
+  },
+  "status": "QUALIFIED_SNAPSHOT_LOAD_CARGO_AARCH64_WITH_RETAINED_X64_RUST_FALLBACK",
+  "unchanged_new_qualified_code_files": 9,
+  "whole_source_map_byte_identical": false
+}

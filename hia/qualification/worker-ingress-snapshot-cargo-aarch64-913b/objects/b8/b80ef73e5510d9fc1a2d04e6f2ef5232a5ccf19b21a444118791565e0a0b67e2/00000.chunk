@@ -1,0 +1,4 @@
+
+thread 'main' (80) panicked at crates/trnm-worker-agent/build_worker_ack_aarch64.rs:28:5:
+invalid verified ARM Ack linker script path
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

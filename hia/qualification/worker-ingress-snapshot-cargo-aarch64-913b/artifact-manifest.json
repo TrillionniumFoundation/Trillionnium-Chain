@@ -1,0 +1,2371 @@
+{
+  "admitted_file_count": 93859,
+  "all_deduplicated_originals_compared_byte_for_byte": true,
+  "all_original_files_reconstructed_equal": true,
+  "chunk_limit_bytes": 8388608,
+  "complete_current_finite_dependency_closure": true,
+  "complete_original_qualification_and_failure_catalog": {
+    "identity": {
+      "bytes": 5562775,
+      "sha256": "f70d5ce6623ddeba20fdefa94494bd6c367283f8284f97d7bbdb453c25fdb0d5"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/complete-current-artifact-admission-r6/complete-result-and-controller-catalog.json",
+    "physical_mode": 384
+  },
+  "current_input_public_view": {
+    "compact_identity": {
+      "bytes": 18047898,
+      "sha256": "7b56b477f3729a0a8262ec503535d472538e525c824a808fc1558caf5a781d1b"
+    },
+    "encoding": "ordered-json-byte-parts",
+    "ordered_json_equal": true,
+    "original_identity": {
+      "bytes": 20193805,
+      "sha256": "d744db4c2d632601457d2aa3d8dd4145a4fd262c5030746ab8fd414a4119c777"
+    },
+    "parts": [
+      {
+        "identity": {
+          "bytes": 8388608,
+          "sha256": "aa2780307bb39738bf18c965dfe2602d0c602278828ec95a9a6248758481af58"
+        },
+        "offset": 0,
+        "path": "byte-parts/current-input-resolution/00000.chunk"
+      },
+      {
+        "identity": {
+          "bytes": 8388608,
+          "sha256": "8de5ce8841a003e5846a02ad362e48c0f798cb55c93b47f354734b3861878a78"
+        },
+        "offset": 8388608,
+        "path": "byte-parts/current-input-resolution/00001.chunk"
+      },
+      {
+        "identity": {
+          "bytes": 1270682,
+          "sha256": "7439b046f8159d516e224c2c075cb26432382daa591bf93724b61d5f0a1c9c82"
+        },
+        "offset": 16777216,
+        "path": "byte-parts/current-input-resolution/00002.chunk"
+      }
+    ],
+    "public_identity": {
+      "bytes": 1207,
+      "sha256": "28ed3b684c121985289d76a24eff6e7eb9e117ee1f7e676f2c4b00d627f3ad79"
+    },
+    "public_path": "current-input-resolution.json"
+  },
+  "current_native_reference_count": 17,
+  "current_qualification_reference_count": 8918,
+  "current_qualifications": {
+    "arm": {
+      "identity": {
+        "bytes": 26032,
+        "sha256": "526b0c5f01236aafbbf309b46afe976b639d79ba60d4d0d4f44149ff9202bd50"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r5/result.json"
+    },
+    "compiled_build_script_controls": {
+      "identity": {
+        "bytes": 11839,
+        "sha256": "f19e334bef634c4461c067143e5ca628211795ba05bb22fd79ca778dbc790ae5"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/actual-build-script-controls-r1/result.json"
+    },
+    "complete_x64_qualification_tools_and_runtime_originals": {
+      "identity": {
+        "bytes": 102340,
+        "sha256": "459b6b9518c390b8f2ca2a05926d73e5d57cb13ec86792d0d4ddd7f1ea92a2ac"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/result.json"
+    },
+    "x64": {
+      "identity": {
+        "bytes": 940744,
+        "sha256": "9f098ea809a215ef2db9926df8712e3a70b70e26b76cdef73245754952c0139b"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/objects/0600/9f098ea809a215ef2db9926df8712e3a70b70e26b76cdef73245754952c0139b",
+      "physical_mode": 384
+    },
+    "x64_originals": {
+      "identity": {
+        "bytes": 102340,
+        "sha256": "459b6b9518c390b8f2ca2a05926d73e5d57cb13ec86792d0d4ddd7f1ea92a2ac"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/reconstruction-r4/result.json"
+    }
+  },
+  "encoded_unique_bytes": 2567134659,
+  "excluded_duplicate_or_build_cache_directories": [
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/complete-current-artifact-admission-r1",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/complete-current-artifact-admission-r6",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r1/objects",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r1/products/proof/boundary-feature-unselected-target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r1/products/proof/boundary-selected-target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r1/products/proof/default/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r1/products/proof/feature-unselected/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r1/products/proof/selected/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r2/products/proof/boundary-feature-unselected-target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r2/products/proof/boundary-selected-target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r2/products/proof/default/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r2/products/proof/feature-unselected/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r2/products/proof/selected/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r3/products/proof/boundary-feature-unselected-target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r3/products/proof/boundary-selected-target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r3/products/proof/default/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r3/products/proof/feature-unselected/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r3/products/proof/selected/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r4/products/proof/boundary-feature-unselected-target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r4/products/proof/boundary-selected-target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r4/products/proof/default/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r4/products/proof/feature-unselected/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r4/products/proof/selected/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r5/products/proof/boundary-feature-unselected-target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r5/products/proof/boundary-selected-target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r5/products/proof/default/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r5/products/proof/feature-unselected/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/native-worker-qualification-r5/products/proof/selected/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-product-c-r1/repository",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    }
+  ],
+  "explicit_original_owner_and_test_source_files": 10891,
+  "failure_original_labels": [
+    {
+      "error": "ValueError('actual command failed: native-three-profile-full-worker')",
+      "label": "qualified-originals/native-worker-qualification-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual command failed: selected-ordinary-worker-build",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-matrix-definition-r4/qualify-three-profile-worker-snapshot-native.py\", line 449, in <module>\n    ordinary_raw,ordinary_cmd=command(mode+\"-ordinary-worker-build\",[TOOLS/\"cargo\",\"build\",*common,\"--bin\",\"trnm-worker-agent\",\"--message-format=json\"],ee,ROOT/\"trillionnium\",timeout=1200)\n                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-matrix-definition-r4/qualify-three-profile-worker-snapshot-native.py\", line 63, in command\n    if expected_exit is not None:need(row[\"exit_code\"]==expected_exit and not row[\"timed_out\"],\"actual command failed: \"+name)\n                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-matrix-definition-r4/qualify-three-profile-worker-snapshot-native.py\", line 9, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: actual command failed: selected-ordinary-worker-build\n",
+        "type": "ValueError"
+      },
+      "label": "qualified-originals/native-worker-qualification-r2/products/proof/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual native envelope command actual-original-eight-plus-fifteen-native-package-commands')",
+      "label": "qualified-originals/native-cargo-package-r3/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('all thirty-five actual original commands and unchanged failure boundary')",
+      "label": "qualified-originals/native-worker-qualification-r4/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete current thirty-one layers and actual cross-host equality')",
+      "label": "qualified-originals/native-worker-qualification-r3/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual archive binding command unchanged-original-decisions-historical-collector')",
+      "label": "qualified-originals/original-collector-source-plan-r3/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('active Worker shell source identity differs: trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs')",
+      "label": "qualified-originals/original-collector-source-plan-r3/historical-collector-execution/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual archive binding command unchanged-original-decisions-historical-collector')",
+      "label": "qualified-originals/original-collector-source-plan-r4/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('Missing HIA dependency')",
+      "label": "qualified-originals/original-collector-source-plan-r4/historical-collector-execution/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete binary index unchanged')",
+      "label": "qualified-originals/source-application-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('main route has no additional formatter change')",
+      "label": "qualified-originals/original-collector-source-plan-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('canonical short archive member')",
+      "label": "qualified-originals/retained-ack-flush-current-metadata-installation-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual command failed: native-three-profile-full-worker')",
+      "label": "qualified-originals/native-worker-qualification-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "all original Worker/HIA programs and tests retained through the one complete comment inverse",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-matrix-definition-r2/qualify-three-profile-worker-snapshot-native.py\", line 194, in <module>\n    need(protected and all(protected_view[name]==original_source[name] for name in protected),\"all original Worker/HIA programs and tests retained through the one complete comment inverse\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-matrix-definition-r2/qualify-three-profile-worker-snapshot-native.py\", line 9, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: all original Worker/HIA programs and tests retained through the one complete comment inverse\n",
+        "type": "ValueError"
+      },
+      "label": "qualified-originals/native-worker-qualification-r1/products/proof/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual command failed: original-project-preflight')",
+      "label": "qualified-originals/fresh-retained-ack-package-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual native envelope command actual-original-eight-plus-fifteen-native-package-commands')",
+      "label": "qualified-originals/native-cargo-package-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "KeyError('mode')",
+      "label": "qualified-originals/native-cargo-package-r1/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "label": "qualified-originals/x64-metadata-import-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('exact published current clock main required')",
+      "label": "qualified-originals/original-collector-source-plan-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual original GNU archive full member roster')",
+      "label": "qualified-originals/retained-ack-flush-current-metadata-installation-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('exact published current clock main required')",
+      "label": "external-controls/runtime-originals-r1/part-09/original-current-main-pin-refusal-retained/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('exact original image identity configuration and complete layers')",
+      "label": "external-controls/runtime-originals-r1/part-08/normal-stop-start-with-image-shape-refusal/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('ordinary Docker service command actual-version')",
+      "label": "external-controls/runtime-originals-r1/part-06/normal-start-zero-followed-by-unavailable-service/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual native envelope command actual-original-eight-plus-fifteen-native-package-commands')",
+      "label": "external-controls/runtime-originals-r1/part-06/container-create-500-before-native/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual native envelope command actual-original-eight-plus-fifteen-native-package-commands')",
+      "label": "external-controls/runtime-originals-r1/part-06/first-native-metadata-interface-refusal/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual archive binding command unchanged-original-decisions-historical-collector')",
+      "label": "external-controls/runtime-originals-r1/part-12/original-global-component-declarations-refusal/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual command failed: original-project-preflight')",
+      "label": "external-controls/runtime-originals-r1/part-14/retained-ack-preflight-environment-failure/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete binary index unchanged')",
+      "label": "external-controls/runtime-originals-r1/part-05/source-application-first-index-refusal/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual original GNU archive full member roster')",
+      "label": "external-controls/runtime-originals-r1/part-18/retained-metadata-literal-newline-roster-refusal/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual archive binding command unchanged-original-decisions-historical-collector')",
+      "label": "external-controls/runtime-originals-r1/part-11/original-boundary-library-history-pin-refusal/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('canonical short archive member')",
+      "label": "external-controls/runtime-originals-r1/part-17/retained-metadata-short-archive-helper-refusal/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('main route has no additional formatter change')",
+      "label": "external-controls/runtime-originals-r1/part-10/main-formatter-layer-admission-refusal/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "external-controls/current-artifact-inventory-failure-runtime-r3/retained-inventory-r3-complete-two-hundred-current-missing-references/subject.json",
+      "status": "CURRENT_SNAPSHOT_ARTIFACT_REFERENCES_INCOMPLETE"
+    },
+    {
+      "error": "ValueError('unique complete incoming original paths')",
+      "label": "external-controls/current-artifact-inventory-failure-runtime-r4/retained-inventory-r4-overbroad-all-incoming-path-uniqueness-refusal/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('all nineteen original command and subprocess calls unchanged')",
+      "label": "external-controls/native-worker-control-runtime-r2/native-feature-definition-count-refusal-r3/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete physical source namespace')",
+      "label": "external-controls/current-artifact-inventory-failure-runtime-r5/retained-inventory-r5-original-complete-source-namespace-precondition-refusal/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "label": "external-controls/current-artifact-inventory-failure-runtime-r2/retained-inventory-r2-original-native-pool-report-location-missing/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual original qualified-root parent preparation')",
+      "label": "external-controls/exact-source-restoration-definition-runtime-r1/original-parent-status-interface-refusal/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete current thirty-one layers and actual cross-host equality')",
+      "label": "external-controls/native-worker-runtime-r3/actual-zero-command-prior-reference-shape-refusal-r3/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('all thirty-five actual original commands and unchanged failure boundary')",
+      "label": "external-controls/native-worker-runtime-r4/actual-zero-command-historical-expectation-refusal-r4/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual command failed: native-three-profile-full-worker')",
+      "label": "external-controls/native-worker-runtime-r2/actual-native-protected-feature-matrix-r2-failure/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('ordinary source transport exact-new-desktop-destination')",
+      "label": "external-controls/x64-qualified-evidence-reception-r1/actual-cross-host-originals-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('ordinary source transport exact-new-desktop-destination')",
+      "label": "external-controls/x64-qualified-evidence-reception-r1/definition-and-closure-runtime-r1/retained-normal-transfer-missing-new-destination/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "label": "external-controls/x64-metadata-import-runtime-r1/metadata-importer-prior-history-missing-r1/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('whole positive sparse preimage independently retained before the failure')",
+      "label": "external-controls/qualified-exact-source-restoration-inputs-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('exact original image identity configuration and complete layers')",
+      "label": "external-controls/docker-failed-backend-normal-stop-start-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual missing adapter export')",
+      "label": "external-controls/consumer-entry-source-repair-definition-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete physical source namespace')",
+      "label": "external-controls/complete-current-artifact-admission-r5/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "label": "external-controls/complete-current-artifact-admission-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "label": "external-controls/complete-pre-x64-source-chain-r1/definition.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "label": "external-controls/complete-pre-x64-source-chain-r1/runtime-originals-r1/retained-definition-original-control-not-found/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('original project gate original-preflight-before')",
+      "label": "external-controls/complete-pre-x64-source-chain-r1/published-import-r1-failure-recovery-r1/location-projected-original-failure.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('original project gate original-preflight-before')",
+      "label": "external-controls/complete-pre-x64-source-chain-r1/published-import-r1-failure-recovery-r1/retained-import-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('whole positive sparse preimage independently retained before the failure')",
+      "label": "external-controls/sparse-provenance-and-restoration-definition-runtime-r1/original-restoration-input-definition-refusal/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "external-controls/complete-current-artifact-admission-r3/result.json",
+      "status": "CURRENT_SNAPSHOT_ARTIFACT_REFERENCES_INCOMPLETE"
+    },
+    {
+      "error": "ValueError('unique complete incoming original paths')",
+      "label": "external-controls/complete-current-artifact-admission-r4/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('ordinary Docker service command actual-version')",
+      "label": "external-controls/docker-stopped-normal-start-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "KeyError('sources')",
+      "label": "external-controls/consumer-entry-complete-source-chain-runtime-r1/retained-original-x64-manifest-field-refusal-r1/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual missing adapter export')",
+      "label": "external-controls/consumer-entry-source-repair-runtime-r1/definition-original-stream-field-refusal-r1/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "label": "external-controls/current-artifact-inventory-failure-runtime-r1/retained-inventory-r1-prior-native-physical-location-missing/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "KeyError('sources')",
+      "label": "external-controls/consumer-entry-complete-source-chain-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete original command record and budget')",
+      "label": "external-controls/x64-qualified-evidence-reconstruction-r1/reconstruction-r3/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete original command record and budget')",
+      "label": "external-controls/x64-qualified-evidence-reconstruction-r1/reconstruction-failure-runtime-r1/retained-reconstruction-r3-command-record-interface-refusal/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('all nineteen original command and subprocess calls unchanged')",
+      "label": "external-controls/native-matrix-definition-r3/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual command failed: native-three-profile-full-worker')",
+      "label": "external-controls/native-worker-runtime-r1/actual-native-pre-cargo-protected-source-refusal-r1/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('normal immutable Git object read')",
+      "label": "external-controls/current-missing-reference-diagnosis-runtime-r1/retained-fixed-parent-manifest-probe-unmaterialized-ancestor-blob/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual original qualified-root parent preparation')",
+      "label": "external-controls/qualified-exact-source-restoration-inputs-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('normal immutable Git object read')",
+      "label": "external-controls/current-missing-reference-parent-manifest-catalog-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "command returned nonzero: default-ordinary-build",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_directory_sync_v1/qualify_node.py\", line 145, in main\n    report[\"modes\"][mode] = futures[mode].result()\n                            ~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 450, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 395, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 86, in run\n    result = ctx.run(self.task)\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 73, in run\n    return fn(*args, **kwargs)\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualify.py\", line 178, in execute_mode\n    raw = commands.run(mode + \"-\" + actions[role], cargo_argv(root, settings[\"rust_bin\"], mode, actions[role]), build_env)\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualification_common.py\", line 708, in run\n    require(returncode == 0, \"command returned nonzero: \" + label)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/node_init_elf.py\", line 32, in require\n    raise ValueError(diagnostic)\nValueError: command returned nonzero: default-ordinary-build\n",
+        "type": "ValueError"
+      },
+      "label": "qualified-complete-source/hia/qualification/node-directory-sync-20261223-c9ac/ordinary-r1-failure.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "selected build native archive path is missing or duplicated",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_directory_sync_v1/qualify_node.py\", line 145, in main\n    report[\"modes\"][mode] = futures[mode].result()\n                            ~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 443, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 395, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 86, in run\n    result = ctx.run(self.task)\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 73, in run\n    return fn(*args, **kwargs)\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualify.py\", line 188, in execute_mode\n    bindings.append(build_binding(rows, metadata, mode, Path(build_env[\"CARGO_TARGET_DIR\"]), archive, role_evidence))\n                    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualify.py\", line 95, in build_binding\n    require(len(candidates) == 1, \"selected build native archive path is missing or duplicated\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/node_init_elf.py\", line 32, in require\n    raise ValueError(diagnostic)\nValueError: selected build native archive path is missing or duplicated\n",
+        "type": "ValueError"
+      },
+      "label": "qualified-complete-source/hia/qualification/node-directory-sync-20261223-c9ac/ordinary-r2-failure.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "qualified-complete-source/hia/qualification/worker-audit-format-20261223-c9ac/failures/r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "KeyError('sources')",
+      "label": "retained-x64/00056/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "KeyError('sources')",
+      "label": "retained-x64/00069/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual command failed: native-three-profile-full-worker')",
+      "label": "retained-x64/00160/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual command failed: selected-ordinary-worker-build",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-matrix-definition-r4/qualify-three-profile-worker-snapshot-native.py\", line 449, in <module>\n    ordinary_raw,ordinary_cmd=command(mode+\"-ordinary-worker-build\",[TOOLS/\"cargo\",\"build\",*common,\"--bin\",\"trnm-worker-agent\",\"--message-format=json\"],ee,ROOT/\"trillionnium\",timeout=1200)\n                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-matrix-definition-r4/qualify-three-profile-worker-snapshot-native.py\", line 63, in command\n    if expected_exit is not None:need(row[\"exit_code\"]==expected_exit and not row[\"timed_out\"],\"actual command failed: \"+name)\n                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/chain-hia-913b-worker-ingress-snapshot-aarch64-cargo-controls-c-r1/native-matrix-definition-r4/qualify-three-profile-worker-snapshot-native.py\", line 9, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: actual command failed: selected-ordinary-worker-build\n",
+        "type": "ValueError"
+      },
+      "label": "retained-x64/00186/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual command failed: native-three-profile-full-worker')",
+      "label": "retained-x64/00187/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('Ingress update source or complete authoring provenance differs')",
+      "label": "retained-x64/00251/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('full exact source .gitattributes')",
+      "label": "retained-x64/00267/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "label": "retained-x64/00923/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('stable retained original')",
+      "label": "retained-x64/03902/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "TypeError(\"'NoneType' object is not iterable\")",
+      "label": "retained-x64/03921/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('all exact current and retained evidence report references resolved; unresolved=14')",
+      "label": "retained-x64/03923/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('all exact current and retained evidence report references resolved; unresolved=14')",
+      "label": "retained-x64/03966/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('stable retained original')",
+      "label": "retained-x64/03979/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "TypeError(\"'NoneType' object is not iterable\")",
+      "label": "retained-x64/04019/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('original Git or preflight normal-private-historical-clone')",
+      "label": "retained-x64/04178/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "Set HIA_TOOLCHAIN_ROOT to the checkout in hia/toolchain.lock.json",
+        "traceback": "Traceback (most recent call last):\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-x64-controls-sub-c-r1/definition-r3/qualify-retained-x64-eight-with-snapshot-fallback.py\", line 596, in <module>\n    flush_manifest=current_common.verify_generated(\"ingress_flush_update\",flush_directory)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository/hia/platform/worker_profiles_successor_v5/common.py\", line 86, in verify_generated\n    require(manifest[\"sources\"]==module.sources(),\"Current generated source closure is stale\")\n                                 ^^^^^^^^^^^^^^^^\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository/hia/platform/worker_profiles_successor_v5/ingress_flush_update.py\", line 121, in sources\n    proof, _ = _current_authoring()\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository/hia/platform/worker_profiles_successor_v5/ingress_flush_update.py\", line 100, in _current_authoring\n    expected, metadata = generate()\n                         ^^^^^^^^^^\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository/hia/platform/worker_ingress_flush_update/authoring/generate_update.py\", line 434, in generate\n    pinned_toolchain()\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository/hia/tools/toolchain.py\", line 33, in pinned_toolchain\n    raise RuntimeError(\"Set HIA_TOOLCHAIN_ROOT to the checkout in hia/toolchain.lock.json\")\nRuntimeError: Set HIA_TOOLCHAIN_ROOT to the checkout in hia/toolchain.lock.json\n",
+        "type": "RuntimeError"
+      },
+      "label": "retained-x64/04286/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "retained-x64/04817/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "complete original Worker/boundary or Clippy failed",
+        "traceback": "Traceback (most recent call last):\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-x64-controls-sub-c-r1/definition-r3/qualify-retained-x64-eight-with-snapshot-fallback.py\", line 840, in <module>\n    need(all(profile[\"status\"]==\"PASS\" for profile in profiles.values()) and all(row[\"execution\"][\"status\"]==\"PASS\" for row in boundary_profiles.values()),\"complete original Worker/boundary or Clippy failed\")\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-x64-controls-sub-c-r1/definition-r3/qualify-retained-x64-eight-with-snapshot-fallback.py\", line 9, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: complete original Worker/boundary or Clippy failed\n",
+        "type": "ValueError"
+      },
+      "label": "retained-x64/04890/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('original Git or preflight normal-private-historical-clone')",
+      "label": "retained-x64/05709/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "label": "retained-x64/06007/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "Set HIA_TOOLCHAIN_ROOT to the checkout in hia/toolchain.lock.json",
+        "traceback": "Traceback (most recent call last):\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-x64-controls-sub-c-r1/definition-r3/qualify-retained-x64-eight-with-snapshot-fallback.py\", line 596, in <module>\n    flush_manifest=current_common.verify_generated(\"ingress_flush_update\",flush_directory)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository/hia/platform/worker_profiles_successor_v5/common.py\", line 86, in verify_generated\n    require(manifest[\"sources\"]==module.sources(),\"Current generated source closure is stale\")\n                                 ^^^^^^^^^^^^^^^^\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository/hia/platform/worker_profiles_successor_v5/ingress_flush_update.py\", line 121, in sources\n    proof, _ = _current_authoring()\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository/hia/platform/worker_profiles_successor_v5/ingress_flush_update.py\", line 100, in _current_authoring\n    expected, metadata = generate()\n                         ^^^^^^^^^^\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository/hia/platform/worker_ingress_flush_update/authoring/generate_update.py\", line 434, in generate\n    pinned_toolchain()\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-cargo-x64-c-r1/repository/hia/tools/toolchain.py\", line 33, in pinned_toolchain\n    raise RuntimeError(\"Set HIA_TOOLCHAIN_ROOT to the checkout in hia/toolchain.lock.json\")\nRuntimeError: Set HIA_TOOLCHAIN_ROOT to the checkout in hia/toolchain.lock.json\n",
+        "type": "RuntimeError"
+      },
+      "label": "retained-x64/06021/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "complete original Worker/boundary or Clippy failed",
+        "traceback": "Traceback (most recent call last):\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-x64-controls-sub-c-r1/definition-r3/qualify-retained-x64-eight-with-snapshot-fallback.py\", line 840, in <module>\n    need(all(profile[\"status\"]==\"PASS\" for profile in profiles.values()) and all(row[\"execution\"][\"status\"]==\"PASS\" for row in boundary_profiles.values()),\"complete original Worker/boundary or Clippy failed\")\n  File \"/data/chain-hia-913b-worker-ingress-snapshot-x64-controls-sub-c-r1/definition-r3/qualify-retained-x64-eight-with-snapshot-fallback.py\", line 9, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: complete original Worker/boundary or Clippy failed\n",
+        "type": "ValueError"
+      },
+      "label": "retained-x64/06057/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "command returned nonzero: default-ordinary-build",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_directory_sync_v1/qualify_node.py\", line 145, in main\n    report[\"modes\"][mode] = futures[mode].result()\n                            ~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 450, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 395, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 86, in run\n    result = ctx.run(self.task)\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 73, in run\n    return fn(*args, **kwargs)\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualify.py\", line 178, in execute_mode\n    raw = commands.run(mode + \"-\" + actions[role], cargo_argv(root, settings[\"rust_bin\"], mode, actions[role]), build_env)\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualification_common.py\", line 708, in run\n    require(returncode == 0, \"command returned nonzero: \" + label)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/node_init_elf.py\", line 32, in require\n    raise ValueError(diagnostic)\nValueError: command returned nonzero: default-ordinary-build\n",
+        "type": "ValueError"
+      },
+      "label": "retained-x64/10651/ordinary-r1-failure.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "selected build native archive path is missing or duplicated",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_directory_sync_v1/qualify_node.py\", line 145, in main\n    report[\"modes\"][mode] = futures[mode].result()\n                            ~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 443, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 395, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 86, in run\n    result = ctx.run(self.task)\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 73, in run\n    return fn(*args, **kwargs)\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualify.py\", line 188, in execute_mode\n    bindings.append(build_binding(rows, metadata, mode, Path(build_env[\"CARGO_TARGET_DIR\"]), archive, role_evidence))\n                    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualify.py\", line 95, in build_binding\n    require(len(candidates) == 1, \"selected build native archive path is missing or duplicated\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/node_init_elf.py\", line 32, in require\n    raise ValueError(diagnostic)\nValueError: selected build native archive path is missing or duplicated\n",
+        "type": "ValueError"
+      },
+      "label": "retained-x64/10652/ordinary-r2-failure.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "retained-x64/10771/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('whole pinned Mac source-response identity')",
+      "label": "retained-x64/17196/definition.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('whole pinned Mac source-response identity')",
+      "label": "retained-x64/17293/definition.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "'source_root'",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/retained-x64-qualification-controls-r1/qualify-retained-x64-seven.py\", line 138, in <module>\n    need(admission[\"status\"]==\"CURRENT_ARM_ACK_SOURCE_10833_ADMITTED_FOR_ORIGINAL_X64_PRODUCERS\" and admission[\"source_root\"]==str(ROOT) and admission[\"source_count\"]==10833 and admission[\"base\"]==\"cec8cf560a2c4e4f3b90593f84a82670e425f4ab\" and admission[\"tree\"]==\"6385ce7b74ead3a4086bce7e4a48552ab2c5cf0f\" and admission[\"all_sources_equal_to_actual_mac_snapshot\"] and admission[\"original_index_unchanged\"],\"complete actual current source and original CEC parent\")\n                                                                                                     ~~~~~~~~~^^^^^^^^^^^^^^^\nKeyError: 'source_root'\n",
+        "type": "KeyError"
+      },
+      "label": "retained-x64/17723/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('ordinary source transport exact-new-desktop-destination')",
+      "label": "retained-x64/17965/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('ordinary source transport exact-new-desktop-destination')",
+      "label": "retained-x64/18036/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete original command record and budget')",
+      "label": "retained-x64/18318/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete original command record and budget')",
+      "label": "retained-x64/18496/result.json",
+      "status": "FAIL"
+    }
+  ],
+  "files_count": 93960,
+  "files_shards": [
+    {
+      "identity": {
+        "bytes": 189224,
+        "sha256": "5318261fe3017f2ddb3f54076fa86f9320c550a024abb36d587dffbc5fc7fd8a"
+      },
+      "path": "manifests/files-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 247200,
+        "sha256": "3beb1238704c45298343426101d2fcaeef0888ed2f7cc1c0ed09253bb5386afc"
+      },
+      "path": "manifests/files-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 254628,
+        "sha256": "a04c1cad4c0854d28aca21f7086b4fd45165430481f8df9eed483a334130195d"
+      },
+      "path": "manifests/files-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 252131,
+        "sha256": "4aaa59612cefde6fe7bbc57cb794b2b5b01ffd59c731eb3c59d68847e66f47cc"
+      },
+      "path": "manifests/files-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 248628,
+        "sha256": "676d090629c57a2260f55ca6bd54506de93d653b7ffb8f73974e6787665cdb27"
+      },
+      "path": "manifests/files-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 248622,
+        "sha256": "aca87be41423a2e176abbe952fc2c025fdacefe3aa076edf338da8359796f019"
+      },
+      "path": "manifests/files-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 241751,
+        "sha256": "f9ab04b3ef2c8fb2d8bcf78dfbd1b91c956f4f437e88c46a2ba0f5b25473671f"
+      },
+      "path": "manifests/files-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 224343,
+        "sha256": "8024f32f3eb58a925eae3acbc1e790ed63c0f8be43a9ffddecf907b4c7c2e958"
+      },
+      "path": "manifests/files-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 216988,
+        "sha256": "0756490b4f365202033d5f86bc8cf6c65d2066abed44266c0231717b24201b18"
+      },
+      "path": "manifests/files-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 229328,
+        "sha256": "6592af3e778e7f3086069175febddf9c304b97679da1d2f720ac332346963a87"
+      },
+      "path": "manifests/files-00009.json"
+    },
+    {
+      "identity": {
+        "bytes": 212727,
+        "sha256": "2c2adf049ebbeea984443f0e314f72d8f3a2e9bf0f0ab1f0b5a76565fec71575"
+      },
+      "path": "manifests/files-00010.json"
+    },
+    {
+      "identity": {
+        "bytes": 210691,
+        "sha256": "9235eb243aff5bad471e66c8ff39ef6ec4fb4f88689cb4cd96a2dfc83a1bbbad"
+      },
+      "path": "manifests/files-00011.json"
+    },
+    {
+      "identity": {
+        "bytes": 228783,
+        "sha256": "bd86a62643de61fbae5dafdd04a1d97f3f88e3d3c3c698828377e523afc5c576"
+      },
+      "path": "manifests/files-00012.json"
+    },
+    {
+      "identity": {
+        "bytes": 228772,
+        "sha256": "b47d8b9501281485f6df101150f6e87bd6df61e24c67973084251497f9f61796"
+      },
+      "path": "manifests/files-00013.json"
+    },
+    {
+      "identity": {
+        "bytes": 228772,
+        "sha256": "142aff80056657040adea036d443821ea3aeefb633095cc2555487d2348fa454"
+      },
+      "path": "manifests/files-00014.json"
+    },
+    {
+      "identity": {
+        "bytes": 228767,
+        "sha256": "4f69e50d6d78f85dd3cbeae0a41df8d1697494a362fb8393ebe1b0e97ea76673"
+      },
+      "path": "manifests/files-00015.json"
+    },
+    {
+      "identity": {
+        "bytes": 228766,
+        "sha256": "1136bec80152ae248638e4ea4de0a7fa325110a31b8f6f8bba6d392a3ae413d8"
+      },
+      "path": "manifests/files-00016.json"
+    },
+    {
+      "identity": {
+        "bytes": 228794,
+        "sha256": "ec57cf09deb8f560c061dd09d56258733411536c1a4eb38b7e551b9943419925"
+      },
+      "path": "manifests/files-00017.json"
+    },
+    {
+      "identity": {
+        "bytes": 228773,
+        "sha256": "9f77980fcee99ffd92fb37eda08530a139df54697e56bb6e78607a71b143a1b8"
+      },
+      "path": "manifests/files-00018.json"
+    },
+    {
+      "identity": {
+        "bytes": 228776,
+        "sha256": "33e82209b69b687178a2d8d2517a02c0232535e9fe9320295e7fc51d15fa7584"
+      },
+      "path": "manifests/files-00019.json"
+    },
+    {
+      "identity": {
+        "bytes": 228781,
+        "sha256": "f7d009f3127bec1ec5e3c9130064a32af1406e917a7df6a339d5867669056cbb"
+      },
+      "path": "manifests/files-00020.json"
+    },
+    {
+      "identity": {
+        "bytes": 228760,
+        "sha256": "712d8f4f96d5329cd8f274f5248e00ae082d74927c3ae16d9be8f99773f6d494"
+      },
+      "path": "manifests/files-00021.json"
+    },
+    {
+      "identity": {
+        "bytes": 228745,
+        "sha256": "36ad7dc07bff6544c39a52276451546cd6c1bebe26f7e41cd0035fcbe1af222a"
+      },
+      "path": "manifests/files-00022.json"
+    },
+    {
+      "identity": {
+        "bytes": 228786,
+        "sha256": "a30f7c9a30ce3e6e59fd7cc953727dbc9fc8798b8a3456387db8f54e1a77f5cb"
+      },
+      "path": "manifests/files-00023.json"
+    },
+    {
+      "identity": {
+        "bytes": 228762,
+        "sha256": "6d049c4937d3027d6634e435bb8bcf8c6cddbf9228a1ff51b1dc2494516cf439"
+      },
+      "path": "manifests/files-00024.json"
+    },
+    {
+      "identity": {
+        "bytes": 228787,
+        "sha256": "95a921265b971422d71015dda8ff21cb84044860f74966b921c4dddd49aca136"
+      },
+      "path": "manifests/files-00025.json"
+    },
+    {
+      "identity": {
+        "bytes": 228774,
+        "sha256": "b9d730a0cfec36aeb0473ad27f1799e63bf0f866e16ce1bd5a5fd256edcd6002"
+      },
+      "path": "manifests/files-00026.json"
+    },
+    {
+      "identity": {
+        "bytes": 228771,
+        "sha256": "6fb0e135b28865a3f6ff4c2016736641e4d9b5e4061e971cc4fca696c284e432"
+      },
+      "path": "manifests/files-00027.json"
+    },
+    {
+      "identity": {
+        "bytes": 228778,
+        "sha256": "86d1790c4ad5c999575029b3ae9c2fecf0ef1bb499d1daed9918bf16ac79e886"
+      },
+      "path": "manifests/files-00028.json"
+    },
+    {
+      "identity": {
+        "bytes": 212881,
+        "sha256": "f5461fbeba5d69cc980c527e1b34c28be43b6914a5811811fdbf1e139464ab5c"
+      },
+      "path": "manifests/files-00029.json"
+    },
+    {
+      "identity": {
+        "bytes": 212540,
+        "sha256": "4c42625e7414b2430141efa387d0f86a036f0da5000b2f3aec7e44b2feffb68c"
+      },
+      "path": "manifests/files-00030.json"
+    },
+    {
+      "identity": {
+        "bytes": 221077,
+        "sha256": "567765c01b464c1de88305b59c4632101145baa54200b364f7603c3376c5e6f7"
+      },
+      "path": "manifests/files-00031.json"
+    },
+    {
+      "identity": {
+        "bytes": 230128,
+        "sha256": "de142301ee1f6288611ec8a700934b2f8abc04e008c1c62edd648bc6b4c0e4cf"
+      },
+      "path": "manifests/files-00032.json"
+    },
+    {
+      "identity": {
+        "bytes": 238174,
+        "sha256": "a6d7b224984c9795804ba9ac1f3efcc1aa3f4846e4013986e9caced19f9812e3"
+      },
+      "path": "manifests/files-00033.json"
+    },
+    {
+      "identity": {
+        "bytes": 238103,
+        "sha256": "620b72ade8b32adbbf3ed6d490b5ce8d18c16d201af0938d9d3afbb2dc4a0750"
+      },
+      "path": "manifests/files-00034.json"
+    },
+    {
+      "identity": {
+        "bytes": 238145,
+        "sha256": "8c7cc2d86eedf893e063ca349e9b39c9b61c05a15a7a8a07284225d6cbf2a678"
+      },
+      "path": "manifests/files-00035.json"
+    },
+    {
+      "identity": {
+        "bytes": 238124,
+        "sha256": "d939920c286ff128348ce82700e69a0ee56d0c7b64287b6217a8ff16ce036f36"
+      },
+      "path": "manifests/files-00036.json"
+    },
+    {
+      "identity": {
+        "bytes": 238117,
+        "sha256": "3c4f4217c6429c439199317bd164d66afc0da3ffc65ed456758c8c39373a7433"
+      },
+      "path": "manifests/files-00037.json"
+    },
+    {
+      "identity": {
+        "bytes": 238130,
+        "sha256": "5e07efa2c630375ebffe1eb219d5db9bccf7452c01e1be332c8506596816a081"
+      },
+      "path": "manifests/files-00038.json"
+    },
+    {
+      "identity": {
+        "bytes": 238121,
+        "sha256": "bd753c4c5cee0502c01b9fd044320f97916f47ce02192f6e96611ac8256015a5"
+      },
+      "path": "manifests/files-00039.json"
+    },
+    {
+      "identity": {
+        "bytes": 238180,
+        "sha256": "fd14f8c866589e3bc221229023282e73c10f41483c2c1fa94c860b5363ba0621"
+      },
+      "path": "manifests/files-00040.json"
+    },
+    {
+      "identity": {
+        "bytes": 238269,
+        "sha256": "4cf5aee290a7b1ec0cdcd4ba8560c405a05e24fea41bc4b2c2555522e4779414"
+      },
+      "path": "manifests/files-00041.json"
+    },
+    {
+      "identity": {
+        "bytes": 238283,
+        "sha256": "1982cb3bd0a2e6e92cd4ab932bf98e527c574c8b6f8684d2e91cdd101fb40057"
+      },
+      "path": "manifests/files-00042.json"
+    },
+    {
+      "identity": {
+        "bytes": 238235,
+        "sha256": "03b8a3631ec75971c0abcba42782857623188246710a08806a1a277e38a80454"
+      },
+      "path": "manifests/files-00043.json"
+    },
+    {
+      "identity": {
+        "bytes": 238284,
+        "sha256": "477d9a3647c1c30d3bda2b76370da71239986e05f6710e5e9e8b05d743874d07"
+      },
+      "path": "manifests/files-00044.json"
+    },
+    {
+      "identity": {
+        "bytes": 238262,
+        "sha256": "50473a5a2badd3a3ce47a7eec28cd6ec4715c51a25d96f5dbeff5a23aef7af33"
+      },
+      "path": "manifests/files-00045.json"
+    },
+    {
+      "identity": {
+        "bytes": 238280,
+        "sha256": "f675971e19e0a9afcacd8c35e5f62fc683469e52630c428d43ba606fbeb504b7"
+      },
+      "path": "manifests/files-00046.json"
+    },
+    {
+      "identity": {
+        "bytes": 238260,
+        "sha256": "d2b6a50060f73d8b792bb837a3605b438d596d3ba1f7fa2743134fd5d2f3da79"
+      },
+      "path": "manifests/files-00047.json"
+    },
+    {
+      "identity": {
+        "bytes": 238260,
+        "sha256": "8dc6e04c2e46b1d19073a2e21be42b469229f76d104ada82774f5d286f40778f"
+      },
+      "path": "manifests/files-00048.json"
+    },
+    {
+      "identity": {
+        "bytes": 238247,
+        "sha256": "56764f95e3207f8f931c4d0e8f522f213eb50b92a5f9b0b4d50cf49b765e147e"
+      },
+      "path": "manifests/files-00049.json"
+    },
+    {
+      "identity": {
+        "bytes": 238260,
+        "sha256": "4968f27aa594dbf08a385a240500a035b989d140fddcda1aa38418b1ace0ca98"
+      },
+      "path": "manifests/files-00050.json"
+    },
+    {
+      "identity": {
+        "bytes": 238258,
+        "sha256": "bcac7a3a19347ede596a936db08737ce9e90f9ad3ddb5b5b1f5fb508aa721ea3"
+      },
+      "path": "manifests/files-00051.json"
+    },
+    {
+      "identity": {
+        "bytes": 238249,
+        "sha256": "dcddad4d744153cad955553485d03f58f30b44a500391c970929189bb0f3871e"
+      },
+      "path": "manifests/files-00052.json"
+    },
+    {
+      "identity": {
+        "bytes": 238281,
+        "sha256": "8c004470f176e73d6f2f37649870f10d6b7dc448d92a46965fbfd9d74d2e2703"
+      },
+      "path": "manifests/files-00053.json"
+    },
+    {
+      "identity": {
+        "bytes": 238252,
+        "sha256": "9e77aa7ec877641c090d676bb55f75519cc3a029cb8afa9bd1215aa81945c0c4"
+      },
+      "path": "manifests/files-00054.json"
+    },
+    {
+      "identity": {
+        "bytes": 238250,
+        "sha256": "70508d3068e09508f661f44519bc7a808cf5907e756dd2e33c210c5b0224ccf7"
+      },
+      "path": "manifests/files-00055.json"
+    },
+    {
+      "identity": {
+        "bytes": 238243,
+        "sha256": "b0a39b9500037c480c741978374a8ff9b511e5a35753367951319189460ef121"
+      },
+      "path": "manifests/files-00056.json"
+    },
+    {
+      "identity": {
+        "bytes": 237988,
+        "sha256": "d41b917186ccb095f4413db825656f9a3e9d88fe46bb02e4ff2fb80d48e1658d"
+      },
+      "path": "manifests/files-00057.json"
+    },
+    {
+      "identity": {
+        "bytes": 238178,
+        "sha256": "8785d65deadf4c7fc6910cb2ce8e3d6a3b61e54a958171599a8d039f2fb8e9b7"
+      },
+      "path": "manifests/files-00058.json"
+    },
+    {
+      "identity": {
+        "bytes": 238092,
+        "sha256": "680828588f20f183b66d26638363ce9d13f69cd3cc22eadbef26957e8cc527f5"
+      },
+      "path": "manifests/files-00059.json"
+    },
+    {
+      "identity": {
+        "bytes": 238150,
+        "sha256": "2321cea4e7c15a5decbd04b1772b3bc42bd8d288912ded90aff079f05e92b156"
+      },
+      "path": "manifests/files-00060.json"
+    },
+    {
+      "identity": {
+        "bytes": 238117,
+        "sha256": "fc1be9896bc7c3a2914f350462e3b091cb205d09e7f94e0753ed40cd9a97fa74"
+      },
+      "path": "manifests/files-00061.json"
+    },
+    {
+      "identity": {
+        "bytes": 238121,
+        "sha256": "16693948c35830a68cf8a2b71162ac8fcf854f57ace0dfda93c718d5a9d62c86"
+      },
+      "path": "manifests/files-00062.json"
+    },
+    {
+      "identity": {
+        "bytes": 238126,
+        "sha256": "2236e4ab352f61ab5b9d68429c76033b7bd2636f9c792466ef1aa7ad2ed91a49"
+      },
+      "path": "manifests/files-00063.json"
+    },
+    {
+      "identity": {
+        "bytes": 238124,
+        "sha256": "0f2c69636795589a4b80314efae11bc73e7a0caa0930b991a480bb11e4d4cc09"
+      },
+      "path": "manifests/files-00064.json"
+    },
+    {
+      "identity": {
+        "bytes": 238177,
+        "sha256": "6a7195efe2a868bd4f36ce6f996b94807e80b5a550ea4eed359c28208541d48e"
+      },
+      "path": "manifests/files-00065.json"
+    },
+    {
+      "identity": {
+        "bytes": 238268,
+        "sha256": "e31d7ee6086f99756399249efc03836712d2e24724f290b55bc1d2efc37ab8f8"
+      },
+      "path": "manifests/files-00066.json"
+    },
+    {
+      "identity": {
+        "bytes": 238285,
+        "sha256": "ff6e7cd51669c2deac735ebf04eb4168da725b06552500469595be9a48cfb1a5"
+      },
+      "path": "manifests/files-00067.json"
+    },
+    {
+      "identity": {
+        "bytes": 238234,
+        "sha256": "49399c65fe5adda4da0a35be2b9e446312183876bbdbec2967cf767ef49ad75e"
+      },
+      "path": "manifests/files-00068.json"
+    },
+    {
+      "identity": {
+        "bytes": 238279,
+        "sha256": "82b046bc1170934e6c98cd2f01b27314a79db487bb7b2755c2c33c9a04dac08e"
+      },
+      "path": "manifests/files-00069.json"
+    },
+    {
+      "identity": {
+        "bytes": 238270,
+        "sha256": "4e874dc3a47307609e1e700019774870d483d6cf221b4083d0a20d6c96849fde"
+      },
+      "path": "manifests/files-00070.json"
+    },
+    {
+      "identity": {
+        "bytes": 238278,
+        "sha256": "035cb1686e624d5d621d524c2c51b8d864c18c38fcbf6ba447a7a3c9d0b5a195"
+      },
+      "path": "manifests/files-00071.json"
+    },
+    {
+      "identity": {
+        "bytes": 238256,
+        "sha256": "17cdc1cad21c22e91261d5fce51e82d1424e3757f9d48fbae47695cc78406223"
+      },
+      "path": "manifests/files-00072.json"
+    },
+    {
+      "identity": {
+        "bytes": 238262,
+        "sha256": "d129c8d5d691d05555d68d61e73c3a575f5a37380c6b1d4588cea56923165684"
+      },
+      "path": "manifests/files-00073.json"
+    },
+    {
+      "identity": {
+        "bytes": 238248,
+        "sha256": "e102aad6420fb8b6c0a64f607edcf2efb6fc347280cdf8115a8d0c0cfd29dd06"
+      },
+      "path": "manifests/files-00074.json"
+    },
+    {
+      "identity": {
+        "bytes": 238261,
+        "sha256": "0fd8659a5bd9d9f2500b082fb0cef5f5bac62a21045feea52b96cf87efd84cc2"
+      },
+      "path": "manifests/files-00075.json"
+    },
+    {
+      "identity": {
+        "bytes": 238255,
+        "sha256": "34df04c4223a3a4e5775eaf9505a106d1d680963c25deed9aec8b2c429cbafbf"
+      },
+      "path": "manifests/files-00076.json"
+    },
+    {
+      "identity": {
+        "bytes": 238253,
+        "sha256": "707ced5550223a8b48ea95b4bb587d1456c2f9714719a483a438631793b826ae"
+      },
+      "path": "manifests/files-00077.json"
+    },
+    {
+      "identity": {
+        "bytes": 238278,
+        "sha256": "9dad98cfe65f9be02d1bcdd623286205bb2e9bf4813480e8f3b1ce83de6db1d7"
+      },
+      "path": "manifests/files-00078.json"
+    },
+    {
+      "identity": {
+        "bytes": 238256,
+        "sha256": "7db640727477c23d09f97114f7fdf28c531e6fe30bb3082b2b9b9c057c20c385"
+      },
+      "path": "manifests/files-00079.json"
+    },
+    {
+      "identity": {
+        "bytes": 238248,
+        "sha256": "61dc9253cdeb5b10f1359c32720afe3c56be3af105ced809b81018b19539bc9a"
+      },
+      "path": "manifests/files-00080.json"
+    },
+    {
+      "identity": {
+        "bytes": 238242,
+        "sha256": "0831b034d758f59ecda33e3e7b60fc5f7b1698ad9cb4453b2e21032896802882"
+      },
+      "path": "manifests/files-00081.json"
+    },
+    {
+      "identity": {
+        "bytes": 213846,
+        "sha256": "ead666a5089d123afc112c231c62fb4d9c4f3e5c001ac5a1c5cf2ac58c3420ed"
+      },
+      "path": "manifests/files-00082.json"
+    },
+    {
+      "identity": {
+        "bytes": 204638,
+        "sha256": "31152ac312558c05ea391303bad393ce160dcd2d910fc03c2dde2fd9c16edb71"
+      },
+      "path": "manifests/files-00083.json"
+    },
+    {
+      "identity": {
+        "bytes": 205121,
+        "sha256": "b9cce46c10682a18ba2352b8ae9179d72032a4120b4dffb972b8319047cdc6d6"
+      },
+      "path": "manifests/files-00084.json"
+    },
+    {
+      "identity": {
+        "bytes": 204668,
+        "sha256": "f93096c25777264eefdf756c54176094d8c336e97c853e79a4b0222536711de0"
+      },
+      "path": "manifests/files-00085.json"
+    },
+    {
+      "identity": {
+        "bytes": 203377,
+        "sha256": "6340b2f2277746d9d60b625b64218a6a76f0bc17da04a6db5801d1eb5db3df55"
+      },
+      "path": "manifests/files-00086.json"
+    },
+    {
+      "identity": {
+        "bytes": 204118,
+        "sha256": "0c7a436117f54bee07e9e01f523e6c2262ed5db117a9ef2d2daaff8e6325a540"
+      },
+      "path": "manifests/files-00087.json"
+    },
+    {
+      "identity": {
+        "bytes": 200386,
+        "sha256": "942467805ec79006acce8d60c342552b329f49c92dcbe302cb5559ca94d3f3c0"
+      },
+      "path": "manifests/files-00088.json"
+    },
+    {
+      "identity": {
+        "bytes": 200087,
+        "sha256": "661225807fa670a647c4c9cf52d01d8a59892a5bcdb1125d3c1ef15408e1f139"
+      },
+      "path": "manifests/files-00089.json"
+    },
+    {
+      "identity": {
+        "bytes": 202841,
+        "sha256": "b7a00a63f17dd953558d12166d9bf524e196f1fe12fc8678f5b58608e4a2040c"
+      },
+      "path": "manifests/files-00090.json"
+    },
+    {
+      "identity": {
+        "bytes": 207520,
+        "sha256": "792c9d5f4083598937f25d59b6af770b405ca98b6e9f813c4a6bded7ca0b10a9"
+      },
+      "path": "manifests/files-00091.json"
+    },
+    {
+      "identity": {
+        "bytes": 219298,
+        "sha256": "b8e1d1aabb252d65fa6f08e08be33b9a39d2c1fc8ce18d389b541bb6ace2e42e"
+      },
+      "path": "manifests/files-00092.json"
+    },
+    {
+      "identity": {
+        "bytes": 215166,
+        "sha256": "e8c00bf931c6423cd0f5c1b7306b5633b4b57248070e3eb0f6b0194bccebaa9b"
+      },
+      "path": "manifests/files-00093.json"
+    },
+    {
+      "identity": {
+        "bytes": 218280,
+        "sha256": "dbe5fd2c67f956fed1f963901e041d12114a5d499b41cb964a31b184fdd30023"
+      },
+      "path": "manifests/files-00094.json"
+    },
+    {
+      "identity": {
+        "bytes": 203926,
+        "sha256": "be84e1084b5bbca39dbda64ae14113d99ee885d9ef78c8c416f58cd0ae36393c"
+      },
+      "path": "manifests/files-00095.json"
+    },
+    {
+      "identity": {
+        "bytes": 196418,
+        "sha256": "4863b9ca231ec2d39b6c97709ca5f34a6504b672d6cd222ab76aa573f334c0dc"
+      },
+      "path": "manifests/files-00096.json"
+    },
+    {
+      "identity": {
+        "bytes": 198264,
+        "sha256": "1d6fca3aaeab873d489d98bfd9b7a1b32cb6d7db3bb4badc3f9bae153536f03d"
+      },
+      "path": "manifests/files-00097.json"
+    },
+    {
+      "identity": {
+        "bytes": 197450,
+        "sha256": "218d94328fa4b748f53e9f4d35b1a5270ed30aca40ac8002b20d780cb48e81e1"
+      },
+      "path": "manifests/files-00098.json"
+    },
+    {
+      "identity": {
+        "bytes": 197645,
+        "sha256": "2abe8a43841232aeac4eb646f7acc7b03729386771aff9c4466448823798bcfb"
+      },
+      "path": "manifests/files-00099.json"
+    },
+    {
+      "identity": {
+        "bytes": 199922,
+        "sha256": "5f9b5feda337a93dba979a4449eec8b7f74d6204c891a4bfa481910ab1a3ab21"
+      },
+      "path": "manifests/files-00100.json"
+    },
+    {
+      "identity": {
+        "bytes": 214047,
+        "sha256": "be6ac5a10bff1cfe1a7bae9ba680d930d8172b2722d45cc5fdb3136549bbf791"
+      },
+      "path": "manifests/files-00101.json"
+    },
+    {
+      "identity": {
+        "bytes": 209649,
+        "sha256": "6169123a4c7dcf3d12302a9eef3a660df43591a98516a8314e01177056895cfc"
+      },
+      "path": "manifests/files-00102.json"
+    },
+    {
+      "identity": {
+        "bytes": 209953,
+        "sha256": "83338a8d21a6fea01a216e690eaf4d5fa3455c9c8ba0cc707027a4e7bfb3586c"
+      },
+      "path": "manifests/files-00103.json"
+    },
+    {
+      "identity": {
+        "bytes": 216124,
+        "sha256": "487ece92b56ae1d140684b94af7eefcee46eb48352fae4f0e531e828bb82fb8c"
+      },
+      "path": "manifests/files-00104.json"
+    },
+    {
+      "identity": {
+        "bytes": 224125,
+        "sha256": "1b6ff985ae5c4121ed86eb3e01f167e63b3652920f5475424bbd265c420e322d"
+      },
+      "path": "manifests/files-00105.json"
+    },
+    {
+      "identity": {
+        "bytes": 224888,
+        "sha256": "969f8011e507897e72416e61a37d5c1b4e4460bc7b941a0f18e915bb7fdea472"
+      },
+      "path": "manifests/files-00106.json"
+    },
+    {
+      "identity": {
+        "bytes": 234858,
+        "sha256": "b3468495433df9ca93066219f1c147964f5830f9b11212c58f08accca79f7818"
+      },
+      "path": "manifests/files-00107.json"
+    },
+    {
+      "identity": {
+        "bytes": 218120,
+        "sha256": "fda16aa585194524d90fe41f424bada160dd11eea576634a40f4454c23bbb8bb"
+      },
+      "path": "manifests/files-00108.json"
+    },
+    {
+      "identity": {
+        "bytes": 214115,
+        "sha256": "35567d6870820eee10643b807fd357658a6112f93e653205c94723d32dd2cdd1"
+      },
+      "path": "manifests/files-00109.json"
+    },
+    {
+      "identity": {
+        "bytes": 219525,
+        "sha256": "0c3afc0258287087d04eb85cfebca07744dced16fb082fafcf1bd0a0001ea0a6"
+      },
+      "path": "manifests/files-00110.json"
+    },
+    {
+      "identity": {
+        "bytes": 219879,
+        "sha256": "83c697a2ad4bc259330769432e73c11ccae04bfc51e1df0d6c6b465c51015a0e"
+      },
+      "path": "manifests/files-00111.json"
+    },
+    {
+      "identity": {
+        "bytes": 227318,
+        "sha256": "396137cf97991ddc8fcd35a6bac0052a1f04cb294205280704d96cbe3c1e8e98"
+      },
+      "path": "manifests/files-00112.json"
+    },
+    {
+      "identity": {
+        "bytes": 227860,
+        "sha256": "5e1d2ee79599bdc5d74d09bd34d3fc8683a43bdcf63c7b72fdc0a70fa601b27d"
+      },
+      "path": "manifests/files-00113.json"
+    },
+    {
+      "identity": {
+        "bytes": 228953,
+        "sha256": "67b0ab95b181f059c2f0c145717c4dc4023447d6ecc503434525eb5bb0e9de19"
+      },
+      "path": "manifests/files-00114.json"
+    },
+    {
+      "identity": {
+        "bytes": 223589,
+        "sha256": "9ac0cfcd000e3034c35dd352ade0c3a33718e97e32a36933b3d76ac11f3b691e"
+      },
+      "path": "manifests/files-00115.json"
+    },
+    {
+      "identity": {
+        "bytes": 225650,
+        "sha256": "7ca82f8793fdef89f2b000588375716aa1d59177a18637b29b4a764eb8aeae86"
+      },
+      "path": "manifests/files-00116.json"
+    },
+    {
+      "identity": {
+        "bytes": 229108,
+        "sha256": "cf8893975baaba016d98c74f9f3090c77d3c9e5d63bc431d2e4465080d71aab0"
+      },
+      "path": "manifests/files-00117.json"
+    },
+    {
+      "identity": {
+        "bytes": 228399,
+        "sha256": "1186c033817e96fd5eaa22064052160c51bc6bbd7823c5cdd08df12f91015c25"
+      },
+      "path": "manifests/files-00118.json"
+    },
+    {
+      "identity": {
+        "bytes": 228027,
+        "sha256": "102f2fe47d65fa5e31f90cb6e3fb4a5289b879c5101da237c1f424f49337d114"
+      },
+      "path": "manifests/files-00119.json"
+    },
+    {
+      "identity": {
+        "bytes": 224342,
+        "sha256": "fc69655d42316ed7dfe6e8c4fb5c12a84787fd1f7975fab188bacf77a5f7e0a7"
+      },
+      "path": "manifests/files-00120.json"
+    },
+    {
+      "identity": {
+        "bytes": 225275,
+        "sha256": "870681a5df38577534496c1efcc8bba603e4ab63bd6bad1c7aed81856d2e5783"
+      },
+      "path": "manifests/files-00121.json"
+    },
+    {
+      "identity": {
+        "bytes": 229528,
+        "sha256": "c9cc094a911ba2b730e352d1f6e8366b466b35a942aa87c31aff6b138d7b35ee"
+      },
+      "path": "manifests/files-00122.json"
+    },
+    {
+      "identity": {
+        "bytes": 227403,
+        "sha256": "7918259165ee137f3b0bf57860d17f7cdc1fdce70eb1f0740af73721532df161"
+      },
+      "path": "manifests/files-00123.json"
+    },
+    {
+      "identity": {
+        "bytes": 229890,
+        "sha256": "c046924fb4d49017526fe3e84d87e27cb53cd38dcdcdb3cfe1db70c1df582bee"
+      },
+      "path": "manifests/files-00124.json"
+    },
+    {
+      "identity": {
+        "bytes": 226169,
+        "sha256": "01f408f22a7f252ca43ee6f99b4a5b686652b723aa40045f0884f1344d9d8bfe"
+      },
+      "path": "manifests/files-00125.json"
+    },
+    {
+      "identity": {
+        "bytes": 223897,
+        "sha256": "f76a73275714da5f262e60963c24fb2f90d04296172a5cd3a4b034b8967be0a5"
+      },
+      "path": "manifests/files-00126.json"
+    },
+    {
+      "identity": {
+        "bytes": 225146,
+        "sha256": "93866c9d0d8115eaf6f1d60a7e9a7817dd2ec04118d5fc4d16800f39dee3985c"
+      },
+      "path": "manifests/files-00127.json"
+    },
+    {
+      "identity": {
+        "bytes": 215531,
+        "sha256": "e30856943399d50e269eb02ab96c98e3ddc0c8e195f2e100f1e02522fdf61ce0"
+      },
+      "path": "manifests/files-00128.json"
+    },
+    {
+      "identity": {
+        "bytes": 220801,
+        "sha256": "64455f06ea94b58180557f8fca050729f09cf23839c53d691031158786f181d0"
+      },
+      "path": "manifests/files-00129.json"
+    },
+    {
+      "identity": {
+        "bytes": 221174,
+        "sha256": "d1dab51210e58e270dd9277103a81540ef58206a115412a0dedb5489e2ef29dc"
+      },
+      "path": "manifests/files-00130.json"
+    },
+    {
+      "identity": {
+        "bytes": 221201,
+        "sha256": "a8f6609125d87380a88c21e92affc90d67db7250eb17ec0a74775bf65d31fc4d"
+      },
+      "path": "manifests/files-00131.json"
+    },
+    {
+      "identity": {
+        "bytes": 221169,
+        "sha256": "fb36097bea095681ca384484069ff9ba46c580e6498f7ad8109c957fd4fbad39"
+      },
+      "path": "manifests/files-00132.json"
+    },
+    {
+      "identity": {
+        "bytes": 221158,
+        "sha256": "d2b2982d447e4b89d67920487ac727cdee932b57ef84958ea0b1fe63028f6eaf"
+      },
+      "path": "manifests/files-00133.json"
+    },
+    {
+      "identity": {
+        "bytes": 221272,
+        "sha256": "4dfb85bd4581cc0f20c852220cbe14fcac7a1ccfcc117c17526534c91211db74"
+      },
+      "path": "manifests/files-00134.json"
+    },
+    {
+      "identity": {
+        "bytes": 221284,
+        "sha256": "d0525a2c8cf27cd632375b18c15e0a67349dc8170973e3ece06084e22205e309"
+      },
+      "path": "manifests/files-00135.json"
+    },
+    {
+      "identity": {
+        "bytes": 221250,
+        "sha256": "034564af8195a017bcc12ffa42b8a92c3721793db7434cb4d76d74ac4c97d944"
+      },
+      "path": "manifests/files-00136.json"
+    },
+    {
+      "identity": {
+        "bytes": 221275,
+        "sha256": "9a3bcb796cb227fc95ee32c2bd2c4b6efded414f4d7918aef11c50ee894f7708"
+      },
+      "path": "manifests/files-00137.json"
+    },
+    {
+      "identity": {
+        "bytes": 221270,
+        "sha256": "707e2770df70c5f93bebcefcf747fd8fd3a49a40e1f869c9ae40e31aae5cee54"
+      },
+      "path": "manifests/files-00138.json"
+    },
+    {
+      "identity": {
+        "bytes": 221267,
+        "sha256": "5cb0434596cd0d9bb7e2fdca70bbc24415ac7023471555f61d905549ceb51ae7"
+      },
+      "path": "manifests/files-00139.json"
+    },
+    {
+      "identity": {
+        "bytes": 221265,
+        "sha256": "79455d598c91e48dd72c213d62730ff639766b2df2e741ba4eb4bec87321e655"
+      },
+      "path": "manifests/files-00140.json"
+    },
+    {
+      "identity": {
+        "bytes": 221249,
+        "sha256": "28bb64f89f204fc6511b89d7534b7c4b55f79a823f07c015618674e8cd6f5242"
+      },
+      "path": "manifests/files-00141.json"
+    },
+    {
+      "identity": {
+        "bytes": 221264,
+        "sha256": "5b1b5797f24df16b9146fa445e66b9c976ce0abf5f05c065e0dc716dd32bf75a"
+      },
+      "path": "manifests/files-00142.json"
+    },
+    {
+      "identity": {
+        "bytes": 221247,
+        "sha256": "72415b5c9525323ff3e24d32d6da58d2ec06ac70ac59ae22cc1fa05a8e6cffd1"
+      },
+      "path": "manifests/files-00143.json"
+    },
+    {
+      "identity": {
+        "bytes": 221238,
+        "sha256": "b19ad2d8d0856060336f6cd4cd22d24768a7041b0561bc16eec966768f1ea73c"
+      },
+      "path": "manifests/files-00144.json"
+    },
+    {
+      "identity": {
+        "bytes": 221273,
+        "sha256": "66729890e740a2e1950b9d7fc9b8b47b26fd97644cd38aa39bf2cbbf1f32f300"
+      },
+      "path": "manifests/files-00145.json"
+    },
+    {
+      "identity": {
+        "bytes": 221267,
+        "sha256": "b33e046290c773b5bc489c86e5aa4252d07532ecb0b31b5c523b8fe1cf352b17"
+      },
+      "path": "manifests/files-00146.json"
+    },
+    {
+      "identity": {
+        "bytes": 221278,
+        "sha256": "12c4697ff21e49d68f183511c2f929de4e1c8095fd467c27ed2f84b6b16d5c2a"
+      },
+      "path": "manifests/files-00147.json"
+    },
+    {
+      "identity": {
+        "bytes": 221233,
+        "sha256": "0642daeaf17e7b912ddf4f8cc7ee61b8c4a0bcafffa49e1ce839e5ffe2d71a67"
+      },
+      "path": "manifests/files-00148.json"
+    },
+    {
+      "identity": {
+        "bytes": 221244,
+        "sha256": "118683aa2023f79f762553d2c2b7b487ba06a1b486a6aa50d06839771c2d8f91"
+      },
+      "path": "manifests/files-00149.json"
+    },
+    {
+      "identity": {
+        "bytes": 210029,
+        "sha256": "d47131b727c55bef70300c616b921e97f527e698e268236afd903a92386c9e5a"
+      },
+      "path": "manifests/files-00150.json"
+    },
+    {
+      "identity": {
+        "bytes": 196380,
+        "sha256": "79157a8163cc8e2fda0859c769261cf6c55defe29014feb99c4cbc965ede3617"
+      },
+      "path": "manifests/files-00151.json"
+    },
+    {
+      "identity": {
+        "bytes": 189772,
+        "sha256": "1b656f265fe2741ad400dcbcec72cdd9f8d0c93f9c60df0eddd5c385e2a00471"
+      },
+      "path": "manifests/files-00152.json"
+    },
+    {
+      "identity": {
+        "bytes": 177832,
+        "sha256": "4629a4aa7546883ac7a235756255da8901bb84cc5312e21e61f7d9ad3be2c092"
+      },
+      "path": "manifests/files-00153.json"
+    },
+    {
+      "identity": {
+        "bytes": 178549,
+        "sha256": "cd101f64978047dc3ac0f1ae0ab4ab4481a7f3b185a3523dc67df03b0bab928f"
+      },
+      "path": "manifests/files-00154.json"
+    },
+    {
+      "identity": {
+        "bytes": 198122,
+        "sha256": "8001edfd9f1e1abc97cedb6e1153d990e53c0aa379b9895e845291f9da522c80"
+      },
+      "path": "manifests/files-00155.json"
+    },
+    {
+      "identity": {
+        "bytes": 180236,
+        "sha256": "2e7fcbae5544c9d45407205fe648025ea718e41bb865634b66e6bdda2f558fbd"
+      },
+      "path": "manifests/files-00156.json"
+    },
+    {
+      "identity": {
+        "bytes": 187857,
+        "sha256": "9a4921a1b404da55d7f815d75ea750b7412b944cdc72bd870de729d05827cb81"
+      },
+      "path": "manifests/files-00157.json"
+    },
+    {
+      "identity": {
+        "bytes": 184344,
+        "sha256": "b58a315d28389a8f95f027c7290581fed613b28018023b88ed052a361d3c8058"
+      },
+      "path": "manifests/files-00158.json"
+    },
+    {
+      "identity": {
+        "bytes": 177146,
+        "sha256": "34ab51c8a358f4d00e38676b1fc264c3f40c60bd9c3f211315278d4e7239ae64"
+      },
+      "path": "manifests/files-00159.json"
+    },
+    {
+      "identity": {
+        "bytes": 179807,
+        "sha256": "7668d01eacea775cee75ee68fbb3a4364b1a15a1858c26a513df8217aeda099b"
+      },
+      "path": "manifests/files-00160.json"
+    },
+    {
+      "identity": {
+        "bytes": 179519,
+        "sha256": "d67a40c355396f2274e0b3b4132109a3a83d39c348a2249460aef3f18840e696"
+      },
+      "path": "manifests/files-00161.json"
+    },
+    {
+      "identity": {
+        "bytes": 178146,
+        "sha256": "f49afd8439f5e10c31ccc68156bcbcd5ad21de31762dcbe56ff4d27c341807f4"
+      },
+      "path": "manifests/files-00162.json"
+    },
+    {
+      "identity": {
+        "bytes": 184540,
+        "sha256": "04685fd3fc52c46f56359129c46376cd25899e0b45980a2b9ec01da3813737c7"
+      },
+      "path": "manifests/files-00163.json"
+    },
+    {
+      "identity": {
+        "bytes": 179646,
+        "sha256": "54e34183138cee24170549c631ffb31763c75e5c38b0d0f2e03bafee06b36d22"
+      },
+      "path": "manifests/files-00164.json"
+    },
+    {
+      "identity": {
+        "bytes": 177292,
+        "sha256": "225491a08bf4ed0045341c7e763fbae895b22c1a3c94c715075b42a2b4ef7193"
+      },
+      "path": "manifests/files-00165.json"
+    },
+    {
+      "identity": {
+        "bytes": 178204,
+        "sha256": "a5aa83c5f0988adfeeefedb6b8e1e16eabcc4b9ed76aa15a38348f3f9987b1b1"
+      },
+      "path": "manifests/files-00166.json"
+    },
+    {
+      "identity": {
+        "bytes": 178159,
+        "sha256": "05b69f43da8ebccf32664ff7a3e17ab346e497d957455194c9cb7bf8ccf54ef1"
+      },
+      "path": "manifests/files-00167.json"
+    },
+    {
+      "identity": {
+        "bytes": 178936,
+        "sha256": "4762b7856468a8cc399ee01581b23134e9ad30b36ad1ad821035abba4a73bedd"
+      },
+      "path": "manifests/files-00168.json"
+    },
+    {
+      "identity": {
+        "bytes": 178904,
+        "sha256": "ec09431cdf11cc82400a838535b811ee2b3f9c976705e8e123439f7f1f0ebb12"
+      },
+      "path": "manifests/files-00169.json"
+    },
+    {
+      "identity": {
+        "bytes": 177715,
+        "sha256": "62be488ddc621c3d129b790b53d1df2dbe08d85f5071f6fb4a0b0eac2c9110b2"
+      },
+      "path": "manifests/files-00170.json"
+    },
+    {
+      "identity": {
+        "bytes": 177862,
+        "sha256": "c0cada9031e84f559535bd443c2cf36078b5f8676f811d964c367b4eef418dd0"
+      },
+      "path": "manifests/files-00171.json"
+    },
+    {
+      "identity": {
+        "bytes": 178189,
+        "sha256": "2b62de3f192d985932deefdf12fb9643552c17db1df9d60635eb4f336320736d"
+      },
+      "path": "manifests/files-00172.json"
+    },
+    {
+      "identity": {
+        "bytes": 189682,
+        "sha256": "dfbdbe269bf6dbc0c2b8ddb152712fbec518c2c6c93bd10a65b6615406fd192b"
+      },
+      "path": "manifests/files-00173.json"
+    },
+    {
+      "identity": {
+        "bytes": 192281,
+        "sha256": "c0b6a5a957e6e841d4ea14607a89efa206f45cedc32c6a478e398d9354f46ccb"
+      },
+      "path": "manifests/files-00174.json"
+    },
+    {
+      "identity": {
+        "bytes": 185877,
+        "sha256": "bac3475f30239a28b6a600789b0bcdeab10b004384e9abc675e384ad094873df"
+      },
+      "path": "manifests/files-00175.json"
+    },
+    {
+      "identity": {
+        "bytes": 183046,
+        "sha256": "d33b1bc373d9bbdf829043b5695671efc60b65903e40d3bb2c0240e2540362ce"
+      },
+      "path": "manifests/files-00176.json"
+    },
+    {
+      "identity": {
+        "bytes": 188477,
+        "sha256": "9d2c7db40a2b25c3fe0635a0f389d0fbb83fec08668ae895d136b486547cb4c2"
+      },
+      "path": "manifests/files-00177.json"
+    },
+    {
+      "identity": {
+        "bytes": 188472,
+        "sha256": "326104e8790e444773c2fb60a4487905e8afa7c8e471d9ba29f28319f6f54c11"
+      },
+      "path": "manifests/files-00178.json"
+    },
+    {
+      "identity": {
+        "bytes": 189267,
+        "sha256": "39d93acc63160137d5c59efdc007e221df003746ddd53fe1a19caaf203c6666e"
+      },
+      "path": "manifests/files-00179.json"
+    },
+    {
+      "identity": {
+        "bytes": 184310,
+        "sha256": "eef6ba2b0c5fc089dcf13c485d41c91201190a3ef107c3a609c8b25d247e827c"
+      },
+      "path": "manifests/files-00180.json"
+    },
+    {
+      "identity": {
+        "bytes": 184728,
+        "sha256": "076e4dedbe30166f359f02ec55946d770e41b551065c6fd6ce29cce1ea69f9c6"
+      },
+      "path": "manifests/files-00181.json"
+    },
+    {
+      "identity": {
+        "bytes": 180801,
+        "sha256": "13aebe67c4b74d3e93cc2b7605d7472e7766fdc67dd5c0f795134251693ccb2a"
+      },
+      "path": "manifests/files-00182.json"
+    },
+    {
+      "identity": {
+        "bytes": 181162,
+        "sha256": "85185aa6e5a5199dda9abedea0e4e283004ca25d90277056e7350bac7c8a3f19"
+      },
+      "path": "manifests/files-00183.json"
+    },
+    {
+      "identity": {
+        "bytes": 185063,
+        "sha256": "0b00ff49458540749eb57a23d1d6422807f305c86d74ce8022986e5a30005146"
+      },
+      "path": "manifests/files-00184.json"
+    },
+    {
+      "identity": {
+        "bytes": 177561,
+        "sha256": "82811ddd60019edf9a60dc70a7027a8a3eab6fcfb0543b8545f93652b67c1824"
+      },
+      "path": "manifests/files-00185.json"
+    },
+    {
+      "identity": {
+        "bytes": 176716,
+        "sha256": "4e96c8844ee4f723e745b8c9c9226649f4d8013041388b913ff59dcc369f41cb"
+      },
+      "path": "manifests/files-00186.json"
+    },
+    {
+      "identity": {
+        "bytes": 177742,
+        "sha256": "aaa79850a7c451551f6a531c7e1ba46f9647b4a56a79391a0780c9afa449aca2"
+      },
+      "path": "manifests/files-00187.json"
+    }
+  ],
+  "frozen_original_evidence_file_count": 22889,
+  "historical_external_ancestor_reference_materialization_claimed": false,
+  "new_git_file_limit_bytes": 16777216,
+  "objects_count": 17404,
+  "objects_shards": [
+    {
+      "identity": {
+        "bytes": 363918,
+        "sha256": "4d82890625dda91f406125cc994dc81e8148870cea7c3066e69f313a0b552291"
+      },
+      "path": "manifests/objects-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 363585,
+        "sha256": "898b53059c8d2910997402882a2e7657eb82faf379f5638e1e00f59f8c064d7d"
+      },
+      "path": "manifests/objects-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 363826,
+        "sha256": "d5d3a21dd021f111a02321a767885b34262dea6a4299158d84fec7ee117efc29"
+      },
+      "path": "manifests/objects-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 363931,
+        "sha256": "d3f99d2b6f7a0280bb18dfd64cafa8e208b8a6e9a112df527f31037b4bd180b4"
+      },
+      "path": "manifests/objects-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 363658,
+        "sha256": "a85c3365a768cefadb5c91a6f9c42c78a433ecb20d16e3a8aec80106d62fc54b"
+      },
+      "path": "manifests/objects-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 364550,
+        "sha256": "92d68ce394a4aaf058b4723933c8408094b0aa27a603f4690adb7c70d9cb0b63"
+      },
+      "path": "manifests/objects-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 375225,
+        "sha256": "f750673428f0b5bf0bf2caba6e625f8bf55d028a200d14ad133bf78aa15660ae"
+      },
+      "path": "manifests/objects-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 409441,
+        "sha256": "8674def5ed59c72080dd742bf70f92ecc5d51fb92843c7f1212aa70aacf4eb2e"
+      },
+      "path": "manifests/objects-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 364866,
+        "sha256": "fb9c73ce4a0b4aa9c6141fc2dd14d3c994830bda108f8acf265b41a25dfe223a"
+      },
+      "path": "manifests/objects-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 363621,
+        "sha256": "615662d1be35575d4edb4664efafb46bac5efc2550eb5c3a7ebe5bc21fac23e2"
+      },
+      "path": "manifests/objects-00009.json"
+    },
+    {
+      "identity": {
+        "bytes": 364506,
+        "sha256": "79fb9be9e8ad023e70c36e48482e4ea886a1fb93df910e9de5cbca4973376bf8"
+      },
+      "path": "manifests/objects-00010.json"
+    },
+    {
+      "identity": {
+        "bytes": 363870,
+        "sha256": "57be7ecc6868a9e47a9cc16b8373a62e80d3ebed7421ae9b09bdc48216ec86fb"
+      },
+      "path": "manifests/objects-00011.json"
+    },
+    {
+      "identity": {
+        "bytes": 365212,
+        "sha256": "698916084e7ce0966ea35f9c8213604fed813c304cbbc72728cc805930ee1d4f"
+      },
+      "path": "manifests/objects-00012.json"
+    },
+    {
+      "identity": {
+        "bytes": 364245,
+        "sha256": "016f227482bc48a14835b1afa13d7d437f7fe2cae1c0284ec03082d546e0ff74"
+      },
+      "path": "manifests/objects-00013.json"
+    },
+    {
+      "identity": {
+        "bytes": 363879,
+        "sha256": "e5e9528fb4ab92eae702c093bffda7832ec83297b67b98db10b4e1d10daf88af"
+      },
+      "path": "manifests/objects-00014.json"
+    },
+    {
+      "identity": {
+        "bytes": 363671,
+        "sha256": "4363cc7f16b0da55bdbcac1d0c606a893e7db5b8863681e256b2404792d23295"
+      },
+      "path": "manifests/objects-00015.json"
+    },
+    {
+      "identity": {
+        "bytes": 363898,
+        "sha256": "776970475a2f425745b0806862e0a47762efb73535533d7f87451b454b31f36b"
+      },
+      "path": "manifests/objects-00016.json"
+    },
+    {
+      "identity": {
+        "bytes": 363838,
+        "sha256": "09dafe315717f056469fe0a96ba53655300a9c5270775fbd9943342a4cd63855"
+      },
+      "path": "manifests/objects-00017.json"
+    },
+    {
+      "identity": {
+        "bytes": 364216,
+        "sha256": "ce5a98bae2aebf2bc5b2367ebe95021c4ae563db1d36684365d877caaf86bb71"
+      },
+      "path": "manifests/objects-00018.json"
+    },
+    {
+      "identity": {
+        "bytes": 363633,
+        "sha256": "347b5dbe7683f4fdbc60bb90970aa4fc0d940cdf487b6edcb34f2a3161c28a8d"
+      },
+      "path": "manifests/objects-00019.json"
+    },
+    {
+      "identity": {
+        "bytes": 365200,
+        "sha256": "a2694b46553f7fe499bcb57e47fea316fb106cdb1b58c0e048f88bfd416135bd"
+      },
+      "path": "manifests/objects-00020.json"
+    },
+    {
+      "identity": {
+        "bytes": 363870,
+        "sha256": "c73fe45d71867b3632c26cb4a151ff162119ab9755af9be2d6d637ab0039af3c"
+      },
+      "path": "manifests/objects-00021.json"
+    },
+    {
+      "identity": {
+        "bytes": 364731,
+        "sha256": "e1a6e98d7aa847a52c87d4ab1227cef4440ae9fce833d02fd1bf976b14e32f4a"
+      },
+      "path": "manifests/objects-00022.json"
+    },
+    {
+      "identity": {
+        "bytes": 365478,
+        "sha256": "37f4aab5aba3e768d6970b5a87184d13b6e0b7001a1a746ba46c7021b136d4c0"
+      },
+      "path": "manifests/objects-00023.json"
+    },
+    {
+      "identity": {
+        "bytes": 363825,
+        "sha256": "cdc22e8b1e93efab2f41471b1fbdee8ecb8dcaedcbad1cb026cadb69c7dd02b8"
+      },
+      "path": "manifests/objects-00024.json"
+    },
+    {
+      "identity": {
+        "bytes": 364255,
+        "sha256": "97135578a0581c1e8371783332e93131250eefafeae82a367d15fbdab56c2a62"
+      },
+      "path": "manifests/objects-00025.json"
+    },
+    {
+      "identity": {
+        "bytes": 363556,
+        "sha256": "bae1da720357d5e39f2a67ee9717359c864aee371c3f43f65cadebdcbc11a490"
+      },
+      "path": "manifests/objects-00026.json"
+    },
+    {
+      "identity": {
+        "bytes": 364258,
+        "sha256": "bef37903b2616461a83fb2fda2cdbed0d5f1afa6f85f187b371842c4616fe21f"
+      },
+      "path": "manifests/objects-00027.json"
+    },
+    {
+      "identity": {
+        "bytes": 364532,
+        "sha256": "8fd9359d2e9d5de4f38a8d1a31177b676848bc05b04eaf3e32ff29052a67ad0f"
+      },
+      "path": "manifests/objects-00028.json"
+    },
+    {
+      "identity": {
+        "bytes": 363579,
+        "sha256": "964e9179d398ca6ff028cd4cb7e1e7c3c9e2ead66053fec470c259f3110ab10a"
+      },
+      "path": "manifests/objects-00029.json"
+    },
+    {
+      "identity": {
+        "bytes": 363465,
+        "sha256": "707f264a9aaca597bb00a5fac345bac6060abf1f6c25fa200877d5e47b689e08"
+      },
+      "path": "manifests/objects-00030.json"
+    },
+    {
+      "identity": {
+        "bytes": 363607,
+        "sha256": "838b9f492d180a74ffc8c0dccd9bfe3a2f43581e3296c8eddc337e627c0d8f4b"
+      },
+      "path": "manifests/objects-00031.json"
+    },
+    {
+      "identity": {
+        "bytes": 363564,
+        "sha256": "745e9310716cdda9f213936bb03166c36e580ddf8503a8282ae80b340bd7ff7f"
+      },
+      "path": "manifests/objects-00032.json"
+    },
+    {
+      "identity": {
+        "bytes": 364209,
+        "sha256": "59ef009f621664fdd1988ed0592b30f9b9ae4624736f944c590621b840640d92"
+      },
+      "path": "manifests/objects-00033.json"
+    },
+    {
+      "identity": {
+        "bytes": 293796,
+        "sha256": "01362f39675ebe82bdccf705aa2817df37ca9e80b655200eb504797f0908b705"
+      },
+      "path": "manifests/objects-00034.json"
+    }
+  ],
+  "original_deb_archives_preserve_package_symlink_topology": true,
+  "original_file_bytes": 21113000270,
+  "original_linux_and_host_mode_views_retained": true,
+  "prior_qualified_native_reference_count": 12,
+  "publication_source_map_identity": {
+    "bytes": 2105947,
+    "sha256": "aaab3af4d9e34c3023b6b1f91e9cb746df8a733d403aac2d5899883ce6b73c9b"
+  },
+  "qualified_source_map_identity": {
+    "bytes": 2105947,
+    "sha256": "59ca848b3322316077f9e0d794727d0eb5e819fe707af5f84b06030a3ff9bb50"
+  },
+  "raw_unique_bytes": 5136269364,
+  "research_targets": [],
+  "retained_native_input_originals": 0,
+  "schema": "trnm.worker-ingress-snapshot.complete-original-artifacts.v1",
+  "x64_original_file_count": 18497,
+  "x64_unique_original_count": 12500
+}

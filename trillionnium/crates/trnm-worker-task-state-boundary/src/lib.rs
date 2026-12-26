@@ -82,6 +82,10 @@ pub mod private_owner;
 #[cfg(worker_ack_append_hia)]
 pub mod ack_append;
 
+#[cfg(worker_ingress_snapshot_v1_hia)]
+#[path = "../../../../hia/platform/worker_journal_ingress_snapshot_v3/rust_boundary.rs"]
+pub mod ingress_snapshot;
+
 #[cfg(worker_ingress_flush_update_hia)]
 pub mod ingress_flush_update;
 

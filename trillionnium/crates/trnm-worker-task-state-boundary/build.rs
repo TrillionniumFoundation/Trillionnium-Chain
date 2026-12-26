@@ -22,6 +22,8 @@ mod decisions_direct_build;
 mod ingress_flush_update_aarch64_build;
 #[path = "ingress_flush_update_current_build.rs"]
 mod ingress_flush_update_build;
+#[cfg(unix)]
+mod ingress_snapshot_aarch64_build;
 mod journal_append_line_break_build;
 mod journal_blank_record_build;
 mod journal_byte_extent_build;
@@ -93,6 +95,13 @@ fn main() {
     if !direct_flush {
         ingress_flush_update_build::configure();
     }
+    #[cfg(unix)]
+    let _ = ingress_snapshot_aarch64_build::configure_if_selected();
+    #[cfg(not(unix))]
+    assert!(
+        env::var_os("TRNM_WORKER_INGRESS_SNAPSHOT_PROFILE").is_none(),
+        "native Worker Snapshot requires Linux AArch64"
+    );
     private_owner_bridge_build::configure();
     if !direct_decisions_selected {
         decisions_build::configure();

@@ -1,0 +1,4 @@
+
+thread 'main' (182) panicked at crates/trnm-worker-agent/build_worker_ingress_snapshot_aarch64.rs:19:5:
+Worker ARM Snapshot requires a native little-endian 64-bit Linux AArch64 target
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
