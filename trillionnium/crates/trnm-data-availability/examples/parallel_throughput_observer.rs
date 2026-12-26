@@ -27,6 +27,43 @@ mod sources;
 
 type Worker<T> = thread::JoinHandle<Result<T, String>>;
 
+#[derive(Clone, Copy)]
+enum Matrix {
+    Original,
+    MatchedIo,
+}
+
+impl Matrix {
+    fn modes(self) -> &'static [&'static str] {
+        match self {
+            Self::Original => &["legacy_w1", "window_w8", "window_w64", "parallel_2_w64"],
+            Self::MatchedIo => &["window_w64", "parallel_1_w64", "parallel_2_w64"],
+        }
+    }
+
+    fn schema(self) -> &'static str {
+        match self {
+            Self::Original => "trnm-bep52-parallel-throughput-owned-v2",
+            Self::MatchedIo => "trnm-bep52-matched-io-throughput-owned-v2",
+        }
+    }
+
+    fn source_connections(self, peer: usize) -> u64 {
+        if peer == 0 {
+            3 * self.modes().len() as u64
+        } else {
+            3
+        }
+    }
+
+    fn operation_base(self) -> u8 {
+        match self {
+            Self::Original => 220,
+            Self::MatchedIo => 228,
+        }
+    }
+}
+
 fn bound(deadline: Instant) -> io::Result<()> {
     if Instant::now() >= deadline {
         return Err(io::Error::new(
@@ -265,9 +302,9 @@ fn observe(
                 )
                 .map(|report| (report, 1, MAX_CHUNK_BYTES as usize))
             }
-            "parallel_2_w64" => {
+            "parallel_1_w64" | "parallel_2_w64" => {
                 let policy = CellBep52StorageParallelismV1::new(
-                    2,
+                    count,
                     CellBep52StorageRequestWindowV1::new(64)?,
                 )?;
                 fetch_cell_bep52_storage_parallel_v1(
@@ -371,20 +408,26 @@ fn emit(value: Value) -> Result<(), Box<dyn Error>> {
 }
 
 fn main() -> Result<(), Box<dyn Error>> {
+    let arguments: Vec<_> = std::env::args().skip(1).collect();
+    let matrix = match arguments.as_slice() {
+        [] => Matrix::Original,
+        [flag] if flag == "--matched-io-v2" => Matrix::MatchedIo,
+        _ => return Err("usage: parallel_throughput_observer [--matched-io-v2]".into()),
+    };
     let mut failed = 0;
     for payload_bytes in PAYLOAD_SIZES {
         let fixture = fixture::create(payload_bytes)?;
         let start = Instant::now();
         let deadline = start + Duration::from_secs(500);
         let policies = [
-            sources::Policy::new(&fixture, 0),
-            sources::Policy::new(&fixture, 1),
+            sources::Policy::new(&fixture, 0, matrix),
+            sources::Policy::new(&fixture, 1, matrix),
         ];
-        let preregistration = json!({
-            "schema":"trnm-bep52-parallel-throughput-owned-v2",
+        let mut preregistration = json!({
+            "schema":matrix.schema(),
             "event":"preregistered_limits", "qualification":"HOLD_NO_GO", "production_activation":false,
             "payload_bytes":payload_bytes,"repetitions_per_arm_mode":3,
-            "modes":["legacy_w1","window_w8","window_w64","parallel_2_w64"],
+            "modes":matrix.modes(),
             "source_work_arms":["off","on"],"per_peer_limits":policies.map(sources::Policy::json),
             "aggregate_limits_per_arm":sources::Policy::aggregate(&policies),
             "original_deadline_after_experiment_start_ns":500_000_000_000_u64,
@@ -403,13 +446,21 @@ fn main() -> Result<(), Box<dyn Error>> {
                 "sources":hex::encode(Sha256::digest(include_bytes!("parallel_throughput_observer/sources.rs")))
             }
         });
+        if matches!(matrix, Matrix::MatchedIo) {
+            preregistration["comparison_scope"] = json!("window_w64 versus parallel_1_w64 compares I/O paths at one peer; parallel_1_w64 versus parallel_2_w64 compares peer count within the same nonblocking path, including complete-source preparation and setup costs");
+            preregistration["parallel_setup"] = json!(if cfg!(unix) {
+                "Unix nonblocking connect, handshake and metadata interleaved with the data phase"
+            } else {
+                "serial connect, handshake and metadata; no Unix setup-liveness qualification"
+            });
+        }
         emit(preregistration)?;
         let mut peers = Vec::new();
         for peer in 0..2 {
-            peers.push(sources::start(&fixture, peer, deadline)?);
+            peers.push(sources::start(&fixture, peer, deadline, matrix)?);
         }
         for repeat in 0..3 {
-            let modes = ["legacy_w1", "window_w8", "window_w64", "parallel_2_w64"];
+            let modes = matrix.modes();
             for shift in 0..modes.len() {
                 let mode = modes[(shift + repeat as usize) % modes.len()];
                 for arm in 0..2 {
@@ -417,7 +468,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                     let row = observe(&fixture, &peers, mode, budget_on, repeat, deadline, start);
                     failed += usize::from(row["status"] != "PASS_LOCAL_OBSERVATION");
                     emit(json!({
-                        "schema":"trnm-bep52-parallel-throughput-owned-v2","event":"observation",
+                        "schema":matrix.schema(),"event":"observation",
                         "qualification":"HOLD_NO_GO","production_activation":false,
                         "network":"loopback TCP with bounded timestamped delay queues; all services/client/proxies on one host; not WAN",
                         "proxy_one_way_delay_ns":(RTT/2).as_nanos(),"proxy_queue_segments":QUEUE_SEGMENTS,"proxy_segment_bytes":SEGMENT_BYTES,
@@ -437,18 +488,16 @@ fn main() -> Result<(), Box<dyn Error>> {
         for (peer, source) in peers.into_iter().enumerate() {
             let result = source.finish();
             if let Ok(final_state) = &result {
-                let expected_connections = if peer == 0 { 12 } else { 3 };
+                let expected_connections = matrix.source_connections(peer);
                 source_failure |= final_state["budget_on_network"]["connections"]
                     != expected_connections
                     || final_state["budget_off_network"]["connections"] != expected_connections;
             } else {
                 source_failure = true;
             }
-            emit(
-                json!({"schema":"trnm-bep52-parallel-throughput-owned-v2","event":"source_final",
+            emit(json!({"schema":matrix.schema(),"event":"source_final",
                 "payload_bytes":payload_bytes,"logical_source_peer":peer,
-                "state":result.as_ref().ok(),"error":result.as_ref().err()}),
-            )?;
+                "state":result.as_ref().ok(),"error":result.as_ref().err()}))?;
         }
         failed += usize::from(source_failure);
     }

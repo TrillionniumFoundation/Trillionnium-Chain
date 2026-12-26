@@ -18,6 +18,12 @@ use super::{
 mod peer;
 pub(super) use checked_bytes::CheckedStorageBytes;
 pub use peer::{
+    fetch_cell_bep52_storage_parallel_ready_batch_v1,
+    fetch_cell_bep52_storage_parallel_ready_quantum_v1, CellBep52StorageReadyBatchFetchReportV1,
+    CellBep52StorageReadyQuantumFetchReportV1, CellBep52StorageServiceQuantumV1,
+    CellBep52StorageServiceReportV1,
+};
+pub use peer::{
     fetch_cell_bep52_storage_parallel_v1, fetch_cell_bep52_storage_parallel_with_content_v2,
     CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
     MAX_CELL_BEP52_PARALLEL_PEERS_V1,
