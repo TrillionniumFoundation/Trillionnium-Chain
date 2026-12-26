@@ -1,0 +1,1359 @@
+{
+  "certificate": {
+    "cases": 12288,
+    "cell_margins": [
+      [
+        0,
+        0,
+        "aligned",
+        3
+      ],
+      [
+        0,
+        0,
+        "next",
+        3
+      ],
+      [
+        0,
+        0,
+        "previous",
+        3
+      ],
+      [
+        0,
+        0,
+        "absent",
+        3
+      ],
+      [
+        0,
+        1,
+        "aligned",
+        2
+      ],
+      [
+        0,
+        1,
+        "next",
+        2
+      ],
+      [
+        0,
+        1,
+        "previous",
+        2
+      ],
+      [
+        0,
+        1,
+        "absent",
+        2
+      ],
+      [
+        0,
+        2,
+        "aligned",
+        2
+      ],
+      [
+        0,
+        2,
+        "next",
+        2
+      ],
+      [
+        0,
+        2,
+        "previous",
+        2
+      ],
+      [
+        0,
+        2,
+        "absent",
+        2
+      ],
+      [
+        1,
+        0,
+        "aligned",
+        18
+      ],
+      [
+        1,
+        0,
+        "next",
+        18
+      ],
+      [
+        1,
+        0,
+        "previous",
+        18
+      ],
+      [
+        1,
+        0,
+        "absent",
+        18
+      ],
+      [
+        1,
+        1,
+        "aligned",
+        2
+      ],
+      [
+        1,
+        1,
+        "next",
+        2
+      ],
+      [
+        1,
+        1,
+        "previous",
+        2
+      ],
+      [
+        1,
+        1,
+        "absent",
+        2
+      ],
+      [
+        1,
+        2,
+        "aligned",
+        2
+      ],
+      [
+        1,
+        2,
+        "next",
+        2
+      ],
+      [
+        1,
+        2,
+        "previous",
+        2
+      ],
+      [
+        1,
+        2,
+        "absent",
+        2
+      ]
+    ],
+    "minimum": 2
+  },
+  "historical": {
+    "continue": [
+      4,
+      2,
+      6
+    ],
+    "coordinate": [
+      10,
+      4,
+      2
+    ],
+    "margin": [
+      5,
+      2,
+      5
+    ],
+    "masked": [
+      11,
+      3,
+      0
+    ],
+    "new": [
+      7,
+      5,
+      6
+    ],
+    "parent": [
+      8,
+      0,
+      0
+    ],
+    "replay": [
+      4,
+      2,
+      6
+    ]
+  },
+  "independent_accepted": false,
+  "names": 1728,
+  "old_comparisons": {
+    "first": {
+      "continue": {
+        "B_beats_control_by": {
+          "absent": 0,
+          "aligned": 187,
+          "next": -1,
+          "previous": 188
+        },
+        "B_net": 382,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -862,
+        "regressions": [
+          [
+            "A",
+            "absent",
+            2,
+            96
+          ],
+          [
+            "B",
+            "absent",
+            1,
+            2
+          ],
+          [
+            "B",
+            "absent",
+            2,
+            1
+          ]
+        ]
+      },
+      "coordinate": {
+        "B_beats_control_by": {
+          "absent": 192,
+          "aligned": 187,
+          "next": 191,
+          "previous": 188
+        },
+        "B_net": 766,
+        "accuracy_conditions": true,
+        "beats_rule": false,
+        "difference_vs_rule": 0,
+        "regressions": []
+      },
+      "margin": {
+        "B_beats_control_by": {
+          "absent": 192,
+          "aligned": 187,
+          "next": 191,
+          "previous": 188
+        },
+        "B_net": 766,
+        "accuracy_conditions": true,
+        "beats_rule": false,
+        "difference_vs_rule": 0,
+        "regressions": []
+      },
+      "masked": {
+        "B_beats_control_by": {
+          "absent": 192,
+          "aligned": 187,
+          "next": 191,
+          "previous": 92
+        },
+        "B_net": 670,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -192,
+        "regressions": [
+          [
+            "A",
+            "aligned",
+            0,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            0,
+            96
+          ]
+        ]
+      },
+      "new": {
+        "B_beats_control_by": {
+          "absent": 192,
+          "aligned": 187,
+          "next": -97,
+          "previous": -100
+        },
+        "B_net": 190,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -1437,
+        "regressions": [
+          [
+            "A",
+            "aligned",
+            0,
+            96
+          ],
+          [
+            "A",
+            "aligned",
+            1,
+            96
+          ],
+          [
+            "A",
+            "aligned",
+            2,
+            96
+          ],
+          [
+            "A",
+            "absent",
+            1,
+            94
+          ],
+          [
+            "A",
+            "absent",
+            2,
+            95
+          ],
+          [
+            "B",
+            "previous",
+            0,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            1,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            2,
+            96
+          ]
+        ]
+      },
+      "replay": {
+        "B_beats_control_by": {
+          "absent": 0,
+          "aligned": 187,
+          "next": -1,
+          "previous": 188
+        },
+        "B_net": 382,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -862,
+        "regressions": [
+          [
+            "A",
+            "absent",
+            2,
+            96
+          ],
+          [
+            "B",
+            "absent",
+            1,
+            2
+          ],
+          [
+            "B",
+            "absent",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    "second": {
+      "continue": {
+        "B_beats_control_by": {
+          "absent": -2,
+          "aligned": 191,
+          "next": -6,
+          "previous": 181
+        },
+        "B_net": 386,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -866,
+        "regressions": [
+          [
+            "A",
+            "absent",
+            1,
+            1
+          ],
+          [
+            "A",
+            "absent",
+            2,
+            96
+          ],
+          [
+            "B",
+            "absent",
+            1,
+            1
+          ]
+        ]
+      },
+      "coordinate": {
+        "B_beats_control_by": {
+          "absent": 190,
+          "aligned": 191,
+          "next": 186,
+          "previous": 181
+        },
+        "B_net": 770,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -4,
+        "regressions": [
+          [
+            "A",
+            "aligned",
+            0,
+            1
+          ]
+        ]
+      },
+      "margin": {
+        "B_beats_control_by": {
+          "absent": 190,
+          "aligned": 191,
+          "next": 186,
+          "previous": 181
+        },
+        "B_net": 770,
+        "accuracy_conditions": true,
+        "beats_rule": false,
+        "difference_vs_rule": 0,
+        "regressions": []
+      },
+      "masked": {
+        "B_beats_control_by": {
+          "absent": 190,
+          "aligned": 191,
+          "next": 185,
+          "previous": 85
+        },
+        "B_net": 673,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -193,
+        "regressions": [
+          [
+            "A",
+            "aligned",
+            0,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            0,
+            96
+          ]
+        ]
+      },
+      "new": {
+        "B_beats_control_by": {
+          "absent": 190,
+          "aligned": 191,
+          "next": -102,
+          "previous": -107
+        },
+        "B_net": 194,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -1437,
+        "regressions": [
+          [
+            "A",
+            "aligned",
+            0,
+            96
+          ],
+          [
+            "A",
+            "aligned",
+            1,
+            96
+          ],
+          [
+            "A",
+            "aligned",
+            2,
+            96
+          ],
+          [
+            "A",
+            "absent",
+            1,
+            95
+          ],
+          [
+            "A",
+            "absent",
+            2,
+            94
+          ],
+          [
+            "B",
+            "previous",
+            0,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            1,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            2,
+            96
+          ]
+        ]
+      },
+      "replay": {
+        "B_beats_control_by": {
+          "absent": -2,
+          "aligned": 191,
+          "next": -6,
+          "previous": 181
+        },
+        "B_net": 386,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -866,
+        "regressions": [
+          [
+            "A",
+            "absent",
+            1,
+            1
+          ],
+          [
+            "A",
+            "absent",
+            2,
+            96
+          ],
+          [
+            "B",
+            "absent",
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "third": {
+      "continue": {
+        "B_beats_control_by": {
+          "absent": 1,
+          "aligned": 188,
+          "next": -1,
+          "previous": 183
+        },
+        "B_net": 387,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -865,
+        "regressions": [
+          [
+            "A",
+            "absent",
+            1,
+            1
+          ],
+          [
+            "A",
+            "absent",
+            2,
+            96
+          ]
+        ]
+      },
+      "coordinate": {
+        "B_beats_control_by": {
+          "absent": 192,
+          "aligned": 188,
+          "next": 191,
+          "previous": 183
+        },
+        "B_net": 770,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -8,
+        "regressions": [
+          [
+            "A",
+            "aligned",
+            0,
+            2
+          ]
+        ]
+      },
+      "margin": {
+        "B_beats_control_by": {
+          "absent": 192,
+          "aligned": 188,
+          "next": 191,
+          "previous": 183
+        },
+        "B_net": 770,
+        "accuracy_conditions": true,
+        "beats_rule": false,
+        "difference_vs_rule": 0,
+        "regressions": []
+      },
+      "masked": {
+        "B_beats_control_by": {
+          "absent": 192,
+          "aligned": 188,
+          "next": 189,
+          "previous": 87
+        },
+        "B_net": 672,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -194,
+        "regressions": [
+          [
+            "A",
+            "aligned",
+            0,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            0,
+            96
+          ]
+        ]
+      },
+      "new": {
+        "B_beats_control_by": {
+          "absent": 192,
+          "aligned": 188,
+          "next": -97,
+          "previous": -105
+        },
+        "B_net": 194,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -1439,
+        "regressions": [
+          [
+            "A",
+            "aligned",
+            0,
+            96
+          ],
+          [
+            "A",
+            "aligned",
+            1,
+            96
+          ],
+          [
+            "A",
+            "aligned",
+            2,
+            96
+          ],
+          [
+            "A",
+            "absent",
+            1,
+            95
+          ],
+          [
+            "A",
+            "absent",
+            2,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            0,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            1,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            2,
+            96
+          ]
+        ]
+      },
+      "replay": {
+        "B_beats_control_by": {
+          "absent": 1,
+          "aligned": 188,
+          "next": -1,
+          "previous": 183
+        },
+        "B_net": 387,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -865,
+        "regressions": [
+          [
+            "A",
+            "absent",
+            1,
+            1
+          ],
+          [
+            "A",
+            "absent",
+            2,
+            96
+          ]
+        ]
+      }
+    }
+  },
+  "panels": {
+    "first": {
+      "controls_and_models": {
+        "best_single": [
+          [
+            384,
+            192,
+            288,
+            0
+          ],
+          [
+            384,
+            287,
+            289,
+            0
+          ]
+        ],
+        "constant": [
+          [
+            384,
+            288,
+            384,
+            0
+          ],
+          [
+            384,
+            193,
+            195,
+            0
+          ]
+        ],
+        "continue": [
+          [
+            674,
+            290,
+            96,
+            287
+          ],
+          [
+            768,
+            385,
+            3,
+            192
+          ]
+        ],
+        "coordinate": [
+          [
+            1152,
+            672,
+            0,
+            0
+          ],
+          [
+            1152,
+            766,
+            0,
+            0
+          ]
+        ],
+        "current": [
+          [
+            412,
+            207,
+            275,
+            41
+          ],
+          [
+            389,
+            288,
+            285,
+            16
+          ]
+        ],
+        "literal": [
+          [
+            1152,
+            672,
+            0,
+            0
+          ],
+          [
+            1152,
+            766,
+            0,
+            0
+          ]
+        ],
+        "margin": [
+          [
+            1152,
+            672,
+            0,
+            0
+          ],
+          [
+            1152,
+            766,
+            0,
+            0
+          ]
+        ],
+        "masked": [
+          [
+            1056,
+            672,
+            96,
+            96
+          ],
+          [
+            1056,
+            766,
+            96,
+            96
+          ]
+        ],
+        "mean_merge": [
+          [
+            384,
+            192,
+            288,
+            0
+          ],
+          [
+            389,
+            291,
+            288,
+            37
+          ]
+        ],
+        "new": [
+          [
+            291,
+            288,
+            477,
+            288
+          ],
+          [
+            576,
+            478,
+            288,
+            288
+          ]
+        ],
+        "parent": [
+          [
+            480,
+            0,
+            0,
+            288
+          ],
+          [
+            386,
+            0,
+            0,
+            288
+          ]
+        ],
+        "pooled": [
+          [
+            386,
+            193,
+            287,
+            1
+          ],
+          [
+            391,
+            293,
+            288,
+            74
+          ]
+        ],
+        "replay": [
+          [
+            674,
+            290,
+            96,
+            287
+          ],
+          [
+            768,
+            385,
+            3,
+            192
+          ]
+        ]
+      },
+      "counts_sha256": "db037dfe635bf7ba9a7c6d983d5b2a9e4a63090ba971eefd779fdfdc1ece1a3b",
+      "minimum_margin": 7,
+      "paired": {
+        "B_beats_control_by": {
+          "absent": 192,
+          "aligned": 187,
+          "next": 191,
+          "previous": 188
+        },
+        "B_net": 766,
+        "accuracy_conditions": true,
+        "beats_rule": false,
+        "difference_vs_rule": 0,
+        "regressions": []
+      },
+      "panel_sha256": "b6ee208e48aac70c0866227516c995e1317f171056edbbc3d631a750f0b4cb96",
+      "prediction_sha256": "dcbd7018707e506cf4c02e2c897ca71bb439d5e177597c4cf1610edce11420e9",
+      "same_as_fit": 24,
+      "seed": "58e4b1a6fe8882129a95f7d69c60c78a81c387b3",
+      "total": 2304,
+      "unique_features": 2096
+    },
+    "second": {
+      "controls_and_models": {
+        "best_single": [
+          [
+            384,
+            192,
+            288,
+            0
+          ],
+          [
+            384,
+            288,
+            286,
+            0
+          ]
+        ],
+        "constant": [
+          [
+            384,
+            288,
+            384,
+            0
+          ],
+          [
+            384,
+            195,
+            193,
+            0
+          ]
+        ],
+        "continue": [
+          [
+            670,
+            287,
+            97,
+            288
+          ],
+          [
+            768,
+            387,
+            1,
+            192
+          ]
+        ],
+        "coordinate": [
+          [
+            1148,
+            669,
+            1,
+            0
+          ],
+          [
+            1152,
+            770,
+            0,
+            0
+          ]
+        ],
+        "current": [
+          [
+            405,
+            206,
+            281,
+            40
+          ],
+          [
+            403,
+            294,
+            273,
+            29
+          ]
+        ],
+        "literal": [
+          [
+            1152,
+            672,
+            0,
+            0
+          ],
+          [
+            1152,
+            770,
+            0,
+            0
+          ]
+        ],
+        "margin": [
+          [
+            1152,
+            672,
+            0,
+            0
+          ],
+          [
+            1152,
+            770,
+            0,
+            0
+          ]
+        ],
+        "masked": [
+          [
+            1056,
+            672,
+            96,
+            96
+          ],
+          [
+            1055,
+            769,
+            96,
+            97
+          ]
+        ],
+        "mean_merge": [
+          [
+            384,
+            192,
+            288,
+            0
+          ],
+          [
+            387,
+            289,
+            284,
+            33
+          ]
+        ],
+        "new": [
+          [
+            291,
+            288,
+            477,
+            288
+          ],
+          [
+            576,
+            482,
+            288,
+            288
+          ]
+        ],
+        "parent": [
+          [
+            480,
+            0,
+            0,
+            288
+          ],
+          [
+            382,
+            0,
+            0,
+            288
+          ]
+        ],
+        "pooled": [
+          [
+            384,
+            192,
+            288,
+            0
+          ],
+          [
+            391,
+            292,
+            283,
+            63
+          ]
+        ],
+        "replay": [
+          [
+            670,
+            287,
+            97,
+            288
+          ],
+          [
+            768,
+            387,
+            1,
+            192
+          ]
+        ]
+      },
+      "counts_sha256": "38848302fe08357d9b8f6771f956cd1323c8ec0f496d8e992b7ef2e552df6129",
+      "minimum_margin": 2,
+      "paired": {
+        "B_beats_control_by": {
+          "absent": 190,
+          "aligned": 191,
+          "next": 186,
+          "previous": 181
+        },
+        "B_net": 770,
+        "accuracy_conditions": true,
+        "beats_rule": false,
+        "difference_vs_rule": 0,
+        "regressions": []
+      },
+      "panel_sha256": "c55e3d6531a2a8ee3c4948f102a211d36581406cf81cdafe1f9655607c733277",
+      "prediction_sha256": "dcbd7018707e506cf4c02e2c897ca71bb439d5e177597c4cf1610edce11420e9",
+      "same_as_fit": 18,
+      "seed": "8b567706094c93ace44c95b227b3fb68553e4abc",
+      "total": 2304,
+      "unique_features": 2096
+    },
+    "third": {
+      "controls_and_models": {
+        "best_single": [
+          [
+            384,
+            192,
+            288,
+            0
+          ],
+          [
+            384,
+            288,
+            286,
+            0
+          ]
+        ],
+        "constant": [
+          [
+            384,
+            288,
+            384,
+            0
+          ],
+          [
+            384,
+            194,
+            192,
+            0
+          ]
+        ],
+        "continue": [
+          [
+            670,
+            287,
+            97,
+            288
+          ],
+          [
+            769,
+            387,
+            0,
+            192
+          ]
+        ],
+        "coordinate": [
+          [
+            1144,
+            666,
+            2,
+            0
+          ],
+          [
+            1152,
+            770,
+            0,
+            0
+          ]
+        ],
+        "current": [
+          [
+            403,
+            207,
+            284,
+            46
+          ],
+          [
+            395,
+            290,
+            277,
+            30
+          ]
+        ],
+        "literal": [
+          [
+            1152,
+            672,
+            0,
+            0
+          ],
+          [
+            1152,
+            770,
+            0,
+            0
+          ]
+        ],
+        "margin": [
+          [
+            1152,
+            672,
+            0,
+            0
+          ],
+          [
+            1152,
+            770,
+            0,
+            0
+          ]
+        ],
+        "masked": [
+          [
+            1056,
+            672,
+            96,
+            96
+          ],
+          [
+            1054,
+            768,
+            96,
+            98
+          ]
+        ],
+        "mean_merge": [
+          [
+            384,
+            192,
+            288,
+            0
+          ],
+          [
+            390,
+            293,
+            285,
+            38
+          ]
+        ],
+        "new": [
+          [
+            289,
+            288,
+            479,
+            288
+          ],
+          [
+            576,
+            482,
+            288,
+            288
+          ]
+        ],
+        "parent": [
+          [
+            480,
+            0,
+            0,
+            288
+          ],
+          [
+            382,
+            0,
+            0,
+            288
+          ]
+        ],
+        "pooled": [
+          [
+            384,
+            192,
+            288,
+            0
+          ],
+          [
+            388,
+            292,
+            286,
+            67
+          ]
+        ],
+        "replay": [
+          [
+            670,
+            287,
+            97,
+            288
+          ],
+          [
+            769,
+            387,
+            0,
+            192
+          ]
+        ]
+      },
+      "counts_sha256": "26926e3abc9cd4d3149950bf3fc6960b5094d542f9e9d83f292c1af363a4514c",
+      "minimum_margin": 2,
+      "paired": {
+        "B_beats_control_by": {
+          "absent": 192,
+          "aligned": 188,
+          "next": 191,
+          "previous": 183
+        },
+        "B_net": 770,
+        "accuracy_conditions": true,
+        "beats_rule": false,
+        "difference_vs_rule": 0,
+        "regressions": []
+      },
+      "panel_sha256": "4d7c2f873d5329125dfc4da959f3b99003608b2e3b20a2d134a81eaa00066f55",
+      "prediction_sha256": "dcbd7018707e506cf4c02e2c897ca71bb439d5e177597c4cf1610edce11420e9",
+      "same_as_fit": 18,
+      "seed": "d277403ed39e96da0187f8ad95440a46c2baa76f",
+      "total": 2304,
+      "unique_features": 2112
+    }
+  },
+  "production_activation": false
+}

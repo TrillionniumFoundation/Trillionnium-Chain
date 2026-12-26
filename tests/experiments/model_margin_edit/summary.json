@@ -1,0 +1,72 @@
+{
+  "all_grammar_conditions": true,
+  "detail_digest": "39b13eddd8d430f9dcd9680ce5a1383cf09fcca7a6a5368c1aacb4d343342214",
+  "feature_cases": 12288,
+  "historic_losses": 5,
+  "historic_non_regression": false,
+  "historic_wins": 2,
+  "independent_gain": null,
+  "minimum": 2,
+  "native": {
+    "blocks": 380,
+    "bytes_per_history": 9412968,
+    "child": "699df6f540ccd9fc3e985e11bb56c91109350f91ab12a96e49696298a5b5be12",
+    "distinct_histories": 1,
+    "elapsed_ns": [
+      28580586901,
+      24102652857
+    ],
+    "observed": [
+      [
+        184,
+        "6686533db5e79cc38a2d09aede6c86f70464685ff4ecdb4c5899c4740be9694f",
+        184,
+        0,
+        0,
+        12,
+        false
+      ],
+      [
+        189,
+        "8467676e72aa76cc0aecb0a8af649726ed06e373c8ee8b95f6941b4fbf76f355",
+        189,
+        5,
+        10,
+        12,
+        false
+      ],
+      [
+        190,
+        "26593926c71657695a2fe5bbdf6f2705882922dc26c7cf530def783a759309d9",
+        190,
+        6,
+        12,
+        12,
+        true
+      ]
+    ],
+    "parent": "edfa256800e6d5567514baae12734423bc6bac413fbf36342ff9cac8166af987",
+    "reopened_pairs": 4,
+    "score": 666666,
+    "trials": 2
+  },
+  "production_activation": false,
+  "strict_gain_vs_dictionary": false,
+  "totals_margin_pass": {
+    "first": [
+      2304,
+      7,
+      true
+    ],
+    "second": [
+      2304,
+      2,
+      true
+    ],
+    "third": [
+      2304,
+      2,
+      true
+    ]
+  }
+}
