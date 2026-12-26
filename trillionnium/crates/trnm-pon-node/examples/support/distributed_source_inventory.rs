@@ -1471,6 +1471,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-data-availability/examples/partial_release_observer.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/partial_release_observer.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/partial_release_observer/sources.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/partial_release_observer/sources.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-data-availability/examples/quantized_window_selected_memo_positive_v1.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
