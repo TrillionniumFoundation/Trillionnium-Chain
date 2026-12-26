@@ -33,6 +33,21 @@ def save(path, raw):
     return {"path": str(path), "sha256": handoff.checksum(raw)}
 
 
+def compile_probe(path, source):
+    """Compile a fixture-owned ELF: system echo/false may be one multicall image."""
+    compiler = shutil.which("cc")
+    if compiler is None:
+        raise RuntimeError("native Cell exec-contract control requires a C compiler")
+    source_path = path.with_suffix(".c")
+    source_path.write_text(source, encoding="ascii")
+    subprocess.run([compiler, "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
+                    str(source_path), "-o", str(path)], check=True, capture_output=True)
+    path.chmod(0o700)
+    with path.open("rb") as stream:
+        if stream.read(4) != b"\x7fELF":
+            raise AssertionError("native fixture compiler did not produce an ELF")
+
+
 def fixture(root):
     chain, materials, parent_dir = root / "chain", root / "materials", root / "parent"
     public = {}
@@ -108,8 +123,17 @@ def fixture(root):
         dependency_closure=dict(path=str(output / "consumer-release.tcd1"), sha256=handoff.checksum(tcd)), dependency_closure_id=handoff.checksum(handoff.codec.DOMAIN + tcd), operation_id=sidecar["operation_id"])
     host_pin = save(root / "owned-host-v2.json", handoff.canonical(host))
     executable = root / "native-argv-probe"
-    shutil.copyfile(shutil.which("echo"), executable)
-    executable.chmod(0o700)
+    # An independently authored argv probe, not a system multicall applet.
+    compile_probe(executable, r'''#include <stdio.h>
+int main(int argc, char **argv) {
+    for (int i = 1; i < argc; ++i) {
+        if (i > 1) fputc(' ', stdout);
+        fputs(argv[i], stdout);
+    }
+    fputc('\n', stdout);
+    return ferror(stdout) ? 1 : 0;
+}
+''')
     (root / "agent-workspace").mkdir()
     value = dict(schema=handoff.SCHEMA, host=host_pin, executable=dict(path=str(executable), sha256=handoff.checksum(executable.read_bytes())), workspace=str(root / "agent-workspace"),
                  generation=3, loader_profile=profile, context=context, authentication={"profile": "content-cache-v1"})
@@ -538,7 +562,9 @@ class NativeProducerTests(unittest.TestCase):
             try:
                 original = Path(f.value["executable"]["path"])
                 inode = original.stat().st_ino
-                original.write_bytes(Path(shutil.which("false")).read_bytes())
+                replacement = original.with_name("native-distinct-refusal-probe")
+                compile_probe(replacement, "int main(void) { return 1; }\n")
+                original.write_bytes(replacement.read_bytes())
                 self.assertEqual(original.stat().st_ino, inode)
                 self.assertNotEqual(handoff.checksum(original.read_bytes()), f.value["executable"]["sha256"])
                 self.assertEqual(subprocess.run([str(original)]).returncode, 1)
