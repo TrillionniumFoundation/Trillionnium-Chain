@@ -1,0 +1,765 @@
+{
+  "by_holdout": {
+    "mms_issue_claude": {
+      "fan": "21/2",
+      "flags": {
+        "primary": true,
+        "secondary": true,
+        "single_pool": true,
+        "single_random": true,
+        "vote_pool": true,
+        "vote_random": true,
+        "vote_static": true
+      },
+      "pairing": {
+        "once": "-399/8",
+        "track_sum": "533/48",
+        "track_vote": "145/12"
+      },
+      "prices": {
+        "random_once": {
+          "added_hits": "-279/8",
+          "added_reads": "5586",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "random_track_sum": {
+          "added_hits": "919/48",
+          "added_reads": "70053/2",
+          "feasible": true,
+          "strict_upper": "919/1681272"
+        },
+        "random_track_vote": {
+          "added_hits": "103/6",
+          "added_reads": "70053/2",
+          "feasible": true,
+          "strict_upper": "103/210159"
+        },
+        "selected_once": {
+          "added_hits": "-339/4",
+          "added_reads": "5586",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_track_sum": {
+          "added_hits": "121/4",
+          "added_reads": "70053/2",
+          "feasible": true,
+          "strict_upper": "121/140106"
+        },
+        "selected_track_vote": {
+          "added_hits": "117/4",
+          "added_reads": "70053/2",
+          "feasible": true,
+          "strict_upper": "39/46702"
+        }
+      }
+    },
+    "mms_issue_gpt": {
+      "fan": "37/4",
+      "flags": {
+        "primary": false,
+        "secondary": false,
+        "single_pool": false,
+        "single_random": false,
+        "vote_pool": false,
+        "vote_random": true,
+        "vote_static": true
+      },
+      "pairing": {
+        "once": "5021/48",
+        "track_sum": "789/16",
+        "track_vote": "2801/48"
+      },
+      "prices": {
+        "random_once": {
+          "added_hits": "-8309/48",
+          "added_reads": "4851",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "random_track_sum": {
+          "added_hits": "39/16",
+          "added_reads": "28215",
+          "feasible": true,
+          "strict_upper": "13/150480"
+        },
+        "random_track_vote": {
+          "added_hits": "-1025/48",
+          "added_reads": "28215",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_once": {
+          "added_hits": "-137/2",
+          "added_reads": "4851",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_track_sum": {
+          "added_hits": "207/4",
+          "added_reads": "28215",
+          "feasible": true,
+          "strict_upper": "23/12540"
+        },
+        "selected_track_vote": {
+          "added_hits": "37",
+          "added_reads": "28215",
+          "feasible": true,
+          "strict_upper": "37/28215"
+        }
+      }
+    },
+    "mms_issue_mini": {
+      "fan": "23/2",
+      "flags": {
+        "primary": false,
+        "secondary": false,
+        "single_pool": false,
+        "single_random": false,
+        "vote_pool": true,
+        "vote_random": false,
+        "vote_static": true
+      },
+      "pairing": {
+        "once": "-5455/24",
+        "track_sum": "-335/24",
+        "track_vote": "-121/3"
+      },
+      "prices": {
+        "random_once": {
+          "added_hits": "-2447/24",
+          "added_reads": "6174",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "random_track_sum": {
+          "added_hits": "8135/24",
+          "added_reads": "143577/2",
+          "feasible": true,
+          "strict_upper": "8135/1722924"
+        },
+        "random_track_vote": {
+          "added_hits": "1048/3",
+          "added_reads": "143577/2",
+          "feasible": true,
+          "strict_upper": "2096/430731"
+        },
+        "selected_once": {
+          "added_hits": "-1317/4",
+          "added_reads": "6174",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_track_sum": {
+          "added_hits": "325",
+          "added_reads": "143577/2",
+          "feasible": true,
+          "strict_upper": "650/143577"
+        },
+        "selected_track_vote": {
+          "added_hits": "309",
+          "added_reads": "143577/2",
+          "feasible": true,
+          "strict_upper": "206/47859"
+        }
+      }
+    },
+    "mms_issue_o4": {
+      "fan": "41/4",
+      "flags": {
+        "primary": false,
+        "secondary": false,
+        "single_pool": true,
+        "single_random": false,
+        "vote_pool": true,
+        "vote_random": false,
+        "vote_static": true
+      },
+      "pairing": {
+        "once": "-511/24",
+        "track_sum": "1",
+        "track_vote": "-1/8"
+      },
+      "prices": {
+        "random_once": {
+          "added_hits": "445/24",
+          "added_reads": "5439",
+          "feasible": true,
+          "strict_upper": "445/130536"
+        },
+        "random_track_sum": {
+          "added_hits": "211/4",
+          "added_reads": "70263/2",
+          "feasible": true,
+          "strict_upper": "1/666"
+        },
+        "random_track_vote": {
+          "added_hits": "409/8",
+          "added_reads": "70263/2",
+          "feasible": true,
+          "strict_upper": "409/281052"
+        },
+        "selected_once": {
+          "added_hits": "-11/4",
+          "added_reads": "5439",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_track_sum": {
+          "added_hits": "215/4",
+          "added_reads": "70263/2",
+          "feasible": true,
+          "strict_upper": "215/140526"
+        },
+        "selected_track_vote": {
+          "added_hits": "51",
+          "added_reads": "70263/2",
+          "feasible": true,
+          "strict_upper": "34/23421"
+        }
+      }
+    },
+    "mobile_data_issue_claude": {
+      "fan": "35/4",
+      "flags": {
+        "primary": true,
+        "secondary": false,
+        "single_pool": true,
+        "single_random": true,
+        "vote_pool": false,
+        "vote_random": false,
+        "vote_static": false
+      },
+      "pairing": {
+        "once": "-817/24",
+        "track_sum": "143/12",
+        "track_vote": "-12"
+      },
+      "prices": {
+        "random_once": {
+          "added_hits": "-1391/24",
+          "added_reads": "3348",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "random_track_sum": {
+          "added_hits": "-107/12",
+          "added_reads": "37417/2",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "random_track_vote": {
+          "added_hits": "-13",
+          "added_reads": "37417/2",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_once": {
+          "added_hits": "-92",
+          "added_reads": "3348",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_track_sum": {
+          "added_hits": "3",
+          "added_reads": "37417/2",
+          "feasible": true,
+          "strict_upper": "6/37417"
+        },
+        "selected_track_vote": {
+          "added_hits": "-25",
+          "added_reads": "37417/2",
+          "feasible": false,
+          "strict_upper": null
+        }
+      }
+    },
+    "mobile_data_issue_gpt": {
+      "fan": "33/4",
+      "flags": {
+        "primary": false,
+        "secondary": false,
+        "single_pool": false,
+        "single_random": false,
+        "vote_pool": false,
+        "vote_random": true,
+        "vote_static": true
+      },
+      "pairing": {
+        "once": "-1/12",
+        "track_sum": "559/48",
+        "track_vote": "315/16"
+      },
+      "prices": {
+        "random_once": {
+          "added_hits": "-755/12",
+          "added_reads": "3132",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "random_track_sum": {
+          "added_hits": "-655/48",
+          "added_reads": "75139/4",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "random_track_vote": {
+          "added_hits": "-371/16",
+          "added_reads": "75139/4",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_once": {
+          "added_hits": "-63",
+          "added_reads": "3132",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_track_sum": {
+          "added_hits": "-2",
+          "added_reads": "75139/4",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_track_vote": {
+          "added_hits": "-7/2",
+          "added_reads": "75139/4",
+          "feasible": false,
+          "strict_upper": null
+        }
+      }
+    },
+    "mobile_data_issue_mini": {
+      "fan": "35/4",
+      "flags": {
+        "primary": false,
+        "secondary": false,
+        "single_pool": false,
+        "single_random": false,
+        "vote_pool": true,
+        "vote_random": false,
+        "vote_static": true
+      },
+      "pairing": {
+        "once": "-857/12",
+        "track_sum": "-761/12",
+        "track_vote": "-1921/48"
+      },
+      "prices": {
+        "random_once": {
+          "added_hits": "-857/6",
+          "added_reads": "3348",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "random_track_sum": {
+          "added_hits": "1813/6",
+          "added_reads": "35371",
+          "feasible": true,
+          "strict_upper": "259/30318"
+        },
+        "random_track_vote": {
+          "added_hits": "14461/48",
+          "added_reads": "35371",
+          "feasible": true,
+          "strict_upper": "14461/1697808"
+        },
+        "selected_once": {
+          "added_hits": "-857/4",
+          "added_reads": "3348",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_track_sum": {
+          "added_hits": "955/4",
+          "added_reads": "35371",
+          "feasible": true,
+          "strict_upper": "955/141484"
+        },
+        "selected_track_vote": {
+          "added_hits": "1045/4",
+          "added_reads": "35371",
+          "feasible": true,
+          "strict_upper": "1045/141484"
+        }
+      }
+    },
+    "mobile_data_issue_o4": {
+      "fan": "10",
+      "flags": {
+        "primary": false,
+        "secondary": false,
+        "single_pool": true,
+        "single_random": false,
+        "vote_pool": false,
+        "vote_random": false,
+        "vote_static": false
+      },
+      "pairing": {
+        "once": "-8",
+        "track_sum": "11/24",
+        "track_vote": "-149/16"
+      },
+      "prices": {
+        "random_once": {
+          "added_hits": "-33/2",
+          "added_reads": "3888",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "random_track_sum": {
+          "added_hits": "169/24",
+          "added_reads": "23913",
+          "feasible": true,
+          "strict_upper": "169/573912"
+        },
+        "random_track_vote": {
+          "added_hits": "-7/16",
+          "added_reads": "23913",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_once": {
+          "added_hits": "-49/2",
+          "added_reads": "3888",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_track_sum": {
+          "added_hits": "15/2",
+          "added_reads": "23913",
+          "feasible": true,
+          "strict_upper": "5/15942"
+        },
+        "selected_track_vote": {
+          "added_hits": "-39/4",
+          "added_reads": "23913",
+          "feasible": false,
+          "strict_upper": null
+        }
+      }
+    },
+    "service_issue_claude": {
+      "fan": "35/4",
+      "flags": {
+        "primary": true,
+        "secondary": true,
+        "single_pool": true,
+        "single_random": true,
+        "vote_pool": true,
+        "vote_random": true,
+        "vote_static": true
+      },
+      "pairing": {
+        "once": "845/12",
+        "track_sum": "491/48",
+        "track_vote": "553/16"
+      },
+      "prices": {
+        "random_once": {
+          "added_hits": "28/3",
+          "added_reads": "2697",
+          "feasible": true,
+          "strict_upper": "28/8091"
+        },
+        "random_track_sum": {
+          "added_hits": "5305/48",
+          "added_reads": "60171/4",
+          "feasible": true,
+          "strict_upper": "5305/722052"
+        },
+        "random_track_vote": {
+          "added_hits": "1443/16",
+          "added_reads": "60171/4",
+          "feasible": true,
+          "strict_upper": "481/80228"
+        },
+        "selected_once": {
+          "added_hits": "319/4",
+          "added_reads": "2697",
+          "feasible": true,
+          "strict_upper": "11/372"
+        },
+        "selected_track_sum": {
+          "added_hits": "483/4",
+          "added_reads": "60171/4",
+          "feasible": true,
+          "strict_upper": "161/20057"
+        },
+        "selected_track_vote": {
+          "added_hits": "499/4",
+          "added_reads": "60171/4",
+          "feasible": true,
+          "strict_upper": "499/60171"
+        }
+      }
+    },
+    "service_issue_gpt": {
+      "fan": "39/4",
+      "flags": {
+        "primary": true,
+        "secondary": true,
+        "single_pool": true,
+        "single_random": true,
+        "vote_pool": true,
+        "vote_random": true,
+        "vote_static": true
+      },
+      "pairing": {
+        "once": "807/16",
+        "track_sum": "619/48",
+        "track_vote": "181/8"
+      },
+      "prices": {
+        "random_once": {
+          "added_hits": "1973/16",
+          "added_reads": "3045",
+          "feasible": true,
+          "strict_upper": "1973/48720"
+        },
+        "random_track_sum": {
+          "added_hits": "9629/48",
+          "added_reads": "31045/2",
+          "feasible": true,
+          "strict_upper": "9629/745080"
+        },
+        "random_track_vote": {
+          "added_hits": "1551/8",
+          "added_reads": "31045/2",
+          "feasible": true,
+          "strict_upper": "1551/124180"
+        },
+        "selected_once": {
+          "added_hits": "695/4",
+          "added_reads": "3045",
+          "feasible": true,
+          "strict_upper": "139/2436"
+        },
+        "selected_track_sum": {
+          "added_hits": "427/2",
+          "added_reads": "31045/2",
+          "feasible": true,
+          "strict_upper": "61/4435"
+        },
+        "selected_track_vote": {
+          "added_hits": "433/2",
+          "added_reads": "31045/2",
+          "feasible": true,
+          "strict_upper": "433/31045"
+        }
+      }
+    },
+    "service_issue_mini": {
+      "fan": "9",
+      "flags": {
+        "primary": false,
+        "secondary": false,
+        "single_pool": true,
+        "single_random": false,
+        "vote_pool": true,
+        "vote_random": false,
+        "vote_static": false
+      },
+      "pairing": {
+        "once": "281/16",
+        "track_sum": "-70/3",
+        "track_vote": "-9/2"
+      },
+      "prices": {
+        "random_once": {
+          "added_hits": "2043/16",
+          "added_reads": "2784",
+          "feasible": true,
+          "strict_upper": "681/14848"
+        },
+        "random_track_sum": {
+          "added_hits": "634/3",
+          "added_reads": "14944",
+          "feasible": true,
+          "strict_upper": "317/22416"
+        },
+        "random_track_vote": {
+          "added_hits": "747/4",
+          "added_reads": "14944",
+          "feasible": true,
+          "strict_upper": "747/59776"
+        },
+        "selected_once": {
+          "added_hits": "581/4",
+          "added_reads": "2784",
+          "feasible": true,
+          "strict_upper": "581/11136"
+        },
+        "selected_track_sum": {
+          "added_hits": "188",
+          "added_reads": "14944",
+          "feasible": true,
+          "strict_upper": "47/3736"
+        },
+        "selected_track_vote": {
+          "added_hits": "729/4",
+          "added_reads": "14944",
+          "feasible": true,
+          "strict_upper": "729/59776"
+        }
+      }
+    },
+    "service_issue_o4": {
+      "fan": "39/4",
+      "flags": {
+        "primary": false,
+        "secondary": false,
+        "single_pool": true,
+        "single_random": false,
+        "vote_pool": false,
+        "vote_random": true,
+        "vote_static": false
+      },
+      "pairing": {
+        "once": "-15/16",
+        "track_sum": "-6",
+        "track_vote": "421/48"
+      },
+      "prices": {
+        "random_once": {
+          "added_hits": "-249/16",
+          "added_reads": "3045",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "random_track_sum": {
+          "added_hits": "9/4",
+          "added_reads": "56525/4",
+          "feasible": true,
+          "strict_upper": "9/56525"
+        },
+        "random_track_vote": {
+          "added_hits": "-817/48",
+          "added_reads": "56525/4",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_once": {
+          "added_hits": "-33/2",
+          "added_reads": "3045",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_track_sum": {
+          "added_hits": "-15/4",
+          "added_reads": "56525/4",
+          "feasible": false,
+          "strict_upper": null
+        },
+        "selected_track_vote": {
+          "added_hits": "-33/4",
+          "added_reads": "56525/4",
+          "feasible": false,
+          "strict_upper": null
+        }
+      }
+    }
+  },
+  "counts": {
+    "episodes": 1824,
+    "n": 37166,
+    "outside": 146,
+    "tools": 17797
+  },
+  "independent_service_evidence": false,
+  "inputs": {
+    "lock": "26db724248e56572740303b2ba9a9c87a6572e4b93f8961b080195125e559bae",
+    "score": "7cc8c0790612ef364e59bb8ac8a445da77078f4a2b14fca8beceac64ed459066"
+  },
+  "payment_permitted": false,
+  "pooled": {
+    "random_once": {
+      "added_hits": "-1961/6",
+      "added_reads": "47337",
+      "feasible": false,
+      "positive": 4,
+      "strict_upper": null,
+      "uniform_upper": null
+    },
+    "random_track_sum": {
+      "added_hits": "58783/48",
+      "added_reads": "1306317/4",
+      "feasible": true,
+      "positive": 10,
+      "strict_upper": "58783/15675804",
+      "uniform_upper": null
+    },
+    "random_track_vote": {
+      "added_hits": "26753/24",
+      "added_reads": "1306317/4",
+      "feasible": true,
+      "positive": 7,
+      "strict_upper": "26753/7837902",
+      "uniform_upper": null
+    },
+    "selected_once": {
+      "added_hits": "-1987/4",
+      "added_reads": "47337",
+      "feasible": false,
+      "positive": 3,
+      "strict_upper": null,
+      "uniform_upper": null
+    },
+    "selected_track_sum": {
+      "added_hits": "2453/2",
+      "added_reads": "1306317/4",
+      "feasible": true,
+      "positive": 10,
+      "strict_upper": "4906/1306317",
+      "uniform_upper": null
+    },
+    "selected_track_vote": {
+      "added_hits": "2329/2",
+      "added_reads": "1306317/4",
+      "feasible": true,
+      "positive": 8,
+      "strict_upper": "4658/1306317",
+      "uniform_upper": null
+    }
+  },
+  "same_reads": {
+    "once": {
+      "delta": "-2039/12",
+      "losses": 8,
+      "wins": 4
+    },
+    "track_sum": {
+      "delta": "89/48",
+      "losses": 4,
+      "wins": 8
+    },
+    "track_vote": {
+      "delta": "1195/24",
+      "losses": 6,
+      "wins": 6
+    }
+  },
+  "trials": {
+    "calibration": "158780131551647188183095744747380069890331/3959606907891347860995236722282519597547520",
+    "components": 458,
+    "contacts": 12406,
+    "depth": 5,
+    "distinct": 7577,
+    "experiments": 48,
+    "members": 1152,
+    "mixed_members": 577,
+    "selected": 694,
+    "viable": 1756,
+    "with_cross": 48
+  },
+  "wins": {
+    "primary": 4,
+    "secondary": 3,
+    "single_pool": 8,
+    "single_random": 4,
+    "vote_pool": 7,
+    "vote_random": 6,
+    "vote_static": 8
+  }
+}

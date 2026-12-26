@@ -12,6 +12,8 @@
 | 四端训练能验算，是否带来净收益 | [七项原件复核](PEERS.md) | 八个阶段均未超过全部质量对照，压缩后同路径集中方案也更省 |
 | 增加 Cell 是否单调改善 | [224 条合并记录](GROWTH.md) | 固定数据仅 2/8 折逐级不降，增加数据为 3/8 |
 | 何时转发来源统计 | [通信与可见性](DELIVERY.md) | 按复算和读取成本比较实测方案，价格不能代替授权 |
+| 轮换复算设备能否保护来源 | [四端设备回执](FLEET.md) | 平衡安排会使每端都见到其余三方的统计 |
+| 反馈和连接各值多少 | [电信读出代价](TELE.md) | 更新系数合计多命中 1,226.5 次，同样更新的随机分组也多 1,224.65 次 |
 
 配套的[Hepta 研究索引](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/research/cell-circuit-utility-20261226-e175/research/cell_utility/circuit_transfer)保留了训练、校准、执行、撤回与局限。每次复算按对应章节指定的提交取原件，避免引用后续变化的分支作为固定输入。
 
