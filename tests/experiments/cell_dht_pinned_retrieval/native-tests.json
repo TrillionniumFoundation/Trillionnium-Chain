@@ -1,0 +1,18 @@
+{
+  "scope": "Selected outcomes from the separate serial M09 library test run",
+  "log_sha256": "c7bcce8061641c6ff7838e54412ef9b7f193b2ef6282923caf7f48c2e3732086",
+  "lines": {
+    "67": "test cell::bep52::tests::magnet_profile_rejects_ambiguous_topics_and_network_parameter_injection ... ok",
+    "77": "test cell::bep52_peer::dht::lookup::tests::lookup_follows_admitted_second_hop_without_dialling_tcp_or_unlisted_nodes ... ok",
+    "89": "test cell::bep52_peer::dht::tests::udp_readonly_get_peers_pins_query_source_transaction_and_returns_hints_only ... ok",
+    "108": "test cell::bep52_peer::tests::tcp_independent_wire_dynamic_metadata_id_and_short_final_piece ... ok",
+    "110": "test cell::bep52_peer::tests::tcp_metadata_payload_complete_cas_resume_and_same_byte_dedup ... ok",
+    "118": "test cell::bep52_peer::tests::tcp_strong_content_fetch_reads_actual_payload_and_cached_resume_under_same_session ... ok",
+    "268": "test cell::discovery::pq::auth::tests::authenticated_v3_real_tcp_announce_cold_fetch_and_withdrawal_share_original_session ... ok",
+    "341": "test cell::discovery::tests::tcp_bootstrap_discovers_unconfigured_providers_and_repairs_after_origin_exit ... ok",
+    "529": "test cell::pq::content::tests::cpv4_retained_key_preserves_two_normal_scans_in_one_original_session ... ok",
+    "532": "test cell::pq::content::tests::cpv4_signature_and_actual_bytes_are_both_required ... ok",
+    "872": "test cell::version_content::tests::full_content_roundtrip_reads_actual_model_and_environment_bytes ... ok",
+    "949": "test result: ok. 941 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 572.12s"
+  }
+}
